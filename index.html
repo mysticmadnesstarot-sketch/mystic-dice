@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mystic Divination Dice</title>
+<meta name="description" content="Cast the Mystic Divination Dice by Mystic Madness Tarot Co. Gather, swirl and release ten engraved dice in the casting box, then read the field.">
+<meta name="theme-color" content="#16130f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cast">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, ritual, tactile — the casting box on a wooden table
+   IDEA: the app is the box itself; you throw dice into its engraved floor
+   PICTURE: top-down 3D box, stained walls, engraved circle and lines, word dice and green symbol dice
+   COLOUR and TYPE: dark walnut, warm stain, brass accent; Cinzel titles, Figtree body
+   LAYOUT: portrait = box pinned to top at true proportions, reading below; landscape phone = box full height, reading beside */
+:root{color-scheme:light dark;--accent:light-dark(#5A4A78,#a796cc);--accentInk:light-dark(#fff,#16121f);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#22180f,#f1e6d3);--soft:light-dark(#6a5a48,#b3a28b);--brass:light-dark(#8a6420,#d7ad5b);--panel:light-dark(#fffaf1,#221a12);--line:light-dark(#dccdb6,#3a2d20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:1100px;margin:0 auto;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.fig{position:relative;width:min(100%,calc(72vh * var(--ar)));margin:0 auto;aspect-ratio:var(--ar);background:#16130f;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#e9d9bf;font-size:15px}
+#status{position:absolute;left:10px;bottom:8px;color:#f1e6d3;font-size:13px;background:rgb(20 12 6/.6);padding:3px 10px;border-radius:99px;pointer-events:none}
+#fcast,#fclear,#fhelp,#showReading{display:none}
+#snd{position:absolute;top:10px;right:10px;z-index:4;width:40px;min-height:40px;height:40px;padding:0;border-radius:99px;display:grid;place-items:center;background:rgb(20 12 6/.55);color:#f1e6d3;border:1px solid rgb(241 230 211/.22)}
+#snd svg{width:20px;height:20px}
+/* while the dice are in motion everything below the box fades away; the question only belongs before a cast */
+.side>*{transition:opacity .45s ease}
+body.casting .side>*:not(#story){opacity:0;pointer-events:none}
+body.has-reading .qbox{display:none}
+/* one button: Cast until a reading is up, then Clear in its place */
+body.has-reading #cast,body.has-reading #fcast,body:not(.has-reading) #again,body:not(.has-reading) #fclear{display:none!important}
+.side{padding:14px max(4vw,14px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:10px}
+h1{font-size:clamp(24px,5vw,36px)}
+.tag{font-size:13px;color:var(--soft)}
+/* Phone turned sideways: the box fills the whole screen; the reading slides up over it as a sheet */
+@media (orientation:landscape) and (pointer:coarse){
+ .app{max-width:none;padding:0}
+ body{background:#16130f}
+ #status{bottom:max(8px,env(safe-area-inset-bottom))}
+ .fig{position:fixed;inset:0;width:100vw;height:100dvh;aspect-ratio:auto;margin:0;z-index:1}
+ .side{position:fixed;inset:0;z-index:2;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;pointer-events:none;padding:64dvh 0 16px}
+ body.sheet-on .side{pointer-events:auto}
+ body:not(.sheet-on) #story{display:none!important}
+ #showReading{display:none}
+ body.sheet-off #showReading{display:block;pointer-events:auto;position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:12px;min-height:40px;font-size:14px;padding:0 16px;border-radius:99px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgb(0 0 0/.3)}
+ .side>*:not(#story):not(#showReading){display:none!important}
+ #story{pointer-events:auto;width:min(430px,54vw);margin:0 auto!important;background:color-mix(in srgb,var(--panel) 94%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -6px 30px rgb(0 0 0/.35);position:relative;padding-top:22px!important}
+ #story{padding:20px 16px 14px!important}
+ #mOut{font-size:14px!important;line-height:1.4!important}
+ .sec{padding:8px 0!important}.sec h3{font-size:12.5px!important}.sec .dl{font-size:11px!important;margin-bottom:2px!important}.sec .ai{font-size:12.5px!important;line-height:1.45!important}
+ #mBtn{min-height:34px!important;font-size:13px!important}
+ #story::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:var(--line)}
+ #fcast{display:block;position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:12px;min-height:44px;padding:0 18px}
+ #fhelp{display:block;position:fixed;z-index:4;right:calc(max(12px,env(safe-area-inset-right)) + 104px);bottom:12px;width:44px;min-height:44px;padding:0;border-radius:99px;background:rgb(20 12 6/.6);color:#f1e6d3;border:1px solid rgb(241 230 211/.25)}
+ #fclear{display:block;position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:12px;min-height:44px;padding:0 16px;background:rgb(20 12 6/.6);color:#f1e6d3;border:1px solid rgb(241 230 211/.25)}
+ #ldImg{width:64px!important;height:64px!important}#loader{padding:8px 0 6px!important}#ldTxt{font-size:13px!important}
+ #status{left:max(10px,env(safe-area-inset-left))}
+}
+</style>
+<main class="app">
+<div class="fig" id="fig"><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
+#howto{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:14px;background:rgb(14 10 6/.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#howto[hidden]{display:none}
+#howto .hc{background:var(--panel);color:var(--ink);border-radius:16px;padding:18px 20px;max-width:400px;width:100%;box-shadow:0 10px 40px rgb(0 0 0/.4)}
+#howto h2{font-size:20px;margin:0 0 10px}
+#howto ol{margin:0 0 14px;padding-left:20px}#howto li{margin:0 0 8px;font-size:15px;line-height:1.4}#howto li b{font-weight:600}
+#howto .hn{font-size:13px;color:var(--soft);margin:0 0 14px}
+#howto button{width:100%;background:var(--accent);color:var(--accentInk);border:0}
+@media (orientation:landscape) and (pointer:coarse){#howto .hc{padding:14px 18px}#howto li{font-size:13.5px;margin-bottom:5px}#howto h2{font-size:17px}}
+</style>
+<div id="howto" hidden role="dialog" aria-labelledby="htT"><div class="hc"><h2 id="htT">How to cast</h2><ol>
+<li><b>Press and hold</b> inside the box. The dice gather to your touch.</li>
+<li><b>Swirl</b> to wind them up. The more you swirl, the wilder they get.</li>
+<li><b>Let go</b> to cast. Swipe as you release to throw them that way, or hold still to simply drop them.</li></ol>
+<p class="hn">Type a question first if you have one. Your reading appears once the dice settle. Or just tap Cast.</p>
+<button id="htGo" type="button">Begin</button></div></div>
+<button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="fhelp" type="button" aria-label="How to cast">?</button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
+<div class="side">
+<style>
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px;align-items:center}
+button{font:600 17px Figtree,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.castb{background:var(--accent);color:var(--accentInk);border:0}
+#cast{font-size:19px;padding:0 34px}
+.castb:disabled{opacity:.55;cursor:default}
+.ghost{min-height:44px;font-size:15px;padding:0 14px;background:transparent}
+</style>
+<div class="controls"><button id="cast" class="castb">Cast</button><button id="again">Clear</button><button id="help" class="ghost" type="button">How to cast</button></div>
+<style>
+#story{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+#story h2{font-size:22px;margin-bottom:10px}
+#story p{margin:0 0 10px;max-width:68ch}#story p:last-child{margin-bottom:0}
+#story .k{font-weight:600}
+#story .lead{font-size:17px}
+</style>
+<style>
+.qbox{margin:0 0 14px}
+.qbox label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.qbox input{width:100%;font:16px Figtree,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+#meaning{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#mOut{font:600 20px/1.45 Figtree,sans-serif;max-width:60ch}
+.sec{padding:12px 0;border-top:1px solid var(--line)}.sec:first-child{border-top:0;padding-top:0}
+.sec h3{font:600 17px Cinzel,Georgia,serif;margin:0 0 2px}
+.sec .dl{font-size:14px;color:var(--soft);margin:0 0 6px}
+.sec .ai{margin:0;font-size:17px;line-height:1.55;max-width:68ch}.sec .ai.wait{color:var(--soft);font-style:italic}
+#mOut.wait{color:var(--soft);font-style:italic}
+#mBtn{min-height:40px;font-size:14px;padding:0 14px;margin-top:10px}
+#mErr{color:#b3412e;font-size:14px;margin:8px 0 0}
+#story h2.sub{font-size:18px}
+</style>
+<div class="qbox"><label for="q">Your question or intention (optional, before you cast)</label>
+<input id="q" maxlength="200" placeholder="What am I not seeing about this situation?"></div>
+<button id="showReading" type="button">Show reading</button>
+<section id="story" hidden>
+<style>
+#loader{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0 14px;text-align:center}
+#loader[hidden]{display:none}
+#ldImg{width:96px;height:96px;animation:ldSpin 9s linear infinite,ldGlow 2.4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgb(215 173 91/.6))}
+#ldTxt{margin:0;font:600 15px Cinzel,Georgia,serif;letter-spacing:.02em;color:var(--brass);animation:ldPulse 2.4s ease-in-out infinite;min-height:1.4em}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+@keyframes ldGlow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes ldPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.fadein{animation:fadeIn .9s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+<div id="loader" hidden aria-live="polite"><img id="ldImg" alt=""><p id="ldTxt">Reading the field…</p></div>
+<div id="meaning" hidden><div id="mOut" aria-live="polite"></div><p id="mErr" hidden></p></div>
+<div id="storyBody"></div><button id="mBtn" hidden>Read it again</button>
+</section>
+<style>
+.frames{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--soft)}
+.frames button{min-height:40px;padding:0 12px;font-size:14px;border-radius:99px}
+.frames button[aria-pressed=true]{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font-size:20px;margin-bottom:8px}
+h3{font:600 16px Figtree,sans-serif;margin:0}
+.zone{padding:10px 0;border-top:1px solid var(--line)}.zone:first-of-type{border-top:0;padding-top:0}
+.zm{font-size:14px;color:var(--soft);margin:2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:10px;background:light-dark(#f6ecdc,#2b2117);font-size:14px;max-width:100%}
+.chip b{font-weight:600}
+.sym{flex:none;width:36px;height:36px;border-radius:7px;display:grid;place-items:center;font:600 11px Figtree,sans-serif;color:#3a2210;overflow:hidden}
+.sym img{width:28px;height:28px}
+.cs{display:block;color:var(--soft);font-size:13px;line-height:1.3}
+.group{padding:8px 12px;border-left:3px solid var(--brass);margin:8px 0;background:light-dark(#f6ecdc,#2b2117);border-radius:0 8px 8px 0}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.empty{color:var(--soft)}
+.hist li{margin:6px 0;font-size:14px}.hist{padding-left:18px;margin:0}
+</style>
+<div class="frames" role="group" aria-label="Read the columns as"><span>Read left to right as</span>
+<button data-f="0" aria-pressed="true">Past · Present · Future</button><button data-f="1" aria-pressed="false">Field · Advice · Outcome</button><button data-f="2" aria-pressed="false">Mind · Body · Spirit</button></div>
+<div hidden><div id="read"></div><div id="groups"></div><ol id="hist"></ol></div>
+<style>
+.foot{margin:22px 0 4px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.mark{font:600 17px Cinzel,Georgia,serif;letter-spacing:.02em}
+.foot a{color:var(--accent);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.foot a:hover{text-decoration:underline}
+</style>
+<footer class="foot"><span class="mark">Mystic Madness Tarot Co.™</span><a href="https://mysticmadnesstarot.com/shop" target="_blank" rel="noopener">Get the real dice →</a></footer>
+
+
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+<script src="assets.js"></script>
+<script>
+{
+const ART=window.MMTC_ART||{};
+// ---------- SET CONFIG ----------
+// Symbol meanings from the Mystic Divination Dice card; die layout from the LightBurn files (4 symbols per die, 2 faces assumed blank).
+const SYM={message:'Message. Inspiration. Breath before word.',protection:'Protection. Divine surveillance. Sacred focus.',power:'Power. Ritual. Hidden knowing.',emotion:'Emotion. Dream logic. The tide within.',vision:'Vision. Future sight. What’s already here.',armor:'Armor. Instinct. Shadow movement.',pressure:'Pressure. Time. The inevitable.',balance:'Balance. Judgment. The cost.',desire:'Desire. Worth. Sharp truths.',illumination:'Illumination. Joy. The core truth.',abundance:'Abundance. Wisdom. Harvest.',unlocking:'Unlocking. Thresholds. Access granted.',release:'Release. Lightness. Hope rising.',magic:'Magic. Mystery. Witness to the unseen.',reflection:'Reflection. Identity. Beautiful distortion.',death:'Death. Clarity. The end as a door.'};
+const SK=Object.keys(SYM),cap=s=>s[0].toUpperCase()+s.slice(1);
+const symDie=(n,keys)=>({name:'Symbol die '+n,kind:'sym',faces:keys.map(k=>k?{label:cap(k),key:k,meaning:SYM[k]}:{label:'Blank',key:null,meaning:''})});
+const WORDS=[['Hero','Guide','Foe','Lover','Fool','Crown'],['Path','Clash','Rest','Break','Shift','Choice'],['Joy','Fear','Love','Rage','Wonder','Peace'],['Verge','Fork','Haven','Maze','Rise','Abyss'],['Storm','Feast','Loss','Find','Shade','Veil'],['Forge','Unite','Split','Clear','Grow','Renew']];
+const wordDie=(n,ws)=>({name:'Word die '+n,kind:'word',faces:ws.map(w=>({label:w,meaning:''}))});
+const SET={dice:[...WORDS.map((ws,i)=>wordDie(i+1,ws)),
+ symDie(1,['message','power','vision','pressure',null,null]),symDie(2,['desire','abundance','release','reflection',null,null]),symDie(3,['protection','emotion','armor','balance',null,null]),symDie(4,['illumination','unlocking','magic','death',null,null])]};
+
+// Box geometry in die units (die = 1), proportions from the box photos and the casting box guide
+const BASE_IW=6.4,ID=4.7,RIM=.45,WALL=1.3,OD=ID+RIM*2;let IW=BASE_IW,OW=IW+RIM*2;
+document.documentElement.style.setProperty('--ar',(OW/OD).toFixed(4));
+// Full-screen landscape stretches the box sideways; the circle and center column keep their size, the outer columns widen
+const LAND=window.matchMedia('(orientation:landscape) and (pointer:coarse)');
+const MAX_STRETCH=1.3; // full screen may widen the box at most 30% past its real proportions; it stays centered
+function boxWidthFor(){if(!LAND.matches)return BASE_IW;const maxOW=(BASE_IW+RIM*2)*MAX_STRETCH,want=(innerWidth/Math.max(1,innerHeight))*OD;return Math.max(BASE_IW,Math.min(maxOW,want)-RIM*2);}
+const CR=1.43,VX=1.0,VL=1.98,HLR=2.65/BASE_IW,DS=.68,TOGETHER=1.55*DS; // DS = die size relative to the box
+// Reading guide
+const FRAMES=[['Past','Present','Future'],['Field','Advice','Outcome'],['Mind','Body','Spirit']];
+const ROWS={Upper:'Energy emerging, becoming visible, or coming into existence.',Lower:'Energy fading, falling away, hidden, or rooted.'};
+let frame=0;try{frame=+localStorage.getItem('mmtc-frame')||0;}catch(e){}
+function zoneOf(x,z){
+ if(Math.hypot(x,z)<=CR)return{key:'circle',col:1,row:null};
+ return{key:(z<0?'U':'L')+(x<-VX?0:x>VX?2:1),col:x<-VX?0:x>VX?2:1,row:z<0?'Upper':'Lower'};}
+const ZORDER=['circle','U0','U1','U2','L0','L1','L2'];
+const COLN=['Left','Center','Right'];
+
+const fig=document.getElementById('fig'),statusEl=document.getElementById('status'),castBtns=[...document.querySelectorAll('.castb')];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});}
+
+if(!window.THREE||!window.CANNON){document.getElementById('load').textContent='Could not load the 3D engine. Check your connection and reload.';}
+else{
+document.getElementById('load').remove();
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+fig.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x16130f);
+const camera=new THREE.PerspectiveCamera(24,OW/OD,.1,200);camera.up.set(0,0,-1);
+scene.add(new THREE.AmbientLight(0xfff1dd,.6));
+const sun=new THREE.DirectionalLight(0xfff0d8,.85);sun.position.set(-4,16,6);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
+
+
+function woodCanvas(w,h,c1,c2,streaks){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ const grd=g.createLinearGradient(0,0,w,h);grd.addColorStop(0,c1);grd.addColorStop(1,c2);g.fillStyle=grd;g.fillRect(0,0,w,h);
+ g.globalAlpha=.13;g.strokeStyle='#2a170a';g.lineWidth=2;
+ for(let i=0;i<streaks;i++){const y=i*h/streaks+Math.random()*8;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w*.3,y+10,w*.7,y-10,w,y+Math.random()*8);g.stroke();}
+ g.globalAlpha=1;return[c,g];}
+// Floor + walls, rebuilt whenever the box changes shape
+const px=170;let floorMesh=null,wallMeshes=[],emblemImg=null;const emblemP=loadImg(ART.emblem).then(i=>emblemImg=i);
+const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
+function buildBoxMeshes(){
+ if(floorMesh){scene.remove(floorMesh);floorMesh.geometry.dispose();floorMesh.material.map.dispose();floorMesh.material.dispose();}
+ wallMeshes.forEach(m=>{scene.remove(m);m.geometry.dispose();});wallMeshes=[];
+ const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=woodCanvas(FW,FH,'#b98a52','#8f6433',60);
+ const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
+ const draw=()=>{const w=FW,h=FH,cx=w/2,cy=h/2,P=v=>v*px;
+  const vg=g.createRadialGradient(cx,cy,h*.2,cx,cy,w*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,20,5,.45)');g.fillStyle=vg;g.fillRect(0,0,w,h);
+  g.strokeStyle='#1e1209';g.lineCap='round';g.lineWidth=P(.1);
+  g.beginPath();g.moveTo(cx-P(HL),cy);g.lineTo(cx-P(CR),cy);g.moveTo(cx+P(CR),cy);g.lineTo(cx+P(HL),cy);g.stroke();
+  const dy=Math.sqrt(CR*CR-VX*VX);
+  [-1,1].forEach(s=>{const x=cx+s*P(VX);g.beginPath();g.moveTo(x,cy-P(VL));g.lineTo(x,cy-P(dy));g.moveTo(x,cy+P(dy));g.lineTo(x,cy+P(VL));g.stroke();});
+  g.lineWidth=P(.09);g.beginPath();g.arc(cx,cy,P(CR),0,7);g.stroke();
+  if(emblemImg){const d=P(CR*1.86);g.globalAlpha=.92;g.drawImage(emblemImg,cx-d/2,cy-d/2,d,d);g.globalAlpha=1;}
+  tex.needsUpdate=true;};
+ draw();if(!emblemImg)emblemP.then(()=>{if(floorMesh&&floorMesh.material.map===tex)draw();});
+ floorMesh=new THREE.Mesh(new THREE.PlaneGeometry(IW,ID),new THREE.MeshStandardMaterial({map:tex,roughness:.85}));
+ floorMesh.rotation.x=-Math.PI/2;floorMesh.receiveShadow=true;scene.add(floorMesh);
+ [[0,-(ID/2+RIM/2),OW,RIM],[0,ID/2+RIM/2,OW,RIM],[-(IW/2+RIM/2),0,RIM,ID],[IW/2+RIM/2,0,RIM,ID]].forEach(([x,z,w,d])=>{
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,WALL,d),wallMat);m.position.set(x,WALL/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);wallMeshes.push(m);});}
+buildBoxMeshes();
+const sunCamSize=()=>{const h=Math.max(6,IW/2+1);Object.assign(sun.shadow.camera,{left:-h,right:h,top:h,bottom:-h});sun.shadow.camera.updateProjectionMatrix();};sunCamSize();
+
+// Die faces
+function faceTex(face,kind){const[c,g]=kind=='sym'?woodCanvas(256,256,'#7cc276','#4f9a4f',10):woodCanvas(256,256,'#f0dcb6','#dcc092',14);
+ const t=new THREE.CanvasTexture(c);g.fillStyle='#5a3414';
+ if(kind=='sym'&&!face.key){}
+ else if(kind=='sym'){loadImg(ART[face.key]).then(im=>{if(im){g.globalAlpha=.88;g.drawImage(im,38,38,180,180);g.globalAlpha=1;}else{g.font='600 40px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,130);}t.needsUpdate=true;});}
+ else{const fp=(document.fonts&&document.fonts.load)?document.fonts.load('600 100px Figtree').catch(()=>{}):Promise.resolve();fp.then(()=>{g.font='600 100px Figtree, sans-serif';const w=g.measureText(face.label).width,fs=Math.min(120,Math.floor(100*198/w));g.font='600 '+fs+'px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,134);t.needsUpdate=true;});}
+ return t;}
+// Rounded die: subdivided cube with each vertex pushed onto a rounded shell
+function roundedBox(sz,r,seg){const g=new THREE.BoxGeometry(sz,sz,sz,seg,seg,seg),p=g.attributes.position,n=g.attributes.normal,h=sz/2-r,v=new THREE.Vector3(),c=new THREE.Vector3(),cl=x=>Math.max(-h,Math.min(h,x));
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);c.set(cl(v.x),cl(v.y),cl(v.z));v.sub(c);const d=v.length()?v.normalize():v;n.setXYZ(i,d.x,d.y,d.z);v.multiplyScalar(r).add(c);p.setXYZ(i,v.x,v.y,v.z);}
+ p.needsUpdate=n.needsUpdate=true;return g;}
+const DIE_GEO=roundedBox(DS,DS*.17,8);
+const AX=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(a=>new THREE.Vector3(...a)); // BoxGeometry face order
+
+// Physics
+const world=new CANNON.World();world.gravity.set(0,-40,0);world.broadphase=new CANNON.NaiveBroadphase();world.solver.iterations=14;
+const mFloor=new CANNON.Material(),mDie=new CANNON.Material(),mWall=new CANNON.Material();
+world.addContactMaterial(new CANNON.ContactMaterial(mWall,mDie,{friction:.08,restitution:.78}));
+world.addContactMaterial(new CANNON.ContactMaterial(mFloor,mDie,{friction:.3,restitution:.38}));
+world.addContactMaterial(new CANNON.ContactMaterial(mDie,mDie,{friction:.12,restitution:.72}));
+function plane(pos,axis,ang,mat){const b=new CANNON.Body({mass:0,material:mat||mWall});b.addShape(new CANNON.Plane());b.position.set(...pos);if(axis)b.quaternion.setFromAxisAngle(new CANNON.Vec3(...axis),ang);world.addBody(b);return b;}
+plane([0,0,0],[1,0,0],-Math.PI/2,mFloor);
+plane([0,0,-ID/2],null,0);plane([0,0,ID/2],[0,1,0],Math.PI);const wallL=plane([-IW/2,0,0],[0,1,0],Math.PI/2),wallR=plane([IW/2,0,0],[0,1,0],-Math.PI/2);
+plane([0,8,0],[1,0,0],Math.PI/2);
+
+const dice=SET.dice.map(d=>{
+ const mesh=new THREE.Mesh(DIE_GEO,d.faces.map(f=>new THREE.MeshStandardMaterial({map:faceTex(f,d.kind),roughness:.65})));
+ mesh.castShadow=true;mesh.visible=false;scene.add(mesh);
+ const body=new CANNON.Body({mass:1,material:mDie,shape:new CANNON.Box(new CANNON.Vec3(DS/2,DS/2,DS/2))});
+ body.linearDamping=.1;body.angularDamping=.15;return{d,mesh,body,inWorld:false};});
+
+
+// ---------- Sound: wooden clacks synthesized from the actual collisions ----------
+let actx=null,noiseBuf=null,soundOn=true,lastClack=0,clacksNow=0;
+try{soundOn=localStorage.getItem('mmtc-sound')!=='off';}catch(e){}
+const sndBtn=document.getElementById('snd');
+const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function setSnd(on){soundOn=on;sndBtn.setAttribute('aria-pressed',on);sndBtn.innerHTML=on?ICON_ON:ICON_OFF;sndBtn.setAttribute('aria-label',on?'Mute sound':'Turn sound on');try{localStorage.setItem('mmtc-sound',on?'on':'off');}catch(e){}}
+setSnd(soundOn);sndBtn.addEventListener('click',()=>{setSnd(!soundOn);wakeAudio();});
+function wakeAudio(){try{if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();
+  noiseBuf=actx.createBuffer(1,actx.sampleRate*.08,actx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);}
+ if(actx.state==='suspended')actx.resume();}catch(e){}}
+function clack(strength,hard){if(!soundOn||!actx||actx.state!=='running')return;const now=actx.currentTime;
+ if(clacksNow>14)return;clacksNow++;setTimeout(()=>clacksNow--,90);
+ const v=Math.min(1,strength/9)*(holding?.35:.8);if(v<.02)return;
+ const src=actx.createBufferSource();src.buffer=noiseBuf;src.playbackRate.value=.85+Math.random()*.4;
+ const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=(hard?1150:2500)*(0.85+Math.random()*.3);bp.Q.value=hard?3:5;
+ const g=actx.createGain();g.gain.setValueAtTime(v,now);g.gain.exponentialRampToValueAtTime(.001,now+(hard?.09:.05));
+ src.connect(bp);bp.connect(g);g.connect(actx.destination);src.start(now);src.stop(now+.1);
+ const o=actx.createOscillator(),og=actx.createGain();o.frequency.value=(hard?720:1650)*(0.9+Math.random()*.2);og.gain.setValueAtTime(v*.25,now);og.gain.exponentialRampToValueAtTime(.001,now+.04);
+ o.connect(og);og.connect(actx.destination);o.start(now);o.stop(now+.05);}
+dice.forEach(o=>o.body.addEventListener('collide',ev=>{let s=0;try{s=Math.abs(ev.contact.getImpactVelocityAlongNormal());}catch(e){}
+ if(s<1.2)return;const t=performance.now();if(t-(o.lastClack||0)<45)return;o.lastClack=t;clack(s,ev.body.mass===0,o.body.position.x);}));
+function fit(){const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+ camera.position.set(0,Math.max((OD/2)/half,(OW/2)/half/camera.aspect)+WALL,0.0001);camera.lookAt(0,0,0);camera.updateProjectionMatrix();}
+function reshape(first){const nw=boxWidthFor();if(Math.abs(nw-IW)<.01)return;IW=nw;OW=IW+RIM*2;
+ document.documentElement.style.setProperty('--ar',(OW/OD).toFixed(4));
+ wallL.position.x=-IW/2;wallR.position.x=IW/2;buildBoxMeshes();sunCamSize();
+ if(!first)dice.forEach(o=>{if(o.inWorld){const p=o.body.position;p.x=Math.max(-(IW/2-DS),Math.min(IW/2-DS,p.x));o.body.wakeUp();}});}
+const ro=new ResizeObserver(()=>{reshape();fit();});ro.observe(fig);reshape(true);fit();
+
+let rolling=false,still=0,started=0,lastRes=null;
+const clamp=(v,a)=>Math.max(-a,Math.min(a,v));
+function cast(dir){
+ const dx=dir?dir.x:(Math.random()-.5)*.8,dz=dir?dir.z:-1,pw=dir?dir.power:1,n=Math.hypot(dx,dz)||1,ux=dx/n,uz=dz/n;
+ freeze(false);
+dice.forEach((o,i)=>{const b=o.body;
+  if(!o.inWorld){world.addBody(b);o.inWorld=true;}o.mesh.visible=true;
+  const row=Math.floor(i/5),col=i%5;
+  b.position.set(clamp(-ux*1.8+(col-2)*DS*1.1,2.8),1.6+row*DS*1.3+Math.random()*.3,clamp(-uz*1.4+(row-.5)*DS*1.15,2));
+  b.quaternion.setFromEuler(Math.random()*6.3,Math.random()*6.3,Math.random()*6.3);
+  const sp=(6+Math.random()*3)*pw;b.velocity.set(ux*sp+(Math.random()-.5)*2,1+Math.random()*2,uz*sp+(Math.random()-.5)*2);
+  b.angularVelocity.set((Math.random()-.5)*22,(Math.random()-.5)*22,(Math.random()-.5)*22);b.wakeUp();});
+ document.body.classList.remove('has-reading');document.body.classList.add('casting');document.getElementById('story').hidden=true;sheetOff(true);resetMeaning();rolling=true;still=0;started=performance.now();castBtns.forEach(b=>b.disabled=true);statusEl.textContent='Casting…';}
+
+function topFace(q){let best=-2,bi=0;AX.forEach((a,i)=>{const y=a.clone().applyQuaternion(q).y;if(y>best){best=y;bi=i;}});return{i:bi,tilt:best};}
+const chip=r=>`<span class="chip"><span class="sym" style="background:${r.kind=='sym'?'#6fb46a':'#ead4aa'}">${r.kind=='sym'&&ART[r.face.key]?`<img alt="" src="${ART[r.face.key]}">`:esc(r.face.label)}</span><span><b>${esc(r.face.label)}</b>${r.face.meaning?`<span class="cs">${esc(r.face.meaning)}</span>`:''}</span></span>`;
+function zoneTitle(z){if(z=='circle')return['Center circle','Primary energy, central theme, fate.'];
+ const row=z[0]=='U'?'Upper':'Lower',col=+z[1];return[`${row} ${COLN[col].toLowerCase()} · ${FRAMES[frame][col]}`,ROWS[row]];}
+
+const short=r=>{const m=r.face.meaning;if(!m)return esc(r.face.label);const parts=m.split('. ').slice(1).join(', ').replace(/\.$/,'');return `${esc(r.face.label)}${parts?` <span style="color:var(--soft)">(${esc(parts.toLowerCase())})</span>`:''}`;};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+// ---------- The meaning: a synthesis of the whole cast, written by Claude ----------
+let sampleFn=null,mAbort=null,lastStory=null,lastAI=null;
+const mBox=document.getElementById('meaning'),mBtn=document.getElementById('mBtn'),mOut=document.getElementById('mOut'),mErr=document.getElementById('mErr'),qIn=document.getElementById('q');
+try{qIn.value=localStorage.getItem('mmtc-q')||'';}catch(e){}
+qIn.addEventListener('input',()=>{try{localStorage.setItem('mmtc-q',qIn.value);}catch(e){}});
+if(window.claude&&claude.use)claude.use('sample').then(f=>{sampleFn=f;if(f&&lastStory&&!lastAI)runMeaning();}).catch(()=>{});
+function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
+// The breakdown's sections; each becomes a header over Claude's reading of that part of the field
+function buildSections(){const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[],names=a=>list(a.map(r=>esc(r.face.label)));
+ const center=res.filter(r=>r.zone.key=='circle');
+ S.push({id:'center',title:center.length?'At the center':'The center circle is empty',dice:center.length?list(center.map(short)):'',plain:center.length?center.map(r=>r.face.label).join(', '):'(empty)',guide:center.length?'The primary energy of the cast, the central theme.':'No single force rules this cast; read the field as a whole.'});
+ if(groups.length)S.push({id:'groups',title:'Connected messages',dice:groups.map(g=>g.map(r=>esc(r.face.label)).join(' + ')).join('; '),plain:groups.map(g=>g.map(r=>r.face.label).join(' + ')).join('; '),guide:'Dice that landed together speak as one.'});
+ const cols=[0,1,2].map(c=>res.filter(r=>r.zone.key!='circle'&&r.zone.col==c));
+ if(cols.some(c=>c.length))S.push({id:'flow',title:F.join(' · '),dice:cols.map((a,c)=>a.length?`${F[c]}: ${names(a)}`:'').filter(Boolean).join(' · '),plain:cols.map((a,c)=>`${F[c]}: ${a.map(r=>r.face.label).join(', ')||'nothing'}`).join('; '),guide:'Where the energy begins, what is active now, and where it may be heading.'});
+ const up=res.filter(r=>r.zone.row=='Upper'),lo=res.filter(r=>r.zone.row=='Lower');
+ if(up.length||lo.length)S.push({id:'rise',title:'Emerging and fading',dice:[up.length?`Emerging: ${names(up)}`:'',lo.length?`Fading or rooted: ${names(lo)}`:''].filter(Boolean).join(' · '),plain:`Emerging (upper): ${up.map(r=>r.face.label).join(', ')||'none'}; fading or rooted (lower): ${lo.map(r=>r.face.label).join(', ')||'none'}`,guide:'Upper is energy coming into existence. Lower is energy fading, hidden, or rooted.'});
+ const st=res.filter(r=>r.stacked),tl=res.filter(r=>!r.stacked&&r.tilted);
+ if(st.length)S.push({id:'stacked',title:'Stacked',dice:names(st),plain:st.map(r=>r.face.label).join(', '),guide:'Two forces acting as one, with an underlying or hidden purpose.'});
+ if(tl.length)S.push({id:'tilted',title:'Not lying flat',dice:names(tl),plain:tl.map(r=>r.face.label).join(', '),guide:'Multiple faces in play, connected energies interacting.'});
+ const al=alone.filter(r=>r.zone.key!='circle');
+ if(al.length)S.push({id:'apart',title:'Standing apart',dice:names(al),plain:al.map(r=>r.face.label).join(', '),guide:'Separate influences.'});
+ return S;}
+function castText(){const {res}=lastStory,F=FRAMES[frame];
+ const where=r=>r.zone.key=='circle'?'center circle':`${r.zone.row.toLowerCase()} ${COLN[r.zone.col].toLowerCase()} (${F[r.zone.col]})`;
+ return 'Dice that landed:\n'+res.map(r=>`- ${r.face.label}${r.face.meaning?` [${r.face.meaning}]`:r.kind=='word'?' [word die]':''}: ${where(r)}${r.stacked?', stacked':''}${!r.stacked&&r.tilted?', not lying flat':''}`).join('\n');}
+const GUIDE=`You are reading a cast of Mystic Madness Tarot Co. divination dice in their casting box: 6 word dice and 4 symbol dice.
+How the box is read (the maker's own guide): Begin with the groupings: dice that land near one another form a connected message; dice that land apart are separate influences. The center circle holds the primary energy, the central theme, fate. Left, center and right columns show where energy begins, what is active now, and where it may be heading. Upper means energy emerging, becoming visible, coming into existence. Lower means energy fading, falling away, hidden, or rooted. Stacked dice are two forces acting as one with an underlying or hidden purpose. Dice not lying flat mean multiple faces are in play, connected energies interacting. The grid is a guide, not a rule: let the cast reveal how it wishes to be read.
+Their worldview: everyone has the intuitive gift. Unseen energies are real and move through our lives and the collective. A reading reads the field, not the future: it shows the energies at play and how to move with them, not fixed outcomes. Speak about energy and the unseen plainly and with conviction, never from a distance or as a clinical observer.
+Voice: direct, warm, grounded, second person. No hedging, no fortune-telling certainty, no clichés, never the word "manifestation". Plain text inside the JSON strings, no markdown.`;
+function paintAI(){if(!lastAI)return;mOut.textContent=lastAI.summary||'';mBox.hidden=!lastAI.summary;
+ document.querySelectorAll('#storyBody .ai').forEach(p=>{const t=lastAI.sections&&lastAI.sections[p.dataset.id];if(t){p.textContent=t;p.classList.remove('wait');}});}
+
+// Mystic loading state while the reading is written
+const loader=document.getElementById('loader'),ldTxt=document.getElementById('ldTxt'),storyBody=document.getElementById('storyBody');
+document.getElementById('ldImg').src=ART.emblem||'';
+const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
+function loading(on){loader.hidden=!on;clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
+function reveal(){loading(false);[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
+async function runMeaning(){if(!sampleFn||!lastStory)return;
+ resetMeaning();mBox.hidden=true;mOut.textContent='';storyBody.hidden=true;loading(true);
+ mAbort=new AbortController();const sig=mAbort.signal,q=qIn.value.trim(),secs=buildSections();
+ const prompt=`${GUIDE}\n\n${q?`The reader's question or intention: "${q}"\n\n`:''}${castText()}\n\nThe reading is laid out in these sections (id: what it covers):\n${secs.map(x=>`- ${x.id}: ${x.title} — ${x.plain}`).join('\n')}\n\nReturn JSON only, exactly this shape: {"summary": string, "sections": {"<id>": string}}.\n"summary": exactly two sentences giving the meaning of the entire cast as one message${q?', answering the reader\'s question':''}.\n"sections": one entry for every id listed above, each 2 to 3 sentences reading that part of the field in light of the whole cast, weaving the dice together rather than defining them one by one.`;
+ try{let v;if(typeof sampleFn.json==='function'){v=await sampleFn.json(prompt,{signal:sig,cache:false});}
+  else{const r=await sampleFn(prompt,{signal:sig,cache:false});const m=r.text.match(/\{[\s\S]*\}/);v=JSON.parse(m?m[0]:r.text);}
+  if(sig.aborted)return;
+  lastAI={summary:String(v&&v.summary||''),sections:{}};if(v&&v.sections&&typeof v.sections==='object')for(const k in v.sections)lastAI.sections[k]=String(v.sections[k]);
+  paintAI();reveal();
+  document.querySelectorAll('#storyBody .ai.wait').forEach(p=>{const sct=secs.find(x=>x.id==p.dataset.id);p.textContent=sct?sct.guide:'';p.classList.remove('wait');});
+  mBtn.hidden=false;}
+ catch(e){if(sig.aborted)return;
+  document.querySelectorAll('#storyBody .ai').forEach(p=>{const sct=secs.find(x=>x.id==p.dataset.id);p.textContent=sct?sct.guide:'';p.classList.remove('wait');});
+  reveal();if(e&&e.code==='not_granted'){mBox.hidden=true;return;}
+  mBox.hidden=false;mBtn.hidden=false;mErr.hidden=false;mErr.textContent=e&&e.code==='rate_limited'?'Too many readings at once. Wait a minute and try again.':'The reading could not be written right now. Try again.';}}
+mBtn.addEventListener('click',runMeaning);
+
+// Landscape reading overlay: scrolls natively over the box; tap outside the card to hide it, the pill brings it back
+const sideEl=document.querySelector('.side'),showBtn=document.getElementById('showReading');
+function sheetOn(){document.body.classList.add('sheet-on');document.body.classList.remove('sheet-off');}
+function sheetOff(hidePill){document.body.classList.remove('sheet-on');document.body.classList.toggle('sheet-off',!hidePill&&!!lastStory);}
+window.sheetReset=()=>{sideEl.scrollTop=0;sheetOn();};
+sideEl.addEventListener('click',e=>{if(LAND.matches&&!e.target.closest('#story'))sheetOff();});
+showBtn.addEventListener('click',()=>{sideEl.scrollTop=0;sheetOn();});
+function renderStory(res,groups,alone){
+ lastStory={res,groups,alone};if(window.sheetReset)sheetReset();
+ document.getElementById('storyBody').innerHTML=buildSections().map(x=>`<div class="sec"><h3>${esc(x.title)}</h3>${x.dice?`<p class="dl">${x.dice}</p>`:''}<p class="ai" data-id="${x.id}">${esc(x.guide)}</p></div>`).join('');
+ paintAI();document.getElementById('story').hidden=false;document.body.classList.add('has-reading');}
+function render(res){
+ const by={};res.forEach(r=>(by[r.zone.key]=by[r.zone.key]||[]).push(r));
+ let html=ZORDER.filter(z=>by[z]).map(z=>{const[t,m]=zoneTitle(z);return`<div class="zone"><h3>${esc(t)}</h3><p class="zm">${esc(m)}</p><div class="chips">${by[z].map(chip).join('')}</div></div>`;}).join('');
+ const stacked=res.filter(r=>r.stacked),tilted=res.filter(r=>!r.stacked&&r.tilted);
+ if(stacked.length)html+=`<div class="zone"><h3>Stacked</h3><p class="zm">Two forces acting as one, with an underlying or hidden purpose.</p><div class="chips">${stacked.map(chip).join('')}</div></div>`;
+ if(tilted.length)html+=`<div class="zone"><h3>Not lying flat</h3><p class="zm">Multiple faces are in play, suggesting connected energies interacting.</p><div class="chips">${tilted.map(chip).join('')}</div></div>`;
+ document.getElementById('read').innerHTML=html;
+ const par=res.map((_,i)=>i),f=i=>par[i]==i?i:(par[i]=f(par[i]));
+ res.forEach((a,i)=>res.forEach((b,j)=>{if(j>i&&Math.hypot(a.x-b.x,a.z-b.z)<TOGETHER)par[f(i)]=f(j);}));
+ const gm={};res.forEach((r,i)=>(gm[f(i)]=gm[f(i)]||[]).push(r));
+ const groups=Object.values(gm).filter(g=>g.length>1).sort((a,b)=>b.length-a.length),alone=Object.values(gm).filter(g=>g.length==1).map(g=>g[0]);
+ renderStory(res,groups,alone);
+ document.getElementById('groups').innerHTML=(groups.length?groups.map(g=>`<div class="group">${g.map(r=>esc(r.face.label)).join(' + ')}</div>`).join('')+'<p class="note">Dice that land near one another may form a connected message.</p>':'<p class="empty">No dice landed together this time.</p>')
+  +(alone.length?`<p class="note"><b>Apart:</b> ${alone.map(r=>esc(r.face.label)).join(', ')}. Dice that land apart may represent separate influences.</p>`:'');}
+// Freeze the dice where they lie once the cast is read; thaw them for the next cast
+function freeze(on){dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
+ if(on){b.type=CANNON.Body.STATIC;b.mass=0;}else{b.type=CANNON.Body.DYNAMIC;b.mass=1;}b.updateMassProperties();b.aabbNeedsUpdate=true;});}
+function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castBtns.forEach(b=>b.disabled=false);
+ let res=dice.map(o=>{const p=o.body.position,tf=topFace(o.mesh.quaternion);
+  return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:p.y>DS*.8,tilted:tf.tilt<.9};});
+ res=res.filter(r=>!(r.kind=='sym'&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
+ lastRes=res;render(res);runMeaning();statusEl.textContent='Read the field';
+ const inC=res.filter(r=>r.zone.key=='circle').map(r=>r.face.label).join(', ');
+ let h=[];try{h=JSON.parse(localStorage.getItem('mmtc-casts2')||'[]');}catch(e){}
+ h.unshift({t:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),line:inC?'Center circle: '+inC:'Center circle empty'});h=h.slice(0,8);
+ try{localStorage.setItem('mmtc-casts2',JSON.stringify(h));}catch(e){}renderHist(h);}
+function renderHist(h){document.getElementById('hist').innerHTML=h.map(x=>`<li><b>${esc(x.t)}</b> ${esc(x.line)}</li>`).join('')||'<li class="empty">None yet</li>';}
+try{renderHist(JSON.parse(localStorage.getItem('mmtc-casts2')||'[]'));}catch(e){renderHist([]);}
+
+const fBtns=[...document.querySelectorAll('.frames button')];
+function setFrame(i){frame=i;fBtns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f==i));try{localStorage.setItem('mmtc-frame',i);}catch(e){}if(lastRes)render(lastRes);}
+fBtns.forEach(b=>b.addEventListener('click',()=>setFrame(+b.dataset.f)));setFrame(FRAMES[frame]?frame:0);
+castBtns.forEach(b=>b.addEventListener('click',()=>{wakeAudio();cast();}));
+document.body.append(document.getElementById('fhelp'),document.getElementById('fclear'),document.getElementById('fcast'));
+// First-time how-to
+const howto=document.getElementById('howto');
+function showHow(on){howto.hidden=!on;if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
+document.getElementById('htGo').addEventListener('click',()=>showHow(false));howto.addEventListener('click',e=>{if(e.target===howto)showHow(false);});
+document.getElementById('help').addEventListener('click',()=>showHow(true));document.getElementById('fhelp').addEventListener('click',()=>showHow(true));
+let seen=false;try{seen=localStorage.getItem('mmtc-howto')==='1';}catch(e){}if(!seen)showHow(true); // float above the reading overlay
+const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice.forEach(o=>{o.mesh.visible=false;if(o.inWorld){world.removeBody(o.body);o.inWorld=false;}});
+ document.body.classList.remove('has-reading');document.getElementById('story').hidden=true;resetMeaning();lastStory=null;sheetOff(true);rolling=false;lastRes=null;castBtns.forEach(b=>b.disabled=false);statusEl.textContent='Press and hold in the box to gather the dice';
+ document.getElementById('read').innerHTML='<p class="empty">Cast to see what lands.</p>';document.getElementById('groups').innerHTML='<p class="empty">Begin with the groupings. Dice that land near one another may form a connected message.</p>';};
+document.getElementById('again').addEventListener('click',clearAll);document.getElementById('fclear').addEventListener('click',clearAll);
+// ---------- Hold to gather: dice follow the pointer, jumble while held, roll on release ----------
+const cv=renderer.domElement,ray=new THREE.Raycaster(),holdPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),hitV=new THREE.Vector3(),ndc=new THREE.Vector2();
+let holding=false,pid=null,tgt={x:0,z:0},trail=[],jitT=0,energy=0,lastE=0,lastDir=null,spin=0; // energy 0..1: wound up only by moving, most by swirling
+const offs=dice.map(()=>({x:0,y:0,z:0}));
+function jitter(){const a=1.1*(.6+2.2*energy);offs.forEach(o=>{o.x=(Math.random()-.5)*a;o.z=(Math.random()-.5)*a;o.y=Math.random()*(.9+.8*energy);});}
+function toBox(e){const r=cv.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+ ray.setFromCamera(ndc,camera);if(!ray.ray.intersectPlane(holdPlane,hitV))return null;return{x:clamp(hitV.x,IW/2-.5),z:clamp(hitV.z,ID/2-.5)};}
+let holdT0=0;
+// Stirring in water: each die's pull starts later the farther it was from the finger, then ramps in; a gentle swirl drags it around meanwhile
+world.addEventListener('preStep',()=>{if(!holding)return;const now=performance.now(),el0=(now-holdT0)/1000;energy=Math.max(0,energy-Math.max(0,now-lastE)/1000*.08);lastE=now;const E=energy;
+ dice.forEach((o,i)=>{const b=o.body,f=b.force,p=b.position,v=b.velocity,of=offs[i];
+  const el=el0-o.dly,k=el<=0?0:Math.min(1,el/.5),k2=k*k,str=5+65*k2,damp=2.5+4.5*k;
+  const dx=tgt.x+of.x-p.x,dz=tgt.z+of.z-p.z,dl=Math.hypot(dx,dz)||1;
+  f.x+=dx*str-v.x*damp+(-dz/dl)*7*(1-k);f.z+=dz*str-v.z*damp+(dx/dl)*7*(1-k);
+  f.y+=((1.1+of.y-p.y)*70-v.y*7+40)*k2;
+  const tq=(1+2*k)*(1+14*E),kick=150*E*k,vx2=p.x-tgt.x,vz2=p.z-tgt.z,vr=Math.hypot(vx2,vz2)||1,vort=90*E*k*spin;f.x+=(-vz2/vr)*vort;f.z+=(vx2/vr)*vort;b.torque.x+=(Math.random()-.5)*tq;b.torque.y+=(Math.random()-.5)*tq;b.torque.z+=(Math.random()-.5)*tq;
+  f.x+=(Math.random()-.5)*kick;f.y+=(Math.random()-.5)*kick*.6;f.z+=(Math.random()-.5)*kick;});});
+cv.addEventListener('pointerdown',e=>{wakeAudio();if(e.button>0)return;const t=toBox(e);if(!t)return;e.preventDefault();
+ try{cv.setPointerCapture(e.pointerId);}catch(_){}pid=e.pointerId;holding=true;rolling=false;tgt=t;trail=[{...t,time:performance.now()}];energy=0;lastDir=null;spin=0;lastE=performance.now();jitter();
+ document.body.classList.remove('has-reading');freeze(false);document.body.classList.add('casting');document.getElementById('story').hidden=true;sheetOff(true);resetMeaning();castBtns.forEach(b=>b.disabled=true);statusEl.textContent='Swirl to wind them up, swipe to throw';
+ dice.forEach((o,i)=>{const b=o.body;if(!o.inWorld){world.addBody(b);o.inWorld=true;o.mesh.visible=true;
+  b.position.set((Math.random()-.5)*(IW-1),DS/2+.05+Math.random()*.3,(Math.random()-.5)*(ID-1));b.quaternion.setFromEuler(Math.random()*6.3,Math.random()*6.3,Math.random()*6.3);}
+  o.dly=Math.hypot(b.position.x-t.x,b.position.z-t.z)*.11+Math.random()*.06;b.linearDamping=.35;b.wakeUp();});holdT0=performance.now();});
+cv.addEventListener('pointermove',e=>{if(!holding||e.pointerId!==pid)return;const t=toBox(e);if(!t)return;const now=performance.now(),pl=trail[trail.length-1];{const mx=t.x-pl.x,mz=t.z-pl.z,d=Math.hypot(mx,mz);if(d>.02){let turn=0;if(lastDir){turn=Math.acos(Math.max(-1,Math.min(1,(mx*lastDir.x+mz*lastDir.z)/d)));const cr=lastDir.x*mz-lastDir.z*mx;spin=spin*.9+Math.sign(cr)*.1;}lastDir={x:mx/d,z:mz/d};energy=Math.min(1,energy+d*.04+Math.min(turn,1.2)*.11);}}trail.push({...t,time:now});while(trail.length>2&&now-trail[0].time>250)trail.shift();tgt=t;
+ if(now-jitT>220-185*energy){jitT=now;jitter();}statusEl.textContent=energy>.85?'Fully charged… let go':energy>.45?'Winding up…':'Swirl to wind them up, swipe to throw';});
+function release(e){if(!holding||(e&&e.pointerId!==pid))return;holding=false;pid=null;
+ const now=performance.now(),recent=trail.filter(p=>now-p.time<=160),p0=recent[0]||trail[trail.length-1],p1=trail[trail.length-1];
+ const dt=Math.max(.04,(p1.time-p0.time)/1000);let vx=(p1.x-p0.x)/dt,vz=(p1.z-p0.z)/dt;
+ if(now-p1.time>200){vx=0;vz=0;}                       // finger was still at release: no throw direction
+ const E=energy;let sp=Math.hypot(vx,vz);const flung=sp>1.5;sp=flung?Math.min(22+12*E,Math.max(8,sp*1.5)):0;
+ const ux=flung?vx/Math.hypot(vx,vz):0,uz=flung?vz/Math.hypot(vx,vz):0,px=-uz,pz=ux;
+ let cx=0,cz=0;dice.forEach(o=>{cx+=o.body.position.x;cz+=o.body.position.z;});cx/=dice.length;cz/=dice.length;
+ dice.forEach(o=>{const b=o.body,rx=b.position.x-cx,rz=b.position.z-cz,rl=Math.hypot(rx,rz)||1;b.linearDamping=.1;
+  // still touch = a drop; a swipe = a throw that way; swirling first = a wild explosion everywhere
+  const along=sp*(.7+Math.random()*(.4+.8*E)),side=sp*(Math.random()-.5)*(.25+1.1*E),rad=(.4+Math.random()*.8)+(Math.random()*.5+.5)*16*E,chaos=10*E;
+  b.velocity.set(ux*along+px*side+rx/rl*rad+(Math.random()-.5)*chaos,(flung?1.5:0)+Math.random()*1.5+7*E*Math.random(),uz*along+pz*side+rz/rl*rad+(Math.random()-.5)*chaos);
+  const sv=8+(flung?10:0)+45*E;b.angularVelocity.set((Math.random()-.5)*sv,(Math.random()-.5)*sv,(Math.random()-.5)*sv);b.wakeUp();});
+ rolling=true;still=0;started=performance.now();statusEl.textContent='Casting…';}
+cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
+
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+ world.step(1/60,dt,4);
+ // safety net: a die pushed past a wall by a very hard throw is put back inside and bounced
+ dice.forEach(o=>{if(!o.inWorld)return;const p=o.body.position,v=o.body.velocity,lx=IW/2-DS/2,lz=ID/2-DS/2;
+  if(p.x>lx){p.x=lx;v.x=-Math.abs(v.x)*.6;}else if(p.x<-lx){p.x=-lx;v.x=Math.abs(v.x)*.6;}
+  if(p.z>lz){p.z=lz;v.z=-Math.abs(v.z)*.6;}else if(p.z<-lz){p.z=-lz;v.z=Math.abs(v.z)*.6;}
+  if(p.y<DS/2-.05){p.y=DS/2;v.y=Math.abs(v.y)*.4;}});
+ dice.forEach(o=>{if(o.inWorld){o.mesh.position.copy(o.body.position);o.mesh.quaternion.copy(o.body.quaternion);}});
+ if(rolling){const calm=dice.every(o=>o.body.velocity.length()<.08&&o.body.angularVelocity.length()<.12);
+  still=calm?still+1:0;if(still>24||now-started>8000)settle();}
+ renderer.render(scene,camera);}
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+
+</html>
