@@ -615,7 +615,7 @@ addEventListener('resize',fitHow);
 function showHow(on){howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
 howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();showHow(false);});
 document.getElementById('help').addEventListener('click',()=>showHow(true));document.getElementById('fhelp').addEventListener('click',()=>showHow(true));
-let seen=false;try{seen=localStorage.getItem('mmtc-howto')==='1';}catch(e){}if(!seen)showHow(true); // float above the reading overlay
+showHow(true); // every visit opens on the how-to // float above the reading overlay
 const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice.forEach(o=>{o.mesh.visible=false;if(o.inWorld){world.removeBody(o.body);o.inWorld=false;}});
  document.body.classList.remove('has-reading');document.getElementById('story').hidden=true;resetMeaning();lastStory=null;sheetOff(true);rolling=false;lastRes=null;castBtns.forEach(b=>b.disabled=false);statusEl.textContent='Press and hold in the box to gather the dice';
  document.getElementById('read').innerHTML='<p class="empty">Cast to see what lands.</p>';document.getElementById('groups').innerHTML='<p class="empty">Begin with the groupings. Dice that land near one another may form a connected message.</p>';};
