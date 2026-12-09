@@ -21,7 +21,7 @@
    PICTURE: top-down 3D box, stained walls, engraved circle and lines, word dice and green symbol dice
    COLOUR and TYPE: dark walnut, warm stain, brass accent; Cinzel titles, Figtree body
    LAYOUT: portrait = box pinned to top at true proportions, reading below; landscape phone = box full height, reading beside */
-:root{color-scheme:light dark;--accent:light-dark(#5A4A78,#a796cc);--accentInk:light-dark(#fff,#16121f);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#22180f,#f1e6d3);--soft:light-dark(#6a5a48,#b3a28b);--brass:light-dark(#8a6420,#d7ad5b);--panel:light-dark(#fffaf1,#221a12);--line:light-dark(#dccdb6,#3a2d20)}
+:root{color-scheme:light dark;--accent:light-dark(#3d7a3e,#8fcf88);--accentInk:light-dark(#fff,#16121f);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#22180f,#f1e6d3);--soft:light-dark(#6a5a48,#b3a28b);--brass:light-dark(#8a6420,#d7ad5b);--panel:light-dark(#fffaf1,#221a12);--line:light-dark(#dccdb6,#3a2d20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -45,8 +45,8 @@ body.has-reading #resetB{display:grid}
 body:not(.has-reading) .lens{display:none}
 body:not(.has-reading) .shop{margin-top:14px}
 #status{display:none!important}body.casting #status{display:block!important} /* casting is done by touch in the box */
-.emo{color:transparent;text-shadow:0 0 0 var(--accent,#5A4A78);margin-right:.15em}
-#readBtn{display:none;width:100%;margin:0 0 14px;min-height:50px;border-radius:14px;background:#5A4A78;color:#fff;border:1px solid #5A4A78;font-size:17px;font-weight:600;animation:rbIn .5s ease;pointer-events:auto}
+.emo{color:transparent;text-shadow:0 0 0 var(--accent,#3d7a3e);margin-right:.15em}
+#readBtn{display:none;width:100%;margin:0 0 14px;min-height:50px;border-radius:14px;background:#3d7a3e;color:#fff;border:1px solid #3d7a3e;font-size:17px;font-weight:600;animation:rbIn .5s ease;pointer-events:auto}
 @media (orientation:landscape) and (pointer:coarse){#readBtn{position:fixed;z-index:5;left:50%;bottom:12px;width:auto;padding:0 22px;transform:translateX(-50%);border-radius:99px;box-shadow:0 6px 18px rgb(0 0 0/.35)}}
 @keyframes rbIn{from{opacity:0}}
 body.await-read #readBtn{display:block}
@@ -55,12 +55,12 @@ body.await-read #story,body.await-read #showReading{display:none!important}
 .sech{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.sech h3{flex:1}
 .secplay{display:none!important} /* voice is for the summary only */
 .secplay{flex:none;width:30px;height:30px;min-height:30px;padding:0;border-radius:99px;display:grid;place-items:center;background:transparent;color:var(--soft);border:1px solid var(--line)}
-.secplay svg{width:12px;height:12px}.secplay[aria-pressed="true"]{background:#5A4A78;border-color:#5A4A78;color:#fff}
+.secplay svg{width:12px;height:12px}.secplay[aria-pressed="true"]{background:#3d7a3e;border-color:#3d7a3e;color:#fff}
 .voicebar[hidden]{display:none!important}
 .voicebar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
 #voice{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:99px;font-size:13px;background:transparent;color:var(--soft);border:1px solid var(--line)}
 #voice svg{width:16px!important;height:16px!important}
-#voice[aria-pressed="true"]{background:#5A4A78;border-color:#5A4A78;color:#fff}
+#voice[aria-pressed="true"]{background:#3d7a3e;border-color:#3d7a3e;color:#fff}
 #voice[hidden]{display:none}
 /* while the dice are in motion everything below the box fades away; the question only belongs before a cast */
 .side>*{transition:opacity .45s ease}
@@ -138,7 +138,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .qwrap{position:relative}.qwrap input{padding-right:52px!important}
 #qmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:99px;background:transparent;color:var(--soft);display:grid;place-items:center}#qmic[hidden]{display:none}#qmic svg{width:20px;height:20px}
-#qmic.on{background:#5A4A78;color:#fff;animation:micP 1.2s ease-in-out infinite}@keyframes micP{50%{box-shadow:0 0 0 6px rgb(90 74 120/.25)}}
+#qmic.on{background:#3d7a3e;color:#fff;animation:micP 1.2s ease-in-out infinite}@keyframes micP{50%{box-shadow:0 0 0 6px rgb(61 122 62/.25)}}
 .qbox input{width:100%;font:16px Figtree,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 #meaning{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 #mOut{font:600 20px/1.45 Figtree,sans-serif;max-width:60ch}
@@ -151,7 +151,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #mErr{color:#b3412e;font-size:14px;margin:8px 0 0}
 #story h2.sub{font-size:18px}
 </style>
-<div class="qbox"><label for="q" class="vh">Your question or intention</label><div class="qwrap"><input id="q" maxlength="200" placeholder="Ask a question (optional)" enterkeyhint="done"><button id="qmic" type="button" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
+<div class="qbox"><label for="q" class="vh">Your question or intention</label><div class="qwrap"><input id="q" maxlength="200" autocomplete="off" placeholder="Ask a question (optional)" enterkeyhint="done"><button id="qmic" type="button" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
 <div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <button id="showReading" type="button">Show reading</button>
 <section id="story" hidden>
@@ -206,7 +206,7 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 </style>
 <style>
 .shop{margin:56px calc(-1*max(4vw,14px)) -40px;padding:34px max(4vw,14px) 40px;background:#f4ecdd;color:#2b1d12;border-top:1px solid #e3d5bd}
-.shop .foot{border-top-color:#e3d5bd;color:#6b5a48}.shop .foot a{color:#5A4A78}.shop h2{font-family:var(--serif,Georgia,serif);font-size:20px;margin:0 0 4px}.shop p{margin:0 0 14px;color:#6b5a48;font-size:14px}
+.shop .foot{border-top-color:#e3d5bd;color:#6b5a48}.shop .foot a{color:#3d7a3e}.shop h2{font-family:var(--serif,Georgia,serif);font-size:20px;margin:0 0 4px}.shop p{margin:0 0 14px;color:#6b5a48;font-size:14px}
 .prow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .pcard{flex:0 0 min(62%,220px);scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border:1px solid #e3d5bd;border-radius:14px;padding:8px 8px 12px;background:#fffaf1;color:#2b1d12}
 .pcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#ece2d0}
@@ -358,9 +358,10 @@ function pickVoice(){if(!voiceLock)voiceLock=pickVoice0();return voiceLock;} // 
 function pickVoice0(){const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)),sc=v=>(/(premium|enhanced|natural|neural)/i.test(v.name)?10:0)+(/(Daniel|Arthur|Google UK English Male|Guy|Davis|Evan|Aaron|Reed)/.test(v.name)?6:0)+(/en-GB/i.test(v.lang)?1:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]||null;}
 // on the public site the summary is spoken by a Google voice (via /api/voice); the phone's voice is the fallback
 const GVOICE=!window.claude&&/mysticmadnesstarot\.com$|netlify\.app$/.test(location.hostname);let gSrc=null;
-async function googleSpeak(text,done){const r=await fetch('/api/voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw new Error('voice '+r.status);
+async function googleSpeak(text,done){const r=await fetch('/api/voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:TRY_VOICE})});if(!r.ok)throw new Error('voice '+r.status);
  const {audio}=await r.json(),bin=atob(audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
- wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);const s=actx.createBufferSource();s.buffer=ab;s.connect(actx.destination);s.onended=done;s.start();gSrc=s;}
+ wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);const s=actx.createBufferSource();s.buffer=ab;s.connect(vBus);s.onended=done;s.start();gSrc=s;}
+const TRY_VOICE=(()=>{try{let v=new URLSearchParams(location.search).get('voice')||'';if(/^[a-z]{2}-[A-Z]{2}$/.test(v))v+='-Chirp3-HD-Charon';return v;}catch(e){return '';}})(); // ?voice=el-GR or a full Chirp name, for auditioning
 function stopSpeak(){if(gSrc){try{gSrc.onended=null;gSrc.stop();}catch(e){}gSrc=null;}try{TTS&&TTS.stop();}catch(e){}try{SS&&SS.cancel();}catch(e){}}
 function say(t,v){const u=new SpeechSynthesisUtterance(t);v=v||pickVoice();if(v){u.voice=v;u.lang=v.lang;}u.rate=.86;u.pitch=.82;SS.speak(u);return u;} // slower and lower: closer to a fortune teller
 function unlockVoice(){if(voiceUnlocked||!SS)return;voiceUnlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u);}catch(e){}}
@@ -380,7 +381,8 @@ function speakReading(){if(!document.body.classList.contains('has-reading')||sto
 setPlaying(null);
 voiceBtn.addEventListener('click',()=>{if(playing===voiceBtn){stopSpeak();setPlaying(null);return;}speakReading();});
 document.getElementById('storyBody').addEventListener('click',e=>{const b=e.target.closest('.secplay');if(!b)return;if(playing===b){stopSpeak();setPlaying(null);return;}speakParts(secParts(b.closest('.sec')),b);});
-function wakeAudio(){try{if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();
+let dBus=null,vBus=null; // louder dice and voice, squeezed by a compressor so they never clip
+function wakeAudio(){try{if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();const comp=actx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.002;comp.release.value=.2;comp.connect(actx.destination);dBus=actx.createGain();dBus.gain.value=2.4;dBus.connect(comp);vBus=actx.createGain();vBus.gain.value=2;vBus.connect(comp);
   noiseBuf=actx.createBuffer(1,actx.sampleRate*.08,actx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);}
  if(actx.state==='suspended')actx.resume();}catch(e){}}
 function clack(strength,hard){if(!soundOn||!actx||actx.state!=='running')return;const now=actx.currentTime;
@@ -389,9 +391,9 @@ function clack(strength,hard){if(!soundOn||!actx||actx.state!=='running')return;
  const src=actx.createBufferSource();src.buffer=noiseBuf;src.playbackRate.value=.85+Math.random()*.4;
  const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=(hard?1150:2500)*(0.85+Math.random()*.3);bp.Q.value=hard?3:5;
  const g=actx.createGain();g.gain.setValueAtTime(v,now);g.gain.exponentialRampToValueAtTime(.001,now+(hard?.09:.05));
- src.connect(bp);bp.connect(g);g.connect(actx.destination);src.start(now);src.stop(now+.1);
+ src.connect(bp);bp.connect(g);g.connect(dBus);src.start(now);src.stop(now+.1);
  const o=actx.createOscillator(),og=actx.createGain();o.frequency.value=(hard?720:1650)*(0.9+Math.random()*.2);og.gain.setValueAtTime(v*.25,now);og.gain.exponentialRampToValueAtTime(.001,now+.04);
- o.connect(og);og.connect(actx.destination);o.start(now);o.stop(now+.05);}
+ o.connect(og);og.connect(dBus);o.start(now);o.stop(now+.05);}
 dice.forEach(o=>o.body.addEventListener('collide',ev=>{let s=0;try{s=Math.abs(ev.contact.getImpactVelocityAlongNormal());}catch(e){}
  if(s<1.2)return;const t=performance.now();if(t-(o.lastClack||0)<45)return;o.lastClack=t;clack(s,ev.body.mass===0,o.body.position.x);buzz(s);}));
 // ---------- Haptics: a small tap on the phone each time a die hits; native haptics when running as an app ----------
@@ -455,7 +457,7 @@ const emoCan=document.createElement('canvas'),emoG=emoCan.getContext('2d');
 function flatEmoji(em,x,y,size){const S=Math.ceil(size*1.4);emoCan.width=emoCan.height=S;emoG.clearRect(0,0,S,S);emoG.textAlign='center';emoG.textBaseline='middle';
  emoG.font=`${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;emoG.fillText(em,S/2,S/2);emoG.globalCompositeOperation='source-in';emoG.fillStyle='#ffffff';emoG.fillRect(0,0,S,S);emoG.globalCompositeOperation='source-over';
  const R0=size*.95,dpr0=Math.min(devicePixelRatio,2); // white glyph on a brand-purple disc
- mg.save();mg.shadowColor='rgba(0,0,0,.5)';mg.shadowBlur=6*dpr0;mg.fillStyle='#5A4A78';mg.beginPath();mg.arc(x,y,R0,0,7);mg.fill();mg.shadowBlur=0;
+ mg.save();mg.shadowColor='rgba(0,0,0,.5)';mg.shadowBlur=6*dpr0;mg.fillStyle='#3d7a3e';mg.beginPath();mg.arc(x,y,R0,0,7);mg.fill();mg.shadowBlur=0;
  mg.lineWidth=1.2*dpr0;mg.strokeStyle='rgba(255,255,255,.35)';mg.stroke();const k=.68,d=S*k;mg.drawImage(emoCan,x-d/2,y-d/2,d,d);mg.restore();}
 function placeEmojis(list){if(!Array.isArray(list)||!lastRes)return[];const used=new Set();
  return list.slice(0,4).map(e=>{const em=String(e&&e.emoji||'').trim().slice(0,8),names=(Array.isArray(e&&e.dice)?e.dice:[]).map(x=>String(x).toLowerCase());
@@ -686,8 +688,8 @@ const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice
    rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;qi.value=t.slice(0,200);};
    rec.onend=()=>{rec=null;mic.classList.remove('on');mic.setAttribute('aria-label','Speak your question');};rec.onerror=()=>{};
    mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');rec.start();}catch(e){rec=null;mic.classList.remove('on');}});}}
-const freshStart=()=>{clearAll();showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
-document.getElementById('again').addEventListener('click',freshStart);document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
+const freshStart=()=>{clearAll();document.getElementById('q').value='';showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
+document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
 // ---------- Hold to gather: dice follow the pointer, jumble while held, roll on release ----------
 const cv=renderer.domElement,ray=new THREE.Raycaster(),holdPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),hitV=new THREE.Vector3(),ndc=new THREE.Vector2();
 let holding=false,pid=null,tgt={x:0,z:0},trail=[],jitT=0,energy=0,lastE=0,lastDir=null,spin=0; // energy 0..1: wound up only by moving, most by swirling
