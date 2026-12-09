@@ -39,6 +39,11 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 #fcast,#fclear,#fhelp,#showReading{display:none}
 #snd{position:absolute;top:10px;right:10px;z-index:4;width:40px;min-height:40px;height:40px;padding:0;border-radius:99px;display:grid;place-items:center;background:rgb(20 12 6/.55);color:#f1e6d3;border:1px solid rgb(241 230 211/.22)}
 #snd svg{width:20px;height:20px}
+#readBtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;display:none;padding:10px 20px;min-height:44px;border-radius:99px;background:#5A4A78;color:#fff;border:1px solid #8f7db3;font-weight:600;box-shadow:0 6px 18px rgb(0 0 0/.35);animation:rbIn .5s ease}
+@keyframes rbIn{from{opacity:0;transform:translate(-50%,8px)}}
+body.await-read #readBtn{display:block}
+body.await-read #story,body.await-read #showReading{display:none!important}
+body.await-read .side{pointer-events:none}
 .sech{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.sech h3{flex:1}
 .secplay{flex:none;width:30px;height:30px;min-height:30px;padding:0;border-radius:99px;display:grid;place-items:center;background:transparent;color:var(--soft);border:1px solid var(--line)}
 .secplay svg{width:12px;height:12px}.secplay[aria-pressed="true"]{background:#5A4A78;border-color:#5A4A78;color:#fff}
@@ -467,12 +472,54 @@ function drawMarks(now){if(!MK)return;const dpr=Math.min(devicePixelRatio,2),W=M
    if(bot-L.length*lh<H*.55)bot=H-m;const y0=bot-L.length*lh+lh/2,fc=Math.max(0,Math.min(1,(lt-capAt)/CAP_DUR));
    if(fc>0)softWipe(W/2-tw/2-6,y0-lh,tw+12,L.length*lh+lh*2,fc,cf,()=>{mg.textAlign='center';mg.lineWidth=cf*.05;L.forEach((l,j)=>{mg.strokeText(l,W/2,y0+j*lh);mg.fillText(l,W/2,y0+j*lh);});});}
   if(lt>capAt+CAP_DUR+250){MK.done=true;if(MK.res){const r=MK.res;MK.res=null;r();}}}}
+// ---------- Read it yourself first: the reading (markup + message) waits for a tap ----------
+let readGate=Promise.resolve(),readOpen=null,readTok=0;
+const readBtn=document.createElement('button');readBtn.id='readBtn';readBtn.type='button';readBtn.textContent='Read my cast';fig.appendChild(readBtn);
+function openReadGate(){readTok++;readGate=new Promise(r=>{readOpen=r;});document.body.classList.add('await-read');}
+function closeReadGate(){if(document.body.classList.contains('await-read')){readTok++;document.body.classList.remove('await-read');const r=readOpen;readOpen=null;r&&r();}}
+readBtn.addEventListener('click',()=>{if(!lastStory)return;document.body.classList.remove('await-read');startMarks(lastStory.targets||[]);const r=readOpen;readOpen=null;r&&r();});
 // ---------- The meaning: a synthesis of the whole cast, written by Claude ----------
+// ---------- The reading library: readings written from MMTC's own meanings, no AI needed ----------
+// theme: a word or two for the handwritten notes. means: finishes "this speaks of …"
+const LIB={Hero:['courage','stepping forward to meet what is yours to face'],Guide:['guidance','help and wisdom showing up, from within or from someone near'],Foe:['opposition','a force pushing against you that is also sharpening you'],Lover:['devotion','connection, desire and what your heart is reaching for'],Fool:['the leap','beginner\'s trust, and the leap you take before you are sure'],Crown:['sovereignty','owning your power and the authority you already carry'],
+ Path:['the way','the road under your feet and where it is already leading'],Clash:['friction','tension between forces that cannot both stay as they are'],Rest:['rest','stillness, recovery, and the pause your energy is asking for'],Break:['rupture','something cracking open so something truer can come through'],Shift:['change','a turn already in motion, small but real'],Choice:['a choice','a decision point that only you can make'],
+ Joy:['joy','lightness, and whatever makes your spirit open'],Fear:['fear','what you are bracing against, and what that bracing protects'],Love:['love','care given and received, the pull toward connection'],Rage:['fire','anger as energy, a boundary or a truth demanding to be heard'],Wonder:['wonder','curiosity and awe, seeing with new eyes'],Peace:['peace','settling, release, and quiet in the field'],
+ Verge:['the edge','standing right at the edge of something new'],Fork:['a split road','two directions that cannot both be taken'],Haven:['shelter','safety, home, and the places that hold you'],Maze:['the maze','winding, unclear ground that asks for patience over force'],Rise:['ascent','growth, momentum, and energy climbing'],Abyss:['the unknown','the deep unknown, met only by stepping in'],
+ Storm:['upheaval','turbulence that clears the air'],Feast:['abundance','plenty, celebration, and letting yourself receive'],Loss:['loss','what is leaving, and the space it opens'],Find:['discovery','something found, or about to be'],Shade:['shadow','what is hidden, resting, or kept out of the light'],Veil:['mystery','what is not yet revealed, the thin place between seen and unseen'],
+ Forge:['forging','shaping something through heat and effort'],Unite:['union','coming together, joining forces'],Split:['separation','a parting of ways, or a division inside you'],Clear:['clarity','clearing out and seeing plainly'],Grow:['growth','slow, steady expansion'],Renew:['renewal','beginning again with fresh energy']};
+function libOf(r){if(LIB[r.face.label])return{theme:LIB[r.face.label][0],means:LIB[r.face.label][1]};
+ const m=(r.face.meaning||'').split('.').map(x=>x.trim()).filter(Boolean);return{theme:(m[0]||r.face.label).toLowerCase(),means:(m.slice(1).join(', ')||m[0]||r.face.label).toLowerCase()};}
+const pick=a=>a[Math.floor(Math.random()*a.length)],capF=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const andJoin=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function noteFor(g){const t=[...new Set(g.map(r=>libOf(r).theme))];return t.length==1?capF(t[0]):capF(t[0])+(t.length==2?' meets ':' and ')+t[1];}
+function libraryReading(){const {res,groups,alone}=lastStory,F=FRAMES[frame],secs=buildSections(),out={sections:{}},L=libOf,N=r=>r.face.label;
+ const center=res.filter(r=>r.zone.key=='circle'),cols=[0,1,2].map(c=>res.filter(r=>r.zone.key!='circle'&&r.zone.col==c)),q=qIn.value.trim();
+ secs.forEach(sct=>{let t='';
+  if(sct.id=='center')t=center.length?center.map((r,i)=>i==0?pick([`At the heart of this cast is ${N(r)}: ${L(r).means}.`,`${N(r)} holds the center. This is the core energy right now: ${L(r).means}.`]):`${N(r)} shares the center, adding ${L(r).theme}.`).join(' '):pick(['Nothing landed in the center, so no single force is running this. Read the field as a whole and trust what stands out to you.','The center is open. Nothing is fixed here, and what you choose to focus on will shape what comes.']);
+  if(sct.id=='groups')t=groups.map(g=>g.length==2?pick([`${N(g[0])} and ${N(g[1])} landed together: ${L(g[0]).theme} meets ${L(g[1]).theme}.`,`${N(g[0])} with ${N(g[1])}: ${L(g[0]).means}, tied to ${L(g[1]).means}.`]):`${andJoin(g.map(N))} speak as one message: ${andJoin([...new Set(g.map(r=>L(r).theme))])}, woven together.`).join(' ');
+  if(sct.id=='flow')t=cols.map((a,c)=>a.length?`${F[c]}: ${andJoin(a.map(N))}, ${c==0?pick(['where this began','the root of it']):c==1?pick(['what is active now','what is moving right now']):pick(['where it is heading','what is coming toward you'])}: ${andJoin(a.map(r=>L(r).theme))}.`:'').filter(Boolean).join(' ');
+  if(sct.id=='rise'){const up=res.filter(r=>r.zone.row=='Upper'),lo=res.filter(r=>r.zone.row=='Lower');t=[up.length?`Rising into view: ${andJoin(up.map(r=>L(r).theme))}. This is becoming visible.`:'',lo.length?`Fading or rooted: ${andJoin(lo.map(r=>L(r).theme))}. This is settling below the surface, or already holding you up.`:''].filter(Boolean).join(' ');}
+  if(sct.id=='stacked'){const st=res.filter(r=>r.stacked);t=`${andJoin(st.map(N))} stacked: ${andJoin(st.map(r=>L(r).theme))} acting as one force, with a purpose that is not fully visible yet.`;}
+  if(sct.id=='tilted'){const tl=res.filter(r=>!r.stacked&&r.tilted);t=tl.map(r=>`${N(r)} is not lying flat, so ${L(r).theme} is touching more than one part of your life.`).join(' ');}
+  if(sct.id=='apart'){const al=alone.filter(r=>r.zone.key!='circle');t=al.map(r=>`${N(r)} stands on its own: ${L(r).means}.`).join(' ')+' Weigh these separately.';}
+  if(t)out.sections[sct.id]=t;});
+ const core=center[0]||(groups[0]&&groups[0][0])||res[0],big=groups[0],fut=cols[2][0];
+ const s1=core?(q?`For what you asked, this cast centers on ${L(core).theme}${big&&!big.includes(core)?`, with ${noteFor(big).toLowerCase()} close by`:''}.`:pick([`This cast centers on ${L(core).theme}${big&&!big.includes(core)?`, with ${noteFor(big).toLowerCase()} close by`:''}.`,`The energy here gathers around ${L(core).theme}${big&&!big.includes(core)?` and ${noteFor(big).toLowerCase()}`:''}.`])):'';
+ const s2=fut&&fut!==core?pick([`Looking ahead, ${L(fut).theme} is asking for your attention.`,`What is coming carries ${L(fut).theme}, so meet it with open eyes.`]):pick(['Move with it rather than against it.','Trust what stands out to you first; that is the field speaking.']);
+ out.summary=(s1+' '+s2).trim();out.marks=(lastStory.targets||[]).map(noteFor);return out;}
+const libSample={json:async()=>libraryReading()};
 let sampleFn=null,mAbort=null,lastStory=null,lastAI=null;
 const mBox=document.getElementById('meaning'),mBtn=document.getElementById('mBtn'),mOut=document.getElementById('mOut'),mErr=document.getElementById('mErr'),qIn=document.getElementById('q');
 try{qIn.value=localStorage.getItem('mmtc-q')||'';}catch(e){}
 qIn.addEventListener('input',()=>{try{localStorage.setItem('mmtc-q',qIn.value);}catch(e){}});
-if(window.claude&&claude.use)claude.use('sample').then(f=>{sampleFn=f;if(f&&lastStory&&!lastAI)runMeaning();}).catch(()=>{});
+if(window.claude&&claude.use)claude.use('sample').then(f=>{sampleFn=f||libSample;if(f&&lastStory&&!lastAI)runMeaning();}).catch(()=>{});
+// On the public site, readings come from our own small server function (it holds the API key);
+// if it is not set up, out of budget or down, the library writes the reading instead
+if(!window.claude&&/mysticmadnesstarot\.com$|netlify\.app$/.test(location.hostname))sampleFn=async(prompt,{signal}={})=>{
+ try{const r=await fetch('/api/reading',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt}),signal});
+  if(!r.ok)throw 0;const t=(await r.json()).text||'';if(!/\{[\s\S]*\}/.test(t))throw 0;return{text:t};}
+ catch(e){if(signal&&signal.aborted)throw e;return{text:JSON.stringify(libraryReading())};}};
+else if(!window.claude)sampleFn=libSample;
 function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
 // The breakdown's sections; each becomes a header over Claude's reading of that part of the field
 function buildSections(){const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[],names=a=>list(a.map(r=>esc(r.face.label)));
@@ -513,12 +560,12 @@ async function runMeaning(){if(!sampleFn||!lastStory)return;
   else{const r=await sampleFn(prompt,{signal:sig,cache:false});const m=r.text.match(/\{[\s\S]*\}/);v=JSON.parse(m?m[0]:r.text);}
   if(sig.aborted)return;
   lastAI={summary:String(v&&v.summary||''),sections:{}};if(v&&v.sections&&typeof v.sections==='object')for(const k in v.sections)lastAI.sections[k]=String(v.sections[k]);
-  await finishMarks(Array.isArray(v&&v.marks)?v.marks:null);if(sig.aborted)return;
+  await readGate;if(sig.aborted)return;await finishMarks(Array.isArray(v&&v.marks)?v.marks:null);if(sig.aborted)return;
   paintAI();reveal();
   document.querySelectorAll('#storyBody .ai.wait').forEach(p=>{const sct=secs.find(x=>x.id==p.dataset.id);p.textContent=sct?sct.guide:'';p.classList.remove('wait');});
   mBtn.hidden=false;}
  catch(e){if(sig.aborted)return;
-  await finishMarks(null);if(sig.aborted)return;
+  await readGate;if(sig.aborted)return;await finishMarks(null);if(sig.aborted)return;
   document.querySelectorAll('#storyBody .ai').forEach(p=>{const sct=secs.find(x=>x.id==p.dataset.id);p.textContent=sct?sct.guide:'';p.classList.remove('wait');});
   reveal();if(e&&e.code==='not_granted'){mBox.hidden=true;return;}
   mBox.hidden=false;mBtn.hidden=false;mErr.hidden=false;mErr.textContent=e&&e.code==='rate_limited'?'Too many readings at once. Wait a minute and try again.':'The reading could not be written right now. Try again.';}}
@@ -550,15 +597,15 @@ function render(res){
  document.getElementById('groups').innerHTML=(groups.length?groups.map(g=>`<div class="group">${g.map(r=>esc(r.face.label)).join(' + ')}</div>`).join('')+'<p class="note">Dice that land near one another may form a connected message.</p>':'<p class="empty">No dice landed together this time.</p>')
   +(alone.length?`<p class="note"><b>Apart:</b> ${alone.map(r=>esc(r.face.label)).join(', ')}. Dice that land apart may represent separate influences.</p>`:'');}
 // Freeze the dice where they lie once the cast is read; thaw them for the next cast
-function freeze(on){if(!on){clearMarks();if(typeof stopSpeak=='function'){stopSpeak();setVoice(false);}}dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
+function freeze(on){if(!on){closeReadGate();clearMarks();if(typeof stopSpeak=='function'){stopSpeak();setVoice(false);}}dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
  if(on){b.type=CANNON.Body.STATIC;b.mass=0;}else{b.type=CANNON.Body.DYNAMIC;b.mass=1;}b.updateMassProperties();b.aabbNeedsUpdate=true;});}
 function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castBtns.forEach(b=>b.disabled=false);
  let res=dice.map(o=>{const p=o.body.position,tf=topFace(o.mesh.quaternion);
   return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:p.y>DS*.8,tilted:tf.tilt<.9};});
  res=res.filter(r=>!(r.kind=='sym'&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
  lastRes=res;render(res);
- const ctr=res.filter(r=>r.zone.key=='circle');lastStory.targets=lastStory.groups.concat(lastStory.alone.slice().sort((a,b)=>(b.zone.key=='circle')-(a.zone.key=='circle')).map(r=>[r])).slice(0,8);startMarks(lastStory.targets);
- if(sampleFn)runMeaning();else{storyBody.hidden=true;loading(true);const tok=MK;finishMarks(null).then(()=>{if(MK===tok)reveal();});}statusEl.textContent='Read the field';
+ const ctr=res.filter(r=>r.zone.key=='circle');lastStory.targets=lastStory.groups.concat(lastStory.alone.slice().sort((a,b)=>(b.zone.key=='circle')-(a.zone.key=='circle')).map(r=>[r])).slice(0,8);openReadGate();
+ if(sampleFn)runMeaning();else{storyBody.hidden=true;loading(true);const g=readTok;readGate.then(()=>{if(g!==readTok)return;const tok=MK;finishMarks(null).then(()=>{if(MK===tok)reveal();});});}statusEl.textContent='Read the field';
  const inC=res.filter(r=>r.zone.key=='circle').map(r=>r.face.label).join(', ');
  let h=[];try{h=JSON.parse(localStorage.getItem('mmtc-casts2')||'[]');}catch(e){}
  h.unshift({t:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),line:inC?'Center circle: '+inC:'Center circle empty'});h=h.slice(0,8);
