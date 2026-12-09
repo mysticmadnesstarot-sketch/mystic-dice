@@ -360,7 +360,7 @@ function pickVoice0(){const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)),sc=
 const GVOICE=!window.claude&&/mysticmadnesstarot\.com$|netlify\.app$/.test(location.hostname);let gSrc=null;
 async function googleSpeak(text,done){const r=await fetch('/api/voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:TRY_VOICE})});if(!r.ok)throw new Error('voice '+r.status);
  const {audio}=await r.json(),bin=atob(audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
- wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);const s=actx.createBufferSource();s.buffer=ab;s.playbackRate.value=.94;s.connect(vBus);s.onended=done;s.start();gSrc=s;}
+ wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);const s=actx.createBufferSource();s.buffer=ab;s.connect(vBus);s.onended=done;s.start();gSrc=s;}
 const TRY_VOICE=(()=>{try{let v=new URLSearchParams(location.search).get('voice')||'';if(/^[a-z]{2}-[A-Z]{2}$/.test(v))v+='-Chirp3-HD-Charon';return v;}catch(e){return '';}})(); // ?voice=el-GR or a full Chirp name, for auditioning
 function stopSpeak(){if(gSrc){try{gSrc.onended=null;gSrc.stop();}catch(e){}gSrc=null;}try{TTS&&TTS.stop();}catch(e){}try{SS&&SS.cancel();}catch(e){}}
 function say(t,v){const u=new SpeechSynthesisUtterance(t);v=v||pickVoice();if(v){u.voice=v;u.lang=v.lang;}u.rate=.86;u.pitch=.82;SS.speak(u);return u;} // slower and lower: closer to a fortune teller
