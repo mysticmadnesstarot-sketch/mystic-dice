@@ -106,7 +106,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto.full .lid{background:none}
 #howto .lid{position:absolute;background:rgb(10 6 3/.62);display:grid;place-items:center;border-radius:2px}
 #howto .hframe{position:relative}
-#howto img{display:block;width:100%;height:100%}
+#howto img{display:block;width:100%;height:100%;opacity:.85}
 #howto .htxt{position:absolute;left:27%;right:27%;top:27%;bottom:12%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#f6efe3;gap:.55em;text-shadow:0 1px 6px rgb(0 0 0/.6)}
 #howto .htxt p{margin:0;line-height:1.3}#howto .htxt .steps{font-size:1.12em;letter-spacing:.02em}#howto .htxt b{font-weight:700}
 #howto .htxt span{margin-top:.5em;font-size:.78em;opacity:.8;letter-spacing:.04em}
@@ -301,7 +301,7 @@ function buildBoxMeshes(){
   rimMesh=new THREE.Mesh(new THREE.PlaneGeometry(OW,OD),new THREE.MeshStandardMaterial({map:rt,transparent:true,depthWrite:false,roughness:.6,metalness:.15}));
   rimMesh.rotation.x=-Math.PI/2;rimMesh.position.y=WALL+.004;rimMesh.receiveShadow=true;scene.add(rimMesh);const mine=rimMesh;
   Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;const ix=RW*.021,iy=RH*.021,dw=RW-2*ix,dh=RH-iy-RH*.036; // bottom pulled up a touch: that rim is partly cropped by the view // pull the art in so each edge sits centered on the rim
-  rg.globalAlpha=.88;if(a)rg.drawImage(a,ix,iy,dw,dh);rg.globalAlpha=1;if(b)rg.drawImage(b,ix,iy,dw,dh);rt.needsUpdate=true;});}
+  rg.globalAlpha=.88;if(a)rg.drawImage(a,ix,iy,dw,dh);rg.globalAlpha=1;if(b)rg.drawImage(b,ix,iy,dw,RH-iy-RH*.02);rt.needsUpdate=true;});}
  [[0,-(ID/2+RIM/2),OW,RIM],[0,ID/2+RIM/2,OW,RIM],[-(IW/2+RIM/2),0,RIM,ID],[IW/2+RIM/2,0,RIM,ID]].forEach(([x,z,w,d])=>{
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,WALL,d),wallMat);m.position.set(x,WALL/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);wallMeshes.push(m);});}
 buildBoxMeshes();
@@ -501,6 +501,11 @@ function drawMarks(now){if(!MK)return;const dpr=Math.min(devicePixelRatio,2),W=M
  const t=now-MK.t0,n=MK.targets.length,loopsEnd=MK.targets.reduce((m,tg)=>Math.max(m,tg.at+tg.dur),0);
  mg.clearRect(0,0,W,H);mg.lineCap='round';mg.lineJoin='round';mg.strokeStyle=mg.fillStyle='#f7f2e8';mg.shadowColor='rgba(0,0,0,.55)';mg.shadowBlur=5*dpr;mg.lineWidth=Math.max(2.6*dpr,W/170);
  const G=MK.targets.map(tg=>loopGeom(tg,W,H));
+ // keep loops inside the box view
+ {const mg0=6*dpr,dieB=t=>t.dice.map(r=>{const p=scr(r.x,DS,r.z,W,H),h=Math.abs(scr(r.x+DS*.62,DS,r.z,W,H)[0]-p[0]);return[p[0]-h,p[1]-h,p[0]+h,p[1]+h];}),AB=MK.targets.map(dieB);
+  G.forEach((g,gi)=>{const others=AB.filter((_,k)=>k!==gi).flat();g.P=g.P.map(([x,y])=>{
+   return[Math.min(W-mg0,Math.max(mg0,x)),Math.min(H-mg0,Math.max(mg0,y))];});
+   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;g.P.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);});g.box=[x0,y0,x1,y1];});}
  MK.diceBoxes=(lastRes||[]).map(r=>{const p=scr(r.x,DS,r.z,W,H),q=scr(r.x+DS*.75,DS,r.z,W,H),h=Math.abs(q[0]-p[0]);return[p[0]-h,p[1]-h,p[0]+h,p[1]+h];});
  G.forEach((g,i)=>{const tg=MK.targets[i],p=(t-tg.at)/tg.dur;if(p<=0)return;mg.globalAlpha=Math.min(1,p*4);stroke(g.P,ease(p));mg.globalAlpha=1;});
  if(MK.labels&&t>=loopsEnd&&!MK.tl)MK.tl=now;
