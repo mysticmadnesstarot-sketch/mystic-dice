@@ -300,7 +300,7 @@ function buildBoxMeshes(){
  {const RW=2048,RH=Math.round(RW*OD/OW),rc=document.createElement('canvas');rc.width=RW;rc.height=RH;const rg=rc.getContext('2d'),rt=new THREE.CanvasTexture(rc);rt.anisotropy=8;
   rimMesh=new THREE.Mesh(new THREE.PlaneGeometry(OW,OD),new THREE.MeshStandardMaterial({map:rt,transparent:true,depthWrite:false,roughness:.6,metalness:.15}));
   rimMesh.rotation.x=-Math.PI/2;rimMesh.position.y=WALL+.004;rimMesh.receiveShadow=true;scene.add(rimMesh);const mine=rimMesh;
-  Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;const ix=RW*.021,iy=RH*.021,dw=RW-2*ix,dh=RH-2*iy; // pull the art in so each edge sits centered on the rim
+  Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;const ix=RW*.021,iy=RH*.021,dw=RW-2*ix,dh=RH-iy-RH*.036; // bottom pulled up a touch: that rim is partly cropped by the view // pull the art in so each edge sits centered on the rim
   rg.globalAlpha=.88;if(a)rg.drawImage(a,ix,iy,dw,dh);rg.globalAlpha=1;if(b)rg.drawImage(b,ix,iy,dw,dh);rt.needsUpdate=true;});}
  [[0,-(ID/2+RIM/2),OW,RIM],[0,ID/2+RIM/2,OW,RIM],[-(IW/2+RIM/2),0,RIM,ID],[IW/2+RIM/2,0,RIM,ID]].forEach(([x,z,w,d])=>{
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,WALL,d),wallMat);m.position.set(x,WALL/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);wallMeshes.push(m);});}
@@ -447,7 +447,7 @@ if(window.MMTC_FONT&&window.FontFace){try{new FontFace('MMTC Hand',`url(${MMTC_F
 let MK=null,mkSize='';
 const LOOP_GAP=1300,LOOP_DUR=2200,LBL_GAP=750,ARROW_DUR=600,TEXT_DUR=1100;
 function seeded(s){s=s%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647;}
-function startMarks(targets){MK={t0:performance.now(),targets:targets.slice(0,8).map((d,i)=>{const r=seeded(Math.floor(d[0].x*997+d[0].z*131+i*71)+99);return{dice:d,dur:d.length>1?LOOP_DUR:LOOP_DUR*.65,gap:d.length>1?LOOP_GAP:LOOP_GAP*.55,a:r()*6.3,b:r()*6.3,c:r()*6.3,th0:r()*6.3,ov:.15+r()*.6,bow:r()<.5?1:-1,dir:r()<.5?1:-1,run:.2+r()*.6,sq:r()*.12,sqA:r()*3.1,amp:.55+r()*.9,padK:.8+r()*.5};}),labels:null,tl:0,done:false,res:null,prom:null};let at=0;MK.targets.forEach(t=>{t.at=at;at+=t.gap;});mkSize='';}
+function startMarks(targets){MK={t0:performance.now(),targets:targets.slice(0,8).map((d,i)=>{const r=seeded(Math.floor(d[0].x*997+d[0].z*131+i*71)+99);return{dice:d,dur:d.length>1?LOOP_DUR:LOOP_DUR*.65,gap:d.length>1?LOOP_GAP:LOOP_GAP*.55,a:r()*6.3,b:r()*6.3,c:r()*6.3,th0:r()*6.3,ov:.15+r()*.6,bow:r()<.5?1:-1,dir:r()<.5?1:-1,run:.2+r()*.6,sq:r()*.12,sqA:r()*3.1,amp:.55+r()*.9,padK:.8+r()*.5,round:.33+r()*.34};}),labels:null,tl:0,done:false,res:null,prom:null};let at=0;MK.targets.forEach(t=>{t.at=at;at+=t.gap;});mkSize='';}
 // emojis from the summary, each set beside (or between) the dice its sentence is about
 const r0=e=>e.dice[0];
 // draws an emoji as a flat white glyph (its colours replaced by the marker colour)
@@ -473,8 +473,8 @@ function loopGeom(t,W,H){const h=DS*.66,pts=[];t.dice.forEach(r=>[[-h,-h],[h,-h]
    const tt=((a[0]-cx)*ey-(a[1]-cy)*ex)/den,u=((a[0]-cx)*dy-(a[1]-cy)*dx)/den;if(tt>0&&u>=-1e-6&&u<=1+1e-6)best=Math.max(best,tt);}return best;};
  // radii around the loop, smoothed so the line flows like one confident marker stroke
  const M=144,R=[];for(let i=0;i<M;i++){const th=t.th0+Math.PI*2*i/M;R.push(ray(Math.cos(th),Math.sin(th))+pad);}
- {const c=R.slice();for(let i=0;i<M;i++){let mx=0;for(let k=-6;k<=6;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
- for(let pass=0;pass<4;pass++){const c=R.slice();for(let i=0;i<M;i++){let sm=0;for(let k=-2;k<=2;k++)sm+=c[(i+k+M)%M];R[i]=sm/5;}}
+ {const c=R.slice();for(let i=0;i<M;i++){let mx=0;const dil=6+Math.round((t.round||0)*16);for(let k=-dil;k<=dil;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
+ for(let pass=0,np=4+Math.round((t.round||0)*10);pass<np;pass++){const c=R.slice();for(let i=0;i<M;i++){let sm=0;for(let k=-2;k<=2;k++)sm+=c[(i+k+M)%M];R[i]=sm/5;}}
  for(let i=0;i<=N;i++){const th=t.th0+(t.dir||1)*span*i/N,f=(((th-t.th0)/(Math.PI*2))%1+1)%1*M+(th<t.th0?0:0),i0=Math.floor(f),fr=f-i0,rb=R[i0%M]*(1-fr)+R[(i0+1)%M]*fr,
   w=1+(t.amp||1)*(.048*Math.sin(2*th+t.a)+.03*Math.sin(3*th+t.b)+.012*Math.sin(4*th+t.c))+(t.sq||0)*Math.cos(2*(th-(t.sqA||0))),r=rb*w+pad*t.ov*i/N,x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r;
   P.push([x,y]);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
@@ -626,10 +626,12 @@ function render(res){
  if(stacked.length)html+=`<div class="zone"><h3>Stacked</h3><p class="zm">Two forces acting as one, with an underlying or hidden purpose.</p><div class="chips">${stacked.map(chip).join('')}</div></div>`;
  if(tilted.length)html+=`<div class="zone"><h3>Not lying flat</h3><p class="zm">Multiple faces are in play, suggesting connected energies interacting.</p><div class="chips">${tilted.map(chip).join('')}</div></div>`;
  document.getElementById('read').innerHTML=html;
- const par=res.map((_,i)=>i),f=i=>par[i]==i?i:(par[i]=f(par[i]));
- res.forEach((a,i)=>res.forEach((b,j)=>{if(j>i&&Math.hypot(a.x-b.x,a.z-b.z)<TOGETHER)par[f(i)]=f(j);}));
- const gm={};res.forEach((r,i)=>(gm[f(i)]=gm[f(i)]||[]).push(r));
- const groups=Object.values(gm).filter(g=>g.length>1).sort((a,b)=>b.length-a.length),alone=Object.values(gm).filter(g=>g.length==1).map(g=>g[0]);
+ // clusters: only dice actually sitting together, at most 3 per cluster, and every die in a cluster near every other (no chains)
+ const D=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),pairs=[];res.forEach((a,i)=>res.forEach((b,j)=>{if(j>i&&D(a,b)<TOGETHER)pairs.push([D(a,b),i,j]);}));pairs.sort((p,q)=>p[0]-q[0]);
+ const cl=res.map((_,i)=>[i]),own=res.map((_,i)=>i);
+ pairs.forEach(([,i,j])=>{const A=own[i],B=own[j];if(A===B)return;const m=cl[A].concat(cl[B]);if(m.length>3||m.some(x=>m.some(y=>D(res[x],res[y])>=TOGETHER)))return;cl[A]=m;cl[B]=[];m.forEach(x=>own[x]=A);});
+ const gl=cl.filter(c=>c.length).map(c=>c.map(i=>res[i]));
+ const groups=gl.filter(g=>g.length>1).sort((a,b)=>b.length-a.length),alone=gl.filter(g=>g.length==1).map(g=>g[0]);
  renderStory(res,groups,alone);
  document.getElementById('groups').innerHTML=(groups.length?groups.map(g=>`<div class="group">${g.map(r=>esc(r.face.label)).join(' + ')}</div>`).join('')+'<p class="note">Dice that land near one another may form a connected message.</p>':'<p class="empty">No dice landed together this time.</p>')
   +(alone.length?`<p class="note"><b>Apart:</b> ${alone.map(r=>esc(r.face.label)).join(', ')}. Dice that land apart may represent separate influences.</p>`:'');}
