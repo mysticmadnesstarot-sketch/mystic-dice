@@ -89,21 +89,16 @@ h1{font-size:clamp(24px,5vw,36px)}
 </style>
 <main class="app">
 <div class="fig" id="fig"><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
-#howto{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:14px;background:rgb(14 10 6/.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#howto{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:rgb(10 6 3/.58);cursor:pointer;animation:htIn .4s ease}
+@keyframes htIn{from{opacity:0}}
 #howto[hidden]{display:none}
-#howto .hc{background:var(--panel);color:var(--ink);border-radius:16px;padding:18px 20px;max-width:400px;width:100%;box-shadow:0 10px 40px rgb(0 0 0/.4)}
-#howto h2{font-size:20px;margin:0 0 10px}
-#howto ol{margin:0 0 14px;padding-left:20px}#howto li{margin:0 0 8px;font-size:15px;line-height:1.4}#howto li b{font-weight:600}
-#howto .hn{font-size:13px;color:var(--soft);margin:0 0 14px}
-#howto button{width:100%;background:var(--accent);color:var(--accentInk);border:0}
-@media (orientation:landscape) and (pointer:coarse){#howto .hc{padding:14px 18px}#howto li{font-size:13.5px;margin-bottom:5px}#howto h2{font-size:17px}}
+#howto .hframe{position:relative}
+#howto img{display:block;width:100%;height:100%}
+#howto .htxt{position:absolute;left:27%;right:27%;top:27%;bottom:12%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#f6efe3;gap:.55em;text-shadow:0 1px 6px rgb(0 0 0/.6)}
+#howto .htxt p{margin:0;line-height:1.25}#howto .htxt b{font-weight:700}
+#howto .htxt span{margin-top:.5em;font-size:.78em;opacity:.8;letter-spacing:.04em}
 </style>
-<div id="howto" hidden role="dialog" aria-labelledby="htT"><div class="hc"><h2 id="htT">How to cast</h2><ol>
-<li><b>Press and hold</b> inside the box. The dice gather to your touch.</li>
-<li><b>Swirl</b> to wind them up. The more you swirl, the wilder they get.</li>
-<li><b>Let go</b> to cast. Swipe as you release to throw them that way, or hold still to simply drop them.</li></ol>
-<p class="hn">Type a question first if you have one. Your reading appears once the dice settle. Or just tap Cast.</p>
-<button id="htGo" type="button">Begin</button></div></div>
+<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p><b>Press and hold</b> to gather the dice</p><p><b>Swirl</b> to wind them up</p><p><b>Let go</b> to cast</p><span>Tap to begin</span></div></div></div>
 <button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="fhelp" type="button" aria-label="How to cast">?</button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
 <div class="side">
 <style>
@@ -191,14 +186,15 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 .foot a:hover{text-decoration:underline}
 </style>
 <style>
-.shop{margin:26px 0 0}.shop h2{font-family:var(--serif,Georgia,serif);font-size:20px;margin:0 0 4px}.shop p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.shop{margin:56px calc(-1*max(4vw,14px)) -40px;padding:34px max(4vw,14px) 40px;background:#f4ecdd;color:#2b1d12;border-top:1px solid #e3d5bd}
+.shop .foot{border-top-color:#e3d5bd;color:#6b5a48}.shop .foot a{color:#5A4A78}.shop h2{font-family:var(--serif,Georgia,serif);font-size:20px;margin:0 0 4px}.shop p{margin:0 0 14px;color:#6b5a48;font-size:14px}
 .prow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.pcard{flex:0 0 min(62%,220px);scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:8px 8px 12px;background:var(--card,transparent)}
-.pcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:rgb(127 127 127/.12)}
-.pcard b{font-size:15px;line-height:1.25;margin-top:4px}.pcard span{font-size:13px;color:var(--soft)}
+.pcard{flex:0 0 min(62%,220px);scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border:1px solid #e3d5bd;border-radius:14px;padding:8px 8px 12px;background:#fffaf1;color:#2b1d12}
+.pcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#ece2d0}
+.pcard b{font-size:15px;line-height:1.25;margin-top:4px}.pcard span{font-size:13px;color:#6b5a48}
 </style>
-<section class="shop" aria-label="Shop the real thing"><h2>Hold the real thing</h2><p>Our dice, tiles and decks, off the screen and in your hands.</p><div class="prow"><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/arcane-divination-dice-set-handcrafted-wooden-oracle-dice-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810639078-SV8EWWYG4M4AP63KFX07/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Ffe90b4%2F8607043235%2Fil_fullxfull.8607043235_phnu.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Visions of the Arcane Dice Box Set</b><span>The real set you just cast</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/zodiac-divination-dice-set-wood-handcrafted-celestial-oracle-dice-for-tarot-ritual-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/c0d1b485-12b4-4e73-b826-1524301e04c3/Dice+and+box.png?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Zodiac Divination Dice Box Set</b><span>Celestial dice and casting box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/tarot-dice-box-set?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/3b00bce5-d1c8-489d-8282-1acb21389162/ListingImage+2.jpeg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Tarot Dice Box Set</b><span>Engraved tarot dice, clear lid box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/celestial-tile-set-astrology-gift-wooden-tarot-deck-zodiac-divination-kit-moon-phase-reading-oracle-tiles-witchy-gift-33-wood-tiles-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810666305-3X62Z057ISAT72H2VVRH/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Fb2372d%2F8580716342%2Fil_fullxfull.8580716342_cxzc.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Celestial Divination Tiles</b><span>33 engraved wood tiles</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/wooden-tarot-cards-set-engraved-major-arcana-22-pieces-handmade-animal-arcana-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810655677-NP2F05YRK5GNSP2L5CE1/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F59fcd0%2F8580241656%2Fil_fullxfull.8580241656_fgtl.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Animal Arcana Tarot Tiles</b><span>The Major Arcana in wood</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/journey-to-oz-wonderland-tarot-deck-pocket-edition-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810689322-5QL2YZCMQSERUP908MUJ/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F064487%2F7781734654%2Fil_fullxfull.7781734654_s9jw.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Journey to Oz &amp; Wonderland Tarot</b><span>Our original art deck, pocket edition</span></a></div></section>
-<footer class="foot"><span class="mark">Mystic Madness Tarot Co.™</span><a href="https://mysticmadnesstarot.com/shop" target="_blank" rel="noopener">Get the real dice →</a></footer>
+<section class="shop" aria-label="Shop the real thing"><h2>Hold the real thing</h2><p>Our dice, tiles and decks, off the screen and in your hands.</p><div class="prow"><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/arcane-divination-dice-set-handcrafted-wooden-oracle-dice-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810639078-SV8EWWYG4M4AP63KFX07/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Ffe90b4%2F8607043235%2Fil_fullxfull.8607043235_phnu.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Visions of the Arcane Dice Box Set</b><span>The real set you just cast</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/zodiac-divination-dice-set-wood-handcrafted-celestial-oracle-dice-for-tarot-ritual-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/c0d1b485-12b4-4e73-b826-1524301e04c3/Dice+and+box.png?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Zodiac Divination Dice Box Set</b><span>Celestial dice and casting box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/tarot-dice-box-set?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/3b00bce5-d1c8-489d-8282-1acb21389162/ListingImage+2.jpeg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Tarot Dice Box Set</b><span>Engraved tarot dice, clear lid box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/celestial-tile-set-astrology-gift-wooden-tarot-deck-zodiac-divination-kit-moon-phase-reading-oracle-tiles-witchy-gift-33-wood-tiles-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810666305-3X62Z057ISAT72H2VVRH/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Fb2372d%2F8580716342%2Fil_fullxfull.8580716342_cxzc.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Celestial Divination Tiles</b><span>33 engraved wood tiles</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/wooden-tarot-cards-set-engraved-major-arcana-22-pieces-handmade-animal-arcana-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810655677-NP2F05YRK5GNSP2L5CE1/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F59fcd0%2F8580241656%2Fil_fullxfull.8580241656_fgtl.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Animal Arcana Tarot Tiles</b><span>The Major Arcana in wood</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/journey-to-oz-wonderland-tarot-deck-pocket-edition-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810689322-5QL2YZCMQSERUP908MUJ/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F064487%2F7781734654%2Fil_fullxfull.7781734654_s9jw.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Journey to Oz &amp; Wonderland Tarot</b><span>Our original art deck, pocket edition</span></a></div><footer class="foot"><span class="mark">Mystic Madness Tarot Co.™</span><a href="https://mysticmadnesstarot.com/shop" target="_blank" rel="noopener">Get the real dice →</a></footer></section>
+
 
 
 </div>
@@ -263,6 +259,7 @@ function woodCanvas(w,h,c1,c2,streaks){const c=document.createElement('canvas');
 // Floor + walls, rebuilt whenever the box changes shape
 const px=170;let floorMesh=null,wallMeshes=[],emblemImg=null;const emblemP=loadImg(ART.emblem).then(i=>emblemImg=i);
 const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
+let rimMesh=null;
 function buildBoxMeshes(){
  if(floorMesh){scene.remove(floorMesh);floorMesh.geometry.dispose();floorMesh.material.map.dispose();floorMesh.material.dispose();}
  wallMeshes.forEach(m=>{scene.remove(m);m.geometry.dispose();});wallMeshes=[];
@@ -280,6 +277,11 @@ function buildBoxMeshes(){
  draw();if(!emblemImg)emblemP.then(()=>{if(floorMesh&&floorMesh.material.map===tex)draw();});
  floorMesh=new THREE.Mesh(new THREE.PlaneGeometry(IW,ID),new THREE.MeshStandardMaterial({map:tex,roughness:.85}));
  floorMesh.rotation.x=-Math.PI/2;floorMesh.receiveShadow=true;scene.add(floorMesh);
+ if(rimMesh){scene.remove(rimMesh);rimMesh.geometry.dispose();rimMesh.material.map&&rimMesh.material.map.dispose();rimMesh.material.dispose();rimMesh=null;}
+ {const RW=2048,RH=Math.round(RW*OD/OW),rc=document.createElement('canvas');rc.width=RW;rc.height=RH;const rg=rc.getContext('2d'),rt=new THREE.CanvasTexture(rc);rt.anisotropy=8;
+  rimMesh=new THREE.Mesh(new THREE.PlaneGeometry(OW,OD),new THREE.MeshStandardMaterial({map:rt,transparent:true,depthWrite:false,roughness:.6,metalness:.15}));
+  rimMesh.rotation.x=-Math.PI/2;rimMesh.position.y=WALL+.004;rimMesh.receiveShadow=true;scene.add(rimMesh);const mine=rimMesh;
+  Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;rg.globalAlpha=.88;if(a)rg.drawImage(a,0,0,RW,RH);rg.globalAlpha=1;if(b)rg.drawImage(b,0,0,RW,RH);rt.needsUpdate=true;});}
  [[0,-(ID/2+RIM/2),OW,RIM],[0,ID/2+RIM/2,OW,RIM],[-(IW/2+RIM/2),0,RIM,ID],[IW/2+RIM/2,0,RIM,ID]].forEach(([x,z,w,d])=>{
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,WALL,d),wallMat);m.position.set(x,WALL/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);wallMeshes.push(m);});}
 buildBoxMeshes();
@@ -607,9 +609,11 @@ fBtns.forEach(b=>b.addEventListener('click',()=>setFrame(+b.dataset.f)));setFram
 castBtns.forEach(b=>b.addEventListener('click',()=>{wakeAudio();cast();}));
 document.body.append(document.getElementById('fhelp'),document.getElementById('fclear'),document.getElementById('fcast'));
 // First-time how-to
-const howto=document.getElementById('howto');
-function showHow(on){howto.hidden=!on;if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
-document.getElementById('htGo').addEventListener('click',()=>showHow(false));howto.addEventListener('click',e=>{if(e.target===howto)showHow(false);});
+const howto=document.getElementById('howto');fig.appendChild(howto);document.getElementById('htArt').src=ART.howFrame||'';
+function fitHow(){if(howto.hidden)return;const fw=fig.clientWidth,fh=fig.clientHeight,A=416.3/299.2,w=Math.min(fw*.94,fh*.94*A),fr=howto.querySelector('.hframe');fr.style.width=w+'px';fr.style.height=(w/A)+'px';fr.querySelector('.htxt').style.fontSize=Math.max(11,w*.036)+'px';}
+addEventListener('resize',fitHow);
+function showHow(on){howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
+howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();showHow(false);});
 document.getElementById('help').addEventListener('click',()=>showHow(true));document.getElementById('fhelp').addEventListener('click',()=>showHow(true));
 let seen=false;try{seen=localStorage.getItem('mmtc-howto')==='1';}catch(e){}if(!seen)showHow(true); // float above the reading overlay
 const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice.forEach(o=>{o.mesh.visible=false;if(o.inWorld){world.removeBody(o.body);o.inWorld=false;}});
