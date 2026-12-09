@@ -106,10 +106,10 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto.full .lid{background:none}
 #howto .lid{position:absolute;background:rgb(10 6 3/.62);display:grid;place-items:center;border-radius:2px}
 #howto .hframe{position:relative}
-#howto img{display:block;width:100%;height:100%;opacity:.85}
-#howto .htxt{position:absolute;left:27%;right:27%;top:27%;bottom:12%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#f6efe3;gap:.55em;text-shadow:0 1px 6px rgb(0 0 0/.6)}
+#howto img{display:block;width:100%;height:100%;opacity:.65}
+#howto .htxt{position:absolute;left:27%;right:27%;top:27%;bottom:12%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;gap:.55em;text-shadow:0 1px 6px rgb(0 0 0/.6)}
 #howto .htxt p{margin:0;line-height:1.3}#howto .htxt .steps{font-size:1.12em;letter-spacing:.02em}#howto .htxt b{font-weight:700}
-#howto .htxt span{margin-top:.5em;font-size:.78em;opacity:.8;letter-spacing:.04em}
+#howto .htxt span{margin-top:.5em;font-size:.78em;opacity:1;letter-spacing:.04em}
 </style>
 <div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div></div></div>
 <button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
@@ -468,12 +468,12 @@ function scr(x,y,z,W,H){pv.set(x,y,z).project(camera);return[(pv.x+1)/2*W,(1-pv.
 function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
  P.forEach(p=>{while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);});P.slice().reverse().forEach(p=>{while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);});return lo.slice(0,-1).concat(up.slice(0,-1));}
 function loopGeom(t,W,H){const h=DS*.66,pts=[];t.dice.forEach(r=>[[-h,-h],[h,-h],[h,h],[-h,h]].forEach(([dx,dz])=>pts.push(scr(r.x+dx,DS,r.z+dz,W,H))));
- const hl=hull(pts),cx=hl.reduce((s,p)=>s+p[0],0)/hl.length,cy=hl.reduce((s,p)=>s+p[1],0)/hl.length,die=Math.abs(scr(DS,DS,0,W,H)[0]-scr(0,DS,0,W,H)[0]),pad=die*.2*(t.padK||1),N=160,span=Math.PI*2+(t.run||.4),P=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ const hl=hull(pts),cx=hl.reduce((s,p)=>s+p[0],0)/hl.length,cy=hl.reduce((s,p)=>s+p[1],0)/hl.length,die=Math.abs(scr(DS,DS,0,W,H)[0]-scr(0,DS,0,W,H)[0]),pad=die*.2*(t.padK||1)*(t.tight==null?1:t.tight),N=160,span=Math.PI*2+(t.run||.4),P=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
  const ray=(dx,dy)=>{let best=0;for(let k=0;k<hl.length;k++){const a=hl[k],b=hl[(k+1)%hl.length],ex=b[0]-a[0],ey=b[1]-a[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;
    const tt=((a[0]-cx)*ey-(a[1]-cy)*ex)/den,u=((a[0]-cx)*dy-(a[1]-cy)*dx)/den;if(tt>0&&u>=-1e-6&&u<=1+1e-6)best=Math.max(best,tt);}return best;};
  // radii around the loop, smoothed so the line flows like one confident marker stroke
  const M=144,R=[];for(let i=0;i<M;i++){const th=t.th0+Math.PI*2*i/M;R.push(ray(Math.cos(th),Math.sin(th))+pad);}
- {const c=R.slice();for(let i=0;i<M;i++){let mx=0;const dil=6+Math.round((t.round||0)*16);for(let k=-dil;k<=dil;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
+ {const c=R.slice();for(let i=0;i<M;i++){let mx=0;const dil=Math.round((6+(t.round||0)*16)*(t.tight==null?1:t.tight));for(let k=-dil;k<=dil;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
  for(let pass=0,np=4+Math.round((t.round||0)*10);pass<np;pass++){const c=R.slice();for(let i=0;i<M;i++){let sm=0;for(let k=-2;k<=2;k++)sm+=c[(i+k+M)%M];R[i]=sm/5;}}
  for(let i=0;i<=N;i++){const th=t.th0+(t.dir||1)*span*i/N,f=(((th-t.th0)/(Math.PI*2))%1+1)%1*M+(th<t.th0?0:0),i0=Math.floor(f),fr=f-i0,rb=R[i0%M]*(1-fr)+R[(i0+1)%M]*fr,
   w=1+(t.amp||1)*(.048*Math.sin(2*th+t.a)+.03*Math.sin(3*th+t.b)+.012*Math.sin(4*th+t.c))+(t.sq||0)*Math.cos(2*(th-(t.sqA||0))),r=rb*w+pad*t.ov*i/N,x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r;
@@ -500,6 +500,7 @@ function drawMarks(now){if(!MK)return;const dpr=Math.min(devicePixelRatio,2),W=M
  if(MK.done&&mkSize==sz)return;if(mk.width!=W||mk.height!=H){mk.width=W;mk.height=H;(MK.emojis||[]).forEach(e=>e.pos=null);}mkSize=sz;
  const t=now-MK.t0,n=MK.targets.length,loopsEnd=MK.targets.reduce((m,tg)=>Math.max(m,tg.at+tg.dur),0);
  mg.clearRect(0,0,W,H);mg.lineCap='round';mg.lineJoin='round';mg.strokeStyle=mg.fillStyle='#f7f2e8';mg.shadowColor='rgba(0,0,0,.55)';mg.shadowBlur=5*dpr;mg.lineWidth=Math.max(2.6*dpr,W/170);
+ MK.targets.forEach(t=>{let g=1e9;MK.targets.forEach(o=>{if(o!==t)t.dice.forEach(a=>o.dice.forEach(b=>{g=Math.min(g,Math.hypot(a.x-b.x,a.z-b.z));}));});t.tight=Math.max(.7,Math.min(1,.55+(g-DS)/(DS*2.4)));}); // close neighbours: hug tighter
  const G=MK.targets.map(tg=>loopGeom(tg,W,H));
  // keep loops inside the box view
  {const mg0=6*dpr,dieB=t=>t.dice.map(r=>{const p=scr(r.x,DS,r.z,W,H),h=Math.abs(scr(r.x+DS*.62,DS,r.z,W,H)[0]-p[0]);return[p[0]-h,p[1]-h,p[0]+h,p[1]+h];}),AB=MK.targets.map(dieB);
