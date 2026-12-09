@@ -480,6 +480,7 @@ function loopGeom(t,W,H){const h=DS*.66,pts=[];t.dice.forEach(r=>[[-h,-h],[h,-h]
  const M=144,R=[];for(let i=0;i<M;i++){const th=t.th0+Math.PI*2*i/M;R.push(ray(Math.cos(th),Math.sin(th))+pad);}
  {const c=R.slice();for(let i=0;i<M;i++){let mx=0;const dil=Math.round((6+(t.round||0)*16)*(t.tight==null?1:t.tight));for(let k=-dil;k<=dil;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
  for(let pass=0,np=4+Math.round((t.round||0)*10);pass<np;pass++){const c=R.slice();for(let i=0;i<M;i++){let sm=0;for(let k=-2;k<=2;k++)sm+=c[(i+k+M)%M];R[i]=sm/5;}}
+ if(t.e&&t.e.length===1){const mx=Math.max(...R);for(let i=0;i<M;i++)R[i]=R[i]*.2+mx*.8;} // a lone die gets a near-circle
  for(let i=0;i<=N;i++){const th=t.th0+(t.dir||1)*span*i/N,f=(((th-t.th0)/(Math.PI*2))%1+1)%1*M+(th<t.th0?0:0),i0=Math.floor(f),fr=f-i0,rb=R[i0%M]*(1-fr)+R[(i0+1)%M]*fr,
   w=1+(t.amp||1)*(.048*Math.sin(2*th+t.a)+.03*Math.sin(3*th+t.b)+.012*Math.sin(4*th+t.c))+(t.sq||0)*Math.cos(2*(th-(t.sqA||0))),r=rb*w+pad*t.ov*i/N,x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r;
   P.push([x,y]);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
