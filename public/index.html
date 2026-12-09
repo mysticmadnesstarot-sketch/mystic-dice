@@ -360,7 +360,7 @@ function pickVoice0(){const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)),sc=
 const GVOICE=!window.claude&&/mysticmadnesstarot\.com$|netlify\.app$/.test(location.hostname);let gSrc=null;
 async function googleSpeak(text,done){const r=await fetch('/api/voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:TRY_VOICE})});if(!r.ok)throw new Error('voice '+r.status);
  const {audio}=await r.json(),bin=atob(audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
- wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);const s=actx.createBufferSource();s.buffer=ab;s.playbackRate.value=.88;s.connect(vBus);s.onended=done;s.start();gSrc=s;}
+ wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);const s=actx.createBufferSource();s.buffer=ab;s.playbackRate.value=.94;s.connect(vBus);s.onended=done;s.start();gSrc=s;}
 const TRY_VOICE=(()=>{try{let v=new URLSearchParams(location.search).get('voice')||'';if(/^[a-z]{2}-[A-Z]{2}$/.test(v))v+='-Chirp3-HD-Charon';return v;}catch(e){return '';}})(); // ?voice=el-GR or a full Chirp name, for auditioning
 function stopSpeak(){if(gSrc){try{gSrc.onended=null;gSrc.stop();}catch(e){}gSrc=null;}try{TTS&&TTS.stop();}catch(e){}try{SS&&SS.cancel();}catch(e){}}
 function say(t,v){const u=new SpeechSynthesisUtterance(t);v=v||pickVoice();if(v){u.voice=v;u.lang=v.lang;}u.rate=.86;u.pitch=.82;SS.speak(u);return u;} // slower and lower: closer to a fortune teller
@@ -651,7 +651,8 @@ function settle(){document.body.classList.remove('casting');freeze(true);rolling
   return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:p.y>DS*.8,tilted:tf.tilt<.9};});
  res=res.filter(r=>!(r.kind=='sym'&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
  lastRes=res;render(res);
- const ctr=res.filter(r=>r.zone.key=='circle');lastStory.targets=lastStory.groups.concat(lastStory.alone.slice().sort((a,b)=>(b.zone.key=='circle')-(a.zone.key=='circle')).map(r=>[r])).slice(0,8);openReadGate();
+ const ctr=res.filter(r=>r.zone.key=='circle');lastStory.targets=lastStory.groups.concat(lastStory.alone.slice().sort((a,b)=>(b.zone.key=='circle')-(a.zone.key=='circle')).map(r=>[r])).slice(0,8).sort((p,q)=>p.reduce((t,r)=>t+r.x,0)/p.length-q.reduce((t,r)=>t+r.x,0)/q.length);openReadGate(); // circle and annotate left to right
+
  if(sampleFn)runMeaning();else{storyBody.hidden=true;loading(true);const g=readTok;readGate.then(()=>{if(g!==readTok)return;const tok=MK;finishMarks(null).then(()=>{if(MK===tok)reveal();});});}statusEl.textContent='Read the field';
  const inC=res.filter(r=>r.zone.key=='circle').map(r=>r.face.label).join(', ');
  let h=[];try{h=JSON.parse(localStorage.getItem('mmtc-casts2')||'[]');}catch(e){}
@@ -664,7 +665,8 @@ const fBtns=[],lensSel=document.getElementById('lensSel'),rereadBtn={addEventLis
 rereadBtn.addEventListener('click',()=>{if(!lastStory||document.body.classList.contains('await-read'))return;stopSpeak();setVoice(false);clearMarks();lastAI=null;startMarks(lastStory.targets||[]);runMeaning();});
 function setFrame(i){frame=i;if(lensSel)lensSel.value=String(i);fBtns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f==i));try{localStorage.setItem('mmtc-frame',i);}catch(e){}if(lastRes)render(lastRes);}
 lensSel.addEventListener('change',()=>{const tg=lastStory&&lastStory.targets;setFrame(+lensSel.value);if(lastStory&&tg)lastStory.targets=tg; // re-rendering the story drops the marked clusters, so carry them over
-if(lastStory&&document.body.classList.contains('has-reading')&&!document.body.classList.contains('await-read')){stopSpeak();setVoice(false);clearMarks();lastAI=null;startMarks(lastStory.targets||[]);runMeaning();}}); // a new lens re-reads the castsetFrame(FRAMES[frame]?frame:0);
+if(lastStory&&document.body.classList.contains('has-reading')&&!document.body.classList.contains('await-read')){stopSpeak();setVoice(false);clearMarks();lastAI=null;startMarks(lastStory.targets||[]);runMeaning();}}); // a new lens re-reads the cast
+setFrame(FRAMES[frame]?frame:0);
 castBtns.forEach(b=>b.addEventListener('click',()=>{wakeAudio();cast();}));
 document.body.append(document.getElementById('fclear'),document.getElementById('fcast'));
 // First-time how-to
