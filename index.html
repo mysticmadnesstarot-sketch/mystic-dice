@@ -13,7 +13,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -40,6 +39,14 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 #fcast,#fclear,#fhelp,#showReading{display:none}
 #snd{position:absolute;top:10px;right:10px;z-index:4;width:40px;min-height:40px;height:40px;padding:0;border-radius:99px;display:grid;place-items:center;background:rgb(20 12 6/.55);color:#f1e6d3;border:1px solid rgb(241 230 211/.22)}
 #snd svg{width:20px;height:20px}
+.sech{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.sech h3{flex:1}
+.secplay{flex:none;width:30px;height:30px;min-height:30px;padding:0;border-radius:99px;display:grid;place-items:center;background:transparent;color:var(--soft);border:1px solid var(--line)}
+.secplay svg{width:12px;height:12px}.secplay[aria-pressed="true"]{background:#5A4A78;border-color:#5A4A78;color:#fff}
+.voicebar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+#voice{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:99px;font-size:13px;background:transparent;color:var(--soft);border:1px solid var(--line)}
+#voice svg{width:16px!important;height:16px!important}
+#voice[aria-pressed="true"]{background:#5A4A78;border-color:#5A4A78;color:#fff}
+#voice[hidden]{display:none}
 /* while the dice are in motion everything below the box fades away; the question only belongs before a cast */
 .side>*{transition:opacity .45s ease}
 body.casting .side>*:not(#story){opacity:0;pointer-events:none}
@@ -141,7 +148,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .fadein{animation:fadeIn .9s ease both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
-<div id="loader" hidden aria-live="polite"><img id="ldImg" alt=""><p id="ldTxt">Reading the field…</p></div>
+<div class="voicebar"><button id="voice" type="button" aria-pressed="false" aria-label="Read the reading aloud"></button></div><div id="loader" hidden aria-live="polite"><img id="ldImg" alt=""><p id="ldTxt">Reading the field…</p></div>
 <div id="meaning" hidden><div id="mOut" aria-live="polite"></div><p id="mErr" hidden></p></div>
 <div id="storyBody"></div><button id="mBtn" hidden>Read it again</button>
 </section>
@@ -302,6 +309,32 @@ const sndBtn=document.getElementById('snd');
 const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function setSnd(on){soundOn=on;sndBtn.setAttribute('aria-pressed',on);sndBtn.innerHTML=on?ICON_ON:ICON_OFF;sndBtn.setAttribute('aria-label',on?'Mute sound':'Turn sound on');try{localStorage.setItem('mmtc-sound',on?'on':'off');}catch(e){}}
 setSnd(soundOn);sndBtn.addEventListener('click',()=>{setSnd(!soundOn);wakeAudio();});
+// ---------- Read aloud: the device's own voice reads the reading, on a toggle ----------
+const voiceBtn=document.getElementById('voice'),SS=window.speechSynthesis;let voiceOn=false,voiceUnlocked=false;
+voiceOn=true;try{voiceOn=localStorage.getItem('mmtc-voice')!=='off';}catch(e){} // on by default
+const PLAY_I='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',STOP_I='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+let TTS=null;const VOICE={voice:'buttery',rate:.88}; // a smooth Claude voice where the page offers one
+if(!SS)voiceBtn.hidden=true;
+if(window.claude&&claude.use)claude.use('tts').then(t=>{if(t){TTS=t;voiceBtn.hidden=false;}}).catch(()=>{});
+function pickVoice(){const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)),sc=v=>(/(premium|enhanced|natural|neural)/i.test(v.name)?10:0)+(/(Daniel|Arthur|Google UK English Male|Guy|Davis|Evan|Aaron|Reed)/.test(v.name)?6:0)+(/en-GB/i.test(v.lang)?1:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]||null;}
+function stopSpeak(){try{TTS&&TTS.stop();}catch(e){}try{SS&&SS.cancel();}catch(e){}}
+function say(t,v){const u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.rate=.86;u.pitch=.82;SS.speak(u);return u;} // slower and lower: closer to a fortune teller
+function unlockVoice(){if(voiceUnlocked||!SS)return;voiceUnlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u);}catch(e){}}
+let playing=null; // the listen button whose text is being read
+function setPlaying(btn){playing=btn;voiceOn=!!btn;const main=btn===voiceBtn;
+ voiceBtn.setAttribute('aria-pressed',main);voiceBtn.setAttribute('aria-label',main?'Stop reading aloud':'Listen to this reading');voiceBtn.innerHTML=(main?STOP_I:PLAY_I)+`<span>${main?'Stop':'Listen'}</span>`;
+ document.querySelectorAll('.secplay').forEach(b=>{const on=b===btn;b.innerHTML=on?STOP_I:PLAY_I;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop':'Listen to this section');});}
+function setVoice(on){if(!on)setPlaying(null);}
+function secParts(sec){const h=sec.querySelector('h3'),p=sec.querySelector('.ai'),out=[];if(h)out.push(h.textContent.replace(/\s*·\s*/g,', ')+'.');if(p&&p.textContent.trim())out.push(p.textContent.trim());return out;}
+function speakParts(parts,btn){stopSpeak();if(!parts.length||(!SS&&!TTS)){setPlaying(null);return;}voiceUnlocked=true;setPlaying(btn);const done=()=>{if(playing===btn)setPlaying(null);};
+ if(TTS){TTS.speak(parts.map(text=>({text:text.slice(0,2000),...VOICE}))).then(done,e=>{done();if(e&&e.code==='not_granted'){TTS=null;}});return;}
+ const v=pickVoice();parts.forEach((t,k)=>{const u=say(t,v);if(k==parts.length-1){u.onend=done;u.onerror=done;}});} // one utterance per part: some browsers cut off long ones
+function speakReading(){if(!document.body.classList.contains('has-reading')||storyBody.hidden){setPlaying(null);return;}const parts=[];
+ if(!mBox.hidden&&mOut.textContent.trim())parts.push(mOut.textContent.trim());
+ document.querySelectorAll('#storyBody .sec').forEach(sec=>parts.push(...secParts(sec)));speakParts(parts,voiceBtn);}
+setPlaying(null);
+voiceBtn.addEventListener('click',()=>{if(playing===voiceBtn){stopSpeak();setPlaying(null);return;}speakReading();});
+document.getElementById('storyBody').addEventListener('click',e=>{const b=e.target.closest('.secplay');if(!b)return;if(playing===b){stopSpeak();setPlaying(null);return;}speakParts(secParts(b.closest('.sec')),b);});
 function wakeAudio(){try{if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();
   noiseBuf=actx.createBuffer(1,actx.sampleRate*.08,actx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);}
  if(actx.state==='suspended')actx.resume();}catch(e){}}
@@ -315,7 +348,22 @@ function clack(strength,hard){if(!soundOn||!actx||actx.state!=='running')return;
  const o=actx.createOscillator(),og=actx.createGain();o.frequency.value=(hard?720:1650)*(0.9+Math.random()*.2);og.gain.setValueAtTime(v*.25,now);og.gain.exponentialRampToValueAtTime(.001,now+.04);
  o.connect(og);og.connect(actx.destination);o.start(now);o.stop(now+.05);}
 dice.forEach(o=>o.body.addEventListener('collide',ev=>{let s=0;try{s=Math.abs(ev.contact.getImpactVelocityAlongNormal());}catch(e){}
- if(s<1.2)return;const t=performance.now();if(t-(o.lastClack||0)<45)return;o.lastClack=t;clack(s,ev.body.mass===0,o.body.position.x);}));
+ if(s<1.2)return;const t=performance.now();if(t-(o.lastClack||0)<45)return;o.lastClack=t;clack(s,ev.body.mass===0,o.body.position.x);buzz(s);}));
+// ---------- Haptics: a small tap on the phone each time a die hits; native haptics when running as an app ----------
+let lastBuzz=0;function buzz(s){const t=performance.now();if(t-lastBuzz<60)return;lastBuzz=t;
+ try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;if(H){H.impact({style:s>5?'MEDIUM':'LIGHT'});return;}}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate(Math.round(Math.min(28,6+s*3)));}catch(e){}}
+// ---------- Light that follows the real sun (or moon) for the time of day and the way the phone is facing ----------
+let heading=0,headingOK=false;const sunTarget=new THREE.Vector3().copy(sun.position);
+function onHeading(e){let h=null;if(typeof e.webkitCompassHeading=='number')h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha=='number')h=360-e.alpha;if(h!=null&&!isNaN(h)){heading=h;headingOK=true;}}
+addEventListener('deviceorientationabsolute',onHeading);addEventListener('deviceorientation',onHeading);
+function askCompass(){try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission=='function')D.requestPermission().catch(()=>{});}catch(e){}} // iPhone asks once, on a tap
+addEventListener('pointerdown',askCompass,{once:true,capture:true});
+function aimLight(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,day=h>=6&&h<18,hh=day?h:(h+12)%24,
+  az=(90+(hh-6)*15)*Math.PI/180,el=Math.max(18,62*Math.sin(Math.PI*(hh-6)/12))*Math.PI/180,a=az-heading*Math.PI/180,R=17;
+ sunTarget.set(Math.sin(a)*Math.cos(el)*R,Math.sin(el)*R,-Math.cos(a)*Math.cos(el)*R);
+ sun.color.setHex(day?0xfff0d8:0xc9d4ff);sun.intensity=day?.85:.55;}
+aimLight();sun.position.copy(sunTarget);setInterval(aimLight,1000);
 function fit(){const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
  const half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
  camera.position.set(0,Math.max((OD/2)/half,(OW/2)/half/camera.aspect)+WALL,0.0001);camera.lookAt(0,0,0);camera.updateProjectionMatrix();}
@@ -347,6 +395,78 @@ function zoneTitle(z){if(z=='circle')return['Center circle','Primary energy, cen
 const short=r=>{const m=r.face.meaning;if(!m)return esc(r.face.label);const parts=m.split('. ').slice(1).join(', ').replace(/\.$/,'');return `${esc(r.face.label)}${parts?` <span style="color:var(--soft)">(${esc(parts.toLowerCase())})</span>`:''}`;};
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 
+// ---------- Live markup: hand-drawn loops, arrows and notes over the settled cast while the reading is written ----------
+const mk=document.createElement('canvas');mk.id='mark';mk.setAttribute('aria-hidden','true');mk.style.pointerEvents='none';fig.appendChild(mk);
+const mg=mk.getContext('2d'),pv=new THREE.Vector3(),MKFONT='"MMTC Hand","Bradley Hand","Segoe Print",cursive';
+if(window.MMTC_FONT&&window.FontFace){try{new FontFace('MMTC Hand',`url(${MMTC_FONT})`).load().then(f=>document.fonts.add(f)).catch(()=>{});}catch(e){}}
+let MK=null,mkSize='';
+const LOOP_GAP=1300,LOOP_DUR=2200,LBL_GAP=750,ARROW_DUR=600,TEXT_DUR=1100;
+function seeded(s){s=s%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647;}
+function startMarks(targets){MK={t0:performance.now(),targets:targets.slice(0,8).map((d,i)=>{const r=seeded(Math.floor(d[0].x*997+d[0].z*131+i*71)+99);return{dice:d,dur:d.length>1?LOOP_DUR:LOOP_DUR*.65,gap:d.length>1?LOOP_GAP:LOOP_GAP*.55,a:r()*6.3,b:r()*6.3,c:r()*6.3,th0:r()*6.3,ov:.25+r()*.5,bow:r()<.5?1:-1};}),labels:null,tl:0,done:false,res:null,prom:null};let at=0;MK.targets.forEach(t=>{t.at=at;at+=t.gap;});mkSize='';}
+function clearMarks(){if(MK&&MK.res)MK.res();MK=null;mg.clearRect(0,0,mk.width,mk.height);}
+function finishMarks(labels,caption){if(!MK)return Promise.resolve();if(MK.prom)return MK.prom;MK.caption=caption?String(caption).trim().replace(/\s+/g,' '):'';
+  MK.labels=MK.targets.map((t,i)=>{const l=labels&&labels[i]?String(labels[i]).trim().replace(/[.!]+$/,''):'';return l||t.dice.map(r=>r.face.label).join(' + ');});
+ MK.prom=new Promise(res=>{MK.res=res;});return MK.prom;}
+function scr(x,y,z,W,H){pv.set(x,y,z).project(camera);return[(pv.x+1)/2*W,(1-pv.y)/2*H];}
+function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+ P.forEach(p=>{while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);});P.slice().reverse().forEach(p=>{while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);});return lo.slice(0,-1).concat(up.slice(0,-1));}
+function loopGeom(t,W,H){const h=DS*.66,pts=[];t.dice.forEach(r=>[[-h,-h],[h,-h],[h,h],[-h,h]].forEach(([dx,dz])=>pts.push(scr(r.x+dx,DS,r.z+dz,W,H))));
+ const hl=hull(pts),cx=hl.reduce((s,p)=>s+p[0],0)/hl.length,cy=hl.reduce((s,p)=>s+p[1],0)/hl.length,die=Math.abs(scr(DS,DS,0,W,H)[0]-scr(0,DS,0,W,H)[0]),pad=die*.2,N=160,span=Math.PI*2+.4,P=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ const ray=(dx,dy)=>{let best=0;for(let k=0;k<hl.length;k++){const a=hl[k],b=hl[(k+1)%hl.length],ex=b[0]-a[0],ey=b[1]-a[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;
+   const tt=((a[0]-cx)*ey-(a[1]-cy)*ex)/den,u=((a[0]-cx)*dy-(a[1]-cy)*dx)/den;if(tt>0&&u>=-1e-6&&u<=1+1e-6)best=Math.max(best,tt);}return best;};
+ // radii around the loop, smoothed so the line flows like one confident marker stroke
+ const M=144,R=[];for(let i=0;i<M;i++){const th=t.th0+Math.PI*2*i/M;R.push(ray(Math.cos(th),Math.sin(th))+pad);}
+ {const c=R.slice();for(let i=0;i<M;i++){let mx=0;for(let k=-6;k<=6;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
+ for(let pass=0;pass<4;pass++){const c=R.slice();for(let i=0;i<M;i++){let sm=0;for(let k=-2;k<=2;k++)sm+=c[(i+k+M)%M];R[i]=sm/5;}}
+ for(let i=0;i<=N;i++){const th=t.th0+span*i/N,f=((th-t.th0)/(Math.PI*2))*M,i0=Math.floor(f),fr=f-i0,rb=R[i0%M]*(1-fr)+R[(i0+1)%M]*fr,
+  w=1+.048*Math.sin(2*th+t.a)+.03*Math.sin(3*th+t.b)+.012*Math.sin(4*th+t.c),r=rb*w+pad*t.ov*i/N,x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r;
+  P.push([x,y]);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
+ return{P,cx,cy,die,box:[x0,y0,x1,y1]};}
+// where a note can sit: around its loop, inside the box view, clear of other notes, loops and the on-screen buttons
+function placeNote(g,tw,th,W,H,taken,loops,avoid,m){let best=null;
+ for(let k=0;k<16;k++){const an=k/16*Math.PI*2,dx=Math.cos(an),dy=Math.sin(an),[x0,y0,x1,y1]=g.box,rx=(x1-x0)/2,ry=(y1-y0)/2,gap=g.die*.75;
+  let x=g.cx+dx*(rx+gap+tw/2),y=g.cy+dy*(ry+gap+th/2);x=Math.min(W-m-tw/2,Math.max(m+tw/2,x));y=Math.min(H-m-th/2,Math.max(m+th/2,y));
+  const B=[x-tw/2,y-th/2,x+tw/2,y+th/2],ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  let sc=0;const gp=th*.9;taken.forEach(b=>sc+=ov(B,[b[0]-gp,b[1]-gp*.4,b[2]+gp,b[3]+gp*.4])*8);loops.forEach(b=>sc+=ov(B,b)*1.5);avoid.forEach(b=>sc+=ov(B,b)*12);(MK.diceBoxes||[]).forEach(b=>sc+=ov(B,b)*6);
+  sc+=Math.hypot(x-g.cx,y-g.cy)*tw*.15; // prefer close to its loop
+  const out=(g.cx-W/2)*dx+(g.cy-H/2)*dy;sc-=out*tw*.08; // and pointing outward
+  if(!best||sc<best.sc)best={sc,x,y,B};}
+ return best;}
+function stroke(P,f){const n=Math.max(2,Math.floor(P.length*f));mg.beginPath();mg.moveTo(P[0][0],P[0][1]);
+ for(let i=1;i<n-1;i++){const mx=(P[i][0]+P[i+1][0])/2,my=(P[i][1]+P[i+1][1])/2;mg.quadraticCurveTo(P[i][0],P[i][1],mx,my);}mg.lineTo(P[n-1][0],P[n-1][1]);mg.stroke();}
+// reveals a drawing left to right with a feathered leading edge, fading it in as it goes
+function softWipe(x,y,w,h,f,fs,draw){const feather=Math.max(fs*1.6,w*.18),edge=x+(w+feather)*f,steps=8;
+ mg.save();mg.beginPath();mg.rect(x,y,Math.max(0,edge-feather-x),h);mg.clip();mg.globalAlpha=Math.min(1,.4+f*3);draw();mg.restore();
+ for(let k=0;k<steps;k++){const a0=edge-feather+feather*k/steps;mg.save();mg.beginPath();mg.rect(Math.max(x,a0),y,feather/steps+.5,h);mg.clip();mg.globalAlpha=Math.min(1,.4+f*3)*(1-(k+.5)/steps);draw();mg.restore();}}
+const ease=x=>x<0?0:x>1?1:x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; // ease-in-out: slow start, speeds up, settles
+function drawMarks(now){if(!MK)return;const dpr=Math.min(devicePixelRatio,2),W=Math.round(fig.clientWidth*dpr),H=Math.round(fig.clientHeight*dpr),sz=W+'x'+H;
+ if(MK.done&&mkSize==sz)return;if(mk.width!=W||mk.height!=H){mk.width=W;mk.height=H;}mkSize=sz;
+ const t=now-MK.t0,n=MK.targets.length,loopsEnd=MK.targets.reduce((m,tg)=>Math.max(m,tg.at+tg.dur),0);
+ mg.clearRect(0,0,W,H);mg.lineCap='round';mg.lineJoin='round';mg.strokeStyle=mg.fillStyle='#f7f2e8';mg.shadowColor='rgba(0,0,0,.55)';mg.shadowBlur=5*dpr;mg.lineWidth=Math.max(3.3*dpr,W/140);
+ const G=MK.targets.map(tg=>loopGeom(tg,W,H));
+ MK.diceBoxes=(lastRes||[]).map(r=>{const p=scr(r.x,DS,r.z,W,H),q=scr(r.x+DS*.75,DS,r.z,W,H),h=Math.abs(q[0]-p[0]);return[p[0]-h,p[1]-h,p[0]+h,p[1]+h];});
+ G.forEach((g,i)=>{const tg=MK.targets[i],p=(t-tg.at)/tg.dur;if(p<=0)return;mg.globalAlpha=Math.min(1,p*4);stroke(g.P,ease(p));mg.globalAlpha=1;});
+ if(MK.labels&&t>=loopsEnd&&!MK.tl)MK.tl=now;
+ if(MK.tl){const lt=now-MK.tl,fs=Math.round(Math.max(19*dpr,Math.min(W*.05,40*dpr))),boxes=[];mg.font=`700 ${fs}px ${MKFONT}`;mg.textBaseline='middle';
+  const fr=fig.getBoundingClientRect(),AV=[...fig.querySelectorAll('button,#status')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return[(r.left-fr.left)*dpr-6,(r.top-fr.top)*dpr-6,(r.right-fr.left)*dpr+6,(r.bottom-fr.top)*dpr+6];});
+  G.forEach((g,i)=>{let txt=MK.labels[i];const lines=[];if(mg.measureText(txt).width>W*.36&&txt.includes(' ')){const w=txt.split(' '),k=Math.ceil(w.length/2);lines.push(w.slice(0,k).join(' '),w.slice(k).join(' '));}else lines.push(txt);
+   const tw=Math.max(...lines.map(l=>mg.measureText(l).width)),th=lines.length*fs*1.05;
+   const pl=placeNote(g,tw+fs*.3,th,W,H,boxes,G.filter(o=>o!==g).map(o=>o.box).concat([g.box]),AV,10*dpr),lx=pl.x,ly=pl.y;boxes.push(pl.B);
+   const st=lt-i*(n>4?LBL_GAP*.6:LBL_GAP),fa=ease(st/ARROW_DUR),ft=Math.max(0,Math.min(1,(st-ARROW_DUR*.6)/TEXT_DUR));if(st<=0)return;
+   // arrow: from the note toward the loop
+   let vx=g.cx-lx,vy=g.cy-ly;const vl=Math.hypot(vx,vy)||1;vx/=vl;vy/=vl;const dx=-vx,dy=-vy;
+   const tb=Math.min((tw/2+fs*.25)/Math.max(.001,Math.abs(vx)),(th/2+fs*.2)/Math.max(.001,Math.abs(vy))),ax=lx+vx*tb,ay=ly+vy*tb;
+   let er=0;{const bx=(g.box[2]-g.box[0])/2,by=(g.box[3]-g.box[1])/2;er=Math.min(bx/Math.max(.001,Math.abs(vx)),by/Math.max(.001,Math.abs(vy)));}const ex=g.cx-vx*(er*.92),ey=g.cy-vy*(er*.92);
+   if(Math.hypot(ex-ax,ey-ay)>fs*.8){const qx=(ax+ex)/2-dy*fs*.6*MK.targets[i].bow,qy=(ay+ey)/2+dx*fs*.6*MK.targets[i].bow,A=[];for(let s=0;s<=20;s++){const u=s/20;A.push([(1-u)*(1-u)*ax+2*u*(1-u)*qx+u*u*ex,(1-u)*(1-u)*ay+2*u*(1-u)*qy+u*u*ey]);}
+    mg.globalAlpha=Math.min(1,Math.max(0,st/ARROW_DUR)*4);stroke(A,fa);mg.globalAlpha=1;if(fa>=1){const an=Math.atan2(ey-A[17][1],ex-A[17][0]),hl=fs*.45;mg.beginPath();mg.moveTo(ex-Math.cos(an-.5)*hl,ey-Math.sin(an-.5)*hl);mg.lineTo(ex,ey);mg.lineTo(ex-Math.cos(an+.5)*hl,ey-Math.sin(an+.5)*hl);mg.stroke();}}
+   if(ft>0)softWipe(lx-tw/2-4,ly-th/2-fs,tw+8,th+fs*2,ft,fs,()=>{mg.textAlign='center';mg.lineWidth=fs*.05;lines.forEach((l,j)=>{const yy=ly+(j-(lines.length-1)/2)*fs*1.05;mg.strokeText(l,lx,yy);mg.fillText(l,lx,yy);});});});
+  const capAt=(n?(n-1)*(n>4?LBL_GAP*.6:LBL_GAP):0)+ARROW_DUR*.6+TEXT_DUR+150,CAP_DUR=MK.caption?2200:0;
+  if(MK.caption&&lt>capAt){const cf=Math.round(fs*.82);mg.font=`700 ${cf}px ${MKFONT}`;const w=MK.caption.split(' '),L=[];let cur='';
+   w.forEach(x=>{const tr=cur?cur+' '+x:x;if(mg.measureText(tr).width>W*.86&&cur){L.push(cur);cur=x;}else cur=tr;});if(cur)L.push(cur);
+   const lh=cf*1.12,tw=Math.max(...L.map(l=>mg.measureText(l).width)),m=10*dpr;let bot=H-m;AV.forEach(b=>{if(b[3]>H*.7&&b[1]<bot)bot=Math.min(bot,b[1]-m*.4);});
+   if(bot-L.length*lh<H*.55)bot=H-m;const y0=bot-L.length*lh+lh/2,fc=Math.max(0,Math.min(1,(lt-capAt)/CAP_DUR));
+   if(fc>0)softWipe(W/2-tw/2-6,y0-lh,tw+12,L.length*lh+lh*2,fc,cf,()=>{mg.textAlign='center';mg.lineWidth=cf*.05;L.forEach((l,j)=>{mg.strokeText(l,W/2,y0+j*lh);mg.fillText(l,W/2,y0+j*lh);});});}
+  if(lt>capAt+CAP_DUR+250){MK.done=true;if(MK.res){const r=MK.res;MK.res=null;r();}}}}
 // ---------- The meaning: a synthesis of the whole cast, written by Claude ----------
 let sampleFn=null,mAbort=null,lastStory=null,lastAI=null;
 const mBox=document.getElementById('meaning'),mBtn=document.getElementById('mBtn'),mOut=document.getElementById('mOut'),mErr=document.getElementById('mErr'),qIn=document.getElementById('q');
@@ -388,15 +508,17 @@ function reveal(){loading(false);[mBox,storyBody].forEach(el=>{el.classList.remo
 async function runMeaning(){if(!sampleFn||!lastStory)return;
  resetMeaning();mBox.hidden=true;mOut.textContent='';storyBody.hidden=true;loading(true);
  mAbort=new AbortController();const sig=mAbort.signal,q=qIn.value.trim(),secs=buildSections();
- const prompt=`${GUIDE}\n\n${q?`The reader's question or intention: "${q}"\n\n`:''}${castText()}\n\nThe reading is laid out in these sections (id: what it covers):\n${secs.map(x=>`- ${x.id}: ${x.title} — ${x.plain}`).join('\n')}\n\nReturn JSON only, exactly this shape: {"summary": string, "sections": {"<id>": string}}.\n"summary": exactly two sentences giving the meaning of the entire cast as one message${q?', answering the reader\'s question':''}.\n"sections": one entry for every id listed above, each 2 to 3 sentences reading that part of the field in light of the whole cast, weaving the dice together rather than defining them one by one.`;
+ const prompt=`${GUIDE}\n\n${q?`The reader's question or intention: "${q}"\n\n`:''}${castText()}\n\nThe reading is laid out in these sections (id: what it covers):\n${secs.map(x=>`- ${x.id}: ${x.title} — ${x.plain}`).join('\n')}\n\n${(lastStory.targets||[]).length?`Marked on the box (in this order): ${lastStory.targets.map((g,i)=>`${i+1}. ${g.map(r=>r.face.label).join(' + ')}`).join('; ')}\n\n`:''}Return JSON only, exactly this shape: {"summary": string, "sections": {"<id>": string}, "marks": [string]}.\n"summary": exactly two sentences giving the meaning of the entire cast as one message${q?', answering the reader\'s question':''}.\n"sections": one entry for every id listed above, each 2 to 3 sentences reading that part of the field in light of the whole cast, weaving the dice together rather than defining them one by one.\n"marks": one short handwritten margin note per marked item above, in the same order, 1 to 3 words each, 4 only if the meaning truly needs it, naming what that cluster says together (like "Inner transformation" or "Peace and recognition"). Sentence case, no ending punctuation.`;
  try{let v;if(typeof sampleFn.json==='function'){v=await sampleFn.json(prompt,{signal:sig,cache:false});}
   else{const r=await sampleFn(prompt,{signal:sig,cache:false});const m=r.text.match(/\{[\s\S]*\}/);v=JSON.parse(m?m[0]:r.text);}
   if(sig.aborted)return;
   lastAI={summary:String(v&&v.summary||''),sections:{}};if(v&&v.sections&&typeof v.sections==='object')for(const k in v.sections)lastAI.sections[k]=String(v.sections[k]);
+  await finishMarks(Array.isArray(v&&v.marks)?v.marks:null);if(sig.aborted)return;
   paintAI();reveal();
   document.querySelectorAll('#storyBody .ai.wait').forEach(p=>{const sct=secs.find(x=>x.id==p.dataset.id);p.textContent=sct?sct.guide:'';p.classList.remove('wait');});
   mBtn.hidden=false;}
  catch(e){if(sig.aborted)return;
+  await finishMarks(null);if(sig.aborted)return;
   document.querySelectorAll('#storyBody .ai').forEach(p=>{const sct=secs.find(x=>x.id==p.dataset.id);p.textContent=sct?sct.guide:'';p.classList.remove('wait');});
   reveal();if(e&&e.code==='not_granted'){mBox.hidden=true;return;}
   mBox.hidden=false;mBtn.hidden=false;mErr.hidden=false;mErr.textContent=e&&e.code==='rate_limited'?'Too many readings at once. Wait a minute and try again.':'The reading could not be written right now. Try again.';}}
@@ -411,7 +533,7 @@ sideEl.addEventListener('click',e=>{if(LAND.matches&&!e.target.closest('#story')
 showBtn.addEventListener('click',()=>{sideEl.scrollTop=0;sheetOn();});
 function renderStory(res,groups,alone){
  lastStory={res,groups,alone};if(window.sheetReset)sheetReset();
- document.getElementById('storyBody').innerHTML=buildSections().map(x=>`<div class="sec"><h3>${esc(x.title)}</h3>${x.dice?`<p class="dl">${x.dice}</p>`:''}<p class="ai" data-id="${x.id}">${esc(x.guide)}</p></div>`).join('');
+ document.getElementById('storyBody').innerHTML=buildSections().map(x=>`<div class="sec"><div class="sech"><h3>${esc(x.title)}</h3><button class="secplay" type="button" aria-pressed="false" aria-label="Listen to this section">${PLAY_I}</button></div>${x.dice?`<p class="dl">${x.dice}</p>`:''}<p class="ai" data-id="${x.id}">${esc(x.guide)}</p></div>`).join('');
  paintAI();document.getElementById('story').hidden=false;document.body.classList.add('has-reading');}
 function render(res){
  const by={};res.forEach(r=>(by[r.zone.key]=by[r.zone.key]||[]).push(r));
@@ -428,13 +550,15 @@ function render(res){
  document.getElementById('groups').innerHTML=(groups.length?groups.map(g=>`<div class="group">${g.map(r=>esc(r.face.label)).join(' + ')}</div>`).join('')+'<p class="note">Dice that land near one another may form a connected message.</p>':'<p class="empty">No dice landed together this time.</p>')
   +(alone.length?`<p class="note"><b>Apart:</b> ${alone.map(r=>esc(r.face.label)).join(', ')}. Dice that land apart may represent separate influences.</p>`:'');}
 // Freeze the dice where they lie once the cast is read; thaw them for the next cast
-function freeze(on){dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
+function freeze(on){if(!on){clearMarks();if(typeof stopSpeak=='function'){stopSpeak();setVoice(false);}}dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
  if(on){b.type=CANNON.Body.STATIC;b.mass=0;}else{b.type=CANNON.Body.DYNAMIC;b.mass=1;}b.updateMassProperties();b.aabbNeedsUpdate=true;});}
 function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castBtns.forEach(b=>b.disabled=false);
  let res=dice.map(o=>{const p=o.body.position,tf=topFace(o.mesh.quaternion);
   return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:p.y>DS*.8,tilted:tf.tilt<.9};});
  res=res.filter(r=>!(r.kind=='sym'&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
- lastRes=res;render(res);runMeaning();statusEl.textContent='Read the field';
+ lastRes=res;render(res);
+ const ctr=res.filter(r=>r.zone.key=='circle');lastStory.targets=lastStory.groups.concat(lastStory.alone.slice().sort((a,b)=>(b.zone.key=='circle')-(a.zone.key=='circle')).map(r=>[r])).slice(0,8);startMarks(lastStory.targets);
+ if(sampleFn)runMeaning();else{storyBody.hidden=true;loading(true);const tok=MK;finishMarks(null).then(()=>{if(MK===tok)reveal();});}statusEl.textContent='Read the field';
  const inC=res.filter(r=>r.zone.key=='circle').map(r=>r.face.label).join(', ');
  let h=[];try{h=JSON.parse(localStorage.getItem('mmtc-casts2')||'[]');}catch(e){}
  h.unshift({t:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),line:inC?'Center circle: '+inC:'Center circle empty'});h=h.slice(0,8);
@@ -508,7 +632,8 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  dice.forEach(o=>{if(o.inWorld){o.mesh.position.copy(o.body.position);o.mesh.quaternion.copy(o.body.quaternion);}});
  if(rolling){const calm=dice.every(o=>o.body.velocity.length()<.08&&o.body.angularVelocity.length()<.12);
   still=calm?still+1:0;if(still>24||now-started>8000)settle();}
- renderer.render(scene,camera);}
+ if(headingOK)aimLight();sun.position.lerp(sunTarget,.08);
+ renderer.render(scene,camera);drawMarks(now);}
 requestAnimationFrame(loop);
 }
 }
