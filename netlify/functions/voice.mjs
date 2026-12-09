@@ -9,8 +9,8 @@ export default async (req) => {
   if (req.method !== 'POST') return new Response('', { status: 405 });
   const key = Netlify.env.get('GOOGLE_TTS_KEY');
   if (!key) return new Response('', { status: 503 });
-  let text = '';
-  try { text = String((await req.json()).text || '').replace(/\s+/g, ' ').trim().slice(0, 700); } catch { return new Response('', { status: 400 }); }
+  let text = '', ask = '';
+  try { const b = await req.json(); text = String(b.text || '').replace(/\s+/g, ' ').trim().slice(0, 700); ask = String(b.voice || ''); } catch { return new Response('', { status: 400 }); }
   if (!text) return new Response('', { status: 400 });
 
   const month = new Date().toISOString().slice(0, 7);
@@ -18,7 +18,8 @@ export default async (req) => {
   try { store = getStore({ name: 'voice-usage', consistency: 'strong' }); used = Number(await store.get(month)) || 0; } catch {}
   if (used + text.length > CAP) return new Response('', { status: 429 });
 
-  const voice = Netlify.env.get('TTS_VOICE') || 'en-US-Chirp3-HD-Aoede';
+  // a Chirp HD voice may be named per request (for trying voices); otherwise the set voice
+  const voice = /^[a-z]{2}-[A-Z]{2}-Chirp3-HD-[A-Za-z]+$/.test(ask) ? ask : (Netlify.env.get('TTS_VOICE') || 'ro-RO-Chirp3-HD-Charon');
   const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + encodeURIComponent(key), {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ input: { text }, voice: { languageCode: voice.split('-').slice(0, 2).join('-'), name: voice }, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.92 } }),
