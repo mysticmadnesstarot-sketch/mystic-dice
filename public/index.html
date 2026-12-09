@@ -478,9 +478,12 @@ function loopGeom(t,W,H){const h=DS*.66,pts=[];t.dice.forEach(r=>[[-h,-h],[h,-h]
    const tt=((a[0]-cx)*ey-(a[1]-cy)*ex)/den,u=((a[0]-cx)*dy-(a[1]-cy)*dx)/den;if(tt>0&&u>=-1e-6&&u<=1+1e-6)best=Math.max(best,tt);}return best;};
  // radii around the loop, smoothed so the line flows like one confident marker stroke
  const M=144,R=[];for(let i=0;i<M;i++){const th=t.th0+Math.PI*2*i/M;R.push(ray(Math.cos(th),Math.sin(th))+pad);}
- {const c=R.slice();for(let i=0;i<M;i++){let mx=0;const dil=Math.round((6+(t.round||0)*(1-.8*(t.crowd||0))*16)*(t.tight==null?1:t.tight));for(let k=-dil;k<=dil;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
- for(let pass=0,np=4+Math.round((t.round||0)*(1-.8*(t.crowd||0))*10);pass<np;pass++){const c=R.slice();for(let i=0;i<M;i++){let sm=0;for(let k=-2;k<=2;k++)sm+=c[(i+k+M)%M];R[i]=sm/5;}}
- if(t.dice.length===1){const mx=Math.max(...R),k=(t.cb||.8)*(1-(t.crowd||0));for(let i=0;i<M;i++)R[i]=R[i]*(1-k)+mx*k;} // a lone die gets a near-circle
+ {const c=R.slice();for(let i=0;i<M;i++){let mx=0;const dil=Math.round((6+(t.round||0)*16)*(t.tight==null?1:t.tight));for(let k=-dil;k<=dil;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
+ for(let pass=0,np=4+Math.round((t.round||0)*10);pass<np;pass++){const c=R.slice();for(let i=0;i<M;i++){let sm=0;for(let k=-2;k<=2;k++)sm+=c[(i+k+M)%M];R[i]=sm/5;}}
+ if(t.dice.length===1){const mx=Math.max(...R),k=t.cb||.8;for(let i=0;i<M;i++)R[i]=R[i]*(1-k)+mx*k;}
+ if((t.crowd||0)>0&&t.nbAng!=null){const Rh=[];for(let i=0;i<M;i++){const th=t.th0+Math.PI*2*i/M;Rh.push(ray(Math.cos(th),Math.sin(th))+pad*.7);}
+  for(let pass=0;pass<3;pass++){const c=Rh.slice();for(let i=0;i<M;i++)Rh[i]=Math.max(c[i],(c[(i+M-1)%M]+c[i]+c[(i+1)%M])/3);}
+  for(let i=0;i<M;i++){const th=t.th0+Math.PI*2*i/M,f=Math.pow(Math.max(0,Math.cos(th-t.nbAng)),2)*t.crowd*.85;R[i]=R[i]*(1-f)+Rh[i]*f;}} // a lone die gets a near-circle
  for(let i=0;i<=N;i++){const th=t.th0+(t.dir||1)*span*i/N,f=(((th-t.th0)/(Math.PI*2))%1+1)%1*M+(th<t.th0?0:0),i0=Math.floor(f),fr=f-i0,rb=R[i0%M]*(1-fr)+R[(i0+1)%M]*fr,
   cw=t.crowd||0,w=1+(t.amp||1)*(1-.5*cw)*(.048*Math.sin(2*th+t.a)+.03*Math.sin(3*th+t.b)+.012*Math.sin(4*th+t.c))+((t.sq||0)+cw*.1)*Math.cos(2*(th-(cw>0&&t.nbAng!=null?t.nbAng+Math.PI/2:(t.sqA||0)))),r=rb*w+pad*t.ov*(1-.6*cw)*i/N,x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r;
   P.push([x,y]);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
