@@ -53,6 +53,7 @@ body.await-read #readBtn{display:block}
 body.await-read #story,body.await-read #showReading{display:none!important}
 @media (orientation:landscape) and (pointer:coarse){body.await-read .side{pointer-events:none}}
 .sech{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.sech h3{flex:1}
+.secplay{display:none!important} /* voice is for the summary only */
 .secplay{flex:none;width:30px;height:30px;min-height:30px;padding:0;border-radius:99px;display:grid;place-items:center;background:transparent;color:var(--soft);border:1px solid var(--line)}
 .secplay svg{width:12px;height:12px}.secplay[aria-pressed="true"]{background:#5A4A78;border-color:#5A4A78;color:#fff}
 .voicebar[hidden]{display:none!important}
@@ -355,7 +356,12 @@ if(window.claude&&claude.use)claude.use('tts').then(t=>{if(t){TTS=t;voiceBtn.hid
 let voiceLock=null;if(SS)SS.addEventListener&&SS.addEventListener('voiceschanged',()=>{if(!voiceLock)voiceLock=pickVoice0();});
 function pickVoice(){if(!voiceLock)voiceLock=pickVoice0();return voiceLock;} // one voice for the whole reading
 function pickVoice0(){const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)),sc=v=>(/(premium|enhanced|natural|neural)/i.test(v.name)?10:0)+(/(Daniel|Arthur|Google UK English Male|Guy|Davis|Evan|Aaron|Reed)/.test(v.name)?6:0)+(/en-GB/i.test(v.lang)?1:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]||null;}
-function stopSpeak(){try{TTS&&TTS.stop();}catch(e){}try{SS&&SS.cancel();}catch(e){}}
+// on the public site the summary is spoken by a Google voice (via /api/voice); the phone's voice is the fallback
+const GVOICE=!window.claude&&/mysticmadnesstarot\.com$|netlify\.app$/.test(location.hostname);let gSrc=null;
+async function googleSpeak(text,done){const r=await fetch('/api/voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw new Error('voice '+r.status);
+ const {audio}=await r.json(),bin=atob(audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+ wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);const s=actx.createBufferSource();s.buffer=ab;s.connect(actx.destination);s.onended=done;s.start();gSrc=s;}
+function stopSpeak(){if(gSrc){try{gSrc.onended=null;gSrc.stop();}catch(e){}gSrc=null;}try{TTS&&TTS.stop();}catch(e){}try{SS&&SS.cancel();}catch(e){}}
 function say(t,v){const u=new SpeechSynthesisUtterance(t);v=v||pickVoice();if(v){u.voice=v;u.lang=v.lang;}u.rate=.86;u.pitch=.82;SS.speak(u);return u;} // slower and lower: closer to a fortune teller
 function unlockVoice(){if(voiceUnlocked||!SS)return;voiceUnlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u);}catch(e){}}
 let playing=null; // the listen button whose text is being read
@@ -364,7 +370,8 @@ function setPlaying(btn){playing=btn;voiceOn=!!btn;const main=btn===voiceBtn;
  document.querySelectorAll('.secplay').forEach(b=>{const on=b===btn;b.innerHTML=on?STOP_I:PLAY_I;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop':'Listen to this section');});}
 function setVoice(on){if(!on)setPlaying(null);}
 function secParts(sec){const h=sec.querySelector('h3'),p=sec.querySelector('.ai'),out=[];if(h)out.push(h.textContent.replace(/\s*·\s*/g,', ')+'.');if(p&&p.textContent.trim())out.push(p.textContent.trim());return out;}
-function speakParts(parts,btn){stopSpeak();if(!parts.length||(!SS&&!TTS)){setPlaying(null);return;}voiceUnlocked=true;setPlaying(btn);const done=()=>{if(playing===btn)setPlaying(null);};
+function speakParts(parts,btn){stopSpeak();if(!parts.length||(!SS&&!TTS&&!GVOICE)){setPlaying(null);return;}voiceUnlocked=true;setPlaying(btn);const done=()=>{if(playing===btn)setPlaying(null);};
+ if(GVOICE&&!speakParts.gFail){wakeAudio();googleSpeak(parts.join(' '),done).catch(()=>{speakParts.gFail=true;if(playing===btn)speakParts(parts,btn);});return;}
  if(TTS){TTS.speak(parts.map(text=>({text:text.slice(0,2000),...VOICE}))).then(done,e=>{done();if(e&&e.code==='not_granted'){TTS=null;}});return;}
  const v=pickVoice();parts.forEach((t,k)=>{const u=say(t,v);if(k==parts.length-1){u.onend=done;u.onerror=done;}});} // one utterance per part: some browsers cut off long ones
 function speakReading(){if(!document.body.classList.contains('has-reading')||storyBody.hidden){setPlaying(null);return;}const parts=[];
@@ -585,7 +592,7 @@ function reveal(){loading(false);const rb=document.getElementById('reread');if(r
 async function runMeaning(){if(!sampleFn||!lastStory)return;
  resetMeaning();mBox.hidden=true;mOut.textContent='';storyBody.hidden=true;loading(true);
  mAbort=new AbortController();const sig=mAbort.signal,q=qIn.value.trim(),secs=buildSections();
- const prompt=`${GUIDE}\n\n${q?`The reader's question or intention: "${q}"\n\n`:''}${castText()}\n\nThe reading is laid out in these sections (id: what it covers):\n${secs.map(x=>`- ${x.id}: ${x.title} — ${x.plain}`).join('\n')}\n\n${(lastStory.targets||[]).length?`Marked on the box (in this order): ${lastStory.targets.map((g,i)=>`${i+1}. ${g.map(r=>r.face.label).join(' + ')}`).join('; ')}\n\n`:''}Return JSON only, exactly this shape: {"summary": string, "sections": {"<id>": string}, "marks": [string]}.\n"summary": exactly two sentences giving the meaning of the entire cast as one message${q?', answering the reader\'s question':''}.\n"sections": one entry for every id listed above, each 2 to 3 sentences reading that part of the field in light of the whole cast, weaving the dice together rather than defining them one by one.\n"marks": one short handwritten margin note per marked item above, in the same order, 1 to 3 words each, 4 only if the meaning truly needs it, naming what that cluster says together (like "Inner transformation" or "Peace and recognition"). Sentence case, no ending punctuation.`;
+ const prompt=`${GUIDE}\n\n${q?`The reader's question or intention: "${q}"\n\n`:''}${castText()}\n\nThe reading is laid out in these sections (id: what it covers):\n${secs.map(x=>`- ${x.id}: ${x.title} — ${x.plain}`).join('\n')}\n\n${(lastStory.targets||[]).length?`Marked on the box (in this order): ${lastStory.targets.map((g,i)=>`${i+1}. ${g.map(r=>r.face.label).join(' + ')}`).join('; ')}\n\n`:''}Return JSON only, exactly this shape: {"summary": string, "sections": {"<id>": string}, "marks": [string]}.\n"summary": exactly two sentences giving the meaning of the entire cast as one message${q?', answering the reader\'s question':''}.\n"sections": one entry for every id listed above, each 3 to 5 sentences reading that part of the field in light of the whole cast, weaving the dice together rather than defining them one by one.\n"marks": one short handwritten margin note per marked item above, in the same order, 1 to 3 words each, 4 only if the meaning truly needs it, naming what that cluster says together (like "Inner transformation" or "Peace and recognition"). Sentence case, no ending punctuation.`;
  try{let v;if(typeof sampleFn.json==='function'){v=await sampleFn.json(prompt,{signal:sig,cache:false});}
   else{const r=await sampleFn(prompt,{signal:sig,cache:false});const m=r.text.match(/\{[\s\S]*\}/);v=JSON.parse(m?m[0]:r.text);}
   if(sig.aborted)return;

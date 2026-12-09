@@ -1,0 +1,32 @@
+// Speaks the reading's summary with a Google voice. Keeps the key on the server.
+// GOOGLE_TTS_KEY in Netlify. Optional: TTS_VOICE (e.g. en-US-Chirp3-HD-Aoede), TTS_MONTHLY_CHARS (default 900000).
+// Stays under the monthly free allowance: past the cap it answers 429 and the page uses the phone's voice.
+import { getStore } from '@netlify/blobs';
+
+const CAP = Number(Netlify.env.get('TTS_MONTHLY_CHARS') || 900000);
+
+export default async (req) => {
+  if (req.method !== 'POST') return new Response('', { status: 405 });
+  const key = Netlify.env.get('GOOGLE_TTS_KEY');
+  if (!key) return new Response('', { status: 503 });
+  let text = '';
+  try { text = String((await req.json()).text || '').replace(/\s+/g, ' ').trim().slice(0, 700); } catch { return new Response('', { status: 400 }); }
+  if (!text) return new Response('', { status: 400 });
+
+  const month = new Date().toISOString().slice(0, 7);
+  let store = null, used = 0;
+  try { store = getStore({ name: 'voice-usage', consistency: 'strong' }); used = Number(await store.get(month)) || 0; } catch {}
+  if (used + text.length > CAP) return new Response('', { status: 429 });
+
+  const voice = Netlify.env.get('TTS_VOICE') || 'en-US-Chirp3-HD-Aoede';
+  const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + encodeURIComponent(key), {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ input: { text }, voice: { languageCode: voice.split('-').slice(0, 2).join('-'), name: voice }, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.92 } }),
+  });
+  if (!r.ok) return new Response('', { status: 502 });
+  const j = await r.json();
+  if (store) { try { await store.set(month, String(used + text.length)); } catch {} }
+  return Response.json({ audio: j.audioContent });
+};
+
+export const config = { path: '/api/voice' };
