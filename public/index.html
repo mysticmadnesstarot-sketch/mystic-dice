@@ -478,11 +478,11 @@ function loopGeom(t,W,H){const h=DS*.66,pts=[];t.dice.forEach(r=>[[-h,-h],[h,-h]
    const tt=((a[0]-cx)*ey-(a[1]-cy)*ex)/den,u=((a[0]-cx)*dy-(a[1]-cy)*dx)/den;if(tt>0&&u>=-1e-6&&u<=1+1e-6)best=Math.max(best,tt);}return best;};
  // radii around the loop, smoothed so the line flows like one confident marker stroke
  const M=144,R=[];for(let i=0;i<M;i++){const th=t.th0+Math.PI*2*i/M;R.push(ray(Math.cos(th),Math.sin(th))+pad);}
- {const c=R.slice();for(let i=0;i<M;i++){let mx=0;const dil=Math.round((6+(t.round||0)*16)*(t.tight==null?1:t.tight));for(let k=-dil;k<=dil;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
- for(let pass=0,np=4+Math.round((t.round||0)*10);pass<np;pass++){const c=R.slice();for(let i=0;i<M;i++){let sm=0;for(let k=-2;k<=2;k++)sm+=c[(i+k+M)%M];R[i]=sm/5;}}
- if(t.e&&t.e.length===1){const mx=Math.max(...R);for(let i=0;i<M;i++)R[i]=R[i]*.2+mx*.8;} // a lone die gets a near-circle
+ {const c=R.slice();for(let i=0;i<M;i++){let mx=0;const dil=Math.round((6+(t.round||0)*(1-.8*(t.crowd||0))*16)*(t.tight==null?1:t.tight));for(let k=-dil;k<=dil;k++)mx=Math.max(mx,c[(i+k+M)%M]);R[i]=mx;}} // widen first so smoothing never cuts a die
+ for(let pass=0,np=4+Math.round((t.round||0)*(1-.8*(t.crowd||0))*10);pass<np;pass++){const c=R.slice();for(let i=0;i<M;i++){let sm=0;for(let k=-2;k<=2;k++)sm+=c[(i+k+M)%M];R[i]=sm/5;}}
+ if(t.dice.length===1){const mx=Math.max(...R),k=.8*(1-(t.crowd||0));for(let i=0;i<M;i++)R[i]=R[i]*(1-k)+mx*k;} // a lone die gets a near-circle
  for(let i=0;i<=N;i++){const th=t.th0+(t.dir||1)*span*i/N,f=(((th-t.th0)/(Math.PI*2))%1+1)%1*M+(th<t.th0?0:0),i0=Math.floor(f),fr=f-i0,rb=R[i0%M]*(1-fr)+R[(i0+1)%M]*fr,
-  w=1+(t.amp||1)*(.048*Math.sin(2*th+t.a)+.03*Math.sin(3*th+t.b)+.012*Math.sin(4*th+t.c))+(t.sq||0)*Math.cos(2*(th-(t.sqA||0))),r=rb*w+pad*t.ov*i/N,x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r;
+  cw=t.crowd||0,w=1+(t.amp||1)*(1-.5*cw)*(.048*Math.sin(2*th+t.a)+.03*Math.sin(3*th+t.b)+.012*Math.sin(4*th+t.c))+((t.sq||0)+cw*.1)*Math.cos(2*(th-(cw>0&&t.nbAng!=null?t.nbAng+Math.PI/2:(t.sqA||0)))),r=rb*w+pad*t.ov*(1-.6*cw)*i/N,x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r;
   P.push([x,y]);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
  return{P,cx,cy,die,box:[x0,y0,x1,y1]};}
 // where a note can sit: around its loop, inside the box view, clear of other notes, loops and the on-screen buttons
@@ -506,7 +506,7 @@ function drawMarks(now){if(!MK)return;const dpr=Math.min(devicePixelRatio,2),W=M
  if(MK.done&&mkSize==sz)return;if(mk.width!=W||mk.height!=H){mk.width=W;mk.height=H;(MK.emojis||[]).forEach(e=>e.pos=null);}mkSize=sz;
  const t=now-MK.t0,n=MK.targets.length,loopsEnd=MK.targets.reduce((m,tg)=>Math.max(m,tg.at+tg.dur),0);
  mg.clearRect(0,0,W,H);mg.lineCap='round';mg.lineJoin='round';mg.strokeStyle=mg.fillStyle='#f7f2e8';mg.shadowColor='rgba(0,0,0,.55)';mg.shadowBlur=5*dpr;mg.lineWidth=Math.max(2.6*dpr,W/170);
- MK.targets.forEach(t=>{let g=1e9;MK.targets.forEach(o=>{if(o!==t)t.dice.forEach(a=>o.dice.forEach(b=>{g=Math.min(g,Math.hypot(a.x-b.x,a.z-b.z));}));});t.tight=Math.max(.7,Math.min(1,.55+(g-DS)/(DS*2.4)));}); // close neighbours: hug tighter
+ MK.targets.forEach(t=>{let g=1e9,na=null,nb=null;MK.targets.forEach(o=>{if(o!==t)t.dice.forEach(a=>o.dice.forEach(b=>{const d=Math.hypot(a.x-b.x,a.z-b.z);if(d<g){g=d;na=a;nb=b;}}));});t.tight=Math.max(.7,Math.min(1,.55+(g-DS)/(DS*2.4)));t.crowd=Math.max(0,Math.min(1,1-(g-DS)/(DS*1.5)));if(na){const p=scr(na.x,DS,na.z,W,H),q=scr(nb.x,DS,nb.z,W,H);t.nbAng=Math.atan2(q[1]-p[1],q[0]-p[0]);}else t.nbAng=null;}); // close neighbours: hug tighter
  const G=MK.targets.map(tg=>loopGeom(tg,W,H));
  // keep loops inside the box view
  {const mg0=6*dpr,dieB=t=>t.dice.map(r=>{const p=scr(r.x,DS,r.z,W,H),h=Math.abs(scr(r.x+DS*.62,DS,r.z,W,H)[0]-p[0]);return[p[0]-h,p[1]-h,p[0]+h,p[1]+h];}),AB=MK.targets.map(dieB);
