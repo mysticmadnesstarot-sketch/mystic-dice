@@ -560,10 +560,9 @@ qIn.addEventListener('input',()=>{try{localStorage.setItem('mmtc-q',qIn.value);}
 if(window.claude&&claude.use)claude.use('sample').then(f=>{sampleFn=f||libSample;if(f&&lastStory&&!lastAI)runMeaning();}).catch(()=>{});
 // On the public site, readings come from our own small server function (it holds the API key);
 // if it is not set up, out of budget or down, the library writes the reading instead
-if(!window.claude&&/mysticmadnesstarot\.com$|netlify\.app$/.test(location.hostname))sampleFn={json:async(prompt,{signal}={})=>{
+if(!window.claude)sampleFn={json:async(prompt,{signal}={})=>{
  const r=await fetch('/api/reading',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(castPayload()),signal});
  if(!r.ok)throw new Error('reading '+r.status);const j=await r.json();if(!j||!j.reading)throw new Error('empty');readingInfo=j;return j.reading;}};
-else if(!window.claude)sampleFn=libSample;
 function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
 // The breakdown's sections; each becomes a header over Claude's reading of that part of the field
 function buildSections(){const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[],names=a=>list(a.map(r=>esc(r.face.label)));
