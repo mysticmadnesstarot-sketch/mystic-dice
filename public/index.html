@@ -452,7 +452,7 @@ if(window.MMTC_FONT&&window.FontFace){try{new FontFace('MMTC Hand',`url(${MMTC_F
 let MK=null,mkSize='';
 const LOOP_GAP=1300,LOOP_DUR=2200,LBL_GAP=750,ARROW_DUR=600,TEXT_DUR=1100;
 function seeded(s){s=s%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647;}
-function startMarks(targets){MK={t0:performance.now(),targets:targets.slice(0,8).map((d,i)=>{const r=seeded(Math.floor(d[0].x*997+d[0].z*131+i*71)+99);return{dice:d,dur:d.length>1?LOOP_DUR:LOOP_DUR*.65,gap:d.length>1?LOOP_GAP:LOOP_GAP*.55,a:r()*6.3,b:r()*6.3,c:r()*6.3,th0:r()*6.3,ov:.15+r()*.6,bow:r()<.5?1:-1,dir:r()<.5?1:-1,run:.15+r()*.7,sq:d.length>1?.02+r()*.12:.06+r()*.09,sqA:r()*3.1,amp:d.length>1?.5+r()*1.05:.5+r()*.5,padK:.75+r()*.6,round:d.length>1?.28+r()*.44:.62+r()*.3,cb:.65+r()*.25};}),labels:null,tl:0,done:false,res:null,prom:null};let at=0;MK.targets.forEach(t=>{t.at=at;at+=t.gap;});mkSize='';}
+function startMarks(targets){MK={t0:performance.now(),targets:targets.slice(0,14).map((d,i)=>{const r=seeded(Math.floor(d[0].x*997+d[0].z*131+i*71)+99);return{dice:d,dur:d.length>1?LOOP_DUR:LOOP_DUR*.65,gap:d.length>1?LOOP_GAP:LOOP_GAP*.55,a:r()*6.3,b:r()*6.3,c:r()*6.3,th0:r()*6.3,ov:.15+r()*.6,bow:r()<.5?1:-1,dir:r()<.5?1:-1,run:.15+r()*.7,sq:d.length>1?.02+r()*.12:.06+r()*.09,sqA:r()*3.1,amp:d.length>1?.5+r()*1.05:.5+r()*.5,padK:.75+r()*.6,round:d.length>1?.28+r()*.44:.62+r()*.3,cb:.65+r()*.25};}),labels:null,tl:0,done:false,res:null,prom:null};let at=0;MK.targets.forEach(t=>{t.at=at;at+=t.gap;});mkSize='';}
 // emojis from the summary, each set beside (or between) the dice its sentence is about
 const r0=e=>e.dice[0];
 // draws an emoji as a flat white glyph (its colours replaced by the marker colour)
@@ -657,7 +657,7 @@ function settle(){document.body.classList.remove('casting');freeze(true);rolling
   return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:p.y>DS*.8,tilted:tf.tilt<.9};});
  res=res.filter(r=>!(r.kind=='sym'&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
  lastRes=res;render(res);
- const ctr=res.filter(r=>r.zone.key=='circle');lastStory.targets=lastStory.groups.concat(lastStory.alone.slice().sort((a,b)=>(b.zone.key=='circle')-(a.zone.key=='circle')).map(r=>[r])).slice(0,8).sort((p,q)=>p.reduce((t,r)=>t+r.x,0)/p.length-q.reduce((t,r)=>t+r.x,0)/q.length);openReadGate(); // circle and annotate left to right
+ const ctr=res.filter(r=>r.zone.key=='circle');lastStory.targets=lastStory.groups.concat(lastStory.alone.slice().sort((a,b)=>(b.zone.key=='circle')-(a.zone.key=='circle')).map(r=>[r])).sort((p,q)=>p.reduce((t,r)=>t+r.x,0)/p.length-q.reduce((t,r)=>t+r.x,0)/q.length);openReadGate(); // circle and annotate left to right
 
  if(sampleFn)runMeaning();else{storyBody.hidden=true;loading(true);const g=readTok;readGate.then(()=>{if(g!==readTok)return;const tok=MK;finishMarks(null).then(()=>{if(MK===tok)reveal();});});}statusEl.textContent='Read the field';
  const inC=res.filter(r=>r.zone.key=='circle').map(r=>r.face.label).join(', ');

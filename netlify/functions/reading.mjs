@@ -19,7 +19,7 @@ const LIB={Hero:['courage','stepping forward to meet what is yours to face'],Gui
 
 const S = (x, n = 200) => String(x == null ? '' : x).slice(0, n);
 const dice = (a) => (Array.isArray(a) ? a.slice(0, 14).map((d) => ({ label: S(d && d.label, 40), meaning: S(d && d.meaning, 160) })) : []);
-const groupsOf = (a) => (Array.isArray(a) ? a.slice(0, 10).map(dice) : []);
+const groupsOf = (a) => (Array.isArray(a) ? a.slice(0, 14).map(dice) : []);
 function clean(b) {
   return {
     q: S(b.q, 200), frame: (Array.isArray(b.frame) ? b.frame : ['Past', 'Present', 'Future']).slice(0, 3).map((x) => S(x, 20)),
