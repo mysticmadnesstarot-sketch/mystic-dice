@@ -692,7 +692,9 @@ const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice
  qi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qi.blur();}});
  qi.addEventListener('change',()=>{if(qi.value.trim()!==was){was=qi.value.trim();reread();}});
  qx.addEventListener('click',()=>{const had=qi.value.trim();qi.value='';sync();if(had){was='';reread();}else qi.focus();});
- addEventListener('pageshow',sync);document.getElementById('again').addEventListener('click',sync);sync();}
+ addEventListener('pageshow',sync);document.getElementById('again').addEventListener('click',sync);sync();
+ // a tap anywhere else (the box included) lets go of the field and puts the keyboard away
+ addEventListener('pointerdown',e=>{if(document.activeElement===qi&&!e.target.closest('.qbox'))qi.blur();},{capture:true});}
 // tap the mic to speak the question; the phone's own dictation fills the field
 {const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('qmic'),qi=document.getElementById('q');
  if(SR&&mic){mic.hidden=false;let rec=null;
