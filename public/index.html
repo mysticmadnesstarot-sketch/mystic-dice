@@ -65,7 +65,7 @@ body.await-read #story,body.await-read #showReading{display:none!important}
 /* while the dice are in motion everything below the box fades away; the question only belongs before a cast */
 .side>*{transition:opacity .45s ease}
 body.casting .side>*:not(#story):not(.controls){opacity:0;pointer-events:none}
-body.has-reading .qbox{display:none}
+body.has-reading:not(.asked) .qbox{display:none}
 /* one button: Cast until a reading is up, then Clear in its place */
 body.has-reading #cast,body.has-reading #fcast,body:not(.has-reading) #again,body:not(.has-reading) #fclear{display:none!important}
 .side{padding:14px max(4vw,14px) 40px}
@@ -136,7 +136,8 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 <style>
 .qbox{margin:0 0 14px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.qwrap{position:relative}.qwrap input{padding-right:52px!important}
+.qwrap{position:relative}.qwrap input{padding-right:92px!important}
+#qclr{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:99px;background:transparent;color:var(--soft);display:grid;place-items:center}#qclr[hidden]{display:none}#qclr svg{width:18px;height:18px}
 #qmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:99px;background:transparent;color:var(--soft);display:grid;place-items:center}#qmic[hidden]{display:none}#qmic svg{width:20px;height:20px}
 #qmic.on{background:#3d7a3e;color:#fff;animation:micP 1.2s ease-in-out infinite}@keyframes micP{50%{box-shadow:0 0 0 6px rgb(61 122 62/.25)}}
 .qbox input{width:100%;font:16px Figtree,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
@@ -151,7 +152,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #mErr{color:#b3412e;font-size:14px;margin:8px 0 0}
 #story h2.sub{font-size:18px}
 </style>
-<div class="qbox"><label for="q" class="vh">Your question or intention</label><div class="qwrap"><input id="q" maxlength="200" autocomplete="off" placeholder="Ask a question (optional)" enterkeyhint="done"><button id="qmic" type="button" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
+<div class="qbox"><label for="q" class="vh">Your question or intention</label><div class="qwrap"><input id="q" maxlength="200" autocomplete="off" placeholder="Ask a question (optional)" enterkeyhint="done"><button id="qclr" type="button" aria-label="Clear the question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="qmic" type="button" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
 <div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <button id="showReading" type="button">Show reading</button>
 <section id="story" hidden>
@@ -627,7 +628,7 @@ showBtn.addEventListener('click',()=>{sideEl.scrollTop=0;sheetOn();});
 function renderStory(res,groups,alone){
  lastStory={res,groups,alone};if(window.sheetReset)sheetReset();
  document.getElementById('storyBody').innerHTML=buildSections().map(x=>`<div class="sec"><div class="sech"><h3>${esc(x.title)}</h3><button class="secplay" type="button" aria-pressed="false" aria-label="Listen to this section">${PLAY_I}</button></div>${x.dice?`<p class="dl">${x.dice}</p>`:''}<p class="ai" data-id="${x.id}">${esc(x.guide)}</p></div>`).join('');
- paintAI();document.getElementById('story').hidden=false;document.body.classList.add('has-reading');}
+ paintAI();document.getElementById('story').hidden=false;document.body.classList.add('has-reading');if(qIn&&qIn.value.trim())document.body.classList.add('asked');}
 function render(res){
  const by={};res.forEach(r=>(by[r.zone.key]=by[r.zone.key]||[]).push(r));
  let html=ZORDER.filter(z=>by[z]).map(z=>{const[t,m]=zoneTitle(z);return`<div class="zone"><h3>${esc(t)}</h3><p class="zm">${esc(m)}</p><div class="chips">${by[z].map(chip).join('')}</div></div>`;}).join('');
@@ -682,17 +683,25 @@ howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();
 
 showHow(true); // every visit opens on the how-to // float above the reading overlay
 const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice.forEach(o=>{o.mesh.visible=false;if(o.inWorld){world.removeBody(o.body);o.inWorld=false;}});
- document.body.classList.remove('has-reading');document.getElementById('story').hidden=true;resetMeaning();lastStory=null;sheetOff(true);rolling=false;lastRes=null;castBtns.forEach(b=>b.disabled=false);statusEl.textContent='Press and hold in the box to gather the dice';
+ document.body.classList.remove('has-reading','asked');document.getElementById('story').hidden=true;resetMeaning();lastStory=null;sheetOff(true);rolling=false;lastRes=null;castBtns.forEach(b=>b.disabled=false);statusEl.textContent='Press and hold in the box to gather the dice';
  document.getElementById('read').innerHTML='<p class="empty">Cast to see what lands.</p>';document.getElementById('groups').innerHTML='<p class="empty">Begin with the groupings. Dice that land near one another may form a connected message.</p>';};
+// the question: an X clears it; changing it while a reading is open reads the cast again
+{const qi=document.getElementById('q'),qx=document.getElementById('qclr'),sync=()=>{qx.hidden=!qi.value;};
+ const reread=()=>{const b=document.body.classList;if(!lastStory||!b.contains('has-reading')||b.contains('await-read'))return;const tg=lastStory.targets;stopSpeak();setVoice(false);clearMarks();lastAI=null;lastStory.targets=tg;startMarks(tg||[]);runMeaning();};
+ let was='';qi.addEventListener('focus',()=>{was=qi.value.trim();});qi.addEventListener('input',sync);
+ qi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qi.blur();}});
+ qi.addEventListener('change',()=>{if(qi.value.trim()!==was){was=qi.value.trim();reread();}});
+ qx.addEventListener('click',()=>{const had=qi.value.trim();qi.value='';sync();if(had){was='';reread();}else qi.focus();});
+ addEventListener('pageshow',sync);document.getElementById('again').addEventListener('click',sync);sync();}
 // tap the mic to speak the question; the phone's own dictation fills the field
 {const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('qmic'),qi=document.getElementById('q');
  if(SR&&mic){mic.hidden=false;let rec=null;
   mic.addEventListener('click',()=>{if(rec){rec.stop();return;}try{rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.maxAlternatives=1;
-   rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;qi.value=t.slice(0,200);};
+   rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;qi.value=t.slice(0,200);qi.dispatchEvent(new Event('input'));};
    rec.onend=()=>{rec=null;mic.classList.remove('on');mic.setAttribute('aria-label','Speak your question');};rec.onerror=()=>{};
    mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');rec.start();}catch(e){rec=null;mic.classList.remove('on');}});}}
-const freshStart=()=>{clearAll();document.getElementById('q').value='';showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
-document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
+const freshStart=()=>{clearAll();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
+document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
 // ---------- Hold to gather: dice follow the pointer, jumble while held, roll on release ----------
 const cv=renderer.domElement,ray=new THREE.Raycaster(),holdPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),hitV=new THREE.Vector3(),ndc=new THREE.Vector2();
 let holding=false,pid=null,tgt={x:0,z:0},trail=[],jitT=0,energy=0,lastE=0,lastDir=null,spin=0; // energy 0..1: wound up only by moving, most by swirling
