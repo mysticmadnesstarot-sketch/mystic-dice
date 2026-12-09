@@ -140,6 +140,8 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 </style>
 <div class="qbox"><label for="q">Your question or intention (optional, before you cast)</label>
 <input id="q" maxlength="200" placeholder="What am I not seeing about this situation?"></div>
+<div class="frames" role="group" aria-label="Read the columns as"><span>Read left to right as</span>
+<button data-f="0" aria-pressed="true">Past · Present · Future</button><button data-f="1" aria-pressed="false">Field · Advice · Outcome</button><button data-f="2" aria-pressed="false">Mind · Body · Spirit</button><button id="reread" type="button" aria-label="Read this cast again" title="Read again" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>
 <button id="showReading" type="button">Show reading</button>
 <section id="story" hidden>
 <style>
@@ -160,6 +162,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 <style>
 .frames{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--soft)}
 .frames button{min-height:40px;padding:0 12px;font-size:14px;border-radius:99px}
+.frames #reread{width:40px;padding:0;display:grid;place-items:center}.frames #reread svg{width:18px;height:18px}.frames #reread[hidden]{display:none}
 .frames button[aria-pressed=true]{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -179,8 +182,7 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 .empty{color:var(--soft)}
 .hist li{margin:6px 0;font-size:14px}.hist{padding-left:18px;margin:0}
 </style>
-<div class="frames" role="group" aria-label="Read the columns as"><span>Read left to right as</span>
-<button data-f="0" aria-pressed="true">Past · Present · Future</button><button data-f="1" aria-pressed="false">Field · Advice · Outcome</button><button data-f="2" aria-pressed="false">Mind · Body · Spirit</button></div>
+
 <div hidden><div id="read"></div><div id="groups"></div><ol id="hist"></ol></div>
 <style>
 .foot{margin:22px 0 4px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
@@ -188,6 +190,14 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 .foot a{color:var(--accent);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .foot a:hover{text-decoration:underline}
 </style>
+<style>
+.shop{margin:26px 0 0}.shop h2{font-family:var(--serif,Georgia,serif);font-size:20px;margin:0 0 4px}.shop p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.prow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.pcard{flex:0 0 min(62%,220px);scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:8px 8px 12px;background:var(--card,transparent)}
+.pcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:rgb(127 127 127/.12)}
+.pcard b{font-size:15px;line-height:1.25;margin-top:4px}.pcard span{font-size:13px;color:var(--soft)}
+</style>
+<section class="shop" aria-label="Shop the real thing"><h2>Hold the real thing</h2><p>Our dice, tiles and decks, off the screen and in your hands.</p><div class="prow"><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/arcane-divination-dice-set-handcrafted-wooden-oracle-dice-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810639078-SV8EWWYG4M4AP63KFX07/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Ffe90b4%2F8607043235%2Fil_fullxfull.8607043235_phnu.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Visions of the Arcane Dice Box Set</b><span>The real set you just cast</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/zodiac-divination-dice-set-wood-handcrafted-celestial-oracle-dice-for-tarot-ritual-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/c0d1b485-12b4-4e73-b826-1524301e04c3/Dice+and+box.png?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Zodiac Divination Dice Box Set</b><span>Celestial dice and casting box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/tarot-dice-box-set?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/3b00bce5-d1c8-489d-8282-1acb21389162/ListingImage+2.jpeg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Tarot Dice Box Set</b><span>Engraved tarot dice, clear lid box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/celestial-tile-set-astrology-gift-wooden-tarot-deck-zodiac-divination-kit-moon-phase-reading-oracle-tiles-witchy-gift-33-wood-tiles-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810666305-3X62Z057ISAT72H2VVRH/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Fb2372d%2F8580716342%2Fil_fullxfull.8580716342_cxzc.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Celestial Divination Tiles</b><span>33 engraved wood tiles</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/wooden-tarot-cards-set-engraved-major-arcana-22-pieces-handmade-animal-arcana-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810655677-NP2F05YRK5GNSP2L5CE1/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F59fcd0%2F8580241656%2Fil_fullxfull.8580241656_fgtl.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Animal Arcana Tarot Tiles</b><span>The Major Arcana in wood</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/journey-to-oz-wonderland-tarot-deck-pocket-edition-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810689322-5QL2YZCMQSERUP908MUJ/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F064487%2F7781734654%2Fil_fullxfull.7781734654_s9jw.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Journey to Oz &amp; Wonderland Tarot</b><span>Our original art deck, pocket edition</span></a></div></section>
 <footer class="foot"><span class="mark">Mystic Madness Tarot Co.™</span><a href="https://mysticmadnesstarot.com/shop" target="_blank" rel="noopener">Get the real dice →</a></footer>
 
 
@@ -321,13 +331,15 @@ const PLAY_I='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="curre
 let TTS=null;const VOICE={voice:'buttery',rate:.88}; // a smooth Claude voice where the page offers one
 if(!SS)voiceBtn.hidden=true;
 if(window.claude&&claude.use)claude.use('tts').then(t=>{if(t){TTS=t;voiceBtn.hidden=false;}}).catch(()=>{});
-function pickVoice(){const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)),sc=v=>(/(premium|enhanced|natural|neural)/i.test(v.name)?10:0)+(/(Daniel|Arthur|Google UK English Male|Guy|Davis|Evan|Aaron|Reed)/.test(v.name)?6:0)+(/en-GB/i.test(v.lang)?1:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]||null;}
+let voiceLock=null;if(SS)SS.addEventListener&&SS.addEventListener('voiceschanged',()=>{if(!voiceLock)voiceLock=pickVoice0();});
+function pickVoice(){if(!voiceLock)voiceLock=pickVoice0();return voiceLock;} // one voice for the whole reading
+function pickVoice0(){const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)),sc=v=>(/(premium|enhanced|natural|neural)/i.test(v.name)?10:0)+(/(Daniel|Arthur|Google UK English Male|Guy|Davis|Evan|Aaron|Reed)/.test(v.name)?6:0)+(/en-GB/i.test(v.lang)?1:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]||null;}
 function stopSpeak(){try{TTS&&TTS.stop();}catch(e){}try{SS&&SS.cancel();}catch(e){}}
-function say(t,v){const u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.rate=.86;u.pitch=.82;SS.speak(u);return u;} // slower and lower: closer to a fortune teller
+function say(t,v){const u=new SpeechSynthesisUtterance(t);v=v||pickVoice();if(v){u.voice=v;u.lang=v.lang;}u.rate=.86;u.pitch=.82;SS.speak(u);return u;} // slower and lower: closer to a fortune teller
 function unlockVoice(){if(voiceUnlocked||!SS)return;voiceUnlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u);}catch(e){}}
 let playing=null; // the listen button whose text is being read
 function setPlaying(btn){playing=btn;voiceOn=!!btn;const main=btn===voiceBtn;
- voiceBtn.setAttribute('aria-pressed',main);voiceBtn.setAttribute('aria-label',main?'Stop reading aloud':'Listen to this reading');voiceBtn.innerHTML=(main?STOP_I:PLAY_I)+`<span>${main?'Stop':'Listen'}</span>`;
+ voiceBtn.setAttribute('aria-pressed',main);voiceBtn.setAttribute('aria-label',main?'Stop reading aloud':'Listen to the summary');voiceBtn.innerHTML=(main?STOP_I:PLAY_I)+`<span>${main?'Stop':'Listen'}</span>`;
  document.querySelectorAll('.secplay').forEach(b=>{const on=b===btn;b.innerHTML=on?STOP_I:PLAY_I;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop':'Listen to this section');});}
 function setVoice(on){if(!on)setPlaying(null);}
 function secParts(sec){const h=sec.querySelector('h3'),p=sec.querySelector('.ai'),out=[];if(h)out.push(h.textContent.replace(/\s*·\s*/g,', ')+'.');if(p&&p.textContent.trim())out.push(p.textContent.trim());return out;}
@@ -336,7 +348,7 @@ function speakParts(parts,btn){stopSpeak();if(!parts.length||(!SS&&!TTS)){setPla
  const v=pickVoice();parts.forEach((t,k)=>{const u=say(t,v);if(k==parts.length-1){u.onend=done;u.onerror=done;}});} // one utterance per part: some browsers cut off long ones
 function speakReading(){if(!document.body.classList.contains('has-reading')||storyBody.hidden){setPlaying(null);return;}const parts=[];
  if(!mBox.hidden&&mOut.textContent.trim())parts.push(mOut.textContent.trim());
- document.querySelectorAll('#storyBody .sec').forEach(sec=>parts.push(...secParts(sec)));speakParts(parts,voiceBtn);}
+ speakParts(parts,voiceBtn);} // top Listen reads the summary only; each section has its own
 setPlaying(null);
 voiceBtn.addEventListener('click',()=>{if(playing===voiceBtn){stopSpeak();setPlaying(null);return;}speakReading();});
 document.getElementById('storyBody').addEventListener('click',e=>{const b=e.target.closest('.secplay');if(!b)return;if(playing===b){stopSpeak();setPlaying(null);return;}speakParts(secParts(b.closest('.sec')),b);});
@@ -551,7 +563,7 @@ const loader=document.getElementById('loader'),ldTxt=document.getElementById('ld
 document.getElementById('ldImg').src=ART.emblem||'';
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
 function loading(on){loader.hidden=!on;clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
-function reveal(){loading(false);[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
+function reveal(){loading(false);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
 async function runMeaning(){if(!sampleFn||!lastStory)return;
  resetMeaning();mBox.hidden=true;mOut.textContent='';storyBody.hidden=true;loading(true);
  mAbort=new AbortController();const sig=mAbort.signal,q=qIn.value.trim(),secs=buildSections();
@@ -597,7 +609,7 @@ function render(res){
  document.getElementById('groups').innerHTML=(groups.length?groups.map(g=>`<div class="group">${g.map(r=>esc(r.face.label)).join(' + ')}</div>`).join('')+'<p class="note">Dice that land near one another may form a connected message.</p>':'<p class="empty">No dice landed together this time.</p>')
   +(alone.length?`<p class="note"><b>Apart:</b> ${alone.map(r=>esc(r.face.label)).join(', ')}. Dice that land apart may represent separate influences.</p>`:'');}
 // Freeze the dice where they lie once the cast is read; thaw them for the next cast
-function freeze(on){if(!on){closeReadGate();clearMarks();if(typeof stopSpeak=='function'){stopSpeak();setVoice(false);}}dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
+function freeze(on){if(!on){const rb=document.getElementById('reread');if(rb)rb.hidden=true;closeReadGate();clearMarks();if(typeof stopSpeak=='function'){stopSpeak();setVoice(false);}}dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
  if(on){b.type=CANNON.Body.STATIC;b.mass=0;}else{b.type=CANNON.Body.DYNAMIC;b.mass=1;}b.updateMassProperties();b.aabbNeedsUpdate=true;});}
 function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castBtns.forEach(b=>b.disabled=false);
  let res=dice.map(o=>{const p=o.body.position,tf=topFace(o.mesh.quaternion);
@@ -613,7 +625,8 @@ function settle(){document.body.classList.remove('casting');freeze(true);rolling
 function renderHist(h){document.getElementById('hist').innerHTML=h.map(x=>`<li><b>${esc(x.t)}</b> ${esc(x.line)}</li>`).join('')||'<li class="empty">None yet</li>';}
 try{renderHist(JSON.parse(localStorage.getItem('mmtc-casts2')||'[]'));}catch(e){renderHist([]);}
 
-const fBtns=[...document.querySelectorAll('.frames button')];
+const fBtns=[...document.querySelectorAll('.frames button[data-f]')],rereadBtn=document.getElementById('reread');
+rereadBtn.addEventListener('click',()=>{if(!lastStory||document.body.classList.contains('await-read'))return;stopSpeak();setVoice(false);clearMarks();lastAI=null;startMarks(lastStory.targets||[]);runMeaning();});
 function setFrame(i){frame=i;fBtns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f==i));try{localStorage.setItem('mmtc-frame',i);}catch(e){}if(lastRes)render(lastRes);}
 fBtns.forEach(b=>b.addEventListener('click',()=>setFrame(+b.dataset.f)));setFrame(FRAMES[frame]?frame:0);
 castBtns.forEach(b=>b.addEventListener('click',()=>{wakeAudio();cast();}));
