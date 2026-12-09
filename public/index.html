@@ -281,7 +281,8 @@ function buildBoxMeshes(){
  {const RW=2048,RH=Math.round(RW*OD/OW),rc=document.createElement('canvas');rc.width=RW;rc.height=RH;const rg=rc.getContext('2d'),rt=new THREE.CanvasTexture(rc);rt.anisotropy=8;
   rimMesh=new THREE.Mesh(new THREE.PlaneGeometry(OW,OD),new THREE.MeshStandardMaterial({map:rt,transparent:true,depthWrite:false,roughness:.6,metalness:.15}));
   rimMesh.rotation.x=-Math.PI/2;rimMesh.position.y=WALL+.004;rimMesh.receiveShadow=true;scene.add(rimMesh);const mine=rimMesh;
-  Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;rg.globalAlpha=.88;if(a)rg.drawImage(a,0,0,RW,RH);rg.globalAlpha=1;if(b)rg.drawImage(b,0,0,RW,RH);rt.needsUpdate=true;});}
+  Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;const ix=RW*.021,iy=RH*.021,dw=RW-2*ix,dh=RH-2*iy; // pull the art in so each edge sits centered on the rim
+  rg.globalAlpha=.88;if(a)rg.drawImage(a,ix,iy,dw,dh);rg.globalAlpha=1;if(b)rg.drawImage(b,ix,iy,dw,dh);rt.needsUpdate=true;});}
  [[0,-(ID/2+RIM/2),OW,RIM],[0,ID/2+RIM/2,OW,RIM],[-(IW/2+RIM/2),0,RIM,ID],[IW/2+RIM/2,0,RIM,ID]].forEach(([x,z,w,d])=>{
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,WALL,d),wallMat);m.position.set(x,WALL/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);wallMeshes.push(m);});}
 buildBoxMeshes();
