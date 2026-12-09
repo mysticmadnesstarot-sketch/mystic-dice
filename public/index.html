@@ -180,6 +180,8 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .frames button[aria-pressed=true]{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
 .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* desktop and portrait: the reading column matches the casting box's width */
+@media not all and (orientation:landscape) and (pointer:coarse){body .side>*:not(.shop){max-width:min(100%,calc(72vh * var(--ar)));margin-left:auto!important;margin-right:auto!important}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
 h2{font-size:20px;margin-bottom:8px}
 h3{font:600 16px Figtree,sans-serif;margin:0}
@@ -357,7 +359,7 @@ let voiceLock=null;if(SS)SS.addEventListener&&SS.addEventListener('voiceschanged
 function pickVoice(){if(!voiceLock)voiceLock=pickVoice0();return voiceLock;} // one voice for the whole reading
 function pickVoice0(){const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)),sc=v=>(/(premium|enhanced|natural|neural)/i.test(v.name)?10:0)+(/(Daniel|Arthur|Google UK English Male|Guy|Davis|Evan|Aaron|Reed)/.test(v.name)?6:0)+(/en-GB/i.test(v.lang)?1:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]||null;}
 // on the public site the summary is spoken by a Google voice (via /api/voice); the phone's voice is the fallback
-const GVOICE=!window.claude&&/mysticmadnesstarot\.com$|netlify\.app$/.test(location.hostname);let gSrc=null;
+const GVOICE=!window.claude;let gSrc=null;
 async function googleSpeak(text,done){const r=await fetch('/api/voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:TRY_VOICE})});if(!r.ok)throw new Error('voice '+r.status);
  const {audio}=await r.json(),bin=atob(audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
  wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);const s=actx.createBufferSource();s.buffer=ab;s.connect(vBus);s.onended=done;s.start();gSrc=s;}
