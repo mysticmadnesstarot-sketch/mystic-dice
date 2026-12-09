@@ -515,10 +515,10 @@ qIn.addEventListener('input',()=>{try{localStorage.setItem('mmtc-q',qIn.value);}
 if(window.claude&&claude.use)claude.use('sample').then(f=>{sampleFn=f||libSample;if(f&&lastStory&&!lastAI)runMeaning();}).catch(()=>{});
 // On the public site, readings come from our own small server function (it holds the API key);
 // if it is not set up, out of budget or down, the library writes the reading instead
-if(!window.claude&&/mysticmadnesstarot\.com$|netlify\.app$/.test(location.hostname))sampleFn=async(prompt,{signal}={})=>{
+if(!window.claude&&/mysticmadnesstarot\.com$|netlify\.app$/.test(location.hostname))sampleFn={json:async(prompt,{signal}={})=>{
  try{const r=await fetch('/api/reading',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt}),signal});
-  if(!r.ok)throw 0;const t=(await r.json()).text||'';if(!/\{[\s\S]*\}/.test(t))throw 0;return{text:t};}
- catch(e){if(signal&&signal.aborted)throw e;return{text:JSON.stringify(libraryReading())};}};
+  if(!r.ok)throw 0;const t=(await r.json()).text||'',m=t.match(/\{[\s\S]*\}/),v=JSON.parse(m?m[0]:t);if(!v||!v.summary)throw 0;return v;}
+ catch(e){if(signal&&signal.aborted)throw e;return libraryReading();}}}; // anything off (no key, out of credit, cut-off answer): the library writes it
 else if(!window.claude)sampleFn=libSample;
 function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
 // The breakdown's sections; each becomes a header over Claude's reading of that part of the field
