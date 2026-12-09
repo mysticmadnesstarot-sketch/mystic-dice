@@ -22,10 +22,10 @@ return async (req) => {
   if (used + text.length > CAP) return new Response('', { status: 429 });
 
   // a Chirp HD voice may be named per request (for trying voices); otherwise the set voice
-  const voice = /^[a-z]{2}-[A-Z]{2}-Chirp3-HD-[A-Za-z]+$/.test(ask) ? ask : (Netlify.env.get('TTS_VOICE') || 'tr-TR-Chirp3-HD-Charon');
+  const voice = /^[a-z]{2}-[A-Z]{2}-Chirp3-HD-[A-Za-z]+$/.test(ask) ? ask : (Netlify.env.get('TTS_VOICE') || 'en-GB-Chirp3-HD-Aoede');
   const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + encodeURIComponent(key), {
     method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ input: { text }, voice: { languageCode: voice.split('-').slice(0, 2).join('-'), name: voice }, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.92 } }),
+    body: JSON.stringify({ input: { text }, voice: { languageCode: voice.split('-').slice(0, 2).join('-'), name: voice }, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.84 } }),
   });
   if (!r.ok) return new Response('', { status: 502 });
   const j = await r.json();
