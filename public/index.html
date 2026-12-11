@@ -939,8 +939,8 @@ requestAnimationFrame(loop);
 }
 </script>
 <div id="appPill" hidden><button type="button" id="appOpen"><img src="icon-192.png" alt="" width="28" height="28" onerror="this.remove()"><span><b>Get the Cast app</b><small>Free, right on your home screen</small></span></button><button type="button" id="appX" aria-label="Not now">&times;</button></div>
-<div id="appSheet" hidden role="dialog" aria-modal="true" aria-labelledby="appT"><div class="asb"><h2 id="appT">Add Cast to your home screen</h2><p class="asub">It opens full screen like an app, no App Store needed.</p>
-<ol id="appIOS"><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></span><span>Tap <b>Share</b> in Safari (look under the <b>&middot;&middot;&middot;</b> button if you don&rsquo;t see it)</span></li><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><span>Choose <b>Add to Home Screen</b></span></li><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Tap <b>Add</b>, and Cast is on your home screen</span></li></ol>
+<div id="appArrow" hidden aria-hidden="true"><svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v48M6 38l14 14 14-14"/></svg></div><div id="appSheet" hidden role="dialog" aria-modal="true" aria-labelledby="appT"><div class="asb"><h2 id="appT">Add Cast to your home screen</h2><p class="asub">It opens full screen like an app, no App Store needed.</p>
+<ol id="appIOS"><li class="i26"><span class="ai2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><span>Tap the <b>&middot;&middot;&middot;</b> button at the bottom right of Safari</span></li><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></span><span>Tap <b>Share</b><span class="iold"> at the bottom of Safari</span></span></li><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><span>Scroll down and tap <b>Add to Home Screen</b></span></li><li><span class="ai2 addp">Add</span><span>Keep <b>Open as Web App</b> on, then tap <b>Add</b></span></li></ol>
 <button type="button" class="abtn" id="appGo">Install</button><button type="button" class="alink" id="appDone">Not now</button></div></div>
 <style>
 #appPill{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:6px;background:#1f1a14;border:1px solid var(--accent);border-radius:18px;padding:8px 8px 8px 12px;box-shadow:0 10px 30px rgb(0 0 0/.5);max-width:460px;margin:0 auto;animation:apIn .35s ease}#appPill[hidden],#appSheet[hidden]{display:none}
@@ -952,7 +952,11 @@ requestAnimationFrame(loop);
 .asb{width:100%;max-width:480px;background:#1f1a14;color:#f1e6d3;border-radius:22px 22px 0 0;padding:24px 22px calc(18px + env(safe-area-inset-bottom));font-family:Figtree,sans-serif;animation:apIn .3s ease}
 .asb h2{margin:0;font:600 22px Cinzel,Georgia,serif}.asub{margin:6px 0 16px;color:#b3a28c;font-size:15px}
 .asb ol{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:12px}.asb li{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.35}
-.ai2{flex:none;width:38px;height:38px;border-radius:10px;background:#2c251c;display:grid;place-items:center;color:var(--accent)}.ai2 svg{width:22px;height:22px}
+.ai2{flex:none;width:38px;height:38px;border-radius:10px;background:#2c251c;display:grid;place-items:center;color:var(--accent)}.ai2 svg{width:22px;height:22px}.addp{width:auto;padding:0 12px;background:#4f8ef7;color:#fff;font:700 15px Figtree,sans-serif;border-radius:99px}
+#appSheet.ios{align-items:center;padding:16px}#appSheet.ios .asb{border-radius:22px;padding-bottom:18px}
+.asb .i26{display:none}#appSheet.s26 .i26{display:flex}#appSheet.s26 .iold{display:none}
+#appArrow{position:fixed;z-index:75;bottom:calc(10px + env(safe-area-inset-bottom));width:40px;height:60px;color:var(--accent);filter:drop-shadow(0 2px 8px rgb(0 0 0/.6));animation:apB 1s ease-in-out infinite;pointer-events:none}#appArrow[hidden]{display:none}
+@keyframes apB{50%{transform:translateY(12px)}}
 .abtn{width:100%;min-height:50px;border:0;border-radius:99px;background:var(--accent);color:var(--accentInk);font:700 17px Figtree,sans-serif;cursor:pointer}.abtn[hidden],.asb ol[hidden]{display:none}
 .alink{display:block;margin:10px auto 0;background:none;border:0;color:#b3a28c;font:500 15px Figtree,sans-serif;min-height:44px;cursor:pointer}
 .flinks .appl{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
@@ -966,13 +970,16 @@ requestAnimationFrame(loop);
  const can=()=>isIOS||!!prompt;
  const seen=()=>{try{return localStorage.getItem('mmtc-app-x')==='1';}catch(e){return false;}};
  const offer=()=>{if(can()&&!seen()&&sheet.hidden)pill.hidden=false;};
- const open=()=>{pill.hidden=true;ios.hidden=!isIOS;go.hidden=isIOS;sheet.hidden=false;};
- const close=()=>{sheet.hidden=true;try{localStorage.setItem('mmtc-app-x','1');}catch(e){}};
+ const arrow=document.getElementById('appArrow'),ua=navigator.userAgent,other=/CriOS|FxiOS|EdgiOS|GSA\//.test(ua),vm=ua.match(/Version\/(\d+)/),v26=!vm||+vm[1]>=26;
+ const open=()=>{pill.hidden=true;ios.hidden=!isIOS;go.hidden=isIOS;sheet.classList.toggle('ios',isIOS);sheet.classList.toggle('s26',isIOS&&v26&&!other);sheet.hidden=false;
+  // point at where Safari keeps the way in: the ··· button bottom right (iOS 26+), or the Share button bottom middle before that
+  if(isIOS&&!other){arrow.style.left=v26?'':'calc(50% - 20px)';arrow.style.right=v26?'18px':'';arrow.hidden=false;}};
+ const close=()=>{sheet.hidden=true;arrow.hidden=true;try{localStorage.setItem('mmtc-app-x','1');}catch(e){}};
  document.getElementById('appOpen').addEventListener('click',()=>{if(prompt&&!isIOS){prompt.prompt();prompt.userChoice.finally(()=>{prompt=null;pill.hidden=true;});return;}open();});
  document.getElementById('appX').addEventListener('click',()=>{pill.hidden=true;try{localStorage.setItem('mmtc-app-x','1');}catch(e){}});
  go.addEventListener('click',()=>{if(prompt){prompt.prompt();prompt.userChoice.finally(()=>{prompt=null;close();});}else close();});
  document.getElementById('appDone').addEventListener('click',close);sheet.addEventListener('click',e=>{if(e.target===sheet)close();});
- addEventListener('appinstalled',()=>{pill.hidden=true;sheet.hidden=true;});
+ addEventListener('appinstalled',()=>{pill.hidden=true;sheet.hidden=true;arrow.hidden=true;});
  // footer link always offers it; the floating offer shows after the first reading, or after a short while
  const fl=document.querySelector('.flinks');if(fl&&can()){const b=document.createElement('button');b.type='button';b.className='appl';b.textContent='Get the app';b.addEventListener('click',()=>{if(prompt&&!isIOS){prompt.prompt();return;}open();});fl.prepend(b);}
  window.offerApp=offer;setTimeout(offer,25000);})();
