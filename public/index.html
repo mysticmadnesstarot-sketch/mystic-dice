@@ -99,13 +99,13 @@ h1{font-size:clamp(24px,5vw,36px)}
  #status{left:max(10px,env(safe-area-inset-left))}
 }
 </style>
-<header class="sitebar"><a class="sb-how" href="https://www.mysticmadnesstarot.com/how-to-read-divination-dice?utm_source=cast&utm_medium=app">How to read the dice</a><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app">Shop</a></header>
+<header class="sitebar"><a class="sb-how" href="https://www.mysticmadnesstarot.com/how-to-read-divination-dice?utm_source=cast&utm_medium=app">←&nbsp;How to read divination dice</a><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app">Shop</a></header>
 <style>
 /* a slim bar that ties the casting box to the main site: logo home, the shop, and the guide */
 .sitebar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:#000;border-bottom:1px solid #1d1a16;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
 .sb-logo{display:flex;align-items:center;min-height:40px}.sb-logo img{height:34px;width:auto;max-width:46vw;object-fit:contain;object-position:left center;display:block;font:600 15px Cinzel,Georgia,serif;color:#f4ecdd}
 .sb-how{justify-self:start}.sb-shop{justify-self:end}.sb-how,.sb-shop{white-space:nowrap;font:600 14px Figtree,sans-serif;color:#f4ecdd;text-decoration:none;padding:8px 0}.sb-how:hover,.sb-shop:hover{text-decoration:underline}
-@media (max-width:420px){.sb-how,.sb-shop{font-size:13px!important}.sb-logo img{height:28px}}
+@media (max-width:420px){.sb-how,.sb-shop{font-size:13px!important}.sb-how{white-space:normal!important;line-height:1.25;max-width:9.5em}.sb-logo img{height:28px}}
 @media (orientation:landscape) and (pointer:coarse){.sitebar{display:none}}
 .learn{display:none;text-align:center;margin:18px 0 26px;font:600 15px Figtree,sans-serif}.learn a{color:var(--accent)}body.has-reading .learn{display:block}
 </style>
@@ -114,6 +114,10 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
 @keyframes htIn{from{opacity:0}}
 #howto[hidden]{display:none}
+#howto .rcbox{display:none}#howto.rc .hframe{display:none}#howto.rc .lid{background:rgb(10 6 3/.5)}
+#howto.rc .rcbox{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;text-align:center;text-shadow:0 1px 6px rgb(0 0 0/.6);padding:12px}
+#recastBtn{background:#f4ecdd;color:#2a1d12;font:700 17px Figtree,sans-serif;padding:14px 28px;border-radius:99px;border:0;box-shadow:0 4px 18px rgb(0 0 0/.35);cursor:pointer}
+#howto .rcbox span{font:500 13px Figtree,sans-serif;opacity:.9;letter-spacing:.02em}
 #howto.full{position:fixed;inset:0;z-index:30;background:rgb(10 6 3/.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #howto.full .lid{background:none}
 #howto .lid{position:absolute;background:rgb(10 6 3/.62);display:grid;place-items:center;border-radius:2px}
@@ -123,7 +127,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto .htxt p{margin:0;line-height:1.3}#howto .htxt .steps{font-size:1.12em;letter-spacing:.02em}#howto .htxt b{font-weight:700}
 #howto .htxt span{margin-top:.5em;font-size:.78em;opacity:1;letter-spacing:.04em}
 </style>
-<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div></div></div>
+<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div></div></div>
 <button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
 <div class="side">
 <style>
@@ -435,11 +439,11 @@ function reshape(first){const nw=boxWidthFor();if(Math.abs(nw-IW)<.01)return;IW=
  if(!first)dice.forEach(o=>{if(o.inWorld){const p=o.body.position;p.x=Math.max(-(IW/2-DS),Math.min(IW/2-DS,p.x));o.body.wakeUp();}});}
 const ro=new ResizeObserver(()=>{reshape();fit();});ro.observe(fig);reshape(true);fit();
 
-let rolling=false,still=0,started=0,lastRes=null;
+let rolling=false,still=0,started=0,lastRes=null,castDone=false;
 const clamp=(v,a)=>Math.max(-a,Math.min(a,v));
 function cast(dir){
  const dx=dir?dir.x:(Math.random()-.5)*.8,dz=dir?dir.z:-1,pw=dir?dir.power:1,n=Math.hypot(dx,dz)||1,ux=dx/n,uz=dz/n;
- freeze(false);
+ freeze(false);castDone=false;
 dice.forEach((o,i)=>{const b=o.body;
   if(!o.inWorld){world.addBody(b);o.inWorld=true;}o.mesh.visible=true;
   const row=Math.floor(i/5),col=i%5;
@@ -664,7 +668,7 @@ function render(res){
 // Freeze the dice where they lie once the cast is read; thaw them for the next cast
 function freeze(on){if(!on){if(typeof howto!='undefined'&&!howto.hidden)showHow(false);const rb=document.getElementById('reread');if(rb)rb.hidden=true;closeReadGate();clearMarks();if(typeof stopSpeak=='function'){stopSpeak();setVoice(false);}}dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
  if(on){b.type=CANNON.Body.STATIC;b.mass=0;}else{b.type=CANNON.Body.DYNAMIC;b.mass=1;}b.updateMassProperties();b.aabbNeedsUpdate=true;});}
-function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castBtns.forEach(b=>b.disabled=false);
+function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castDone=true;castBtns.forEach(b=>b.disabled=false);
  let res=dice.map(o=>{const p=o.body.position,tf=topFace(o.mesh.quaternion);
   return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:p.y>DS*.8,tilted:tf.tilt<.9};});
  res=res.filter(r=>!(r.kind=='sym'&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
@@ -694,8 +698,12 @@ function fitHow(){if(howto.hidden)return;const full=howto.classList.contains('fu
  Object.assign(lid.style,{left:lx+'px',top:ly+'px',width:(rx-lx)+'px',height:(ry-ly)+'px'});
  const fw=rx-lx,fh=ry-ly,A=416.3/299.2,w=Math.min(fw*.99,fh*.99*A),fr=howto.querySelector('.hframe');fr.style.width=w+'px';fr.style.height=(w/A)+'px';fr.querySelector('.htxt').style.fontSize=Math.max(11,w*.036)+'px';}
 addEventListener('resize',fitHow);
-function showHow(on,full){howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
-howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();showHow(false);});
+function showHow(on,full){if(!on)howto.classList.remove('rc');howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
+howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
+// after a cast, a tap in the box asks before anything is thrown away (pointing at dice while reading is safe)
+function showRecast(){howto.classList.add('rc');showHow(true);}
+function recast(){showHow(false);clearAll();arrange();try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
+document.getElementById('recastBtn').addEventListener('click',e=>{if(e.detail===0)recast();});
 
 showHow(true); // every visit opens on the how-to // float above the reading overlay
 const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice.forEach(o=>{o.mesh.visible=false;if(o.inWorld){world.removeBody(o.body);o.inWorld=false;}});
@@ -720,8 +728,29 @@ const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice
    rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;qi.value=t.slice(0,200);qi.dispatchEvent(new Event('input'));};
    rec.onend=()=>{rec=null;mic.classList.remove('on');mic.setAttribute('aria-label','Speak your question');};rec.onerror=()=>{};
    mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');rec.start();}catch(e){rec=null;mic.classList.remove('on');}});}}
-const freshStart=()=>{clearAll();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
+const freshStart=()=>{clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
+// ---------- A fresh box: the dice wait in a pattern (five, taken in turn) ----------
+const PATS=[
+ ()=>{const p=[];[1,2,3,4].forEach((n,r)=>{for(let c=0;c<n;c++)p.push([(c-(n-1)/2)*1.55,(r-1.5)*1.4]);});return p;},
+ ()=>{const p=[];[1,2,4,2,1].forEach((n,c)=>{for(let r=0;r<n;r++)p.push([(c-2)*1.5,(r-(n-1)/2)*1.45]);});return p;},
+ ()=>Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2-Math.PI/2;return[Math.cos(a)*3.2,Math.sin(a)*2.2];}),
+ ()=>Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2-Math.PI/2,R=i%2?1.15:2.5;return[Math.cos(a)*R*1.15,Math.sin(a)*R];}),
+ ()=>[[0,-2.2],[-1.2,-1.2],[1.2,-1.2],[-2.4,-.2],[2.4,-.2],[-3.6,.8],[3.6,.8],[0,-.7],[0,.7],[0,2.1]]];
+const FUP=[[0,1,0],[0,1,0],[0,0,-1],[0,0,1],[0,1,0],[0,1,0]].map(a=>new THREE.Vector3(...a)); // which way is 'up' in each face's picture, so waiting dice read upright
+let patI=0;try{patI=+localStorage.getItem('mmtc-pat')||0;}catch(e){}
+function arrange(){const pts=PATS[patI%PATS.length]();patI=(patI+1)%PATS.length;try{localStorage.setItem('mmtc-pat',patI);}catch(e){}
+ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;pts.forEach(([x,z])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);});
+ const k=Math.min(1,(IW/DS-1.8)/(x1-x0+1),(ID/DS-1.8)/(z1-z0+1))*DS,cx=(x0+x1)/2,cz=(z0+z1)/2,up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion();
+ const order=dice.map((_,i)=>i).sort(()=>Math.random()-.5);
+ dice.forEach((o,j)=>{const b=o.body,[x,z]=pts[order[j]%pts.length];
+  if(!o.inWorld){world.addBody(b);o.inWorld=true;}o.mesh.visible=true;b.type=CANNON.Body.DYNAMIC;b.mass=1;b.updateMassProperties();
+  b.position.set((x-cx)*k,DS/2+.001,(z-cz)*k);
+  const fs=o.d.faces.map((f,fi)=>fi).filter(fi=>o.d.kind!='sym'||(o.d.faces[fi]&&o.d.faces[fi].key)),fi=fs[Math.floor(Math.random()*fs.length)];
+  q.setFromUnitVectors(AX[fi],up);{const v=FUP[fi].clone().applyQuaternion(q),yq=new THREE.Quaternion().setFromAxisAngle(up,Math.atan2(v.x,-v.z));q.premultiply(yq);}b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);b.aabbNeedsUpdate=true;
+  o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
+ castDone=false;}
+arrange();
 // ---------- Hold to gather: dice follow the pointer, jumble while held, roll on release ----------
 const cv=renderer.domElement,ray=new THREE.Raycaster(),holdPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),hitV=new THREE.Vector3(),ndc=new THREE.Vector2();
 let holding=false,pid=null,tgt={x:0,z:0},trail=[],jitT=0,energy=0,lastE=0,lastDir=null,spin=0; // energy 0..1: wound up only by moving, most by swirling
@@ -739,7 +768,7 @@ world.addEventListener('preStep',()=>{if(!holding)return;const now=performance.n
   f.y+=((1.1+of.y-p.y)*70-v.y*7+40)*k2;
   const tq=(1+2*k)*(1+14*E),kick=150*E*k,vx2=p.x-tgt.x,vz2=p.z-tgt.z,vr=Math.hypot(vx2,vz2)||1,vort=90*E*k*spin;f.x+=(-vz2/vr)*vort;f.z+=(vx2/vr)*vort;b.torque.x+=(Math.random()-.5)*tq;b.torque.y+=(Math.random()-.5)*tq;b.torque.z+=(Math.random()-.5)*tq;
   f.x+=(Math.random()-.5)*kick;f.y+=(Math.random()-.5)*kick*.6;f.z+=(Math.random()-.5)*kick;});});
-cv.addEventListener('pointerdown',e=>{wakeAudio();if(e.button>0)return;const t=toBox(e);if(!t)return;e.preventDefault();
+cv.addEventListener('pointerdown',e=>{wakeAudio();if(e.button>0)return;if(castDone){e.preventDefault();showRecast();return;}const t=toBox(e);if(!t)return;e.preventDefault();
  try{cv.setPointerCapture(e.pointerId);}catch(_){}pid=e.pointerId;holding=true;rolling=false;tgt=t;trail=[{...t,time:performance.now()}];energy=0;lastDir=null;spin=0;lastE=performance.now();jitter();
  document.body.classList.remove('has-reading');freeze(false);document.body.classList.add('casting');document.getElementById('story').hidden=true;sheetOff(true);resetMeaning();castBtns.forEach(b=>b.disabled=true);statusEl.textContent='Swirl to wind them up, swipe to throw';
  dice.forEach((o,i)=>{const b=o.body;if(!o.inWorld){world.addBody(b);o.inWorld=true;o.mesh.visible=true;
