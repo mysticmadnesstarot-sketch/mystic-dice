@@ -78,6 +78,7 @@ body.await-read #story,body.await-read #showReading{display:none!important}
 body.casting .side>*:not(#story):not(.controls){opacity:0;pointer-events:none}
 /* reading a photo fades everything under the box the same way a cast does */
 body.photo-loading .side>*:not(#story):not(.controls){opacity:0;pointer-events:none}
+#turnB{position:absolute;left:10px;top:10px;z-index:4;display:flex;align-items:center;gap:8px;white-space:nowrap;background:rgb(20 12 6/.78);color:#f1e6d3;border:1px solid rgb(241 230 211/.35);border-radius:99px;font:600 14px Figtree,sans-serif;padding:9px 16px;cursor:pointer}#turnB svg{width:18px;height:18px}#turnB[hidden]{display:none}body:not(.await-read) #turnB{display:none}
 body.has-reading:not(.asked) .qbox{display:none}
 /* one button: Cast until a reading is up, then Clear in its place */
 body.has-reading #cast,body.has-reading #fcast,body:not(.has-reading) #again,body:not(.has-reading) #fclear{display:none!important}
@@ -142,7 +143,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto .htxt span{margin-top:.5em;font-size:.78em;opacity:1;letter-spacing:.04em}
 </style>
 <div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div><div class="ldbox"><b>Placing your dice</b><span>Reading your photo<i>.</i><i>.</i><i>.</i></span><button type="button" id="ldCancel">Cancel</button></div></div></div>
-<button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
+<button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="turnB" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Turn to match your box</button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
 <div class="side">
 <style>
 .controls{display:flex;gap:10px;margin:4px 0 12px;align-items:center}
@@ -189,7 +190,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 <label class="rchk"><input id="phOpt" type="checkbox"> Send me new releases and the occasional cast</label>
 <button type="button" class="rcont" id="rGo" disabled>Continue</button></div>
 <label class="rbig" id="phPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast<input id="phFile" type="file" accept="image/*"></label>
-<p class="rtip" id="phTip" hidden>From straight above, in good light. We'll set your dice in the box and read them.</p>
+<p class="rtip" id="phTip" hidden>From straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
 <p class="rmsg" id="phMsg" role="status" hidden></p>
 <button type="button" class="rlink" id="rChange" hidden>Use a different email</button>
 </section>
@@ -807,6 +808,10 @@ arrange();
  go.addEventListener('click',done);em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done();}});
  chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;show();em.focus();});
  show();
+ let lastPhoto=null;const turnB=document.getElementById('turnB');
+ // a quarter turn clockwise: what was at the top goes to the right
+ turnB.addEventListener('click',()=>{if(!lastPhoto)return;lastPhoto=lastPhoto.map(d=>({...d,x:1-(+d.y),y:+d.x}));place(lastPhoto);settle();turnB.hidden=false;statusEl.textContent='Turned a quarter. Keep turning until it matches your box.';});
+ renderer.domElement.addEventListener('pointerdown',()=>{if(!castDone||document.body.classList.contains('await-read'))turnB.hidden=true;},true);document.getElementById('resetB').addEventListener('click',()=>{turnB.hidden=true;});
  const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
  // put each photographed die in its spot, with the photographed face up
  function place(seen){const up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),used=new Set(),norm=x=>String(x||'').trim().toLowerCase();
@@ -834,8 +839,8 @@ arrange();
   try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img}),signal:ctl.signal});if(cancelled)return;
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
    if(j.error){orbit=0;showHow(false);arrange();say(j.error);return;}
-   orbit=0;const n=place(j.dice||[]);if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
-   say('');showHow(false);settle();statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
+   orbit=0;lastPhoto=j.dice||[];const n=place(lastPhoto);if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
+   say('');showHow(false);settle();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   }catch(e){if(cancelled)return;orbit=0;showHow(false);arrange();say('The photo did not come through. Please try again.');}
   finally{if(!cancelled)orbit=0;document.body.classList.remove('photo-loading');pick.classList.remove('busy');window.cancelPhoto=null;}});

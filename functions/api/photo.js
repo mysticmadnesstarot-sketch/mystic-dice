@@ -23,14 +23,18 @@ const okEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i.test(e);
 function photoPrompt() {
   return `This is a photo of someone's real cast in their Visions of the Arcane casting box. Find every die and where it sits.
 
-STEP 1, WHICH WAY IS THE BOX TURNED? The floor of the box has an engraved circle: an Eye of Horus inside a serpent eating its tail. Look at where the SERPENT'S HEAD is on that circle, as it appears in this photo: at the top, right, bottom or left of the circle. Check yourself with the Eye of Horus: in the upright box it reads normally, the eye above its curling teardrop spiral, so the side the eye's top points toward is the box's top. Report that side as "head".
+STEP 1, WHICH WAY IS THE BOX TURNED? Use these clues, in this order:
+(a) THE GRID LINES. Besides the circle, the floor has three long engraved lines: TWO parallel lines and ONE line crossing them. In the upright box the two parallel lines run top to bottom. Report "lines": "vertical" if the two parallel lines run up and down in this photo, or "horizontal" if they run left and right.
+(b) THE BOX SHAPE. The upright floor is wider than it is tall. Report "floor": "wide" or "tall" as the floor appears in this photo.
+(c) THE SERPENT'S HEAD on the circle marks the box's top. Report "head": "top", "right", "bottom" or "left" as it appears in this photo, or "hidden" if dice cover it or you cannot tell.
+(d) THE EYE OF HORUS in the circle: report "eyeTop": the side of the photo its eyebrow faces ("top", "right", "bottom", "left"), or "unknown".
 
 STEP 2, THE DICE. Six cream word dice, each face engraved with one word from: ${WORDS}. Four green symbol dice, each face engraved with one of: ${SYMBOLS}. A green face with nothing on it is blank: report it with "face": "blank".
 
 FOR EACH DIE give its top face (the exact word or symbol name from the lists, or "blank") and its position AS SEEN IN THE PHOTO, measured on the box floor: x from 0 at the box's inner wall on the photo's LEFT side to 1 at the inner wall on the photo's RIGHT side; y from 0 at the inner wall at the photo's TOP to 1 at the inner wall at the photo's BOTTOM. Do not rotate anything yourself; just measure what you see. A die outside the box gets x or y below 0 or above 1 on the side where it sits, and "outside": true. Also flag "stacked" (resting on another die) and "tilted" (not lying flat). If you are not sure of a face, give your best guess and set "unsure": true. Never list the same face twice.
 
 Return only JSON:
-{"head": "top" | "right" | "bottom" | "left",
+{"lines": "vertical" | "horizontal", "floor": "wide" | "tall", "head": "top" | "right" | "bottom" | "left" | "hidden", "eyeTop": "top" | "right" | "bottom" | "left" | "unknown",
  "dice": [{"face": "Unite", "kind": "word", "x": 0.48, "y": 0.42, "stacked": false, "tilted": false, "outside": false, "unsure": false}]}
 If the photo does not show this casting box with dice in it, return {"error": "one friendly sentence saying what to retake"}.`;
 }
@@ -116,9 +120,15 @@ return async (req, context) => {
     if (!v || !Array.isArray(v.dice)) throw new Error('bad reply');
     if (lim && k) { try { await lim.set(k, String(used + 1)); } catch {} }
     const num = (x) => { const n = Number(x); return Number.isFinite(n) ? Math.max(-0.2, Math.min(1.2, n)) : 0.5; };
-    const head = ['top', 'right', 'bottom', 'left'].includes(v.head) ? v.head : 'top';
+    // which side of the photo is the box's top: the grid lines and box shape settle the axis, the head (or eye) settles which end
+    const sides = ['top', 'right', 'bottom', 'left'], ok = (x) => sides.includes(x) ? x : null;
+    const turned = v.lines === 'horizontal' ? true : v.lines === 'vertical' ? false : v.floor === 'tall';
+    const want = turned ? ['left', 'right'] : ['top', 'bottom'];
+    const clue = [ok(v.head), ok(v.eyeTop)].find((x) => x && want.includes(x));
+    const head = clue || want[turned ? 1 : 0];
+    const sure = !!clue;
     return Response.json({
-      upright: ['top', 'right', 'bottom', 'left'].includes(v.head), head,
+      upright: sure, head,
       dice: v.dice.slice(0, 12).map((d) => { const [ux, uy] = upright(head, num(d && d.x), num(d && d.y)); return { face: S(d && d.face, 40), kind: d && d.kind == 'symbol' ? 'symbol' : 'word', x: ux, y: uy, stacked: !!(d && d.stacked), tilted: !!(d && d.tilted), outside: !!(d && d.outside), unsure: !!(d && d.unsure) }; }),
     });
   } catch {
