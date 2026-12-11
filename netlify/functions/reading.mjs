@@ -69,6 +69,16 @@ function promptFor(c) {
   const q = c.q;
   return `${GUIDE}\n\n${q ? `The reader's question or intention: "${q}"\n\n` : ''}${c.castText}\n\nThe reading is laid out in these sections (id: what it covers):\n${c.sections.map((x) => `- ${x.id}: ${x.title} — ${x.plain}`).join('\n')}\n\n${c.targets.length ? `Marked on the box (in this order): ${c.targets.map((g, i) => `${i + 1}. ${g.map((d) => d.label).join(' + ')}`).join('; ')}\n\n` : ''}Return JSON only, exactly this shape: {"summary": string, "sections": {"<id>": string}, "marks": [string]}.\n"summary": exactly two sentences giving the meaning of the entire cast as one message${q ? ", answering the reader's question" : ''}.\n"sections": one entry for every id listed above, each 3 to 5 sentences reading that part of the field in light of the whole cast, weaving the dice together rather than defining them one by one.\n"marks": one short handwritten margin note per marked item above, in the same order, 1 to 3 words each, 4 only if the meaning truly needs it, naming what that cluster says together (like "Inner transformation" or "Peace and recognition"). Sentence case, no ending punctuation.`;
 }
+function readJSON(t) {
+  t = String(t || '').replace(/```(?:json)?/gi, '');
+  const start = t.indexOf('{');
+  if (start < 0) return null;
+  for (let end = t.lastIndexOf('}'); end > start; end = t.lastIndexOf('}', end - 1)) {
+    const chunk = t.slice(start, end + 1);
+    for (const x of [chunk, chunk.replace(/,\s*([}\]])/g, '$1')]) { try { return JSON.parse(x); } catch {} }
+  }
+  return null;
+}
 async function aiReading(c, key) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -80,7 +90,7 @@ async function aiReading(c, key) {
     }),
   });
   if (!r.ok) throw new Error('upstream ' + r.status);
-  const j = await r.json(), t = (j.content || []).map((x) => x.text || '').join(''), m = t.match(/\{[\s\S]*\}/), v = JSON.parse(m ? m[0] : t);
+  const j = await r.json(), t = (j.content || []).map((x) => x.text || '').join(''), v = readJSON(t);
   if (!v || !v.summary) throw new Error('bad reading');
   return { summary: String(v.summary), sections: v.sections && typeof v.sections == 'object' ? v.sections : {}, marks: Array.isArray(v.marks) ? v.marks.map(String) : [],
     emojis: Array.isArray(v.emojis) ? v.emojis.slice(0, 4).map((e) => ({ emoji: String(e && e.emoji || '').slice(0, 8), dice: (Array.isArray(e && e.dice) ? e.dice : []).slice(0, 3).map((d) => String(d).slice(0, 40)) })) : [] };
@@ -106,7 +116,8 @@ export default async (req, context) => {
   try { store = getStore({ name: 'reading-limits', consistency: 'strong' }); k = await visitorKey(context.ip); used = Number(await store.get(k)) || 0; } catch { store = null; }
   if (key && used < AI_PER_DAY) {
     try {
-      const reading = await aiReading(c, key);
+      let reading;
+      try { reading = await aiReading(c, key); } catch { reading = await aiReading(c, key); }
       if (store) { try { await store.set(k, String(used + 1)); } catch {} }
       return Response.json({ mode: 'ai', left: Math.max(0, AI_PER_DAY - used - 1), reading });
     } catch {}
