@@ -41,7 +41,15 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 #status{position:absolute;left:10px;bottom:8px;color:#f1e6d3;font-size:13px;background:rgb(20 12 6/.6);padding:3px 10px;border-radius:99px;pointer-events:none}
 #fcast,#fclear,#fhelp,#showReading{display:none}
 #snd{position:absolute;top:10px;right:10px;z-index:9;width:40px;min-height:40px;height:40px;padding:0;border-radius:99px;display:grid;place-items:center;background:rgb(20 12 6/.55);color:#f1e6d3;border:1px solid rgb(241 230 211/.22)}
-#snd svg,#resetB svg{width:20px;height:20px}
+#snd svg,#resetB svg,#camB svg{width:20px;height:20px}
+#camB{position:absolute;top:10px;right:106px;z-index:4;width:40px;height:40px;min-height:40px;padding:0;border-radius:99px;display:grid;place-items:center;background:rgb(20 12 6/.55);color:#f1e6d3;border:1px solid rgb(241 230 211/.22);cursor:pointer}
+#howto .phbox{display:none}#howto.ph .lid{left:0!important;top:0!important;width:100%!important;height:100%!important;overflow:auto}#howto.ph .hframe,#howto.ph .rcbox{display:none}
+#howto.ph .phbox{display:flex;flex-direction:column;gap:12px;width:min(380px,88vw);background:#1b140e;border:1px solid rgb(241 230 211/.18);border-radius:16px;padding:22px 20px;color:#f1e6d3;cursor:default;box-shadow:0 10px 40px rgb(0 0 0/.5)}
+.phbox h3{margin:0;font:600 21px Cinzel,Georgia,serif}.phbox p{margin:0;font:15px/1.45 Figtree,sans-serif;color:#d9cbb5}
+#phEmail{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid rgb(241 230 211/.25);background:#0f0b07;color:#f1e6d3}
+.phchk{display:flex;gap:10px;align-items:flex-start;font:14.5px/1.35 Figtree,sans-serif}.phchk input{width:20px;height:20px;margin:0;flex:none;accent-color:#8fcf88}
+.phgo{display:block;text-align:center;background:#f4ecdd;color:#2a1d12;font:700 16px Figtree,sans-serif;padding:14px;border-radius:99px;cursor:pointer}.phgo[hidden]{display:none}.phgo input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.phgo.busy{opacity:.55;pointer-events:none}
+.phmsg{font-weight:600!important;color:#f4ecdd!important;text-align:center}.phx{background:none;border:0;color:#b3a28b;font:14px Figtree,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
 #resetB{position:absolute;top:10px;right:58px;z-index:4;width:40px;height:40px;min-height:40px;padding:0;border-radius:99px;display:none;place-items:center;background:rgb(20 12 6/.55);color:#f1e6d3;border:1px solid rgb(241 230 211/.22)}
 body.has-reading #resetB{display:grid}
 #again,#fclear,#cast,#fcast,.controls{display:none!important}
@@ -128,8 +136,8 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto .htxt p{margin:0;line-height:1.3}#howto .htxt .steps{font-size:1.12em;letter-spacing:.02em}#howto .htxt b{font-weight:700}
 #howto .htxt span{margin-top:.5em;font-size:.78em;opacity:1;letter-spacing:.04em}
 </style>
-<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div></div></div>
-<button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
+<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div><div class="phbox"><h3>Read your real cast</h3><p>Cast your own Visions of the Arcane dice, then take a photo of the box from straight above. We'll set your dice in the box here and read them.</p><input id="phEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" maxlength="254" aria-label="Your email"><label class="phchk"><input id="phOpt" type="checkbox"> Send me new dice sets and the occasional cast</label><label class="phgo" id="phPick" hidden>Take or choose a photo<input id="phFile" type="file" accept="image/*"></label><p class="phmsg" id="phMsg" role="status" hidden></p><button type="button" class="phx" id="phX">Back to the online box</button></div></div></div>
+<button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="camB" type="button" aria-label="Read a photo of your real cast" title="Read your real cast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
 <div class="side">
 <style>
 .controls{display:flex;gap:10px;margin:4px 0 12px;align-items:center}
@@ -231,35 +239,6 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 .pcard{flex:0 0 min(62%,220px);scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border:1px solid #e3d5bd;border-radius:14px;padding:8px 8px 12px;background:#fffaf1;color:#2b1d12}
 .pcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#ece2d0}
 .pcard b{font-size:15px;line-height:1.25;margin-top:4px}.pcard span{font-size:13px;color:#6b5a48}
-</style>
-<section class="realc" id="real" aria-label="Read your real cast">
-<h2>Have the real box?</h2>
-<p class="rsub">Cast your own dice, take a photo from straight above, and we'll read your real cast.</p>
-<div class="rstep" id="rStep">
-<label class="rlab" for="rEmail">Email</label><input id="rEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254">
-<label class="rchk"><input id="rOpt" type="checkbox"> Send me new dice sets and the occasional cast</label>
-<label class="rbtn" id="rPick">Take or choose a photo<input id="rFile" type="file" accept="image/*"></label>
-<p class="rfine">We'll only send you emails if you tick the box.</p>
-</div>
-<p class="rmsg" id="rMsg" role="status" hidden></p>
-<div id="rOut" hidden></div>
-</section>
-<style>
-/* reading a photo of a real cast: email first, then the photo */
-.realc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:22px auto;display:flex;flex-direction:column;gap:10px}
-.realc h2{margin:0;font:600 22px Cinzel,Georgia,serif;color:var(--ink)}.realc .rsub{margin:0;color:var(--soft);line-height:1.45}
-.rlab{font:600 13px Figtree,sans-serif;color:var(--soft);margin-top:4px}
-#rEmail{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.rchk{display:flex;gap:10px;align-items:flex-start;font:15px Figtree,sans-serif;color:var(--ink);line-height:1.35}.rchk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
-.rbtn{display:block;text-align:center;background:var(--accent);color:#fff;font:700 16px Figtree,sans-serif;padding:14px;border-radius:99px;cursor:pointer;margin-top:6px}.rbtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.rbtn.busy{opacity:.6;pointer-events:none}button.rbtn{border:0;width:100%}.rstep{display:flex;flex-direction:column;gap:10px}.rstep[hidden]{display:none}#rPick[hidden]{display:none}
-.rfine{margin:0;font-size:12.5px;color:var(--soft);text-align:center}.rmsg{margin:0;color:var(--ink);font-weight:600;text-align:center}
-#rOut{display:flex;flex-direction:column;gap:12px;margin-top:8px}#rOut[hidden]{display:none}
-#rOut img{width:100%;border-radius:10px;display:block}
-.rseen{display:flex;flex-wrap:wrap;gap:6px}.rseen span{font:600 13px Figtree,sans-serif;padding:5px 10px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);color:var(--ink)}.rseen span.rs{background:#6fb46a33}.rseen em{font-style:normal;font-weight:400;color:var(--soft)}
-#rOut .rsum{font:600 17px Figtree,sans-serif;line-height:1.45;margin:0;color:var(--ink)}
-#rOut h3{margin:6px 0 0;font:600 15px Cinzel,Georgia,serif;letter-spacing:.04em;color:var(--ink)}#rOut h3+p{margin:4px 0 0;line-height:1.55;color:var(--ink)}
-#rOut .rnote{font-size:13px;color:var(--soft);margin:0}
 </style>
 <p class="learn"><a href="https://www.mysticmadnesstarot.com/how-to-read-divination-dice?utm_source=cast&utm_medium=app">New to casting? Learn how to read divination dice →</a></p><section class="shop" aria-label="Shop the real thing"><h2>Hold the real thing</h2><p>Our dice, tiles and decks, off the screen and in your hands.</p><div class="prow"><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/arcane-divination-dice-set-handcrafted-wooden-oracle-dice-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810639078-SV8EWWYG4M4AP63KFX07/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Ffe90b4%2F8607043235%2Fil_fullxfull.8607043235_phnu.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Visions of the Arcane Dice Box Set</b><span>The set in this box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/zodiac-divination-dice-set-wood-handcrafted-celestial-oracle-dice-for-tarot-ritual-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/c0d1b485-12b4-4e73-b826-1524301e04c3/Dice+and+box.png?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Zodiac Divination Dice Box Set</b><span>Celestial dice and casting box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/tarot-dice-box-set?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/3b00bce5-d1c8-489d-8282-1acb21389162/ListingImage+2.jpeg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Tarot Dice Box Set</b><span>Engraved tarot dice, clear lid box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/celestial-tile-set-astrology-gift-wooden-tarot-deck-zodiac-divination-kit-moon-phase-reading-oracle-tiles-witchy-gift-33-wood-tiles-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810666305-3X62Z057ISAT72H2VVRH/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Fb2372d%2F8580716342%2Fil_fullxfull.8580716342_cxzc.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Celestial Divination Tiles</b><span>33 engraved wood tiles</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/wooden-tarot-cards-set-engraved-major-arcana-22-pieces-handmade-animal-arcana-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810655677-NP2F05YRK5GNSP2L5CE1/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F59fcd0%2F8580241656%2Fil_fullxfull.8580241656_fgtl.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Animal Arcana Tarot Tiles</b><span>The Major Arcana in wood</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/journey-to-oz-wonderland-tarot-deck-pocket-edition-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810689322-5QL2YZCMQSERUP908MUJ/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F064487%2F7781734654%2Fil_fullxfull.7781734654_s9jw.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Journey to Oz &amp; Wonderland Tarot</b><span>Our original art deck, pocket edition</span></a></div><footer class="foot"><span class="mark">Mystic Madness Tarot Co.™</span><span class="flinks"><a href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app">Home</a><a href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app">Shop</a><a href="https://www.mysticmadnesstarot.com/how-to-read-divination-dice?utm_source=cast&utm_medium=app">How to read the dice</a><a href="https://www.mysticmadnesstarot.com/blog?utm_source=cast&utm_medium=app">Journal</a><a href="https://www.mysticmadnesstarot.com/about?utm_source=cast&utm_medium=app">About</a><a href="https://www.mysticmadnesstarot.com/contact?utm_source=cast&utm_medium=app">Contact</a></span></footer><style>.flinks{display:flex;flex-wrap:wrap;gap:6px 16px}.flinks a{color:inherit}</style></section>
 
@@ -699,7 +678,7 @@ function render(res){
 function freeze(on){if(!on){if(typeof howto!='undefined'&&!howto.hidden)showHow(false);const rb=document.getElementById('reread');if(rb)rb.hidden=true;closeReadGate();clearMarks();if(typeof stopSpeak=='function'){stopSpeak();setVoice(false);}}dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
  if(on){b.type=CANNON.Body.STATIC;b.mass=0;}else{b.type=CANNON.Body.DYNAMIC;b.mass=1;}b.updateMassProperties();b.aabbNeedsUpdate=true;});}
 function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castDone=true;document.body.classList.add('done');castBtns.forEach(b=>b.disabled=false);
- let res=dice.map(o=>{const p=o.body.position,tf=topFace(o.mesh.quaternion);
+ let res=dice.filter(o=>o.inWorld).map(o=>{const p=o.body.position,tf=topFace(o.mesh.quaternion);
   return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:p.y>DS*.8,tilted:tf.tilt<.9};});
  res=res.filter(r=>!(r.kind=='sym'&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
  lastRes=res;render(res);
@@ -728,8 +707,8 @@ function fitHow(){if(howto.hidden)return;const full=howto.classList.contains('fu
  Object.assign(lid.style,{left:lx+'px',top:ly+'px',width:(rx-lx)+'px',height:(ry-ly)+'px'});
  const fw=rx-lx,fh=ry-ly,A=416.3/299.2,w=Math.min(fw*.99,fh*.99*A),fr=howto.querySelector('.hframe');fr.style.width=w+'px';fr.style.height=(w/A)+'px';fr.querySelector('.htxt').style.fontSize=Math.max(11,w*.036)+'px';}
 addEventListener('resize',fitHow);
-function showHow(on,full){if(!on)howto.classList.remove('rc');howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
-howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
+function showHow(on,full){if(!on)howto.classList.remove('rc','ph');howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
+howto.addEventListener('pointerdown',e=>{e.stopPropagation();if(howto.classList.contains('ph')){if(!e.target.closest('.phbox')){e.preventDefault();showHow(false);}return;}e.preventDefault();if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
 // after a cast, a tap in the box asks before anything is thrown away (pointing at dice while reading is safe)
 function showRecast(){howto.classList.add('rc');showHow(true);}
 function recast(){showHow(false);clearAll();arrange();try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
@@ -761,29 +740,6 @@ const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice
 const freshStart=()=>{clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
 
-// ---------- Read a photo of a real cast ----------
-{const em=document.getElementById('rEmail'),opt=document.getElementById('rOpt'),file=document.getElementById('rFile'),pick=document.getElementById('rPick'),msg=document.getElementById('rMsg'),out=document.getElementById('rOut');
- try{em.value=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
- const say2=t=>{msg.textContent=t||'';msg.hidden=!t;};
- // email first: only a real email opens the photo button
- const valid=()=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim()),step=document.getElementById('rStep'),gate=()=>{pick.hidden=!valid();if(valid())say2('');};
-em.addEventListener('input',gate);gate();
- const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
- file.addEventListener('click',e=>{if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim())){e.preventDefault();say2('Add your email first, then choose your photo.');em.focus();}});
- file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f)return;
-  const email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}
-  if(window.claude){say2('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
-  let img;try{img=await shrink(f);}catch(e){say2('That photo would not open. Try another one.');return;}
-  pick.classList.add('busy');say2('Reading your cast…');out.hidden=false;out.innerHTML=`<img alt="Your cast" src="${img}">`;
-  try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img,frame:(FRAMES[frame]||FRAMES[0]).join(', '),question:(qIn&&qIn.value||'').trim()})});
-   const j=await r.json().catch(()=>({error:'The reading did not come through. Please try again.'}));
-   if(j.error){say2(j.error);return;}say2('');
-   const chips=(j.seen||[]).map(d=>{const ex=(d.extra||[]).filter(x=>x&&x.toLowerCase()!==String(d.place).toLowerCase());return `<span class="${d.kind=='symbol'?'rs':''}">${esc(d.face)}${d.unsure?'?':''} <em>${esc(d.place)}${ex.length?', '+esc(ex.join(', ')):''}</em></span>`;}).join('');
-   out.innerHTML=`<img alt="Your cast" src="${img}">`+(chips?`<div class="rseen">${chips}</div>`:'')+(j.upright?'':`<p class="rnote">We couldn't quite find the serpent's head to turn the box upright, so the positions may be off. A photo from straight above helps.</p>`)
-    +`<p class="rsum">${esc(j.summary)}</p>`+(j.sections||[]).map(x=>`<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>`).join('')
-    +`<p class="rnote">Did we misread a die? Retake the photo from straight above in good light.</p>`;
-  }catch(e){say2('The reading did not come through. Please try again.');}
-  finally{pick.classList.remove('busy');}});}
 // ---------- A fresh box: the dice wait in a pattern (five, taken in turn) ----------
 const PATS=[
  ()=>{const p=[];[1,2,3,4].forEach((n,r)=>{for(let c=0;c<n;c++)p.push([(c-(n-1)/2)*1.55,(r-1.5)*1.4]);});return p;},
@@ -806,6 +762,43 @@ function arrange(){const pi=patI%PATS.length,pts=PATS[pi](),gs=GREEN[pi];patI=(p
   o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
  castDone=false;document.body.classList.remove('done');}
 arrange();
+
+// ---------- Your real box: a photo of a real cast sets the same dice here, then the usual reading takes over ----------
+{const cam=document.getElementById('camB'),em=document.getElementById('phEmail'),opt=document.getElementById('phOpt'),pick=document.getElementById('phPick'),file=document.getElementById('phFile'),msg=document.getElementById('phMsg');
+ const valid=()=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim()),say=t=>{msg.textContent=t||'';msg.hidden=!t;},gate=()=>{pick.hidden=!valid();};
+ try{em.value=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
+ em.addEventListener('input',()=>{gate();say('');});
+ const open=()=>{howto.classList.remove('rc');howto.classList.add('ph');showHow(true,true);howto.classList.add('ph');say('');gate();if(!valid())setTimeout(()=>em.focus(),50);};
+ cam.addEventListener('click',open);document.getElementById('phX').addEventListener('click',()=>showHow(false));
+ const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
+ // put each photographed die in its spot, with the photographed face up
+ function place(seen){const up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),used=new Set(),norm=x=>String(x||'').trim().toLowerCase();
+  const pickDie=d=>{const f=norm(d.face);for(let i=0;i<dice.length;i++){if(used.has(i))continue;const o=dice[i],fi=o.d.faces.findIndex(x=>x&&(norm(x.label)===f||norm(x.key)===f));if(fi>=0)return[i,fi];}
+   if(d.kind=='symbol'&&(f=='blank'||!f))for(let i=0;i<dice.length;i++){if(used.has(i)||dice[i].d.kind!='sym')continue;const fi=dice[i].d.faces.findIndex(x=>!x||!x.key);if(fi>=0)return[i,fi];}return null;};
+  const placed=[];seen.forEach(d=>{const m=pickDie(d);if(!m)return;used.add(m[0]);placed.push({o:dice[m[0]],fi:m[1],x:(Math.max(0,Math.min(1,+d.x||.5))-.5)*(IW-DS),z:(Math.max(0,Math.min(1,+d.y||.5))-.5)*(ID-DS),d});});
+  for(let it=0;it<30;it++)for(let a=0;a<placed.length;a++)for(let b=a+1;b<placed.length;b++){const A=placed[a],B=placed[b];if(A.d.stacked||B.d.stacked)continue;const dx=B.x-A.x,dz=B.z-A.z,dl=Math.hypot(dx,dz)||.001,min=DS*1.05;if(dl<min){const p=(min-dl)/2;A.x-=dx/dl*p;A.z-=dz/dl*p;B.x+=dx/dl*p;B.z+=dz/dl*p;}}
+  clearAll();
+  placed.forEach(P=>{const o=P.o,b=o.body;world.addBody(b);o.inWorld=true;o.mesh.visible=true;
+   b.position.set(Math.max(-(IW-DS)/2,Math.min((IW-DS)/2,P.x)),DS/2+(P.d.stacked?DS:0)+.001,Math.max(-(ID-DS)/2,Math.min((ID-DS)/2,P.z)));
+   q.setFromUnitVectors(AX[P.fi],up);{const v=FUP[P.fi].clone().applyQuaternion(q);q.premultiply(new THREE.Quaternion().setFromAxisAngle(up,Math.atan2(v.x,-v.z)+(Math.random()-.5)*.5));}
+   if(P.d.tilted)q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.45));
+   b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
+  return placed.length;}
+ file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f||!valid())return;
+  const email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}
+  if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
+  let img;try{img=await shrink(f);}catch(e){say('That photo would not open. Try another one.');return;}
+  pick.classList.add('busy');say('Finding your dice…');
+  try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img})});
+   const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));
+   if(j.error){say(j.error);return;}
+   const n=place(j.dice||[]);if(!n){say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
+   showHow(false);settle();statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
+   try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+  }catch(e){say('The photo did not come through. Please try again.');}
+  finally{pick.classList.remove('busy');}});
+ // the QR card in every box: /?box opens straight to this
+ if(/[?&]box\b/.test(location.search))setTimeout(open,300);}
 // ---------- Hold to gather: dice follow the pointer, jumble while held, roll on release ----------
 const cv=renderer.domElement,ray=new THREE.Raycaster(),holdPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),hitV=new THREE.Vector3(),ndc=new THREE.Vector2();
 let holding=false,pid=null,tgt={x:0,z:0},trail=[],jitT=0,energy=0,lastE=0,lastDir=null,spin=0; // energy 0..1: wound up only by moving, most by swirling
