@@ -938,15 +938,15 @@ requestAnimationFrame(loop);
 }
 }
 </script>
-<div id="appPill" hidden><button type="button" id="appOpen"><img src="icon-192.png" alt="" width="28" height="28" onerror="this.remove()"><span><b>Get the Cast app</b><small>Free, right on your home screen</small></span></button><button type="button" id="appX" aria-label="Not now">&times;</button></div>
-<div id="appArrow" hidden aria-hidden="true"><svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v48M6 38l14 14 14-14"/></svg></div><div id="appSheet" hidden role="dialog" aria-modal="true" aria-labelledby="appT"><div class="asb"><h2 id="appT">Add Cast to your home screen</h2><p class="asub">It opens full screen like an app, no App Store needed.</p>
+<div id="appPill" hidden><button type="button" id="appOpen"><img src="icon-192.png" alt="" width="28" height="28" onerror="this.remove()"><span><b>Save Cast to your Home Screen</b><small>Opens full screen, like an app</small></span></button><button type="button" id="appX" aria-label="Not now">&times;</button></div>
+<div id="appArrow" hidden aria-hidden="true"><svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v48M6 38l14 14 14-14"/></svg></div><div id="appSheet" hidden role="dialog" aria-modal="true" aria-labelledby="appT"><div class="asb"><h2 id="appT">Save Cast to your Home Screen</h2><p class="asub">It opens full screen like an app, no App Store needed.</p>
 <ol id="appIOS"><li class="i26"><span class="ai2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><span>Tap the <b>&middot;&middot;&middot;</b> button at the bottom right of Safari</span></li><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></span><span>Tap <b>Share</b><span class="iold"> at the bottom of Safari</span></span></li><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><span>Scroll down and tap <b>Add to Home Screen</b></span></li><li><span class="ai2 addp">Add</span><span>Keep <b>Open as Web App</b> on, then tap <b>Add</b></span></li></ol>
-<button type="button" class="abtn" id="appGo">Install</button><button type="button" class="alink" id="appDone">Not now</button></div></div>
+<button type="button" class="abtn" id="appGo">Save to Home Screen</button><button type="button" class="alink" id="appDone">Not now</button></div></div>
 <style>
 #appPill{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:6px;background:#1f1a14;border:1px solid var(--accent);border-radius:18px;padding:8px 8px 8px 12px;box-shadow:0 10px 30px rgb(0 0 0/.5);max-width:460px;margin:0 auto;animation:apIn .35s ease}#appPill[hidden],#appSheet[hidden]{display:none}
 @keyframes apIn{from{transform:translateY(30px);opacity:0}}
 #appOpen{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;color:#f1e6d3;text-align:left;font:inherit;cursor:pointer;min-height:44px;padding:0}#appOpen img{border-radius:7px}#appOpen b{display:block;font:700 15px Figtree,sans-serif}#appOpen small{display:block;font:400 12.5px Figtree,sans-serif;color:#b3a28c}
-#appOpen::after{content:"Install";margin-left:auto;background:var(--accent);color:var(--accentInk);font:700 14px Figtree,sans-serif;padding:9px 14px;border-radius:99px}
+#appOpen::after{content:"Save";margin-left:auto;background:var(--accent);color:var(--accentInk);font:700 14px Figtree,sans-serif;padding:9px 14px;border-radius:99px}
 #appX{width:36px;height:44px;background:none;border:0;color:#b3a28c;font-size:24px;cursor:pointer}
 #appSheet{position:fixed;inset:0;z-index:70;background:rgb(0 0 0/.6);display:flex;align-items:flex-end;justify-content:center}
 .asb{width:100%;max-width:480px;background:#1f1a14;color:#f1e6d3;border-radius:22px 22px 0 0;padding:24px 22px calc(18px + env(safe-area-inset-bottom));font-family:Figtree,sans-serif;animation:apIn .3s ease}
@@ -981,7 +981,7 @@ requestAnimationFrame(loop);
  document.getElementById('appDone').addEventListener('click',close);sheet.addEventListener('click',e=>{if(e.target===sheet)close();});
  addEventListener('appinstalled',()=>{pill.hidden=true;sheet.hidden=true;arrow.hidden=true;});
  // footer link always offers it; the floating offer shows after the first reading, or after a short while
- const fl=document.querySelector('.flinks');if(fl&&can()){const b=document.createElement('button');b.type='button';b.className='appl';b.textContent='Get the app';b.addEventListener('click',()=>{if(prompt&&!isIOS){prompt.prompt();return;}open();});fl.prepend(b);}
+ const fl=document.querySelector('.flinks');if(fl&&can()){const b=document.createElement('button');b.type='button';b.className='appl';b.textContent='Save to Home Screen';b.addEventListener('click',()=>{if(prompt&&!isIOS){prompt.prompt();return;}open();});fl.prepend(b);}
  window.offerApp=offer;setTimeout(offer,25000);})();
 </script>
 </body>
