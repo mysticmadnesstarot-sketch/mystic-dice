@@ -35,6 +35,7 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 .fig{position:relative;width:min(100%,calc(72vh * var(--ar)));margin:0 auto;aspect-ratio:var(--ar);background:#16130f;overflow:hidden}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 /* the box is a play surface: no text selection, magnifier or long-press menu while swirling */
+@media (pointer:fine){.fig canvas{cursor:grab}.fig.holding canvas{cursor:grabbing}body.done .fig canvas{cursor:pointer}}
 .fig,.fig *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#e9d9bf;font-size:15px}
 #status{position:absolute;left:10px;bottom:8px;color:#f1e6d3;font-size:13px;background:rgb(20 12 6/.6);padding:3px 10px;border-radius:99px;pointer-events:none}
@@ -443,7 +444,7 @@ let rolling=false,still=0,started=0,lastRes=null,castDone=false;
 const clamp=(v,a)=>Math.max(-a,Math.min(a,v));
 function cast(dir){
  const dx=dir?dir.x:(Math.random()-.5)*.8,dz=dir?dir.z:-1,pw=dir?dir.power:1,n=Math.hypot(dx,dz)||1,ux=dx/n,uz=dz/n;
- freeze(false);castDone=false;
+ freeze(false);castDone=false;document.body.classList.remove("done");
 dice.forEach((o,i)=>{const b=o.body;
   if(!o.inWorld){world.addBody(b);o.inWorld=true;}o.mesh.visible=true;
   const row=Math.floor(i/5),col=i%5;
@@ -668,7 +669,7 @@ function render(res){
 // Freeze the dice where they lie once the cast is read; thaw them for the next cast
 function freeze(on){if(!on){if(typeof howto!='undefined'&&!howto.hidden)showHow(false);const rb=document.getElementById('reread');if(rb)rb.hidden=true;closeReadGate();clearMarks();if(typeof stopSpeak=='function'){stopSpeak();setVoice(false);}}dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
  if(on){b.type=CANNON.Body.STATIC;b.mass=0;}else{b.type=CANNON.Body.DYNAMIC;b.mass=1;}b.updateMassProperties();b.aabbNeedsUpdate=true;});}
-function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castDone=true;castBtns.forEach(b=>b.disabled=false);
+function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castDone=true;document.body.classList.add('done');castBtns.forEach(b=>b.disabled=false);
  let res=dice.map(o=>{const p=o.body.position,tf=topFace(o.mesh.quaternion);
   return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:p.y>DS*.8,tilted:tf.tilt<.9};});
  res=res.filter(r=>!(r.kind=='sym'&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
@@ -750,7 +751,7 @@ function arrange(){const pi=patI%PATS.length,pts=PATS[pi](),gs=GREEN[pi];patI=(p
   const fs=o.d.faces.map((f,fi)=>fi).filter(fi=>o.d.kind!='sym'||(o.d.faces[fi]&&o.d.faces[fi].key)),fi=fs[Math.floor(Math.random()*fs.length)];
   q.setFromUnitVectors(AX[fi],up);{const v=FUP[fi].clone().applyQuaternion(q),yq=new THREE.Quaternion().setFromAxisAngle(up,Math.atan2(v.x,-v.z));q.premultiply(yq);}b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);b.aabbNeedsUpdate=true;
   o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
- castDone=false;}
+ castDone=false;document.body.classList.remove('done');}
 arrange();
 // ---------- Hold to gather: dice follow the pointer, jumble while held, roll on release ----------
 const cv=renderer.domElement,ray=new THREE.Raycaster(),holdPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),hitV=new THREE.Vector3(),ndc=new THREE.Vector2();
@@ -774,10 +775,11 @@ cv.addEventListener('pointerdown',e=>{wakeAudio();if(e.button>0)return;if(castDo
  document.body.classList.remove('has-reading');freeze(false);document.body.classList.add('casting');document.getElementById('story').hidden=true;sheetOff(true);resetMeaning();castBtns.forEach(b=>b.disabled=true);statusEl.textContent='Swirl to wind them up, swipe to throw';
  dice.forEach((o,i)=>{const b=o.body;if(!o.inWorld){world.addBody(b);o.inWorld=true;o.mesh.visible=true;
   b.position.set((Math.random()-.5)*(IW-1),DS/2+.05+Math.random()*.3,(Math.random()-.5)*(ID-1));b.quaternion.setFromEuler(Math.random()*6.3,Math.random()*6.3,Math.random()*6.3);}
-  o.dly=Math.hypot(b.position.x-t.x,b.position.z-t.z)*.11+Math.random()*.06;b.linearDamping=.35;b.wakeUp();});holdT0=performance.now();});
+  o.dly=Math.hypot(b.position.x-t.x,b.position.z-t.z)*.11+Math.random()*.06;b.linearDamping=.35;
+  b.velocity.set((Math.random()-.5)*3,2+Math.random()*2.5,(Math.random()-.5)*3);b.angularVelocity.set((Math.random()-.5)*18,(Math.random()-.5)*18,(Math.random()-.5)*18);b.wakeUp();});holdT0=performance.now();fig.classList.add('holding');});
 cv.addEventListener('pointermove',e=>{if(!holding||e.pointerId!==pid)return;const t=toBox(e);if(!t)return;const now=performance.now(),pl=trail[trail.length-1];{const mx=t.x-pl.x,mz=t.z-pl.z,d=Math.hypot(mx,mz);if(d>.02){let turn=0;if(lastDir){turn=Math.acos(Math.max(-1,Math.min(1,(mx*lastDir.x+mz*lastDir.z)/d)));const cr=lastDir.x*mz-lastDir.z*mx;spin=spin*.9+Math.sign(cr)*.1;}lastDir={x:mx/d,z:mz/d};energy=Math.min(1,energy+d*.04+Math.min(turn,1.2)*.11);}}trail.push({...t,time:now});while(trail.length>2&&now-trail[0].time>250)trail.shift();tgt=t;
  if(now-jitT>220-185*energy){jitT=now;jitter();}statusEl.textContent=energy>.85?'Fully charged… let go':energy>.45?'Winding up…':'Swirl to wind them up, swipe to throw';});
-function release(e){if(!holding||(e&&e.pointerId!==pid))return;holding=false;pid=null;
+function release(e){if(!holding||(e&&e.pointerId!==pid))return;holding=false;pid=null;fig.classList.remove('holding');
  const now=performance.now(),recent=trail.filter(p=>now-p.time<=160),p0=recent[0]||trail[trail.length-1],p1=trail[trail.length-1];
  const dt=Math.max(.04,(p1.time-p0.time)/1000);let vx=(p1.x-p0.x)/dt,vz=(p1.z-p0.z)/dt;
  if(now-p1.time>200){vx=0;vz=0;}                       // finger was still at release: no throw direction
