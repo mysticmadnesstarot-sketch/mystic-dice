@@ -27,6 +27,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vspin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:vsp .8s linear infinite;vertical-align:middle;flex:none}@keyframes vsp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -190,7 +191,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 <label class="rchk"><input id="phOpt" type="checkbox"> Send me new releases and the occasional cast</label>
 <button type="button" class="rcont" id="rGo" disabled>Continue</button></div>
 <label class="rbig" id="phPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast<input id="phFile" type="file" accept="image/*"></label>
-<p class="rleft" id="phLeft" hidden></p><pre id="phDbg" hidden style="white-space:pre-wrap;font:11px/1.4 ui-monospace,monospace;color:#9fd29a;background:#0006;padding:8px;border-radius:8px;margin:10px 0 0;text-align:left"></pre><p class="rtip" id="phTip" hidden>From straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
+<p class="rleft" id="phLeft" hidden></p><pre id="phDbg" hidden style="white-space:pre-wrap;font:11px/1.4 ui-monospace,monospace;color:#9fd29a;background:#0006;padding:8px;border-radius:8px;margin:10px 0 0;text-align:left"></pre><p class="rtip" id="phTip" hidden>Turn any upside-down words so they read the right way up, then shoot from straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
 <p class="rmsg" id="phMsg" role="status" hidden></p>
 <button type="button" class="rlink" id="rChange" hidden>Use a different email</button>
 </section>
@@ -416,22 +417,26 @@ let voiceLock=null;if(SS)SS.addEventListener&&SS.addEventListener('voiceschanged
 function pickVoice(){if(!voiceLock)voiceLock=pickVoice0();return voiceLock;} // one voice for the whole reading
 function pickVoice0(){const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang)),sc=v=>(/(premium|enhanced|natural|neural)/i.test(v.name)?10:0)+(/(Daniel|Arthur|Google UK English Male|Guy|Davis|Evan|Aaron|Reed)/.test(v.name)?6:0)+(/en-GB/i.test(v.lang)?1:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]||null;}
 // on the public site the summary is spoken by a Google voice (via /api/voice); the phone's voice is the fallback
-const GVOICE=!window.claude;let gSrc=null;
-async function googleSpeak(text,done){const r=await fetch('/api/voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:TRY_VOICE})});if(!r.ok)throw new Error('voice '+r.status);
+const GVOICE=!window.claude;let gSrc=null,gTok=0;
+async function googleSpeak(text,done,start){const my=gTok;const r=await fetch('/api/voice',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:TRY_VOICE})});if(!r.ok)throw new Error('voice '+r.status);
  const {audio}=await r.json(),bin=atob(audio),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
- wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);const s=actx.createBufferSource();s.buffer=ab;s.connect(vBus);s.onended=done;s.start();gSrc=s;}
+ wakeAudio();if(!actx)throw new Error('no audio');const ab=await actx.decodeAudioData(u8.buffer);if(my!==gTok)return;const s=actx.createBufferSource();s.buffer=ab;s.connect(vBus);s.onended=done;if(start)start();s.start();gSrc=s;}
 const TRY_VOICE=(()=>{try{let v=new URLSearchParams(location.search).get('voice')||'';if(/^[a-z]{2}-[A-Z]{2}$/.test(v))v+='-Chirp3-HD-Charon';return v;}catch(e){return '';}})(); // ?voice=el-GR or a full Chirp name, for auditioning
-function stopSpeak(){if(gSrc){try{gSrc.onended=null;gSrc.stop();}catch(e){}gSrc=null;}try{TTS&&TTS.stop();}catch(e){}try{SS&&SS.cancel();}catch(e){}}
+function stopSpeak(){gTok++;if(gSrc){try{gSrc.onended=null;gSrc.stop();}catch(e){}gSrc=null;}try{TTS&&TTS.stop();}catch(e){}try{SS&&SS.cancel();}catch(e){}}
 function say(t,v){const u=new SpeechSynthesisUtterance(t);v=v||pickVoice();if(v){u.voice=v;u.lang=v.lang;}u.rate=.86;u.pitch=.82;SS.speak(u);return u;} // slower and lower: closer to a fortune teller
 function unlockVoice(){if(voiceUnlocked||!SS)return;voiceUnlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u);}catch(e){}}
 let playing=null; // the listen button whose text is being read
-function setPlaying(btn){playing=btn;voiceOn=!!btn;const main=btn===voiceBtn;
+function setPlaying(btn){playing=btn;document.querySelectorAll('.vload').forEach(b=>{if(b!==btn)b.classList.remove('vload');});voiceOn=!!btn;const main=btn===voiceBtn;
  voiceBtn.setAttribute('aria-pressed',main);voiceBtn.setAttribute('aria-label',main?'Stop reading aloud':'Listen to the summary');voiceBtn.innerHTML=(main?STOP_I:PLAY_I)+`<span>${main?'Stop':'Listen'}</span>`;
  document.querySelectorAll('.secplay').forEach(b=>{const on=b===btn;b.innerHTML=on?STOP_I:PLAY_I;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop':'Listen to this section');});}
 function setVoice(on){if(!on)setPlaying(null);}
 function secParts(sec){const h=sec.querySelector('h3'),p=sec.querySelector('.ai'),out=[];if(h)out.push(h.textContent.replace(/\s*·\s*/g,', ')+'.');if(p&&p.textContent.trim())out.push(p.textContent.trim());return out;}
 function speakParts(parts,btn){stopSpeak();if(!parts.length||(!SS&&!TTS&&!GVOICE)){setPlaying(null);return;}voiceUnlocked=true;setPlaying(btn);const done=()=>{if(playing===btn)setPlaying(null);};
- if(GVOICE&&!speakParts.gFail){wakeAudio();googleSpeak(parts.join(' '),done).catch(()=>{speakParts.gFail=true;if(playing===btn)speakParts(parts,btn);});return;}
+ if(GVOICE&&!speakParts.gFail){wakeAudio();
+  // while the voice is fetched, the button shows it is loading (so silence isn't mistaken for a muted phone)
+  const SPIN='<span class="vspin" aria-hidden="true"></span>';btn.classList.add('vload');btn.innerHTML=btn===voiceBtn?SPIN+'<span>Loading…</span>':SPIN;btn.setAttribute('aria-label','Loading the voice, tap to stop');
+  const unload=()=>{btn.classList.remove('vload');if(playing===btn)setPlaying(btn);};
+  googleSpeak(parts.join(' '),()=>{btn.classList.remove('vload');done();},unload).catch(()=>{speakParts.gFail=true;btn.classList.remove('vload');if(playing===btn)speakParts(parts,btn);});return;}
  if(TTS){TTS.speak(parts.map(text=>({text:text.slice(0,2000),...VOICE}))).then(done,e=>{done();if(e&&e.code==='not_granted'){TTS=null;}});return;}
  const v=pickVoice();parts.forEach((t,k)=>{const u=say(t,v);if(k==parts.length-1){u.onend=done;u.onerror=done;}});} // one utterance per part: some browsers cut off long ones
 function speakReading(){if(!document.body.classList.contains('has-reading')||storyBody.hidden){setPlaying(null);return;}const parts=[];
