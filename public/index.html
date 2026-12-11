@@ -441,7 +441,10 @@ setPlaying(null);
 voiceBtn.addEventListener('click',()=>{if(playing===voiceBtn){stopSpeak();setPlaying(null);return;}speakReading();});
 document.getElementById('storyBody').addEventListener('click',e=>{const b=e.target.closest('.secplay');if(!b)return;if(playing===b){stopSpeak();setPlaying(null);return;}speakParts(secParts(b.closest('.sec')),b);});
 let dBus=null,vBus=null; // louder dice and voice, squeezed by a compressor so they never clip
-function wakeAudio(){try{if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();const comp=actx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.002;comp.release.value=.2;comp.connect(actx.destination);dBus=actx.createGain();dBus.gain.value=2.4;dBus.connect(comp);vBus=actx.createGain();vBus.gain.value=2;vBus.connect(comp);
+// iPhones mute web sound with the silent switch; asking for "playback" (like a music app) lets the dice and voice play anyway
+let unmuted=false;function unmuteIOS(){if(unmuted)return;unmuted=true;try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+ try{const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');a.setAttribute('playsinline','');a.volume=0.01;const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function wakeAudio(){unmuteIOS();try{if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();const comp=actx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.002;comp.release.value=.2;comp.connect(actx.destination);dBus=actx.createGain();dBus.gain.value=2.4;dBus.connect(comp);vBus=actx.createGain();vBus.gain.value=2;vBus.connect(comp);
   noiseBuf=actx.createBuffer(1,actx.sampleRate*.08,actx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);}
  if(actx.state==='suspended')actx.resume();}catch(e){}}
 function clack(strength,hard){if(!soundOn||!actx||actx.state!=='running')return;const now=actx.currentTime;
