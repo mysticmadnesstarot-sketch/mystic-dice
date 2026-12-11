@@ -112,7 +112,7 @@ h1{font-size:clamp(24px,5vw,36px)}
  #status{left:max(10px,env(safe-area-inset-left))}
 }
 </style>
-<header class="sitebar"><a class="sb-how" href="https://www.mysticmadnesstarot.com/how-to-read-divination-dice?utm_source=cast&utm_medium=app">←&nbsp;How to read divination dice</a><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app">Shop</a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header><div id="shareTip" hidden role="status">Add this page to your Home Screen anytime: tap Share, then scroll to <b>Add to Home Screen</b>.</div>
+<header class="sitebar"><a class="sb-how" href="https://www.mysticmadnesstarot.com/how-to-read-divination-dice?utm_source=cast&utm_medium=app">←&nbsp;How to read divination dice</a><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app">Shop</a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
 <style>
 /* a slim bar that ties the casting box to the main site: logo home, the shop, and the guide */
 .sitebar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:#000;border-bottom:1px solid #1d1a16;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
@@ -979,17 +979,17 @@ requestAnimationFrame(loop);
   if(isIOS&&!other)arrow.hidden=false;};
  const close=()=>{sheet.hidden=true;arrow.hidden=true;try{localStorage.setItem('mmtc-app-x','1');}catch(e){}};
  document.getElementById('appOpen').addEventListener('click',()=>{if(prompt&&!isIOS){prompt.prompt();prompt.userChoice.finally(()=>{prompt=null;pill.hidden=true;});return;}open();});
- document.getElementById('appX').addEventListener('click',()=>{pill.hidden=true;try{localStorage.setItem('mmtc-app-x','1');}catch(e){}if(window.appTip)window.appTip();});
+ document.getElementById('appX').addEventListener('click',()=>{pill.hidden=true;try{localStorage.setItem('mmtc-app-x','1');}catch(e){}});
  go.addEventListener('click',()=>{if(prompt){prompt.prompt();prompt.userChoice.finally(()=>{prompt=null;close();});}else close();});
- document.getElementById('appDone').addEventListener('click',()=>{close();if(window.appTip)window.appTip();});sheet.addEventListener('click',e=>{if(e.target===sheet)close();});
+ document.getElementById('appDone').addEventListener('click',close);sheet.addEventListener('click',e=>{if(e.target===sheet)close();});
  addEventListener('appinstalled',()=>{pill.hidden=true;sheet.hidden=true;arrow.hidden=true;});
  // footer link always offers it; the floating offer shows after the first reading, or after a short while
  const fl=document.querySelector('.flinks');if(fl&&can()){const b=document.createElement('button');b.type='button';b.className='appl';b.textContent='Add this page to your Home Screen';b.addEventListener('click',()=>{if(prompt&&!isIOS){prompt.prompt();return;}open();});fl.prepend(b);}
  // a Share button in the top bar: shares the page, and on iPhone the sheet it opens is a way to Add to Home Screen
- const sb=document.getElementById('sbShare'),tip=document.getElementById('shareTip');
- if(navigator.share){sb.hidden=false;sb.addEventListener('click',()=>{tip.hidden=true;navigator.share({title:'Mystic Divination Dice',text:'Cast the dice with Mystic Madness Tarot Co.',url:location.origin+'/'}).catch(()=>{});});}
- let tipT=0;const showTip=()=>{if(!navigator.share||!isIOS)return;tip.hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>{tip.hidden=true;},7000);};tip.addEventListener('click',()=>{tip.hidden=true;});
- window.offerApp=offer;window.appTip=showTip;setTimeout(offer,25000);})();
+ const sb=document.getElementById('sbShare');
+ if(navigator.share){sb.hidden=false;sb.addEventListener('click',()=>{navigator.share({title:'Mystic Divination Dice',text:'Cast the dice with Mystic Madness Tarot Co.',url:location.origin+'/'}).catch(()=>{});});}
+
+ window.offerApp=offer;setTimeout(offer,25000);})();
 </script>
 </body>
 
