@@ -76,6 +76,8 @@ body.await-read #story,body.await-read #showReading{display:none!important}
 /* while the dice are in motion everything below the box fades away; the question only belongs before a cast */
 .side>*{transition:opacity .45s ease}
 body.casting .side>*:not(#story):not(.controls){opacity:0;pointer-events:none}
+/* reading a photo fades everything under the box the same way a cast does */
+body.photo-loading .side>*:not(#story):not(.controls){opacity:0;pointer-events:none}
 body.has-reading:not(.asked) .qbox{display:none}
 /* one button: Cast until a reading is up, then Clear in its place */
 body.has-reading #cast,body.has-reading #fcast,body:not(.has-reading) #again,body:not(.has-reading) #fclear{display:none!important}
@@ -125,7 +127,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto[hidden]{display:none}
 #howto .rcbox{display:none}#howto .ldbox{display:none}#howto.ld .hframe,#howto.ld .rcbox{display:none}#howto.ld{cursor:progress}
 #howto.ld .ldbox{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-align:center;text-shadow:0 2px 10px rgb(0 0 0/.7)}#howto.ld .ldbox b{font:600 22px Cinzel,Georgia,serif;letter-spacing:.04em}#howto.ld .ldbox span{font:500 14px Figtree,sans-serif;opacity:.85}#ldCancel{margin-top:16px;background:rgb(20 12 6/.6);color:#f1e6d3;border:1px solid rgb(241 230 211/.35);border-radius:99px;font:600 14px Figtree,sans-serif;padding:9px 22px;cursor:pointer;text-shadow:none}
-body.photo-loading #real{display:none}
+
 #howto.ld .ldbox i{font-style:normal;animation:ldot 1.2s infinite}#howto.ld .ldbox i:nth-child(2){animation-delay:.2s}#howto.ld .ldbox i:nth-child(3){animation-delay:.4s}@keyframes ldot{0%,100%{opacity:.15}50%{opacity:1}}#howto.rc .hframe{display:none}#howto.rc .lid{background:rgb(10 6 3/.5)}
 #howto.rc .rcbox{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;text-align:center;text-shadow:0 1px 6px rgb(0 0 0/.6);padding:12px}
 #recastBtn{background:#f4ecdd;color:#2a1d12;font:700 17px Figtree,sans-serif;padding:14px 28px;border-radius:99px;border:0;box-shadow:0 4px 18px rgb(0 0 0/.35);cursor:pointer}
