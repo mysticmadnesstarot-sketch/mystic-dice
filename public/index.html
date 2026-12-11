@@ -235,8 +235,7 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 <section class="realc" id="real" aria-label="Read your real cast">
 <h2>Have the real box?</h2>
 <p class="rsub">Cast your own dice, take a photo from straight above, and we'll read your real cast.</p>
-<button type="button" class="rbtn" id="rBegin">Begin</button>
-<div class="rstep" id="rStep" hidden>
+<div class="rstep" id="rStep">
 <label class="rlab" for="rEmail">Email</label><input id="rEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254">
 <label class="rchk"><input id="rOpt" type="checkbox"> Send me new dice sets and the occasional cast</label>
 <label class="rbtn" id="rPick">Take or choose a photo<input id="rFile" type="file" accept="image/*"></label>
@@ -766,9 +765,9 @@ document.getElementById('again').addEventListener('click',freshStart);document.g
 {const em=document.getElementById('rEmail'),opt=document.getElementById('rOpt'),file=document.getElementById('rFile'),pick=document.getElementById('rPick'),msg=document.getElementById('rMsg'),out=document.getElementById('rOut');
  try{em.value=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
  const say2=t=>{msg.textContent=t||'';msg.hidden=!t;};
- // step by step: Begin, then email, and only a real email opens the photo button
- const valid=()=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim()),step=document.getElementById('rStep'),begin=document.getElementById('rBegin'),gate=()=>{pick.hidden=!valid();if(valid())say2('');};
- begin.addEventListener('click',()=>{begin.hidden=true;step.hidden=false;gate();if(!valid())em.focus();});em.addEventListener('input',gate);gate();
+ // email first: only a real email opens the photo button
+ const valid=()=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim()),step=document.getElementById('rStep'),gate=()=>{pick.hidden=!valid();if(valid())say2('');};
+em.addEventListener('input',gate);gate();
  const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
  file.addEventListener('click',e=>{if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim())){e.preventDefault();say2('Add your email first, then choose your photo.');em.focus();}});
  file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f)return;
