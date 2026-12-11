@@ -4,7 +4,7 @@
 // unavailable (no key, out of credit), the library writes the reading.
 import { getStore } from '@netlify/blobs';
 
-const AI_PER_DAY = Number(Netlify.env.get('AI_READINGS_PER_DAY') || 3);
+const AI_LIMIT = Number(Netlify.env.get('AI_READINGS_PER_DAY') || 3);
 const GUIDE = `You are reading a cast of Mystic Madness Tarot Co. divination dice in their casting box: 6 word dice and 4 symbol dice.
 How the box is read (the maker's own guide): Begin with the groupings: dice that land near one another form a connected message; dice that land apart are separate influences. The center circle holds the primary energy, the central theme, fate. Left, center and right columns show where energy begins, what is active now, and where it may be heading. Upper means energy emerging, becoming visible, coming into existence. Lower means energy fading, falling away, hidden, or rooted. Stacked dice are two forces acting as one with an underlying or hidden purpose. Dice not lying flat mean multiple faces are in play, connected energies interacting. Read the cast through its placement, spacing, groupings and flow: close spacing binds dice tightly, wide spacing gives each its own air. Energy may move through the grid. When the dice suggest a direction, read it: lower to upper as change, transition or transmutation; left to right as a journey through the three fields; outward from the center as the central theme rippling into the rest. Only name a movement the cast truly shows; a scattered cast can simply be read where it lies. The grid is a guide, not a rule: let the cast reveal how it wishes to be read.
 Their worldview: everyone has the intuitive gift. Unseen energies are real and move through our lives and the collective. A reading reads the field, not the future: it shows the energies at play and how to move with them, not fixed outcomes. Speak about energy and the unseen plainly and with conviction, never from a distance or as a clinical observer.
@@ -97,6 +97,10 @@ export default async (req, context) => {
   try { c = clean(await req.json()); } catch { return new Response('', { status: 400 }); }
   if (!c.sections.length) return new Response('', { status: 400 });
   const key = Netlify.env.get('ANTHROPIC_API_KEY');
+  // the dev copy (test-preview.*) has no daily limit; the live site keeps it
+  let host = '';
+  try { host = new URL(req.url).hostname; } catch {}
+  const AI_PER_DAY = host.startsWith('test-preview.') ? 1e9 : AI_LIMIT;
   let store = null, k = null, used = 0;
   try { store = getStore({ name: 'reading-limits', consistency: 'strong' }); k = await visitorKey(context.ip); used = Number(await store.get(k)) || 0; } catch { store = null; }
   if (key && used < AI_PER_DAY) {
