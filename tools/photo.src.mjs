@@ -38,13 +38,14 @@ export default async (req, context) => {
   let b;
   try { b = await req.json(); } catch { return Response.json({ error: 'That photo did not come through. Try again.' }, { status: 400 }); }
   const email = S(b.email, 254).trim().toLowerCase(), optin = !!b.optin;
-  if (!okEmail(email)) return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+  const tester = email === 'aaa'; // Matthew's tester pass: no email stored
+  if (!tester && !okEmail(email)) return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 });
   const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
   if (!m || m[2].length > 6_000_000) return Response.json({ error: 'Please choose a photo (JPEG or PNG).' }, { status: 400 });
   
   // keep the email (and whether they said yes to updates) whatever happens next
   let store = null;
-  try {
+  if (!tester) try {
     store = getStore({ name: 'emails' });
     const old = JSON.parse((await store.get(email)) || 'null') || { email, first: new Date().toISOString(), optin: false, photos: 0 };
     old.optin = old.optin || optin; old.last = new Date().toISOString(); old.photos = (old.photos || 0) + 1; if (optin && !old.optinAt) old.optinAt = old.last;

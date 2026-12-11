@@ -765,7 +765,8 @@ arrange();
 
 // ---------- Your real box: a photo of a real cast sets the same dice here, then the usual reading takes over ----------
 {const cam=document.getElementById('camB'),em=document.getElementById('phEmail'),opt=document.getElementById('phOpt'),pick=document.getElementById('phPick'),file=document.getElementById('phFile'),msg=document.getElementById('phMsg');
- const valid=()=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim()),say=t=>{msg.textContent=t||'';msg.hidden=!t;},gate=()=>{pick.hidden=!valid();document.getElementById('phTip').hidden=!valid();};
+ const valid=()=>em.value.trim().toLowerCase()==='aaa'||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim()), // "aaa" = Matthew's tester pass
+ say=t=>{msg.textContent=t||'';msg.hidden=!t;},gate=()=>{pick.hidden=!valid();document.getElementById('phTip').hidden=!valid();};
  try{em.value=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
  em.addEventListener('input',()=>{gate();say('');});
  const open=()=>{howto.classList.remove('rc');howto.classList.add('ph');showHow(true,true);howto.classList.add('ph');say('');gate();if(!valid())setTimeout(()=>em.focus(),50);};
