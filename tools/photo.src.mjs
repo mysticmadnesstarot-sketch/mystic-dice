@@ -28,6 +28,18 @@ Return only JSON:
 If the photo does not show this casting box with dice in it, return {"error": "one friendly sentence saying what to retake"}.`;
 }
 
+// find the JSON object in a reply even if it comes wrapped in code fences, notes, or with trailing commas
+function readJSON(t) {
+  t = String(t || '').replace(/```(?:json)?/gi, '');
+  const start = t.indexOf('{');
+  if (start < 0) return null;
+  for (let end = t.lastIndexOf('}'); end > start; end = t.lastIndexOf('}', end - 1)) {
+    const chunk = t.slice(start, end + 1);
+    for (const c of [chunk, chunk.replace(/,\s*([}\]])/g, '$1')]) { try { return JSON.parse(c); } catch {} }
+  }
+  return null;
+}
+
 async function visitorKey(ip) {
   const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mmtc:' + (ip || 'unknown')));
   return new Date().toISOString().slice(0, 10) + '/photo/' + [...new Uint8Array(h)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -67,7 +79,7 @@ export default async (req, context) => {
         method: 'POST',
         headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
         body: JSON.stringify({
-          model, max_tokens: 1500,
+          model, max_tokens: 3000,
           system: 'You find the dice in photos of Mystic Madness Tarot Co. divination dice casts. Return only the JSON the user message asks for.',
           messages: [{ role: 'user', content: [
             { type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } },
@@ -76,8 +88,9 @@ export default async (req, context) => {
         }),
       });
       if (!r.ok) { why += model + ': ' + r.status + ' ' + S(await r.text(), 300) + ' | '; continue; }
-      const j = await r.json(), t = (j.content || []).map((x) => x.text || '').join(''), mm = t.match(/\{[\s\S]*\}/);
-      try { v = JSON.parse(mm ? mm[0] : t); } catch { why += model + ': unreadable reply ' + S(t, 200) + ' | '; v = null; continue; }
+      const j = await r.json(), t = (j.content || []).map((x) => x.text || '').join('');
+      v = readJSON(t);
+      if (!v) { why += model + ': unreadable reply ' + S(t.slice(-160), 160) + ' | '; continue; }
       if (v && (v.error || Array.isArray(v.dice))) break;
       why += model + ': no dice list | '; v = null;
     } catch (e) { why += model + ': ' + S(e && e.message, 200) + ' | '; }
