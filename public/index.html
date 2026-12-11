@@ -190,7 +190,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 <label class="rchk"><input id="phOpt" type="checkbox"> Send me new releases and the occasional cast</label>
 <button type="button" class="rcont" id="rGo" disabled>Continue</button></div>
 <label class="rbig" id="phPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast<input id="phFile" type="file" accept="image/*"></label>
-<p class="rtip" id="phTip" hidden>From straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
+<p class="rleft" id="phLeft" hidden></p><p class="rtip" id="phTip" hidden>From straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
 <p class="rmsg" id="phMsg" role="status" hidden></p>
 <button type="button" class="rlink" id="rChange" hidden>Use a different email</button>
 </section>
@@ -203,7 +203,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .rchk{display:flex;gap:10px;align-items:flex-start;font:14.5px/1.35 Figtree,sans-serif;color:var(--ink)}.rchk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
 .rcont{font:700 16px Figtree,sans-serif;padding:13px;border-radius:99px;border:0;background:var(--accent);color:#fff;cursor:pointer}.rcont:disabled{opacity:.4;cursor:default}
 .rbig{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;font:700 18px Figtree,sans-serif;padding:17px 18px;border-radius:99px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.25)}.rbig svg{width:24px;height:24px}.rbig[hidden]{display:none}
-.rbig input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rbig.busy{opacity:.6;pointer-events:none}
+.rbig input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rbig.busy{opacity:.6;pointer-events:none}.rbig.off{background:#3a3a36;color:#9a978e;box-shadow:none;pointer-events:none}.rleft{margin:10px 0 0;text-align:center;font:600 14px Figtree,sans-serif;color:var(--muted,#b9b4a8)}.rleft[hidden]{display:none}.rleft.out{font-weight:400;line-height:1.45;color:var(--ink,#eee)}
 .rtip,.rmsg{margin:0;text-align:center;font-size:13.5px;color:var(--soft)}.rmsg{font-weight:600;color:var(--ink);font-size:15px}.rtip[hidden],.rmsg[hidden],.rlink[hidden]{display:none}
 .rlink{background:none;border:0;color:var(--soft);font:13px Figtree,sans-serif;text-decoration:underline;cursor:pointer;align-self:center;padding:4px}
 .realc.has-email{background:none;border:0;padding:0}
@@ -802,12 +802,18 @@ arrange();
  const ok=v=>{v=String(v||'').trim();return v.toLowerCase()==='aaa'||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);}, // "aaa" = Matthew's tester pass
   say=t=>{msg.textContent=t||'';msg.hidden=!t;if(t)setTimeout(()=>{try{msg.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}},350);};
  let email='';try{email=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
- const show=()=>{const has=ok(email);step.hidden=has;pick.hidden=!has;tip.hidden=!has;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
+ const left=document.getElementById('phLeft');let isOut=false;
+ // the daily photo count under the button; at zero the button rests and says why
+ const setLeft=(n,lim)=>{if(n==null||!lim||email.toLowerCase()==='aaa'){left.hidden=true;isOut=false;pick.classList.remove('off');file.disabled=false;return;}
+  isOut=n<=0;pick.classList.toggle('off',isOut);file.disabled=isOut;left.classList.toggle('out',isOut);left.hidden=!ok(email);
+  left.textContent=isOut?`You've used today's ${lim} photo readings. Each one takes real reading work behind the scenes, so they reset daily. Your box is ready for more tomorrow, and you can still cast the dice here anytime.`:`${n} of ${lim} photo readings left today`;tip.hidden=isOut||!ok(email);};
+ const count=()=>{if(window.claude||!ok(email)||email.toLowerCase()==='aaa'){setLeft(null);return;}fetch('/api/photo').then(r=>r.json()).then(j=>setLeft(j.left,j.limit)).catch(()=>{});};
+ const show=()=>{const has=ok(email);step.hidden=has;pick.hidden=!has;tip.hidden=!has||isOut;if(!has)left.hidden=true;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
  em.value=email;em.addEventListener('input',()=>{go.disabled=!ok(em.value);say('');});go.disabled=!ok(em.value);
  const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}show();};
- go.addEventListener('click',done);em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done();}});
+ go.addEventListener('click',()=>{done();count();});em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done();count();}});
  chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;show();em.focus();});
- show();
+ show();count();
  let lastPhoto=null;const turnB=document.getElementById('turnB');
  // a quarter turn clockwise: what was at the top goes to the right
  turnB.addEventListener('click',()=>{if(!lastPhoto)return;lastPhoto=lastPhoto.map(d=>({...d,x:1-(+d.y),y:+d.x}));place(lastPhoto);settle();turnB.hidden=false;statusEl.textContent='Turned a quarter. Keep turning until it matches your box.';});
@@ -831,14 +837,15 @@ arrange();
    if(P.d.tilted)q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.45));
    b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
   fit();return placed.length;}
- file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f||!ok(email))return;
+ file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f||!ok(email)||isOut)return;
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
   let img;try{img=await shrink(f);}catch(e){say('That photo would not open. Try another one.');return;}
   const ctl=new AbortController();let cancelled=false;window.cancelPhoto=()=>{cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
   pick.classList.add('busy');say('');document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img}),signal:ctl.signal});if(cancelled)return;
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
-   if(j.error){orbit=0;showHow(false);arrange();say(j.error);return;}
+   if('left' in j)setLeft(j.left,j.limit);
+   if(j.error){orbit=0;showHow(false);arrange();if(j.left===0){say('');try{left.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}else say(j.error);return;}
    orbit=0;lastPhoto=j.dice||[];const n=place(lastPhoto);if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
    say('');showHow(false);settle();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
