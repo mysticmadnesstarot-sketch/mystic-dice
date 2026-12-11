@@ -123,7 +123,9 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
 @keyframes htIn{from{opacity:0}}
 #howto[hidden]{display:none}
-#howto .rcbox{display:none}#howto.rc .hframe{display:none}#howto.rc .lid{background:rgb(10 6 3/.5)}
+#howto .rcbox{display:none}#howto .ldbox{display:none}#howto.ld .hframe,#howto.ld .rcbox{display:none}#howto.ld{cursor:progress}
+#howto.ld .ldbox{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-align:center;text-shadow:0 2px 10px rgb(0 0 0/.7)}#howto.ld .ldbox b{font:600 22px Cinzel,Georgia,serif;letter-spacing:.04em}#howto.ld .ldbox span{font:500 14px Figtree,sans-serif;opacity:.85}
+#howto.ld .ldbox i{font-style:normal;animation:ldot 1.2s infinite}#howto.ld .ldbox i:nth-child(2){animation-delay:.2s}#howto.ld .ldbox i:nth-child(3){animation-delay:.4s}@keyframes ldot{0%,100%{opacity:.15}50%{opacity:1}}#howto.rc .hframe{display:none}#howto.rc .lid{background:rgb(10 6 3/.5)}
 #howto.rc .rcbox{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;text-align:center;text-shadow:0 1px 6px rgb(0 0 0/.6);padding:12px}
 #recastBtn{background:#f4ecdd;color:#2a1d12;font:700 17px Figtree,sans-serif;padding:14px 28px;border-radius:99px;border:0;box-shadow:0 4px 18px rgb(0 0 0/.35);cursor:pointer}
 #howto .rcbox span{font:500 13px Figtree,sans-serif;opacity:.9;letter-spacing:.02em}
@@ -136,7 +138,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto .htxt p{margin:0;line-height:1.3}#howto .htxt .steps{font-size:1.12em;letter-spacing:.02em}#howto .htxt b{font-weight:700}
 #howto .htxt span{margin-top:.5em;font-size:.78em;opacity:1;letter-spacing:.04em}
 </style>
-<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div></div></div>
+<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div><div class="ldbox"><b>Placing your dice</b><span>Reading your photo<i>.</i><i>.</i><i>.</i></span></div></div></div>
 <button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
 <div class="side">
 <style>
@@ -464,16 +466,17 @@ function aimLight(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,day=h>=6
  sunTarget.set(Math.sin(a)*Math.cos(el)*R,Math.sin(el)*R,-Math.cos(a)*Math.cos(el)*R);
  sun.color.setHex(day?0xfff0d8:0xc9d4ff);sun.intensity=day?.85:.55;}
 aimLight();sun.position.copy(sunTarget);setInterval(aimLight,1000);
+let OUT={l:0,r:0,t:0,b:0}; // extra room around the box when a die landed outside it
 function fit(){const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
- const half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
- camera.position.set(0,Math.max((OD/2)/half,(OW/2)/half/camera.aspect)+WALL,0.0001);camera.lookAt(0,0,0);camera.updateProjectionMatrix();}
+ const half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),FW=OW+OUT.l+OUT.r,FD=OD+OUT.t+OUT.b,cx=(OUT.r-OUT.l)/2,cz=(OUT.b-OUT.t)/2;
+ camera.position.set(cx,Math.max((FD/2)/half,(FW/2)/half/camera.aspect)+WALL,cz+0.0001);camera.lookAt(cx,0,cz);camera.updateProjectionMatrix();}
 function reshape(first){const nw=boxWidthFor();if(Math.abs(nw-IW)<.01)return;IW=nw;OW=IW+RIM*2;
  document.documentElement.style.setProperty('--ar',(OW/OD).toFixed(4));
  wallL.position.x=-IW/2;wallR.position.x=IW/2;buildBoxMeshes();sunCamSize();
  if(!first)dice.forEach(o=>{if(o.inWorld){const p=o.body.position;p.x=Math.max(-(IW/2-DS),Math.min(IW/2-DS,p.x));o.body.wakeUp();}});}
 const ro=new ResizeObserver(()=>{reshape();fit();});ro.observe(fig);reshape(true);fit();
 
-let rolling=false,still=0,started=0,lastRes=null,castDone=false;
+let rolling=false,still=0,started=0,lastRes=null,castDone=false,orbit=0;
 const clamp=(v,a)=>Math.max(-a,Math.min(a,v));
 function cast(dir){
  const dx=dir?dir.x:(Math.random()-.5)*.8,dz=dir?dir.z:-1,pw=dir?dir.power:1,n=Math.hypot(dx,dz)||1,ux=dx/n,uz=dz/n;
@@ -624,6 +627,7 @@ function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if
 // The breakdown's sections; each becomes a header over Claude's reading of that part of the field
 function buildSections(){const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[],names=a=>list(a.map(r=>esc(r.face.label)));
  const center=res.filter(r=>r.zone.key=='circle');
+ const outs=res.filter(r=>r.outside);if(outs.length)S.push({id:'outside',title:'Outside the box',dice:list(outs.map(short)),plain:outs.map(r=>r.face.label).join(', '),guide:'An influence leaving, beyond your control, or not yet connected.'});
  S.push({id:'center',title:center.length?'At the center':'The center circle is empty',dice:center.length?list(center.map(short)):'',plain:center.length?center.map(r=>r.face.label).join(', '):'(empty)',guide:center.length?'The primary energy of the cast, the central theme.':'No single force rules this cast; read the field as a whole.'});
  if(groups.length)S.push({id:'groups',title:'Connected messages',dice:groups.map(g=>g.map(r=>esc(r.face.label)).join(' + ')).join('; '),plain:groups.map(g=>g.map(r=>r.face.label).join(' + ')).join('; '),guide:'Dice that landed together speak as one.'});
  const cols=[0,1,2].map(c=>res.filter(r=>r.zone.key!='circle'&&r.zone.col==c));
@@ -638,7 +642,7 @@ function buildSections(){const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[]
  return S;}
 function castText(){const {res}=lastStory,F=FRAMES[frame];
  const where=r=>r.zone.key=='circle'?'center circle':`${r.zone.row.toLowerCase()} ${COLN[r.zone.col].toLowerCase()} (${F[r.zone.col]})`;
- return 'Dice that landed:\n'+res.map(r=>`- ${r.face.label}${r.face.meaning?` [${r.face.meaning}]`:r.kind=='word'?' [word die]':''}: ${where(r)}${r.stacked?', stacked':''}${!r.stacked&&r.tilted?', not lying flat':''}`).join('\n');}
+ return 'Dice that landed:\n'+res.map(r=>`- ${r.face.label}${r.face.meaning?` [${r.face.meaning}]`:r.kind=='word'?' [word die]':''}: ${where(r)}${r.outside?', OUTSIDE THE BOX (landed beyond the walls, nearest this part of the box)':''}${r.stacked?', stacked':''}${!r.stacked&&r.tilted?', not lying flat':''}`).join('\n');}
 function libraryReading(){return null;}const libSample=null;
 function limitNote(){let n=document.getElementById('limitNote');if(!n){n=document.createElement('p');n.id='limitNote';n.className='note';mBox.appendChild(n);}
  const lim=readingInfo&&readingInfo.reason=='limit';n.hidden=!lim;if(lim){n.textContent='';n.append("You've had today's deep readings, so this one comes from our reading guide. More tomorrow, or ");const a=document.createElement('a');a.href='https://mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=limit';a.target='_blank';a.rel='noopener';a.textContent='hold the real dice';n.append(a,'.');}readingInfo=null;}
@@ -703,8 +707,8 @@ function render(res){
 function freeze(on){if(!on){if(typeof howto!='undefined'&&!howto.hidden)showHow(false);const rb=document.getElementById('reread');if(rb)rb.hidden=true;closeReadGate();clearMarks();if(typeof stopSpeak=='function'){stopSpeak();setVoice(false);}}dice.forEach(o=>{const b=o.body;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
  if(on){b.type=CANNON.Body.STATIC;b.mass=0;}else{b.type=CANNON.Body.DYNAMIC;b.mass=1;}b.updateMassProperties();b.aabbNeedsUpdate=true;});}
 function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castDone=true;document.body.classList.add('done');castBtns.forEach(b=>b.disabled=false);
- let res=dice.filter(o=>o.inWorld).map(o=>{const p=o.body.position,tf=topFace(o.mesh.quaternion);
-  return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:p.y>DS*.8,tilted:tf.tilt<.9};});
+ let res=dice.filter(o=>o.inWorld||o.outside).map(o=>{const p=o.outside?o.mesh.position:o.body.position,tf=topFace(o.mesh.quaternion);
+  return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:!o.outside&&p.y>DS*.8,tilted:tf.tilt<.9,outside:!!o.outside};});
  res=res.filter(r=>!(r.kind=='sym'&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
  lastRes=res;render(res);
  const ctr=res.filter(r=>r.zone.key=='circle');lastStory.targets=lastStory.groups.concat(lastStory.alone.slice().sort((a,b)=>(b.zone.key=='circle')-(a.zone.key=='circle')).map(r=>[r])).sort((p,q)=>p.reduce((t,r)=>t+r.x,0)/p.length-q.reduce((t,r)=>t+r.x,0)/q.length);openReadGate(); // circle and annotate left to right
@@ -732,15 +736,16 @@ function fitHow(){if(howto.hidden)return;const full=howto.classList.contains('fu
  Object.assign(lid.style,{left:lx+'px',top:ly+'px',width:(rx-lx)+'px',height:(ry-ly)+'px'});
  const fw=rx-lx,fh=ry-ly,A=416.3/299.2,w=Math.min(fw*.99,fh*.99*A),fr=howto.querySelector('.hframe');fr.style.width=w+'px';fr.style.height=(w/A)+'px';fr.querySelector('.htxt').style.fontSize=Math.max(11,w*.036)+'px';}
 addEventListener('resize',fitHow);
-function showHow(on,full){if(!on)howto.classList.remove('rc','ph');howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
-howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
+function showHow(on,full){if(!on)howto.classList.remove('rc','ph','ld');howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
+howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('ld'))return;if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
 // after a cast, a tap in the box asks before anything is thrown away (pointing at dice while reading is safe)
 function showRecast(){howto.classList.add('rc');showHow(true);}
 function recast(){showHow(false);clearAll();arrange();try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
 document.getElementById('recastBtn').addEventListener('click',e=>{if(e.detail===0)recast();});
 
 showHow(true); // every visit opens on the how-to // float above the reading overlay
-const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice.forEach(o=>{o.mesh.visible=false;if(o.inWorld){world.removeBody(o.body);o.inWorld=false;}});
+const resetOut=()=>{dice.forEach(o=>{o.outside=false;});if(OUT.l||OUT.r||OUT.t||OUT.b){OUT={l:0,r:0,t:0,b:0};fit();}};
+const clearAll=()=>{resetOut();freeze(false);document.body.classList.remove('casting');dice.forEach(o=>{o.mesh.visible=false;if(o.inWorld){world.removeBody(o.body);o.inWorld=false;}});
  document.body.classList.remove('has-reading','asked');document.getElementById('story').hidden=true;resetMeaning();lastStory=null;sheetOff(true);rolling=false;lastRes=null;castBtns.forEach(b=>b.disabled=false);statusEl.textContent='Press and hold in the box to gather the dice';
  document.getElementById('read').innerHTML='<p class="empty">Cast to see what lands.</p>';document.getElementById('groups').innerHTML='<p class="empty">Begin with the groupings. Dice that land near one another may form a connected message.</p>';};
 // iPhone: a long press in the box must never start a text selection or the magnifier
@@ -807,24 +812,29 @@ arrange();
   const placed=[];seen.forEach(d=>{const m=pickDie(d);if(!m)return;used.add(m[0]);placed.push({o:dice[m[0]],fi:m[1],x:(Math.max(0,Math.min(1,+d.x||.5))-.5)*(IW-DS),z:(Math.max(0,Math.min(1,+d.y||.5))-.5)*(ID-DS),d});});
   for(let it=0;it<30;it++)for(let a=0;a<placed.length;a++)for(let b=a+1;b<placed.length;b++){const A=placed[a],B=placed[b];if(A.d.stacked||B.d.stacked)continue;const dx=B.x-A.x,dz=B.z-A.z,dl=Math.hypot(dx,dz)||.001,min=DS*1.05;if(dl<min){const p=(min-dl)/2;A.x-=dx/dl*p;A.z-=dz/dl*p;B.x+=dx/dl*p;B.z+=dz/dl*p;}}
   clearAll();
-  placed.forEach(P=>{const o=P.o,b=o.body;world.addBody(b);o.inWorld=true;o.mesh.visible=true;
-   b.position.set(Math.max(-(IW-DS)/2,Math.min((IW-DS)/2,P.x)),DS/2+(P.d.stacked?DS:0)+.001,Math.max(-(ID-DS)/2,Math.min((ID-DS)/2,P.z)));
+  const gap=DS*.55+.06;OUT={l:0,r:0,t:0,b:0};
+  placed.forEach(P=>{const o=P.o,b=o.body,rx=+P.d.x,ry=+P.d.y,isOut=!!P.d.outside||rx<0||rx>1||ry<0||ry>1;o.mesh.visible=true;
+   if(isOut){const dl=rx,dr=1-rx,dt=ry,db=1-ry,m=Math.min(dl,dr,dt,db);o.outside=true;o.inWorld=false;
+    if(m===dl||m===dr){const sx=m===dl?-1:1;b.position.set(sx*(OW/2+gap),DS/2,Math.max(-OD/2+DS/2,Math.min(OD/2-DS/2,(Math.max(0,Math.min(1,ry))-.5)*ID)));if(sx<0)OUT.l=DS*1.7;else OUT.r=DS*1.7;}
+    else{const sz=m===dt?-1:1;b.position.set(Math.max(-OW/2+DS/2,Math.min(OW/2-DS/2,(Math.max(0,Math.min(1,rx))-.5)*IW)),DS/2,sz*(OD/2+gap));if(sz<0)OUT.t=DS*1.7;else OUT.b=DS*1.7;}}
+   else{world.addBody(b);o.inWorld=true;
+   b.position.set(Math.max(-(IW-DS)/2,Math.min((IW-DS)/2,P.x)),DS/2+(P.d.stacked?DS:0)+.001,Math.max(-(ID-DS)/2,Math.min((ID-DS)/2,P.z)));}
    q.setFromUnitVectors(AX[P.fi],up);{const v=FUP[P.fi].clone().applyQuaternion(q);q.premultiply(new THREE.Quaternion().setFromAxisAngle(up,Math.atan2(v.x,-v.z)+(Math.random()-.5)*.5));}
    if(P.d.tilted)q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.45));
    b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
-  return placed.length;}
+  fit();return placed.length;}
  file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f||!ok(email))return;
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
   let img;try{img=await shrink(f);}catch(e){say('That photo would not open. Try another one.');return;}
-  pick.classList.add('busy');say('Finding your dice…');
+  pick.classList.add('busy');say('');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img})});
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));
-   if(j.error){say(j.error);return;}
-   const n=place(j.dice||[]);if(!n){say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
+   if(j.error){orbit=0;showHow(false);arrange();say(j.error);return;}
+   orbit=0;const n=place(j.dice||[]);if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
    say('');showHow(false);settle();statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
-  }catch(e){say('The photo did not come through. Please try again.');}
-  finally{pick.classList.remove('busy');}});
+  }catch(e){orbit=0;showHow(false);arrange();say('The photo did not come through. Please try again.');}
+  finally{orbit=0;pick.classList.remove('busy');}});
  // the QR card in every box: /?box skips the how-to and brings the card into view
  if(/[?&]box\b/.test(location.search))setTimeout(()=>{showHow(false);try{card.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}if(!ok(email))em.focus();},300);}
 // ---------- Hold to gather: dice follow the pointer, jumble while held, roll on release ----------
@@ -844,7 +854,7 @@ world.addEventListener('preStep',()=>{if(!holding)return;const now=performance.n
   f.y+=((1.1+of.y-p.y)*70-v.y*7+40)*k2;
   const tq=(1+2*k)*(1+14*E),kick=150*E*k,vx2=p.x-tgt.x,vz2=p.z-tgt.z,vr=Math.hypot(vx2,vz2)||1,vort=90*E*k*spin;f.x+=(-vz2/vr)*vort;f.z+=(vx2/vr)*vort;b.torque.x+=(Math.random()-.5)*tq;b.torque.y+=(Math.random()-.5)*tq;b.torque.z+=(Math.random()-.5)*tq;
   f.x+=(Math.random()-.5)*kick;f.y+=(Math.random()-.5)*kick*.6;f.z+=(Math.random()-.5)*kick;});});
-cv.addEventListener('pointerdown',e=>{wakeAudio();if(e.button>0)return;if(castDone&&!document.body.classList.contains('await-read')){e.preventDefault();showRecast();return;}castDone=false;document.body.classList.remove('done');const t=toBox(e);if(!t)return;e.preventDefault();
+cv.addEventListener('pointerdown',e=>{wakeAudio();if(e.button>0)return;if(orbit)return;if(castDone&&!document.body.classList.contains('await-read')){e.preventDefault();showRecast();return;}castDone=false;resetOut();document.body.classList.remove('done');const t=toBox(e);if(!t)return;e.preventDefault();
  try{cv.setPointerCapture(e.pointerId);}catch(_){}pid=e.pointerId;holding=true;rolling=false;tgt=t;trail=[{...t,time:performance.now()}];energy=0;lastDir=null;spin=0;lastE=performance.now();jitter();
  document.body.classList.remove('has-reading');freeze(false);document.body.classList.add('casting');document.getElementById('story').hidden=true;sheetOff(true);resetMeaning();castBtns.forEach(b=>b.disabled=true);statusEl.textContent='Swirl to wind them up, swipe to throw';
  dice.forEach((o,i)=>{const b=o.body;if(!o.inWorld){world.addBody(b);o.inWorld=true;o.mesh.visible=true;
@@ -877,6 +887,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   if(p.z>lz){p.z=lz;v.z=-Math.abs(v.z)*.6;}else if(p.z<-lz){p.z=-lz;v.z=Math.abs(v.z)*.6;}
   if(p.y<DS/2-.05){p.y=DS/2;v.y=Math.abs(v.y)*.4;}});
  dice.forEach(o=>{if(o.inWorld){o.mesh.position.copy(o.body.position);o.mesh.quaternion.copy(o.body.quaternion);}});
+ if(orbit){const t=(now-orbit)/1000;dice.forEach((o,i)=>{const a=t*.9+i*Math.PI*2/dice.length,R=Math.min(ID*.36,IW*.3);o.mesh.visible=true;o.mesh.position.set(Math.cos(a)*R*1.3,DS*.9+Math.sin(t*2.2+i)*.18,Math.sin(a)*R);o.mesh.rotation.set(t*1.1+i,t*.8+i*2,t*.5);});}
  if(rolling){const calm=dice.every(o=>o.body.velocity.length()<.08&&o.body.angularVelocity.length()<.12);
   still=calm?still+1:0;if(still>24||now-started>8000)settle();}
  if(headingOK)aimLight();sun.position.lerp(sunTarget,.08);
