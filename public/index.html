@@ -136,8 +136,8 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto .htxt p{margin:0;line-height:1.3}#howto .htxt .steps{font-size:1.12em;letter-spacing:.02em}#howto .htxt b{font-weight:700}
 #howto .htxt span{margin-top:.5em;font-size:.78em;opacity:1;letter-spacing:.04em}
 </style>
-<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div><div class="phbox"><h3>Casting with your own dice?</h3><p>Add your email and we'll read your real box with you.</p><input id="phEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" maxlength="254" aria-label="Your email"><label class="phchk"><input id="phOpt" type="checkbox"> Send me new dice sets and the occasional cast</label><label class="phgo" id="phPick" hidden>Take or choose a photo<input id="phFile" type="file" accept="image/*"></label><p class="phtip" id="phTip" hidden>Photograph the box from straight above, in good light.</p><p class="phmsg" id="phMsg" role="status" hidden></p><button type="button" class="phx" id="phX">Back to the online box</button></div></div></div>
-<button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="camB" type="button" aria-label="Casting with your own dice? Read your real box" title="Read your real box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
+<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div></div></div>
+<button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
 <div class="side">
 <style>
 .controls{display:flex;gap:10px;margin:4px 0 12px;align-items:center}
@@ -178,6 +178,31 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #story h2.sub{font-size:18px}
 </style>
 <div class="qbox"><label for="q" class="vh">Your question or intention</label><div class="qwrap"><input id="q" maxlength="200" autocomplete="off" placeholder="Ask a question (optional)" enterkeyhint="done"><button id="qclr" type="button" aria-label="Clear the question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="qmic" type="button" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
+<section class="realc" id="real" aria-label="Read your real box">
+<div id="rStep"><h2>Casting with your own dice?</h2><p class="rsub">Add your email and we'll read your real box with you.</p>
+<input id="phEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" maxlength="254" aria-label="Your email">
+<label class="rchk"><input id="phOpt" type="checkbox"> Send me new dice sets and the occasional cast</label>
+<button type="button" class="rcont" id="rGo" disabled>Continue</button></div>
+<label class="rbig" id="phPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast<input id="phFile" type="file" accept="image/*"></label>
+<p class="rtip" id="phTip" hidden>From straight above, in good light. We'll set your dice in the box and read them.</p>
+<p class="rmsg" id="phMsg" role="status" hidden></p>
+<button type="button" class="rlink" id="rChange" hidden>Use a different email</button>
+</section>
+<style>
+/* box owners: email once, then one big button to photograph their real cast */
+.realc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:10px auto 14px;display:flex;flex-direction:column;gap:10px}
+.realc h2{margin:0;font:600 20px Cinzel,Georgia,serif;color:var(--ink)}.realc .rsub{margin:0;color:var(--soft);line-height:1.45}
+#rStep{display:flex;flex-direction:column;gap:10px}#rStep[hidden]{display:none}
+#phEmail{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rchk{display:flex;gap:10px;align-items:flex-start;font:14.5px/1.35 Figtree,sans-serif;color:var(--ink)}.rchk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+.rcont{font:700 16px Figtree,sans-serif;padding:13px;border-radius:99px;border:0;background:var(--accent);color:#fff;cursor:pointer}.rcont:disabled{opacity:.4;cursor:default}
+.rbig{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;font:700 18px Figtree,sans-serif;padding:17px 18px;border-radius:99px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.25)}.rbig svg{width:24px;height:24px}.rbig[hidden]{display:none}
+.rbig input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rbig.busy{opacity:.6;pointer-events:none}
+.rtip,.rmsg{margin:0;text-align:center;font-size:13.5px;color:var(--soft)}.rmsg{font-weight:600;color:var(--ink);font-size:15px}.rtip[hidden],.rmsg[hidden],.rlink[hidden]{display:none}
+.rlink{background:none;border:0;color:var(--soft);font:13px Figtree,sans-serif;text-decoration:underline;cursor:pointer;align-self:center;padding:4px}
+.realc.has-email{background:none;border:0;padding:0}
+body.has-reading #real,body.await-read #real{display:none}
+</style>
 <div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <button id="showReading" type="button">Show reading</button>
 <section id="story" hidden>
@@ -708,7 +733,7 @@ function fitHow(){if(howto.hidden)return;const full=howto.classList.contains('fu
  const fw=rx-lx,fh=ry-ly,A=416.3/299.2,w=Math.min(fw*.99,fh*.99*A),fr=howto.querySelector('.hframe');fr.style.width=w+'px';fr.style.height=(w/A)+'px';fr.querySelector('.htxt').style.fontSize=Math.max(11,w*.036)+'px';}
 addEventListener('resize',fitHow);
 function showHow(on,full){if(!on)howto.classList.remove('rc','ph');howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
-howto.addEventListener('pointerdown',e=>{e.stopPropagation();if(howto.classList.contains('ph')){if(!e.target.closest('.phbox')){e.preventDefault();showHow(false);}return;}e.preventDefault();if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
+howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
 // after a cast, a tap in the box asks before anything is thrown away (pointing at dice while reading is safe)
 function showRecast(){howto.classList.add('rc');showHow(true);}
 function recast(){showHow(false);clearAll();arrange();try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
@@ -763,14 +788,17 @@ function arrange(){const pi=patI%PATS.length,pts=PATS[pi](),gs=GREEN[pi];patI=(p
  castDone=false;document.body.classList.remove('done');}
 arrange();
 
-// ---------- Your real box: a photo of a real cast sets the same dice here, then the usual reading takes over ----------
-{const cam=document.getElementById('camB'),em=document.getElementById('phEmail'),opt=document.getElementById('phOpt'),pick=document.getElementById('phPick'),file=document.getElementById('phFile'),msg=document.getElementById('phMsg');
- const valid=()=>em.value.trim().toLowerCase()==='aaa'||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim()), // "aaa" = Matthew's tester pass
- say=t=>{msg.textContent=t||'';msg.hidden=!t;},gate=()=>{pick.hidden=!valid();document.getElementById('phTip').hidden=!valid();};
- try{em.value=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
- em.addEventListener('input',()=>{gate();say('');});
- const open=()=>{howto.classList.remove('rc');howto.classList.add('ph');showHow(true,true);howto.classList.add('ph');say('');gate();if(!valid())setTimeout(()=>em.focus(),50);};
- cam.addEventListener('click',open);document.getElementById('phX').addEventListener('click',()=>showHow(false));
+// ---------- Your real box: email once, then a photo of a real cast sets the same dice here and the usual reading takes over ----------
+{const card=document.getElementById('real'),step=document.getElementById('rStep'),em=document.getElementById('phEmail'),opt=document.getElementById('phOpt'),go=document.getElementById('rGo'),pick=document.getElementById('phPick'),file=document.getElementById('phFile'),tip=document.getElementById('phTip'),msg=document.getElementById('phMsg'),chg=document.getElementById('rChange');
+ const ok=v=>{v=String(v||'').trim();return v.toLowerCase()==='aaa'||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);}, // "aaa" = Matthew's tester pass
+  say=t=>{msg.textContent=t||'';msg.hidden=!t;};
+ let email='';try{email=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
+ const show=()=>{const has=ok(email);step.hidden=has;pick.hidden=!has;tip.hidden=!has;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
+ em.value=email;em.addEventListener('input',()=>{go.disabled=!ok(em.value);say('');});go.disabled=!ok(em.value);
+ const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}show();};
+ go.addEventListener('click',done);em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done();}});
+ chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;show();em.focus();});
+ show();
  const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
  // put each photographed die in its spot, with the photographed face up
  function place(seen){const up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),used=new Set(),norm=x=>String(x||'').trim().toLowerCase();
@@ -785,8 +813,7 @@ arrange();
    if(P.d.tilted)q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.45));
    b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
   return placed.length;}
- file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f||!valid())return;
-  const email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}
+ file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f||!ok(email))return;
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
   let img;try{img=await shrink(f);}catch(e){say('That photo would not open. Try another one.');return;}
   pick.classList.add('busy');say('Finding your dice…');
@@ -794,12 +821,12 @@ arrange();
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));
    if(j.error){say(j.error);return;}
    const n=place(j.dice||[]);if(!n){say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
-   showHow(false);settle();statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
+   say('');showHow(false);settle();statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   }catch(e){say('The photo did not come through. Please try again.');}
   finally{pick.classList.remove('busy');}});
- // the QR card in every box: /?box opens straight to this
- if(/[?&]box\b/.test(location.search))setTimeout(open,300);}
+ // the QR card in every box: /?box skips the how-to and brings the card into view
+ if(/[?&]box\b/.test(location.search))setTimeout(()=>{showHow(false);try{card.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}if(!ok(email))em.focus();},300);}
 // ---------- Hold to gather: dice follow the pointer, jumble while held, roll on release ----------
 const cv=renderer.domElement,ray=new THREE.Raycaster(),holdPlane=new THREE.Plane(new THREE.Vector3(0,1,0),-1.1),hitV=new THREE.Vector3(),ndc=new THREE.Vector2();
 let holding=false,pid=null,tgt={x:0,z:0},trail=[],jitT=0,energy=0,lastE=0,lastDir=null,spin=0; // energy 0..1: wound up only by moving, most by swirling
