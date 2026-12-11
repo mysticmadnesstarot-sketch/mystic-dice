@@ -65,21 +65,32 @@ return async (req, context) => {
   try { lim = getStore({ name: 'reading-limits' }); k = await visitorKey(context.ip); used = Number(await lim.get(k)) || 0; } catch {}
   if (used >= PHOTOS_PER_DAY) return Response.json({ error: `That's ${PHOTOS_PER_DAY} photo readings today. The box will be ready for you again tomorrow.` }, { status: 429 });
 
+  // try the sharper model first, then the faster one; the tester pass sees the real error to help debugging
+  const models = [Netlify.env.get('PHOTO_MODEL') || 'claude-sonnet-5-5', 'claude-haiku-5-5'];
+  let v = null, why = '';
+  for (const model of models) {
+    try {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({
+          model, max_tokens: 1500,
+          system: 'You find the dice in photos of Mystic Madness Tarot Co. divination dice casts. Return only the JSON the user message asks for.',
+          messages: [{ role: 'user', content: [
+            { type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } },
+            { type: 'text', text: photoPrompt() },
+          ] }],
+        }),
+      });
+      if (!r.ok) { why += model + ': ' + r.status + ' ' + S(await r.text(), 300) + ' | '; continue; }
+      const j = await r.json(), t = (j.content || []).map((x) => x.text || '').join(''), mm = t.match(/\{[\s\S]*\}/);
+      try { v = JSON.parse(mm ? mm[0] : t); } catch { why += model + ': unreadable reply ' + S(t, 200) + ' | '; v = null; continue; }
+      if (v && (v.error || Array.isArray(v.dice))) break;
+      why += model + ': no dice list | '; v = null;
+    } catch (e) { why += model + ': ' + S(e && e.message, 200) + ' | '; }
+  }
+  if (!v) return Response.json({ error: tester ? 'Debug: ' + why : 'The photo did not come through. Please try again in a moment.' }, { status: 502 });
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({
-        model: Netlify.env.get('PHOTO_MODEL') || 'claude-sonnet-5-5', max_tokens: 1500,
-        system: 'You find the dice in photos of Mystic Madness Tarot Co. divination dice casts. Return only the JSON the user message asks for.',
-        messages: [{ role: 'user', content: [
-          { type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } },
-          { type: 'text', text: photoPrompt() },
-        ] }],
-      }),
-    });
-    if (!r.ok) throw new Error('upstream ' + r.status);
-    const j = await r.json(), t = (j.content || []).map((x) => x.text || '').join(''), mm = t.match(/\{[\s\S]*\}/), v = JSON.parse(mm ? mm[0] : t);
     if (v && v.error) return Response.json({ error: S(v.error, 300) });
     if (!v || !Array.isArray(v.dice)) throw new Error('bad reply');
     if (lim && k) { try { await lim.set(k, String(used + 1)); } catch {} }
