@@ -65,6 +65,12 @@ async function visitorKey(ip) {
 }
 
 return async (req, context) => {
+  if (req.method === 'GET') {
+    // how many photo readings this visitor has left today, for the count under the button
+    let used = 0;
+    try { used = Number(await getStore({ name: 'reading-limits' }).get(await visitorKey(context.ip))) || 0; } catch {}
+    return Response.json({ limit: PHOTOS_PER_DAY, left: Math.max(0, PHOTOS_PER_DAY - used) });
+  }
   if (req.method !== 'POST') return new Response('', { status: 405 });
   let b;
   try { b = await req.json(); } catch { return Response.json({ error: 'That photo did not come through. Try again.' }, { status: 400 }); }
@@ -87,7 +93,7 @@ return async (req, context) => {
   if (!key) return Response.json({ error: 'Photo readings are resting right now. Please try again later.' }, { status: 503 });
   let lim = null, k = null, used = 0;
   try { lim = getStore({ name: 'reading-limits' }); k = await visitorKey(context.ip); used = Number(await lim.get(k)) || 0; } catch {}
-  if (!tester && used >= PHOTOS_PER_DAY) return Response.json({ error: `That's ${PHOTOS_PER_DAY} photo readings today. The box will be ready for you again tomorrow.` }, { status: 429 });
+  if (!tester && used >= PHOTOS_PER_DAY) return Response.json({ error: `You've used today's ${PHOTOS_PER_DAY} photo readings.`, limit: PHOTOS_PER_DAY, left: 0 }, { status: 429 });
 
   // try the sharper model first, then the faster one; the tester pass sees the real error to help debugging
   const models = [Netlify.env.get('PHOTO_MODEL') || 'claude-sonnet-5-5', 'claude-haiku-5-5'];
@@ -128,7 +134,7 @@ return async (req, context) => {
     const head = clue || want[turned ? 1 : 0];
     const sure = !!clue;
     return Response.json({
-      upright: sure, head,
+      upright: sure, head, limit: PHOTOS_PER_DAY, left: tester ? null : Math.max(0, PHOTOS_PER_DAY - used - 1),
       dice: v.dice.slice(0, 12).map((d) => { const [ux, uy] = upright(head, num(d && d.x), num(d && d.y)); return { face: S(d && d.face, 40), kind: d && d.kind == 'symbol' ? 'symbol' : 'word', x: ux, y: uy, stacked: !!(d && d.stacked), tilted: !!(d && d.tilted), outside: !!(d && d.outside), unsure: !!(d && d.unsure) }; }),
     });
   } catch {
