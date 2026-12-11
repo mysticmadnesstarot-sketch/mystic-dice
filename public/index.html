@@ -738,12 +738,13 @@ const PATS=[
  ()=>Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2-Math.PI/2,R=i%2?1.15:2.5;return[Math.cos(a)*R*1.15,Math.sin(a)*R];}),
  ()=>[[0,-2.2],[-1.2,-1.2],[1.2,-1.2],[-2.4,-.2],[2.4,-.2],[-3.6,.8],[3.6,.8],[0,-.7],[0,.7],[0,2.1]]];
 const FUP=[[0,1,0],[0,1,0],[0,0,-1],[0,0,1],[0,1,0],[0,1,0]].map(a=>new THREE.Vector3(...a)); // which way is 'up' in each face's picture, so waiting dice read upright
+const GREEN=[[0,4,6,9],[0,3,6,9],[1,4,6,9],[2,4,6,8],[1,2,5,6]]; // where the four symbol dice sit in each pattern, mirrored left to right
 let patI=0;try{patI=+localStorage.getItem('mmtc-pat')||0;}catch(e){}
-function arrange(){const pts=PATS[patI%PATS.length]();patI=(patI+1)%PATS.length;try{localStorage.setItem('mmtc-pat',patI);}catch(e){}
+function arrange(){const pi=patI%PATS.length,pts=PATS[pi](),gs=GREEN[pi];patI=(patI+1)%PATS.length;try{localStorage.setItem('mmtc-pat',patI);}catch(e){}
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;pts.forEach(([x,z])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);});
  const k=Math.min(1,(IW/DS-1.8)/(x1-x0+1),(ID/DS-1.8)/(z1-z0+1))*DS,cx=(x0+x1)/2,cz=(z0+z1)/2,up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion();
- const order=dice.map((_,i)=>i).sort(()=>Math.random()-.5);
- dice.forEach((o,j)=>{const b=o.body,[x,z]=pts[order[j]%pts.length];
+ const sh=a=>a.sort(()=>Math.random()-.5),gSlots=sh(gs.slice()),wSlots=sh(pts.map((_,i)=>i).filter(i=>!gs.includes(i))),slot=dice.map(o=>o.d.kind=='sym'?gSlots.shift():wSlots.shift());
+ dice.forEach((o,j)=>{const b=o.body,[x,z]=pts[slot[j]];
   if(!o.inWorld){world.addBody(b);o.inWorld=true;}o.mesh.visible=true;b.type=CANNON.Body.DYNAMIC;b.mass=1;b.updateMassProperties();
   b.position.set((x-cx)*k,DS/2+.001,(z-cz)*k);
   const fs=o.d.faces.map((f,fi)=>fi).filter(fi=>o.d.kind!='sym'||(o.d.faces[fi]&&o.d.faces[fi].key)),fi=fs[Math.floor(Math.random()*fs.length)];
