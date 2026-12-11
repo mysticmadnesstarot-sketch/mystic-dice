@@ -23,16 +23,24 @@ const okEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i.test(e);
 function photoPrompt() {
   return `This is a photo of someone's real cast in their Visions of the Arcane casting box. Find every die and where it sits.
 
-FIRST, TURN THE BOX UPRIGHT IN YOUR HEAD. The floor of the box has an engraved circle: an Eye of Horus inside a serpent eating its tail. The box is upright when the serpent's head sits at the TOP of the circle; upright, the floor is wider than it is tall. The photo may be rotated, sideways, upside down or at an angle. Every position you give must be in the upright box, never as the die appears in the photo.
+STEP 1, WHICH WAY IS THE BOX TURNED? The floor of the box has an engraved circle: an Eye of Horus inside a serpent eating its tail. Look at where the SERPENT'S HEAD is on that circle, as it appears in this photo: at the top, right, bottom or left of the circle. Check yourself with the Eye of Horus: in the upright box it reads normally, the eye above its curling teardrop spiral, so the side the eye's top points toward is the box's top. Report that side as "head".
 
-THE DICE. Six cream word dice, each face engraved with one word from: ${WORDS}. Four green symbol dice, each face engraved with one of: ${SYMBOLS}. A green face with nothing on it is blank: report it with "face": "blank".
+STEP 2, THE DICE. Six cream word dice, each face engraved with one word from: ${WORDS}. Four green symbol dice, each face engraved with one of: ${SYMBOLS}. A green face with nothing on it is blank: report it with "face": "blank".
 
-FOR EACH DIE YOU CAN SEE give its top face (the exact word or symbol name from the lists, or "blank") and its position on the upright floor: x from 0 at the left inner wall to 1 at the right inner wall, y from 0 at the top inner wall (the serpent's head side) to 1 at the bottom inner wall. Use the engraved circle and lines as your guide: the circle sits in the middle of the floor. Also flag: "stacked" (resting on another die), "tilted" (not lying flat), "outside" (outside the box, in the lid or on the rim). If you are not sure of a face, give your best guess and set "unsure": true. Never list the same face twice.
+FOR EACH DIE give its top face (the exact word or symbol name from the lists, or "blank") and its position AS SEEN IN THE PHOTO, measured on the box floor: x from 0 at the box's inner wall on the photo's LEFT side to 1 at the inner wall on the photo's RIGHT side; y from 0 at the inner wall at the photo's TOP to 1 at the inner wall at the photo's BOTTOM. Do not rotate anything yourself; just measure what you see. A die outside the box gets x or y below 0 or above 1 on the side where it sits, and "outside": true. Also flag "stacked" (resting on another die) and "tilted" (not lying flat). If you are not sure of a face, give your best guess and set "unsure": true. Never list the same face twice.
 
 Return only JSON:
-{"upright": true if you found the serpent's head and turned the box upright, else false,
+{"head": "top" | "right" | "bottom" | "left",
  "dice": [{"face": "Unite", "kind": "word", "x": 0.48, "y": 0.42, "stacked": false, "tilted": false, "outside": false, "unsure": false}]}
 If the photo does not show this casting box with dice in it, return {"error": "one friendly sentence saying what to retake"}.`;
+}
+
+// turn photo positions into positions in the upright box (serpent's head at the top)
+function upright(head, x, y) {
+  if (head === 'right') return [y, 1 - x];
+  if (head === 'left') return [1 - y, x];
+  if (head === 'bottom') return [1 - x, 1 - y];
+  return [x, y];
 }
 
 // find the JSON object in a reply even if it comes wrapped in code fences, notes, or with trailing commas
@@ -108,9 +116,10 @@ return async (req, context) => {
     if (!v || !Array.isArray(v.dice)) throw new Error('bad reply');
     if (lim && k) { try { await lim.set(k, String(used + 1)); } catch {} }
     const num = (x) => { const n = Number(x); return Number.isFinite(n) ? Math.max(-0.2, Math.min(1.2, n)) : 0.5; };
+    const head = ['top', 'right', 'bottom', 'left'].includes(v.head) ? v.head : 'top';
     return Response.json({
-      upright: v.upright !== false,
-      dice: v.dice.slice(0, 12).map((d) => ({ face: S(d && d.face, 40), kind: d && d.kind == 'symbol' ? 'symbol' : 'word', x: num(d && d.x), y: num(d && d.y), stacked: !!(d && d.stacked), tilted: !!(d && d.tilted), outside: !!(d && d.outside), unsure: !!(d && d.unsure) })),
+      upright: ['top', 'right', 'bottom', 'left'].includes(v.head), head,
+      dice: v.dice.slice(0, 12).map((d) => { const [ux, uy] = upright(head, num(d && d.x), num(d && d.y)); return { face: S(d && d.face, 40), kind: d && d.kind == 'symbol' ? 'symbol' : 'word', x: ux, y: uy, stacked: !!(d && d.stacked), tilted: !!(d && d.tilted), outside: !!(d && d.outside), unsure: !!(d && d.unsure) }; }),
     });
   } catch {
     return Response.json({ error: 'The photo did not come through. Please try again in a moment.' }, { status: 502 });

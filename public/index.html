@@ -124,7 +124,8 @@ h1{font-size:clamp(24px,5vw,36px)}
 @keyframes htIn{from{opacity:0}}
 #howto[hidden]{display:none}
 #howto .rcbox{display:none}#howto .ldbox{display:none}#howto.ld .hframe,#howto.ld .rcbox{display:none}#howto.ld{cursor:progress}
-#howto.ld .ldbox{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-align:center;text-shadow:0 2px 10px rgb(0 0 0/.7)}#howto.ld .ldbox b{font:600 22px Cinzel,Georgia,serif;letter-spacing:.04em}#howto.ld .ldbox span{font:500 14px Figtree,sans-serif;opacity:.85}
+#howto.ld .ldbox{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-align:center;text-shadow:0 2px 10px rgb(0 0 0/.7)}#howto.ld .ldbox b{font:600 22px Cinzel,Georgia,serif;letter-spacing:.04em}#howto.ld .ldbox span{font:500 14px Figtree,sans-serif;opacity:.85}#ldCancel{margin-top:16px;background:rgb(20 12 6/.6);color:#f1e6d3;border:1px solid rgb(241 230 211/.35);border-radius:99px;font:600 14px Figtree,sans-serif;padding:9px 22px;cursor:pointer;text-shadow:none}
+body.photo-loading #real{display:none}
 #howto.ld .ldbox i{font-style:normal;animation:ldot 1.2s infinite}#howto.ld .ldbox i:nth-child(2){animation-delay:.2s}#howto.ld .ldbox i:nth-child(3){animation-delay:.4s}@keyframes ldot{0%,100%{opacity:.15}50%{opacity:1}}#howto.rc .hframe{display:none}#howto.rc .lid{background:rgb(10 6 3/.5)}
 #howto.rc .rcbox{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;text-align:center;text-shadow:0 1px 6px rgb(0 0 0/.6);padding:12px}
 #recastBtn{background:#f4ecdd;color:#2a1d12;font:700 17px Figtree,sans-serif;padding:14px 28px;border-radius:99px;border:0;box-shadow:0 4px 18px rgb(0 0 0/.35);cursor:pointer}
@@ -138,7 +139,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 #howto .htxt p{margin:0;line-height:1.3}#howto .htxt .steps{font-size:1.12em;letter-spacing:.02em}#howto .htxt b{font-weight:700}
 #howto .htxt span{margin-top:.5em;font-size:.78em;opacity:1;letter-spacing:.04em}
 </style>
-<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div><div class="ldbox"><b>Placing your dice</b><span>Reading your photo<i>.</i><i>.</i><i>.</i></span></div></div></div>
+<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div><div class="ldbox"><b>Placing your dice</b><span>Reading your photo<i>.</i><i>.</i><i>.</i></span><button type="button" id="ldCancel">Cancel</button></div></div></div>
 <button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
 <div class="side">
 <style>
@@ -737,7 +738,7 @@ function fitHow(){if(howto.hidden)return;const full=howto.classList.contains('fu
  const fw=rx-lx,fh=ry-ly,A=416.3/299.2,w=Math.min(fw*.99,fh*.99*A),fr=howto.querySelector('.hframe');fr.style.width=w+'px';fr.style.height=(w/A)+'px';fr.querySelector('.htxt').style.fontSize=Math.max(11,w*.036)+'px';}
 addEventListener('resize',fitHow);
 function showHow(on,full){if(!on)howto.classList.remove('rc','ph','ld');howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
-howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('ld'))return;if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
+howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('ld')){if(e.target.closest('#ldCancel')&&window.cancelPhoto)window.cancelPhoto();return;}if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
 // after a cast, a tap in the box asks before anything is thrown away (pointing at dice while reading is safe)
 function showRecast(){howto.classList.add('rc');showHow(true);}
 function recast(){showHow(false);clearAll();arrange();try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
@@ -826,15 +827,16 @@ arrange();
  file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f||!ok(email))return;
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
   let img;try{img=await shrink(f);}catch(e){say('That photo would not open. Try another one.');return;}
-  pick.classList.add('busy');say('');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
-  try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img})});
-   const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));
+  const ctl=new AbortController();let cancelled=false;window.cancelPhoto=()=>{cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
+  pick.classList.add('busy');say('');document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+  try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img}),signal:ctl.signal});if(cancelled)return;
+   const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
    if(j.error){orbit=0;showHow(false);arrange();say(j.error);return;}
    orbit=0;const n=place(j.dice||[]);if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
    say('');showHow(false);settle();statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
-  }catch(e){orbit=0;showHow(false);arrange();say('The photo did not come through. Please try again.');}
-  finally{orbit=0;pick.classList.remove('busy');}});
+  }catch(e){if(cancelled)return;orbit=0;showHow(false);arrange();say('The photo did not come through. Please try again.');}
+  finally{if(!cancelled)orbit=0;document.body.classList.remove('photo-loading');pick.classList.remove('busy');window.cancelPhoto=null;}});
  // the QR card in every box: /?box skips the how-to and brings the card into view
  if(/[?&]box\b/.test(location.search))setTimeout(()=>{showHow(false);try{card.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}if(!ok(email))em.focus();},300);}
 // ---------- Hold to gather: dice follow the pointer, jumble while held, roll on release ----------
