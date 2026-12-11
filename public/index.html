@@ -35,7 +35,7 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 .fig{position:relative;width:min(100%,calc(72vh * var(--ar)));margin:0 auto;aspect-ratio:var(--ar);background:#16130f;overflow:hidden}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 /* the box is a play surface: no text selection, magnifier or long-press menu while swirling */
-@media (pointer:fine){.fig canvas{cursor:grab}.fig.holding canvas{cursor:grabbing}body.done .fig canvas{cursor:pointer}}
+@media (pointer:fine){.fig canvas{cursor:grab}.fig.holding canvas{cursor:grabbing}body.done:not(.await-read) .fig canvas{cursor:pointer}}
 .fig,.fig *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#e9d9bf;font-size:15px}
 #status{position:absolute;left:10px;bottom:8px;color:#f1e6d3;font-size:13px;background:rgb(20 12 6/.6);padding:3px 10px;border-radius:99px;pointer-events:none}
@@ -770,7 +770,7 @@ world.addEventListener('preStep',()=>{if(!holding)return;const now=performance.n
   f.y+=((1.1+of.y-p.y)*70-v.y*7+40)*k2;
   const tq=(1+2*k)*(1+14*E),kick=150*E*k,vx2=p.x-tgt.x,vz2=p.z-tgt.z,vr=Math.hypot(vx2,vz2)||1,vort=90*E*k*spin;f.x+=(-vz2/vr)*vort;f.z+=(vx2/vr)*vort;b.torque.x+=(Math.random()-.5)*tq;b.torque.y+=(Math.random()-.5)*tq;b.torque.z+=(Math.random()-.5)*tq;
   f.x+=(Math.random()-.5)*kick;f.y+=(Math.random()-.5)*kick*.6;f.z+=(Math.random()-.5)*kick;});});
-cv.addEventListener('pointerdown',e=>{wakeAudio();if(e.button>0)return;if(castDone){e.preventDefault();showRecast();return;}const t=toBox(e);if(!t)return;e.preventDefault();
+cv.addEventListener('pointerdown',e=>{wakeAudio();if(e.button>0)return;if(castDone&&!document.body.classList.contains('await-read')){e.preventDefault();showRecast();return;}castDone=false;document.body.classList.remove('done');const t=toBox(e);if(!t)return;e.preventDefault();
  try{cv.setPointerCapture(e.pointerId);}catch(_){}pid=e.pointerId;holding=true;rolling=false;tgt=t;trail=[{...t,time:performance.now()}];energy=0;lastDir=null;spin=0;lastE=performance.now();jitter();
  document.body.classList.remove('has-reading');freeze(false);document.body.classList.add('casting');document.getElementById('story').hidden=true;sheetOff(true);resetMeaning();castBtns.forEach(b=>b.disabled=true);statusEl.textContent='Swirl to wind them up, swipe to throw';
  dice.forEach((o,i)=>{const b=o.body;if(!o.inWorld){world.addBody(b);o.inWorld=true;o.mesh.visible=true;
