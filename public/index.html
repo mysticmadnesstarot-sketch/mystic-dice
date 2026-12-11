@@ -668,7 +668,7 @@ const loader=document.getElementById('loader'),ldTxt=document.getElementById('ld
 document.getElementById('ldImg').src=ART.emblem||'';
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
 function loading(on){loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
-function reveal(){loading(false);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
+function reveal(){loading(false);if(window.offerApp)setTimeout(window.offerApp,2500);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
 async function runMeaning(){if(!sampleFn||!lastStory)return;
  resetMeaning();mBox.hidden=true;mOut.textContent='';storyBody.hidden=true;loading(true);
  mAbort=new AbortController();const sig=mAbort.signal,q=qIn.value.trim(),secs=buildSections();
@@ -937,6 +937,45 @@ function loop(now){requestAnimationFrame(loop);if(picking){last=now;return;}cons
 requestAnimationFrame(loop);
 }
 }
+</script>
+<div id="appPill" hidden><button type="button" id="appOpen"><img src="icon-192.png" alt="" width="28" height="28" onerror="this.remove()"><span><b>Get the Cast app</b><small>Free, right on your home screen</small></span></button><button type="button" id="appX" aria-label="Not now">&times;</button></div>
+<div id="appSheet" hidden role="dialog" aria-modal="true" aria-labelledby="appT"><div class="asb"><h2 id="appT">Add Cast to your home screen</h2><p class="asub">It opens full screen like an app, no App Store needed.</p>
+<ol id="appIOS"><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></span><span>Tap <b>Share</b> in Safari (look under the <b>&middot;&middot;&middot;</b> button if you don&rsquo;t see it)</span></li><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><span>Choose <b>Add to Home Screen</b></span></li><li><span class="ai2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Tap <b>Add</b>, and Cast is on your home screen</span></li></ol>
+<button type="button" class="abtn" id="appGo">Install</button><button type="button" class="alink" id="appDone">Not now</button></div></div>
+<style>
+#appPill{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:6px;background:#1f1a14;border:1px solid var(--accent);border-radius:18px;padding:8px 8px 8px 12px;box-shadow:0 10px 30px rgb(0 0 0/.5);max-width:460px;margin:0 auto;animation:apIn .35s ease}#appPill[hidden],#appSheet[hidden]{display:none}
+@keyframes apIn{from{transform:translateY(30px);opacity:0}}
+#appOpen{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;color:#f1e6d3;text-align:left;font:inherit;cursor:pointer;min-height:44px;padding:0}#appOpen img{border-radius:7px}#appOpen b{display:block;font:700 15px Figtree,sans-serif}#appOpen small{display:block;font:400 12.5px Figtree,sans-serif;color:#b3a28c}
+#appOpen::after{content:"Install";margin-left:auto;background:var(--accent);color:var(--accentInk);font:700 14px Figtree,sans-serif;padding:9px 14px;border-radius:99px}
+#appX{width:36px;height:44px;background:none;border:0;color:#b3a28c;font-size:24px;cursor:pointer}
+#appSheet{position:fixed;inset:0;z-index:70;background:rgb(0 0 0/.6);display:flex;align-items:flex-end;justify-content:center}
+.asb{width:100%;max-width:480px;background:#1f1a14;color:#f1e6d3;border-radius:22px 22px 0 0;padding:24px 22px calc(18px + env(safe-area-inset-bottom));font-family:Figtree,sans-serif;animation:apIn .3s ease}
+.asb h2{margin:0;font:600 22px Cinzel,Georgia,serif}.asub{margin:6px 0 16px;color:#b3a28c;font-size:15px}
+.asb ol{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:12px}.asb li{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.35}
+.ai2{flex:none;width:38px;height:38px;border-radius:10px;background:#2c251c;display:grid;place-items:center;color:var(--accent)}.ai2 svg{width:22px;height:22px}
+.abtn{width:100%;min-height:50px;border:0;border-radius:99px;background:var(--accent);color:var(--accentInk);font:700 17px Figtree,sans-serif;cursor:pointer}.abtn[hidden],.asb ol[hidden]{display:none}
+.alink{display:block;margin:10px auto 0;background:none;border:0;color:#b3a28c;font:500 15px Figtree,sans-serif;min-height:44px;cursor:pointer}
+.flinks .appl{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+</style>
+<script>
+// "Get the app": the site installs to the home screen (it has a manifest and icons); iPhones need the Share steps, Android/Chrome gets the real install prompt
+(function(){const pill=document.getElementById('appPill'),sheet=document.getElementById('appSheet'),ios=document.getElementById('appIOS'),go=document.getElementById('appGo');
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(standalone)return;
+ const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let prompt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;offer();});
+ const can=()=>isIOS||!!prompt;
+ const seen=()=>{try{return localStorage.getItem('mmtc-app-x')==='1';}catch(e){return false;}};
+ const offer=()=>{if(can()&&!seen()&&sheet.hidden)pill.hidden=false;};
+ const open=()=>{pill.hidden=true;ios.hidden=!isIOS;go.hidden=isIOS;sheet.hidden=false;};
+ const close=()=>{sheet.hidden=true;try{localStorage.setItem('mmtc-app-x','1');}catch(e){}};
+ document.getElementById('appOpen').addEventListener('click',()=>{if(prompt&&!isIOS){prompt.prompt();prompt.userChoice.finally(()=>{prompt=null;pill.hidden=true;});return;}open();});
+ document.getElementById('appX').addEventListener('click',()=>{pill.hidden=true;try{localStorage.setItem('mmtc-app-x','1');}catch(e){}});
+ go.addEventListener('click',()=>{if(prompt){prompt.prompt();prompt.userChoice.finally(()=>{prompt=null;close();});}else close();});
+ document.getElementById('appDone').addEventListener('click',close);sheet.addEventListener('click',e=>{if(e.target===sheet)close();});
+ addEventListener('appinstalled',()=>{pill.hidden=true;sheet.hidden=true;});
+ // footer link always offers it; the floating offer shows after the first reading, or after a short while
+ const fl=document.querySelector('.flinks');if(fl&&can()){const b=document.createElement('button');b.type='button';b.className='appl';b.textContent='Get the app';b.addEventListener('click',()=>{if(prompt&&!isIOS){prompt.prompt();return;}open();});fl.prepend(b);}
+ window.offerApp=offer;setTimeout(offer,25000);})();
 </script>
 </body>
 
