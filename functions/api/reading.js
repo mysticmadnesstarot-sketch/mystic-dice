@@ -1,7 +1,10 @@
 // Generated from netlify/functions/reading.mjs by tools/cf.py. Edit that file, then rerun the script.
 function make(ENV) {
 const Netlify = { env: { get: (k) => ENV[k] } };
-const getStore = ({ name }) => { if (!ENV.STORE) throw new Error('no store'); return { get: (k) => ENV.STORE.get(name + ':' + k), set: (k, v) => ENV.STORE.put(name + ':' + k, v, { expirationTtl: 3456000 }) }; };
+const getStore = ({ name }) => { if (!ENV.STORE) throw new Error('no store'); const P = name + ':'; return {
+  get: (k) => ENV.STORE.get(P + k),
+  set: (k, v) => ENV.STORE.put(P + k, v, name === 'emails' ? {} : { expirationTtl: 3456000 }),
+  list: async (cursor) => { const r = await ENV.STORE.list({ prefix: P, cursor }); return { keys: r.keys.map((x) => x.name.slice(P.length)), cursor: r.list_complete ? null : r.cursor }; } }; };
 // Writes the reading for a cast on the public site.
 // The reading guide and the meaning library live only here, never in the page.
 // AI readings are limited per visitor per day; past the limit, or if the AI is

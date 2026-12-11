@@ -232,6 +232,33 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 .pcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#ece2d0}
 .pcard b{font-size:15px;line-height:1.25;margin-top:4px}.pcard span{font-size:13px;color:#6b5a48}
 </style>
+<section class="realc" id="real" aria-label="Read your real cast">
+<h2>Have the real box?</h2>
+<p class="rsub">Cast your own dice, take a photo from straight above, and we'll read your real cast.</p>
+<label class="rlab" for="rEmail">Email</label><input id="rEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254">
+<label class="rchk"><input id="rOpt" type="checkbox"> Send me new dice sets and the occasional cast</label>
+<label class="rbtn" id="rPick">Take or choose a photo<input id="rFile" type="file" accept="image/*"></label>
+<p class="rfine">We'll only send you emails if you tick the box.</p>
+<p class="rmsg" id="rMsg" role="status" hidden></p>
+<div id="rOut" hidden></div>
+</section>
+<style>
+/* reading a photo of a real cast: email first, then the photo */
+.realc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:22px auto;display:flex;flex-direction:column;gap:10px}
+.realc h2{margin:0;font:600 22px Cinzel,Georgia,serif;color:var(--ink)}.realc .rsub{margin:0;color:var(--soft);line-height:1.45}
+.rlab{font:600 13px Figtree,sans-serif;color:var(--soft);margin-top:4px}
+#rEmail{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rchk{display:flex;gap:10px;align-items:flex-start;font:15px Figtree,sans-serif;color:var(--ink);line-height:1.35}.rchk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.rbtn{display:block;text-align:center;background:var(--accent);color:#fff;font:700 16px Figtree,sans-serif;padding:14px;border-radius:99px;cursor:pointer;margin-top:6px}.rbtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.rbtn.busy{opacity:.6;pointer-events:none}
+.rfine{margin:0;font-size:12.5px;color:var(--soft);text-align:center}.rmsg{margin:0;color:var(--ink);font-weight:600;text-align:center}
+#rOut{display:flex;flex-direction:column;gap:12px;margin-top:8px}#rOut[hidden]{display:none}
+#rOut img{width:100%;border-radius:10px;display:block}
+.rseen{display:flex;flex-wrap:wrap;gap:6px}.rseen span{font:600 13px Figtree,sans-serif;padding:5px 10px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);color:var(--ink)}.rseen span.rs{background:#6fb46a33}.rseen em{font-style:normal;font-weight:400;color:var(--soft)}
+#rOut .rsum{font:600 17px Figtree,sans-serif;line-height:1.45;margin:0;color:var(--ink)}
+#rOut h3{margin:6px 0 0;font:600 15px Cinzel,Georgia,serif;letter-spacing:.04em;color:var(--ink)}#rOut h3+p{margin:4px 0 0;line-height:1.55;color:var(--ink)}
+#rOut .rnote{font-size:13px;color:var(--soft);margin:0}
+</style>
 <p class="learn"><a href="https://www.mysticmadnesstarot.com/how-to-read-divination-dice?utm_source=cast&utm_medium=app">New to casting? Learn how to read divination dice →</a></p><section class="shop" aria-label="Shop the real thing"><h2>Hold the real thing</h2><p>Our dice, tiles and decks, off the screen and in your hands.</p><div class="prow"><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/arcane-divination-dice-set-handcrafted-wooden-oracle-dice-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810639078-SV8EWWYG4M4AP63KFX07/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Ffe90b4%2F8607043235%2Fil_fullxfull.8607043235_phnu.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Visions of the Arcane Dice Box Set</b><span>The set in this box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/zodiac-divination-dice-set-wood-handcrafted-celestial-oracle-dice-for-tarot-ritual-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/c0d1b485-12b4-4e73-b826-1524301e04c3/Dice+and+box.png?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Zodiac Divination Dice Box Set</b><span>Celestial dice and casting box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/tarot-dice-box-set?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/3b00bce5-d1c8-489d-8282-1acb21389162/ListingImage+2.jpeg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Tarot Dice Box Set</b><span>Engraved tarot dice, clear lid box</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/celestial-tile-set-astrology-gift-wooden-tarot-deck-zodiac-divination-kit-moon-phase-reading-oracle-tiles-witchy-gift-33-wood-tiles-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810666305-3X62Z057ISAT72H2VVRH/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Fb2372d%2F8580716342%2Fil_fullxfull.8580716342_cxzc.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Celestial Divination Tiles</b><span>33 engraved wood tiles</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/wooden-tarot-cards-set-engraved-major-arcana-22-pieces-handmade-animal-arcana-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810655677-NP2F05YRK5GNSP2L5CE1/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F59fcd0%2F8580241656%2Fil_fullxfull.8580241656_fgtl.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Animal Arcana Tarot Tiles</b><span>The Major Arcana in wood</span></a><a class="pcard" href="https://www.mysticmadnesstarot.com/shop/p/journey-to-oz-wonderland-tarot-deck-pocket-edition-1?utm_source=cast&amp;utm_medium=app" target="_blank" rel="noopener"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810689322-5QL2YZCMQSERUP908MUJ/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F064487%2F7781734654%2Fil_fullxfull.7781734654_s9jw.jpg?format=500w" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>Journey to Oz &amp; Wonderland Tarot</b><span>Our original art deck, pocket edition</span></a></div><footer class="foot"><span class="mark">Mystic Madness Tarot Co.™</span><span class="flinks"><a href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app">Home</a><a href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app">Shop</a><a href="https://www.mysticmadnesstarot.com/how-to-read-divination-dice?utm_source=cast&utm_medium=app">How to read the dice</a><a href="https://www.mysticmadnesstarot.com/blog?utm_source=cast&utm_medium=app">Journal</a><a href="https://www.mysticmadnesstarot.com/about?utm_source=cast&utm_medium=app">About</a><a href="https://www.mysticmadnesstarot.com/contact?utm_source=cast&utm_medium=app">Contact</a></span></footer><style>.flinks{display:flex;flex-wrap:wrap;gap:6px 16px}.flinks a{color:inherit}</style></section>
 
 
@@ -731,6 +758,27 @@ const clearAll=()=>{freeze(false);document.body.classList.remove('casting');dice
    mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');rec.start();}catch(e){rec=null;mic.classList.remove('on');}});}}
 const freshStart=()=>{clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
+
+// ---------- Read a photo of a real cast ----------
+{const em=document.getElementById('rEmail'),opt=document.getElementById('rOpt'),file=document.getElementById('rFile'),pick=document.getElementById('rPick'),msg=document.getElementById('rMsg'),out=document.getElementById('rOut');
+ try{em.value=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
+ const say2=t=>{msg.textContent=t||'';msg.hidden=!t;};
+ const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
+ file.addEventListener('click',e=>{if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em.value.trim())){e.preventDefault();say2('Add your email first, then choose your photo.');em.focus();}});
+ file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f)return;
+  const email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}
+  if(window.claude){say2('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
+  let img;try{img=await shrink(f);}catch(e){say2('That photo would not open. Try another one.');return;}
+  pick.classList.add('busy');say2('Reading your cast…');out.hidden=false;out.innerHTML=`<img alt="Your cast" src="${img}">`;
+  try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img,frame:(FRAMES[frame]||FRAMES[0]).join(', '),question:(qIn&&qIn.value||'').trim()})});
+   const j=await r.json().catch(()=>({error:'The reading did not come through. Please try again.'}));
+   if(j.error){say2(j.error);return;}say2('');
+   const chips=(j.seen||[]).map(d=>{const ex=(d.extra||[]).filter(x=>x&&x.toLowerCase()!==String(d.place).toLowerCase());return `<span class="${d.kind=='symbol'?'rs':''}">${esc(d.face)}${d.unsure?'?':''} <em>${esc(d.place)}${ex.length?', '+esc(ex.join(', ')):''}</em></span>`;}).join('');
+   out.innerHTML=`<img alt="Your cast" src="${img}">`+(chips?`<div class="rseen">${chips}</div>`:'')+(j.upright?'':`<p class="rnote">We couldn't quite find the serpent's head to turn the box upright, so the positions may be off. A photo from straight above helps.</p>`)
+    +`<p class="rsum">${esc(j.summary)}</p>`+(j.sections||[]).map(x=>`<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>`).join('')
+    +`<p class="rnote">Did we misread a die? Retake the photo from straight above in good light.</p>`;
+  }catch(e){say2('The reading did not come through. Please try again.');}
+  finally{pick.classList.remove('busy');}});}
 // ---------- A fresh box: the dice wait in a pattern (five, taken in turn) ----------
 const PATS=[
  ()=>{const p=[];[1,2,3,4].forEach((n,r)=>{for(let c=0;c<n;c++)p.push([(c-(n-1)/2)*1.55,(r-1.5)*1.4]);});return p;},

@@ -1,7 +1,10 @@
 // Generated from netlify/functions/voice.mjs by tools/cf.py. Edit that file, then rerun the script.
 function make(ENV) {
 const Netlify = { env: { get: (k) => ENV[k] } };
-const getStore = ({ name }) => { if (!ENV.STORE) throw new Error('no store'); return { get: (k) => ENV.STORE.get(name + ':' + k), set: (k, v) => ENV.STORE.put(name + ':' + k, v, { expirationTtl: 3456000 }) }; };
+const getStore = ({ name }) => { if (!ENV.STORE) throw new Error('no store'); const P = name + ':'; return {
+  get: (k) => ENV.STORE.get(P + k),
+  set: (k, v) => ENV.STORE.put(P + k, v, name === 'emails' ? {} : { expirationTtl: 3456000 }),
+  list: async (cursor) => { const r = await ENV.STORE.list({ prefix: P, cursor }); return { keys: r.keys.map((x) => x.name.slice(P.length)), cursor: r.list_complete ? null : r.cursor }; } }; };
 // Speaks the reading's summary with a Google voice. Keeps the key on the server.
 // GOOGLE_TTS_KEY in Netlify. Optional: TTS_VOICE (e.g. en-US-Chirp3-HD-Aoede), TTS_MONTHLY_CHARS (default 900000).
 // Stays under the monthly free allowance: past the cap it answers 429 and the page uses the phone's voice.
