@@ -125,6 +125,11 @@ h1{font-size:clamp(24px,5vw,36px)}
 @media (orientation:landscape) and (pointer:coarse){.sitebar{display:none}}
 .learn{display:none;text-align:center;margin:18px 0 26px;font:600 15px Figtree,sans-serif}.learn a{color:var(--accent)}body.has-reading .learn{display:block}
 </style>
+<nav class="sets" aria-label="Dice sets"><button type="button" class="set on" aria-pressed="true">Visions of the Arcane</button><button type="button" class="set soon" aria-disabled="true" id="setTarot">Tarot Dice <span>Coming soon</span></button></nav>
+<style>.sets{display:flex;justify-content:center;gap:8px;padding:10px 12px;background:#0d0b09;border-bottom:1px solid #1d1a16;overflow-x:auto}
+.set{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid #3a332a;background:none;color:#f1e6d3;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+.set.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}.set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
+@media (orientation:landscape) and (pointer:coarse){.sets{display:none}}</style>
 <main class="app">
 <div class="fig" id="fig"><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
