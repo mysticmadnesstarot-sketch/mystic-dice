@@ -837,7 +837,13 @@ arrange();
    if(P.d.tilted)q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.45));
    b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
   fit();return placed.length;}
- file.addEventListener('change',async()=>{const f=file.files&&file.files[0];file.value='';if(!f||!ok(email)||isOut)return;
+ // iPhones can reload the page to free memory while the photo picker or camera is open; rest the 3D box while picking, and say so if a reload happened
+ const unpick=()=>{picking=false;try{sessionStorage.removeItem('mmtc-pick');}catch(e){}};
+ pick.addEventListener('click',()=>{picking=true;try{sessionStorage.setItem('mmtc-pick',String(Date.now()));}catch(e){}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
+ window.addEventListener('focus',()=>{if(picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
+ try{const t=+sessionStorage.getItem('mmtc-pick');if(t&&Date.now()-t<600000&&ok(email)){sessionStorage.removeItem('mmtc-pick');setTimeout(()=>say('Your phone reloaded the page while you picked the photo (it does this when it runs low on memory). Close a few other apps or tabs, then try again. Choosing it from your photo library uses less memory than the camera.'),600);}}catch(e){}
+ file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];file.value='';if(!f||!ok(email)||isOut)return;
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
   let img;try{img=await shrink(f);}catch(e){say('That photo would not open. Try another one.');return;}
   const ctl=new AbortController();let cancelled=false;window.cancelPhoto=()=>{cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
@@ -895,7 +901,8 @@ function release(e){if(!holding||(e&&e.pointerId!==pid))return;holding=false;pid
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
 
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+let picking=false;
+function loop(now){requestAnimationFrame(loop);if(picking){last=now;return;}const dt=Math.min(.05,(now-last)/1000);last=now;
  world.step(1/60,dt,4);
  // safety net: a die pushed past a wall by a very hard throw is put back inside and bounced
  dice.forEach(o=>{if(!o.inWorld)return;const p=o.body.position,v=o.body.velocity,lx=IW/2-DS/2,lz=ID/2-DS/2;
