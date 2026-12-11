@@ -87,7 +87,7 @@ return async (req, context) => {
   if (!key) return Response.json({ error: 'Photo readings are resting right now. Please try again later.' }, { status: 503 });
   let lim = null, k = null, used = 0;
   try { lim = getStore({ name: 'reading-limits' }); k = await visitorKey(context.ip); used = Number(await lim.get(k)) || 0; } catch {}
-  if (used >= PHOTOS_PER_DAY) return Response.json({ error: `That's ${PHOTOS_PER_DAY} photo readings today. The box will be ready for you again tomorrow.` }, { status: 429 });
+  if (!tester && used >= PHOTOS_PER_DAY) return Response.json({ error: `That's ${PHOTOS_PER_DAY} photo readings today. The box will be ready for you again tomorrow.` }, { status: 429 });
 
   // try the sharper model first, then the faster one; the tester pass sees the real error to help debugging
   const models = [Netlify.env.get('PHOTO_MODEL') || 'claude-sonnet-5-5', 'claude-haiku-5-5'];

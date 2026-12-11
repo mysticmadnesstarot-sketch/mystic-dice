@@ -800,7 +800,7 @@ arrange();
 // ---------- Your real box: email once, then a photo of a real cast sets the same dice here and the usual reading takes over ----------
 {const card=document.getElementById('real'),step=document.getElementById('rStep'),em=document.getElementById('phEmail'),opt=document.getElementById('phOpt'),go=document.getElementById('rGo'),pick=document.getElementById('phPick'),file=document.getElementById('phFile'),tip=document.getElementById('phTip'),msg=document.getElementById('phMsg'),chg=document.getElementById('rChange');
  const ok=v=>{v=String(v||'').trim();return v.toLowerCase()==='aaa'||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);}, // "aaa" = Matthew's tester pass
-  say=t=>{msg.textContent=t||'';msg.hidden=!t;};
+  say=t=>{msg.textContent=t||'';msg.hidden=!t;if(t)setTimeout(()=>{try{msg.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}},350);};
  let email='';try{email=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
  const show=()=>{const has=ok(email);step.hidden=has;pick.hidden=!has;tip.hidden=!has;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
  em.value=email;em.addEventListener('input',()=>{go.disabled=!ok(em.value);say('');});go.disabled=!ok(em.value);
