@@ -190,7 +190,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 <label class="rchk"><input id="phOpt" type="checkbox"> Send me new releases and the occasional cast</label>
 <button type="button" class="rcont" id="rGo" disabled>Continue</button></div>
 <label class="rbig" id="phPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast<input id="phFile" type="file" accept="image/*"></label>
-<p class="rleft" id="phLeft" hidden></p><p class="rtip" id="phTip" hidden>From straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
+<p class="rleft" id="phLeft" hidden></p><pre id="phDbg" hidden style="white-space:pre-wrap;font:11px/1.4 ui-monospace,monospace;color:#9fd29a;background:#0006;padding:8px;border-radius:8px;margin:10px 0 0;text-align:left"></pre><p class="rtip" id="phTip" hidden>From straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
 <p class="rmsg" id="phMsg" role="status" hidden></p>
 <button type="button" class="rlink" id="rChange" hidden>Use a different email</button>
 </section>
@@ -771,7 +771,10 @@ const clearAll=()=>{resetOut();freeze(false);document.body.classList.remove('cas
    rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;qi.value=t.slice(0,200);qi.dispatchEvent(new Event('input'));};
    rec.onend=()=>{rec=null;mic.classList.remove('on');mic.setAttribute('aria-label','Speak your question');};rec.onerror=()=>{};
    mic.classList.add('on');mic.setAttribute('aria-label','Stop listening');rec.start();}catch(e){rec=null;mic.classList.remove('on');}});}}
-const freshStart=()=>{clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
+// tester trace: what happened around a photo upload, kept across reloads, shown under the photo button for the aaa pass
+function T(x){try{const a=JSON.parse(localStorage.getItem('mmtc-trace')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+x);localStorage.setItem('mmtc-trace',JSON.stringify(a.slice(-14)));}catch(e){}if(window.paintTrace)paintTrace();}
+T('page loaded');addEventListener('pagehide',()=>T('page hidden/unloading'));
+const freshStart=()=>{T('reset (fresh start)');clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
 
 // ---------- A fresh box: the dice wait in a pattern (five, taken in turn) ----------
@@ -808,10 +811,11 @@ arrange();
   isOut=n<=0;pick.classList.toggle('off',isOut);file.disabled=isOut;left.classList.toggle('out',isOut);left.hidden=!ok(email);
   left.textContent=isOut?`You've used today's ${lim} photo readings. Each one takes real reading work behind the scenes, so they reset daily. Your box is ready for more tomorrow, and you can still cast the dice here anytime.`:`${n} of ${lim} photo readings left today`;tip.hidden=isOut||!ok(email);};
  const count=()=>{if(window.claude||!ok(email)||email.toLowerCase()==='aaa'){setLeft(null);return;}fetch('/api/photo').then(r=>r.json()).then(j=>setLeft(j.left,j.limit)).catch(()=>{});};
- const show=()=>{const has=ok(email);step.hidden=has;pick.hidden=!has;tip.hidden=!has||isOut;if(!has)left.hidden=true;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
+ const dbg=document.getElementById('phDbg');window.paintTrace=()=>{const on=email.toLowerCase()==='aaa';dbg.hidden=!on;if(on)try{dbg.textContent='Tester trace:\n'+JSON.parse(localStorage.getItem('mmtc-trace')||'[]').join('\n');}catch(e){}};
+ const show=()=>{const has=ok(email);setTimeout(paintTrace,0);step.hidden=has;pick.hidden=!has;tip.hidden=!has||isOut;if(!has)left.hidden=true;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
  em.value=email;em.addEventListener('input',()=>{go.disabled=!ok(em.value);say('');});go.disabled=!ok(em.value);
  const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}show();};
- go.addEventListener('click',()=>{done();count();});em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done();count();}});
+ const top=()=>{if(ok(email))try{scrollTo({top:0,behavior:'smooth'});}catch(e){scrollTo(0,0);}};go.addEventListener('click',()=>{done();count();top();});em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();em.blur();done();count();top();}});
  chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;show();em.focus();});
  show();count();
  let lastPhoto=null;const turnB=document.getElementById('turnB');
@@ -839,23 +843,23 @@ arrange();
   fit();return placed.length;}
  // iPhones can reload the page to free memory while the photo picker or camera is open; rest the 3D box while picking, and say so if a reload happened
  const unpick=()=>{picking=false;try{sessionStorage.removeItem('mmtc-pick');}catch(e){}};
- pick.addEventListener('click',()=>{picking=true;try{sessionStorage.setItem('mmtc-pick',String(Date.now()));}catch(e){}});
+ pick.addEventListener('click',()=>{T('photo button tapped');picking=true;try{sessionStorage.setItem('mmtc-pick',String(Date.now()));}catch(e){}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
  window.addEventListener('focus',()=>{if(picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
  try{const t=+sessionStorage.getItem('mmtc-pick');if(t&&Date.now()-t<600000&&ok(email)){sessionStorage.removeItem('mmtc-pick');setTimeout(()=>say('Your phone reloaded the page while you picked the photo (it does this when it runs low on memory). Close a few other apps or tabs, then try again. Choosing it from your photo library uses less memory than the camera.'),600);}}catch(e){}
- file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];file.value='';if(!f||!ok(email)||isOut)return;
+ file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];T('picked: '+(f?(f.type||'?')+' '+Math.round(f.size/1024)+'KB':'nothing'));file.value='';if(!f||!ok(email)||isOut)return;
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
-  let img;try{img=await shrink(f);}catch(e){say('That photo would not open. Try another one.');return;}
-  const ctl=new AbortController();let cancelled=false;window.cancelPhoto=()=>{cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
+  let img;try{img=await shrink(f);T('shrunk '+Math.round(img.length/1024)+'KB');}catch(e){T('photo would not open');say('That photo would not open. Try another one.');return;}
+  const ctl=new AbortController();let cancelled=false;const t0=performance.now();window.cancelPhoto=()=>{if(performance.now()-t0<1200){T('cancel tap ignored (too soon)');return;}T('cancelled');cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
   pick.classList.add('busy');say('');document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
-  try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img}),signal:ctl.signal});if(cancelled)return;
+  try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img}),signal:ctl.signal});T('server '+r.status);if(cancelled)return;
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
    if('left' in j)setLeft(j.left,j.limit);
-   if(j.error){orbit=0;showHow(false);arrange();if(j.left===0){say('');try{left.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}else say(j.error);return;}
-   orbit=0;lastPhoto=j.dice||[];const n=place(lastPhoto);if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
+   if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();if(j.left===0){say('');try{left.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}else say(j.error);return;}
+   orbit=0;lastPhoto=j.dice||[];const n=place(lastPhoto);T('placed '+n+' dice');if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
    say('');showHow(false);settle();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
-  }catch(e){if(cancelled)return;orbit=0;showHow(false);arrange();say('The photo did not come through. Please try again.');}
+  }catch(e){T('failed: '+(e&&e.message||e));if(cancelled)return;orbit=0;showHow(false);arrange();say('The photo did not come through. Please try again.');}
   finally{if(!cancelled)orbit=0;document.body.classList.remove('photo-loading');pick.classList.remove('busy');window.cancelPhoto=null;}});
  // the QR card in every box: /?box skips the how-to and brings the card into view
  if(/[?&]box\b/.test(location.search))setTimeout(()=>{showHow(false);try{card.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}if(!ok(email))em.focus();},300);}
