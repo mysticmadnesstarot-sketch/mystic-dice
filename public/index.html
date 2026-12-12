@@ -126,8 +126,11 @@ h1{font-size:clamp(24px,5vw,36px)}
 .learn{display:none;text-align:center;margin:18px 0 26px;font:600 15px Figtree,sans-serif}.learn a{color:var(--accent)}body.has-reading .learn{display:block}
 </style>
 
-<style>.sets{display:flex;justify-content:center;gap:clamp(14px,3vw,34px);min-width:0}
-.set{position:relative;text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 2px;color:rgb(241 230 211/.62);font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap;transition:color .2s}.set:hover{color:#f1e6d3}.set::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}.set.on{color:#f4ecdd}.set.on::after{transform:scaleX(1)}.set .sm{display:none}@media (max-width:520px){.set .lg{display:none}.set .sm{display:inline}.sb-logo img{max-width:70px!important}}
+<style>.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-self:center;width:min(420px,100%);min-width:0}
+.set{position:relative;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:rgb(241 230 211/.62);font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap;transition:color .2s}.set:hover{color:#f1e6d3}.set::after{content:'';position:absolute;left:8%;right:8%;bottom:4px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}.set.on{color:#f4ecdd}.set.on::after{transform:scaleX(1)}
+/* the underline follows the boxes: it leaves toward the new tab and grows in from the old tab's side */
+.set.out-r::after{transform-origin:right;transform:scaleX(0);transition:transform .2s ease-in}.set.out-l::after{transform-origin:left;transform:scaleX(0);transition:transform .2s ease-in}
+.set.in-l::after{transform-origin:left}.set.in-r::after{transform-origin:right}html.swapIn .set.on::after{transform:scaleX(0);transition:none}html.swapIn.swapGo .set.on::after{transform:scaleX(1);transition:transform .8s cubic-bezier(.62,-.14,.3,1.12) .1s}.set .sm{display:none}@media (max-width:520px){.set .lg{display:none}.set .sm{display:inline}.sb-logo img{max-width:70px!important}}
 .set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
 #swapOld{position:absolute;inset:0;z-index:20;background-size:100% 100%;pointer-events:none}
@@ -142,7 +145,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 <main class="app">
 <div class="fig" id="fig"><script>(function(){var v=new URLSearchParams(location.search).get('set');try{if(!v)v=localStorage.getItem('mmtc-set');}catch(e){}v=v=='tarot'?'tarot':'arcane';if(v=='tarot')document.documentElement.classList.add('tarot');var on=document.getElementById(v=='tarot'?'setTarot':'setArcane');if(on)on.classList.add('on');
 var sw=null;try{sw=JSON.parse(sessionStorage.getItem('mmtc-swap')||'null');sessionStorage.removeItem('mmtc-swap');}catch(e){}if(!sw||Date.now()-sw.t>15000)return;
-var fg=document.getElementById('fig'),o=document.createElement('div');o.id='swapOld';o.style.backgroundImage='url('+sw.img+')';fg.style.setProperty('--sd',sw.dir);fg.appendChild(o);fg.classList.add('swapping');})();</script><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
+var fg=document.getElementById('fig'),o=document.createElement('div');o.id='swapOld';o.style.backgroundImage='url('+sw.img+')';fg.style.setProperty('--sd',sw.dir);fg.appendChild(o);fg.classList.add('swapping');document.documentElement.classList.add('swapIn');if(on)on.classList.add(sw.dir>0?'in-l':'in-r');})();</script><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
 @keyframes htIn{from{opacity:0}}
 #howto[hidden]{display:none}
@@ -327,7 +330,7 @@ const TAROT_SET={dice:[tDie('Major die 1','major',['emperor','hermit','devil','m
 const SET=SETID=='tarot'?TAROT_SET:ARCANE_SET,TAROT=SETID=='tarot',TART=k=>'tarot/'+k+'.svg';
 // switching sets: keep a picture of this box so the next page can slide it out while the new box slides in
 document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();if(l.classList.contains('on'))return;
- const fg0=document.getElementById('fig');fg0.classList.add('leaving');setTimeout(()=>{
+ const fg0=document.getElementById('fig');fg0.classList.add('leaving');{const cur=document.querySelector('.set.on');if(cur)cur.classList.add(l.id=='setTarot'?'out-r':'out-l');}setTimeout(()=>{
  try{const src=window.__snapBox(),c=document.createElement('canvas'),w=Math.min(1200,src.width),h=Math.round(w*src.height/src.width);c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(src,0,0,w,h);
   const ht=document.getElementById('howto'),im=document.getElementById('htArt'),fg=document.getElementById('fig');
   if(ht&&!ht.hidden&&im&&im.complete&&im.naturalWidth){const fr=fg.getBoundingClientRect(),r=im.getBoundingClientRect(),k=w/fr.width,ld=ht.querySelector('.lid');if(ld){const lr=ld.getBoundingClientRect();g.fillStyle=getComputedStyle(ld).backgroundColor||'rgba(10,6,3,.62)';g.fillRect((lr.left-fr.left)*k,(lr.top-fr.top)*k,lr.width*k,lr.height*k);}g.globalAlpha=parseFloat(getComputedStyle(im).opacity)||.65;g.drawImage(im,(r.left-fr.left)*k,(r.top-fr.top)*k,r.width*k,r.height*k);g.globalAlpha=1;}
@@ -335,7 +338,7 @@ document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{e
  location.href=l.href;},180);}));
 {const o=document.getElementById('swapOld'),fg=document.getElementById('fig');
  if(o){
-  const go=()=>{fg.classList.add('swapgo');setTimeout(()=>{o.remove();fg.classList.remove('swapgo');fg.classList.remove('swapping');},950);};
+  const go=()=>{fg.classList.add('swapgo');document.documentElement.classList.add('swapGo');setTimeout(()=>{o.remove();fg.classList.remove('swapgo');fg.classList.remove('swapping');document.documentElement.classList.remove('swapIn','swapGo');},1000);};
   const im=document.getElementById('htArt');let n=0;const wait=()=>{n++;if(n>50||(im&&im.complete&&im.naturalWidth&&window.__floorReady&&n>4))requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(go)));else setTimeout(wait,50);};setTimeout(wait,100);}}
 {const on=document.getElementById(TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
  if(TAROT){document.title='Tarot Dice · Mystic Madness Tarot Co.';}}
