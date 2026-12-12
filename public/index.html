@@ -364,7 +364,7 @@ function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new 
 if(!window.THREE||!window.CANNON){document.getElementById('load').textContent='Could not load the 3D engine. Check your connection and reload.';}
 else{
 document.getElementById('load').remove();
-const renderer=new THREE.WebGLRenderer({antialias:true});window.__snapBox=()=>{renderer.render(scene,camera);return renderer.domElement;};
+const renderer=new THREE.WebGLRenderer({antialias:true});window.__snapBox=()=>{renderer.render(scene,camera);return renderer.domElement;};window.__hideDice=()=>{scene.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)&&o.material.length===6)o.visible=false;});};
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 fig.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x16130f);
@@ -390,7 +390,7 @@ function buildBoxMeshes(){
  const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
  const draw=()=>{const w=FW,h=FH,cx=w/2,cy=h/2,P=v=>v*px;
   const vg=g.createRadialGradient(cx,cy,h*.2,cx,cy,w*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,20,5,.45)');g.fillStyle=vg;g.fillRect(0,0,w,h);
-  if(TAROT){if(emblemImg){const ew=w,eh=ew*emblemImg.height/emblemImg.width;g.globalAlpha=.92;g.drawImage(emblemImg,cx-ew/2,cy-eh/2,ew,eh);g.globalAlpha=1;window.__floorReady=true;}tex.needsUpdate=true;return;}
+  if(TAROT){if(emblemImg){const ew=w,eh=ew*emblemImg.height/emblemImg.width;g.globalAlpha=.92;g.drawImage(emblemImg,cx-ew/2,cy-eh*.4874,ew,eh);g.globalAlpha=1;window.__floorReady=true;}tex.needsUpdate=true;return;}
   g.strokeStyle='#1e1209';g.lineCap='round';g.lineWidth=P(.1);
   g.beginPath();g.moveTo(cx-P(HL),cy);g.lineTo(cx-P(CR),cy);g.moveTo(cx+P(CR),cy);g.lineTo(cx+P(HL),cy);g.stroke();
   const dy=Math.sqrt(CR*CR-VX*VX);
