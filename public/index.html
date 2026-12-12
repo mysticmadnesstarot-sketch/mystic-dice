@@ -112,10 +112,10 @@ h1{font-size:clamp(24px,5vw,36px)}
  #status{left:max(10px,env(safe-area-inset-left))}
 }
 </style>
-<header class="sitebar"><a class="sb-how" href="https://www.mysticmadnesstarot.com/how-to-read-divination-dice?utm_source=cast&utm_medium=app">←&nbsp;How to read divination dice</a><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app">Shop</a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
+<header class="sitebar"><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><nav class="sets" aria-label="Dice sets"><a class="set" id="setArcane" href="?set=arcane"><span class="lg">Visions of the Arcane</span><span class="sm">Arcane</span></a><a class="set" id="setTarot" href="?set=tarot"><span class="lg">Tarot Dice</span><span class="sm">Tarot</span></a></nav><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app">Shop</a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
 <style>
 /* a slim bar that ties the casting box to the main site: logo home, the shop, and the guide */
-.sitebar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:#000;border-bottom:1px solid #1d1a16;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+.sitebar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;background:#000;border-bottom:1px solid #1d1a16;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
 .sb-logo{display:flex;align-items:center;min-height:40px}.sb-logo img{height:34px;width:auto;max-width:46vw;object-fit:contain;object-position:left center;display:block;font:600 15px Cinzel,Georgia,serif;color:#f4ecdd}
 .sb-how{justify-self:start}.sb-right{justify-self:end;display:flex;align-items:center;gap:10px}
 .sb-share{width:40px;height:40px;margin-right:-8px;display:grid;place-items:center;background:none;border:0;color:#f4ecdd;cursor:pointer}.sb-share[hidden]{display:grid;visibility:hidden}.sb-share svg{width:22px;height:22px}
@@ -125,10 +125,10 @@ h1{font-size:clamp(24px,5vw,36px)}
 @media (orientation:landscape) and (pointer:coarse){.sitebar{display:none}}
 .learn{display:none;text-align:center;margin:18px 0 26px;font:600 15px Figtree,sans-serif}.learn a{color:var(--accent)}body.has-reading .learn{display:block}
 </style>
-<nav class="sets" aria-label="Dice sets"><a class="set" id="setArcane" href="?set=arcane">Visions of the Arcane</a><a class="set" id="setTarot" href="?set=tarot">Tarot Dice</a></nav>
-<style>.sets{display:flex;justify-content:center;gap:8px;padding:10px 12px;background:#0d0b09;border-bottom:1px solid #1d1a16;overflow-x:auto}
-.set{text-decoration:none;flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid #3a332a;background:none;color:#f1e6d3;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
-.set.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}.set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
+
+<style>.sets{display:flex;justify-content:center;gap:clamp(14px,3vw,34px);min-width:0}
+.set{position:relative;text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 2px;color:rgb(241 230 211/.62);font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap;transition:color .2s}.set:hover{color:#f1e6d3}.set::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}.set.on{color:#f4ecdd}.set.on::after{transform:scaleX(1)}.set .sm{display:none}@media (max-width:520px){.set .lg{display:none}.set .sm{display:inline}.sb-logo img{max-width:70px!important}}
+.set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
 #swapOld{position:absolute;inset:0;z-index:20;background-size:100% 100%;pointer-events:none}
 /* set switch: the two boxes move as one strip (edges always touching). One easing carries a small wind-up and a slight overshoot. It moves with the translate property so the lid's own fade-in never replays. */
@@ -136,7 +136,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 .fig.swapgo>*:not(#swapOld),.fig.swapgo #swapOld{transition:translate .9s cubic-bezier(.62,-.14,.3,1.12)}
 .fig.swapgo>*:not(#swapOld){translate:0 0}.fig.swapgo #swapOld{translate:calc(var(--sd)*-100%) 0}
 .fig.swapping #howto .htxt,.fig.leaving #howto .htxt{opacity:0}#howto .htxt{transition:opacity .35s}.fig.leaving #howto .htxt{transition-duration:.15s}
-.sets{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
+
 /* Set profiles: each dice set restyles the same UI through these variables (accent for text and outlines, accentDeep for filled buttons, onAccent for text on them). A new set (Celestial) adds one block like this. */
 :root.tarot{--onAccent:#1c140a;--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:auto;bottom:14.5%}:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:var(--onAccent)}</style>
 <main class="app">
