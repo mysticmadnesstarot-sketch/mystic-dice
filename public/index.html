@@ -376,11 +376,11 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=
 fig.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x16130f);
 const camera=new THREE.PerspectiveCamera(24,OW/OD,.1,200);camera.up.set(0,0,-1);
-scene.add(new THREE.AmbientLight(0xffe4c5,.32));
-const sun=new THREE.DirectionalLight(0xffd6a0,.65);sun.position.set(-5,8,4);sun.castShadow=true;
+scene.add(new THREE.AmbientLight(0xfff2e0,.35));
+const sun=new THREE.DirectionalLight(0xffe8ca,.69);sun.position.set(-5,8,4);sun.castShadow=true;
 sun.shadow.radius=2;sun.shadow.normalBias=.015;
-// A second, dim candle provides a local pool of amber light without extra shadow passes.
-const candleFill=new THREE.PointLight(0xffa65c,.4,12,2);candleFill.position.set(3.8,3,-2.6);scene.add(candleFill);
+// A second, dim candle provides a local pool of warm light without extra shadow passes.
+const candleFill=new THREE.PointLight(0xffdbad,.4,12,2);candleFill.position.set(3.8,3,-2.6);scene.add(candleFill);
 sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
 
 
@@ -542,8 +542,8 @@ let lastBuzz=0;function buzz(s){const t=performance.now();if(t-lastBuzz<60)retur
 const candleMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 function flickerCandle(now){
  const t=now*.001, f=candleMotion.matches?0:Math.sin(t*2.7)*.11+Math.sin(t*5.3+.8)*.055+Math.sin(t*9.1+2)*.025;
- sun.intensity=.65+f;
- candleFill.intensity=.4+f*.8;
+ sun.intensity=.69+f*.65;
+ candleFill.intensity=.4+f*.5;
 }
 let OUT={l:0,r:0,t:0,b:0}; // extra room around the box when a die landed outside it
 function fit(){const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
