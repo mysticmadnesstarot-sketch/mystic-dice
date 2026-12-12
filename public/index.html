@@ -381,11 +381,23 @@ const sun=new THREE.DirectionalLight(0xfff0d8,.85);sun.position.set(-4,16,6);sun
 sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
 
 
-function woodCanvas(w,h,c1,c2,streaks){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
- const grd=g.createLinearGradient(0,0,w,h);grd.addColorStop(0,c1);grd.addColorStop(1,c2);g.fillStyle=grd;g.fillRect(0,0,w,h);
- g.globalAlpha=.13;g.strokeStyle='#2a170a';g.lineWidth=2;
- for(let i=0;i<streaks;i++){const y=i*h/streaks+Math.random()*8;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w*.3,y+10,w*.7,y-10,w,y+Math.random()*8);g.stroke();}
- g.globalAlpha=1;return[c,g];}
+// Procedural wood: warped growth rings, fine fibres along the grain and a little colour drift, made once per look and reused
+const woodCache={};
+function woodNoise(seed){const P=new Uint8Array(512);for(let i=0;i<256;i++)P[i]=i;let r=seed||7;for(let i=255;i>0;i--){r=(r*16807)%2147483647;const j=r%(i+1);const t=P[i];P[i]=P[j];P[j]=t;}for(let i=0;i<256;i++)P[i+256]=P[i];
+ const f=t=>t*t*(3-2*t);return(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,X=xi&255,Y=yi&255,a=P[P[X]+Y],b=P[P[X+1]+Y],c=P[P[X]+Y+1],d=P[P[X+1]+Y+1],u=f(xf),v=f(yf);return((a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v)/255;};}
+function woodBase(w,h,c1,c2,streaks){const key=[w,h,c1,c2,streaks].join();if(woodCache[key])return woodCache[key];
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),D=im.data;
+ const hx=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=hx(c1),B=hx(c2),n1=woodNoise(11),n2=woodNoise(29),n3=woodNoise(53);
+ const sm=w<=256?.45:1,ring=Math.max(2,streaks*.3)/h,fb=(x,y)=>n1(x,y)*.6+n1(x*2.1,y*2.1)*.3+n1(x*4.3,y*4.3)*.1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const warp=(fb(x/w*2.2,y/h*1.4)*3.2+fb(x/w*.7+5,y/h*.5)*1.6)*sm,t=y*ring+warp,band=t-Math.floor(t);
+  const late=Math.pow(1-Math.abs(band-.5)*2,2.4),fibre=n2(x*.012,y*.09)*.6+n2(x*.004,y*.22)*.4,drift=n3(x/w*1.2,y/h*1.2),pore=n2(x*.25,y*.6)>.95?.14:0;
+  let k=.05+late*.62*sm+(fibre-.5)*.42+(drift-.5)*.5+pore;k=k<0?0:k>1?1:k;const o=(y*w+x)*4;
+  D[o]=A[0]+(B[0]-A[0])*k;D[o+1]=A[1]+(B[1]-A[1])*k;D[o+2]=A[2]+(B[2]-A[2])*k;D[o+3]=255;}
+ g.putImageData(im,0,0);return woodCache[key]=c;}
+function woodCanvas(w,h,c1,c2,streaks){const base=woodBase(w,h,c1,c2,streaks),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ // each copy is flipped differently so repeated pieces (die faces) do not look stamped
+ const fx=Math.random()<.5,fy=Math.random()<.5;g.save();g.translate(fx?w:0,fy?h:0);g.scale(fx?-1:1,fy?-1:1);g.drawImage(base,0,0);g.restore();return[c,g];}
 // Floor + walls, rebuilt whenever the box changes shape
 const px=170;let floorMesh=null,wallMeshes=[],emblemImg=null;const emblemP=loadImg(TAROT?'tarot/floor.png':ART.emblem).then(i=>emblemImg=i);
 const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
