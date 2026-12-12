@@ -32,6 +32,29 @@ Return only JSON:
 If the photo does not show this casting box with dice in it, return {"error": "one friendly sentence saying what to retake"}.`;
 }
 
+function tarotPrompt() {
+  return `This is a photo of someone's real cast in their Mystic Madness Tarot Dice casting box ("As Above So Below"). Find every die and where it sits.
+
+STEP 1, WHICH WAY IS THE BOX TURNED? The floor is engraved with a long horizon line (mountains and water) running across the box, a sun with a face ABOVE the horizon, and a crescent moon reflected in the water BELOW it. In the upright box the horizon runs left to right and the sun is at the top.
+(a) Report "horizon": "horizontal" if the horizon line runs left to right in this photo, or "vertical" if it runs up and down.
+(b) Report "floor": "wide" or "tall" as the box floor appears in this photo (the upright floor is wider than it is tall).
+(c) Report "sun": the side of the photo the sun is on, relative to the horizon ("top", "right", "bottom", "left"), or "hidden" if dice cover it.
+
+STEP 2, THE DICE. Ten natural wood dice with burned black engravings, each with some blank faces (report a blank top face as "blank"):
+- Five Major Arcana dice: die 1 The Emperor (a ram-headed throne with a tower), The Hermit (a hooded figure with a lantern), The Devil (a horned winged figure sitting cross-legged), The Moon (a crescent moon with a face and a star); die 2 The Empress (a throne with laurel and the Venus sign), Temperance (water poured between two cups), The Hanged Man (a figure hanging upside down from a branch), The Sun (a sun with a face); die 3 The High Priestess (a seated woman between two pillars with a moon above), The Chariot (two horses facing apart), Death (a hooded skeleton with a scythe), The Star (a large eight-pointed star with small stars); die 4 The Magician (a robed figure raising a wand, infinity sign above), The Lovers (two figures facing each other), Justice (scales hanging from an upright sword), The Tower (a broken tower struck by lightning), The World (a figure inside a laurel wreath); die 5 The Fool (a traveler with a bundle on a stick and a small dog), The Hierophant (a figure in a tall mitre, raised hand, triple cross), Wheel of Fortune (a spoked wheel with a moon on top), Strength (a lion with an infinity sign above), Judgement (a winged angel blowing a trumpet).
+- Two pip dice with dots like ordinary dice: Ace (one dot), Two, Three, Four, Five, Six, Seven, Eight, Nine (count the dots), and Ten (a circle with a dot in the middle). One die holds Ace, Three, Five, Seven, Nine; the other Two, Four, Six, Eight, Ten.
+- One court die: Page (a cap with a feather), Knight (a knight's helmet with a plume), Queen (a rounded crown), King (a crown topped with a cross).
+- Two suit dice, each with Wands (a leafy branch), Cups (a chalice), Swords (a sword) and Pentacles (a pentagram in a circle).
+Two faces on the same die can never show together, so if two of your answers belong to the same die, look again.
+
+FOR EACH DIE give its top face (the name from the lists, like "The Fool", "Six", "Knight", "Cups", or "blank") and its position AS SEEN IN THE PHOTO, measured on the box floor: x from 0 at the inner wall on the photo's LEFT side to 1 at the inner wall on the photo's RIGHT side; y from 0 at the inner wall at the photo's TOP to 1 at the inner wall at the photo's BOTTOM. A die that landed outside the box gets x or y below 0 or above 1 and "outside": true. Mark "stacked" for a die resting on another, "tilted" for one not lying flat, "unsure" when you cannot read its face well.
+
+Return only JSON:
+{"horizon": "horizontal" | "vertical", "floor": "wide" | "tall", "sun": "top" | "right" | "bottom" | "left" | "hidden",
+ "dice": [{"face": "The Fool", "x": 0.48, "y": 0.42, "stacked": false, "tilted": false, "outside": false, "unsure": false}]}
+If the photo does not show this casting box with dice in it, return {"error": "one friendly sentence saying what to retake"}.`;
+}
+
 // turn photo positions into positions in the upright box (serpent's head at the top)
 function upright(head, x, y) {
   if (head === 'right') return [y, 1 - x];
@@ -70,6 +93,7 @@ export default async (req, context) => {
   const email = S(b.email, 254).trim().toLowerCase(), optin = !!b.optin;
   const tester = email === 'aaa'; // Matthew's tester pass: no email stored
   if (!tester && !okEmail(email)) return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+  const tarot = b.set === 'tarot';
   const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
   if (!m || m[2].length > 6_000_000) return Response.json({ error: 'Please choose a photo (JPEG or PNG).' }, { status: 400 });
   
@@ -101,7 +125,7 @@ export default async (req, context) => {
           system: 'You find the dice in photos of Mystic Madness Tarot Co. divination dice casts. Return only the JSON the user message asks for.',
           messages: [{ role: 'user', content: [
             { type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } },
-            { type: 'text', text: photoPrompt() },
+            { type: 'text', text: tarot ? tarotPrompt() : photoPrompt() },
           ] }],
         }),
       });
@@ -121,9 +145,9 @@ export default async (req, context) => {
     const num = (x) => { const n = Number(x); return Number.isFinite(n) ? Math.max(-0.2, Math.min(1.2, n)) : 0.5; };
     // which side of the photo is the box's top: the grid lines and box shape settle the axis, the head (or eye) settles which end
     const sides = ['top', 'right', 'bottom', 'left'], ok = (x) => sides.includes(x) ? x : null;
-    const turned = v.lines === 'horizontal' ? true : v.lines === 'vertical' ? false : v.floor === 'tall';
+    const turned = tarot ? (v.horizon === 'vertical' ? true : v.horizon === 'horizontal' ? false : v.floor === 'tall') : (v.lines === 'horizontal' ? true : v.lines === 'vertical' ? false : v.floor === 'tall');
     const want = turned ? ['left', 'right'] : ['top', 'bottom'];
-    const clue = [ok(v.head), ok(v.eyeTop)].find((x) => x && want.includes(x));
+    const clue = (tarot ? [ok(v.sun)] : [ok(v.head), ok(v.eyeTop)]).find((x) => x && want.includes(x));
     const head = clue || want[turned ? 1 : 0];
     const sure = !!clue;
     return Response.json({

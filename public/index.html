@@ -21,7 +21,7 @@
    PICTURE: top-down 3D box, stained walls, engraved circle and lines, word dice and green symbol dice
    COLOUR and TYPE: dark walnut, warm stain, brass accent; Cinzel titles, Figtree body
    LAYOUT: portrait = box pinned to top at true proportions, reading below; landscape phone = box full height, reading beside */
-:root{color-scheme:dark;--accent:light-dark(#3d7a3e,#8fcf88);--accentDeep:#3d7a3e;--accentInk:light-dark(#fff,#16121f);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#22180f,#f1e6d3);--soft:light-dark(#6a5a48,#b3a28b);--brass:light-dark(#8a6420,#d7ad5b);--panel:light-dark(#fffaf1,#221a12);--line:light-dark(#dccdb6,#3a2d20)}
+:root{color-scheme:dark;--accent:light-dark(#3d7a3e,#8fcf88);--accentDeep:#3d7a3e;--onAccent:#fff;--accentInk:light-dark(#fff,#16121f);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#22180f,#f1e6d3);--soft:light-dark(#6a5a48,#b3a28b);--brass:light-dark(#8a6420,#d7ad5b);--panel:light-dark(#fffaf1,#221a12);--line:light-dark(#dccdb6,#3a2d20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -58,7 +58,7 @@ body:not(.has-reading) .lens{display:none}
 body:not(.has-reading) .shop{margin-top:14px}
 #status{display:none!important}body.casting #status{display:block!important} /* casting is done by touch in the box */
 .emo{color:transparent;text-shadow:0 0 0 var(--accent,var(--accentDeep));margin-right:.15em}
-#readBtn{display:none;width:100%;margin:0 0 14px;min-height:50px;border-radius:14px;background:var(--accentDeep);color:#fff;border:1px solid var(--accentDeep);font-size:17px;font-weight:600;animation:rbIn .5s ease;pointer-events:auto}
+#readBtn{display:none;width:100%;margin:0 0 14px;min-height:50px;border-radius:14px;background:var(--accentDeep);color:var(--onAccent);border:1px solid var(--accentDeep);font-size:17px;font-weight:600;animation:rbIn .5s ease;pointer-events:auto}
 @media (orientation:landscape) and (pointer:coarse){#readBtn{position:fixed;z-index:5;left:50%;bottom:12px;width:auto;padding:0 22px;transform:translateX(-50%);border-radius:99px;box-shadow:0 6px 18px rgb(0 0 0/.35)}}
 @keyframes rbIn{from{opacity:0}}
 body.await-read #readBtn{display:block}
@@ -138,7 +138,8 @@ h1{font-size:clamp(24px,5vw,36px)}
 @keyframes boxOut{0%{transform:none}20%{transform:translateX(calc(var(--sd)*5%)) scale(.97) rotate(calc(var(--sd)*.8deg))}100%{transform:translateX(calc(var(--sd)*-112%)) translateY(-4%) scale(.94) rotate(calc(var(--sd)*-3deg))}}
 @keyframes boxIn{0%,18%{transform:translateX(calc(var(--sd)*112%)) translateY(-4%) rotate(calc(var(--sd)*3deg))}74%{transform:translateX(calc(var(--sd)*-2.5%)) rotate(calc(var(--sd)*-.6deg))}88%{transform:translateX(calc(var(--sd)*.8%)) rotate(calc(var(--sd)*.15deg))}100%{transform:none}}
 .sets{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
-:root.tarot{--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}:root.tarot #readBtn,:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:#1c140a}</style>
+/* Set profiles: each dice set restyles the same UI through these variables (accent for text and outlines, accentDeep for filled buttons, onAccent for text on them). A new set (Celestial) adds one block like this. */
+:root.tarot{--onAccent:#1c140a;--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:var(--onAccent)}</style>
 <main class="app">
 <div class="fig" id="fig"><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
@@ -188,7 +189,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .qwrap{position:relative}.qwrap input{padding-right:92px!important}
 #qclr{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:99px;background:transparent;color:var(--soft);display:grid;place-items:center}#qclr[hidden]{display:none}#qclr svg{width:18px;height:18px}
 #qmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:99px;background:transparent;color:var(--soft);display:grid;place-items:center}#qmic[hidden]{display:none}#qmic svg{width:20px;height:20px}
-#qmic.on{background:var(--accentDeep);color:#fff;animation:micP 1.2s ease-in-out infinite}@keyframes micP{50%{box-shadow:0 0 0 6px rgb(61 122 62/.25)}}
+#qmic.on{background:var(--accentDeep);color:#fff;animation:micP 1.2s ease-in-out infinite}@keyframes micP{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accentDeep) 25%,transparent)}}
 .qbox input{width:100%;font:16px Figtree,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 #meaning{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 #mOut{font:600 20px/1.45 Figtree,sans-serif;max-width:60ch}
@@ -219,8 +220,8 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #rStep{display:flex;flex-direction:column;gap:10px}#rStep[hidden]{display:none}
 #phEmail{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rchk{display:flex;gap:10px;align-items:flex-start;font:14.5px/1.35 Figtree,sans-serif;color:var(--ink)}.rchk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
-.rcont{font:700 16px Figtree,sans-serif;padding:13px;border-radius:99px;border:0;background:var(--accent);color:#fff;cursor:pointer}.rcont:disabled{opacity:.4;cursor:default}
-.rbig{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;font:700 18px Figtree,sans-serif;padding:17px 18px;border-radius:99px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.25)}.rbig svg{width:24px;height:24px}.rbig[hidden]{display:none}
+.rcont{font:700 16px Figtree,sans-serif;padding:13px;border-radius:99px;border:0;background:var(--accent);color:var(--onAccent);cursor:pointer}.rcont:disabled{opacity:.4;cursor:default}
+.rbig{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--onAccent);font:700 18px Figtree,sans-serif;padding:17px 18px;border-radius:99px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.25)}.rbig svg{width:24px;height:24px}.rbig[hidden]{display:none}
 .rbig input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rbig.busy{opacity:.6;pointer-events:none}.rbig.off{background:#3a3a36;color:#9a978e;box-shadow:none;pointer-events:none}.rleft{margin:10px 0 0;text-align:center;font:600 14px Figtree,sans-serif;color:var(--muted,#b9b4a8)}.rleft[hidden]{display:none}.rleft.out{font-weight:400;line-height:1.45;color:var(--ink,#eee)}
 .rtip,.rmsg{margin:0;text-align:center;font-size:13.5px;color:var(--soft)}.rmsg{font-weight:600;color:var(--ink);font-size:15px}.rtip[hidden],.rmsg[hidden],.rlink[hidden]{display:none}
 .rlink{background:none;border:0;color:var(--soft);font:13px Figtree,sans-serif;text-decoration:underline;cursor:pointer;align-self:center;padding:4px}
@@ -334,7 +335,7 @@ document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{e
   const go=()=>{fg.classList.add('swapgo');setTimeout(()=>{o.remove();fg.classList.remove('swapping','swapgo');},1150);};
   const im=document.getElementById('htArt');let n=0;const wait=()=>{n++;if(n>40||(im&&im.complete&&im.naturalWidth&&n>6))requestAnimationFrame(()=>requestAnimationFrame(go));else setTimeout(wait,50);};setTimeout(wait,100);}}
 {const on=document.getElementById(TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
- if(TAROT){const r=document.getElementById('real');if(r)r.style.display='none';document.title='Tarot Dice · Mystic Madness Tarot Co.';}}
+ if(TAROT){document.title='Tarot Dice · Mystic Madness Tarot Co.';}}
 
 // Box geometry in die units (die = 1), proportions from the box photos and the casting box guide
 const BASE_IW=6.4,ID=4.7,RIM=.45,WALL=1.3,OD=ID+RIM*2;let IW=BASE_IW,OW=IW+RIM*2;
@@ -880,9 +881,9 @@ arrange();
  renderer.domElement.addEventListener('pointerdown',()=>{if(!castDone||document.body.classList.contains('await-read'))turnB.hidden=true;},true);document.getElementById('resetB').addEventListener('click',()=>{turnB.hidden=true;});
  const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
  // put each photographed die in its spot, with the photographed face up
- function place(seen){const up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),used=new Set(),norm=x=>String(x||'').trim().toLowerCase();
+ function place(seen){const up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),used=new Set(),norm=x=>String(x||'').trim().toLowerCase().replace(/^the /,'');
   const pickDie=d=>{const f=norm(d.face);for(let i=0;i<dice.length;i++){if(used.has(i))continue;const o=dice[i],fi=o.d.faces.findIndex(x=>x&&(norm(x.label)===f||norm(x.key)===f));if(fi>=0)return[i,fi];}
-   if(d.kind=='symbol'&&(f=='blank'||!f))for(let i=0;i<dice.length;i++){if(used.has(i)||dice[i].d.kind!='sym')continue;const fi=dice[i].d.faces.findIndex(x=>!x||!x.key);if(fi>=0)return[i,fi];}return null;};
+   if((d.kind=='symbol'||TAROT)&&(f=='blank'||!f))for(let i=0;i<dice.length;i++){if(used.has(i)||(dice[i].d.kind!='sym'&&dice[i].d.kind!='tarot'))continue;const fi=dice[i].d.faces.findIndex(x=>!x||!x.key);if(fi>=0)return[i,fi];}return null;};
   const placed=[];seen.forEach(d=>{const m=pickDie(d);if(!m)return;used.add(m[0]);placed.push({o:dice[m[0]],fi:m[1],x:(Math.max(0,Math.min(1,+d.x||.5))-.5)*(IW-DS),z:(Math.max(0,Math.min(1,+d.y||.5))-.5)*(ID-DS),d});});
   for(let it=0;it<30;it++)for(let a=0;a<placed.length;a++)for(let b=a+1;b<placed.length;b++){const A=placed[a],B=placed[b];if(A.d.stacked||B.d.stacked)continue;const dx=B.x-A.x,dz=B.z-A.z,dl=Math.hypot(dx,dz)||.001,min=DS*1.05;if(dl<min){const p=(min-dl)/2;A.x-=dx/dl*p;A.z-=dz/dl*p;B.x+=dx/dl*p;B.z+=dz/dl*p;}}
   clearAll();
@@ -908,7 +909,7 @@ arrange();
   let img;try{img=await shrink(f);T('shrunk '+Math.round(img.length/1024)+'KB');}catch(e){T('photo would not open');say('That photo would not open. Try another one.');return;}
   const ctl=new AbortController();let cancelled=false;const t0=performance.now();window.cancelPhoto=()=>{if(performance.now()-t0<1200){T('cancel tap ignored (too soon)');return;}T('cancelled');cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
   pick.classList.add('busy');say('');document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
-  try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,optin:opt.checked,image:img}),signal:ctl.signal});T('server '+r.status);if(cancelled)return;
+  try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({set:SETID,email,optin:opt.checked,image:img}),signal:ctl.signal});T('server '+r.status);if(cancelled)return;
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
    if('left' in j)setLeft(j.left,j.limit);
    if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();if(j.left===0){say('');try{left.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}else say(j.error);return;}
