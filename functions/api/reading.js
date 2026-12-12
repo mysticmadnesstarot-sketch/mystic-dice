@@ -33,7 +33,7 @@ const dice = (a) => (Array.isArray(a) ? a.slice(0, 14).map((d) => ({ label: S(d 
 const groupsOf = (a) => (Array.isArray(a) ? a.slice(0, 14).map(dice) : []);
 function clean(b) {
   return {
-    set: b.set === 'tarot' ? 'tarot' : 'arcane', q: S(b.q, 200), frame: (Array.isArray(b.frame) ? b.frame : ['Past', 'Present', 'Future']).slice(0, 3).map((x) => S(x, 20)),
+    set: b.set === 'tarot' ? 'tarot' : 'arcane', tester: String(b.pass || '').toLowerCase() === 'aaa', q: S(b.q, 200), frame: (Array.isArray(b.frame) ? b.frame : ['Past', 'Present', 'Future']).slice(0, 3).map((x) => S(x, 20)),
     castText: S(b.castText, 4000),
     sections: (Array.isArray(b.sections) ? b.sections : []).slice(0, 10).map((x) => ({ id: S(x && x.id, 20), title: S(x && x.title, 80), plain: S(x && x.plain, 400) })),
     center: dice(b.center), groups: groupsOf(b.groups), cols: [0, 1, 2].map((i) => dice(b.cols && b.cols[i])),
@@ -122,7 +122,7 @@ return async (req, context) => {
   // the dev copy (test-preview.*) has no daily limit; the live site keeps it
   let host = '';
   try { host = new URL(req.url).hostname; } catch {}
-  const AI_PER_DAY = host.startsWith('test-preview.') ? 1e9 : AI_LIMIT;
+  const AI_PER_DAY = (host.startsWith('test-preview.') || c.tester) ? 1e9 : AI_LIMIT; // the aaa tester pass is unlimited too
   let store = null, k = null, used = 0;
   try { store = getStore({ name: 'reading-limits', consistency: 'strong' }); k = await visitorKey(context.ip); used = Number(await store.get(k)) || 0; } catch { store = null; }
   if (key && used < AI_PER_DAY) {

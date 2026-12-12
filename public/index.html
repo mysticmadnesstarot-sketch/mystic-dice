@@ -252,7 +252,8 @@ body.has-reading #real,body.await-read #real{display:none}
 <div id="storyBody"></div><button id="mBtn" hidden>Read it again</button>
 </section>
 <style>
-.lens{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;color:var(--soft)}
+.lens{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;color:var(--soft)}.lens #readBtn{flex-basis:100%;margin:4px 0 0}
+@media (min-width:760px){.lens{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.lens label{grid-column:1/-1}.lens #readBtn{margin:0;min-height:0;height:100%}body:not(.await-read) .lens .lsel{grid-column:1/-1}}
 .lsel{position:relative;flex:1}.lsel select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 40px 0 14px}
 .lsel svg{position:absolute;right:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;color:var(--soft)}
 .frames{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--soft)}
@@ -666,7 +667,7 @@ let readGate=Promise.resolve(),readOpen=null,readTok=0;
 const readBtn=document.createElement('button');readBtn.id='readBtn';readBtn.type='button';readBtn.textContent='Read my cast';
 
 addEventListener('pointerdown',()=>{try{const d=document,el=d.documentElement;if(LAND.matches&&!d.fullscreenElement&&!d.webkitFullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el,{navigationUI:'hide'});}}catch(e){}},{capture:true});
-document.querySelector('.lens').after(readBtn);
+document.querySelector('.lens').appendChild(readBtn);
 function openReadGate(){readTok++;readGate=new Promise(r=>{readOpen=r;});document.body.classList.add('await-read');}
 function closeReadGate(){if(document.body.classList.contains('await-read')){readTok++;document.body.classList.remove('await-read');const r=readOpen;readOpen=null;r&&r();}}
 readBtn.addEventListener('click',()=>{if(!lastStory)return;document.body.classList.remove('await-read');startMarks(lastStory.targets||[]);const r=readOpen;readOpen=null;r&&r();});
@@ -674,7 +675,7 @@ readBtn.addEventListener('click',()=>{if(!lastStory)return;document.body.classLi
 const GUIDE='';
 let sampleFn=null,mAbort=null,lastStory=null,lastAI=null;let readingInfo=null;
 function castPayload(){const {res,groups,alone}=lastStory,D=r=>({label:r.face.label,meaning:r.face.meaning||''}),nc=r=>r.zone.key!='circle';
- return{set:SETID,q:qIn.value.trim(),frame:FRAMES[frame],castText:castText(),sections:buildSections().map(x=>({id:x.id,title:x.title,plain:x.plain})),
+ return{set:SETID,pass:(()=>{try{return localStorage.getItem('mmtc-email')||'';}catch(e){return '';}})(),q:qIn.value.trim(),frame:FRAMES[frame],castText:castText(),sections:buildSections().map(x=>({id:x.id,title:x.title,plain:x.plain})),
   center:res.filter(r=>!nc(r)).map(D),groups:groups.map(g=>g.map(D)),cols:[0,1,2].map(c=>res.filter(r=>nc(r)&&r.zone.col==c).map(D)),
   up:res.filter(r=>r.zone.row=='Upper').map(D),lo:res.filter(r=>r.zone.row=='Lower').map(D),stacked:res.filter(r=>r.stacked).map(D),
   tilted:res.filter(r=>!r.stacked&&r.tilted).map(D),apart:alone.filter(nc).map(D),targets:(lastStory.targets||[]).map(g=>g.map(D))};}
