@@ -130,10 +130,10 @@ return async (req, context) => {
       let reading;
       try { reading = await aiReading(c, key); } catch { reading = await aiReading(c, key); }
       if (store) { try { await store.set(k, String(used + 1)); } catch {} }
-      return Response.json({ mode: 'ai', left: Math.max(0, AI_PER_DAY - used - 1), reading });
+      return Response.json({ mode: 'ai', limit: AI_PER_DAY, left: Math.max(0, AI_PER_DAY - used - 1), reading });
     } catch {}
   }
-  return Response.json({ mode: 'library', reason: key && used >= AI_PER_DAY ? 'limit' : 'unavailable', left: Math.max(0, AI_PER_DAY - used), reading: libraryReading(c) });
+  return Response.json({ mode: 'library', reason: key && used >= AI_PER_DAY ? 'limit' : 'unavailable', limit: AI_PER_DAY, left: Math.max(0, AI_PER_DAY - used), reading: libraryReading(c) });
 };
 }
 export const onRequest = (ctx) => make(ctx.env)(ctx.request, { ip: ctx.request.headers.get('CF-Connecting-IP') });

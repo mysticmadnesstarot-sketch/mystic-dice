@@ -91,7 +91,7 @@ return async (req, context) => {
   if (req.method === 'GET') {
     // how many photo readings this visitor has left today, for the count under the button
     let used = 0;
-    try { used = Number(await getStore({ name: 'reading-limits' }).get(await visitorKey(context.ip))) || 0; } catch {}
+    try { used = Number(await getStore({ name: 'reading-limits' }).get(('photo:' + await visitorKey(context.ip)))) || 0; } catch {}
     return Response.json({ limit: PHOTOS_PER_DAY, left: Math.max(0, PHOTOS_PER_DAY - used) });
   }
   if (req.method !== 'POST') return new Response('', { status: 405 });
@@ -116,7 +116,7 @@ return async (req, context) => {
   const key = Netlify.env.get('ANTHROPIC_API_KEY');
   if (!key) return Response.json({ error: 'Photo readings are resting right now. Please try again later.' }, { status: 503 });
   let lim = null, k = null, used = 0;
-  try { lim = getStore({ name: 'reading-limits' }); k = await visitorKey(context.ip); used = Number(await lim.get(k)) || 0; } catch {}
+  try { lim = getStore({ name: 'reading-limits' }); k = ('photo:' + await visitorKey(context.ip)); used = Number(await lim.get(k)) || 0; } catch {}
   if (!tester && used >= PHOTOS_PER_DAY) return Response.json({ error: `You've used today's ${PHOTOS_PER_DAY} photo readings.`, limit: PHOTOS_PER_DAY, left: 0 }, { status: 429 });
 
   // try the sharper model first, then the faster one; the tester pass sees the real error to help debugging
