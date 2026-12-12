@@ -129,7 +129,9 @@ h1{font-size:clamp(24px,5vw,36px)}
 <style>.sets{display:flex;justify-content:center;gap:8px;padding:10px 12px;background:#0d0b09;border-bottom:1px solid #1d1a16;overflow-x:auto}
 .set{text-decoration:none;flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid #3a332a;background:none;color:#f1e6d3;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
 .set.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}.set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
-@media (orientation:landscape) and (pointer:coarse){.sets{display:none}}</style>
+@media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
+:root.tarot{--accent:light-dark(#a8382c,#e5786c);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}</style>
 <main class="app">
 <div class="fig" id="fig"><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
@@ -292,7 +294,7 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 <script src="assets.js"></script>
 <script>
 {
-const SETID=(()=>{let v=new URLSearchParams(location.search).get('set');try{if(v)localStorage.setItem('mmtc-set',v);else v=localStorage.getItem('mmtc-set');}catch(e){}return v=='tarot'?'tarot':'arcane';})();
+const SETID=(()=>{let v=new URLSearchParams(location.search).get('set');try{if(v)localStorage.setItem('mmtc-set',v);else v=localStorage.getItem('mmtc-set');}catch(e){}return v=='tarot'?'tarot':'arcane';})();if(SETID=='tarot')document.documentElement.classList.add('tarot');
 const ART=Object.assign({},window.MMTC_ART||{},SETID=='tarot'?{howFrame:'tarot/lid.png'}:{});
 // ---------- SET CONFIG ----------
 // Symbol meanings from the Mystic Divination Dice card; die layout from the LightBurn files (4 symbols per die, 2 faces assumed blank).
@@ -358,12 +360,12 @@ function woodCanvas(w,h,c1,c2,streaks){const c=document.createElement('canvas');
  g.globalAlpha=1;return[c,g];}
 // Floor + walls, rebuilt whenever the box changes shape
 const px=170;let floorMesh=null,wallMeshes=[],emblemImg=null;const emblemP=loadImg(TAROT?'tarot/floor.png':ART.emblem).then(i=>emblemImg=i);
-const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(TAROT?woodCanvas(512,128,'#4a2c16','#2a170a',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
+const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
 let rimMesh=null;
 function buildBoxMeshes(){
  if(floorMesh){scene.remove(floorMesh);floorMesh.geometry.dispose();floorMesh.material.map.dispose();floorMesh.material.dispose();}
  wallMeshes.forEach(m=>{scene.remove(m);m.geometry.dispose();});wallMeshes=[];
- const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=TAROT?woodCanvas(FW,FH,'#6e4526','#4a2b14',60):woodCanvas(FW,FH,'#b98a52','#8f6433',60);
+ const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=TAROT?woodCanvas(FW,FH,'#c2935a','#976b3b',60):woodCanvas(FW,FH,'#b98a52','#8f6433',60);
  const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
  const draw=()=>{const w=FW,h=FH,cx=w/2,cy=h/2,P=v=>v*px;
   const vg=g.createRadialGradient(cx,cy,h*.2,cx,cy,w*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,20,5,.45)');g.fillStyle=vg;g.fillRect(0,0,w,h);
