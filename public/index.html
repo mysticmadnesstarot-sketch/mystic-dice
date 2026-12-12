@@ -33,7 +33,7 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 <body>
 <style>
 .app{max-width:1100px;margin:0 auto;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-.fig{position:relative;width:min(100%,calc(72vh * var(--ar)));margin:0 auto;aspect-ratio:var(--ar);background:#16130f;overflow:hidden}
+.fig{position:relative;width:min(100%,calc(72vh * var(--ar,1.3036)));margin:0 auto;aspect-ratio:var(--ar,1.3036);background:radial-gradient(ellipse at 50% 45%,#7a5531,#3a2412 75%);overflow:hidden;view-transition-name:box}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 /* the box is a play surface: no text selection, magnifier or long-press menu while swirling */
 @media (pointer:fine){.fig canvas{cursor:grab}.fig.holding canvas{cursor:grabbing}body.done:not(.await-read) .fig canvas{cursor:pointer}}
@@ -130,7 +130,12 @@ h1{font-size:clamp(24px,5vw,36px)}
 .set{text-decoration:none;flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid #3a332a;background:none;color:#f1e6d3;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
 .set.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}.set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
-.sets{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+::view-transition-old(box){animation:vtOut .38s cubic-bezier(.4,0,.2,1) both}::view-transition-new(box){animation:vtIn .55s cubic-bezier(.2,0,.2,1) both}
+@keyframes vtOut{to{opacity:0;transform:scale(.94) rotate(-1.2deg);filter:blur(6px) brightness(.6)}}@keyframes vtIn{from{opacity:0;transform:scale(1.05) rotate(1.2deg);filter:blur(8px) brightness(1.4)}}
+body.leaving .fig{transition:opacity .25s,transform .25s,filter .25s;opacity:0;transform:scale(.95);filter:blur(6px)}
+.sets{view-transition-name:sets;display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
 :root.tarot{--accentDeep:#b03a1c;--accent:light-dark(#b03a1c,#e2724a);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}</style>
 <main class="app">
 <div class="fig" id="fig"><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
@@ -315,6 +320,7 @@ const TAROT_SET={dice:[tDie('Major die 1','major',['emperor','hermit','devil','m
  tDie('Pip die (even)','pip',['ten','two','four','six','eight',null]),tDie('Pip die (odd)','pip',['ace','three','five','seven','nine',null]),tDie('Court die','court',['page','knight','queen','king',null,null]),
  tDie('Suit die 1','suit',['wands','cups','swords','pentacles',null,null]),tDie('Suit die 2','suit',['wands','cups','swords','pentacles',null,null])]};
 const SET=SETID=='tarot'?TAROT_SET:ARCANE_SET,TAROT=SETID=='tarot',TART=k=>'tarot/'+k+'.svg';
+document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{if(l.classList.contains('on')){e.preventDefault();return;}if('onpagereveal' in window)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>{location.href=l.href;},230);}));
 {const on=document.getElementById(TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
  if(TAROT){const r=document.getElementById('real');if(r)r.style.display='none';document.title='Tarot Dice · Mystic Madness Tarot Co.';}}
 
