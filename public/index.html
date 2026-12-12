@@ -414,14 +414,28 @@ function woodBase(w,h,c1,c2,streaks){const key=[w,h,c1,c2,streaks].join();if(woo
 function woodCanvas(w,h,c1,c2,streaks){const base=woodBase(w,h,c1,c2,streaks),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
  // each copy is flipped differently so repeated pieces (die faces) do not look stamped
  const fx=Math.random()<.5,fy=Math.random()<.5;g.save();g.translate(fx?w:0,fy?h:0);g.scale(fx?-1:1,fy?-1:1);g.drawImage(base,0,0);g.restore();return[c,g];}
+// Purple and blue dye follows irregular folded bands, with the wood grain showing through.
+function celestialWoodCanvas(w,h,streaks){
+ const [canvas,g]=woodCanvas(w,h,'#ede3db','#cdbbb5',streaks),image=g.getImageData(0,0,w,h),pixels=image.data;
+ const palette=[[158,111,211],[92,160,218],[185,147,222],[104,102,198]];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const u=x/w,v=y/h,dx=(u-.27)*1.2,dy=v-.62,angle=Math.atan2(dy,dx);
+  const radius=Math.hypot(dx,dy),fold=radius*7+.24*Math.sin(angle*5+radius*9)+.12*Math.sin(u*19-v*13);
+  const band=((fold%palette.length)+palette.length)%palette.length,index=Math.floor(band),mix=(1-Math.cos((band-index)*Math.PI))/2;
+  const a=palette[index],b=palette[(index+1)%palette.length],i=(y*w+x)*4;
+  const grain=(pixels[i]+pixels[i+1]+pixels[i+2])/(3*255),wash=1+.065*Math.sin(fold*Math.PI*2);
+  for(let channel=0;channel<3;channel++)pixels[i+channel]=Math.min(255,(a[channel]*(1-mix)+b[channel]*mix)*grain*wash);
+ }
+ g.putImageData(image,0,0);return[canvas,g];
+}
 // Floor + walls, rebuilt whenever the box changes shape
 const px=170;let floorMesh=null,wallMeshes=[],emblemImg=null;const emblemP=loadImg(TAROT?'tarot/floor.png':ART.emblem).then(i=>emblemImg=i);
-const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(CELESTIAL?woodCanvas(512,128,'#7474a6','#35486d',24)[0]:TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
+const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(CELESTIAL?celestialWoodCanvas(512,128,24)[0]:TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
 let rimMesh=null;
 function buildBoxMeshes(){
  if(floorMesh){scene.remove(floorMesh);floorMesh.geometry.dispose();floorMesh.material.map.dispose();floorMesh.material.dispose();}
  wallMeshes.forEach(m=>{scene.remove(m);m.geometry.dispose();});wallMeshes=[];
- const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=CELESTIAL?woodCanvas(FW,FH,'#7776ab','#3c4776',60):TAROT?woodCanvas(FW,FH,'#c2935a','#976b3b',60):woodCanvas(FW,FH,'#b98a52','#8f6433',60);
+ const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=CELESTIAL?celestialWoodCanvas(FW,FH,60):TAROT?woodCanvas(FW,FH,'#c2935a','#976b3b',60):woodCanvas(FW,FH,'#b98a52','#8f6433',60);
  const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
  const draw=()=>{const w=FW,h=FH,cx=w/2,cy=h/2,P=v=>v*px;
   const vg=g.createRadialGradient(cx,cy,h*.2,cx,cy,w*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,20,5,.45)');g.fillStyle=vg;g.fillRect(0,0,w,h);
