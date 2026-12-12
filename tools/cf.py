@@ -12,7 +12,7 @@ const getStore = ({ name }) => { if (!ENV.STORE) throw new Error('no store'); co
   list: async (cursor) => { const r = await ENV.STORE.list({ prefix: P, cursor }); return { keys: r.keys.map((x) => x.name.slice(P.length)), cursor: r.list_complete ? null : r.cursor }; } }; };
 """
 reading = open(os.path.join(root, 'netlify/functions/reading.mjs')).read()
-guide = re.search(r"^const GUIDE = (`[\s\S]*?`);", reading, flags=re.M).group(1)
+guide = re.search(r"^const ARCANE_HEAD = (`[\s\S]*?`);", reading, flags=re.M).group(1) + " + " + re.search(r"^const GUIDE_TAIL = (`[\s\S]*?`);", reading, flags=re.M).group(1)
 SOURCES = {'reading': 'netlify/functions/reading.mjs', 'voice': 'netlify/functions/voice.mjs',
            'photo': 'tools/photo.src.mjs', 'emails': 'tools/emails.src.mjs'}
 for n, src in SOURCES.items():
