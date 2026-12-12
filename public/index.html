@@ -376,8 +376,11 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=
 fig.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x16130f);
 const camera=new THREE.PerspectiveCamera(24,OW/OD,.1,200);camera.up.set(0,0,-1);
-scene.add(new THREE.AmbientLight(0xfff1dd,.6));
-const sun=new THREE.DirectionalLight(0xfff0d8,.85);sun.position.set(-4,16,6);sun.castShadow=true;
+scene.add(new THREE.AmbientLight(0xffe4c5,.46));
+const sun=new THREE.DirectionalLight(0xffc17a,1.05);sun.position.set(-5,8,4);sun.castShadow=true;
+sun.shadow.radius=2;sun.shadow.normalBias=.015;
+// A second, dim candle provides a local pool of amber light without extra shadow passes.
+const candleFill=new THREE.PointLight(0xffa65c,.65,12,2);candleFill.position.set(3.8,3,-2.6);scene.add(candleFill);
 sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});scene.add(sun);
 
 
@@ -534,17 +537,14 @@ dice.forEach(o=>o.body.addEventListener('collide',ev=>{let s=0;try{s=Math.abs(ev
 let lastBuzz=0;function buzz(s){const t=performance.now();if(t-lastBuzz<60)return;lastBuzz=t;
  try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;if(H){H.impact({style:s>5?'MEDIUM':'LIGHT'});return;}}catch(e){}
  try{navigator.vibrate&&navigator.vibrate(Math.round(Math.min(28,6+s*3)));}catch(e){}}
-// ---------- Light that follows the real sun (or moon) for the time of day and the way the phone is facing ----------
-let heading=0,headingOK=false;const sunTarget=new THREE.Vector3().copy(sun.position);
-function onHeading(e){let h=null;if(typeof e.webkitCompassHeading=='number')h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha=='number')h=360-e.alpha;if(h!=null&&!isNaN(h)){heading=h;headingOK=true;}}
-addEventListener('deviceorientationabsolute',onHeading);addEventListener('deviceorientation',onHeading);
-function askCompass(){try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission=='function')D.requestPermission().catch(()=>{});}catch(e){}} // iPhone asks once, on a tap
-addEventListener('pointerdown',askCompass,{once:true,capture:true});
-function aimLight(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,day=h>=6&&h<18,hh=day?h:(h+12)%24,
-  az=(90+(hh-6)*15)*Math.PI/180,el=Math.max(18,62*Math.sin(Math.PI*(hh-6)/12))*Math.PI/180,a=az-heading*Math.PI/180,R=17;
- sunTarget.set(Math.sin(a)*Math.cos(el)*R,Math.sin(el)*R,-Math.cos(a)*Math.cos(el)*R);
- sun.color.setHex(day?0xfff0d8:0xc9d4ff);sun.intensity=day?.85:.55;}
-aimLight();sun.position.copy(sunTarget);setInterval(aimLight,1000);
+// ---------- Candlelit casting box ----------
+// Smooth, bounded flicker rather than random per-frame flashes; honor reduced motion.
+const candleMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function flickerCandle(now){
+ const t=now*.001, f=candleMotion.matches?0:Math.sin(t*2.7)*.045+Math.sin(t*5.3+.8)*.025+Math.sin(t*9.1+2)*.012;
+ sun.intensity=1.05+f;
+ candleFill.intensity=.65+f*.6;
+}
 let OUT={l:0,r:0,t:0,b:0}; // extra room around the box when a die landed outside it
 function fit(){const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;
  const half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),FW=OW+OUT.l+OUT.r,FD=OD+OUT.t+OUT.b,cx=(OUT.r-OUT.l)/2,cz=(OUT.b-OUT.t)/2;
@@ -1010,7 +1010,7 @@ function loop(now){requestAnimationFrame(loop);if(picking){last=now;return;}cons
    o.mesh.position.set(x,y,z);o.mesh.rotation.set((t*1.1+i)*spin,t*.8+i*2,t*.5*spin);});}
  if(rolling){const calm=dice.every(o=>o.body.velocity.length()<.08&&o.body.angularVelocity.length()<.12);
   still=calm?still+1:0;if(still>24||now-started>8000)settle();}
- if(headingOK)aimLight();sun.position.lerp(sunTarget,.08);
+ flickerCandle(now);
  const lidUp=typeof howto!='undefined'&&!howto.hidden&&!/\b(rc|ph|ld)\b/.test(howto.className),dv=lidUp?dice.map(o=>{const v=o.mesh.visible;o.mesh.visible=false;return v;}):null;
  renderer.render(scene,camera);if(dv)dice.forEach((o,i)=>{o.mesh.visible=dv[i];});drawMarks(now);if(typeof howto!='undefined'&&!howto.hidden)fitHow();}
 requestAnimationFrame(loop);
