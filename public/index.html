@@ -138,7 +138,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 .fig.swapping #howto .htxt,.fig.leaving #howto .htxt{opacity:0}#howto .htxt{transition:opacity .35s}.fig.leaving #howto .htxt{transition-duration:.15s}
 .sets{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
 /* Set profiles: each dice set restyles the same UI through these variables (accent for text and outlines, accentDeep for filled buttons, onAccent for text on them). A new set (Celestial) adds one block like this. */
-:root.tarot{--onAccent:#1c140a;--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:var(--onAccent)}</style>
+:root.tarot{--onAccent:#1c140a;--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:auto;bottom:14.5%}:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:var(--onAccent)}</style>
 <main class="app">
 <div class="fig" id="fig"><script>(function(){var v=new URLSearchParams(location.search).get('set');try{if(!v)v=localStorage.getItem('mmtc-set');}catch(e){}v=v=='tarot'?'tarot':'arcane';if(v=='tarot')document.documentElement.classList.add('tarot');var on=document.getElementById(v=='tarot'?'setTarot':'setArcane');if(on)on.classList.add('on');
 var sw=null;try{sw=JSON.parse(sessionStorage.getItem('mmtc-swap')||'null');sessionStorage.removeItem('mmtc-swap');}catch(e){}if(!sw||Date.now()-sw.t>15000)return;
@@ -158,11 +158,12 @@ var fg=document.getElementById('fig'),o=document.createElement('div');o.id='swap
 #howto .lid{position:absolute;background:rgb(10 6 3/.62);display:grid;place-items:center;border-radius:2px}
 #howto .hframe{position:relative}
 #howto img{display:block;width:100%;height:100%;opacity:.65}
-#howto .htxt{position:absolute;left:27%;right:27%;top:27%;bottom:12%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;gap:.55em;text-shadow:0 1px 6px rgb(0 0 0/.6)}
+#howto .htxt{position:absolute;left:20%;right:20%;top:auto;bottom:17%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;color:#fff;gap:.55em;text-shadow:0 1px 6px rgb(0 0 0/.6)}
 #howto .htxt p{margin:0;line-height:1.3}#howto .htxt .steps{font-size:1.12em;letter-spacing:.02em}#howto .htxt b{font-weight:700}
-#howto .htxt span{margin-top:.5em;font-size:.78em;opacity:1;letter-spacing:.04em}
+#howto .htxt .tts{font-size:1.05em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;animation:tts 2.6s ease-in-out infinite}@keyframes tts{0%,100%{opacity:.18}50%{opacity:1}}
+#cue{position:absolute;z-index:6;left:12%;right:12%;bottom:6%;text-align:center;color:#fff;text-shadow:0 1px 8px rgb(0 0 0/.75);font-size:clamp(13px,1.8vw,20px);pointer-events:none;opacity:0;transition:opacity .45s}#cue.on{opacity:1}#cue p{margin:0;line-height:1.3}#cue .steps{margin-top:.35em;font-size:1.12em;font-weight:700;letter-spacing:.02em}
 </style>
-<div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><p>Hold your question or intention in mind.</p><p class="steps"><b>Press</b> · <b>Swirl</b> · <b>Let go</b></p><span>Tap to begin</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div><div class="ldbox"><b>Placing your dice</b><span>Reading your photo<i>.</i><i>.</i><i>.</i></span><button type="button" id="ldCancel">Cancel</button></div></div></div>
+<div id="cue" aria-live="polite"><p>Hold your question or intention in mind.</p><p class="steps">Press · Swirl · Let go</p></div><div id="howto" hidden role="dialog" aria-label="How to cast"><div class="lid"><div class="hframe"><img alt="" id="htArt"><div class="htxt"><span class="tts">Tap to start</span></div></div><div class="rcbox"><button id="recastBtn" type="button">Recast the dice</button><span>or tap anywhere to keep reading</span></div><div class="ldbox"><b>Placing your dice</b><span>Reading your photo<i>.</i><i>.</i><i>.</i></span><button type="button" id="ldCancel">Cancel</button></div></div></div>
 <button id="snd" type="button" aria-pressed="true" aria-label="Mute sound"></button><button id="resetB" type="button" aria-label="Clear and start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button><button id="turnB" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Turn to match your box</button><button id="fclear" type="button">Clear</button><button id="fcast" class="castb">Cast</button></div>
 <div class="side">
 <style>
@@ -800,10 +801,11 @@ function fitHow(){if(howto.hidden)return;const full=howto.classList.contains('fu
  const fw=rx-lx,fh=ry-ly,A=416.3/299.2,w=Math.min(fw*.99,fh*.99*A),fr=howto.querySelector('.hframe');fr.style.width=w+'px';fr.style.height=(w/A)+'px';fr.querySelector('.htxt').style.fontSize=Math.max(11,w*.036)+'px';}
 addEventListener('resize',fitHow);
 function showHow(on,full){if(!on)howto.classList.remove('rc','ph','ld');howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
-howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('ld')){if(e.target.closest('#ldCancel')&&window.cancelPhoto)window.cancelPhoto();return;}if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}showHow(false);});
+howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('ld')){if(e.target.closest('#ldCancel')&&window.cancelPhoto)window.cancelPhoto();return;}if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}const wasStart=!/\b(rc|ph|ld)\b/.test(howto.className);showHow(false);if(wasStart)cue(true);});
+const cueEl=document.getElementById('cue');function cue(on){if(cueEl)cueEl.classList.toggle('on',!!on);}
 // after a cast, a tap in the box asks before anything is thrown away (pointing at dice while reading is safe)
 function showRecast(){howto.classList.add('rc');showHow(true);}
-function recast(){showHow(false);clearAll();arrange();try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
+function recast(){showHow(false);clearAll();arrange();cue(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
 document.getElementById('recastBtn').addEventListener('click',e=>{if(e.detail===0)recast();});
 
 showHow(true); // every visit opens on the how-to // float above the reading overlay
@@ -833,7 +835,7 @@ const clearAll=()=>{resetOut();freeze(false);document.body.classList.remove('cas
 // tester trace: what happened around a photo upload, kept across reloads, shown under the photo button for the aaa pass
 function T(x){try{const a=JSON.parse(localStorage.getItem('mmtc-trace')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+x);localStorage.setItem('mmtc-trace',JSON.stringify(a.slice(-14)));}catch(e){}if(window.paintTrace)paintTrace();}
 T('page loaded');addEventListener('pagehide',()=>T('page hidden/unloading'));
-const freshStart=()=>{T('reset (fresh start)');clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
+const freshStart=()=>{T('reset (fresh start)');cue(false);clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
 
 // ---------- A fresh box: the dice wait in a pattern (five, taken in turn) ----------
@@ -938,7 +940,7 @@ world.addEventListener('preStep',()=>{if(!holding)return;const now=performance.n
   f.y+=((1.1+of.y-p.y)*70-v.y*7+40)*k2;
   const tq=(1+2*k)*(1+14*E),kick=150*E*k,vx2=p.x-tgt.x,vz2=p.z-tgt.z,vr=Math.hypot(vx2,vz2)||1,vort=90*E*k*spin;f.x+=(-vz2/vr)*vort;f.z+=(vx2/vr)*vort;b.torque.x+=(Math.random()-.5)*tq;b.torque.y+=(Math.random()-.5)*tq;b.torque.z+=(Math.random()-.5)*tq;
   f.x+=(Math.random()-.5)*kick;f.y+=(Math.random()-.5)*kick*.6;f.z+=(Math.random()-.5)*kick;});});
-cv.addEventListener('pointerdown',e=>{wakeAudio();if(e.button>0)return;if(orbit)return;if(castDone&&!document.body.classList.contains('await-read')){e.preventDefault();showRecast();return;}castDone=false;resetOut();document.body.classList.remove('done');const t=toBox(e);if(!t)return;e.preventDefault();
+cv.addEventListener('pointerdown',e=>{wakeAudio();cue(false);if(e.button>0)return;if(orbit)return;if(castDone&&!document.body.classList.contains('await-read')){e.preventDefault();showRecast();return;}castDone=false;resetOut();document.body.classList.remove('done');const t=toBox(e);if(!t)return;e.preventDefault();
  try{cv.setPointerCapture(e.pointerId);}catch(_){}pid=e.pointerId;holding=true;rolling=false;tgt=t;trail=[{...t,time:performance.now()}];energy=0;lastDir=null;spin=0;lastE=performance.now();jitter();
  document.body.classList.remove('has-reading');freeze(false);document.body.classList.add('casting');document.getElementById('story').hidden=true;sheetOff(true);resetMeaning();castBtns.forEach(b=>b.disabled=true);statusEl.textContent='Swirl to wind them up, swipe to throw';
  dice.forEach((o,i)=>{const b=o.body;if(!o.inWorld){world.addBody(b);o.inWorld=true;o.mesh.visible=true;
@@ -983,7 +985,8 @@ function loop(now){requestAnimationFrame(loop);if(picking){last=now;return;}cons
  if(rolling){const calm=dice.every(o=>o.body.velocity.length()<.08&&o.body.angularVelocity.length()<.12);
   still=calm?still+1:0;if(still>24||now-started>8000)settle();}
  if(headingOK)aimLight();sun.position.lerp(sunTarget,.08);
- renderer.render(scene,camera);drawMarks(now);if(typeof howto!='undefined'&&!howto.hidden)fitHow();}
+ const lidUp=typeof howto!='undefined'&&!howto.hidden&&!/\b(rc|ph|ld)\b/.test(howto.className),dv=lidUp?dice.map(o=>{const v=o.mesh.visible;o.mesh.visible=false;return v;}):null;
+ renderer.render(scene,camera);if(dv)dice.forEach((o,i)=>{o.mesh.visible=dv[i];});drawMarks(now);if(typeof howto!='undefined'&&!howto.hidden)fitHow();}
 requestAnimationFrame(loop);
 }
 }
