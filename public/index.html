@@ -131,8 +131,12 @@ h1{font-size:clamp(24px,5vw,36px)}
 .set.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}.set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
 #swapOld{position:absolute;inset:0;z-index:20;background-size:100% 100%;pointer-events:none}
-.fig.swapping>*:not(#swapOld){transform:translateX(calc(var(--sd)*100%))}
-.fig.swapgo>*:not(#swapOld){transition:transform .7s cubic-bezier(.65,0,.25,1);transform:none}.fig.swapgo #swapOld{transition:transform .7s cubic-bezier(.65,0,.25,1);transform:translateX(calc(var(--sd)*-100%))}
+/* set switch, after the animation principles: anticipation (a small pull back), slow in and out, a slight arc, overshoot and settle, and overlapping action (the controls trail the box) */
+.fig.swapping>*:not(#swapOld){transform:translateX(calc(var(--sd)*112%))}
+.fig.swapgo #swapOld{animation:boxOut .95s cubic-bezier(.55,0,.35,1) both}
+.fig.swapgo>*:not(#swapOld){animation:boxIn .95s cubic-bezier(.3,0,.25,1) both}.fig.swapgo>*:not(#swapOld):not(canvas){animation-delay:.07s}
+@keyframes boxOut{0%{transform:none}20%{transform:translateX(calc(var(--sd)*5%)) scale(.97) rotate(calc(var(--sd)*.8deg))}100%{transform:translateX(calc(var(--sd)*-112%)) translateY(-4%) scale(.94) rotate(calc(var(--sd)*-3deg))}}
+@keyframes boxIn{0%,18%{transform:translateX(calc(var(--sd)*112%)) translateY(-4%) rotate(calc(var(--sd)*3deg))}74%{transform:translateX(calc(var(--sd)*-2.5%)) rotate(calc(var(--sd)*-.6deg))}88%{transform:translateX(calc(var(--sd)*.8%)) rotate(calc(var(--sd)*.15deg))}100%{transform:none}}
 .sets{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
 :root.tarot{--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}:root.tarot #readBtn,:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:#1c140a}</style>
 <main class="app">
@@ -327,7 +331,7 @@ document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{e
  location.href=l.href;}));
 {let sw=null;try{sw=JSON.parse(sessionStorage.getItem('mmtc-swap')||'null');sessionStorage.removeItem('mmtc-swap');}catch(e){}
  if(sw&&Date.now()-sw.t<15000){const fg=document.getElementById('fig'),o=document.createElement('div');o.id='swapOld';o.style.backgroundImage=`url(${sw.img})`;fg.style.setProperty('--sd',sw.dir);fg.appendChild(o);fg.classList.add('swapping');
-  const go=()=>{fg.classList.add('swapgo');setTimeout(()=>{o.remove();fg.classList.remove('swapping','swapgo');},800);};
+  const go=()=>{fg.classList.add('swapgo');setTimeout(()=>{o.remove();fg.classList.remove('swapping','swapgo');},1150);};
   const im=document.getElementById('htArt');let n=0;const wait=()=>{n++;if(n>40||(im&&im.complete&&im.naturalWidth&&n>6))requestAnimationFrame(()=>requestAnimationFrame(go));else setTimeout(wait,50);};setTimeout(wait,100);}}
 {const on=document.getElementById(TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
  if(TAROT){const r=document.getElementById('real');if(r)r.style.display='none';document.title='Tarot Dice · Mystic Madness Tarot Co.';}}
