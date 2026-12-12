@@ -367,7 +367,7 @@ function buildBoxMeshes(){
  const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
  const draw=()=>{const w=FW,h=FH,cx=w/2,cy=h/2,P=v=>v*px;
   const vg=g.createRadialGradient(cx,cy,h*.2,cx,cy,w*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,20,5,.45)');g.fillStyle=vg;g.fillRect(0,0,w,h);
-  if(TAROT){if(emblemImg){const eh=h*.86,ew=eh*emblemImg.width/emblemImg.height;g.globalAlpha=.8;g.drawImage(emblemImg,cx-ew/2,cy-eh/2,ew,eh);g.globalAlpha=1;}tex.needsUpdate=true;return;}
+  if(TAROT){if(emblemImg){const ew=w,eh=ew*emblemImg.height/emblemImg.width;g.globalAlpha=.92;g.drawImage(emblemImg,cx-ew/2,cy-eh/2,ew,eh);g.globalAlpha=1;}tex.needsUpdate=true;return;}
   g.strokeStyle='#1e1209';g.lineCap='round';g.lineWidth=P(.1);
   g.beginPath();g.moveTo(cx-P(HL),cy);g.lineTo(cx-P(CR),cy);g.moveTo(cx+P(CR),cy);g.lineTo(cx+P(HL),cy);g.stroke();
   const dy=Math.sqrt(CR*CR-VX*VX);
@@ -392,7 +392,7 @@ const sunCamSize=()=>{const h=Math.max(6,IW/2+1);Object.assign(sun.shadow.camera
 // Die faces
 function faceTex(face,kind){const[c,g]=kind=='sym'?woodCanvas(256,256,'#7cc276','#4f9a4f',10):woodCanvas(256,256,'#f0dcb6','#dcc092',14);
  const t=new THREE.CanvasTexture(c);g.fillStyle='#5a3414';
- if(kind=='tarot'){if(face.key)loadImg(TART(face.key)).then(im=>{if(!im)return;const m=196,r=Math.min(m/im.width,m/im.height),w=im.width*r,h=im.height*r;g.globalAlpha=.86;g.drawImage(im,128-w/2,128-h/2,w,h);g.globalAlpha=1;t.needsUpdate=true;});return t;}
+ if(kind=='tarot'){if(face.key)loadImg(TART(face.key)).then(im=>{if(!im)return;const m=196,r=Math.min(m/im.width,m/im.height),w=im.width*r,h=im.height*r;g.globalAlpha=.9;for(let k=0;k<12;k++){const an=k*Math.PI/6;g.drawImage(im,128-w/2+Math.cos(an)*2.6,128-h/2+Math.sin(an)*2.6,w,h);}g.drawImage(im,128-w/2,128-h/2,w,h);g.globalAlpha=1;t.needsUpdate=true;});return t;}
  if(kind=='sym'&&!face.key){}
  else if(kind=='sym'){loadImg(ART[face.key]).then(im=>{if(im){g.globalAlpha=.88;g.drawImage(im,38,38,180,180);g.globalAlpha=1;}else{g.font='600 40px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,130);}t.needsUpdate=true;});}
  else{const fp=(document.fonts&&document.fonts.load)?document.fonts.load('600 100px Figtree').catch(()=>{}):Promise.resolve();fp.then(()=>{g.font='600 100px Figtree, sans-serif';const w=g.measureText(face.label).width,fs=Math.min(120,Math.floor(100*198/w));g.font='600 '+fs+'px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,134);t.needsUpdate=true;});}
