@@ -21,7 +21,7 @@
    PICTURE: top-down 3D box, stained walls, engraved circle and lines, word dice and green symbol dice
    COLOUR and TYPE: dark walnut, warm stain, brass accent; Cinzel titles, Figtree body
    LAYOUT: portrait = box pinned to top at true proportions, reading below; landscape phone = box full height, reading beside */
-:root{color-scheme:dark;--accent:light-dark(#3d7a3e,#8fcf88);--accentInk:light-dark(#fff,#16121f);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#22180f,#f1e6d3);--soft:light-dark(#6a5a48,#b3a28b);--brass:light-dark(#8a6420,#d7ad5b);--panel:light-dark(#fffaf1,#221a12);--line:light-dark(#dccdb6,#3a2d20)}
+:root{color-scheme:dark;--accent:light-dark(#3d7a3e,#8fcf88);--accentDeep:#3d7a3e;--accentInk:light-dark(#fff,#16121f);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#22180f,#f1e6d3);--soft:light-dark(#6a5a48,#b3a28b);--brass:light-dark(#8a6420,#d7ad5b);--panel:light-dark(#fffaf1,#221a12);--line:light-dark(#dccdb6,#3a2d20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -48,7 +48,7 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 #howto.ph .phbox{display:flex;flex-direction:column;gap:12px;width:min(380px,88vw);background:#1b140e;border:1px solid rgb(241 230 211/.18);border-radius:16px;padding:22px 20px;color:#f1e6d3;cursor:default;box-shadow:0 10px 40px rgb(0 0 0/.5)}
 .phbox h3{margin:0;font:600 21px Cinzel,Georgia,serif}.phbox p{margin:0;font:15px/1.45 Figtree,sans-serif;color:#d9cbb5}
 #phEmail{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid rgb(241 230 211/.25);background:#0f0b07;color:#f1e6d3}
-.phchk{display:flex;gap:10px;align-items:flex-start;font:14.5px/1.35 Figtree,sans-serif}.phchk input{width:20px;height:20px;margin:0;flex:none;accent-color:#8fcf88}
+.phchk{display:flex;gap:10px;align-items:flex-start;font:14.5px/1.35 Figtree,sans-serif}.phchk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
 .phgo{display:block;text-align:center;background:#f4ecdd;color:#2a1d12;font:700 16px Figtree,sans-serif;padding:14px;border-radius:99px;cursor:pointer}.phgo[hidden]{display:none}.phgo input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.phgo.busy{opacity:.55;pointer-events:none}
 .phtip{font-size:13px!important;color:#b3a28b!important;text-align:center}.phtip[hidden]{display:none}.phmsg{font-weight:600!important;color:#f4ecdd!important;text-align:center}.phx{background:none;border:0;color:#b3a28b;font:14px Figtree,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
 #resetB{position:absolute;top:10px;right:58px;z-index:4;width:40px;height:40px;min-height:40px;padding:0;border-radius:99px;display:none;place-items:center;background:rgb(20 12 6/.55);color:#f1e6d3;border:1px solid rgb(241 230 211/.22)}
@@ -57,8 +57,8 @@ body.has-reading #resetB{display:grid}
 body:not(.has-reading) .lens{display:none}
 body:not(.has-reading) .shop{margin-top:14px}
 #status{display:none!important}body.casting #status{display:block!important} /* casting is done by touch in the box */
-.emo{color:transparent;text-shadow:0 0 0 var(--accent,#3d7a3e);margin-right:.15em}
-#readBtn{display:none;width:100%;margin:0 0 14px;min-height:50px;border-radius:14px;background:#3d7a3e;color:#fff;border:1px solid #3d7a3e;font-size:17px;font-weight:600;animation:rbIn .5s ease;pointer-events:auto}
+.emo{color:transparent;text-shadow:0 0 0 var(--accent,var(--accentDeep));margin-right:.15em}
+#readBtn{display:none;width:100%;margin:0 0 14px;min-height:50px;border-radius:14px;background:var(--accentDeep);color:#fff;border:1px solid var(--accentDeep);font-size:17px;font-weight:600;animation:rbIn .5s ease;pointer-events:auto}
 @media (orientation:landscape) and (pointer:coarse){#readBtn{position:fixed;z-index:5;left:50%;bottom:12px;width:auto;padding:0 22px;transform:translateX(-50%);border-radius:99px;box-shadow:0 6px 18px rgb(0 0 0/.35)}}
 @keyframes rbIn{from{opacity:0}}
 body.await-read #readBtn{display:block}
@@ -67,12 +67,12 @@ body.await-read #story,body.await-read #showReading{display:none!important}
 .sech{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.sech h3{flex:1}
 .secplay{display:none!important} /* voice is for the summary only */
 .secplay{flex:none;width:30px;height:30px;min-height:30px;padding:0;border-radius:99px;display:grid;place-items:center;background:transparent;color:var(--soft);border:1px solid var(--line)}
-.secplay svg{width:12px;height:12px}.secplay[aria-pressed="true"]{background:#3d7a3e;border-color:#3d7a3e;color:#fff}
+.secplay svg{width:12px;height:12px}.secplay[aria-pressed="true"]{background:var(--accentDeep);border-color:var(--accentDeep);color:#fff}
 .voicebar[hidden]{display:none!important}
 .voicebar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
 #voice{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:99px;font-size:13px;background:transparent;color:var(--soft);border:1px solid var(--line)}
 #voice svg{width:16px!important;height:16px!important}
-#voice[aria-pressed="true"]{background:#3d7a3e;border-color:#3d7a3e;color:#fff}
+#voice[aria-pressed="true"]{background:var(--accentDeep);border-color:var(--accentDeep);color:#fff}
 #voice[hidden]{display:none}
 /* while the dice are in motion everything below the box fades away; the question only belongs before a cast */
 .side>*{transition:opacity .45s ease}
@@ -131,7 +131,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 .set.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}.set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
 .sets{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
-:root.tarot{--accent:light-dark(#a8382c,#e5786c);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}</style>
+:root.tarot{--accentDeep:#a8382c;--accent:light-dark(#a8382c,#e5786c);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}</style>
 <main class="app">
 <div class="fig" id="fig"><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
@@ -181,7 +181,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .qwrap{position:relative}.qwrap input{padding-right:92px!important}
 #qclr{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px;padding:0;border:0;border-radius:99px;background:transparent;color:var(--soft);display:grid;place-items:center}#qclr[hidden]{display:none}#qclr svg{width:18px;height:18px}
 #qmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:99px;background:transparent;color:var(--soft);display:grid;place-items:center}#qmic[hidden]{display:none}#qmic svg{width:20px;height:20px}
-#qmic.on{background:#3d7a3e;color:#fff;animation:micP 1.2s ease-in-out infinite}@keyframes micP{50%{box-shadow:0 0 0 6px rgb(61 122 62/.25)}}
+#qmic.on{background:var(--accentDeep);color:#fff;animation:micP 1.2s ease-in-out infinite}@keyframes micP{50%{box-shadow:0 0 0 6px rgb(61 122 62/.25)}}
 .qbox input{width:100%;font:16px Figtree,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 #meaning{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 #mOut{font:600 20px/1.45 Figtree,sans-serif;max-width:60ch}
@@ -276,7 +276,7 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 </style>
 <style>
 .shop{margin:56px calc(-1*max(4vw,14px)) -40px;padding:34px max(4vw,14px) 40px;background:#f4ecdd;color:#2b1d12;border-top:1px solid #e3d5bd}
-.shop .foot{border-top-color:#e3d5bd;color:#6b5a48}.shop .foot a{color:#3d7a3e}.shop h2{font-family:var(--serif,Georgia,serif);font-size:20px;margin:0 0 4px}.shop p{margin:0 0 14px;color:#6b5a48;font-size:14px}
+.shop .foot{border-top-color:#e3d5bd;color:#6b5a48}.shop .foot a{color:var(--accentDeep)}.shop h2{font-family:var(--serif,Georgia,serif);font-size:20px;margin:0 0 4px}.shop p{margin:0 0 14px;color:#6b5a48;font-size:14px}
 .prow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .pcard{flex:0 0 min(62%,220px);scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border:1px solid #e3d5bd;border-radius:14px;padding:8px 8px 12px;background:#fffaf1;color:#2b1d12}
 .pcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#ece2d0}
@@ -550,7 +550,7 @@ const emoCan=document.createElement('canvas'),emoG=emoCan.getContext('2d');
 function flatEmoji(em,x,y,size){const S=Math.ceil(size*1.4);emoCan.width=emoCan.height=S;emoG.clearRect(0,0,S,S);emoG.textAlign='center';emoG.textBaseline='middle';
  emoG.font=`${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;emoG.fillText(em,S/2,S/2);emoG.globalCompositeOperation='source-in';emoG.fillStyle='#ffffff';emoG.fillRect(0,0,S,S);emoG.globalCompositeOperation='source-over';
  const R0=size*.95,dpr0=Math.min(devicePixelRatio,2); // white glyph on a brand-purple disc
- mg.save();mg.shadowColor='rgba(0,0,0,.5)';mg.shadowBlur=6*dpr0;mg.fillStyle='#3d7a3e';mg.beginPath();mg.arc(x,y,R0,0,7);mg.fill();mg.shadowBlur=0;
+ mg.save();mg.shadowColor='rgba(0,0,0,.5)';mg.shadowBlur=6*dpr0;mg.fillStyle=(getComputedStyle(document.documentElement).getPropertyValue('--accentDeep').trim()||'#3d7a3e');mg.beginPath();mg.arc(x,y,R0,0,7);mg.fill();mg.shadowBlur=0;
  mg.lineWidth=1.2*dpr0;mg.strokeStyle='rgba(255,255,255,.35)';mg.stroke();const k=.68,d=S*k;mg.drawImage(emoCan,x-d/2,y-d/2,d,d);mg.restore();}
 function placeEmojis(list){if(!Array.isArray(list)||!lastRes)return[];const used=new Set();
  return list.slice(0,4).map(e=>{const em=String(e&&e.emoji||'').trim().slice(0,8),names=(Array.isArray(e&&e.dice)?e.dice:[]).map(x=>String(x).toLowerCase());
@@ -695,7 +695,7 @@ function paintAI(){if(!lastAI)return;emojiText(mOut,lastAI.summary||'');mBox.hid
 
 // Mystic loading state while the reading is written
 const loader=document.getElementById('loader'),ldTxt=document.getElementById('ldTxt'),storyBody=document.getElementById('storyBody');
-document.getElementById('ldImg').src=ART.emblem||'';
+document.getElementById('ldImg').src=TAROT?'tarot/sun.png':(ART.emblem||'');
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
 function loading(on){loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
 function reveal(){loading(false);if(window.offerApp)setTimeout(window.offerApp,2500);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
