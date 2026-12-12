@@ -28,6 +28,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,syste
 h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .vspin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:vsp .8s linear infinite;vertical-align:middle;flex:none}@keyframes vsp{to{transform:rotate(360deg)}}
+
+.outmsg{margin:0;font-size:16px;line-height:1.55;color:var(--ink,#eee)}#readBtn:disabled{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
@@ -668,7 +670,7 @@ const readBtn=document.createElement('button');readBtn.id='readBtn';readBtn.type
 
 addEventListener('pointerdown',()=>{try{const d=document,el=d.documentElement;if(LAND.matches&&!d.fullscreenElement&&!d.webkitFullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el,{navigationUI:'hide'});}}catch(e){}},{capture:true});
 document.querySelector('.lens').appendChild(readBtn);
-function openReadGate(){readTok++;readGate=new Promise(r=>{readOpen=r;});document.body.classList.add('await-read');}
+function openReadGate(){readTok++;readGate=new Promise(r=>{readOpen=r;});document.body.classList.add('await-read');if(typeof readBtn!='undefined'){const out=!window.claude&&aiOut();readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}}
 function closeReadGate(){if(document.body.classList.contains('await-read')){readTok++;document.body.classList.remove('await-read');const r=readOpen;readOpen=null;r&&r();}}
 readBtn.addEventListener('click',()=>{if(!lastStory)return;document.body.classList.remove('await-read');startMarks(lastStory.targets||[]);const r=readOpen;readOpen=null;r&&r();});
 // ---------- The meaning: a synthesis of the whole cast, written by Claude ----------
@@ -687,7 +689,11 @@ if(window.claude&&claude.use)claude.use('sample').then(f=>{sampleFn=f||libSample
 // if it is not set up, out of budget or down, the library writes the reading instead
 if(!window.claude)sampleFn={json:async(prompt,{signal}={})=>{
  const r=await fetch('/api/reading',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(castPayload()),signal});
- if(!r.ok)throw new Error('reading '+r.status);const j=await r.json();if(!j||!j.reading)throw new Error('empty');readingInfo=j;return j.reading;}};
+ if(!r.ok)throw new Error('reading '+r.status);const j=await r.json();if(!j||!j.reading)throw new Error('empty');readingInfo=j;
+ if(j.mode!=='ai'){const er=new Error(j.reason||'unavailable');er.code=j.reason=='limit'?'limit':'unavailable';if(er.code=='limit')aiOut(true);throw er;}return j.reading;}};
+// today's deep readings are used up: remembered for the day so the Read button can say so
+function aiOut(set){const d=new Date().toDateString();try{if(set)localStorage.setItem('mmtc-ai-out',d);return localStorage.getItem('mmtc-ai-out')===d;}catch(e){return false;}}
+function outMsg(code){loading(false);storyBody.hidden=false;storyBody.innerHTML=code=='limit'?`<p class="outmsg"><b>That's today's readings.</b> Each one is written fresh for your cast, so they're limited to ${readingInfo&&readingInfo.limit||3} a day. Your box is ready again tomorrow, and you can keep casting and exploring the dice anytime.</p>`:`<p class="outmsg"><b>The reading didn't come through.</b> Give it a moment, then cast again.</p>`;}
 function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
 // The breakdown's sections; each becomes a header over Claude's reading of that part of the field
 function buildSections(){const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[],names=a=>list(a.map(r=>esc(r.face.label)));
@@ -727,7 +733,7 @@ document.getElementById('ldImg').src=TAROT?'tarot/sun.png':(ART.emblem||'');
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
 function loading(on){loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
 function reveal(){loading(false);if(window.offerApp)setTimeout(window.offerApp,2500);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
-async function runMeaning(){if(!sampleFn||!lastStory)return;
+async function runMeaning(){if(!sampleFn||!lastStory)return;if(!window.claude&&aiOut())return;
  resetMeaning();mBox.hidden=true;mOut.textContent='';storyBody.hidden=true;loading(true);
  mAbort=new AbortController();const sig=mAbort.signal,q=qIn.value.trim(),secs=buildSections();
  const prompt=`${GUIDE}\n\n${q?`The reader's question or intention: "${q}"\n\n`:''}${castText()}\n\nThe reading is laid out in these sections (id: what it covers):\n${secs.map(x=>`- ${x.id}: ${x.title} — ${x.plain}`).join('\n')}\n\n${(lastStory.targets||[]).length?`Marked on the box (in this order): ${lastStory.targets.map((g,i)=>`${i+1}. ${g.map(r=>r.face.label).join(' + ')}`).join('; ')}\n\n`:''}Return JSON only, exactly this shape: {"summary": string, "sections": {"<id>": string}, "marks": [string]}.\n"summary": exactly two sentences giving the meaning of the entire cast as one message${q?', answering the reader\'s question':''}.\n"sections": one entry for every id listed above, each 3 to 5 sentences reading that part of the field in light of the whole cast, weaving the dice together rather than defining them one by one.\n"marks": one short handwritten margin note per marked item above, in the same order, 1 to 3 words each, 4 only if the meaning truly needs it, naming what that cluster says together (like "Inner transformation" or "Peace and recognition"). Sentence case, no ending punctuation.`;
@@ -740,6 +746,7 @@ async function runMeaning(){if(!sampleFn||!lastStory)return;
   document.querySelectorAll('#storyBody .ai.wait').forEach(p=>{const sct=secs.find(x=>x.id==p.dataset.id);p.textContent=sct?sct.guide:'';p.classList.remove('wait');});
   mBtn.hidden=false;}
  catch(e){if(sig.aborted)return;
+  if(!window.claude&&e&&(e.code==='limit'||e.code==='unavailable'||/^reading|empty|fetch/i.test(e.message||''))){await readGate;if(sig.aborted)return;outMsg(e.code==='limit'?'limit':'unavailable');return;}
   await readGate;if(sig.aborted)return;await finishMarks(null);if(sig.aborted)return;
   document.querySelectorAll('#storyBody .ai').forEach(p=>{const sct=secs.find(x=>x.id==p.dataset.id);p.textContent=sct?sct.guide:'';p.classList.remove('wait');});
   reveal();if(e&&e.code==='not_granted'){mBox.hidden=true;return;}
