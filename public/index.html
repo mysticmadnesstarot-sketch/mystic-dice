@@ -131,12 +131,11 @@ h1{font-size:clamp(24px,5vw,36px)}
 .set.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}.set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
 #swapOld{position:absolute;inset:0;z-index:20;background-size:100% 100%;pointer-events:none}
-/* set switch, after the animation principles: anticipation (a small pull back), slow in and out, a slight arc, overshoot and settle, and overlapping action (the controls trail the box) */
-.fig.swapping>*:not(#swapOld){transform:translateX(calc(var(--sd)*112%))}
-.fig.swapgo #swapOld{animation:boxOut .95s cubic-bezier(.55,0,.35,1) both}
-.fig.swapgo>*:not(#swapOld){animation:boxIn .95s cubic-bezier(.3,0,.25,1) both}.fig.swapgo>*:not(#swapOld):not(canvas){animation-delay:.07s}
-@keyframes boxOut{0%{transform:none}20%{transform:translateX(calc(var(--sd)*5%)) scale(.97) rotate(calc(var(--sd)*.8deg))}100%{transform:translateX(calc(var(--sd)*-112%)) translateY(-4%) scale(.94) rotate(calc(var(--sd)*-3deg))}}
-@keyframes boxIn{0%,18%{transform:translateX(calc(var(--sd)*112%)) translateY(-4%) rotate(calc(var(--sd)*3deg))}74%{transform:translateX(calc(var(--sd)*-2.5%)) rotate(calc(var(--sd)*-.6deg))}88%{transform:translateX(calc(var(--sd)*.8%)) rotate(calc(var(--sd)*.15deg))}100%{transform:none}}
+/* set switch: the two boxes move as one strip (edges always touching), with a small wind-up, slow in and out, and a slight overshoot and settle */
+.fig.swapping>*:not(#swapOld){transform:translateX(calc(var(--sd)*100%))}
+.fig.swapgo #swapOld{animation:boxOut .9s cubic-bezier(.6,0,.3,1) both}.fig.swapgo>*:not(#swapOld){animation:boxIn .9s cubic-bezier(.6,0,.3,1) both}
+@keyframes boxOut{0%{transform:none}16%{transform:translateX(calc(var(--sd)*4%))}82%{transform:translateX(calc(var(--sd)*-102.5%))}92%{transform:translateX(calc(var(--sd)*-99.3%))}100%{transform:translateX(calc(var(--sd)*-100%))}}
+@keyframes boxIn{0%{transform:translateX(calc(var(--sd)*100%))}16%{transform:translateX(calc(var(--sd)*104%))}82%{transform:translateX(calc(var(--sd)*-2.5%))}92%{transform:translateX(calc(var(--sd)*.7%))}100%{transform:none}}
 .sets{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
 /* Set profiles: each dice set restyles the same UI through these variables (accent for text and outlines, accentDeep for filled buttons, onAccent for text on them). A new set (Celestial) adds one block like this. */
 :root.tarot{--onAccent:#1c140a;--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:var(--onAccent)}</style>
@@ -332,8 +331,8 @@ document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{e
  location.href=l.href;}));
 {let sw=null;try{sw=JSON.parse(sessionStorage.getItem('mmtc-swap')||'null');sessionStorage.removeItem('mmtc-swap');}catch(e){}
  if(sw&&Date.now()-sw.t<15000){const fg=document.getElementById('fig'),o=document.createElement('div');o.id='swapOld';o.style.backgroundImage=`url(${sw.img})`;fg.style.setProperty('--sd',sw.dir);fg.appendChild(o);fg.classList.add('swapping');
-  const go=()=>{fg.classList.add('swapgo');setTimeout(()=>{o.remove();fg.classList.remove('swapping','swapgo');},1150);};
-  const im=document.getElementById('htArt');let n=0;const wait=()=>{n++;if(n>40||(im&&im.complete&&im.naturalWidth&&n>6))requestAnimationFrame(()=>requestAnimationFrame(go));else setTimeout(wait,50);};setTimeout(wait,100);}}
+  const go=()=>{fg.classList.add('swapgo');setTimeout(()=>{o.remove();fg.classList.remove('swapping','swapgo');},1000);};
+  const im=document.getElementById('htArt');let n=0;const wait=()=>{n++;if(n>50||(im&&im.complete&&im.naturalWidth&&window.__floorReady&&n>4))requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(go)));else setTimeout(wait,50);};setTimeout(wait,100);}}
 {const on=document.getElementById(TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
  if(TAROT){document.title='Tarot Dice · Mystic Madness Tarot Co.';}}
 
@@ -388,14 +387,14 @@ function buildBoxMeshes(){
  const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
  const draw=()=>{const w=FW,h=FH,cx=w/2,cy=h/2,P=v=>v*px;
   const vg=g.createRadialGradient(cx,cy,h*.2,cx,cy,w*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,20,5,.45)');g.fillStyle=vg;g.fillRect(0,0,w,h);
-  if(TAROT){if(emblemImg){const ew=w,eh=ew*emblemImg.height/emblemImg.width;g.globalAlpha=.92;g.drawImage(emblemImg,cx-ew/2,cy-eh/2,ew,eh);g.globalAlpha=1;}tex.needsUpdate=true;return;}
+  if(TAROT){if(emblemImg){const ew=w,eh=ew*emblemImg.height/emblemImg.width;g.globalAlpha=.92;g.drawImage(emblemImg,cx-ew/2,cy-eh/2,ew,eh);g.globalAlpha=1;window.__floorReady=true;}tex.needsUpdate=true;return;}
   g.strokeStyle='#1e1209';g.lineCap='round';g.lineWidth=P(.1);
   g.beginPath();g.moveTo(cx-P(HL),cy);g.lineTo(cx-P(CR),cy);g.moveTo(cx+P(CR),cy);g.lineTo(cx+P(HL),cy);g.stroke();
   const dy=Math.sqrt(CR*CR-VX*VX);
   [-1,1].forEach(s=>{const x=cx+s*P(VX);g.beginPath();g.moveTo(x,cy-P(VL));g.lineTo(x,cy-P(dy));g.moveTo(x,cy+P(dy));g.lineTo(x,cy+P(VL));g.stroke();});
   g.lineWidth=P(.09);g.beginPath();g.arc(cx,cy,P(CR),0,7);g.stroke();
   if(emblemImg){const d=P(CR*1.86);g.globalAlpha=.92;g.drawImage(emblemImg,cx-d/2,cy-d/2,d,d);g.globalAlpha=1;}
-  tex.needsUpdate=true;};
+  tex.needsUpdate=true;if(emblemImg)window.__floorReady=true;};
  draw();if(!emblemImg)emblemP.then(()=>{if(floorMesh&&floorMesh.material.map===tex)draw();});
  floorMesh=new THREE.Mesh(new THREE.PlaneGeometry(IW,ID),new THREE.MeshStandardMaterial({map:tex,roughness:.85}));
  floorMesh.rotation.x=-Math.PI/2;floorMesh.receiveShadow=true;scene.add(floorMesh);
