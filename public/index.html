@@ -21,7 +21,7 @@
    PICTURE: top-down 3D box, stained walls, engraved circle and lines, word dice and green symbol dice
    COLOUR and TYPE: dark walnut, warm stain, brass accent; Cinzel titles, Figtree body
    LAYOUT: portrait = box pinned to top at true proportions, reading below; landscape phone = box full height, reading beside */
-:root{color-scheme:dark;--accent:light-dark(#3d7a3e,#8fcf88);--accentDeep:#3d7a3e;--onAccent:#fff;--accentInk:light-dark(#fff,#16121f);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#22180f,#f1e6d3);--soft:light-dark(#6a5a48,#b3a28b);--brass:light-dark(#8a6420,#d7ad5b);--panel:light-dark(#fffaf1,#221a12);--line:light-dark(#dccdb6,#3a2d20)}
+:root{color-scheme:dark;--accent:light-dark(#3d7a3e,#8fcf88);--accentDeep:#3d7a3e;--ar:1.3036;--onAccent:#fff;--accentInk:light-dark(#fff,#16121f);--bg:light-dark(#efe6d8,#17120d);--ink:light-dark(#22180f,#f1e6d3);--soft:light-dark(#6a5a48,#b3a28b);--brass:light-dark(#8a6420,#d7ad5b);--panel:light-dark(#fffaf1,#221a12);--line:light-dark(#dccdb6,#3a2d20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -140,7 +140,9 @@ h1{font-size:clamp(24px,5vw,36px)}
 /* Set profiles: each dice set restyles the same UI through these variables (accent for text and outlines, accentDeep for filled buttons, onAccent for text on them). A new set (Celestial) adds one block like this. */
 :root.tarot{--onAccent:#1c140a;--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:var(--onAccent)}</style>
 <main class="app">
-<div class="fig" id="fig"><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
+<div class="fig" id="fig"><script>(function(){var v=new URLSearchParams(location.search).get('set');try{if(!v)v=localStorage.getItem('mmtc-set');}catch(e){}v=v=='tarot'?'tarot':'arcane';if(v=='tarot')document.documentElement.classList.add('tarot');var on=document.getElementById(v=='tarot'?'setTarot':'setArcane');if(on)on.classList.add('on');
+var sw=null;try{sw=JSON.parse(sessionStorage.getItem('mmtc-swap')||'null');sessionStorage.removeItem('mmtc-swap');}catch(e){}if(!sw||Date.now()-sw.t>15000)return;
+var fg=document.getElementById('fig'),o=document.createElement('div');o.id='swapOld';o.style.backgroundImage='url('+sw.img+')';fg.style.setProperty('--sd',sw.dir);fg.appendChild(o);fg.classList.add('swapping');})();</script><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
 @keyframes htIn{from{opacity:0}}
 #howto[hidden]{display:none}
@@ -327,11 +329,11 @@ document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{e
  const fg0=document.getElementById('fig');fg0.classList.add('leaving');setTimeout(()=>{
  try{const src=window.__snapBox(),c=document.createElement('canvas'),w=Math.min(1200,src.width),h=Math.round(w*src.height/src.width);c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(src,0,0,w,h);
   const ht=document.getElementById('howto'),im=document.getElementById('htArt'),fg=document.getElementById('fig');
-  if(ht&&!ht.hidden&&im&&im.complete&&im.naturalWidth){const fr=fg.getBoundingClientRect(),r=im.getBoundingClientRect(),k=w/fr.width;g.fillStyle='rgba(10,6,3,.45)';g.fillRect(0,0,w,h);g.drawImage(im,(r.left-fr.left)*k,(r.top-fr.top)*k,r.width*k,r.height*k);}
+  if(ht&&!ht.hidden&&im&&im.complete&&im.naturalWidth){const fr=fg.getBoundingClientRect(),r=im.getBoundingClientRect(),k=w/fr.width,ld=ht.querySelector('.lid');if(ld){const lr=ld.getBoundingClientRect();g.fillStyle=getComputedStyle(ld).backgroundColor||'rgba(10,6,3,.62)';g.fillRect((lr.left-fr.left)*k,(lr.top-fr.top)*k,lr.width*k,lr.height*k);}g.globalAlpha=parseFloat(getComputedStyle(im).opacity)||.65;g.drawImage(im,(r.left-fr.left)*k,(r.top-fr.top)*k,r.width*k,r.height*k);g.globalAlpha=1;}
   sessionStorage.setItem('mmtc-swap',JSON.stringify({img:c.toDataURL('image/jpeg',.82),dir:l.id=='setTarot'?1:-1,t:Date.now()}));}catch(err){}
  location.href=l.href;},180);}));
-{let sw=null;try{sw=JSON.parse(sessionStorage.getItem('mmtc-swap')||'null');sessionStorage.removeItem('mmtc-swap');}catch(e){}
- if(sw&&Date.now()-sw.t<15000){const fg=document.getElementById('fig'),o=document.createElement('div');o.id='swapOld';o.style.backgroundImage=`url(${sw.img})`;fg.style.setProperty('--sd',sw.dir);fg.appendChild(o);fg.classList.add('swapping');
+{const o=document.getElementById('swapOld'),fg=document.getElementById('fig');
+ if(o){
   const go=()=>{fg.classList.add('swapgo');setTimeout(()=>{o.remove();fg.classList.remove('swapgo');fg.classList.remove('swapping');},950);};
   const im=document.getElementById('htArt');let n=0;const wait=()=>{n++;if(n>50||(im&&im.complete&&im.naturalWidth&&window.__floorReady&&n>4))requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(go)));else setTimeout(wait,50);};setTimeout(wait,100);}}
 {const on=document.getElementById(TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
