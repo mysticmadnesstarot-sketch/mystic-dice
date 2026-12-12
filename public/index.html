@@ -255,7 +255,7 @@ body.has-reading #real,body.await-read #real{display:none}
 </section>
 <style>
 .lens{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;color:var(--soft)}.lens #readBtn{flex-basis:100%;margin:4px 0 0}
-@media (min-width:760px){.lens{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.lens label{grid-column:1/-1}.lens #readBtn{margin:0;min-height:0;height:100%}body:not(.await-read) .lens .lsel{grid-column:1/-1}}
+@media (min-width:560px){.lens{display:grid!important;grid-template-columns:max-content minmax(0,1fr);gap:6px 10px}.lens label{grid-column:1/-1}.lens #readBtn{margin:0;min-height:48px;height:100%;padding:0 12px;white-space:nowrap}body:not(.await-read) .lens .lsel{grid-column:1/-1}}
 .lsel{position:relative;flex:1}.lsel select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 40px 0 14px}
 .lsel svg{position:absolute;right:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;color:var(--soft)}
 .frames{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--soft)}
