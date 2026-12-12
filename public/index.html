@@ -131,11 +131,11 @@ h1{font-size:clamp(24px,5vw,36px)}
 .set.on{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}.set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
 #swapOld{position:absolute;inset:0;z-index:20;background-size:100% 100%;pointer-events:none}
-/* set switch: the two boxes move as one strip (edges always touching), with a small wind-up, slow in and out, and a slight overshoot and settle */
-.fig.swapping>*:not(#swapOld){transform:translateX(calc(var(--sd)*100%))}
-.fig.swapgo #swapOld{animation:boxOut .9s cubic-bezier(.6,0,.3,1) both}.fig.swapgo>*:not(#swapOld){animation:boxIn .9s cubic-bezier(.6,0,.3,1) both}
-@keyframes boxOut{0%{transform:none}16%{transform:translateX(calc(var(--sd)*4%))}82%{transform:translateX(calc(var(--sd)*-102.5%))}92%{transform:translateX(calc(var(--sd)*-99.3%))}100%{transform:translateX(calc(var(--sd)*-100%))}}
-@keyframes boxIn{0%{transform:translateX(calc(var(--sd)*100%))}16%{transform:translateX(calc(var(--sd)*104%))}82%{transform:translateX(calc(var(--sd)*-2.5%))}92%{transform:translateX(calc(var(--sd)*.7%))}100%{transform:none}}
+/* set switch: the two boxes move as one strip (edges always touching). One easing carries a small wind-up and a slight overshoot. It moves with the translate property so the lid's own fade-in never replays. */
+.fig.swapping>*:not(#swapOld){translate:calc(var(--sd)*100%) 0}
+.fig.swapgo>*:not(#swapOld),.fig.swapgo #swapOld{transition:translate .9s cubic-bezier(.62,-.14,.3,1.12)}
+.fig.swapgo>*:not(#swapOld){translate:0 0}.fig.swapgo #swapOld{translate:calc(var(--sd)*-100%) 0}
+.fig.swapping #howto .htxt,.fig.leaving #howto .htxt{opacity:0}#howto .htxt{transition:opacity .35s}.fig.leaving #howto .htxt{transition-duration:.15s}
 .sets{display:grid;grid-template-columns:repeat(2,minmax(0,230px));justify-content:center}.set{justify-content:center}
 /* Set profiles: each dice set restyles the same UI through these variables (accent for text and outlines, accentDeep for filled buttons, onAccent for text on them). A new set (Celestial) adds one block like this. */
 :root.tarot{--onAccent:#1c140a;--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:42%;bottom:12%}:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:var(--onAccent)}</style>
@@ -324,14 +324,15 @@ const TAROT_SET={dice:[tDie('Major die 1','major',['emperor','hermit','devil','m
 const SET=SETID=='tarot'?TAROT_SET:ARCANE_SET,TAROT=SETID=='tarot',TART=k=>'tarot/'+k+'.svg';
 // switching sets: keep a picture of this box so the next page can slide it out while the new box slides in
 document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();if(l.classList.contains('on'))return;
+ const fg0=document.getElementById('fig');fg0.classList.add('leaving');setTimeout(()=>{
  try{const src=window.__snapBox(),c=document.createElement('canvas'),w=Math.min(1200,src.width),h=Math.round(w*src.height/src.width);c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(src,0,0,w,h);
   const ht=document.getElementById('howto'),im=document.getElementById('htArt'),fg=document.getElementById('fig');
   if(ht&&!ht.hidden&&im&&im.complete&&im.naturalWidth){const fr=fg.getBoundingClientRect(),r=im.getBoundingClientRect(),k=w/fr.width;g.fillStyle='rgba(10,6,3,.45)';g.fillRect(0,0,w,h);g.drawImage(im,(r.left-fr.left)*k,(r.top-fr.top)*k,r.width*k,r.height*k);}
   sessionStorage.setItem('mmtc-swap',JSON.stringify({img:c.toDataURL('image/jpeg',.82),dir:l.id=='setTarot'?1:-1,t:Date.now()}));}catch(err){}
- location.href=l.href;}));
+ location.href=l.href;},180);}));
 {let sw=null;try{sw=JSON.parse(sessionStorage.getItem('mmtc-swap')||'null');sessionStorage.removeItem('mmtc-swap');}catch(e){}
  if(sw&&Date.now()-sw.t<15000){const fg=document.getElementById('fig'),o=document.createElement('div');o.id='swapOld';o.style.backgroundImage=`url(${sw.img})`;fg.style.setProperty('--sd',sw.dir);fg.appendChild(o);fg.classList.add('swapping');
-  const go=()=>{fg.classList.add('swapgo');setTimeout(()=>{o.remove();fg.classList.remove('swapping','swapgo');},1000);};
+  const go=()=>{fg.classList.add('swapgo');setTimeout(()=>{o.remove();fg.classList.remove('swapgo');fg.classList.remove('swapping');},950);};
   const im=document.getElementById('htArt');let n=0;const wait=()=>{n++;if(n>50||(im&&im.complete&&im.naturalWidth&&window.__floorReady&&n>4))requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(go)));else setTimeout(wait,50);};setTimeout(wait,100);}}
 {const on=document.getElementById(TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
  if(TAROT){document.title='Tarot Dice · Mystic Madness Tarot Co.';}}
