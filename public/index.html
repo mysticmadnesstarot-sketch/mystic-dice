@@ -31,7 +31,16 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 
 .outmsg{margin:0;font-size:16px;line-height:1.55;color:var(--ink,#eee)}#readBtn:disabled{opacity:.55;cursor:default}
 </style>
-</head>
+<style>
+:root.celestial{--accent:#c3b1ed;--accentDeep:#75609d;--onAccent:#21182f;--accentInk:#21182f}
+#celestialTest{font:14px/1.5 Figtree,sans-serif;padding:8px 16px;max-width:760px;margin:auto}
+#celestialTest[hidden]{display:none}#celestialTest p{margin:4px 0}#celestialTest summary{cursor:pointer}
+#celestialFaces{font:inherit;white-space:pre-wrap;line-height:1.65}
+.celestial #real,.celestial #camB,.celestial .lens label,.celestial .lens .lsel,.celestial #htArt{display:none}
+.celestial #howto .hframe::before{content:"Celestial";position:absolute;inset:25% 0 auto;text-align:center;font:600 clamp(24px,5vw,48px) Georgia;color:#e7dff4}
+.celestial #howto .lid{background:radial-gradient(ellipse at 25% 20%,#55508c,#25344e)}
+@media(max-width:520px){.sets{width:auto;gap:10px}.sets .set{font-size:12px}.sitebar{gap:9px}}
+</style></head>
 <body>
 <style>
 .app{max-width:1100px;margin:0 auto;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
@@ -114,7 +123,7 @@ h1{font-size:clamp(24px,5vw,36px)}
  #status{left:max(10px,env(safe-area-inset-left))}
 }
 </style>
-<header class="sitebar"><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><nav class="sets" aria-label="Dice sets"><a class="set" id="setArcane" href="?set=arcane"><span class="lg">Visions of the Arcane</span><span class="sm">Arcane</span></a><a class="set" id="setTarot" href="?set=tarot"><span class="lg">Tarot Dice</span><span class="sm">Tarot</span></a></nav><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app" aria-label="Shop"><span class="sb-shop-t">Shop</span><svg class="sb-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12"/><path d="M12 8C10.5 4.5 7 4.6 7 6.6 7 8 9.5 8 12 8zM12 8c1.5-3.5 5-3.4 5-1.4C17 8 14.5 8 12 8z"/></svg></a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
+<header class="sitebar"><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><nav class="sets" aria-label="Dice sets"><a class="set" id="setArcane" href="?set=arcane"><span class="lg">Visions of the Arcane</span><span class="sm">Arcane</span></a><a class="set" id="setTarot" href="?set=tarot"><span class="lg">Tarot Dice</span><span class="sm">Tarot</span></a><a class="set" id="setCelestial" href="?set=celestial"><span class="lg">Celestial Dice</span><span class="sm">Celestial</span></a></nav><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app" aria-label="Shop"><span class="sb-shop-t">Shop</span><svg class="sb-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12"/><path d="M12 8C10.5 4.5 7 4.6 7 6.6 7 8 9.5 8 12 8zM12 8c1.5-3.5 5-3.4 5-1.4C17 8 14.5 8 12 8z"/></svg></a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
 <style>
 /* a slim bar that ties the casting box to the main site: logo home, the shop, and the guide */
 .sitebar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;background:#000;border-bottom:1px solid #1d1a16;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
@@ -128,11 +137,11 @@ h1{font-size:clamp(24px,5vw,36px)}
 .learn{display:none;text-align:center;margin:18px 0 26px;font:600 15px Figtree,sans-serif}.learn a{color:var(--accent)}body.has-reading .learn{display:block}
 </style>
 
-<style>.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-self:center;width:clamp(170px,44vw,420px);min-width:0}.sb-logo{justify-self:start}.sb-gift{display:none;width:23px;height:23px}
+<style>.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-self:center;width:clamp(220px,50vw,560px);min-width:0}.sb-logo{justify-self:start}.sb-gift{display:none;width:23px;height:23px}
 .set{position:relative;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:rgb(241 230 211/.62);font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap;transition:color .2s}.set:hover{color:#f1e6d3}.set::after{content:'';position:absolute;left:8%;right:8%;bottom:4px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}.set.on{color:#f4ecdd}.set.on::after{transform:scaleX(1)}
 /* the underline follows the boxes: it leaves toward the new tab and grows in from the old tab's side */
 .set.out-r::after{transform-origin:right;transform:scaleX(0);transition:transform .2s ease-in}.set.out-l::after{transform-origin:left;transform:scaleX(0);transition:transform .2s ease-in}
-.set.in-l::after{transform-origin:left}.set.in-r::after{transform-origin:right}html.swapIn .set.on::after{transform:scaleX(0);transition:none}html.swapIn.swapGo .set.on::after{transform:scaleX(1);transition:transform .8s cubic-bezier(.62,-.14,.3,1.12) .1s}.set .sm{display:none}@media (max-width:520px){.set .lg{display:none}.set .sm{display:inline}.sb-logo img{max-width:70px!important}.sb-shop-t{display:none}.sb-gift{display:block}.sb-shop{display:grid;place-items:center;width:40px;height:40px;padding:0!important}.sitebar{grid-template-columns:auto 1fr auto}.sets{justify-self:start;width:150px}}
+.set.in-l::after{transform-origin:left}.set.in-r::after{transform-origin:right}html.swapIn .set.on::after{transform:scaleX(0);transition:none}html.swapIn.swapGo .set.on::after{transform:scaleX(1);transition:transform .8s cubic-bezier(.62,-.14,.3,1.12) .1s}.set .sm{display:none}@media (max-width:520px){.set .lg{display:none}.set .sm{display:inline}.sb-logo img{max-width:70px!important}.sb-shop-t{display:none}.sb-gift{display:block}.sb-shop{display:grid;place-items:center;width:40px;height:40px;padding:0!important}.sitebar{grid-template-columns:auto 1fr auto}.sets{justify-self:start;width:210px}}
 .set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
 #swapOld{position:absolute;inset:0;z-index:20;background-size:100% 100%;pointer-events:none}
@@ -145,7 +154,8 @@ h1{font-size:clamp(24px,5vw,36px)}
 /* Set profiles: each dice set restyles the same UI through these variables (accent for text and outlines, accentDeep for filled buttons, onAccent for text on them). A new set (Celestial) adds one block like this. */
 :root.tarot{--onAccent:#1c140a;--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:auto;bottom:14.5%}:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:var(--onAccent)}</style>
 <main class="app">
-<div class="fig" id="fig"><script>(function(){var v=new URLSearchParams(location.search).get('set');try{if(!v)v=localStorage.getItem('mmtc-set');}catch(e){}v=v=='tarot'?'tarot':'arcane';if(v=='tarot')document.documentElement.classList.add('tarot');var on=document.getElementById(v=='tarot'?'setTarot':'setArcane');if(on)on.classList.add('on');
+<aside id="celestialTest" hidden><p><b>Celestial playtest</b> · Labeled prototype faces and a draft reading key.</p><details><summary>Face assignments being tested</summary><p>The four zodiac dice repeat each sign twice. Each planetary and lunar die has one temporary blank. Lunar groupings and physical face order are provisional. The compass places Ascendant left and Descendant right.</p><pre id="celestialFaces"></pre></details></aside>
+<div class="fig" id="fig"><script>(function(){var v=new URLSearchParams(location.search).get('set');try{if(!v)v=localStorage.getItem('mmtc-set');}catch(e){}v=['arcane','tarot','celestial'].includes(v)?v:'arcane';if(v!='arcane')document.documentElement.classList.add(v);var on=document.getElementById('set'+v[0].toUpperCase()+v.slice(1));if(on)on.classList.add('on');
 var sw=null;try{sw=JSON.parse(sessionStorage.getItem('mmtc-swap')||'null');sessionStorage.removeItem('mmtc-swap');}catch(e){}if(!sw||Date.now()-sw.t>15000)return;
 var fg=document.getElementById('fig'),o=document.createElement('div');o.id='swapOld';o.style.backgroundImage='url('+sw.img+')';fg.style.setProperty('--sd',sw.dir);fg.appendChild(o);fg.classList.add('swapping');document.documentElement.classList.add('swapIn');if(on)on.classList.add(sw.dir>0?'in-l':'in-r');})();</script><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
@@ -308,9 +318,11 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
 <script src="assets.js"></script>
+<script src="celestial.js"></script>
 <script>
 {
-const SETID=(()=>{let v=new URLSearchParams(location.search).get('set');try{if(v)localStorage.setItem('mmtc-set',v);else v=localStorage.getItem('mmtc-set');}catch(e){}return v=='tarot'?'tarot':'arcane';})();if(SETID=='tarot')document.documentElement.classList.add('tarot');
+const SETID=(()=>{let v=new URLSearchParams(location.search).get('set');try{if(v)localStorage.setItem('mmtc-set',v);else v=localStorage.getItem('mmtc-set');}catch(e){}return ['arcane','tarot','celestial'].includes(v)?v:'arcane';})();if(SETID!='arcane')document.documentElement.classList.add(SETID);
+const CELESTIAL=SETID==='celestial';
 const ART=Object.assign({},window.MMTC_ART||{},SETID=='tarot'?{howFrame:'tarot/lid.png'}:{});
 // ---------- SET CONFIG ----------
 // Symbol meanings from the Mystic Divination Dice card; die layout from the LightBurn files (4 symbols per die, 2 faces assumed blank).
@@ -330,21 +342,22 @@ const tDie=(name,grp,keys)=>({name,kind:'tarot',grp,faces:keys.map(k=>k?{label:T
 const TAROT_SET={dice:[tDie('Major die 1','major',['emperor','hermit','devil','moon',null,null]),tDie('Major die 2','major',['empress','temperance','hanged-man','sun',null,null]),tDie('Major die 3','major',['high-priestess','chariot','death','star',null,null]),tDie('Major die 4','major',['magician','lovers','justice','tower','world',null]),tDie('Major die 5','major',['fool','hierophant','wheel-of-fortune','strength','judgement',null]),
  tDie('Pip die (even)','pip',['ten','two','four','six','eight',null]),tDie('Pip die (odd)','pip',['ace','three','five','seven','nine',null]),tDie('Court die','court',['page','knight','queen','king',null,null]),
  tDie('Suit die 1','suit',['wands','cups','swords','pentacles',null,null]),tDie('Suit die 2','suit',['wands','cups','swords','pentacles',null,null])]};
-const SET=SETID=='tarot'?TAROT_SET:ARCANE_SET,TAROT=SETID=='tarot',TART=k=>'tarot/'+k+'.svg';
+const SET=CELESTIAL?window.MMTC_CELESTIAL:SETID=='tarot'?TAROT_SET:ARCANE_SET,TAROT=SETID=='tarot',TART=k=>'tarot/'+k+'.svg';
 // switching sets: keep a picture of this box so the next page can slide it out while the new box slides in
 document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();if(l.classList.contains('on'))return;
- const fg0=document.getElementById('fig');fg0.classList.add('leaving');{const cur=document.querySelector('.set.on');if(cur)cur.classList.add(l.id=='setTarot'?'out-r':'out-l');}setTimeout(()=>{
+ const fg0=document.getElementById('fig');fg0.classList.add('leaving');{const cur=document.querySelector('.set.on');if(cur)cur.classList.add([...l.parentElement.children].indexOf(l)>[...l.parentElement.children].indexOf(cur)?'out-r':'out-l');}setTimeout(()=>{
  try{const src=window.__snapBox(),c=document.createElement('canvas'),w=Math.min(1200,src.width),h=Math.round(w*src.height/src.width);c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(src,0,0,w,h);
   const ht=document.getElementById('howto'),im=document.getElementById('htArt'),fg=document.getElementById('fig');
   if(ht&&!ht.hidden&&im&&im.complete&&im.naturalWidth){const fr=fg.getBoundingClientRect(),r=im.getBoundingClientRect(),k=w/fr.width,ld=ht.querySelector('.lid');if(ld){const lr=ld.getBoundingClientRect();g.fillStyle=getComputedStyle(ld).backgroundColor||'rgba(10,6,3,.62)';g.fillRect((lr.left-fr.left)*k,(lr.top-fr.top)*k,lr.width*k,lr.height*k);}g.globalAlpha=parseFloat(getComputedStyle(im).opacity)||.65;g.drawImage(im,(r.left-fr.left)*k,(r.top-fr.top)*k,r.width*k,r.height*k);g.globalAlpha=1;}
-  sessionStorage.setItem('mmtc-swap',JSON.stringify({img:c.toDataURL('image/jpeg',.82),dir:l.id=='setTarot'?1:-1,t:Date.now()}));}catch(err){}
+  sessionStorage.setItem('mmtc-swap',JSON.stringify({img:c.toDataURL('image/jpeg',.82),dir:[...l.parentElement.children].indexOf(l)>[...l.parentElement.children].findIndex(a=>a.classList.contains('on'))?1:-1,t:Date.now()}));}catch(err){}
  location.href=l.href;},180);}));
 {const o=document.getElementById('swapOld'),fg=document.getElementById('fig');
  if(o){
   const go=()=>{fg.classList.add('swapgo');document.documentElement.classList.add('swapGo');setTimeout(()=>{o.remove();fg.classList.remove('swapgo');fg.classList.remove('swapping');document.documentElement.classList.remove('swapIn','swapGo');},1000);};
   const im=document.getElementById('htArt');let n=0;const wait=()=>{n++;if(n>50||(im&&im.complete&&im.naturalWidth&&window.__floorReady&&n>4))requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(go)));else setTimeout(wait,50);};setTimeout(wait,100);}}
-{const on=document.getElementById(TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
- if(TAROT){document.title='Tarot Dice · Mystic Madness Tarot Co.';}}
+{const on=document.getElementById(CELESTIAL?'setCelestial':TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
+ if(TAROT){document.title='Tarot Dice · Mystic Madness Tarot Co.';}
+ if(CELESTIAL){document.title='Celestial playtest · Mystic Madness Tarot Co.';const panel=document.getElementById('celestialTest');panel.hidden=false;document.getElementById('celestialFaces').textContent=SET.dice.map(d=>d.name+' — '+d.faces.map(f=>f.label).join(', ')).join('\n');}}
 
 // Box geometry in die units (die = 1), proportions from the box photos and the casting box guide
 const BASE_IW=6.4,ID=4.7,RIM=.45,WALL=1.3,OD=ID+RIM*2;let IW=BASE_IW,OW=IW+RIM*2;
@@ -403,15 +416,16 @@ function woodCanvas(w,h,c1,c2,streaks){const base=woodBase(w,h,c1,c2,streaks),c=
  const fx=Math.random()<.5,fy=Math.random()<.5;g.save();g.translate(fx?w:0,fy?h:0);g.scale(fx?-1:1,fy?-1:1);g.drawImage(base,0,0);g.restore();return[c,g];}
 // Floor + walls, rebuilt whenever the box changes shape
 const px=170;let floorMesh=null,wallMeshes=[],emblemImg=null;const emblemP=loadImg(TAROT?'tarot/floor.png':ART.emblem).then(i=>emblemImg=i);
-const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
+const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(CELESTIAL?woodCanvas(512,128,'#7474a6','#35486d',24)[0]:TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
 let rimMesh=null;
 function buildBoxMeshes(){
  if(floorMesh){scene.remove(floorMesh);floorMesh.geometry.dispose();floorMesh.material.map.dispose();floorMesh.material.dispose();}
  wallMeshes.forEach(m=>{scene.remove(m);m.geometry.dispose();});wallMeshes=[];
- const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=TAROT?woodCanvas(FW,FH,'#c2935a','#976b3b',60):woodCanvas(FW,FH,'#b98a52','#8f6433',60);
+ const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=CELESTIAL?woodCanvas(FW,FH,'#7776ab','#3c4776',60):TAROT?woodCanvas(FW,FH,'#c2935a','#976b3b',60):woodCanvas(FW,FH,'#b98a52','#8f6433',60);
  const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
  const draw=()=>{const w=FW,h=FH,cx=w/2,cy=h/2,P=v=>v*px;
   const vg=g.createRadialGradient(cx,cy,h*.2,cx,cy,w*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,20,5,.45)');g.fillStyle=vg;g.fillRect(0,0,w,h);
+  if(CELESTIAL){SET.paintFloor(g,w,h);window.__floorReady=true;tex.needsUpdate=true;return;}
   if(TAROT){if(emblemImg){const ew=w,eh=ew*emblemImg.height/emblemImg.width;g.globalAlpha=.92;g.drawImage(emblemImg,cx-ew/2,cy-eh*.4874,ew,eh);g.globalAlpha=1;window.__floorReady=true;}tex.needsUpdate=true;return;}
   g.strokeStyle='#1e1209';g.lineCap='round';g.lineWidth=P(.1);
   g.beginPath();g.moveTo(cx-P(HL),cy);g.lineTo(cx-P(CR),cy);g.moveTo(cx+P(CR),cy);g.lineTo(cx+P(HL),cy);g.stroke();
@@ -429,7 +443,7 @@ function buildBoxMeshes(){
   rimMesh.rotation.x=-Math.PI/2;rimMesh.position.y=WALL+.004;rimMesh.receiveShadow=true;scene.add(rimMesh);const mine=rimMesh;
   // Tarot trim: engraved symbol column on the right rim, two thirds of the box height, centered
   if(TAROT)loadImg('tarot/rim-right.png').then(im=>{if(rimMesh!==mine||!im)return;const rw=RW*RIM/OW,h=RH*2/3,w=h*im.width/im.height,s=Math.min(1,rw*.62/w),dw=w*s,dh=h*s;rg.globalAlpha=.85;for(let k=0;k<8;k++){const an=k*Math.PI/4;rg.drawImage(im,RW-rw/2-dw/2+Math.cos(an)*1.6,(RH-dh)/2+Math.sin(an)*1.6,dw,dh);}rg.globalAlpha=1;rt.needsUpdate=true;});
-  if(!TAROT)Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;const ix=RW*.021,iy=RH*.021,dw=RW-2*ix,dh=RH-iy-RH*.036; // bottom pulled up a touch: that rim is partly cropped by the view // pull the art in so each edge sits centered on the rim
+  if(!TAROT&&!CELESTIAL)Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;const ix=RW*.021,iy=RH*.021,dw=RW-2*ix,dh=RH-iy-RH*.036; // bottom pulled up a touch: that rim is partly cropped by the view // pull the art in so each edge sits centered on the rim
   rg.globalAlpha=.88;if(a)rg.drawImage(a,ix,iy,dw,dh);rg.globalAlpha=1;if(b)rg.drawImage(b,ix,iy,dw,RH-iy-RH*.02);rt.needsUpdate=true;});}
  [[0,-(ID/2+RIM/2),OW,RIM],[0,ID/2+RIM/2,OW,RIM],[-(IW/2+RIM/2),0,RIM,ID],[IW/2+RIM/2,0,RIM,ID]].forEach(([x,z,w,d])=>{
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,WALL,d),wallMat);m.position.set(x,WALL/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);wallMeshes.push(m);});}
@@ -439,6 +453,7 @@ const sunCamSize=()=>{const h=Math.max(6,IW/2+1);Object.assign(sun.shadow.camera
 // Die faces
 function faceTex(face,kind){const[c,g]=kind=='sym'?woodCanvas(256,256,'#7cc276','#4f9a4f',10):woodCanvas(256,256,'#f0dcb6','#dcc092',14);
  const t=new THREE.CanvasTexture(c);g.fillStyle='#5a3414';
+ if(kind==='celestial'){SET.paintFace(g,face);return t;}
  if(kind=='tarot'){if(face.key)loadImg(TART(face.key)).then(im=>{if(!im)return;const m=196,r=Math.min(m/im.width,m/im.height),w=im.width*r,h=im.height*r;g.globalAlpha=.9;for(let k=0;k<12;k++){const an=k*Math.PI/6;g.drawImage(im,128-w/2+Math.cos(an)*2.6,128-h/2+Math.sin(an)*2.6,w,h);}g.drawImage(im,128-w/2,128-h/2,w,h);g.globalAlpha=1;t.needsUpdate=true;});return t;}
  if(kind=='sym'&&!face.key){}
  else if(kind=='sym'){loadImg(ART[face.key]).then(im=>{if(im){g.globalAlpha=.88;g.drawImage(im,38,38,180,180);g.globalAlpha=1;}else{g.font='600 40px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,130);}t.needsUpdate=true;});}
@@ -571,7 +586,7 @@ dice.forEach((o,i)=>{const b=o.body;
 
 function topFace(q){let best=-2,bi=0;AX.forEach((a,i)=>{const y=a.clone().applyQuaternion(q).y;if(y>best){best=y;bi=i;}});return{i:bi,tilt:best};}
 const chip=r=>`<span class="chip"><span class="sym" style="background:${r.kind=='sym'?'#6fb46a':'#ead4aa'}">${r.kind=='tarot'?`<img alt="" src="${TART(r.face.key)}">`:r.kind=='sym'&&ART[r.face.key]?`<img alt="" src="${ART[r.face.key]}">`:esc(r.face.label)}</span><span><b>${esc(r.face.label)}</b>${r.face.meaning?`<span class="cs">${esc(r.face.meaning)}</span>`:''}</span></span>`;
-function zoneTitle(z){if(z=='circle')return['Center circle','Primary energy, central theme, fate.'];
+function zoneTitle(z){if(CELESTIAL){if(z==='circle')return ['Center','The central theme'];const col=+z[1];return[(z[0]==='U'?'North Node · Becoming':'South Node · Foundations')+(col===0?' · Ascendant':col===2?' · Descendant':''),'Read planets as what, signs as how, houses as where, and phases as the stage.'];}if(z=='circle')return['Center circle','Primary energy, central theme, fate.'];
  const row=z[0]=='U'?'Upper':'Lower',col=+z[1];return[`${row} ${COLN[col].toLowerCase()} · ${FRAMES[frame][col]}`,ROWS[row]];}
 
 const short=r=>esc(r.face.label); // names only; the reading explains them};
@@ -696,19 +711,19 @@ function castPayload(){const {res,groups,alone}=lastStory,D=r=>({label:r.face.la
 const mBox=document.getElementById('meaning'),mBtn=document.getElementById('mBtn'),mOut=document.getElementById('mOut'),mErr=document.getElementById('mErr'),qIn=document.getElementById('q');
 try{qIn.value=localStorage.getItem('mmtc-q')||'';}catch(e){}
 qIn.addEventListener('input',()=>{try{localStorage.setItem('mmtc-q',qIn.value);}catch(e){}});
-if(window.claude&&claude.use)claude.use('sample').then(f=>{sampleFn=f||libSample;if(f&&lastStory&&!lastAI)runMeaning();}).catch(()=>{});
+if(!CELESTIAL&&window.claude&&claude.use)claude.use('sample').then(f=>{sampleFn=f||libSample;if(f&&lastStory&&!lastAI)runMeaning();}).catch(()=>{});
 // On the public site, readings come from our own small server function (it holds the API key);
 // if it is not set up, out of budget or down, the library writes the reading instead
-if(!window.claude)sampleFn={json:async(prompt,{signal}={})=>{
+if(!window.claude&&!CELESTIAL)sampleFn={json:async(prompt,{signal}={})=>{
  const r=await fetch('/api/reading',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(castPayload()),signal});
  if(!r.ok)throw new Error('reading '+r.status);const j=await r.json();if(!j||!j.reading)throw new Error('empty');readingInfo=j;
  if(j.mode!=='ai'){const er=new Error(j.reason||'unavailable');er.code=j.reason=='limit'?'limit':'unavailable';if(er.code=='limit')aiOut(true);throw er;}return j.reading;}};
 // today's deep readings are used up: remembered for the day so the Read button can say so
-function aiOut(set){const d=new Date().toDateString();try{if((localStorage.getItem('mmtc-email')||'').toLowerCase()==='aaa'){localStorage.removeItem('mmtc-ai-out');return false;}if(set)localStorage.setItem('mmtc-ai-out',d);return localStorage.getItem('mmtc-ai-out')===d;}catch(e){return false;}}
+function aiOut(set){if(CELESTIAL)return false;const d=new Date().toDateString();try{if((localStorage.getItem('mmtc-email')||'').toLowerCase()==='aaa'){localStorage.removeItem('mmtc-ai-out');return false;}if(set)localStorage.setItem('mmtc-ai-out',d);return localStorage.getItem('mmtc-ai-out')===d;}catch(e){return false;}}
 function outMsg(code){loading(false);storyBody.hidden=false;storyBody.innerHTML=code=='limit'?`<p class="outmsg"><b>That's today's readings.</b> Each one is written fresh for your cast, so they're limited to ${readingInfo&&readingInfo.limit||3} a day. Your box is ready again tomorrow, and you can keep casting and exploring the dice anytime.</p>`:`<p class="outmsg"><b>The reading didn't come through.</b> Give it a moment, then cast again.</p>`;}
 function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
 // The breakdown's sections; each becomes a header over Claude's reading of that part of the field
-function buildSections(){const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[],names=a=>list(a.map(r=>esc(r.face.label)));
+function buildSections(){if(CELESTIAL)return SET.sections(lastStory);const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[],names=a=>list(a.map(r=>esc(r.face.label)));
  const center=res.filter(r=>r.zone.key=='circle');
  const outs=res.filter(r=>r.outside);if(outs.length)S.push({id:'outside',title:'Outside the box',dice:list(outs.map(short)),plain:outs.map(r=>r.face.label).join(', '),guide:'An influence leaving, beyond your control, or not yet connected.'});
  S.push({id:'center',title:center.length?'At the center':'The center circle is empty',dice:center.length?list(center.map(short)):'',plain:center.length?center.map(r=>r.face.label).join(', '):'(empty)',guide:center.length?'The primary energy of the cast, the central theme.':'No single force rules this cast; read the field as a whole.'});
@@ -732,6 +747,7 @@ function tarotCards(res){const near=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)<DS*2.6,su
  const lone=res.filter(r=>(r.face.grp=='pip'||r.face.grp=='court')&&!suits.some(s=>near(r,s))).map(r=>r.face.label);
  return (out.length?`\nCards formed (a pip or court beside a suit): ${[...new Set(out)].join(', ')}.`:'\nNo pip or court landed beside a suit, so the Minor dice speak as forces.')+(lone.length&&out.length?` Read as forces on their own: ${lone.join(', ')}.`:'');}
 function libraryReading(){return null;}const libSample=null;
+if(CELESTIAL)sampleFn={json:async()=>SET.reading(lastStory,buildSections())};
 function limitNote(){let n=document.getElementById('limitNote');if(!n){n=document.createElement('p');n.id='limitNote';n.className='note';mBox.appendChild(n);}
  const lim=readingInfo&&readingInfo.reason=='limit',lf=readingInfo&&readingInfo.mode=='ai'&&readingInfo.limit&&readingInfo.left!=null&&readingInfo.limit<50?readingInfo.left:null;n.hidden=!lim&&lf==null;if(lf!=null){n.textContent=lf>0?`${lf} of ${readingInfo.limit} deep readings left today.`:`That was today's last deep reading. More tomorrow.`;}if(lim){n.textContent='';n.append("You've had today's deep readings, so this one comes from our reading guide. More tomorrow, or ");const a=document.createElement('a');a.href='https://mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=limit';a.target='_blank';a.rel='noopener';a.textContent='hold the real dice';n.append(a,'.');}readingInfo=null;}
 const EMO_RE=/(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*)/ug,EMO_ONE=/(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*)/u;
@@ -798,7 +814,7 @@ function freeze(on){if(!on){if(typeof howto!='undefined'&&!howto.hidden)showHow(
 function settle(){document.body.classList.remove('casting');freeze(true);rolling=false;castDone=true;document.body.classList.add('done');castBtns.forEach(b=>b.disabled=false);
  let res=dice.filter(o=>o.inWorld||o.outside).map(o=>{const p=o.outside?o.mesh.position:o.body.position,tf=topFace(o.mesh.quaternion);
   return{kind:o.d.kind,face:o.d.faces[tf.i],x:p.x,z:p.z,zone:zoneOf(p.x,p.z),stacked:!o.outside&&p.y>DS*.8,tilted:tf.tilt<.9,outside:!!o.outside};});
- res=res.filter(r=>!((r.kind=='sym'||r.kind=='tarot')&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
+ res=res.filter(r=>!((r.kind=='sym'||r.kind=='tarot'||r.kind=='celestial')&&!r.face.key)); // blank faces are spacers: they let the cast breathe and carry no meaning
  lastRes=res;render(res);
  const ctr=res.filter(r=>r.zone.key=='circle');lastStory.targets=lastStory.groups.concat(lastStory.alone.slice().sort((a,b)=>(b.zone.key=='circle')-(a.zone.key=='circle')).map(r=>[r])).sort((p,q)=>p.reduce((t,r)=>t+r.x,0)/p.length-q.reduce((t,r)=>t+r.x,0)/q.length);openReadGate(); // circle and annotate left to right
 
@@ -876,11 +892,11 @@ let patI=0;try{patI=+localStorage.getItem('mmtc-pat')||0;}catch(e){}
 function arrange(){const pi=patI%PATS.length,pts=PATS[pi](),gs=GREEN[pi];patI=(patI+1)%PATS.length;try{localStorage.setItem('mmtc-pat',patI);}catch(e){}
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;pts.forEach(([x,z])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);});
  const k=Math.min(1,(IW/DS-1.8)/(x1-x0+1),(ID/DS-1.8)/(z1-z0+1))*DS,cx=(x0+x1)/2,cz=(z0+z1)/2,up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion();
- const sh=a=>a.sort(()=>Math.random()-.5),gSlots=sh(gs.slice()),wSlots=sh(pts.map((_,i)=>i).filter(i=>!gs.includes(i))),slot=dice.map(o=>(o.d.kind=='sym'||o.d.grp=='suit'||o.d.grp=='pip')?gSlots.shift():wSlots.shift());
+ const sh=a=>a.sort(()=>Math.random()-.5),gSlots=sh(gs.slice()),wSlots=sh(pts.map((_,i)=>i).filter(i=>!gs.includes(i))),slot=CELESTIAL?sh(pts.map((_,i)=>i)):dice.map(o=>(o.d.kind=='sym'||o.d.grp=='suit'||o.d.grp=='pip')?gSlots.shift():wSlots.shift());
  dice.forEach((o,j)=>{const b=o.body,[x,z]=pts[slot[j]];
   if(!o.inWorld){world.addBody(b);o.inWorld=true;}o.mesh.visible=true;b.type=CANNON.Body.DYNAMIC;b.mass=1;b.updateMassProperties();
   b.position.set((x-cx)*k,DS/2+.001,(z-cz)*k);
-  const fs=o.d.faces.map((f,fi)=>fi).filter(fi=>(o.d.kind!='sym'&&o.d.kind!='tarot')||(o.d.faces[fi]&&o.d.faces[fi].key)),fi=fs[Math.floor(Math.random()*fs.length)];
+  const fs=o.d.faces.map((f,fi)=>fi).filter(fi=>(o.d.kind!='sym'&&o.d.kind!='tarot'&&o.d.kind!='celestial')||(o.d.faces[fi]&&o.d.faces[fi].key)),fi=fs[Math.floor(Math.random()*fs.length)];
   q.setFromUnitVectors(AX[fi],up);{const v=FUP[fi].clone().applyQuaternion(q),yq=new THREE.Quaternion().setFromAxisAngle(up,Math.atan2(v.x,-v.z));q.premultiply(yq);}b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);b.aabbNeedsUpdate=true;
   o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
  castDone=false;document.body.classList.remove('done');}
