@@ -841,12 +841,13 @@ const freshStart=()=>{T('reset (fresh start)');cue(false);clearAll();arrange();d
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
 
 // ---------- A fresh box: the dice wait in a pattern (five, taken in turn) ----------
-// waiting patterns frame the floor art instead of covering it: dice sit around the edges, the middle stays open
 const PATS=[
- ()=>[[-2.3,-2.05],[-3.1,-1.05],[-3.3,0],[-3.1,1.05],[-2.3,2.05],[2.3,-2.05],[3.1,-1.05],[3.3,0],[3.1,1.05],[2.3,2.05]],
- ()=>[[-3.3,-2.05],[-2.1,-2.05],[-3.3,-.85],[3.3,-2.05],[2.1,-2.05],[3.3,-.85],[-3.3,2.05],[-2.1,2.05],[3.3,2.05],[2.1,2.05]],
- ()=>[[-3.2,-2.05],[-1.9,-2.05],[1.9,-2.05],[3.2,-2.05],[-3.2,2.05],[-1.9,2.05],[1.9,2.05],[3.2,2.05],[-3.3,0],[3.3,0]]];
-const GREEN=[[1,3,6,8],[2,5,7,9],[0,3,4,7]]; // where the four symbol dice sit in each pattern, mirrored left to right
+ ()=>{const p=[];[1,2,3,4].forEach((n,r)=>{for(let c=0;c<n;c++)p.push([(c-(n-1)/2)*1.55,(r-1.5)*1.4]);});return p;},
+ ()=>{const p=[];[1,2,4,2,1].forEach((n,c)=>{for(let r=0;r<n;r++)p.push([(c-2)*1.5,(r-(n-1)/2)*1.45]);});return p;},
+ ()=>Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2-Math.PI/2;return[Math.cos(a)*3.2,Math.sin(a)*2.2];}),
+ ()=>Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2-Math.PI/2,R=i%2?1.15:2.5;return[Math.cos(a)*R*1.15,Math.sin(a)*R];}),
+ ()=>[[0,-2.2],[-1.2,-1.2],[1.2,-1.2],[-2.4,-.2],[2.4,-.2],[-3.6,.8],[3.6,.8],[0,-.7],[0,.7],[0,2.1]]];
+const GREEN=[[0,4,6,9],[0,3,6,9],[1,4,6,9],[2,4,6,8],[1,2,5,6]]; // where the four symbol dice sit in each pattern, mirrored left to right
 const FUP=[[0,1,0],[0,1,0],[0,0,-1],[0,0,1],[0,1,0],[0,1,0]].map(a=>new THREE.Vector3(...a)); // which way is 'up' in each face's picture, so waiting dice read upright
 let patI=0;try{patI=+localStorage.getItem('mmtc-pat')||0;}catch(e){}
 function arrange(){const pi=patI%PATS.length,pts=PATS[pi](),gs=GREEN[pi];patI=(patI+1)%PATS.length;try{localStorage.setItem('mmtc-pat',patI);}catch(e){}
