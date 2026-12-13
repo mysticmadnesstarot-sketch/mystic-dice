@@ -487,6 +487,14 @@ const sunCamSize=()=>{const h=Math.max(6,IW/2+1);Object.assign(sun.shadow.camera
 
 // Die faces
 function faceTex(face,kind){const[c,g]=face.color?woodCanvas(256,256,...face.color,10):kind=='sym'?woodCanvas(256,256,'#7cc276','#4f9a4f',10):woodCanvas(256,256,'#f0dcb6','#dcc092',14);
+ if(ZODIAC&&kind==='sym'){
+  const edgeWash=g.createRadialGradient(128,128,55,128,128,164);
+  edgeWash.addColorStop(0,'rgba(40,65,168,0)');
+  edgeWash.addColorStop(.35,'rgba(40,65,168,.12)');
+  edgeWash.addColorStop(.72,'rgba(40,65,168,.62)');
+  edgeWash.addColorStop(1,'rgba(31,49,139,.92)');
+  g.fillStyle=edgeWash;g.fillRect(0,0,256,256);
+ }
  const t=new THREE.CanvasTexture(c);g.fillStyle='#5a3414';
  if(kind=='tarot'){if(face.key)loadImg(TART(face.key)).then(im=>{if(!im)return;const m=196,r=Math.min(m/im.width,m/im.height),w=im.width*r,h=im.height*r;g.globalAlpha=.9;for(let k=0;k<12;k++){const an=k*Math.PI/6;g.drawImage(im,128-w/2+Math.cos(an)*2.6,128-h/2+Math.sin(an)*2.6,w,h);}g.drawImage(im,128-w/2,128-h/2,w,h);g.globalAlpha=1;t.needsUpdate=true;});return t;}
  if(kind=='sym'&&!face.key){}
