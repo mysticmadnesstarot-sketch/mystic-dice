@@ -31,7 +31,12 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 
 .outmsg{margin:0;font-size:16px;line-height:1.55;color:var(--ink,#eee)}#readBtn:disabled{opacity:.55;cursor:default}
 </style>
-</head>
+<style>
+:root.zodiac{--accent:#c4b3ed;--accentDeep:#75609d;--onAccent:#21182f;--accentInk:#21182f}
+.zodiac #howto .lid{background:radial-gradient(ellipse at 25% 20%,#685395,#304d78)}
+.zodiac #htArt{opacity:.9}
+@media(max-width:380px){.sitebar{gap:8px}.sets{width:190px}.set{padding:0 4px;font-size:12px}}
+</style></head>
 <body>
 <style>
 .app{max-width:1100px;margin:0 auto;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
@@ -114,7 +119,7 @@ h1{font-size:clamp(24px,5vw,36px)}
  #status{left:max(10px,env(safe-area-inset-left))}
 }
 </style>
-<header class="sitebar"><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><nav class="sets" aria-label="Dice sets"><a class="set" id="setArcane" href="?set=arcane"><span class="lg">Visions of the Arcane</span><span class="sm">Arcane</span></a><a class="set" id="setTarot" href="?set=tarot"><span class="lg">Tarot Dice</span><span class="sm">Tarot</span></a></nav><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app" aria-label="Shop"><span class="sb-shop-t">Shop</span><svg class="sb-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12"/><path d="M12 8C10.5 4.5 7 4.6 7 6.6 7 8 9.5 8 12 8zM12 8c1.5-3.5 5-3.4 5-1.4C17 8 14.5 8 12 8z"/></svg></a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
+<header class="sitebar"><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><nav class="sets" aria-label="Dice sets"><a class="set" id="setArcane" href="?set=arcane"><span class="lg">Visions of the Arcane</span><span class="sm">Arcane</span></a><a class="set" id="setTarot" href="?set=tarot"><span class="lg">Tarot Dice</span><span class="sm">Tarot</span></a><a class="set" id="setZodiac" href="?set=zodiac"><span class="lg">Zodiac Dice</span><span class="sm">Zodiac</span></a></nav><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app" aria-label="Shop"><span class="sb-shop-t">Shop</span><svg class="sb-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12"/><path d="M12 8C10.5 4.5 7 4.6 7 6.6 7 8 9.5 8 12 8zM12 8c1.5-3.5 5-3.4 5-1.4C17 8 14.5 8 12 8z"/></svg></a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
 <style>
 /* a slim bar that ties the casting box to the main site: logo home, the shop, and the guide */
 .sitebar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;background:#000;border-bottom:1px solid #1d1a16;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
@@ -128,11 +133,11 @@ h1{font-size:clamp(24px,5vw,36px)}
 .learn{display:none;text-align:center;margin:18px 0 26px;font:600 15px Figtree,sans-serif}.learn a{color:var(--accent)}body.has-reading .learn{display:block}
 </style>
 
-<style>.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-self:center;width:clamp(170px,44vw,420px);min-width:0}.sb-logo{justify-self:start}.sb-gift{display:none;width:23px;height:23px}
+<style>.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-self:center;width:clamp(220px,50vw,560px);min-width:0}.sb-logo{justify-self:start}.sb-gift{display:none;width:23px;height:23px}
 .set{position:relative;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:rgb(241 230 211/.62);font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap;transition:color .2s}.set:hover{color:#f1e6d3}.set::after{content:'';position:absolute;left:8%;right:8%;bottom:4px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}.set.on{color:#f4ecdd}.set.on::after{transform:scaleX(1)}
 /* the underline follows the boxes: it leaves toward the new tab and grows in from the old tab's side */
 .set.out-r::after{transform-origin:right;transform:scaleX(0);transition:transform .2s ease-in}.set.out-l::after{transform-origin:left;transform:scaleX(0);transition:transform .2s ease-in}
-.set.in-l::after{transform-origin:left}.set.in-r::after{transform-origin:right}html.swapIn .set.on::after{transform:scaleX(0);transition:none}html.swapIn.swapGo .set.on::after{transform:scaleX(1);transition:transform .8s cubic-bezier(.62,-.14,.3,1.12) .1s}.set .sm{display:none}@media (max-width:520px){.set .lg{display:none}.set .sm{display:inline}.sb-logo img{max-width:70px!important}.sb-shop-t{display:none}.sb-gift{display:block}.sb-shop{display:grid;place-items:center;width:40px;height:40px;padding:0!important}.sitebar{grid-template-columns:auto 1fr auto}.sets{justify-self:start;width:150px}}
+.set.in-l::after{transform-origin:left}.set.in-r::after{transform-origin:right}html.swapIn .set.on::after{transform:scaleX(0);transition:none}html.swapIn.swapGo .set.on::after{transform:scaleX(1);transition:transform .8s cubic-bezier(.62,-.14,.3,1.12) .1s}.set .sm{display:none}@media (max-width:520px){.set .lg{display:none}.set .sm{display:inline}.sb-logo img{max-width:70px!important}.sb-shop-t{display:none}.sb-gift{display:block}.sb-shop{display:grid;place-items:center;width:40px;height:40px;padding:0!important}.sitebar{grid-template-columns:auto 1fr auto}.sets{justify-self:start;width:210px}}
 .set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
 #swapOld{position:absolute;inset:0;z-index:20;background-size:100% 100%;pointer-events:none}
@@ -145,7 +150,7 @@ h1{font-size:clamp(24px,5vw,36px)}
 /* Set profiles: each dice set restyles the same UI through these variables (accent for text and outlines, accentDeep for filled buttons, onAccent for text on them). A new set (Celestial) adds one block like this. */
 :root.tarot{--onAccent:#1c140a;--accentDeep:#d9ac45;--accent:light-dark(#9a7420,#ecc865);--accentInk:light-dark(#fff,#1c0f0d)}:root.tarot #howto .htxt{top:auto;bottom:14.5%}:root.tarot .secplay[aria-pressed="true"],:root.tarot #voice[aria-pressed="true"],:root.tarot #qmic.on{color:var(--onAccent)}</style>
 <main class="app">
-<div class="fig" id="fig"><script>(function(){var v=new URLSearchParams(location.search).get('set');try{if(!v)v=localStorage.getItem('mmtc-set');}catch(e){}v=v=='tarot'?'tarot':'arcane';if(v=='tarot')document.documentElement.classList.add('tarot');var on=document.getElementById(v=='tarot'?'setTarot':'setArcane');if(on)on.classList.add('on');
+<div class="fig" id="fig"><script>(function(){var v=new URLSearchParams(location.search).get('set');try{if(!v)v=localStorage.getItem('mmtc-set');}catch(e){}v=['arcane','tarot','zodiac'].includes(v)?v:'arcane';if(v!='arcane')document.documentElement.classList.add(v);var on=document.getElementById('set'+v[0].toUpperCase()+v.slice(1));if(on)on.classList.add('on');
 var sw=null;try{sw=JSON.parse(sessionStorage.getItem('mmtc-swap')||'null');sessionStorage.removeItem('mmtc-swap');}catch(e){}if(!sw||Date.now()-sw.t>15000)return;
 var fg=document.getElementById('fig'),o=document.createElement('div');o.id='swapOld';o.style.backgroundImage='url('+sw.img+')';fg.style.setProperty('--sd',sw.dir);fg.appendChild(o);fg.classList.add('swapping');document.documentElement.classList.add('swapIn');if(on)on.classList.add(sw.dir>0?'in-l':'in-r');})();</script><div id="load">Loading the box…</div><span id="status">Press and hold in the box to gather the dice</span><style>
 #howto{position:absolute;inset:0;z-index:7;display:block;background:none;cursor:pointer;animation:htIn .4s ease}
@@ -308,10 +313,12 @@ h3{font:600 16px Figtree,sans-serif;margin:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
 <script src="assets.js"></script>
+<script src="zodiac.js"></script>
 <script>
 {
-const SETID=(()=>{let v=new URLSearchParams(location.search).get('set');try{if(v)localStorage.setItem('mmtc-set',v);else v=localStorage.getItem('mmtc-set');}catch(e){}return v=='tarot'?'tarot':'arcane';})();if(SETID=='tarot')document.documentElement.classList.add('tarot');
-const ART=Object.assign({},window.MMTC_ART||{},SETID=='tarot'?{howFrame:'tarot/lid.png'}:{});
+const SETID=(()=>{let v=new URLSearchParams(location.search).get('set');try{if(v)localStorage.setItem('mmtc-set',v);else v=localStorage.getItem('mmtc-set');}catch(e){}return ['arcane','tarot','zodiac'].includes(v)?v:'arcane';})();if(SETID!='arcane')document.documentElement.classList.add(SETID);
+const ZODIAC=SETID==='zodiac';
+const ART=Object.assign({},window.MMTC_ART||{},ZODIAC?window.MMTC_ZODIAC.art:SETID=='tarot'?{howFrame:'tarot/lid.png'}:{});
 // ---------- SET CONFIG ----------
 // Symbol meanings from the Mystic Divination Dice card; die layout from the LightBurn files (4 symbols per die, 2 faces assumed blank).
 const SYM={message:'Message. Inspiration. Breath before word.',protection:'Protection. Divine surveillance. Sacred focus.',power:'Power. Ritual. Hidden knowing.',emotion:'Emotion. Dream logic. The tide within.',vision:'Vision. Future sight. What’s already here.',armor:'Armor. Instinct. Shadow movement.',pressure:'Pressure. Time. The inevitable.',balance:'Balance. Judgment. The cost.',desire:'Desire. Worth. Sharp truths.',illumination:'Illumination. Joy. The core truth.',abundance:'Abundance. Wisdom. Harvest.',unlocking:'Unlocking. Thresholds. Access granted.',release:'Release. Lightness. Hope rising.',magic:'Magic. Mystery. Witness to the unseen.',reflection:'Reflection. Identity. Beautiful distortion.',death:'Death. Clarity. The end as a door.'};
@@ -330,21 +337,22 @@ const tDie=(name,grp,keys)=>({name,kind:'tarot',grp,faces:keys.map(k=>k?{label:T
 const TAROT_SET={dice:[tDie('Major die 1','major',['emperor','hermit','devil','moon',null,null]),tDie('Major die 2','major',['empress','temperance','hanged-man','sun',null,null]),tDie('Major die 3','major',['high-priestess','chariot','death','star',null,null]),tDie('Major die 4','major',['magician','lovers','justice','tower','world',null]),tDie('Major die 5','major',['fool','hierophant','wheel-of-fortune','strength','judgement',null]),
  tDie('Pip die (even)','pip',['ten','two','four','six','eight',null]),tDie('Pip die (odd)','pip',['ace','three','five','seven','nine',null]),tDie('Court die','court',['page','knight','queen','king',null,null]),
  tDie('Suit die 1','suit',['wands','cups','swords','pentacles',null,null]),tDie('Suit die 2','suit',['wands','cups','swords','pentacles',null,null])]};
-const SET=SETID=='tarot'?TAROT_SET:ARCANE_SET,TAROT=SETID=='tarot',TART=k=>'tarot/'+k+'.svg';
+const ZODIAC_SET={dice:window.MMTC_ZODIAC.makeDice(ARCANE_SET.dice.slice(0,6))};
+const SET=ZODIAC?ZODIAC_SET:SETID=='tarot'?TAROT_SET:ARCANE_SET,TAROT=SETID=='tarot',TART=k=>'tarot/'+k+'.svg';
 // switching sets: keep a picture of this box so the next page can slide it out while the new box slides in
 document.querySelectorAll('.sets a').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();if(l.classList.contains('on'))return;
- const fg0=document.getElementById('fig');fg0.classList.add('leaving');{const cur=document.querySelector('.set.on');if(cur)cur.classList.add(l.id=='setTarot'?'out-r':'out-l');}setTimeout(()=>{
+ const fg0=document.getElementById('fig');fg0.classList.add('leaving');{const cur=document.querySelector('.set.on');if(cur)cur.classList.add([...l.parentElement.children].indexOf(l)>[...l.parentElement.children].indexOf(cur)?'out-r':'out-l');}setTimeout(()=>{
  try{const src=window.__snapBox(),c=document.createElement('canvas'),w=Math.min(1200,src.width),h=Math.round(w*src.height/src.width);c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(src,0,0,w,h);
   const ht=document.getElementById('howto'),im=document.getElementById('htArt'),fg=document.getElementById('fig');
   if(ht&&!ht.hidden&&im&&im.complete&&im.naturalWidth){const fr=fg.getBoundingClientRect(),r=im.getBoundingClientRect(),k=w/fr.width,ld=ht.querySelector('.lid');if(ld){const lr=ld.getBoundingClientRect();g.fillStyle=getComputedStyle(ld).backgroundColor||'rgba(10,6,3,.62)';g.fillRect((lr.left-fr.left)*k,(lr.top-fr.top)*k,lr.width*k,lr.height*k);}g.globalAlpha=parseFloat(getComputedStyle(im).opacity)||.65;g.drawImage(im,(r.left-fr.left)*k,(r.top-fr.top)*k,r.width*k,r.height*k);g.globalAlpha=1;}
-  sessionStorage.setItem('mmtc-swap',JSON.stringify({img:c.toDataURL('image/jpeg',.82),dir:l.id=='setTarot'?1:-1,t:Date.now()}));}catch(err){}
+  sessionStorage.setItem('mmtc-swap',JSON.stringify({img:c.toDataURL('image/jpeg',.82),dir:[...l.parentElement.children].indexOf(l)>[...l.parentElement.children].findIndex(a=>a.classList.contains('on'))?1:-1,t:Date.now()}));}catch(err){}
  location.href=l.href;},180);}));
 {const o=document.getElementById('swapOld'),fg=document.getElementById('fig');
  if(o){
   const go=()=>{fg.classList.add('swapgo');document.documentElement.classList.add('swapGo');setTimeout(()=>{o.remove();fg.classList.remove('swapgo');fg.classList.remove('swapping');document.documentElement.classList.remove('swapIn','swapGo');},1000);};
   const im=document.getElementById('htArt');let n=0;const wait=()=>{n++;if(n>50||(im&&im.complete&&im.naturalWidth&&window.__floorReady&&n>4))requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(go)));else setTimeout(wait,50);};setTimeout(wait,100);}}
-{const on=document.getElementById(TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
- if(TAROT){document.title='Tarot Dice · Mystic Madness Tarot Co.';}}
+{const on=document.getElementById(ZODIAC?'setZodiac':TAROT?'setTarot':'setArcane');if(on){on.classList.add('on');on.setAttribute('aria-current','page');}
+ if(TAROT){document.title='Tarot Dice · Mystic Madness Tarot Co.';}if(ZODIAC){document.title='Zodiac Dice · Mystic Madness Tarot Co.';}}
 
 // Box geometry in die units (die = 1), proportions from the box photos and the casting box guide
 const BASE_IW=6.4,ID=4.7,RIM=.45,WALL=1.3,OD=ID+RIM*2;let IW=BASE_IW,OW=IW+RIM*2;
@@ -401,14 +409,28 @@ function woodBase(w,h,c1,c2,streaks){const key=[w,h,c1,c2,streaks].join();if(woo
 function woodCanvas(w,h,c1,c2,streaks){const base=woodBase(w,h,c1,c2,streaks),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
  // each copy is flipped differently so repeated pieces (die faces) do not look stamped
  const fx=Math.random()<.5,fy=Math.random()<.5;g.save();g.translate(fx?w:0,fy?h:0);g.scale(fx?-1:1,fy?-1:1);g.drawImage(base,0,0);g.restore();return[c,g];}
+// Purple and blue dye follows irregular folded bands, with the wood grain showing through.
+function zodiacWoodCanvas(w,h,streaks){
+ const [canvas,g]=woodCanvas(w,h,'#ede3db','#cdbbb5',streaks),image=g.getImageData(0,0,w,h),pixels=image.data;
+ const palette=[[158,111,211],[92,160,218],[185,147,222],[104,102,198]];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const u=x/w,v=y/h,dx=(u-.27)*1.2,dy=v-.62,angle=Math.atan2(dy,dx);
+  const radius=Math.hypot(dx,dy),fold=radius*7+.24*Math.sin(angle*5+radius*9)+.12*Math.sin(u*19-v*13);
+  const band=((fold%palette.length)+palette.length)%palette.length,index=Math.floor(band),mix=(1-Math.cos((band-index)*Math.PI))/2;
+  const a=palette[index],b=palette[(index+1)%palette.length],i=(y*w+x)*4;
+  const grain=(pixels[i]+pixels[i+1]+pixels[i+2])/(3*255),wash=1+.065*Math.sin(fold*Math.PI*2);
+  for(let channel=0;channel<3;channel++)pixels[i+channel]=Math.min(255,(a[channel]*(1-mix)+b[channel]*mix)*grain*wash);
+ }
+ g.putImageData(image,0,0);return[canvas,g];
+}
 // Floor + walls, rebuilt whenever the box changes shape
 const px=170;let floorMesh=null,wallMeshes=[],emblemImg=null;const emblemP=loadImg(TAROT?'tarot/floor.png':ART.emblem).then(i=>emblemImg=i);
-const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
+const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(ZODIAC?zodiacWoodCanvas(512,128,24)[0]:TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
 let rimMesh=null;
 function buildBoxMeshes(){
  if(floorMesh){scene.remove(floorMesh);floorMesh.geometry.dispose();floorMesh.material.map.dispose();floorMesh.material.dispose();}
  wallMeshes.forEach(m=>{scene.remove(m);m.geometry.dispose();});wallMeshes=[];
- const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=TAROT?woodCanvas(FW,FH,'#c2935a','#976b3b',60):woodCanvas(FW,FH,'#b98a52','#8f6433',60);
+ const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=ZODIAC?zodiacWoodCanvas(FW,FH,60):TAROT?woodCanvas(FW,FH,'#c2935a','#976b3b',60):woodCanvas(FW,FH,'#b98a52','#8f6433',60);
  const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;
  const draw=()=>{const w=FW,h=FH,cx=w/2,cy=h/2,P=v=>v*px;
   const vg=g.createRadialGradient(cx,cy,h*.2,cx,cy,w*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,20,5,.45)');g.fillStyle=vg;g.fillRect(0,0,w,h);
@@ -429,7 +451,7 @@ function buildBoxMeshes(){
   rimMesh.rotation.x=-Math.PI/2;rimMesh.position.y=WALL+.004;rimMesh.receiveShadow=true;scene.add(rimMesh);const mine=rimMesh;
   // Tarot trim: engraved symbol column on the right rim, two thirds of the box height, centered
   if(TAROT)loadImg('tarot/rim-right.png').then(im=>{if(rimMesh!==mine||!im)return;const rw=RW*RIM/OW,h=RH*2/3,w=h*im.width/im.height,s=Math.min(1,rw*.62/w),dw=w*s,dh=h*s;rg.globalAlpha=.85;for(let k=0;k<8;k++){const an=k*Math.PI/4;rg.drawImage(im,RW-rw/2-dw/2+Math.cos(an)*1.6,(RH-dh)/2+Math.sin(an)*1.6,dw,dh);}rg.globalAlpha=1;rt.needsUpdate=true;});
-  if(!TAROT)Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;const ix=RW*.021,iy=RH*.021,dw=RW-2*ix,dh=RH-iy-RH*.036; // bottom pulled up a touch: that rim is partly cropped by the view // pull the art in so each edge sits centered on the rim
+  if(!TAROT&&!ZODIAC)Promise.all([loadImg(ART.rimBurn),loadImg(ART.rimBrass)]).then(([a,b])=>{if(rimMesh!==mine)return;const ix=RW*.021,iy=RH*.021,dw=RW-2*ix,dh=RH-iy-RH*.036; // bottom pulled up a touch: that rim is partly cropped by the view // pull the art in so each edge sits centered on the rim
   rg.globalAlpha=.88;if(a)rg.drawImage(a,ix,iy,dw,dh);rg.globalAlpha=1;if(b)rg.drawImage(b,ix,iy,dw,RH-iy-RH*.02);rt.needsUpdate=true;});}
  [[0,-(ID/2+RIM/2),OW,RIM],[0,ID/2+RIM/2,OW,RIM],[-(IW/2+RIM/2),0,RIM,ID],[IW/2+RIM/2,0,RIM,ID]].forEach(([x,z,w,d])=>{
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,WALL,d),wallMat);m.position.set(x,WALL/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);wallMeshes.push(m);});}
@@ -437,7 +459,7 @@ buildBoxMeshes();
 const sunCamSize=()=>{const h=Math.max(6,IW/2+1);Object.assign(sun.shadow.camera,{left:-h,right:h,top:h,bottom:-h});sun.shadow.camera.updateProjectionMatrix();};sunCamSize();
 
 // Die faces
-function faceTex(face,kind){const[c,g]=kind=='sym'?woodCanvas(256,256,'#7cc276','#4f9a4f',10):woodCanvas(256,256,'#f0dcb6','#dcc092',14);
+function faceTex(face,kind){const[c,g]=face.color?woodCanvas(256,256,...face.color,10):kind=='sym'?woodCanvas(256,256,'#7cc276','#4f9a4f',10):woodCanvas(256,256,'#f0dcb6','#dcc092',14);
  const t=new THREE.CanvasTexture(c);g.fillStyle='#5a3414';
  if(kind=='tarot'){if(face.key)loadImg(TART(face.key)).then(im=>{if(!im)return;const m=196,r=Math.min(m/im.width,m/im.height),w=im.width*r,h=im.height*r;g.globalAlpha=.9;for(let k=0;k<12;k++){const an=k*Math.PI/6;g.drawImage(im,128-w/2+Math.cos(an)*2.6,128-h/2+Math.sin(an)*2.6,w,h);}g.drawImage(im,128-w/2,128-h/2,w,h);g.globalAlpha=1;t.needsUpdate=true;});return t;}
  if(kind=='sym'&&!face.key){}
@@ -570,7 +592,7 @@ dice.forEach((o,i)=>{const b=o.body;
  document.body.classList.remove('has-reading');document.body.classList.add('casting');document.getElementById('story').hidden=true;sheetOff(true);resetMeaning();rolling=true;still=0;started=performance.now();castBtns.forEach(b=>b.disabled=true);statusEl.textContent='Casting…';}
 
 function topFace(q){let best=-2,bi=0;AX.forEach((a,i)=>{const y=a.clone().applyQuaternion(q).y;if(y>best){best=y;bi=i;}});return{i:bi,tilt:best};}
-const chip=r=>`<span class="chip"><span class="sym" style="background:${r.kind=='sym'?'#6fb46a':'#ead4aa'}">${r.kind=='tarot'?`<img alt="" src="${TART(r.face.key)}">`:r.kind=='sym'&&ART[r.face.key]?`<img alt="" src="${ART[r.face.key]}">`:esc(r.face.label)}</span><span><b>${esc(r.face.label)}</b>${r.face.meaning?`<span class="cs">${esc(r.face.meaning)}</span>`:''}</span></span>`;
+const chip=r=>`<span class="chip"><span class="sym" style="background:${r.face.color?r.face.color[0]:r.kind=='sym'?'#6fb46a':'#ead4aa'}">${r.kind=='tarot'?`<img alt="" src="${TART(r.face.key)}">`:r.kind=='sym'&&ART[r.face.key]?`<img alt="" src="${ART[r.face.key]}">`:esc(r.face.label)}</span><span><b>${esc(r.face.label)}</b>${r.face.meaning?`<span class="cs">${esc(r.face.meaning)}</span>`:''}</span></span>`;
 function zoneTitle(z){if(z=='circle')return['Center circle','Primary energy, central theme, fate.'];
  const row=z[0]=='U'?'Upper':'Lower',col=+z[1];return[`${row} ${COLN[col].toLowerCase()} · ${FRAMES[frame][col]}`,ROWS[row]];}
 
@@ -823,7 +845,7 @@ const howto=document.getElementById('howto');fig.appendChild(howto);document.get
 function fitHow(){if(howto.hidden)return;const full=howto.classList.contains('full'),W0=full?innerWidth:fig.clientWidth,H0=full?innerHeight:fig.clientHeight,v=new THREE.Vector3(),P=(x,z)=>{v.set(x,WALL,z).project(camera);return[(v.x+1)/2*W0,(1-v.y)/2*H0];};
  const fr0=fig.getBoundingClientRect(),cyB=Math.min(H0-H0*.3,Math.max(H0*.3,fr0.top+fr0.height/2)),a=full?[0,cyB-Math.min(fr0.height,H0)/2]:P(-IW/2,-ID/2),b=full?[W0,cyB+Math.min(fr0.height,H0)/2]:P(IW/2,ID/2),lx=Math.max(0,Math.min(a[0],b[0])),ly=Math.max(0,Math.min(a[1],b[1])),rx=Math.min(W0,Math.max(a[0],b[0])),ry=Math.min(H0,Math.max(a[1],b[1])),lid=howto.querySelector('.lid'); // the lid covers only the inside of the box
  Object.assign(lid.style,{left:lx+'px',top:ly+'px',width:(rx-lx)+'px',height:(ry-ly)+'px'});
- const fw=rx-lx,fh=ry-ly,A=416.3/299.2,w=Math.min(fw*.99,fh*.99*A),fr=howto.querySelector('.hframe');fr.style.width=w+'px';fr.style.height=(w/A)+'px';fr.querySelector('.htxt').style.fontSize=Math.max(11,w*.036)+'px';}
+ const fw=rx-lx,fh=ry-ly,A=ZODIAC?432.9/281.02:416.3/299.2,w=Math.min(fw*.99,fh*.99*A),fr=howto.querySelector('.hframe');fr.style.width=w+'px';fr.style.height=(w/A)+'px';fr.querySelector('.htxt').style.fontSize=Math.max(11,w*.036)+'px';}
 addEventListener('resize',fitHow);
 function showHow(on,full){if(!on)howto.classList.remove('rc','ph','ld');howto.classList.toggle('full',!!(on&&full));if(on&&full)document.body.appendChild(howto);else fig.appendChild(howto);howto.hidden=!on;fitHow();try{statusEl.style.visibility=on?'hidden':'';}catch(e){}if(!on){try{localStorage.setItem('mmtc-howto','1');}catch(e){}}}
 howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(howto.classList.contains('ld')){if(e.target.closest('#ldCancel')&&window.cancelPhoto)window.cancelPhoto();return;}if(howto.classList.contains('rc')&&e.target.closest('#recastBtn')){recast();return;}const wasStart=!/\b(rc|ph|ld)\b/.test(howto.className);showHow(false);if(wasStart)cue(true);});
