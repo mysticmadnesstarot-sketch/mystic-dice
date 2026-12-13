@@ -20,7 +20,26 @@ const SYMBOLS = [
 const S = (x, n = 200) => String(x == null ? '' : x).slice(0, n);
 const okEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i.test(e);
 
-function photoPrompt() {
+function zodiacPrompt() {
+  return `Find the dice and their positions in this Mystic Madness Tarot Co. Zodiac casting box. It has purple and blue stained wood, a central circle and a grid. A solid hinged lid may show a solar-system engraving. A clear-lid version may also be photographed.
+
+ORIENTATION. The upright floor is wider than it is tall, with two parallel engraved grid lines running top to bottom and a crossing line running left to right. Report "lines" as "vertical" or "horizontal" for the parallel lines as photographed, and "floor" as "wide" or "tall". If visible, the hinge/lid attachment edge marks the top of a solid box. Report that edge as "head": "top", "right", "bottom", "left", or "hidden" when it cannot be established. Report "eyeTop": "unknown". Measure positions as photographed; the app handles rotation.
+
+DICE. Six natural wood word dice use these words: ${WORDS}.
+Four colored symbol dice each have four engraved faces and two blanks:
+- Blue: Water (a curling wave), Cancer (two opposing curls resembling 69), Virgo (an m-like glyph with an inward loop), Scorpio (an m-like glyph ending in an outward arrow).
+- Magenta: Fire (a flame), Libra (a rising arc over a horizontal line), Sagittarius (a diagonal arrow crossed by a short line), Aquarius (two zigzag waves).
+- Lavender: Air (wind curls), Leo (a curl with a small loop), Capricorn (a hooked n-like glyph with a loop), Pisces (two opposing curves linked across the middle).
+- Gray: Earth (a sprouting plant), Gemini (two vertical lines joined at top and bottom), Aries (curved ram horns), Taurus (a circle with horns).
+Read rotated engravings by their shape. Each visible symbol must belong to a different die. For words, "kind" is "word"; for symbols and blank colored faces, it is "symbol". A blank face is "blank".
+
+Return each die's top face and its center position on the inner floor. x goes from 0 at the photo's left inner wall to 1 at its right inner wall. y goes from 0 at the photo's top inner wall to 1 at its bottom inner wall. Outside dice may have coordinates below 0 or above 1 and "outside": true. Flag stacked, tilted and uncertain faces. Return only JSON with this shape:
+{"lines":"vertical","floor":"wide","head":"hidden","eyeTop":"unknown","dice":[{"face":"Cancer","kind":"symbol","x":0.5,"y":0.5,"stacked":false,"tilted":false,"outside":false,"unsure":false}]}
+If this is not a Zodiac dice cast, return {"error":"One friendly sentence explaining what to retake"}.`;
+}
+
+function photoPrompt(zodiac = false) {
+  if (zodiac) return zodiacPrompt();
   return `This is a photo of someone's real cast in their Visions of the Arcane casting box. Find every die and where it sits.
 
 STEP 1, WHICH WAY IS THE BOX TURNED? Use these clues, in this order:
@@ -100,7 +119,7 @@ return async (req, context) => {
   const email = S(b.email, 254).trim().toLowerCase(), optin = !!b.optin;
   const tester = email === 'aaa'; // Matthew's tester pass: no email stored
   if (!tester && !okEmail(email)) return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 });
-  const tarot = b.set === 'tarot';
+  const tarot = b.set === 'tarot', zodiac = b.set === 'zodiac';
   const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
   if (!m || m[2].length > 6_000_000) return Response.json({ error: 'Please choose a photo (JPEG or PNG).' }, { status: 400 });
   
@@ -132,7 +151,7 @@ return async (req, context) => {
           system: 'You find the dice in photos of Mystic Madness Tarot Co. divination dice casts. Return only the JSON the user message asks for.',
           messages: [{ role: 'user', content: [
             { type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } },
-            { type: 'text', text: tarot ? tarotPrompt() : photoPrompt() },
+            { type: 'text', text: tarot ? tarotPrompt() : photoPrompt(zodiac) },
           ] }],
         }),
       });
