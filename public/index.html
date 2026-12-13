@@ -242,7 +242,12 @@ body:not(.has-reading) .lens{display:none!important}
 .ralt{margin:4px 0;text-align:center;color:var(--soft);font-size:14px}.ralt[hidden]{display:none}
 body:not(.ai-out).has-reading #real,body:not(.ai-out).await-read #real{display:none}
 </style>
-<p id="readingBudget" role="status" aria-live="polite">AI readings reset daily.</p>
+<p id="readingBudget" role="status" aria-live="polite">Checking readings remaining…</p>
+<script>
+// Start the allowance check before loading the 3D scene.
+window.mmtcReadingCount=fetch('/api/reading',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget');if(j&&Number.isFinite(j.left)&&Number.isFinite(j.limit))el.textContent=j.left>0?j.left+' of '+j.limit+' readings left today · Resets daily':'0 of '+j.limit+' readings left today · More tomorrow';else el.textContent='Reading count unavailable. Please refresh to check.';});
+</script>
 <div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <button id="showReading" type="button">Show reading</button>
 <section id="story" hidden>
@@ -790,11 +795,11 @@ const budgetEl=document.getElementById('readingBudget');
 function paintBudget(j){
  if(j&&Number.isFinite(j.left)&&Number.isFinite(j.limit))readingBudget=j;
  const b=readingBudget,out=b&&b.left<=0;
- budgetEl.textContent=!b?'AI readings reset daily.':out?'No AI readings left today. More tomorrow.':`${b.left} of ${b.limit} AI readings left today`;
+ budgetEl.textContent=!b?'Reading count unavailable. Please refresh to check.':out?`0 of ${b.limit} readings left today · More tomorrow`:`${b.left} of ${b.limit} readings left today · Resets daily`;
  if(b){try{if(out)localStorage.setItem('mmtc-ai-out',new Date().toDateString());else localStorage.removeItem('mmtc-ai-out');}catch(e){}
  document.body.classList.toggle('ai-out',out);readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}
 }
-async function refreshBudget(){if(window.claude)return;try{const r=await fetch('/api/reading',{cache:'no-store'});if(r.ok)paintBudget(await r.json());}catch(e){}}
+async function refreshBudget(){if(window.claude)return;try{if(window.mmtcReadingCount){const pending=window.mmtcReadingCount;window.mmtcReadingCount=null;paintBudget(await pending);}else{const r=await fetch('/api/reading',{cache:'no-store'});if(r.ok)paintBudget(await r.json());}}catch(e){}}
 refreshBudget();
 addEventListener('focus',refreshBudget);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBudget();});
