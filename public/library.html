@@ -226,6 +226,19 @@ function paint(){
   ctx.font='33px Figtree, sans-serif';ctx.fillStyle=p.i===selected?'#fff5de':'#cac3d4';ctx.fillText(p.name,label.x,label.y+20);
  });
 }
+const pairReadings={
+ MoonSaturn:['Make space for steady care','Emotional needs and responsibilities can work together. A clear boundary or a dependable routine can make support feel more tangible.'],
+ VenusMars:['Let care become action','Affection and initiative can support each other. Reach out, make something together, or take a small step toward what you value.'],
+ UranusPluto:['Change the pattern together','This slower collective pattern invites new approaches to power and shared systems. Consider one way a group you belong to could work more openly.'],
+ MoonVenus:['Listen to what feels nourishing','Feelings and relationships meet here. Notice what helps you feel cared for and make room for an honest exchange.'],
+ MercurySaturn:['Give an idea some structure','Put a thought into a plan, clarify an agreement, or take time to say something carefully.'],
+ SunJupiter:['Give growth a direction','Consider which opportunity supports the life you want to build, and what you can realistically give it.']
+};
+function aspectReading(a){
+ const pair=pairReadings[points[a.i].name+points[a.j].name];
+ if(pair && (a.angle===60 || a.angle===120 || a.angle===0))return pair;
+ return [a.theme,a.text+' Consider '+bodyThemes[points[a.i].name][0]+' alongside '+bodyThemes[points[a.j].name][0]+'.'];
+}
 function selectPlanet(i){
  selected=i;paint();
  document.querySelectorAll('#planet-strip button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -272,7 +285,7 @@ try{
   const article=document.createElement('article');article.className='aspect';
   const orb=document.createElement('div');orb.className='angle';orb.textContent=a.angle+'° · '+a.orb.toFixed(1)+'° orb';
   const h=document.createElement('h3');h.textContent=points[a.i].name+' '+a.name+' '+points[a.j].name;
-  const p=document.createElement('p');p.textContent=a.text+' Consider '+bodyThemes[points[a.i].name][0]+' alongside '+bodyThemes[points[a.j].name][0]+'.';
+  const p=document.createElement('p');p.textContent=aspectReading(a)[1];
   article.append(orb,h,p);aspectList.append(article);
  });
  moonAngle=Astronomy.MoonPhase(now);
@@ -286,7 +299,7 @@ try{
  actions.append(item(phase[2],phase[3]),item(signThemes[moon.sign][2],signThemes[moon.sign][3]));
  if(aspects[0]){
   const a=aspects[0];
-  actions.append(item(points[a.i].name+' '+a.name+' '+points[a.j].name,a.text));
+  actions.append(item(points[a.i].name+' '+a.name+' '+points[a.j].name,aspectReading(a)[1]));
  }else actions.append(item(signThemes[points[0].sign][2],signThemes[points[0].sign][3]));
  document.querySelector('#sky-caption').textContent='Geocentric tropical zodiac · '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(now)+' · Positions listed below';
  // Whole-sign houses for the clearly labeled Sagittarius-rising example.
@@ -295,6 +308,11 @@ try{
  document.querySelector('#example-title').textContent='The Sun lights up your '+house+(['st','nd','rd'][house-1]||'th')+' house.';
  document.querySelector('#example-copy').textContent='With Sagittarius rising and whole-sign houses, the Sun in '+skySignNames[points[0].sign]+' brings the collective theme into '+lifeAreas[house-1]+'. Ask yourself what deserves more attention here, then take that question into a card pull or dice cast.';
  selectPlanet(0);paintMoon(moonAngle);
+ if(aspects[0]){
+  const theme=aspectReading(aspects[0]);
+  document.querySelector('#collective-title').textContent=theme[0];
+  document.querySelector('#collective-copy').textContent='With the Sun in '+skySignNames[points[0].sign]+', '+signThemes[points[0].sign][1].charAt(0).toLowerCase()+signThemes[points[0].sign][1].slice(1)+' '+theme[1];
+ }
 }catch(error){
  paint();
  document.querySelector('#collective-title').textContent='The sky is taking a moment.';
