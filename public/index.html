@@ -214,13 +214,12 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 </style>
 <div class="qbox"><label for="q" class="vh">Your question or intention</label><div class="qwrap"><input id="q" maxlength="200" autocomplete="off" placeholder="Ask a question (optional)" enterkeyhint="done"><button id="qclr" type="button" aria-label="Clear the question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="qmic" type="button" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
 <section class="realc" id="real" aria-label="Read your real box">
-<h2>Read your physical dice</h2><p class="rsub">Photograph a cast in your box, check the dice, then tap Read my cast for guidance.</p>
-<div id="rStep"><p class="rsub">First, enter your email to use photo uploads. We’ll remember it on this device.</p>
+<div id="rStep"><h2>Casting with your own dice?</h2><p class="rsub">Add your email and we'll read your real box with you.</p>
 <input id="phEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" maxlength="254" aria-label="Your email">
-<label class="rchk"><input id="phOpt" type="checkbox"> Send me new releases and the occasional cast (optional)</label>
-<button type="button" class="rcont" id="rGo" disabled>Continue to photo</button></div>
-<label class="rbig" id="phPick" hidden role="button" tabindex="0" aria-controls="phFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take or upload a photo<input id="phFile" type="file" accept="image/*"></label>
-<p class="rleft" id="phLeft" hidden></p><pre id="phDbg" hidden style="white-space:pre-wrap;font:11px/1.4 ui-monospace,monospace;color:#9fd29a;background:#0006;padding:8px;border-radius:8px;margin:10px 0 0;text-align:left"></pre><p class="rtip" id="phTip" hidden>Turn any upside-down dice so their words and symbols sit the right way up, then shoot from straight above, in good light, with all four sides of the box in the photo. We'll place your dice in the virtual box. Check their positions before requesting your reading.</p>
+<label class="rchk"><input id="phOpt" type="checkbox"> Send me new releases and the occasional cast</label>
+<button type="button" class="rcont" id="rGo" disabled>Continue</button></div>
+<label class="rbig" id="phPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast<input id="phFile" type="file" accept="image/*"></label>
+<pre id="phDbg" hidden style="white-space:pre-wrap;font:11px/1.4 ui-monospace,monospace;color:#9fd29a;background:#0006;padding:8px;border-radius:8px;margin:10px 0 0;text-align:left"></pre><p class="rtip" id="phTip" hidden>Turn any upside-down dice so their words and symbols sit the right way up, then shoot from straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
 <p class="rmsg" id="phMsg" role="status" hidden></p>
 <button type="button" class="rlink" id="rChange" hidden>Use a different email</button>
 </section>
@@ -233,14 +232,15 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .rchk{display:flex;gap:10px;align-items:flex-start;font:14.5px/1.35 Figtree,sans-serif;color:var(--ink)}.rchk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
 .rcont{font:700 16px Figtree,sans-serif;padding:13px;border-radius:99px;border:0;background:var(--accent);color:var(--onAccent);cursor:pointer}.rcont:disabled{opacity:.4;cursor:default}
 .rbig{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--onAccent);font:700 18px Figtree,sans-serif;padding:17px 18px;border-radius:99px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.25)}.rbig svg{width:24px;height:24px}.rbig[hidden]{display:none}
-.rbig input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rbig.busy{opacity:.6;pointer-events:none}.rbig.off{background:#3a3a36;color:#9a978e;box-shadow:none;pointer-events:none}.rleft{margin:10px 0 0;text-align:center;font:600 14px Figtree,sans-serif;color:var(--muted,#b9b4a8)}.rleft[hidden]{display:none}.rleft.out{font-weight:400;line-height:1.45;color:var(--ink,#eee)}
+.rbig input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rbig.busy{opacity:.6;pointer-events:none}.rbig.off{background:#3a3a36;color:#9a978e;box-shadow:none;pointer-events:none}
 .rtip,.rmsg{margin:0;text-align:center;font-size:13.5px;color:var(--soft)}.rmsg{font-weight:600;color:var(--ink);font-size:15px}.rtip[hidden],.rmsg[hidden],.rlink[hidden]{display:none}
 .rlink{background:none;border:0;color:var(--soft);font:13px Figtree,sans-serif;text-decoration:underline;cursor:pointer;align-self:center;padding:4px}
-.realc.has-email{padding:18px}
-.rbig:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-#readingBudget{grid-column:1/-1;flex-basis:100%;margin:4px 0;font:14px/1.45 Figtree,sans-serif;color:var(--soft)}
+.realc.has-email{background:none;border:0;padding:0}
+body:not(.has-reading) .lens{display:none!important}
+#readingBudget{margin:8px 0 12px;font:14px/1.45 Figtree,sans-serif;color:var(--soft)}
+body:not(.ai-out).has-reading #real,body:not(.ai-out).await-read #real{display:none}
 </style>
-<p id="readingBudget" role="status" aria-live="polite">Free daily readings · unlimited casting</p>
+<p id="readingBudget" role="status" aria-live="polite">AI readings reset daily.</p>
 <div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <button id="showReading" type="button">Show reading</button>
 <section id="story" hidden>
@@ -788,7 +788,7 @@ const budgetEl=document.getElementById('readingBudget');
 function paintBudget(j){
  if(j&&Number.isFinite(j.left)&&Number.isFinite(j.limit))readingBudget=j;
  const b=readingBudget,unlimited=b&&b.limit>=50,out=b&&b.left<=0;
- budgetEl.textContent=!b?'Free daily readings · unlimited casting':unlimited?'Unlimited readings on dev':out?'No readings remaining today · you can keep casting':`${b.left} of ${b.limit} readings remaining today · shared by virtual and photo casts`;
+ budgetEl.textContent=!b?'AI readings reset daily.':unlimited?'AI readings: unlimited on dev':out?'No AI readings left today. More tomorrow.':`${b.left} of ${b.limit} AI readings left today`;
  if(b){try{if(out)localStorage.setItem('mmtc-ai-out',new Date().toDateString());else localStorage.removeItem('mmtc-ai-out');}catch(e){}
  document.body.classList.toggle('ai-out',out);readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}
 }
@@ -840,7 +840,7 @@ function tarotCards(res){const near=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)<DS*2.6,su
  const lone=res.filter(r=>(r.face.grp=='pip'||r.face.grp=='court')&&!suits.some(s=>near(r,s))).map(r=>r.face.label);
  return (out.length?`\nCards formed (a pip or court beside a suit): ${[...new Set(out)].join(', ')}.`:'\nNo pip or court landed beside a suit, so the Minor dice speak as forces.')+(lone.length&&out.length?` Read as forces on their own: ${lone.join(', ')}.`:'');}
 function libraryReading(){return null;}const libSample=null;
-function limitNote(){let n=document.getElementById('limitNote');if(!n){n=document.createElement('p');n.id='limitNote';n.className='note';mBox.appendChild(n);}n.hidden=false;n.textContent=readingBudget&&readingBudget.limit>=50?'Unlimited readings on dev':readingBudget&&readingBudget.left===0?'That was your last reading for today. You can keep casting and exploring the dice.':readingBudget?`${readingBudget.left} of ${readingBudget.limit} readings remaining today.`:'';readingInfo=null;}
+function limitNote(){readingInfo=null;}
 const EMO_RE=/(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*)/ug,EMO_ONE=/(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*)/u;
 function emojiText(el,t){el.textContent='';String(t).split(EMO_RE).forEach(part=>{if(!part)return;if(EMO_ONE.test(part)){const sp=document.createElement('span');sp.className='emo';sp.textContent=part;el.append(sp);}else el.append(part);});}
 function paintAI(){if(!lastAI)return;emojiText(mOut,lastAI.summary||'');mBox.hidden=!lastAI.summary;
@@ -998,20 +998,13 @@ arrange();
  const ok=v=>{v=String(v||'').trim();return v.toLowerCase()==='aaa'||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);}, // "aaa" = Matthew's tester pass
   say=t=>{msg.textContent=t||'';msg.hidden=!t;if(t)setTimeout(()=>{try{msg.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}},350);};
  let email='';try{email=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
- const left=document.getElementById('phLeft');let isOut=false;
- // the daily photo count under the button; at zero the button rests and says why
- const setLeft=(n,lim)=>{if(n==null||!lim||email.toLowerCase()==='aaa'){left.hidden=true;isOut=false;pick.classList.remove('off');file.disabled=false;return;}
-  isOut=n<=0;pick.classList.toggle('off',isOut);pick.setAttribute('aria-disabled',String(isOut));pick.tabIndex=isOut?-1:0;file.disabled=isOut;left.classList.toggle('out',isOut);left.hidden=!ok(email);
-  left.textContent=isOut?`You’ve used today’s ${lim} photo uploads. More tomorrow. You can still cast virtually.`:`${n} of ${lim} photo uploads remaining today. Uploading places your dice; Read my cast uses a reading.`;tip.hidden=isOut||!ok(email);};
- const count=()=>{if(window.claude||!ok(email)||email.toLowerCase()==='aaa'){setLeft(null);return;}fetch('/api/photo').then(r=>r.json()).then(j=>setLeft(j.left,j.limit)).catch(()=>{});};
  const dbg=document.getElementById('phDbg');window.paintTrace=()=>{const on=false;dbg.hidden=!on;if(on)try{dbg.textContent='Tester trace:\n'+JSON.parse(localStorage.getItem('mmtc-trace')||'[]').join('\n');}catch(e){}};
- const show=()=>{const has=ok(email);setTimeout(paintTrace,0);step.hidden=has;pick.hidden=!has;tip.hidden=!has||isOut;if(!has)left.hidden=true;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
+ const show=()=>{const has=ok(email);setTimeout(paintTrace,0);step.hidden=has;pick.hidden=!has;tip.hidden=!has;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
  em.value=email;em.addEventListener('input',()=>{go.disabled=!ok(em.value);say('');});go.disabled=!ok(em.value);
  const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}show();if(email.toLowerCase()==='aaa'&&document.body.classList.contains('await-read')){aiOut();document.body.classList.remove('ai-out');readBtn.disabled=false;readBtn.textContent='Read my cast';}};
- const top=()=>{if(ok(email)){em.blur();pick.focus({preventScroll:true});try{card.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}};
- pick.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!file.disabled){e.preventDefault();file.click();}});go.addEventListener('click',()=>{done();count();top();});em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();em.blur();done();count();top();}});
+ const top=()=>{if(ok(email))try{scrollTo({top:0,behavior:'smooth'});}catch(e){scrollTo(0,0);}};go.addEventListener('click',()=>{done();top();});em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();em.blur();done();top();}});
  chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;show();em.focus();});
- show();count();
+ show();
  let lastPhoto=null;const turnB=document.getElementById('turnB');
  // a quarter turn clockwise: what was at the top goes to the right
  turnB.addEventListener('click',()=>{if(!lastPhoto)return;lastPhoto=lastPhoto.map(d=>({...d,x:1-(+d.y),y:+d.x}));place(lastPhoto);settle();turnB.hidden=false;statusEl.textContent='Turned a quarter. Keep turning until it matches your box.';});
@@ -1041,15 +1034,14 @@ arrange();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
  window.addEventListener('focus',()=>{if(picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
  try{const t=+sessionStorage.getItem('mmtc-pick');if(t&&Date.now()-t<600000&&ok(email)){sessionStorage.removeItem('mmtc-pick');setTimeout(()=>say('Your phone reloaded the page while you picked the photo (it does this when it runs low on memory). Close a few other apps or tabs, then try again. Choosing it from your photo library uses less memory than the camera.'),600);}}catch(e){}
- file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];T('picked: '+(f?(f.type||'?')+' '+Math.round(f.size/1024)+'KB':'nothing'));file.value='';if(!f||!ok(email)||isOut)return;
+ file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];T('picked: '+(f?(f.type||'?')+' '+Math.round(f.size/1024)+'KB':'nothing'));file.value='';if(!f||!ok(email))return;
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
   let img;try{img=await shrink(f);T('shrunk '+Math.round(img.length/1024)+'KB');}catch(e){T('photo would not open');say('That photo would not open. Try another one.');return;}
   const ctl=new AbortController();let cancelled=false;const t0=performance.now();window.cancelPhoto=()=>{if(performance.now()-t0<1200){T('cancel tap ignored (too soon)');return;}T('cancelled');cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
   pick.classList.add('busy');say('');document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({set:SETID,email,optin:opt.checked,image:img}),signal:ctl.signal});T('server '+r.status);if(cancelled)return;
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
-   if('left' in j)setLeft(j.left,j.limit);
-   if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();if(j.left===0){say('');try{left.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}else say(j.error);return;}
+   if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();say(j.error);return;}
    orbit=0;lastPhoto=j.dice||[];const n=place(lastPhoto);T('placed '+n+' dice');if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
    say('');showHow(false);settle();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
@@ -1178,4 +1170,5 @@ requestAnimationFrame(loop);
 </body>
 
 </html>
+
 
