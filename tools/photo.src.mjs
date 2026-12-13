@@ -1,6 +1,5 @@
 // Photo of a real cast: finds each die and where it sits, so the app can set the same cast in the virtual box
 // and read it with the usual reading. Built into functions/api/photo.js by tools/cf.py.
-const PHOTOS_PER_DAY = Number(Netlify.env.get('PHOTOS_PER_DAY') || 10);
 const WORDS = 'Hero, Guide, Foe, Lover, Fool, Crown, Path, Clash, Rest, Break, Shift, Choice, Joy, Fear, Love, Rage, Wonder, Peace, Verge, Fork, Haven, Maze, Rise, Abyss, Storm, Feast, Loss, Find, Shade, Veil, Forge, Unite, Split, Clear, Grow, Renew';
 const SYMBOLS = [
   ['Armor', 'a scorpion or lobster-like creature with claws'], ['Desire', 'a faceted diamond'], ['Reflection', 'a hand mirror'],
@@ -94,18 +93,7 @@ function readJSON(t) {
   return null;
 }
 
-async function visitorKey(ip) {
-  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mmtc:' + (ip || 'unknown')));
-  return new Date().toISOString().slice(0, 10) + '/photo/' + [...new Uint8Array(h)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
 export default async (req, context) => {
-  if (req.method === 'GET') {
-    // how many photo readings this visitor has left today, for the count under the button
-    let used = 0;
-    try { used = Number(await getStore({ name: 'reading-limits' }).get(('photo:' + await visitorKey(context.ip)))) || 0; } catch {}
-    return Response.json({ limit: PHOTOS_PER_DAY, left: Math.max(0, PHOTOS_PER_DAY - used) });
-  }
   if (req.method !== 'POST') return new Response('', { status: 405 });
   let b;
   try { b = await req.json(); } catch { return Response.json({ error: 'That photo did not come through. Try again.' }, { status: 400 }); }
@@ -127,10 +115,6 @@ export default async (req, context) => {
 
   const key = Netlify.env.get('ANTHROPIC_API_KEY');
   if (!key) return Response.json({ error: 'Photo readings are resting right now. Please try again later.' }, { status: 503 });
-  let lim = null, k = null, used = 0;
-  try { lim = getStore({ name: 'reading-limits' }); k = ('photo:' + await visitorKey(context.ip)); used = Number(await lim.get(k)) || 0; } catch {}
-  if (!tester && used >= PHOTOS_PER_DAY) return Response.json({ error: `You've used today's ${PHOTOS_PER_DAY} photo readings.`, limit: PHOTOS_PER_DAY, left: 0 }, { status: 429 });
-
   // try the sharper model first, then the faster one; the tester pass sees the real error to help debugging
   const models = [Netlify.env.get('PHOTO_MODEL') || 'claude-sonnet-5-5', 'claude-haiku-5-5'];
   let v = null, why = '';
@@ -160,7 +144,6 @@ export default async (req, context) => {
   try {
     if (v && v.error) return Response.json({ error: S(v.error, 300) });
     if (!v || !Array.isArray(v.dice)) throw new Error('bad reply');
-    if (lim && k) { try { await lim.set(k, String(used + 1)); } catch {} }
     const num = (x) => { const n = Number(x); return Number.isFinite(n) ? Math.max(-0.2, Math.min(1.2, n)) : 0.5; };
     // which side of the photo is the box's top: the grid lines and box shape settle the axis, the head (or eye) settles which end
     const sides = ['top', 'right', 'bottom', 'left'], ok = (x) => sides.includes(x) ? x : null;
@@ -170,10 +153,11 @@ export default async (req, context) => {
     const head = clue || want[turned ? 1 : 0];
     const sure = !!clue;
     return Response.json({
-      upright: sure, head, limit: PHOTOS_PER_DAY, left: tester ? null : Math.max(0, PHOTOS_PER_DAY - used - 1),
+      upright: sure, head,
       dice: v.dice.slice(0, 12).map((d) => { const [ux, uy] = upright(head, num(d && d.x), num(d && d.y)); return { face: S(d && d.face, 40), kind: d && d.kind == 'symbol' ? 'symbol' : 'word', x: ux, y: uy, stacked: !!(d && d.stacked), tilted: !!(d && d.tilted), outside: !!(d && d.outside), unsure: !!(d && d.unsure) }; }),
     });
   } catch {
     return Response.json({ error: 'The photo did not come through. Please try again in a moment.' }, { status: 502 });
   }
 };
+
