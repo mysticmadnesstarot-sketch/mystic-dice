@@ -33,8 +33,6 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 </style>
 <style>
 :root.zodiac{--accent:#c4b3ed;--accentDeep:#75609d;--onAccent:#21182f;--accentInk:#21182f}
-.zodiac #howto .lid{background:radial-gradient(ellipse at 25% 20%,#685395,#304d78)}
-.zodiac #htArt{opacity:.9}
 @media(max-width:380px){.sitebar{gap:8px}.sets{width:190px}.set{padding:0 4px;font-size:12px}}
 </style></head>
 <body>
@@ -409,23 +407,40 @@ function woodBase(w,h,c1,c2,streaks){const key=[w,h,c1,c2,streaks].join();if(woo
 function woodCanvas(w,h,c1,c2,streaks){const base=woodBase(w,h,c1,c2,streaks),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
  // each copy is flipped differently so repeated pieces (die faces) do not look stamped
  const fx=Math.random()<.5,fy=Math.random()<.5;g.save();g.translate(fx?w:0,fy?h:0);g.scale(fx?-1:1,fy?-1:1);g.drawImage(base,0,0);g.restore();return[c,g];}
-// Purple and blue dye follows irregular folded bands, with the wood grain showing through.
-function zodiacWoodCanvas(w,h,streaks){
- const [canvas,g]=woodCanvas(w,h,'#ede3db','#cdbbb5',streaks),image=g.getImageData(0,0,w,h),pixels=image.data;
- const palette=[[158,111,211],[92,160,218],[185,147,222],[104,102,198]];
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-  const u=x/w,v=y/h,dx=(u-.27)*1.2,dy=v-.62,angle=Math.atan2(dy,dx);
-  const radius=Math.hypot(dx,dy),fold=radius*7+.24*Math.sin(angle*5+radius*9)+.12*Math.sin(u*19-v*13);
-  const band=((fold%palette.length)+palette.length)%palette.length,index=Math.floor(band),mix=(1-Math.cos((band-index)*Math.PI))/2;
-  const a=palette[index],b=palette[(index+1)%palette.length],i=(y*w+x)*4;
-  const grain=(pixels[i]+pixels[i+1]+pixels[i+2])/(3*255),wash=1+.065*Math.sin(fold*Math.PI*2);
-  for(let channel=0;channel<3;channel++)pixels[i+channel]=Math.min(255,(a[channel]*(1-mix)+b[channel]*mix)*grain*wash);
+// Mottled blue dye with violet pooling, following the physical Zodiac box photos.
+function zodiacWoodCanvas(width, height, streaks, isWall = false) {
+ const [canvas, context] = woodCanvas(width, height, '#ede3db', '#cdbbb5', streaks);
+ const image = context.getImageData(0, 0, width, height);
+ const pixels = image.data;
+ const dyeNoise = woodNoise(211);
+ const detailNoise = woodNoise(73);
+ const blue = [53, 127, 194];
+ const violet = [105, 74, 162];
+ const clampUnit = value => Math.max(0, Math.min(1, value));
+
+ for (let y = 0; y < height; y++) {
+  for (let x = 0; x < width; x++) {
+   const u = x / width;
+   const v = y / height;
+   const broadWash = dyeNoise(u * 3.3 + 2, v * 2.7 + 4);
+   const fineWash = detailNoise(u * 7 + 5, v * 5 + 1);
+   const edgePooling = Math.pow(Math.max(Math.abs(u - .5), Math.abs(v - .5)) * 2, 3);
+   const purpleMix = clampUnit((broadWash - .28) * 2 + edgePooling * .4 + (isWall ? .38 : -.05));
+   const shade = .88 + fineWash * .22;
+   const index = (y * width + x) * 4;
+   const grain = (pixels[index] + pixels[index + 1] + pixels[index + 2]) / (3 * 255);
+   for (let channel = 0; channel < 3; channel++) {
+    const dye = blue[channel] * (1 - purpleMix) + violet[channel] * purpleMix;
+    pixels[index + channel] = Math.min(255, dye * grain * shade);
+   }
+  }
  }
- g.putImageData(image,0,0);return[canvas,g];
+ context.putImageData(image, 0, 0);
+ return [canvas, context];
 }
 // Floor + walls, rebuilt whenever the box changes shape
 const px=170;let floorMesh=null,wallMeshes=[],emblemImg=null;const emblemP=loadImg(TAROT?'tarot/floor.png':ART.emblem).then(i=>emblemImg=i);
-const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(ZODIAC?zodiacWoodCanvas(512,128,24)[0]:TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
+const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(ZODIAC?zodiacWoodCanvas(512,128,24,true)[0]:TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
 let rimMesh=null;
 function buildBoxMeshes(){
  if(floorMesh){scene.remove(floorMesh);floorMesh.geometry.dispose();floorMesh.material.map.dispose();floorMesh.material.dispose();}
@@ -463,7 +478,7 @@ function faceTex(face,kind){const[c,g]=face.color?woodCanvas(256,256,...face.col
  const t=new THREE.CanvasTexture(c);g.fillStyle='#5a3414';
  if(kind=='tarot'){if(face.key)loadImg(TART(face.key)).then(im=>{if(!im)return;const m=196,r=Math.min(m/im.width,m/im.height),w=im.width*r,h=im.height*r;g.globalAlpha=.9;for(let k=0;k<12;k++){const an=k*Math.PI/6;g.drawImage(im,128-w/2+Math.cos(an)*2.6,128-h/2+Math.sin(an)*2.6,w,h);}g.drawImage(im,128-w/2,128-h/2,w,h);g.globalAlpha=1;t.needsUpdate=true;});return t;}
  if(kind=='sym'&&!face.key){}
- else if(kind=='sym'){loadImg(ART[face.key]).then(im=>{if(im){g.globalAlpha=.88;g.drawImage(im,38,38,180,180);g.globalAlpha=1;}else{g.font='600 40px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,130);}t.needsUpdate=true;});}
+ else if(kind=='sym'){loadImg(ART[face.key]).then(im=>{if(im){g.globalAlpha=.88;const inset=ZODIAC?26:38;g.drawImage(im,inset,inset,256-inset*2,256-inset*2);g.globalAlpha=1;}else{g.font='600 40px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,130);}t.needsUpdate=true;});}
  else{const fp=(document.fonts&&document.fonts.load)?document.fonts.load('600 100px Figtree').catch(()=>{}):Promise.resolve();fp.then(()=>{g.font='600 100px Figtree, sans-serif';const w=g.measureText(face.label).width,fs=Math.min(120,Math.floor(100*198/w));g.font='600 '+fs+'px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,134);t.needsUpdate=true;});}
  return t;}
 // Rounded die: subdivided cube with each vertex pushed onto a rounded shell
