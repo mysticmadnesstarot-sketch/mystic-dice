@@ -19,12 +19,12 @@ function zodiacPrompt() {
 ORIENTATION. The upright floor is wider than it is tall, with two parallel engraved grid lines running top to bottom and a crossing line running left to right. Report "lines" as "vertical" or "horizontal" for the parallel lines as photographed, and "floor" as "wide" or "tall". If visible, the hinge/lid attachment edge marks the top of a solid box. Report that edge as "head": "top", "right", "bottom", "left", or "hidden" when it cannot be established. Report "eyeTop": "unknown". Measure positions as photographed; the app handles rotation.
 
 DICE. Six natural wood word dice use these words: ${WORDS}.
-Four colored symbol dice each have four engraved faces and two blanks:
-- Blue: Water (a curling wave), Cancer (two opposing curls resembling 69), Virgo (an m-like glyph with an inward loop), Scorpio (an m-like glyph ending in an outward arrow).
-- Magenta: Fire (a flame), Libra (a rising arc over a horizontal line), Sagittarius (a diagonal arrow crossed by a short line), Aquarius (two zigzag waves).
-- Lavender: Air (wind curls), Leo (a curl with a small loop), Capricorn (a hooked n-like glyph with a loop), Pisces (two opposing curves linked across the middle).
-- Gray: Earth (a sprouting plant), Gemini (two vertical lines joined at top and bottom), Aries (curved ram horns), Taurus (a circle with horns).
-Read rotated engravings by their shape. Each visible symbol must belong to a different die. For words, "kind" is "word"; for symbols and blank colored faces, it is "symbol". A blank face is "blank".
+Four symbol dice are all stained the same general blue to match the box. Each has four engraved faces and two blanks. Identify the die by its symbols, using these groups:
+- Die 1: Water (a curling wave), Cancer (two opposing curls resembling 69), Virgo (an m-like glyph with an inward loop), Scorpio (an m-like glyph ending in an outward arrow).
+- Die 2: Fire (a flame), Libra (a rising arc over a horizontal line), Sagittarius (a diagonal arrow crossed by a short line), Aquarius (two zigzag waves).
+- Die 3: Air (wind curls), Leo (a curl with a small loop), Capricorn (a hooked n-like glyph with a loop), Pisces (two opposing curves linked across the middle).
+- Die 4: Earth (a sprouting plant), Gemini (two vertical lines joined at top and bottom), Aries (curved ram horns), Taurus (a circle with horns).
+Read rotated engravings by their shape. Each visible symbol must belong to a different die. For words, "kind" is "word"; for symbols and blank blue faces, it is "symbol". A blank face is "blank".
 
 Return each die's top face and its center position on the inner floor. x goes from 0 at the photo's left inner wall to 1 at its right inner wall. y goes from 0 at the photo's top inner wall to 1 at its bottom inner wall. Outside dice may have coordinates below 0 or above 1 and "outside": true. Flag stacked, tilted and uncertain faces. Return only JSON with this shape:
 {"lines":"vertical","floor":"wide","head":"hidden","eyeTop":"unknown","dice":[{"face":"Cancer","kind":"symbol","x":0.5,"y":0.5,"stacked":false,"tilted":false,"outside":false,"unsure":false}]}
