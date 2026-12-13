@@ -218,6 +218,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 <input id="phEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" maxlength="254" aria-label="Your email">
 <label class="rchk"><input id="phOpt" type="checkbox"> Send me new releases and the occasional cast</label>
 <button type="button" class="rcont" id="rGo" disabled>Continue</button></div>
+<p class="ralt" id="phOr" hidden>- or -</p>
 <label class="rbig" id="phPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast<input id="phFile" type="file" accept="image/*"></label>
 <pre id="phDbg" hidden style="white-space:pre-wrap;font:11px/1.4 ui-monospace,monospace;color:#9fd29a;background:#0006;padding:8px;border-radius:8px;margin:10px 0 0;text-align:left"></pre><p class="rtip" id="phTip" hidden>Turn any upside-down dice so their words and symbols sit the right way up, then shoot from straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
 <p class="rmsg" id="phMsg" role="status" hidden></p>
@@ -237,7 +238,8 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .rlink{background:none;border:0;color:var(--soft);font:13px Figtree,sans-serif;text-decoration:underline;cursor:pointer;align-self:center;padding:4px}
 .realc.has-email{background:none;border:0;padding:0}
 body:not(.has-reading) .lens{display:none!important}
-#readingBudget{margin:8px 0 12px;font:14px/1.45 Figtree,sans-serif;color:var(--soft)}
+#readingBudget{margin:14px 0 18px;width:100%;text-align:center;font:14px/1.45 Figtree,sans-serif;color:var(--soft)}
+.ralt{margin:4px 0;text-align:center;color:var(--soft);font-size:14px}.ralt[hidden]{display:none}
 body:not(.ai-out).has-reading #real,body:not(.ai-out).await-read #real{display:none}
 </style>
 <p id="readingBudget" role="status" aria-live="polite">AI readings reset daily.</p>
@@ -787,8 +789,8 @@ let readingBudget=null;
 const budgetEl=document.getElementById('readingBudget');
 function paintBudget(j){
  if(j&&Number.isFinite(j.left)&&Number.isFinite(j.limit))readingBudget=j;
- const b=readingBudget,unlimited=b&&b.limit>=50,out=b&&b.left<=0;
- budgetEl.textContent=!b?'AI readings reset daily.':unlimited?'AI readings: unlimited on dev':out?'No AI readings left today. More tomorrow.':`${b.left} of ${b.limit} AI readings left today`;
+ const b=readingBudget,out=b&&b.left<=0;
+ budgetEl.textContent=!b?'AI readings reset daily.':out?'No AI readings left today. More tomorrow.':`${b.left} of ${b.limit} AI readings left today`;
  if(b){try{if(out)localStorage.setItem('mmtc-ai-out',new Date().toDateString());else localStorage.removeItem('mmtc-ai-out');}catch(e){}
  document.body.classList.toggle('ai-out',out);readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}
 }
@@ -812,7 +814,7 @@ if(!window.claude)sampleFn={json:async(prompt,{signal}={})=>{
  if(!r.ok)throw new Error('reading '+r.status);const j=await r.json();if(!j||!j.reading)throw new Error('empty');readingInfo=j;paintBudget(j);
  if(j.mode!=='ai'){const er=new Error(j.reason||'unavailable');er.code=j.reason=='limit'?'limit':'unavailable';if(er.code=='limit')aiOut(true);throw er;}return j.reading;}};
 // today's deep readings are used up: remembered for the day so the Read button can say so
-function aiOut(set){const d=new Date().toDateString();try{if((localStorage.getItem('mmtc-email')||'').toLowerCase()==='aaa'){localStorage.removeItem('mmtc-ai-out');return false;}if(set)localStorage.setItem('mmtc-ai-out',d);return localStorage.getItem('mmtc-ai-out')===d;}catch(e){return false;}}
+function aiOut(set){const d=new Date().toDateString();try{if(set)localStorage.setItem('mmtc-ai-out',d);return localStorage.getItem('mmtc-ai-out')===d;}catch(e){return false;}}
 function outMsg(code){loading(false);storyBody.hidden=false;storyBody.innerHTML=code=='limit'?`<p class="outmsg"><b>No readings remaining today.</b> Each one is written fresh for your cast, so they're limited to ${readingInfo&&readingInfo.limit||3} a day. Your box is ready again tomorrow, and you can keep casting and exploring the dice anytime.</p>`:`<p class="outmsg"><b>The reading didn't come through.</b> Give it a moment, then cast again.</p>`;}
 function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
 // The breakdown's sections; each becomes a header over Claude's reading of that part of the field
@@ -995,13 +997,13 @@ arrange();
 
 // ---------- Your real box: email once, then a photo of a real cast sets the same dice here and the usual reading takes over ----------
 {const card=document.getElementById('real'),step=document.getElementById('rStep'),em=document.getElementById('phEmail'),opt=document.getElementById('phOpt'),go=document.getElementById('rGo'),pick=document.getElementById('phPick'),file=document.getElementById('phFile'),tip=document.getElementById('phTip'),msg=document.getElementById('phMsg'),chg=document.getElementById('rChange');
- const ok=v=>{v=String(v||'').trim();return v.toLowerCase()==='aaa'||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);}, // "aaa" = Matthew's tester pass
+ const ok=v=>{v=String(v||'').trim();return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);},
   say=t=>{msg.textContent=t||'';msg.hidden=!t;if(t)setTimeout(()=>{try{msg.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}},350);};
  let email='';try{email=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
  const dbg=document.getElementById('phDbg');window.paintTrace=()=>{const on=false;dbg.hidden=!on;if(on)try{dbg.textContent='Tester trace:\n'+JSON.parse(localStorage.getItem('mmtc-trace')||'[]').join('\n');}catch(e){}};
- const show=()=>{const has=ok(email);setTimeout(paintTrace,0);step.hidden=has;pick.hidden=!has;tip.hidden=!has;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
+ const show=()=>{const has=ok(email);setTimeout(paintTrace,0);step.hidden=has;pick.hidden=!has;document.getElementById('phOr').hidden=!has;tip.hidden=!has;chg.hidden=!has;card.classList.toggle('has-email',has);};
  em.value=email;em.addEventListener('input',()=>{go.disabled=!ok(em.value);say('');});go.disabled=!ok(em.value);
- const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}show();if(email.toLowerCase()==='aaa'&&document.body.classList.contains('await-read')){aiOut();document.body.classList.remove('ai-out');readBtn.disabled=false;readBtn.textContent='Read my cast';}};
+ const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}show();};
  const top=()=>{if(ok(email))try{scrollTo({top:0,behavior:'smooth'});}catch(e){scrollTo(0,0);}};go.addEventListener('click',()=>{done();top();});em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();em.blur();done();top();}});
  chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;show();em.focus();});
  show();
