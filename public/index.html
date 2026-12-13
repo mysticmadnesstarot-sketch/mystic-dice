@@ -501,6 +501,12 @@ function faceTex(face,kind){
   edgeWash.addColorStop(.55,'rgba('+stain+',.65)');
   edgeWash.addColorStop(1,'rgba('+edge+',.98)');
   g.fillStyle=edgeWash;g.fillRect(0,0,256,256);
+ }else if(!symbolFace){
+  const honeyEdge=g.createRadialGradient(128,128,62,128,128,166);
+  honeyEdge.addColorStop(0,'rgba(173,112,42,0)');
+  honeyEdge.addColorStop(.6,'rgba(173,112,42,.04)');
+  honeyEdge.addColorStop(1,'rgba(173,112,42,.18)');
+  g.fillStyle=honeyEdge;g.fillRect(0,0,256,256);
  }
  const t=new THREE.CanvasTexture(c);g.fillStyle='#5a3414';
  if(kind=='tarot'){if(face.key)loadImg(TART(face.key)).then(im=>{if(!im)return;const m=196,r=Math.min(m/im.width,m/im.height),w=im.width*r,h=im.height*r;g.globalAlpha=.9;for(let k=0;k<12;k++){const an=k*Math.PI/6;g.drawImage(im,128-w/2+Math.cos(an)*2.6,128-h/2+Math.sin(an)*2.6,w,h);}g.drawImage(im,128-w/2,128-h/2,w,h);g.globalAlpha=1;t.needsUpdate=true;});return t;}
