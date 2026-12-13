@@ -120,6 +120,7 @@ return async (req, context) => {
   if (req.method === 'GET') {
     const host = new URL(req.url).hostname;
     const limit = host.startsWith('test-preview.') ? 1e9 : AI_LIMIT;
+    if (limit >= 1e9) return Response.json({ limit, left: limit }, { headers: { 'Cache-Control': 'no-store' } });
     let used = 0;
     try { used = Number(await getStore({ name: 'reading-limits', consistency: 'strong' }).get(await visitorKey(context.ip))) || 0; } catch {
       return Response.json({ error: 'Reading count unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
