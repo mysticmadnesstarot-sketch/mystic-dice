@@ -33,7 +33,6 @@ h1,h2{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0
 </style>
 <style>
 :root.zodiac{--accent:#c4b3ed;--accentDeep:#75609d;--onAccent:#21182f;--accentInk:#21182f}
-:root.zodiac #howto .htxt{bottom:28%}
 @media(max-width:380px){.sitebar{gap:8px}.sets{width:190px}.set{padding:0 4px;font-size:12px}}
 </style></head>
 <body>
@@ -464,8 +463,8 @@ function buildBoxMeshes(){
   [-1,1].forEach(s=>{const x=cx+s*P(VX);g.beginPath();g.moveTo(x,cy-P(VL));g.lineTo(x,cy-P(dy));g.moveTo(x,cy+P(dy));g.lineTo(x,cy+P(VL));g.stroke();});
   g.lineWidth=P(.09);g.beginPath();g.arc(cx,cy,P(CR),0,7);g.stroke();
   if(ZODIAC&&moonRingImg){
-   const size=P(3.4);
-   g.save();g.translate(cx,cy);g.rotate(126*Math.PI/180);g.globalAlpha=.92;
+   const size=P(4.2);
+   g.save();g.translate(cx,cy);g.globalAlpha=.92;
    g.drawImage(moonRingImg,-size/2,-size/2,size,size);g.restore();
   }
   if(emblemImg){const d=P(CR*1.86);g.globalAlpha=.92;g.drawImage(emblemImg,cx-d/2,cy-d/2,d,d);g.globalAlpha=1;}
