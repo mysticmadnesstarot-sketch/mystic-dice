@@ -245,7 +245,7 @@ body:not(.has-reading) #readingBudget{text-align:center;margin:14px 0 18px}
 body:not(.ai-out).has-reading #real,body:not(.ai-out).await-read #real{display:none}
 </style>
 
-<div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p id="readingBudget" role="status" aria-live="polite">Checking readings remaining…</p></div>
+<div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="readingTitle" hidden></h2><p id="readingBudget" role="status" aria-live="polite">Checking readings remaining…</p></div>
 <script>
 // Start the allowance check before loading the 3D scene.
 window.mmtcReadingCount=fetch('/api/reading',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -272,6 +272,11 @@ window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget
 .lens{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 10px;margin:0 0 14px;font-size:14px;color:var(--soft)}
 .lens>label{grid-column:1;grid-row:1}.lens .lsel{grid-column:1;grid-row:2}.lens #readingBudget{grid-column:1;grid-row:3;margin-top:8px}.lens #readBtn{grid-column:1;grid-row:4;margin:0}
 @media (min-width:560px){.lens{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.lens>label{grid-column:1;grid-row:1}.lens #readingBudget{grid-column:2;grid-row:1;margin:0;align-self:end}.lens .lsel{grid-column:1;grid-row:2}.lens #readBtn{grid-column:2;grid-row:2;min-height:48px;height:100%;padding:0 12px;white-space:nowrap}body:not(.await-read) .lens .lsel{grid-column:1/-1}}
+
+#readingTitle{margin:0;font:600 21px/1.35 Cinzel,Georgia,serif;color:var(--ink)}
+body.reading-complete .lens{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+body.reading-complete .lens>label,body.reading-complete .lens .lsel{display:none}
+body.reading-complete .lens #readingBudget{width:auto;margin:0}
 
 .lsel{position:relative;flex:1}.lsel select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 40px 0 14px}
 .lsel svg{position:absolute;right:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;color:var(--soft)}
@@ -788,7 +793,7 @@ const readBtn=document.createElement('button');readBtn.id='readBtn';readBtn.type
 
 addEventListener('pointerdown',()=>{try{const d=document,el=d.documentElement;if(LAND.matches&&!d.fullscreenElement&&!d.webkitFullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el,{navigationUI:'hide'});}}catch(e){}},{capture:true});
 document.querySelector('.lens').appendChild(readBtn);
-function openReadGate(){readTok++;readGate=new Promise(r=>{readOpen=r;});document.body.classList.add('await-read');if(typeof readBtn!='undefined'){const out=!window.claude&&aiOut();document.body.classList.toggle('ai-out',out);readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}}
+function openReadGate(){document.body.classList.remove('reading-complete');document.getElementById('readingTitle').hidden=true;readTok++;readGate=new Promise(r=>{readOpen=r;});document.body.classList.add('await-read');if(typeof readBtn!='undefined'){const out=!window.claude&&aiOut();document.body.classList.toggle('ai-out',out);readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}}
 function closeReadGate(){if(document.body.classList.contains('await-read')){readTok++;document.body.classList.remove('await-read');const r=readOpen;readOpen=null;r&&r();}}
 readBtn.addEventListener('click',()=>{if(!lastStory)return;document.body.classList.remove('await-read');startMarks(lastStory.targets||[]);const r=readOpen;readOpen=null;r&&r();});
 // ---------- The meaning: a synthesis of the whole cast, written by Claude ----------
@@ -825,7 +830,7 @@ if(!window.claude)sampleFn={json:async(prompt,{signal}={})=>{
 // today's deep readings are used up: remembered for the day so the Read button can say so
 function aiOut(set){const d=new Date().toDateString();try{if(set)localStorage.setItem('mmtc-ai-out',d);return localStorage.getItem('mmtc-ai-out')===d;}catch(e){return false;}}
 function outMsg(code){loading(false);storyBody.hidden=false;storyBody.innerHTML=code=='limit'?`<p class="outmsg"><b>No readings remaining today.</b> Each one is written fresh for your cast, so they're limited to ${readingInfo&&readingInfo.limit||3} a day. Your box is ready again tomorrow, and you can keep casting and exploring the dice anytime.</p>`:`<p class="outmsg"><b>The reading didn't come through.</b> Give it a moment, then cast again.</p>`;}
-function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
+function resetMeaning(){document.body.classList.remove('reading-complete');document.getElementById('readingTitle').hidden=true;if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
 // The breakdown's sections; each becomes a header over Claude's reading of that part of the field
 function buildSections(){const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[],names=a=>list(a.map(r=>esc(r.face.label)));
  const center=res.filter(r=>r.zone.key=='circle');
@@ -861,8 +866,8 @@ function paintAI(){if(!lastAI)return;emojiText(mOut,lastAI.summary||'');mBox.hid
 const loader=document.getElementById('loader'),ldTxt=document.getElementById('ldTxt'),storyBody=document.getElementById('storyBody');
 document.getElementById('ldImg').src=TAROT?'tarot/sun.png':(ART.emblem||'');
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
-function loading(on){loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
-function reveal(){loading(false);if(window.offerApp)setTimeout(window.offerApp,2500);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
+function loading(on){document.getElementById('lensSel').disabled=on;loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
+function reveal(){loading(false);const title=document.getElementById('readingTitle');title.textContent=FRAMES[frame].join(' · ');title.hidden=false;document.body.classList.add('reading-complete');if(window.offerApp)setTimeout(window.offerApp,2500);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
 async function runMeaning(){if(!sampleFn||!lastStory)return;const gateToken=readTok;await readGate;if(gateToken!==readTok)return;if(!window.claude&&aiOut())return;
  resetMeaning();mBox.hidden=true;mOut.textContent='';storyBody.hidden=true;loading(true);
  mAbort=new AbortController();const sig=mAbort.signal,q=qIn.value.trim(),secs=buildSections();
