@@ -237,18 +237,20 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .rtip,.rmsg{margin:0;text-align:center;font-size:13.5px;color:var(--soft)}.rmsg{font-weight:600;color:var(--ink);font-size:15px}.rtip[hidden],.rmsg[hidden],.rlink[hidden]{display:none}
 .rlink{background:none;border:0;color:var(--soft);font:13px Figtree,sans-serif;text-decoration:underline;cursor:pointer;align-self:center;padding:4px}
 .realc.has-email{background:none;border:0;padding:0}
-body:not(.has-reading) .lens{display:none!important}
-#readingBudget{margin:14px 0 18px;width:100%;text-align:center;font:14px/1.45 Figtree,sans-serif;color:var(--soft)}
+body:not(.has-reading) .lens{display:block!important}
+body:not(.has-reading) .lens>:not(#readingBudget){display:none!important}
+body:not(.has-reading) #readingBudget{text-align:center;margin:14px 0 18px}
+#readingBudget{margin:0;width:100%;text-align:right;font:14px/1.45 Figtree,sans-serif;color:var(--soft)}
 .ralt{margin:4px 0;text-align:center;color:var(--soft);font-size:14px}.ralt[hidden]{display:none}
 body:not(.ai-out).has-reading #real,body:not(.ai-out).await-read #real{display:none}
 </style>
-<p id="readingBudget" role="status" aria-live="polite">Checking readings remaining…</p>
+
+<div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p id="readingBudget" role="status" aria-live="polite">Checking readings remaining…</p></div>
 <script>
 // Start the allowance check before loading the 3D scene.
 window.mmtcReadingCount=fetch('/api/reading',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget');if(j&&Number.isFinite(j.left)&&Number.isFinite(j.limit))el.textContent=j.left>0?j.left+' of '+j.limit+' readings left today · Resets daily':'0 of '+j.limit+' readings left today · More tomorrow';else el.textContent='Reading count unavailable. Please refresh to check.';});
 </script>
-<div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <button id="showReading" type="button">Show reading</button>
 <section id="story" hidden>
 <style>
@@ -267,8 +269,10 @@ window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget
 <div id="storyBody"></div><button id="mBtn" hidden>Request another reading</button>
 </section>
 <style>
-.lens{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;color:var(--soft)}.lens #readBtn{flex-basis:100%;margin:4px 0 0}
-@media (min-width:560px){.lens{display:grid!important;grid-template-columns:max-content minmax(0,1fr);gap:6px 10px}.lens label{grid-column:1/-1}.lens #readBtn{margin:0;min-height:48px;height:100%;padding:0 12px;white-space:nowrap}body:not(.await-read) .lens .lsel{grid-column:1/-1}}
+.lens{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 10px;margin:0 0 14px;font-size:14px;color:var(--soft)}
+.lens>label{grid-column:1;grid-row:1}.lens .lsel{grid-column:1;grid-row:2}.lens #readingBudget{grid-column:1;grid-row:3;margin-top:8px}.lens #readBtn{grid-column:1;grid-row:4;margin:0}
+@media (min-width:560px){.lens{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.lens>label{grid-column:1;grid-row:1}.lens #readingBudget{grid-column:2;grid-row:1;margin:0;align-self:end}.lens .lsel{grid-column:1;grid-row:2}.lens #readBtn{grid-column:2;grid-row:2;min-height:48px;height:100%;padding:0 12px;white-space:nowrap}body:not(.await-read) .lens .lsel{grid-column:1/-1}}
+
 .lsel{position:relative;flex:1}.lsel select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 40px 0 14px}
 .lsel svg{position:absolute;right:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;color:var(--soft)}
 .frames{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--soft)}
