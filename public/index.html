@@ -486,13 +486,19 @@ buildBoxMeshes();
 const sunCamSize=()=>{const h=Math.max(6,IW/2+1);Object.assign(sun.shadow.camera,{left:-h,right:h,top:h,bottom:-h});sun.shadow.camera.updateProjectionMatrix();};sunCamSize();
 
 // Die faces
-function faceTex(face,kind){const[c,g]=face.color?woodCanvas(256,256,...face.color,10):kind=='sym'?woodCanvas(256,256,'#7cc276','#4f9a4f',10):woodCanvas(256,256,'#f0dcb6','#dcc092',14);
- if(ZODIAC&&kind==='sym'){
-  const edgeWash=g.createRadialGradient(128,128,55,128,128,164);
-  edgeWash.addColorStop(0,'rgba(40,65,168,0)');
-  edgeWash.addColorStop(.35,'rgba(40,65,168,.12)');
-  edgeWash.addColorStop(.72,'rgba(40,65,168,.62)');
-  edgeWash.addColorStop(1,'rgba(31,49,139,.92)');
+function faceTex(face,kind){
+ const symbolFace=kind==='sym';
+ const stainedColors=face.color||(symbolFace?['#50a34f','#2e7b3b']:['#f0dcb6','#dcc092']);
+ const woodColors=symbolFace&&face.key?['#e2d7b5','#c5c6a7']:stainedColors;
+ const[c,g]=woodCanvas(256,256,woodColors[0],woodColors[1],symbolFace?10:14);
+ if(symbolFace&&face.key){
+  const stain=ZODIAC?'35,92,138':'29,126,54';
+  const edge=ZODIAC?'25,71,116':'18,94,38';
+  const edgeWash=g.createRadialGradient(128,128,58,128,128,150);
+  edgeWash.addColorStop(0,'rgba('+stain+',0)');
+  edgeWash.addColorStop(.2,'rgba('+stain+',.1)');
+  edgeWash.addColorStop(.55,'rgba('+stain+',.65)');
+  edgeWash.addColorStop(1,'rgba('+edge+',.98)');
   g.fillStyle=edgeWash;g.fillRect(0,0,256,256);
  }
  const t=new THREE.CanvasTexture(c);g.fillStyle='#5a3414';
@@ -501,11 +507,33 @@ function faceTex(face,kind){const[c,g]=face.color?woodCanvas(256,256,...face.col
  else if(kind=='sym'){loadImg(ART[face.key]).then(im=>{if(im){g.globalAlpha=.88;const inset=ZODIAC?26:38;g.drawImage(im,inset,inset,256-inset*2,256-inset*2);g.globalAlpha=1;}else{g.font='600 40px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,130);}t.needsUpdate=true;});}
  else{const fp=(document.fonts&&document.fonts.load)?document.fonts.load('600 100px Figtree').catch(()=>{}):Promise.resolve();fp.then(()=>{g.font='600 100px Figtree, sans-serif';const w=g.measureText(face.label).width,fs=Math.min(120,Math.floor(100*198/w));g.font='600 '+fs+'px Figtree, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(face.label,128,134);t.needsUpdate=true;});}
  return t;}
-// Rounded die: subdivided cube with each vertex pushed onto a rounded shell
-function roundedBox(sz,r,seg){const g=new THREE.BoxGeometry(sz,sz,sz,seg,seg,seg),p=g.attributes.position,n=g.attributes.normal,h=sz/2-r,v=new THREE.Vector3(),c=new THREE.Vector3(),cl=x=>Math.max(-h,Math.min(h,x));
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);c.set(cl(v.x),cl(v.y),cl(v.z));v.sub(c);const d=v.length()?v.normalize():v;n.setXYZ(i,d.x,d.y,d.z);v.multiplyScalar(r).add(c);p.setXYZ(i,v.x,v.y,v.z);}
- p.needsUpdate=n.needsUpdate=true;return g;}
-const DIE_GEO=roundedBox(DS,DS*.17,8);
+// Broad, smooth shoulders match the sanded wooden dice in the product photos.
+function roundedBox(size, radius, segments) {
+ const geometry=new THREE.BoxGeometry(size,size,size,segments,segments,segments);
+ const positions=geometry.attributes.position;
+ const normals=geometry.attributes.normal;
+ const uv=geometry.attributes.uv;
+ const innerHalf=size/2-radius;
+ const vertex=new THREE.Vector3();
+ const core=new THREE.Vector3();
+ const clampAxis=value=>Math.max(-innerHalf,Math.min(innerHalf,value));
+
+ for(let i=0;i<positions.count;i++){
+  vertex.fromBufferAttribute(positions,i);
+  core.set(clampAxis(vertex.x),clampAxis(vertex.y),clampAxis(vertex.z));
+  vertex.sub(core).normalize();
+  normals.setXYZ(i,vertex.x,vertex.y,vertex.z);
+  vertex.multiplyScalar(radius).add(core);
+  positions.setXYZ(i,vertex.x,vertex.y,vertex.z);
+  // Keep the engraving clear of the wider rounded shoulders.
+  uv.setXY(i,(uv.getX(i)-.5)*1.12+.5,(uv.getY(i)-.5)*1.12+.5);
+ }
+ positions.needsUpdate=true;
+ normals.needsUpdate=true;
+ uv.needsUpdate=true;
+ return geometry;
+}
+const DIE_GEO=roundedBox(DS,DS*.26,16);
 const AX=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(a=>new THREE.Vector3(...a)); // BoxGeometry face order
 
 // Physics
@@ -520,7 +548,7 @@ plane([0,0,-ID/2],null,0);plane([0,0,ID/2],[0,1,0],Math.PI);const wallL=plane([-
 plane([0,8,0],[1,0,0],Math.PI/2);
 
 const dice=SET.dice.map(d=>{
- const mesh=new THREE.Mesh(DIE_GEO,d.faces.map(f=>new THREE.MeshStandardMaterial({map:faceTex(f,d.kind),roughness:.65})));
+ const mesh=new THREE.Mesh(DIE_GEO,d.faces.map(f=>new THREE.MeshStandardMaterial({map:faceTex(f,d.kind),roughness:.55})));
  mesh.castShadow=true;mesh.visible=false;scene.add(mesh);
  const body=new CANNON.Body({mass:1,material:mDie,shape:new CANNON.Box(new CANNON.Vec3(DS/2,DS/2,DS/2))});
  body.linearDamping=.1;body.angularDamping=.15;return{d,mesh,body,inWorld:false};});
