@@ -111,6 +111,15 @@ async function visitorKey(ip) {
 }
 
 export default async (req, context) => {
+  if (req.method === 'GET') {
+    const host = new URL(req.url).hostname;
+    const limit = host.startsWith('test-preview.') ? 1e9 : AI_LIMIT;
+    let used = 0;
+    try { used = Number(await getStore({ name: 'reading-limits', consistency: 'strong' }).get(await visitorKey(context.ip))) || 0; } catch {
+      return Response.json({ error: 'Reading count unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+    }
+    return Response.json({ limit, left: Math.max(0, limit - used) }, { headers: { 'Cache-Control': 'no-store' } });
+  }
   if (req.method !== 'POST') return new Response('', { status: 405 });
   let c;
   try { c = clean(await req.json()); } catch { return new Response('', { status: 400 }); }
@@ -134,3 +143,4 @@ export default async (req, context) => {
 };
 
 export const config = { path: '/api/reading' };
+
