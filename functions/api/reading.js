@@ -36,7 +36,7 @@ const dice = (a) => (Array.isArray(a) ? a.slice(0, 14).map((d) => ({ label: S(d 
 const groupsOf = (a) => (Array.isArray(a) ? a.slice(0, 14).map(dice) : []);
 function clean(b) {
   return {
-    set: ['arcane', 'tarot', 'zodiac'].includes(b.set) ? b.set : 'arcane', tester: String(b.pass || '').toLowerCase() === 'aaa', q: S(b.q, 200), frame: (Array.isArray(b.frame) ? b.frame : ['Past', 'Present', 'Future']).slice(0, 3).map((x) => S(x, 20)),
+    set: ['arcane', 'tarot', 'zodiac'].includes(b.set) ? b.set : 'arcane', q: S(b.q, 200), frame: (Array.isArray(b.frame) ? b.frame : ['Past', 'Present', 'Future']).slice(0, 3).map((x) => S(x, 20)),
     castText: S(b.castText, 4000),
     sections: (Array.isArray(b.sections) ? b.sections : []).slice(0, 10).map((x) => ({ id: S(x && x.id, 20), title: S(x && x.title, 80), plain: S(x && x.plain, 400) })),
     center: dice(b.center), groups: groupsOf(b.groups), cols: [0, 1, 2].map((i) => dice(b.cols && b.cols[i])),
@@ -119,10 +119,9 @@ async function visitorKey(ip) {
 return async (req, context) => {
   if (req.method === 'GET') {
     const host = new URL(req.url).hostname;
-    const limit = host.startsWith('test-preview.') ? 1e9 : AI_LIMIT;
-    if (limit >= 1e9) return Response.json({ limit, left: limit }, { headers: { 'Cache-Control': 'no-store' } });
+    const limit = AI_LIMIT;
     let used = 0;
-    try { used = Number(await getStore({ name: 'reading-limits', consistency: 'strong' }).get(await visitorKey(context.ip))) || 0; } catch {
+    try { used = Number(await getStore({ name: 'reading-limits', consistency: 'strong' }).get((host.startsWith('test-preview.') ? 'preview:' : '') + await visitorKey(context.ip))) || 0; } catch {
       return Response.json({ error: 'Reading count unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
     }
     return Response.json({ limit, left: Math.max(0, limit - used) }, { headers: { 'Cache-Control': 'no-store' } });
@@ -132,12 +131,12 @@ return async (req, context) => {
   try { c = clean(await req.json()); } catch { return new Response('', { status: 400 }); }
   if (!c.sections.length) return new Response('', { status: 400 });
   const key = Netlify.env.get('ANTHROPIC_API_KEY');
-  // the dev copy (test-preview.*) has no daily limit; the live site keeps it
+  // Preview uses the normal allowance, with a separate counter from the live site.
   let host = '';
   try { host = new URL(req.url).hostname; } catch {}
-  const AI_PER_DAY = (host.startsWith('test-preview.') || c.tester) ? 1e9 : AI_LIMIT; // the aaa tester pass is unlimited too
+  const AI_PER_DAY = AI_LIMIT;
   let store = null, k = null, used = 0;
-  try { store = getStore({ name: 'reading-limits', consistency: 'strong' }); k = await visitorKey(context.ip); used = Number(await store.get(k)) || 0; } catch { store = null; }
+  try { store = getStore({ name: 'reading-limits', consistency: 'strong' }); k = (host.startsWith('test-preview.') ? 'preview:' : '') + await visitorKey(context.ip); used = Number(await store.get(k)) || 0; } catch { store = null; }
   if (key && used < AI_PER_DAY) {
     try {
       let reading;
