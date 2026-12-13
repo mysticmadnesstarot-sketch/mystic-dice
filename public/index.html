@@ -489,7 +489,8 @@ const sunCamSize=()=>{const h=Math.max(6,IW/2+1);Object.assign(sun.shadow.camera
 function faceTex(face,kind){
  const symbolFace=kind==='sym';
  const stainedColors=face.color||(symbolFace?['#50a34f','#2e7b3b']:['#f0dcb6','#dcc092']);
- const woodColors=symbolFace&&face.key?['#e2d7b5','#c5c6a7']:stainedColors;
+ const centerTint=ZODIAC?['#c0d1d9','#a5bbc7']:['#cad8b1','#b1c597'];
+ const woodColors=symbolFace&&face.key?centerTint:stainedColors;
  const[c,g]=woodCanvas(256,256,woodColors[0],woodColors[1],symbolFace?10:14);
  if(symbolFace&&face.key){
   const stain=ZODIAC?'35,92,138':'29,126,54';
