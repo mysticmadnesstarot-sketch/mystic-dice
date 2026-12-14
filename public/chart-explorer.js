@@ -187,6 +187,7 @@ function updateHeading() {
  $('birth-actions').hidden=!natalReference();
  $('view-tag').textContent=state.view==='earth'?'Zodiac directions':'Local horizon';
  $('view-angle').disabled=state.view==='horizon';
+ $('show-artwork').disabled=state.view==='horizon';
  $('chart-key').textContent=natalReference()&&!isBirthMoment()?'Outer planet ring = selected sky · inner muted symbols = birth placements':'';
  $('sky-caption').textContent=state.view==='horizon'?'Eastern sky · the ASC marker is where the zodiac meets this horizon. Planet positions are geocentric.':'Constellation stars use catalogue coordinates; illustrations are symbolic overlays. Tropical signs are a separate reference. Sizes and distances are illustrative.';
 }

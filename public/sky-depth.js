@@ -72,10 +72,11 @@ function draw({ctx:c,w,h,state,visible,colors,signs}){
   const boxW=Math.max(width,height*natural),boxH=boxW/natural;
   c.save();c.globalAlpha=.2;c.drawImage(im,(set.minX+set.maxX-boxW)/2,(set.minY+set.maxY-boxH)/2,boxW,boxH);c.restore();
  }
+ const labeled=sets.filter(s=>s.feature.id!=='Oph').sort((a,b)=>Math.abs((a.minX+a.maxX)/2-w/2)-Math.abs((b.minX+b.maxX)/2-w/2)).slice(0,2);
  for(const set of sets){
   for(const l of set.lines){for(let i=1;i<l.length;i++){const a=project(l[i-1].lon,l[i-1].lat),b=project(l[i].lon,l[i].lat);if(a.front&&b.front)segment(c,a,b,'#c3b2e977',.8);}}
   for(const at of set.xs){if(!at.front)continue;c.beginPath();c.arc(at.x,at.y,1.4,0,Math.PI*2);c.fillStyle='#faf6ff';c.shadowColor='#e6d6ff';c.shadowBlur=5;c.fill();c.shadowBlur=0;}
-  label(c,NAMES[set.feature.id]+' · constellation',(set.minX+set.maxX)/2,Math.max(15,set.minY-17),9,'#b6a8d1');
+  if(labeled.includes(set))label(c,NAMES[set.feature.id],Math.max(38,Math.min(w-38,(set.minX+set.maxX)/2)),Math.max(58,set.minY-17),10,'#c1b3d7');
  }
  // Tropical sign boundaries are a separate longitude reference beneath the constellations.
  for(let i=0;i<=72;i++){const a=project(i*5,0),b=project(i*5+5,0);if(a.front&&b.front)segment(c,a,b,'#b5a0db33',.7);}
