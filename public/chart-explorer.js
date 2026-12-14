@@ -62,7 +62,7 @@ bodyThemes['North Node']=['development and unfamiliar territory','In many modern
 bodyThemes['South Node']=['familiar patterns and release','In many modern readings, this point is associated with familiar habits and experience. It is opposite the North Node.'];
 const state = {
  mode:'collective', view:'earth', time:new Date(), place:null, natal:null,
- selected:0, selectedAspect:null, angle:0, names:true, aspects:true,
+ selected:0, selectedAspect:null, angle:0, names:false, artwork:true, aspects:true,
  sky:[], birth:[], asc:null, birthAsc:null, revealed:null, timer:null, walkthrough:false
 };
 let skyTargets=[], wheelTargets=[], wheelGeometry=null;
@@ -178,7 +178,7 @@ function localToInstant(date,time,zone,override) {
  if(candidates.length>1)throw Error('That time occurs twice during a clock change. Add the recorded UTC offset below.');
  return candidates[0];
 }
-function contextZone() {return natalReference()?state.natal.place.zone:state.place?.zone||'UTC';}
+function contextZone() {return state.mode==='collective'?'UTC':natalReference()?state.natal.place.zone:state.place?.zone||'UTC';}
 function updateHeading() {
  const zone=contextZone();
  $('moment-label').textContent=new Intl.DateTimeFormat(undefined,{timeZone:zone,month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(state.time);
@@ -187,8 +187,8 @@ function updateHeading() {
  $('birth-actions').hidden=!natalReference();
  $('view-tag').textContent=state.view==='earth'?'Zodiac directions':'Local horizon';
  $('view-angle').disabled=state.view==='horizon';
- $('chart-key').textContent=natalReference()&&!isBirthMoment()?'Filled markers = selected sky · outlined markers = birth placements':'';
- $('sky-caption').textContent=state.view==='horizon'?'Eastern sky · the ASC marker is where the zodiac meets this horizon. Planet positions are geocentric.':'Schematic zodiac directions from Earth · distance and size are illustrative. Turn the view to inspect another direction.';
+ $('chart-key').textContent=natalReference()&&!isBirthMoment()?'Outer planet ring = selected sky · inner muted symbols = birth placements':'';
+ $('sky-caption').textContent=state.view==='horizon'?'Eastern sky · the ASC marker is where the zodiac meets this horizon. Planet positions are geocentric.':'Constellation stars use catalogue coordinates; illustrations are symbolic overlays. Tropical signs are a separate reference. Sizes and distances are illustrative.';
 }
 function refresh(recalculate=true) {
  if(!window.Astronomy)return;
@@ -286,77 +286,90 @@ function drawWheel() {
  const {ctx,w}=prepareCanvas('wheel'),cx=w/2,cy=w/2,r=w*.465,asc=chartAsc();
  const rotation=asc===null?0:asc;
  const pos=(lon,radius)=>{const a=(180-(lon-rotation))*DEG;return {x:cx+radius*Math.cos(a),y:cy+radius*Math.sin(a)};};
+ const circle=(rad,color,width=1)=>{ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();};
  wheelTargets=[];wheelGeometry={cx,cy,r};
- const houseStart=asc===null?null:signOf(asc)*30;
- for(let i=0;i<12;i++){
-  const start=i*30,a=pos(start,r*.84),b=pos(start,r);
-  line(ctx,a,b,'#bca4db55');
-  const middle=pos(start+15,r*.92);
-  text(ctx,state.names?SIGNS[i].slice(0,3):GLYPHS[i]+'\uFE0E',middle.x,middle.y,state.names?11:17,'#ded0e7');
-  if(houseStart!==null){
-   const boundary=houseStart+i*30,inner=pos(boundary,r*.18),outer=pos(boundary,r*.82);
-   line(ctx,inner,outer,'#d4bf8f44');
-   const center=pos(boundary+15,r*.74);text(ctx,String(i+1),center.x,center.y,12,'#d7b87d');
-   wheelTargets.push({...center,type:'house',index:i});
-  }
-  wheelTargets.push({...middle,type:'sign',index:i});
+ ctx.fillStyle='#08090c';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+ for(let degree=0;degree<360;degree++){
+  const a=pos(degree,r*.83),b=pos(degree,r*(degree%10===0?.865:degree%5===0?.853:.842));
+  line(ctx,a,b,degree%5===0?'#c9c1d488':'#b7acc344',degree%5===0?.8:.5);
  }
- for(const radius of [r,r*.84,r*.18]){ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.strokeStyle='#ba9fd15c';ctx.lineWidth=1;ctx.stroke();}
- const targets=[];
- state.sky.forEach(p=>{
-  if(!visible(p))return;
-  const close=state.sky.filter(q=>q.i<p.i&&Math.abs(signed(p.lon-q.lon))<8).length;
-  targets[p.i]=pos(p.lon,r*(.55-.075*(close%3)));
+ for(let i=0;i<12;i++){
+  const boundary=i*30;
+  line(ctx,pos(boundary,r*.83),pos(boundary,r),'#b4a8c688');
+  const label=pos(boundary+15,r*.928);
+  text(ctx,state.names?SIGNS[i].slice(0,3):GLYPHS[i]+'\uFE0E',label.x,label.y,state.names?Math.max(10,w*.028):Math.max(18,w*.052),'#ece8f0');
+  wheelTargets.push({...label,type:'sign',index:i});
+ }
+ if(asc!==null){
+  const beginning=signOf(asc)*30;
+  for(let i=0;i<12;i++){
+   const boundary=beginning+i*30;
+   line(ctx,pos(boundary,r*.45),pos(boundary,r*.83),'#a297b25c',.7);
+   const label=pos(boundary+15,r*.515);
+   text(ctx,String(i+1),label.x,label.y,Math.max(10,w*.027),'#b9afc8');
+   wheelTargets.push({...label,type:'house',index:i});
+  }
+ }
+ circle(r,'#c8bdcfaa',1.1);circle(r*.83,'#c8bdcf99');circle(r*.45,'#9688a155',.7);
+ const planets=state.sky.filter(visible);
+ // Spread labels, retaining a leader to each planet's exact degree.
+ const layout=planets.map(p=>({p,lon:norm(p.lon)})).sort((a,b)=>a.lon-b.lon);
+ if(layout.length){
+  let gap=-1,cut=0;
+  layout.forEach((a,i)=>{const d=norm(layout[(i+1)%layout.length].lon-a.lon);if(d>gap){gap=d;cut=(i+1)%layout.length;}});
+  const sorted=layout.slice(cut).concat(layout.slice(0,cut));let previous=-Infinity;
+  for(let i=0;i<sorted.length;i++){let exact=sorted[i].lon;if(i&&exact<sorted[i-1].exact)exact+=360;while(exact<previous-180)exact+=360;sorted[i].exact=exact;sorted[i].labelLon=Math.max(exact,previous+12);previous=sorted[i].labelLon;}
+  for(let i=sorted.length-2;i>=0;i--)sorted[i].labelLon=Math.min(sorted[i].labelLon,sorted[i+1].labelLon-12);
+  const shift=sorted.reduce((s,a)=>s+(a.labelLon-a.exact),0)/sorted.length;sorted.forEach(a=>a.labelLon-=shift);
+ }
+ const transit=natalReference()&&!isBirthMoment()&&!state.walkthrough;
+ const aspectPosition=p=>pos(p.lon,r*.445);
+ if(state.aspects){
+  const aspects=state.selectedAspect?[state.selectedAspect]:connections().filter(a=>!state.walkthrough||(!a.personal&&visible(state.sky[a.i])&&visible(state.sky[a.j])));
+  aspects.forEach(a=>{
+   const p=state.sky[a.i],q=a.personal?state.birth[a.j]:state.sky[a.j];
+   if(!visible(p)||(!a.personal&&!visible(q)))return;
+   const color=a.angle===90||a.angle===180?'#d98d9b88':a.angle===0?'#c4b4df77':'#95b5d788';
+   line(ctx,aspectPosition(p),aspectPosition(q),state.selectedAspect?'#fff5dc':color,state.selectedAspect?1.7:.75);
+  });
+ }
+ if(transit)state.birth.forEach(p=>{
+  const at=pos(p.lon,r*.58);text(ctx,SYMBOLS[p.i]+'\uFE0E',at.x,at.y,12,'#a89abb');
+  line(ctx,pos(p.lon,r*.55),pos(p.lon,r*.6),'#b4a5c1',.6);
  });
- const selectedAspects=state.selectedAspect?[state.selectedAspect]:connections().filter(a=>a.i===state.selected||a.j===state.selected);
- if(state.aspects)selectedAspects.forEach(a=>{
-  if(!targets[a.i])return;
-  const end=a.personal?pos(state.birth[a.j].lon,r*.68):targets[a.j];
-  if(end)line(ctx,targets[a.i],end,state.selectedAspect?'#eee0af':'#d2c0e566',state.selectedAspect?1.6:1);
- });
- if(natalReference()&&!isBirthMoment())state.birth.forEach(p=>{
-  const at=pos(p.lon,r*.68);orb(ctx,at.x,at.y,5,p.i,true);
- });
- state.sky.forEach(p=>{
-  const at=targets[p.i];if(!at)return;
-  if(p.i===state.selected){ctx.beginPath();ctx.arc(at.x,at.y,13,0,Math.PI*2);ctx.strokeStyle=COLORS[p.i];ctx.lineWidth=1;ctx.stroke();}
-  if(state.names){orb(ctx,at.x,at.y,7,p.i);text(ctx,p.name.slice(0,3),at.x,at.y+15,10,COLORS[p.i]);}
-  else{text(ctx,SYMBOLS[p.i]+'\uFE0E',at.x,at.y,19,COLORS[p.i]);if(p.retro)text(ctx,'℞',at.x+11,at.y+8,8,COLORS[p.i]);}
+ layout.forEach(a=>{
+  const p=a.p,at=pos(a.labelLon,r*(transit?.73:.70)),degree=pos(p.lon,r*.825),inner=pos(p.lon,r*.46);
+  line(ctx,degree,pos(p.lon,r*.79),'#e3dce9aa',.9);
+  line(ctx,pos(p.lon,r*.79),pos(a.labelLon,r*.75),'#ada2bc77',.6);
+  line(ctx,inner,pos(p.lon,r*.48),'#aaa0b666',.6);
+  if(p.i===state.selected&&!state.selectedAspect){ctx.beginPath();ctx.arc(at.x,at.y,w*.035,0,Math.PI*2);ctx.fillStyle='#c5b4e01c';ctx.fill();}
+  text(ctx,state.names?p.name.slice(0,3):SYMBOLS[p.i]+'\uFE0E',at.x,at.y,state.names?Math.max(10,w*.027):Math.max(17,w*.045),p.i===state.selected?'#ffffff':'#d0c5df');
+  const deg=pos(a.labelLon,r*(transit?.655:.62));
+  text(ctx,Math.floor(norm(p.lon)%30)+'°'+(p.retro?' ℞':''),deg.x,deg.y,Math.max(8,w*.021),'#a99fb8');
   wheelTargets.push({...at,type:'body',index:p.i});
  });
  if(asc!==null){
-  const a=pos(asc,r*.2),b=pos(asc,r*1.03);line(ctx,a,b,'#e0bf82',1.4);
-  text(ctx,'ASC',9,cy-12,10,'#e0bf82','left');
-  text(ctx,longitudeText(asc),cx,cy-8,Math.max(9,w*.025),'#dfc994');
-  text(ctx,'Rising',cx,cy+10,11,'#aaa4b8');
- }else{text(ctx,'EARTH',cx,cy-5,11,'#e7e1d3');text(ctx,'Shared sky',cx,cy+12,10,'#aaa4b8');}
- $('wheel').setAttribute('aria-label','Zodiac chart for '+$('moment-label').textContent+(asc===null?' without houses':', '+longitudeText(asc)+' rising, Whole Sign houses')+'. Choose a placement using the buttons below.');
+  line(ctx,pos(asc,r*.45),pos(asc,r*1.02),'#eee7f5',1.2);
+  text(ctx,'ASC',5,cy-10,9,'#f2eaf9','left');
+  text(ctx,'DSC',w-5,cy+10,9,'#b9afc8','right');
+  const date=natalReference()&&!state.walkthrough?new Date(state.natal.instant):state.time;
+  const theta=(Astronomy.SiderealTime(date)*15+state.place.lon)*DEG,eps=obliquity(date);
+  const mc=norm(Math.atan2(Math.sin(theta)/Math.cos(eps),Math.cos(theta))/DEG);
+  for(const [lon,title] of [[mc,'MC'],[mc+180,'IC']]){
+   line(ctx,pos(lon,r*.45),pos(lon,r*.825),'#cfbfd077',.8);
+   const at=pos(lon,r*1.045);text(ctx,title,at.x,at.y,9,'#c6b9d1');
+  }
+ }
+ $('wheel').setAttribute('aria-label','Traditional tropical chart for '+$('moment-label').textContent+(asc===null?' without houses':', '+longitudeText(asc)+' rising, Whole Sign houses')+'. Select planets, signs, or houses.');
 }
 function drawSky() {
  if(!state.sky.length)return;
  const {ctx,w,h}=prepareCanvas('sky');skyTargets=[];
- let seed=53;for(let i=0;i<65;i++){seed=(seed*16807)%2147483647;const x=seed%1000/1000*w;seed=(seed*16807)%2147483647;const y=seed%1000/1000*h;ctx.fillStyle='#ded8ee55';ctx.fillRect(x,y,1,1);}
  if(state.view==='horizon'&&state.place){drawHorizon(ctx,w,h);return;}
- const earth={x:w/2,y:h*.83},radius=Math.min(w*.46,h*.64),focus=state.angle;
- ctx.beginPath();ctx.arc(earth.x,earth.y,radius,Math.PI,Math.PI*2);ctx.strokeStyle='#bea4d355';ctx.stroke();
- const project=(lon,r)=>{const a=signed(lon-focus)*DEG;return {x:earth.x+Math.sin(a)*r,y:earth.y-Math.cos(a)*r,front:Math.abs(a)<=Math.PI*.53};};
- for(let i=0;i<12;i++){
-  const p=project(i*30+15,radius+20);
-  if(p.front&&i!==signOf(state.sky[state.selected].lon))text(ctx,state.names?SIGNS[i]:GLYPHS[i]+'\uFE0E',p.x,p.y, state.names?11:17,'#c5b4d2');
- }
- state.sky.forEach(p=>{
-  if(!visible(p))return;
-  const at=project(p.lon,radius*(.68+(p.i%3)*.09));
-  if(!at.front)return;
-  const ray=project(p.lon,radius);
-  if(p.i===state.selected){line(ctx,earth,ray,'#ead4a6',1);text(ctx,SIGNS[signOf(p.lon)],ray.x,Math.max(13,ray.y-15),13,'#ead4a6');}
-  orb(ctx,at.x,at.y,p.i===state.selected?13:8,p.i);
-  text(ctx,p.name,at.x,at.y+23,12,COLORS[p.i]);
-  skyTargets.push({...at,index:p.i});
- });
- orb(ctx,earth.x,earth.y,18,7);
- text(ctx,'Earth',earth.x,earth.y+30,12,'#d9e1df');
+ skyTargets=window.MMTCSky.draw({ctx,w,h,state,visible,colors:COLORS,signs:SIGNS});
 }
+document.addEventListener('sky-art-ready',()=>{if(state.sky.length)drawSky();});
+$('show-artwork').addEventListener('change',event=>{state.artwork=event.target.checked;drawSky();});
 function drawHorizon(ctx,w,h) {
  const baseline=h*.67,scaleX=w/180,scaleY=h/130;
  const project=(lon,lat=0)=>{
@@ -396,30 +409,17 @@ function handleCanvasSelection(canvas,event,targets) {
  else target.append(makeText('h2','House '+(closest.index+1)+' · '+HOUSES[closest.index][0]),makeText('p',HOUSES[closest.index][1]),makeText('p','Whole Sign houses assign one complete zodiac sign to each house, starting with the rising sign.'));
 }
 $('sky').addEventListener('click',event=>handleCanvasSelection($('sky'),event,skyTargets));
-$('wheel').addEventListener('pointerdown',event=>{
- if(!wheelGeometry)return;
- const rect=$('wheel').getBoundingClientRect(),x=event.clientX-rect.left-wheelGeometry.cx,y=event.clientY-rect.top-wheelGeometry.cy;
- if(Math.hypot(x,y)<wheelGeometry.r*.83)return;
- stopWalkthrough();drag={pointer:event.pointerId,angle:Math.atan2(y,x),lastX:event.clientX,lastY:event.clientY,moved:false,time:state.time.getTime(),turn:0};
- $('wheel').setPointerCapture(event.pointerId);
-});
-$('wheel').addEventListener('pointermove',event=>{
- if(!drag||event.pointerId!==drag.pointer)return;
- const rect=$('wheel').getBoundingClientRect(),angle=Math.atan2(event.clientY-rect.top-wheelGeometry.cy,event.clientX-rect.left-wheelGeometry.cx);
- let delta=angle-drag.angle;if(delta>Math.PI)delta-=Math.PI*2;if(delta<-Math.PI)delta+=Math.PI*2;
- drag.turn+=delta;drag.angle=angle;
- if(Math.hypot(event.clientX-drag.lastX,event.clientY-drag.lastY)>3)drag.moved=true;
- const next=new Date(drag.time+drag.turn/(Math.PI*2)*YEAR);
+$('wheel').addEventListener('click',event=>handleCanvasSelection($('wheel'),event,wheelTargets));
+let timeAnchor=state.time.getTime();
+$('time-scrub').addEventListener('pointerdown',()=>{timeAnchor=state.time.getTime();$('time-scrub').value=0;});
+$('time-scrub').addEventListener('focus',()=>{timeAnchor=state.time.getTime();$('time-scrub').value=0;});
+$('time-scrub').addEventListener('input',event=>{
+ stopWalkthrough();const offset=Number(event.target.value);
+ const next=new Date(timeAnchor+offset*3600000);
  if(next.getUTCFullYear()<1900||next.getUTCFullYear()>2100)return;
  state.time=next;state.selectedAspect=null;
- if(!renderFrame)renderFrame=requestAnimationFrame(()=>{renderFrame=0;refresh();});
+ $('time-offset').textContent=(offset>0?'+':'')+offset.toFixed(1)+' hours';refresh();
 });
-$('wheel').addEventListener('pointerup',event=>{
- if(!drag){handleCanvasSelection($('wheel'),event,wheelTargets);return;}
- const moved=drag.moved;drag=null;if(renderFrame){cancelAnimationFrame(renderFrame);renderFrame=0;}refresh();
- if(!moved)handleCanvasSelection($('wheel'),event,wheelTargets);
-});
-$('wheel').addEventListener('pointercancel',()=>{drag=null;});
 $('view-angle').addEventListener('input',event=>{state.angle=Number(event.target.value);$('view-angle-label').textContent=state.angle+'°';drawSky();});
 $('appearance').addEventListener('click',event=>{state.names=!state.names;event.currentTarget.textContent=state.names?'Show symbols':'Show names';event.currentTarget.setAttribute('aria-pressed',String(state.names));drawWheel();drawSky();});
 $('show-aspects').addEventListener('change',event=>{state.aspects=event.target.checked;drawWheel();});
@@ -577,7 +577,7 @@ function init() {
    }
   }
  }catch{/* A malformed or unavailable saved profile does not block the shared sky. */}
- try{compute();state.angle=state.sky[0].lon;$('view-angle').value=Math.round(state.angle);$('view-angle-label').textContent=Math.round(state.angle)+'°';refresh(false);$('status').textContent='Tap a placement to learn. Drag the outer wheel to explore time.';}
+ try{compute();state.angle=state.sky[0].lon;$('view-angle').value=Math.round(state.angle);$('view-angle-label').textContent=Math.round(state.angle)+'°';refresh(false);$('status').textContent='Tap a placement to learn. Use the time controls to watch the chart change.';}
  catch(error){$('status').textContent='The sky could not be calculated. Refresh to try again.';console.error(error);}
 }
 init();
