@@ -122,8 +122,8 @@ function horizontal(lon,lat,date,place) {
 }
 function houseOf(lon,asc) {return asc===null ? null : (signOf(lon)-signOf(asc)+12)%12+1;}
 function natalReference() {return state.mode==='natal'&&state.natal;}
-function isBirthMoment() {return natalReference()&&Math.abs(state.time-state.natal.instant)<60000;}
-function chartAsc() {return state.mode==='collective'?null:natalReference()?state.birthAsc:state.asc;}
+function isBirthMoment() {return natalReference()&&Math.abs(state.time-state.natal.instant)<1000;}
+function chartAsc() {return state.mode==='collective'?null:state.walkthrough&&state.view==='horizon'?state.asc:natalReference()?state.birthAsc:state.asc;}
 function compute() {
  state.sky=positions(state.time);
  state.asc=state.place?ascendant(state.time,state.place):null;
@@ -342,7 +342,7 @@ function drawSky() {
  const project=(lon,r)=>{const a=signed(lon-focus)*DEG;return {x:earth.x+Math.sin(a)*r,y:earth.y-Math.cos(a)*r,front:Math.abs(a)<=Math.PI*.53};};
  for(let i=0;i<12;i++){
   const p=project(i*30+15,radius+20);
-  if(p.front)text(ctx,state.names?SIGNS[i]:GLYPHS[i]+'\uFE0E',p.x,p.y, state.names?11:17,'#c5b4d2');
+  if(p.front&&i!==signOf(state.sky[state.selected].lon))text(ctx,state.names?SIGNS[i]:GLYPHS[i]+'\uFE0E',p.x,p.y, state.names?11:17,'#c5b4d2');
  }
  state.sky.forEach(p=>{
   if(!visible(p))return;
