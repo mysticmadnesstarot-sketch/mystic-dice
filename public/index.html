@@ -247,6 +247,16 @@ body:not(.has-reading) #readingBudget{text-align:center;margin:14px 0 18px}
 body:not(.ai-out).has-reading #real,body:not(.ai-out).await-read #real{display:none}
 </style>
 
+<section id="photoEdit" hidden aria-label="Correct photo dice">
+<h2>Check your cast</h2><p>Tap a die in the box, or choose one below, to correct its face. Corrections don’t use a reading.</p>
+<div class="photo-edit-fields"><label>Die<select id="photoDie"></select></label><label>Face<select id="photoFace"></select></label></div>
+<p id="photoEditStatus" role="status" aria-live="polite"></p></section>
+<style>
+#photoEdit{padding:16px;border:1px solid var(--line);border-radius:14px;margin:0 0 16px;pointer-events:auto}#photoEdit[hidden]{display:none!important}
+#photoEdit h2{margin:0 0 6px;font:600 18px Cinzel,Georgia,serif}#photoEdit p{margin:6px 0;font:14px/1.4 Figtree,sans-serif;color:var(--soft)}
+.photo-edit-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;margin:12px 0}.photo-edit-fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
+.photo-edit-fields select{width:100%;min-width:0;min-height:44px;font:16px Figtree,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+</style>
 <div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="readingTitle" hidden></h2><p id="readingBudget" role="status" aria-live="polite">Checking readings remaining…</p></div>
 <script>
 // Start the allowance check before loading the 3D scene.
@@ -671,7 +681,7 @@ const ro=new ResizeObserver(()=>{reshape();fit();});ro.observe(fig);reshape(true
 
 let rolling=false,still=0,started=0,lastRes=null,castDone=false,orbit=0;
 const clamp=(v,a)=>Math.max(-a,Math.min(a,v));
-function cast(dir){
+function cast(dir){if(window.clearPhotoEdit)window.clearPhotoEdit();
  const dx=dir?dir.x:(Math.random()-.5)*.8,dz=dir?dir.z:-1,pw=dir?dir.power:1,n=Math.hypot(dx,dz)||1,ux=dx/n,uz=dz/n;
  freeze(false);castDone=false;document.body.classList.remove("done");
 dice.forEach((o,i)=>{const b=o.body;
@@ -798,7 +808,7 @@ addEventListener('pointerdown',()=>{try{const d=document,el=d.documentElement;if
 document.querySelector('.lens').appendChild(readBtn);
 function openReadGate(){document.body.classList.remove('reading-complete');document.getElementById('readingTitle').hidden=true;readTok++;readGate=new Promise(r=>{readOpen=r;});document.body.classList.add('await-read');if(typeof readBtn!='undefined'){const out=!window.claude&&aiOut();document.body.classList.toggle('ai-out',out);readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}}
 function closeReadGate(){if(document.body.classList.contains('await-read')){readTok++;document.body.classList.remove('await-read');const r=readOpen;readOpen=null;r&&r();}}
-readBtn.addEventListener('click',()=>{if(!lastStory)return;document.body.classList.remove('await-read');startMarks(lastStory.targets||[]);const r=readOpen;readOpen=null;r&&r();});
+readBtn.addEventListener('click',()=>{if(!lastStory)return;if(window.closePhotoEditor)window.closePhotoEditor();document.body.classList.remove('await-read');startMarks(lastStory.targets||[]);const r=readOpen;readOpen=null;r&&r();});
 // ---------- The meaning: a synthesis of the whole cast, written by Claude ----------
 const GUIDE='';
 let sampleFn=null,mAbort=null,lastStory=null,lastAI=null;let readingInfo=null;
@@ -957,7 +967,7 @@ howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();
 const cueEl=document.getElementById('cue');function cue(on){if(cueEl)cueEl.classList.toggle('on',!!on);}
 // after a cast, a tap in the box asks before anything is thrown away (pointing at dice while reading is safe)
 function showRecast(){howto.classList.add('rc');showHow(true);}
-function recast(){showHow(false);clearAll();arrange();cue(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
+function recast(){if(window.clearPhotoEdit)window.clearPhotoEdit();showHow(false);clearAll();arrange();cue(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
 document.getElementById('recastBtn').addEventListener('click',e=>{if(e.detail===0)recast();});
 
 showHow(true); // every visit opens on the how-to // float above the reading overlay
@@ -987,7 +997,7 @@ const clearAll=()=>{resetOut();freeze(false);document.body.classList.remove('cas
 // tester trace: what happened around a photo upload, kept across reloads, shown under the photo button for the aaa pass
 function T(x){try{const a=JSON.parse(localStorage.getItem('mmtc-trace')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+x);localStorage.setItem('mmtc-trace',JSON.stringify(a.slice(-14)));}catch(e){}if(window.paintTrace)paintTrace();}
 T('page loaded');addEventListener('pagehide',()=>T('page hidden/unloading'));
-const freshStart=()=>{T('reset (fresh start)');cue(false);clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
+const freshStart=()=>{if(window.clearPhotoEdit)window.clearPhotoEdit();T('reset (fresh start)');cue(false);clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
 
 // ---------- A fresh box: the dice wait in a pattern (five, taken in turn) ----------
@@ -1032,15 +1042,30 @@ arrange();
  chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;photoRequested=true;show();em.focus();});
  show();
  let lastPhoto=null;const turnB=document.getElementById('turnB');
+ const prototypes=dice.map(o=>({d:o.d,materials:o.mesh.material}));
+ const editor=document.getElementById('photoEdit'),dieSelect=document.getElementById('photoDie'),faceSelect=document.getElementById('photoFace'),editStatus=document.getElementById('photoEditStatus');
+ let photoObjects=[],activeDie=0;
+ const catalog=new Map();prototypes.forEach((p,pi)=>p.d.faces.forEach((f,fi)=>{if(f&&!catalog.has(f.label))catalog.set(f.label,{label:f.label,face:f,pi,fi});}));
+ const category=f=>f.label==='Blank'?'Blank':TAROT?({pip:'Numbers',suit:'Suits',court:'Courts',major:'Major Arcana'}[f.grp]||'Major Arcana'):f.key?'Symbols':'Words';
+ function faceOptions(o){const likely=new Set(o.d.faces.map(f=>f.label)),groups=new Map([['Likely faces',[]]]);catalog.forEach(f=>{const group=likely.has(f.label)?'Likely faces':category(f.face);if(!groups.has(group))groups.set(group,[]);groups.get(group).push(f);});return groups;}
+ function updateEditor(){if(!photoObjects.length)return;dieSelect.textContent='';photoObjects.forEach((item,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=(i+1)+': '+item.seen.face;dieSelect.appendChild(opt);});activeDie=Math.min(activeDie,photoObjects.length-1);dieSelect.value=String(activeDie);faceSelect.textContent='';const current=photoObjects[activeDie];faceOptions(current.o).forEach((faces,name)=>{const group=document.createElement('optgroup');group.label=name;faces.forEach(f=>{const opt=document.createElement('option');opt.value=f.label;opt.textContent=f.label;group.appendChild(opt);});faceSelect.appendChild(group);});faceSelect.value=current.seen.face;editor.hidden=false;}
+ window.closePhotoEditor=()=>{editor.hidden=true;photoObjects.forEach(({o})=>o.mesh.material.forEach(m=>m.emissive&&m.emissive.setHex(0)));};
+ window.clearPhotoEdit=()=>{window.closePhotoEditor();dice.forEach((o,i)=>{o.d=prototypes[i].d;o.mesh.material=prototypes[i].materials;});lastPhoto=null;photoObjects=[];activeDie=0;editStatus.textContent='';};
+ function selectPhotoDie(index,open){if(!photoObjects[index])return;activeDie=index;updateEditor();editStatus.textContent='Editing die '+(index+1)+': '+photoObjects[index].seen.face+'.';if(open){faceSelect.focus({preventScroll:true});try{editor.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}try{if(faceSelect.showPicker)faceSelect.showPicker();}catch(e){}}}
+ dieSelect.addEventListener('change',()=>selectPhotoDie(+dieSelect.value,false));
+ faceSelect.addEventListener('change',()=>{if(!document.body.classList.contains('await-read'))return;const selected=catalog.get(faceSelect.value),item=photoObjects[activeDie];if(!selected||!item)return;const o=item.o,p=prototypes[selected.pi];o.d=p.d;o.mesh.material=p.materials;const up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion().setFromUnitVectors(AX[selected.fi],up),v=FUP[selected.fi].clone().applyQuaternion(q);q.premultiply(new THREE.Quaternion().setFromAxisAngle(up,Math.atan2(v.x,-v.z)));if(item.seen.tilted)q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.45));o.body.quaternion.set(q.x,q.y,q.z,q.w);o.mesh.quaternion.copy(q);item.seen.face=selected.label;item.seen.kind=p.d.kind==='sym'?'symbol':'word';item.seen.unsure=false;settle();updateEditor();editStatus.textContent='Die '+(activeDie+1)+' corrected to '+selected.label+'.';});
+ const photoRay=new THREE.Raycaster();
+ renderer.domElement.addEventListener('pointerdown',e=>{if(!photoObjects.length||!document.body.classList.contains('await-read')||orbit)return;const rect=renderer.domElement.getBoundingClientRect();photoRay.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);const hit=photoRay.intersectObjects(photoObjects.map(p=>p.o.mesh),false)[0];e.preventDefault();e.stopImmediatePropagation();if(hit){selectPhotoDie(photoObjects.findIndex(p=>p.o.mesh===hit.object),true);}else showRecast();},true);
+
  // a quarter turn clockwise: what was at the top goes to the right
- turnB.addEventListener('click',()=>{if(!lastPhoto)return;lastPhoto=lastPhoto.map(d=>({...d,x:1-(+d.y),y:+d.x}));place(lastPhoto);settle();turnB.hidden=false;statusEl.textContent='Turned a quarter. Keep turning until it matches your box.';});
+ turnB.addEventListener('click',()=>{if(!lastPhoto)return;lastPhoto=lastPhoto.map(d=>({...d,x:1-(+d.y),y:+d.x}));place(lastPhoto);settle();updateEditor();turnB.hidden=false;statusEl.textContent='Turned a quarter. Keep turning until it matches your box.';});
  renderer.domElement.addEventListener('pointerdown',()=>{if(!castDone||document.body.classList.contains('await-read'))turnB.hidden=true;},true);document.getElementById('resetB').addEventListener('click',()=>{turnB.hidden=true;});
  const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
  // put each photographed die in its spot, with the photographed face up
  function place(seen){const up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),used=new Set(),norm=x=>String(x||'').trim().toLowerCase().replace(/^the /,'');
-  const pickDie=d=>{const f=norm(d.face);for(let i=0;i<dice.length;i++){if(used.has(i))continue;const o=dice[i],fi=o.d.faces.findIndex(x=>x&&(norm(x.label)===f||norm(x.key)===f));if(fi>=0)return[i,fi];}
+  const pickDie=d=>{const f=norm(d.face);if(Number.isInteger(d._meshIndex)&&dice[d._meshIndex]&&!used.has(d._meshIndex)){const o=dice[d._meshIndex],fi=o.d.faces.findIndex(x=>x&&norm(x.label)===f);if(fi>=0)return[d._meshIndex,fi];}for(let i=0;i<dice.length;i++){if(used.has(i))continue;const o=dice[i],fi=o.d.faces.findIndex(x=>x&&(norm(x.label)===f||norm(x.key)===f));if(fi>=0)return[i,fi];}
    if((d.kind=='symbol'||TAROT)&&(f=='blank'||!f))for(let i=0;i<dice.length;i++){if(used.has(i)||(dice[i].d.kind!='sym'&&dice[i].d.kind!='tarot'))continue;const fi=dice[i].d.faces.findIndex(x=>!x||!x.key);if(fi>=0)return[i,fi];}return null;};
-  const placed=[];seen.forEach(d=>{const m=pickDie(d);if(!m)return;used.add(m[0]);placed.push({o:dice[m[0]],fi:m[1],x:(Math.max(0,Math.min(1,+d.x||.5))-.5)*(IW-DS),z:(Math.max(0,Math.min(1,+d.y||.5))-.5)*(ID-DS),d});});
+  const placed=[];seen.forEach(d=>{const m=pickDie(d);if(!m)return;used.add(m[0]);d._meshIndex=m[0];d.face=dice[m[0]].d.faces[m[1]].label;placed.push({o:dice[m[0]],fi:m[1],x:(Math.max(0,Math.min(1,+d.x||.5))-.5)*(IW-DS),z:(Math.max(0,Math.min(1,+d.y||.5))-.5)*(ID-DS),d});});
   for(let it=0;it<30;it++)for(let a=0;a<placed.length;a++)for(let b=a+1;b<placed.length;b++){const A=placed[a],B=placed[b];if(A.d.stacked||B.d.stacked)continue;const dx=B.x-A.x,dz=B.z-A.z,dl=Math.hypot(dx,dz)||.001,min=DS*1.05;if(dl<min){const p=(min-dl)/2;A.x-=dx/dl*p;A.z-=dz/dl*p;B.x+=dx/dl*p;B.z+=dz/dl*p;}}
   clearAll();
   const gap=DS*.55+.06;OUT={l:0,r:0,t:0,b:0};
@@ -1053,7 +1078,7 @@ arrange();
    q.setFromUnitVectors(AX[P.fi],up);{const v=FUP[P.fi].clone().applyQuaternion(q);q.premultiply(new THREE.Quaternion().setFromAxisAngle(up,Math.atan2(v.x,-v.z)+(Math.random()-.5)*.5));}
    if(P.d.tilted)q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.45));
    b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
-  fit();return placed.length;}
+  photoObjects=placed.map(P=>({o:P.o,seen:P.d}));fit();return placed.length;}
  // iPhones can reload the page to free memory while the photo picker or camera is open; rest the 3D box while picking, and say so if a reload happened
  const unpick=()=>{picking=false;try{sessionStorage.removeItem('mmtc-pick');}catch(e){}};
  pick.addEventListener('click',()=>{T('photo button tapped');picking=true;try{sessionStorage.setItem('mmtc-pick',String(Date.now()));}catch(e){}});
@@ -1064,12 +1089,12 @@ arrange();
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
   let img;try{img=await shrink(f);T('shrunk '+Math.round(img.length/1024)+'KB');}catch(e){T('photo would not open');say('That photo would not open. Try another one.');return;}
   const ctl=new AbortController();let cancelled=false;const t0=performance.now();window.cancelPhoto=()=>{if(performance.now()-t0<1200){T('cancel tap ignored (too soon)');return;}T('cancelled');cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
-  pick.classList.add('busy');say('');document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+  pick.classList.add('busy');say('');window.clearPhotoEdit();document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({set:SETID,email,optin:opt.checked,image:img}),signal:ctl.signal});T('server '+r.status);if(cancelled)return;
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
    if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();say(j.error);return;}
-   orbit=0;lastPhoto=j.dice||[];const n=place(lastPhoto);T('placed '+n+' dice');if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
-   say('');showHow(false);settle();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
+   orbit=0;window.clearPhotoEdit();lastPhoto=j.dice||[];const n=place(lastPhoto);T('placed '+n+' dice');if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
+   say('');showHow(false);settle();updateEditor();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   }catch(e){T('failed: '+(e&&e.message||e));if(cancelled)return;orbit=0;showHow(false);arrange();say('The photo did not come through. Please try again.');}
   finally{if(!cancelled)orbit=0;document.body.classList.remove('photo-loading');pick.classList.remove('busy');window.cancelPhoto=null;}});
@@ -1196,5 +1221,6 @@ requestAnimationFrame(loop);
 </body>
 
 </html>
+
 
 
