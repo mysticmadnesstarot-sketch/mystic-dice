@@ -1,425 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Your Sky · Mystic Madness Tarot Co.</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Cinzel:wght@500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{color-scheme:dark;--bg:#10101d;--panel:#191827;--ink:#f2eee6;--muted:#b9b5c7;--gold:#e1c28d;--line:#ffffff20}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 70% 8%,#30214466,transparent 40%),var(--bg);font:16px/1.6 Figtree,system-ui,sans-serif}a{color:inherit;text-underline-offset:5px}button,input{font:inherit}button,a.action{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:46px;border:1px solid var(--line);border-radius:40px;padding:10px 23px;background:transparent;color:var(--ink);text-decoration:none}button:hover,a.action:hover{border-color:var(--gold);background:#ffffff08}button.primary,a.primary{background:var(--gold);border-color:var(--gold);color:#1c1725}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--gold);outline-offset:5px}header{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:26px 36px;gap:20px;border-bottom:1px solid var(--line)}.brand{font:500 17px/1.35 Cinzel,serif;letter-spacing:.08em;max-width:240px;text-decoration:none}.brand small{display:block;font:10px Figtree,sans-serif;letter-spacing:.28em;margin-top:5px;color:var(--gold)}nav{display:flex;gap:27px;align-items:center}nav a{font-size:14px;text-decoration:none;color:var(--muted)}nav .active{color:var(--gold)}main{max-width:1248px;padding:0 36px 70px;margin:auto}h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1.05;margin:0}h1{font-size:clamp(62px,7.5vw,100px);letter-spacing:-.035em;margin:21px 0}h2{font-size:clamp(36px,4vw,52px);letter-spacing:-.025em}h3{font-size:28px}p{margin:14px 0 22px;color:var(--muted)}.eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.sky{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:22px;padding:48px 0 24px}.intro{max-width:470px}.intro>p{font-size:18px}.sky-title{font-size:24px;line-height:1.3;color:var(--ink);margin:28px 0 10px}.chart{position:relative;min-width:0;margin:0}.chart canvas{width:100%;height:auto;display:block;aspect-ratio:1}.chart figcaption{text-align:center;font-size:11px;color:var(--muted);letter-spacing:.04em}.planet-strip{display:flex;gap:10px;overflow:auto;padding:22px 0 25px;scrollbar-width:thin}.planet-strip button{min-width:145px;display:block;border-radius:8px;text-align:left;padding:13px 16px;font-size:13px}.planet-strip b{display:block;font-size:15px;font-weight:500;color:var(--ink)}.planet-strip span{color:var(--muted)}.planet-strip button[aria-pressed=true]{background:#e1c28d13;border-color:#e1c28d88}.aspect-section{padding:28px 0 44px;border-bottom:1px solid var(--line)}.aspect-heading{display:flex;align-items:end;justify-content:space-between;gap:15px}.aspect-heading h2{font-size:34px}.grid,.spread{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.aspect{padding:20px 20px 0;border-left:1px solid #b2a0d34d}.aspect h3{font:500 16px Figtree,sans-serif}.aspect .angle{font-size:11px;color:var(--gold);margin-bottom:8px}.aspect p{font-size:14px;line-height:1.7}.personal{display:grid;grid-template-columns:.65fr 1fr;gap:65px;align-items:center;padding:55px 0;border-bottom:1px solid var(--line)}.personal-copy h2{margin-top:14px}.personal-box{background:radial-gradient(ellipse at 100% 0,#5e47744d,transparent 65%),#ffffff04;padding:32px;border:1px solid var(--line);border-radius:12px}.personal-box h3{font-size:34px}.actions{display:flex;gap:10px;flex-wrap:wrap}.personal-box p{max-width:500px}.moon-section{display:grid;grid-template-columns:.65fr 1fr;gap:65px;padding:55px 0;border-bottom:1px solid var(--line)}.moon-heading{display:flex;align-items:center;gap:24px}.moon-heading canvas{width:95px;height:95px;flex-shrink:0;filter:drop-shadow(0 0 25px #c8bcdb25)}.moon-heading h2{font-size:38px}.moon-heading .eyebrow{margin-bottom:10px}.moon-facts{font-size:13px}.rituals{list-style:none;padding:0;margin:0}.rituals li{padding:0 0 18px 20px;margin:0 0 18px;border-bottom:1px solid var(--line);border-left:2px solid #e1c28d55}.rituals li:last-child{margin-bottom:0;border-bottom:0;padding-bottom:0}.rituals strong{font-weight:500;color:var(--ink)}.rituals p{margin:6px 0 0;font-size:15px}.tools-heading{padding-top:55px}.tools-heading h2{margin-top:10px}#library{margin-top:35px}#library>h2{font-size:32px}.tile,.result,.profile{background:#ffffff04;border:1px solid var(--line);border-radius:10px;overflow:hidden}.tile{display:flex;flex-direction:column}.tile .details,.result,.profile{padding:23px}.tile .actions{padding:0 23px 23px;margin-top:auto}.tile button,.tile .action{font-size:13px;padding:9px 15px;min-height:40px}.tile .eyebrow{margin-bottom:12px}.tile p{font-size:14px}.tile .cover{width:100%;height:170px;object-fit:cover}.emblem{display:grid;place-items:center;background:radial-gradient(ellipse,#49425d,#1d1c2c);font:70px Georgia,serif;color:var(--gold)}#reading{margin-top:35px;padding-top:20px}#reading[hidden]{display:none}.result h3{font-size:28px;margin-top:12px}.result p{font-size:15px}#my-library{margin-top:45px}#my-library h2{font-size:34px}.profile{margin-top:20px}.profile h3{font-size:26px}footer{border-top:1px solid var(--line);padding-top:28px;margin-top:50px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.loading{color:var(--muted);font-size:13px}dialog{background:#1c1a2c;color:var(--ink);border:1px solid var(--line);border-radius:15px;padding:32px;max-width:530px;width:calc(100% - 32px)}dialog::backdrop{background:#080712c9;backdrop-filter:blur(8px)}dialog h2{font-size:38px}dialog label{display:block;font-size:13px;color:var(--muted);margin-top:15px}dialog input{display:block;color:var(--ink);background:#ffffff06;border:1px solid var(--line);padding:11px;border-radius:6px;width:100%;margin-top:6px}dialog .fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.dialog-close{float:right;border:0;padding:0;min-height:30px}.fine{font-size:12px;color:var(--muted)}@media(max-width:760px){header{padding:22px 20px;flex-wrap:wrap}.brand{font-size:15px}nav{gap:17px;order:3;width:100%;justify-content:space-between}header>button{padding:8px 16px;font-size:13px;min-height:38px}main{padding:0 20px 45px}.sky{grid-template-columns:1fr;padding-top:35px;gap:0}.intro{max-width:none}h1{font-size:68px}.intro>p{font-size:16px}.chart{max-width:480px;margin:auto;width:100%}.grid,.spread{grid-template-columns:1fr}.personal,.moon-section{grid-template-columns:1fr;gap:26px;padding:38px 0}.aspect-section .grid{gap:4px}.aspect{padding:15px 18px 0}.personal-box{padding:24px}.moon-heading h2{font-size:35px}.tools-heading{padding-top:38px}.planet-strip{padding-top:12px}.tile .cover{height:210px}.aspect-heading{align-items:start;flex-direction:column;gap:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:760px){.sky{display:flex;flex-direction:column;align-items:stretch}.intro{display:contents}.intro>.eyebrow{order:0}.intro>h1{order:1;font-size:60px;margin:15px 0}.chart{order:2;margin:0 auto 20px}.intro>p:first-of-type{order:3;font-size:16px}.sky-title{order:4;margin-top:12px}#collective-copy{order:5}.intro>.action{order:6;align-self:flex-start}} 
-:root{color-scheme:light;--bg:#f2e9d6;--panel:#fbf6e9;--ink:#223e3b;--muted:#576762;--gold:#8c602b;--line:#3b514a30;--teal:#163f3b;--rust:#b84e2d}
-body{background:radial-gradient(ellipse at 10% 40%,#dfc79f24,transparent 70%),#f2e9d6}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==");mix-blend-mode:multiply;z-index:-1}
-header{padding:24px 0;max-width:1176px;border-bottom:3px double #8c602b66;margin:0 auto}.brand{color:var(--teal);font-size:18px}.brand small{color:#a94b30;letter-spacing:.35em}nav a{color:#425851}nav .active{color:#a94b30;text-decoration:underline;text-underline-offset:8px}header>button{border-color:#29494366;color:#24463f;font-size:13px}
-main{padding-top:26px}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif}h2{color:#25493f}h3{color:#29483e}
-button,a.action{border-radius:4px;border-color:#54695c66;color:#26483f;font-weight:500;padding:10px 20px}
-button:hover,a.action:hover{background:#d5c49c24;border-color:#9b622b}
-button.primary,a.primary{background:#b84e2d;color:#fff6e3;border-color:#b84e2d;box-shadow:inset 0 0 0 3px #f8e7bd30}
-.eyebrow{color:#98632e;font-size:10px;letter-spacing:.2em}
-.sky{display:block;padding:0;border:1px solid #b99b63;outline:1px solid #b99b6370;outline-offset:5px;background:#fbf6e8;margin:6px 0 24px;position:relative}
-.sky::before,.sky::after{content:"✦";position:absolute;color:#8d6531;background:#f2e9d6;font-size:18px;z-index:2;line-height:1;padding:0 6px;top:-12px;left:calc(50% - 13px)}
-.sky::after{top:auto;bottom:-12px}
-.sky-head{padding:24px 30px 20px;display:flex;justify-content:space-between;align-items:end;gap:20px}
-.sky-head h1{font-size:clamp(48px,5vw,68px);margin:5px 0 0;color:#234c43;line-height:1}
-.sky-head p{margin:0;font-size:14px;text-align:right;max-width:220px}
-.sky-stage{position:relative;background:#07362e url('./celestial-landscape.jpg') center bottom/cover no-repeat;isolation:isolate;height:530px;margin:0 12px}
-.sky-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
-.sky-stage figcaption{position:absolute;bottom:13px;right:15px;background:#082d24d9;padding:5px 9px;color:#edd7ab;font-size:10px;letter-spacing:.035em;max-width:75%;text-align:right;pointer-events:none}
-.collective{display:grid;grid-template-columns:.7fr 1fr;gap:42px;padding:30px}
-.collective h2{font-size:35px;line-height:1.06;margin-top:10px}
-.collective p{font-size:16px;margin:0 0 16px;line-height:1.75}
-.planet-strip{gap:0;padding:16px 0 26px;justify-content:space-between}
-.planet-strip button{min-width:102px;text-align:center;background:transparent;border:0;border-right:1px solid var(--line);border-bottom:2px solid transparent;border-radius:0;padding:7px 12px}
-.planet-strip button:last-child{border-right:0}
-.planet-strip b{color:#274a42;font-family:Georgia,serif;font-weight:400;font-size:16px}
-.planet-strip b .planet-symbol{display:block;font-size:27px;color:#98632e;margin-bottom:8px}
-.planet-strip span{font-size:11px;color:#55685d}
-.planet-strip button[aria-pressed=true]{border-color:#a24c31;background:#e3d4b34d;border-right-color:var(--line)}
-.aspect-section{padding-top:8px}.aspect-heading h2{font-size:34px}
-.aspect{border-left-color:#a66c3d88;padding-top:10px}.aspect h3{color:#29483e}.aspect .angle{color:#985731}.aspect p{font-size:14px}
-.personal,.moon-section{gap:55px}.personal{padding-top:42px}.personal-copy h2{font-size:52px}
-.personal-box{background:#f9f1df;border:1px solid #ad8c574d;border-radius:3px;outline:1px solid #ad8c5740;outline-offset:5px;padding:30px;box-shadow:5px 5px 0 #c6ac7c22}
-.personal-box .eyebrow{color:#a24b2d}.personal-box h3{color:#29483e}
-.personal-copy>p{font-size:16px}.personal-box button{font-size:13px}
-.moon-section{background:#173f38;color:#f7ead1;margin:0 -36px;padding:42px 36px;border-top:4px double #c5a66b;border-bottom:4px double #c5a66b}
-.moon-section h2,.moon-section strong{color:#f7ead1}.moon-section .eyebrow{color:#d8b778}.moon-section p{color:#d4d9c4}.moon-heading canvas{filter:sepia(.25) drop-shadow(0 0 20px #e8d6a733)}
-.rituals li{border-color:#d3bb8133;border-left-color:#d3bb8188}
-.tools-heading{padding-top:45px}.tools-heading h2{font-size:44px}
-.tile,.result,.profile{background:#fbf6e8;border-color:#b79a6555;border-radius:3px;box-shadow:3px 4px 0 #bb9b6520}.tile h3{font-size:30px}.tile .cover{height:230px}
-.tile .details{padding-bottom:10px}.tile .actions{gap:8px}.tile button,.tile .action{border-radius:3px}
-.emblem{background:#163f38;color:#d2b078;border-bottom:4px double #d2b07877;font-size:90px}
-.tile .eyebrow{color:#9e5434}.result h3{color:#29483e}
-#library>h2{display:none}
-dialog{background:#fbf4e5;color:#26483f;border-color:#9d7b48;border-radius:4px;box-shadow:0 25px 80px #092c2566}
-dialog h2{color:#29483e}dialog input{color:#29483e;border-color:#9b936f88;background:#fffaf0;border-radius:3px}dialog::backdrop{background:#12352bd6}
-footer{border-top:3px double #8c602b66}
-@media(max-width:760px){
-header{padding:20px 0;margin:0 20px;gap:15px}.brand{font-size:14px}header>button{font-size:11px;padding:7px 10px}nav{gap:10px}nav a{font-size:12px}
-main{padding-top:22px}.sky{display:block}.sky-head{padding:20px 17px;display:block}.sky-head h1{font-size:57px;margin-top:7px}.sky-head p{margin:12px 0 0;text-align:left;max-width:none}
-.sky-stage{height:420px;margin:0 7px;background-position:50% bottom}.chart{max-width:none;width:auto}.sky-stage canvas{aspect-ratio:auto}
-.sky-stage figcaption{bottom:8px;right:7px;font-size:8px;max-width:90%}
-.collective{grid-template-columns:1fr;gap:15px;padding:24px 20px}.collective h2{font-size:33px}.collective p{font-size:15px}
-.planet-strip{padding:14px 0 22px}.planet-strip button{min-width:96px}.planet-strip b{font-size:14px}
-.personal-copy h2{font-size:43px}.personal,.moon-section{gap:23px}
-.personal-box{padding:24px}.personal-box h3{font-size:32px}.personal-box .actions{display:grid}
-.moon-section{margin:0 -20px;padding:32px 20px}.moon-heading h2{font-size:34px}.moon-heading{gap:15px}
-.tools-heading h2{font-size:36px}.tile .cover{height:245px}
-}</style></head><body>
-<header><a class="brand" href="#today">MYSTIC MADNESS<small>TAROT CO.</small></a><nav aria-label="Main"><a class="active" href="#today">Your sky</a><a href="#library">Explore tools</a><a href="./">Cast the dice</a><a href="#my-library">My library</a></nav><button type="button" class="account-open">Create an account</button></header>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08090f">
+<title>Chart Explorer · Mystic Madness</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./chart-explorer.css">
+</head>
+<body>
 <main>
-<section id="today" class="sky">
-<div class="sky-head"><div><div class="eyebrow" id="today-label"></div><h1>As above.</h1></div><p>The sky we're all moving through.</p></div>
-<figure class="chart sky-stage"><canvas id="cosmos" width="1200" height="800" role="img" aria-label="Current planetary alignments on an illustrated tropical zodiac map. Select a planet below to explore its meaning."></canvas><figcaption id="sky-caption">Today's tropical zodiac map</figcaption></figure>
-<div class="collective"><div><div class="eyebrow">For the collective</div><h2 id="collective-title">Reading today's sky…</h2></div><div><p id="collective-copy" role="status">Calculating the planetary positions for this moment.</p><a class="action" href="#personal">Find your place in it ↓</a></div></div></section>
-<div id="planet-strip" class="planet-strip" aria-label="Explore a planet"></div>
-<section class="aspect-section"><div class="aspect-heading"><h2>The conversation in the sky</h2><span class="fine">Select a planet above to explore its theme</span></div><div class="grid" id="aspects"><p class="loading">Finding the closest major aspects…</p></div></section>
-<section class="personal" id="personal"><div class="personal-copy"><div class="eyebrow">Your personal astrology</div><h2>So below.</h2><p>One sky, a different story for each of us. Your birth chart brings the bigger picture home.</p></div><div class="personal-box"><div class="eyebrow">Your place in the pattern</div><h3 style="margin-top:15px">What is the sky stirring in you?</h3><p>Add your birth date, time, and birthplace to see which parts of your chart today's alignments touch, with guidance for working with them.</p><div class="actions"><button type="button" class="primary account-open">Create your account</button><button type="button" id="preview-personal">Preview a personal reading</button></div><div id="personal-example" hidden><p class="eyebrow" style="margin-top:25px">Example · Sagittarius rising</p><h3 id="example-title"></h3><p id="example-copy"></p></div></div></section>
-<section class="moon-section" id="moon"><div><div class="moon-heading"><canvas width="200" height="200" id="moon-art" role="img" aria-label="Current moon phase"></canvas><div><div class="eyebrow">Move with the moon</div><h2 id="phase-title">The lunar rhythm</h2></div></div><p class="moon-facts" id="moon-facts"></p><p id="phase-copy">Calculating the current phase…</p></div><div><div class="eyebrow" style="margin-bottom:22px">Put it into practice</div><ul class="rituals" id="rituals"></ul></div></section>
-<div class="tools-heading"><div class="eyebrow">Bring it into your practice</div><h2>A little guidance, your way.</h2><p>Take a question from today's sky into a card pull, a tile draw, or your casting box.</p><a class="action primary" href="./">Cast the dice ↗</a></div>
-<section id="reading" tabindex="-1" hidden>
-  <h2 id="reading-title"></h2><p id="reading-note"></p><div class="spread" id="spread"></div>
-  <div class="actions" style="margin-top:1rem"><button type="button" id="save">Save reading on this device</button><button type="button" id="again">Draw again</button></div>
-  <p id="save-status" role="status"></p>
+<header><a href="./" class="brand">MYSTIC MADNESS <small>Chart explorer</small></a><a href="./" class="subtle">Cast dice ↗</a></header>
+<div class="modes" role="group" aria-label="Chart context">
+<button type="button" data-mode="collective" aria-pressed="true">Shared sky</button>
+<button type="button" data-mode="local" aria-pressed="false">Local sky</button>
+<button type="button" data-mode="natal" aria-pressed="false">Birth chart</button>
+</div>
+<section class="clockbar" aria-label="Selected moment">
+<div><p class="eyebrow" id="context-label">For everyone on Earth</p><h1 id="moment-label">Loading the sky…</h1><p id="place-label" class="small">Tropical zodiac · Whole Sign houses</p></div>
+<button type="button" id="edit-time">Set time</button>
 </section>
-<section id="library"><h2>Explore the library</h2><div class="grid">
-  <article class="tile"><div class="cover emblem" aria-hidden="true">☼</div><div class="details"><div class="eyebrow">Free deck · 78 cards</div><h3>Rider–Waite–Smith</h3><p>Choose a single card or a three-card spread with short interpretations.</p></div><div class="actions"><button type="button" data-deck="rws" data-count="1">One card</button><button type="button" data-deck="rws" data-count="3">Three cards</button></div></article>
-  <article class="tile"><img class="cover" src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810689322-5QL2YZCMQSERUP908MUJ/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F064487%2F7781734654%2Fil_fullxfull.7781734654_s9jw.jpg?format=500w" alt="Journey to Oz &amp; Wonderland Pocket Edition"><div class="details"><div class="eyebrow">Digital sampler</div><h3>Journey to Oz &amp; Wonderland</h3><p>Try a Major Arcana reading. The full digital edition is planned.</p></div><div class="actions"><button type="button" data-deck="oz" data-count="3">Try a spread</button><a class="action" href="https://www.mysticmadnesstarot.com/shop/p/journey-to-oz-wonderland-tarot-deck-pocket-edition-1?utm_source=cast&amp;utm_medium=app">Shop physical deck</a></div></article>
-  <article class="tile"><img class="cover" src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/1790810666305-3X62Z057ISAT72H2VVRH/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2Fb2372d%2F8580716342%2Fil_fullxfull.8580716342_cxzc.jpg?format=500w" alt="Celestial Divination Tiles"><div class="details"><div class="eyebrow">Tile sampler</div><h3>Celestial Divination Tiles</h3><p>Draw three tiles to explore a planet, a sign, and a moon phase.</p></div><div class="actions"><button type="button" data-deck="tiles" data-count="3">Draw tiles</button><a class="action" href="https://www.mysticmadnesstarot.com/shop/p/celestial-tile-set-astrology-gift-wooden-tarot-deck-zodiac-divination-kit-moon-phase-reading-oracle-tiles-witchy-gift-33-wood-tiles-1?utm_source=cast&amp;utm_medium=app">Shop tiles</a></div></article>
-</div></section>
-
-<section id="my-library"><h2>My library</h2><div class="profile"><h3>Saved readings</h3><div id="saved"></div></div></section>
-<footer><span>MYSTIC MADNESS TAROT CO.</span><span>Dev preview · Accounts and personal charts are in development.<br>Planetary positions calculated with Astronomy Engine. Interpretations are astrology-based reflection.</span></footer>
+<p id="status" role="status" class="status">Loading planetary calculations…</p>
+<section class="workspace" aria-label="Synchronized sky and chart">
+<div class="sky-area">
+<div class="view-controls" role="group" aria-label="Sky viewpoint"><button type="button" data-view="earth" aria-pressed="true">From Earth</button><button type="button" data-view="horizon" aria-pressed="false">Horizon</button><span id="view-tag"></span></div>
+<canvas id="sky" role="img" aria-label="Earth-centered sky diagram"></canvas>
+<div class="turn-control"><label for="view-angle">Turn the view</label><input id="view-angle" type="range" min="0" max="360" step="1" value="0"><output id="view-angle-label">0°</output></div>
+<p class="caption" id="sky-caption">Select a planet below to follow its direction through the zodiac.</p>
+</div>
+<div class="wheel-area">
+<div class="wheel-options"><button id="appearance" type="button" aria-pressed="true">Show symbols</button><label><input id="show-aspects" type="checkbox" checked> Connections</label></div>
+<canvas id="wheel" role="img" aria-label="Interactive zodiac wheel. Use the date controls for keyboard time changes."></canvas>
+<p class="caption">Drag the outer ring to move through time · one turn ≈ one year</p>
+<div class="time-buttons" aria-label="Move through time"><button type="button" data-step="-30">− month</button><button type="button" data-step="-1">− day</button><button type="button" id="now">Now</button><button type="button" data-step="1">+ day</button><button type="button" data-step="30">+ month</button></div>
+<p class="caption" id="chart-key"></p>
+</div>
+</section>
+<div class="walkthrough" id="walkthrough" hidden><p id="walkthrough-text" aria-live="polite"></p><button type="button" id="skip">Finish walkthrough</button></div>
+<section class="birth-actions" id="birth-actions" hidden><button type="button" id="birth-moment">Birth moment</button><button type="button" id="replay">Watch chart assemble</button><button type="button" id="edit-birth">Edit birth details</button></section>
+<section class="explore">
+<div class="body-list" id="body-list" role="group" aria-label="Explore a placement"></div>
+<article id="explanation" class="explanation" aria-live="polite"><p>Select a planet to explore its placement.</p></article>
+<details><summary>Explore the closest connections</summary><p class="small">Major aspects use a 5° margin in this version. Tap a pair to see the angle and its astrological symbolism.</p><div id="aspect-list"></div></details>
+</section>
+<footer><p>Development version · Tropical zodiac · Whole Sign houses · Mean lunar nodes</p><p>Positions use Astronomy Engine. Interpretations describe astrological symbolism. Birth details can be saved on this device.</p><p><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Calculation source ↗</a> · Place search by Open-Meteo / GeoNames</p></footer>
 </main>
-<dialog id="account"><button type="button" class="dialog-close" aria-label="Close account preview">✕</button><div class="eyebrow">Your personal astrology</div><h2 style="margin-top:14px">Begin with your birth.</h2><p>Save your chart, readings, and digital collection in one place.</p><p class="fine">Account preview. These fields show the planned setup. This form does not save or send your information.</p><form id="profile-form"><label>Name<input autocomplete="off" placeholder="What should we call you?"></label><label>Email<input type="email" autocomplete="off" placeholder="you@example.com"></label><div class="fields"><label>Birth date<input type="date"></label><label>Birth time<input type="time"></label></div><label>Birthplace<input autocomplete="off" placeholder="City, state or province, country"></label><p class="fine">Your birth time helps place the planets in your houses.</p><button class="primary" type="submit">Preview my account</button><p id="account-status" role="status" class="fine"></p></form></dialog>
-<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
-<script>
-'use strict';
-const major = [
- ['The Fool','Take the first step with curiosity.'],
- ['The Magician','Put the tools already within reach to work.'],
- ['The High Priestess','Give your quieter impressions time to surface.'],
- ['The Empress','Give something the care it needs to grow.'],
- ['The Emperor','Set a boundary or build a structure that can support you.'],
- ['The Hierophant','Consider what a teacher, tradition, or shared practice offers.'],
- ['The Lovers','Make a choice that reflects what you value.'],
- ['The Chariot','Bring your energy together and choose a direction.'],
- ['Strength','Meet the situation with courage and patience.'],
- ['The Hermit','Make space to hear what you think on your own.'],
- ['Wheel of Fortune','Notice what is changing and where you can adapt.'],
- ['Justice','Look at the facts and consider what a fair choice would be.'],
- ['The Hanged Man','Pause long enough to see it from another angle.'],
- ['Death','Let an ending make room for change.'],
- ['Temperance','Find a pace and mixture that you can sustain.'],
- ['The Devil','Notice a habit or attachment that narrows your choices.'],
- ['The Tower','Look for what can be rebuilt after a disruption.'],
- ['The Star','Give yourself room to recover and hope again.'],
- ['The Moon','Stay curious while the full picture is still emerging.'],
- ['The Sun','Let yourself notice what is clear and going well.'],
- ['Judgement','Consider what past experience is asking you to do now.'],
- ['The World','Recognize what you have brought to completion.']
-];
-const suits = [
- ['Wands','your creativity and drive',['spark','planning','expansion','celebration','competition','recognition','resolve','momentum','persistence','responsibility']],
- ['Cups','your feelings and relationships',['opening','connection','friendship','reflection','grief','memory','possibilities','departure','contentment','belonging']],
- ['Swords','your thinking and communication',['clarity','indecision','heartache','rest','conflict','transition','strategy','restriction','worry','ending']],
- ['Pentacles','your work, resources, and routines',['opportunity','balance','collaboration','security','support','exchange','patience','practice','independence','legacy']]
-];
-const ranks=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
-const court=['Approach this as a student','Act on what you are learning','Develop a steadier relationship with','Take responsibility for'];
-const allCards=major.concat(suits.flatMap(([suit, area, meanings]) =>
- ranks.map((rank,i) => [rank+' of '+suit, i<10 ? 'Consider where '+meanings[i]+' is showing up in '+area+'.' : court[i-10]+' '+area+'.'])));
-const planets=[['Sun','What wants expression?'],['Moon','What needs care?'],['Mercury','What wants to be communicated?'],['Venus','What do you value here?'],['Mars','Where can you act?'],['Jupiter','Where is there room to grow?'],['Saturn','What needs structure?'],['Uranus','What pattern could change?'],['Neptune','Where is imagination helpful?'],['Pluto','What is ready to transform?']];
-const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'].map((name,i)=>[name,'Try approaching it with '+['courage','patience','curiosity','care','generosity','attention','balance','depth','openness','discipline','originality','compassion'][i]+'.']);
-const phases=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'].map((name,i)=>[name,['Set an intention.','Take a small step.','Act on a decision.','Refine your approach.','Notice what is illuminated.','Share what you have learned.','Release what is complete.','Rest before starting again.'][i]]);
-const decks={
- rws:{name:'Rider–Waite–Smith',note:'Read the cards in their positions, then consider how they speak together.',cards:allCards},
- oz:{name:'Journey to Oz & Wonderland',note:'Dev sampler with general Major Arcana meanings. Original card faces and guidebook text are pending.',cards:major},
- tiles:{name:'Celestial Divination Tiles',note:'The planet describes what, the sign describes how, and the moon phase offers a prompt for timing.'}
-};
-const reading=document.querySelector('#reading');
-const spread=document.querySelector('#spread');
-const save=document.querySelector('#save');
-const status=document.querySelector('#save-status');
-const key='mmtc-reading-room-v1';
-let current;
-const pick = items => items[Math.floor(Math.random()*items.length)];
-function sample(items,count){
- const pool=items.slice();
- return Array.from({length:count},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-}
-function draw(deck,count){
- const selected=decks[deck];
- const cards=deck==='tiles'?[pick(planets),pick(signs),pick(phases)]:sample(selected.cards,count);
- const labels=deck==='tiles'?['Planet','Sign','Moon phase']:count===1?['Your card']:['Situation','What to notice','Next step'];
- current={deck,count,cards};
- document.querySelector('#reading-title').textContent=selected.name;
- document.querySelector('#reading-note').textContent=selected.note;
- spread.replaceChildren(...cards.map(([name,meaning],i)=>{
-  const article=document.createElement('article');
-  article.className='result';
-  const position=document.createElement('div');position.className='eyebrow';position.textContent=labels[i];
-  const title=document.createElement('h3');title.textContent=name;
-  const text=document.createElement('p');text.textContent=meaning;
-  article.append(position,title,text);
-  return article;
- }));
- reading.hidden=false;
- status.textContent='';
- save.disabled=false;
- reading.focus();
- reading.scrollIntoView({block:'start'});
-}
-function getSaved(){
- const data=JSON.parse(localStorage.getItem(key)||'[]');
- return Array.isArray(data)?data:[];
-}
-function renderSaved(){
- const target=document.querySelector('#saved');
- target.replaceChildren();
- try{
-  const rows=getSaved();
-  if(rows.length){
-   const list=document.createElement('ul');
-   rows.forEach(row=>{const item=document.createElement('li');item.textContent=row.deck+' · '+row.cards.join(', ');list.append(item)});
-   target.append(list);
-   const clear=document.createElement('button');clear.type='button';clear.textContent='Clear saved readings';
-   clear.addEventListener('click',()=>{try{localStorage.removeItem(key);renderSaved()}catch{status.textContent='Saved readings could not be cleared.'}});
-   target.append(clear);
-  }else{const p=document.createElement('p');p.textContent='Saved pulls and spreads will appear here.';target.append(p);}
- }catch{target.textContent='This browser could not read saved readings.';}
-}
-document.querySelectorAll('button[data-deck]').forEach(button=>button.addEventListener('click',()=>draw(button.dataset.deck,Number(button.dataset.count))));
-document.querySelector('#again').addEventListener('click',()=>draw(current.deck,current.count));
-save.addEventListener('click',()=>{
- try{
-  const rows=getSaved();
-  rows.unshift({deck:decks[current.deck].name,cards:current.cards.map(card=>card[0])});
-  localStorage.setItem(key,JSON.stringify(rows));
-  save.disabled=true;
-  status.textContent='Saved in this browser.';
-  renderSaved();
- }catch{status.textContent='This browser could not save your reading.';}
-});
-renderSaved();
-</script>
-<script id="sky-script">
-(()=>{
-'use strict';
-const skySignNames=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
-const glyphs=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
-const bodies=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
-const symbols=['☉','☽','☿','♀','♂','♃','♄','♅','♆','♇'];
-const colors=['#f0c984','#e4e3f2','#9cd6d2','#e8abc5','#da997a','#d4b98d','#c6bb99','#9ecdda','#b0b8ed','#ba9cc9'];
-const signThemes=[
- ['Begin where you are','Courage can show up as one small, honest action. Leave room for others to find their own pace.','Take a first step','Choose one task you can begin today and give it your attention.'],
- ['Tend what sustains you','Bring attention to the resources, routines, and comforts that help life feel steady.','Make it sustainable','Choose a pace you can maintain and care for the resources you already have.'],
- ['Stay curious','Questions and conversations can open up possibilities. Give yourself time to check what you hear.','Start a conversation','Ask a question that helps you understand someone more clearly.'],
- ['Make space for care','Home, belonging, and emotional needs ask for attention. Consider what helps you feel supported.','Check in','Make room for a feeling before deciding what to do about it.'],
- ['Let your heart be seen','Creativity and generous self-expression can bring people together. Share something you care about.','Make something','Give a creative idea a little time and let yourself enjoy the process.'],
- ['Care lives in the details','Small adjustments can help everyday life run more smoothly. Notice where a practical act of care would help.','Simplify one thing','Choose one small improvement that makes your day easier.'],
- ['Find your balance','Relationships invite listening and honest exchange. Consider where fairness needs a voice.','Make room for dialogue','Ask what each person needs and look for a workable agreement.'],
- ['Give honesty some room','Look beneath familiar reactions. A patient conversation can reveal what needs to change.','Name what matters','Write down the truth you have been circling, then consider a gentle next step.'],
- ['Follow the bigger question','There is room to explore what you believe and where you want to grow. Let curiosity travel alongside conviction.','Widen your perspective','Read, learn, or listen to a viewpoint that stretches your usual thinking.'],
- ['Build with intention','Longer-term goals come into focus through practical choices. Consider what deserves a lasting commitment.','Make a workable plan','Break a larger goal into one action you can finish today.'],
- ['Imagine a shared future','Community and fresh ideas invite attention. Consider what you can contribute to something larger than yourself.','Reach outward','Connect with someone around an idea or shared goal.'],
- ['Listen beyond the noise','Sensitivity and imagination can deepen reflection. Make room for rest and clear boundaries.','Leave room to feel','Give yourself a quiet moment to notice what you need.']
-];
-const bodyThemes={
- Sun:['expression and direction','Look at what is receiving your attention and what you want to grow.'],
- Moon:['feelings and care','Notice your changing needs and the ways you seek comfort.'],
- Mercury:['thinking and communication','Ask questions, clarify your message, and leave room to revise an assumption.'],
- Venus:['values and connection','Notice what you enjoy, how you connect, and where your time and care are going.'],
- Mars:['action and motivation','Choose where to put your effort and give frustration a constructive outlet.'],
- Jupiter:['growth and possibility','Explore an opening while checking what you have the capacity to support.'],
- Saturn:['commitment and boundaries','Clarify your responsibilities and choose a pace you can sustain.'],
- Uranus:['change and discovery','Leave room for an experiment or a different approach.'],
- Neptune:['imagination and sensitivity','Give a creative feeling some space, then check the practical details.'],
- Pluto:['power and transformation','Notice where control, trust, or a deeper change asks for attention.']
-};
-const phaseData=[
- ['New Moon','Make room for a beginning. A clear intention can give your next steps a direction.','Set an intention','Write one intention that reflects what you want to give your energy to.'],
- ['Waxing Crescent','The first signs of growth invite attention. Give an intention a small action to take root in.','Nurture the beginning','Choose one manageable step that supports an intention you have set.'],
- ['First Quarter','As momentum builds, a choice may need your participation. Adjust your approach and keep moving.','Choose your next step','Look at what is getting in the way and choose one practical response.'],
- ['Waxing Gibbous','Something is taking shape. This is a moment to refine, practice, and make useful adjustments.','Refine your approach','Review what is working and make one improvement.'],
- ['Full Moon','Notice what feels illuminated. Give yourself room to recognize progress and understand what has surfaced.','Take stock','Write down what has become clearer and what you want to acknowledge.'],
- ['Waning Gibbous','Let experience become understanding. Share what has been helpful and notice what you have learned.','Share what you learned','Reach out with a useful insight, appreciation, or honest reflection.'],
- ['Last Quarter','Review what has run its course. You can make space by changing a habit or finishing an obligation.','Make some room','Choose something you are ready to finish, simplify, or let go of.'],
- ['Waning Crescent','Rest and reflection can prepare the ground for a new cycle. Leave room for a slower pace.','Close the loop','Finish one small loose end, then give yourself permission to pause.']
-];
-const aspectTypes=[
- {angle:0,name:'conjunct',theme:'Shared focus',text:'These themes gather in the same place. Notice how they reinforce each other and where they need room to breathe.'},
- {angle:60,name:'sextile',theme:'An opening to work with',text:'A supportive connection invites participation. Look for a small action that brings these themes together.'},
- {angle:90,name:'square',theme:'A useful point of friction',text:'These themes may pull in different directions. Slow down enough to find a workable response.'},
- {angle:120,name:'trine',theme:'Room for things to flow',text:'These themes can support each other with less effort. Notice what is available and make use of it.'},
- {angle:180,name:'opposite',theme:'Two sides of the conversation',text:'These themes ask for perspective and balance. Consider what each side needs before choosing a direction.'}
-];
-const now=new Date();
-document.querySelector('#today-label').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(now);
-let points=[],aspects=[],selected=0,moonAngle=0;
-const canvas=document.querySelector('#cosmos'),ctx=canvas.getContext('2d');
-function at(angle,r){const a=(180-angle)*Math.PI/180;return {x:600+r*Math.cos(a),y:600+r*Math.sin(a)}}
-
-let planetTargets=[];
-function paint(){
- const width=canvas.clientWidth||1000,height=canvas.clientHeight||530;
- const ratio=Math.min(window.devicePixelRatio||1,2);
- canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
- ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
- const compact=width<600;
- const cx=width/2,cy=height*.33,rx=width*.37,ry=height*.245;
- const point=(longitude,lane=1)=>{
-  const a=(180-longitude)*Math.PI/180;
-  return {x:cx+rx*lane*Math.cos(a),y:cy+ry*lane*Math.sin(a)};
- };
- // The ellipse represents ecliptic longitude, with three lanes for nearby bodies.
- ctx.strokeStyle='#e8d09b55';ctx.lineWidth=.8;
- ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);ctx.stroke();
- for(let i=0;i<12;i++){
-  const a=point(i*30,1),b=point(i*30,1.04),label=point(i*30+15,1.17);
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-  ctx.fillStyle='#e2d2a888';ctx.font=(compact?'13':'17')+'px Georgia';
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(glyphs[i]+'\uFE0E',label.x,label.y);
- }
- planetTargets=points.map((p,i)=>({...point(p.lon,.79+(i%3)*.13),i}));
- for(const aspect of aspects){
-  const a=planetTargets[aspect.i],b=planetTargets[aspect.j];
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-  ctx.lineWidth=aspect.i===selected||aspect.j===selected?1:.6;
-  ctx.strokeStyle=aspect.i===selected||aspect.j===selected?'#f0ce8b8a':'#eddda22b';
-  ctx.stroke();
- }
- const planetColors=['#e8b95e','#d4d4bf','#c1b5a0','#c99f6a','#a65d3b','#cba77f','#b8ac86','#7faea3','#557c9c','#9e8372'];
- planetTargets.forEach(({x,y,i})=>{
-  const radius=(compact?7:12)*(i===0||i===5?1.2:1);
-  if(i===selected){
-   const glow=ctx.createRadialGradient(x,y,0,x,y,radius*3);
-   glow.addColorStop(0,'#efdaa64d');glow.addColorStop(1,'#efdaa600');
-   ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,radius*3,0,Math.PI*2);ctx.fill();
-   ctx.strokeStyle='#efdaa6';ctx.lineWidth=.7;ctx.beginPath();ctx.arc(x,y,radius+4,0,Math.PI*2);ctx.stroke();
-  }
-  if(i===6){ctx.save();ctx.translate(x,y);ctx.rotate(-.35);ctx.strokeStyle='#c7b587';ctx.lineWidth=compact?2:3;ctx.beginPath();ctx.ellipse(0,0,radius*1.8,radius*.45,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
-  const shade=ctx.createRadialGradient(x-radius*.45,y-radius*.45,0,x+radius*.2,y+radius*.2,radius*1.2);
-  shade.addColorStop(0,planetColors[i]);shade.addColorStop(.6,planetColors[i]);shade.addColorStop(1,'#102b25');
-  ctx.fillStyle=shade;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
-  ctx.save();ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.clip();
-  ctx.strokeStyle=i===5?'#65504799':'#fff0c025';ctx.lineWidth=i===5?radius*.18:.6;
-  for(let line=-2;line<3;line++){ctx.beginPath();ctx.ellipse(x,y+line*radius*.32,radius*1.4,radius*.16,-.1,0,Math.PI);ctx.stroke()}
-  ctx.restore();
-  const labelOffset=i%2===0?-radius-14:radius+16;
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='500 '+(compact?10:13)+'px Figtree, sans-serif';
-  ctx.lineWidth=3;ctx.strokeStyle='#0b332a';ctx.strokeText(points[i].name,x,y+labelOffset);
-  ctx.fillStyle='#f5e6c5';ctx.fillText(points[i].name,x,y+labelOffset);
- });
-}
-canvas.addEventListener('click',event=>{
- const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
- let closest=null,distance=Infinity;
- planetTargets.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<distance){distance=d;closest=p}});
- if(closest && distance<32)selectPlanet(closest.i);
-});
-new ResizeObserver(()=>paint()).observe(canvas);
-const pairReadings={
- MoonSaturn:['Make space for steady care','Emotional needs and responsibilities can work together. A clear boundary or a dependable routine can make support feel more tangible.'],
- VenusMars:['Let care become action','Affection and initiative can support each other. Reach out, make something together, or take a small step toward what you value.'],
- UranusPluto:['Change the pattern together','This slower collective pattern invites new approaches to power and shared systems. Consider one way a group you belong to could work more openly.'],
- MoonVenus:['Listen to what feels nourishing','Feelings and relationships meet here. Notice what helps you feel cared for and make room for an honest exchange.'],
- MercurySaturn:['Give an idea some structure','Put a thought into a plan, clarify an agreement, or take time to say something carefully.'],
- SunJupiter:['Give growth a direction','Consider which opportunity supports the life you want to build, and what you can realistically give it.']
-};
-function aspectReading(a){
- const pair=pairReadings[points[a.i].name+points[a.j].name];
- if(pair && (a.angle===60 || a.angle===120 || a.angle===0))return pair;
- return [a.theme,a.text+' Consider '+bodyThemes[points[a.i].name][0]+' alongside '+bodyThemes[points[a.j].name][0]+'.'];
-}
-function selectPlanet(i){
- selected=i;paint();
- document.querySelectorAll('#planet-strip button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
- const p=points[i],s=skySignNames[p.sign],theme=bodyThemes[p.name],sign=signThemes[p.sign];
- document.querySelector('#collective-title').textContent=p.name+' in '+s+' · '+sign[0];
- document.querySelector('#collective-copy').textContent='For the collective, '+p.name+' brings attention to '+theme[0]+'. '+sign[1];
-}
-function item(title,text){
- const li=document.createElement('li'),strong=document.createElement('strong'),p=document.createElement('p');strong.textContent=title;p.textContent=text;li.append(strong,p);return li;
-}
-function paintMoon(angle){
- const cv=document.querySelector('#moon-art'),c=cv.getContext('2d'),img=c.createImageData(200,200),r=89,rad=angle*Math.PI/180;
- for(let y=0;y<200;y++)for(let x=0;x<200;x++){
-  const nx=(x-100)/r,ny=(y-100)/r,z2=1-nx*nx-ny*ny;
-  if(z2<0)continue;
-  const light=Math.max(0,nx*Math.sin(rad)-Math.sqrt(z2)*Math.cos(rad));
-  const texture=1-.04*Math.sin(x*.29)*Math.cos(y*.19);
-  const value=(22+Math.pow(light,.5)*204)*texture,j=(y*200+x)*4;
-  img.data[j]=value;img.data[j+1]=value*.98;img.data[j+2]=value*1.02;img.data[j+3]=255;
- }
- c.putImageData(img,0,0);
-}
-try{
- if(!window.Astronomy)throw Error('Astronomy unavailable');
- points=bodies.map(name=>{
-  const lon=Astronomy.Ecliptic(Astronomy.GeoVector(name,now,true)).elon;
-  return {name,lon,sign:Math.floor(lon/30),degree:Math.floor(lon%30)};
- });
- for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
-  const raw=Math.abs(points[i].lon-points[j].lon),distance=Math.min(raw,360-raw);
-  const type=aspectTypes.reduce((best,t)=>Math.abs(distance-t.angle)<Math.abs(distance-best.angle)?t:best);
-  const orb=Math.abs(distance-type.angle);
-  if(orb<=5)aspects.push({i,j,orb,...type});
- }
- aspects.sort((a,b)=>a.orb-b.orb);
- const list=document.querySelector('#planet-strip');
- points.forEach((p,i)=>{
-  const button=document.createElement('button'),name=document.createElement('b'),sign=document.createElement('span');
-  const glyph=document.createElement('span');glyph.className='planet-symbol';glyph.textContent=symbols[i]+'\uFE0E';name.append(glyph,document.createTextNode(p.name));sign.textContent=skySignNames[p.sign]+' '+p.degree+'°';button.type='button';button.setAttribute('aria-pressed','false');button.append(name,sign);button.addEventListener('click',()=>selectPlanet(i));list.append(button);
- });
- const aspectList=document.querySelector('#aspects');aspectList.replaceChildren();
- if(!aspects.length)aspectList.textContent='No major aspects are within the current 5° orb. Explore the planetary signs above.';
- aspects.slice(0,3).forEach(a=>{
-  const article=document.createElement('article');article.className='aspect';
-  const orb=document.createElement('div');orb.className='angle';orb.textContent=a.angle+'° · '+a.orb.toFixed(1)+'° orb';
-  const h=document.createElement('h3');h.textContent=points[a.i].name+' '+a.name+' '+points[a.j].name;
-  const p=document.createElement('p');p.textContent=aspectReading(a)[1];
-  article.append(orb,h,p);aspectList.append(article);
- });
- moonAngle=Astronomy.MoonPhase(now);
- const phaseIndex=Math.floor(((moonAngle+22.5)%360)/45),phase=phaseData[phaseIndex],moon=points[1];
- document.querySelector('#phase-title').textContent=phase[0];
- const percent=Math.round((1-Math.cos(moonAngle*Math.PI/180))*50);
- document.querySelector('#moon-facts').textContent=percent+'% illuminated · Moon in '+skySignNames[moon.sign];
- document.querySelector('#phase-copy').textContent=phase[1];
- document.querySelector('#moon-art').setAttribute('aria-label',phase[0]+', '+percent+' percent illuminated');
- const actions=document.querySelector('#rituals');
- actions.append(item(phase[2],phase[3]),item(signThemes[moon.sign][2],signThemes[moon.sign][3]));
- if(aspects[0]){
-  const a=aspects[0];
-  actions.append(item(points[a.i].name+' '+a.name+' '+points[a.j].name,aspectReading(a)[1]));
- }else actions.append(item(signThemes[points[0].sign][2],signThemes[points[0].sign][3]));
- document.querySelector('#sky-caption').textContent='Tropical zodiac map · '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(now)+' · Tap a planet to explore';
- // Whole-sign houses for the clearly labeled Sagittarius-rising example.
- const house=(points[0].sign-8+12)%12+1;
- const lifeAreas=['identity and how you show up','resources and what you value','communication and everyday connections','home and foundations','creativity and enjoyment','daily routines and care','partnerships','shared resources and trust','learning and wider horizons','work and public direction','community and hopes','rest and private reflection'];
- document.querySelector('#example-title').textContent='The Sun lights up your '+house+(['st','nd','rd'][house-1]||'th')+' house.';
- document.querySelector('#example-copy').textContent='With Sagittarius rising and whole-sign houses, the Sun in '+skySignNames[points[0].sign]+' brings the collective theme into '+lifeAreas[house-1]+'. Ask yourself what deserves more attention here, then take that question into a card pull or dice cast.';
- selectPlanet(0);paintMoon(moonAngle);
- if(aspects[0]){
-  const theme=aspectReading(aspects[0]);
-  document.querySelector('#collective-title').textContent=theme[0];
-  document.querySelector('#collective-copy').textContent='With the Sun in '+skySignNames[points[0].sign]+', '+signThemes[points[0].sign][1].charAt(0).toLowerCase()+signThemes[points[0].sign][1].slice(1)+' '+theme[1];
- }
-}catch(error){
- paint();
- document.querySelector('#collective-title').textContent='The sky is taking a moment.';
- document.querySelector('#collective-copy').textContent='Planetary positions could not be calculated. Refresh to try again.';
- document.querySelector('#aspects').textContent='Alignments are temporarily unavailable.';
- document.querySelector('#phase-copy').textContent='Moon-phase guidance will return when the sky calculation is available.';
- document.querySelector('#preview-personal').disabled=true;
-}
-const dialog=document.querySelector('#account');
-document.querySelectorAll('.account-open').forEach(button=>button.addEventListener('click',()=>dialog.showModal()));
-document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
-document.querySelector('#profile-form').addEventListener('submit',event=>{
- event.preventDefault();
- document.querySelector('#account-status').textContent='This is the account setup preview. Personal chart calculation and secure account storage are still being built.';
-});
-dialog.addEventListener('close',()=>{document.querySelector('#profile-form').reset();document.querySelector('#account-status').textContent=''});
-document.querySelector('#preview-personal').addEventListener('click',event=>{
- const example=document.querySelector('#personal-example');example.hidden=!example.hidden;event.currentTarget.textContent=example.hidden?'Preview a personal reading':'Close example';event.currentTarget.setAttribute('aria-expanded',String(!example.hidden));
-});
-})();
-</script></body></html>
+<dialog id="details-dialog"><form id="details-form">
+<div class="dialog-heading"><h2 id="form-title">Add a place</h2><button type="button" class="close" id="close-details" aria-label="Close">×</button></div>
+<p id="form-note" class="small"></p>
+<div id="birth-fields"><label>Name <input id="person-name" maxlength="80" autocomplete="given-name"></label></div>
+<div id="date-fields" class="form-row"><label>Date<input type="date" id="date" required min="1900-01-01" max="2100-12-31"></label><label>Local time<input type="time" id="time" required step="60"></label></div>
+<div id="place-fields">
+<label>City or postal code<input id="city" placeholder="City, region, country" autocomplete="off"></label><button type="button" id="search-place">Find place</button><p id="search-status" class="small" role="status"></p><div id="place-results" class="place-results"></div>
+<details id="coordinates"><summary>Coordinates and time zone</summary><div class="form-row"><label>Latitude<input id="latitude" type="number" min="-90" max="90" step="any"></label><label>Longitude<input id="longitude" type="number" min="-180" max="180" step="any"></label></div><label>Time zone<input id="timezone" placeholder="America/Los_Angeles"></label><p class="small">Use an IANA time zone so historical daylight-saving rules can be applied. Confirm the selected town and coordinates.</p></details>
+<button type="button" id="geolocate">Use device location</button>
+</div>
+<p id="chosen-place" class="small"></p>
+<details id="offset-options"><summary>Birth time falls during a clock change?</summary><label>UTC offset override, optional<input id="utc-offset" placeholder="For example −08:00" pattern="[+−-][0-9]{2}:[0-9]{2}"></label><p class="small">Use the recorded offset to distinguish repeated times at the end of daylight saving.</p></details>
+<label id="save-option" class="check"><input type="checkbox" id="save-person"> Save birth details on this device</label>
+<p id="form-error" role="alert" class="error"></p><button type="submit" class="primary" id="submit-details">Use this place</button>
+</form></dialog>
+<script src="./astronomy-engine.js"></script>
+<script src="./chart-explorer.js"></script>
+</body></html>
