@@ -297,7 +297,7 @@ window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget
 body.reading-complete .lens{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
 body.reading-complete .lens>label,body.reading-complete .lens .lsel,body.reading-loading .lens>label,body.reading-loading .lens .lsel{display:none}
 body.reading-loading .lens{display:none!important}
-body.reading-complete .lens #readingBudget{width:auto;margin:0}
+body.reading-complete .lens #readingBudget{display:none}
 
 .lsel{position:relative;flex:1}.lsel select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 40px 0 14px}
 .lsel svg{position:absolute;right:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;color:var(--soft)}
