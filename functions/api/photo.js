@@ -7,7 +7,6 @@ const getStore = ({ name }) => { if (!ENV.STORE) throw new Error('no store'); co
   list: async (cursor) => { const r = await ENV.STORE.list({ prefix: P, cursor }); return { keys: r.keys.map((x) => x.name.slice(P.length)), cursor: r.list_complete ? null : r.cursor }; } }; };
 // Photo of a real cast: finds each die and where it sits, so the app can set the same cast in the virtual box
 // and read it with the usual reading. Built into functions/api/photo.js by tools/cf.py.
-const PHOTOS_PER_DAY = Number(Netlify.env.get('PHOTOS_PER_DAY') || 10);
 const WORDS = 'Hero, Guide, Foe, Lover, Fool, Crown, Path, Clash, Rest, Break, Shift, Choice, Joy, Fear, Love, Rage, Wonder, Peace, Verge, Fork, Haven, Maze, Rise, Abyss, Storm, Feast, Loss, Find, Shade, Veil, Forge, Unite, Split, Clear, Grow, Renew';
 const SYMBOLS = [
   ['Armor', 'a scorpion or lobster-like creature with claws'], ['Desire', 'a faceted diamond'], ['Reflection', 'a hand mirror'],
@@ -68,7 +67,12 @@ STEP 1, WHICH WAY IS THE BOX TURNED? The floor is engraved with a long horizon l
 
 STEP 2, THE DICE. Ten natural wood dice with burned black engravings, each with some blank faces (report a blank top face as "blank"):
 - Five Major Arcana dice: die 1 The Emperor (a ram-headed throne with a tower), The Hermit (a hooded figure with a lantern), The Devil (a horned winged figure sitting cross-legged), The Moon (a crescent moon with a face and a star); die 2 The Empress (a throne with laurel and the Venus sign), Temperance (water poured between two cups), The Hanged Man (a figure hanging upside down from a branch), The Sun (a sun with a face); die 3 The High Priestess (a seated woman between two pillars with a moon above), The Chariot (two horses facing apart), Death (a hooded skeleton with a scythe), The Star (a large eight-pointed star with small stars); die 4 The Magician (a robed figure raising a wand, infinity sign above), The Lovers (two figures facing each other), Justice (scales hanging from an upright sword), The Tower (a broken tower struck by lightning), The World (a figure inside a laurel wreath); die 5 The Fool (a traveler with a bundle on a stick and a small dog), The Hierophant (a figure in a tall mitre, raised hand, triple cross), Wheel of Fortune (a spoked wheel with a moon on top), Strength (a lion with an infinity sign above), Judgement (a winged angel blowing a trumpet).
-- Two pip dice with dots like ordinary dice: Ace (one dot), Two, Three, Four, Five, Six, Seven, Eight, Nine (count the dots), and Ten (a circle with a dot in the middle). One die holds Ace, Three, Five, Seven, Nine; the other Two, Four, Six, Eight, Ten.
+- Two custom pip dice: Ace (one dot), Two, Three, Four, Five, Six, Seven, Eight, Nine, and Ten (a circle with a dot in the middle). One die holds Ace, Three, Five, Seven, Nine; the other Two, Four, Six, Eight, Ten.
+PIP CHECK, especially SIX versus EIGHT: examine only the upward-facing surface of each pip die, excluding any dots visible on its side faces. Count every separate dot before naming the face. These are custom 1-10 dice, so do not default to a familiar standard six-sided die pattern.
+Eight has EIGHT dots around the perimeter of a 3 by 3 grid, with the center EMPTY: three dots, then two, then three (3-2-3). It has a dot at each of the four corners AND at the midpoint of each of the four edges. This pattern stays the same when rotated.
+Six has SIX dots in two parallel rows of three (3-3), or three rows of two (2-2-2) when rotated. In particular, check the two extra edge-midpoint dots that distinguish Eight from Six.
+Nine fills all nine positions of the 3 by 3 grid, INCLUDING the center. Ten is the circle-with-center-dot emblem, not a cluster of ten pips.
+Before returning the result, recount every pip face and check its full arrangement against these patterns. If blur, glare, shadow or another die prevents a reliable count, mark that die unsure rather than treating hidden dots as absent.
 - One court die: Page (a cap with a feather), Knight (a knight's helmet with a plume), Queen (a rounded crown), King (a crown topped with a cross).
 - Two suit dice, each with Wands (a leafy branch), Cups (a chalice), Swords (a sword) and Pentacles (a pentagram in a circle).
 Two faces on the same die can never show together, so if two of your answers belong to the same die, look again.
@@ -101,18 +105,7 @@ function readJSON(t) {
   return null;
 }
 
-async function visitorKey(ip) {
-  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mmtc:' + (ip || 'unknown')));
-  return new Date().toISOString().slice(0, 10) + '/photo/' + [...new Uint8Array(h)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
 return async (req, context) => {
-  if (req.method === 'GET') {
-    // how many photo readings this visitor has left today, for the count under the button
-    let used = 0;
-    try { used = Number(await getStore({ name: 'reading-limits' }).get(('photo:' + await visitorKey(context.ip)))) || 0; } catch {}
-    return Response.json({ limit: PHOTOS_PER_DAY, left: Math.max(0, PHOTOS_PER_DAY - used) });
-  }
   if (req.method !== 'POST') return new Response('', { status: 405 });
   let b;
   try { b = await req.json(); } catch { return Response.json({ error: 'That photo did not come through. Try again.' }, { status: 400 }); }
@@ -134,10 +127,6 @@ return async (req, context) => {
 
   const key = Netlify.env.get('ANTHROPIC_API_KEY');
   if (!key) return Response.json({ error: 'Photo readings are resting right now. Please try again later.' }, { status: 503 });
-  let lim = null, k = null, used = 0;
-  try { lim = getStore({ name: 'reading-limits' }); k = ('photo:' + await visitorKey(context.ip)); used = Number(await lim.get(k)) || 0; } catch {}
-  if (!tester && used >= PHOTOS_PER_DAY) return Response.json({ error: `You've used today's ${PHOTOS_PER_DAY} photo readings.`, limit: PHOTOS_PER_DAY, left: 0 }, { status: 429 });
-
   // try the sharper model first, then the faster one; the tester pass sees the real error to help debugging
   const models = [Netlify.env.get('PHOTO_MODEL') || 'claude-sonnet-5-5', 'claude-haiku-5-5'];
   let v = null, why = '';
@@ -167,7 +156,6 @@ return async (req, context) => {
   try {
     if (v && v.error) return Response.json({ error: S(v.error, 300) });
     if (!v || !Array.isArray(v.dice)) throw new Error('bad reply');
-    if (lim && k) { try { await lim.set(k, String(used + 1)); } catch {} }
     const num = (x) => { const n = Number(x); return Number.isFinite(n) ? Math.max(-0.2, Math.min(1.2, n)) : 0.5; };
     // which side of the photo is the box's top: the grid lines and box shape settle the axis, the head (or eye) settles which end
     const sides = ['top', 'right', 'bottom', 'left'], ok = (x) => sides.includes(x) ? x : null;
@@ -177,7 +165,7 @@ return async (req, context) => {
     const head = clue || want[turned ? 1 : 0];
     const sure = !!clue;
     return Response.json({
-      upright: sure, head, limit: PHOTOS_PER_DAY, left: tester ? null : Math.max(0, PHOTOS_PER_DAY - used - 1),
+      upright: sure, head,
       dice: v.dice.slice(0, 12).map((d) => { const [ux, uy] = upright(head, num(d && d.x), num(d && d.y)); return { face: S(d && d.face, 40), kind: d && d.kind == 'symbol' ? 'symbol' : 'word', x: ux, y: uy, stacked: !!(d && d.stacked), tilted: !!(d && d.tilted), outside: !!(d && d.outside), unsure: !!(d && d.unsure) }; }),
     });
   } catch {

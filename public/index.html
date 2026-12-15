@@ -117,7 +117,7 @@ h1{font-size:clamp(24px,5vw,36px)}
  #status{left:max(10px,env(safe-area-inset-left))}
 }
 </style>
-<header class="sitebar"><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><nav class="sets" aria-label="Dice sets"><a class="set" id="setArcane" href="?set=arcane"><span class="lg">Visions of the Arcane</span><span class="sm">Arcane</span></a><a class="set" id="setTarot" href="?set=tarot"><span class="lg">Tarot Dice</span><span class="sm">Tarot</span></a><a class="set" id="setZodiac" href="?set=zodiac"><span class="lg">Zodiac Dice</span><span class="sm">Zodiac</span></a></nav><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app" aria-label="Shop"><span class="sb-shop-t">Shop</span><svg class="sb-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12"/><path d="M12 8C10.5 4.5 7 4.6 7 6.6 7 8 9.5 8 12 8zM12 8c1.5-3.5 5-3.4 5-1.4C17 8 14.5 8 12 8z"/></svg></a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
+<header class="sitebar"><a class="sb-logo" href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app" aria-label="Mystic Madness Tarot Co. home"><img src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w" alt="Mystic Madness Tarot Co."></a><nav class="sets" aria-label="Dice sets"><a class="set" id="setArcane" href="?set=arcane"><span class="lg">Visions of the Arcane</span><span class="sm">Arcane Dice</span></a><a class="set" id="setTarot" href="?set=tarot"><span class="lg">Tarot Dice</span><span class="sm">Tarot Dice</span></a><a class="set" id="setZodiac" href="?set=zodiac"><span class="lg">Zodiac Dice</span><span class="sm">Zodiac Dice</span></a></nav><span class="sb-right"><a class="sb-shop" href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app" aria-label="Shop"><span class="sb-shop-t">Shop</span><svg class="sb-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12"/><path d="M12 8C10.5 4.5 7 4.6 7 6.6 7 8 9.5 8 12 8zM12 8c1.5-3.5 5-3.4 5-1.4C17 8 14.5 8 12 8z"/></svg></a><button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></button></span></header>
 <style>
 /* a slim bar that ties the casting box to the main site: logo home, the shop, and the guide */
 .sitebar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;background:#000;border-bottom:1px solid #1d1a16;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
@@ -138,6 +138,14 @@ h1{font-size:clamp(24px,5vw,36px)}
 .set.in-l::after{transform-origin:left}.set.in-r::after{transform-origin:right}html.swapIn .set.on::after{transform:scaleX(0);transition:none}html.swapIn.swapGo .set.on::after{transform:scaleX(1);transition:transform .8s cubic-bezier(.62,-.14,.3,1.12) .1s}.set .sm{display:none}@media (max-width:520px){.set .lg{display:none}.set .sm{display:inline}.sb-logo img{max-width:70px!important}.sb-shop-t{display:none}.sb-gift{display:block}.sb-shop{display:grid;place-items:center;width:40px;height:40px;padding:0!important}.sitebar{grid-template-columns:auto 1fr auto}.sets{justify-self:start;width:210px}}
 .set.soon{color:#b3a28c;cursor:default}.set.soon span{font:600 11px Figtree,sans-serif;color:#d9c9a8;background:#2c251c;padding:3px 8px;border-radius:99px}
 @media (orientation:landscape) and (pointer:coarse){.sets{display:none}}
+
+@media(max-width:640px){
+.sitebar{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.sitebar .sb-logo{grid-column:1;grid-row:1}.sitebar .sb-right{grid-column:2;grid-row:1;gap:6px}
+.sitebar .sets{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;justify-self:stretch;margin-top:4px}
+.sitebar .set{min-width:0;min-height:44px;padding:0 4px;font-size:14px}.sitebar .set .lg{display:none}.sitebar .set .sm{display:inline}
+.sb-logo img{max-width:60px!important}.sb-shop-t{display:none}.sb-gift{display:block}.sb-shop{display:grid;place-items:center;width:40px;height:40px;padding:0!important}
+}
 #swapOld{position:absolute;inset:0;z-index:20;background-size:100% 100%;pointer-events:none}
 /* set switch: the two boxes move as one strip (edges always touching). One easing carries a small wind-up and a slight overshoot. It moves with the translate property so the lid's own fade-in never replays. */
 .fig.swapping>*:not(#swapOld){translate:calc(var(--sd)*100%) 0}
@@ -213,18 +221,21 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #story h2.sub{font-size:18px}
 </style>
 <div class="qbox"><label for="q" class="vh">Your question or intention</label><div class="qwrap"><input id="q" maxlength="200" autocomplete="off" placeholder="Ask a question (optional)" enterkeyhint="done"><button id="qclr" type="button" aria-label="Clear the question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="qmic" type="button" aria-label="Speak your question" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
-<section class="realc" id="real" aria-label="Read your real box">
-<div id="rStep"><h2>Casting with your own dice?</h2><p class="rsub">Add your email and we'll read your real box with you.</p>
+<section class="realc" id="real" aria-label="Read your real box" hidden>
+<p class="ralt" id="phOr" hidden>- or -</p>
+<button type="button" class="rbig" id="phStart" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast</button>
+<div id="rStep" hidden><h2>Casting with your own dice?</h2><p class="rsub">Add your email and we'll read your real box with you.</p>
 <input id="phEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" maxlength="254" aria-label="Your email">
 <label class="rchk"><input id="phOpt" type="checkbox"> Send me new releases and the occasional cast</label>
 <button type="button" class="rcont" id="rGo" disabled>Continue</button></div>
 <label class="rbig" id="phPick" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your cast<input id="phFile" type="file" accept="image/*"></label>
-<p class="rleft" id="phLeft" hidden></p><pre id="phDbg" hidden style="white-space:pre-wrap;font:11px/1.4 ui-monospace,monospace;color:#9fd29a;background:#0006;padding:8px;border-radius:8px;margin:10px 0 0;text-align:left"></pre><p class="rtip" id="phTip" hidden>Turn any upside-down dice so their words and symbols sit the right way up, then shoot from straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
+<pre id="phDbg" hidden style="white-space:pre-wrap;font:11px/1.4 ui-monospace,monospace;color:#9fd29a;background:#0006;padding:8px;border-radius:8px;margin:10px 0 0;text-align:left"></pre><p class="rtip" id="phTip" hidden>Turn any upside-down dice so their words and symbols sit the right way up, then shoot from straight above, in good light, with all four sides of the box in the photo. We'll set your dice in the box and read them.</p>
 <p class="rmsg" id="phMsg" role="status" hidden></p>
 <button type="button" class="rlink" id="rChange" hidden>Use a different email</button>
 </section>
 <style>
 /* box owners: email once, then one big button to photograph their real cast */
+.realc[hidden]{display:none!important}
 .realc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:10px auto 14px;display:flex;flex-direction:column;gap:10px}
 .realc h2{margin:0;font:600 20px Cinzel,Georgia,serif;color:var(--ink)}.realc .rsub{margin:0;color:var(--soft);line-height:1.45}
 #rStep{display:flex;flex-direction:column;gap:10px}#rStep[hidden]{display:none}
@@ -232,13 +243,34 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .rchk{display:flex;gap:10px;align-items:flex-start;font:14.5px/1.35 Figtree,sans-serif;color:var(--ink)}.rchk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
 .rcont{font:700 16px Figtree,sans-serif;padding:13px;border-radius:99px;border:0;background:var(--accent);color:var(--onAccent);cursor:pointer}.rcont:disabled{opacity:.4;cursor:default}
 .rbig{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--onAccent);font:700 18px Figtree,sans-serif;padding:17px 18px;border-radius:99px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.25)}.rbig svg{width:24px;height:24px}.rbig[hidden]{display:none}
-.rbig input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rbig.busy{opacity:.6;pointer-events:none}.rbig.off{background:#3a3a36;color:#9a978e;box-shadow:none;pointer-events:none}.rleft{margin:10px 0 0;text-align:center;font:600 14px Figtree,sans-serif;color:var(--muted,#b9b4a8)}.rleft[hidden]{display:none}.rleft.out{font-weight:400;line-height:1.45;color:var(--ink,#eee)}
+.rbig input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rbig.busy{opacity:.6;pointer-events:none}.rbig.off{background:#3a3a36;color:#9a978e;box-shadow:none;pointer-events:none}
 .rtip,.rmsg{margin:0;text-align:center;font-size:13.5px;color:var(--soft)}.rmsg{font-weight:600;color:var(--ink);font-size:15px}.rtip[hidden],.rmsg[hidden],.rlink[hidden]{display:none}
 .rlink{background:none;border:0;color:var(--soft);font:13px Figtree,sans-serif;text-decoration:underline;cursor:pointer;align-self:center;padding:4px}
 .realc.has-email{background:none;border:0;padding:0}
+body:not(.has-reading) .lens{display:block!important}
+body:not(.has-reading) .lens>:not(#readingBudget){display:none!important}
+body:not(.has-reading) #readingBudget{text-align:center;margin:14px 0 18px}
+#readingBudget{margin:0;width:100%;text-align:left;font:14px/1.45 Figtree,sans-serif;color:var(--soft)}
+.ralt{margin:4px 0;text-align:center;color:var(--soft);font-size:14px}.ralt[hidden]{display:none}
 body:not(.ai-out).has-reading #real,body:not(.ai-out).await-read #real{display:none}
 </style>
-<div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+
+<section id="photoEdit" hidden aria-label="Correct photo dice">
+<h2>Check your cast</h2><p>Tap a die in the box, or choose one below, to correct its face. Corrections don’t use a reading.</p>
+<div class="photo-edit-fields"><label>Die<select id="photoDie"></select></label><label>Face<select id="photoFace"></select></label></div>
+<p id="photoEditStatus" role="status" aria-live="polite"></p></section>
+<style>
+#photoEdit{padding:16px;border:1px solid var(--line);border-radius:14px;margin:0 0 16px;pointer-events:auto}#photoEdit[hidden]{display:none!important}
+#photoEdit h2{margin:0 0 6px;font:600 18px Cinzel,Georgia,serif}#photoEdit p{margin:6px 0;font:14px/1.4 Figtree,sans-serif;color:var(--soft)}
+.photo-edit-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;margin:12px 0}.photo-edit-fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
+.photo-edit-fields select{width:100%;min-width:0;min-height:44px;font:16px Figtree,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+</style>
+<div class="lens"><label for="lensSel">Read as</label><div class="lsel"><select id="lensSel"><option value="0">Past · Present · Future</option><option value="1">Field · Advice · Outcome</option><option value="2">Mind · Body · Spirit</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="readingTitle" hidden></h2><p id="readingBudget" role="status" aria-live="polite">Checking readings remaining…</p></div>
+<script>
+// Start the allowance check before loading the 3D scene.
+window.mmtcReadingCount=fetch('/api/reading',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget');if(j&&Number.isFinite(j.left)&&Number.isFinite(j.limit))el.textContent=j.left>0?j.left+' of '+j.limit+' readings left today · Resets daily':'0 of '+j.limit+' readings left today · More tomorrow. You can still cast virtually.';else el.textContent='Reading count unavailable. Please refresh to check.';});
+</script>
 <button id="showReading" type="button">Show reading</button>
 <section id="story" hidden>
 <style>
@@ -254,11 +286,19 @@ body:not(.ai-out).has-reading #real,body:not(.ai-out).await-read #real{display:n
 </style>
 <div class="voicebar"><button id="voice" type="button" aria-pressed="false" aria-label="Read the reading aloud"></button></div><div id="loader" hidden aria-live="polite"><img id="ldImg" alt=""><p id="ldTxt">Reading the field…</p></div>
 <div id="meaning" hidden><div id="mOut" aria-live="polite"></div><p id="mErr" hidden></p></div>
-<div id="storyBody"></div><button id="mBtn" hidden>Read it again</button>
+<div id="storyBody"></div><button id="mBtn" hidden>Request another reading</button>
 </section>
 <style>
-.lens{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;color:var(--soft)}.lens #readBtn{flex-basis:100%;margin:4px 0 0}
-@media (min-width:560px){.lens{display:grid!important;grid-template-columns:max-content minmax(0,1fr);gap:6px 10px}.lens label{grid-column:1/-1}.lens #readBtn{margin:0;min-height:48px;height:100%;padding:0 12px;white-space:nowrap}body:not(.await-read) .lens .lsel{grid-column:1/-1}}
+.lens{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 10px;margin:0 0 14px;font-size:14px;color:var(--soft)}
+.lens>label{grid-column:1;grid-row:1}.lens .lsel{grid-column:1;grid-row:2}.lens #readingBudget{grid-column:1;grid-row:3;margin-top:8px}.lens #readBtn{grid-column:1;grid-row:4;margin:0}
+@media (min-width:560px){.lens{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.lens>label{grid-column:1;grid-row:1}.lens #readingBudget{grid-column:2;grid-row:1;margin:0;align-self:end}.lens .lsel{grid-column:1;grid-row:2}.lens #readBtn{grid-column:2;grid-row:2;min-height:48px;height:100%;padding:0 12px;white-space:nowrap}body:not(.await-read) .lens .lsel{grid-column:1/-1}}
+
+#readingTitle{margin:0;font:600 21px/1.35 Cinzel,Georgia,serif;color:var(--ink)}
+body.reading-complete .lens{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+body.reading-complete .lens>label,body.reading-complete .lens .lsel,body.reading-loading .lens>label,body.reading-loading .lens .lsel{display:none}
+body.reading-loading .lens{display:none!important}
+body.reading-complete .lens #readingBudget{display:none}
+
 .lsel{position:relative;flex:1}.lsel select{width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 40px 0 14px}
 .lsel svg{position:absolute;right:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;color:var(--soft)}
 .frames{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--soft)}
@@ -649,7 +689,7 @@ const ro=new ResizeObserver(()=>{reshape();fit();});ro.observe(fig);reshape(true
 
 let rolling=false,still=0,started=0,lastRes=null,castDone=false,orbit=0;
 const clamp=(v,a)=>Math.max(-a,Math.min(a,v));
-function cast(dir){
+function cast(dir){if(window.clearPhotoEdit)window.clearPhotoEdit();
  const dx=dir?dir.x:(Math.random()-.5)*.8,dz=dir?dir.z:-1,pw=dir?dir.power:1,n=Math.hypot(dx,dz)||1,ux=dx/n,uz=dz/n;
  freeze(false);castDone=false;document.body.classList.remove("done");
 dice.forEach((o,i)=>{const b=o.body;
@@ -774,12 +814,26 @@ const readBtn=document.createElement('button');readBtn.id='readBtn';readBtn.type
 
 addEventListener('pointerdown',()=>{try{const d=document,el=d.documentElement;if(LAND.matches&&!d.fullscreenElement&&!d.webkitFullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el,{navigationUI:'hide'});}}catch(e){}},{capture:true});
 document.querySelector('.lens').appendChild(readBtn);
-function openReadGate(){readTok++;readGate=new Promise(r=>{readOpen=r;});document.body.classList.add('await-read');if(typeof readBtn!='undefined'){const out=!window.claude&&aiOut();document.body.classList.toggle('ai-out',out);readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}}
+function openReadGate(){document.body.classList.remove('reading-complete');document.getElementById('readingTitle').hidden=true;readTok++;readGate=new Promise(r=>{readOpen=r;});document.body.classList.add('await-read');if(typeof readBtn!='undefined'){const out=!window.claude&&aiOut();document.body.classList.toggle('ai-out',out);readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}}
 function closeReadGate(){if(document.body.classList.contains('await-read')){readTok++;document.body.classList.remove('await-read');const r=readOpen;readOpen=null;r&&r();}}
-readBtn.addEventListener('click',()=>{if(!lastStory)return;document.body.classList.remove('await-read');startMarks(lastStory.targets||[]);const r=readOpen;readOpen=null;r&&r();});
+readBtn.addEventListener('click',()=>{if(!lastStory)return;if(window.closePhotoEditor)window.closePhotoEditor();document.body.classList.remove('await-read');startMarks(lastStory.targets||[]);const r=readOpen;readOpen=null;r&&r();});
 // ---------- The meaning: a synthesis of the whole cast, written by Claude ----------
 const GUIDE='';
 let sampleFn=null,mAbort=null,lastStory=null,lastAI=null;let readingInfo=null;
+let readingBudget=null;
+const budgetEl=document.getElementById('readingBudget');
+function paintBudget(j){
+ if(j&&Number.isFinite(j.left)&&Number.isFinite(j.limit))readingBudget=j;
+ const b=readingBudget,out=b&&b.left<=0;
+ budgetEl.textContent=!b?'Reading count unavailable. Please refresh to check.':out?`0 of ${b.limit} readings left today · More tomorrow. You can still cast virtually.`:`${b.left} of ${b.limit} readings left today · Resets daily`;
+ if(b){try{if(out)localStorage.setItem('mmtc-ai-out',new Date().toDateString());else localStorage.removeItem('mmtc-ai-out');}catch(e){}
+ document.body.classList.toggle('ai-out',out);readBtn.disabled=out;readBtn.textContent=out?'Readings return tomorrow':'Read my cast';}
+ if(window.syncPhotoAccess)window.syncPhotoAccess();
+}
+async function refreshBudget(){if(window.claude)return;try{if(window.mmtcReadingCount){const pending=window.mmtcReadingCount;window.mmtcReadingCount=null;paintBudget(await pending);}else{const r=await fetch('/api/reading',{cache:'no-store'});if(r.ok)paintBudget(await r.json());}}catch(e){}}
+refreshBudget();
+addEventListener('focus',refreshBudget);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBudget();});
 function castPayload(){const {res,groups,alone}=lastStory,D=r=>({label:r.face.label,meaning:r.face.meaning||''}),nc=r=>r.zone.key!='circle';
  return{set:SETID,pass:(()=>{try{return localStorage.getItem('mmtc-email')||'';}catch(e){return '';}})(),q:qIn.value.trim(),frame:FRAMES[frame],castText:castText(),sections:buildSections().map(x=>({id:x.id,title:x.title,plain:x.plain})),
   center:res.filter(r=>!nc(r)).map(D),groups:groups.map(g=>g.map(D)),cols:[0,1,2].map(c=>res.filter(r=>nc(r)&&r.zone.col==c).map(D)),
@@ -793,12 +847,12 @@ if(window.claude&&claude.use)claude.use('sample').then(f=>{sampleFn=f||libSample
 // if it is not set up, out of budget or down, the library writes the reading instead
 if(!window.claude)sampleFn={json:async(prompt,{signal}={})=>{
  const r=await fetch('/api/reading',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(castPayload()),signal});
- if(!r.ok)throw new Error('reading '+r.status);const j=await r.json();if(!j||!j.reading)throw new Error('empty');readingInfo=j;
+ if(!r.ok)throw new Error('reading '+r.status);const j=await r.json();if(!j||!j.reading)throw new Error('empty');readingInfo=j;paintBudget(j);
  if(j.mode!=='ai'){const er=new Error(j.reason||'unavailable');er.code=j.reason=='limit'?'limit':'unavailable';if(er.code=='limit')aiOut(true);throw er;}return j.reading;}};
 // today's deep readings are used up: remembered for the day so the Read button can say so
-function aiOut(set){const d=new Date().toDateString();try{if((localStorage.getItem('mmtc-email')||'').toLowerCase()==='aaa'){localStorage.removeItem('mmtc-ai-out');return false;}if(set)localStorage.setItem('mmtc-ai-out',d);return localStorage.getItem('mmtc-ai-out')===d;}catch(e){return false;}}
-function outMsg(code){loading(false);storyBody.hidden=false;storyBody.innerHTML=code=='limit'?`<p class="outmsg"><b>That's today's readings.</b> Each one is written fresh for your cast, so they're limited to ${readingInfo&&readingInfo.limit||3} a day. Your box is ready again tomorrow, and you can keep casting and exploring the dice anytime.</p>`:`<p class="outmsg"><b>The reading didn't come through.</b> Give it a moment, then cast again.</p>`;}
-function resetMeaning(){if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
+function aiOut(set){const d=new Date().toDateString();try{if(set)localStorage.setItem('mmtc-ai-out',d);return localStorage.getItem('mmtc-ai-out')===d;}catch(e){return false;}}
+function outMsg(code){loading(false);storyBody.hidden=false;storyBody.innerHTML=code=='limit'?`<p class="outmsg"><b>No readings remaining today.</b> Each one is written fresh for your cast, so they're limited to ${readingInfo&&readingInfo.limit||3} a day. Your box is ready again tomorrow, and you can keep casting and exploring the dice anytime.</p>`:`<p class="outmsg"><b>The reading didn't come through.</b> Give it a moment, then cast again.</p>`;}
+function resetMeaning(){document.body.classList.remove('reading-complete');document.getElementById('readingTitle').hidden=true;if(typeof loading==='function'&&loader)loading(false);if(mAbort)mAbort.abort();mAbort=null;lastAI=null;mOut.textContent='';mBox.hidden=true;mErr.hidden=true;mBtn.hidden=true;}
 // The breakdown's sections; each becomes a header over Claude's reading of that part of the field
 function buildSections(){const {res,groups,alone}=lastStory,F=FRAMES[frame],S=[],names=a=>list(a.map(r=>esc(r.face.label)));
  const center=res.filter(r=>r.zone.key=='circle');
@@ -824,8 +878,7 @@ function tarotCards(res){const near=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)<DS*2.6,su
  const lone=res.filter(r=>(r.face.grp=='pip'||r.face.grp=='court')&&!suits.some(s=>near(r,s))).map(r=>r.face.label);
  return (out.length?`\nCards formed (a pip or court beside a suit): ${[...new Set(out)].join(', ')}.`:'\nNo pip or court landed beside a suit, so the Minor dice speak as forces.')+(lone.length&&out.length?` Read as forces on their own: ${lone.join(', ')}.`:'');}
 function libraryReading(){return null;}const libSample=null;
-function limitNote(){let n=document.getElementById('limitNote');if(!n){n=document.createElement('p');n.id='limitNote';n.className='note';mBox.appendChild(n);}
- const lim=readingInfo&&readingInfo.reason=='limit',lf=readingInfo&&readingInfo.mode=='ai'&&readingInfo.limit&&readingInfo.left!=null&&readingInfo.limit<50?readingInfo.left:null;n.hidden=!lim&&lf==null;if(lf!=null){n.textContent=lf>0?`${lf} of ${readingInfo.limit} deep readings left today.`:`That was today's last deep reading. More tomorrow.`;}if(lim){n.textContent='';n.append("You've had today's deep readings, so this one comes from our reading guide. More tomorrow, or ");const a=document.createElement('a');a.href='https://mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=limit';a.target='_blank';a.rel='noopener';a.textContent='hold the real dice';n.append(a,'.');}readingInfo=null;}
+function limitNote(){readingInfo=null;}
 const EMO_RE=/(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*)/ug,EMO_ONE=/(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*)/u;
 function emojiText(el,t){el.textContent='';String(t).split(EMO_RE).forEach(part=>{if(!part)return;if(EMO_ONE.test(part)){const sp=document.createElement('span');sp.className='emo';sp.textContent=part;el.append(sp);}else el.append(part);});}
 function paintAI(){if(!lastAI)return;emojiText(mOut,lastAI.summary||'');mBox.hidden=!lastAI.summary;
@@ -835,9 +888,9 @@ function paintAI(){if(!lastAI)return;emojiText(mOut,lastAI.summary||'');mBox.hid
 const loader=document.getElementById('loader'),ldTxt=document.getElementById('ldTxt'),storyBody=document.getElementById('storyBody');
 document.getElementById('ldImg').src=TAROT?'tarot/sun.png':(ART.emblem||'');
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
-function loading(on){loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
-function reveal(){loading(false);if(window.offerApp)setTimeout(window.offerApp,2500);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
-async function runMeaning(){if(!sampleFn||!lastStory)return;if(!window.claude&&aiOut())return;
+function loading(on){document.body.classList.toggle('reading-loading',on);document.getElementById('lensSel').disabled=on;loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
+function reveal(){loading(false);const title=document.getElementById('readingTitle');title.textContent=FRAMES[frame].join(' · ');title.hidden=false;document.body.classList.add('reading-complete');if(window.offerApp)setTimeout(window.offerApp,2500);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
+async function runMeaning(){if(!sampleFn||!lastStory)return;const gateToken=readTok;await readGate;if(gateToken!==readTok)return;if(!window.claude&&aiOut())return;
  resetMeaning();mBox.hidden=true;mOut.textContent='';storyBody.hidden=true;loading(true);
  mAbort=new AbortController();const sig=mAbort.signal,q=qIn.value.trim(),secs=buildSections();
  const prompt=`${GUIDE}\n\n${q?`The reader's question or intention: "${q}"\n\n`:''}${castText()}\n\nThe reading is laid out in these sections (id: what it covers):\n${secs.map(x=>`- ${x.id}: ${x.title} — ${x.plain}`).join('\n')}\n\n${(lastStory.targets||[]).length?`Marked on the box (in this order): ${lastStory.targets.map((g,i)=>`${i+1}. ${g.map(r=>r.face.label).join(' + ')}`).join('; ')}\n\n`:''}Return JSON only, exactly this shape: {"summary": string, "sections": {"<id>": string}, "marks": [string]}.\n"summary": exactly two sentences giving the meaning of the entire cast as one message${q?', answering the reader\'s question':''}.\n"sections": one entry for every id listed above, each 3 to 5 sentences reading that part of the field in light of the whole cast, weaving the dice together rather than defining them one by one.\n"marks": one short handwritten margin note per marked item above, in the same order, 1 to 3 words each, 4 only if the meaning truly needs it, naming what that cluster says together (like "Inner transformation" or "Peace and recognition"). Sentence case, no ending punctuation.`;
@@ -906,7 +959,7 @@ const fBtns=[],lensSel=document.getElementById('lensSel'),rereadBtn={addEventLis
 rereadBtn.addEventListener('click',()=>{if(!lastStory||document.body.classList.contains('await-read'))return;stopSpeak();setVoice(false);clearMarks();lastAI=null;startMarks(lastStory.targets||[]);runMeaning();});
 function setFrame(i){frame=i;if(lensSel)lensSel.value=String(i);fBtns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f==i));try{localStorage.setItem('mmtc-frame',i);}catch(e){}if(lastRes)render(lastRes);}
 lensSel.addEventListener('change',()=>{const tg=lastStory&&lastStory.targets;setFrame(+lensSel.value);if(lastStory&&tg)lastStory.targets=tg; // re-rendering the story drops the marked clusters, so carry them over
-if(lastStory&&document.body.classList.contains('has-reading')&&!document.body.classList.contains('await-read')){stopSpeak();setVoice(false);clearMarks();lastAI=null;startMarks(lastStory.targets||[]);runMeaning();}}); // a new lens re-reads the cast
+if(lastStory&&document.body.classList.contains('has-reading')&&!document.body.classList.contains('await-read')){stopSpeak();setVoice(false);clearMarks();lastAI=null;resetMeaning();loading(false);openReadGate();runMeaning();}}); // request the new interpretation explicitly
 setFrame(FRAMES[frame]?frame:0);
 castBtns.forEach(b=>b.addEventListener('click',()=>{wakeAudio();cast();}));
 document.body.append(document.getElementById('fclear'),document.getElementById('fcast'));
@@ -922,7 +975,7 @@ howto.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();
 const cueEl=document.getElementById('cue');function cue(on){if(cueEl)cueEl.classList.toggle('on',!!on);}
 // after a cast, a tap in the box asks before anything is thrown away (pointing at dice while reading is safe)
 function showRecast(){howto.classList.add('rc');showHow(true);}
-function recast(){showHow(false);clearAll();arrange();cue(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
+function recast(){if(window.clearPhotoEdit)window.clearPhotoEdit();showHow(false);clearAll();arrange();cue(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}
 document.getElementById('recastBtn').addEventListener('click',e=>{if(e.detail===0)recast();});
 
 showHow(true); // every visit opens on the how-to // float above the reading overlay
@@ -934,7 +987,7 @@ const clearAll=()=>{resetOut();freeze(false);document.body.classList.remove('cas
 {const f=document.getElementById('fig');['selectstart','contextmenu','dragstart'].forEach(ev=>f.addEventListener(ev,e=>e.preventDefault()));f.addEventListener('touchstart',e=>{if(e.target.closest('button,a,input,select'))return;e.preventDefault();},{passive:false});}
 // the question: an X clears it; changing it while a reading is open reads the cast again
 {const qi=document.getElementById('q'),qx=document.getElementById('qclr'),sync=()=>{qx.hidden=!qi.value;};
- const reread=()=>{const b=document.body.classList;if(!lastStory||!b.contains('has-reading')||b.contains('await-read'))return;const tg=lastStory.targets;stopSpeak();setVoice(false);clearMarks();lastAI=null;lastStory.targets=tg;startMarks(tg||[]);runMeaning();};
+ const reread=()=>{const b=document.body.classList;if(!lastStory||!b.contains('has-reading')||b.contains('await-read'))return;const tg=lastStory.targets;stopSpeak();setVoice(false);clearMarks();lastAI=null;lastStory.targets=tg;resetMeaning();loading(false);openReadGate();runMeaning();};
  let was='';qi.addEventListener('focus',()=>{was=qi.value.trim();});qi.addEventListener('input',sync);
  qi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qi.blur();}});
  qi.addEventListener('change',()=>{if(qi.value.trim()!==was){was=qi.value.trim();reread();}});
@@ -952,7 +1005,7 @@ const clearAll=()=>{resetOut();freeze(false);document.body.classList.remove('cas
 // tester trace: what happened around a photo upload, kept across reloads, shown under the photo button for the aaa pass
 function T(x){try{const a=JSON.parse(localStorage.getItem('mmtc-trace')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+x);localStorage.setItem('mmtc-trace',JSON.stringify(a.slice(-14)));}catch(e){}if(window.paintTrace)paintTrace();}
 T('page loaded');addEventListener('pagehide',()=>T('page hidden/unloading'));
-const freshStart=()=>{T('reset (fresh start)');cue(false);clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
+const freshStart=()=>{if(window.clearPhotoEdit)window.clearPhotoEdit();T('reset (fresh start)');cue(false);clearAll();arrange();document.getElementById('q').value='';document.getElementById('qclr').hidden=true;showHow(true);try{scrollTo({top:0,behavior:'smooth'});}catch(e){}}; // Clear = back to the fresh view
 document.getElementById('again').addEventListener('click',freshStart);document.getElementById('q').value='';addEventListener('pageshow',()=>{document.getElementById('q').value='';document.getElementById('qclr').hidden=true;});document.getElementById('resetB').addEventListener('click',freshStart);document.getElementById('fclear').addEventListener('click',freshStart);
 
 // ---------- A fresh box: the dice wait in a pattern (five, taken in turn) ----------
@@ -980,32 +1033,47 @@ arrange();
 
 // ---------- Your real box: email once, then a photo of a real cast sets the same dice here and the usual reading takes over ----------
 {const card=document.getElementById('real'),step=document.getElementById('rStep'),em=document.getElementById('phEmail'),opt=document.getElementById('phOpt'),go=document.getElementById('rGo'),pick=document.getElementById('phPick'),file=document.getElementById('phFile'),tip=document.getElementById('phTip'),msg=document.getElementById('phMsg'),chg=document.getElementById('rChange');
- const ok=v=>{v=String(v||'').trim();return v.toLowerCase()==='aaa'||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);}, // "aaa" = Matthew's tester pass
+ const ok=v=>{v=String(v||'').trim();return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);},
   say=t=>{msg.textContent=t||'';msg.hidden=!t;if(t)setTimeout(()=>{try{msg.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}},350);};
  let email='';try{email=localStorage.getItem('mmtc-email')||'';opt.checked=localStorage.getItem('mmtc-optin')==='1';}catch(e){}
- const left=document.getElementById('phLeft');let isOut=false;
- // the daily photo count under the button; at zero the button rests and says why
- const setLeft=(n,lim)=>{if(n==null||!lim||email.toLowerCase()==='aaa'){left.hidden=true;isOut=false;pick.classList.remove('off');file.disabled=false;return;}
-  isOut=n<=0;pick.classList.toggle('off',isOut);file.disabled=isOut;left.classList.toggle('out',isOut);left.hidden=!ok(email);
-  left.textContent=isOut?`You've used today's ${lim} photo readings. Each one takes real reading work behind the scenes, so they reset daily. Your box is ready for more tomorrow, and you can still cast the dice here anytime.`:`${n} of ${lim} photo readings left today`;tip.hidden=isOut||!ok(email);};
- const count=()=>{if(window.claude||!ok(email)||email.toLowerCase()==='aaa'){setLeft(null);return;}fetch('/api/photo').then(r=>r.json()).then(j=>setLeft(j.left,j.limit)).catch(()=>{});};
  const dbg=document.getElementById('phDbg');window.paintTrace=()=>{const on=false;dbg.hidden=!on;if(on)try{dbg.textContent='Tester trace:\n'+JSON.parse(localStorage.getItem('mmtc-trace')||'[]').join('\n');}catch(e){}};
- const show=()=>{const has=ok(email);setTimeout(paintTrace,0);step.hidden=has;pick.hidden=!has;tip.hidden=!has||isOut;if(!has)left.hidden=true;chg.hidden=!has||email.toLowerCase()==='aaa';card.classList.toggle('has-email',has);};
+ let photoRequested=false;
+ const start=document.getElementById('phStart');
+ const canPhoto=()=>!!readingBudget&&readingBudget.left>0;
+ const show=()=>{const has=ok(email),allowed=canPhoto();setTimeout(paintTrace,0);card.hidden=!allowed;start.hidden=!allowed||has||photoRequested;step.hidden=!allowed||has||!photoRequested;pick.hidden=!allowed||!has;document.getElementById('phOr').hidden=!allowed;tip.hidden=!allowed||!has;chg.hidden=!allowed||!has;file.disabled=!allowed;card.classList.toggle('has-email',has||!photoRequested);};
+ window.syncPhotoAccess=show;
+ start.addEventListener('click',()=>{if(!canPhoto())return;photoRequested=true;show();em.focus();});
+ pick.addEventListener('click',e=>{if(!canPhoto()){e.preventDefault();show();}});
  em.value=email;em.addEventListener('input',()=>{go.disabled=!ok(em.value);say('');});go.disabled=!ok(em.value);
- const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}show();if(email.toLowerCase()==='aaa'&&document.body.classList.contains('await-read')){aiOut();document.body.classList.remove('ai-out');readBtn.disabled=false;readBtn.textContent='Read my cast';}};
- const top=()=>{if(ok(email))try{scrollTo({top:0,behavior:'smooth'});}catch(e){scrollTo(0,0);}};go.addEventListener('click',()=>{done();count();top();});em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();em.blur();done();count();top();}});
- chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;show();em.focus();});
- show();count();
+ const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}show();};
+ const top=()=>{if(ok(email))try{scrollTo({top:0,behavior:'smooth'});}catch(e){scrollTo(0,0);}};go.addEventListener('click',()=>{done();top();});em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();em.blur();done();top();}});
+ chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;photoRequested=true;show();em.focus();});
+ show();
  let lastPhoto=null;const turnB=document.getElementById('turnB');
+ const prototypes=dice.map(o=>({d:o.d,materials:o.mesh.material}));
+ const editor=document.getElementById('photoEdit'),dieSelect=document.getElementById('photoDie'),faceSelect=document.getElementById('photoFace'),editStatus=document.getElementById('photoEditStatus');
+ let photoObjects=[],activeDie=0;
+ const catalog=new Map();prototypes.forEach((p,pi)=>p.d.faces.forEach((f,fi)=>{if(f&&!catalog.has(f.label))catalog.set(f.label,{label:f.label,face:f,pi,fi});}));
+ const category=f=>f.label==='Blank'?'Blank':TAROT?({pip:'Numbers',suit:'Suits',court:'Courts',major:'Major Arcana'}[f.grp]||'Major Arcana'):f.key?'Symbols':'Words';
+ function faceOptions(o){const likely=new Set(o.d.faces.map(f=>f.label)),groups=new Map([['Likely faces',[]]]);catalog.forEach(f=>{const group=likely.has(f.label)?'Likely faces':category(f.face);if(!groups.has(group))groups.set(group,[]);groups.get(group).push(f);});return groups;}
+ function updateEditor(){if(!photoObjects.length)return;dieSelect.textContent='';photoObjects.forEach((item,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=(i+1)+': '+item.seen.face;dieSelect.appendChild(opt);});activeDie=Math.min(activeDie,photoObjects.length-1);dieSelect.value=String(activeDie);faceSelect.textContent='';const current=photoObjects[activeDie];faceOptions(current.o).forEach((faces,name)=>{const group=document.createElement('optgroup');group.label=name;faces.forEach(f=>{const opt=document.createElement('option');opt.value=f.label;opt.textContent=f.label;group.appendChild(opt);});faceSelect.appendChild(group);});faceSelect.value=current.seen.face;editor.hidden=false;}
+ window.closePhotoEditor=()=>{editor.hidden=true;photoObjects.forEach(({o})=>o.mesh.material.forEach(m=>m.emissive&&m.emissive.setHex(0)));};
+ window.clearPhotoEdit=()=>{window.closePhotoEditor();dice.forEach((o,i)=>{o.d=prototypes[i].d;o.mesh.material=prototypes[i].materials;});lastPhoto=null;photoObjects=[];activeDie=0;editStatus.textContent='';};
+ function selectPhotoDie(index,open){if(!photoObjects[index])return;activeDie=index;updateEditor();editStatus.textContent='Editing die '+(index+1)+': '+photoObjects[index].seen.face+'.';if(open){faceSelect.focus({preventScroll:true});try{editor.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}try{if(faceSelect.showPicker)faceSelect.showPicker();}catch(e){}}}
+ dieSelect.addEventListener('change',()=>selectPhotoDie(+dieSelect.value,false));
+ faceSelect.addEventListener('change',()=>{if(!document.body.classList.contains('await-read'))return;const selected=catalog.get(faceSelect.value),item=photoObjects[activeDie];if(!selected||!item)return;const o=item.o,p=prototypes[selected.pi];o.d=p.d;o.mesh.material=p.materials;const up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion().setFromUnitVectors(AX[selected.fi],up),v=FUP[selected.fi].clone().applyQuaternion(q);q.premultiply(new THREE.Quaternion().setFromAxisAngle(up,Math.atan2(v.x,-v.z)));if(item.seen.tilted)q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.45));o.body.quaternion.set(q.x,q.y,q.z,q.w);o.mesh.quaternion.copy(q);item.seen.face=selected.label;item.seen.kind=p.d.kind==='sym'?'symbol':'word';item.seen.unsure=false;settle();updateEditor();editStatus.textContent='Die '+(activeDie+1)+' corrected to '+selected.label+'.';});
+ const photoRay=new THREE.Raycaster();
+ renderer.domElement.addEventListener('pointerdown',e=>{if(!photoObjects.length||!document.body.classList.contains('await-read')||orbit)return;const rect=renderer.domElement.getBoundingClientRect();photoRay.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);const hit=photoRay.intersectObjects(photoObjects.map(p=>p.o.mesh),false)[0];e.preventDefault();e.stopImmediatePropagation();if(hit){selectPhotoDie(photoObjects.findIndex(p=>p.o.mesh===hit.object),true);}else showRecast();},true);
+
  // a quarter turn clockwise: what was at the top goes to the right
- turnB.addEventListener('click',()=>{if(!lastPhoto)return;lastPhoto=lastPhoto.map(d=>({...d,x:1-(+d.y),y:+d.x}));place(lastPhoto);settle();turnB.hidden=false;statusEl.textContent='Turned a quarter. Keep turning until it matches your box.';});
+ turnB.addEventListener('click',()=>{if(!lastPhoto)return;lastPhoto=lastPhoto.map(d=>({...d,x:1-(+d.y),y:+d.x}));place(lastPhoto);settle();updateEditor();turnB.hidden=false;statusEl.textContent='Turned a quarter. Keep turning until it matches your box.';});
  renderer.domElement.addEventListener('pointerdown',()=>{if(!castDone||document.body.classList.contains('await-read'))turnB.hidden=true;},true);document.getElementById('resetB').addEventListener('click',()=>{turnB.hidden=true;});
  const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
  // put each photographed die in its spot, with the photographed face up
  function place(seen){const up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),used=new Set(),norm=x=>String(x||'').trim().toLowerCase().replace(/^the /,'');
-  const pickDie=d=>{const f=norm(d.face);for(let i=0;i<dice.length;i++){if(used.has(i))continue;const o=dice[i],fi=o.d.faces.findIndex(x=>x&&(norm(x.label)===f||norm(x.key)===f));if(fi>=0)return[i,fi];}
+  const pickDie=d=>{const f=norm(d.face);if(Number.isInteger(d._meshIndex)&&dice[d._meshIndex]&&!used.has(d._meshIndex)){const o=dice[d._meshIndex],fi=o.d.faces.findIndex(x=>x&&norm(x.label)===f);if(fi>=0)return[d._meshIndex,fi];}for(let i=0;i<dice.length;i++){if(used.has(i))continue;const o=dice[i],fi=o.d.faces.findIndex(x=>x&&(norm(x.label)===f||norm(x.key)===f));if(fi>=0)return[i,fi];}
    if((d.kind=='symbol'||TAROT)&&(f=='blank'||!f))for(let i=0;i<dice.length;i++){if(used.has(i)||(dice[i].d.kind!='sym'&&dice[i].d.kind!='tarot'))continue;const fi=dice[i].d.faces.findIndex(x=>!x||!x.key);if(fi>=0)return[i,fi];}return null;};
-  const placed=[];seen.forEach(d=>{const m=pickDie(d);if(!m)return;used.add(m[0]);placed.push({o:dice[m[0]],fi:m[1],x:(Math.max(0,Math.min(1,+d.x||.5))-.5)*(IW-DS),z:(Math.max(0,Math.min(1,+d.y||.5))-.5)*(ID-DS),d});});
+  const placed=[];seen.forEach(d=>{const m=pickDie(d);if(!m)return;used.add(m[0]);d._meshIndex=m[0];d.face=dice[m[0]].d.faces[m[1]].label;placed.push({o:dice[m[0]],fi:m[1],x:(Math.max(0,Math.min(1,+d.x||.5))-.5)*(IW-DS),z:(Math.max(0,Math.min(1,+d.y||.5))-.5)*(ID-DS),d});});
   for(let it=0;it<30;it++)for(let a=0;a<placed.length;a++)for(let b=a+1;b<placed.length;b++){const A=placed[a],B=placed[b];if(A.d.stacked||B.d.stacked)continue;const dx=B.x-A.x,dz=B.z-A.z,dl=Math.hypot(dx,dz)||.001,min=DS*1.05;if(dl<min){const p=(min-dl)/2;A.x-=dx/dl*p;A.z-=dz/dl*p;B.x+=dx/dl*p;B.z+=dz/dl*p;}}
   clearAll();
   const gap=DS*.55+.06;OUT={l:0,r:0,t:0,b:0};
@@ -1018,24 +1086,23 @@ arrange();
    q.setFromUnitVectors(AX[P.fi],up);{const v=FUP[P.fi].clone().applyQuaternion(q);q.premultiply(new THREE.Quaternion().setFromAxisAngle(up,Math.atan2(v.x,-v.z)+(Math.random()-.5)*.5));}
    if(P.d.tilted)q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.45));
    b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);o.mesh.position.set(b.position.x,b.position.y,b.position.z);o.mesh.quaternion.copy(q);});
-  fit();return placed.length;}
+  photoObjects=placed.map(P=>({o:P.o,seen:P.d}));fit();return placed.length;}
  // iPhones can reload the page to free memory while the photo picker or camera is open; rest the 3D box while picking, and say so if a reload happened
  const unpick=()=>{picking=false;try{sessionStorage.removeItem('mmtc-pick');}catch(e){}};
  pick.addEventListener('click',()=>{T('photo button tapped');picking=true;try{sessionStorage.setItem('mmtc-pick',String(Date.now()));}catch(e){}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
  window.addEventListener('focus',()=>{if(picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
  try{const t=+sessionStorage.getItem('mmtc-pick');if(t&&Date.now()-t<600000&&ok(email)){sessionStorage.removeItem('mmtc-pick');setTimeout(()=>say('Your phone reloaded the page while you picked the photo (it does this when it runs low on memory). Close a few other apps or tabs, then try again. Choosing it from your photo library uses less memory than the camera.'),600);}}catch(e){}
- file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];T('picked: '+(f?(f.type||'?')+' '+Math.round(f.size/1024)+'KB':'nothing'));file.value='';if(!f||!ok(email)||isOut)return;
+ file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];T('picked: '+(f?(f.type||'?')+' '+Math.round(f.size/1024)+'KB':'nothing'));file.value='';if(!f||!ok(email)||!canPhoto())return;
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
   let img;try{img=await shrink(f);T('shrunk '+Math.round(img.length/1024)+'KB');}catch(e){T('photo would not open');say('That photo would not open. Try another one.');return;}
   const ctl=new AbortController();let cancelled=false;const t0=performance.now();window.cancelPhoto=()=>{if(performance.now()-t0<1200){T('cancel tap ignored (too soon)');return;}T('cancelled');cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
-  pick.classList.add('busy');say('');document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
+  pick.classList.add('busy');say('');window.clearPhotoEdit();document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   try{const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({set:SETID,email,optin:opt.checked,image:img}),signal:ctl.signal});T('server '+r.status);if(cancelled)return;
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
-   if('left' in j)setLeft(j.left,j.limit);
-   if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();if(j.left===0){say('');try{left.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}else say(j.error);return;}
-   orbit=0;lastPhoto=j.dice||[];const n=place(lastPhoto);T('placed '+n+' dice');if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
-   say('');showHow(false);settle();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
+   if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();say(j.error);return;}
+   orbit=0;window.clearPhotoEdit();lastPhoto=j.dice||[];const n=place(lastPhoto);T('placed '+n+' dice');if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
+   say('');showHow(false);settle();updateEditor();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   }catch(e){T('failed: '+(e&&e.message||e));if(cancelled)return;orbit=0;showHow(false);arrange();say('The photo did not come through. Please try again.');}
   finally{if(!cancelled)orbit=0;document.body.classList.remove('photo-loading');pick.classList.remove('busy');window.cancelPhoto=null;}});
@@ -1162,3 +1229,6 @@ requestAnimationFrame(loop);
 </body>
 
 </html>
+
+
+
