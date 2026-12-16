@@ -3,7 +3,7 @@
 Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `7e69796` (`feat(card-engine): introduce faster-shuffle jumpers in In-Hand onboarding step 2`)
+Last code commit: `f3c5ad5` (`feat(card-engine): add press-and-hold Spreads tray on Pull button with 3D ghost slots and sequential auto-fill`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
@@ -36,7 +36,8 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
   - `public/cards-prototype/input/motion-sensor.js` — opt-in `DeviceMotionEvent` shake controller (handles iOS 13+ `requestPermission()` on explicit button tap, high-pass gravity filter, gentle vs aggressive shake thresholds, graceful fallback when unavailable or denied).
   - `public/cards-prototype/index.html`, `styles.css`, `app.js` — full-viewport (`100dvh`, `overflow: hidden`, `overscroll-behavior: none`) **achromatic liquid-glass** reading table (zero colored tints or strokes; directional specular glass rims + pure white light glows for hover/active/open states so the tarot cards are the sole color on screen):
     - **Ultra-clean top bar:** zero left-side clutter (no card counter and no Recenter pill) — only a single circular **Settings (`⚙`)** glass button in the upper-right, while double-tapping empty velvet both toggles Wide Spread / Close Reading zoom *and* smoothly recenters the reading table. Settings houses **Tarot Deck** switcher, **Card Sounds**, **Phone Shake**, **Motion**, **Guided First Pull** replay/toggle, and **Gestures & Shortcuts** guide.
-    - **Thumb-ergonomic bottom buttons:** slightly larger centered **Draw / Throw** hero glass button, **Shuffle** glass button just to its right (**single tap shuffles directly**; **press-and-hold** or glide upward unfolds *Pick Up, Bridge, Agitate, Cut, Fan* above it), and **Gather** in the bottom-right corner (press-and-hold unfolds *Reset*; switches to *Set Down* while In-Hand).
+    - **Tactile Spreads & 3D ghost slots (`data/spreads.js`):** built-in layouts (**Free Table**, **Single Pull**, **Three-Card**, **Five-Card Cross**, **Celtic Cross**) rendered as subtle translucent white rounded-card ghost outlines directly on the 3D velvet cloth via WebGL (`SLOT_FRAG_SRC`), with a soft pulsing glow highlighting the next open slot and automatic camera framing. Every card arrival path (tap Pull, double-tap deck, In-Hand flick, fast-shuffle jumpers, or Fan pick) fills the next open spread slot sequentially — including Card #2 in the Celtic Cross automatically rotating `90°` and stacking physically atop Card #1 with a cast shadow! Manual drag-and-drop near an open slot gently snaps into place; Gather clears filled slots ready for the next reading; inspecting a card shows its spread position label (`Heart`, `Crossing`, `Outcome`, etc.).
+    - **Thumb-ergonomic bottom buttons:** slightly larger centered **Draw / Throw** hero glass button (**single tap pulls/throws**; **press-and-hold** or glide upward unfolds the **Spreads** tray directly above it), **Shuffle** glass button just to its right (**single tap shuffles directly**; **press-and-hold** unfolds *Pick Up, Bridge, Agitate, Cut, Fan*), and **Gather** in the bottom-right corner (press-and-hold unfolds *Reset*; switches to *Set Down* while In-Hand).
     - **Guided First Pull (clean 6-step onboarding with settle timing & Gather pointer, zero external assets):** crisp linear 6-step reading ritual (`mm_tarot_first_pull_v2`: *1. Rub the deck to shuffle* → *2. Flick to pull your first card* → *3. Inspect & flip your card* → *4. Curved downward arrow pointing directly at the glowing Gather button to restack* → *5. Sweep across to fan* → *6. Two-finger double-tap to bridge*). Automatically pauses while cards are mid-flight or shuffling and fades back in after motion settles; borderless floating caption + step count + centered `Skip` (skips one step at a time); replayable or toggleable anytime under **Settings → Guided First Pull**.
     - **Pure gesture table:** no popup card selection bar on Table View; tapping a card to hold in 3D displays only a minimal glass bottom pill (`Card Name · 90° · Put Down`). Includes a pure white luminous top shuffle-intensity beam and `prefers-reduced-motion` support.
 
@@ -57,7 +58,7 @@ Open:
 - Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
 - Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
 
-Exact verification results recorded on commit `209455a`:
+Exact verification results recorded on commit `f3c5ad5` (with 9/9 unit tests on `209455a`):
 1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **9/9 passed (0 failed)**, HTTP 200, zero console/page errors:
    - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
    - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
@@ -69,8 +70,8 @@ Exact verification results recorded on commit `209455a`:
    - Exact custom grab-depth `cutDeckAtIndex()` and In-Hand `throwTopCard()` transitions
    - Deck-agnostic compatibility verified with a custom 12-card oracle manifest
 2. **Browser verification across viewports (`/cards-prototype/index.html`, zero console/page errors):**
-   - **Mobile Phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified fresh 6-step `1/6` (`Rub the deck to shuffle`), rubbing the resting deck automatically lifting into In-Hand and shuffling calmly with zero jumpers (`2/6`), pull + set down (`3/6`), single-tap held card immediate face-up flip, bounded up/down tilt without roll/inversion, circular 180° arc rotation smoothly transitioning upright → `Reversed`, `4/6` curved arrow pointing straight down at the glowing Gather button (`Tap Gather to restack the deck`), and Gather advancing cleanly to `5/6` (`Sweep across to fan the deck`).
-   - **Desktop (`1280×800`, prior pass):** Zero overflow (`1280×800`); verified zero-clutter top bar (`38×38` `#btn-settings`), frosted achromatic `#settings-popover`, and Bridge shuffle leveling from 3/4 In-Hand tilt.
+   - **Mobile Phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified press-and-hold on center `#btn-draw` unfolding `#tray-spreads` cleanly (`Free Table`, `Single Pull`, `Three-Card`, `Five-Card Cross`, `Celtic Cross`), selecting `Celtic Cross` framing all 10 translucent white ghost outlines with Slot 1 glowing, drawing 3 cards sequentially (Card 2 automatically crossing `90°` stacked physically on top of Card 1 with cast shadow, Slot 4 glowing next), throwing Card 4 from In-Hand cleanly into Slot 4 (Past), and tapping Gather resetting all 10 ghost slots cleanly.
+   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified press-and-hold `#btn-draw` unfolding `#tray-spreads`, selecting `Three-Card`, and sequentially filling Past, Present, Future cleanly beneath the deck.
    - **Tablet (`768×1024`, prior pass):** Zero overflow (`768×1024`); verified `Fan`, `Draw`, `Flip`, and `Reset`.
 
 ## Known issues & testing caveats
