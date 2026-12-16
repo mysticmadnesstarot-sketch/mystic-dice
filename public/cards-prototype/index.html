@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <canvas
+        id="deck-canvas"
+        aria-label="Interactive 3D tarot deck on reading surface"
+        role="application"
+      ></canvas>
+
+      <header class="top-bar" aria-label="Deck status and preferences">
+        <div class="brand-cluster">
+          <span class="brand-title">Mystic Madness</span>
+          <span class="counter-pill" id="deck-counter" aria-live="off">Deck 78 · Table 0</span>
+        </div>
+
+        <div class="utility-cluster">
+          <button
+            type="button"
+            class="util-btn"
+            id="btn-motion"
+            aria-pressed="false"
+            title="Enable phone shake input (opt-in)"
+          >
+            Shake: Off
+          </button>
+          <button
+            type="button"
+            class="util-btn"
+            id="btn-reduced-motion"
+            aria-pressed="false"
+            title="Toggle reduced motion"
+          >
+            Motion: Full
+          </button>
+          <button
+            type="button"
+            class="util-btn icon-only"
+            id="btn-help"
+            aria-expanded="false"
+            aria-controls="gesture-help"
+            title="Gestures & keyboard shortcuts"
+          >
+            ?
+          </button>
+        </div>
+      </header>
+
+      <div class="intensity-track" aria-hidden="true">
+        <div class="intensity-fill" id="intensity-fill"></div>
+      </div>
+
+      <section class="help-popover" id="gesture-help" hidden aria-label="Gesture and keyboard guide">
+        <div class="help-header">
+          <h2>Tactile Controls</h2>
+          <button type="button" class="help-close" id="btn-help-close" aria-label="Close guide">
+            ×
+          </button>
+        </div>
+        <ul class="help-list">
+          <li><strong>Gentle shuffle:</strong> Drag back &amp; forth across the deck (or press <kbd>S</kbd>).</li>
+          <li><strong>Aggressive shuffle &amp; jumpers:</strong> Scrub fast across the deck, press <strong>Agitate</strong> (<kbd>A</kbd>), or enable <strong>Shake</strong> on your phone.</li>
+          <li><strong>Cut &amp; rejoin:</strong> Swipe sideways on the deck or tap <strong>Cut</strong> (<kbd>C</kbd>); tap either pile to rejoin.</li>
+          <li><strong>Fan &amp; pick:</strong> Tap <strong>Fan</strong> (<kbd>F</kbd>) or spread two fingers; slide across cards to peek, then tap or pull one out.</li>
+          <li><strong>Draw &amp; table cards:</strong> Pull down off the deck (or double-tap / <kbd>D</kbd>). Tap a table card to flip (<kbd>Space</kbd>), twist with two fingers or <kbd>Q</kbd>/<kbd>E</kbd>/scroll to rotate, or drag back onto the deck to return.</li>
+        </ul>
+      </section>
+
+      <div class="toast-hint" id="toast-hint" role="status" aria-live="polite">
+        Drag back &amp; forth on the deck to shuffle · Pull down to draw · Swipe sideways to cut
+      </div>
+
+      <section class="selection-bar" id="selection-bar" hidden aria-label="Selected table card controls">
+        <span class="selection-label" id="selection-label">Card</span>
+        <div class="selection-actions">
+          <button type="button" class="mini-btn" id="btn-sel-flip">Flip</button>
+          <button type="button" class="mini-btn" id="btn-sel-rot-l" aria-label="Rotate left">↺</button>
+          <button type="button" class="mini-btn" id="btn-sel-rot-r" aria-label="Rotate right">↻</button>
+          <button type="button" class="mini-btn" id="btn-sel-return">Return</button>
+        </div>
+      </section>
+
+      <nav class="action-dock" aria-label="Deck actions">
+        <button type="button" class="dock-btn" id="btn-shuffle" title="Gentle shuffle (S)">
+          Shuffle
+        </button>
+        <button type="button" class="dock-btn accent" id="btn-agitate" title="Aggressive shuffle with jumper chance (A)">
+          Agitate
+        </button>
+        <button type="button" class="dock-btn" id="btn-cut" title="Cut or rejoin deck (C)">
+          Cut
+        </button>
+        <button type="button" class="dock-btn" id="btn-fan" title="Fan or stack deck (F)">
+          Fan
+        </button>
+        <button type="button" class="dock-btn" id="btn-draw" title="Draw top card (D)">
+          Draw
+        </button>
+        <button type="button" class="dock-btn" id="btn-gather" title="Gather table cards back into deck (G)">
+          Gather
+        </button>
+        <button type="button" class="dock-btn subtle" id="btn-reset" title="Reassemble full 78-card deck (R)">
+          Reset
+        </button>
+      </nav>
+
+      <div class="webgl-fallback" id="webgl-fallback" hidden role="alert">
+        WebGL is required to render the 3D tarot deck. Please enable hardware acceleration or try a modern browser.
+      </div>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

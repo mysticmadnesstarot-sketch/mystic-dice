@@ -1,0 +1,325 @@
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js';
+import { DeckPhysicsSim } from './engine/physics-sim.js';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js';
+import { DeckGestureController } from './input/gesture-controller.js';
+import { MotionShakeController } from './input/motion-sensor.js';
+
+function initPrototype() {
+  const canvas = document.getElementById('deck-canvas');
+  const fallbackEl = document.getElementById('webgl-fallback');
+  const counterEl = document.getElementById('deck-counter');
+  const intensityFill = document.getElementById('intensity-fill');
+  const toastEl = document.getElementById('toast-hint');
+  const selectionBar = document.getElementById('selection-bar');
+  const selectionLabel = document.getElementById('selection-label');
+
+  const btnShuffle = document.getElementById('btn-shuffle');
+  const btnAgitate = document.getElementById('btn-agitate');
+  const btnCut = document.getElementById('btn-cut');
+  const btnFan = document.getElementById('btn-fan');
+  const btnDraw = document.getElementById('btn-draw');
+  const btnGather = document.getElementById('btn-gather');
+  const btnReset = document.getElementById('btn-reset');
+  const btnMotion = document.getElementById('btn-motion');
+  const btnReducedMotion = document.getElementById('btn-reduced-motion');
+  const btnHelp = document.getElementById('btn-help');
+  const btnHelpClose = document.getElementById('btn-help-close');
+  const helpPopover = document.getElementById('gesture-help');
+
+  const btnSelFlip = document.getElementById('btn-sel-flip');
+  const btnSelRotL = document.getElementById('btn-sel-rot-l');
+  const btnSelRotR = document.getElementById('btn-sel-rot-r');
+  const btnSelReturn = document.getElementById('btn-sel-return');
+
+  const deckManifest = createPlaceholderTarotDeck();
+  const model = new DeckModel(deckManifest);
+  const sim = new DeckPhysicsSim(model);
+
+  let renderer;
+  try {
+    renderer = new WebGLDeckRenderer(canvas, model, sim);
+  } catch (err) {
+    console.error(err);
+    fallbackEl.hidden = false;
+    return;
+  }
+
+  // Respect system prefers-reduced-motion initially
+  const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reducedMotion = reducedMedia.matches;
+  const syncReducedMotion = () => {
+    sim.setReducedMotion(reducedMotion);
+    btnReducedMotion.setAttribute('aria-pressed', String(reducedMotion));
+    btnReducedMotion.textContent = reducedMotion ? 'Motion: Reduced' : 'Motion: Full';
+  };
+  syncReducedMotion();
+
+  let toastTimer = null;
+  function showToast(msg, durationMs = 3000) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove('faded');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.add('faded');
+    }, durationMs);
+  }
+
+  function updateHud() {
+    const s = model.getSummary();
+    const deckAvail = s.inDeck + s.cutPile + s.fanned;
+    const airNote = s.jumperAir > 0 ? ` · Air ${s.jumperAir}` : '';
+    counterEl.textContent = `Deck ${deckAvail} · Table ${s.onTable}${airNote}`;
+
+    btnCut.textContent = s.isCutOpen ? 'Rejoin' : 'Cut';
+    btnCut.classList.toggle('is-active', s.isCutOpen);
+    btnFan.textContent = s.isFanned ? 'Stack' : 'Fan';
+    btnFan.classList.toggle('is-active', s.isFanned);
+
+    // Selected table card quick controls
+    const sel = model.selectedCardId ? model.getCard(model.selectedCardId) : null;
+    if (sel && sel.zone === CARD_ZONES.ON_TABLE) {
+      selectionBar.hidden = false;
+      const orient = sel.faceUp ? (sel.reversed ? ' · Reversed' : '') : ' · Face-down';
+      const jumpTag = sel.jumperOrigin ? ' ★' : '';
+      selectionLabel.textContent = sel.faceUp
+        ? `${sel.name}${orient}${jumpTag}`
+        : `Selected card${orient}${jumpTag}`;
+      toastEl.classList.add('faded');
+    } else {
+      selectionBar.hidden = true;
+    }
+  }
+
+  const actions = {
+    gentleShuffle() {
+      const res = model.shuffleDeck({ allowReversals: true });
+      sim.triggerShuffleAnimation('gentle', 0.45);
+      showToast(`Gentle shuffle (${res.shuffledCount} cards in deck)`);
+      updateHud();
+    },
+
+    aggressiveShuffle(intensity = 0.86) {
+      const res = model.aggressiveShuffleBurst(intensity, { maxJumpers: 3 });
+      sim.triggerShuffleAnimation('aggressive', res.intensity);
+      if (res.jumperIds.length > 0) {
+        sim.launchJumpers(res.jumperIds, res.intensity);
+        const label = res.jumperIds.length === 1 ? '1 jumper card popped out!' : `${res.jumperIds.length} jumper cards popped out!`;
+        showToast(label, 3400);
+      } else {
+        showToast('Vigorous shuffle — deck held tight (no jumper this time)', 2400);
+      }
+      updateHud();
+    },
+
+    cutOrRejoin(fraction = 0.5) {
+      const res = model.cutDeck(fraction);
+      if (res.action === 'cut') {
+        showToast(`Deck cut (${res.bottomCount} / ${res.topCount}) — tap Rejoin or a pile to combine`);
+      } else if (res.action === 'rejoined-swapped' || res.action === 'rejoined') {
+        showToast('Cut completed and deck rejoined');
+      }
+      updateHud();
+    },
+
+    toggleFan(forceState) {
+      const wantFan = typeof forceState === 'boolean' ? forceState : !model.isFanned;
+      if (wantFan) {
+        const res = model.fanDeck();
+        if (res.action === 'fanned') {
+          showToast(`Fanned ${res.count} cards — slide across to peek, tap or pull to pick`);
+        } else {
+          showToast('No cards left in deck to fan');
+        }
+      } else {
+        model.unfanDeck();
+        sim.setHoveredFanIndex(-1);
+        showToast('Gathered fan back into deck stack');
+      }
+      updateHud();
+    },
+
+    drawTopCard() {
+      const card = model.drawTopCard({ fromCutPile: model.isCutOpen, faceUp: false });
+      if (!card) {
+        showToast('No cards left in deck');
+        return;
+      }
+      sim.placeDrawnCard(card.id);
+      showToast('Drew card onto table — tap it to flip');
+      updateHud();
+    },
+
+    pickCardFromFan(cardId) {
+      const card = model.pickFromFan(cardId, { hold: false, faceUp: false });
+      if (!card) return;
+      sim.placeDrawnCard(card.id);
+      showToast('Selected card from fan — tap it to flip');
+      updateHud();
+    },
+
+    flipCard(cardId) {
+      const card = model.flipCard(cardId);
+      if (!card) return;
+      sim.triggerFlipAnimation(card.id);
+      if (card.faceUp) {
+        showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2800);
+      } else {
+        showToast('Turned card face-down', 1800);
+      }
+      updateHud();
+    },
+
+    rotateCard(cardId, deltaRad) {
+      const card = model.rotateCard(cardId, deltaRad);
+      if (!card) return;
+      updateHud();
+    },
+
+    returnCardToDeck(cardId) {
+      if (model.returnCardToDeck(cardId)) {
+        showToast('Returned card to deck');
+        updateHud();
+      }
+    },
+
+    gatherCards() {
+      const count = model.gatherAllToDeck();
+      sim.setHoveredFanIndex(-1);
+      showToast(`Gathered all ${count} cards into the deck`);
+      updateHud();
+    },
+
+    resetDeck() {
+      const count = model.resetDeck();
+      sim.resetBodies();
+      showToast(`Reset and reassembled full ${count}-card deck`);
+      updateHud();
+    },
+
+    onSelectionChange() {
+      updateHud();
+    },
+
+    onStateChange(msg) {
+      if (msg) showToast(msg, 2200);
+      updateHud();
+    },
+
+    nudgeHint(msg) {
+      showToast(msg, 3200);
+    },
+  };
+
+  // Wire pointer + keyboard gestures
+  new DeckGestureController({ canvas, model, sim, renderer, actions });
+
+  // Wire opt-in phone motion shake sensor
+  const motion = new MotionShakeController({
+    onGentleShake: () => actions.gentleShuffle(),
+    onAggressiveShake: (intensity) => actions.aggressiveShuffle(intensity),
+    onLiveEnergy: (offset, energy) => sim.setLiveScrub(offset, energy),
+    onStatusChange: (st) => {
+      btnMotion.setAttribute('aria-pressed', String(st.enabled));
+      if (st.status === 'active') {
+        btnMotion.textContent = 'Shake: On';
+        showToast('Phone shake active — shake gently to shuffle, vigorously for jumpers', 3400);
+      } else if (st.status === 'denied') {
+        btnMotion.textContent = 'Shake: Denied';
+        showToast('Motion permission denied — touch & mouse gestures remain active', 3400);
+      } else if (st.status === 'unsupported') {
+        btnMotion.textContent = 'Shake: N/A';
+        showToast('Motion sensors unavailable here — use touch or mouse gestures', 3200);
+      } else {
+        btnMotion.textContent = 'Shake: Off';
+      }
+    },
+  });
+
+  if (!motion.isSupported()) {
+    btnMotion.textContent = 'Shake: N/A';
+  }
+
+  // Dock button bindings
+  btnShuffle.addEventListener('click', () => actions.gentleShuffle());
+  btnAgitate.addEventListener('click', () => actions.aggressiveShuffle(0.88));
+  btnCut.addEventListener('click', () => actions.cutOrRejoin(0.5));
+  btnFan.addEventListener('click', () => actions.toggleFan());
+  btnDraw.addEventListener('click', () => actions.drawTopCard());
+  btnGather.addEventListener('click', () => actions.gatherCards());
+  btnReset.addEventListener('click', () => actions.resetDeck());
+
+  btnMotion.addEventListener('click', () => motion.toggle());
+  btnReducedMotion.addEventListener('click', () => {
+    reducedMotion = !reducedMotion;
+    syncReducedMotion();
+    showToast(reducedMotion ? 'Reduced motion enabled' : 'Full tactile motion enabled', 2000);
+  });
+
+  btnSelFlip.addEventListener('click', () => {
+    if (model.selectedCardId) actions.flipCard(model.selectedCardId);
+  });
+  btnSelRotL.addEventListener('click', () => {
+    if (model.selectedCardId) actions.rotateCard(model.selectedCardId, -Math.PI / 6);
+  });
+  btnSelRotR.addEventListener('click', () => {
+    if (model.selectedCardId) actions.rotateCard(model.selectedCardId, Math.PI / 6);
+  });
+  btnSelReturn.addEventListener('click', () => {
+    if (model.selectedCardId) actions.returnCardToDeck(model.selectedCardId);
+  });
+
+  const setHelpOpen = (open) => {
+    helpPopover.hidden = !open;
+    btnHelp.setAttribute('aria-expanded', String(open));
+  };
+  btnHelp.addEventListener('click', () => setHelpOpen(helpPopover.hidden));
+  btnHelpClose.addEventListener('click', () => setHelpOpen(false));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !helpPopover.hidden) setHelpOpen(false);
+  });
+
+  window.addEventListener('resize', () => renderer.resize());
+
+  // Expose structured diagnostic handle for automated testing
+  window.__CARD_ENGINE__ = {
+    manifest: deckManifest,
+    model,
+    sim,
+    renderer,
+    actions,
+    motion,
+  };
+
+  updateHud();
+  // Fade initial hint softly after a few seconds
+  toastTimer = setTimeout(() => toastEl.classList.add('faded'), 5500);
+
+  // Main animation loop
+  let lastTs = performance.now();
+  let lastJumperAirCount = 0;
+
+  function frame(now) {
+    const dt = (now - lastTs) / 1000;
+    lastTs = now;
+
+    sim.step(dt);
+    renderer.render();
+
+    // Update intensity gauge bar
+    const energy = sim.getShuffleIntensity();
+    intensityFill.style.width = `${Math.round(energy * 100)}%`;
+    intensityFill.style.opacity = energy > 0.04 ? '1' : '0';
+
+    // Refresh HUD immediately when an airborne jumper lands on the table
+    if (model.jumperAirIds.length !== lastJumperAirCount) {
+      lastJumperAirCount = model.jumperAirIds.length;
+      updateHud();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+initPrototype();

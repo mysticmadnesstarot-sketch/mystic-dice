@@ -1,0 +1,799 @@
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js';
+import {
+  createCardBackCanvas,
+  createCardFrontCanvas,
+  createReadingClothCanvas,
+} from './card-artwork.js';
+import { CARD_ZONES } from '../engine/deck-model.js';
+
+// ---------- Minimal 4x4 column-major matrix math ----------
+function mat4Identity() {
+  const m = new Float32Array(16);
+  m[0] = m[5] = m[10] = m[15] = 1;
+  return m;
+}
+
+function mat4Multiply(a, b, out = new Float32Array(16)) {
+  for (let col = 0; col < 4; col++) {
+    const b0 = b[col * 4];
+    const b1 = b[col * 4 + 1];
+    const b2 = b[col * 4 + 2];
+    const b3 = b[col * 4 + 3];
+    out[col * 4] = a[0] * b0 + a[4] * b1 + a[8] * b2 + a[12] * b3;
+    out[col * 4 + 1] = a[1] * b0 + a[5] * b1 + a[9] * b2 + a[13] * b3;
+    out[col * 4 + 2] = a[2] * b0 + a[6] * b1 + a[10] * b2 + a[14] * b3;
+    out[col * 4 + 3] = a[3] * b0 + a[7] * b1 + a[11] * b2 + a[15] * b3;
+  }
+  return out;
+}
+
+function mat4Perspective(fovRad, aspect, near, far) {
+  const f = 1 / Math.tan(fovRad * 0.5);
+  const nf = 1 / (near - far);
+  const m = new Float32Array(16);
+  m[0] = f / aspect;
+  m[5] = f;
+  m[10] = (far + near) * nf;
+  m[11] = -1;
+  m[14] = 2 * far * near * nf;
+  return m;
+}
+
+function mat4LookAt(eye, target, up) {
+  let zx = eye[0] - target[0];
+  let zy = eye[1] - target[1];
+  let zz = eye[2] - target[2];
+  let len = Math.hypot(zx, zy, zz) || 1;
+  zx /= len;
+  zy /= len;
+  zz /= len;
+
+  let xx = up[1] * zz - up[2] * zy;
+  let xy = up[2] * zx - up[0] * zz;
+  let xz = up[0] * zy - up[1] * zx;
+  len = Math.hypot(xx, xy, xz) || 1;
+  xx /= len;
+  xy /= len;
+  xz /= len;
+
+  const yx = zy * xz - zz * xy;
+  const yy = zz * xx - zx * xz;
+  const yz = zx * xy - zy * xx;
+
+  const m = new Float32Array(16);
+  m[0] = xx; m[4] = xy; m[8] = xz; m[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+  m[1] = yx; m[5] = yy; m[9] = yz; m[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+  m[2] = zx; m[6] = zy; m[10] = zz; m[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+  m[3] = 0;  m[7] = 0;  m[11] = 0;  m[15] = 1;
+  return m;
+}
+
+function mat4Invert(a) {
+  const out = new Float32Array(16);
+  const a00 = a[0], a01 = a[1], a02 = a[2], a03 = a[3];
+  const a10 = a[4], a11 = a[5], a12 = a[6], a13 = a[7];
+  const a20 = a[8], a21 = a[9], a22 = a[10], a23 = a[11];
+  const a30 = a[12], a31 = a[13], a32 = a[14], a33 = a[15];
+
+  const b00 = a00 * a11 - a01 * a10;
+  const b01 = a00 * a12 - a02 * a10;
+  const b02 = a00 * a13 - a03 * a10;
+  const b03 = a01 * a12 - a02 * a11;
+  const b04 = a01 * a13 - a03 * a11;
+  const b05 = a02 * a13 - a03 * a12;
+  const b06 = a20 * a31 - a21 * a30;
+  const b07 = a20 * a32 - a22 * a30;
+  const b08 = a20 * a33 - a23 * a30;
+  const b09 = a21 * a32 - a22 * a31;
+  const b10 = a21 * a33 - a23 * a31;
+  const b11 = a22 * a33 - a23 * a32;
+
+  let det = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
+  if (!det) return mat4Identity();
+  det = 1 / det;
+
+  out[0] = (a11 * b11 - a12 * b10 + a13 * b09) * det;
+  out[1] = (a02 * b10 - a01 * b11 - a03 * b09) * det;
+  out[2] = (a31 * b05 - a32 * b04 + a33 * b03) * det;
+  out[3] = (a22 * b04 - a21 * b05 - a23 * b03) * det;
+  out[4] = (a12 * b08 - a10 * b11 - a13 * b07) * det;
+  out[5] = (a00 * b11 - a02 * b08 + a03 * b07) * det;
+  out[6] = (a32 * b02 - a30 * b05 - a33 * b01) * det;
+  out[7] = (a20 * b05 - a22 * b02 + a23 * b01) * det;
+  out[8] = (a10 * b10 - a11 * b08 + a13 * b06) * det;
+  out[9] = (a01 * b08 - a00 * b10 - a03 * b06) * det;
+  out[10] = (a30 * b04 - a31 * b02 + a33 * b00) * det;
+  out[11] = (a21 * b02 - a20 * b04 - a23 * b00) * det;
+  out[12] = (a11 * b07 - a10 * b09 - a12 * b06) * det;
+  out[13] = (a00 * b09 - a01 * b07 + a02 * b06) * det;
+  out[14] = (a31 * b01 - a30 * b03 - a32 * b00) * det;
+  out[15] = (a20 * b03 - a21 * b01 + a22 * b00) * det;
+  return out;
+}
+
+/**
+ * Builds model matrix T(x,y,z) * Rz(rz) * Ry(ry) * Rx(rx).
+ */
+function buildCardModelMatrix(x, y, z, rx, ry, rz, out = new Float32Array(16)) {
+  const cx = Math.cos(rx), sx = Math.sin(rx);
+  const cy = Math.cos(ry), sy = Math.sin(ry);
+  const cz = Math.cos(rz), sz = Math.sin(rz);
+
+  // R = Rz * Ry * Rx
+  const r00 = cz * cy;
+  const r01 = cz * sy * sx - sz * cx;
+  const r02 = cz * sy * cx + sz * sx;
+
+  const r10 = sz * cy;
+  const r11 = sz * sy * sx + cz * cx;
+  const r12 = sz * sy * cx - cz * sx;
+
+  const r20 = -sy;
+  const r21 = cy * sx;
+  const r22 = cy * cx;
+
+  out[0] = r00; out[4] = r01; out[8] = r02; out[12] = x;
+  out[1] = r10; out[5] = r11; out[9] = r12; out[13] = y;
+  out[2] = r20; out[6] = r21; out[10] = r22; out[14] = z;
+  out[3] = 0;   out[7] = 0;   out[11] = 0;   out[15] = 1;
+  return out;
+}
+
+function unprojectPoint(invVP, ndcX, ndcY, ndcZ) {
+  const x = invVP[0] * ndcX + invVP[4] * ndcY + invVP[8] * ndcZ + invVP[12];
+  const y = invVP[1] * ndcX + invVP[5] * ndcY + invVP[9] * ndcZ + invVP[13];
+  const z = invVP[2] * ndcX + invVP[6] * ndcY + invVP[10] * ndcZ + invVP[14];
+  const w = invVP[3] * ndcX + invVP[7] * ndcY + invVP[11] * ndcZ + invVP[15];
+  const invW = w ? 1 / w : 1;
+  return [x * invW, y * invW, z * invW];
+}
+
+// ---------- Shaders ----------
+const VERT_SRC = `
+  attribute vec3 aPos;
+  attribute vec3 aNormal;
+  attribute vec2 aUv;
+
+  uniform mat4 uModel;
+  uniform mat4 uViewProj;
+
+  varying vec3 vWorldPos;
+  varying vec3 vNormal;
+  varying vec2 vUv;
+
+  void main() {
+    vec4 wp = uModel * vec4(aPos, 1.0);
+    vWorldPos = wp.xyz;
+    vNormal = normalize(mat3(uModel) * aNormal);
+    vUv = aUv;
+    gl_Position = uViewProj * wp;
+  }
+`;
+
+const FRAG_SRC = `
+  precision mediump float;
+
+  uniform sampler2D uTex;
+  uniform float uUseTex;
+  uniform vec4 uColor;
+  uniform vec3 uLightDir;
+  uniform vec3 uEyePos;
+  uniform float uSpecStrength;
+  uniform float uHighlight;
+
+  varying vec3 vWorldPos;
+  varying vec3 vNormal;
+  varying vec2 vUv;
+
+  void main() {
+    vec4 base = uUseTex > 0.5 ? texture2D(uTex, vUv) * uColor : uColor;
+    vec3 N = normalize(vNormal);
+    vec3 L = normalize(uLightDir);
+    vec3 V = normalize(uEyePos - vWorldPos);
+    vec3 H = normalize(L + V);
+
+    float diff = max(dot(N, L), 0.0);
+    float ambient = 0.58;
+    float spec = pow(max(dot(N, H), 0.0), 28.0) * uSpecStrength;
+
+    vec3 warmTint = vec3(1.04, 0.99, 0.92);
+    vec3 lit = base.rgb * (ambient + diff * 0.52 * warmTint) + vec3(1.0, 0.93, 0.78) * spec;
+    lit += vec3(0.18, 0.14, 0.07) * uHighlight;
+
+    gl_FragColor = vec4(lit, base.a);
+  }
+`;
+
+const SHADOW_VERT_SRC = `
+  attribute vec2 aPos;
+  uniform mat4 uViewProj;
+  uniform vec3 uCenter;
+  uniform vec2 uScale;
+  uniform float uRotZ;
+
+  varying vec2 vLocal;
+
+  void main() {
+    vLocal = aPos;
+    float c = cos(uRotZ);
+    float s = sin(uRotZ);
+    vec2 scaled = aPos * uScale;
+    vec2 rot = vec2(scaled.x * c - scaled.y * s, scaled.x * s + scaled.y * c);
+    vec4 wp = vec4(uCenter.x + rot.x, uCenter.y + rot.y, uCenter.z, 1.0);
+    gl_Position = uViewProj * wp;
+  }
+`;
+
+const SHADOW_FRAG_SRC = `
+  precision mediump float;
+  uniform float uOpacity;
+  uniform float uSoftness;
+  varying vec2 vLocal;
+
+  void main() {
+    vec2 d = max(abs(vLocal) - vec2(0.42, 0.44), 0.0);
+    float dist = length(d);
+    float alpha = (1.0 - smoothstep(0.0, uSoftness, dist)) * uOpacity;
+    if (alpha < 0.005) discard;
+    gl_FragColor = vec4(0.02, 0.015, 0.04, alpha);
+  }
+`;
+
+function compileShader(gl, type, src) {
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    const info = gl.getShaderInfoLog(sh);
+    gl.deleteShader(sh);
+    throw new Error(`WebGL shader error: ${info}`);
+  }
+  return sh;
+}
+
+function linkProgram(gl, vSrc, fSrc) {
+  const prog = gl.createProgram();
+  const vs = compileShader(gl, gl.VERTEX_SHADER, vSrc);
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, fSrc);
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    const info = gl.getProgramInfoLog(prog);
+    gl.deleteProgram(prog);
+    throw new Error(`WebGL link error: ${info}`);
+  }
+  return prog;
+}
+
+export class WebGLDeckRenderer {
+  constructor(canvas, deckModel, physicsSim) {
+    this.canvas = canvas;
+    this.model = deckModel;
+    this.sim = physicsSim;
+
+    const gl = canvas.getContext('webgl', {
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance',
+    });
+    if (!gl) {
+      throw new Error('WebGL is unavailable in this browser.');
+    }
+    this.gl = gl;
+
+    this.eyePos = [0, -4.6, 8.9];
+    this.lookTarget = [0, 0.12, 0];
+    this.fovRad = (38 * Math.PI) / 180;
+    this.viewProj = mat4Identity();
+    this.invViewProj = mat4Identity();
+    this.lightDir = [0.24, -0.28, 0.93];
+    this.tempModelMat = new Float32Array(16);
+
+    this.frontTextures = new Map();
+    this._initShaders();
+    this._initGeometry();
+    this._initBaseTextures();
+    this.resize();
+  }
+
+  _initShaders() {
+    const gl = this.gl;
+    this.cardProg = linkProgram(gl, VERT_SRC, FRAG_SRC);
+    this.cardLocs = {
+      aPos: gl.getAttribLocation(this.cardProg, 'aPos'),
+      aNormal: gl.getAttribLocation(this.cardProg, 'aNormal'),
+      aUv: gl.getAttribLocation(this.cardProg, 'aUv'),
+      uModel: gl.getUniformLocation(this.cardProg, 'uModel'),
+      uViewProj: gl.getUniformLocation(this.cardProg, 'uViewProj'),
+      uTex: gl.getUniformLocation(this.cardProg, 'uTex'),
+      uUseTex: gl.getUniformLocation(this.cardProg, 'uUseTex'),
+      uColor: gl.getUniformLocation(this.cardProg, 'uColor'),
+      uLightDir: gl.getUniformLocation(this.cardProg, 'uLightDir'),
+      uEyePos: gl.getUniformLocation(this.cardProg, 'uEyePos'),
+      uSpecStrength: gl.getUniformLocation(this.cardProg, 'uSpecStrength'),
+      uHighlight: gl.getUniformLocation(this.cardProg, 'uHighlight'),
+    };
+
+    this.shadowProg = linkProgram(gl, SHADOW_VERT_SRC, SHADOW_FRAG_SRC);
+    this.shadowLocs = {
+      aPos: gl.getAttribLocation(this.shadowProg, 'aPos'),
+      uViewProj: gl.getUniformLocation(this.shadowProg, 'uViewProj'),
+      uCenter: gl.getUniformLocation(this.shadowProg, 'uCenter'),
+      uScale: gl.getUniformLocation(this.shadowProg, 'uScale'),
+      uRotZ: gl.getUniformLocation(this.shadowProg, 'uRotZ'),
+      uOpacity: gl.getUniformLocation(this.shadowProg, 'uOpacity'),
+      uSoftness: gl.getUniformLocation(this.shadowProg, 'uSoftness'),
+    };
+  }
+
+  _createTextureFromCanvas(sourceCanvas, { repeat = false } = {}) {
+    const gl = this.gl;
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceCanvas);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    const wrap = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+    return tex;
+  }
+
+  _initBaseTextures() {
+    this.backTex = this._createTextureFromCanvas(createCardBackCanvas());
+    this.clothTex = this._createTextureFromCanvas(createReadingClothCanvas());
+  }
+
+  _getFrontTexture(card) {
+    let tex = this.frontTextures.get(card.id);
+    if (!tex) {
+      tex = this._createTextureFromCanvas(createCardFrontCanvas(card));
+      this.frontTextures.set(card.id, tex);
+    }
+    return tex;
+  }
+
+  _initGeometry() {
+    const gl = this.gl;
+    const hw = CARD_W * 0.5;
+    const hh = CARD_H * 0.5;
+    const ht = CARD_T * 0.5;
+
+    // Interleaved [x, y, z, nx, ny, nz, u, v]
+    // 0..5: Back face (+Z)
+    // 6..11: Front face (-Z), UV aligned so flipping by ry=PI reads right-side-up
+    // 12..35: 4 bevel/side edges
+    const verts = new Float32Array([
+      // Back (+Z)
+      -hw,  hh,  ht,  0, 0, 1,  0, 0,
+      -hw, -hh,  ht,  0, 0, 1,  0, 1,
+       hw, -hh,  ht,  0, 0, 1,  1, 1,
+      -hw,  hh,  ht,  0, 0, 1,  0, 0,
+       hw, -hh,  ht,  0, 0, 1,  1, 1,
+       hw,  hh,  ht,  0, 0, 1,  1, 0,
+
+      // Front (-Z)
+       hw,  hh, -ht,  0, 0, -1,  0, 0,
+       hw, -hh, -ht,  0, 0, -1,  0, 1,
+      -hw, -hh, -ht,  0, 0, -1,  1, 1,
+       hw,  hh, -ht,  0, 0, -1,  0, 0,
+      -hw, -hh, -ht,  0, 0, -1,  1, 1,
+      -hw,  hh, -ht,  0, 0, -1,  1, 0,
+
+      // Bottom edge (-Y) — most visible edge facing the reader!
+      -hw, -hh,  ht,  0, -1, 0,  0, 0,
+      -hw, -hh, -ht,  0, -1, 0,  0, 1,
+       hw, -hh, -ht,  0, -1, 0,  1, 1,
+      -hw, -hh,  ht,  0, -1, 0,  0, 0,
+       hw, -hh, -ht,  0, -1, 0,  1, 1,
+       hw, -hh,  ht,  0, -1, 0,  1, 0,
+
+      // Top edge (+Y)
+       hw,  hh,  ht,  0, 1, 0,  0, 0,
+       hw,  hh, -ht,  0, 1, 0,  0, 1,
+      -hw,  hh, -ht,  0, 1, 0,  1, 1,
+       hw,  hh,  ht,  0, 1, 0,  0, 0,
+      -hw,  hh, -ht,  0, 1, 0,  1, 1,
+      -hw,  hh,  ht,  0, 1, 0,  1, 0,
+
+      // Right edge (+X)
+       hw, -hh,  ht,  1, 0, 0,  0, 0,
+       hw, -hh, -ht,  1, 0, 0,  0, 1,
+       hw,  hh, -ht,  1, 0, 0,  1, 1,
+       hw, -hh,  ht,  1, 0, 0,  0, 0,
+       hw,  hh, -ht,  1, 0, 0,  1, 1,
+       hw,  hh,  ht,  1, 0, 0,  1, 0,
+
+      // Left edge (-X)
+      -hw,  hh,  ht, -1, 0, 0,  0, 0,
+      -hw,  hh, -ht, -1, 0, 0,  0, 1,
+      -hw, -hh, -ht, -1, 0, 0,  1, 1,
+      -hw,  hh,  ht, -1, 0, 0,  0, 0,
+      -hw, -hh, -ht, -1, 0, 0,  1, 1,
+      -hw, -hh,  ht, -1, 0, 0,  1, 0,
+    ]);
+
+    this.cardVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.cardVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+
+    // Table surface quad
+    const tw = 22;
+    const th = 22;
+    const tableVerts = new Float32Array([
+      -tw,  th, 0,  0, 0, 1,  0, 0,
+      -tw, -th, 0,  0, 0, 1,  0, 1,
+       tw, -th, 0,  0, 0, 1,  1, 1,
+      -tw,  th, 0,  0, 0, 1,  0, 0,
+       tw, -th, 0,  0, 0, 1,  1, 1,
+       tw,  th, 0,  0, 0, 1,  1, 0,
+    ]);
+    this.tableVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.tableVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, tableVerts, gl.STATIC_DRAW);
+
+    // Shadow quad [-0.5..0.5]^2
+    const shadowVerts = new Float32Array([
+      -0.65,  0.65,
+      -0.65, -0.65,
+       0.65, -0.65,
+      -0.65,  0.65,
+       0.65, -0.65,
+       0.65,  0.65,
+    ]);
+    this.shadowVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, shadowVerts, gl.STATIC_DRAW);
+  }
+
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = this.canvas.getBoundingClientRect();
+    const cssW = Math.max(1, rect.width || window.innerWidth);
+    const cssH = Math.max(1, rect.height || window.innerHeight);
+
+    this.canvas.width = Math.round(cssW * dpr);
+    this.canvas.height = Math.round(cssH * dpr);
+    this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+
+    const aspect = cssW / cssH;
+    const isPortrait = aspect < 0.88;
+
+    // Adapt camera height & pitch so deck, fan, cut piles, and reading area
+    // fit comfortably with generous margins on 375px phone, 768px tablet, and desktop.
+    const baseDist = isPortrait ? Math.max(11.4, 7.6 / Math.max(0.42, aspect)) : 10.1;
+    const pitch = isPortrait ? 0.37 : 0.44; // tilted toward reader to showcase 3D stack depth
+    const eyeY = -Math.sin(pitch) * baseDist;
+    const eyeZ = Math.cos(pitch) * baseDist;
+    const targetY = isPortrait ? 0.15 : 0.05;
+
+    this.eyePos = [0, eyeY, eyeZ];
+    this.lookTarget = [0, targetY, 0];
+
+    const proj = mat4Perspective(this.fovRad, aspect, 0.5, 60);
+    const view = mat4LookAt(this.eyePos, this.lookTarget, [0, 1, 0]);
+    this.viewProj = mat4Multiply(proj, view);
+    this.invViewProj = mat4Invert(this.viewProj);
+
+    // Derive visible table rectangle on z=0 plane (leaving clearance for top bar & bottom dock/selection bar)
+    const topEdge = this.ndcToTable(0, 0.82);
+    const botEdge = this.ndcToTable(0, isPortrait ? -0.56 : -0.60);
+    const rightEdge = this.ndcToTable(0.92, 0);
+
+    const halfW = Math.max(2.9, Math.abs(rightEdge.x));
+    const maxY = Math.max(3.2, topEdge.y);
+    const minY = Math.min(-2.2, botEdge.y);
+    const halfH = Math.max(3.2, (maxY - minY) * 0.5);
+    this.sim.updateViewportBounds({ halfW, halfH, minY, maxY, isPortrait });
+  }
+
+  getScreenRay(clientX, clientY) {
+    const rect = this.canvas.getBoundingClientRect();
+    const ndcX = ((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+    const ndcY = 1 - ((clientY - rect.top) / Math.max(1, rect.height)) * 2;
+    return this.getNdcRay(ndcX, ndcY);
+  }
+
+  getNdcRay(ndcX, ndcY) {
+    const near = unprojectPoint(this.invViewProj, ndcX, ndcY, -1);
+    const far = unprojectPoint(this.invViewProj, ndcX, ndcY, 1);
+    let dx = far[0] - near[0];
+    let dy = far[1] - near[1];
+    let dz = far[2] - near[2];
+    const len = Math.hypot(dx, dy, dz) || 1;
+    return {
+      origin: near,
+      dir: [dx / len, dy / len, dz / len],
+    };
+  }
+
+  ndcToTable(ndcX, ndcY, planeZ = 0) {
+    const { origin, dir } = this.getNdcRay(ndcX, ndcY);
+    const t = Math.abs(dir[2]) > 1e-5 ? (planeZ - origin[2]) / dir[2] : 0;
+    return {
+      x: origin[0] + dir[0] * t,
+      y: origin[1] + dir[1] * t,
+      z: planeZ,
+    };
+  }
+
+  screenToTable(clientX, clientY, planeZ = 0) {
+    const { origin, dir } = this.getScreenRay(clientX, clientY);
+    const t = Math.abs(dir[2]) > 1e-5 ? (planeZ - origin[2]) / dir[2] : 0;
+    return {
+      x: origin[0] + dir[0] * t,
+      y: origin[1] + dir[1] * t,
+      z: planeZ,
+    };
+  }
+
+  /**
+   * Exact 3D ray-OBB hit test across all 78 cards. Returns closest card hit.
+   */
+  hitTestCard(clientX, clientY) {
+    const { origin, dir } = this.getScreenRay(clientX, clientY);
+    const hw = CARD_W * 0.5;
+    const hh = CARD_H * 0.5;
+    const ht = Math.max(CARD_T * 0.5, 0.025);
+
+    let bestHit = null;
+    let bestT = Infinity;
+
+    for (const body of this.sim.bodies.values()) {
+      const m = buildCardModelMatrix(body.x, body.y, body.z, body.rx, body.ry, body.rz, this.tempModelMat);
+
+      // Transform ray into card local space using R^T
+      const ox = origin[0] - body.x;
+      const oy = origin[1] - body.y;
+      const oz = origin[2] - body.z;
+
+      const rox = m[0] * ox + m[1] * oy + m[2] * oz;
+      const roy = m[4] * ox + m[5] * oy + m[6] * oz;
+      const roz = m[8] * ox + m[9] * oy + m[10] * oz;
+
+      const rdx = m[0] * dir[0] + m[1] * dir[1] + m[2] * dir[2];
+      const rdy = m[4] * dir[0] + m[5] * dir[1] + m[6] * dir[2];
+      const rdz = m[8] * dir[0] + m[9] * dir[1] + m[10] * dir[2];
+
+      // Slab intersection test against [-hw, hw] x [-hh, hh] x [-ht, ht]
+      let tMin = -Infinity;
+      let tMax = Infinity;
+      const slabs = [
+        [rox, rdx, hw],
+        [roy, rdy, hh],
+        [roz, rdz, ht],
+      ];
+
+      let missed = false;
+      for (const [ro, rd, ext] of slabs) {
+        if (Math.abs(rd) < 1e-6) {
+          if (ro < -ext || ro > ext) {
+            missed = true;
+            break;
+          }
+        } else {
+          let t1 = (-ext - ro) / rd;
+          let t2 = (ext - ro) / rd;
+          if (t1 > t2) {
+            const tmp = t1;
+            t1 = t2;
+            t2 = tmp;
+          }
+          tMin = Math.max(tMin, t1);
+          tMax = Math.min(tMax, t2);
+          if (tMin > tMax || tMax < 0) {
+            missed = true;
+            break;
+          }
+        }
+      }
+
+      if (!missed && tMin > 0 && tMin < bestT) {
+        bestT = tMin;
+        bestHit = {
+          cardId: body.id,
+          card: this.model.getCard(body.id),
+          body,
+          distance: tMin,
+        };
+      }
+    }
+
+    return bestHit;
+  }
+
+  _bindCardAttributes(vbo) {
+    const gl = this.gl;
+    const stride = 8 * 4;
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.enableVertexAttribArray(this.cardLocs.aPos);
+    gl.vertexAttribPointer(this.cardLocs.aPos, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(this.cardLocs.aNormal);
+    gl.vertexAttribPointer(this.cardLocs.aNormal, 3, gl.FLOAT, false, stride, 12);
+    gl.enableVertexAttribArray(this.cardLocs.aUv);
+    gl.vertexAttribPointer(this.cardLocs.aUv, 2, gl.FLOAT, false, stride, 24);
+  }
+
+  _drawShadowQuad(x, y, zHeight, rotZ, scaleX, scaleY, opacity) {
+    const gl = this.gl;
+    const offsetScale = zHeight * 0.34;
+    const sx = x - (this.lightDir[0] / this.lightDir[2]) * offsetScale;
+    const sy = y - (this.lightDir[1] / this.lightDir[2]) * offsetScale;
+    const spread = 1 + Math.min(0.45, zHeight * 0.14);
+
+    gl.uniform3f(this.shadowLocs.uCenter, sx, sy, 0.002);
+    gl.uniform2f(this.shadowLocs.uScale, scaleX * spread, scaleY * spread);
+    gl.uniform1f(this.shadowLocs.uRotZ, rotZ);
+    gl.uniform1f(this.shadowLocs.uOpacity, opacity);
+    gl.uniform1f(this.shadowLocs.uSoftness, Math.min(0.32, 0.12 + zHeight * 0.07));
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+
+  render() {
+    const gl = this.gl;
+    gl.clearColor(0.05, 0.04, 0.08, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    // 1. Draw velvet reading cloth table
+    gl.useProgram(this.cardProg);
+    this._bindCardAttributes(this.tableVbo);
+    gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
+    gl.uniformMatrix4fv(this.cardLocs.uModel, false, mat4Identity());
+    gl.uniform3fv(this.cardLocs.uLightDir, this.lightDir);
+    gl.uniform3fv(this.cardLocs.uEyePos, this.eyePos);
+    gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
+    gl.uniform1f(this.cardLocs.uUseTex, 1);
+    gl.uniform1f(this.cardLocs.uSpecStrength, 0.04);
+    gl.uniform1f(this.cardLocs.uHighlight, 0);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.clothTex);
+    gl.uniform1i(this.cardLocs.uTex, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    // 2. Draw soft projected shadows on the cloth
+    gl.depthMask(false);
+    gl.useProgram(this.shadowProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
+    gl.enableVertexAttribArray(this.shadowLocs.aPos);
+    gl.vertexAttribPointer(this.shadowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.uniformMatrix4fv(this.shadowLocs.uViewProj, false, this.viewProj);
+
+    // Grounded stack shadows for main deck & cut pile
+    if (this.model.deckIds.length > 0) {
+      const topDeckBody = this.sim.bodies.get(this.model.deckIds[this.model.deckIds.length - 1]);
+      const botDeckBody = this.sim.bodies.get(this.model.deckIds[0]);
+      if (botDeckBody && topDeckBody) {
+        const stackH = Math.max(0.08, topDeckBody.z);
+        this._drawShadowQuad(botDeckBody.x, botDeckBody.y, stackH * 0.55, botDeckBody.rz, CARD_W * 1.06, CARD_H * 1.06, 0.52);
+        // When shuffling/splitting, also cast soft shadow under the lifted right/left packet
+        if (this.sim.getShuffleIntensity() > 0.06) {
+          this._drawShadowQuad(topDeckBody.x, topDeckBody.y, stackH, topDeckBody.rz, CARD_W * 1.04, CARD_H * 1.04, 0.28);
+        }
+      }
+    }
+    if (this.model.cutPileIds.length > 0) {
+      const topCut = this.sim.bodies.get(this.model.cutPileIds[this.model.cutPileIds.length - 1]);
+      const botCut = this.sim.bodies.get(this.model.cutPileIds[0]);
+      if (botCut && topCut) {
+        this._drawShadowQuad(botCut.x, botCut.y, Math.max(0.08, topCut.z * 0.6), botCut.rz, CARD_W * 1.05, CARD_H * 1.05, 0.48);
+      }
+    }
+
+    // Individual soft shadows for fanned (every 3rd + hovered), table, held, and airborne jumpers
+    const fanIds = this.model.fannedIds;
+    for (let i = 0; i < fanIds.length; i++) {
+      if (i % 3 !== 0 && i !== this.sim.hoveredFanIndex && i !== fanIds.length - 1) continue;
+      const b = this.sim.bodies.get(fanIds[i]);
+      if (b) {
+        const isHover = i === this.sim.hoveredFanIndex;
+        this._drawShadowQuad(b.x, b.y, b.z, b.rz, CARD_W, CARD_H, isHover ? 0.34 : 0.16);
+      }
+    }
+    for (const id of this.model.tableIds) {
+      const b = this.sim.bodies.get(id);
+      if (b) {
+        const op = Math.max(0.18, 0.42 - b.z * 0.16);
+        this._drawShadowQuad(b.x, b.y, b.z + 0.04, b.rz, CARD_W * 1.02, CARD_H * 1.02, op);
+      }
+    }
+    for (const id of this.model.jumperAirIds) {
+      const b = this.sim.bodies.get(id);
+      if (b) {
+        const op = Math.max(0.12, 0.38 - b.z * 0.09);
+        this._drawShadowQuad(b.x, b.y, b.z, b.rz, CARD_W, CARD_H, op);
+      }
+    }
+    if (this.model.heldCardId) {
+      const b = this.sim.bodies.get(this.model.heldCardId);
+      if (b) {
+        this._drawShadowQuad(b.x, b.y, b.z, b.rz, CARD_W * 1.03, CARD_H * 1.03, 0.3);
+      }
+    }
+    gl.depthMask(true);
+
+    // 3. Draw all 78 3D cards with true depth buffer & gilded cardstock edges
+    gl.useProgram(this.cardProg);
+    this._bindCardAttributes(this.cardVbo);
+    gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
+    gl.uniform3fv(this.cardLocs.uLightDir, this.lightDir);
+    gl.uniform3fv(this.cardLocs.uEyePos, this.eyePos);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1i(this.cardLocs.uTex, 0);
+
+    const selectedId = this.model.selectedCardId;
+    const hoveredFanId =
+      this.sim.hoveredFanIndex >= 0 && this.sim.hoveredFanIndex < fanIds.length
+        ? fanIds[this.sim.hoveredFanIndex]
+        : null;
+
+    let cardIndex = 0;
+    for (const body of this.sim.bodies.values()) {
+      cardIndex += 1;
+      const card = this.model.getCard(body.id);
+      if (!card) continue;
+
+      const modelMat = buildCardModelMatrix(
+        body.x,
+        body.y,
+        body.z,
+        body.rx,
+        body.ry,
+        body.rz,
+        this.tempModelMat
+      );
+      gl.uniformMatrix4fv(this.cardLocs.uModel, false, modelMat);
+
+      const isSelected =
+        (card.zone === CARD_ZONES.ON_TABLE && body.id === selectedId) ||
+        body.id === hoveredFanId ||
+        body.id === this.model.heldCardId;
+      gl.uniform1f(this.cardLocs.uHighlight, isSelected ? 0.55 : 0.0);
+
+      // Draw card back (+Z face, vertices 0..5)
+      gl.bindTexture(gl.TEXTURE_2D, this.backTex);
+      gl.uniform1f(this.cardLocs.uUseTex, 1);
+      gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
+      gl.uniform1f(this.cardLocs.uSpecStrength, 0.22);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      // Draw card front (-Z face, vertices 6..11) — lazily generate front texture
+      // only when a card is face-up, flipping, or airborne so initial load is instant.
+      const needsFront =
+        card.faceUp ||
+        body.flipping ||
+        card.zone === CARD_ZONES.JUMPER_AIR ||
+        Math.abs(body.ry) > 0.35;
+      if (needsFront) {
+        gl.bindTexture(gl.TEXTURE_2D, this._getFrontTexture(card));
+        gl.uniform1f(this.cardLocs.uUseTex, 1);
+        gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
+        gl.uniform1f(this.cardLocs.uSpecStrength, 0.14);
+        gl.drawArrays(gl.TRIANGLES, 6, 6);
+      } else {
+        gl.uniform1f(this.cardLocs.uUseTex, 0);
+        gl.uniform4f(this.cardLocs.uColor, 0.92, 0.87, 0.76, 1);
+        gl.uniform1f(this.cardLocs.uSpecStrength, 0.06);
+        gl.drawArrays(gl.TRIANGLES, 6, 6);
+      }
+
+      // Draw 4 gilded parchment cardstock side edges (vertices 12..35)
+      // Subtle per-card luminance variation makes all 78 stacked layers visually distinct.
+      const stripe = 0.86 + ((cardIndex * 37) % 19) * 0.008;
+      gl.uniform1f(this.cardLocs.uUseTex, 0);
+      gl.uniform4f(
+        this.cardLocs.uColor,
+        0.87 * stripe,
+        0.79 * stripe,
+        0.61 * stripe,
+        1
+      );
+      gl.uniform1f(this.cardLocs.uSpecStrength, 0.34);
+      gl.drawArrays(gl.TRIANGLES, 12, 24);
+    }
+  }
+}
