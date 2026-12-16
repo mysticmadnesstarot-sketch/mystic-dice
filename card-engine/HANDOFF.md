@@ -3,7 +3,7 @@
 Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `a9d1362` (`feat(card-engine): add 3/4 angled held deck view and animated SVG hand-and-arrow gesture onboarding`)
+Last code commit: `1f61dc6` (`feat(card-engine): add adaptive 2-beat Guided First Pull, remove top-left counter, and make tap-Shuffle shuffle directly`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
@@ -35,9 +35,9 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
   - `public/cards-prototype/audio/card-audio.js` — zero-dependency procedural Web Audio API cardstock & velvet foley engine (shuffle whispers, flicks, flips, muffled felt landing thuds, fan sweeps, and timed zipper-riffle + waterfall bridge foley), with a top-bar `♪` mute toggle and automatic iOS Safari touch unlock.
   - `public/cards-prototype/input/motion-sensor.js` — opt-in `DeviceMotionEvent` shake controller (handles iOS 13+ `requestPermission()` on explicit button tap, high-pass gravity filter, gentle vs aggressive shake thresholds, graceful fallback when unavailable or denied).
   - `public/cards-prototype/index.html`, `styles.css`, `app.js` — full-viewport (`100dvh`, `overflow: hidden`, `overscroll-behavior: none`) **achromatic liquid-glass** reading table (zero colored tints or strokes; directional specular glass rims + pure white light glows for hover/active/open states so the tarot cards are the sole color on screen):
-    - **Minimal top bar:** quiet deck/table counter (`78 · 0`) + conditional `Recenter` pill on the left, and a single circular **Settings (`⚙`)** glass button on the right housing **Tarot Deck** switcher, **Card Sounds**, **Phone Shake**, **Motion**, **Gesture Hints** toggle, and **Gestures & Shortcuts** guide.
-    - **Thumb-ergonomic bottom buttons:** slightly larger centered **Draw / Throw** hero glass button, **Deck Actions / Shuffle** glass button just to its right (tap or press-and-hold / glide-up unfolds *Pick Up, Bridge, Agitate, Cut, Fan* above it), and **Gather** in the bottom-right corner (press-and-hold unfolds *Reset*; switches to *Set Down* while In-Hand).
-    - **Illustrated animated hand-and-arrow gesture onboarding (zero external assets):** 4 bespoke inline SVG animated hand + directional arrow overlays (`pointer-events: none` right over the deck/cards) paired with a slim self-dismissing glass caption (`1/4`..`4/4`): Table deck tap/sweep-to-fan → In-Hand vertical shuffle arrows → Table card horizontal flip arc → 3D card orbital spin loop. Auto-pauses cleanly when menus/toasts open, checks each step off in `localStorage` as you perform it, can be dismissed (`×`) or replayed anytime under **Settings → Gesture Hints**, and respects `prefers-reduced-motion`.
+    - **Ultra-clean top bar:** no card counter pill — only a single circular **Settings (`⚙`)** glass button in the upper-right (plus a conditional `Recenter` pill in the upper-left *only* when zoomed/panned away from default). Settings houses **Tarot Deck** switcher, **Card Sounds**, **Phone Shake**, **Motion**, **Guided First Pull** replay/toggle, and **Gestures & Shortcuts** guide.
+    - **Thumb-ergonomic bottom buttons:** slightly larger centered **Draw / Throw** hero glass button, **Shuffle** glass button just to its right (**single tap shuffles directly**; **press-and-hold** or glide upward unfolds *Pick Up, Bridge, Agitate, Cut, Fan* above it), and **Gather** in the bottom-right corner (press-and-hold unfolds *Reset*; switches to *Set Down* while In-Hand).
+    - **Adaptive 2-beat Guided First Pull onboarding (zero external assets):** walks first-time users through an actual initial reading across 7 adaptive milestones (`pickUp`, `shuffle`, `throwCard`, `flipCard`, `inspectCard`, `fanPick`, `gather`), branching cleanly from whichever path they take and inviting unexplored paths until they've tried every core move. Uses 10 bespoke inline SVG hand + motion-arrow scenes (`tap-deck`, `sweep-fan`, `inhand-shuffle`, `inhand-bridge`, `inhand-flick`, `set-down`, `fan-pick`, `card-flip`, `card-tap-hold`, `card-orbit`) plus a luminous halo on **Gather** at the end, repeating each suggested gesture cleanly **twice** before smoothly rotating to the next option. Persists completion in `localStorage` (`mm_tarot_first_pull_v1`), can be skipped (`×`) or replayed anytime from **Settings → Guided First Pull**, and respects `prefers-reduced-motion`.
     - **Pure gesture table:** no popup card selection bar on Table View; tapping a card to hold in 3D displays only a minimal glass bottom pill (`Card Name · 90° · Put Down`). Includes a pure white luminous top shuffle-intensity beam and `prefers-reduced-motion` support.
 
 ## Asset provenance & licensing
@@ -57,7 +57,7 @@ Open:
 - Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
 - Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
 
-Exact verification results recorded on commit `a9d1362` (with 9/9 unit tests on `2ae60a1`):
+Exact verification results recorded on commit `1f61dc6` (with 9/9 unit tests on `2ae60a1`):
 1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **9/9 passed (0 failed)**, HTTP 200, zero console/page errors:
    - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
    - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
@@ -69,8 +69,8 @@ Exact verification results recorded on commit `a9d1362` (with 9/9 unit tests on 
    - Exact custom grab-depth `cutDeckAtIndex()` and In-Hand `throwTopCard()` transitions
    - Deck-agnostic compatibility verified with a custom 12-card oracle manifest
 2. **Browser verification across viewports (`/cards-prototype/index.html`, zero console/page errors):**
-   - **Mobile Phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified inline SVG hand + curved sweep arrow over resting deck (`1/4`), 3/4 rotated (~27°) & tilted 78-card In-Hand stack clearly revealing thick creamy cardstock edges along right & bottom sides with zero card clipping, vertical bidirectional hand-and-arrow overlay (`2/4`), clean `×` dismissal, and portrait clearance tweak so the rotated deck stays centered with margins on all four sides.
-   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified Table View `1/4` + hand/arrow coach, In-Hand 3/4 tilted 78-card deck + `2/4` coach, smooth leveling into horizontal Bridge shuffle (`B`) and back into 3/4 held tilt, plus achromatic liquid-glass Settings popover & `Gesture Hints` toggle.
+   - **Mobile Phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified counter-free top bar (only `36×36` circular `#btn-settings`), 2-beat automatic rotation from `tap-deck` (`1/7`) → `sweep-fan` (`1/7`) after ~3.6s, Shuffle quick-tap shuffling directly without opening `#tray-actions` while press-and-hold (`~300ms`) unfolds `#tray-actions`, smart-branching In-Hand `inhand-flick` (`3/7`) over the centered 3/4 tilted 78-card stack with full margins on all four sides, and Table Card `card-flip` (`4/7`).
+   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified counter-free top bar (`38×38` `#btn-settings`), frosted achromatic `#settings-popover` with `Guided First Pull`, and prior Bridge shuffle leveling from 3/4 In-Hand tilt.
    - **Tablet (`768×1024`, prior pass):** Zero overflow (`768×1024`); verified `Fan`, `Draw`, `Flip`, and `Reset`.
 
 ## Known issues & testing caveats
