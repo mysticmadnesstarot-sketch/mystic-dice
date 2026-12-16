@@ -1,12 +1,12 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=30';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=30';
-import { getSpreadById } from './data/spreads.js?v=30';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=30';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=30';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=30';
-import { DeckGestureController } from './input/gesture-controller.js?v=30';
-import { MotionShakeController } from './input/motion-sensor.js?v=30';
-import { CardAudioEngine } from './audio/card-audio.js?v=30';
+import { loadDeckManifest } from './data/deck-registry.js?v=31';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=31';
+import { getSpreadById } from './data/spreads.js?v=31';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=31';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=31';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=31';
+import { DeckGestureController } from './input/gesture-controller.js?v=31';
+import { MotionShakeController } from './input/motion-sensor.js?v=31';
+import { CardAudioEngine } from './audio/card-audio.js?v=31';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -15,6 +15,8 @@ async function initPrototype() {
   const deckSelect = document.getElementById('deck-select');
   const spreadCounterEl = document.getElementById('spread-counter');
   const intensityFill = document.getElementById('intensity-fill');
+  const shuffleCueEl = document.getElementById('shuffle-cue');
+  const auroraFrameEl = document.getElementById('aurora-frame');
   const toastEl = document.getElementById('toast-hint');
   const selectionBar = document.getElementById('selection-bar');
   const selectionLabel = document.getElementById('selection-label');
@@ -803,6 +805,7 @@ async function initPrototype() {
       const jumperIds = model.popOrganicJumpers(count);
       if (jumperIds.length > 0) {
         sim.launchJumpers(jumperIds, intensity);
+        sim.pulseJumperAurora();
         completeOnboarding('shuffle');
         completeOnboarding('pullCard');
         holdCoachDuringMotion(750);
@@ -1369,12 +1372,27 @@ async function initPrototype() {
     renderer.render();
 
     const energy = sim.getShuffleIntensity();
+    const jumperZone = sim.shuffleAnim.jumperZone || 0;
+    const auroraPulse = sim.shuffleAnim.auroraPulse || 0;
+    const inJumperState = sim.isInHand && (jumperZone >= 0.08 || auroraPulse > 0.05);
+    const showCalmShuffleCue =
+      sim.isInHand &&
+      sim.shuffleAnim.calmInHandScrub &&
+      sim.shuffleAnim.liveScrubEnergy > 0.07 &&
+      !inJumperState;
+
     intensityFill.style.width = `${Math.round(energy * 100)}%`;
     intensityFill.style.opacity = energy > 0.04 ? '1' : '0';
-    intensityFill.style.boxShadow =
-      energy >= 0.45
-        ? '0 0 12px rgba(255, 255, 255, 0.72)'
-        : '0 0 6px rgba(255, 255, 255, 0.32)';
+    intensityFill.style.boxShadow = inJumperState
+      ? '0 0 14px rgba(132, 232, 216, 0.85)'
+      : '0 0 6px rgba(255, 255, 255, 0.35)';
+
+    shuffleCueEl.classList.toggle('is-visible', showCalmShuffleCue);
+
+    const auroraOpacity = inJumperState
+      ? Math.min(1, 0.38 + jumperZone * 0.56 + auroraPulse * 0.35)
+      : 0;
+    auroraFrameEl.style.opacity = auroraOpacity > 0.01 ? auroraOpacity.toFixed(3) : '0';
 
     // Subtle papery scrub foley while continuously shuffling
     if (sim.shuffleAnim.liveScrubEnergy > 0.08) {

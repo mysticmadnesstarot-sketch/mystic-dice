@@ -146,7 +146,7 @@ export class DeckPhysicsSim {
       deckHomeY: 1.65,
     };
 
-    // Active shuffle animation state (with directional swipe axis!)
+    // Active shuffle animation state (with directional swipe axis & jumper-zone aura!)
     this.shuffleAnim = {
       active: false,
       mode: 'gentle', // 'gentle' | 'aggressive' | 'bridge'
@@ -159,6 +159,9 @@ export class DeckPhysicsSim {
       liveDragX: 0,
       liveDragY: 0,
       liveScrubEnergy: 0,
+      jumperZone: 0,      // 0..1 live looseness/jumper readiness while In-Hand
+      calmInHandScrub: false, // true when actively shuffling In-Hand below jumper threshold
+      auroraPulse: 0,     // brief luminous bloom pulse when a jumper actually pops out
     };
 
     // Live-depth cut seam preview (shows gap moving up/down through the 3D stack)
@@ -549,13 +552,16 @@ export class DeckPhysicsSim {
   }
 
   /**
-   * Feeds continuous gesture scrubbing energy AND swipe direction vector
-   * so packet parting and interleaving visibly follow the user's swipe direction!
+   * Feeds continuous gesture scrubbing energy, swipe direction vector, and
+   * live jumper-zone aura telemetry so the HUD can whisper before threshold
+   * and bloom the viewport aurora once jumper conditions are met!
    */
-  setLiveScrub(offsetX, energy, offsetY = 0, axisX = null, axisY = null) {
+  setLiveScrub(offsetX, energy, offsetY = 0, axisX = null, axisY = null, { jumperZone = 0, calmInHand = false } = {}) {
     this.shuffleAnim.liveDragX = clamp(offsetX, -1, 1);
     this.shuffleAnim.liveDragY = clamp(offsetY, -1, 1);
     this.shuffleAnim.liveScrubEnergy = clamp(energy, 0, 1);
+    this.shuffleAnim.jumperZone = clamp(jumperZone, 0, 1);
+    this.shuffleAnim.calmInHandScrub = Boolean(calmInHand);
     if (typeof axisX === 'number' && typeof axisY === 'number') {
       const len = Math.hypot(axisX, axisY);
       if (len > 0.05) {
@@ -568,6 +574,10 @@ export class DeckPhysicsSim {
         this.shuffleAnim.axisY /= sl;
       }
     }
+  }
+
+  pulseJumperAurora() {
+    this.shuffleAnim.auroraPulse = 1;
   }
 
   /**
@@ -1105,8 +1115,13 @@ export class DeckPhysicsSim {
       }
     }
 
-    // Smooth decay of live scrub energy
+    // Smooth decay of live scrub energy & jumper aurora state
     this.shuffleAnim.liveScrubEnergy = Math.max(0, this.shuffleAnim.liveScrubEnergy - safeDt * 1.85);
+    this.shuffleAnim.jumperZone = Math.max(0, this.shuffleAnim.jumperZone - safeDt * 1.6);
+    this.shuffleAnim.auroraPulse = Math.max(0, this.shuffleAnim.auroraPulse - safeDt * 2.1);
+    if (this.shuffleAnim.liveScrubEnergy < 0.05) {
+      this.shuffleAnim.calmInHandScrub = false;
+    }
     this.shuffleAnim.liveDragX *= Math.pow(0.05, safeDt);
     this.shuffleAnim.liveDragY *= Math.pow(0.05, safeDt);
     this.heldVelocity.x *= Math.pow(0.02, safeDt);

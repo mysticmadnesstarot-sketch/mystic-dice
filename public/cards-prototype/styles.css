@@ -341,6 +341,94 @@ body {
   opacity: 0;
 }
 
+/* Quiet top-center whisper while shuffling calmly In-Hand (fades away once aurora/jumper zone kicks in) */
+.shuffle-cue {
+  position: absolute;
+  top: calc(max(10px, env(safe-area-inset-top)) + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  z-index: 12;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.shuffle-cue.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Ethereal Aurora Borealis viewport edge veil when jumper threshold is active */
+.aurora-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.24s ease;
+}
+
+.aurora-frame::before,
+.aurora-frame::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+}
+
+/* Soft celestial teal / violet / emerald-mist ribbon along the outer viewport edges */
+.aurora-frame::before {
+  background:
+    radial-gradient(ellipse 68% 22% at 22% 0%, rgba(92, 232, 206, 0.42), transparent 72%),
+    radial-gradient(ellipse 62% 22% at 80% 0%, rgba(164, 120, 255, 0.40), transparent 72%),
+    radial-gradient(ellipse 64% 22% at 76% 100%, rgba(86, 214, 236, 0.36), transparent 72%),
+    radial-gradient(ellipse 64% 22% at 24% 100%, rgba(188, 126, 255, 0.36), transparent 72%),
+    radial-gradient(ellipse 18% 58% at 0% 48%, rgba(110, 224, 212, 0.32), transparent 72%),
+    radial-gradient(ellipse 18% 58% at 100% 52%, rgba(154, 130, 255, 0.34), transparent 72%);
+  filter: blur(18px);
+  animation: aurora-drift 5.2s ease-in-out infinite alternate;
+}
+
+/* Crisp translucent inner edge shimmer that intensifies right when a jumper pops */
+.aurora-frame::after {
+  inset: 0;
+  box-shadow:
+    inset 0 0 28px rgba(132, 232, 216, 0.28),
+    inset 0 0 64px rgba(162, 128, 255, 0.22);
+  animation: aurora-breathe 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1.01);
+    filter: blur(18px) hue-rotate(-10deg);
+  }
+  50% {
+    transform: translate3d(1.5%, 1%, 0) scale(1.03);
+    filter: blur(20px) hue-rotate(12deg);
+  }
+  100% {
+    transform: translate3d(-1%, 1.5%, 0) scale(1.02);
+    filter: blur(18px) hue-rotate(-6deg);
+  }
+}
+
+@keyframes aurora-breathe {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 /* Illustrated animated hand + arrow + connected larger caption (zero external assets) */
 .gesture-coach {
   position: absolute;
@@ -1449,6 +1537,10 @@ body {
   .onboarding-pill,
   .onboard-pulse,
   .gesture-coach,
+  .shuffle-cue,
+  .aurora-frame,
+  .aurora-frame::before,
+  .aurora-frame::after,
   .coach-ripple,
   .coach-anim-tap,
   .coach-anim-doubletap,

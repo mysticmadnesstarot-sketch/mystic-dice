@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=30" />
+    <link rel="stylesheet" href="./styles.css?v=31" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -90,6 +90,14 @@
       <div class="intensity-track" aria-hidden="true">
         <div class="intensity-fill" id="intensity-fill"></div>
       </div>
+
+      <!-- Quiet upper shuffle cue: visible while calmly shuffling In-Hand below jumper threshold -->
+      <div class="shuffle-cue" id="shuffle-cue" aria-live="off">
+        Increase speed for jumpers
+      </div>
+
+      <!-- Ethereal aurora borealis viewport edge glow when jumper state is active -->
+      <div class="aurora-frame" id="aurora-frame" aria-hidden="true"></div>
 
       <section class="help-popover" id="gesture-help" hidden aria-label="Gesture and keyboard guide">
         <div class="help-header">
@@ -423,6 +431,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=30"></script>
+    <script type="module" src="./app.js?v=31"></script>
   </body>
 </html>

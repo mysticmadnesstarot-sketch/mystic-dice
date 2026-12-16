@@ -425,12 +425,16 @@ export class DeckGestureController {
           this.multi.didShuffle = true;
           const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2400));
           const visualEnergy = Math.min(1, speedNorm + messiness * 0.34);
+          const looseness = this._computeJumperLooseness(this.multi, speedNorm, revCount, messiness);
           const offsetY = Math.max(-1, Math.min(1, -dyMid / 28));
           const offsetX = Math.max(-1, Math.min(1, dxMid / 28));
           const moveLen = Math.hypot(dxMid, -dyMid);
           const ax = moveLen > 2 ? Math.abs(dxMid) / moveLen : 0;
           const ay = moveLen > 2 ? Math.abs(dyMid) / moveLen : 1;
-          this.sim.setLiveScrub(offsetX * 0.85, visualEnergy, offsetY * 0.85, ax, ay);
+          this.sim.setLiveScrub(offsetX * 0.85, visualEnergy, offsetY * 0.85, ax, ay, {
+            jumperZone: looseness >= 0.08 ? looseness : 0,
+            calmInHand: looseness < 0.08,
+          });
           this._maybeTriggerSpeedScaledShuffle(this.multi, speedNorm, revCount, messiness, now);
         }
       }
@@ -631,9 +635,13 @@ export class DeckGestureController {
 
         const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2400));
         const visualEnergy = Math.min(1, speedNorm + messiness * 0.34);
+        const looseness = this._computeJumperLooseness(g, speedNorm, revCount, messiness);
         const offsetX = Math.max(-1, Math.min(1, stepDx / 24));
         const offsetY = Math.max(-1, Math.min(1, -stepDy / 24));
-        this.sim.setLiveScrub(offsetX, visualEnergy, offsetY, g.axisX, g.axisY);
+        this.sim.setLiveScrub(offsetX, visualEnergy, offsetY, g.axisX, g.axisY, {
+          jumperZone: !g.suppressJumpers && looseness >= 0.08 ? looseness : 0,
+          calmInHand: !g.suppressJumpers && looseness < 0.08,
+        });
         this._maybeTriggerSpeedScaledShuffle(g, speedNorm, revCount, messiness, now);
       }
       return;
@@ -893,6 +901,13 @@ export class DeckGestureController {
     return { windowSpeed, revCount: tracker.recentReversals.length, messiness };
   }
 
+  _computeJumperLooseness(tracker, speedNorm, recentRevCount, messiness) {
+    if (tracker.suppressJumpers || recentRevCount < 2) return 0;
+    const speedFactor = Math.max(0, Math.min(1, (speedNorm - 0.32) / 0.68));
+    const messFactor = Math.max(0, Math.min(1, (messiness - 0.14) / 0.62));
+    return Math.max(0, Math.min(1, speedFactor * 0.74 + messFactor * 0.78));
+  }
+
   /**
    * Organic memoryless (Poisson) jumper process driven by BOTH speed and shuffle messiness:
    * - Slow & tidy straight shuffling: 0% jumpers (deck stays square & calm).
@@ -911,14 +926,7 @@ export class DeckGestureController {
       this.actions.gentleShuffle({ silent: true, axisX: tracker.axisX, axisY: tracker.axisY });
     }
 
-    if (tracker.suppressJumpers || recentRevCount < 2) {
-      return;
-    }
-
-    const speedFactor = Math.max(0, Math.min(1, (speedNorm - 0.32) / 0.68));
-    const messFactor = Math.max(0, Math.min(1, (messiness - 0.14) / 0.62));
-    const looseness = Math.max(0, Math.min(1, speedFactor * 0.74 + messFactor * 0.78));
-
+    const looseness = this._computeJumperLooseness(tracker, speedNorm, recentRevCount, messiness);
     if (looseness < 0.08) {
       return;
     }
