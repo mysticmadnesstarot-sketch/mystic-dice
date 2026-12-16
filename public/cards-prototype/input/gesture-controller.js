@@ -192,6 +192,7 @@ export class DeckGestureController {
         lastTs: performance.now(),
         startTs: performance.now(),
         travelPx: 0,
+        orbiting: false,
       };
       return;
     }
@@ -420,7 +421,9 @@ export class DeckGestureController {
     const dyTotal = e.clientY - g.startY;
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
-    // 0. Holding/inspecting a single card close up: smooth 3D orbit spin & tilt!
+    // 0. Holding/inspecting a single card close up:
+    //    Wait ~130ms before entering free 3D orbit so a crisp quick flick (<220ms) cleanly
+    //    flips (sideways) or rotates 180° (up/down), while holding & dragging explores in 3D!
     if (g.kind === 'inspect-card') {
       const now = performance.now();
       const dx = e.clientX - g.lastX;
@@ -430,7 +433,12 @@ export class DeckGestureController {
       g.lastX = e.clientX;
       g.lastY = e.clientY;
       g.lastTs = now;
-      if (g.travelPx > 4) {
+
+      const elapsed = now - g.startTs;
+      if (!g.orbiting && g.travelPx > 6 && elapsed > 130) {
+        g.orbiting = true;
+      }
+      if (g.orbiting) {
         // Screen-space trackball:
         // +dx (swipe right) -> +angle around +Y (front face moves RIGHT with your finger)
         // +dy (swipe down)  -> +angle around +X (front face moves DOWN with your finger)
@@ -768,9 +776,24 @@ export class DeckGestureController {
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
     // 0. Holding/inspecting a single card close up:
-    //    - Dragging spins/tilts the card freely in 3D space (inertia carries through on release)
-    //    - Stationary tap outside the card puts it cleanly back down on the table
+    //    - Quick crisp sideways flick -> clean 180° Flip right in front of you
+    //    - Quick crisp up/down flick  -> clean 180° Rotate (upright <-> reversed)
+    //    - Hold & drag                -> smooth 3D screen-space trackball exploration
+    //    - Stationary tap outside     -> Put Down cleanly onto the table
     if (g.kind === 'inspect-card') {
+      const elapsed = Math.max(16, performance.now() - g.startTs);
+      const avgSpeed = (distTotal / elapsed) * 1000;
+      const isQuickFlick = !g.orbiting && distTotal > 36 && elapsed < 225 && avgSpeed > 340;
+
+      if (isQuickFlick) {
+        if (Math.abs(dxTotal) >= Math.abs(dyTotal)) {
+          this.actions.flipInspectedCard(Math.sign(dxTotal) || 1);
+        } else {
+          this.actions.rotateInspectedCard180(Math.sign(dyTotal) || 1);
+        }
+        return;
+      }
+
       this.sim.endInspectOrbitDrag();
       if (g.travelPx < 14 && !g.startedOnCard) {
         this.actions.inspectCard(null);

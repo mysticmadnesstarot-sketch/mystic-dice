@@ -1,10 +1,10 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=6';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=6';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=6';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=6';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=6';
-import { DeckGestureController } from './input/gesture-controller.js?v=6';
-import { MotionShakeController } from './input/motion-sensor.js?v=6';
+import { loadDeckManifest } from './data/deck-registry.js?v=7';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=7';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=7';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=7';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=7';
+import { DeckGestureController } from './input/gesture-controller.js?v=7';
+import { MotionShakeController } from './input/motion-sensor.js?v=7';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -186,7 +186,33 @@ async function initPrototype() {
       } else {
         model.selectedCardId = cardId;
         sim.setInspectedCard(cardId);
-        showToast('Drag to spin card in 3D · Pinch/scroll to zoom · Tap outside to put down', 3200);
+        showToast('Drag to explore in 3D · Quick flick sideways to flip, up/down to rotate 180° · Pinch to zoom', 3400);
+      }
+      updateHud();
+    },
+
+    flipInspectedCard(dirSign = 1) {
+      const id = sim.inspectedCardId;
+      if (!id) return;
+      const card = model.flipCard(id);
+      if (!card) return;
+      sim.triggerInspectSnap('flip', dirSign);
+      if (card.faceUp) {
+        showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2400);
+      } else {
+        showToast('Turned card face-down', 1600);
+      }
+      updateHud();
+    },
+
+    rotateInspectedCard180(dirSign = 1) {
+      const id = sim.inspectedCardId;
+      if (!id) return;
+      const card = model.rotateCard(id, Math.PI);
+      if (!card) return;
+      sim.triggerInspectSnap('rotate180', dirSign);
+      if (card.faceUp) {
+        showToast(`${card.name}${card.reversed ? ' (Reversed)' : ' (Upright)'}`, 2000);
       }
       updateHud();
     },

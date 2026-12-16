@@ -116,6 +116,7 @@ export class DeckPhysicsSim {
       dragging: false,
       zoom: 1,
       targetZoom: 1,
+      snap: null, // smooth axis-angle 180° flip/rotate animation
     };
 
     // Generous unlocked reading tabletop dimensions for large zoomed-out spreads
@@ -270,6 +271,49 @@ export class DeckPhysicsSim {
     this.inspectOrbit.dragging = false;
     this.inspectOrbit.zoom = 1;
     this.inspectOrbit.targetZoom = 1;
+    this.inspectOrbit.snap = null;
+  }
+
+  /**
+   * Smoothly animates a crisp 180° flip (around screen vertical axis) or
+   * 180° in-plane rotation (around camera-facing normal) while holding a card.
+   */
+  triggerInspectSnap(kind, dirSign = 1) {
+    if (!this.inspectedCardId) return;
+    const card = this.model.getCard(this.inspectedCardId);
+    if (!card) return;
+
+    this.inspectOrbit.dragging = false;
+    this.inspectOrbit.vyaw = 0;
+    this.inspectOrbit.vpitch = 0;
+
+    // Start from the card's current visible quaternion so there's zero pop
+    const startQuat = [...this.inspectOrbit.quat];
+    const sign = dirSign >= 0 ? 1 : -1;
+    const tiltRx = this.getInspectCardPose().rx;
+
+    // Axis in world space:
+    // - 'flip': world +Y (sideways flip right/left in direction of flick)
+    // - 'rotate180': tilted card-plane normal (0, -sin(tiltRx), cos(tiltRx)) so it turns cleanly in-plane!
+    const axis =
+      kind === 'flip'
+        ? [0, 1, 0]
+        : [0, -Math.sin(tiltRx), Math.cos(tiltRx)];
+
+    // Compute exact clean end quaternion from the updated logical card state
+    const endBase = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
+    const tiltToViewer = quatFromAxisAngle(1, 0, 0, tiltRx);
+    const endQuat = quatNormalize(quatMultiply(tiltToViewer, endBase));
+
+    this.inspectOrbit.snap = {
+      elapsed: 0,
+      duration: this.reducedMotion ? 0.14 : 0.34,
+      startQuat,
+      endQuat,
+      axis,
+      totalAngle: sign * Math.PI,
+    };
+    this.inspectOrbit.targetQuat = endQuat;
   }
 
   /**
@@ -279,6 +323,7 @@ export class DeckPhysicsSim {
    */
   rotateInspectOrbit(dYaw, dPitch, dtSec = 0.016) {
     if (!this.inspectedCardId) return;
+    this.inspectOrbit.snap = null;
     this.inspectOrbit.dragging = true;
     const qYaw = quatFromAxisAngle(0, 1, 0, dYaw);
     const qPitch = quatFromAxisAngle(1, 0, 0, dPitch);
@@ -725,29 +770,45 @@ export class DeckPhysicsSim {
     this.inspectLift = lerp(this.inspectLift, targetInspect, 1 - Math.exp(-liftSpeed * safeDt));
     if (Math.abs(this.inspectLift - targetInspect) < 0.002) this.inspectLift = targetInspect;
 
-    // Smooth 3D screen-space quaternion trackball inertia & independent inspect zoom
+    // Smooth 3D screen-space quaternion trackball inertia, crisp 180° snap, & independent zoom
     if (inspectedValid) {
-      if (!this.inspectOrbit.dragging) {
-        const damp = Math.exp(-6.5 * safeDt);
-        const stepYaw = this.inspectOrbit.vyaw * safeDt;
-        const stepPitch = this.inspectOrbit.vpitch * safeDt;
-        if (Math.abs(stepYaw) > 1e-4 || Math.abs(stepPitch) > 1e-4) {
-          const qStep = quatMultiply(
-            quatFromAxisAngle(1, 0, 0, stepPitch),
-            quatFromAxisAngle(0, 1, 0, stepYaw)
-          );
-          this.inspectOrbit.targetQuat = quatNormalize(
-            quatMultiply(qStep, this.inspectOrbit.targetQuat)
-          );
+      if (this.inspectOrbit.snap) {
+        const s = this.inspectOrbit.snap;
+        s.elapsed += safeDt;
+        const t = clamp(s.elapsed / s.duration, 0, 1);
+        const ease = 1 - Math.pow(1 - t, 3); // snappy ease-out
+        if (t >= 1) {
+          this.inspectOrbit.quat = s.endQuat;
+          this.inspectOrbit.targetQuat = s.endQuat;
+          this.inspectOrbit.snap = null;
+        } else {
+          const rotQ = quatFromAxisAngle(s.axis[0], s.axis[1], s.axis[2], ease * s.totalAngle);
+          this.inspectOrbit.quat = quatNormalize(quatMultiply(rotQ, s.startQuat));
         }
-        this.inspectOrbit.vyaw *= damp;
-        this.inspectOrbit.vpitch *= damp;
+      } else {
+        if (!this.inspectOrbit.dragging) {
+          const damp = Math.exp(-6.5 * safeDt);
+          const stepYaw = this.inspectOrbit.vyaw * safeDt;
+          const stepPitch = this.inspectOrbit.vpitch * safeDt;
+          if (Math.abs(stepYaw) > 1e-4 || Math.abs(stepPitch) > 1e-4) {
+            const qStep = quatMultiply(
+              quatFromAxisAngle(1, 0, 0, stepPitch),
+              quatFromAxisAngle(0, 1, 0, stepYaw)
+            );
+            this.inspectOrbit.targetQuat = quatNormalize(
+              quatMultiply(qStep, this.inspectOrbit.targetQuat)
+            );
+          }
+          this.inspectOrbit.vyaw *= damp;
+          this.inspectOrbit.vpitch *= damp;
+        }
+        const rotAlpha = 1 - Math.exp(-26 * safeDt);
+        this.inspectOrbit.quat = quatSlerp(this.inspectOrbit.quat, this.inspectOrbit.targetQuat, rotAlpha);
       }
-      const rotAlpha = 1 - Math.exp(-26 * safeDt);
-      this.inspectOrbit.quat = quatSlerp(this.inspectOrbit.quat, this.inspectOrbit.targetQuat, rotAlpha);
       const zoomAlpha = 1 - Math.exp(-16 * safeDt);
       this.inspectOrbit.zoom = lerp(this.inspectOrbit.zoom, this.inspectOrbit.targetZoom, zoomAlpha);
     } else {
+      this.inspectOrbit.snap = null;
       this.inspectOrbit.zoom = lerp(this.inspectOrbit.zoom, 1, 1 - Math.exp(-12 * safeDt));
     }
 
