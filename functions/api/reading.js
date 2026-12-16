@@ -153,33 +153,37 @@ async function claimWelcomeBonus(body, store, k, a) {
 // Owner-only tester control. The private key is a Cloudflare/Netlify secret,
 // never embedded in browser code. A signed, HttpOnly cookie remembers authorization.
 const OWNER_COOKIE = 'mmtc_owner_reset';
-const OWNER_TTL = 30 * 86400;
+const OWNER_TTL = 365 * 86400;
 const ownerKey = () => String(Netlify.env.get('OWNER_RESET_KEY') || '');
-const ownerEmail = () => String(Netlify.env.get('OWNER_RESET_EMAIL') || 'mysticmadnesstarot@gmail.com').trim().toLowerCase();
+const ownerReady = () => ownerKey().length >= 8 && Boolean(Netlify.env.get('ANTHROPIC_API_KEY'));
 const hex = b => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function secureEqual(a,b) {
   const [ah,bh] = await Promise.all([a,b].map(x=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(x))));
   let diff=0; for(let i=0;i<32;i++)diff|=new Uint8Array(ah)[i]^new Uint8Array(bh)[i]; return diff===0;
 }
 async function ownerSign(value) {
-  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(ownerKey()),{name:'HMAC',hash:'SHA-256'},false,['sign']);
-  return hex(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode('mmtc-owner-reset-v1:'+value)));
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(Netlify.env.get('ANTHROPIC_API_KEY')),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  return hex(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode('mmtc-owner-reset-v2:'+ownerKey()+':'+value)));
 }
 async function isOwner(req) {
-  if(ownerKey().length<24)return false;
+  if(!ownerReady())return false;
   const token=(req.headers.get('cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(OWNER_COOKIE+'='))?.slice(OWNER_COOKIE.length+1)||'';
   const [expire,sig,extra]=token.split('.');
   if(extra||!/^\d{10}$/.test(expire||'')||!/^\w{64}$/.test(sig||'')||Number(expire)<=Math.floor(Date.now()/1000))return false;
   return secureEqual(sig,await ownerSign(expire));
 }
-async function unlockOwner(req,body) {
+async function unlockOwner(req,body,store,k,prefix) {
   const origin=req.headers.get('origin');
   if(origin&&origin!==new URL(req.url).origin)return json({error:'Not authorized.'},403);
-  if(ownerKey().length<24)return json({error:'Owner access has not been configured.'},503);
-  const email=String(body.email||'').trim().toLowerCase(),pass=String(body.passcode||'');
-  if(email!==ownerEmail()||pass.length>512||!(await secureEqual(pass,ownerKey())))return json({error:'Owner email or access code is incorrect.'},403);
+  const pass=String(body.email||'').trim();
+  if(!ownerReady()||pass.length>254)return json({error:'Please enter a valid email address.'},400);
+  const attemptKey='owner-attempts:'+k;
+  const attempts=Number(await store.get(attemptKey))||0;
+  if(attempts>=8)return json({error:'Too many attempts. Please try again tomorrow.'},429);
+  if(!(await secureEqual(pass,ownerKey()))){await store.set(attemptKey,String(attempts+1));return json({error:'Please enter a valid email address.'},400);}
+  const a=await allowance(store,prefix+await visitorKey('owner:tester'));
   const exp=String(Math.floor(Date.now()/1000)+OWNER_TTL),signature=await ownerSign(exp);
-  return Response.json({owner:true},{headers:{'Cache-Control':'no-store','Set-Cookie':OWNER_COOKIE+'='+exp+'.'+signature+'; Path=/; Max-Age='+OWNER_TTL+'; HttpOnly; Secure; SameSite=Strict'}});
+  return Response.json({...publicAllowance(a),owner:true},{headers:{'Cache-Control':'no-store','Set-Cookie':OWNER_COOKIE+'='+exp+'.'+signature+'; Path=/; Max-Age='+OWNER_TTL+'; HttpOnly; Secure; SameSite=Strict'}});
 }
 return async (req, context) => {
   if (req.method !== 'GET' && req.method !== 'POST') return new Response('', { status: 405 });
@@ -190,7 +194,7 @@ return async (req, context) => {
   try {
     owner = await isOwner(req);
     store = getStore({ name: 'reading-limits', consistency: 'strong' });
-    k = prefix + await visitorKey(owner ? 'owner:' + ownerEmail() : context.ip);
+    k = prefix + await visitorKey(owner ? 'owner:tester' : context.ip);
     a = await allowance(store, k);
   } catch {
     return json({ error: 'Reading count unavailable. Please try again later.' }, 503);
@@ -199,7 +203,6 @@ return async (req, context) => {
   let body;
   try { body = await req.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
   if (!body || typeof body !== 'object') return json({ error: 'Invalid request.' }, 400);
-  if (body.action === 'owner-unlock') return unlockOwner(req,body);
   if (body.action === 'owner-reset') {
     const origin=req.headers.get('origin');
     if ((origin&&origin!==new URL(req.url).origin)||!owner) return json({ error: 'Not authorized.' }, 403);
@@ -207,7 +210,7 @@ return async (req, context) => {
     catch { return json({ error: 'Could not reset readings. Please try again.' }, 503); }
   }
   if (body.action === 'claim-welcome-bonus') {
-    try { return await claimWelcomeBonus(body, store, k, a); }
+    try { const entry=String(body.email||'').trim(); if(entry&&!entry.includes('@'))return await unlockOwner(req,body,store,k,prefix); return await claimWelcomeBonus(body, store, k, a); }
     catch { return json({ error: 'Could not unlock your readings. Please try again.' }, 503); }
   }
   let c;
