@@ -3,7 +3,7 @@
 Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `e7bcfc5` (`feat(card-engine): branching mode-aware onboarding without skip and crisp held-card flip/reverse/spin`)
+Last code commit: `d41ced1` (`chore(card-engine): full sweep polish for fan scoop, toast/onboarding sync, gather audio, deck-switch framing, and CSS cleanup`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
@@ -58,7 +58,7 @@ Open:
 - Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
 - Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
 
-Exact verification results recorded on commit `e7bcfc5` (with 9/9 unit tests on `209455a`):
+Exact verification results recorded on commit `d41ced1` (including 9/9 unit tests re-verified on `d41ced1`):
 1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **9/9 passed (0 failed)**, HTTP 200, zero console/page errors:
    - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
    - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
@@ -70,8 +70,8 @@ Exact verification results recorded on commit `e7bcfc5` (with 9/9 unit tests on 
    - Exact custom grab-depth `cutDeckAtIndex()` and In-Hand `throwTopCard()` transitions
    - Deck-agnostic compatibility verified with a custom 12-card oracle manifest
 2. **Browser verification across viewports (`/cards-prototype/index.html`, zero console/page errors):**
-   - **Mobile Phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`), zero console/page errors; verified no Skip button exists, opening 3-way double-motion carousel rotates cleanly (`1 of 3` → `2 of 3` → `3 of 3`), first pull triggers Table Card (`1 of 3` → `2 of 3` → `3 of 3`) → Held Card (`1 of 4` → `2 of 4` → `3 of 4` → `4 of 4`, including center-crossing sideways flip, center-crossing vertical 180° down/up reverse, and circular rotation with zero tilt) → glowing Gather pointer → glowing Spreads pointer → clean Table View, and separate Fan (`1 of 2`) & In-Hand (`1 of 3`) mode paths wake automatically and resume where left off if the reader bails out early. Also verified rub-shuffle calm (0 jumpers) and brisk/messy aurora + face-down spread jumpers in `Three-Card` and `Celtic Cross` (`8a9c59c`).
-   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified press-and-hold `#btn-draw` unfolding `#tray-spreads`, selecting `Three-Card`, and sequentially filling Past, Present, Future cleanly beneath the deck.
+   - **Mobile Phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`), zero console/page errors; verified no Skip button exists, opening 3-way double-motion carousel rotates cleanly (`1 of 3` → `2 of 3` → `3 of 3`), smooth one-thumb fan open + horizontal scoop close (`115px`), Celtic Cross spread framing preserved cleanly when switching decks (`1909 Tarot` ↔ `Placeholder`), first pull triggering Table Card (`1 of 3` → `3 of 3`) → Held Card (`1 of 4` → `4 of 4`, including center-crossing sideways flip, center-crossing vertical 180° reverse, and circular rotation with zero tilt) → glowing Gather pointer → glowing Spreads pointer → clean Table View, separate Fan & In-Hand mode paths resuming where left off after early bail, and rub-shuffle calm (0 jumpers) + brisk/messy aurora & face-down spread jumpers.
+   - **Desktop (`1280×800`):** Zero overflow (`1280×800`), zero console/page errors; verified 1909 deck + opening overlay + liquid-glass controls rendering cleanly.
    - **Tablet (`768×1024`, prior pass):** Zero overflow (`768×1024`); verified `Fan`, `Draw`, `Flip`, and `Reset`.
 
 ## Known issues & testing caveats
