@@ -1,10 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=10';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=10';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=10';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=10';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=10';
-import { DeckGestureController } from './input/gesture-controller.js?v=10';
-import { MotionShakeController } from './input/motion-sensor.js?v=10';
+import { loadDeckManifest } from './data/deck-registry.js?v=11';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=11';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=11';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=11';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=11';
+import { DeckGestureController } from './input/gesture-controller.js?v=11';
+import { MotionShakeController } from './input/motion-sensor.js?v=11';
+import { CardAudioEngine } from './audio/card-audio.js?v=11';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -26,6 +27,7 @@ async function initPrototype() {
   const btnGather = document.getElementById('btn-gather');
   const btnReset = document.getElementById('btn-reset');
   const btnRecenter = document.getElementById('btn-recenter');
+  const btnSound = document.getElementById('btn-sound');
   const btnMotion = document.getElementById('btn-motion');
   const btnReducedMotion = document.getElementById('btn-reduced-motion');
   const btnHelp = document.getElementById('btn-help');
@@ -51,6 +53,10 @@ async function initPrototype() {
 
   let model = new DeckModel(deckManifest);
   let sim = new DeckPhysicsSim(model);
+  const audio = new CardAudioEngine();
+
+  // Unlock iOS Safari Web Audio cleanly on first pointer interaction
+  window.addEventListener('pointerdown', () => audio.unlock(), { once: true, passive: true });
 
   let renderer;
   try {
@@ -164,9 +170,11 @@ async function initPrototype() {
         }
         if (model.isFanned) model.unfanDeck();
         sim.setViewMode('in-hand');
+        audio.playDeckPickOrSet(true);
         showToast('Deck in hand — swipe up & down to shuffle, flick or double-tap to throw a card down', 3600);
       } else {
         sim.setViewMode('table');
+        audio.playDeckPickOrSet(false);
         showToast('Deck set down — pinch/pan to explore table or tap cards to flip', 2600);
       }
       updateHud();
@@ -182,10 +190,12 @@ async function initPrototype() {
           model.flipCard(closingId);
         }
         sim.setInspectedCard(null);
+        audio.playCardLand(true);
         showToast('Set card back down on table', 1800);
       } else {
         model.selectedCardId = cardId;
         sim.setInspectedCard(cardId);
+        audio.playCardSlide(0.5);
         showToast('Drag to explore in 3D · Quick flick sideways to flip, up/down to rotate 180° · Pinch to zoom', 3400);
       }
       updateHud();
@@ -197,6 +207,7 @@ async function initPrototype() {
       const card = model.flipCard(id);
       if (!card) return;
       sim.triggerInspectSnap('flip', dirSign);
+      audio.playCardFlip();
       if (card.faceUp) {
         showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2400);
       } else {
@@ -211,6 +222,7 @@ async function initPrototype() {
       const card = model.rotateCard(id, Math.PI);
       if (!card) return;
       sim.triggerInspectSnap('rotate180', dirSign);
+      audio.playCardSlide(0.45);
       if (card.faceUp) {
         showToast(`${card.name}${card.reversed ? ' (Reversed)' : ' (Upright)'}`, 2000);
       }
@@ -220,6 +232,7 @@ async function initPrototype() {
     resetInspectedCardPose() {
       const card = sim.snapInspectToClosestFace();
       if (!card) return;
+      audio.playCardSlide(0.35);
       if (card.faceUp) {
         showToast(`Squared ${card.name}${card.reversed ? ' (Reversed)' : ''}`, 1600);
       } else {
@@ -232,6 +245,7 @@ async function initPrototype() {
       const res = model.shuffleDeck({ allowReversals: true });
       sim.triggerShuffleAnimation('gentle', 0.44, { axisX, axisY });
       if (!silent) {
+        audio.playGentleShuffleBurst();
         showToast(`Gentle shuffle (${res.shuffledCount} cards in deck)`);
       }
       updateHud();
@@ -241,6 +255,7 @@ async function initPrototype() {
       if (model.isFanned) model.unfanDeck();
       const res = model.shuffleDeck({ allowReversals: true });
       sim.triggerShuffleAnimation('bridge', 0.72);
+      audio.playBridgeShuffle();
       showToast(`Bridge shuffle (${res.shuffledCount} cards)`);
       updateHud();
     },
@@ -250,9 +265,11 @@ async function initPrototype() {
       const res = model.aggressiveShuffleBurst(intensity, { maxJumpers });
       if (!fromContinuous) {
         sim.triggerShuffleAnimation('aggressive', res.intensity);
+        audio.playGentleShuffleBurst();
       }
       if (res.jumperIds.length > 0) {
         sim.launchJumpers(res.jumperIds, res.intensity);
+        audio.playCardThrow();
         const label =
           res.jumperIds.length === 1
             ? '1 jumper card flew onto the table!'
@@ -269,6 +286,7 @@ async function initPrototype() {
       const jumperIds = model.popOrganicJumpers(count);
       if (jumperIds.length > 0) {
         sim.launchJumpers(jumperIds, intensity);
+        audio.playCardThrow();
         const label =
           jumperIds.length === 1
             ? 'A jumper slipped out onto the table'
@@ -285,6 +303,7 @@ async function initPrototype() {
         return;
       }
       sim.launchThrownCard(card.id, { dirX, dirY });
+      audio.playCardThrow();
       showToast('Threw top card down onto table', 2000);
       updateHud();
     },
@@ -292,6 +311,7 @@ async function initPrototype() {
     cutAtIndex(splitIndex) {
       const res = model.cutDeckAtIndex(splitIndex);
       if (res.action === 'cut') {
+        audio.playCut(false);
         showToast(`Cut deck (${res.topCount} top / ${res.bottomCount} bottom) — tap a pile or Rejoin to combine`);
       }
       updateHud();
@@ -300,8 +320,10 @@ async function initPrototype() {
     cutOrRejoin(fraction = 0.5) {
       const res = model.cutDeck(fraction);
       if (res.action === 'cut') {
+        audio.playCut(false);
         showToast(`Deck cut (${res.topCount} / ${res.bottomCount}) — tap Rejoin or a pile to combine`);
       } else if (res.action === 'rejoined-swapped' || res.action === 'rejoined') {
+        audio.playCut(true);
         showToast('Cut completed and deck rejoined');
       }
       updateHud();
@@ -318,6 +340,7 @@ async function initPrototype() {
         if (sim.isInHand) sim.setViewMode('table');
         const res = model.fanDeck();
         if (res.action === 'fanned') {
+          audio.playFanSweep(true);
           showToast(`Fanned ${res.count} cards — slide across to peek, tap or pull to pick`);
         } else {
           showToast('No cards left in deck to fan');
@@ -325,6 +348,7 @@ async function initPrototype() {
       } else {
         model.unfanDeck();
         sim.setHoveredFanIndex(-1);
+        audio.playFanSweep(false);
         showToast('Gathered fan back into deck stack');
       }
       updateHud();
@@ -341,6 +365,7 @@ async function initPrototype() {
         return;
       }
       sim.placeDrawnCard(card.id);
+      audio.playCardSlide(0.7);
       showToast('Drew card onto table — tap it to flip');
       updateHud();
     },
@@ -349,6 +374,7 @@ async function initPrototype() {
       const card = model.pickFromFan(cardId, { hold: false, faceUp: false });
       if (!card) return;
       sim.placeDrawnCard(card.id);
+      audio.playCardSlide(0.65);
       showToast('Selected card from fan — tap it to flip');
       updateHud();
     },
@@ -357,6 +383,7 @@ async function initPrototype() {
       const card = model.flipCard(cardId);
       if (!card) return;
       sim.triggerFlipAnimation(card.id);
+      audio.playCardFlip();
       if (card.faceUp) {
         showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2800);
       } else {
@@ -466,6 +493,14 @@ async function initPrototype() {
   btnReset.addEventListener('click', () => actions.resetDeck());
   btnRecenter.addEventListener('click', () => actions.recenterCamera());
 
+  btnSound.addEventListener('click', () => {
+    const on = audio.toggle();
+    btnSound.setAttribute('aria-pressed', String(on));
+    btnSound.textContent = on ? '♪' : '×';
+    btnSound.title = on ? 'Card sounds: On' : 'Card sounds: Muted';
+    showToast(on ? 'Card sounds enabled' : 'Card sounds muted', 1600);
+  });
+
   btnMotion.addEventListener('click', () => motion.toggle());
   btnReducedMotion.addEventListener('click', () => {
     reducedMotion = !reducedMotion;
@@ -547,7 +582,15 @@ async function initPrototype() {
         ? 'linear-gradient(90deg, #e2c07b, #d67e4a, #ff8f52)'
         : 'linear-gradient(90deg, #8e7548, #d8b46d)';
 
+    // Subtle papery scrub foley while continuously shuffling
+    if (sim.shuffleAnim.liveScrubEnergy > 0.08) {
+      audio.playShuffleScrub(sim.shuffleAnim.liveScrubEnergy);
+    }
+
     if (model.jumperAirIds.length !== lastJumperAirCount) {
+      if (model.jumperAirIds.length < lastJumperAirCount) {
+        audio.playCardLand(false);
+      }
       lastJumperAirCount = model.jumperAirIds.length;
       updateHud();
     }

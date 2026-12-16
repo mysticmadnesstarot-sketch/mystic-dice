@@ -964,21 +964,27 @@ export class DeckPhysicsSim {
             trx += -side * (1 - ease) * 0.15;
             tbend = preCurl;
           } else if (animP < 0.64) {
-            // Phase 3: Real Curved Bridge Arch (/‾‾‾\)! Thumbs hold the interlaced inner
-            // short edges HIGH at the center crest while the outer ends flex DOWNWARD!
+            // Phase 3: Exact Concentric-Parabola Bridge Arch (/‾‾‾\)!
+            // Every card lies on the shared parabola Z(X) = Z0 + i*spacing - A*X^2,
+            // guaranteeing mathematically that adjacent cards stay strictly parallel
+            // and NO lower card can ever cross over or clip through the top card!
             const u = (animP - 0.46) / 0.18;
             const flex = Math.sin(u * Math.PI * 0.5);
-            tx += side * lerp(0.72, 0.58, flex);
-            tz = flatInterleavedZ + flex * 0.72;
+            const d = lerp(0.72, 0.56, flex);
+            const A = 0.24 * flex; // shared arch curvature
+            const centerDrop = -A * d * d;
+            const layerSpread = i * CARD_T * 0.22 * flex;
+
+            tx += side * d;
+            tz = flatInterleavedZ + layerSpread + flex * 0.78 + centerDrop;
             trz += turn90;
-            // After rz = +90°, +side*rx lifts inner short edges UP and dips outer ends DOWN,
-            // and negative uBend bows each card convexly upward into a true smooth arch!
-            trx += side * flex * 0.34;
-            tbend = -flex * 0.36;
+            // Exact tangent angle & curvature matching Z(X) = -A * X^2 at X = side * d:
+            trx += side * Math.atan(2 * A * d);
+            tbend = -A * 1.44;
           } else {
-            // Phase 4: Real Bottom-Up Arch Collapse / Waterfall Cascade!
-            // Upper cards remain arched high in the /‾‾‾\ bridge while bottom cards peel off
-            // one-by-one from the underside, unbend, slide together, and snap flat below!
+            // Phase 4: Exact Bottom-Up Arch Collapse / Waterfall Cascade!
+            // Upper cards remain cleanly on concentric parabolas while bottom cards peel
+            // off strictly from i=0 upward, unbending smoothly onto the squared stack below.
             const dropStart = 0.64 + rank * 0.22;
             const dropU = clamp((animP - dropStart) / 0.10, 0, 1);
             const easeDrop = dropU * dropU * (3 - 2 * dropU);
@@ -987,11 +993,16 @@ export class DeckPhysicsSim {
             const turnBackU = clamp((animP - 0.88) / 0.12, 0, 1);
             const turnSmooth = turnBackU * turnBackU * (3 - 2 * turnBackU);
 
-            tx += side * 0.58 * rem;
-            tz = flatInterleavedZ + rem * 0.72;
+            const d = 0.56 * rem;
+            const A = 0.24 * rem;
+            const centerDrop = -A * d * d;
+            const layerSpread = i * CARD_T * 0.22 * rem;
+
+            tx += side * d;
+            tz = flatInterleavedZ + layerSpread + rem * 0.78 + centerDrop;
             trz += turn90 * (1 - turnSmooth);
-            trx += side * 0.34 * rem;
-            tbend = -rem * 0.36;
+            trx += side * Math.atan(2 * A * d);
+            tbend = -A * 1.44;
           }
         } else if (this.shuffleAnim.active) {
           // Directional packet split & cascade along the exact swipe axis (ax, ay)!
