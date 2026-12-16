@@ -3,7 +3,7 @@
 Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `29062de08d9cb3c0699d72f624b3cb3f5fd063ed` (`feat(card-engine): tap card to hold close-up, flick flip/180, directional shuffle, and unlocked tabletop`)
+Last code commit: `ee79f86` (`feat(card-engine): add 3D rounded card corners and short-edge-to-short-edge bridge shuffle`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
@@ -18,11 +18,11 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
 - **3D physical simulation & rendering:**
   - `public/cards-prototype/engine/physics-sim.js` — continuous 3D spring-damper animation and ballistic flight physics:
     - **In-Hand ↔ Table View (`viewMode`):** lifts the full 78-card deck into tilted foreground hero framing (with local-normal parallel stacking so adjacent cards never clip at any tilt angle) while keeping the reading surface visible beneath it.
-    - **4-phase 3D Bridge Shuffle:** splits into left/right halves → card-by-card riffle interleave → bowed 3D bridge arch → staggered waterfall cascade into a squared stack.
+    - **4-phase short-edge-to-short-edge 3D Bridge Shuffle:** splits and quarter-turns both halves `90°` so their short edges meet → card-by-card short-edge riffle interleave → true `/\` 3D bridge arch along the long axis → staggered waterfall cascade & quarter-turn back upright.
     - **Live-Depth Cut Seam (`cutPreview`):** opens a visible glowing 3D split gap inside the 78-card stack that moves shallower/deeper in real time and pulls sideways before committing the cut.
     - **Continuous-speed shuffling & ballistic throw/jumpers:** slow one-/two-handed vertical swiping stays calm and gentle; moderate-to-fast speed scales jumper launch pace continuously, launching tumbling jumpers (or flicked/double-tapped thrown cards) down from the held deck onto the velvet cloth below with realistic gravity, bounce, and friction.
     - **Curved 3D fan** with pointer-ripple hover lift, neighboring card parting, and smooth 3D flip lift arcs.
-  - `public/cards-prototype/render/webgl-renderer.js` — zero-dependency WebGL 1.0 renderer with 6-face 3D card mesh (individually shaded gilded parchment cardstock edges), directional + specular lighting, dynamic height-projected drop shadows, lazy front-texture generation, exact 3D ray-OBB picking, smooth Table View **zoom/pan camera** (`stepCamera`, `zoomBy`, `panByScreenDelta`, `resetCamera`), and In-Hand framing.
+  - `public/cards-prototype/render/webgl-renderer.js` — zero-dependency WebGL 1.0 renderer with 32-segment **3D rounded-corner card prism mesh** (rounded front/back faces + smooth curved cardstock edge skirt with radial normals), directional + specular lighting, rounded height-projected drop shadows, lazy async WebP/procedural front-texture loading, exact 3D ray-OBB picking, smooth Table View **zoom/pan camera** (`0.42×..2.5×`), and In-Hand / Close-Up Card Inspect framing.
   - `public/cards-prototype/render/card-artwork.js` — 100% original runtime procedural canvas placeholder artwork (celestial card back, 78 distinct fronts with Major Arcana geometric emblems & Minor Arcana suit pips/crowns, midnight velvet reading cloth).
 - **Unified tactile input, phone motion, and accessibility:**
   - `public/cards-prototype/input/gesture-controller.js` — unified Pointer Events (`touch-action: none`):
