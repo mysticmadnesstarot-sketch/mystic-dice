@@ -3,7 +3,7 @@
 Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `ee79f86` (`feat(card-engine): add 3D rounded card corners and short-edge-to-short-edge bridge shuffle`)
+Last code commit: `a462120` (`feat(card-engine): flexible 3D card-bend shader and realistic curved waterfall bridge shuffle`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
@@ -18,7 +18,7 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
 - **3D physical simulation & rendering:**
   - `public/cards-prototype/engine/physics-sim.js` — continuous 3D spring-damper animation and ballistic flight physics:
     - **In-Hand ↔ Table View (`viewMode`):** lifts the full 78-card deck into tilted foreground hero framing (with local-normal parallel stacking so adjacent cards never clip at any tilt angle) while keeping the reading surface visible beneath it.
-    - **4-phase short-edge-to-short-edge 3D Bridge Shuffle:** splits and quarter-turns both halves `90°` so their short edges meet → card-by-card short-edge riffle interleave → true `/\` 3D bridge arch along the long axis → staggered waterfall cascade & quarter-turn back upright.
+    - **4-phase curved Short-Edge Riffle + Bridge Waterfall:** splits & quarter-turns halves `90°` → bottom-to-top short-edge zipper riffle (40% overlap, zero interpenetration) → real curved 3D cardstock bridge flex (via `uBend` parabolic vertex-shader deformation + curved surface normals) → bottom-up waterfall cascade peeling cards one-by-one down onto the growing flat stack before quarter-turning upright.
     - **Live-Depth Cut Seam (`cutPreview`):** opens a visible glowing 3D split gap inside the 78-card stack that moves shallower/deeper in real time and pulls sideways before committing the cut.
     - **Continuous-speed shuffling & ballistic throw/jumpers:** slow one-/two-handed vertical swiping stays calm and gentle; moderate-to-fast speed scales jumper launch pace continuously, launching tumbling jumpers (or flicked/double-tapped thrown cards) down from the held deck onto the velvet cloth below with realistic gravity, bounce, and friction.
     - **Curved 3D fan** with pointer-ripple hover lift, neighboring card parting, and smooth 3D flip lift arcs.
