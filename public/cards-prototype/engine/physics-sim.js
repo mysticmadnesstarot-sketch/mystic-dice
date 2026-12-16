@@ -771,18 +771,21 @@ export class DeckPhysicsSim {
             trx += -side * (1 - ease) * 0.15;
             tbend = preCurl;
           } else if (animP < 0.64) {
-            // Phase 3: Real Curved Bridge Flex! Wide 40% short-edge overlap lifted & bowed smoothly
+            // Phase 3: Real Curved Bridge Arch (/‾‾‾\)! Thumbs hold the interlaced inner
+            // short edges HIGH at the center crest while the outer ends flex DOWNWARD!
             const u = (animP - 0.46) / 0.18;
             const flex = Math.sin(u * Math.PI * 0.5);
-            tx += side * lerp(0.72, 0.64, flex);
-            tz = flatInterleavedZ + flex * 0.62;
+            tx += side * lerp(0.72, 0.58, flex);
+            tz = flatInterleavedZ + flex * 0.72;
             trz += turn90;
-            trx += -side * flex * 0.14;
-            tbend = flex * 0.34;
+            // After rz = +90°, +side*rx lifts inner short edges UP and dips outer ends DOWN,
+            // and negative uBend bows each card convexly upward into a true smooth arch!
+            trx += side * flex * 0.34;
+            tbend = -flex * 0.36;
           } else {
-            // Phase 4: Real Bottom-Up Waterfall Cascade!
-            // Upper cards stay arched out at ±0.64 while bottom cards peel off one-by-one,
-            // slide inward to 0, unbend, and snap flat onto the growing stack below!
+            // Phase 4: Real Bottom-Up Arch Collapse / Waterfall Cascade!
+            // Upper cards remain arched high in the /‾‾‾\ bridge while bottom cards peel off
+            // one-by-one from the underside, unbend, slide together, and snap flat below!
             const dropStart = 0.64 + rank * 0.22;
             const dropU = clamp((animP - dropStart) / 0.10, 0, 1);
             const easeDrop = dropU * dropU * (3 - 2 * dropU);
@@ -791,11 +794,11 @@ export class DeckPhysicsSim {
             const turnBackU = clamp((animP - 0.88) / 0.12, 0, 1);
             const turnSmooth = turnBackU * turnBackU * (3 - 2 * turnBackU);
 
-            tx += side * 0.64 * rem;
-            tz = flatInterleavedZ + rem * 0.62;
+            tx += side * 0.58 * rem;
+            tz = flatInterleavedZ + rem * 0.72;
             trz += turn90 * (1 - turnSmooth);
-            trx += -side * 0.14 * rem;
-            tbend = rem * 0.34;
+            trx += side * 0.34 * rem;
+            tbend = -rem * 0.36;
           }
         } else if (this.shuffleAnim.active) {
           // Directional packet split & cascade along the exact swipe axis (ax, ay)!
