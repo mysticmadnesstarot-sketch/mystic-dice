@@ -330,12 +330,12 @@ body {
   opacity: 0;
 }
 
-/* Illustrated animated hand + arrow gesture coach overlay (zero external assets) */
+/* Illustrated animated hand + arrow + connected larger caption (zero external assets) */
 .gesture-coach {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 8;
+  z-index: 12;
   transition: opacity 0.28s ease;
 }
 
@@ -347,10 +347,65 @@ body {
   opacity: 0;
 }
 
-.coach-scene {
+.coach-anchor {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(330px, calc(100vw - 32px));
+  pointer-events: none;
+  transition: top 0.28s ease, bottom 0.28s ease, transform 0.28s ease;
+}
+
+.coach-anchor[data-anchor="deck"] {
+  top: 24%;
+}
+
+.coach-anchor[data-anchor="fan"] {
+  top: 25%;
+}
+
+.coach-anchor[data-anchor="inhand"] {
+  top: 52%;
+  transform: translate(-50%, -50%);
+}
+
+.coach-anchor[data-anchor="setdown"] {
+  top: 64%;
+  transform: translate(-50%, -50%);
+}
+
+.coach-anchor[data-anchor="tableCard"] {
+  top: 54%;
+  transform: translate(-50%, -50%);
+}
+
+.coach-anchor[data-anchor="inspect"] {
+  top: 52%;
+  transform: translate(-50%, -50%);
+}
+
+.coach-anchor[data-anchor="gather"] {
+  top: auto;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 82px);
+}
+
+.coach-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.coach-visual:empty,
+.coach-anchor[data-anchor="gather"] .coach-visual {
+  display: none;
+}
+
+.coach-scene {
   color: rgba(255, 255, 255, 0.94);
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.42));
 }
@@ -359,41 +414,10 @@ body {
   display: none;
 }
 
-.coach-scene[data-scene="tap-deck"],
-.coach-scene[data-scene="sweep-fan"] {
-  top: 23%;
-}
-
-.coach-scene[data-scene="fan-pick"] {
-  top: 28%;
-}
-
-.coach-scene[data-scene="inhand-shuffle"],
-.coach-scene[data-scene="inhand-bridge"],
-.coach-scene[data-scene="inhand-flick"] {
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.coach-scene[data-scene="set-down"] {
-  top: 72%;
-  transform: translate(-50%, -50%);
-}
-
-.coach-scene[data-scene="card-flip"],
-.coach-scene[data-scene="card-tap-hold"] {
-  top: 56%;
-  transform: translate(-50%, -50%);
-}
-
-.coach-scene[data-scene="card-orbit"] {
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-
 .coach-svg {
-  width: min(210px, 56vw);
+  width: min(195px, 52vw);
   height: auto;
+  display: block;
   overflow: visible;
 }
 
@@ -640,72 +664,41 @@ body {
   }
 }
 
-/* Contextual self-dismissing gesture onboarding whisper */
+/* Connected larger onboarding caption sitting directly beneath the animated hand */
 .onboarding-pill {
-  position: absolute;
-  left: 50%;
-  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 74px);
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100vw - 24px);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 9px;
-  padding: 7px 10px 7px 13px;
-  background: var(--glass-panel);
+  gap: 6px;
+  padding: 11px 18px 9px;
+  background: rgba(14, 15, 22, 0.62);
   border: none;
-  box-shadow: var(--glass-rim), 0 0 22px rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-radius: var(--radius-pill);
-  z-index: 12;
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-
-.onboarding-pill[hidden] {
-  display: none;
-}
-
-.onboarding-pill.is-paused {
-  opacity: 0;
+  box-shadow: var(--glass-rim), 0 10px 30px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  text-align: center;
   pointer-events: none;
-  transform: translateX(-50%) translateY(4px);
-}
-
-.stage.mode-inspect-card .onboarding-pill {
-  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 54px);
-}
-
-.onboard-pulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.75);
-  animation: onboard-breathe 2.2s ease-in-out infinite;
-}
-
-@keyframes onboard-breathe {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
+  max-width: 100%;
 }
 
 .onboard-text {
-  font-size: 0.77rem;
-  line-height: 1.3;
-  color: var(--text-main);
+  font-size: 1.06rem;
+  font-weight: 520;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
+}
+
+.onboard-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .onboard-step {
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   white-space: nowrap;
@@ -713,25 +706,23 @@ body {
 
 .onboard-dismiss {
   appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  min-height: 22px;
   cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease;
+  pointer-events: auto;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .onboard-dismiss:hover,
 .onboard-dismiss:focus-visible {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
   color: #ffffff;
   outline: none;
 }
@@ -1264,13 +1255,16 @@ body {
     font-size: 0.8rem;
   }
 
-  .toast-hint,
-  .onboarding-pill {
+  .toast-hint {
     bottom: calc(max(14px, env(safe-area-inset-bottom)) + 72px);
   }
 
   .onboard-text {
-    font-size: 0.73rem;
+    font-size: 1rem;
+  }
+
+  .onboarding-pill {
+    padding: 10px 16px 8px;
   }
 
   .selection-bar {

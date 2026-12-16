@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=18';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=18';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=18';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=18';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=18';
-import { DeckGestureController } from './input/gesture-controller.js?v=18';
-import { MotionShakeController } from './input/motion-sensor.js?v=18';
-import { CardAudioEngine } from './audio/card-audio.js?v=18';
+import { loadDeckManifest } from './data/deck-registry.js?v=19';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=19';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=19';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=19';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=19';
+import { DeckGestureController } from './input/gesture-controller.js?v=19';
+import { MotionShakeController } from './input/motion-sensor.js?v=19';
+import { CardAudioEngine } from './audio/card-audio.js?v=19';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -46,6 +46,7 @@ async function initPrototype() {
   const helpPopover = document.getElementById('gesture-help');
 
   const gestureCoach = document.getElementById('gesture-coach');
+  const coachAnchor = document.getElementById('coach-anchor');
   const coachScenes = Array.from(gestureCoach.querySelectorAll('.coach-scene'));
   const onboardingPill = document.getElementById('onboarding-pill');
   const onboardText = document.getElementById('onboard-text');
@@ -352,7 +353,6 @@ async function initPrototype() {
     if (!active) {
       clearCoachCycleTimer();
       coachQueueKey = '';
-      onboardingPill.hidden = true;
       gestureCoach.hidden = true;
       btnGather.classList.remove('is-coached');
       return;
@@ -362,7 +362,6 @@ async function initPrototype() {
     if (candidates.length === 0) {
       clearCoachCycleTimer();
       coachQueueKey = '';
-      onboardingPill.hidden = true;
       gestureCoach.hidden = true;
       btnGather.classList.remove('is-coached');
       return;
@@ -382,24 +381,32 @@ async function initPrototype() {
     const completedCount = ONBOARD_MILESTONES.filter((k) => onboardState.done[k]).length;
     onboardText.textContent = current.text;
     onboardStep.textContent = `${Math.min(ONBOARD_MILESTONES.length, completedCount + 1)}/${ONBOARD_MILESTONES.length}`;
-    onboardingPill.hidden = false;
+
+    const anchorMap = {
+      'tap-deck': 'deck',
+      'sweep-fan': 'deck',
+      'fan-pick': 'fan',
+      'inhand-shuffle': 'inhand',
+      'inhand-bridge': 'inhand',
+      'inhand-flick': 'inhand',
+      'set-down': 'setdown',
+      'card-flip': 'tableCard',
+      'card-tap-hold': 'tableCard',
+      'card-orbit': 'inspect',
+    };
+    coachAnchor.dataset.anchor = current.scene ? (anchorMap[current.scene] || 'deck') : 'gather';
 
     const paused =
       toastVisible ||
       Boolean(openTray) ||
       !settingsPopover.hidden ||
       !helpPopover.hidden;
-    onboardingPill.classList.toggle('is-paused', paused);
 
-    if (current.scene) {
-      gestureCoach.hidden = false;
-      gestureCoach.classList.toggle('is-paused', paused);
-      for (const sceneEl of coachScenes) {
-        const isMatch = sceneEl.dataset.scene === current.scene;
-        sceneEl.hidden = !isMatch;
-      }
-    } else {
-      gestureCoach.hidden = true;
+    gestureCoach.hidden = false;
+    gestureCoach.classList.toggle('is-paused', paused);
+
+    for (const sceneEl of coachScenes) {
+      sceneEl.hidden = !current.scene || sceneEl.dataset.scene !== current.scene;
     }
 
     btnGather.classList.toggle('is-coached', Boolean(current.coachGather) && !paused);
