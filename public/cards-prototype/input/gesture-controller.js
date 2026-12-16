@@ -327,7 +327,7 @@ export class DeckGestureController {
         if (this.multi.travelPx > 26) {
           this.model.setShuffleActive(true);
           this.multi.didShuffle = true;
-          const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 3900));
+          const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2500));
           const offsetY = Math.max(-1, Math.min(1, avgDy / 28));
           const offsetX = Math.max(-1, Math.min(1, (pts[1].x - pts[0].x - 160) / 140));
           this.sim.setLiveScrub(offsetX * 0.45, speedNorm, offsetY);
@@ -448,9 +448,10 @@ export class DeckGestureController {
       }
 
       if (g.isShuffling) {
-        // Wide calm zone (< ~2200 px/s sustained OR < 4 reversals in last 1.2s) = 0% jumpers!
-        // Moderate-fast (~2200..3900+ px/s with rapid back-and-forth) = scaling jumper pace.
-        const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 3900));
+        // Goldilocks rolling-window curve:
+        // Calm (< ~1200 px/s rolling avg OR < 2 reversals in 1.2s) = 0% jumpers
+        // Moderate-to-fast (~1200..2500+ px/s) = smooth scaling jumper pace
+        const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2500));
         const offsetX = Math.max(-1, Math.min(1, stepDx / 30));
         const offsetY = Math.max(-1, Math.min(1, -stepDy / 26));
         this.sim.setLiveScrub(offsetX * 0.35, speedNorm, offsetY);
@@ -582,14 +583,14 @@ export class DeckGestureController {
   /**
    * Scales shuffle burst pace & jumper probability strictly with sustained
    * rolling-window SPEED and back-and-forth cadence:
-   * - Calm / Slow (< 0.56 -> ~2180 px/s, OR < 4 reversals in 1.2s): 0% jumpers!
-   * - Moderate-Fast (0.56..0.82): occasional jumpers (~1350ms..820ms cadence).
-   * - Furious (0.82..1.0): brisk jumper pace (~820ms..520ms cadence, bounded).
+   * - Calm / Slow (< 0.48 -> ~1200 px/s, OR < 2 reversals in 1.2s): 0% jumpers!
+   * - Moderate (0.48..0.80 -> ~1200..2000 px/s): natural jumpers (~950ms..560ms cadence).
+   * - Fast (0.80..1.0 -> 2000+ px/s): brisk jumper pace (~560ms..360ms cadence, bounded).
    */
   _maybeTriggerSpeedScaledShuffle(tracker, speedNorm, recentRevCount, now) {
-    if (speedNorm < 0.56 || recentRevCount < 4) {
+    if (speedNorm < 0.48 || recentRevCount < 2) {
       // Calm / slow shuffle: smooth logical shuffle without ever popping jumpers
-      if (now - tracker.lastBurstTs > 1200 && tracker.reversals >= 1) {
+      if (now - tracker.lastBurstTs > 1100 && tracker.reversals >= 1) {
         tracker.lastBurstTs = now;
         tracker.shuffledDuringDrag = true;
         this.actions.gentleShuffle({ silent: true });
@@ -597,10 +598,10 @@ export class DeckGestureController {
       return;
     }
 
-    const paceT = (speedNorm - 0.56) / 0.44; // 0..1
-    const cadenceMs = 1350 - paceT * 820; // 1350ms at moderate-fast -> 530ms at peak agitation
-    // Map cleanly into deck-model jumper intensity [0.44..0.95]
-    const intensity = 0.44 + paceT * 0.51;
+    const paceT = (speedNorm - 0.48) / 0.52; // 0..1
+    const cadenceMs = 960 - paceT * 600; // 960ms at moderate -> 360ms at peak agitation
+    // Map cleanly into deck-model jumper intensity [0.54..0.98]
+    const intensity = 0.54 + paceT * 0.44;
     if (now - tracker.lastBurstTs >= cadenceMs) {
       tracker.lastBurstTs = now;
       tracker.shuffledDuringDrag = true;
