@@ -3,7 +3,7 @@
 Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `2ae60a1` (`feat(card-engine): add overhand chunks, card flex, stacking shadows, ribbon gestures, and Pure Table mode`)
+Last code commit: `be7f890` (`feat(card-engine): replace bottom dock with minimal 3-button bottom-right FAB cluster and hold-to-unfold trays`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
@@ -34,7 +34,7 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
     - Full keyboard shortcuts (`H`/`P`, `B`, `S`, `Shift+S`/`A`, `T`, `C`, `F`, `←`/`→`, `D`, `Space`/`Enter`, `X`, `Q`/`E`, `+`/`-`/`0`, `G`, `R`, `Esc`).
   - `public/cards-prototype/audio/card-audio.js` — zero-dependency procedural Web Audio API cardstock & velvet foley engine (shuffle whispers, flicks, flips, muffled felt landing thuds, fan sweeps, and timed zipper-riffle + waterfall bridge foley), with a top-bar `♪` mute toggle and automatic iOS Safari touch unlock.
   - `public/cards-prototype/input/motion-sensor.js` — opt-in `DeviceMotionEvent` shake controller (handles iOS 13+ `requestPermission()` on explicit button tap, high-pass gravity filter, gentle vs aggressive shake thresholds, graceful fallback when unavailable or denied).
-  - `public/cards-prototype/index.html`, `styles.css`, `app.js` — full-viewport (`100dvh`, `overflow: hidden`, `overscroll-behavior: none`) UI with collapsible **Pure Table** bottom dock (`▾` collapses the 8-button dock into a minimal `Tools ▴` pill for an unobstructed velvet table), `Recenter` camera pill when zoomed/panned, shuffle intensity gauge, selected-card quick controls (`Hold · Flip · 90° · ↺ · ↻ · Return`), gesture guide popover (`?`), and `prefers-reduced-motion` + manual Reduced Motion toggle.
+  - `public/cards-prototype/index.html`, `styles.css`, `app.js` — full-viewport (`100dvh`, `overflow: hidden`, `overscroll-behavior: none`) minimal reading table with **3 floating round icon buttons in the bottom-right corner**: **Deck Actions** (tap or press-and-hold / glide-up to unfold *Pick Up, Bridge, Agitate, Cut, Fan* directly above it), **Draw / Throw** (pull top card onto table), and **Gather** (tap to gather all cards; press-and-hold to unfold *Reset*; adapts cleanly to *Set Down* while In-Hand). Includes `Recenter` camera pill when zoomed/panned, shuffle intensity gauge, selected-card quick controls (`Hold · Flip · 90° · ↺ · ↻ · Return`), gesture guide popover (`?`), and `prefers-reduced-motion` + manual Reduced Motion toggle.
 
 ## Asset provenance & licensing
 
@@ -53,7 +53,7 @@ Open:
 - Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
 - Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
 
-Exact verification results recorded on commit `2ae60a1`:
+Exact verification results recorded on commit `be7f890` (with 9/9 unit tests on `2ae60a1`):
 1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **9/9 passed (0 failed)**, HTTP 200, zero console/page errors:
    - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
    - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
@@ -65,8 +65,8 @@ Exact verification results recorded on commit `2ae60a1`:
    - Exact custom grab-depth `cutDeckAtIndex()` and In-Hand `throwTopCard()` transitions
    - Deck-agnostic compatibility verified with a custom 12-card oracle manifest
 2. **Browser verification across viewports (`/cards-prototype/index.html`, zero console/page errors):**
-   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified card-on-card physical stacking + `90°` cross + cast contact shadow on overlapping Celtic Cross cards (zero Z-fighting), horizontal swipe ribbon-spread opening the 3D fan and fast horizontal scoop stacking it back, In-Hand overhand multi-packet chunk-peeling shuffle, plus prior verification of `Pick Up`, concentric-parabola `Bridge` shuffle, `Throw`, `Flip`, zoom (`+` / double-tap cloth), `Recenter`, `Cut`, and `Reset`.
-   - **Narrow phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified compact `.top-bar`, single-row `.selection-bar` with `Hold · Flip · 90° · ↺ · ↻ · Return`, 4×2 `.action-dock` with slim `▾` hide bar, and collapsing/restoring **Pure Table** mode (`Tools ▴` pill).
+   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified the 3 circular bottom-right FABs (`#btn-fab-actions`, `#btn-draw`, `#btn-gather`), tap/hold unfolding `#tray-actions` (`Pick Up`, `Bridge`, `Agitate`, `Cut`, `Fan`), `Fan`, `Draw`, `Gather`, and press-and-hold on `Gather` unfolding `#tray-gather` (`Reset`), plus prior verification of card-on-card physical stacking + `90°` cross shadows, swipe ribbon-spread & fan-scoop, overhand chunk-peeling, concentric-parabola `Bridge` shuffle, and table zoom/pan.
+   - **Narrow phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified compact `.top-bar`, single-row `.selection-bar` (`Hold · Flip · 90° · ↺ · ↻ · Return`) cleanly above the 3 circular `48×48` bottom-right FABs, press-and-hold unfolding `#tray-actions` completely inside the viewport with zero clipping, and `Pick Up` ↔ `Set Down` icon/action switching in In-Hand mode.
    - **Tablet (`768×1024`, prior pass):** Zero overflow (`768×1024`); verified `Fan`, `Draw`, `Flip`, and `Reset`.
 
 ## Known issues & testing caveats
