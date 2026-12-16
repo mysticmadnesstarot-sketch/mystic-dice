@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=15';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=15';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=15';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=15';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=15';
-import { DeckGestureController } from './input/gesture-controller.js?v=15';
-import { MotionShakeController } from './input/motion-sensor.js?v=15';
-import { CardAudioEngine } from './audio/card-audio.js?v=15';
+import { loadDeckManifest } from './data/deck-registry.js?v=16';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=16';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=16';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=16';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=16';
+import { DeckGestureController } from './input/gesture-controller.js?v=16';
+import { MotionShakeController } from './input/motion-sensor.js?v=16';
+import { CardAudioEngine } from './audio/card-audio.js?v=16';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -41,12 +41,62 @@ async function initPrototype() {
   const btnSound = document.getElementById('btn-sound');
   const btnMotion = document.getElementById('btn-motion');
   const btnReducedMotion = document.getElementById('btn-reduced-motion');
+  const btnOnboardingToggle = document.getElementById('btn-onboarding-toggle');
   const btnHelp = document.getElementById('btn-help');
   const btnHelpClose = document.getElementById('btn-help-close');
   const helpPopover = document.getElementById('gesture-help');
 
+  const onboardingPill = document.getElementById('onboarding-pill');
+  const onboardText = document.getElementById('onboard-text');
+  const onboardStep = document.getElementById('onboard-step');
+  const btnOnboardDismiss = document.getElementById('btn-onboard-dismiss');
+
   const btnSelHold = document.getElementById('btn-sel-hold');
   const btnSelCross = document.getElementById('btn-sel-cross');
+
+  // Contextual self-dismissing gesture onboarding (auto-checks off as you try each gesture)
+  const ONBOARD_KEY = 'mm_tarot_onboard_v1';
+  const ONBOARD_MILESTONES = ['deck', 'inhand', 'tableCard', 'inspect'];
+  let onboardState = {
+    dismissed: false,
+    done: { deck: false, inhand: false, tableCard: false, inspect: false },
+  };
+  try {
+    const raw = window.localStorage.getItem(ONBOARD_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        onboardState.dismissed = Boolean(parsed.dismissed);
+        if (parsed.done && typeof parsed.done === 'object') {
+          for (const k of ONBOARD_MILESTONES) {
+            onboardState.done[k] = Boolean(parsed.done[k]);
+          }
+        }
+      }
+    }
+  } catch {
+    // ignore storage errors in private mode
+  }
+
+  function saveOnboarding() {
+    try {
+      window.localStorage.setItem(ONBOARD_KEY, JSON.stringify(onboardState));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function isOnboardingActive() {
+    if (onboardState.dismissed) return false;
+    return ONBOARD_MILESTONES.some((k) => !onboardState.done[k]);
+  }
+
+  function completeOnboarding(key) {
+    if (!onboardState.done[key]) {
+      onboardState.done[key] = true;
+      saveOnboarding();
+    }
+  }
 
   let openTray = null; // 'actions' | 'gather' | null
 
@@ -67,6 +117,7 @@ async function initPrototype() {
     if (!actionsOpen) clearTrayHover(trayActions);
     if (!gatherOpen) clearTrayHover(trayGather);
     if (which) toastEl.classList.add('faded');
+    updateOnboardingUi();
   }
 
   let deckManifest;
@@ -108,12 +159,60 @@ async function initPrototype() {
   syncReducedMotion();
 
   let toastTimer = null;
-  function showToast(msg, durationMs = 3000) {
+  let toastVisible = false;
+
+  function updateOnboardingUi() {
+    const active = isOnboardingActive();
+    btnOnboardingToggle.setAttribute('aria-pressed', String(active));
+    btnOnboardingToggle.textContent = active ? 'On' : 'Off';
+
+    if (!active) {
+      onboardingPill.hidden = true;
+      return;
+    }
+
+    const s = model.getSummary();
+    const tableTotal = s.onTable + s.jumperAir;
+    let prompt = null;
+
+    if (sim.isInspectingCard && !onboardState.done.inspect) {
+      prompt = 'Drag to spin in 3D · Flick to flip · Double-tap to square';
+    } else if (sim.isInHand && !onboardState.done.inhand) {
+      prompt = 'Swipe back & forth to shuffle · Quick flick throws a card';
+    } else if (!sim.isInHand && !sim.isInspectingCard && tableTotal > 0 && !onboardState.done.tableCard) {
+      prompt = 'Sideways flick flips a card · Tap a card to hold in 3D';
+    } else if (!sim.isInHand && !sim.isInspectingCard && !onboardState.done.deck) {
+      prompt = 'Tap the deck to pick it up · Sweep across to fan';
+    }
+
+    if (!prompt) {
+      onboardingPill.hidden = true;
+      return;
+    }
+
+    const completedCount = ONBOARD_MILESTONES.filter((k) => onboardState.done[k]).length;
+    onboardText.textContent = prompt;
+    onboardStep.textContent = `${Math.min(ONBOARD_MILESTONES.length, completedCount + 1)}/${ONBOARD_MILESTONES.length}`;
+    onboardingPill.hidden = false;
+
+    const paused =
+      toastVisible ||
+      Boolean(openTray) ||
+      !settingsPopover.hidden ||
+      !helpPopover.hidden;
+    onboardingPill.classList.toggle('is-paused', paused);
+  }
+
+  function showToast(msg, durationMs = 2600) {
     toastEl.textContent = msg;
     toastEl.classList.remove('faded');
+    toastVisible = true;
+    updateOnboardingUi();
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.classList.add('faded');
+      toastVisible = false;
+      updateOnboardingUi();
     }, durationMs);
   }
 
@@ -165,9 +264,12 @@ async function initPrototype() {
         : `Held card${orient}${jumpTag}`;
       btnSelHold.textContent = 'Put Down';
       toastEl.classList.add('faded');
+      toastVisible = false;
     } else {
       selectionBar.hidden = true;
     }
+
+    updateOnboardingUi();
   }
 
   let gestures;
@@ -212,12 +314,15 @@ async function initPrototype() {
         }
         if (model.isFanned) model.unfanDeck();
         sim.setViewMode('in-hand');
+        completeOnboarding('deck');
         audio.playDeckPickOrSet(true);
-        showToast('Deck in hand — swipe up & down to shuffle, flick or double-tap to throw a card down', 3600);
+        if (!isOnboardingActive() || onboardState.done.inhand) {
+          showToast('Deck in hand — swipe to shuffle, flick to throw a card down', 2600);
+        }
       } else {
         sim.setViewMode('table');
         audio.playDeckPickOrSet(false);
-        showToast('Deck set down — pinch/pan to explore table or tap cards to flip', 2600);
+        showToast('Deck set down', 1600);
       }
       updateHud();
     },
@@ -232,13 +337,17 @@ async function initPrototype() {
           model.flipCard(closingId);
         }
         sim.setInspectedCard(null);
+        completeOnboarding('inspect');
         audio.playCardLand(true);
-        showToast('Set card back down on table', 1800);
+        showToast('Card set back down', 1400);
       } else {
         model.selectedCardId = cardId;
         sim.setInspectedCard(cardId);
+        completeOnboarding('tableCard');
         audio.playCardSlide(0.5);
-        showToast('Drag to explore in 3D · Quick flick sideways to flip, up/down to rotate 180° · Pinch to zoom', 3400);
+        if (!isOnboardingActive() || onboardState.done.inspect) {
+          showToast('Drag to spin in 3D · Flick to flip · Double-tap to square', 2600);
+        }
       }
       updateHud();
     },
@@ -249,6 +358,7 @@ async function initPrototype() {
       const card = model.flipCard(id);
       if (!card) return;
       sim.triggerInspectSnap('flip', dirSign);
+      completeOnboarding('inspect');
       audio.playCardFlip();
       if (card.faceUp) {
         showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2400);
@@ -328,12 +438,13 @@ async function initPrototype() {
       const jumperIds = model.popOrganicJumpers(count);
       if (jumperIds.length > 0) {
         sim.launchJumpers(jumperIds, intensity);
+        completeOnboarding('inhand');
         audio.playCardThrow();
         const label =
           jumperIds.length === 1
             ? 'A jumper slipped out onto the table'
             : `${jumperIds.length} jumpers slipped out together!`;
-        showToast(label, 2600);
+        showToast(label, 2400);
         updateHud();
       }
     },
@@ -345,8 +456,9 @@ async function initPrototype() {
         return;
       }
       sim.launchThrownCard(card.id, { dirX, dirY });
+      completeOnboarding('inhand');
       audio.playCardThrow();
-      showToast('Threw top card down onto table', 2000);
+      showToast('Threw top card down onto table', 1800);
       updateHud();
     },
 
@@ -382,8 +494,9 @@ async function initPrototype() {
         if (sim.isInHand) sim.setViewMode('table');
         const res = model.fanDeck();
         if (res.action === 'fanned') {
+          completeOnboarding('deck');
           audio.playFanSweep(true);
-          showToast(`Fanned ${res.count} cards — slide across to peek, tap or pull to pick`);
+          showToast(`Fanned ${res.count} cards — slide to peek, fast scoop to stack`, 2400);
         } else {
           showToast('No cards left in deck to fan');
         }
@@ -425,11 +538,12 @@ async function initPrototype() {
       const card = model.flipCard(cardId);
       if (!card) return;
       sim.triggerFlipAnimation(card.id);
+      completeOnboarding('tableCard');
       audio.playCardFlip();
       if (card.faceUp) {
-        showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2800);
+        showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2600);
       } else {
-        showToast('Turned card face-down', 1800);
+        showToast('Turned card face-down', 1600);
       }
       updateHud();
     },
@@ -711,6 +825,23 @@ async function initPrototype() {
     showToast(reducedMotion ? 'Reduced motion enabled' : 'Full tactile motion enabled', 2000);
   });
 
+  btnOnboardDismiss.addEventListener('click', () => {
+    onboardState.dismissed = true;
+    saveOnboarding();
+    updateOnboardingUi();
+  });
+
+  btnOnboardingToggle.addEventListener('click', () => {
+    if (isOnboardingActive()) {
+      onboardState.dismissed = true;
+    } else {
+      onboardState.dismissed = false;
+      for (const k of ONBOARD_MILESTONES) onboardState.done[k] = false;
+    }
+    saveOnboarding();
+    updateOnboardingUi();
+  });
+
   btnSelHold.addEventListener('click', () => {
     if (sim.isInspectingCard) {
       actions.inspectCard(null);
@@ -725,6 +856,7 @@ async function initPrototype() {
     settingsPopover.hidden = !open;
     btnSettings.setAttribute('aria-expanded', String(open));
     if (open) setHelpOpen(false);
+    updateOnboardingUi();
   };
   const setHelpOpen = (open) => {
     helpPopover.hidden = !open;
@@ -733,6 +865,7 @@ async function initPrototype() {
       settingsPopover.hidden = true;
       btnSettings.setAttribute('aria-expanded', 'false');
     }
+    updateOnboardingUi();
   };
   btnSettings.addEventListener('click', () => setSettingsOpen(settingsPopover.hidden));
   btnSettingsClose.addEventListener('click', () => setSettingsOpen(false));
@@ -769,7 +902,6 @@ async function initPrototype() {
   };
 
   updateHud();
-  toastTimer = setTimeout(() => toastEl.classList.add('faded'), 5500);
 
   let lastTs = performance.now();
   let lastJumperAirCount = 0;
@@ -785,10 +917,10 @@ async function initPrototype() {
     const energy = sim.getShuffleIntensity();
     intensityFill.style.width = `${Math.round(energy * 100)}%`;
     intensityFill.style.opacity = energy > 0.04 ? '1' : '0';
-    intensityFill.style.background =
+    intensityFill.style.boxShadow =
       energy >= 0.45
-        ? 'linear-gradient(90deg, #e2c07b, #d67e4a, #ff8f52)'
-        : 'linear-gradient(90deg, #8e7548, #d8b46d)';
+        ? '0 0 12px rgba(255, 255, 255, 0.72)'
+        : '0 0 6px rgba(255, 255, 255, 0.32)';
 
     // Subtle papery scrub foley while continuously shuffling
     if (sim.shuffleAnim.liveScrubEnergy > 0.08) {

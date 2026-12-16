@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=15" />
+    <link rel="stylesheet" href="./styles.css?v=16" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -78,6 +78,10 @@
             <button type="button" class="util-btn" id="btn-reduced-motion" aria-pressed="false">Full</button>
           </div>
           <div class="settings-row">
+            <span class="settings-label">Gesture Hints</span>
+            <button type="button" class="util-btn" id="btn-onboarding-toggle" aria-pressed="true">On</button>
+          </div>
+          <div class="settings-row">
             <span class="settings-label">Gestures &amp; Shortcuts</span>
             <button
               type="button"
@@ -116,9 +120,16 @@
         </ul>
       </section>
 
-      <div class="toast-hint" id="toast-hint" role="status" aria-live="polite">
-        Tap deck to pick up · Hold &amp; slide for depth-cut · Double-tap deck to draw · Two-finger pinch/pan
+      <div class="onboarding-pill" id="onboarding-pill" hidden role="status" aria-live="polite">
+        <span class="onboard-pulse" aria-hidden="true"></span>
+        <span class="onboard-text" id="onboard-text">Tap the deck to pick it up · Sweep across to fan</span>
+        <span class="onboard-step" id="onboard-step">1/4</span>
+        <button type="button" class="onboard-dismiss" id="btn-onboard-dismiss" aria-label="Dismiss gesture hints" title="Dismiss hints">
+          ×
+        </button>
       </div>
+
+      <div class="toast-hint faded" id="toast-hint" role="status" aria-live="polite"></div>
 
       <section class="selection-bar" id="selection-bar" hidden aria-label="Held card controls">
         <span class="selection-label" id="selection-label">Card</span>
@@ -240,6 +251,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=15"></script>
+    <script type="module" src="./app.js?v=16"></script>
   </body>
 </html>
