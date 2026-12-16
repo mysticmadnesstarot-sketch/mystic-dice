@@ -661,18 +661,18 @@ export class DeckGestureController {
       g.lastX = e.clientX;
       g.lastY = e.clientY;
 
-      if (Math.abs(stepDy) > 6) {
+      if (Math.abs(stepDy) > 4.5) {
         const dirY = Math.sign(stepDy);
         if (g.lastDirY !== 0 && dirY !== g.lastDirY) g.reversals += 1;
         g.lastDirY = dirY;
       }
-      if (Math.abs(stepDx) > 9) {
+      if (Math.abs(stepDx) > 7.5) {
         const dirX = Math.sign(stepDx);
         if (g.lastDirX !== 0 && dirX !== g.lastDirX) g.reversals += 1;
         g.lastDirX = dirX;
       }
 
-      if (distTotal > 14 || g.travelPx > 20) {
+      if (distTotal > 14 || g.travelPx > 18) {
         this._clearHoldCutTimer();
         const elapsed = now - g.startTs;
         const canRibbonSpread =
@@ -698,8 +698,8 @@ export class DeckGestureController {
         const isRubbingDeck =
           !this.model.isCutOpen &&
           this.model.deckIds.length >= 2 &&
-          ((g.reversals >= 1 && g.travelPx > 22) ||
-            (dyTotal < -26 && Math.abs(dyTotal) > Math.abs(dxTotal) * 1.15));
+          ((g.reversals >= 1 && g.travelPx > 16) ||
+            (dyTotal < -22 && Math.abs(dyTotal) > Math.abs(dxTotal) * 1.05));
 
         if (isRubbingDeck) {
           this._clearPendingDeckTap();
@@ -739,13 +739,24 @@ export class DeckGestureController {
           return;
         }
 
-        // Wait briefly during fast horizontal sweep or early deck touch so rub/fan don't trigger a draw
+        // Wait briefly during fast horizontal sweep so fan can finish opening
         if (isHorizontalSweep && elapsed < 220) {
           return;
         }
 
-        // Clean downward pull off the deck draws the top card into hand for table placement
-        const isDownwardDraw = dyTotal > 44 && Math.abs(dyTotal) > Math.abs(dxTotal) * 1.1 && g.reversals === 0;
+        // Only draw a single card once the reader actually pulls their finger OFF the deck
+        // footprint onto the open reading cloth below — so rubbing down-and-up ON the deck
+        // never accidentally grabs a card!
+        const curWorld = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
+        const pulledOffDeck =
+          g.sourceZone === CARD_ZONES.CUT_PILE
+            ? !this._isOverCutPileArea(curWorld)
+            : !this._isOverDeckArea(curWorld);
+        const isDownwardDraw =
+          pulledOffDeck &&
+          dyTotal > 52 &&
+          g.reversals === 0 &&
+          !isHorizontalSweep;
         if (!isDownwardDraw) {
           return;
         }
