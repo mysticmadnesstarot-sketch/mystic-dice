@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=23" />
+    <link rel="stylesheet" href="./styles.css?v=24" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -97,14 +97,13 @@
           </button>
         </div>
         <ul class="help-list">
-          <li><strong>Pick up / Set down:</strong> Tap the resting deck (or <kbd>H</kbd>) to lift it <strong>In-Hand</strong>; tap the table around it (or <kbd>Esc</kbd>) to set it down.</li>
-          <li><strong>In-Hand shuffle:</strong> Swipe back &amp; forth in any direction (up/down, sideways, or diagonal) and packets shuffle along your swipe direction; faster speeds let jumpers slip out onto the table!</li>
-          <li><strong>Throw card down:</strong> Single crisp flick in any direction while holding the deck, double-tap the deck, or tap <strong>Throw</strong> (<kbd>T</kbd>).</li>
-          <li><strong>Bridge shuffle:</strong> Two-finger double-tap anywhere (or <strong>Bridge</strong> / <kbd>B</kbd>).</li>
-          <li><strong>Live-depth cut:</strong> Press &amp; hold the resting deck, slide up/down to set grab depth, then pull sideways to split (or tap <strong>Cut</strong> / <kbd>C</kbd>).</li>
+          <li><strong>Pick up &amp; shuffle:</strong> Rub your finger back &amp; forth directly on the resting deck to lift it into hand and start a calm shuffle (or tap the deck / <kbd>H</kbd>). Faster swipes in hand let jumpers slip out onto the table!</li>
+          <li><strong>Throw card down:</strong> Single crisp flick in any direction while holding the deck, double-tap the deck, or tap the center Pull button (<kbd>T</kbd>).</li>
+          <li><strong>Bridge shuffle:</strong> Two-finger double-tap anywhere (or hold Shuffle → <strong>Bridge</strong> / <kbd>B</kbd>).</li>
+          <li><strong>Live-depth cut:</strong> Press &amp; hold the resting deck, slide up/down to set grab depth, then pull sideways to split (or hold Shuffle → <strong>Cut</strong> / <kbd>C</kbd>).</li>
           <li><strong>Ribbon fan &amp; scoop:</strong> Sweep horizontally across the resting deck to spread a 3D ribbon fan (slow slide to peek, tap or pull down to pick). Fast horizontal scoop across the fan gathers it back into a squared stack!</li>
           <li><strong>Table zoom &amp; pan:</strong> Drag empty velvet with one finger (or two fingers) to pan, double-tap empty velvet to recenter &amp; toggle Wide Spread / Close Reading zoom, or pinch to zoom freely (desktop: scroll wheel to zoom, <kbd>0</kbd> to recenter).</li>
-          <li><strong>Table &amp; held cards:</strong> Tap a card to <strong>hold in 3D</strong> (drag to spin/tilt freely, pinch/scroll to zoom, double-tap to square, tap outside to put down). Quick <strong>sideways flick</strong> flips; quick <strong>up/down flick</strong> rotates 180°; drag onto another card to stack with shadows, or tap <strong>90°</strong> (<kbd>X</kbd>) to cross cards.</li>
+          <li><strong>Table &amp; held cards:</strong> Tap a card to <strong>hold it close</strong> — tap the held card to <strong>flip it</strong>, drag up/down to tilt gently, trace a circular arc (or twist two fingers) to smoothly rotate upright ↔ reversed, pinch to zoom, or tap outside to put down. On the table: quick sideways flick flips, quick up/down flick rotates 180°, drag onto another card to stack with shadows.</li>
           <li><strong>Bottom thumb buttons:</strong> Center button pulls the top card (or throws down while In-Hand); <strong>Shuffle</strong> just to its right shuffles on a quick tap or unfolds <em>Pick Up, Bridge, Agitate, Cut, Fan</em> on press &amp; hold; <strong>Gather</strong> in the bottom-right gathers all cards (press &amp; hold for <em>Reset</em>; turns into <em>Set Down</em> while In-Hand).</li>
         </ul>
       </section>
@@ -216,23 +215,32 @@
               </svg>
             </div>
 
-            <!-- Held 3D card: orbital 3D spin loop -->
-            <div class="coach-scene" data-scene="card-orbit" hidden>
-              <svg class="coach-svg" viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="coach-arrow" d="M 34 74 C 34 40 186 40 186 74 C 186 104 74 108 44 90" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 7" />
-                <path class="coach-arrowhead" d="M 171 62 L 187 74 L 172 87" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-                <g class="coach-hand coach-anim-orbit">
-                  <circle cx="110" cy="64" r="9" fill="rgba(255,255,255,0.22)" />
-                  <path d="M107 64 V93 C107 96 103 97 101 95 L95 88 C92 85 87 89 90 93 L102 112 C105 117 110 120 116 120 H127 C134 120 139 114 139 107 V91 C139 87 135 84 132 86 V84 C132 80 127 78 124 81 V80 C124 76 119 74 116 77 V64 C116 59 107 59 107 64 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+            <!-- Held 3D card: bounded up/down tilt arrows -->
+            <div class="coach-scene" data-scene="card-tilt" hidden>
+              <svg class="coach-svg" viewBox="0 0 200 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 100 22 L 100 156" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 7" />
+                <path class="coach-arrowhead" d="M 86 37 L 100 20 L 114 37" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="coach-arrowhead" d="M 86 141 L 100 158 L 114 141" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-tilt">
+                  <circle cx="100" cy="84" r="9" fill="rgba(255,255,255,0.22)" />
+                  <path d="M97 84 V113 C97 116 93 117 91 115 L85 108 C82 105 77 109 80 113 L92 132 C95 137 100 140 106 140 H117 C124 140 129 134 129 127 V111 C129 107 125 104 122 106 V104 C122 100 117 98 114 101 V100 C114 96 109 94 106 97 V84 C106 79 97 79 97 84 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
                 </g>
+              </svg>
+            </div>
+
+            <!-- Point down-right directly at the Gather / restack button -->
+            <div class="coach-scene" data-scene="point-gather" hidden>
+              <svg class="coach-svg coach-svg-gather" viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow coach-anim-pointgather" d="M 28 18 Q 92 34 126 92" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
+                <path class="coach-arrowhead coach-anim-pointgather" d="M 106 86 L 128 94 L 130 71" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
           </div>
 
           <div class="onboarding-pill" id="onboarding-pill" role="status" aria-live="polite">
-            <span class="onboard-text" id="onboard-text">Tap the deck to pick it up in hand</span>
+            <span class="onboard-text" id="onboard-text">Rub the deck to shuffle</span>
             <div class="onboard-meta">
-              <span class="onboard-step" id="onboard-step">1/7</span>
+              <span class="onboard-step" id="onboard-step">1/6</span>
               <button type="button" class="onboard-dismiss" id="btn-onboard-dismiss" aria-label="Skip this onboarding step" title="Skip this step">
                 Skip
               </button>
@@ -363,6 +371,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=23"></script>
+    <script type="module" src="./app.js?v=24"></script>
   </body>
 </html>

@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=23';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=23';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=23';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=23';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=23';
-import { DeckGestureController } from './input/gesture-controller.js?v=23';
-import { MotionShakeController } from './input/motion-sensor.js?v=23';
-import { CardAudioEngine } from './audio/card-audio.js?v=23';
+import { loadDeckManifest } from './data/deck-registry.js?v=24';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=24';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=24';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=24';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=24';
+import { DeckGestureController } from './input/gesture-controller.js?v=24';
+import { MotionShakeController } from './input/motion-sensor.js?v=24';
+import { CardAudioEngine } from './audio/card-audio.js?v=24';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -55,29 +55,27 @@ async function initPrototype() {
   const btnSelHold = document.getElementById('btn-sel-hold');
   const btnSelCross = document.getElementById('btn-sel-cross');
 
-  // Guided First Pull: adaptive interactive onboarding reading.
-  // Walks first-time players through a real reading, branching from whatever path they pick
-  // and repeating each suggested gesture cleanly twice before switching to the next option.
-  const ONBOARD_KEY = 'mm_tarot_first_pull_v1';
+  // Guided First Pull: calm, linear 6-step reading ritual with settle-pause timing.
+  // 1. Rub deck to shuffle -> 2. Flick to pull a card -> 3. Inspect & flip your card ->
+  // 4. Restack with Gather (explicit arrow to bottom-right button!) -> 5. Sweep to fan -> 6. Bridge.
+  const ONBOARD_KEY = 'mm_tarot_first_pull_v2';
   const ONBOARD_MILESTONES = [
-    'pickUp',
     'shuffle',
-    'throwCard',
-    'flipCard',
+    'pullCard',
     'inspectCard',
-    'fanPick',
     'gather',
+    'fan',
+    'bridge',
   ];
   let onboardState = {
     dismissed: false,
     done: {
-      pickUp: false,
       shuffle: false,
-      throwCard: false,
-      flipCard: false,
+      pullCard: false,
       inspectCard: false,
-      fanPick: false,
       gather: false,
+      fan: false,
+      bridge: false,
     },
   };
   try {
@@ -100,6 +98,17 @@ async function initPrototype() {
   let coachQueueKey = '';
   let coachQueueIndex = 0;
   let coachCycleTimer = null;
+  let coachSettleUntil = 0;
+  let coachSettleTimer = null;
+
+  function holdCoachDuringMotion(ms = 520) {
+    coachSettleUntil = Math.max(coachSettleUntil, performance.now() + ms);
+    if (coachSettleTimer) clearTimeout(coachSettleTimer);
+    coachSettleTimer = setTimeout(() => {
+      coachSettleTimer = null;
+      updateOnboardingUi();
+    }, ms + 30);
+  }
 
   function clearCoachCycleTimer() {
     if (coachCycleTimer) {
@@ -129,8 +138,8 @@ async function initPrototype() {
       if (wasActive && !isOnboardingActive()) {
         clearCoachCycleTimer();
         setTimeout(() => {
-          showToast('First pull complete — your table is ready.', 3000);
-        }, 120);
+          showToast("You're ready — enjoy your reading.", 3000);
+        }, 160);
       }
     }
   }
@@ -203,14 +212,57 @@ async function initPrototype() {
     const tableTotal = s.onTable + s.jumperAir;
     const d = onboardState.done;
 
-    // 1. Holding a single card in 3D
+    // 1. Holding a single card up close: clean tap-to-flip & up/down tilt!
     if (sim.isInspectingCard) {
       if (!d.inspectCard) {
+        const heldCard = model.getCard(sim.inspectedCardId);
+        if (heldCard && !heldCard.faceUp) {
+          return [
+            {
+              scene: 'card-tap-hold',
+              anchor: 'inspect',
+              milestone: 'inspectCard',
+              text: 'Tap the card to flip it',
+              twoBeatMs: 3400,
+            },
+            {
+              scene: 'card-tilt',
+              anchor: 'inspect',
+              milestone: 'inspectCard',
+              text: 'Drag up & down to tilt',
+              twoBeatMs: 3600,
+            },
+          ];
+        }
         return [
           {
-            scene: 'card-orbit',
+            scene: 'card-tilt',
+            anchor: 'inspect',
             milestone: 'inspectCard',
-            text: 'Drag to spin in 3D · Flick to flip · Double-tap to square',
+            text: 'Drag up & down to tilt',
+            twoBeatMs: 3600,
+          },
+          {
+            scene: 'card-tap-hold',
+            anchor: 'inspect',
+            milestone: 'inspectCard',
+            text: 'Tap the card to flip it',
+            twoBeatMs: 3400,
+          },
+        ];
+      }
+      return [];
+    }
+
+    // 2. Open Ribbon Fan on Table
+    if (s.isFanned) {
+      if (!d.fan) {
+        return [
+          {
+            scene: 'fan-pick',
+            anchor: 'fan',
+            milestone: 'fan',
+            text: 'Slide to peek · Pull down to pick',
             twoBeatMs: 4000,
           },
         ];
@@ -218,105 +270,48 @@ async function initPrototype() {
       return [];
     }
 
-    // 2. Holding the full deck In-Hand
+    // 3. Holding the full deck In-Hand
     if (sim.isInHand) {
       if (!d.shuffle) {
         return [
           {
             scene: 'inhand-shuffle',
+            anchor: 'inhand',
             milestone: 'shuffle',
-            text: 'Swipe back & forth to shuffle — faster lets jumpers fly',
+            text: 'Swipe up & down to shuffle',
             twoBeatMs: 3400,
-          },
-          {
-            scene: 'inhand-bridge',
-            milestone: 'shuffle',
-            text: 'Or two-finger double-tap for a 3D Bridge shuffle',
-            twoBeatMs: 3600,
           },
         ];
       }
-      if (!d.throwCard) {
+      if (!d.pullCard) {
         return [
           {
             scene: 'inhand-flick',
-            milestone: 'throwCard',
-            text: 'Quick flick in any direction throws a card onto the velvet',
+            anchor: 'inhand',
+            milestone: 'pullCard',
+            text: 'Flick to pull your first card',
             twoBeatMs: 3400,
           },
         ];
       }
-      return [
-        {
-          scene: 'set-down',
-          milestone: null,
-          text: 'Tap outside the deck (or ↓) to set it down and view your card',
-          twoBeatMs: 3400,
-        },
-      ];
-    }
-
-    // 3. Open Ribbon Fan on Table
-    if (s.isFanned) {
-      return [
-        {
-          scene: 'fan-pick',
-          milestone: 'fanPick',
-          text: 'Slide across to peek · Tap or pull down to pick a card',
-          twoBeatMs: 4000,
-        },
-      ];
-    }
-
-    // 4. Table View with >= 1 card laid out
-    if (tableTotal > 0) {
-      const cardSteps = [];
-      if (!d.flipCard) {
-        cardSteps.push({
-          scene: 'card-flip',
-          milestone: 'flipCard',
-          text: 'Quick sideways flick flips a card face-up',
-          twoBeatMs: 3600,
-        });
-      }
-      if (!d.inspectCard) {
-        cardSteps.push({
-          scene: 'card-tap-hold',
-          milestone: 'inspectCard',
-          text: 'Tap a card to hold & explore it in 3D',
-          twoBeatMs: 3400,
-        });
-      }
-      if (cardSteps.length > 0) return cardSteps;
-
-      // Recommend whichever pulling path the user hasn't experienced yet!
-      if (!d.fanPick) {
+      if (!d.inspectCard || !d.gather || !d.fan) {
         return [
           {
-            scene: 'sweep-fan',
-            milestone: 'fanPick',
-            text: 'Try another path: sweep across the deck to pull a card from a fan',
-            twoBeatMs: 3800,
-          },
-        ];
-      }
-      if (!d.pickUp || !d.shuffle || !d.throwCard) {
-        return [
-          {
-            scene: 'tap-deck',
-            milestone: !d.pickUp ? 'pickUp' : !d.shuffle ? 'shuffle' : 'throwCard',
-            text: 'Now try holding the deck: tap it to shuffle & flick a card out',
+            scene: 'set-down',
+            anchor: 'setdown',
+            milestone: null,
+            text: 'Tap outside to set the deck down',
             twoBeatMs: 3400,
           },
         ];
       }
-      if (!d.gather) {
+      if (!d.bridge) {
         return [
           {
-            scene: null,
-            milestone: 'gather',
-            coachGather: true,
-            text: 'Tap Gather in the corner to close your first reading',
+            scene: 'inhand-bridge',
+            anchor: 'inhand',
+            milestone: 'bridge',
+            text: 'Two-finger double-tap to bridge',
             twoBeatMs: 3600,
           },
         ];
@@ -324,37 +319,86 @@ async function initPrototype() {
       return [];
     }
 
-    // 5. Fresh Table View (no cards pulled yet) — offer both opening paths cleanly (2 beats each)
-    const startSteps = [];
-    if (!d.pickUp || !d.shuffle || !d.throwCard) {
-      startSteps.push({
-        scene: 'tap-deck',
-        milestone: !d.pickUp ? 'pickUp' : !d.shuffle ? 'shuffle' : 'throwCard',
-        text: 'Tap the deck to pick it up in hand',
-        twoBeatMs: 3400,
-      });
-    }
-    if (!d.fanPick) {
-      startSteps.push({
-        scene: 'sweep-fan',
-        milestone: 'fanPick',
-        text: 'Or sweep sideways across the deck to spread a fan',
-        twoBeatMs: 3800,
-      });
-    }
-    if (startSteps.length > 0) return startSteps;
-
-    if (!d.gather) {
+    // 4. Table View — crisp linear ritual sequence:
+    //    Step 1: Rub resting deck to shuffle (auto-picks up!)
+    if (!d.shuffle) {
       return [
         {
-          scene: null,
+          scene: 'inhand-shuffle',
+          anchor: 'deck',
+          milestone: 'shuffle',
+          text: 'Rub the deck to shuffle',
+          twoBeatMs: 3400,
+        },
+      ];
+    }
+
+    //    Step 2: Pull your first card onto the velvet
+    if (!d.pullCard && tableTotal === 0) {
+      return [
+        {
+          scene: 'tap-deck',
+          anchor: 'deck',
+          milestone: 'pullCard',
+          text: 'Tap deck to pick up & flick a card',
+          twoBeatMs: 3400,
+        },
+      ];
+    }
+
+    //    Step 3: Inspect & see your pulled card!
+    if (!d.inspectCard && tableTotal > 0) {
+      return [
+        {
+          scene: 'card-tap-hold',
+          anchor: 'tableCard',
+          milestone: 'inspectCard',
+          text: 'Tap your card to inspect it',
+          twoBeatMs: 3400,
+        },
+      ];
+    }
+
+    //    Step 4: Point straight down at Gather to restack right after seeing your first card!
+    if (!d.gather && tableTotal > 0) {
+      return [
+        {
+          scene: 'point-gather',
+          anchor: 'gather',
           milestone: 'gather',
           coachGather: true,
-          text: 'Tap Gather in the corner to finish your guided pull',
+          text: 'Tap Gather to restack the deck',
+          twoBeatMs: 3400,
+        },
+      ];
+    }
+
+    //    Step 5: Sweep horizontally across the freshly stacked deck to fan it
+    if (!d.fan) {
+      return [
+        {
+          scene: 'sweep-fan',
+          anchor: 'deck',
+          milestone: 'fan',
+          text: 'Sweep across to fan the deck',
+          twoBeatMs: 3800,
+        },
+      ];
+    }
+
+    //    Step 6: Final move — two-finger double-tap Bridge shuffle
+    if (!d.bridge) {
+      return [
+        {
+          scene: 'inhand-bridge',
+          anchor: 'deck',
+          milestone: 'bridge',
+          text: 'Two-finger double-tap to bridge',
           twoBeatMs: 3600,
         },
       ];
     }
+
     return [];
   }
 
@@ -380,7 +424,7 @@ async function initPrototype() {
       return;
     }
 
-    const nextKey = candidates.map((c) => c.scene || 'gather').join('|');
+    const nextKey = candidates.map((c) => `${c.scene || 'none'}:${c.anchor || ''}`).join('|');
     if (nextKey !== coachQueueKey) {
       clearCoachCycleTimer();
       coachQueueKey = nextKey;
@@ -394,22 +438,16 @@ async function initPrototype() {
     const completedCount = ONBOARD_MILESTONES.filter((k) => onboardState.done[k]).length;
     onboardText.textContent = current.text;
     onboardStep.textContent = `${Math.min(ONBOARD_MILESTONES.length, completedCount + 1)}/${ONBOARD_MILESTONES.length}`;
+    coachAnchor.dataset.anchor = current.anchor || 'deck';
 
-    const anchorMap = {
-      'tap-deck': 'deck',
-      'sweep-fan': 'deck',
-      'fan-pick': 'fan',
-      'inhand-shuffle': 'inhand',
-      'inhand-bridge': 'inhand',
-      'inhand-flick': 'inhand',
-      'set-down': 'setdown',
-      'card-flip': 'tableCard',
-      'card-tap-hold': 'tableCard',
-      'card-orbit': 'inspect',
-    };
-    coachAnchor.dataset.anchor = current.scene ? (anchorMap[current.scene] || 'deck') : 'gather';
+    const motionBusy =
+      sim.shuffleAnim.active ||
+      sim.shuffleAnim.liveScrubEnergy > 0.12 ||
+      model.jumperAirIds.length > 0 ||
+      performance.now() < coachSettleUntil;
 
     const paused =
+      motionBusy ||
       toastVisible ||
       Boolean(openTray) ||
       !settingsPopover.hidden ||
@@ -539,13 +577,14 @@ async function initPrototype() {
         }
         if (model.isFanned) model.unfanDeck();
         sim.setViewMode('in-hand');
-        completeOnboarding('pickUp');
+        holdCoachDuringMotion(460);
         audio.playDeckPickOrSet(true);
         if (!isOnboardingActive()) {
           showToast('Deck in hand — swipe to shuffle, flick to throw a card down', 2400);
         }
       } else {
         sim.setViewMode('table');
+        holdCoachDuringMotion(420);
         audio.playDeckPickOrSet(false);
         if (!isOnboardingActive()) {
           showToast('Deck set down', 1400);
@@ -554,17 +593,20 @@ async function initPrototype() {
       updateHud();
     },
 
+    enterInHandFromRub() {
+      if (model.getRemainingDeckCount() === 0) return;
+      if (model.isFanned) model.unfanDeck();
+      sim.setViewMode('in-hand');
+      completeOnboarding('shuffle');
+      holdCoachDuringMotion(560);
+      audio.playDeckPickOrSet(true);
+      updateHud();
+    },
+
     inspectCard(cardId) {
       if (!cardId || sim.inspectedCardId === cardId) {
-        const closingId = sim.inspectedCardId;
-        const closingCard = closingId ? model.getCard(closingId) : null;
-        const frontFacing = closingId ? sim.getInspectFrontFacing() : null;
-        // Lay the card down on whichever face you rotated toward yourself in 3D!
-        if (closingCard && typeof frontFacing === 'boolean' && closingCard.faceUp !== frontFacing) {
-          model.flipCard(closingId);
-        }
         sim.setInspectedCard(null);
-        completeOnboarding('inspectCard');
+        holdCoachDuringMotion(420);
         audio.playCardLand(true);
         if (!isOnboardingActive()) {
           showToast('Card set back down', 1400);
@@ -572,9 +614,10 @@ async function initPrototype() {
       } else {
         model.selectedCardId = cardId;
         sim.setInspectedCard(cardId);
+        holdCoachDuringMotion(380);
         audio.playCardSlide(0.5);
         if (!isOnboardingActive()) {
-          showToast('Drag to spin in 3D · Flick to flip · Double-tap to square', 2400);
+          showToast('Tap card to flip · Drag up & down to tilt', 2200);
         }
       }
       updateHud();
@@ -586,13 +629,14 @@ async function initPrototype() {
       const card = model.flipCard(id);
       if (!card) return;
       sim.triggerInspectSnap('flip', dirSign);
-      completeOnboarding('inspectCard');
-      completeOnboarding('flipCard');
+      if (card.faceUp) {
+        completeOnboarding('inspectCard');
+      }
       audio.playCardFlip();
       if (card.faceUp) {
         showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2200);
       } else {
-        showToast('Turned card face-down', 1600);
+        showToast('Turned card face-down', 1400);
       }
       updateHud();
     },
@@ -633,6 +677,7 @@ async function initPrototype() {
       const res = model.shuffleDeck({ allowReversals: true });
       sim.triggerShuffleAnimation('gentle', 0.44, { axisX, axisY });
       completeOnboarding('shuffle');
+      holdCoachDuringMotion(720);
       if (!silent) {
         audio.playGentleShuffleBurst();
         if (!isOnboardingActive()) {
@@ -647,6 +692,8 @@ async function initPrototype() {
       const res = model.shuffleDeck({ allowReversals: true });
       sim.triggerShuffleAnimation('bridge', 0.72);
       completeOnboarding('shuffle');
+      completeOnboarding('bridge');
+      holdCoachDuringMotion(1650);
       audio.playBridgeShuffle();
       if (!isOnboardingActive()) {
         showToast(`Bridge shuffle (${res.shuffledCount} cards)`);
@@ -681,7 +728,8 @@ async function initPrototype() {
       if (jumperIds.length > 0) {
         sim.launchJumpers(jumperIds, intensity);
         completeOnboarding('shuffle');
-        completeOnboarding('throwCard');
+        completeOnboarding('pullCard');
+        holdCoachDuringMotion(750);
         audio.playCardThrow();
         const label =
           jumperIds.length === 1
@@ -699,7 +747,8 @@ async function initPrototype() {
         return;
       }
       sim.launchThrownCard(card.id, { dirX, dirY });
-      completeOnboarding('throwCard');
+      completeOnboarding('pullCard');
+      holdCoachDuringMotion(720);
       audio.playCardThrow();
       if (!isOnboardingActive()) {
         showToast('Threw top card down onto table', 1800);
@@ -766,8 +815,12 @@ async function initPrototype() {
         return;
       }
       sim.placeDrawnCard(card.id);
+      completeOnboarding('pullCard');
+      holdCoachDuringMotion(450);
       audio.playCardSlide(0.7);
-      showToast('Drew card — tap to hold, sideways flick to flip', 2400);
+      if (!isOnboardingActive()) {
+        showToast('Drew card — tap to inspect, sideways flick to flip', 2400);
+      }
       updateHud();
     },
 
@@ -775,10 +828,12 @@ async function initPrototype() {
       const card = model.pickFromFan(cardId, { hold: false, faceUp: false });
       if (!card) return;
       sim.placeDrawnCard(card.id);
-      completeOnboarding('fanPick');
+      completeOnboarding('pullCard');
+      completeOnboarding('fan');
+      holdCoachDuringMotion(450);
       audio.playCardSlide(0.65);
       if (!isOnboardingActive()) {
-        showToast('Picked card from fan — tap to hold, sideways flick to flip', 2400);
+        showToast('Picked card from fan — tap to inspect, sideways flick to flip', 2400);
       }
       updateHud();
     },
@@ -787,7 +842,9 @@ async function initPrototype() {
       const card = model.flipCard(cardId);
       if (!card) return;
       sim.triggerFlipAnimation(card.id);
-      completeOnboarding('flipCard');
+      if (card.faceUp) {
+        completeOnboarding('inspectCard');
+      }
       audio.playCardFlip();
       if (card.faceUp) {
         showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2400);
@@ -830,6 +887,7 @@ async function initPrototype() {
       const count = model.gatherAllToDeck();
       sim.setHoveredFanIndex(-1);
       completeOnboarding('gather');
+      holdCoachDuringMotion(520);
       if (!isOnboardingActive()) {
         showToast(`Gathered all ${count} cards into the deck`, 1800);
       }
@@ -868,7 +926,11 @@ async function initPrototype() {
 
     onStateChange(msg) {
       if (msg === 'Picked card from fan' || msg === 'Placed fanned card on table') {
-        completeOnboarding('fanPick');
+        completeOnboarding('pullCard');
+        completeOnboarding('fan');
+      }
+      if (msg === 'Drew card onto table') {
+        completeOnboarding('pullCard');
       }
       if (msg && !isOnboardingActive()) showToast(msg, 2200);
       updateHud();
@@ -1105,11 +1167,11 @@ async function initPrototype() {
       return;
     }
     if (current.scene === 'fan-pick' && model.isFanned) {
-      completeOnboarding('fanPick');
+      completeOnboarding('fan');
       actions.toggleFan(false);
       return;
     }
-    if (current.scene === 'card-orbit' && sim.isInspectingCard) {
+    if ((current.scene === 'card-tilt' || current.scene === 'card-tap-hold') && sim.isInspectingCard) {
       completeOnboarding('inspectCard');
       actions.inspectCard(null);
       return;
@@ -1223,6 +1285,7 @@ async function initPrototype() {
     if (model.jumperAirIds.length !== lastJumperAirCount) {
       if (model.jumperAirIds.length < lastJumperAirCount) {
         audio.playCardLand(false);
+        holdCoachDuringMotion(450);
       }
       lastJumperAirCount = model.jumperAirIds.length;
       updateHud();

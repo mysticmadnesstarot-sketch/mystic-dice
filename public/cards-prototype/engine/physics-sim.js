@@ -111,6 +111,7 @@ export class DeckPhysicsSim {
     this.inspectOrbit = {
       quat: [0, 0, 0, 1],
       targetQuat: [0, 0, 0, 1],
+      targetPitch: 0, // bounded up/down tilt around viewer-facing X axis (±0.64 rad ≈ ±37°)
       vyaw: 0,
       vpitch: 0,
       dragging: false,
@@ -275,12 +276,21 @@ export class DeckPhysicsSim {
 
     this.inspectOrbit.quat = startQ;
     this.inspectOrbit.targetQuat = startQ;
+    this.inspectOrbit.targetPitch = 0;
     this.inspectOrbit.vyaw = 0;
     this.inspectOrbit.vpitch = 0;
     this.inspectOrbit.dragging = false;
     this.inspectOrbit.zoom = 1;
     this.inspectOrbit.targetZoom = 1;
     this.inspectOrbit.snap = null;
+  }
+
+  _buildInspectTiltQuat(card, pitchOffset = 0) {
+    const tiltRx = this.getInspectCardPose().rx;
+    const clampedPitch = clamp(pitchOffset, -0.64, 0.64);
+    const baseQ = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
+    const tiltQ = quatFromAxisAngle(1, 0, 0, tiltRx + clampedPitch);
+    return quatNormalize(quatMultiply(tiltQ, baseQ));
   }
 
   /**
@@ -293,6 +303,7 @@ export class DeckPhysicsSim {
     if (!card) return;
 
     this.inspectOrbit.dragging = false;
+    this.inspectOrbit.targetPitch = 0;
     this.inspectOrbit.vyaw = 0;
     this.inspectOrbit.vpitch = 0;
 
@@ -334,21 +345,54 @@ export class DeckPhysicsSim {
   }
 
   /**
-   * Applies screen-space trackball delta around world +Y (horizontal swipe) and
-   * world +X (vertical swipe) so the surface facing the viewer ALWAYS moves with your finger
-   * regardless of whether the card is face-up, face-down, or upside-down!
+   * Tilts the held card smoothly up and down within a comfortable physical limit (±37°),
+   * keeping the card oriented squarely toward the reader with no disorienting sideways roll.
    */
-  rotateInspectOrbit(dYaw, dPitch, dtSec = 0.016) {
+  rotateInspectOrbit(_dYaw, dPitch, dtSec = 0.016) {
     if (!this.inspectedCardId) return;
+    const card = this.model.getCard(this.inspectedCardId);
+    if (!card) return;
     this.inspectOrbit.snap = null;
     this.inspectOrbit.dragging = true;
-    const qYaw = quatFromAxisAngle(0, 1, 0, dYaw);
-    const qPitch = quatFromAxisAngle(1, 0, 0, dPitch);
-    const stepQ = quatMultiply(qPitch, qYaw);
-    this.inspectOrbit.targetQuat = quatNormalize(quatMultiply(stepQ, this.inspectOrbit.targetQuat));
+    const nextPitch = clamp((this.inspectOrbit.targetPitch || 0) + dPitch, -0.64, 0.64);
+    this.inspectOrbit.targetPitch = nextPitch;
+    this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(card, nextPitch);
     const safeDt = Math.max(0.008, Math.min(0.05, dtSec));
-    this.inspectOrbit.vyaw = clamp(dYaw / safeDt, -11, 11);
-    this.inspectOrbit.vpitch = clamp(dPitch / safeDt, -11, 11);
+    this.inspectOrbit.vyaw = 0;
+    this.inspectOrbit.vpitch = clamp(dPitch / safeDt, -7, 7);
+  }
+
+  /**
+   * Smoothly rotates the held card in-plane (upright <-> sideways <-> reversed)
+   * from either a single-finger circular arc or a two-finger twist gesture.
+   */
+  rotateInspectSpin(deltaRad) {
+    if (!this.inspectedCardId || !deltaRad) return;
+    const card = this.model.getCard(this.inspectedCardId);
+    if (!card) return;
+    this.inspectOrbit.snap = null;
+    this.inspectOrbit.dragging = true;
+    card.tableRotation = ((card.tableRotation + deltaRad) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const distToPi = Math.abs(card.tableRotation - Math.PI);
+    card.reversed = distToPi < Math.PI / 2;
+    this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(card, this.inspectOrbit.targetPitch || 0);
+  }
+
+  /**
+   * Gently squares the held card's in-plane rotation if released within ~14° of
+   * upright (0°), crossed (90° / 270°), or reversed (180°).
+   */
+  settleInspectSpin() {
+    if (!this.inspectedCardId) return;
+    const card = this.model.getCard(this.inspectedCardId);
+    if (!card) return;
+    const step = Math.PI * 0.5;
+    const nearest = Math.round(card.tableRotation / step) * step;
+    if (Math.abs(card.tableRotation - nearest) < 0.24) {
+      card.tableRotation = ((nearest % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      card.reversed = Math.abs(card.tableRotation - Math.PI) < Math.PI / 2;
+      this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(card, this.inspectOrbit.targetPitch || 0);
+    }
   }
 
   endInspectOrbitDrag() {
@@ -395,6 +439,7 @@ export class DeckPhysicsSim {
 
     this.inspectOrbit.snap = null;
     this.inspectOrbit.dragging = false;
+    this.inspectOrbit.targetPitch = 0;
     this.inspectOrbit.vyaw = 0;
     this.inspectOrbit.vpitch = 0;
     this.inspectOrbit.targetQuat = cleanQuat;
@@ -856,19 +901,18 @@ export class DeckPhysicsSim {
         }
       } else {
         if (!this.inspectOrbit.dragging) {
-          const damp = Math.exp(-6.5 * safeDt);
-          const stepYaw = this.inspectOrbit.vyaw * safeDt;
+          const damp = Math.exp(-8.5 * safeDt);
           const stepPitch = this.inspectOrbit.vpitch * safeDt;
-          if (Math.abs(stepYaw) > 1e-4 || Math.abs(stepPitch) > 1e-4) {
-            const qStep = quatMultiply(
-              quatFromAxisAngle(1, 0, 0, stepPitch),
-              quatFromAxisAngle(0, 1, 0, stepYaw)
-            );
-            this.inspectOrbit.targetQuat = quatNormalize(
-              quatMultiply(qStep, this.inspectOrbit.targetQuat)
-            );
+          if (Math.abs(stepPitch) > 1e-4) {
+            const inspectedCard = this.model.getCard(this.inspectedCardId);
+            if (inspectedCard) {
+              const nextPitch = clamp((this.inspectOrbit.targetPitch || 0) + stepPitch, -0.64, 0.64);
+              this.inspectOrbit.targetPitch = nextPitch;
+              this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(inspectedCard, nextPitch);
+              if (Math.abs(nextPitch) >= 0.639) this.inspectOrbit.vpitch = 0;
+            }
           }
-          this.inspectOrbit.vyaw *= damp;
+          this.inspectOrbit.vyaw = 0;
           this.inspectOrbit.vpitch *= damp;
         }
         const rotAlpha = 1 - Math.exp(-26 * safeDt);

@@ -144,6 +144,7 @@ export class DeckGestureController {
 
       const pts = Array.from(this.activePointers.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
       const midX = (pts[0].x + pts[1].x) * 0.5;
       const midY = (pts[0].y + pts[1].y) * 0.5;
 
@@ -156,6 +157,8 @@ export class DeckGestureController {
             ? 'two-hand-shuffle'
             : 'pan-zoom',
         lastDist: Math.max(20, dist),
+        lastAngle: angle,
+        didTwist: false,
         lastMidX: midX,
         lastMidY: midY,
         lastTs: performance.now(),
@@ -183,6 +186,9 @@ export class DeckGestureController {
     // ---------- SINGLE-CARD HOLD / 3D INSPECT VIEW ----------
     if (this.sim.isInspectingCard) {
       const hitInspected = hit && hit.cardId === this.sim.inspectedCardId;
+      const rect = this.canvas.getBoundingClientRect();
+      const centerX = rect.left + rect.width * 0.5;
+      const centerY = rect.top + rect.height * 0.5;
       this.gesture = {
         kind: 'inspect-card',
         cardId: this.sim.inspectedCardId,
@@ -191,6 +197,11 @@ export class DeckGestureController {
         startY: e.clientY,
         lastX: e.clientX,
         lastY: e.clientY,
+        centerX,
+        centerY,
+        lastAngle: Math.atan2(e.clientY - centerY, e.clientX - centerX),
+        accumAngle: 0,
+        dragMode: null, // 'tilt' | 'spin'
         lastTs: performance.now(),
         startTs: performance.now(),
         travelPx: 0,
@@ -302,6 +313,10 @@ export class DeckGestureController {
         lastX: e.clientX,
         lastY: e.clientY,
         startTs: performance.now(),
+        travelPx: 0,
+        lastDirX: 0,
+        lastDirY: 0,
+        reversals: 0,
         cutSplitIndex: Math.floor(this.model.deckIds.length * 0.5),
         cutStartY: e.clientY,
         cutPullX: 0,
@@ -339,6 +354,7 @@ export class DeckGestureController {
       e.preventDefault();
       const pts = Array.from(this.activePointers.values());
       const dist = Math.max(20, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
       const midX = (pts[0].x + pts[1].x) * 0.5;
       const midY = (pts[0].y + pts[1].y) * 0.5;
       const dxMid = midX - this.multi.lastMidX;
@@ -352,6 +368,14 @@ export class DeckGestureController {
         if (Math.abs(zoomFactor - 1) > 0.002) {
           this.sim.zoomInspectBy(zoomFactor);
         }
+        let dAngle = angle - this.multi.lastAngle;
+        while (dAngle > Math.PI) dAngle -= Math.PI * 2;
+        while (dAngle < -Math.PI) dAngle += Math.PI * 2;
+        if (Math.abs(dAngle) > 0.003) {
+          this.multi.didTwist = true;
+          this.sim.rotateInspectSpin(-dAngle);
+        }
+        this.multi.lastAngle = angle;
       } else if (this.multi.mode === 'pan-zoom') {
         const zoomFactor = dist / this.multi.lastDist;
         if (Math.abs(zoomFactor - 1) > 0.002) {
@@ -430,28 +454,60 @@ export class DeckGestureController {
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
     // 0. Holding/inspecting a single card close up:
-    //    Wait ~130ms before entering free 3D orbit so a crisp quick flick (<220ms) cleanly
-    //    flips (sideways) or rotates 180° (up/down), while holding & dragging explores in 3D!
+    //    - Up/down vertical drag -> smooth bounded tilt (±37°)
+    //    - Circular arc drag around card -> smooth 360° in-plane rotation (upright <-> reversed)
+    //    - Tap on card -> instant flip!
     if (g.kind === 'inspect-card') {
       const now = performance.now();
       const dx = e.clientX - g.lastX;
       const dy = e.clientY - g.lastY;
       const dtSec = Math.max(0.008, (now - g.lastTs) / 1000);
+      const curAngle = Math.atan2(e.clientY - g.centerY, e.clientX - g.centerX);
+      let dAngle = curAngle - g.lastAngle;
+      while (dAngle > Math.PI) dAngle -= Math.PI * 2;
+      while (dAngle < -Math.PI) dAngle += Math.PI * 2;
+
       g.travelPx += Math.hypot(dx, dy);
       g.lastX = e.clientX;
       g.lastY = e.clientY;
+      g.lastAngle = curAngle;
       g.lastTs = now;
 
       const elapsed = now - g.startTs;
-      if (!g.orbiting && g.travelPx > 6 && elapsed > 130) {
+      if (!g.orbiting && g.travelPx > 12 && (elapsed > 125 || g.travelPx > 28)) {
         g.orbiting = true;
+        const rFromCenter = Math.hypot(e.clientX - g.centerX, e.clientY - g.centerY);
+        const absDx = Math.abs(dxTotal);
+        const absDy = Math.abs(dyTotal);
+        // Horizontal / curved arc away from dead-center enters circular spin;
+        // clean up/down vertical motion enters bounded up/down tilt!
+        if (rFromCenter > 36 && absDx >= absDy * 0.72) {
+          g.dragMode = 'spin';
+        } else {
+          g.dragMode = 'tilt';
+        }
       }
+
       if (g.orbiting) {
-        // Screen-space trackball:
-        // +dx (swipe right) -> +angle around +Y (front face moves RIGHT with your finger)
-        // +dy (swipe down)  -> +angle around +X (front face moves DOWN with your finger)
-        this.sim.rotateInspectOrbit(dx * 0.011, dy * 0.011, dtSec);
-        this.canvas.style.cursor = 'grabbing';
+        const rFromCenter = Math.hypot(e.clientX - g.centerX, e.clientY - g.centerY);
+        // If user starts curving into a clear circular arc during a drag, seamlessly engage spin
+        if (g.dragMode === 'tilt' && rFromCenter > 42 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          g.accumAngle += Math.abs(dAngle);
+          if (g.accumAngle > 0.16) {
+            g.dragMode = 'spin';
+          }
+        }
+
+        if (g.dragMode === 'spin') {
+          if (rFromCenter > 18) {
+            this.sim.rotateInspectSpin(-dAngle);
+          }
+          this.canvas.style.cursor = 'grabbing';
+        } else {
+          // Bounded up/down pitch tilt only (smooth physical inspection tilt toward the light)
+          this.sim.rotateInspectOrbit(0, dy * 0.0095, dtSec);
+          this.canvas.style.cursor = 'ns-resize';
+        }
       }
       return;
     }
@@ -564,20 +620,40 @@ export class DeckGestureController {
     }
 
     // 4. Table-deck pending (before hold-cut triggers):
-    //    - Crisp horizontal sweep across a resting stacked deck sweeps out a 3D ribbon fan!
-    //    - Pulling downward / steady drag draws the top card straight into hand for placement.
+    //    - Rubbing back & forth (or rubbing upward) on the resting deck automatically lifts it
+    //      into In-Hand mode and begins calm shuffling with ZERO jumpers flying out!
+    //    - Crisp horizontal sweep spreads a 3D ribbon fan!
+    //    - Steady downward pull off the deck draws the top card straight into hand for placement.
     if (g.kind === 'table-deck-pending') {
+      const now = performance.now();
+      const stepDx = e.clientX - g.lastX;
+      const stepDy = e.clientY - g.lastY;
+      const stepDist = Math.hypot(stepDx, stepDy);
+      g.travelPx = (g.travelPx || 0) + stepDist;
       g.lastX = e.clientX;
       g.lastY = e.clientY;
-      if (distTotal > 14) {
+
+      if (Math.abs(stepDy) > 6) {
+        const dirY = Math.sign(stepDy);
+        if (g.lastDirY !== 0 && dirY !== g.lastDirY) g.reversals += 1;
+        g.lastDirY = dirY;
+      }
+      if (Math.abs(stepDx) > 9) {
+        const dirX = Math.sign(stepDx);
+        if (g.lastDirX !== 0 && dirX !== g.lastDirX) g.reversals += 1;
+        g.lastDirX = dirX;
+      }
+
+      if (distTotal > 14 || g.travelPx > 20) {
         this._clearHoldCutTimer();
-        const elapsed = performance.now() - g.startTs;
+        const elapsed = now - g.startTs;
         const canRibbonSpread =
           g.sourceZone === CARD_ZONES.IN_DECK &&
           !this.model.isCutOpen &&
           this.model.deckIds.length >= 2;
         const isHorizontalSweep =
           canRibbonSpread &&
+          g.reversals === 0 &&
           Math.abs(dxTotal) > Math.abs(dyTotal) * 1.75 &&
           Math.abs(dyTotal) < 38;
 
@@ -589,13 +665,62 @@ export class DeckGestureController {
           return;
         }
 
-        // Wait briefly during a fast horizontal sweep so it can finish opening the fan
-        // instead of grabbing a single card prematurely
+        // Rubbing back & forth on the resting deck (or upward rub) seamlessly lifts into In-Hand
+        // and starts calm shuffling immediately — skipping the extra tap, with no jumpers!
+        const isRubbingDeck =
+          !this.model.isCutOpen &&
+          this.model.deckIds.length >= 2 &&
+          ((g.reversals >= 1 && g.travelPx > 22) ||
+            (dyTotal < -26 && Math.abs(dyTotal) > Math.abs(dxTotal) * 1.15));
+
+        if (isRubbingDeck) {
+          this._clearPendingDeckTap();
+          this.actions.enterInHandFromRub();
+          const axisLen = Math.hypot(stepDx, -stepDy) || 1;
+          const ax = stepDist > 2 ? Math.abs(stepDx) / axisLen : 0;
+          const ay = stepDist > 2 ? Math.abs(stepDy) / axisLen : 1;
+          this.gesture = {
+            kind: 'inhand-deck',
+            startedOnDeck: true,
+            startX: g.startX,
+            startY: g.startY,
+            lastX: e.clientX,
+            lastY: e.clientY,
+            startTs: g.startTs,
+            lastTs: now,
+            lastDirY: g.lastDirY,
+            lastDirX: g.lastDirX,
+            axisX: ax,
+            axisY: ay,
+            reversals: Math.max(1, g.reversals),
+            recentSamples: [{ ts: now, dist: g.travelPx }],
+            recentReversals: [now],
+            travelPx: g.travelPx,
+            smoothedSpeed: 400,
+            lastBurstTs: 0,
+            lastCheckTs: now,
+            nextJumperAllowedTs: now + 999999,
+            suppressJumpers: true,
+            isShuffling: true,
+            shuffledDuringDrag: false,
+          };
+          this.model.setShuffleActive(true);
+          this.sim.setLiveScrub(0, 0.28, 0.25, ax, ay);
+          this.canvas.style.cursor = 'ns-resize';
+          return;
+        }
+
+        // Wait briefly during fast horizontal sweep or early deck touch so rub/fan don't trigger a draw
         if (isHorizontalSweep && elapsed < 220) {
           return;
         }
 
-        // Pull off top into held state for direct placement on the table
+        // Clean downward pull off the deck draws the top card into hand for table placement
+        const isDownwardDraw = dyTotal > 44 && Math.abs(dyTotal) > Math.abs(dxTotal) * 1.1 && g.reversals === 0;
+        if (!isDownwardDraw) {
+          return;
+        }
+
         const sourceList =
           g.sourceZone === CARD_ZONES.CUT_PILE && this.model.cutPileIds.length > 0
             ? this.model.cutPileIds
@@ -738,7 +863,7 @@ export class DeckGestureController {
       this.actions.gentleShuffle({ silent: true, axisX: tracker.axisX, axisY: tracker.axisY });
     }
 
-    if (speedNorm < 0.45 || recentRevCount < 2) {
+    if (tracker.suppressJumpers || speedNorm < 0.45 || recentRevCount < 2) {
       return;
     }
 
@@ -782,6 +907,10 @@ export class DeckGestureController {
     if (wasTwoFingers && this.multi) {
       const elapsed = performance.now() - this.twoFingerDownTs;
       const wasQuickTwoTap = elapsed < 260 && this.twoFingerMovedPx < 24;
+      if (this.multi.mode === 'inspect-zoom' && this.multi.didTwist) {
+        this.sim.settleInspectSpin();
+        this.actions.onSelectionChange();
+      }
       if (this.multi.didShuffle) {
         this.model.setShuffleActive(false);
         this.sim.setLiveScrub(0, 0, 0);
@@ -814,39 +943,38 @@ export class DeckGestureController {
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
     // 0. Holding/inspecting a single card close up:
-    //    - Quick crisp sideways flick -> clean 180° Flip right in front of you
-    //    - Quick crisp up/down flick  -> clean 180° Rotate (upright <-> reversed)
-    //    - Hold & drag                -> smooth 3D screen-space trackball exploration
-    //    - Stationary tap outside     -> Put Down cleanly onto the table
+    //    - Single tap ON card         -> Flip immediately (face-down <-> face-up)
+    //    - Quick crisp sideways flick -> Flip cleanly in flick direction
+    //    - Drag up / down             -> Bounded up/down 3D tilt (±37°)
+    //    - Tap OUTSIDE card           -> Put Down cleanly onto the table
     if (g.kind === 'inspect-card') {
       const elapsed = Math.max(16, performance.now() - g.startTs);
       const avgSpeed = (distTotal / elapsed) * 1000;
-      const isQuickFlick = !g.orbiting && distTotal > 36 && elapsed < 225 && avgSpeed > 340;
+      const isQuickSideFlip =
+        !g.orbiting &&
+        distTotal > 36 &&
+        Math.abs(dxTotal) >= Math.abs(dyTotal) &&
+        elapsed < 225 &&
+        avgSpeed > 340;
 
-      if (isQuickFlick) {
-        if (Math.abs(dxTotal) >= Math.abs(dyTotal)) {
-          this.actions.flipInspectedCard(Math.sign(dxTotal) || 1);
-        } else {
-          this.actions.rotateInspectedCard180(Math.sign(dyTotal) || 1);
-        }
+      if (isQuickSideFlip) {
+        this.actions.flipInspectedCard(Math.sign(dxTotal) || 1);
         return;
       }
 
       this.sim.endInspectOrbitDrag();
-      if (g.orbiting && g.travelPx > 28 && typeof this.actions.onInspectCardExplored === 'function') {
+      if (g.dragMode === 'spin') {
+        this.sim.settleInspectSpin();
+        this.actions.onSelectionChange();
+      }
+      if (g.orbiting && g.travelPx > 22 && typeof this.actions.onInspectCardExplored === 'function') {
         this.actions.onInspectCardExplored();
       }
       if (g.travelPx < 14) {
         if (!g.startedOnCard) {
           this.actions.inspectCard(null);
         } else {
-          const now = performance.now();
-          if (now - this.lastInspectTapTs < 340) {
-            this.lastInspectTapTs = 0;
-            this.actions.resetInspectedCardPose();
-          } else {
-            this.lastInspectTapTs = now;
-          }
+          this.actions.flipInspectedCard(1);
         }
       }
       return;
