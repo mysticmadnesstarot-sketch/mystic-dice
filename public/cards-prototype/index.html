@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=16" />
+    <link rel="stylesheet" href="./styles.css?v=17" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -119,6 +119,67 @@
           <li><strong>Bottom thumb buttons:</strong> Center button pulls the top card (or throws down while In-Hand); <strong>Shuffle</strong> just to its right unfolds <em>Pick Up, Bridge, Agitate, Cut, Fan</em> (tap or press &amp; hold); <strong>Gather</strong> in the bottom-right gathers all cards (press &amp; hold for <em>Reset</em>; turns into <em>Set Down</em> while In-Hand).</li>
         </ul>
       </section>
+
+      <!-- Illustrated animated hand + arrow gesture coach (zero external assets, pointer-events: none) -->
+      <div class="gesture-coach" id="gesture-coach" hidden aria-hidden="true">
+        <!-- 1. Table deck: tap to pick up + sweep horizontally to fan -->
+        <div class="coach-scene" data-scene="deck" hidden>
+          <svg class="coach-svg" viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tap ripple ring -->
+            <circle class="coach-ripple" cx="110" cy="64" r="16" stroke="currentColor" stroke-width="2.2" />
+            <!-- Curved horizontal fan-sweep arrow -->
+            <path class="coach-arrow" d="M 38 74 Q 110 42 182 74" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 7" />
+            <path class="coach-arrowhead" d="M 168 58 L 184 74 L 164 81" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Animated pointing hand -->
+            <g class="coach-hand coach-hand-deck">
+              <path d="M108 66 V95 C108 98 104 99 102 97 L96 90 C93 87 88 91 91 95 L103 114 C106 119 111 122 117 122 H128 C135 122 140 116 140 109 V93 C140 89 136 86 133 88 V86 C133 82 128 80 125 83 V82 C125 78 120 76 117 79 V66 C117 61 108 61 108 66 Z" fill="rgba(255,255,255,0.16)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 2. In-Hand deck: vertical back-and-forth shuffle arrows + gliding hand -->
+        <div class="coach-scene" data-scene="inhand" hidden>
+          <svg class="coach-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Large vertical bidirectional motion arrow -->
+            <path class="coach-arrow" d="M 100 28 L 100 184" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="7 8" />
+            <path class="coach-arrowhead" d="M 84 44 L 100 26 L 116 44" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="coach-arrowhead" d="M 84 168 L 100 186 L 116 168" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Animated hand gliding up & down -->
+            <g class="coach-hand coach-hand-inhand">
+              <circle cx="100" cy="100" r="10" fill="rgba(255,255,255,0.22)" />
+              <path d="M97 98 V127 C97 130 93 131 91 129 L85 122 C82 119 77 123 80 127 L92 146 C95 151 100 154 106 154 H117 C124 154 129 148 129 141 V125 C129 121 125 118 122 120 V118 C122 114 117 112 114 115 V114 C114 110 109 108 106 111 V98 C106 93 97 93 97 98 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 3. Table card: crisp sideways flip arrow + flicking hand -->
+        <div class="coach-scene" data-scene="tableCard" hidden>
+          <svg class="coach-svg" viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bold horizontal flip arc arrow -->
+            <path class="coach-arrow" d="M 38 70 Q 110 38 182 70" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" />
+            <path class="coach-arrowhead" d="M 166 53 L 184 70 L 163 77" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Animated hand flicking left-to-right -->
+            <g class="coach-hand coach-hand-flip">
+              <circle cx="72" cy="64" r="9" fill="rgba(255,255,255,0.22)" />
+              <path d="M69 64 V93 C69 96 65 97 63 95 L57 88 C54 85 49 89 52 93 L64 112 C67 117 72 120 78 120 H89 C96 120 101 114 101 107 V91 C101 87 97 84 94 86 V84 C94 80 89 78 86 81 V80 C86 76 81 74 78 77 V64 C78 59 69 59 69 64 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- 4. Held 3D card: orbital 3D rotation arrow + orbiting hand -->
+        <div class="coach-scene" data-scene="inspect" hidden>
+          <svg class="coach-svg" viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 3D orbital ellipse arc with arrowheads -->
+            <path class="coach-arrow" d="M 34 86 C 34 52 186 52 186 86 C 186 116 74 120 44 102" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 7" />
+            <path class="coach-arrowhead" d="M 171 74 L 187 86 L 172 99" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Animated hand tracing 3D orbit -->
+            <g class="coach-hand coach-hand-orbit">
+              <circle cx="110" cy="76" r="9" fill="rgba(255,255,255,0.22)" />
+              <path d="M107 76 V105 C107 108 103 109 101 107 L95 100 C92 97 87 101 90 105 L102 124 C105 129 110 132 116 132 H127 C134 132 139 126 139 119 V103 C139 99 135 96 132 98 V96 C132 92 127 90 124 93 V92 C124 88 119 86 116 89 V76 C116 71 107 71 107 76 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+      </div>
 
       <div class="onboarding-pill" id="onboarding-pill" hidden role="status" aria-live="polite">
         <span class="onboard-pulse" aria-hidden="true"></span>
@@ -251,6 +312,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=16"></script>
+    <script type="module" src="./app.js?v=17"></script>
   </body>
 </html>

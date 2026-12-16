@@ -903,11 +903,6 @@ export class DeckPhysicsSim {
     // 1. Main deck stack (on table OR lifted In-Hand!)
     const deckAnchor = this.getDeckAnchor();
     const handPose = this.getInHandPose();
-    const baseDeckX = lerp(deckAnchor.x, handPose.x, this.handLift);
-    const baseDeckY = lerp(deckAnchor.y, handPose.y, this.handLift);
-    const baseDeckZ = lerp(0, handPose.z, this.handLift);
-    const baseDeckRx = lerp(0, handPose.rx, this.handLift);
-
     const deckLen = this.model.deckIds.length;
     const animP = this.shuffleAnim.active
       ? clamp(this.shuffleAnim.elapsed / this.shuffleAnim.duration, 0, 1)
@@ -916,24 +911,41 @@ export class DeckPhysicsSim {
     const isAggro = this.shuffleAnim.mode === 'aggressive' || scrubEnergy > 0.56;
     const isBridge = this.shuffleAnim.active && this.shuffleAnim.mode === 'bridge';
 
+    // During a Bridge shuffle, smoothly level the 3/4 handheld tilt so the horizontal arch stays crisp
+    const bridgeLevel = isBridge
+      ? Math.sin(clamp(animP / 0.14, 0, 1) * Math.PI * 0.5) *
+        (1 - clamp((animP - 0.88) / 0.12, 0, 1))
+      : 0;
+
+    const baseDeckX = lerp(deckAnchor.x, handPose.x, this.handLift);
+    const baseDeckY = lerp(deckAnchor.y, handPose.y, this.handLift);
+    const baseDeckZ = lerp(0, handPose.z, this.handLift);
+    const baseDeckRx = lerp(0, handPose.rx || 0, this.handLift);
+    const baseDeckRy = lerp(0, (handPose.ry || 0) * (1 - bridgeLevel), this.handLift);
+    const baseDeckRz = lerp(0, (handPose.rz || 0) * (1 - bridgeLevel), this.handLift);
+
+    // Exact local basis (uX, uY, uZ) for R = Rz(baseDeckRz) * Ry(baseDeckRy) * Rx(baseDeckRx)
+    // so every card in the 3/4 rotated & tilted In-Hand stack sits strictly parallel with zero clipping!
+    const cx = Math.cos(baseDeckRx), sx = Math.sin(baseDeckRx);
+    const cy = Math.cos(baseDeckRy), sy = Math.sin(baseDeckRy);
+    const cz = Math.cos(baseDeckRz), sz = Math.sin(baseDeckRz);
+    const uxX = cz * cy,                  uxY = sz * cy,                  uxZ = -sy;
+    const uyX = cz * sy * sx - sz * cx,   uyY = sz * sy * sx + cz * cx,   uyZ = cy * sx;
+    const uzX = cz * sy * cx + sz * sx,   uzY = sz * sy * cx - cz * sx,   uzZ = cy * cx;
+    const cosRx = cx;
+
     for (let i = 0; i < deckLen; i++) {
       const id = this.model.deckIds[i];
       const b = this.bodies.get(id);
       if (!b) continue;
 
-      // Stack cards strictly along the deck's tilted local normal (0, -sin(rx), cos(rx))
-      // and apply jitterY along its local tangent (0, cos(rx), sin(rx)) so adjacent
-      // cards stay parallel and never interpenetrate when tilted In-Hand.
       const stackOffset = CARD_T * 0.5 + i * CARD_T;
-      const sinRx = Math.sin(baseDeckRx);
-      const cosRx = Math.cos(baseDeckRx);
-
-      let tx = baseDeckX + b.jitterX;
-      let ty = baseDeckY - sinRx * stackOffset + b.jitterY * cosRx;
-      let tz = baseDeckZ + cosRx * stackOffset + b.jitterY * sinRx;
+      let tx = baseDeckX + uzX * stackOffset + uxX * b.jitterX + uyX * b.jitterY;
+      let ty = baseDeckY + uzY * stackOffset + uxY * b.jitterX + uyY * b.jitterY;
+      let tz = baseDeckZ + uzZ * stackOffset + uxZ * b.jitterX + uyZ * b.jitterY;
       let trx = baseDeckRx;
-      let tryAng = 0;
-      let trz = b.jitterRz;
+      let tryAng = baseDeckRy;
+      let trz = baseDeckRz + b.jitterRz;
       let tbend = 0;
 
       // Live-depth Cut Seam visualization on resting deck

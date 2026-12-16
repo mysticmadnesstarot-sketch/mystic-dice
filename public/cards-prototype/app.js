@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=16';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=16';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=16';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=16';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=16';
-import { DeckGestureController } from './input/gesture-controller.js?v=16';
-import { MotionShakeController } from './input/motion-sensor.js?v=16';
-import { CardAudioEngine } from './audio/card-audio.js?v=16';
+import { loadDeckManifest } from './data/deck-registry.js?v=17';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=17';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=17';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=17';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=17';
+import { DeckGestureController } from './input/gesture-controller.js?v=17';
+import { MotionShakeController } from './input/motion-sensor.js?v=17';
+import { CardAudioEngine } from './audio/card-audio.js?v=17';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -46,6 +46,8 @@ async function initPrototype() {
   const btnHelpClose = document.getElementById('btn-help-close');
   const helpPopover = document.getElementById('gesture-help');
 
+  const gestureCoach = document.getElementById('gesture-coach');
+  const coachScenes = Array.from(gestureCoach.querySelectorAll('.coach-scene'));
   const onboardingPill = document.getElementById('onboarding-pill');
   const onboardText = document.getElementById('onboard-text');
   const onboardStep = document.getElementById('onboard-step');
@@ -168,25 +170,32 @@ async function initPrototype() {
 
     if (!active) {
       onboardingPill.hidden = true;
+      gestureCoach.hidden = true;
       return;
     }
 
     const s = model.getSummary();
     const tableTotal = s.onTable + s.jumperAir;
     let prompt = null;
+    let activeScene = null;
 
     if (sim.isInspectingCard && !onboardState.done.inspect) {
       prompt = 'Drag to spin in 3D · Flick to flip · Double-tap to square';
+      activeScene = 'inspect';
     } else if (sim.isInHand && !onboardState.done.inhand) {
       prompt = 'Swipe back & forth to shuffle · Quick flick throws a card';
+      activeScene = 'inhand';
     } else if (!sim.isInHand && !sim.isInspectingCard && tableTotal > 0 && !onboardState.done.tableCard) {
       prompt = 'Sideways flick flips a card · Tap a card to hold in 3D';
+      activeScene = 'tableCard';
     } else if (!sim.isInHand && !sim.isInspectingCard && !onboardState.done.deck) {
       prompt = 'Tap the deck to pick it up · Sweep across to fan';
+      activeScene = 'deck';
     }
 
     if (!prompt) {
       onboardingPill.hidden = true;
+      gestureCoach.hidden = true;
       return;
     }
 
@@ -194,6 +203,10 @@ async function initPrototype() {
     onboardText.textContent = prompt;
     onboardStep.textContent = `${Math.min(ONBOARD_MILESTONES.length, completedCount + 1)}/${ONBOARD_MILESTONES.length}`;
     onboardingPill.hidden = false;
+    gestureCoach.hidden = false;
+    for (const sceneEl of coachScenes) {
+      sceneEl.hidden = sceneEl.dataset.scene !== activeScene;
+    }
 
     const paused =
       toastVisible ||
@@ -201,6 +214,7 @@ async function initPrototype() {
       !settingsPopover.hidden ||
       !helpPopover.hidden;
     onboardingPill.classList.toggle('is-paused', paused);
+    gestureCoach.classList.toggle('is-paused', paused);
   }
 
   function showToast(msg, durationMs = 2600) {

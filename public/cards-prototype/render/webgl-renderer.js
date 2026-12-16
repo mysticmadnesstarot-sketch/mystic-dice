@@ -722,18 +722,22 @@ export class WebGLDeckRenderer {
     const aspectSafe = Math.max(0.42, this.aspect);
 
     // Desired distance from eye for consistent viewport proportion regardless of table zoom
-    const handEyeDist = Math.min(dist * 0.82, Math.max(7.2, 2.55 / (0.689 * aspectSafe)));
+    // (slightly extra portrait clearance so the ~27° 3/4 rotated deck never clips the left edge)
+    const handEyeDist = Math.min(dist * 0.85, Math.max(7.2, 2.95 / (0.689 * aspectSafe)));
     const inspectEyeDist = Math.min(
       dist * 0.85,
       Math.max(2.6, Math.max(6.2, 2.30 / (0.689 * aspectSafe)) / inspectZoom)
     );
 
-    // Subtle upward/screen-center balance so bottom pills never crowd the held object
+    // Held deck sits slightly rotated (~27°) and tilted in 3/4 view so the reader clearly sees
+    // the full 78-card stack thickness along the bottom & side edges in hand!
     const inHandPose = {
-      x: this.eyePos[0] + fx * handEyeDist,
-      y: this.eyePos[1] + fy * handEyeDist + 0.06,
-      z: Math.max(1.8, this.eyePos[2] + fz * handEyeDist - 0.36),
-      rx: pitch * 0.72,
+      x: this.eyePos[0] + fx * handEyeDist + 0.08,
+      y: this.eyePos[1] + fy * handEyeDist + 0.08,
+      z: Math.max(1.8, this.eyePos[2] + fz * handEyeDist - 0.34),
+      rx: pitch * 0.24,
+      ry: -0.24,
+      rz: -0.47,
     };
     const inspectPose = {
       x: this.eyePos[0] + fx * inspectEyeDist,

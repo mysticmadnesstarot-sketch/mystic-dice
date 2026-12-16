@@ -330,6 +330,185 @@ body {
   opacity: 0;
 }
 
+/* Illustrated animated hand + arrow gesture coach overlay (zero external assets) */
+.gesture-coach {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.28s ease;
+}
+
+.gesture-coach[hidden] {
+  display: none;
+}
+
+.gesture-coach.is-paused {
+  opacity: 0;
+}
+
+.coach-scene {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.94);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.42));
+}
+
+.coach-scene[hidden] {
+  display: none;
+}
+
+.coach-scene[data-scene="deck"] {
+  top: 23%;
+}
+
+.coach-scene[data-scene="inhand"] {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.coach-scene[data-scene="tableCard"] {
+  top: 56%;
+  transform: translate(-50%, -50%);
+}
+
+.coach-scene[data-scene="inspect"] {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.coach-svg {
+  width: min(210px, 56vw);
+  height: auto;
+  overflow: visible;
+}
+
+.coach-arrow {
+  opacity: 0.72;
+}
+
+.coach-arrowhead {
+  opacity: 0.86;
+}
+
+.coach-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coach-tap-ripple 2.8s ease-out infinite;
+}
+
+.coach-hand-deck {
+  animation: coach-deck-motion 2.8s cubic-bezier(0.42, 0, 0.24, 1) infinite;
+}
+
+.coach-hand-inhand {
+  animation: coach-inhand-motion 1.85s ease-in-out infinite;
+}
+
+.coach-hand-flip {
+  animation: coach-flip-motion 2.1s cubic-bezier(0.22, 0.9, 0.3, 1) infinite;
+}
+
+.coach-hand-orbit {
+  animation: coach-orbit-motion 2.8s ease-in-out infinite;
+}
+
+@keyframes coach-tap-ripple {
+  0%, 10% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  20% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  42%, 100% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+}
+
+@keyframes coach-deck-motion {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 8px) scale(0.95);
+  }
+  12% {
+    opacity: 0.95;
+    transform: translate(0px, 0px) scale(1);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(0px, 2px) scale(0.92);
+  }
+  34% {
+    opacity: 0.95;
+    transform: translate(-44px, 6px) scale(0.98);
+  }
+  72% {
+    opacity: 0.95;
+    transform: translate(54px, 4px) scale(0.98);
+  }
+  88%, 100% {
+    opacity: 0;
+    transform: translate(62px, 10px) scale(0.94);
+  }
+}
+
+@keyframes coach-inhand-motion {
+  0%, 100% {
+    opacity: 0.92;
+    transform: translate(0px, -42px);
+  }
+  50% {
+    opacity: 0.98;
+    transform: translate(0px, 42px);
+  }
+}
+
+@keyframes coach-flip-motion {
+  0% {
+    opacity: 0;
+    transform: translate(-18px, 6px) rotate(-6deg);
+  }
+  16% {
+    opacity: 0.96;
+    transform: translate(-18px, 0px) rotate(-4deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(92px, -4px) rotate(10deg);
+  }
+  80%, 100% {
+    opacity: 0;
+    transform: translate(106px, 4px) rotate(12deg);
+  }
+}
+
+@keyframes coach-orbit-motion {
+  0% {
+    opacity: 0.85;
+    transform: translate(-52px, 4px);
+  }
+  25% {
+    opacity: 0.98;
+    transform: translate(0px, -18px);
+  }
+  50% {
+    opacity: 0.98;
+    transform: translate(54px, 4px);
+  }
+  75% {
+    opacity: 0.92;
+    transform: translate(0px, 20px);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate(-52px, 4px);
+  }
+}
+
 /* Contextual self-dismissing gesture onboarding whisper */
 .onboarding-pill {
   position: absolute;
@@ -991,6 +1170,12 @@ body {
   .toast-hint,
   .onboarding-pill,
   .onboard-pulse,
+  .gesture-coach,
+  .coach-ripple,
+  .coach-hand-deck,
+  .coach-hand-inhand,
+  .coach-hand-flip,
+  .coach-hand-orbit,
   .intensity-fill {
     transition: none;
     animation: none;
