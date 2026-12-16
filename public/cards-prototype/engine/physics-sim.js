@@ -301,26 +301,34 @@ export class DeckPhysicsSim {
     const sign = dirSign >= 0 ? 1 : -1;
     const tiltRx = this.getInspectCardPose().rx;
 
-    // Axis in world space:
-    // - 'flip': world +Y (sideways flip right/left in direction of flick)
-    // - 'rotate180': tilted card-plane normal (0, -sin(tiltRx), cos(tiltRx)) so it turns cleanly in-plane!
+    // Axis in world space aligned strictly with the held card's tilted plane so flipping or
+    // rotating NEVER pitches the card upward or snaps at the end of the turn:
+    // - 'flip': tilted vertical spine (0, cos(tiltRx), sin(tiltRx))
+    // - 'rotate180' / 'rotate90': tilted plane normal (0, -sin(tiltRx), cos(tiltRx))
     const axis =
       kind === 'flip'
-        ? [0, 1, 0]
+        ? [0, Math.cos(tiltRx), Math.sin(tiltRx)]
         : [0, -Math.sin(tiltRx), Math.cos(tiltRx)];
 
-    // Compute exact clean end quaternion from the updated logical card state
+    const totalAngle = sign * (kind === 'rotate90' ? Math.PI / 2 : Math.PI);
+
+    // Compute exact clean end quaternion from the updated logical card state, plus the
+    // exact pre-rotated start quaternion so even flicking from a wild 3D orbit blends
+    // seamlessly into endQuat with zero snap!
     const endBase = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
     const tiltToViewer = quatFromAxisAngle(1, 0, 0, tiltRx);
     const endQuat = quatNormalize(quatMultiply(tiltToViewer, endBase));
+    const invFullTurn = quatFromAxisAngle(axis[0], axis[1], axis[2], -totalAngle);
+    const alignedStartQuat = quatNormalize(quatMultiply(invFullTurn, endQuat));
 
     this.inspectOrbit.snap = {
       elapsed: 0,
       duration: this.reducedMotion ? 0.14 : (kind === 'rotate90' ? 0.24 : 0.34),
       startQuat,
+      alignedStartQuat,
       endQuat,
       axis,
-      totalAngle: sign * (kind === 'rotate90' ? Math.PI / 2 : Math.PI),
+      totalAngle,
     };
     this.inspectOrbit.targetQuat = endQuat;
   }
@@ -842,8 +850,9 @@ export class DeckPhysicsSim {
           this.inspectOrbit.targetQuat = s.endQuat;
           this.inspectOrbit.snap = null;
         } else {
+          const blendedBase = quatSlerp(s.startQuat, s.alignedStartQuat, ease);
           const rotQ = quatFromAxisAngle(s.axis[0], s.axis[1], s.axis[2], ease * s.totalAngle);
-          this.inspectOrbit.quat = quatNormalize(quatMultiply(rotQ, s.startQuat));
+          this.inspectOrbit.quat = quatNormalize(quatMultiply(rotQ, blendedBase));
         }
       } else {
         if (!this.inspectOrbit.dragging) {
