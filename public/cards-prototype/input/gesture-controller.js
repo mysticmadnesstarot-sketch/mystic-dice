@@ -142,6 +142,8 @@ export class DeckGestureController {
         lastMidX: midX,
         lastMidY: midY,
         lastTs: performance.now(),
+        recentSamples: [],
+        recentReversals: [],
         smoothedSpeed: 0,
         travelPx: 0,
         reversals: 0,
@@ -178,9 +180,10 @@ export class DeckGestureController {
         lastDirY: 0,
         lastDirX: 0,
         reversals: 0,
+        recentSamples: [], // { ts, dist } rolling window for spike-free true speed
+        recentReversals: [], // timestamps of recent direction reversals
         travelPx: 0,
         smoothedSpeed: 0,
-        peakSpeed: 0,
         lastBurstTs: 0,
         isShuffling: false,
         shuffledDuringDrag: false,
@@ -302,34 +305,33 @@ export class DeckGestureController {
         }
         this.actions.onCameraChange();
       } else if (this.multi.mode === 'two-hand-shuffle') {
-        // Two-handed / two-thumb vertical shuffling in In-Hand mode!
+        // Two-handed / two-thumb vertical shuffling in In-Hand mode (rolling-window speed)
         const now = performance.now();
-        const dtMs = Math.max(8, now - this.multi.lastTs);
         const stepY = Math.abs(pts[0].y - pts[0].lastY) + Math.abs(pts[1].y - pts[1].lastY);
-        const speed = (stepY / dtMs) * 1000;
         this.multi.lastTs = now;
         this.multi.travelPx += stepY;
-        this.multi.smoothedSpeed = this.multi.smoothedSpeed * 0.65 + speed * 0.35;
 
         const avgDy = dyMid;
-        if (Math.abs(avgDy) > 3) {
+        if (Math.abs(avgDy) > 5) {
           const dir = Math.sign(avgDy);
           if (this.multi.lastDirY !== 0 && dir !== this.multi.lastDirY) {
             this.multi.reversals += 1;
+            this.multi.recentReversals.push(now);
           }
           this.multi.lastDirY = dir;
         }
 
+        const { windowSpeed, revCount } = this._recordRollingMotion(this.multi, stepY * 0.65, now);
+        this.multi.smoothedSpeed = windowSpeed;
+
         if (this.multi.travelPx > 26) {
           this.model.setShuffleActive(true);
           this.multi.didShuffle = true;
-          // Speed-only normalization (independent of swipe distance):
-          // < 1150 px/s stays calmly in the gentle zone (0 jumpers)
-          const speedNorm = Math.max(0.1, Math.min(1, this.multi.smoothedSpeed / 2500));
-          const offsetY = Math.max(-1, Math.min(1, avgDy / 26));
+          const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 3900));
+          const offsetY = Math.max(-1, Math.min(1, avgDy / 28));
           const offsetX = Math.max(-1, Math.min(1, (pts[1].x - pts[0].x - 160) / 140));
           this.sim.setLiveScrub(offsetX * 0.45, speedNorm, offsetY);
-          this._maybeTriggerSpeedScaledShuffle(this.multi, speedNorm, now);
+          this._maybeTriggerSpeedScaledShuffle(this.multi, speedNorm, revCount, now);
         }
       }
 
@@ -403,36 +405,42 @@ export class DeckGestureController {
 
     // 3. In-Hand deck interaction:
     //    - Vertical up/down swiping ALWAYS shuffles (never accidentally throws a card!).
-    //    - Speed (not swipe distance) controls calm -> moderate -> fast jumper rate.
-    //    - Deliberate fast horizontal flick (or double-tap) throws the top card down.
+    //    - Rolling 350ms window speed + reversal cadence (immune to 120Hz frame spikes
+    //      and swipe length) controls calm -> moderate -> fast jumper rate.
+    //    - Deliberate crisp horizontal flick (or double-tap / Throw button) throws top card.
     if (g.kind === 'inhand-deck') {
       const now = performance.now();
-      const dtMs = Math.max(8, now - g.lastTs);
       const stepDx = e.clientX - g.lastX;
       const stepDy = e.clientY - g.lastY;
       const stepDist = Math.hypot(stepDx, stepDy);
-      const speedPxPerSec = (stepDist / dtMs) * 1000;
 
       g.travelPx += stepDist;
-      g.smoothedSpeed = g.smoothedSpeed * 0.78 + speedPxPerSec * 0.22;
-      g.peakSpeed = Math.max(g.peakSpeed * 0.94, g.smoothedSpeed);
       g.lastX = e.clientX;
       g.lastY = e.clientY;
       g.lastTs = now;
 
-      if (Math.abs(stepDy) > 6) {
+      if (Math.abs(stepDy) > 7) {
         const dirY = Math.sign(stepDy);
-        if (g.lastDirY !== 0 && dirY !== g.lastDirY) g.reversals += 1;
+        if (g.lastDirY !== 0 && dirY !== g.lastDirY) {
+          g.reversals += 1;
+          g.recentReversals.push(now);
+        }
         g.lastDirY = dirY;
       }
-      if (Math.abs(stepDx) > 8) {
+      if (Math.abs(stepDx) > 10) {
         const dirX = Math.sign(stepDx);
-        if (g.lastDirX !== 0 && dirX !== g.lastDirX) g.reversals += 1;
+        if (g.lastDirX !== 0 && dirX !== g.lastDirX) {
+          g.reversals += 1;
+          g.recentReversals.push(now);
+        }
         g.lastDirX = dirX;
       }
 
-      // Immediately enter shuffle on ANY reversal OR vertical movement (so slow vertical swipes never throw!)
-      const isVerticalMotion = Math.abs(dyTotal) > 16 && Math.abs(dyTotal) >= Math.abs(dxTotal) * 0.85;
+      const { windowSpeed, revCount } = this._recordRollingMotion(g, stepDist, now);
+      g.smoothedSpeed = windowSpeed;
+
+      // Immediately enter shuffle on ANY reversal OR vertical/diagonal motion
+      const isVerticalMotion = Math.abs(dyTotal) > 14 && Math.abs(dyTotal) >= Math.abs(dxTotal) * 0.65;
       if (!g.isShuffling && (g.reversals >= 1 || isVerticalMotion)) {
         g.isShuffling = true;
         this.model.setShuffleActive(true);
@@ -440,15 +448,13 @@ export class DeckGestureController {
       }
 
       if (g.isShuffling) {
-        // Strictly speed-based curve (distance-independent):
-        // Slow (< 1150 px/s -> speedNorm < 0.46) = calm shuffle, ZERO jumpers!
-        // Moderate (1150..1850 px/s -> 0.46..0.74) = occasional jumpers after >= 3 reversals
-        // Fast (> 1850 px/s -> 0.74..1.0) = faster jumper pace
-        const speedNorm = Math.max(0.1, Math.min(1, g.smoothedSpeed / 2500));
-        const offsetX = Math.max(-1, Math.min(1, stepDx / 28));
-        const offsetY = Math.max(-1, Math.min(1, -stepDy / 24));
+        // Wide calm zone (< ~2200 px/s sustained OR < 4 reversals in last 1.2s) = 0% jumpers!
+        // Moderate-fast (~2200..3900+ px/s with rapid back-and-forth) = scaling jumper pace.
+        const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 3900));
+        const offsetX = Math.max(-1, Math.min(1, stepDx / 30));
+        const offsetY = Math.max(-1, Math.min(1, -stepDy / 26));
         this.sim.setLiveScrub(offsetX * 0.35, speedNorm, offsetY);
-        this._maybeTriggerSpeedScaledShuffle(g, speedNorm, now);
+        this._maybeTriggerSpeedScaledShuffle(g, speedNorm, revCount, now);
       }
       return;
     }
@@ -550,16 +556,40 @@ export class DeckGestureController {
   }
 
   /**
-   * Scales shuffle burst pace & jumper probability strictly with swipe SPEED
-   * (never swipe distance):
-   * - Slow (< 0.46, ~1150 px/s) or < 3 reversals: calm Fisher-Yates shuffle, ZERO jumpers.
-   * - Moderate (0.46..0.74): jumpers start popping occasionally (~1050ms..680ms cadence).
-   * - Fast (0.74..1.0): energetic faster jumper pace (~680ms..420ms cadence, bounded).
+   * Computes spike-free rolling-window speed (over last 350ms) and reversal
+   * count (over last 1200ms) so 120Hz touch/trackpad bursts never cause false jumps.
    */
-  _maybeTriggerSpeedScaledShuffle(tracker, speedNorm, now) {
-    if (speedNorm < 0.46 || tracker.reversals < 3) {
+  _recordRollingMotion(tracker, stepDist, now) {
+    tracker.recentSamples.push({ ts: now, dist: stepDist });
+    const speedCutoff = now - 350;
+    while (tracker.recentSamples.length > 0 && tracker.recentSamples[0].ts < speedCutoff) {
+      tracker.recentSamples.shift();
+    }
+    let totalDist = 0;
+    for (let i = 0; i < tracker.recentSamples.length; i++) {
+      totalDist += tracker.recentSamples[i].dist;
+    }
+    // Always divide by the full 0.35s window so short micro-movements stay calm
+    const windowSpeed = totalDist / 0.35;
+
+    const revCutoff = now - 1200;
+    while (tracker.recentReversals.length > 0 && tracker.recentReversals[0] < revCutoff) {
+      tracker.recentReversals.shift();
+    }
+    return { windowSpeed, revCount: tracker.recentReversals.length };
+  }
+
+  /**
+   * Scales shuffle burst pace & jumper probability strictly with sustained
+   * rolling-window SPEED and back-and-forth cadence:
+   * - Calm / Slow (< 0.56 -> ~2180 px/s, OR < 4 reversals in 1.2s): 0% jumpers!
+   * - Moderate-Fast (0.56..0.82): occasional jumpers (~1350ms..820ms cadence).
+   * - Furious (0.82..1.0): brisk jumper pace (~820ms..520ms cadence, bounded).
+   */
+  _maybeTriggerSpeedScaledShuffle(tracker, speedNorm, recentRevCount, now) {
+    if (speedNorm < 0.56 || recentRevCount < 4) {
       // Calm / slow shuffle: smooth logical shuffle without ever popping jumpers
-      if (now - tracker.lastBurstTs > 1100 && tracker.reversals >= 1) {
+      if (now - tracker.lastBurstTs > 1200 && tracker.reversals >= 1) {
         tracker.lastBurstTs = now;
         tracker.shuffledDuringDrag = true;
         this.actions.gentleShuffle({ silent: true });
@@ -567,10 +597,10 @@ export class DeckGestureController {
       return;
     }
 
-    const paceT = (speedNorm - 0.46) / 0.54; // 0..1
-    const cadenceMs = 1050 - paceT * 620; // 1050ms at moderate -> 430ms at peak speed
-    // Map speedNorm cleanly into deck-model intensity [0.45..0.98]
-    const intensity = 0.45 + paceT * 0.53;
+    const paceT = (speedNorm - 0.56) / 0.44; // 0..1
+    const cadenceMs = 1350 - paceT * 820; // 1350ms at moderate-fast -> 530ms at peak agitation
+    // Map cleanly into deck-model jumper intensity [0.44..0.95]
+    const intensity = 0.44 + paceT * 0.51;
     if (now - tracker.lastBurstTs >= cadenceMs) {
       tracker.lastBurstTs = now;
       tracker.shuffledDuringDrag = true;
@@ -639,19 +669,15 @@ export class DeckGestureController {
       return;
     }
 
-    // 3. In-Hand deck release (shuffle finish, deliberate fast sideways flick to throw, or double-tap to throw)
+    // 3. In-Hand deck release (shuffle finish, crisp fast sideways flick to throw, or double-tap to throw)
     if (g.kind === 'inhand-deck') {
       this.model.setShuffleActive(false);
       this.sim.setLiveScrub(0, 0, 0);
 
       if (g.isShuffling) {
+        // Never trigger a surprise jumper after the user stops shuffling
         if (!g.shuffledDuringDrag) {
-          const speedNorm = Math.max(0.2, Math.min(1, g.peakSpeed / 2500));
-          if (speedNorm >= 0.55 && g.reversals >= 3) {
-            this.actions.aggressiveShuffle(speedNorm);
-          } else {
-            this.actions.gentleShuffle();
-          }
+          this.actions.gentleShuffle();
         }
         return;
       }
@@ -659,13 +685,14 @@ export class DeckGestureController {
       const elapsed = Math.max(16, performance.now() - g.startTs);
       const avgSpeed = (distTotal / elapsed) * 1000;
       const isFastSidewaysFlick =
-        Math.abs(dxTotal) > 74 &&
-        Math.abs(dxTotal) > Math.abs(dyTotal) * 1.65 &&
+        g.startedOnDeck &&
+        Math.abs(dxTotal) > 105 &&
+        Math.abs(dxTotal) > Math.abs(dyTotal) * 2.4 &&
         g.reversals === 0 &&
-        elapsed < 240 &&
-        avgSpeed > 820;
+        elapsed < 200 &&
+        avgSpeed > 1050;
 
-      // Only a crisp, deliberate fast sideways flick throws the top card down!
+      // Only a crisp, unmistakable horizontal flick off the deck throws the top card down
       if (isFastSidewaysFlick) {
         const len = distTotal || 1;
         this.actions.throwTopCard({

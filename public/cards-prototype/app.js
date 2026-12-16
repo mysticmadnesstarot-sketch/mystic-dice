@@ -139,7 +139,8 @@ function initPrototype() {
     },
 
     aggressiveShuffle(intensity = 0.86, { fromContinuous = false } = {}) {
-      const res = model.aggressiveShuffleBurst(intensity, { maxJumpers: fromContinuous ? 2 : 3 });
+      const maxJumpers = fromContinuous ? (intensity > 0.85 ? 2 : 1) : 3;
+      const res = model.aggressiveShuffleBurst(intensity, { maxJumpers });
       if (!fromContinuous) {
         sim.triggerShuffleAnimation('aggressive', res.intensity);
       }
@@ -401,6 +402,10 @@ function initPrototype() {
     const energy = sim.getShuffleIntensity();
     intensityFill.style.width = `${Math.round(energy * 100)}%`;
     intensityFill.style.opacity = energy > 0.04 ? '1' : '0';
+    intensityFill.style.background =
+      energy >= 0.56
+        ? 'linear-gradient(90deg, #e2c07b, #d67e4a, #ff8f52)'
+        : 'linear-gradient(90deg, #8e7548, #d8b46d)';
 
     if (model.jumperAirIds.length !== lastJumperAirCount) {
       lastJumperAirCount = model.jumperAirIds.length;
