@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=21';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=21';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=21';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=21';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=21';
-import { DeckGestureController } from './input/gesture-controller.js?v=21';
-import { MotionShakeController } from './input/motion-sensor.js?v=21';
-import { CardAudioEngine } from './audio/card-audio.js?v=21';
+import { loadDeckManifest } from './data/deck-registry.js?v=22';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=22';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=22';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=22';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=22';
+import { DeckGestureController } from './input/gesture-controller.js?v=22';
+import { MotionShakeController } from './input/motion-sensor.js?v=22';
+import { CardAudioEngine } from './audio/card-audio.js?v=22';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -33,7 +33,6 @@ async function initPrototype() {
   const btnDraw = document.getElementById('btn-draw');
   const btnGather = document.getElementById('btn-gather');
   const btnReset = document.getElementById('btn-reset');
-  const btnRecenter = document.getElementById('btn-recenter');
   const btnSettings = document.getElementById('btn-settings');
   const btnSettingsClose = document.getElementById('btn-settings-close');
   const settingsPopover = document.getElementById('settings-popover');
@@ -479,8 +478,6 @@ async function initPrototype() {
       ? 'Set deck back down onto table (H)'
       : 'Gather table cards back into deck (G) — hold for Reset';
 
-    btnRecenter.hidden = sim.isInHand || sim.isInspectingCard || !renderer.isCameraMoved();
-
     // Keep the table 100% gesture-first: only show the minimal card pill while actively holding a card in 3D
     const inspected = sim.isInspectingCard ? model.getCard(sim.inspectedCardId) : null;
     if (inspected && inspected.zone === CARD_ZONES.ON_TABLE) {
@@ -853,14 +850,16 @@ async function initPrototype() {
       updateHud();
     },
 
-    toggleTableZoom(focusWorldPt = null) {
-      const dir = renderer.togglePrimaryTableZoom(focusWorldPt);
-      showToast(dir === 'out' ? 'Wide spread view' : 'Close reading view', 1400);
+    toggleTableZoom() {
+      const dir = renderer.togglePrimaryTableZoom();
+      if (!isOnboardingActive()) {
+        showToast(dir === 'out' ? 'Wide spread view' : 'Close reading view', 1400);
+      }
       updateHud();
     },
 
     onCameraChange() {
-      btnRecenter.hidden = sim.isInHand || !renderer.isCameraMoved();
+      // Table panning & zooming stay completely chrome-free; double-tap empty velvet recenters.
     },
 
     onSelectionChange() {
@@ -1074,7 +1073,6 @@ async function initPrototype() {
     setOpenTray(null);
     actions.drawTopCard();
   });
-  btnRecenter.addEventListener('click', () => actions.recenterCamera());
 
   btnSound.addEventListener('click', () => {
     const on = audio.toggle();

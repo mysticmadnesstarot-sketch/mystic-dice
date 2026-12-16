@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=21" />
+    <link rel="stylesheet" href="./styles.css?v=22" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -17,18 +17,8 @@
         role="application"
       ></canvas>
 
-      <header class="top-bar" aria-label="Table controls and settings">
-        <div class="brand-cluster">
-          <button
-            type="button"
-            class="util-btn"
-            id="btn-recenter"
-            hidden
-            title="Reset table zoom and pan (0)"
-          >
-            Recenter
-          </button>
-        </div>
+      <header class="top-bar" aria-label="Settings">
+        <div class="brand-cluster"></div>
 
         <div class="utility-cluster">
           <button
@@ -113,7 +103,7 @@
           <li><strong>Bridge shuffle:</strong> Two-finger double-tap anywhere (or <strong>Bridge</strong> / <kbd>B</kbd>).</li>
           <li><strong>Live-depth cut:</strong> Press &amp; hold the resting deck, slide up/down to set grab depth, then pull sideways to split (or tap <strong>Cut</strong> / <kbd>C</kbd>).</li>
           <li><strong>Ribbon fan &amp; scoop:</strong> Sweep horizontally across the resting deck to spread a 3D ribbon fan (slow slide to peek, tap or pull down to pick). Fast horizontal scoop across the fan gathers it back into a squared stack!</li>
-          <li><strong>Table zoom &amp; pan:</strong> Drag empty velvet with one finger (or two fingers) to pan, double-tap empty velvet to toggle Wide Spread / Close Reading zoom, or pinch to zoom freely (desktop: scroll wheel to zoom, <kbd>0</kbd> to recenter).</li>
+          <li><strong>Table zoom &amp; pan:</strong> Drag empty velvet with one finger (or two fingers) to pan, double-tap empty velvet to recenter &amp; toggle Wide Spread / Close Reading zoom, or pinch to zoom freely (desktop: scroll wheel to zoom, <kbd>0</kbd> to recenter).</li>
           <li><strong>Table &amp; held cards:</strong> Tap a card to <strong>hold in 3D</strong> (drag to spin/tilt freely, pinch/scroll to zoom, double-tap to square, tap outside to put down). Quick <strong>sideways flick</strong> flips; quick <strong>up/down flick</strong> rotates 180°; drag onto another card to stack with shadows, or tap <strong>90°</strong> (<kbd>X</kbd>) to cross cards.</li>
           <li><strong>Bottom thumb buttons:</strong> Center button pulls the top card (or throws down while In-Hand); <strong>Shuffle</strong> just to its right shuffles on a quick tap or unfolds <em>Pick Up, Bridge, Agitate, Cut, Fan</em> on press &amp; hold; <strong>Gather</strong> in the bottom-right gathers all cards (press &amp; hold for <em>Reset</em>; turns into <em>Set Down</em> while In-Hand).</li>
         </ul>
@@ -373,6 +363,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=21"></script>
+    <script type="module" src="./app.js?v=22"></script>
   </body>
 </html>
