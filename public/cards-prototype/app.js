@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=19';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=19';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=19';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=19';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=19';
-import { DeckGestureController } from './input/gesture-controller.js?v=19';
-import { MotionShakeController } from './input/motion-sensor.js?v=19';
-import { CardAudioEngine } from './audio/card-audio.js?v=19';
+import { loadDeckManifest } from './data/deck-registry.js?v=20';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=20';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=20';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=20';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=20';
+import { DeckGestureController } from './input/gesture-controller.js?v=20';
+import { MotionShakeController } from './input/motion-sensor.js?v=20';
+import { CardAudioEngine } from './audio/card-audio.js?v=20';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
