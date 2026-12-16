@@ -89,6 +89,13 @@ body {
   bottom: max(16px, env(safe-area-inset-bottom));
 }
 
+.stage.mode-inspect-card #btn-sel-flip,
+.stage.mode-inspect-card #btn-sel-rot-l,
+.stage.mode-inspect-card #btn-sel-rot-r,
+.stage.mode-inspect-card #btn-sel-return {
+  display: none;
+}
+
 .stage.mode-in-hand .dock-table-only {
   display: none;
 }

@@ -1,10 +1,10 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=3';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=3';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=3';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=3';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=3';
-import { DeckGestureController } from './input/gesture-controller.js?v=3';
-import { MotionShakeController } from './input/motion-sensor.js?v=3';
+import { loadDeckManifest } from './data/deck-registry.js?v=4';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=4';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=4';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=4';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=4';
+import { DeckGestureController } from './input/gesture-controller.js?v=4';
+import { MotionShakeController } from './input/motion-sensor.js?v=4';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -174,12 +174,17 @@ async function initPrototype() {
 
     inspectCard(cardId) {
       if (!cardId || sim.inspectedCardId === cardId) {
+        const closingId = sim.inspectedCardId;
+        // If user rotated the card around to its opposite side in 3D, lay it down on that side!
+        if (closingId && sim.isInspectFlippedFromOriginal()) {
+          model.flipCard(closingId);
+        }
         sim.setInspectedCard(null);
         showToast('Set card back down on table', 1800);
       } else {
         model.selectedCardId = cardId;
         sim.setInspectedCard(cardId);
-        showToast('Holding card — swipe sideways to flip, up/down to rotate 180°, tap to put down', 3200);
+        showToast('Drag to spin card in 3D · Pinch/scroll to zoom · Tap outside to put down', 3200);
       }
       updateHud();
     },

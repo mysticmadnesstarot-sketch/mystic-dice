@@ -681,9 +681,10 @@ export class WebGLDeckRenderer {
       inspectLift > handLift ? inspectPose.z + 0.04 : handPose.z + 0.38;
 
     const tableDist = this.baseDist / effZoom;
+    const inspectZoom = (this.sim.inspectOrbit && this.sim.inspectOrbit.zoom) || 1;
     const closeDist =
       inspectLift > handLift
-        ? Math.max(6.8, 2.35 / (0.689 * Math.max(0.42, this.aspect)))
+        ? Math.max(6.8, 2.35 / (0.689 * Math.max(0.42, this.aspect))) / inspectZoom
         : Math.max(7.9, 2.55 / (0.689 * Math.max(0.42, this.aspect)));
     const dist = tableDist + (closeDist - tableDist) * focusLift;
 
@@ -1037,10 +1038,11 @@ export class WebGLDeckRenderer {
       gl.uniform1f(this.cardLocs.uSpecStrength, 0.22);
       gl.drawArrays(gl.TRIANGLES, this.backVertOffset, this.backVertCount);
 
-      // Draw rounded card front (-Z face) — lazily load/generate front texture
+      // Draw rounded card front (-Z face) — always pre-load front for inspected card too
       const needsFront =
         card.faceUp ||
         body.flipping ||
+        body.id === this.sim.inspectedCardId ||
         card.zone === CARD_ZONES.JUMPER_AIR ||
         Math.abs(body.ry) > 0.35;
       if (needsFront) {

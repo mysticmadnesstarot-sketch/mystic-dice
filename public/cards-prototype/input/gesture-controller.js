@@ -148,7 +148,11 @@ export class DeckGestureController {
       this.twoFingerDownTs = performance.now();
       this.twoFingerMovedPx = 0;
       this.multi = {
-        mode: this.sim.isInHand ? 'two-hand-shuffle' : 'pan-zoom',
+        mode: this.sim.isInspectingCard
+          ? 'inspect-zoom'
+          : this.sim.isInHand
+            ? 'two-hand-shuffle'
+            : 'pan-zoom',
         lastDist: Math.max(20, dist),
         lastMidX: midX,
         lastMidY: midY,
@@ -174,15 +178,18 @@ export class DeckGestureController {
     const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
     const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
 
-    // ---------- SINGLE-CARD HOLD / INSPECT VIEW ----------
+    // ---------- SINGLE-CARD HOLD / 3D INSPECT VIEW ----------
     if (this.sim.isInspectingCard) {
+      const hitInspected = hit && hit.cardId === this.sim.inspectedCardId;
       this.gesture = {
         kind: 'inspect-card',
         cardId: this.sim.inspectedCardId,
+        startedOnCard: Boolean(hitInspected),
         startX: e.clientX,
         startY: e.clientY,
         lastX: e.clientX,
         lastY: e.clientY,
+        lastTs: performance.now(),
         startTs: performance.now(),
         travelPx: 0,
       };
@@ -331,7 +338,12 @@ export class DeckGestureController {
 
       this.twoFingerMovedPx += Math.hypot(dxMid, dyMid) + dDist;
 
-      if (this.multi.mode === 'pan-zoom') {
+      if (this.multi.mode === 'inspect-zoom') {
+        const zoomFactor = dist / this.multi.lastDist;
+        if (Math.abs(zoomFactor - 1) > 0.002) {
+          this.sim.zoomInspectBy(zoomFactor);
+        }
+      } else if (this.multi.mode === 'pan-zoom') {
         const zoomFactor = dist / this.multi.lastDist;
         if (Math.abs(zoomFactor - 1) > 0.002) {
           this.renderer.zoomBy(zoomFactor);
@@ -408,12 +420,21 @@ export class DeckGestureController {
     const dyTotal = e.clientY - g.startY;
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
-    // 0. Holding/inspecting a single card close up
+    // 0. Holding/inspecting a single card close up: smooth 3D orbit spin & tilt!
     if (g.kind === 'inspect-card') {
-      const stepDist = Math.hypot(e.clientX - g.lastX, e.clientY - g.lastY);
-      g.travelPx += stepDist;
+      const now = performance.now();
+      const dx = e.clientX - g.lastX;
+      const dy = e.clientY - g.lastY;
+      const dtSec = Math.max(0.008, (now - g.lastTs) / 1000);
+      g.travelPx += Math.hypot(dx, dy);
       g.lastX = e.clientX;
       g.lastY = e.clientY;
+      g.lastTs = now;
+      if (g.travelPx > 4) {
+        // Horizontal drag spins card in 3D around Y; vertical drag tilts card around X
+        this.sim.rotateInspectOrbit(dx * 0.012, dy * 0.0095, dtSec);
+        this.canvas.style.cursor = 'grabbing';
+      }
       return;
     }
 
@@ -745,17 +766,11 @@ export class DeckGestureController {
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
     // 0. Holding/inspecting a single card close up:
-    //    - Sideways swipe -> Flip card
-    //    - Up/down swipe  -> Rotate card 180°
-    //    - Tap            -> Put card back down on table
+    //    - Dragging spins/tilts the card freely in 3D space (inertia carries through on release)
+    //    - Stationary tap outside the card puts it cleanly back down on the table
     if (g.kind === 'inspect-card') {
-      if (distTotal > 32) {
-        if (Math.abs(dxTotal) >= Math.abs(dyTotal)) {
-          this.actions.flipCard(g.cardId);
-        } else {
-          this.actions.rotateCard(g.cardId, Math.PI);
-        }
-      } else if (g.travelPx < 18) {
+      this.sim.endInspectOrbitDrag();
+      if (g.travelPx < 14 && !g.startedOnCard) {
         this.actions.inspectCard(null);
       }
       return;
@@ -948,6 +963,13 @@ export class DeckGestureController {
 
   _onWheel(e) {
     e.preventDefault();
+    // Independent zoom while holding/inspecting a single card close up!
+    if (this.sim.isInspectingCard) {
+      const factor = e.deltaY < 0 ? 1.10 : 0.91;
+      this.sim.zoomInspectBy(factor);
+      return;
+    }
+
     // Shift + wheel rotates selected table card; normal wheel / trackpad pinch zooms table view!
     if (e.shiftKey && this.model.selectedCardId) {
       const card = this.model.getCard(this.model.selectedCardId);
@@ -1007,14 +1029,22 @@ export class DeckGestureController {
     } else if (key === 'e') {
       e.preventDefault();
       if (this.model.selectedCardId) this.actions.rotateCard(this.model.selectedCardId, Math.PI / 6);
-    } else if ((key === '=' || key === '+') && !this.sim.isInHand) {
+    } else if (key === '=' || key === '+') {
       e.preventDefault();
-      this.renderer.zoomBy(1.15);
-      this.actions.onCameraChange();
-    } else if (key === '-' && !this.sim.isInHand) {
+      if (this.sim.isInspectingCard) {
+        this.sim.zoomInspectBy(1.18);
+      } else if (!this.sim.isInHand) {
+        this.renderer.zoomBy(1.15);
+        this.actions.onCameraChange();
+      }
+    } else if (key === '-') {
       e.preventDefault();
-      this.renderer.zoomBy(0.87);
-      this.actions.onCameraChange();
+      if (this.sim.isInspectingCard) {
+        this.sim.zoomInspectBy(0.85);
+      } else if (!this.sim.isInHand) {
+        this.renderer.zoomBy(0.87);
+        this.actions.onCameraChange();
+      }
     } else if (key === '0' && !this.sim.isInHand) {
       e.preventDefault();
       this.actions.recenterCamera();

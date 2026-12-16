@@ -36,9 +36,18 @@ export class DeckPhysicsSim {
     this.viewMode = 'table';
     this.handLift = 0; // 0 = on table, 1 = held in foreground hands
 
-    // Single table card currently held close up for inspection (tap-to-hold)
+    // Single table card currently held close up for 3D inspection (tap-to-hold)
     this.inspectedCardId = null;
     this.inspectLift = 0; // 0 = resting on cloth, 1 = lifted close to camera
+    this.inspectOrbit = {
+      yaw: 0,
+      pitch: 0,
+      vyaw: 0,
+      vpitch: 0,
+      dragging: false,
+      zoom: 1,
+      targetZoom: 1,
+    };
 
     // Generous unlocked reading tabletop dimensions for large zoomed-out spreads
     this.tableSurface = {
@@ -158,6 +167,12 @@ export class DeckPhysicsSim {
   setInspectedCard(cardId) {
     if (!cardId) {
       this.inspectedCardId = null;
+      this.inspectOrbit.yaw = 0;
+      this.inspectOrbit.pitch = 0;
+      this.inspectOrbit.vyaw = 0;
+      this.inspectOrbit.vpitch = 0;
+      this.inspectOrbit.dragging = false;
+      this.inspectOrbit.targetZoom = 1;
       return;
     }
     const card = this.model.getCard(cardId);
@@ -168,6 +183,36 @@ export class DeckPhysicsSim {
     this.viewMode = 'table';
     this.clearCutPreview();
     this.inspectedCardId = cardId;
+    this.inspectOrbit.yaw = 0;
+    this.inspectOrbit.pitch = 0;
+    this.inspectOrbit.vyaw = 0;
+    this.inspectOrbit.vpitch = 0;
+    this.inspectOrbit.dragging = false;
+    this.inspectOrbit.zoom = 1;
+    this.inspectOrbit.targetZoom = 1;
+  }
+
+  rotateInspectOrbit(dYaw, dPitch, dtSec = 0.016) {
+    if (!this.inspectedCardId) return;
+    this.inspectOrbit.dragging = true;
+    this.inspectOrbit.yaw += dYaw;
+    this.inspectOrbit.pitch = clamp(this.inspectOrbit.pitch + dPitch, -1.25, 1.25);
+    const safeDt = Math.max(0.008, Math.min(0.05, dtSec));
+    this.inspectOrbit.vyaw = clamp(dYaw / safeDt, -12, 12);
+    this.inspectOrbit.vpitch = clamp(dPitch / safeDt, -9, 9);
+  }
+
+  endInspectOrbitDrag() {
+    this.inspectOrbit.dragging = false;
+  }
+
+  zoomInspectBy(factor) {
+    if (!this.inspectedCardId) return;
+    this.inspectOrbit.targetZoom = clamp(this.inspectOrbit.targetZoom * factor, 0.72, 2.55);
+  }
+
+  isInspectFlippedFromOriginal() {
+    return Math.cos(this.inspectOrbit.yaw) < 0;
   }
 
   get isInspectingCard() {
@@ -587,6 +632,25 @@ export class DeckPhysicsSim {
     this.inspectLift = lerp(this.inspectLift, targetInspect, 1 - Math.exp(-liftSpeed * safeDt));
     if (Math.abs(this.inspectLift - targetInspect) < 0.002) this.inspectLift = targetInspect;
 
+    // Smooth 3D inspect inertia & independent inspect zoom
+    if (inspectedValid) {
+      if (!this.inspectOrbit.dragging) {
+        const damp = Math.exp(-6.5 * safeDt);
+        this.inspectOrbit.yaw += this.inspectOrbit.vyaw * safeDt;
+        this.inspectOrbit.pitch = clamp(
+          this.inspectOrbit.pitch + this.inspectOrbit.vpitch * safeDt,
+          -1.25,
+          1.25
+        );
+        this.inspectOrbit.vyaw *= damp;
+        this.inspectOrbit.vpitch *= damp;
+      }
+      const zoomAlpha = 1 - Math.exp(-16 * safeDt);
+      this.inspectOrbit.zoom = lerp(this.inspectOrbit.zoom, this.inspectOrbit.targetZoom, zoomAlpha);
+    } else {
+      this.inspectOrbit.zoom = lerp(this.inspectOrbit.zoom, 1, 1 - Math.exp(-12 * safeDt));
+    }
+
     // Advance timed shuffle choreography
     if (this.shuffleAnim.active) {
       this.shuffleAnim.elapsed += safeDt;
@@ -963,15 +1027,21 @@ export class DeckPhysicsSim {
       const targetX = isInspected ? inspectPose.x : b.tableX;
       const targetY = isInspected ? inspectPose.y : b.tableY;
       const targetZ = (isInspected ? inspectPose.z : baseZ) + flipLift;
-      const targetRx = (isInspected ? inspectPose.rx : 0) + (b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0);
-      const targetRy = card.faceUp ? Math.PI : 0;
-      const flipAlpha = b.flipping ? 1 - Math.exp(-13 * safeDt) : alpha;
+      const targetRx =
+        (isInspected ? inspectPose.rx + this.inspectOrbit.pitch : 0) +
+        (b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0);
+      const targetRy = (card.faceUp ? Math.PI : 0) + (isInspected ? this.inspectOrbit.yaw : 0);
+      const rotAlpha = isInspected
+        ? 1 - Math.exp(-26 * safeDt)
+        : b.flipping
+          ? 1 - Math.exp(-13 * safeDt)
+          : alpha;
 
       b.x = lerp(b.x, targetX, alpha);
       b.y = lerp(b.y, targetY, alpha);
-      b.z = lerp(b.z, targetZ, flipAlpha);
-      b.rx = lerp(b.rx, targetRx, flipAlpha);
-      b.ry = lerpAngle(b.ry, targetRy, flipAlpha);
+      b.z = lerp(b.z, targetZ, isInspected ? alpha : rotAlpha);
+      b.rx = lerp(b.rx, targetRx, rotAlpha);
+      b.ry = isInspected ? lerp(b.ry, targetRy, rotAlpha) : lerpAngle(b.ry, targetRy, rotAlpha);
       b.rz = lerpAngle(b.rz, card.tableRotation, alpha);
       b.bend = lerp(b.bend || 0, 0, alpha);
     }
