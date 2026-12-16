@@ -359,21 +359,34 @@ body {
   display: none;
 }
 
-.coach-scene[data-scene="deck"] {
+.coach-scene[data-scene="tap-deck"],
+.coach-scene[data-scene="sweep-fan"] {
   top: 23%;
 }
 
-.coach-scene[data-scene="inhand"] {
+.coach-scene[data-scene="fan-pick"] {
+  top: 28%;
+}
+
+.coach-scene[data-scene="inhand-shuffle"],
+.coach-scene[data-scene="inhand-bridge"],
+.coach-scene[data-scene="inhand-flick"] {
   top: 50%;
   transform: translate(-50%, -50%);
 }
 
-.coach-scene[data-scene="tableCard"] {
+.coach-scene[data-scene="set-down"] {
+  top: 72%;
+  transform: translate(-50%, -50%);
+}
+
+.coach-scene[data-scene="card-flip"],
+.coach-scene[data-scene="card-tap-hold"] {
   top: 56%;
   transform: translate(-50%, -50%);
 }
 
-.coach-scene[data-scene="inspect"] {
+.coach-scene[data-scene="card-orbit"] {
   top: 50%;
   transform: translate(-50%, -50%);
 }
@@ -385,85 +398,203 @@ body {
 }
 
 .coach-arrow {
-  opacity: 0.72;
+  opacity: 0.76;
 }
 
 .coach-arrowhead {
-  opacity: 0.86;
+  opacity: 0.9;
 }
 
 .coach-ripple {
   transform-box: fill-box;
   transform-origin: center;
-  animation: coach-tap-ripple 2.8s ease-out infinite;
+  animation: coach-tap-ripple 1.7s ease-out infinite;
 }
 
-.coach-hand-deck {
-  animation: coach-deck-motion 2.8s cubic-bezier(0.42, 0, 0.24, 1) infinite;
+.coach-ripple-delay {
+  animation-delay: 0.24s;
 }
 
-.coach-hand-inhand {
-  animation: coach-inhand-motion 1.85s ease-in-out infinite;
+.coach-anim-tap {
+  animation: coach-tap-motion 1.7s ease-in-out infinite;
 }
 
-.coach-hand-flip {
-  animation: coach-flip-motion 2.1s cubic-bezier(0.22, 0.9, 0.3, 1) infinite;
+.coach-anim-doubletap {
+  animation: coach-doubletap-motion 1.8s ease-in-out infinite;
 }
 
-.coach-hand-orbit {
-  animation: coach-orbit-motion 2.8s ease-in-out infinite;
+.coach-anim-sweep {
+  animation: coach-sweep-motion 1.9s cubic-bezier(0.32, 0.82, 0.26, 1) infinite;
+}
+
+.coach-anim-shuffle {
+  animation: coach-shuffle-motion 1.7s ease-in-out infinite;
+}
+
+.coach-anim-flickdown {
+  animation: coach-flickdown-motion 1.7s cubic-bezier(0.22, 0.9, 0.3, 1) infinite;
+}
+
+.coach-anim-fanpick {
+  animation: coach-fanpick-motion 2.0s ease-in-out infinite;
+}
+
+.coach-anim-flip {
+  animation: coach-flip-motion 1.8s cubic-bezier(0.22, 0.9, 0.3, 1) infinite;
+}
+
+.coach-anim-orbit {
+  animation: coach-orbit-motion 2.0s ease-in-out infinite;
+}
+
+/* Soft pulsing white halo on Gather button for the closing step of Guided First Pull */
+.fab-btn.is-coached {
+  animation: coach-button-glow 1.8s ease-in-out infinite;
+}
+
+@keyframes coach-button-glow {
+  0%, 100% {
+    box-shadow: var(--glass-rim);
+  }
+  50% {
+    box-shadow: var(--glass-rim-glow), 0 0 34px rgba(255, 255, 255, 0.42);
+  }
 }
 
 @keyframes coach-tap-ripple {
-  0%, 10% {
+  0%, 16% {
     opacity: 0;
     transform: scale(0.5);
   }
-  20% {
-    opacity: 0.85;
+  30% {
+    opacity: 0.9;
     transform: scale(1);
   }
-  42%, 100% {
+  72%, 100% {
     opacity: 0;
-    transform: scale(2.15);
+    transform: scale(2.2);
   }
 }
 
-@keyframes coach-deck-motion {
-  0% {
-    opacity: 0;
-    transform: translate(0px, 8px) scale(0.95);
+@keyframes coach-tap-motion {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate(0px, 10px) scale(0.98);
   }
-  12% {
-    opacity: 0.95;
+  20% {
+    opacity: 0.96;
     transform: translate(0px, 0px) scale(1);
   }
-  22% {
-    opacity: 1;
-    transform: translate(0px, 2px) scale(0.92);
-  }
   34% {
-    opacity: 0.95;
-    transform: translate(-44px, 6px) scale(0.98);
+    opacity: 1;
+    transform: translate(0px, 3px) scale(0.9);
   }
-  72% {
-    opacity: 0.95;
-    transform: translate(54px, 4px) scale(0.98);
+  58% {
+    opacity: 0.92;
+    transform: translate(0px, 0px) scale(1);
   }
-  88%, 100% {
-    opacity: 0;
-    transform: translate(62px, 10px) scale(0.94);
+  84% {
+    opacity: 0.25;
+    transform: translate(0px, 10px) scale(0.98);
   }
 }
 
-@keyframes coach-inhand-motion {
+@keyframes coach-doubletap-motion {
   0%, 100% {
+    opacity: 0.3;
+    transform: translate(0px, 10px) scale(0.98);
+  }
+  16% {
+    opacity: 0.98;
+    transform: translate(0px, 2px) scale(0.91);
+  }
+  28% {
+    opacity: 0.96;
+    transform: translate(0px, -2px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(0px, 3px) scale(0.9);
+  }
+  64% {
     opacity: 0.92;
-    transform: translate(0px, -42px);
+    transform: translate(0px, 0px) scale(1);
+  }
+  86% {
+    opacity: 0.3;
+    transform: translate(0px, 10px) scale(0.98);
+  }
+}
+
+@keyframes coach-sweep-motion {
+  0% {
+    opacity: 0;
+    transform: translate(-18px, 6px) rotate(-6deg);
+  }
+  16% {
+    opacity: 0.96;
+    transform: translate(-18px, 0px) rotate(-4deg);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(112px, -4px) rotate(10deg);
+  }
+  84%, 100% {
+    opacity: 0;
+    transform: translate(124px, 4px) rotate(12deg);
+  }
+}
+
+@keyframes coach-shuffle-motion {
+  0%, 100% {
+    opacity: 0.94;
+    transform: translate(0px, -44px);
   }
   50% {
+    opacity: 1;
+    transform: translate(0px, 44px);
+  }
+}
+
+@keyframes coach-flickdown-motion {
+  0% {
+    opacity: 0;
+    transform: translate(0px, -16px) scale(0.96);
+  }
+  16% {
     opacity: 0.98;
-    transform: translate(0px, 42px);
+    transform: translate(0px, -12px) scale(1);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(0px, 104px) scale(0.95);
+  }
+  80%, 100% {
+    opacity: 0;
+    transform: translate(0px, 118px) scale(0.92);
+  }
+}
+
+@keyframes coach-fanpick-motion {
+  0% {
+    opacity: 0;
+    transform: translate(-28px, 6px);
+  }
+  16% {
+    opacity: 0.96;
+    transform: translate(-28px, 0px);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(54px, -4px);
+  }
+  80% {
+    opacity: 0.98;
+    transform: translate(54px, 78px);
+  }
+  94%, 100% {
+    opacity: 0;
+    transform: translate(54px, 90px);
   }
 }
 
@@ -1172,10 +1303,15 @@ body {
   .onboard-pulse,
   .gesture-coach,
   .coach-ripple,
-  .coach-hand-deck,
-  .coach-hand-inhand,
-  .coach-hand-flip,
-  .coach-hand-orbit,
+  .coach-anim-tap,
+  .coach-anim-doubletap,
+  .coach-anim-sweep,
+  .coach-anim-shuffle,
+  .coach-anim-flickdown,
+  .coach-anim-fanpick,
+  .coach-anim-flip,
+  .coach-anim-orbit,
+  .fab-btn.is-coached,
   .intensity-fill {
     transition: none;
     animation: none;
