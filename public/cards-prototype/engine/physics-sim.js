@@ -132,15 +132,15 @@ export class DeckPhysicsSim {
   }
 
   /**
-   * Returns the world anchor where the held deck floats in In-Hand view,
-   * leaving the velvet reading surface clearly visible underneath.
+   * Returns the world anchor where the held deck floats in full-screen In-Hand view,
+   * hero-sized in the foreground while keeping the reading surface visible beneath it.
    */
   getInHandPose() {
     return {
       x: 0,
-      y: this.bounds.isPortrait ? -0.35 : -0.22,
-      z: this.bounds.isPortrait ? 3.9 : 3.45,
-      rx: this.bounds.isPortrait ? 0.30 : 0.36,
+      y: this.bounds.isPortrait ? 0.08 : 0.12,
+      z: this.bounds.isPortrait ? 4.85 : 4.25,
+      rx: this.bounds.isPortrait ? 0.28 : 0.34,
     };
   }
 

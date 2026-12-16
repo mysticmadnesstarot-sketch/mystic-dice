@@ -41,6 +41,79 @@ body {
   overflow: hidden;
 }
 
+/* Subtle immersive edge vignette when holding the deck full-screen In-Hand */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    rgba(0, 0, 0, 0) 42%,
+    rgba(6, 4, 12, 0.56) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  z-index: 4;
+}
+
+.stage.mode-in-hand::after {
+  opacity: 1;
+}
+
+/* Full-screen In-Hand minimal chrome */
+.stage.mode-in-hand .top-bar {
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+
+.stage.mode-in-hand .top-bar:hover,
+.stage.mode-in-hand .top-bar:focus-within {
+  opacity: 1;
+}
+
+.stage.mode-in-hand .brand-title {
+  display: none;
+}
+
+.stage.mode-in-hand .dock-table-only {
+  display: none;
+}
+
+.stage.mode-in-hand .action-dock {
+  background: rgba(14, 11, 22, 0.56);
+  border-color: rgba(216, 180, 109, 0.18);
+  border-radius: var(--radius-pill);
+  padding: 5px 7px;
+  gap: 6px;
+}
+
+.stage.mode-in-hand .dock-btn {
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  min-height: 36px;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 680px) {
+  .stage.mode-in-hand .action-dock {
+    width: auto;
+    display: flex;
+    max-width: calc(100vw - 20px);
+    padding: 5px 6px;
+  }
+
+  .stage.mode-in-hand .dock-btn {
+    padding: 7px 12px;
+    min-height: 36px;
+    font-size: 0.76rem;
+  }
+
+  .stage.mode-in-hand .toast-hint {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 62px);
+  }
+}
+
 #deck-canvas {
   display: block;
   width: 100%;

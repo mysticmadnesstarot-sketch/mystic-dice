@@ -500,17 +500,17 @@ export class WebGLDeckRenderer {
   }
 
   _applyCameraMatrix(zoom, panX, panY, handLift) {
-    // When holding deck In-Hand, smoothly glide camera toward neutral framing so
-    // the elevated deck fills the primary view while the reading table stays visible underneath.
+    // When holding deck In-Hand, smoothly glide closer for an immersive full-screen
+    // hero view of the held deck while keeping thrown/jumped cards visible on the cloth below.
     const effZoom = zoom + (1 - zoom) * handLift;
     const effPanX = panX * (1 - handLift);
     const effPanY = panY * (1 - handLift);
 
-    const dist = (this.baseDist / effZoom) * (1 - handLift * 0.06);
-    const pitch = this.basePitch + handLift * 0.08;
+    const dist = (this.baseDist / effZoom) * (1 - handLift * 0.16);
+    const pitch = this.basePitch + handLift * 0.05;
     const targetX = effPanX;
-    const targetY = this.baseTargetY + effPanY - handLift * 0.18;
-    const targetZ = handLift * 0.9;
+    const targetY = this.baseTargetY + effPanY - handLift * 0.08;
+    const targetZ = handLift * 1.55;
 
     this.eyePos = [
       targetX,

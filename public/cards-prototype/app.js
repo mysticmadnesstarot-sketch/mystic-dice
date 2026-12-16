@@ -6,6 +6,7 @@ import { DeckGestureController } from './input/gesture-controller.js';
 import { MotionShakeController } from './input/motion-sensor.js';
 
 function initPrototype() {
+  const stageEl = document.getElementById('stage');
   const canvas = document.getElementById('deck-canvas');
   const fallbackEl = document.getElementById('webgl-fallback');
   const counterEl = document.getElementById('deck-counter');
@@ -73,6 +74,7 @@ function initPrototype() {
     const airNote = s.jumperAir > 0 ? ` · Air ${s.jumperAir}` : '';
     const modeTag = sim.isInHand ? ' · In Hand' : '';
     counterEl.textContent = `Deck ${deckAvail} · Table ${s.onTable}${airNote}${modeTag}`;
+    stageEl.classList.toggle('mode-in-hand', sim.isInHand);
 
     btnHand.textContent = sim.isInHand ? 'Set Down' : 'Pick Up';
     btnHand.classList.toggle('is-active', sim.isInHand);
