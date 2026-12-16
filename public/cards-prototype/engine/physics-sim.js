@@ -220,6 +220,8 @@ export class DeckPhysicsSim {
         jumper: null,
         shufflePhaseOffset: hashFloat(id, 7),
         shuffleSide: i % 2 === 0 ? -1 : 1,
+        chunkIndex: Math.floor(i / 8),
+        chunkTotal: Math.max(1, Math.ceil(ids.length / 8)),
         bridgeRank: i / Math.max(1, ids.length - 1),
       });
     }
@@ -542,6 +544,20 @@ export class DeckPhysicsSim {
 
     const ids = this.model.deckIds;
     const half = Math.max(1, Math.floor(ids.length * 0.5));
+
+    // Build irregular organic overhand chunks (5..12 cards each) for realistic chunk-peeling!
+    const chunkBounds = [];
+    let cursor = 0;
+    let cIdx = 0;
+    while (cursor < ids.length) {
+      const h = hashFloat(ids[cursor] || String(cursor), this.shuffleAnim.seed * 31 + cIdx);
+      const size = 5 + Math.floor(h * 8); // 5..12 cards per irregular chunk
+      chunkBounds.push({ start: cursor, end: Math.min(ids.length, cursor + size), idx: cIdx });
+      cursor += size;
+      cIdx += 1;
+    }
+    const totalChunks = Math.max(1, chunkBounds.length);
+
     for (let i = 0; i < ids.length; i++) {
       const b = this.bodies.get(ids[i]);
       if (!b) continue;
@@ -552,6 +568,16 @@ export class DeckPhysicsSim {
       b.shuffleSide = mode === 'bridge' ? (i % 2 === 0 ? -1 : 1) : i < half ? -1 : 1;
       b.shufflePhaseOffset = (i % half) / half;
       b.bridgeRank = i / Math.max(1, ids.length - 1);
+
+      let assignedChunk = 0;
+      for (let c = 0; c < chunkBounds.length; c++) {
+        if (i >= chunkBounds[c].start && i < chunkBounds[c].end) {
+          assignedChunk = c;
+          break;
+        }
+      }
+      b.chunkIndex = assignedChunk;
+      b.chunkTotal = totalChunks;
     }
   }
 
@@ -1007,30 +1033,38 @@ export class DeckPhysicsSim {
             tbend = -A * 1.44;
           }
         } else if (this.shuffleAnim.active) {
-          // Directional packet split & cascade along the exact swipe axis (ax, ay)!
+          // True overhand chunk-peeling along the user's exact swipe axis (ax, ay)!
+          // Irregular mini-packets of 5..12 cards peel cleanly off one side and cascade
+          // sequentially across the stack with subtle cardstock flex.
           const intensity = this.shuffleAnim.intensity;
           const ax = this.shuffleAnim.axisX;
           const ay = this.shuffleAnim.axisY;
-          const spreadDist = 0.92 + intensity * 0.4;
-          if (animP < 0.34) {
-            const u = Math.sin((animP / 0.34) * Math.PI * 0.5);
-            tx += side * ax * u * spreadDist;
-            ty += side * ay * u * spreadDist;
-            tz += u * (0.24 + intensity * 0.16);
-            trx += side * ay * u * 0.15;
-            tryAng += -side * ax * u * 0.16;
-            trz += side * u * 0.07;
-          } else if (animP < 0.8) {
-            const localStart = 0.34 + b.shufflePhaseOffset * 0.24;
-            const localU = clamp((animP - localStart) / 0.24, 0, 1);
-            const inv = 1 - localU;
-            const arc = Math.sin(localU * Math.PI);
-            tx += side * ax * inv * spreadDist;
-            ty += side * ay * inv * spreadDist;
-            tz += arc * (0.42 + intensity * 0.28) + inv * 0.16;
-            trx += (side * ay * inv * 0.13) + arc * (isAggro ? 0.18 : 0.09) * (i % 2 === 0 ? 1 : -1);
-            tryAng += -side * ax * inv * 0.14;
-            trz += side * inv * 0.06;
+          const totalC = Math.max(2, b.chunkTotal || 8);
+          const cNorm = (b.chunkIndex || 0) / Math.max(1, totalC - 1);
+          const chunkSign = (b.chunkIndex % 2 === 0) ? 1 : -1;
+          const peelDist = 0.88 + intensity * 0.44;
+
+          if (b.chunkIndex === 0) {
+            // Base holding chunk stays mostly anchored with slight responsive counter-shift
+            const anchorPulse = Math.sin(animP * Math.PI);
+            tx -= ax * anchorPulse * 0.16;
+            ty -= ay * anchorPulse * 0.16;
+          } else {
+            // Each subsequent mini-chunk peels out, arcs over, flexes slightly, and drops onto the stack
+            const startP = 0.05 + cNorm * 0.42;
+            const spanP = 0.46;
+            const u = clamp((animP - startP) / spanP, 0, 1);
+            if (u > 0 && u < 1) {
+              const outCurve = Math.sin(u * Math.PI);
+              const dropArc = Math.sin(u * Math.PI) * (0.34 + intensity * 0.24);
+              tx += chunkSign * ax * outCurve * peelDist;
+              ty += chunkSign * ay * outCurve * peelDist;
+              tz += dropArc;
+              trx += chunkSign * ay * outCurve * 0.14;
+              tryAng += -chunkSign * ax * outCurve * 0.15;
+              trz += chunkSign * outCurve * 0.06;
+              tbend = -outCurve * (0.09 + intensity * 0.07);
+            }
           }
           if (isAggro) {
             const vib = Math.sin(this.time * 48 + i * 0.9) * intensity;
@@ -1039,21 +1073,28 @@ export class DeckPhysicsSim {
             trz += vib * 0.09;
           }
         } else if (scrubEnergy > 0.03) {
-          // Live continuous directional shuffle: packets glide & part along swipe vector (ax, ay)!
+          // Live continuous directional overhand chunk-peeling along swipe vector (ax, ay)!
           const ax = this.shuffleAnim.axisX;
           const ay = this.shuffleAnim.axisY;
-          const packetGroup = i > deckLen * 0.52 ? 1 : i < deckLen * 0.24 ? -1 : (i % 3 === 0 ? 1 : -1);
-          const wave = Math.sin(this.time * (14 + scrubEnergy * 22) + b.shufflePhaseOffset * 6.28);
+          const cIdx = b.chunkIndex || Math.floor(i / 8);
+          const chunkDir = cIdx % 2 === 0 ? 1 : -1;
+          const phase = this.time * (11 + scrubEnergy * 18) - cIdx * 0.95;
+          const peelWave = Math.sin(phase);
+          const liftWave = Math.max(0, Math.cos(phase * 0.9));
           const signedSlide = this.shuffleAnim.liveDragX * ax + this.shuffleAnim.liveDragY * ay;
-          const alongShift = (signedSlide * 0.72 + wave * scrubEnergy * 0.42) * packetGroup;
-          const perpShift = wave * scrubEnergy * 0.14 * packetGroup;
+
+          const alongShift =
+            (signedSlide * 0.68 * chunkDir) +
+            (peelWave * scrubEnergy * 0.56 * chunkDir);
+          const perpShift = peelWave * scrubEnergy * 0.12 * chunkDir;
 
           tx += ax * alongShift - ay * perpShift;
           ty += ay * alongShift + ax * perpShift;
-          tz += scrubEnergy * 0.26 * Math.abs(wave);
-          trx += ay * signedSlide * packetGroup * 0.15;
-          tryAng += -ax * signedSlide * packetGroup * 0.14;
-          trz += (signedSlide * 0.08 + wave * scrubEnergy * 0.08) * packetGroup;
+          tz += scrubEnergy * (0.18 + liftWave * 0.22) * (cIdx === 0 ? 0.25 : 1);
+          trx += ay * alongShift * 0.16;
+          tryAng += -ax * alongShift * 0.15;
+          trz += (signedSlide * 0.07 + peelWave * scrubEnergy * 0.08) * chunkDir;
+          tbend = -liftWave * scrubEnergy * 0.12;
 
           if (scrubEnergy > 0.5) {
             const agg = scrubEnergy - 0.5;
@@ -1099,7 +1140,7 @@ export class DeckPhysicsSim {
       b.bend = lerp(b.bend || 0, 0, alpha);
     }
 
-    // 3. Fanned cards
+    // 3. Fanned cards (with subtle corner flex peel when hovered/focused!)
     const fanLen = this.model.fannedIds.length;
     for (let i = 0; i < fanLen; i++) {
       const id = this.model.fannedIds[i];
@@ -1107,13 +1148,14 @@ export class DeckPhysicsSim {
       if (!b) continue;
 
       const pose = this.getFanCardPose(i, fanLen);
+      const isHover = i === this.hoveredFanIndex && !this.reducedMotion;
       b.x = lerp(b.x, pose.x, alpha);
       b.y = lerp(b.y, pose.y, alpha);
       b.z = lerp(b.z, pose.z, alpha);
       b.rx = lerp(b.rx, pose.rx, alpha);
       b.ry = lerpAngle(b.ry, pose.ry, alpha);
       b.rz = lerpAngle(b.rz, pose.rz, alpha);
-      b.bend = lerp(b.bend || 0, 0, alpha);
+      b.bend = lerp(b.bend || 0, isHover ? -0.11 : 0, alpha);
     }
 
     // 4. Mid-air jumping & thrown cards (real ballistic flight down onto table!)
@@ -1152,10 +1194,13 @@ export class DeckPhysicsSim {
         b.rx += j.spinX * safeDt;
         b.ry += j.spinY * safeDt;
         b.rz += j.spinZ * safeDt;
+        // Subtle air-resistance flex while airborne
+        b.bend = lerp(b.bend || 0, this.reducedMotion ? 0 : -0.12, Math.min(1, safeDt * 12));
       } else {
         b.rx = lerp(b.rx, 0, Math.min(1, safeDt * 14));
         b.ry = lerpAngle(b.ry, j.finalRy, Math.min(1, safeDt * 12));
         b.rz = lerpAngle(b.rz, j.finalRz, Math.min(1, safeDt * 9));
+        b.bend = lerp(b.bend || 0, 0, Math.min(1, safeDt * 16));
       }
 
       const floorZ = CARD_T * 0.5 + 0.02;
@@ -1207,19 +1252,48 @@ export class DeckPhysicsSim {
         b.rx = lerp(b.rx, targetRx, heldAlpha);
         b.ry = lerpAngle(b.ry, targetRy, heldAlpha);
         b.rz = lerpAngle(b.rz, card.tableRotation, heldAlpha);
+        // Subtle paper flex responding to drag speed
+        const dragSpeed = Math.hypot(this.heldVelocity.x, this.heldVelocity.y);
+        const dragFlex = this.reducedMotion ? 0 : -clamp(dragSpeed * 0.24, 0, 0.11);
+        b.bend = lerp(b.bend || 0, dragFlex, heldAlpha);
       }
     }
 
-    // 6. Settled table cards (smooth placement + 3D flip arc + close-up Hold/Inspect lift!)
+    // 6. Settled table cards (physical card-on-card stacking for Celtic Cross / clarifiers + flip flex + inspect!)
     const tableIds = this.model.tableIds;
     const inspectPose = this.getInspectCardPose();
-    for (let i = 0; i < tableIds.length; i++) {
-      const id = tableIds[i];
+    // Sort by tableOrder so recently placed/flipped/dropped cards physically rest ON TOP of lower cards
+    const orderedTable = [...tableIds].sort((a, bId) => {
+      const ca = this.model.getCard(a);
+      const cb = this.model.getCard(bId);
+      return (ca ? ca.tableOrder : 0) - (cb ? cb.tableOrder : 0);
+    });
+    const placedStacks = [];
+
+    for (let i = 0; i < orderedTable.length; i++) {
+      const id = orderedTable[i];
       const b = this.bodies.get(id);
       const card = this.model.getCard(id);
       if (!b || !card) continue;
 
+      // Compute physical stack level when overlapping lower table cards (e.g. Celtic Cross 90° cross!)
+      let supportZ = 0.008;
+      let overlapsLower = false;
+      for (const lower of placedStacks) {
+        if (lower.id === this.inspectedCardId) continue;
+        const dx = b.tableX - lower.x;
+        const dy = b.tableY - lower.y;
+        if (Math.hypot(dx, dy) < CARD_H * 0.78) {
+          supportZ = Math.max(supportZ, lower.topZ + CARD_T * 0.65);
+          overlapsLower = true;
+        }
+      }
+      const restingZ = supportZ + CARD_T * 0.5;
+      b.stackSupportZ = overlapsLower ? supportZ - 0.004 : 0;
+      placedStacks.push({ id, x: b.tableX, y: b.tableY, topZ: restingZ + CARD_T * 0.5 });
+
       let flipLift = 0;
+      let flipBend = 0;
       if (b.flipping) {
         const flipDur = this.reducedMotion ? 0.16 : 0.42;
         b.flipProgress += safeDt / flipDur;
@@ -1227,15 +1301,16 @@ export class DeckPhysicsSim {
           b.flipProgress = 1;
           b.flipping = false;
         } else {
-          flipLift = Math.sin(b.flipProgress * Math.PI) * (this.reducedMotion ? 0.25 : 0.68);
+          const arc = Math.sin(b.flipProgress * Math.PI);
+          flipLift = arc * (this.reducedMotion ? 0.25 : 0.68);
+          flipBend = this.reducedMotion ? 0 : arc * 0.13;
         }
       }
 
       const isInspected = id === this.inspectedCardId;
-      const baseZ = CARD_T * 0.5 + 0.008 + i * 0.0055;
       const targetX = isInspected ? inspectPose.x : b.tableX;
       const targetY = isInspected ? inspectPose.y : b.tableY;
-      const targetZ = (isInspected ? inspectPose.z : baseZ) + flipLift;
+      const targetZ = (isInspected ? inspectPose.z : restingZ) + flipLift;
       const targetRx = b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0;
       const targetRy = card.faceUp ? Math.PI : 0;
       const rotAlpha = b.flipping ? 1 - Math.exp(-13 * safeDt) : alpha;
@@ -1245,13 +1320,14 @@ export class DeckPhysicsSim {
       b.z = lerp(b.z, targetZ, isInspected ? alpha : rotAlpha);
       if (isInspected) {
         b.quat = this.inspectOrbit.quat;
+        b.bend = lerp(b.bend || 0, 0, alpha);
       } else {
         b.quat = null;
         b.rx = lerp(b.rx, targetRx, rotAlpha);
         b.ry = lerpAngle(b.ry, targetRy, rotAlpha);
         b.rz = lerpAngle(b.rz, card.tableRotation, alpha);
+        b.bend = lerp(b.bend || 0, flipBend, rotAlpha);
       }
-      b.bend = lerp(b.bend || 0, 0, alpha);
     }
   }
 

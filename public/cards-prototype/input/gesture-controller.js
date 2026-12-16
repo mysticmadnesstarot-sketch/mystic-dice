@@ -282,6 +282,10 @@ export class DeckGestureController {
         fanIdx,
         startX: e.clientX,
         startY: e.clientY,
+        lastX: e.clientX,
+        lastY: e.clientY,
+        startTs: performance.now(),
+        travelPx: 0,
         startWorld: worldPt,
         pulledOut: false,
       };
@@ -559,12 +563,38 @@ export class DeckGestureController {
       return;
     }
 
-    // 4. Table-deck pending (before hold-cut triggers): pulling straight off top draws a card!
+    // 4. Table-deck pending (before hold-cut triggers):
+    //    - Crisp horizontal sweep across a resting stacked deck sweeps out a 3D ribbon fan!
+    //    - Pulling downward / steady drag draws the top card straight into hand for placement.
     if (g.kind === 'table-deck-pending') {
       g.lastX = e.clientX;
       g.lastY = e.clientY;
       if (distTotal > 14) {
         this._clearHoldCutTimer();
+        const elapsed = performance.now() - g.startTs;
+        const canRibbonSpread =
+          g.sourceZone === CARD_ZONES.IN_DECK &&
+          !this.model.isCutOpen &&
+          this.model.deckIds.length >= 2;
+        const isHorizontalSweep =
+          canRibbonSpread &&
+          Math.abs(dxTotal) > Math.abs(dyTotal) * 1.75 &&
+          Math.abs(dyTotal) < 38;
+
+        if (isHorizontalSweep && Math.abs(dxTotal) >= 72 && elapsed < 360) {
+          this.gesture = null;
+          this.primaryId = null;
+          this.canvas.style.cursor = 'default';
+          this.actions.toggleFan(true);
+          return;
+        }
+
+        // Wait briefly during a fast horizontal sweep so it can finish opening the fan
+        // instead of grabbing a single card prematurely
+        if (isHorizontalSweep && elapsed < 220) {
+          return;
+        }
+
         // Pull off top into held state for direct placement on the table
         const sourceList =
           g.sourceZone === CARD_ZONES.CUT_PILE && this.model.cutPileIds.length > 0
@@ -612,8 +642,11 @@ export class DeckGestureController {
       return;
     }
 
-    // 7. Fan scrub & pull-out selection
+    // 7. Fan scrub, pull-out selection, & fast horizontal scoop-to-stack
     if (g.kind === 'fan-scrub') {
+      g.travelPx += Math.hypot(e.clientX - g.lastX, e.clientY - g.lastY);
+      g.lastX = e.clientX;
+      g.lastY = e.clientY;
       const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.45);
       if (g.pulledOut && this.model.heldCardId) {
         this.sim.setHeldPosition(pt.x, pt.y, 0.8);
@@ -910,8 +943,23 @@ export class DeckGestureController {
       return;
     }
 
-    // 4. Table deck tap / double-tap
+    // 4. Table deck tap / double-tap / fast horizontal ribbon-spread sweep
     if (g.kind === 'table-deck-pending') {
+      const elapsed = Math.max(16, performance.now() - g.startTs);
+      const canRibbonSpread =
+        g.sourceZone === CARD_ZONES.IN_DECK &&
+        !this.model.isCutOpen &&
+        this.model.deckIds.length >= 2;
+      if (
+        canRibbonSpread &&
+        Math.abs(dxTotal) > 62 &&
+        Math.abs(dxTotal) > Math.abs(dyTotal) * 1.65 &&
+        elapsed < 340
+      ) {
+        this.actions.toggleFan(true);
+        return;
+      }
+
       if (distTotal < 14) {
         if (this.model.isCutOpen) {
           this.actions.cutOrRejoin();
@@ -979,7 +1027,7 @@ export class DeckGestureController {
       return;
     }
 
-    // 6. Fan release
+    // 6. Fan release (tap to pick, pull down to drag out, fast horizontal scoop to stack)
     if (g.kind === 'fan-scrub') {
       if (g.pulledOut && this.model.heldCardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
@@ -990,11 +1038,23 @@ export class DeckGestureController {
           this.model.releaseHeldToTable();
           this.actions.onStateChange('Placed fanned card on table');
         }
-      } else if (distTotal < 16) {
-        const idx = this.sim.hoveredFanIndex >= 0 ? this.sim.hoveredFanIndex : g.fanIdx;
-        const chosenId = this.model.fannedIds[idx] || g.cardId;
-        if (chosenId) {
-          this.actions.pickCardFromFan(chosenId);
+      } else {
+        const elapsed = Math.max(16, performance.now() - g.startTs);
+        const avgSpeed = (distTotal / elapsed) * 1000;
+        const isFastHorizontalScoop =
+          Math.abs(dxTotal) > 125 &&
+          Math.abs(dxTotal) > Math.abs(dyTotal) * 2.0 &&
+          elapsed < 320 &&
+          avgSpeed > 550;
+
+        if (isFastHorizontalScoop) {
+          this.actions.toggleFan(false);
+        } else if (distTotal < 16) {
+          const idx = this.sim.hoveredFanIndex >= 0 ? this.sim.hoveredFanIndex : g.fanIdx;
+          const chosenId = this.model.fannedIds[idx] || g.cardId;
+          if (chosenId) {
+            this.actions.pickCardFromFan(chosenId);
+          }
         }
       }
       this.sim.setHoveredFanIndex(-1);
@@ -1084,6 +1144,9 @@ export class DeckGestureController {
     } else if (key === 'e') {
       e.preventDefault();
       if (this.model.selectedCardId) this.actions.rotateCard(this.model.selectedCardId, Math.PI / 6);
+    } else if (key === 'x') {
+      e.preventDefault();
+      if (this.model.selectedCardId) this.actions.crossCard90(this.model.selectedCardId);
     } else if (key === '=' || key === '+') {
       e.preventDefault();
       if (this.sim.isInspectingCard) {

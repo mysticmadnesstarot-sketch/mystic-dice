@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=12';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=12';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=12';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=12';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=12';
-import { DeckGestureController } from './input/gesture-controller.js?v=12';
-import { MotionShakeController } from './input/motion-sensor.js?v=12';
-import { CardAudioEngine } from './audio/card-audio.js?v=12';
+import { loadDeckManifest } from './data/deck-registry.js?v=13';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=13';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=13';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=13';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=13';
+import { DeckGestureController } from './input/gesture-controller.js?v=13';
+import { MotionShakeController } from './input/motion-sensor.js?v=13';
+import { CardAudioEngine } from './audio/card-audio.js?v=13';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -36,9 +36,14 @@ async function initPrototype() {
 
   const btnSelHold = document.getElementById('btn-sel-hold');
   const btnSelFlip = document.getElementById('btn-sel-flip');
+  const btnSelCross = document.getElementById('btn-sel-cross');
   const btnSelRotL = document.getElementById('btn-sel-rot-l');
   const btnSelRotR = document.getElementById('btn-sel-rot-r');
   const btnSelReturn = document.getElementById('btn-sel-return');
+  const btnDockCollapse = document.getElementById('btn-dock-collapse');
+  const btnDockExpand = document.getElementById('btn-dock-expand');
+
+  let dockCollapsed = false;
 
   let deckManifest;
   let activeDeckId = 'rws-1909';
@@ -99,6 +104,8 @@ async function initPrototype() {
     counterEl.setAttribute('aria-label', `Deck ${deckAvail}, Table ${tableTotal}`);
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
     stageEl.classList.toggle('mode-inspect-card', sim.isInspectingCard);
+    stageEl.classList.toggle('dock-collapsed', dockCollapsed);
+    btnDockExpand.hidden = !dockCollapsed || sim.isInHand || sim.isInspectingCard;
 
     btnHand.textContent = sim.isInHand ? 'Set Down' : 'Pick Up';
     btnHand.classList.toggle('is-active', sim.isInHand);
@@ -398,6 +405,25 @@ async function initPrototype() {
       updateHud();
     },
 
+    crossCard90(cardId) {
+      const card = model.rotateCard(cardId, Math.PI / 2);
+      if (!card) return;
+      if (card.zone === CARD_ZONES.ON_TABLE) {
+        card.tableOrder = ++model.tableZCounter;
+      }
+      audio.playCardSlide(0.45);
+      showToast('Crossed card 90°', 1600);
+      updateHud();
+    },
+
+    setDockCollapsed(collapsed) {
+      dockCollapsed = Boolean(collapsed);
+      if (dockCollapsed) {
+        showToast('Pure Table view — tap Tools anytime to show controls', 2200);
+      }
+      updateHud();
+    },
+
     returnCardToDeck(cardId) {
       if (sim.inspectedCardId === cardId) sim.setInspectedCard(null);
       if (model.returnCardToDeck(cardId)) {
@@ -518,6 +544,9 @@ async function initPrototype() {
   btnSelFlip.addEventListener('click', () => {
     if (model.selectedCardId) actions.flipCard(model.selectedCardId);
   });
+  btnSelCross.addEventListener('click', () => {
+    if (model.selectedCardId) actions.crossCard90(model.selectedCardId);
+  });
   btnSelRotL.addEventListener('click', () => {
     if (model.selectedCardId) actions.rotateCard(model.selectedCardId, -Math.PI / 6);
   });
@@ -527,6 +556,9 @@ async function initPrototype() {
   btnSelReturn.addEventListener('click', () => {
     if (model.selectedCardId) actions.returnCardToDeck(model.selectedCardId);
   });
+
+  btnDockCollapse.addEventListener('click', () => actions.setDockCollapsed(true));
+  btnDockExpand.addEventListener('click', () => actions.setDockCollapsed(false));
 
   const setHelpOpen = (open) => {
     helpPopover.hidden = !open;

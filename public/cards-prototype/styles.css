@@ -90,9 +90,25 @@ body {
 }
 
 .stage.mode-inspect-card #btn-sel-flip,
+.stage.mode-inspect-card #btn-sel-cross,
 .stage.mode-inspect-card #btn-sel-rot-l,
 .stage.mode-inspect-card #btn-sel-rot-r,
 .stage.mode-inspect-card #btn-sel-return {
+  display: none;
+}
+
+/* Collapsible "Pure Table" mode (Table View only) */
+.stage.dock-collapsed:not(.mode-in-hand):not(.mode-inspect-card) .action-dock {
+  display: none;
+}
+
+.stage.dock-collapsed:not(.mode-in-hand):not(.mode-inspect-card) .selection-bar,
+.stage.dock-collapsed:not(.mode-in-hand):not(.mode-inspect-card) .toast-hint {
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 44px);
+}
+
+.stage.mode-in-hand .dock-restore-pill,
+.stage.mode-inspect-card .dock-restore-pill {
   display: none;
 }
 
@@ -432,6 +448,45 @@ body {
   color: var(--text-muted);
 }
 
+.dock-collapse-btn {
+  min-width: 34px;
+  padding: 9px 10px;
+}
+
+.dock-restore-pill {
+  position: absolute;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  appearance: none;
+  background: rgba(18, 15, 28, 0.72);
+  color: var(--gold);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  min-height: 32px;
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  z-index: 11;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.dock-restore-pill:hover,
+.dock-restore-pill:focus-visible {
+  background: rgba(216, 180, 109, 0.22);
+  border-color: var(--gold);
+  outline: none;
+}
+
+.dock-restore-pill[hidden] {
+  display: none;
+}
+
 /* Help popover */
 .help-popover {
   position: absolute;
@@ -579,19 +634,38 @@ body {
     text-overflow: ellipsis;
   }
 
+  .dock-collapse-btn {
+    grid-column: 1 / -1;
+    min-height: 24px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(216, 180, 109, 0.14);
+  }
+
   .toast-hint,
   .selection-bar {
-    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 104px);
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 132px);
+  }
+
+  .selection-bar {
+    gap: 6px;
+    padding: 5px 8px 5px 10px;
   }
 
   .selection-label {
-    max-width: 120px;
-    font-size: 0.75rem;
+    max-width: 92px;
+    font-size: 0.72rem;
+  }
+
+  .selection-actions {
+    gap: 4px;
   }
 
   .mini-btn {
-    padding: 4px 7px;
-    font-size: 0.71rem;
+    padding: 4px 6px;
+    font-size: 0.69rem;
   }
 }
 

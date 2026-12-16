@@ -947,18 +947,19 @@ export class WebGLDeckRenderer {
     gl.vertexAttribPointer(this.cardLocs.aUv, 2, gl.FLOAT, false, stride, 24);
   }
 
-  _drawShadowQuad(x, y, zHeight, rotZ, scaleX, scaleY, opacity) {
+  _drawShadowQuad(x, y, zHeight, rotZ, scaleX, scaleY, opacity, planeZ = 0.002) {
     const gl = this.gl;
-    const offsetScale = zHeight * 0.34;
+    const hAbovePlane = Math.max(0.01, zHeight - planeZ);
+    const offsetScale = hAbovePlane * 0.34;
     const sx = x - (this.lightDir[0] / this.lightDir[2]) * offsetScale;
     const sy = y - (this.lightDir[1] / this.lightDir[2]) * offsetScale;
-    const spread = 1 + Math.min(0.45, zHeight * 0.14);
+    const spread = 1 + Math.min(0.45, hAbovePlane * 0.14);
 
-    gl.uniform3f(this.shadowLocs.uCenter, sx, sy, 0.002);
+    gl.uniform3f(this.shadowLocs.uCenter, sx, sy, planeZ);
     gl.uniform2f(this.shadowLocs.uScale, scaleX * spread, scaleY * spread);
     gl.uniform1f(this.shadowLocs.uRotZ, rotZ);
     gl.uniform1f(this.shadowLocs.uOpacity, opacity);
-    gl.uniform1f(this.shadowLocs.uSoftness, Math.min(0.32, 0.12 + zHeight * 0.07));
+    gl.uniform1f(this.shadowLocs.uSoftness, Math.min(0.32, 0.12 + hAbovePlane * 0.07));
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 
@@ -1031,7 +1032,7 @@ export class WebGLDeckRenderer {
       const b = this.sim.bodies.get(id);
       if (b) {
         const op = Math.max(0.18, 0.42 - b.z * 0.16);
-        this._drawShadowQuad(b.x, b.y, b.z + 0.04, b.rz, CARD_W * 1.02, CARD_H * 1.02, op);
+        this._drawShadowQuad(b.x, b.y, b.z + 0.04, b.rz, CARD_W * 1.02, CARD_H * 1.02, op, 0.002);
       }
     }
     for (const id of this.model.jumperAirIds) {
@@ -1124,6 +1125,36 @@ export class WebGLDeckRenderer {
       );
       gl.uniform1f(this.cardLocs.uSpecStrength, 0.34);
       gl.drawArrays(gl.TRIANGLES, this.edgeVertOffset, this.edgeVertCount);
+    }
+
+    // 4. Cast crisp soft contact shadows ON TOP of lower stacked cards (Celtic Cross / clarifiers!)
+    let hasStackedShadow = false;
+    for (const id of this.model.tableIds) {
+      const b = this.sim.bodies.get(id);
+      if (b && b.stackSupportZ > 0.01 && id !== this.sim.inspectedCardId) {
+        if (!hasStackedShadow) {
+          hasStackedShadow = true;
+          gl.depthMask(false);
+          gl.useProgram(this.shadowProg);
+          gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
+          gl.enableVertexAttribArray(this.shadowLocs.aPos);
+          gl.vertexAttribPointer(this.shadowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
+          gl.uniformMatrix4fv(this.shadowLocs.uViewProj, false, this.viewProj);
+        }
+        this._drawShadowQuad(
+          b.x,
+          b.y,
+          b.z + 0.02,
+          b.rz,
+          CARD_W * 1.01,
+          CARD_H * 1.01,
+          0.32,
+          b.stackSupportZ
+        );
+      }
+    }
+    if (hasStackedShadow) {
+      gl.depthMask(true);
     }
   }
 }
