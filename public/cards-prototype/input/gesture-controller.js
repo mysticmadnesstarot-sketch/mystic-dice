@@ -32,6 +32,7 @@ export class DeckGestureController {
     this.lastInspectTapTs = 0;
     this.lastClothTapTs = 0;
     this.holdCutTimer = null;
+    this.autoSetDownTimer = null;
 
     // Two-finger double-tap detector for Bridge Shuffle
     this.twoFingerDownTs = 0;
@@ -75,6 +76,13 @@ export class DeckGestureController {
     if (this.pendingDeckTapTimer) {
       clearTimeout(this.pendingDeckTapTimer);
       this.pendingDeckTapTimer = null;
+    }
+  }
+
+  _clearAutoSetDownTimer() {
+    if (this.autoSetDownTimer) {
+      clearTimeout(this.autoSetDownTimer);
+      this.autoSetDownTimer = null;
     }
   }
 
@@ -124,6 +132,7 @@ export class DeckGestureController {
     if (e.button === 2) return;
 
     e.preventDefault();
+    this._clearAutoSetDownTimer();
     try {
       this.canvas.setPointerCapture(e.pointerId);
     } catch {
@@ -712,6 +721,7 @@ export class DeckGestureController {
             lastCheckTs: now,
             nextJumperAllowedTs: now + 999999,
             suppressJumpers: true,
+            autoSetDownOnRelease: true,
             isShuffling: true,
             shuffledDuringDrag: false,
           };
@@ -1067,6 +1077,17 @@ export class DeckGestureController {
         // Never trigger a surprise jumper after the user stops shuffling; finish along swipe direction
         if (!g.shuffledDuringDrag) {
           this.actions.gentleShuffle({ axisX: g.axisX, axisY: g.axisY });
+        }
+        // If this shuffle started by rubbing the resting deck on the table, smoothly
+        // set the deck right back down on the velvet once the user lifts their finger!
+        if (g.autoSetDownOnRelease && this.sim.isInHand) {
+          this._clearAutoSetDownTimer();
+          this.autoSetDownTimer = setTimeout(() => {
+            this.autoSetDownTimer = null;
+            if (this.sim.isInHand && this.activePointers.size === 0) {
+              this.actions.setViewMode('table');
+            }
+          }, 240);
         }
         return;
       }
