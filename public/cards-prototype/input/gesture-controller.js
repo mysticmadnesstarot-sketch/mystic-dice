@@ -235,9 +235,9 @@ export class DeckGestureController {
     // ---------- TABLE VIEW ----------
     if (!hit) {
       this.sim.setHoveredFanIndex(-1);
-      // Mouse drag on empty reading cloth pans the camera cleanly
+      // Dragging empty reading cloth with one finger (or mouse) pans the table smoothly
       this.gesture = {
-        kind: e.pointerType === 'mouse' ? 'pan-table' : 'empty',
+        kind: 'pan-table',
         startX: e.clientX,
         startY: e.clientY,
         lastX: e.clientX,
