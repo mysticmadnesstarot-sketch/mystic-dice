@@ -1,18 +1,19 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=26';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=26';
-import { getSpreadById } from './data/spreads.js?v=26';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=26';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=26';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=26';
-import { DeckGestureController } from './input/gesture-controller.js?v=26';
-import { MotionShakeController } from './input/motion-sensor.js?v=26';
-import { CardAudioEngine } from './audio/card-audio.js?v=26';
+import { loadDeckManifest } from './data/deck-registry.js?v=27';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=27';
+import { getSpreadById } from './data/spreads.js?v=27';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=27';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=27';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=27';
+import { DeckGestureController } from './input/gesture-controller.js?v=27';
+import { MotionShakeController } from './input/motion-sensor.js?v=27';
+import { CardAudioEngine } from './audio/card-audio.js?v=27';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
   const canvas = document.getElementById('deck-canvas');
   const fallbackEl = document.getElementById('webgl-fallback');
   const deckSelect = document.getElementById('deck-select');
+  const spreadCounterEl = document.getElementById('spread-counter');
   const intensityFill = document.getElementById('intensity-fill');
   const toastEl = document.getElementById('toast-hint');
   const selectionBar = document.getElementById('selection-bar');
@@ -524,6 +525,19 @@ async function initPrototype() {
     btnDraw.classList.toggle('is-active', activeSpreadId !== 'free');
     for (const btn of spreadButtons) {
       btn.classList.toggle('is-active', btn.dataset.spread === activeSpreadId);
+    }
+
+    const spreadState = sim.getSpreadRenderState();
+    if (spreadState && spreadState.slots.length > 0) {
+      const filled = spreadState.occupied.size;
+      const total = spreadState.slots.length;
+      spreadCounterEl.hidden = false;
+      spreadCounterEl.textContent = `${filled} / ${total}`;
+      spreadCounterEl.setAttribute('aria-label', `${spreadState.spread.name}: ${filled} of ${total} slots filled`);
+      spreadCounterEl.classList.toggle('is-complete', filled >= total);
+    } else {
+      spreadCounterEl.hidden = true;
+      spreadCounterEl.classList.remove('is-complete');
     }
 
     btnDraw.setAttribute(

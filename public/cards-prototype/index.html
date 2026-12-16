@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=26" />
+    <link rel="stylesheet" href="./styles.css?v=27" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -17,8 +17,10 @@
         role="application"
       ></canvas>
 
-      <header class="top-bar" aria-label="Settings">
-        <div class="brand-cluster"></div>
+      <header class="top-bar" aria-label="Spread progress and settings">
+        <div class="brand-cluster">
+          <span class="counter-pill spread-counter" id="spread-counter" hidden aria-live="off">0 / 3</span>
+        </div>
 
         <div class="utility-cluster">
           <button
@@ -408,6 +410,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=26"></script>
+    <script type="module" src="./app.js?v=27"></script>
   </body>
 </html>

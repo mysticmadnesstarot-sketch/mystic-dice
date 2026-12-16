@@ -195,10 +195,21 @@ body {
   -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-main);
   white-space: nowrap;
+  transition: background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+.counter-pill[hidden] {
+  display: none;
+}
+
+.spread-counter.is-complete {
+  background: var(--glass-bg-active);
+  box-shadow: var(--glass-rim-glow);
+  color: #ffffff;
 }
 
 .util-btn {

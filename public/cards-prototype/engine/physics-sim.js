@@ -690,9 +690,12 @@ export class DeckPhysicsSim {
     const landing = spot || spreadSlot || this.chooseTableLandingSpot({ isJumper: false });
     body.tableX = landing.x;
     body.tableY = landing.y;
-    if (spreadSlot && spreadSlot.rot) {
-      const baseRot = card.reversed ? Math.PI : 0;
-      card.tableRotation = ((baseRot + spreadSlot.rot) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    if (spreadSlot) {
+      card.faceUp = false;
+      if (spreadSlot.rot) {
+        const baseRot = card.reversed ? Math.PI : 0;
+        card.tableRotation = ((baseRot + spreadSlot.rot) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      }
     }
     body.flipping = card.faceUp;
     body.flipProgress = 0;
@@ -717,6 +720,9 @@ export class DeckPhysicsSim {
     const startZ = lerp(deckTopZ, handPose.z + deckTopZ * 0.6, lift);
 
     const spreadSlot = this.claimNextSpreadSlot(cardId);
+    if (spreadSlot) {
+      card.faceUp = false;
+    }
     const landing =
       spreadSlot ||
       this.chooseTableLandingSpot({
@@ -772,6 +778,9 @@ export class DeckPhysicsSim {
       if (!body || !card) continue;
 
       const spreadSlot = this.claimNextSpreadSlot(id);
+      if (spreadSlot) {
+        card.faceUp = false;
+      }
       const landing = spreadSlot || this.chooseTableLandingSpot({ isJumper: true, indexOffset: idx });
       const flightTime = this.reducedMotion ? 0.32 : (lift > 0.3 ? 0.72 : 0.66) + Math.random() * 0.22;
       const gravity = -15.8;
