@@ -45,6 +45,7 @@ export class DeckGestureController {
   setDeck(model, sim) {
     this._clearHoldCutTimer();
     this._clearPendingDeckTap();
+    this._clearAutoSetDownTimer();
     this.activePointers.clear();
     this.primaryId = null;
     this.gesture = null;
@@ -1100,7 +1101,8 @@ export class DeckGestureController {
           this._clearAutoSetDownTimer();
           this.autoSetDownTimer = setTimeout(() => {
             this.autoSetDownTimer = null;
-            if (this.sim.isInHand && this.activePointers.size === 0) {
+            const bridging = this.sim.shuffleAnim.active && this.sim.shuffleAnim.mode === 'bridge';
+            if (this.sim.isInHand && this.activePointers.size === 0 && !bridging) {
               this.actions.setViewMode('table');
             }
           }, 240);
@@ -1252,10 +1254,10 @@ export class DeckGestureController {
         const elapsed = Math.max(16, performance.now() - g.startTs);
         const avgSpeed = (distTotal / elapsed) * 1000;
         const isFastHorizontalScoop =
-          Math.abs(dxTotal) > 125 &&
-          Math.abs(dxTotal) > Math.abs(dyTotal) * 2.0 &&
-          elapsed < 320 &&
-          avgSpeed > 550;
+          Math.abs(dxTotal) > 96 &&
+          Math.abs(dxTotal) > Math.abs(dyTotal) * 1.8 &&
+          elapsed < 360 &&
+          avgSpeed > 420;
 
         if (isFastHorizontalScoop) {
           this.actions.toggleFan(false);

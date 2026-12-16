@@ -1,12 +1,12 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=35';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=35';
-import { getSpreadById } from './data/spreads.js?v=35';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=35';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=35';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=35';
-import { DeckGestureController } from './input/gesture-controller.js?v=35';
-import { MotionShakeController } from './input/motion-sensor.js?v=35';
-import { CardAudioEngine } from './audio/card-audio.js?v=35';
+import { loadDeckManifest } from './data/deck-registry.js?v=36';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=36';
+import { getSpreadById } from './data/spreads.js?v=36';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=36';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=36';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=36';
+import { DeckGestureController } from './input/gesture-controller.js?v=36';
+import { MotionShakeController } from './input/motion-sensor.js?v=36';
+import { CardAudioEngine } from './audio/card-audio.js?v=36';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -183,7 +183,7 @@ async function initPrototype() {
     if (spreadsOpen && onboardState.done.heldPutDown) {
       completeOnboarding('spreads');
     }
-    if (which) toastEl.classList.add('faded');
+    if (which) hideToast();
     updateOnboardingUi();
   }
 
@@ -529,6 +529,13 @@ async function initPrototype() {
     }
   }
 
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toastTimer = null;
+    toastEl.classList.add('faded');
+    toastVisible = false;
+  }
+
   function showToast(msg, durationMs = 2600) {
     const effectiveMs = isOnboardingActive() ? Math.min(durationMs, 1150) : durationMs;
     toastEl.textContent = msg;
@@ -614,8 +621,7 @@ async function initPrototype() {
         ? `${inspected.name}${orient}${posTag}${jumpTag}`
         : `Held card${posTag}${orient}${jumpTag}`;
       btnSelHold.textContent = 'Put Down';
-      toastEl.classList.add('faded');
-      toastVisible = false;
+      hideToast();
     } else {
       selectionBar.hidden = true;
     }
@@ -641,7 +647,7 @@ async function initPrototype() {
       if (wasInHand) sim.setViewMode('in-hand');
 
       renderer.setDeck(model, sim);
-      renderer.resetCamera();
+      renderer.frameSpread(getSpreadById(activeSpreadId));
       gestures.setDeck(model, sim);
 
       window.__CARD_ENGINE__.manifest = deckManifest;
@@ -1011,18 +1017,37 @@ async function initPrototype() {
     returnCardToDeck(cardId) {
       if (sim.inspectedCardId === cardId) sim.setInspectedCard(null);
       if (model.returnCardToDeck(cardId)) {
-        showToast('Returned card to deck');
+        if (
+          onboardState.done.heldPutDown &&
+          model.tableIds.length === 0 &&
+          model.jumperAirIds.length === 0
+        ) {
+          completeOnboarding('gather');
+        }
+        audio.playCardSlide(0.45);
+        if (!isOnboardingActive()) {
+          showToast('Returned card to deck', 1600);
+        }
         updateHud();
       }
     },
 
     gatherCards() {
+      const hadLooseCards =
+        model.tableIds.length > 0 ||
+        model.jumperAirIds.length > 0 ||
+        model.isFanned ||
+        model.isCutOpen ||
+        Boolean(model.heldCardId);
       sim.setInspectedCard(null);
       const count = model.gatherAllToDeck();
       sim.setHoveredFanIndex(-1);
       sim.syncSpreadAssignments();
       completeOnboarding('gather');
       holdCoachDuringMotion(520);
+      if (hadLooseCards) {
+        audio.playFanSweep(false);
+      }
       if (!isOnboardingActive()) {
         showToast(`Gathered all ${count} cards into the deck`, 1800);
       }
@@ -1034,6 +1059,10 @@ async function initPrototype() {
       sim.resetBodies();
       sim.syncSpreadAssignments();
       renderer.frameSpread(getSpreadById(activeSpreadId));
+      if (onboardState.done.heldPutDown) {
+        completeOnboarding('gather');
+      }
+      audio.playFanSweep(false);
       showToast(`Reset and reassembled full ${count}-card deck`);
       updateHud();
     },

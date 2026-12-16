@@ -354,6 +354,9 @@ body {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
   pointer-events: none;
   white-space: nowrap;
+  max-width: calc(100vw - 148px);
+  overflow: hidden;
+  text-overflow: ellipsis;
   opacity: 0;
   z-index: 12;
   transition: opacity 0.24s ease, transform 0.24s ease;
@@ -890,36 +893,6 @@ body {
   }
 }
 
-@keyframes coach-sweep-motion {
-  0% {
-    opacity: 0;
-    transform: translate(-18px, 6px) rotate(-6deg);
-  }
-  16% {
-    opacity: 0.96;
-    transform: translate(-18px, 0px) rotate(-4deg);
-  }
-  64% {
-    opacity: 1;
-    transform: translate(112px, -4px) rotate(10deg);
-  }
-  84%, 100% {
-    opacity: 0;
-    transform: translate(124px, 4px) rotate(12deg);
-  }
-}
-
-@keyframes coach-shuffle-motion {
-  0%, 100% {
-    opacity: 0.94;
-    transform: translate(0px, -44px);
-  }
-  50% {
-    opacity: 1;
-    transform: translate(0px, 44px);
-  }
-}
-
 @keyframes coach-flickdown-motion {
   0% {
     opacity: 0;
@@ -962,48 +935,6 @@ body {
   }
 }
 
-@keyframes coach-flip-motion {
-  0% {
-    opacity: 0;
-    transform: translate(-18px, 6px) rotate(-6deg);
-  }
-  16% {
-    opacity: 0.96;
-    transform: translate(-18px, 0px) rotate(-4deg);
-  }
-  58% {
-    opacity: 1;
-    transform: translate(92px, -4px) rotate(10deg);
-  }
-  80%, 100% {
-    opacity: 0;
-    transform: translate(106px, 4px) rotate(12deg);
-  }
-}
-
-@keyframes coach-orbit-motion {
-  0% {
-    opacity: 0.85;
-    transform: translate(-52px, 4px);
-  }
-  25% {
-    opacity: 0.98;
-    transform: translate(0px, -18px);
-  }
-  50% {
-    opacity: 0.98;
-    transform: translate(54px, 4px);
-  }
-  75% {
-    opacity: 0.92;
-    transform: translate(0px, 20px);
-  }
-  100% {
-    opacity: 0.85;
-    transform: translate(-52px, 4px);
-  }
-}
-
 /* Connected floating onboarding caption directly beneath the animated hand (zero containment box) */
 .onboarding-pill {
   display: flex;
@@ -1033,13 +964,6 @@ body {
     0 0 18px rgba(0, 0, 0, 0.65);
 }
 
-.onboard-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
 .onboard-step {
   font-size: 0.78rem;
   font-weight: 550;
@@ -1050,32 +974,6 @@ body {
     0 1px 3px rgba(0, 0, 0, 0.9),
     0 0 12px rgba(0, 0, 0, 0.75);
   white-space: nowrap;
-}
-
-.onboard-dismiss {
-  appearance: none;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg);
-  box-shadow: var(--glass-rim);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.74rem;
-  font-weight: 500;
-  padding: 4px 14px;
-  min-height: 26px;
-  cursor: pointer;
-  pointer-events: auto;
-  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
-}
-
-.onboard-dismiss:hover,
-.onboard-dismiss:focus-visible {
-  background: var(--glass-bg-hover);
-  box-shadow: var(--glass-rim-hover);
-  color: #ffffff;
-  outline: none;
 }
 
 /* Subtle toast feedback */
