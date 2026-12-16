@@ -443,9 +443,11 @@ export class DeckGestureController {
       const { windowSpeed, revCount } = this._recordRollingMotion(g, stepDist, now);
       g.smoothedSpeed = windowSpeed;
 
-      // Immediately enter shuffle on ANY reversal OR vertical/diagonal motion
-      const isVerticalMotion = Math.abs(dyTotal) > 14 && Math.abs(dyTotal) >= Math.abs(dxTotal) * 0.65;
-      if (!g.isShuffling && (g.reversals >= 1 || isVerticalMotion)) {
+      // Enter continuous shuffle on ANY reversal OR once a slow/sustained drag passes 240ms.
+      // Leaving fast single-direction strokes (<240ms, 0 reversals) unlocked lets a crisp flick
+      // in ANY direction throw the top card down on release without ever colliding with shuffling!
+      const isSustainedSlowDrag = now - g.startTs > 240 && g.travelPx > 22;
+      if (!g.isShuffling && (g.reversals >= 1 || isSustainedSlowDrag)) {
         g.isShuffling = true;
         this.model.setShuffleActive(true);
         this.canvas.style.cursor = 'ns-resize';
@@ -711,20 +713,18 @@ export class DeckGestureController {
 
       const elapsed = Math.max(16, performance.now() - g.startTs);
       const avgSpeed = (distTotal / elapsed) * 1000;
-      const isFastSidewaysFlick =
-        g.startedOnDeck &&
-        Math.abs(dxTotal) > 105 &&
-        Math.abs(dxTotal) > Math.abs(dyTotal) * 2.4 &&
+      const isCrispFlickAnyDir =
+        distTotal > 52 &&
         g.reversals === 0 &&
-        elapsed < 200 &&
-        avgSpeed > 1050;
+        elapsed < 235 &&
+        avgSpeed > 650;
 
-      // Only a crisp, unmistakable horizontal flick off the deck throws the top card down
-      if (isFastSidewaysFlick) {
+      // Single crisp flick in ANY direction while In-Hand throws the top card down onto the table
+      if (isCrispFlickAnyDir) {
         const len = distTotal || 1;
         this.actions.throwTopCard({
           dirX: dxTotal / len,
-          dirY: -0.6,
+          dirY: -dyTotal / len,
         });
         return;
       }
@@ -743,10 +743,10 @@ export class DeckGestureController {
           this.actions.throwTopCard({ dirX: 0, dirY: -1 });
         } else {
           this.lastDeckTapTs = now;
-          this.actions.nudgeHint('Swipe up & down anywhere to shuffle (slow = gentle, fast = jumpers) · Double-tap deck or flick sideways to throw a card down.');
+          this.actions.nudgeHint('Swipe back & forth to shuffle · Single flick in any direction (or double-tap) to throw a card down.');
         }
       } else {
-        // Any other slow/non-flick stroke safely counts as a calm shuffle, never an accidental throw
+        // Any other slow single-direction drag safely counts as a calm shuffle, never an accidental throw
         this.actions.gentleShuffle();
       }
       return;

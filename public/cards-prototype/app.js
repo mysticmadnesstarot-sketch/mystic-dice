@@ -71,9 +71,8 @@ function initPrototype() {
   function updateHud() {
     const s = model.getSummary();
     const deckAvail = s.inDeck + s.cutPile + s.fanned;
-    const airNote = s.jumperAir > 0 ? ` · Air ${s.jumperAir}` : '';
-    const modeTag = sim.isInHand ? ' · In Hand' : '';
-    counterEl.textContent = `Deck ${deckAvail} · Table ${s.onTable}${airNote}${modeTag}`;
+    const tableTotal = s.onTable + s.jumperAir;
+    counterEl.textContent = `Deck ${deckAvail} · Table ${tableTotal}`;
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
 
     btnHand.textContent = sim.isInHand ? 'Set Down' : 'Pick Up';
