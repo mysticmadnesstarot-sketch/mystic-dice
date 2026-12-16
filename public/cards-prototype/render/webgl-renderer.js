@@ -156,15 +156,26 @@ const VERT_SRC = `
 
   uniform mat4 uModel;
   uniform mat4 uViewProj;
+  uniform float uBend;
 
   varying vec3 vWorldPos;
   varying vec3 vNormal;
   varying vec2 vUv;
 
   void main() {
-    vec4 wp = uModel * vec4(aPos, 1.0);
+    vec3 pos = aPos;
+    vec3 norm = aNormal;
+    if (abs(uBend) > 0.0005) {
+      float ny = pos.y / 1.2;
+      pos.z += uBend * (ny * ny);
+      float slope = (2.0 * uBend * ny) / 1.2;
+      if (abs(norm.z) > 0.5) {
+        norm = normalize(vec3(norm.x, -slope * norm.z, norm.z));
+      }
+    }
+    vec4 wp = uModel * vec4(pos, 1.0);
     vWorldPos = wp.xyz;
-    vNormal = normalize((uModel * vec4(aNormal, 0.0)).xyz);
+    vNormal = normalize((uModel * vec4(norm, 0.0)).xyz);
     vUv = aUv;
     gl_Position = uViewProj * wp;
   }
@@ -350,6 +361,7 @@ export class WebGLDeckRenderer {
       aUv: gl.getAttribLocation(this.cardProg, 'aUv'),
       uModel: gl.getUniformLocation(this.cardProg, 'uModel'),
       uViewProj: gl.getUniformLocation(this.cardProg, 'uViewProj'),
+      uBend: gl.getUniformLocation(this.cardProg, 'uBend'),
       uTex: gl.getUniformLocation(this.cardProg, 'uTex'),
       uUseTex: gl.getUniformLocation(this.cardProg, 'uUseTex'),
       uColor: gl.getUniformLocation(this.cardProg, 'uColor'),
@@ -444,74 +456,134 @@ export class WebGLDeckRenderer {
     const hh = CARD_H * 0.5;
     const ht = CARD_T * 0.5;
     const cornerR = 0.095; // ~4.75mm corner radius on 70x120mm tarot stock
-    const segsPerCorner = 7;
 
-    // Build CCW perimeter points + outward 2D edge normals for a true rounded-corner card
-    const corners = [
-      { cx: hw - cornerR, cy: hh - cornerR, a0: 0, a1: Math.PI * 0.5 },             // top-right
-      { cx: -hw + cornerR, cy: hh - cornerR, a0: Math.PI * 0.5, a1: Math.PI },      // top-left
-      { cx: -hw + cornerR, cy: -hh + cornerR, a0: Math.PI, a1: Math.PI * 1.5 },     // bottom-left
-      { cx: hw - cornerR, cy: -hh + cornerR, a0: Math.PI * 1.5, a1: Math.PI * 2 },  // bottom-right
-    ];
-    const ring = [];
-    for (const c of corners) {
-      for (let s = 0; s <= segsPerCorner; s++) {
-        const a = c.a0 + (c.a1 - c.a0) * (s / segsPerCorner);
-        const nx = Math.cos(a);
-        const ny = Math.sin(a);
-        ring.push({
-          x: c.cx + nx * cornerR,
-          y: c.cy + ny * cornerR,
-          nx,
-          ny,
-        });
-      }
+    // Build flexible horizontal strips along Y (6 steps per rounded corner + 8 body strips)
+    // so every card has smooth rounded corners AND bends seamlessly in 3D via uBend!
+    const ys = [];
+    const cornerSteps = 6;
+    for (let i = 0; i <= cornerSteps; i++) {
+      const a = Math.PI * 0.5 * (i / cornerSteps); // 0 (bottom tip) -> PI/2 (corner tangency)
+      ys.push(-hh + cornerR * (1 - Math.cos(a)));
     }
+    const bodySteps = 8;
+    for (let i = 1; i < bodySteps; i++) {
+      const t = i / bodySteps;
+      ys.push((-hh + cornerR) + t * (CARD_H - 2 * cornerR));
+    }
+    for (let i = 0; i <= cornerSteps; i++) {
+      const a = Math.PI * 0.5 * (i / cornerSteps);
+      ys.push((hh - cornerR) + cornerR * Math.sin(a));
+    }
+
+    const halfWidthAtY = (y) => {
+      const ay = Math.abs(y);
+      if (ay <= hh - cornerR + 1e-5) return hw;
+      const dy = Math.min(cornerR, ay - (hh - cornerR));
+      return (hw - cornerR) + Math.sqrt(Math.max(0, cornerR * cornerR - dy * dy));
+    };
+
+    const edgeNormalAt = (xSign, y) => {
+      const ay = Math.abs(y);
+      if (ay <= hh - cornerR + 1e-5) return [xSign, 0];
+      const dy = ay - (hh - cornerR);
+      const dx = Math.sqrt(Math.max(0, cornerR * cornerR - dy * dy));
+      const len = Math.hypot(dx, dy) || 1;
+      return [(xSign * dx) / len, (Math.sign(y) * dy) / len];
+    };
 
     const vertList = [];
     const pushVert = (x, y, z, nx, ny, nz, u, v) => {
       vertList.push(x, y, z, nx, ny, nz, u, v);
     };
 
-    const n = ring.length;
+    const strips = ys.length - 1;
 
     // 1. Back face (+Z, CCW when viewed from +Z)
     this.backVertOffset = 0;
-    for (let i = 0; i < n; i++) {
-      const p0 = ring[i];
-      const p1 = ring[(i + 1) % n];
-      pushVert(0, 0, ht, 0, 0, 1, 0.5, 0.5);
-      pushVert(p0.x, p0.y, ht, 0, 0, 1, p0.x / CARD_W + 0.5, 0.5 - p0.y / CARD_H);
-      pushVert(p1.x, p1.y, ht, 0, 0, 1, p1.x / CARD_W + 0.5, 0.5 - p1.y / CARD_H);
-    }
-    this.backVertCount = n * 3;
+    for (let i = 0; i < strips; i++) {
+      const y0 = ys[i], y1 = ys[i + 1];
+      const w0 = halfWidthAtY(y0), w1 = halfWidthAtY(y1);
+      const v0 = 0.5 - y0 / CARD_H;
+      const v1 = 0.5 - y1 / CARD_H;
+      const ul0 = -w0 / CARD_W + 0.5, ur0 = w0 / CARD_W + 0.5;
+      const ul1 = -w1 / CARD_W + 0.5, ur1 = w1 / CARD_W + 0.5;
 
-    // 2. Front face (-Z, UV mirrored on X so flipping ry=PI reads right-side-up & unmirrored)
-    this.frontVertOffset = this.backVertOffset + this.backVertCount;
-    for (let i = 0; i < n; i++) {
-      const p0 = ring[i];
-      const p1 = ring[(i + 1) % n];
-      pushVert(0, 0, -ht, 0, 0, -1, 0.5, 0.5);
-      pushVert(p1.x, p1.y, -ht, 0, 0, -1, 0.5 - p1.x / CARD_W, 0.5 - p1.y / CARD_H);
-      pushVert(p0.x, p0.y, -ht, 0, 0, -1, 0.5 - p0.x / CARD_W, 0.5 - p0.y / CARD_H);
-    }
-    this.frontVertCount = n * 3;
+      pushVert(-w1, y1, ht, 0, 0, 1, ul1, v1);
+      pushVert(-w0, y0, ht, 0, 0, 1, ul0, v0);
+      pushVert( w0, y0, ht, 0, 0, 1, ur0, v0);
 
-    // 3. Smooth rounded cardstock side-edge skirt with outward radial normals
-    this.edgeVertOffset = this.frontVertOffset + this.frontVertCount;
-    for (let i = 0; i < n; i++) {
-      const p0 = ring[i];
-      const p1 = ring[(i + 1) % n];
-      // Two triangles per perimeter segment
-      pushVert(p0.x, p0.y, ht, p0.nx, p0.ny, 0, 0, 0);
-      pushVert(p0.x, p0.y, -ht, p0.nx, p0.ny, 0, 0, 1);
-      pushVert(p1.x, p1.y, -ht, p1.nx, p1.ny, 0, 1, 1);
-
-      pushVert(p0.x, p0.y, ht, p0.nx, p0.ny, 0, 0, 0);
-      pushVert(p1.x, p1.y, -ht, p1.nx, p1.ny, 0, 1, 1);
-      pushVert(p1.x, p1.y, ht, p1.nx, p1.ny, 0, 1, 0);
+      pushVert(-w1, y1, ht, 0, 0, 1, ul1, v1);
+      pushVert( w0, y0, ht, 0, 0, 1, ur0, v0);
+      pushVert( w1, y1, ht, 0, 0, 1, ur1, v1);
     }
-    this.edgeVertCount = n * 6;
+    this.backVertCount = vertList.length / 8 - this.backVertOffset;
+
+    // 2. Front face (-Z, mirrored X UV so flipping ry=PI reads right-side-up & unmirrored)
+    this.frontVertOffset = vertList.length / 8;
+    for (let i = 0; i < strips; i++) {
+      const y0 = ys[i], y1 = ys[i + 1];
+      const w0 = halfWidthAtY(y0), w1 = halfWidthAtY(y1);
+      const v0 = 0.5 - y0 / CARD_H;
+      const v1 = 0.5 - y1 / CARD_H;
+      const ul0 = 0.5 - w0 / CARD_W, ur0 = 0.5 + w0 / CARD_W;
+      const ul1 = 0.5 - w1 / CARD_W, ur1 = 0.5 + w1 / CARD_W;
+
+      pushVert( w1, y1, -ht, 0, 0, -1, ul1, v1);
+      pushVert( w0, y0, -ht, 0, 0, -1, ul0, v0);
+      pushVert(-w0, y0, -ht, 0, 0, -1, ur0, v0);
+
+      pushVert( w1, y1, -ht, 0, 0, -1, ul1, v1);
+      pushVert(-w0, y0, -ht, 0, 0, -1, ur0, v0);
+      pushVert(-w1, y1, -ht, 0, 0, -1, ur1, v1);
+    }
+    this.frontVertCount = vertList.length / 8 - this.frontVertOffset;
+
+    // 3. Smooth flexible rounded cardstock edge skirt (left, right, bottom cap, top cap)
+    this.edgeVertOffset = vertList.length / 8;
+    for (let i = 0; i < strips; i++) {
+      const y0 = ys[i], y1 = ys[i + 1];
+      const w0 = halfWidthAtY(y0), w1 = halfWidthAtY(y1);
+
+      // Right edge (+X)
+      const [rnx0, rny0] = edgeNormalAt(1, y0);
+      const [rnx1, rny1] = edgeNormalAt(1, y1);
+      pushVert(w0, y0,  ht, rnx0, rny0, 0, 0, 0);
+      pushVert(w0, y0, -ht, rnx0, rny0, 0, 0, 1);
+      pushVert(w1, y1, -ht, rnx1, rny1, 0, 1, 1);
+      pushVert(w0, y0,  ht, rnx0, rny0, 0, 0, 0);
+      pushVert(w1, y1, -ht, rnx1, rny1, 0, 1, 1);
+      pushVert(w1, y1,  ht, rnx1, rny1, 0, 1, 0);
+
+      // Left edge (-X)
+      const [lnx0, lny0] = edgeNormalAt(-1, y0);
+      const [lnx1, lny1] = edgeNormalAt(-1, y1);
+      pushVert(-w1, y1,  ht, lnx1, lny1, 0, 0, 0);
+      pushVert(-w1, y1, -ht, lnx1, lny1, 0, 0, 1);
+      pushVert(-w0, y0, -ht, lnx0, lny0, 0, 1, 1);
+      pushVert(-w1, y1,  ht, lnx1, lny1, 0, 0, 0);
+      pushVert(-w0, y0, -ht, lnx0, lny0, 0, 1, 1);
+      pushVert(-w0, y0,  ht, lnx0, lny0, 0, 1, 0);
+    }
+
+    // Bottom & Top flat straight edges between rounded corners
+    const capW = hw - cornerR;
+    // Bottom edge (-Y)
+    pushVert(-capW, -hh,  ht, 0, -1, 0, 0, 0);
+    pushVert(-capW, -hh, -ht, 0, -1, 0, 0, 1);
+    pushVert( capW, -hh, -ht, 0, -1, 0, 1, 1);
+    pushVert(-capW, -hh,  ht, 0, -1, 0, 0, 0);
+    pushVert( capW, -hh, -ht, 0, -1, 0, 1, 1);
+    pushVert( capW, -hh,  ht, 0, -1, 0, 1, 0);
+
+    // Top edge (+Y)
+    pushVert( capW,  hh,  ht, 0, 1, 0, 0, 0);
+    pushVert( capW,  hh, -ht, 0, 1, 0, 0, 1);
+    pushVert(-capW,  hh, -ht, 0, 1, 0, 1, 1);
+    pushVert( capW,  hh,  ht, 0, 1, 0, 0, 0);
+    pushVert(-capW,  hh, -ht, 0, 1, 0, 1, 1);
+    pushVert(-capW,  hh,  ht, 0, 1, 0, 1, 0);
+
+    this.edgeVertCount = vertList.length / 8 - this.edgeVertOffset;
 
     const verts = new Float32Array(vertList);
 
@@ -841,6 +913,7 @@ export class WebGLDeckRenderer {
     this._bindCardAttributes(this.tableVbo);
     gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
     gl.uniformMatrix4fv(this.cardLocs.uModel, false, mat4Identity());
+    gl.uniform1f(this.cardLocs.uBend, 0);
     gl.uniform3fv(this.cardLocs.uLightDir, this.lightDir);
     gl.uniform3fv(this.cardLocs.uEyePos, this.eyePos);
     gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
@@ -948,6 +1021,7 @@ export class WebGLDeckRenderer {
         this.tempModelMat
       );
       gl.uniformMatrix4fv(this.cardLocs.uModel, false, modelMat);
+      gl.uniform1f(this.cardLocs.uBend, body.bend || 0);
 
       const isSelected =
         (card.zone === CARD_ZONES.ON_TABLE && body.id === selectedId) ||

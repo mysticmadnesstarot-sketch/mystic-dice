@@ -122,6 +122,7 @@ export class DeckPhysicsSim {
         rx: 0,
         ry: 0, // 0 = face down, Math.PI = face up
         rz: jitterRz,
+        bend: 0, // parabolic 3D cardstock flex along long axis
         jitterX,
         jitterY,
         jitterRz,
@@ -313,7 +314,7 @@ export class DeckPhysicsSim {
     if (this.reducedMotion) {
       this.shuffleAnim.duration = 0.3;
     } else if (mode === 'bridge') {
-      this.shuffleAnim.duration = 1.28;
+      this.shuffleAnim.duration = 1.65;
     } else if (mode === 'aggressive') {
       this.shuffleAnim.duration = 0.88;
     } else {
@@ -648,6 +649,7 @@ export class DeckPhysicsSim {
       let trx = baseDeckRx;
       let tryAng = 0;
       let trz = b.jitterRz;
+      let tbend = 0;
 
       // Live-depth Cut Seam visualization on resting deck
       if (this.cutPreview.active && this.handLift < 0.25 && i >= this.cutPreview.splitIndex) {
@@ -670,47 +672,66 @@ export class DeckPhysicsSim {
         const side = b.shuffleSide;
 
         if (isBridge) {
-          // Authentic 4-phase SHORT-EDGE-TO-SHORT-EDGE 3D Bridge Shuffle!
-          // Cards turn 90° (landscape) so their SHORT edges meet at the center,
-          // riffle-interleave short-edge-to-short-edge, bow upward along their
-          // long axis into a true bridge arch, waterfall-cascade flat, then turn back upright.
+          // Realistic 4-phase curved Short-Edge Riffle + Bridge Waterfall!
+          // 1. Split & turn 90° so short edges face each other cleanly
+          // 2. Bottom-to-top zipper riffle: alternating cards bend slightly & snap into exact interleaved Z
+          // 3. Curved bridge flex: hands lift interlaced deck & bend cards smoothly upward into a real curved bridge
+          // 4. Bottom-up waterfall cascade: bottom cards peel off one-by-one from underside of arch, unbend,
+          //    and snap flat down into a growing stack, then quarter-turn upright.
           const turn90 = Math.PI * 0.5;
-          if (animP < 0.22) {
-            // Phase 1: Split into left/right halves and turn 90° so short edges face each other
-            const u = Math.sin((animP / 0.22) * Math.PI * 0.5);
+          const rank = b.bridgeRank; // 0 = bottom card, 1 = top card
+          const halfIdx = Math.floor(i / 2); // layer index inside each half before interleave
+          const preHalfZ = baseDeckZ + cosRx * (CARD_T * 0.5 + halfIdx * CARD_T);
+          const flatInterleavedZ = baseDeckZ + cosRx * stackOffset;
+
+          // Pull deck gently toward center of viewport during Table View bridge so upturned arch never clips top edge
+          const centerPull = (1 - this.handLift) * Math.sin(Math.min(1, animP) * Math.PI) * 1.15;
+          ty -= centerPull;
+
+          if (animP < 0.18) {
+            // Phase 1: Split cleanly into left & right halves and turn 90° so short edges face each other
+            const u = Math.sin((animP / 0.18) * Math.PI * 0.5);
             tx += side * u * 1.48;
-            tz += u * 0.26;
+            tz = lerp(tz, preHalfZ + u * 0.08, u);
             trz += u * turn90;
-            trx += -side * u * 0.16; // gentle outward thumb lift as short edges prepare to riffle
-          } else if (animP < 0.50) {
-            // Phase 2: Crisp card-by-card short-edge riffle interleave into center overlap
-            const localStart = 0.22 + b.bridgeRank * 0.16;
-            const localU = clamp((animP - localStart) / 0.14, 0, 1);
-            const xDist = lerp(1.48, 0.76, localU);
-            tx += side * xDist;
-            tz += 0.26 + Math.sin(localU * Math.PI) * 0.24;
+          } else if (animP < 0.46) {
+            // Phase 2: Crisp bottom-to-top short-edge zipper riffle (40% overlap, zero interpenetration!)
+            const riffleStart = 0.18 + rank * 0.20;
+            const riffleU = clamp((animP - riffleStart) / 0.08, 0, 1);
+            const ease = riffleU * riffleU * (3 - 2 * riffleU);
+            const preCurl = riffleU === 0 ? -0.14 : -0.14 * (1 - ease);
+            tx += side * lerp(1.48, 0.72, ease);
+            const snapArc = Math.sin(ease * Math.PI) * 0.12;
+            tz = lerp(preHalfZ + 0.08 + rank * 0.24, flatInterleavedZ, ease) + snapArc;
             trz += turn90;
-            trx += -side * lerp(0.16, 0.04, localU);
-          } else if (animP < 0.74) {
-            // Phase 3: True Short-Edge Bridge Arch (/\): inner short edges lock high at center crest,
-            // outer short edges flex downward along the long axis (after rz=+90°, +side*rx lifts inner edge!)
-            const u = (animP - 0.50) / 0.24;
-            const arch = Math.sin(u * Math.PI * 0.5);
-            tx += side * lerp(0.76, 0.52, arch);
-            tz += 0.26 + arch * (0.58 + (1 - Math.abs(b.bridgeRank - 0.5) * 1.3) * 0.22);
+            trx += -side * (1 - ease) * 0.15;
+            tbend = preCurl;
+          } else if (animP < 0.64) {
+            // Phase 3: Real Curved Bridge Flex! Wide 40% short-edge overlap lifted & bowed smoothly
+            const u = (animP - 0.46) / 0.18;
+            const flex = Math.sin(u * Math.PI * 0.5);
+            tx += side * lerp(0.72, 0.64, flex);
+            tz = flatInterleavedZ + flex * 0.62;
             trz += turn90;
-            trx += side * arch * 0.52;
+            trx += -side * flex * 0.14;
+            tbend = flex * 0.34;
           } else {
-            // Phase 4: Staggered waterfall cascade back together & smooth quarter-turn upright
-            const localStart = 0.74 + b.bridgeRank * 0.12;
-            const localU = clamp((animP - localStart) / 0.14, 0, 1);
-            const rem = 1 - localU;
-            const turnBackU = clamp((animP - 0.84) / 0.16, 0, 1);
+            // Phase 4: Real Bottom-Up Waterfall Cascade!
+            // Upper cards stay arched out at ±0.64 while bottom cards peel off one-by-one,
+            // slide inward to 0, unbend, and snap flat onto the growing stack below!
+            const dropStart = 0.64 + rank * 0.22;
+            const dropU = clamp((animP - dropStart) / 0.10, 0, 1);
+            const easeDrop = dropU * dropU * (3 - 2 * dropU);
+            const rem = 1 - easeDrop;
+
+            const turnBackU = clamp((animP - 0.88) / 0.12, 0, 1);
             const turnSmooth = turnBackU * turnBackU * (3 - 2 * turnBackU);
-            tx += side * 0.52 * rem;
-            tz += rem * 0.68 + Math.sin(localU * Math.PI) * 0.14;
+
+            tx += side * 0.64 * rem;
+            tz = flatInterleavedZ + rem * 0.62;
             trz += turn90 * (1 - turnSmooth);
-            trx += side * 0.52 * rem;
+            trx += -side * 0.14 * rem;
+            tbend = rem * 0.34;
           }
         } else if (this.shuffleAnim.active) {
           // Directional packet split & cascade along the exact swipe axis (ax, ay)!
@@ -770,12 +791,14 @@ export class DeckPhysicsSim {
         }
       }
 
-      b.x = lerp(b.x, tx, alpha);
-      b.y = lerp(b.y, ty, alpha);
-      b.z = lerp(b.z, tz, alpha);
-      b.rx = lerp(b.rx, trx, alpha);
-      b.ry = lerpAngle(b.ry, tryAng, alpha);
-      b.rz = lerpAngle(b.rz, trz, alpha);
+      const cardFollow = isBridge ? 1 - Math.exp(-28 * safeDt) : alpha;
+      b.x = lerp(b.x, tx, cardFollow);
+      b.y = lerp(b.y, ty, cardFollow);
+      b.z = lerp(b.z, tz, cardFollow);
+      b.rx = lerp(b.rx, trx, cardFollow);
+      b.ry = lerpAngle(b.ry, tryAng, cardFollow);
+      b.rz = lerpAngle(b.rz, trz, cardFollow);
+      b.bend = lerp(b.bend || 0, tbend, cardFollow);
     }
 
     // 2. Cut pile (right-side split packet)
@@ -800,6 +823,7 @@ export class DeckPhysicsSim {
       b.rx = lerp(b.rx, baseDeckRx, alpha);
       b.ry = lerpAngle(b.ry, 0, alpha);
       b.rz = lerpAngle(b.rz, b.jitterRz, alpha);
+      b.bend = lerp(b.bend || 0, 0, alpha);
     }
 
     // 3. Fanned cards
@@ -816,6 +840,7 @@ export class DeckPhysicsSim {
       b.rx = lerp(b.rx, pose.rx, alpha);
       b.ry = lerpAngle(b.ry, pose.ry, alpha);
       b.rz = lerpAngle(b.rz, pose.rz, alpha);
+      b.bend = lerp(b.bend || 0, 0, alpha);
     }
 
     // 4. Mid-air jumping & thrown cards (real ballistic flight down onto table!)
@@ -948,6 +973,7 @@ export class DeckPhysicsSim {
       b.rx = lerp(b.rx, targetRx, flipAlpha);
       b.ry = lerpAngle(b.ry, targetRy, flipAlpha);
       b.rz = lerpAngle(b.rz, card.tableRotation, alpha);
+      b.bend = lerp(b.bend || 0, 0, alpha);
     }
   }
 
