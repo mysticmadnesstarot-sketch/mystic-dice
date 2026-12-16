@@ -273,20 +273,15 @@ window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget
 </script>
 <button id="ownerReset" type="button" hidden title="Reset my reading count" aria-label="Reset my reading count"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6.7M3 12V5m0 7h7"/></svg></button>
 <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
-<dialog id="ownerUnlock" aria-labelledby="ownerTitle"><form id="ownerForm"><h2 id="ownerTitle">Owner access</h2><label for="ownerEmail">Email address</label><input id="ownerEmail" type="email" autocomplete="email" required maxlength="254"><label for="ownerPass">Private access code</label><input id="ownerPass" type="password" autocomplete="current-password" required maxlength="512"><p id="ownerError" role="status" hidden></p><button id="ownerSubmit" type="submit">Enable reset button</button><button type="button" id="ownerCancel">Cancel</button></form></dialog>
 <style>
 #ownerReset[hidden],#ownerNotice[hidden]{display:none!important}
 #ownerReset{position:fixed!important;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;display:grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;border:0;border-radius:50%;background:#ff2499;color:#191018;box-shadow:0 4px 12px #0006;pointer-events:auto;cursor:pointer}
 #ownerReset:disabled{opacity:.6}#ownerNotice{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:70px;z-index:9999;background:#21141e;color:#fff;padding:8px 12px;border-radius:8px;max-width:calc(100vw - 24px);font-size:14px;pointer-events:none}
-#ownerUnlock{width:min(400px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:24px;pointer-events:auto}
-#ownerUnlock::backdrop{background:#0009}#ownerForm{display:grid;gap:12px}#ownerForm h2{font-size:22px;margin:0}#ownerForm label{font-size:14px}
-#ownerForm input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Figtree,sans-serif}
-#ownerSubmit{min-height:48px;background:#ff2499;color:#191018;font-weight:600;border:0;border-radius:10px}#ownerCancel{border:0;background:transparent;color:var(--soft);text-decoration:underline}
 </style>
 <dialog id="welcomeBonus" aria-labelledby="bonusTitle">
 <form id="bonusForm"><button type="button" id="bonusClose" aria-label="Close" class="bonus-close">×</button><h2 id="bonusTitle">Continue your journey</h2>
 <p>Enjoy 3 additional readings on us today. Enter your email address to unlock this one-time bonus.</p>
-<label for="bonusEmail">Your email address</label><input id="bonusEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="Your email address">
+<label for="bonusEmail">Your email address</label><input id="bonusEmail" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" maxlength="254" required placeholder="Your email address">
 <label class="bonus-opt"><input id="bonusOpt" type="checkbox"> <span>Keep me in the loop with new decks, divination tools and offerings from Mystic Madness Tarot Co.</span></label>
 <p id="bonusError" role="status" aria-live="polite" hidden></p><button type="submit" id="bonusSubmit">Unlock 3 more readings</button><button type="button" id="bonusLater">Come back tomorrow</button></form>
 </dialog>
@@ -858,24 +853,22 @@ let sampleFn=null,mAbort=null,lastStory=null,lastAI=null;let readingInfo=null;
 let readingBudget=null;
 const budgetEl=document.getElementById('readingBudget');
 const bonusDialog=document.getElementById('welcomeBonus'),bonusForm=document.getElementById('bonusForm'),bonusEmail=document.getElementById('bonusEmail'),bonusOpt=document.getElementById('bonusOpt'),bonusError=document.getElementById('bonusError'),bonusSubmit=document.getElementById('bonusSubmit');
-const ownerReset=document.getElementById('ownerReset'),ownerNotice=document.getElementById('ownerNotice'),ownerDialog=document.getElementById('ownerUnlock'),ownerEmailInput=document.getElementById('ownerEmail'),ownerPassInput=document.getElementById('ownerPass'),ownerError=document.getElementById('ownerError'),ownerSubmit=document.getElementById('ownerSubmit');
+const ownerReset=document.getElementById('ownerReset'),ownerNotice=document.getElementById('ownerNotice');
 let ownerTimer=null;
 function ownerFeedback(msg){ownerNotice.textContent=msg;ownerNotice.hidden=false;clearTimeout(ownerTimer);ownerTimer=setTimeout(()=>{ownerNotice.hidden=true;},2200);}
 function ownerRequest(body){return fetch('/api/reading',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(async r=>({ok:r.ok,...await r.json()}));}
 function removeOwnerQuery(){try{const u=new URL(location.href);u.searchParams.delete('owner');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}}
-function showOwnerSetup(){try{ownerEmailInput.value=localStorage.getItem('mmtc-email')||'';}catch(e){}if(!ownerDialog.open)ownerDialog.showModal();}
-if(new URLSearchParams(location.search).get('owner')==='1'){window.mmtcReadingCount.then(j=>{if(j&&j.owner)removeOwnerQuery();else showOwnerSetup();});}
-document.getElementById('ownerCancel').addEventListener('click',()=>{ownerDialog.close();removeOwnerQuery();});
-document.getElementById('ownerForm').addEventListener('submit',async e=>{e.preventDefault();ownerSubmit.disabled=true;ownerError.hidden=true;try{const j=await ownerRequest({action:'owner-unlock',email:ownerEmailInput.value,passcode:ownerPassInput.value});if(!j.ok||!j.owner)throw Error(j.error||'Could not enable owner access.');ownerPassInput.value='';ownerReset.hidden=false;ownerDialog.close();removeOwnerQuery();refreshBudget();}catch(e){ownerError.textContent=e.message;ownerError.hidden=false;}finally{ownerSubmit.disabled=false;}});
 ownerReset.addEventListener('click',async()=>{if(ownerReset.disabled)return;ownerReset.disabled=true;try{const j=await ownerRequest({action:'owner-reset'});if(!j.ok)throw Error(j.error||'Reset failed.');paintBudget(j);ownerFeedback('Readings reset');}catch(e){ownerFeedback(e.message||'Reset failed');}finally{ownerReset.disabled=false;}});
 function bonusRemembered(){try{return localStorage.getItem('mmtc-welcome-bonus')==='1';}catch(e){return false;}}
 function canClaimWelcomeBonus(){return !!(readingBudget&&readingBudget.left===0&&readingBudget.bonusEligible===true&&!bonusRemembered());}
 function syncReadingButton(){const out=!window.claude&&((readingBudget&&readingBudget.left<=0)||aiOut());document.body.classList.toggle('ai-out',!!out);const offer=out&&canClaimWelcomeBonus();readBtn.disabled=!!out&&!offer;readBtn.textContent=out?(offer?'Unlock 3 more readings':'Readings return tomorrow'):'Read my cast';}
 function openBonus(){try{bonusEmail.value=localStorage.getItem('mmtc-email')||'';}catch(e){}bonusOpt.checked=false;bonusError.hidden=true;bonusError.textContent='';if(!bonusDialog.open)bonusDialog.showModal();}
+if(new URLSearchParams(location.search).get('owner')==='1'){removeOwnerQuery();openBonus();}
 document.getElementById('bonusClose').addEventListener('click',()=>bonusDialog.close());
 document.getElementById('bonusLater').addEventListener('click',()=>bonusDialog.close());
 bonusForm.addEventListener('submit',async e=>{e.preventDefault();if(bonusSubmit.disabled)return;bonusSubmit.disabled=true;bonusSubmit.textContent='Unlocking…';bonusError.hidden=true;const email=bonusEmail.value.trim(),optin=bonusOpt.checked;
  try{const r=await fetch('/api/reading',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'claim-welcome-bonus',email,optin})});const j=await r.json();
+  if(r.ok&&j.owner===true){bonusEmail.value='';paintBudget(j);bonusDialog.close();readBtn.focus();return;}
   if(!r.ok||!j.claimed){if(j&&Number.isFinite(j.left))paintBudget(j);if(j.alreadyClaimed){try{localStorage.setItem('mmtc-welcome-bonus','1');}catch(e){}syncReadingButton();}throw new Error(j.error||'Could not unlock your readings. Please try again.');}
   try{localStorage.setItem('mmtc-welcome-bonus','1');localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',optin?'1':'0');}catch(e){}if(window.mmtcSetPhotoEmail)window.mmtcSetPhotoEmail(email,optin);paintBudget(j);bonusDialog.close();readBtn.focus();
  }catch(e){bonusError.textContent=e.message||'Please try again.';bonusError.hidden=false;}finally{bonusSubmit.disabled=false;bonusSubmit.textContent='Unlock 3 more readings';}});

@@ -23,12 +23,12 @@ r=await req('POST',claim('new@example.com',true));assert.equal(r.left,3);assert.
 assert.equal((await req('GET',undefined,ip,{})).status,503);
 assert.equal((await req('GET',undefined,ip,env,'test-preview.mystic-dice.pages.dev')).left,3);
 console.log('PASS: daily limit, eligibility, valid email, repeat claims, six-reading maximum, next-day reset, email reuse, opt-in, photo metadata, no-store errors, preview isolation.');
-const ownerEnv={...env,OWNER_RESET_KEY:'test-only-long-random-owner-key-123456789',OWNER_RESET_EMAIL:'mysticmadnesstarot@gmail.com'};
+const ownerEnv={...env,OWNER_RESET_KEY:'test-code-123'};
 const callOwner=async(body,cookie='',origin='https://cast.mysticmadnesstarot.com')=>{const res=await onRequest({env:ownerEnv,request:new Request('https://cast.mysticmadnesstarot.com/api/reading',{method:'POST',headers:{'CF-Connecting-IP':ip,'content-type':'application/json','Cookie':cookie,Origin:origin},body:JSON.stringify(body)})});return {status:res.status,cookie:res.headers.get('set-cookie'),...await res.json()}};
 assert.equal((await callOwner({action:'owner-reset'})).status,403);
-assert.equal((await callOwner({action:'owner-unlock',email:'mysticmadnesstarot@gmail.com',passcode:'wrong'})).status,403);
-assert.equal((await callOwner({action:'owner-unlock',email:'other@example.com',passcode:ownerEnv.OWNER_RESET_KEY})).status,403);
-const auth=await callOwner({action:'owner-unlock',email:'MYSTICMADNESSTAROT@gmail.com',passcode:ownerEnv.OWNER_RESET_KEY});assert.equal(auth.owner,true);assert.ok(auth.cookie.includes('HttpOnly'));const cookie=auth.cookie.split(';')[0];
+assert.equal((await callOwner(claim('wrong-code'))).status,400);
+assert.equal((await callOwner(claim(ownerEnv.OWNER_RESET_KEY),'','https://other.example')).status,403);
+const auth=await callOwner(claim(ownerEnv.OWNER_RESET_KEY,true));assert.equal(kv.has('emails:'+ownerEnv.OWNER_RESET_KEY),false);assert.equal(auth.owner,true);assert.ok(auth.cookie.includes('HttpOnly'));const cookie=auth.cookie.split(';')[0];
 assert.equal((await callOwner({action:'owner-reset'},cookie,'https://other.example')).status,403);
 assert.equal((await callOwner({action:'owner-reset'},cookie+'0')).status,403);
 assert.equal((await callOwner({action:'owner-reset'},cookie)).left,3);
@@ -36,5 +36,5 @@ assert.equal((await req()).left,3); // public bucket still has its three bonus r
 const ownerCast=await callOwner(cast,cookie);assert.equal(ownerCast.left,2);
 assert.equal((await callOwner({action:'owner-reset'},cookie)).left,3);
 const rr=await onRequest({env:ownerEnv,request:new Request('https://cast.mysticmadnesstarot.com/api/reading',{headers:{'CF-Connecting-IP':ip,'Cookie':cookie}})});assert.equal((await rr.json()).owner,true);
-offset+=31*86400000;assert.equal((await callOwner({action:'owner-reset'},cookie)).status,403);
-console.log('PASS: owner code + email authentication, signed HttpOnly cookie, reset authorization, cross-origin denial, tampered-cookie denial, expiry.');
+offset+=366*86400000;assert.equal((await callOwner({action:'owner-reset'},cookie)).status,403);
+console.log('PASS: owner code in bonus field, signed HttpOnly cookie, reset authorization, cross-origin denial, tampered-cookie denial, expiry.');
