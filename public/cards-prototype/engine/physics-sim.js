@@ -316,11 +316,11 @@ export class DeckPhysicsSim {
 
     this.inspectOrbit.snap = {
       elapsed: 0,
-      duration: this.reducedMotion ? 0.14 : 0.34,
+      duration: this.reducedMotion ? 0.14 : (kind === 'rotate90' ? 0.24 : 0.34),
       startQuat,
       endQuat,
       axis,
-      totalAngle: sign * Math.PI,
+      totalAngle: sign * (kind === 'rotate90' ? Math.PI / 2 : Math.PI),
     };
     this.inspectOrbit.targetQuat = endQuat;
   }

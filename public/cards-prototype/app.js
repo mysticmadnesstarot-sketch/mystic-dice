@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=14';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=14';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=14';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=14';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=14';
-import { DeckGestureController } from './input/gesture-controller.js?v=14';
-import { MotionShakeController } from './input/motion-sensor.js?v=14';
-import { CardAudioEngine } from './audio/card-audio.js?v=14';
+import { loadDeckManifest } from './data/deck-registry.js?v=15';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=15';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=15';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=15';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=15';
+import { DeckGestureController } from './input/gesture-controller.js?v=15';
+import { MotionShakeController } from './input/motion-sensor.js?v=15';
+import { CardAudioEngine } from './audio/card-audio.js?v=15';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -35,6 +35,9 @@ async function initPrototype() {
   const btnGather = document.getElementById('btn-gather');
   const btnReset = document.getElementById('btn-reset');
   const btnRecenter = document.getElementById('btn-recenter');
+  const btnSettings = document.getElementById('btn-settings');
+  const btnSettingsClose = document.getElementById('btn-settings-close');
+  const settingsPopover = document.getElementById('settings-popover');
   const btnSound = document.getElementById('btn-sound');
   const btnMotion = document.getElementById('btn-motion');
   const btnReducedMotion = document.getElementById('btn-reduced-motion');
@@ -43,11 +46,7 @@ async function initPrototype() {
   const helpPopover = document.getElementById('gesture-help');
 
   const btnSelHold = document.getElementById('btn-sel-hold');
-  const btnSelFlip = document.getElementById('btn-sel-flip');
   const btnSelCross = document.getElementById('btn-sel-cross');
-  const btnSelRotL = document.getElementById('btn-sel-rot-l');
-  const btnSelRotR = document.getElementById('btn-sel-rot-r');
-  const btnSelReturn = document.getElementById('btn-sel-return');
 
   let openTray = null; // 'actions' | 'gather' | null
 
@@ -67,6 +66,7 @@ async function initPrototype() {
     btnGather.classList.toggle('is-open', gatherOpen);
     if (!actionsOpen) clearTrayHover(trayActions);
     if (!gatherOpen) clearTrayHover(trayGather);
+    if (which) toastEl.classList.add('faded');
   }
 
   let deckManifest;
@@ -103,7 +103,7 @@ async function initPrototype() {
   const syncReducedMotion = () => {
     sim.setReducedMotion(reducedMotion);
     btnReducedMotion.setAttribute('aria-pressed', String(reducedMotion));
-    btnReducedMotion.textContent = reducedMotion ? 'Motion: Reduced' : 'Motion: Full';
+    btnReducedMotion.textContent = reducedMotion ? 'Reduced' : 'Full';
   };
   syncReducedMotion();
 
@@ -121,10 +121,7 @@ async function initPrototype() {
     const s = model.getSummary();
     const deckAvail = s.inDeck + s.cutPile + s.fanned;
     const tableTotal = s.onTable + s.jumperAir;
-    const isCompact = window.innerWidth <= 520;
-    counterEl.textContent = isCompact
-      ? `${deckAvail} · ${tableTotal}`
-      : `Deck ${deckAvail} · Table ${tableTotal}`;
+    counterEl.textContent = `${deckAvail} · ${tableTotal}`;
     counterEl.setAttribute('aria-label', `Deck ${deckAvail}, Table ${tableTotal}`);
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
     stageEl.classList.toggle('mode-inspect-card', sim.isInspectingCard);
@@ -157,15 +154,16 @@ async function initPrototype() {
 
     btnRecenter.hidden = sim.isInHand || sim.isInspectingCard || !renderer.isCameraMoved();
 
-    const sel = model.selectedCardId ? model.getCard(model.selectedCardId) : null;
-    if (!sim.isInHand && sel && sel.zone === CARD_ZONES.ON_TABLE) {
+    // Keep the table 100% gesture-first: only show the minimal card pill while actively holding a card in 3D
+    const inspected = sim.isInspectingCard ? model.getCard(sim.inspectedCardId) : null;
+    if (inspected && inspected.zone === CARD_ZONES.ON_TABLE) {
       selectionBar.hidden = false;
-      const orient = sel.faceUp ? (sel.reversed ? ' · Reversed' : '') : ' · Face-down';
-      const jumpTag = sel.jumperOrigin ? ' ★' : '';
-      selectionLabel.textContent = sel.faceUp
-        ? `${sel.name}${orient}${jumpTag}`
-        : `Selected card${orient}${jumpTag}`;
-      btnSelHold.textContent = sim.isInspectingCard ? 'Put Down' : 'Hold';
+      const orient = inspected.faceUp ? (inspected.reversed ? ' · Reversed' : '') : ' · Face-down';
+      const jumpTag = inspected.jumperOrigin ? ' ★' : '';
+      selectionLabel.textContent = inspected.faceUp
+        ? `${inspected.name}${orient}${jumpTag}`
+        : `Held card${orient}${jumpTag}`;
+      btnSelHold.textContent = 'Put Down';
       toastEl.classList.add('faded');
     } else {
       selectionBar.hidden = true;
@@ -410,7 +408,7 @@ async function initPrototype() {
       }
       sim.placeDrawnCard(card.id);
       audio.playCardSlide(0.7);
-      showToast('Drew card onto table — tap it to flip');
+      showToast('Drew card — tap to hold, sideways flick to flip', 2400);
       updateHud();
     },
 
@@ -419,7 +417,7 @@ async function initPrototype() {
       if (!card) return;
       sim.placeDrawnCard(card.id);
       audio.playCardSlide(0.65);
-      showToast('Selected card from fan — tap it to flip');
+      showToast('Picked card from fan — tap to hold, sideways flick to flip', 2400);
       updateHud();
     },
 
@@ -447,6 +445,9 @@ async function initPrototype() {
       if (!card) return;
       if (card.zone === CARD_ZONES.ON_TABLE) {
         card.tableOrder = ++model.tableZCounter;
+      }
+      if (sim.inspectedCardId === cardId) {
+        sim.triggerInspectSnap('rotate90', 1);
       }
       audio.playCardSlide(0.45);
       showToast('Crossed card 90°', 1600);
@@ -516,22 +517,22 @@ async function initPrototype() {
     onStatusChange: (st) => {
       btnMotion.setAttribute('aria-pressed', String(st.enabled));
       if (st.status === 'active') {
-        btnMotion.textContent = 'Shake: On';
+        btnMotion.textContent = 'On';
         showToast('Phone shake active — pick up deck and shake gently or vigorously', 3400);
       } else if (st.status === 'denied') {
-        btnMotion.textContent = 'Shake: Denied';
+        btnMotion.textContent = 'Denied';
         showToast('Motion permission denied — touch & mouse gestures remain active', 3400);
       } else if (st.status === 'unsupported') {
-        btnMotion.textContent = 'Shake: N/A';
+        btnMotion.textContent = 'N/A';
         showToast('Motion sensors unavailable here — use touch or mouse gestures', 3200);
       } else {
-        btnMotion.textContent = 'Shake: Off';
+        btnMotion.textContent = 'Off';
       }
     },
   });
 
   if (!motion.isSupported()) {
-    btnMotion.textContent = 'Shake: N/A';
+    btnMotion.textContent = 'N/A';
   }
 
   deckSelect.addEventListener('change', () => switchDeck(deckSelect.value));
@@ -667,10 +668,13 @@ async function initPrototype() {
     },
   });
 
-  // Dismiss any unfolded tray when tapping outside the floating cluster
+  // Dismiss unfolded trays or Settings popover when tapping outside
   window.addEventListener('pointerdown', (e) => {
     if (openTray && !fabCluster.contains(e.target)) {
       setOpenTray(null);
+    }
+    if (!settingsPopover.hidden && !settingsPopover.contains(e.target) && !btnSettings.contains(e.target)) {
+      setSettingsOpen(false);
     }
   });
 
@@ -696,8 +700,7 @@ async function initPrototype() {
   btnSound.addEventListener('click', () => {
     const on = audio.toggle();
     btnSound.setAttribute('aria-pressed', String(on));
-    btnSound.textContent = on ? '♪' : '×';
-    btnSound.title = on ? 'Card sounds: On' : 'Card sounds: Muted';
+    btnSound.textContent = on ? 'On' : 'Muted';
     showToast(on ? 'Card sounds enabled' : 'Card sounds muted', 1600);
   });
 
@@ -711,36 +714,36 @@ async function initPrototype() {
   btnSelHold.addEventListener('click', () => {
     if (sim.isInspectingCard) {
       actions.inspectCard(null);
-    } else if (model.selectedCardId) {
-      actions.inspectCard(model.selectedCardId);
     }
   });
-  btnSelFlip.addEventListener('click', () => {
-    if (model.selectedCardId) actions.flipCard(model.selectedCardId);
-  });
   btnSelCross.addEventListener('click', () => {
-    if (model.selectedCardId) actions.crossCard90(model.selectedCardId);
-  });
-  btnSelRotL.addEventListener('click', () => {
-    if (model.selectedCardId) actions.rotateCard(model.selectedCardId, -Math.PI / 6);
-  });
-  btnSelRotR.addEventListener('click', () => {
-    if (model.selectedCardId) actions.rotateCard(model.selectedCardId, Math.PI / 6);
-  });
-  btnSelReturn.addEventListener('click', () => {
-    if (model.selectedCardId) actions.returnCardToDeck(model.selectedCardId);
+    const id = sim.inspectedCardId || model.selectedCardId;
+    if (id) actions.crossCard90(id);
   });
 
+  const setSettingsOpen = (open) => {
+    settingsPopover.hidden = !open;
+    btnSettings.setAttribute('aria-expanded', String(open));
+    if (open) setHelpOpen(false);
+  };
   const setHelpOpen = (open) => {
     helpPopover.hidden = !open;
     btnHelp.setAttribute('aria-expanded', String(open));
+    if (open) {
+      settingsPopover.hidden = true;
+      btnSettings.setAttribute('aria-expanded', 'false');
+    }
   };
+  btnSettings.addEventListener('click', () => setSettingsOpen(settingsPopover.hidden));
+  btnSettingsClose.addEventListener('click', () => setSettingsOpen(false));
   btnHelp.addEventListener('click', () => setHelpOpen(helpPopover.hidden));
   btnHelpClose.addEventListener('click', () => setHelpOpen(false));
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (openTray) {
         setOpenTray(null);
+      } else if (!settingsPopover.hidden) {
+        setSettingsOpen(false);
       } else if (!helpPopover.hidden) {
         setHelpOpen(false);
       } else if (sim.isInspectingCard) {

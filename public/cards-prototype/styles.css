@@ -86,15 +86,7 @@ body {
 }
 
 .stage.mode-inspect-card .selection-bar {
-  bottom: max(16px, env(safe-area-inset-bottom));
-}
-
-.stage.mode-inspect-card #btn-sel-flip,
-.stage.mode-inspect-card #btn-sel-cross,
-.stage.mode-inspect-card #btn-sel-rot-l,
-.stage.mode-inspect-card #btn-sel-rot-r,
-.stage.mode-inspect-card #btn-sel-return {
-  display: none;
+  bottom: max(18px, env(safe-area-inset-bottom));
 }
 
 .stage.mode-in-hand .tray-table-only {
@@ -221,6 +213,64 @@ body {
   width: 34px;
   padding: 0;
   font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.util-btn.icon-only.settings-btn {
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  color: var(--text-muted);
+}
+
+.settings-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.settings-btn[aria-expanded="true"] {
+  background: rgba(216, 180, 109, 0.22);
+  border-color: var(--gold);
+  color: #fff6e2;
+}
+
+.settings-popover {
+  position: absolute;
+  top: calc(max(10px, env(safe-area-inset-top)) + 46px);
+  right: 12px;
+  width: min(272px, calc(100vw - 24px));
+  background: rgba(16, 13, 25, 0.94);
+  border: 1px solid var(--glass-border-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.62);
+  z-index: 21;
+}
+
+.settings-popover[hidden] {
+  display: none;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+}
+
+.settings-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }
 
 /* Shuffle intensity gauge */
@@ -243,11 +293,11 @@ body {
   opacity: 0;
 }
 
-/* Subtle toast hint */
+/* Subtle toast hint (sits cleanly above center Pull button) */
 .toast-hint {
   position: absolute;
   left: 50%;
-  bottom: max(18px, env(safe-area-inset-bottom));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 74px);
   transform: translateX(-50%);
   max-width: calc(100vw - 24px);
   background: rgba(14, 11, 22, 0.8);
@@ -326,24 +376,40 @@ body {
   outline: none;
 }
 
-/* Bottom-right floating round icon buttons + press-and-hold unfolding trays */
+/* Bottom floating thumb controls:
+   - Center: slightly larger Pull / Draw hero button
+   - Just right of center: Shuffle / Deck Actions button (unfolds tray above)
+   - Bottom-right corner: Gather button (hold unfolds Reset; Set Down while In-Hand) */
 .fab-cluster {
   position: absolute;
-  right: max(14px, env(safe-area-inset-right));
-  bottom: max(14px, env(safe-area-inset-bottom));
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
+  inset: auto 0 max(16px, env(safe-area-inset-bottom)) 0;
+  height: 62px;
   z-index: 14;
   pointer-events: none;
 }
 
 .fab-slot {
-  position: relative;
+  position: absolute;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   pointer-events: auto;
+}
+
+.fab-slot-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.fab-slot-right-of-center {
+  left: calc(50% + 44px);
+  bottom: 5px;
+}
+
+.fab-slot-corner {
+  right: max(16px, env(safe-area-inset-right));
+  bottom: 5px;
 }
 
 .fab-btn {
@@ -364,6 +430,19 @@ body {
   cursor: pointer;
   touch-action: none;
   transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.fab-btn.fab-hero {
+  width: 60px;
+  height: 60px;
+  background: rgba(24, 19, 36, 0.86);
+  border-color: rgba(226, 192, 123, 0.5);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 245, 224, 0.12);
+}
+
+.fab-btn.fab-hero svg {
+  width: 24px;
+  height: 24px;
 }
 
 .fab-btn svg {
@@ -641,50 +720,46 @@ body {
 /* Tablet & narrow phone responsive sizing (guaranteed zero horizontal overflow at 375px) */
 @media (max-width: 680px) {
   .top-bar {
-    left: 8px;
-    right: 8px;
-    gap: 4px;
-  }
-
-  .brand-title {
-    display: none;
-  }
-
-  .util-select {
-    font-size: 0.68rem;
-    padding: 4px 7px;
-    min-height: 28px;
+    left: 12px;
+    right: 12px;
+    gap: 8px;
   }
 
   .counter-pill {
-    font-size: 0.68rem;
-    padding: 4px 7px;
+    font-size: 0.74rem;
+    padding: 5px 10px;
   }
 
   .util-btn {
-    padding: 4px 7px;
-    font-size: 0.68rem;
-    min-height: 28px;
+    padding: 5px 10px;
+    font-size: 0.74rem;
+    min-height: 32px;
   }
 
   .util-btn[hidden] {
     display: none;
   }
 
-  .util-btn.icon-only {
-    width: 28px;
-  }
-
-  #btn-recenter {
-    position: fixed;
-    top: calc(max(10px, env(safe-area-inset-top)) + 36px);
-    left: 8px;
+  .util-btn.icon-only.settings-btn {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
   }
 
   .fab-cluster {
-    right: max(12px, env(safe-area-inset-right));
-    bottom: max(12px, env(safe-area-inset-bottom));
-    gap: 9px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    height: 58px;
+  }
+
+  .fab-slot-right-of-center {
+    left: calc(50% + 41px);
+    bottom: 5px;
+  }
+
+  .fab-slot-corner {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: 5px;
   }
 
   .fab-btn {
@@ -692,9 +767,19 @@ body {
     height: 48px;
   }
 
+  .fab-btn.fab-hero {
+    width: 58px;
+    height: 58px;
+  }
+
   .fab-btn svg {
     width: 20px;
     height: 20px;
+  }
+
+  .fab-btn.fab-hero svg {
+    width: 23px;
+    height: 23px;
   }
 
   .fab-tray {
@@ -708,28 +793,27 @@ body {
     font-size: 0.8rem;
   }
 
-  .toast-hint,
-  .selection-bar {
-    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 64px);
+  .toast-hint {
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 72px);
   }
 
   .selection-bar {
-    gap: 6px;
-    padding: 5px 8px 5px 10px;
+    gap: 8px;
+    padding: 6px 10px 6px 14px;
   }
 
   .selection-label {
-    max-width: 92px;
-    font-size: 0.72rem;
+    max-width: 150px;
+    font-size: 0.78rem;
   }
 
   .selection-actions {
-    gap: 4px;
+    gap: 5px;
   }
 
   .mini-btn {
-    padding: 4px 6px;
-    font-size: 0.69rem;
+    padding: 5px 10px;
+    font-size: 0.74rem;
   }
 }
 

@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=14" />
+    <link rel="stylesheet" href="./styles.css?v=15" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -17,14 +17,9 @@
         role="application"
       ></canvas>
 
-      <header class="top-bar" aria-label="Deck status and preferences">
+      <header class="top-bar" aria-label="Deck status and settings">
         <div class="brand-cluster">
-          <span class="brand-title">Mystic Madness</span>
-          <select id="deck-select" class="util-select" aria-label="Choose tarot deck" title="Switch tarot deck">
-            <option value="rws-1909">1909 Tarot</option>
-            <option value="placeholder">Placeholder</option>
-          </select>
-          <span class="counter-pill" id="deck-counter" aria-live="off">Deck 78 · Table 0</span>
+          <span class="counter-pill" id="deck-counter" aria-live="off">78 · 0</span>
           <button
             type="button"
             class="util-btn"
@@ -39,44 +34,63 @@
         <div class="utility-cluster">
           <button
             type="button"
-            class="util-btn icon-only"
-            id="btn-sound"
-            aria-pressed="true"
-            aria-label="Toggle card sounds"
-            title="Card sounds: On"
-          >
-            ♪
-          </button>
-          <button
-            type="button"
-            class="util-btn"
-            id="btn-motion"
-            aria-pressed="false"
-            title="Enable phone shake input (opt-in)"
-          >
-            Shake: Off
-          </button>
-          <button
-            type="button"
-            class="util-btn"
-            id="btn-reduced-motion"
-            aria-pressed="false"
-            title="Toggle reduced motion"
-          >
-            Motion: Full
-          </button>
-          <button
-            type="button"
-            class="util-btn icon-only"
-            id="btn-help"
+            class="util-btn icon-only settings-btn"
+            id="btn-settings"
+            aria-haspopup="dialog"
             aria-expanded="false"
-            aria-controls="gesture-help"
-            title="Gestures & keyboard shortcuts"
+            aria-controls="settings-popover"
+            aria-label="Settings and gesture guide"
+            title="Settings"
           >
-            ?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
           </button>
         </div>
       </header>
+
+      <section class="settings-popover" id="settings-popover" hidden aria-label="Deck settings">
+        <div class="help-header">
+          <h2>Settings</h2>
+          <button type="button" class="help-close" id="btn-settings-close" aria-label="Close settings">
+            ×
+          </button>
+        </div>
+        <div class="settings-list">
+          <label class="settings-row" for="deck-select">
+            <span class="settings-label">Tarot Deck</span>
+            <select id="deck-select" class="util-select" aria-label="Choose tarot deck">
+              <option value="rws-1909">1909 Tarot</option>
+              <option value="placeholder">Placeholder</option>
+            </select>
+          </label>
+          <div class="settings-row">
+            <span class="settings-label">Card Sounds</span>
+            <button type="button" class="util-btn" id="btn-sound" aria-pressed="true">On</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Phone Shake</span>
+            <button type="button" class="util-btn" id="btn-motion" aria-pressed="false">Off</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Motion</span>
+            <button type="button" class="util-btn" id="btn-reduced-motion" aria-pressed="false">Full</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Gestures &amp; Shortcuts</span>
+            <button
+              type="button"
+              class="util-btn"
+              id="btn-help"
+              aria-expanded="false"
+              aria-controls="gesture-help"
+            >
+              View Guide
+            </button>
+          </div>
+        </div>
+      </section>
 
       <div class="intensity-track" aria-hidden="true">
         <div class="intensity-fill" id="intensity-fill"></div>
@@ -98,7 +112,7 @@
           <li><strong>Ribbon fan &amp; scoop:</strong> Sweep horizontally across the resting deck to spread a 3D ribbon fan (slow slide to peek, tap or pull down to pick). Fast horizontal scoop across the fan gathers it back into a squared stack!</li>
           <li><strong>Table zoom &amp; pan:</strong> Drag empty velvet with one finger (or two fingers) to pan, double-tap empty velvet to toggle Wide Spread / Close Reading zoom, or pinch to zoom freely (desktop: scroll wheel to zoom, <kbd>0</kbd> to recenter).</li>
           <li><strong>Table &amp; held cards:</strong> Tap a card to <strong>hold in 3D</strong> (drag to spin/tilt freely, pinch/scroll to zoom, double-tap to square, tap outside to put down). Quick <strong>sideways flick</strong> flips; quick <strong>up/down flick</strong> rotates 180°; drag onto another card to stack with shadows, or tap <strong>90°</strong> (<kbd>X</kbd>) to cross cards.</li>
-          <li><strong>Floating buttons (bottom-right):</strong> Three minimal round buttons keep the table clean — <strong>Deck Actions</strong> (tap or press &amp; hold to unfold <em>Pick Up, Bridge, Agitate, Cut, Fan</em> right above it), <strong>Draw / Throw</strong> (pull top card onto table), and <strong>Gather</strong> (tap to gather all cards; press &amp; hold for <em>Reset</em>; turns into <em>Set Down</em> while In-Hand).</li>
+          <li><strong>Bottom thumb buttons:</strong> Center button pulls the top card (or throws down while In-Hand); <strong>Shuffle</strong> just to its right unfolds <em>Pick Up, Bridge, Agitate, Cut, Fan</em> (tap or press &amp; hold); <strong>Gather</strong> in the bottom-right gathers all cards (press &amp; hold for <em>Reset</em>; turns into <em>Set Down</em> while In-Hand).</li>
         </ul>
       </section>
 
@@ -106,21 +120,34 @@
         Tap deck to pick up · Hold &amp; slide for depth-cut · Double-tap deck to draw · Two-finger pinch/pan
       </div>
 
-      <section class="selection-bar" id="selection-bar" hidden aria-label="Selected table card controls">
+      <section class="selection-bar" id="selection-bar" hidden aria-label="Held card controls">
         <span class="selection-label" id="selection-label">Card</span>
         <div class="selection-actions">
-          <button type="button" class="mini-btn" id="btn-sel-hold">Hold</button>
-          <button type="button" class="mini-btn" id="btn-sel-flip">Flip</button>
           <button type="button" class="mini-btn" id="btn-sel-cross" aria-label="Cross card 90 degrees" title="Cross 90° (X)">90°</button>
-          <button type="button" class="mini-btn" id="btn-sel-rot-l" aria-label="Rotate left">↺</button>
-          <button type="button" class="mini-btn" id="btn-sel-rot-r" aria-label="Rotate right">↻</button>
-          <button type="button" class="mini-btn" id="btn-sel-return">Return</button>
+          <button type="button" class="mini-btn" id="btn-sel-hold">Put Down</button>
         </div>
       </section>
 
       <nav class="fab-cluster" id="fab-cluster" aria-label="Deck actions">
-        <!-- 1. Deck Actions: press & hold (or tap) unfolds Shuffle / Cut / Fan / Pick Up right above -->
-        <div class="fab-slot" id="fab-slot-actions">
+        <!-- 1. Center Hero: Draw / Throw top card -->
+        <div class="fab-slot fab-slot-center" id="fab-slot-draw">
+          <button
+            type="button"
+            class="fab-btn fab-hero"
+            id="btn-draw"
+            aria-label="Draw top card"
+            title="Draw or throw top card onto table (D / T)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="3.5" width="12" height="15" rx="2"/>
+              <path d="M12 12v8.5"/>
+              <path d="m9 17.5 3 3 3-3"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 2. Just right of center: Deck Actions (press & hold or tap unfolds Shuffle / Cut / Fan / Pick Up) -->
+        <div class="fab-slot fab-slot-right-of-center" id="fab-slot-actions">
           <div class="fab-tray" id="tray-actions" hidden role="menu" aria-label="Deck ritual actions">
             <button type="button" class="tray-item primary" id="btn-hand" role="menuitem" title="Pick up deck into In-Hand view or set it down (H)">
               <span class="tray-icon" aria-hidden="true">
@@ -175,25 +202,8 @@
           </button>
         </div>
 
-        <!-- 2. Draw / Throw top card -->
-        <div class="fab-slot" id="fab-slot-draw">
-          <button
-            type="button"
-            class="fab-btn"
-            id="btn-draw"
-            aria-label="Draw top card"
-            title="Draw or throw top card onto table (D / T)"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="6" y="3.5" width="12" height="15" rx="2"/>
-              <path d="M12 12v8.5"/>
-              <path d="m9 17.5 3 3 3-3"/>
-            </svg>
-          </button>
-        </div>
-
-        <!-- 3. Gather (bottom-right primary; hold unfolds Reset; acts as Set Down while In-Hand) -->
-        <div class="fab-slot" id="fab-slot-gather">
+        <!-- 3. Bottom-right corner: Gather (hold unfolds Reset; acts as Set Down while In-Hand) -->
+        <div class="fab-slot fab-slot-corner" id="fab-slot-gather">
           <div class="fab-tray" id="tray-gather" hidden role="menu" aria-label="Deck reset option">
             <button type="button" class="tray-item subtle" id="btn-reset" role="menuitem" title="Reassemble full 78-card deck (R)">
               <span class="tray-icon" aria-hidden="true">
@@ -230,6 +240,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=14"></script>
+    <script type="module" src="./app.js?v=15"></script>
   </body>
 </html>
