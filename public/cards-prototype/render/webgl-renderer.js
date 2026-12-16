@@ -112,6 +112,26 @@ function mat4Invert(a) {
 }
 
 /**
+ * Builds model matrix T(x,y,z) * R(quat) when a card uses quaternion orientation,
+ * or T(x,y,z) * Rz(rz) * Ry(ry) * Rx(rx) otherwise.
+ */
+function buildCardModelMatrixFromBody(body, out = new Float32Array(16)) {
+  if (body.quat) {
+    const [qx, qy, qz, qw] = body.quat;
+    const xx = qx * qx, yy = qy * qy, zz = qz * qz;
+    const xy = qx * qy, xz = qx * qz, yz = qy * qz;
+    const wx = qw * qx, wy = qw * qy, wz = qw * qz;
+
+    out[0] = 1 - 2 * (yy + zz); out[4] = 2 * (xy - wz);     out[8]  = 2 * (xz + wy);     out[12] = body.x;
+    out[1] = 2 * (xy + wz);     out[5] = 1 - 2 * (xx + zz); out[9]  = 2 * (yz - wx);     out[13] = body.y;
+    out[2] = 2 * (xz - wy);     out[6] = 2 * (yz + wx);     out[10] = 1 - 2 * (xx + yy); out[14] = body.z;
+    out[3] = 0;                 out[7] = 0;                 out[11] = 0;                 out[15] = 1;
+    return out;
+  }
+  return buildCardModelMatrix(body.x, body.y, body.z, body.rx, body.ry, body.rz, out);
+}
+
+/**
  * Builds model matrix T(x,y,z) * Rz(rz) * Ry(ry) * Rx(rx).
  */
 function buildCardModelMatrix(x, y, z, rx, ry, rz, out = new Float32Array(16)) {
@@ -811,7 +831,7 @@ export class WebGLDeckRenderer {
     let bestT = Infinity;
 
     for (const body of this.sim.bodies.values()) {
-      const m = buildCardModelMatrix(body.x, body.y, body.z, body.rx, body.ry, body.rz, this.tempModelMat);
+      const m = buildCardModelMatrixFromBody(body, this.tempModelMat);
 
       // Transform ray into card local space using R^T
       const ox = origin[0] - body.x;
@@ -1012,15 +1032,7 @@ export class WebGLDeckRenderer {
       const card = this.model.getCard(body.id);
       if (!card) continue;
 
-      const modelMat = buildCardModelMatrix(
-        body.x,
-        body.y,
-        body.z,
-        body.rx,
-        body.ry,
-        body.rz,
-        this.tempModelMat
-      );
+      const modelMat = buildCardModelMatrixFromBody(body, this.tempModelMat);
       gl.uniformMatrix4fv(this.cardLocs.uModel, false, modelMat);
       gl.uniform1f(this.cardLocs.uBend, body.bend || 0);
 

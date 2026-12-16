@@ -431,8 +431,10 @@ export class DeckGestureController {
       g.lastY = e.clientY;
       g.lastTs = now;
       if (g.travelPx > 4) {
-        // Horizontal drag spins card in 3D around Y; vertical drag tilts card around X
-        this.sim.rotateInspectOrbit(dx * 0.012, dy * 0.0095, dtSec);
+        // Screen-space trackball:
+        // +dx (swipe right) -> +angle around +Y (front face moves RIGHT with your finger)
+        // +dy (swipe down)  -> +angle around +X (front face moves DOWN with your finger)
+        this.sim.rotateInspectOrbit(dx * 0.011, dy * 0.011, dtSec);
         this.canvas.style.cursor = 'grabbing';
       }
       return;

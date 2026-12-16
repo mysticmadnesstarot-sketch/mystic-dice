@@ -17,6 +17,75 @@ function lerpAngle(a, b, t) {
   return a + diff * t;
 }
 
+// ---------- Lightweight unit-quaternion helpers for screen-space 3D card inspection ----------
+function quatNormalize(q) {
+  const len = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+  return [q[0] / len, q[1] / len, q[2] / len, q[3] / len];
+}
+
+function quatMultiply(a, b) {
+  const [ax, ay, az, aw] = a;
+  const [bx, by, bz, bw] = b;
+  return [
+    aw * bx + ax * bw + ay * bz - az * by,
+    aw * by - ax * bz + ay * bw + az * bx,
+    aw * bz + ax * by - ay * bx + az * bw,
+    aw * bw - ax * bx - ay * by - az * bz,
+  ];
+}
+
+function quatFromAxisAngle(ax, ay, az, angle) {
+  const half = angle * 0.5;
+  const s = Math.sin(half);
+  return [ax * s, ay * s, az * s, Math.cos(half)];
+}
+
+/**
+ * Matches card Euler convention R = Rz(rz) * Ry(ry) * Rx(rx).
+ */
+function quatFromEulerZYX(rx, ry, rz) {
+  const qx = quatFromAxisAngle(1, 0, 0, rx);
+  const qy = quatFromAxisAngle(0, 1, 0, ry);
+  const qz = quatFromAxisAngle(0, 0, 1, rz);
+  return quatNormalize(quatMultiply(qz, quatMultiply(qy, qx)));
+}
+
+function quatRotateVec(q, v) {
+  const [qx, qy, qz, qw] = q;
+  const [vx, vy, vz] = v;
+  const tx = 2 * (qy * vz - qz * vy);
+  const ty = 2 * (qz * vx - qx * vz);
+  const tz = 2 * (qx * vy - qy * vx);
+  return [
+    vx + qw * tx + (qy * tz - qz * ty),
+    vy + qw * ty + (qz * tx - qx * tz),
+    vz + qw * tz + (qx * ty - qy * tx),
+  ];
+}
+
+function quatSlerp(a, b, t) {
+  let [ax, ay, az, aw] = a;
+  let [bx, by, bz, bw] = b;
+  let dot = ax * bx + ay * by + az * bz + aw * bw;
+  if (dot < 0) {
+    dot = -dot;
+    bx = -bx; by = -by; bz = -bz; bw = -bw;
+  }
+  if (dot > 0.9995) {
+    return quatNormalize([
+      lerp(ax, bx, t),
+      lerp(ay, by, t),
+      lerp(az, bz, t),
+      lerp(aw, bw, t),
+    ]);
+  }
+  const theta = Math.acos(clamp(dot, -1, 1));
+  const sinT = Math.sin(theta);
+  const wa = Math.sin((1 - t) * theta) / sinT;
+  const wb = Math.sin(t * theta) / sinT;
+  return [wa * ax + wb * bx, wa * ay + wb * by, wa * az + wb * bz, wa * aw + wb * bw];
+}
+
 function hashFloat(str, salt = 0) {
   let h = 2166136261 ^ salt;
   for (let i = 0; i < str.length; i++) {
@@ -36,12 +105,12 @@ export class DeckPhysicsSim {
     this.viewMode = 'table';
     this.handLift = 0; // 0 = on table, 1 = held in foreground hands
 
-    // Single table card currently held close up for 3D inspection (tap-to-hold)
+    // Single table card currently held close up for 3D screen-space trackball inspection
     this.inspectedCardId = null;
     this.inspectLift = 0; // 0 = resting on cloth, 1 = lifted close to camera
     this.inspectOrbit = {
-      yaw: 0,
-      pitch: 0,
+      quat: [0, 0, 0, 1],
+      targetQuat: [0, 0, 0, 1],
       vyaw: 0,
       vpitch: 0,
       dragging: false,
@@ -131,6 +200,7 @@ export class DeckPhysicsSim {
         rx: 0,
         ry: 0, // 0 = face down, Math.PI = face up
         rz: jitterRz,
+        quat: null, // non-null during 3D screen-space trackball inspection
         bend: 0, // parabolic 3D cardstock flex along long axis
         jitterX,
         jitterY,
@@ -165,10 +235,12 @@ export class DeckPhysicsSim {
   }
 
   setInspectedCard(cardId) {
+    if (this.inspectedCardId) {
+      const prevBody = this.bodies.get(this.inspectedCardId);
+      if (prevBody) prevBody.quat = null;
+    }
     if (!cardId) {
       this.inspectedCardId = null;
-      this.inspectOrbit.yaw = 0;
-      this.inspectOrbit.pitch = 0;
       this.inspectOrbit.vyaw = 0;
       this.inspectOrbit.vpitch = 0;
       this.inspectOrbit.dragging = false;
@@ -176,15 +248,23 @@ export class DeckPhysicsSim {
       return;
     }
     const card = this.model.getCard(cardId);
-    if (!card || card.zone !== CARD_ZONES.ON_TABLE) {
+    const body = this.bodies.get(cardId);
+    if (!card || !body || card.zone !== CARD_ZONES.ON_TABLE) {
       this.inspectedCardId = null;
       return;
     }
     this.viewMode = 'table';
     this.clearCutPreview();
     this.inspectedCardId = cardId;
-    this.inspectOrbit.yaw = 0;
-    this.inspectOrbit.pitch = 0;
+
+    // Initialize screen-space quaternion from the card's exact current table orientation
+    // tilted cleanly toward the reader (handles face-up, face-down, upright, and reversed uniformly!)
+    const baseQ = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
+    const tiltToViewer = quatFromAxisAngle(1, 0, 0, this.getInspectCardPose().rx);
+    const startQ = quatNormalize(quatMultiply(tiltToViewer, baseQ));
+
+    this.inspectOrbit.quat = startQ;
+    this.inspectOrbit.targetQuat = startQ;
     this.inspectOrbit.vyaw = 0;
     this.inspectOrbit.vpitch = 0;
     this.inspectOrbit.dragging = false;
@@ -192,14 +272,21 @@ export class DeckPhysicsSim {
     this.inspectOrbit.targetZoom = 1;
   }
 
+  /**
+   * Applies screen-space trackball delta around world +Y (horizontal swipe) and
+   * world +X (vertical swipe) so the surface facing the viewer ALWAYS moves with your finger
+   * regardless of whether the card is face-up, face-down, or upside-down!
+   */
   rotateInspectOrbit(dYaw, dPitch, dtSec = 0.016) {
     if (!this.inspectedCardId) return;
     this.inspectOrbit.dragging = true;
-    this.inspectOrbit.yaw += dYaw;
-    this.inspectOrbit.pitch = clamp(this.inspectOrbit.pitch + dPitch, -1.25, 1.25);
+    const qYaw = quatFromAxisAngle(0, 1, 0, dYaw);
+    const qPitch = quatFromAxisAngle(1, 0, 0, dPitch);
+    const stepQ = quatMultiply(qPitch, qYaw);
+    this.inspectOrbit.targetQuat = quatNormalize(quatMultiply(stepQ, this.inspectOrbit.targetQuat));
     const safeDt = Math.max(0.008, Math.min(0.05, dtSec));
-    this.inspectOrbit.vyaw = clamp(dYaw / safeDt, -12, 12);
-    this.inspectOrbit.vpitch = clamp(dPitch / safeDt, -9, 9);
+    this.inspectOrbit.vyaw = clamp(dYaw / safeDt, -11, 11);
+    this.inspectOrbit.vpitch = clamp(dPitch / safeDt, -11, 11);
   }
 
   endInspectOrbitDrag() {
@@ -211,8 +298,14 @@ export class DeckPhysicsSim {
     this.inspectOrbit.targetZoom = clamp(this.inspectOrbit.targetZoom * factor, 0.72, 2.55);
   }
 
-  isInspectFlippedFromOriginal() {
-    return Math.cos(this.inspectOrbit.yaw) < 0;
+  /**
+   * Returns true if the card's front face (-Z local normal) is currently pointing toward
+   * the viewer (+Z world) when inspected, so setting it down preserves whichever side you turned to.
+   */
+  getInspectFrontFacing() {
+    if (!this.inspectedCardId) return null;
+    const frontNormalWorld = quatRotateVec(this.inspectOrbit.targetQuat, [0, 0, -1]);
+    return frontNormalWorld[2] > 0;
   }
 
   get isInspectingCard() {
@@ -632,19 +725,26 @@ export class DeckPhysicsSim {
     this.inspectLift = lerp(this.inspectLift, targetInspect, 1 - Math.exp(-liftSpeed * safeDt));
     if (Math.abs(this.inspectLift - targetInspect) < 0.002) this.inspectLift = targetInspect;
 
-    // Smooth 3D inspect inertia & independent inspect zoom
+    // Smooth 3D screen-space quaternion trackball inertia & independent inspect zoom
     if (inspectedValid) {
       if (!this.inspectOrbit.dragging) {
         const damp = Math.exp(-6.5 * safeDt);
-        this.inspectOrbit.yaw += this.inspectOrbit.vyaw * safeDt;
-        this.inspectOrbit.pitch = clamp(
-          this.inspectOrbit.pitch + this.inspectOrbit.vpitch * safeDt,
-          -1.25,
-          1.25
-        );
+        const stepYaw = this.inspectOrbit.vyaw * safeDt;
+        const stepPitch = this.inspectOrbit.vpitch * safeDt;
+        if (Math.abs(stepYaw) > 1e-4 || Math.abs(stepPitch) > 1e-4) {
+          const qStep = quatMultiply(
+            quatFromAxisAngle(1, 0, 0, stepPitch),
+            quatFromAxisAngle(0, 1, 0, stepYaw)
+          );
+          this.inspectOrbit.targetQuat = quatNormalize(
+            quatMultiply(qStep, this.inspectOrbit.targetQuat)
+          );
+        }
         this.inspectOrbit.vyaw *= damp;
         this.inspectOrbit.vpitch *= damp;
       }
+      const rotAlpha = 1 - Math.exp(-26 * safeDt);
+      this.inspectOrbit.quat = quatSlerp(this.inspectOrbit.quat, this.inspectOrbit.targetQuat, rotAlpha);
       const zoomAlpha = 1 - Math.exp(-16 * safeDt);
       this.inspectOrbit.zoom = lerp(this.inspectOrbit.zoom, this.inspectOrbit.targetZoom, zoomAlpha);
     } else {
@@ -1030,22 +1130,21 @@ export class DeckPhysicsSim {
       const targetX = isInspected ? inspectPose.x : b.tableX;
       const targetY = isInspected ? inspectPose.y : b.tableY;
       const targetZ = (isInspected ? inspectPose.z : baseZ) + flipLift;
-      const targetRx =
-        (isInspected ? inspectPose.rx + this.inspectOrbit.pitch : 0) +
-        (b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0);
-      const targetRy = (card.faceUp ? Math.PI : 0) + (isInspected ? this.inspectOrbit.yaw : 0);
-      const rotAlpha = isInspected
-        ? 1 - Math.exp(-26 * safeDt)
-        : b.flipping
-          ? 1 - Math.exp(-13 * safeDt)
-          : alpha;
+      const targetRx = b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0;
+      const targetRy = card.faceUp ? Math.PI : 0;
+      const rotAlpha = b.flipping ? 1 - Math.exp(-13 * safeDt) : alpha;
 
       b.x = lerp(b.x, targetX, alpha);
       b.y = lerp(b.y, targetY, alpha);
       b.z = lerp(b.z, targetZ, isInspected ? alpha : rotAlpha);
-      b.rx = lerp(b.rx, targetRx, rotAlpha);
-      b.ry = isInspected ? lerp(b.ry, targetRy, rotAlpha) : lerpAngle(b.ry, targetRy, rotAlpha);
-      b.rz = lerpAngle(b.rz, card.tableRotation, alpha);
+      if (isInspected) {
+        b.quat = this.inspectOrbit.quat;
+      } else {
+        b.quat = null;
+        b.rx = lerp(b.rx, targetRx, rotAlpha);
+        b.ry = lerpAngle(b.ry, targetRy, rotAlpha);
+        b.rz = lerpAngle(b.rz, card.tableRotation, alpha);
+      }
       b.bend = lerp(b.bend || 0, 0, alpha);
     }
   }
@@ -1070,6 +1169,7 @@ export class DeckPhysicsSim {
       if (!b) continue;
       b.jumper = null;
       b.flipping = false;
+      b.quat = null;
       b.vx = b.vy = b.vz = 0;
       if (this.reducedMotion) {
         this.handLift = 0;
