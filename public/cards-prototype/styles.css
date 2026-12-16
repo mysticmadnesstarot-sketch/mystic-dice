@@ -81,7 +81,7 @@ body {
   display: none;
 }
 
-.stage.mode-inspect-card .action-dock {
+.stage.mode-inspect-card .fab-cluster {
   display: none;
 }
 
@@ -97,57 +97,17 @@ body {
   display: none;
 }
 
-/* Collapsible "Pure Table" mode (Table View only) */
-.stage.dock-collapsed:not(.mode-in-hand):not(.mode-inspect-card) .action-dock {
+.stage.mode-in-hand .tray-table-only {
   display: none;
 }
 
-.stage.dock-collapsed:not(.mode-in-hand):not(.mode-inspect-card) .selection-bar,
-.stage.dock-collapsed:not(.mode-in-hand):not(.mode-inspect-card) .toast-hint {
-  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 44px);
-}
-
-.stage.mode-in-hand .dock-restore-pill,
-.stage.mode-inspect-card .dock-restore-pill {
+.stage.mode-in-hand #btn-gather .icon-gather,
+.stage:not(.mode-in-hand) #btn-gather .icon-setdown {
   display: none;
 }
 
-.stage.mode-in-hand .dock-table-only {
+.stage.mode-in-hand #btn-gather .fab-hold-pip {
   display: none;
-}
-
-.stage.mode-in-hand .action-dock {
-  background: rgba(14, 11, 22, 0.56);
-  border-color: rgba(216, 180, 109, 0.18);
-  border-radius: var(--radius-pill);
-  padding: 5px 7px;
-  gap: 6px;
-}
-
-.stage.mode-in-hand .dock-btn {
-  border-radius: var(--radius-pill);
-  padding: 7px 14px;
-  min-height: 36px;
-  font-size: 0.78rem;
-}
-
-@media (max-width: 680px) {
-  .stage.mode-in-hand .action-dock {
-    width: auto;
-    display: flex;
-    max-width: calc(100vw - 20px);
-    padding: 5px 6px;
-  }
-
-  .stage.mode-in-hand .dock-btn {
-    padding: 7px 12px;
-    min-height: 36px;
-    font-size: 0.76rem;
-  }
-
-  .stage.mode-in-hand .toast-hint {
-    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 62px);
-  }
 }
 
 #deck-canvas {
@@ -287,7 +247,7 @@ body {
 .toast-hint {
   position: absolute;
   left: 50%;
-  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 68px);
+  bottom: max(18px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   max-width: calc(100vw - 24px);
   background: rgba(14, 11, 22, 0.8);
@@ -312,7 +272,7 @@ body {
 .selection-bar {
   position: absolute;
   left: 50%;
-  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 68px);
+  bottom: max(16px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   max-width: calc(100vw - 20px);
   display: flex;
@@ -366,125 +326,230 @@ body {
   outline: none;
 }
 
-/* Bottom tactile action dock */
-.action-dock {
+/* Bottom-right floating round icon buttons + press-and-hold unfolding trays */
+.fab-cluster {
   position: absolute;
-  left: 50%;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
   display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 14;
+  pointer-events: none;
+}
+
+.fab-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 6px;
-  max-width: calc(100vw - 16px);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  pointer-events: auto;
+}
+
+.fab-btn {
+  position: relative;
+  appearance: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: rgba(18, 15, 28, 0.8);
+  color: var(--text-main);
+  border: 1px solid rgba(216, 180, 109, 0.3);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  z-index: 11;
-}
-
-.dock-btn {
-  appearance: none;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-main);
-  border: 1px solid rgba(216, 180, 109, 0.22);
-  border-radius: 12px;
-  padding: 9px 13px;
-  min-height: 40px;
-  font-size: 0.82rem;
-  font-weight: 550;
-  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 245, 224, 0.08);
   cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  touch-action: none;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.dock-btn:hover,
-.dock-btn:focus-visible {
-  background: rgba(216, 180, 109, 0.2);
+.fab-btn svg {
+  width: 21px;
+  height: 21px;
+  pointer-events: none;
+}
+
+.fab-btn:hover,
+.fab-btn:focus-visible {
+  background: rgba(34, 27, 48, 0.92);
   border-color: var(--gold);
+  color: #fff6e2;
   outline: none;
 }
 
-.dock-btn:active {
-  transform: translateY(1px);
+.fab-btn:active {
+  transform: scale(0.93);
 }
 
-.dock-btn.primary {
-  background: rgba(216, 180, 109, 0.2);
-  border-color: rgba(216, 180, 109, 0.52);
+.fab-btn.primary {
+  background: rgba(216, 180, 109, 0.24);
+  border-color: rgba(226, 192, 123, 0.62);
   color: #fff6e2;
 }
 
-.dock-btn.primary:hover,
-.dock-btn.primary:focus-visible {
-  background: rgba(216, 180, 109, 0.34);
+.fab-btn.primary:hover,
+.fab-btn.primary:focus-visible {
+  background: rgba(216, 180, 109, 0.36);
   border-color: var(--gold);
 }
 
-.dock-btn.accent {
-  background: rgba(214, 126, 74, 0.2);
-  border-color: rgba(214, 126, 74, 0.55);
+.fab-btn.is-open,
+.fab-btn.is-active {
+  background: rgba(216, 180, 109, 0.3);
+  border-color: var(--gold);
+  color: #fff6e2;
+  box-shadow: 0 0 0 3px rgba(226, 192, 123, 0.18), 0 10px 26px rgba(0, 0, 0, 0.52);
+}
+
+/* Subtle top-edge micro-dot hinting press-and-hold unfolds options above */
+.fab-hold-pip {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 10px;
+  height: 2.5px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: rgba(226, 192, 123, 0.55);
+  pointer-events: none;
+  transition: opacity 0.14s ease, width 0.14s ease;
+}
+
+.fab-btn.is-open .fab-hold-pip {
+  width: 14px;
+  background: var(--gold);
+}
+
+/* Unfolding vertical menu directly above a floating round button */
+.fab-tray {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px;
+  min-width: 132px;
+  background: rgba(16, 13, 25, 0.92);
+  border: 1px solid var(--glass-border-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+  transform-origin: bottom right;
+  animation: tray-unfold 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 16;
+}
+
+#fab-slot-actions .fab-tray {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  animation-name: tray-unfold-center;
+}
+
+.fab-tray[hidden] {
+  display: none;
+}
+
+@keyframes tray-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tray-unfold-center {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.tray-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  min-height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  border: 1px solid rgba(216, 180, 109, 0.18);
+  font-size: 0.82rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+}
+
+.tray-item:hover,
+.tray-item:focus-visible,
+.tray-item.is-hovered {
+  background: rgba(216, 180, 109, 0.24);
+  border-color: var(--gold);
+  color: #fff6e2;
+  outline: none;
+}
+
+.tray-item.primary {
+  background: rgba(216, 180, 109, 0.16);
+  border-color: rgba(216, 180, 109, 0.42);
+  color: #fff6e2;
+}
+
+.tray-item.accent {
+  background: rgba(214, 126, 74, 0.18);
+  border-color: rgba(214, 126, 74, 0.48);
   color: #ffe8d6;
 }
 
-.dock-btn.accent:hover,
-.dock-btn.accent:focus-visible {
+.tray-item.accent:hover,
+.tray-item.accent.is-hovered {
   background: rgba(214, 126, 74, 0.34);
   border-color: #f0a170;
 }
 
-.dock-btn.is-active {
-  background: rgba(216, 180, 109, 0.28);
+.tray-item.is-active {
+  background: rgba(216, 180, 109, 0.3);
   border-color: var(--gold);
   color: #fff6e2;
 }
 
-.dock-btn.subtle {
+.tray-item.subtle {
   color: var(--text-muted);
 }
 
-.dock-collapse-btn {
-  min-width: 34px;
-  padding: 9px 10px;
-}
-
-.dock-restore-pill {
-  position: absolute;
-  left: 50%;
-  bottom: max(10px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  appearance: none;
-  background: rgba(18, 15, 28, 0.72);
+.tray-icon {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
   color: var(--gold);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: var(--radius-pill);
-  padding: 6px 14px;
-  min-height: 32px;
-  font-size: 0.75rem;
-  font-weight: 550;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  z-index: 11;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: background 0.14s ease, border-color 0.14s ease;
 }
 
-.dock-restore-pill:hover,
-.dock-restore-pill:focus-visible {
-  background: rgba(216, 180, 109, 0.22);
-  border-color: var(--gold);
-  outline: none;
+.tray-item.accent .tray-icon {
+  color: #f3a474;
 }
 
-.dock-restore-pill[hidden] {
-  display: none;
+.tray-icon svg {
+  width: 17px;
+  height: 17px;
 }
 
 /* Help popover */
@@ -616,37 +681,36 @@ body {
     left: 8px;
   }
 
-  .action-dock {
-    width: calc(100vw - 16px);
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 5px;
-    padding: 6px;
-    border-radius: 16px;
+  .fab-cluster {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 9px;
   }
 
-  .dock-btn {
-    padding: 8px 4px;
+  .fab-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .fab-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .fab-tray {
+    min-width: 126px;
+    padding: 5px;
+  }
+
+  .tray-item {
+    padding: 8px 11px;
     min-height: 38px;
-    font-size: 0.75rem;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .dock-collapse-btn {
-    grid-column: 1 / -1;
-    min-height: 24px;
-    padding: 2px 8px;
-    font-size: 0.72rem;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.03);
-    border-color: rgba(216, 180, 109, 0.14);
+    font-size: 0.8rem;
   }
 
   .toast-hint,
   .selection-bar {
-    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 132px);
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 64px);
   }
 
   .selection-bar {
@@ -670,10 +734,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dock-btn,
+  .fab-btn,
+  .fab-tray,
+  .tray-item,
   .util-btn,
   .toast-hint,
   .intensity-fill {
     transition: none;
+    animation: none;
   }
 }

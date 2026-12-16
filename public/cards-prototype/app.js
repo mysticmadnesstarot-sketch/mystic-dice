@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=13';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=13';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=13';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=13';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=13';
-import { DeckGestureController } from './input/gesture-controller.js?v=13';
-import { MotionShakeController } from './input/motion-sensor.js?v=13';
-import { CardAudioEngine } from './audio/card-audio.js?v=13';
+import { loadDeckManifest } from './data/deck-registry.js?v=14';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=14';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=14';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=14';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=14';
+import { DeckGestureController } from './input/gesture-controller.js?v=14';
+import { MotionShakeController } from './input/motion-sensor.js?v=14';
+import { CardAudioEngine } from './audio/card-audio.js?v=14';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -18,11 +18,19 @@ async function initPrototype() {
   const selectionBar = document.getElementById('selection-bar');
   const selectionLabel = document.getElementById('selection-label');
 
+  const fabCluster = document.getElementById('fab-cluster');
+  const btnFabActions = document.getElementById('btn-fab-actions');
+  const trayActions = document.getElementById('tray-actions');
+  const trayGather = document.getElementById('tray-gather');
+
   const btnHand = document.getElementById('btn-hand');
+  const labelHand = document.getElementById('label-hand');
   const btnBridge = document.getElementById('btn-bridge');
   const btnAgitate = document.getElementById('btn-agitate');
   const btnCut = document.getElementById('btn-cut');
+  const labelCut = document.getElementById('label-cut');
   const btnFan = document.getElementById('btn-fan');
+  const labelFan = document.getElementById('label-fan');
   const btnDraw = document.getElementById('btn-draw');
   const btnGather = document.getElementById('btn-gather');
   const btnReset = document.getElementById('btn-reset');
@@ -40,10 +48,26 @@ async function initPrototype() {
   const btnSelRotL = document.getElementById('btn-sel-rot-l');
   const btnSelRotR = document.getElementById('btn-sel-rot-r');
   const btnSelReturn = document.getElementById('btn-sel-return');
-  const btnDockCollapse = document.getElementById('btn-dock-collapse');
-  const btnDockExpand = document.getElementById('btn-dock-expand');
 
-  let dockCollapsed = false;
+  let openTray = null; // 'actions' | 'gather' | null
+
+  function clearTrayHover(trayEl) {
+    if (!trayEl) return;
+    trayEl.querySelectorAll('.tray-item.is-hovered').forEach((el) => el.classList.remove('is-hovered'));
+  }
+
+  function setOpenTray(which) {
+    openTray = which;
+    const actionsOpen = which === 'actions';
+    const gatherOpen = which === 'gather';
+    trayActions.hidden = !actionsOpen;
+    trayGather.hidden = !gatherOpen;
+    btnFabActions.classList.toggle('is-open', actionsOpen);
+    btnFabActions.setAttribute('aria-expanded', String(actionsOpen));
+    btnGather.classList.toggle('is-open', gatherOpen);
+    if (!actionsOpen) clearTrayHover(trayActions);
+    if (!gatherOpen) clearTrayHover(trayGather);
+  }
 
   let deckManifest;
   let activeDeckId = 'rws-1909';
@@ -104,19 +128,32 @@ async function initPrototype() {
     counterEl.setAttribute('aria-label', `Deck ${deckAvail}, Table ${tableTotal}`);
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
     stageEl.classList.toggle('mode-inspect-card', sim.isInspectingCard);
-    stageEl.classList.toggle('dock-collapsed', dockCollapsed);
-    btnDockExpand.hidden = !dockCollapsed || sim.isInHand || sim.isInspectingCard;
 
-    btnHand.textContent = sim.isInHand ? 'Set Down' : 'Pick Up';
+    if (sim.isInspectingCard && openTray) {
+      setOpenTray(null);
+    }
+
+    labelHand.textContent = sim.isInHand ? 'Set Down' : 'Pick Up';
     btnHand.classList.toggle('is-active', sim.isInHand);
 
-    btnCut.textContent = s.isCutOpen ? 'Rejoin' : 'Cut';
+    labelCut.textContent = s.isCutOpen ? 'Rejoin' : 'Cut';
     btnCut.classList.toggle('is-active', s.isCutOpen);
 
-    btnFan.textContent = s.isFanned ? 'Stack' : 'Fan';
+    labelFan.textContent = s.isFanned ? 'Stack' : 'Fan';
     btnFan.classList.toggle('is-active', s.isFanned);
 
-    btnDraw.textContent = sim.isInHand ? 'Throw' : 'Draw';
+    btnFabActions.classList.toggle('is-active', s.isCutOpen || s.isFanned);
+
+    btnDraw.setAttribute('aria-label', sim.isInHand ? 'Throw top card down' : 'Draw top card');
+    btnDraw.title = sim.isInHand ? 'Throw top card onto table (T)' : 'Draw top card onto table (D)';
+
+    btnGather.setAttribute(
+      'aria-label',
+      sim.isInHand ? 'Set deck down onto table' : 'Gather cards back into deck (hold for Reset)'
+    );
+    btnGather.title = sim.isInHand
+      ? 'Set deck back down onto table (H)'
+      : 'Gather table cards back into deck (G) — hold for Reset';
 
     btnRecenter.hidden = sim.isInHand || sim.isInspectingCard || !renderer.isCameraMoved();
 
@@ -416,14 +453,6 @@ async function initPrototype() {
       updateHud();
     },
 
-    setDockCollapsed(collapsed) {
-      dockCollapsed = Boolean(collapsed);
-      if (dockCollapsed) {
-        showToast('Pure Table view — tap Tools anytime to show controls', 2200);
-      }
-      updateHud();
-    },
-
     returnCardToDeck(cardId) {
       if (sim.inspectedCardId === cardId) sim.setInspectedCard(null);
       if (model.returnCardToDeck(cardId)) {
@@ -507,16 +536,161 @@ async function initPrototype() {
 
   deckSelect.addEventListener('change', () => switchDeck(deckSelect.value));
 
-  btnHand.addEventListener('click', () =>
+  /**
+   * Attaches press-and-hold unfold + glide-to-select + quick-tap behavior to a circular FAB.
+   * - Press & hold (or press & slide upward) unfolds `trayEl` above the button;
+   *   gliding onto a `.tray-item` highlights it and releasing triggers it cleanly.
+   * - Lifting without picking leaves the tray open for effortless tapping (or runs `onQuickTap`
+   *   if released before `holdMs`).
+   */
+  function bindHoldTrayFab({ buttonEl, trayName, trayEl, holdMs = 190, allowHold = () => true, onQuickTap }) {
+    let holdTimer = null;
+    let activePointerId = null;
+    let openedByHold = false;
+    let startY = 0;
+    let hoveredItem = null;
+    let suppressNextClick = false;
+
+    const clearTimer = () => {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+    };
+
+    const setHovered = (item) => {
+      if (hoveredItem === item) return;
+      if (hoveredItem) hoveredItem.classList.remove('is-hovered');
+      hoveredItem = item;
+      if (hoveredItem) hoveredItem.classList.add('is-hovered');
+    };
+
+    buttonEl.addEventListener('pointerdown', (e) => {
+      if (e.button === 2) return;
+      e.preventDefault();
+      audio.unlock();
+      activePointerId = e.pointerId;
+      openedByHold = false;
+      startY = e.clientY;
+      setHovered(null);
+      try {
+        buttonEl.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore if unsupported
+      }
+
+      if (allowHold()) {
+        clearTimer();
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          if (activePointerId === e.pointerId) {
+            openedByHold = true;
+            setOpenTray(trayName);
+          }
+        }, holdMs);
+      }
+    });
+
+    buttonEl.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== activePointerId) return;
+      if (!openedByHold && allowHold() && startY - e.clientY > 18) {
+        clearTimer();
+        openedByHold = true;
+        setOpenTray(trayName);
+      }
+      if (openTray === trayName) {
+        const hitEl = document.elementFromPoint(e.clientX, e.clientY);
+        const item = hitEl && hitEl.closest ? hitEl.closest('.tray-item') : null;
+        setHovered(item && trayEl.contains(item) ? item : null);
+      }
+    });
+
+    const finishPointer = (e, cancelled) => {
+      if (e.pointerId !== activePointerId) return;
+      clearTimer();
+      activePointerId = null;
+      suppressNextClick = true;
+      setTimeout(() => {
+        suppressNextClick = false;
+      }, 320);
+
+      const chosen = !cancelled ? hoveredItem : null;
+      setHovered(null);
+
+      if (cancelled) return;
+
+      if (openedByHold) {
+        if (chosen) {
+          chosen.click();
+        }
+        return;
+      }
+
+      onQuickTap();
+    };
+
+    buttonEl.addEventListener('pointerup', (e) => finishPointer(e, false));
+    buttonEl.addEventListener('pointercancel', (e) => finishPointer(e, true));
+
+    // Keyboard activation (Enter / Space) & synthetic click support
+    buttonEl.addEventListener('click', (e) => {
+      if (suppressNextClick) {
+        e.preventDefault();
+        return;
+      }
+      onQuickTap();
+    });
+  }
+
+  bindHoldTrayFab({
+    buttonEl: btnFabActions,
+    trayName: 'actions',
+    trayEl: trayActions,
+    holdMs: 180,
+    allowHold: () => true,
+    onQuickTap: () => setOpenTray(openTray === 'actions' ? null : 'actions'),
+  });
+
+  bindHoldTrayFab({
+    buttonEl: btnGather,
+    trayName: 'gather',
+    trayEl: trayGather,
+    holdMs: 280,
+    allowHold: () => !sim.isInHand,
+    onQuickTap: () => {
+      setOpenTray(null);
+      if (sim.isInHand) {
+        actions.setViewMode('table');
+      } else {
+        actions.gatherCards();
+      }
+    },
+  });
+
+  // Dismiss any unfolded tray when tapping outside the floating cluster
+  window.addEventListener('pointerdown', (e) => {
+    if (openTray && !fabCluster.contains(e.target)) {
+      setOpenTray(null);
+    }
+  });
+
+  const runTrayAction = (fn) => () => {
+    setOpenTray(null);
+    fn();
+  };
+
+  btnHand.addEventListener('click', runTrayAction(() =>
     actions.setViewMode(sim.isInHand ? 'table' : 'in-hand')
-  );
-  btnBridge.addEventListener('click', () => actions.bridgeShuffle());
-  btnAgitate.addEventListener('click', () => actions.aggressiveShuffle(0.88));
-  btnCut.addEventListener('click', () => actions.cutOrRejoin(0.5));
-  btnFan.addEventListener('click', () => actions.toggleFan());
-  btnDraw.addEventListener('click', () => actions.drawTopCard());
-  btnGather.addEventListener('click', () => actions.gatherCards());
-  btnReset.addEventListener('click', () => actions.resetDeck());
+  ));
+  btnBridge.addEventListener('click', runTrayAction(() => actions.bridgeShuffle()));
+  btnAgitate.addEventListener('click', runTrayAction(() => actions.aggressiveShuffle(0.88)));
+  btnCut.addEventListener('click', runTrayAction(() => actions.cutOrRejoin(0.5)));
+  btnFan.addEventListener('click', runTrayAction(() => actions.toggleFan()));
+  btnReset.addEventListener('click', runTrayAction(() => actions.resetDeck()));
+  btnDraw.addEventListener('click', () => {
+    setOpenTray(null);
+    actions.drawTopCard();
+  });
   btnRecenter.addEventListener('click', () => actions.recenterCamera());
 
   btnSound.addEventListener('click', () => {
@@ -557,9 +731,6 @@ async function initPrototype() {
     if (model.selectedCardId) actions.returnCardToDeck(model.selectedCardId);
   });
 
-  btnDockCollapse.addEventListener('click', () => actions.setDockCollapsed(true));
-  btnDockExpand.addEventListener('click', () => actions.setDockCollapsed(false));
-
   const setHelpOpen = (open) => {
     helpPopover.hidden = !open;
     btnHelp.setAttribute('aria-expanded', String(open));
@@ -568,7 +739,9 @@ async function initPrototype() {
   btnHelpClose.addEventListener('click', () => setHelpOpen(false));
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (!helpPopover.hidden) {
+      if (openTray) {
+        setOpenTray(null);
+      } else if (!helpPopover.hidden) {
         setHelpOpen(false);
       } else if (sim.isInspectingCard) {
         actions.inspectCard(null);

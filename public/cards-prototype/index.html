@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=13" />
+    <link rel="stylesheet" href="./styles.css?v=14" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -98,7 +98,7 @@
           <li><strong>Ribbon fan &amp; scoop:</strong> Sweep horizontally across the resting deck to spread a 3D ribbon fan (slow slide to peek, tap or pull down to pick). Fast horizontal scoop across the fan gathers it back into a squared stack!</li>
           <li><strong>Table zoom &amp; pan:</strong> Drag empty velvet with one finger (or two fingers) to pan, double-tap empty velvet to toggle Wide Spread / Close Reading zoom, or pinch to zoom freely (desktop: scroll wheel to zoom, <kbd>0</kbd> to recenter).</li>
           <li><strong>Table &amp; held cards:</strong> Tap a card to <strong>hold in 3D</strong> (drag to spin/tilt freely, pinch/scroll to zoom, double-tap to square, tap outside to put down). Quick <strong>sideways flick</strong> flips; quick <strong>up/down flick</strong> rotates 180°; drag onto another card to stack with shadows, or tap <strong>90°</strong> (<kbd>X</kbd>) to cross cards.</li>
-          <li><strong>Pure Table mode:</strong> Tap <strong>▾</strong> on the bottom bar to tuck controls away into a small <strong>Tools</strong> pill for an unobstructed velvet table.</li>
+          <li><strong>Floating buttons (bottom-right):</strong> Three minimal round buttons keep the table clean — <strong>Deck Actions</strong> (tap or press &amp; hold to unfold <em>Pick Up, Bridge, Agitate, Cut, Fan</em> right above it), <strong>Draw / Throw</strong> (pull top card onto table), and <strong>Gather</strong> (tap to gather all cards; press &amp; hold for <em>Reset</em>; turns into <em>Set Down</em> while In-Hand).</li>
         </ul>
       </section>
 
@@ -118,58 +118,118 @@
         </div>
       </section>
 
-      <nav class="action-dock" aria-label="Deck actions">
-        <button type="button" class="dock-btn primary" id="btn-hand" title="Pick up deck into In-Hand view or set it down (H)">
-          Pick Up
-        </button>
-        <button type="button" class="dock-btn" id="btn-bridge" title="3D Bridge shuffle — or two-finger double-tap (B)">
-          Bridge
-        </button>
-        <button type="button" class="dock-btn accent dock-table-only" id="btn-agitate" title="Vigorous shuffle with jumper chance (A)">
-          Agitate
-        </button>
-        <button type="button" class="dock-btn dock-table-only" id="btn-cut" title="Cut or rejoin deck (C)">
-          Cut
-        </button>
-        <button type="button" class="dock-btn" id="btn-fan" title="Fan or stack deck (F)">
-          Fan
-        </button>
-        <button type="button" class="dock-btn" id="btn-draw" title="Draw or throw top card onto table (D / T)">
-          Draw
-        </button>
-        <button type="button" class="dock-btn dock-table-only" id="btn-gather" title="Gather table cards back into deck (G)">
-          Gather
-        </button>
-        <button type="button" class="dock-btn subtle dock-table-only" id="btn-reset" title="Reassemble full 78-card deck (R)">
-          Reset
-        </button>
-        <button
-          type="button"
-          class="dock-btn subtle dock-table-only dock-collapse-btn"
-          id="btn-dock-collapse"
-          aria-label="Hide toolbar for Pure Table view"
-          title="Hide toolbar (Pure Table)"
-        >
-          ▾
-        </button>
-      </nav>
+      <nav class="fab-cluster" id="fab-cluster" aria-label="Deck actions">
+        <!-- 1. Deck Actions: press & hold (or tap) unfolds Shuffle / Cut / Fan / Pick Up right above -->
+        <div class="fab-slot" id="fab-slot-actions">
+          <div class="fab-tray" id="tray-actions" hidden role="menu" aria-label="Deck ritual actions">
+            <button type="button" class="tray-item primary" id="btn-hand" role="menuitem" title="Pick up deck into In-Hand view or set it down (H)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+              </span>
+              <span class="tray-label" id="label-hand">Pick Up</span>
+            </button>
+            <button type="button" class="tray-item" id="btn-bridge" role="menuitem" title="3D Bridge shuffle — or two-finger double-tap (B)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2.5-6.5 6-9.5 9-9.5s6.5 3 9 9.5"/><path d="M6.5 16c1.8-4 3.8-5.5 5.5-5.5s3.7 1.5 5.5 5.5"/></svg>
+              </span>
+              <span class="tray-label">Bridge</span>
+            </button>
+            <button type="button" class="tray-item accent tray-table-only" id="btn-agitate" role="menuitem" title="Vigorous shuffle with jumper chance (A)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z"/></svg>
+              </span>
+              <span class="tray-label">Agitate</span>
+            </button>
+            <button type="button" class="tray-item tray-table-only" id="btn-cut" role="menuitem" title="Cut or rejoin deck (C)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="10" height="7" rx="1.5"/><rect x="10" y="13" width="10" height="7" rx="1.5"/></svg>
+              </span>
+              <span class="tray-label" id="label-cut">Cut</span>
+            </button>
+            <button type="button" class="tray-item" id="btn-fan" role="menuitem" title="Fan or stack deck (F)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19 5.5 8.5a2 2 0 0 1 .7-2.7l1.8-1a2 2 0 0 1 2.7.7L12 8"/><path d="M12 19l6.5-10.5a2 2 0 0 0-.7-2.7l-1.8-1a2 2 0 0 0-2.7.7L12 8"/><rect x="9.5" y="5" width="5" height="14" rx="1.5"/></svg>
+              </span>
+              <span class="tray-label" id="label-fan">Fan</span>
+            </button>
+          </div>
 
-      <button
-        type="button"
-        class="dock-restore-pill"
-        id="btn-dock-expand"
-        hidden
-        aria-label="Show deck toolbar"
-        title="Show deck controls"
-      >
-        Tools ▴
-      </button>
+          <button
+            type="button"
+            class="fab-btn fab-menu"
+            id="btn-fab-actions"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="tray-actions"
+            aria-label="Deck actions (tap or hold for Shuffle, Bridge, Fan, Cut)"
+            title="Deck actions — tap or hold for Pick Up, Bridge, Agitate, Cut, Fan"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 4h4v4"/>
+              <path d="m4 20 16-16"/>
+              <path d="M20 16v4h-4"/>
+              <path d="m14.5 14.5 5.5 5.5"/>
+              <path d="m4 4 5.5 5.5"/>
+            </svg>
+            <span class="fab-hold-pip" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- 2. Draw / Throw top card -->
+        <div class="fab-slot" id="fab-slot-draw">
+          <button
+            type="button"
+            class="fab-btn"
+            id="btn-draw"
+            aria-label="Draw top card"
+            title="Draw or throw top card onto table (D / T)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="3.5" width="12" height="15" rx="2"/>
+              <path d="M12 12v8.5"/>
+              <path d="m9 17.5 3 3 3-3"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 3. Gather (bottom-right primary; hold unfolds Reset; acts as Set Down while In-Hand) -->
+        <div class="fab-slot" id="fab-slot-gather">
+          <div class="fab-tray" id="tray-gather" hidden role="menu" aria-label="Deck reset option">
+            <button type="button" class="tray-item subtle" id="btn-reset" role="menuitem" title="Reassemble full 78-card deck (R)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </span>
+              <span class="tray-label">Reset</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="fab-btn primary"
+            id="btn-gather"
+            aria-label="Gather cards back into deck (hold for Reset)"
+            title="Gather table cards back into deck (G) — hold for Reset"
+          >
+            <svg class="icon-gather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 7.5 12 12l8-4.5L12 3Z"/>
+              <path d="m4 12 8 4.5 8-4.5"/>
+              <path d="m4 16.5 8 4.5 8-4.5"/>
+            </svg>
+            <svg class="icon-setdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v12"/>
+              <path d="m6 11 6 6 6-6"/>
+              <path d="M5 20h14"/>
+            </svg>
+            <span class="fab-hold-pip" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
 
       <div class="webgl-fallback" id="webgl-fallback" hidden role="alert">
         WebGL is required to render the 3D tarot deck. Please enable hardware acceleration or try a modern browser.
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=13"></script>
+    <script type="module" src="./app.js?v=14"></script>
   </body>
 </html>
