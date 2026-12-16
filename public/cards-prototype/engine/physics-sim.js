@@ -670,38 +670,47 @@ export class DeckPhysicsSim {
         const side = b.shuffleSide;
 
         if (isBridge) {
-          // 4-phase true 3D Bridge Shuffle!
+          // Authentic 4-phase SHORT-EDGE-TO-SHORT-EDGE 3D Bridge Shuffle!
+          // Cards turn 90° (landscape) so their SHORT edges meet at the center,
+          // riffle-interleave short-edge-to-short-edge, bow upward along their
+          // long axis into a true bridge arch, waterfall-cascade flat, then turn back upright.
+          const turn90 = Math.PI * 0.5;
           if (animP < 0.22) {
-            // Phase 1: Split cleanly into left & right halves
+            // Phase 1: Split into left/right halves and turn 90° so short edges face each other
             const u = Math.sin((animP / 0.22) * Math.PI * 0.5);
-            tx += side * u * 1.18;
+            tx += side * u * 1.48;
             tz += u * 0.26;
-            tryAng += -side * u * 0.22;
-          } else if (animP < 0.52) {
-            // Phase 2: Crisp card-by-card riffle interleave into center overlap
-            const localStart = 0.22 + b.bridgeRank * 0.18;
+            trz += u * turn90;
+            trx += -side * u * 0.16; // gentle outward thumb lift as short edges prepare to riffle
+          } else if (animP < 0.50) {
+            // Phase 2: Crisp card-by-card short-edge riffle interleave into center overlap
+            const localStart = 0.22 + b.bridgeRank * 0.16;
             const localU = clamp((animP - localStart) / 0.14, 0, 1);
-            const xDist = lerp(1.18, 0.44, localU);
+            const xDist = lerp(1.48, 0.76, localU);
             tx += side * xDist;
-            tz += 0.26 + Math.sin(localU * Math.PI) * 0.22;
-            tryAng += -side * lerp(0.22, 0.06, localU);
-          } else if (animP < 0.76) {
-            // Phase 3: The dramatic 3D Bridge Arch!
-            const u = (animP - 0.52) / 0.24;
+            tz += 0.26 + Math.sin(localU * Math.PI) * 0.24;
+            trz += turn90;
+            trx += -side * lerp(0.16, 0.04, localU);
+          } else if (animP < 0.74) {
+            // Phase 3: True Short-Edge Bridge Arch (/\): inner short edges lock high at center crest,
+            // outer short edges flex downward along the long axis (after rz=+90°, +side*rx lifts inner edge!)
+            const u = (animP - 0.50) / 0.24;
             const arch = Math.sin(u * Math.PI * 0.5);
-            tx += side * lerp(0.44, 0.28, arch);
-            // Cards bow up into a tent crest, angling steeply inward
-            tz += 0.26 + arch * (0.48 + (1 - Math.abs(b.bridgeRank - 0.5) * 1.4) * 0.18);
-            tryAng += side * arch * 0.46;
-            trx += arch * 0.08;
+            tx += side * lerp(0.76, 0.52, arch);
+            tz += 0.26 + arch * (0.58 + (1 - Math.abs(b.bridgeRank - 0.5) * 1.3) * 0.22);
+            trz += turn90;
+            trx += side * arch * 0.52;
           } else {
-            // Phase 4: Staggered waterfall cascade back into squared stack!
-            const localStart = 0.76 + b.bridgeRank * 0.14;
-            const localU = clamp((animP - localStart) / 0.12, 0, 1);
+            // Phase 4: Staggered waterfall cascade back together & smooth quarter-turn upright
+            const localStart = 0.74 + b.bridgeRank * 0.12;
+            const localU = clamp((animP - localStart) / 0.14, 0, 1);
             const rem = 1 - localU;
-            tx += side * 0.28 * rem;
-            tz += rem * 0.62 + Math.sin(localU * Math.PI) * 0.12;
-            tryAng += side * 0.46 * rem;
+            const turnBackU = clamp((animP - 0.84) / 0.16, 0, 1);
+            const turnSmooth = turnBackU * turnBackU * (3 - 2 * turnBackU);
+            tx += side * 0.52 * rem;
+            tz += rem * 0.68 + Math.sin(localU * Math.PI) * 0.14;
+            trz += turn90 * (1 - turnSmooth);
+            trx += side * 0.52 * rem;
           }
         } else if (this.shuffleAnim.active) {
           // Directional packet split & cascade along the exact swipe axis (ax, ay)!

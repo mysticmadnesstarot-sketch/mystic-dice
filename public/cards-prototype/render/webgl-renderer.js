@@ -231,9 +231,9 @@ const SHADOW_FRAG_SRC = `
   varying vec2 vLocal;
 
   void main() {
-    vec2 d = max(abs(vLocal) - vec2(0.42, 0.44), 0.0);
+    vec2 d = max(abs(vLocal) - vec2(0.36, 0.40), 0.0);
     float dist = length(d);
-    float alpha = (1.0 - smoothstep(0.0, uSoftness, dist)) * uOpacity;
+    float alpha = (1.0 - smoothstep(0.05, 0.05 + uSoftness, dist)) * uOpacity;
     if (alpha < 0.005) discard;
     gl_FragColor = vec4(0.02, 0.015, 0.04, alpha);
   }
@@ -443,60 +443,77 @@ export class WebGLDeckRenderer {
     const hw = CARD_W * 0.5;
     const hh = CARD_H * 0.5;
     const ht = CARD_T * 0.5;
+    const cornerR = 0.095; // ~4.75mm corner radius on 70x120mm tarot stock
+    const segsPerCorner = 7;
 
-    // Interleaved [x, y, z, nx, ny, nz, u, v]
-    // 0..5: Back face (+Z)
-    // 6..11: Front face (-Z), UV aligned so flipping by ry=PI reads right-side-up
-    // 12..35: 4 bevel/side edges
-    const verts = new Float32Array([
-      // Back (+Z)
-      -hw,  hh,  ht,  0, 0, 1,  0, 0,
-      -hw, -hh,  ht,  0, 0, 1,  0, 1,
-       hw, -hh,  ht,  0, 0, 1,  1, 1,
-      -hw,  hh,  ht,  0, 0, 1,  0, 0,
-       hw, -hh,  ht,  0, 0, 1,  1, 1,
-       hw,  hh,  ht,  0, 0, 1,  1, 0,
+    // Build CCW perimeter points + outward 2D edge normals for a true rounded-corner card
+    const corners = [
+      { cx: hw - cornerR, cy: hh - cornerR, a0: 0, a1: Math.PI * 0.5 },             // top-right
+      { cx: -hw + cornerR, cy: hh - cornerR, a0: Math.PI * 0.5, a1: Math.PI },      // top-left
+      { cx: -hw + cornerR, cy: -hh + cornerR, a0: Math.PI, a1: Math.PI * 1.5 },     // bottom-left
+      { cx: hw - cornerR, cy: -hh + cornerR, a0: Math.PI * 1.5, a1: Math.PI * 2 },  // bottom-right
+    ];
+    const ring = [];
+    for (const c of corners) {
+      for (let s = 0; s <= segsPerCorner; s++) {
+        const a = c.a0 + (c.a1 - c.a0) * (s / segsPerCorner);
+        const nx = Math.cos(a);
+        const ny = Math.sin(a);
+        ring.push({
+          x: c.cx + nx * cornerR,
+          y: c.cy + ny * cornerR,
+          nx,
+          ny,
+        });
+      }
+    }
 
-      // Front (-Z)
-       hw,  hh, -ht,  0, 0, -1,  0, 0,
-       hw, -hh, -ht,  0, 0, -1,  0, 1,
-      -hw, -hh, -ht,  0, 0, -1,  1, 1,
-       hw,  hh, -ht,  0, 0, -1,  0, 0,
-      -hw, -hh, -ht,  0, 0, -1,  1, 1,
-      -hw,  hh, -ht,  0, 0, -1,  1, 0,
+    const vertList = [];
+    const pushVert = (x, y, z, nx, ny, nz, u, v) => {
+      vertList.push(x, y, z, nx, ny, nz, u, v);
+    };
 
-      // Bottom edge (-Y) — most visible edge facing the reader!
-      -hw, -hh,  ht,  0, -1, 0,  0, 0,
-      -hw, -hh, -ht,  0, -1, 0,  0, 1,
-       hw, -hh, -ht,  0, -1, 0,  1, 1,
-      -hw, -hh,  ht,  0, -1, 0,  0, 0,
-       hw, -hh, -ht,  0, -1, 0,  1, 1,
-       hw, -hh,  ht,  0, -1, 0,  1, 0,
+    const n = ring.length;
 
-      // Top edge (+Y)
-       hw,  hh,  ht,  0, 1, 0,  0, 0,
-       hw,  hh, -ht,  0, 1, 0,  0, 1,
-      -hw,  hh, -ht,  0, 1, 0,  1, 1,
-       hw,  hh,  ht,  0, 1, 0,  0, 0,
-      -hw,  hh, -ht,  0, 1, 0,  1, 1,
-      -hw,  hh,  ht,  0, 1, 0,  1, 0,
+    // 1. Back face (+Z, CCW when viewed from +Z)
+    this.backVertOffset = 0;
+    for (let i = 0; i < n; i++) {
+      const p0 = ring[i];
+      const p1 = ring[(i + 1) % n];
+      pushVert(0, 0, ht, 0, 0, 1, 0.5, 0.5);
+      pushVert(p0.x, p0.y, ht, 0, 0, 1, p0.x / CARD_W + 0.5, 0.5 - p0.y / CARD_H);
+      pushVert(p1.x, p1.y, ht, 0, 0, 1, p1.x / CARD_W + 0.5, 0.5 - p1.y / CARD_H);
+    }
+    this.backVertCount = n * 3;
 
-      // Right edge (+X)
-       hw, -hh,  ht,  1, 0, 0,  0, 0,
-       hw, -hh, -ht,  1, 0, 0,  0, 1,
-       hw,  hh, -ht,  1, 0, 0,  1, 1,
-       hw, -hh,  ht,  1, 0, 0,  0, 0,
-       hw,  hh, -ht,  1, 0, 0,  1, 1,
-       hw,  hh,  ht,  1, 0, 0,  1, 0,
+    // 2. Front face (-Z, UV mirrored on X so flipping ry=PI reads right-side-up & unmirrored)
+    this.frontVertOffset = this.backVertOffset + this.backVertCount;
+    for (let i = 0; i < n; i++) {
+      const p0 = ring[i];
+      const p1 = ring[(i + 1) % n];
+      pushVert(0, 0, -ht, 0, 0, -1, 0.5, 0.5);
+      pushVert(p1.x, p1.y, -ht, 0, 0, -1, 0.5 - p1.x / CARD_W, 0.5 - p1.y / CARD_H);
+      pushVert(p0.x, p0.y, -ht, 0, 0, -1, 0.5 - p0.x / CARD_W, 0.5 - p0.y / CARD_H);
+    }
+    this.frontVertCount = n * 3;
 
-      // Left edge (-X)
-      -hw,  hh,  ht, -1, 0, 0,  0, 0,
-      -hw,  hh, -ht, -1, 0, 0,  0, 1,
-      -hw, -hh, -ht, -1, 0, 0,  1, 1,
-      -hw,  hh,  ht, -1, 0, 0,  0, 0,
-      -hw, -hh, -ht, -1, 0, 0,  1, 1,
-      -hw, -hh,  ht, -1, 0, 0,  1, 0,
-    ]);
+    // 3. Smooth rounded cardstock side-edge skirt with outward radial normals
+    this.edgeVertOffset = this.frontVertOffset + this.frontVertCount;
+    for (let i = 0; i < n; i++) {
+      const p0 = ring[i];
+      const p1 = ring[(i + 1) % n];
+      // Two triangles per perimeter segment
+      pushVert(p0.x, p0.y, ht, p0.nx, p0.ny, 0, 0, 0);
+      pushVert(p0.x, p0.y, -ht, p0.nx, p0.ny, 0, 0, 1);
+      pushVert(p1.x, p1.y, -ht, p1.nx, p1.ny, 0, 1, 1);
+
+      pushVert(p0.x, p0.y, ht, p0.nx, p0.ny, 0, 0, 0);
+      pushVert(p1.x, p1.y, -ht, p1.nx, p1.ny, 0, 1, 1);
+      pushVert(p1.x, p1.y, ht, p1.nx, p1.ny, 0, 1, 0);
+    }
+    this.edgeVertCount = n * 6;
+
+    const verts = new Float32Array(vertList);
 
     this.cardVbo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, this.cardVbo);
@@ -935,15 +952,14 @@ export class WebGLDeckRenderer {
         body.id === cutSeamId;
       gl.uniform1f(this.cardLocs.uHighlight, body.id === cutSeamId ? 0.85 : isSelected ? 0.55 : 0.0);
 
-      // Draw card back (+Z face, vertices 0..5)
+      // Draw rounded card back (+Z face)
       gl.bindTexture(gl.TEXTURE_2D, this.backTex);
       gl.uniform1f(this.cardLocs.uUseTex, 1);
       gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
       gl.uniform1f(this.cardLocs.uSpecStrength, 0.22);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      gl.drawArrays(gl.TRIANGLES, this.backVertOffset, this.backVertCount);
 
-      // Draw card front (-Z face, vertices 6..11) — lazily generate front texture
-      // only when a card is face-up, flipping, or airborne so initial load is instant.
+      // Draw rounded card front (-Z face) — lazily load/generate front texture
       const needsFront =
         card.faceUp ||
         body.flipping ||
@@ -954,16 +970,15 @@ export class WebGLDeckRenderer {
         gl.uniform1f(this.cardLocs.uUseTex, 1);
         gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
         gl.uniform1f(this.cardLocs.uSpecStrength, 0.14);
-        gl.drawArrays(gl.TRIANGLES, 6, 6);
+        gl.drawArrays(gl.TRIANGLES, this.frontVertOffset, this.frontVertCount);
       } else {
         gl.uniform1f(this.cardLocs.uUseTex, 0);
         gl.uniform4f(this.cardLocs.uColor, 0.92, 0.87, 0.76, 1);
         gl.uniform1f(this.cardLocs.uSpecStrength, 0.06);
-        gl.drawArrays(gl.TRIANGLES, 6, 6);
+        gl.drawArrays(gl.TRIANGLES, this.frontVertOffset, this.frontVertCount);
       }
 
-      // Draw 4 cardstock side edges (vertices 12..35)
-      // Subtle per-card luminance variation makes all stacked layers visually distinct.
+      // Draw smooth rounded cardstock edge skirt
       const stripe = 0.86 + ((cardIndex * 37) % 19) * 0.008;
       gl.uniform1f(this.cardLocs.uUseTex, 0);
       gl.uniform4f(
@@ -974,7 +989,7 @@ export class WebGLDeckRenderer {
         1
       );
       gl.uniform1f(this.cardLocs.uSpecStrength, 0.34);
-      gl.drawArrays(gl.TRIANGLES, 12, 24);
+      gl.drawArrays(gl.TRIANGLES, this.edgeVertOffset, this.edgeVertCount);
     }
   }
 }
