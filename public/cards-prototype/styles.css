@@ -922,6 +922,74 @@ body {
   bottom: 5px;
 }
 
+/* Bottom-left active spread pill (smoked liquid glass, tap to close spread) */
+.spread-active-pill {
+  position: absolute;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: 11px;
+  max-width: calc(50vw - 52px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px 0 14px;
+  height: 38px;
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-rim);
+  backdrop-filter: blur(18px) saturate(110%);
+  -webkit-backdrop-filter: blur(18px) saturate(110%);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.18s ease, color 0.16s ease;
+}
+
+.spread-active-pill[hidden] {
+  display: none;
+}
+
+.spread-active-pill:hover,
+.spread-active-pill:focus-visible {
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-rim-hover);
+  color: #ffffff;
+  outline: none;
+}
+
+.spread-active-pill:active {
+  transform: scale(0.95);
+  background: var(--glass-bg-active);
+  box-shadow: var(--glass-rim-glow);
+}
+
+.spread-active-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spread-active-x {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.spread-active-pill:hover .spread-active-x {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
 /* Pure smoked translucent glass lens button — specular edge catch + light-glow states */
 .fab-btn {
   position: relative;
@@ -1297,6 +1365,16 @@ body {
   .fab-slot-corner {
     right: max(14px, env(safe-area-inset-right));
     bottom: 5px;
+  }
+
+  .spread-active-pill {
+    left: max(12px, env(safe-area-inset-left));
+    bottom: 10px;
+    max-width: calc(50vw - 44px);
+    height: 36px;
+    padding: 0 9px 0 12px;
+    gap: 6px;
+    font-size: 0.73rem;
   }
 
   .fab-btn {

@@ -1,12 +1,12 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=29';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=29';
-import { getSpreadById } from './data/spreads.js?v=29';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=29';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=29';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=29';
-import { DeckGestureController } from './input/gesture-controller.js?v=29';
-import { MotionShakeController } from './input/motion-sensor.js?v=29';
-import { CardAudioEngine } from './audio/card-audio.js?v=29';
+import { loadDeckManifest } from './data/deck-registry.js?v=30';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=30';
+import { getSpreadById } from './data/spreads.js?v=30';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=30';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=30';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=30';
+import { DeckGestureController } from './input/gesture-controller.js?v=30';
+import { MotionShakeController } from './input/motion-sensor.js?v=30';
+import { CardAudioEngine } from './audio/card-audio.js?v=30';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -20,6 +20,8 @@ async function initPrototype() {
   const selectionLabel = document.getElementById('selection-label');
 
   const fabCluster = document.getElementById('fab-cluster');
+  const btnActiveSpread = document.getElementById('btn-active-spread');
+  const activeSpreadNameEl = document.getElementById('active-spread-name');
   const btnFabActions = document.getElementById('btn-fab-actions');
   const traySpreads = document.getElementById('tray-spreads');
   const spreadButtons = Array.from(traySpreads.querySelectorAll('[data-spread]'));
@@ -523,7 +525,12 @@ async function initPrototype() {
 
     btnFabActions.classList.toggle('is-active', s.isCutOpen || s.isFanned);
     btnDraw.classList.toggle('is-active', activeSpreadId !== 'free');
-    for (const btn of spreadButtons) {
+    btnActiveSpread.addEventListener('click', () => {
+    setOpenTray(null);
+    actions.selectSpread('free');
+  });
+
+  for (const btn of spreadButtons) {
       btn.classList.toggle('is-active', btn.dataset.spread === activeSpreadId);
     }
 
@@ -535,9 +542,14 @@ async function initPrototype() {
       spreadCounterEl.textContent = `${filled} / ${total}`;
       spreadCounterEl.setAttribute('aria-label', `${spreadState.spread.name}: ${filled} of ${total} slots filled`);
       spreadCounterEl.classList.toggle('is-complete', filled >= total);
+
+      btnActiveSpread.hidden = false;
+      activeSpreadNameEl.textContent = spreadState.spread.name;
+      btnActiveSpread.setAttribute('aria-label', `Close ${spreadState.spread.name} spread`);
     } else {
       spreadCounterEl.hidden = true;
       spreadCounterEl.classList.remove('is-complete');
+      btnActiveSpread.hidden = true;
     }
 
     btnDraw.setAttribute(
@@ -1204,6 +1216,11 @@ async function initPrototype() {
     setOpenTray(null);
     fn();
   };
+
+  btnActiveSpread.addEventListener('click', () => {
+    setOpenTray(null);
+    actions.selectSpread('free');
+  });
 
   for (const btn of spreadButtons) {
     btn.addEventListener('click', runTrayAction(() => actions.selectSpread(btn.dataset.spread)));

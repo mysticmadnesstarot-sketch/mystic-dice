@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=29" />
+    <link rel="stylesheet" href="./styles.css?v=30" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -262,6 +262,19 @@
       </section>
 
       <nav class="fab-cluster" id="fab-cluster" aria-label="Deck actions">
+        <!-- Bottom-left active spread chip (only visible when a spread is active; tap to close back to Free Table) -->
+        <button
+          type="button"
+          class="spread-active-pill"
+          id="btn-active-spread"
+          hidden
+          aria-label="Close active spread"
+          title="Close spread and return to Free Table"
+        >
+          <span class="spread-active-name" id="active-spread-name">Three-Card</span>
+          <span class="spread-active-x" aria-hidden="true">×</span>
+        </button>
+
         <!-- 1. Center Hero: Draw / Throw top card (press & hold unfolds Spreads tray directly above!) -->
         <div class="fab-slot fab-slot-center" id="fab-slot-draw">
           <div class="fab-tray" id="tray-spreads" hidden role="menu" aria-label="Tarot spreads">
@@ -410,6 +423,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=29"></script>
+    <script type="module" src="./app.js?v=30"></script>
   </body>
 </html>
