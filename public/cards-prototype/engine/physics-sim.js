@@ -36,7 +36,19 @@ export class DeckPhysicsSim {
     this.viewMode = 'table';
     this.handLift = 0; // 0 = on table, 1 = held in foreground hands
 
-    // Dynamic layout bounds updated by renderer whenever viewport resizes
+    // Single table card currently held close up for inspection (tap-to-hold)
+    this.inspectedCardId = null;
+    this.inspectLift = 0; // 0 = resting on cloth, 1 = lifted close to camera
+
+    // Generous unlocked reading tabletop dimensions for large zoomed-out spreads
+    this.tableSurface = {
+      minX: -13.5,
+      maxX: 13.5,
+      minY: -10.5,
+      maxY: 8.5,
+    };
+
+    // Dynamic default-view bounds updated by renderer whenever viewport resizes
     this.bounds = {
       halfW: 5.8,
       halfH: 3.9,
@@ -47,7 +59,7 @@ export class DeckPhysicsSim {
       deckHomeY: 1.65,
     };
 
-    // Active shuffle animation state
+    // Active shuffle animation state (with directional swipe axis!)
     this.shuffleAnim = {
       active: false,
       mode: 'gentle', // 'gentle' | 'aggressive' | 'bridge'
@@ -55,6 +67,8 @@ export class DeckPhysicsSim {
       duration: 0.85,
       intensity: 0,
       seed: 1,
+      axisX: 1, // normalized swipe direction vector
+      axisY: 0,
       liveDragX: 0,
       liveDragY: 0,
       liveScrubEnergy: 0,
@@ -132,11 +146,43 @@ export class DeckPhysicsSim {
     this.viewMode = next;
     if (next === 'in-hand') {
       this.clearCutPreview();
+      this.inspectedCardId = null;
     }
   }
 
   get isInHand() {
     return this.viewMode === 'in-hand';
+  }
+
+  setInspectedCard(cardId) {
+    if (!cardId) {
+      this.inspectedCardId = null;
+      return;
+    }
+    const card = this.model.getCard(cardId);
+    if (!card || card.zone !== CARD_ZONES.ON_TABLE) {
+      this.inspectedCardId = null;
+      return;
+    }
+    this.viewMode = 'table';
+    this.clearCutPreview();
+    this.inspectedCardId = cardId;
+  }
+
+  get isInspectingCard() {
+    return Boolean(this.inspectedCardId);
+  }
+
+  /**
+   * World pose for a single table card held close up for reading/inspection.
+   */
+  getInspectCardPose() {
+    return {
+      x: 0,
+      y: 0,
+      z: this.bounds.isPortrait ? 3.25 : 2.95,
+      rx: this.bounds.isPortrait ? 0.24 : 0.28,
+    };
   }
 
   /**
@@ -190,14 +236,14 @@ export class DeckPhysicsSim {
     this.bounds.deckHomeX = 0;
     this.bounds.deckHomeY = isPortrait ? this.bounds.maxY * 0.48 : this.bounds.maxY * 0.54;
 
-    // Keep any already-placed table cards within the visible cloth bounds
-    const padX = CARD_W * 0.62;
-    const padY = CARD_H * 0.54;
+    // Keep already-placed table cards within the unlocked full tabletop surface
+    const padX = CARD_W * 0.55;
+    const padY = CARD_H * 0.52;
     for (const id of this.model.tableIds) {
       const b = this.bodies.get(id);
       if (b) {
-        b.tableX = clamp(b.tableX, -halfW + padX, halfW - padX);
-        b.tableY = clamp(b.tableY, this.bounds.minY + padY, this.bounds.maxY - padY);
+        b.tableX = clamp(b.tableX, this.tableSurface.minX + padX, this.tableSurface.maxX - padX);
+        b.tableY = clamp(b.tableY, this.tableSurface.minY + padY, this.tableSurface.maxY - padY);
       }
     }
   }
@@ -225,21 +271,45 @@ export class DeckPhysicsSim {
   }
 
   /**
-   * Feeds continuous gesture scrubbing energy from pointer drag (1- or 2-handed) or phone motion.
+   * Feeds continuous gesture scrubbing energy AND swipe direction vector
+   * so packet parting and interleaving visibly follow the user's swipe direction!
    */
-  setLiveScrub(offsetX, energy, offsetY = 0) {
+  setLiveScrub(offsetX, energy, offsetY = 0, axisX = null, axisY = null) {
     this.shuffleAnim.liveDragX = clamp(offsetX, -1, 1);
     this.shuffleAnim.liveDragY = clamp(offsetY, -1, 1);
     this.shuffleAnim.liveScrubEnergy = clamp(energy, 0, 1);
+    if (typeof axisX === 'number' && typeof axisY === 'number') {
+      const len = Math.hypot(axisX, axisY);
+      if (len > 0.05) {
+        const nx = axisX / len;
+        const ny = axisY / len;
+        this.shuffleAnim.axisX = lerp(this.shuffleAnim.axisX, nx, 0.32);
+        this.shuffleAnim.axisY = lerp(this.shuffleAnim.axisY, ny, 0.32);
+        const sl = Math.hypot(this.shuffleAnim.axisX, this.shuffleAnim.axisY) || 1;
+        this.shuffleAnim.axisX /= sl;
+        this.shuffleAnim.axisY /= sl;
+      }
+    }
   }
 
   /**
-   * Triggers a timed gentle, aggressive, or 3D bridge shuffle choreography.
+   * Triggers a timed gentle, aggressive, or 3D bridge shuffle choreography,
+   * optionally oriented along a custom swipe direction vector `(axisX, axisY)`.
    */
-  triggerShuffleAnimation(mode = 'gentle', intensity = 0.45) {
+  triggerShuffleAnimation(mode = 'gentle', intensity = 0.45, { axisX = null, axisY = null } = {}) {
     this.shuffleAnim.active = true;
     this.shuffleAnim.mode = mode;
     this.shuffleAnim.elapsed = 0;
+    if (typeof axisX === 'number' && typeof axisY === 'number') {
+      const len = Math.hypot(axisX, axisY);
+      if (len > 0.05) {
+        this.shuffleAnim.axisX = axisX / len;
+        this.shuffleAnim.axisY = axisY / len;
+      }
+    } else if (mode === 'bridge') {
+      this.shuffleAnim.axisX = 1;
+      this.shuffleAnim.axisY = 0;
+    }
     if (this.reducedMotion) {
       this.shuffleAnim.duration = 0.3;
     } else if (mode === 'bridge') {
@@ -436,9 +506,9 @@ export class DeckPhysicsSim {
   }
 
   setHeldPosition(x, y, z = 0.78) {
-    const { halfW, minY, maxY } = this.bounds;
-    const clampedX = clamp(x, -halfW + CARD_W * 0.35, halfW - CARD_W * 0.35);
-    const clampedY = clamp(y, minY + CARD_H * 0.35, maxY - CARD_H * 0.35);
+    const { minX, maxX, minY, maxY } = this.tableSurface;
+    const clampedX = clamp(x, minX + CARD_W * 0.4, maxX - CARD_W * 0.4);
+    const clampedY = clamp(y, minY + CARD_H * 0.4, maxY - CARD_H * 0.4);
     this.heldVelocity.x = clampedX - this.heldTarget.x;
     this.heldVelocity.y = clampedY - this.heldTarget.y;
     this.heldTarget.x = clampedX;
@@ -449,10 +519,10 @@ export class DeckPhysicsSim {
   commitHeldDropPosition(cardId) {
     const body = this.bodies.get(cardId);
     if (!body) return;
-    const { halfW, minY, maxY } = this.bounds;
-    const padX = CARD_W * 0.56;
-    const padY = CARD_H * 0.52;
-    body.tableX = clamp(body.x, -halfW + padX, halfW - padX);
+    const { minX, maxX, minY, maxY } = this.tableSurface;
+    const padX = CARD_W * 0.52;
+    const padY = CARD_H * 0.50;
+    body.tableX = clamp(body.x, minX + padX, maxX - padX);
     body.tableY = clamp(body.y, minY + padY, maxY - padY);
   }
 
@@ -502,11 +572,19 @@ export class DeckPhysicsSim {
     const safeDt = Math.min(0.05, Math.max(0.001, dt));
     this.time += safeDt;
 
-    // Smooth In-Hand lift transition
+    // Smooth In-Hand & Single-Card Inspect lift transitions
     const targetLift = this.viewMode === 'in-hand' && !this.model.isFanned ? 1 : 0;
     const liftSpeed = this.reducedMotion ? 22 : 9.5;
     this.handLift = lerp(this.handLift, targetLift, 1 - Math.exp(-liftSpeed * safeDt));
     if (Math.abs(this.handLift - targetLift) < 0.002) this.handLift = targetLift;
+
+    const inspectedValid =
+      this.inspectedCardId &&
+      this.model.getCard(this.inspectedCardId)?.zone === CARD_ZONES.ON_TABLE;
+    if (!inspectedValid) this.inspectedCardId = null;
+    const targetInspect = inspectedValid ? 1 : 0;
+    this.inspectLift = lerp(this.inspectLift, targetInspect, 1 - Math.exp(-liftSpeed * safeDt));
+    if (Math.abs(this.inspectLift - targetInspect) < 0.002) this.inspectLift = targetInspect;
 
     // Advance timed shuffle choreography
     if (this.shuffleAnim.active) {
@@ -626,25 +704,30 @@ export class DeckPhysicsSim {
             tryAng += side * 0.46 * rem;
           }
         } else if (this.shuffleAnim.active) {
+          // Directional packet split & cascade along the exact swipe axis (ax, ay)!
           const intensity = this.shuffleAnim.intensity;
+          const ax = this.shuffleAnim.axisX;
+          const ay = this.shuffleAnim.axisY;
+          const spreadDist = 0.92 + intensity * 0.4;
           if (animP < 0.34) {
             const u = Math.sin((animP / 0.34) * Math.PI * 0.5);
-            tx += side * u * (0.95 + intensity * 0.38);
-            ty += this.handLift * side * u * 0.35;
+            tx += side * ax * u * spreadDist;
+            ty += side * ay * u * spreadDist;
             tz += u * (0.24 + intensity * 0.16);
-            tryAng += -side * u * 0.16;
-            trz += side * u * 0.08;
+            trx += side * ay * u * 0.15;
+            tryAng += -side * ax * u * 0.16;
+            trz += side * u * 0.07;
           } else if (animP < 0.8) {
             const localStart = 0.34 + b.shufflePhaseOffset * 0.24;
             const localU = clamp((animP - localStart) / 0.24, 0, 1);
             const inv = 1 - localU;
             const arc = Math.sin(localU * Math.PI);
-            tx += side * inv * (0.95 + intensity * 0.38);
-            ty += this.handLift * side * inv * 0.35;
+            tx += side * ax * inv * spreadDist;
+            ty += side * ay * inv * spreadDist;
             tz += arc * (0.42 + intensity * 0.28) + inv * 0.16;
-            trx += arc * (isAggro ? 0.2 : 0.1) * (i % 2 === 0 ? 1 : -1);
-            tryAng += -side * inv * 0.14;
-            trz += side * inv * 0.07;
+            trx += (side * ay * inv * 0.13) + arc * (isAggro ? 0.18 : 0.09) * (i % 2 === 0 ? 1 : -1);
+            tryAng += -side * ax * inv * 0.14;
+            trz += side * inv * 0.06;
           }
           if (isAggro) {
             const vib = Math.sin(this.time * 48 + i * 0.9) * intensity;
@@ -653,17 +736,21 @@ export class DeckPhysicsSim {
             trz += vib * 0.09;
           }
         } else if (scrubEnergy > 0.03) {
-          // Live continuous one-hand vertical / two-hand overhand shuffle feel
+          // Live continuous directional shuffle: packets glide & part along swipe vector (ax, ay)!
+          const ax = this.shuffleAnim.axisX;
+          const ay = this.shuffleAnim.axisY;
           const packetGroup = i > deckLen * 0.52 ? 1 : i < deckLen * 0.24 ? -1 : (i % 3 === 0 ? 1 : -1);
           const wave = Math.sin(this.time * (14 + scrubEnergy * 22) + b.shufflePhaseOffset * 6.28);
-          const vertShift = this.shuffleAnim.liveDragY * packetGroup * (0.58 + scrubEnergy * 0.55);
-          const horizShift = this.shuffleAnim.liveDragX * packetGroup * (0.45 + scrubEnergy * 0.42);
+          const signedSlide = this.shuffleAnim.liveDragX * ax + this.shuffleAnim.liveDragY * ay;
+          const alongShift = (signedSlide * 0.72 + wave * scrubEnergy * 0.42) * packetGroup;
+          const perpShift = wave * scrubEnergy * 0.14 * packetGroup;
 
-          tx += horizShift + packetGroup * scrubEnergy * 0.22 * wave;
-          ty += vertShift + wave * scrubEnergy * 0.28 * packetGroup;
+          tx += ax * alongShift - ay * perpShift;
+          ty += ay * alongShift + ax * perpShift;
           tz += scrubEnergy * 0.26 * Math.abs(wave);
-          trx += this.shuffleAnim.liveDragY * packetGroup * 0.12;
-          trz += (this.shuffleAnim.liveDragX * 0.1 + wave * scrubEnergy * 0.09) * packetGroup;
+          trx += ay * signedSlide * packetGroup * 0.15;
+          tryAng += -ax * signedSlide * packetGroup * 0.14;
+          trz += (signedSlide * 0.08 + wave * scrubEnergy * 0.08) * packetGroup;
 
           if (scrubEnergy > 0.5) {
             const agg = scrubEnergy - 0.5;
@@ -816,8 +903,9 @@ export class DeckPhysicsSim {
       }
     }
 
-    // 6. Settled table cards (smooth placement + 3D flip lift arc)
+    // 6. Settled table cards (smooth placement + 3D flip arc + close-up Hold/Inspect lift!)
     const tableIds = this.model.tableIds;
+    const inspectPose = this.getInspectCardPose();
     for (let i = 0; i < tableIds.length; i++) {
       const id = tableIds[i];
       const b = this.bodies.get(id);
@@ -836,14 +924,19 @@ export class DeckPhysicsSim {
         }
       }
 
-      const targetZ = CARD_T * 0.5 + 0.008 + i * 0.0055 + flipLift;
+      const isInspected = id === this.inspectedCardId;
+      const baseZ = CARD_T * 0.5 + 0.008 + i * 0.0055;
+      const targetX = isInspected ? inspectPose.x : b.tableX;
+      const targetY = isInspected ? inspectPose.y : b.tableY;
+      const targetZ = (isInspected ? inspectPose.z : baseZ) + flipLift;
+      const targetRx = (isInspected ? inspectPose.rx : 0) + (b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0);
       const targetRy = card.faceUp ? Math.PI : 0;
       const flipAlpha = b.flipping ? 1 - Math.exp(-13 * safeDt) : alpha;
 
-      b.x = lerp(b.x, b.tableX, alpha);
-      b.y = lerp(b.y, b.tableY, alpha);
+      b.x = lerp(b.x, targetX, alpha);
+      b.y = lerp(b.y, targetY, alpha);
       b.z = lerp(b.z, targetZ, flipAlpha);
-      b.rx = lerp(b.rx, b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0, flipAlpha);
+      b.rx = lerp(b.rx, targetRx, flipAlpha);
       b.ry = lerpAngle(b.ry, targetRy, flipAlpha);
       b.rz = lerpAngle(b.rz, card.tableRotation, alpha);
     }
@@ -855,6 +948,8 @@ export class DeckPhysicsSim {
 
   resetBodies() {
     this.viewMode = 'table';
+    this.inspectedCardId = null;
+    this.inspectLift = 0;
     this.clearCutPreview();
     this.shuffleAnim.active = false;
     this.shuffleAnim.elapsed = 0;

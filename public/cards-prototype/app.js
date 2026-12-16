@@ -32,6 +32,7 @@ async function initPrototype() {
   const btnHelpClose = document.getElementById('btn-help-close');
   const helpPopover = document.getElementById('gesture-help');
 
+  const btnSelHold = document.getElementById('btn-sel-hold');
   const btnSelFlip = document.getElementById('btn-sel-flip');
   const btnSelRotL = document.getElementById('btn-sel-rot-l');
   const btnSelRotR = document.getElementById('btn-sel-rot-r');
@@ -90,6 +91,7 @@ async function initPrototype() {
       : `Deck ${deckAvail} · Table ${tableTotal}`;
     counterEl.setAttribute('aria-label', `Deck ${deckAvail}, Table ${tableTotal}`);
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
+    stageEl.classList.toggle('mode-inspect-card', sim.isInspectingCard);
 
     btnHand.textContent = sim.isInHand ? 'Set Down' : 'Pick Up';
     btnHand.classList.toggle('is-active', sim.isInHand);
@@ -102,7 +104,7 @@ async function initPrototype() {
 
     btnDraw.textContent = sim.isInHand ? 'Throw' : 'Draw';
 
-    btnRecenter.hidden = sim.isInHand || !renderer.isCameraMoved();
+    btnRecenter.hidden = sim.isInHand || sim.isInspectingCard || !renderer.isCameraMoved();
 
     const sel = model.selectedCardId ? model.getCard(model.selectedCardId) : null;
     if (!sim.isInHand && sel && sel.zone === CARD_ZONES.ON_TABLE) {
@@ -112,6 +114,7 @@ async function initPrototype() {
       selectionLabel.textContent = sel.faceUp
         ? `${sel.name}${orient}${jumpTag}`
         : `Selected card${orient}${jumpTag}`;
+      btnSelHold.textContent = sim.isInspectingCard ? 'Put Down' : 'Hold';
       toastEl.classList.add('faded');
     } else {
       selectionBar.hidden = true;
@@ -168,9 +171,21 @@ async function initPrototype() {
       updateHud();
     },
 
-    gentleShuffle({ silent = false } = {}) {
+    inspectCard(cardId) {
+      if (!cardId || sim.inspectedCardId === cardId) {
+        sim.setInspectedCard(null);
+        showToast('Set card back down on table', 1800);
+      } else {
+        model.selectedCardId = cardId;
+        sim.setInspectedCard(cardId);
+        showToast('Holding card — swipe sideways to flip, up/down to rotate 180°, tap to put down', 3200);
+      }
+      updateHud();
+    },
+
+    gentleShuffle({ silent = false, axisX = null, axisY = null } = {}) {
       const res = model.shuffleDeck({ allowReversals: true });
-      sim.triggerShuffleAnimation('gentle', 0.44);
+      sim.triggerShuffleAnimation('gentle', 0.44, { axisX, axisY });
       if (!silent) {
         showToast(`Gentle shuffle (${res.shuffledCount} cards in deck)`);
       }
@@ -312,6 +327,7 @@ async function initPrototype() {
     },
 
     returnCardToDeck(cardId) {
+      if (sim.inspectedCardId === cardId) sim.setInspectedCard(null);
       if (model.returnCardToDeck(cardId)) {
         showToast('Returned card to deck');
         updateHud();
@@ -319,6 +335,7 @@ async function initPrototype() {
     },
 
     gatherCards() {
+      sim.setInspectedCard(null);
       const count = model.gatherAllToDeck();
       sim.setHoveredFanIndex(-1);
       showToast(`Gathered all ${count} cards into the deck`);
@@ -405,6 +422,13 @@ async function initPrototype() {
     showToast(reducedMotion ? 'Reduced motion enabled' : 'Full tactile motion enabled', 2000);
   });
 
+  btnSelHold.addEventListener('click', () => {
+    if (sim.isInspectingCard) {
+      actions.inspectCard(null);
+    } else if (model.selectedCardId) {
+      actions.inspectCard(model.selectedCardId);
+    }
+  });
   btnSelFlip.addEventListener('click', () => {
     if (model.selectedCardId) actions.flipCard(model.selectedCardId);
   });
@@ -428,6 +452,8 @@ async function initPrototype() {
     if (e.key === 'Escape') {
       if (!helpPopover.hidden) {
         setHelpOpen(false);
+      } else if (sim.isInspectingCard) {
+        actions.inspectCard(null);
       } else if (sim.isInHand) {
         actions.setViewMode('table');
       }

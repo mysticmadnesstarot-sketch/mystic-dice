@@ -502,9 +502,9 @@ export class WebGLDeckRenderer {
     gl.bindBuffer(gl.ARRAY_BUFFER, this.cardVbo);
     gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
 
-    // Table surface quad
-    const tw = 22;
-    const th = 22;
+    // Expanded velvet reading table surface quad so zooming way out never shows edges
+    const tw = 38;
+    const th = 38;
     const tableVerts = new Float32Array([
       -tw,  th, 0,  0, 0, 1,  0, 0,
       -tw, -th, 0,  0, 0, 1,  0, 1,
@@ -565,26 +565,43 @@ export class WebGLDeckRenderer {
     this.sim.updateViewportBounds({ halfW, halfH, minY, maxY, isPortrait });
 
     // Re-apply current active camera zoom/pan
-    this._applyCameraMatrix(this.camera.zoom, this.camera.panX, this.camera.panY, this.sim.handLift);
+    this._applyCameraMatrix(
+      this.camera.zoom,
+      this.camera.panX,
+      this.camera.panY,
+      this.sim.handLift,
+      this.sim.inspectLift
+    );
   }
 
-  _applyCameraMatrix(zoom, panX, panY, handLift) {
-    // When holding deck In-Hand, aim directly at the geometric center of the held
-    // 3D stack so it stays centered with generous top/bottom headroom on every aspect ratio.
-    const effZoom = zoom + (1 - zoom) * handLift;
-    const effPanX = panX * (1 - handLift);
-    const effPanY = panY * (1 - handLift);
+  _applyCameraMatrix(zoom, panX, panY, handLift, inspectLift = 0) {
+    // Either holding the deck In-Hand OR holding a single card close up smoothly
+    // frames the held subject in centered full-screen focus while keeping the table below.
+    const focusLift = Math.max(handLift, inspectLift);
+    const effZoom = zoom + (1 - zoom) * focusLift;
+    const effPanX = panX * (1 - focusLift);
+    const effPanY = panY * (1 - focusLift);
 
     const handPose = this.sim.getInHandPose();
-    const handCenterZ = handPose.z + 0.38;
-    const tableDist = this.baseDist / effZoom;
-    const inHandDist = Math.max(7.9, 2.55 / (0.689 * Math.max(0.42, this.aspect)));
-    const dist = tableDist + (inHandDist - tableDist) * handLift;
+    const inspectPose = this.sim.getInspectCardPose();
+    const subjectZ =
+      inspectLift > handLift ? inspectPose.z + 0.04 : handPose.z + 0.38;
 
-    const pitch = this.basePitch * (1 - handLift) + (this.isPortrait ? 0.32 : 0.36) * handLift;
+    const tableDist = this.baseDist / effZoom;
+    const closeDist =
+      inspectLift > handLift
+        ? Math.max(6.8, 2.35 / (0.689 * Math.max(0.42, this.aspect)))
+        : Math.max(7.9, 2.55 / (0.689 * Math.max(0.42, this.aspect)));
+    const dist = tableDist + (closeDist - tableDist) * focusLift;
+
+    const focusPitch =
+      inspectLift > handLift
+        ? this.isPortrait ? 0.26 : 0.28
+        : this.isPortrait ? 0.32 : 0.36;
+    const pitch = this.basePitch * (1 - focusLift) + focusPitch * focusLift;
     const targetX = effPanX;
-    const targetY = (this.baseTargetY + effPanY) * (1 - handLift) + -0.14 * handLift;
-    const targetZ = handCenterZ * handLift;
+    const targetY = (this.baseTargetY + effPanY) * (1 - focusLift) + -0.10 * focusLift;
+    const targetZ = subjectZ * focusLift;
 
     this.eyePos = [
       targetX,
@@ -593,14 +610,15 @@ export class WebGLDeckRenderer {
     ];
     this.lookTarget = [targetX, targetY, targetZ];
 
-    const proj = mat4Perspective(this.fovRad, this.aspect, 0.5, 65);
+    const proj = mat4Perspective(this.fovRad, this.aspect, 0.5, 95);
     const view = mat4LookAt(this.eyePos, this.lookTarget, [0, 1, 0]);
     this.viewProj = mat4Multiply(proj, view);
     this.invViewProj = mat4Invert(this.viewProj);
   }
 
   setTargetZoom(nextZoom) {
-    this.camera.targetZoom = Math.max(0.68, Math.min(2.35, nextZoom));
+    // Allow zooming far out (0.42x) to lay out large tarot spreads across the unlocked table
+    this.camera.targetZoom = Math.max(0.42, Math.min(2.5, nextZoom));
   }
 
   zoomBy(factor) {
@@ -611,10 +629,9 @@ export class WebGLDeckRenderer {
     const rect = this.canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const scale = (this.baseDist / this.camera.zoom) * 0.72 / Math.max(320, Math.min(rect.width, rect.height));
-    const maxPanX = this.sim.bounds.halfW * 0.9;
-    const maxPanY = this.sim.bounds.halfH * 0.9;
-    this.camera.targetPanX = Math.max(-maxPanX, Math.min(maxPanX, this.camera.targetPanX - dxPx * scale));
-    this.camera.targetPanY = Math.max(-maxPanY, Math.min(maxPanY, this.camera.targetPanY + dyPx * scale));
+    const surf = this.sim.tableSurface;
+    this.camera.targetPanX = Math.max(surf.minX * 0.85, Math.min(surf.maxX * 0.85, this.camera.targetPanX - dxPx * scale));
+    this.camera.targetPanY = Math.max(surf.minY * 0.85, Math.min(surf.maxY * 0.85, this.camera.targetPanY + dyPx * scale));
   }
 
   resetCamera() {
@@ -638,7 +655,13 @@ export class WebGLDeckRenderer {
     this.camera.zoom += (this.camera.targetZoom - this.camera.zoom) * a;
     this.camera.panX += (this.camera.targetPanX - this.camera.panX) * a;
     this.camera.panY += (this.camera.targetPanY - this.camera.panY) * a;
-    this._applyCameraMatrix(this.camera.zoom, this.camera.panX, this.camera.panY, this.sim.handLift);
+    this._applyCameraMatrix(
+      this.camera.zoom,
+      this.camera.panX,
+      this.camera.panY,
+      this.sim.handLift,
+      this.sim.inspectLift
+    );
   }
 
   getScreenRay(clientX, clientY) {

@@ -57,23 +57,36 @@ body {
   z-index: 4;
 }
 
-.stage.mode-in-hand::after {
+.stage.mode-in-hand::after,
+.stage.mode-inspect-card::after {
   opacity: 1;
 }
 
-/* Full-screen In-Hand minimal chrome */
-.stage.mode-in-hand .top-bar {
+/* Full-screen In-Hand & Card-Hold minimal chrome */
+.stage.mode-in-hand .top-bar,
+.stage.mode-inspect-card .top-bar {
   opacity: 0.72;
   transition: opacity 0.2s ease;
 }
 
 .stage.mode-in-hand .top-bar:hover,
-.stage.mode-in-hand .top-bar:focus-within {
+.stage.mode-in-hand .top-bar:focus-within,
+.stage.mode-inspect-card .top-bar:hover,
+.stage.mode-inspect-card .top-bar:focus-within {
   opacity: 1;
 }
 
-.stage.mode-in-hand .brand-title {
+.stage.mode-in-hand .brand-title,
+.stage.mode-inspect-card .brand-title {
   display: none;
+}
+
+.stage.mode-inspect-card .action-dock {
+  display: none;
+}
+
+.stage.mode-inspect-card .selection-bar {
+  bottom: max(16px, env(safe-area-inset-bottom));
 }
 
 .stage.mode-in-hand .dock-table-only {

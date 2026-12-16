@@ -174,6 +174,21 @@ export class DeckGestureController {
     const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
     const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
 
+    // ---------- SINGLE-CARD HOLD / INSPECT VIEW ----------
+    if (this.sim.isInspectingCard) {
+      this.gesture = {
+        kind: 'inspect-card',
+        cardId: this.sim.inspectedCardId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastX: e.clientX,
+        lastY: e.clientY,
+        startTs: performance.now(),
+        travelPx: 0,
+      };
+      return;
+    }
+
     // ---------- IN-HAND VIEW ----------
     // Full-screen mode: swiping anywhere on screen shuffles the held deck smoothly;
     // only a clean stationary tap outside the deck (travelPx < 16) sets it down!
@@ -192,6 +207,8 @@ export class DeckGestureController {
         lastTs: performance.now(),
         lastDirY: 0,
         lastDirX: 0,
+        axisX: 0,
+        axisY: 1,
         reversals: 0,
         recentSamples: [], // { ts, dist } rolling window for spike-free true speed
         recentReversals: [], // timestamps of recent direction reversals
@@ -233,7 +250,11 @@ export class DeckGestureController {
         startY: e.clientY,
         lastX: e.clientX,
         lastY: e.clientY,
+        startTs: performance.now(),
+        travelPx: 0,
         dragging: false,
+        origTableX: hit.body.tableX,
+        origTableY: hit.body.tableY,
         worldOffsetX: hit.body.x - worldPt.x,
         worldOffsetY: hit.body.y - worldPt.y,
       };
@@ -343,9 +364,12 @@ export class DeckGestureController {
           this.model.setShuffleActive(true);
           this.multi.didShuffle = true;
           const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2500));
-          const offsetY = Math.max(-1, Math.min(1, avgDy / 28));
-          const offsetX = Math.max(-1, Math.min(1, (pts[1].x - pts[0].x - 160) / 140));
-          this.sim.setLiveScrub(offsetX * 0.45, speedNorm, offsetY);
+          const offsetY = Math.max(-1, Math.min(1, -dyMid / 28));
+          const offsetX = Math.max(-1, Math.min(1, dxMid / 28));
+          const moveLen = Math.hypot(dxMid, -dyMid);
+          const ax = moveLen > 2 ? Math.abs(dxMid) / moveLen : 0;
+          const ay = moveLen > 2 ? Math.abs(dyMid) / moveLen : 1;
+          this.sim.setLiveScrub(offsetX * 0.85, speedNorm, offsetY * 0.85, ax, ay);
           this._maybeTriggerSpeedScaledShuffle(this.multi, speedNorm, revCount, now);
         }
       }
@@ -383,6 +407,15 @@ export class DeckGestureController {
     const dxTotal = e.clientX - g.startX;
     const dyTotal = e.clientY - g.startY;
     const distTotal = Math.hypot(dxTotal, dyTotal);
+
+    // 0. Holding/inspecting a single card close up
+    if (g.kind === 'inspect-card') {
+      const stepDist = Math.hypot(e.clientX - g.lastX, e.clientY - g.lastY);
+      g.travelPx += stepDist;
+      g.lastX = e.clientX;
+      g.lastY = e.clientY;
+      return;
+    }
 
     // 1. Pan table camera (mouse drag on empty velvet or right-drag)
     if (g.kind === 'pan-table') {
@@ -465,13 +498,26 @@ export class DeckGestureController {
       }
 
       if (g.isShuffling) {
+        // Track dominant swipe direction in world XY (+X right, +Y up) so the shuffle
+        // visibly parts & cascades along the exact direction the user is swiping!
+        if (stepDist > 3) {
+          const sx = Math.abs(stepDx) / stepDist;
+          const sy = Math.abs(stepDy) / stepDist;
+          // Preserve diagonal sign when moving diagonally (e.g., NE-SW vs NW-SE)
+          const diagSign = stepDx * -stepDy < 0 ? -1 : 1;
+          const dirX = sx >= 0.2 ? sx * diagSign : 0;
+          const dirY = sy;
+          g.axisX = g.axisX * 0.72 + dirX * 0.28;
+          g.axisY = g.axisY * 0.72 + dirY * 0.28;
+        }
+
         // Goldilocks rolling-window curve:
-        // Calm (< ~1200 px/s rolling avg OR < 2 reversals in 1.2s) = 0% jumpers
-        // Moderate-to-fast (~1200..2500+ px/s) = smooth scaling jumper pace
+        // Calm (< ~1120 px/s rolling avg OR < 2 reversals in 1.2s) = 0% jumpers
+        // Moderate-to-fast (~1120..2500+ px/s) = organic Poisson jumper pace
         const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2500));
-        const offsetX = Math.max(-1, Math.min(1, stepDx / 30));
-        const offsetY = Math.max(-1, Math.min(1, -stepDy / 26));
-        this.sim.setLiveScrub(offsetX * 0.35, speedNorm, offsetY);
+        const offsetX = Math.max(-1, Math.min(1, stepDx / 24));
+        const offsetY = Math.max(-1, Math.min(1, -stepDy / 24));
+        this.sim.setLiveScrub(offsetX, speedNorm, offsetY, g.axisX, g.axisY);
         this._maybeTriggerSpeedScaledShuffle(g, speedNorm, revCount, now);
       }
       return;
@@ -509,9 +555,16 @@ export class DeckGestureController {
       return;
     }
 
-    // 6. Table card drag
+    // 6. Table card drag (briefly wait ~135ms before grabbing into drag so a crisp
+    //    sideways flick flips the card and an up/down flick rotates it 180° in place!)
     if (g.kind === 'table-card') {
-      if (!g.dragging && distTotal > 10) {
+      const stepDist = Math.hypot(e.clientX - g.lastX, e.clientY - g.lastY);
+      g.travelPx += stepDist;
+      g.lastX = e.clientX;
+      g.lastY = e.clientY;
+      const elapsed = performance.now() - g.startTs;
+
+      if (!g.dragging && distTotal > 12 && (elapsed > 140 || distTotal > 90)) {
         g.dragging = true;
         this.model.beginHoldCard(g.cardId);
         this.canvas.style.cursor = 'grabbing';
@@ -613,7 +666,7 @@ export class DeckGestureController {
     if (now - tracker.lastBurstTs > 1150 && tracker.reversals >= 1) {
       tracker.lastBurstTs = now;
       tracker.shuffledDuringDrag = true;
-      this.actions.gentleShuffle({ silent: true });
+      this.actions.gentleShuffle({ silent: true, axisX: tracker.axisX, axisY: tracker.axisY });
     }
 
     if (speedNorm < 0.45 || recentRevCount < 2) {
@@ -691,6 +744,23 @@ export class DeckGestureController {
     const dyTotal = e.clientY - g.startY;
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
+    // 0. Holding/inspecting a single card close up:
+    //    - Sideways swipe -> Flip card
+    //    - Up/down swipe  -> Rotate card 180°
+    //    - Tap            -> Put card back down on table
+    if (g.kind === 'inspect-card') {
+      if (distTotal > 32) {
+        if (Math.abs(dxTotal) >= Math.abs(dyTotal)) {
+          this.actions.flipCard(g.cardId);
+        } else {
+          this.actions.rotateCard(g.cardId, Math.PI);
+        }
+      } else if (g.travelPx < 18) {
+        this.actions.inspectCard(null);
+      }
+      return;
+    }
+
     // 1. Live 3D Depth-Cut release
     if (g.kind === 'live-depth-cut') {
       const splitIndex = g.cutSplitIndex;
@@ -718,9 +788,9 @@ export class DeckGestureController {
       this.sim.setLiveScrub(0, 0, 0);
 
       if (g.isShuffling) {
-        // Never trigger a surprise jumper after the user stops shuffling
+        // Never trigger a surprise jumper after the user stops shuffling; finish along swipe direction
         if (!g.shuffledDuringDrag) {
-          this.actions.gentleShuffle();
+          this.actions.gentleShuffle({ axisX: g.axisX, axisY: g.axisY });
         }
         return;
       }
@@ -760,8 +830,12 @@ export class DeckGestureController {
           this.actions.nudgeHint('Swipe back & forth to shuffle · Single flick in any direction (or double-tap) to throw a card down.');
         }
       } else {
-        // Any other slow single-direction drag safely counts as a calm shuffle, never an accidental throw
-        this.actions.gentleShuffle();
+        // Any other slow single-direction drag safely counts as a calm shuffle along that direction
+        const len = distTotal || 1;
+        this.actions.gentleShuffle({
+          axisX: Math.abs(dxTotal) / len >= 0.2 ? (dxTotal / len) : 0,
+          axisY: Math.abs(dyTotal) / len,
+        });
       }
       return;
     }
@@ -793,8 +867,33 @@ export class DeckGestureController {
       return;
     }
 
-    // 5. Table card release / tap-to-flip
+    // 5. Table card release:
+    //    - Clean tap                -> Hold / Inspect card close up (like holding the deck!)
+    //    - Crisp sideways flick     -> Flip card face-up / face-down
+    //    - Crisp up/down flick      -> Rotate card 180° (upright <-> reversed)
+    //    - Drag & drop              -> Move anywhere on expanded table (or drop on deck to return)
     if (g.kind === 'table-card') {
+      const elapsed = Math.max(16, performance.now() - g.startTs);
+      const avgSpeed = (distTotal / elapsed) * 1000;
+      const isQuickFlick = distTotal > 32 && elapsed < 235 && avgSpeed > 320;
+
+      if (isQuickFlick) {
+        if (g.dragging && this.model.heldCardId === g.cardId) {
+          const b = this.sim.bodies.get(g.cardId);
+          if (b) {
+            b.tableX = g.origTableX;
+            b.tableY = g.origTableY;
+          }
+          this.model.releaseHeldToTable();
+        }
+        if (Math.abs(dxTotal) >= Math.abs(dyTotal)) {
+          this.actions.flipCard(g.cardId);
+        } else {
+          this.actions.rotateCard(g.cardId, Math.PI);
+        }
+        return;
+      }
+
       if (g.dragging && this.model.heldCardId === g.cardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
         if (this._isOverDeckArea(dropPt) || this._isOverCutPileArea(dropPt)) {
@@ -804,8 +903,8 @@ export class DeckGestureController {
           this.model.releaseHeldToTable();
           this.actions.onStateChange('Placed card on reading surface');
         }
-      } else if (distTotal <= 10) {
-        this.actions.flipCard(g.cardId);
+      } else if (g.travelPx <= 14) {
+        this.actions.inspectCard(g.cardId);
       }
       return;
     }
