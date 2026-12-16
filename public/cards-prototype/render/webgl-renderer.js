@@ -500,17 +500,22 @@ export class WebGLDeckRenderer {
   }
 
   _applyCameraMatrix(zoom, panX, panY, handLift) {
-    // When holding deck In-Hand, smoothly glide closer for an immersive full-screen
-    // hero view of the held deck while keeping thrown/jumped cards visible on the cloth below.
+    // When holding deck In-Hand, aim directly at the geometric center of the held
+    // 3D stack so it stays centered with generous top/bottom headroom on every aspect ratio.
     const effZoom = zoom + (1 - zoom) * handLift;
     const effPanX = panX * (1 - handLift);
     const effPanY = panY * (1 - handLift);
 
-    const dist = (this.baseDist / effZoom) * (1 - handLift * 0.16);
-    const pitch = this.basePitch + handLift * 0.05;
+    const handPose = this.sim.getInHandPose();
+    const handCenterZ = handPose.z + 0.38;
+    const tableDist = this.baseDist / effZoom;
+    const inHandDist = Math.max(7.9, 2.55 / (0.689 * Math.max(0.42, this.aspect)));
+    const dist = tableDist + (inHandDist - tableDist) * handLift;
+
+    const pitch = this.basePitch * (1 - handLift) + (this.isPortrait ? 0.32 : 0.36) * handLift;
     const targetX = effPanX;
-    const targetY = this.baseTargetY + effPanY - handLift * 0.08;
-    const targetZ = handLift * 1.55;
+    const targetY = (this.baseTargetY + effPanY) * (1 - handLift) + -0.14 * handLift;
+    const targetZ = handCenterZ * handLift;
 
     this.eyePos = [
       targetX,
