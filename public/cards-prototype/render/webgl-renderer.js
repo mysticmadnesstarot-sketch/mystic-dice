@@ -754,6 +754,27 @@ export class WebGLDeckRenderer {
     this.camera.targetPanY = 0;
   }
 
+  /**
+   * Toggles between two primary Table View zoom points on cloth double-tap:
+   * - Wide Spread view (0.58x) when currently at normal/close zoom (>= 0.92x)
+   * - Close Reading view (1.20x) centered gently toward the tap point when zoomed out (< 0.92x)
+   */
+  togglePrimaryTableZoom(focusWorldPt = null) {
+    if (this.camera.targetZoom >= 0.92) {
+      this.camera.targetZoom = 0.58;
+      this.camera.targetPanX *= 0.45;
+      this.camera.targetPanY = Math.max(-2.2, Math.min(0.6, this.camera.targetPanY * 0.45 - 0.55));
+      return 'out';
+    }
+    this.camera.targetZoom = 1.2;
+    if (focusWorldPt) {
+      const surf = this.sim.tableSurface;
+      this.camera.targetPanX = Math.max(surf.minX * 0.75, Math.min(surf.maxX * 0.75, focusWorldPt.x * 0.75));
+      this.camera.targetPanY = Math.max(surf.minY * 0.75, Math.min(surf.maxY * 0.75, focusWorldPt.y * 0.75));
+    }
+    return 'in';
+  }
+
   isCameraMoved() {
     return (
       Math.abs(this.camera.targetZoom - 1) > 0.04 ||

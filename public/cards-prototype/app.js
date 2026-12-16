@@ -1,10 +1,10 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=9';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=9';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=9';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=9';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=9';
-import { DeckGestureController } from './input/gesture-controller.js?v=9';
-import { MotionShakeController } from './input/motion-sensor.js?v=9';
+import { loadDeckManifest } from './data/deck-registry.js?v=10';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=10';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=10';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=10';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=10';
+import { DeckGestureController } from './input/gesture-controller.js?v=10';
+import { MotionShakeController } from './input/motion-sensor.js?v=10';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -398,6 +398,12 @@ async function initPrototype() {
     recenterCamera() {
       renderer.resetCamera();
       showToast('Table view recentered', 1600);
+      updateHud();
+    },
+
+    toggleTableZoom(focusWorldPt = null) {
+      const dir = renderer.togglePrimaryTableZoom(focusWorldPt);
+      showToast(dir === 'out' ? 'Wide spread view' : 'Close reading view', 1400);
       updateHud();
     },
 

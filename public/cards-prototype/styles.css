@@ -555,6 +555,12 @@ body {
     width: 28px;
   }
 
+  #btn-recenter {
+    position: fixed;
+    top: calc(max(10px, env(safe-area-inset-top)) + 36px);
+    left: 8px;
+  }
+
   .action-dock {
     width: calc(100vw - 16px);
     display: grid;

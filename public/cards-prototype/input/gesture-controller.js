@@ -30,6 +30,7 @@ export class DeckGestureController {
     this.pendingDeckTapTimer = null;
     this.lastDeckTapTs = 0;
     this.lastInspectTapTs = 0;
+    this.lastClothTapTs = 0;
     this.holdCutTimer = null;
 
     // Two-finger double-tap detector for Bridge Shuffle
@@ -235,13 +236,15 @@ export class DeckGestureController {
     // ---------- TABLE VIEW ----------
     if (!hit) {
       this.sim.setHoveredFanIndex(-1);
-      // Dragging empty reading cloth with one finger (or mouse) pans the table smoothly
+      // Dragging empty reading cloth with one finger (or mouse) pans the table smoothly;
+      // double-tapping empty cloth toggles between Wide Spread & Close Reading zoom points.
       this.gesture = {
         kind: 'pan-table',
         startX: e.clientX,
         startY: e.clientY,
         lastX: e.clientX,
         lastY: e.clientY,
+        travelPx: 0,
       };
       if (e.pointerType === 'mouse') this.canvas.style.cursor = 'grab';
       return;
@@ -449,10 +452,11 @@ export class DeckGestureController {
       return;
     }
 
-    // 1. Pan table camera (mouse drag on empty velvet or right-drag)
+    // 1. Pan table camera (single-finger or mouse drag on empty velvet / right-drag)
     if (g.kind === 'pan-table') {
       const dx = e.clientX - g.lastX;
       const dy = e.clientY - g.lastY;
+      g.travelPx = (g.travelPx || 0) + Math.hypot(dx, dy);
       g.lastX = e.clientX;
       g.lastY = e.clientY;
       if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
@@ -807,6 +811,21 @@ export class DeckGestureController {
           } else {
             this.lastInspectTapTs = now;
           }
+        }
+      }
+      return;
+    }
+
+    // 0b. Double-tap on empty velvet cloth -> toggle between Wide Spread & Close Reading zoom!
+    if (g.kind === 'pan-table') {
+      if ((g.travelPx || 0) < 14) {
+        const now = performance.now();
+        if (now - this.lastClothTapTs < 340) {
+          this.lastClothTapTs = 0;
+          const focusPt = this.renderer.screenToTable(e.clientX, e.clientY, 0);
+          this.actions.toggleTableZoom(focusPt);
+        } else {
+          this.lastClothTapTs = now;
         }
       }
       return;
