@@ -67,6 +67,14 @@ export class DeckPhysicsSim {
       pullX: 0,
     };
 
+    // Subtle "near-slip" card peek during brisk shuffling (peeks out briefly and tucks back in)
+    this.teaseSlip = {
+      cardId: null,
+      side: 1,
+      remaining: 0,
+      duration: 0.34,
+    };
+
     // Fan hover / keyboard focus index (-1 = none)
     this.hoveredFanIndex = -1;
 
@@ -156,6 +164,21 @@ export class DeckPhysicsSim {
   clearCutPreview() {
     this.cutPreview.active = false;
     this.cutPreview.pullX = 0;
+  }
+
+  /**
+   * Briefly peeks a random card partway out of the stack side and tucks it back in,
+   * mimicking the physical feel of a card almost slipping loose during a brisk shuffle.
+   */
+  triggerNearSlipPeek() {
+    if (this.reducedMotion || this.model.deckIds.length < 6 || this.teaseSlip.remaining > 0) return;
+    const minIdx = Math.floor(this.model.deckIds.length * 0.25);
+    const maxIdx = Math.floor(this.model.deckIds.length * 0.9);
+    const pick = minIdx + Math.floor(Math.random() * Math.max(1, maxIdx - minIdx));
+    this.teaseSlip.cardId = this.model.deckIds[pick];
+    this.teaseSlip.side = Math.random() > 0.5 ? 1 : -1;
+    this.teaseSlip.duration = 0.32 + Math.random() * 0.14;
+    this.teaseSlip.remaining = this.teaseSlip.duration;
   }
 
   updateViewportBounds({ halfW, halfH, minY, maxY, isPortrait }) {
@@ -495,6 +518,14 @@ export class DeckPhysicsSim {
       }
     }
 
+    // Decay near-slip peek animation
+    if (this.teaseSlip.remaining > 0) {
+      this.teaseSlip.remaining = Math.max(0, this.teaseSlip.remaining - safeDt);
+      if (this.teaseSlip.remaining === 0) {
+        this.teaseSlip.cardId = null;
+      }
+    }
+
     // Smooth decay of live scrub energy
     this.shuffleAnim.liveScrubEnergy = Math.max(0, this.shuffleAnim.liveScrubEnergy - safeDt * 1.85);
     this.shuffleAnim.liveDragX *= Math.pow(0.05, safeDt);
@@ -546,6 +577,14 @@ export class DeckPhysicsSim {
         tx += this.cutPreview.pullX;
         trx += 0.05;
         trz += clamp(this.cutPreview.pullX * 0.06, -0.08, 0.08);
+      }
+
+      // Subtle near-slip card peek: card slides partway out the edge then tucks right back in
+      if (this.teaseSlip.remaining > 0 && id === this.teaseSlip.cardId) {
+        const u = 1 - this.teaseSlip.remaining / this.teaseSlip.duration;
+        const peek = Math.sin(u * Math.PI);
+        tx += this.teaseSlip.side * peek * 0.42;
+        trz += this.teaseSlip.side * peek * 0.14;
       }
 
       // Shuffle animations (Bridge / Gentle / Aggressive / Live Vertical & Two-Handed Scrub)

@@ -229,6 +229,32 @@ export class DeckModel {
   }
 
   /**
+   * Ejects 1 (or rarely 2 clinging) random jumper card(s) from the middle/upper
+   * deck during continuous organic shuffling, preserving all invariants.
+   */
+  popOrganicJumpers(count = 1) {
+    this.collapseAuxiliaryStacks();
+    const safeCount = Math.max(0, Math.min(2, count, this.deckIds.length));
+    const jumpers = [];
+    for (let k = 0; k < safeCount; k++) {
+      const minIdx = Math.floor(this.deckIds.length * 0.28);
+      const span = Math.max(1, this.deckIds.length - minIdx);
+      const pickIdx = minIdx + Math.floor(this.rng() * span);
+      const [jumperId] = this.deckIds.splice(pickIdx, 1);
+      const card = this.cardsById.get(jumperId);
+      card.zone = CARD_ZONES.JUMPER_AIR;
+      card.faceUp = this.rng() < 0.65;
+      card.jumperOrigin = true;
+      this.jumperAirIds.push(jumperId);
+      jumpers.push(jumperId);
+    }
+    if (jumpers.length > 0) {
+      this.assertInvariants();
+    }
+    return jumpers;
+  }
+
+  /**
    * Transitions a mid-air jumper to settled on the table.
    */
   settleJumper(cardId, { faceUp, tableRotation = 0 } = {}) {

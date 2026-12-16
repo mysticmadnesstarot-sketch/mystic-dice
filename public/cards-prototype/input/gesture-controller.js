@@ -149,6 +149,8 @@ export class DeckGestureController {
         reversals: 0,
         lastDirY: 0,
         lastBurstTs: 0,
+        lastCheckTs: performance.now(),
+        nextJumperAllowedTs: 0,
         didShuffle: false,
       };
       this.gesture = null;
@@ -185,6 +187,8 @@ export class DeckGestureController {
         travelPx: 0,
         smoothedSpeed: 0,
         lastBurstTs: 0,
+        lastCheckTs: performance.now(),
+        nextJumperAllowedTs: 0,
         isShuffling: false,
         shuffledDuringDrag: false,
       };
@@ -581,31 +585,53 @@ export class DeckGestureController {
   }
 
   /**
-   * Scales shuffle burst pace & jumper probability strictly with sustained
-   * rolling-window SPEED and back-and-forth cadence:
+   * Organic memoryless (Poisson) jumper process during continuous shuffling:
    * - Calm / Slow (< 0.48 -> ~1200 px/s, OR < 2 reversals in 1.2s): 0% jumpers!
-   * - Moderate (0.48..0.80 -> ~1200..2000 px/s): natural jumpers (~950ms..560ms cadence).
-   * - Fast (0.80..1.0 -> 2000+ px/s): brisk jumper pace (~560ms..360ms cadence, bounded).
+   * - Moderate brisk (~1200..1900 px/s): ~1 jumper every 5-7s on average (often 0 in a short shuffle,
+   *   sometimes 1, occasionally 2 clinging together) + subtle near-slip peeks.
+   * - Fast vigorous (~1900..2500+ px/s): gently rises to ~1 jumper every 2.5-4s, always with a
+   *   randomized 1.3-2.7s organic breather after any jump so it never machine-guns.
    */
   _maybeTriggerSpeedScaledShuffle(tracker, speedNorm, recentRevCount, now) {
+    const dtSec = Math.min(0.12, Math.max(0.004, (now - (tracker.lastCheckTs || now)) / 1000));
+    tracker.lastCheckTs = now;
+
+    // Periodic quiet logical shuffle to keep deck order fresh while handling
+    if (now - tracker.lastBurstTs > 1150 && tracker.reversals >= 1) {
+      tracker.lastBurstTs = now;
+      tracker.shuffledDuringDrag = true;
+      this.actions.gentleShuffle({ silent: true });
+    }
+
     if (speedNorm < 0.48 || recentRevCount < 2) {
-      // Calm / slow shuffle: smooth logical shuffle without ever popping jumpers
-      if (now - tracker.lastBurstTs > 1100 && tracker.reversals >= 1) {
-        tracker.lastBurstTs = now;
-        tracker.shuffledDuringDrag = true;
-        this.actions.gentleShuffle({ silent: true });
-      }
       return;
     }
 
-    const paceT = (speedNorm - 0.48) / 0.52; // 0..1
-    const cadenceMs = 960 - paceT * 600; // 960ms at moderate -> 360ms at peak agitation
-    // Map cleanly into deck-model jumper intensity [0.54..0.98]
-    const intensity = 0.54 + paceT * 0.44;
-    if (now - tracker.lastBurstTs >= cadenceMs) {
-      tracker.lastBurstTs = now;
+    const paceT = Math.max(0, Math.min(1, (speedNorm - 0.48) / 0.52)); // 0..1
+
+    // Occasional subtle "near-slip" peek so the deck feels alive & loose without forcing a jump
+    const peekRate = 0.35 + paceT * 0.45; // events/sec
+    if (Math.random() < 1 - Math.exp(-peekRate * dtSec)) {
+      this.sim.triggerNearSlipPeek();
+    }
+
+    // Respect randomized organic breather after a jumper pops out
+    if (now < (tracker.nextJumperAllowedTs || 0)) {
+      return;
+    }
+
+    // Memoryless Poisson hazard rate: gently scales from ~0.15/s (avg ~6.7s) to ~0.38/s (avg ~2.6s)
+    const jumperRatePerSec = 0.14 + paceT * 0.24;
+    const pJump = 1 - Math.exp(-jumperRatePerSec * dtSec);
+
+    if (Math.random() < pJump) {
+      // Usually 1 card slips out; ~16% chance (rising to ~24% when fast) that 2 cling together
+      const pairChance = 0.14 + paceT * 0.10;
+      const count = Math.random() < pairChance ? 2 : 1;
+      const intensity = 0.52 + paceT * 0.45;
       tracker.shuffledDuringDrag = true;
-      this.actions.aggressiveShuffle(intensity, { fromContinuous: true });
+      tracker.nextJumperAllowedTs = now + 1350 + Math.random() * 1400; // 1.35s .. 2.75s breather
+      this.actions.organicJumper(count, intensity);
     }
   }
 

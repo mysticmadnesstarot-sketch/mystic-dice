@@ -157,6 +157,20 @@ function initPrototype() {
       updateHud();
     },
 
+    organicJumper(count = 1, intensity = 0.65) {
+      model.shuffleDeck({ allowReversals: true });
+      const jumperIds = model.popOrganicJumpers(count);
+      if (jumperIds.length > 0) {
+        sim.launchJumpers(jumperIds, intensity);
+        const label =
+          jumperIds.length === 1
+            ? 'A jumper slipped out onto the table'
+            : `${jumperIds.length} jumpers slipped out together!`;
+        showToast(label, 2600);
+        updateHud();
+      }
+    },
+
     throwTopCard({ dirX = 0, dirY = -1 } = {}) {
       const card = model.throwTopCard({ faceUp: false });
       if (!card) {
