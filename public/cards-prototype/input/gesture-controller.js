@@ -605,34 +605,37 @@ export class DeckGestureController {
       this.actions.gentleShuffle({ silent: true });
     }
 
-    if (speedNorm < 0.48 || recentRevCount < 2) {
+    if (speedNorm < 0.45 || recentRevCount < 2) {
       return;
     }
 
-    const paceT = Math.max(0, Math.min(1, (speedNorm - 0.48) / 0.52)); // 0..1
+    const paceT = Math.max(0, Math.min(1, (speedNorm - 0.45) / 0.55)); // 0..1
 
     // Occasional subtle "near-slip" peek so the deck feels alive & loose without forcing a jump
-    const peekRate = 0.35 + paceT * 0.45; // events/sec
+    const peekRate = 0.35 + paceT * 0.55; // events/sec
     if (Math.random() < 1 - Math.exp(-peekRate * dtSec)) {
       this.sim.triggerNearSlipPeek();
     }
 
-    // Respect randomized organic breather after a jumper pops out
+    // Respect randomized organic breather after a jumper pops out (tightens slightly at high speed)
     if (now < (tracker.nextJumperAllowedTs || 0)) {
       return;
     }
 
-    // Memoryless Poisson hazard rate: gently scales from ~0.15/s (avg ~6.7s) to ~0.38/s (avg ~2.6s)
-    const jumperRatePerSec = 0.14 + paceT * 0.24;
+    // Memoryless Poisson hazard rate with stronger speed pull (~1/3 back toward speed control):
+    // Moderate brisk (~0.16/s, avg ~6s) -> fast vigorous (~0.68/s, avg ~1.5s)
+    const jumperRatePerSec = 0.16 + Math.pow(paceT, 1.15) * 0.52;
     const pJump = 1 - Math.exp(-jumperRatePerSec * dtSec);
 
     if (Math.random() < pJump) {
-      // Usually 1 card slips out; ~16% chance (rising to ~24% when fast) that 2 cling together
-      const pairChance = 0.14 + paceT * 0.10;
+      // Usually 1 card slips out; ~14%..26% chance that 2 cling together
+      const pairChance = 0.14 + paceT * 0.12;
       const count = Math.random() < pairChance ? 2 : 1;
-      const intensity = 0.52 + paceT * 0.45;
+      const intensity = 0.52 + paceT * 0.46;
       tracker.shuffledDuringDrag = true;
-      tracker.nextJumperAllowedTs = now + 1350 + Math.random() * 1400; // 1.35s .. 2.75s breather
+      const minBreather = 1250 - paceT * 600; // 1.25s at moderate -> 0.65s at peak speed
+      const jitterBreather = 1100 - paceT * 500;
+      tracker.nextJumperAllowedTs = now + minBreather + Math.random() * jitterBreather;
       this.actions.organicJumper(count, intensity);
     }
   }

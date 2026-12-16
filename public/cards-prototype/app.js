@@ -416,7 +416,7 @@ function initPrototype() {
     intensityFill.style.width = `${Math.round(energy * 100)}%`;
     intensityFill.style.opacity = energy > 0.04 ? '1' : '0';
     intensityFill.style.background =
-      energy >= 0.48
+      energy >= 0.45
         ? 'linear-gradient(90deg, #e2c07b, #d67e4a, #ff8f52)'
         : 'linear-gradient(90deg, #8e7548, #d8b46d)';
 
