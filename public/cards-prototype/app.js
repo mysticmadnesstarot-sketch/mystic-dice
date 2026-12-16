@@ -1,3 +1,4 @@
+import { loadDeckManifest } from './data/deck-registry.js';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js';
 import { DeckPhysicsSim } from './engine/physics-sim.js';
@@ -5,10 +6,11 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js';
 import { DeckGestureController } from './input/gesture-controller.js';
 import { MotionShakeController } from './input/motion-sensor.js';
 
-function initPrototype() {
+async function initPrototype() {
   const stageEl = document.getElementById('stage');
   const canvas = document.getElementById('deck-canvas');
   const fallbackEl = document.getElementById('webgl-fallback');
+  const deckSelect = document.getElementById('deck-select');
   const counterEl = document.getElementById('deck-counter');
   const intensityFill = document.getElementById('intensity-fill');
   const toastEl = document.getElementById('toast-hint');
@@ -35,9 +37,19 @@ function initPrototype() {
   const btnSelRotR = document.getElementById('btn-sel-rot-r');
   const btnSelReturn = document.getElementById('btn-sel-return');
 
-  const deckManifest = createPlaceholderTarotDeck();
-  const model = new DeckModel(deckManifest);
-  const sim = new DeckPhysicsSim(model);
+  let deckManifest;
+  let activeDeckId = 'rws-1909';
+  try {
+    deckManifest = await loadDeckManifest('rws-1909');
+  } catch (err) {
+    console.warn('Falling back to placeholder deck:', err);
+    activeDeckId = 'placeholder';
+    deckSelect.value = 'placeholder';
+    deckManifest = { ...createPlaceholderTarotDeck(), backImageUrl: null, edgeRgb: [0.87, 0.79, 0.61] };
+  }
+
+  let model = new DeckModel(deckManifest);
+  let sim = new DeckPhysicsSim(model);
 
   let renderer;
   try {
@@ -72,7 +84,11 @@ function initPrototype() {
     const s = model.getSummary();
     const deckAvail = s.inDeck + s.cutPile + s.fanned;
     const tableTotal = s.onTable + s.jumperAir;
-    counterEl.textContent = `Deck ${deckAvail} · Table ${tableTotal}`;
+    const isCompact = window.innerWidth <= 520;
+    counterEl.textContent = isCompact
+      ? `${deckAvail} · ${tableTotal}`
+      : `Deck ${deckAvail} · Table ${tableTotal}`;
+    counterEl.setAttribute('aria-label', `Deck ${deckAvail}, Table ${tableTotal}`);
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
 
     btnHand.textContent = sim.isInHand ? 'Set Down' : 'Pick Up';
@@ -88,7 +104,6 @@ function initPrototype() {
 
     btnRecenter.hidden = sim.isInHand || !renderer.isCameraMoved();
 
-    // Hide selection bar while holding deck In-Hand so the foreground deck stays unobstructed
     const sel = model.selectedCardId ? model.getCard(model.selectedCardId) : null;
     if (!sim.isInHand && sel && sel.zone === CARD_ZONES.ON_TABLE) {
       selectionBar.hidden = false;
@@ -103,7 +118,40 @@ function initPrototype() {
     }
   }
 
+  let gestures;
+
+  async function switchDeck(deckId) {
+    if (deckId === activeDeckId) return;
+    try {
+      const nextManifest = await loadDeckManifest(deckId);
+      const wasInHand = sim.isInHand;
+      deckManifest = nextManifest;
+      activeDeckId = deckId;
+      model = new DeckModel(deckManifest);
+      sim = new DeckPhysicsSim(model);
+      sim.setReducedMotion(reducedMotion);
+      if (wasInHand) sim.setViewMode('in-hand');
+
+      renderer.setDeck(model, sim);
+      renderer.resetCamera();
+      gestures.setDeck(model, sim);
+
+      window.__CARD_ENGINE__.manifest = deckManifest;
+      window.__CARD_ENGINE__.model = model;
+      window.__CARD_ENGINE__.sim = sim;
+
+      showToast(`Loaded ${deckManifest.name} (${model.totalCards} cards)`, 2800);
+      updateHud();
+    } catch (err) {
+      console.error(err);
+      deckSelect.value = activeDeckId;
+      showToast('Could not load selected deck', 2600);
+    }
+  }
+
   const actions = {
+    switchDeck,
+
     setViewMode(mode) {
       if (mode === 'in-hand') {
         if (model.getRemainingDeckCount() === 0) {
@@ -309,10 +357,8 @@ function initPrototype() {
     },
   };
 
-  // Wire pointer + keyboard gestures
-  new DeckGestureController({ canvas, model, sim, renderer, actions });
+  gestures = new DeckGestureController({ canvas, model, sim, renderer, actions });
 
-  // Wire opt-in phone motion shake sensor
   const motion = new MotionShakeController({
     onGentleShake: () => actions.gentleShuffle(),
     onAggressiveShake: (intensity) => actions.aggressiveShuffle(intensity),
@@ -338,7 +384,8 @@ function initPrototype() {
     btnMotion.textContent = 'Shake: N/A';
   }
 
-  // Dock button bindings
+  deckSelect.addEventListener('change', () => switchDeck(deckSelect.value));
+
   btnHand.addEventListener('click', () =>
     actions.setViewMode(sim.isInHand ? 'table' : 'in-hand')
   );
@@ -387,7 +434,10 @@ function initPrototype() {
     }
   });
 
-  window.addEventListener('resize', () => renderer.resize());
+  window.addEventListener('resize', () => {
+    renderer.resize();
+    updateHud();
+  });
 
   window.__CARD_ENGINE__ = {
     manifest: deckManifest,

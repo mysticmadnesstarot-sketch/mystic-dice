@@ -153,6 +153,29 @@ body {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
 }
 
+.util-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--glass-bg);
+  color: var(--gold);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-pill);
+  padding: 5px 10px;
+  min-height: 32px;
+  font-size: 0.75rem;
+  font-weight: 550;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.util-select:hover,
+.util-select:focus-visible {
+  border-color: var(--glass-border-strong);
+  outline: none;
+}
+
 .counter-pill {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -487,23 +510,29 @@ body {
     display: none;
   }
 
+  .util-select {
+    font-size: 0.68rem;
+    padding: 4px 7px;
+    min-height: 28px;
+  }
+
   .counter-pill {
-    font-size: 0.72rem;
-    padding: 5px 9px;
+    font-size: 0.68rem;
+    padding: 4px 7px;
   }
 
   .util-btn {
-    padding: 5px 8px;
-    font-size: 0.71rem;
-    min-height: 32px;
+    padding: 4px 7px;
+    font-size: 0.68rem;
+    min-height: 28px;
   }
 
   .util-btn[hidden] {
-  display: none;
-}
+    display: none;
+  }
 
-.util-btn.icon-only {
-    width: 32px;
+  .util-btn.icon-only {
+    width: 28px;
   }
 
   .action-dock {

@@ -306,9 +306,38 @@ export class WebGLDeckRenderer {
     };
 
     this.frontTextures = new Map();
+    this.frontLoading = new Set();
+    this.deckEpoch = 0;
+    this.edgeRgb = (deckModel.manifest && deckModel.manifest.edgeRgb) || [0.87, 0.79, 0.61];
     this._initShaders();
     this._initGeometry();
     this._initBaseTextures();
+    this._loadDeckBackTexture(deckModel.manifest);
+    this.resize();
+  }
+
+  /**
+   * Swaps the active DeckModel & DeckPhysicsSim when the user switches decks
+   * (e.g., Placeholder <-> 1909 Traditional Tarot <-> Mystic Madness decks).
+   */
+  setDeck(deckModel, physicsSim) {
+    const gl = this.gl;
+    this.deckEpoch += 1;
+    this.model = deckModel;
+    this.sim = physicsSim;
+    this.edgeRgb = (deckModel.manifest && deckModel.manifest.edgeRgb) || [0.87, 0.79, 0.61];
+
+    // Release previous deck's card front GPU textures cleanly
+    for (const tex of this.frontTextures.values()) {
+      gl.deleteTexture(tex);
+    }
+    this.frontTextures.clear();
+    this.frontLoading.clear();
+
+    // Reset back to procedural base immediately, then upgrade to deck back image if present
+    gl.bindTexture(gl.TEXTURE_2D, this.backTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.proceduralBackCanvas);
+    this._loadDeckBackTexture(deckModel.manifest);
     this.resize();
   }
 
@@ -356,16 +385,56 @@ export class WebGLDeckRenderer {
   }
 
   _initBaseTextures() {
-    this.backTex = this._createTextureFromCanvas(createCardBackCanvas());
+    this.proceduralBackCanvas = createCardBackCanvas();
+    this.backTex = this._createTextureFromCanvas(this.proceduralBackCanvas);
     this.clothTex = this._createTextureFromCanvas(createReadingClothCanvas());
+  }
+
+  _uploadImageToTexture(tex, imageSource) {
+    const gl = this.gl;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imageSource);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+
+  _loadDeckBackTexture(manifest) {
+    if (!manifest || !manifest.backImageUrl) return;
+    const epoch = this.deckEpoch;
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      if (epoch !== this.deckEpoch) return;
+      this._uploadImageToTexture(this.backTex, img);
+    };
+    img.src = manifest.backImageUrl;
   }
 
   _getFrontTexture(card) {
     let tex = this.frontTextures.get(card.id);
     if (!tex) {
+      // Render instant warm placeholder first so there's zero blank flash during async WebP decode
       tex = this._createTextureFromCanvas(createCardFrontCanvas(card));
       this.frontTextures.set(card.id, tex);
     }
+
+    if (card.imageUrl && !this.frontLoading.has(card.id)) {
+      this.frontLoading.add(card.id);
+      const epoch = this.deckEpoch;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        if (epoch !== this.deckEpoch) return;
+        const targetTex = this.frontTextures.get(card.id);
+        if (targetTex) {
+          this._uploadImageToTexture(targetTex, img);
+        }
+      };
+      img.src = card.imageUrl;
+    }
+
     return tex;
   }
 
@@ -870,15 +939,15 @@ export class WebGLDeckRenderer {
         gl.drawArrays(gl.TRIANGLES, 6, 6);
       }
 
-      // Draw 4 gilded parchment cardstock side edges (vertices 12..35)
-      // Subtle per-card luminance variation makes all 78 stacked layers visually distinct.
+      // Draw 4 cardstock side edges (vertices 12..35)
+      // Subtle per-card luminance variation makes all stacked layers visually distinct.
       const stripe = 0.86 + ((cardIndex * 37) % 19) * 0.008;
       gl.uniform1f(this.cardLocs.uUseTex, 0);
       gl.uniform4f(
         this.cardLocs.uColor,
-        0.87 * stripe,
-        0.79 * stripe,
-        0.61 * stripe,
+        this.edgeRgb[0] * stripe,
+        this.edgeRgb[1] * stripe,
+        this.edgeRgb[2] * stripe,
         1
       );
       gl.uniform1f(this.cardLocs.uSpecStrength, 0.34);

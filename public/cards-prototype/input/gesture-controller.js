@@ -39,6 +39,17 @@ export class DeckGestureController {
     this._bindEvents();
   }
 
+  setDeck(model, sim) {
+    this._clearHoldCutTimer();
+    this._clearPendingDeckTap();
+    this.activePointers.clear();
+    this.primaryId = null;
+    this.gesture = null;
+    this.multi = null;
+    this.model = model;
+    this.sim = sim;
+  }
+
   _bindEvents() {
     const c = this.canvas;
     c.addEventListener('pointerdown', (e) => this._onPointerDown(e));
