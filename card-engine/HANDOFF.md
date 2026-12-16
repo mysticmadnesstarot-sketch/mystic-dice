@@ -1,26 +1,35 @@
 # Current handoff
 
-Status: **Milestone 1 implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
+Status: **Milestone 1 + In-Hand / Bridge / Live-Depth Cut / Table Pan-Zoom upgrade implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `721cdfd06987801255668a135910b55ab7f4ec4e` (`feat(card-engine): implement Milestone 1 tactile 3D tarot deck prototype`)
+Last code commit: `9683d4fcdf75bf65894991b99baca95be7249c7f` (`feat(card-engine): add In-Hand mode, 3D bridge shuffle, live depth-cut, and table pan/zoom`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
 
-## Implemented features (Milestone 1)
+## Implemented features (Milestone 1 + tactile ritual upgrade)
 
 - **Deck-agnostic data & state architecture:**
   - `public/cards-prototype/data/deck-tarot-78.js` — full logical 78-card Tarot manifest (22 Major Arcana + 56 Minor Arcana) with stable unique IDs, dimensions (`70 × 120 × 0.36 mm` ratio), and motif metadata; swappable with non-78-card oracle decks.
-  - `public/cards-prototype/engine/deck-model.js` — pure JS state machine tracking card zones (`in-deck`, `cut-pile`, `fanned`, `held`, `jumper-air`, `on-table`), unbiased Fisher–Yates shuffle (`crypto.getRandomValues` fallback to injectable RNG), shuffle-lock draw prevention, cut/rejoin order inversion, fan/pick, bounded intensity-gated aggressive jumper generation (non-guaranteed, capped at 1–3 per burst), gather, reset, and strict 78-card conservation `assertInvariants()`.
+  - `public/cards-prototype/engine/deck-model.js` — pure JS state machine tracking card zones (`in-deck`, `cut-pile`, `fanned`, `held`, `jumper-air`, `on-table`), unbiased Fisher–Yates shuffle (`crypto.getRandomValues` fallback to injectable RNG), shuffle-lock draw prevention, exact-index `cutDeckAtIndex()` & `cutDeck()` with order inversion on rejoin, `throwTopCard()` from hand to table, fan/pick, bounded intensity-gated aggressive jumper generation (non-guaranteed, capped at 1–3 per burst), gather, reset, and strict 78-card conservation `assertInvariants()`.
 - **3D physical simulation & rendering:**
-  - `public/cards-prototype/engine/physics-sim.js` — continuous 3D spring-damper animation and ballistic flight physics: 78-card stack with organic micro-offsets, multi-phase gentle riffle/cascade shuffle, high-energy agitation shudder, ballistic tumbling jumpers with gravity/bounce/friction and table boundary clamping, curved 3D fan with pointer-ripple lift and neighboring card parting, smooth 3D flip lift arcs, and responsive viewport bounds.
-  - `public/cards-prototype/render/webgl-renderer.js` — zero-dependency WebGL 1.0 renderer with 6-face 3D card mesh (front, back, 4 individually shaded gilded parchment cardstock edges), directional + specular lighting, dynamic height-projected drop shadows on the velvet reading surface, lazy front-texture generation, and exact 3D ray-OBB picking.
+  - `public/cards-prototype/engine/physics-sim.js` — continuous 3D spring-damper animation and ballistic flight physics:
+    - **In-Hand ↔ Table View (`viewMode`):** lifts the full 78-card deck into tilted foreground hero framing (with local-normal parallel stacking so adjacent cards never clip at any tilt angle) while keeping the reading surface visible beneath it.
+    - **4-phase 3D Bridge Shuffle:** splits into left/right halves → card-by-card riffle interleave → bowed 3D bridge arch → staggered waterfall cascade into a squared stack.
+    - **Live-Depth Cut Seam (`cutPreview`):** opens a visible glowing 3D split gap inside the 78-card stack that moves shallower/deeper in real time and pulls sideways before committing the cut.
+    - **Continuous-speed shuffling & ballistic throw/jumpers:** slow one-/two-handed vertical swiping stays calm and gentle; moderate-to-fast speed scales jumper launch pace continuously, launching tumbling jumpers (or flicked/double-tapped thrown cards) down from the held deck onto the velvet cloth below with realistic gravity, bounce, and friction.
+    - **Curved 3D fan** with pointer-ripple hover lift, neighboring card parting, and smooth 3D flip lift arcs.
+  - `public/cards-prototype/render/webgl-renderer.js` — zero-dependency WebGL 1.0 renderer with 6-face 3D card mesh (individually shaded gilded parchment cardstock edges), directional + specular lighting, dynamic height-projected drop shadows, lazy front-texture generation, exact 3D ray-OBB picking, smooth Table View **zoom/pan camera** (`stepCamera`, `zoomBy`, `panByScreenDelta`, `resetCamera`), and In-Hand framing.
   - `public/cards-prototype/render/card-artwork.js` — 100% original runtime procedural canvas placeholder artwork (celestial card back, 78 distinct fronts with Major Arcana geometric emblems & Minor Arcana suit pips/crowns, midnight velvet reading cloth).
 - **Unified tactile input, phone motion, and accessibility:**
-  - `public/cards-prototype/input/gesture-controller.js` — unified Pointer Events (`touch-action: none`) for touch & mouse: drag back-and-forth on deck to shuffle gently or vigorously (locked against accidental draws), swipe sideways to cut and tap/swipe to rejoin, pull down off deck (or double-tap) to draw, two-finger spread/pinch to fan/stack, slide across fan to peek and tap/pull to select, tap table cards to flip, two-finger twist / Shift+drag / scroll wheel to rotate, drag table card back onto deck to return, plus full keyboard shortcuts (`S`, `Shift+S`/`A`, `C`, `F`, `←`/`→`, `D`, `Space`/`Enter`, `Q`/`E`, `G`, `R`, `Esc`).
+  - `public/cards-prototype/input/gesture-controller.js` — unified Pointer Events (`touch-action: none`):
+    - **Table View:** two-finger **pinch-to-zoom** + **pan** (desktop: scroll wheel zoom, drag empty velvet or right-drag to pan, `+`/`-`/`0`); single tap deck to **Pick Up** into In-Hand view; double-tap deck to quick-draw; press & hold resting deck (~220ms) + slide up/down for **live 3D depth-cut** + pull sideways to split; pull off top to draw/place; single touch on table cards to drag, tap to flip, drag onto deck to return, `Shift`+drag / `Q`/`E` / selection buttons to rotate.
+    - **In-Hand View:** one-hand vertical thumb swipe or two-hand alternating swipes for continuous-speed shuffling (slow = calm, moderate→fast = speed-scaled jumpers down onto the table); single crisp flick or double-tap top card to **throw down** onto the table; tap visible table area (or **Set Down** / `Esc`) to set the deck down.
+    - **Bridge Shuffle:** two-finger double-tap anywhere (or **Bridge** / `B`).
+    - Full keyboard shortcuts (`H`/`P`, `B`, `S`, `Shift+S`/`A`, `T`, `C`, `F`, `←`/`→`, `D`, `Space`/`Enter`, `Q`/`E`, `+`/`-`/`0`, `G`, `R`, `Esc`).
   - `public/cards-prototype/input/motion-sensor.js` — opt-in `DeviceMotionEvent` shake controller (handles iOS 13+ `requestPermission()` on explicit button tap, high-pass gravity filter, gentle vs aggressive shake thresholds, graceful fallback when unavailable or denied).
-  - `public/cards-prototype/index.html`, `styles.css`, `app.js` — full-viewport (`100dvh`, `overflow: hidden`, `overscroll-behavior: none`) UI with top status bar, shuffle intensity gauge, selected-card quick controls (`Flip`, `↺`, `↻`, `Return`), responsive bottom action dock, gesture help popover (`?`), and `prefers-reduced-motion` + manual Reduced Motion toggle.
+  - `public/cards-prototype/index.html`, `styles.css`, `app.js` — full-viewport (`100dvh`, `overflow: hidden`, `overscroll-behavior: none`) UI with context-aware bottom action dock (symmetrical 4×2 grid on 375px phone), `Recenter` camera pill when zoomed/panned, shuffle intensity gauge, selected-card quick controls, gesture guide popover (`?`), and `prefers-reduced-motion` + manual Reduced Motion toggle.
 
 ## Asset provenance & licensing
 
@@ -39,8 +48,8 @@ Open:
 - Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
 - Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
 
-Exact verification results recorded on commit `721cdfd`:
-1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **8/8 passed (0 failed)**, HTTP 200, zero console/page errors:
+Exact verification results recorded on commit `9683d4f`:
+1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **9/9 passed (0 failed)**, HTTP 200, zero console/page errors:
    - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
    - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
    - Active shuffle blocks accidental draws
@@ -48,11 +57,12 @@ Exact verification results recorded on commit `721cdfd`:
    - Fan, pick, stack remaining, and combined shuffle preserves table cards
    - Aggressive shuffle jumpers are intensity-gated, bounded (`<= 3`), non-guaranteed, and never duplicate
    - Gather and Reset restore exact 78-card state from mixed zones
+   - Exact custom grab-depth `cutDeckAtIndex()` and In-Hand `throwTopCard()` transitions
    - Deck-agnostic compatibility verified with a custom 12-card oracle manifest
 2. **Browser verification across viewports (`/cards-prototype/index.html`, zero console/page errors):**
-   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified WebGL 3D stack, gentle shuffle (`Shuffle` button + pointer scrub without accidental draw), `Cut` (39/39) + `Rejoin`, `Fan` + fan card pick + `Stack`, table card `Flip` + rotate (`↻`), repeated `Agitate` producing jumper cards (`★` origin badge, landed cleanly with zero duplicates), spacing clearance above selection bar, and `Reset` back to `Deck 78 · Table 0`.
+   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified `Pick Up` (In-Hand elevation + HUD context switch to `Set Down`/`Throw`), 3D `Bridge` shuffle in hand, `Throw` landing on table below lifted deck, `Set Down` + `Flip` face-up reveal, zoom (`+`) revealing `Recenter` pill and resetting cleanly, plus earlier checks of gentle shuffle/pointer scrub, cut/rejoin, fan/pick/stack, jumpers (`★`), and `Reset`.
    - **Tablet (`768×1024`):** Zero overflow (`768×1024`); verified `Fan`, `Draw`, `Flip`, and `Reset`.
-   - **Narrow phone (`375×812`):** Zero horizontal or vertical overflow (`375×812`); verified `#deck-canvas { touch-action: none; }`, all top-bar and 2-row bottom-dock controls fit inside viewport without clipping; verified `Cut`, `Rejoin`, `Fan`, `Draw`, `Flip`, and `Reset`.
+   - **Narrow phone (`375×812`):** Zero horizontal or vertical overflow (`375×812`); verified `#deck-canvas { touch-action: none; }`, symmetrical 4×2 bottom dock (`359×95px`, all 8 buttons unclipped), tilted In-Hand stack rendering cleanly with zero edge clipping after local-normal alignment fix, `Throw` landing below the lifted deck, and `Cut`/`Rejoin`/`Fan`/`Draw`/`Flip`/`Reset`.
 
 ## Known issues & testing caveats
 
