@@ -3,7 +3,7 @@
 Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `ee5ec4c` (`feat(card-engine): switch UI to achromatic liquid-glass with light glows and contextual gesture onboarding`)
+Last code commit: `a9d1362` (`feat(card-engine): add 3/4 angled held deck view and animated SVG hand-and-arrow gesture onboarding`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
@@ -17,7 +17,7 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
   - `public/cards-prototype/engine/deck-model.js` — pure JS state machine tracking card zones (`in-deck`, `cut-pile`, `fanned`, `held`, `jumper-air`, `on-table`), unbiased Fisher–Yates shuffle (`crypto.getRandomValues` fallback to injectable RNG), shuffle-lock draw prevention, exact-index `cutDeckAtIndex()` & `cutDeck()` with order inversion on rejoin, `throwTopCard()` from hand to table, fan/pick, bounded intensity-gated aggressive jumper generation (non-guaranteed, capped at 1–3 per burst), gather, reset, and strict 78-card conservation `assertInvariants()`.
 - **3D physical simulation & rendering:**
   - `public/cards-prototype/engine/physics-sim.js` — continuous 3D spring-damper animation and ballistic flight physics:
-    - **In-Hand ↔ Table View (`viewMode`):** lifts the full 78-card deck (or a tapped single card) physically up along the camera sightline into hero foreground framing while keeping the camera grounded (~6% subtle breathing nudge) so the background reading table stays calm and un-zoomed. Pinch-zooming a held card pulls *only the card itself* closer to your eyes.
+    - **In-Hand ↔ Table View (`viewMode`):** lifts the full 78-card deck (or a tapped single card) physically up along the camera sightline into hero foreground framing while keeping the camera grounded (~6% subtle breathing nudge) so the background reading table stays calm and un-zoomed. When holding the deck In-Hand, it sits slightly rotated (~27°) and tilted in a 3/4 view (stacking strictly along exact local basis `(uX, uY, uZ)` with zero card clipping) so the full 78-card edge stack thickness is richly visible — and smoothly squares up level during a Bridge shuffle. Pinch-zooming a held card pulls *only the card itself* closer to your eyes.
     - **4-phase concentric-parabola Short-Edge Riffle + Bridge Waterfall:** splits & quarter-turns halves `90°` → bottom-to-top short-edge zipper riffle (40% overlap) → exact concentric-parabola curved `/‾‾‾\` 3D bridge arch (`Z(X) = Z₀ + i·t − A·X²` via `uBend` parabolic vertex shader + curved normals so no lower card can ever cross over the top card) → bottom-up waterfall cascade peeling cards one-by-one down onto the growing flat stack before quarter-turning upright.
     - **Live-Depth Cut Seam (`cutPreview`):** opens a visible glowing 3D split gap inside the 78-card stack that moves shallower/deeper in real time and pulls sideways before committing the cut.
     - **Continuous-speed shuffling & ballistic throw/jumpers:** slow one-/two-handed vertical swiping stays calm and gentle; moderate-to-fast speed scales jumper launch pace continuously, launching tumbling jumpers (or flicked/double-tapped thrown cards) down from the held deck onto the velvet cloth below with realistic gravity, bounce, and friction.
@@ -37,7 +37,7 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
   - `public/cards-prototype/index.html`, `styles.css`, `app.js` — full-viewport (`100dvh`, `overflow: hidden`, `overscroll-behavior: none`) **achromatic liquid-glass** reading table (zero colored tints or strokes; directional specular glass rims + pure white light glows for hover/active/open states so the tarot cards are the sole color on screen):
     - **Minimal top bar:** quiet deck/table counter (`78 · 0`) + conditional `Recenter` pill on the left, and a single circular **Settings (`⚙`)** glass button on the right housing **Tarot Deck** switcher, **Card Sounds**, **Phone Shake**, **Motion**, **Gesture Hints** toggle, and **Gestures & Shortcuts** guide.
     - **Thumb-ergonomic bottom buttons:** slightly larger centered **Draw / Throw** hero glass button, **Deck Actions / Shuffle** glass button just to its right (tap or press-and-hold / glide-up unfolds *Pick Up, Bridge, Agitate, Cut, Fan* above it), and **Gather** in the bottom-right corner (press-and-hold unfolds *Reset*; switches to *Set Down* while In-Hand).
-    - **Progressive contextual gesture onboarding:** 4 self-dismissing whisper hints (`1/4`..`4/4`) that appear right when relevant (Table deck → In-Hand shuffle/flick → Table card flip/hold → 3D card inspect), automatically fade out during menus/toasts, check themselves off in `localStorage` as each gesture is tried, and can be dismissed (`×`) or replayed anytime from **Settings → Gesture Hints**.
+    - **Illustrated animated hand-and-arrow gesture onboarding (zero external assets):** 4 bespoke inline SVG animated hand + directional arrow overlays (`pointer-events: none` right over the deck/cards) paired with a slim self-dismissing glass caption (`1/4`..`4/4`): Table deck tap/sweep-to-fan → In-Hand vertical shuffle arrows → Table card horizontal flip arc → 3D card orbital spin loop. Auto-pauses cleanly when menus/toasts open, checks each step off in `localStorage` as you perform it, can be dismissed (`×`) or replayed anytime under **Settings → Gesture Hints**, and respects `prefers-reduced-motion`.
     - **Pure gesture table:** no popup card selection bar on Table View; tapping a card to hold in 3D displays only a minimal glass bottom pill (`Card Name · 90° · Put Down`). Includes a pure white luminous top shuffle-intensity beam and `prefers-reduced-motion` support.
 
 ## Asset provenance & licensing
@@ -57,7 +57,7 @@ Open:
 - Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
 - Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
 
-Exact verification results recorded on commit `ee5ec4c` (with 9/9 unit tests on `2ae60a1`):
+Exact verification results recorded on commit `a9d1362` (with 9/9 unit tests on `2ae60a1`):
 1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **9/9 passed (0 failed)**, HTTP 200, zero console/page errors:
    - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
    - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
@@ -69,8 +69,8 @@ Exact verification results recorded on commit `ee5ec4c` (with 9/9 unit tests on 
    - Exact custom grab-depth `cutDeckAtIndex()` and In-Hand `throwTopCard()` transitions
    - Deck-agnostic compatibility verified with a custom 12-card oracle manifest
 2. **Browser verification across viewports (`/cards-prototype/index.html`, zero console/page errors):**
-   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified achromatic liquid-glass surfaces and pure white glow states across `#btn-settings` (`38×38`), `#settings-popover`, `#btn-draw` (`60×60`), `#btn-fab-actions` (`50×50`), `#tray-actions`, and `#btn-gather` (`50×50`); verified progressive gesture onboarding stepping `1/4` → `2/4` (In-Hand) → `3/4` (Table card), auto-pausing cleanly when trays/settings open, and toggling Off/On cleanly from Settings (`Gesture Hints`).
-   - **Narrow phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified crisp `36×36` `#btn-settings`, frosted liquid-glass `#settings-popover` with zero clipping, pure smoked-glass bottom buttons (`58×58` center, `48×48` right-of-center, `48×48` bottom-right), and sleek onboarding whisper pill.
+   - **Mobile Phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified inline SVG hand + curved sweep arrow over resting deck (`1/4`), 3/4 rotated (~27°) & tilted 78-card In-Hand stack clearly revealing thick creamy cardstock edges along right & bottom sides with zero card clipping, vertical bidirectional hand-and-arrow overlay (`2/4`), clean `×` dismissal, and portrait clearance tweak so the rotated deck stays centered with margins on all four sides.
+   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified Table View `1/4` + hand/arrow coach, In-Hand 3/4 tilted 78-card deck + `2/4` coach, smooth leveling into horizontal Bridge shuffle (`B`) and back into 3/4 held tilt, plus achromatic liquid-glass Settings popover & `Gesture Hints` toggle.
    - **Tablet (`768×1024`, prior pass):** Zero overflow (`768×1024`); verified `Fan`, `Draw`, `Flip`, and `Reset`.
 
 ## Known issues & testing caveats
