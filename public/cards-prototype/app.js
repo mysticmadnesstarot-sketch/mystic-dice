@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=24';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=24';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=24';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=24';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=24';
-import { DeckGestureController } from './input/gesture-controller.js?v=24';
-import { MotionShakeController } from './input/motion-sensor.js?v=24';
-import { CardAudioEngine } from './audio/card-audio.js?v=24';
+import { loadDeckManifest } from './data/deck-registry.js?v=25';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=25';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=25';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=25';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=25';
+import { DeckGestureController } from './input/gesture-controller.js?v=25';
+import { MotionShakeController } from './input/motion-sensor.js?v=25';
+import { CardAudioEngine } from './audio/card-audio.js?v=25';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -286,10 +286,17 @@ async function initPrototype() {
       if (!d.pullCard) {
         return [
           {
+            scene: 'inhand-shuffle',
+            anchor: 'inhand',
+            milestone: 'pullCard',
+            text: 'Swipe faster for jumping cards',
+            twoBeatMs: 3400,
+          },
+          {
             scene: 'inhand-flick',
             anchor: 'inhand',
             milestone: 'pullCard',
-            text: 'Flick to pull your first card',
+            text: 'Or flick down to pull a card',
             twoBeatMs: 3400,
           },
         ];
