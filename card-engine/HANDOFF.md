@@ -1,17 +1,19 @@
 # Current handoff
 
-Status: **Milestone 1 + In-Hand / Bridge / Live-Depth Cut / Table Pan-Zoom upgrade implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
+Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `e0d9b14ae71e4804426b8a2d16fd98f2f8e9b422` (`feat(card-engine): allow single crisp flick in any direction to throw top card in-hand`)
+Last code commit: `15677568b897bed196eeb1b513dc91bfa0614bb2` (`feat(card-engine): add image deck manifest loader and verified 1909 RWS Roses & Lilies deck`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
 
 ## Implemented features (Milestone 1 + tactile ritual upgrade)
 
-- **Deck-agnostic data & state architecture:**
-  - `public/cards-prototype/data/deck-tarot-78.js` — full logical 78-card Tarot manifest (22 Major Arcana + 56 Minor Arcana) with stable unique IDs, dimensions (`70 × 120 × 0.36 mm` ratio), and motif metadata; swappable with non-78-card oracle decks.
+- **Deck-agnostic data, image manifest loader & state architecture:**
+  - `public/cards-prototype/data/deck-registry.js` — loads manifest-backed image decks (`decks/<deck-id>/manifest.json`) or procedural placeholder decks and resolves card front/back URLs & cardstock edge colors.
+  - `public/cards-prototype/decks/rws-1909/` — verified historical 1909 *Roses & Lilies* 78-card deck (`manifest.json`, `back.webp`, `cards/*.webp`, **4.15 MB total** WebP at 400px width) loaded by default with top-bar deck switcher (`1909 Tarot` ↔ `Placeholder`).
+  - `public/cards-prototype/data/deck-tarot-78.js` — procedural 78-card placeholder Tarot manifest (22 Major + 56 Minor Arcana) with stable unique IDs, dimensions (`70 × 120 × 0.36 mm` ratio), and motif metadata; swappable with any Mystic Madness or non-78-card oracle deck.
   - `public/cards-prototype/engine/deck-model.js` — pure JS state machine tracking card zones (`in-deck`, `cut-pile`, `fanned`, `held`, `jumper-air`, `on-table`), unbiased Fisher–Yates shuffle (`crypto.getRandomValues` fallback to injectable RNG), shuffle-lock draw prevention, exact-index `cutDeckAtIndex()` & `cutDeck()` with order inversion on rejoin, `throwTopCard()` from hand to table, fan/pick, bounded intensity-gated aggressive jumper generation (non-guaranteed, capped at 1–3 per burst), gather, reset, and strict 78-card conservation `assertInvariants()`.
 - **3D physical simulation & rendering:**
   - `public/cards-prototype/engine/physics-sim.js` — continuous 3D spring-damper animation and ballistic flight physics:
@@ -33,8 +35,8 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
 
 ## Asset provenance & licensing
 
-- **Bundled third-party images:** none.
-- **Placeholder artwork (`public/cards-prototype/render/card-artwork.js`):** 100% original procedural artwork generated client-side on HTML5 `<canvas>` for Mystic Madness Tarot Co. No external image files or third-party artwork are used.
+- **1909 Traditional Tarot (`public/cards-prototype/decks/rws-1909/`):** 78 fronts + 1 *Roses & Lilies* back (79 WebP files, 4.15 MB total). Sourced from Wikimedia Commons `Category:Rider-Waite tarot deck (Roses & Lilies)` (Pamela Colman Smith & Arthur Edward Waite, William Rider & Son, London, 1909 first-edition scans; **not** modern recolorings or restorations). Every individual file was verified via Wikimedia Commons API `extmetadata` as **`Public domain`** (`0` non-PD files). Exact per-card Wikimedia Commons source URL and license are recorded in `public/cards-prototype/decks/rws-1909/manifest.json`.
+- **Placeholder artwork (`public/cards-prototype/render/card-artwork.js`):** 100% original procedural artwork generated client-side on HTML5 `<canvas>` for Mystic Madness Tarot Co.
 
 ## Local test commands & exact results
 
@@ -48,7 +50,7 @@ Open:
 - Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
 - Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
 
-Exact verification results recorded on commit `fa2d4b5` (plus full viewport pass on `9683d4f` and framing pass on `e8aa986`):
+Exact verification results recorded on commit `1567756` (plus full viewport pass on `9683d4f` and framing pass on `e8aa986`):
 1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **9/9 passed (0 failed)**, HTTP 200, zero console/page errors:
    - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
    - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
