@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://cast.mysticmadnesstarot.com/sitemap.xml
