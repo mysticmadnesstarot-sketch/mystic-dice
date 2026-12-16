@@ -21,6 +21,15 @@
         <div class="brand-cluster">
           <span class="brand-title">Mystic Madness</span>
           <span class="counter-pill" id="deck-counter" aria-live="off">Deck 78 · Table 0</span>
+          <button
+            type="button"
+            class="util-btn"
+            id="btn-recenter"
+            hidden
+            title="Reset table zoom and pan (0)"
+          >
+            Recenter
+          </button>
         </div>
 
         <div class="utility-cluster">
@@ -67,16 +76,18 @@
           </button>
         </div>
         <ul class="help-list">
-          <li><strong>Gentle shuffle:</strong> Drag back &amp; forth across the deck (or press <kbd>S</kbd>).</li>
-          <li><strong>Aggressive shuffle &amp; jumpers:</strong> Scrub fast across the deck, press <strong>Agitate</strong> (<kbd>A</kbd>), or enable <strong>Shake</strong> on your phone.</li>
-          <li><strong>Cut &amp; rejoin:</strong> Swipe sideways on the deck or tap <strong>Cut</strong> (<kbd>C</kbd>); tap either pile to rejoin.</li>
-          <li><strong>Fan &amp; pick:</strong> Tap <strong>Fan</strong> (<kbd>F</kbd>) or spread two fingers; slide across cards to peek, then tap or pull one out.</li>
-          <li><strong>Draw &amp; table cards:</strong> Pull down off the deck (or double-tap / <kbd>D</kbd>). Tap a table card to flip (<kbd>Space</kbd>), twist with two fingers or <kbd>Q</kbd>/<kbd>E</kbd>/scroll to rotate, or drag back onto the deck to return.</li>
+          <li><strong>Pick up / Set down:</strong> Tap the resting deck (or <kbd>H</kbd>) to lift it <strong>In-Hand</strong>; tap the table around it (or <kbd>Esc</kbd>) to set it down.</li>
+          <li><strong>In-Hand shuffle:</strong> Swipe up &amp; down with one thumb or two hands—slow stays gentle; moderate to fast sends jumpers flying down onto the table!</li>
+          <li><strong>Throw card down:</strong> Single crisp flick off the held deck, or double-tap the deck (or <kbd>T</kbd>).</li>
+          <li><strong>Bridge shuffle:</strong> Two-finger double-tap anywhere (or <strong>Bridge</strong> / <kbd>B</kbd>).</li>
+          <li><strong>Live-depth cut:</strong> Press &amp; hold the resting deck, slide up/down to set grab depth, then pull sideways to split (or tap <strong>Cut</strong> / <kbd>C</kbd>).</li>
+          <li><strong>Table zoom &amp; pan:</strong> Two-finger pinch to zoom &amp; drag to pan (desktop: scroll wheel to zoom, drag empty velvet to pan, <kbd>0</kbd> to recenter).</li>
+          <li><strong>Fan &amp; table cards:</strong> Tap <strong>Fan</strong> (<kbd>F</kbd>) to spread &amp; pick. Tap a table card to flip (<kbd>Space</kbd>), drag to move, drag onto deck to return, or <kbd>Q</kbd>/<kbd>E</kbd> / <kbd>Shift</kbd>+drag to rotate.</li>
         </ul>
       </section>
 
       <div class="toast-hint" id="toast-hint" role="status" aria-live="polite">
-        Drag back &amp; forth on the deck to shuffle · Pull down to draw · Swipe sideways to cut
+        Tap deck to pick up · Hold &amp; slide for depth-cut · Double-tap deck to draw · Two-finger pinch/pan
       </div>
 
       <section class="selection-bar" id="selection-bar" hidden aria-label="Selected table card controls">
@@ -90,10 +101,13 @@
       </section>
 
       <nav class="action-dock" aria-label="Deck actions">
-        <button type="button" class="dock-btn" id="btn-shuffle" title="Gentle shuffle (S)">
-          Shuffle
+        <button type="button" class="dock-btn primary" id="btn-hand" title="Pick up deck into In-Hand view or set it down (H)">
+          Pick Up
         </button>
-        <button type="button" class="dock-btn accent" id="btn-agitate" title="Aggressive shuffle with jumper chance (A)">
+        <button type="button" class="dock-btn" id="btn-bridge" title="3D Bridge shuffle — or two-finger double-tap (B)">
+          Bridge
+        </button>
+        <button type="button" class="dock-btn accent" id="btn-agitate" title="Vigorous shuffle with jumper chance (A)">
           Agitate
         </button>
         <button type="button" class="dock-btn" id="btn-cut" title="Cut or rejoin deck (C)">
@@ -102,7 +116,7 @@
         <button type="button" class="dock-btn" id="btn-fan" title="Fan or stack deck (F)">
           Fan
         </button>
-        <button type="button" class="dock-btn" id="btn-draw" title="Draw top card (D)">
+        <button type="button" class="dock-btn" id="btn-draw" title="Draw or throw top card onto table (D / T)">
           Draw
         </button>
         <button type="button" class="dock-btn" id="btn-gather" title="Gather table cards back into deck (G)">

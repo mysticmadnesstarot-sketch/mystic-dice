@@ -290,6 +290,21 @@ export class WebGLDeckRenderer {
     this.lightDir = [0.24, -0.28, 0.93];
     this.tempModelMat = new Float32Array(16);
 
+    // Responsive base camera & interactive Table View pan/zoom state
+    this.baseDist = 10.1;
+    this.basePitch = 0.44;
+    this.baseTargetY = 0.05;
+    this.aspect = 1.5;
+    this.isPortrait = false;
+    this.camera = {
+      zoom: 1,
+      targetZoom: 1,
+      panX: 0,
+      panY: 0,
+      targetPanX: 0,
+      targetPanY: 0,
+    };
+
     this.frontTextures = new Map();
     this._initShaders();
     this._initGeometry();
@@ -459,24 +474,17 @@ export class WebGLDeckRenderer {
 
     const aspect = cssW / cssH;
     const isPortrait = aspect < 0.88;
+    this.aspect = aspect;
+    this.isPortrait = isPortrait;
 
     // Adapt camera height & pitch so deck, fan, cut piles, and reading area
     // fit comfortably with generous margins on 375px phone, 768px tablet, and desktop.
-    const baseDist = isPortrait ? Math.max(11.4, 7.6 / Math.max(0.42, aspect)) : 10.1;
-    const pitch = isPortrait ? 0.37 : 0.44; // tilted toward reader to showcase 3D stack depth
-    const eyeY = -Math.sin(pitch) * baseDist;
-    const eyeZ = Math.cos(pitch) * baseDist;
-    const targetY = isPortrait ? 0.15 : 0.05;
+    this.baseDist = isPortrait ? Math.max(11.4, 7.6 / Math.max(0.42, aspect)) : 10.1;
+    this.basePitch = isPortrait ? 0.37 : 0.44;
+    this.baseTargetY = isPortrait ? 0.15 : 0.05;
 
-    this.eyePos = [0, eyeY, eyeZ];
-    this.lookTarget = [0, targetY, 0];
-
-    const proj = mat4Perspective(this.fovRad, aspect, 0.5, 60);
-    const view = mat4LookAt(this.eyePos, this.lookTarget, [0, 1, 0]);
-    this.viewProj = mat4Multiply(proj, view);
-    this.invViewProj = mat4Invert(this.viewProj);
-
-    // Derive visible table rectangle on z=0 plane (leaving clearance for top bar & bottom dock/selection bar)
+    // Compute default unzoomed table bounds for sim layout
+    this._applyCameraMatrix(1, 0, 0, 0);
     const topEdge = this.ndcToTable(0, 0.82);
     const botEdge = this.ndcToTable(0, isPortrait ? -0.56 : -0.60);
     const rightEdge = this.ndcToTable(0.92, 0);
@@ -486,6 +494,77 @@ export class WebGLDeckRenderer {
     const minY = Math.min(-2.2, botEdge.y);
     const halfH = Math.max(3.2, (maxY - minY) * 0.5);
     this.sim.updateViewportBounds({ halfW, halfH, minY, maxY, isPortrait });
+
+    // Re-apply current active camera zoom/pan
+    this._applyCameraMatrix(this.camera.zoom, this.camera.panX, this.camera.panY, this.sim.handLift);
+  }
+
+  _applyCameraMatrix(zoom, panX, panY, handLift) {
+    // When holding deck In-Hand, smoothly glide camera toward neutral framing so
+    // the elevated deck fills the primary view while the reading table stays visible underneath.
+    const effZoom = zoom + (1 - zoom) * handLift;
+    const effPanX = panX * (1 - handLift);
+    const effPanY = panY * (1 - handLift);
+
+    const dist = (this.baseDist / effZoom) * (1 - handLift * 0.06);
+    const pitch = this.basePitch + handLift * 0.08;
+    const targetX = effPanX;
+    const targetY = this.baseTargetY + effPanY - handLift * 0.18;
+    const targetZ = handLift * 0.9;
+
+    this.eyePos = [
+      targetX,
+      targetY - Math.sin(pitch) * dist,
+      targetZ + Math.cos(pitch) * dist,
+    ];
+    this.lookTarget = [targetX, targetY, targetZ];
+
+    const proj = mat4Perspective(this.fovRad, this.aspect, 0.5, 65);
+    const view = mat4LookAt(this.eyePos, this.lookTarget, [0, 1, 0]);
+    this.viewProj = mat4Multiply(proj, view);
+    this.invViewProj = mat4Invert(this.viewProj);
+  }
+
+  setTargetZoom(nextZoom) {
+    this.camera.targetZoom = Math.max(0.68, Math.min(2.35, nextZoom));
+  }
+
+  zoomBy(factor) {
+    this.setTargetZoom(this.camera.targetZoom * factor);
+  }
+
+  panByScreenDelta(dxPx, dyPx) {
+    const rect = this.canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const scale = (this.baseDist / this.camera.zoom) * 0.72 / Math.max(320, Math.min(rect.width, rect.height));
+    const maxPanX = this.sim.bounds.halfW * 0.9;
+    const maxPanY = this.sim.bounds.halfH * 0.9;
+    this.camera.targetPanX = Math.max(-maxPanX, Math.min(maxPanX, this.camera.targetPanX - dxPx * scale));
+    this.camera.targetPanY = Math.max(-maxPanY, Math.min(maxPanY, this.camera.targetPanY + dyPx * scale));
+  }
+
+  resetCamera() {
+    this.camera.targetZoom = 1;
+    this.camera.targetPanX = 0;
+    this.camera.targetPanY = 0;
+  }
+
+  isCameraMoved() {
+    return (
+      Math.abs(this.camera.targetZoom - 1) > 0.04 ||
+      Math.abs(this.camera.targetPanX) > 0.15 ||
+      Math.abs(this.camera.targetPanY) > 0.15
+    );
+  }
+
+  stepCamera(dt) {
+    const safeDt = Math.min(0.05, Math.max(0.001, dt));
+    const rate = this.sim.reducedMotion ? 24 : 14;
+    const a = 1 - Math.exp(-rate * safeDt);
+    this.camera.zoom += (this.camera.targetZoom - this.camera.zoom) * a;
+    this.camera.panX += (this.camera.targetPanX - this.camera.panX) * a;
+    this.camera.panY += (this.camera.targetPanY - this.camera.panY) * a;
+    this._applyCameraMatrix(this.camera.zoom, this.camera.panX, this.camera.panY, this.sim.handLift);
   }
 
   getScreenRay(clientX, clientY) {
@@ -726,6 +805,10 @@ export class WebGLDeckRenderer {
     gl.uniform1i(this.cardLocs.uTex, 0);
 
     const selectedId = this.model.selectedCardId;
+    const cutSeamId =
+      this.sim.cutPreview.active && this.model.deckIds[this.sim.cutPreview.splitIndex]
+        ? this.model.deckIds[this.sim.cutPreview.splitIndex]
+        : null;
     const hoveredFanId =
       this.sim.hoveredFanIndex >= 0 && this.sim.hoveredFanIndex < fanIds.length
         ? fanIds[this.sim.hoveredFanIndex]
@@ -751,8 +834,9 @@ export class WebGLDeckRenderer {
       const isSelected =
         (card.zone === CARD_ZONES.ON_TABLE && body.id === selectedId) ||
         body.id === hoveredFanId ||
-        body.id === this.model.heldCardId;
-      gl.uniform1f(this.cardLocs.uHighlight, isSelected ? 0.55 : 0.0);
+        body.id === this.model.heldCardId ||
+        body.id === cutSeamId;
+      gl.uniform1f(this.cardLocs.uHighlight, body.id === cutSeamId ? 0.85 : isSelected ? 0.55 : 0.0);
 
       // Draw card back (+Z face, vertices 0..5)
       gl.bindTexture(gl.TEXTURE_2D, this.backTex);

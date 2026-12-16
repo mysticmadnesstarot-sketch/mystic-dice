@@ -249,10 +249,31 @@ export class DeckModel {
   }
 
   /**
-   * Cuts the remaining deck into two stacks at normalized fraction `fraction`
-   * (e.g., 0.5 splits roughly in half). Top packet moves to `cutPileIds`.
+   * Launches a single card cleanly from the top of the deck as a thrown/dealt
+   * card (used when flicking or double-tapping the deck while In-Hand).
    */
-  cutDeck(fraction = 0.5) {
+  throwTopCard({ faceUp = false } = {}) {
+    if (this.isCutOpen) {
+      this.completeCut({ swapOrder: true });
+    }
+    if (this.deckIds.length === 0) return null;
+
+    const cardId = this.deckIds.pop();
+    const card = this.cardsById.get(cardId);
+    card.zone = CARD_ZONES.JUMPER_AIR;
+    card.faceUp = faceUp;
+    card.jumperOrigin = false;
+    this.jumperAirIds.push(cardId);
+
+    this.assertInvariants();
+    return card;
+  }
+
+  /**
+   * Cuts the remaining deck at an exact bottom-packet count `splitIndex`
+   * (1 .. deckIds.length - 1). Top packet moves to `cutPileIds`.
+   */
+  cutDeckAtIndex(splitIndex) {
     if (this.isFanned) {
       this.collapseAuxiliaryStacks();
     }
@@ -263,9 +284,8 @@ export class DeckModel {
       return { action: 'noop', bottomCount: this.deckIds.length, topCount: 0 };
     }
 
-    const clamped = Math.max(0.18, Math.min(0.82, fraction));
-    const splitIndex = Math.max(1, Math.min(this.deckIds.length - 1, Math.round(this.deckIds.length * clamped)));
-    const topPacket = this.deckIds.splice(splitIndex);
+    const idx = Math.max(1, Math.min(this.deckIds.length - 1, Math.round(splitIndex)));
+    const topPacket = this.deckIds.splice(idx);
 
     for (const id of topPacket) {
       const card = this.cardsById.get(id);
@@ -280,6 +300,22 @@ export class DeckModel {
       bottomCount: this.deckIds.length,
       topCount: this.cutPileIds.length,
     };
+  }
+
+  /**
+   * Cuts the remaining deck into two stacks at normalized fraction `fraction`
+   * (e.g., 0.5 splits roughly in half). Top packet moves to `cutPileIds`.
+   */
+  cutDeck(fraction = 0.5) {
+    if (this.isCutOpen) {
+      return this.completeCut();
+    }
+    if (this.deckIds.length < 2) {
+      return { action: 'noop', bottomCount: this.deckIds.length, topCount: 0 };
+    }
+    const clamped = Math.max(0.18, Math.min(0.82, fraction));
+    const splitIndex = Math.round(this.deckIds.length * clamped);
+    return this.cutDeckAtIndex(splitIndex);
   }
 
   /**

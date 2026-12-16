@@ -14,13 +14,15 @@ function initPrototype() {
   const selectionBar = document.getElementById('selection-bar');
   const selectionLabel = document.getElementById('selection-label');
 
-  const btnShuffle = document.getElementById('btn-shuffle');
+  const btnHand = document.getElementById('btn-hand');
+  const btnBridge = document.getElementById('btn-bridge');
   const btnAgitate = document.getElementById('btn-agitate');
   const btnCut = document.getElementById('btn-cut');
   const btnFan = document.getElementById('btn-fan');
   const btnDraw = document.getElementById('btn-draw');
   const btnGather = document.getElementById('btn-gather');
   const btnReset = document.getElementById('btn-reset');
+  const btnRecenter = document.getElementById('btn-recenter');
   const btnMotion = document.getElementById('btn-motion');
   const btnReducedMotion = document.getElementById('btn-reduced-motion');
   const btnHelp = document.getElementById('btn-help');
@@ -69,16 +71,25 @@ function initPrototype() {
     const s = model.getSummary();
     const deckAvail = s.inDeck + s.cutPile + s.fanned;
     const airNote = s.jumperAir > 0 ? ` · Air ${s.jumperAir}` : '';
-    counterEl.textContent = `Deck ${deckAvail} · Table ${s.onTable}${airNote}`;
+    const modeTag = sim.isInHand ? ' · In Hand' : '';
+    counterEl.textContent = `Deck ${deckAvail} · Table ${s.onTable}${airNote}${modeTag}`;
+
+    btnHand.textContent = sim.isInHand ? 'Set Down' : 'Pick Up';
+    btnHand.classList.toggle('is-active', sim.isInHand);
 
     btnCut.textContent = s.isCutOpen ? 'Rejoin' : 'Cut';
     btnCut.classList.toggle('is-active', s.isCutOpen);
+
     btnFan.textContent = s.isFanned ? 'Stack' : 'Fan';
     btnFan.classList.toggle('is-active', s.isFanned);
 
-    // Selected table card quick controls
+    btnDraw.textContent = sim.isInHand ? 'Throw' : 'Draw';
+
+    btnRecenter.hidden = sim.isInHand || !renderer.isCameraMoved();
+
+    // Hide selection bar while holding deck In-Hand so the foreground deck stays unobstructed
     const sel = model.selectedCardId ? model.getCard(model.selectedCardId) : null;
-    if (sel && sel.zone === CARD_ZONES.ON_TABLE) {
+    if (!sim.isInHand && sel && sel.zone === CARD_ZONES.ON_TABLE) {
       selectionBar.hidden = false;
       const orient = sel.faceUp ? (sel.reversed ? ' · Reversed' : '') : ' · Face-down';
       const jumpTag = sel.jumperOrigin ? ' ★' : '';
@@ -92,22 +103,72 @@ function initPrototype() {
   }
 
   const actions = {
-    gentleShuffle() {
-      const res = model.shuffleDeck({ allowReversals: true });
-      sim.triggerShuffleAnimation('gentle', 0.45);
-      showToast(`Gentle shuffle (${res.shuffledCount} cards in deck)`);
+    setViewMode(mode) {
+      if (mode === 'in-hand') {
+        if (model.getRemainingDeckCount() === 0) {
+          showToast('No cards left in deck to pick up');
+          return;
+        }
+        if (model.isFanned) model.unfanDeck();
+        sim.setViewMode('in-hand');
+        showToast('Deck in hand — swipe up & down to shuffle, flick or double-tap to throw a card down', 3600);
+      } else {
+        sim.setViewMode('table');
+        showToast('Deck set down — pinch/pan to explore table or tap cards to flip', 2600);
+      }
       updateHud();
     },
 
-    aggressiveShuffle(intensity = 0.86) {
-      const res = model.aggressiveShuffleBurst(intensity, { maxJumpers: 3 });
-      sim.triggerShuffleAnimation('aggressive', res.intensity);
+    gentleShuffle({ silent = false } = {}) {
+      const res = model.shuffleDeck({ allowReversals: true });
+      sim.triggerShuffleAnimation('gentle', 0.44);
+      if (!silent) {
+        showToast(`Gentle shuffle (${res.shuffledCount} cards in deck)`);
+      }
+      updateHud();
+    },
+
+    bridgeShuffle() {
+      if (model.isFanned) model.unfanDeck();
+      const res = model.shuffleDeck({ allowReversals: true });
+      sim.triggerShuffleAnimation('bridge', 0.72);
+      showToast(`Bridge shuffle (${res.shuffledCount} cards)`);
+      updateHud();
+    },
+
+    aggressiveShuffle(intensity = 0.86, { fromContinuous = false } = {}) {
+      const res = model.aggressiveShuffleBurst(intensity, { maxJumpers: fromContinuous ? 2 : 3 });
+      if (!fromContinuous) {
+        sim.triggerShuffleAnimation('aggressive', res.intensity);
+      }
       if (res.jumperIds.length > 0) {
         sim.launchJumpers(res.jumperIds, res.intensity);
-        const label = res.jumperIds.length === 1 ? '1 jumper card popped out!' : `${res.jumperIds.length} jumper cards popped out!`;
-        showToast(label, 3400);
-      } else {
-        showToast('Vigorous shuffle — deck held tight (no jumper this time)', 2400);
+        const label =
+          res.jumperIds.length === 1
+            ? '1 jumper card flew onto the table!'
+            : `${res.jumperIds.length} jumper cards flew onto the table!`;
+        showToast(label, 2800);
+      } else if (!fromContinuous) {
+        showToast('Vigorous shuffle — deck held tight (no jumper this time)', 2200);
+      }
+      updateHud();
+    },
+
+    throwTopCard({ dirX = 0, dirY = -1 } = {}) {
+      const card = model.throwTopCard({ faceUp: false });
+      if (!card) {
+        showToast('No cards left in deck');
+        return;
+      }
+      sim.launchThrownCard(card.id, { dirX, dirY });
+      showToast('Threw top card down onto table', 2000);
+      updateHud();
+    },
+
+    cutAtIndex(splitIndex) {
+      const res = model.cutDeckAtIndex(splitIndex);
+      if (res.action === 'cut') {
+        showToast(`Cut deck (${res.topCount} top / ${res.bottomCount} bottom) — tap a pile or Rejoin to combine`);
       }
       updateHud();
     },
@@ -115,16 +176,22 @@ function initPrototype() {
     cutOrRejoin(fraction = 0.5) {
       const res = model.cutDeck(fraction);
       if (res.action === 'cut') {
-        showToast(`Deck cut (${res.bottomCount} / ${res.topCount}) — tap Rejoin or a pile to combine`);
+        showToast(`Deck cut (${res.topCount} / ${res.bottomCount}) — tap Rejoin or a pile to combine`);
       } else if (res.action === 'rejoined-swapped' || res.action === 'rejoined') {
         showToast('Cut completed and deck rejoined');
       }
       updateHud();
     },
 
+    onCutDepthPreview(splitIndex, total) {
+      const topCount = total - splitIndex;
+      showToast(`Grab depth: ${topCount} top / ${splitIndex} bottom — slide sideways to cut`, 4000);
+    },
+
     toggleFan(forceState) {
       const wantFan = typeof forceState === 'boolean' ? forceState : !model.isFanned;
       if (wantFan) {
+        if (sim.isInHand) sim.setViewMode('table');
         const res = model.fanDeck();
         if (res.action === 'fanned') {
           showToast(`Fanned ${res.count} cards — slide across to peek, tap or pull to pick`);
@@ -140,6 +207,10 @@ function initPrototype() {
     },
 
     drawTopCard() {
+      if (sim.isInHand) {
+        actions.throwTopCard({ dirX: 0, dirY: -1 });
+        return;
+      }
       const card = model.drawTopCard({ fromCutPile: model.isCutOpen, faceUp: false });
       if (!card) {
         showToast('No cards left in deck');
@@ -193,8 +264,19 @@ function initPrototype() {
     resetDeck() {
       const count = model.resetDeck();
       sim.resetBodies();
+      renderer.resetCamera();
       showToast(`Reset and reassembled full ${count}-card deck`);
       updateHud();
+    },
+
+    recenterCamera() {
+      renderer.resetCamera();
+      showToast('Table view recentered', 1600);
+      updateHud();
+    },
+
+    onCameraChange() {
+      btnRecenter.hidden = sim.isInHand || !renderer.isCameraMoved();
     },
 
     onSelectionChange() {
@@ -218,12 +300,12 @@ function initPrototype() {
   const motion = new MotionShakeController({
     onGentleShake: () => actions.gentleShuffle(),
     onAggressiveShake: (intensity) => actions.aggressiveShuffle(intensity),
-    onLiveEnergy: (offset, energy) => sim.setLiveScrub(offset, energy),
+    onLiveEnergy: (offset, energy) => sim.setLiveScrub(offset, energy, offset * 0.6),
     onStatusChange: (st) => {
       btnMotion.setAttribute('aria-pressed', String(st.enabled));
       if (st.status === 'active') {
         btnMotion.textContent = 'Shake: On';
-        showToast('Phone shake active — shake gently to shuffle, vigorously for jumpers', 3400);
+        showToast('Phone shake active — pick up deck and shake gently or vigorously', 3400);
       } else if (st.status === 'denied') {
         btnMotion.textContent = 'Shake: Denied';
         showToast('Motion permission denied — touch & mouse gestures remain active', 3400);
@@ -241,13 +323,17 @@ function initPrototype() {
   }
 
   // Dock button bindings
-  btnShuffle.addEventListener('click', () => actions.gentleShuffle());
+  btnHand.addEventListener('click', () =>
+    actions.setViewMode(sim.isInHand ? 'table' : 'in-hand')
+  );
+  btnBridge.addEventListener('click', () => actions.bridgeShuffle());
   btnAgitate.addEventListener('click', () => actions.aggressiveShuffle(0.88));
   btnCut.addEventListener('click', () => actions.cutOrRejoin(0.5));
   btnFan.addEventListener('click', () => actions.toggleFan());
   btnDraw.addEventListener('click', () => actions.drawTopCard());
   btnGather.addEventListener('click', () => actions.gatherCards());
   btnReset.addEventListener('click', () => actions.resetDeck());
+  btnRecenter.addEventListener('click', () => actions.recenterCamera());
 
   btnMotion.addEventListener('click', () => motion.toggle());
   btnReducedMotion.addEventListener('click', () => {
@@ -276,12 +362,17 @@ function initPrototype() {
   btnHelp.addEventListener('click', () => setHelpOpen(helpPopover.hidden));
   btnHelpClose.addEventListener('click', () => setHelpOpen(false));
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !helpPopover.hidden) setHelpOpen(false);
+    if (e.key === 'Escape') {
+      if (!helpPopover.hidden) {
+        setHelpOpen(false);
+      } else if (sim.isInHand) {
+        actions.setViewMode('table');
+      }
+    }
   });
 
   window.addEventListener('resize', () => renderer.resize());
 
-  // Expose structured diagnostic handle for automated testing
   window.__CARD_ENGINE__ = {
     manifest: deckManifest,
     model,
@@ -292,10 +383,8 @@ function initPrototype() {
   };
 
   updateHud();
-  // Fade initial hint softly after a few seconds
   toastTimer = setTimeout(() => toastEl.classList.add('faded'), 5500);
 
-  // Main animation loop
   let lastTs = performance.now();
   let lastJumperAirCount = 0;
 
@@ -304,14 +393,13 @@ function initPrototype() {
     lastTs = now;
 
     sim.step(dt);
+    renderer.stepCamera(dt);
     renderer.render();
 
-    // Update intensity gauge bar
     const energy = sim.getShuffleIntensity();
     intensityFill.style.width = `${Math.round(energy * 100)}%`;
     intensityFill.style.opacity = energy > 0.04 ? '1' : '0';
 
-    // Refresh HUD immediately when an airborne jumper lands on the table
     if (model.jumperAirIds.length !== lastJumperAirCount) {
       lastJumperAirCount = model.jumperAirIds.length;
       updateHud();

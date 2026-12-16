@@ -121,6 +121,10 @@ body {
   color: #fff6e2;
 }
 
+.util-btn[hidden] {
+  display: none;
+}
+
 .util-btn.icon-only {
   width: 34px;
   padding: 0;
@@ -278,6 +282,18 @@ body {
   transform: translateY(1px);
 }
 
+.dock-btn.primary {
+  background: rgba(216, 180, 109, 0.2);
+  border-color: rgba(216, 180, 109, 0.52);
+  color: #fff6e2;
+}
+
+.dock-btn.primary:hover,
+.dock-btn.primary:focus-visible {
+  background: rgba(216, 180, 109, 0.34);
+  border-color: var(--gold);
+}
+
 .dock-btn.accent {
   background: rgba(214, 126, 74, 0.2);
   border-color: rgba(214, 126, 74, 0.55);
@@ -409,7 +425,11 @@ body {
     min-height: 32px;
   }
 
-  .util-btn.icon-only {
+  .util-btn[hidden] {
+  display: none;
+}
+
+.util-btn.icon-only {
     width: 32px;
   }
 

@@ -154,6 +154,19 @@ export function runDeckEngineTests() {
     assert(model.cardsById.get(d1.id).faceUp === false, 'Reset should turn all cards face-down');
   });
 
+  test('cutDeckAtIndex splits at exact custom grab depth and throwTopCard moves card cleanly to air then table', () => {
+    const model = new DeckModel(createPlaceholderTarotDeck(), { rng: makeSeededRng(303) });
+    const cut = model.cutDeckAtIndex(22);
+    assert(cut.action === 'cut' && cut.bottomCount === 22 && cut.topCount === 56, `Expected 22/56 split, got ${cut.bottomCount}/${cut.topCount}`);
+    model.completeCut({ swapOrder: true });
+    assert(model.deckIds.length === 78, 'Rejoined deck must stay 78 cards');
+
+    const thrown = model.throwTopCard({ faceUp: false });
+    assert(thrown && thrown.zone === CARD_ZONES.JUMPER_AIR && !thrown.jumperOrigin, 'Thrown card should enter JUMPER_AIR with jumperOrigin=false');
+    assert(model.settleJumper(thrown.id), 'Thrown card should settle onto table');
+    assert(model.deckIds.length === 77 && model.tableIds.length === 1, 'Expected 77 in deck and 1 on table after throw');
+  });
+
   test('Engine is deck-agnostic and works with a custom 12-card oracle manifest', () => {
     const oracleManifest = {
       id: 'test-oracle-12',

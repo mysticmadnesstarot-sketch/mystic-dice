@@ -2,9 +2,15 @@ import { CARD_ZONES } from '../engine/deck-model.js';
 import { CARD_W, CARD_H } from '../engine/physics-sim.js';
 
 /**
- * Unified pointer (touch + mouse) & keyboard gesture controller.
- * Keeps `touch-action: none` on the reading canvas so shuffling/fanning/dragging
- * never causes accidental page scrolling on phones or tablets.
+ * Unified pointer (touch + mouse) & keyboard gesture controller supporting:
+ * - Table View: two-finger pinch-to-zoom & pan, single-touch card drag/flip,
+ *   tap deck to Pick Up into In-Hand view, double-tap deck to quick-draw,
+ *   press-and-hold on deck + vertical slide for live 3D depth-cut + sideways pull to split.
+ * - In-Hand View: one-hand vertical or two-hand alternating swipes to shuffle at
+ *   continuous speed (slow = calm shuffle, moderate->fast = speed-scaled jumpers
+ *   flying down onto the table), single crisp flick or double-tap to throw top card
+ *   down onto the table, tap table area to set deck back down.
+ * - Two-finger double-tap anywhere (or 'B' key): 3D Bridge Shuffle.
  */
 export class DeckGestureController {
   constructor({ canvas, model, sim, renderer, actions }) {
@@ -17,10 +23,18 @@ export class DeckGestureController {
     this.activePointers = new Map();
     this.primaryId = null;
 
-    // Active gesture state
     this.gesture = null;
-    this.pinch = null;
+    this.multi = null;
+
+    // Tap / double-tap & hold timers
+    this.pendingDeckTapTimer = null;
     this.lastDeckTapTs = 0;
+    this.holdCutTimer = null;
+
+    // Two-finger double-tap detector for Bridge Shuffle
+    this.twoFingerDownTs = 0;
+    this.twoFingerMovedPx = 0;
+    this.lastTwoFingerTapTs = 0;
 
     this._bindEvents();
   }
@@ -35,6 +49,20 @@ export class DeckGestureController {
     c.addEventListener('contextmenu', (e) => e.preventDefault());
 
     window.addEventListener('keydown', (e) => this._onKeyDown(e));
+  }
+
+  _clearHoldCutTimer() {
+    if (this.holdCutTimer) {
+      clearTimeout(this.holdCutTimer);
+      this.holdCutTimer = null;
+    }
+  }
+
+  _clearPendingDeckTap() {
+    if (this.pendingDeckTapTimer) {
+      clearTimeout(this.pendingDeckTapTimer);
+      this.pendingDeckTapTimer = null;
+    }
   }
 
   _isOverDeckArea(worldPt) {
@@ -72,7 +100,16 @@ export class DeckGestureController {
   }
 
   _onPointerDown(e) {
+    if (e.button === 2 && !this.sim.isInHand) {
+      // Right-drag pans camera on desktop
+      e.preventDefault();
+      this.primaryId = e.pointerId;
+      this.gesture = { kind: 'pan-table', lastX: e.clientX, lastY: e.clientY };
+      this.canvas.style.cursor = 'move';
+      return;
+    }
     if (e.button === 2) return;
+
     e.preventDefault();
     try {
       this.canvas.setPointerCapture(e.pointerId);
@@ -80,32 +117,39 @@ export class DeckGestureController {
       // ignore if capture unsupported
     }
 
-    this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, lastY: e.clientY });
 
-    // Multi-touch: two-finger spread/pinch (fan/stack) or two-finger twist (rotate table card)
+    // ---------- Multi-touch (2 fingers) ----------
     if (this.activePointers.size === 2) {
+      this._clearHoldCutTimer();
+      this._clearPendingDeckTap();
+      this.sim.clearCutPreview();
+      if (this.model.heldCardId) {
+        this.sim.commitHeldDropPosition(this.model.heldCardId);
+        this.model.releaseHeldToTable();
+      }
+
       const pts = Array.from(this.activePointers.values());
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-      const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
       const midX = (pts[0].x + pts[1].x) * 0.5;
       const midY = (pts[0].y + pts[1].y) * 0.5;
-      const midHit = this.renderer.hitTestCard(midX, midY);
-      const rotateCardId =
-        midHit && midHit.card.zone === CARD_ZONES.ON_TABLE
-          ? midHit.cardId
-          : this.model.heldCardId || this.model.selectedCardId;
 
-      this.pinch = {
-        startDist: dist,
-        lastAngle: angle,
-        triggeredFanToggle: false,
-        rotateCardId:
-          rotateCardId &&
-          (this.model.getCard(rotateCardId)?.zone === CARD_ZONES.ON_TABLE ||
-            this.model.getCard(rotateCardId)?.zone === CARD_ZONES.HELD)
-            ? rotateCardId
-            : null,
+      this.twoFingerDownTs = performance.now();
+      this.twoFingerMovedPx = 0;
+      this.multi = {
+        mode: this.sim.isInHand ? 'two-hand-shuffle' : 'pan-zoom',
+        lastDist: Math.max(20, dist),
+        lastMidX: midX,
+        lastMidY: midY,
+        lastTs: performance.now(),
+        smoothedSpeed: 0,
+        travelPx: 0,
+        reversals: 0,
+        lastDirY: 0,
+        lastBurstTs: 0,
+        didShuffle: false,
       };
+      this.gesture = null;
       return;
     }
 
@@ -115,9 +159,54 @@ export class DeckGestureController {
     const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
     const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
 
+    // ---------- IN-HAND VIEW ----------
+    if (this.sim.isInHand) {
+      const hitHeldDeck =
+        hit && (hit.card.zone === CARD_ZONES.IN_DECK || hit.card.zone === CARD_ZONES.CUT_PILE);
+
+      if (!hitHeldDeck) {
+        // Tapping the dimmed table area around the held deck sets it down!
+        this.gesture = {
+          kind: 'inhand-table-tap',
+          startX: e.clientX,
+          startY: e.clientY,
+        };
+        return;
+      }
+
+      this.gesture = {
+        kind: 'inhand-deck',
+        startX: e.clientX,
+        startY: e.clientY,
+        lastX: e.clientX,
+        lastY: e.clientY,
+        startTs: performance.now(),
+        lastTs: performance.now(),
+        lastDirY: 0,
+        lastDirX: 0,
+        reversals: 0,
+        travelPx: 0,
+        smoothedSpeed: 0,
+        peakSpeed: 0,
+        lastBurstTs: 0,
+        isShuffling: false,
+        shuffledDuringDrag: false,
+      };
+      return;
+    }
+
+    // ---------- TABLE VIEW ----------
     if (!hit) {
       this.sim.setHoveredFanIndex(-1);
-      this.gesture = { kind: 'empty', startX: e.clientX, startY: e.clientY };
+      // Mouse drag on empty reading cloth pans the camera cleanly
+      this.gesture = {
+        kind: e.pointerType === 'mouse' ? 'pan-table' : 'empty',
+        startX: e.clientX,
+        startY: e.clientY,
+        lastX: e.clientX,
+        lastY: e.clientY,
+      };
+      if (e.pointerType === 'mouse') this.canvas.style.cursor = 'grab';
       return;
     }
 
@@ -156,71 +245,121 @@ export class DeckGestureController {
     }
 
     if (card.zone === CARD_ZONES.IN_DECK || card.zone === CARD_ZONES.CUT_PILE) {
+      const canLiveCut = card.zone === CARD_ZONES.IN_DECK && !this.model.isCutOpen && this.model.deckIds.length >= 2;
       this.gesture = {
-        kind: 'deck-pending',
+        kind: 'table-deck-pending',
         sourceZone: card.zone,
         startX: e.clientX,
         startY: e.clientY,
         lastX: e.clientX,
         lastY: e.clientY,
-        lastTs: performance.now(),
-        startWorld: worldPt,
-        lastDirX: 0,
-        reversals: 0,
-        travelPx: 0,
-        peakSpeed: 0,
-        lastBurstTs: 0,
-        shuffledDuringDrag: false,
+        startTs: performance.now(),
+        cutSplitIndex: Math.floor(this.model.deckIds.length * 0.5),
+        cutStartY: e.clientY,
+        cutPullX: 0,
       };
+
+      // Press & hold (~220ms) on the resting deck opens the live 3D depth-cut seam!
+      if (canLiveCut) {
+        this._clearHoldCutTimer();
+        this.holdCutTimer = setTimeout(() => {
+          if (this.gesture && this.gesture.kind === 'table-deck-pending') {
+            this.gesture.kind = 'live-depth-cut';
+            this.gesture.cutStartY = this.gesture.lastY;
+            const total = this.model.deckIds.length;
+            const initialSplit = Math.max(1, Math.min(total - 1, Math.round(total * 0.5)));
+            this.gesture.cutSplitIndex = initialSplit;
+            this.sim.setCutPreview({ active: true, splitIndex: initialSplit, pullX: 0 });
+            this.actions.onCutDepthPreview(initialSplit, total);
+            this.canvas.style.cursor = 'ns-resize';
+          }
+        }, 220);
+      }
     }
   }
 
   _onPointerMove(e) {
-    if (this.activePointers.has(e.pointerId)) {
-      this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const prevPtr = this.activePointers.get(e.pointerId);
+    if (prevPtr) {
+      prevPtr.lastY = prevPtr.y;
+      prevPtr.x = e.clientX;
+      prevPtr.y = e.clientY;
     }
 
-    // Handle active two-finger multi-touch gesture
-    if (this.pinch && this.activePointers.size === 2) {
+    // ---------- Multi-touch move ----------
+    if (this.multi && this.activePointers.size === 2) {
       e.preventDefault();
       const pts = Array.from(this.activePointers.values());
-      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-      const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
-      const deltaAngle = angle - this.pinch.lastAngle;
-      this.pinch.lastAngle = angle;
+      const dist = Math.max(20, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      const midX = (pts[0].x + pts[1].x) * 0.5;
+      const midY = (pts[0].y + pts[1].y) * 0.5;
+      const dxMid = midX - this.multi.lastMidX;
+      const dyMid = midY - this.multi.lastMidY;
+      const dDist = Math.abs(dist - this.multi.lastDist);
 
-      if (this.pinch.rotateCardId && Math.abs(deltaAngle) > 0.01 && Math.abs(deltaAngle) < 0.8) {
-        this.actions.rotateCard(this.pinch.rotateCardId, -deltaAngle);
-        return;
-      }
+      this.twoFingerMovedPx += Math.hypot(dxMid, dyMid) + dDist;
 
-      const deltaDist = dist - this.pinch.startDist;
-      if (!this.pinch.triggeredFanToggle) {
-        if (deltaDist > 58 && !this.model.isFanned && this.model.getRemainingDeckCount() > 0) {
-          this.pinch.triggeredFanToggle = true;
-          this.actions.toggleFan(true);
-        } else if (deltaDist < -58 && this.model.isFanned) {
-          this.pinch.triggeredFanToggle = true;
-          this.actions.toggleFan(false);
+      if (this.multi.mode === 'pan-zoom') {
+        const zoomFactor = dist / this.multi.lastDist;
+        if (Math.abs(zoomFactor - 1) > 0.002) {
+          this.renderer.zoomBy(zoomFactor);
+        }
+        if (Math.abs(dxMid) > 0.2 || Math.abs(dyMid) > 0.2) {
+          this.renderer.panByScreenDelta(dxMid, dyMid);
+        }
+        this.actions.onCameraChange();
+      } else if (this.multi.mode === 'two-hand-shuffle') {
+        // Two-handed / two-thumb vertical shuffling in In-Hand mode!
+        const now = performance.now();
+        const dtMs = Math.max(8, now - this.multi.lastTs);
+        const stepY = Math.abs(pts[0].y - pts[0].lastY) + Math.abs(pts[1].y - pts[1].lastY);
+        const speed = (stepY / dtMs) * 1000;
+        this.multi.lastTs = now;
+        this.multi.travelPx += stepY;
+        this.multi.smoothedSpeed = this.multi.smoothedSpeed * 0.65 + speed * 0.35;
+
+        const avgDy = dyMid;
+        if (Math.abs(avgDy) > 3) {
+          const dir = Math.sign(avgDy);
+          if (this.multi.lastDirY !== 0 && dir !== this.multi.lastDirY) {
+            this.multi.reversals += 1;
+          }
+          this.multi.lastDirY = dir;
+        }
+
+        if (this.multi.travelPx > 26) {
+          this.model.setShuffleActive(true);
+          this.multi.didShuffle = true;
+          const speedNorm = Math.max(0.14, Math.min(1, this.multi.smoothedSpeed / 1600));
+          const offsetY = Math.max(-1, Math.min(1, avgDy / 24));
+          const offsetX = Math.max(-1, Math.min(1, (pts[1].x - pts[0].x - 160) / 140));
+          this.sim.setLiveScrub(offsetX * 0.5, speedNorm, offsetY);
+          this._maybeTriggerSpeedScaledShuffle(this.multi, speedNorm, now);
         }
       }
+
+      this.multi.lastDist = dist;
+      this.multi.lastMidX = midX;
+      this.multi.lastMidY = midY;
       return;
     }
 
-    // Mouse hover ripple across open fan (no button held)
+    // Hover feedback when no button pressed (mouse)
     if (this.primaryId === null) {
-      if (this.model.isFanned && e.pointerType === 'mouse') {
-        const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
-        if (hit && hit.card.zone === CARD_ZONES.FANNED) {
-          this.sim.setHoveredFanIndex(this.model.fannedIds.indexOf(hit.cardId));
-          this.canvas.style.cursor = 'pointer';
+      if (e.pointerType === 'mouse') {
+        if (this.model.isFanned && !this.sim.isInHand) {
+          const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
+          if (hit && hit.card.zone === CARD_ZONES.FANNED) {
+            this.sim.setHoveredFanIndex(this.model.fannedIds.indexOf(hit.cardId));
+            this.canvas.style.cursor = 'pointer';
+          } else {
+            this.sim.setHoveredFanIndex(-1);
+            this.canvas.style.cursor = hit ? 'grab' : 'default';
+          }
         } else {
-          this.sim.setHoveredFanIndex(-1);
+          const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
           this.canvas.style.cursor = hit ? 'grab' : 'default';
         }
-      } else if (e.pointerType === 'mouse') {
-        const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
-        this.canvas.style.cursor = hit ? 'grab' : 'default';
       }
       return;
     }
@@ -233,7 +372,110 @@ export class DeckGestureController {
     const dyTotal = e.clientY - g.startY;
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
-    // 1. Shift+drag rotates table card smoothly
+    // 1. Pan table camera (mouse drag on empty velvet or right-drag)
+    if (g.kind === 'pan-table') {
+      const dx = e.clientX - g.lastX;
+      const dy = e.clientY - g.lastY;
+      g.lastX = e.clientX;
+      g.lastY = e.clientY;
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        this.renderer.panByScreenDelta(dx, dy);
+        this.actions.onCameraChange();
+        this.canvas.style.cursor = 'grabbing';
+      }
+      return;
+    }
+
+    // 2. Live 3D Depth-Cut: slide up/down for cut depth, slide sideways to pull packet!
+    if (g.kind === 'live-depth-cut') {
+      const total = this.model.deckIds.length;
+      if (total < 2) return;
+      const dy = e.clientY - g.cutStartY;
+      const dx = e.clientX - g.startX;
+      // Sliding down grabs deeper (fewer cards in bottom, larger top grab); sliding up grabs thinner top!
+      const deltaCards = Math.round((dy / 140) * total);
+      const splitIndex = Math.max(1, Math.min(total - 1, Math.round(total * 0.5) - deltaCards));
+      const pullX = Math.abs(dx) > 22 ? Math.max(-1.6, Math.min(1.6, dx / 75)) : 0;
+
+      g.cutSplitIndex = splitIndex;
+      g.cutPullX = pullX;
+      g.lastX = e.clientX;
+      g.lastY = e.clientY;
+      this.sim.setCutPreview({ active: true, splitIndex, pullX });
+      this.actions.onCutDepthPreview(splitIndex, total);
+      return;
+    }
+
+    // 3. In-Hand deck interaction: continuous-speed vertical/2-hand shuffle OR crisp single flick to throw down!
+    if (g.kind === 'inhand-deck') {
+      const now = performance.now();
+      const dtMs = Math.max(8, now - g.lastTs);
+      const stepDx = e.clientX - g.lastX;
+      const stepDy = e.clientY - g.lastY;
+      const stepDist = Math.hypot(stepDx, stepDy);
+      const speedPxPerSec = (stepDist / dtMs) * 1000;
+
+      g.travelPx += stepDist;
+      g.smoothedSpeed = g.smoothedSpeed * 0.68 + speedPxPerSec * 0.32;
+      g.peakSpeed = Math.max(g.peakSpeed * 0.95, speedPxPerSec);
+      g.lastX = e.clientX;
+      g.lastY = e.clientY;
+      g.lastTs = now;
+
+      if (Math.abs(stepDy) > 5) {
+        const dirY = Math.sign(stepDy);
+        if (g.lastDirY !== 0 && dirY !== g.lastDirY) g.reversals += 1;
+        g.lastDirY = dirY;
+      }
+      if (Math.abs(stepDx) > 6) {
+        const dirX = Math.sign(stepDx);
+        if (g.lastDirX !== 0 && dirX !== g.lastDirX) g.reversals += 1;
+        g.lastDirX = dirX;
+      }
+
+      // Enter live shuffling on reversal OR sustained vertical motion
+      if (!g.isShuffling && (g.reversals >= 1 || (Math.abs(dyTotal) > 30 && Math.abs(dyTotal) > Math.abs(dxTotal) * 1.25 && now - g.startTs > 140))) {
+        g.isShuffling = true;
+        this.model.setShuffleActive(true);
+        this.canvas.style.cursor = 'ns-resize';
+      }
+
+      if (g.isShuffling) {
+        // Continuous speed curve: slow = calm gentle shuffle; moderate->fast = speed-scaled jumpers!
+        const speedNorm = Math.max(0.12, Math.min(1, g.smoothedSpeed / 1550));
+        const offsetX = Math.max(-1, Math.min(1, dxTotal / 120));
+        const offsetY = Math.max(-1, Math.min(1, -dyTotal / 95));
+        this.sim.setLiveScrub(offsetX * 0.45, speedNorm, offsetY);
+        this._maybeTriggerSpeedScaledShuffle(g, speedNorm, now);
+      }
+      return;
+    }
+
+    // 4. Table-deck pending (before hold-cut triggers): pulling straight off top draws a card!
+    if (g.kind === 'table-deck-pending') {
+      g.lastX = e.clientX;
+      g.lastY = e.clientY;
+      if (distTotal > 14) {
+        this._clearHoldCutTimer();
+        // Pull off top into held state for direct placement on the table
+        const sourceList =
+          g.sourceZone === CARD_ZONES.CUT_PILE && this.model.cutPileIds.length > 0
+            ? this.model.cutPileIds
+            : this.model.deckIds;
+        const topId = sourceList[sourceList.length - 1];
+        if (topId && this.model.beginHoldCard(topId)) {
+          g.kind = 'deck-draw';
+          g.cardId = topId;
+          const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.72);
+          this.sim.setHeldPosition(pt.x, pt.y, 0.8);
+          this.canvas.style.cursor = 'grabbing';
+          this.actions.onStateChange('Drawing card from deck');
+        }
+      }
+      return;
+    }
+
+    // 5. Shift+drag rotates table card
     if (g.kind === 'rotate-table-card') {
       const dx = e.clientX - g.lastX;
       g.lastX = e.clientX;
@@ -241,7 +483,7 @@ export class DeckGestureController {
       return;
     }
 
-    // 2. Table card drag
+    // 6. Table card drag
     if (g.kind === 'table-card') {
       if (!g.dragging && distTotal > 10) {
         g.dragging = true;
@@ -255,7 +497,7 @@ export class DeckGestureController {
       return;
     }
 
-    // 3. Fan scrubbing & pull-out selection
+    // 7. Fan scrub & pull-out selection
     if (g.kind === 'fan-scrub') {
       const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.45);
       if (g.pulledOut && this.model.heldCardId) {
@@ -279,7 +521,6 @@ export class DeckGestureController {
         return;
       }
 
-      // Slide along the fan arc to ripple/preview cards
       const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
       if (hit && hit.card.zone === CARD_ZONES.FANNED) {
         const idx = this.model.fannedIds.indexOf(hit.cardId);
@@ -299,96 +540,65 @@ export class DeckGestureController {
       return;
     }
 
-    // 4. Deck interaction: dynamically distinguish Shuffle vs Cut vs Pull-to-Draw!
-    if (g.kind === 'deck-pending' || g.kind === 'deck-shuffle' || g.kind === 'deck-draw') {
-      const now = performance.now();
-      const dtMs = Math.max(8, now - g.lastTs);
-      const stepDx = e.clientX - g.lastX;
-      const stepDy = e.clientY - g.lastY;
-      const stepDist = Math.hypot(stepDx, stepDy);
-      const speedPxPerSec = (stepDist / dtMs) * 1000;
+    // 8. Active deck-draw drag
+    if (g.kind === 'deck-draw' && this.model.heldCardId) {
+      const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.72);
+      this.sim.setHeldPosition(pt.x, pt.y, 0.8);
+    }
+  }
 
-      g.travelPx += stepDist;
-      g.peakSpeed = Math.max(g.peakSpeed * 0.92, speedPxPerSec);
-      g.lastX = e.clientX;
-      g.lastY = e.clientY;
-      g.lastTs = now;
-
-      if (Math.abs(stepDx) > 5) {
-        const dir = Math.sign(stepDx);
-        if (g.lastDirX !== 0 && dir !== g.lastDirX) {
-          g.reversals += 1;
-        }
-        g.lastDirX = dir;
+  /**
+   * Scales shuffle burst pace & jumper probability continuously with swipe speed:
+   * - Slow (< 0.42): calm Fisher-Yates shuffle passes, 0 jumpers.
+   * - Moderate (0.42..0.72): jumpers occasionally pop out (~850ms..520ms cadence).
+   * - Fast (0.72..1.0): energetic rapid jumper pace (~520ms..320ms cadence, bounded).
+   */
+  _maybeTriggerSpeedScaledShuffle(tracker, speedNorm, now) {
+    if (speedNorm < 0.42) {
+      // Slow shuffle: quiet periodic logical shuffle without jumpers
+      if (now - tracker.lastBurstTs > 950 && tracker.reversals >= 1) {
+        tracker.lastBurstTs = now;
+        tracker.shuffledDuringDrag = true;
+        this.actions.gentleShuffle({ silent: true });
       }
+      return;
+    }
 
-      if (g.kind === 'deck-draw' && this.model.heldCardId) {
-        const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.72);
-        this.sim.setHeldPosition(pt.x, pt.y, 0.8);
-        return;
-      }
-
-      if (g.kind === 'deck-pending' && distTotal > 18) {
-        // Decide gesture intent clearly so shuffling NEVER triggers accidental draws
-        const isPullingDownToTable =
-          dyTotal > 32 && Math.abs(dyTotal) > Math.abs(dxTotal) * 1.15 && g.reversals === 0;
-        const isSidewaysCutDrag =
-          !this.model.isCutOpen &&
-          Math.abs(dxTotal) > 58 &&
-          Math.abs(dyTotal) < 34 &&
-          g.reversals === 0 &&
-          speedPxPerSec < 620;
-
-        if (isPullingDownToTable) {
-          const sourceList =
-            g.sourceZone === CARD_ZONES.CUT_PILE && this.model.cutPileIds.length > 0
-              ? this.model.cutPileIds
-              : this.model.deckIds;
-          const topId = sourceList[sourceList.length - 1];
-          if (topId && this.model.beginHoldCard(topId)) {
-            g.kind = 'deck-draw';
-            g.cardId = topId;
-            const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.72);
-            this.sim.setHeldPosition(pt.x, pt.y, 0.8);
-            this.canvas.style.cursor = 'grabbing';
-            this.actions.onStateChange('Drawing card from deck');
-          }
-          return;
-        }
-
-        if (isSidewaysCutDrag) {
-          // Wait briefly: if the user keeps sliding cleanly sideways without reversing,
-          // treat release as a Cut; if they reverse, upgrade immediately into Shuffle!
-          g.possibleCut = true;
-        }
-
-        if (g.reversals >= 1 || speedPxPerSec > 480 || (Math.abs(dxTotal) > 22 && !g.possibleCut)) {
-          g.kind = 'deck-shuffle';
-          g.possibleCut = false;
-          this.model.setShuffleActive(true);
-          this.canvas.style.cursor = 'ew-resize';
-        }
-      }
-
-      if (g.kind === 'deck-shuffle') {
-        const energy = Math.max(0.18, Math.min(1, g.peakSpeed / 1450 + g.reversals * 0.08));
-        const offsetNorm = Math.max(-1, Math.min(1, dxTotal / 120));
-        this.sim.setLiveScrub(offsetNorm, energy);
-
-        // Vigorous back-and-forth agitation triggers live aggressive bursts & potential jumpers
-        if (energy > 0.64 && g.reversals >= 2 && now - g.lastBurstTs > 620) {
-          g.lastBurstTs = now;
-          g.shuffledDuringDrag = true;
-          this.actions.aggressiveShuffle(energy);
-        }
-      }
+    const paceT = (speedNorm - 0.42) / 0.58; // 0..1
+    const cadenceMs = 880 - paceT * 540; // 880ms at moderate -> 340ms at peak speed
+    if (now - tracker.lastBurstTs >= cadenceMs && tracker.reversals >= 1) {
+      tracker.lastBurstTs = now;
+      tracker.shuffledDuringDrag = true;
+      this.actions.aggressiveShuffle(speedNorm, { fromContinuous: true });
     }
   }
 
   _onPointerUp(e) {
+    this._clearHoldCutTimer();
+    const wasTwoFingers = this.activePointers.size === 2;
     this.activePointers.delete(e.pointerId);
-    if (this.activePointers.size < 2) {
-      this.pinch = null;
+
+    // Detect clean two-finger double-tap -> 3D Bridge Shuffle!
+    if (wasTwoFingers && this.multi) {
+      const elapsed = performance.now() - this.twoFingerDownTs;
+      const wasQuickTwoTap = elapsed < 260 && this.twoFingerMovedPx < 24;
+      if (this.multi.didShuffle) {
+        this.model.setShuffleActive(false);
+        this.sim.setLiveScrub(0, 0, 0);
+        if (!this.multi.shuffledDuringDrag) {
+          this.actions.gentleShuffle();
+        }
+      }
+      if (wasQuickTwoTap) {
+        const now = performance.now();
+        if (now - this.lastTwoFingerTapTs < 460) {
+          this.lastTwoFingerTapTs = 0;
+          this.actions.bridgeShuffle();
+        } else {
+          this.lastTwoFingerTapTs = now;
+        }
+      }
+      this.multi = null;
     }
 
     if (e.pointerId !== this.primaryId) return;
@@ -403,6 +613,97 @@ export class DeckGestureController {
     const dyTotal = e.clientY - g.startY;
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
+    // 1. Live 3D Depth-Cut release
+    if (g.kind === 'live-depth-cut') {
+      const splitIndex = g.cutSplitIndex;
+      const pulledSideways = Math.abs(dxTotal) > 46;
+      this.sim.clearCutPreview();
+      if (pulledSideways) {
+        this.actions.cutAtIndex(splitIndex);
+      } else {
+        this.actions.nudgeHint('Cut cancelled — hold deck, slide up/down for depth, then pull sideways to split.');
+      }
+      return;
+    }
+
+    // 2. Tap empty table around held deck -> Set Deck Down!
+    if (g.kind === 'inhand-table-tap') {
+      if (distTotal < 18) {
+        this.actions.setViewMode('table');
+      }
+      return;
+    }
+
+    // 3. In-Hand deck release (shuffle finish, single flick throw-down, or double-tap throw-down)
+    if (g.kind === 'inhand-deck') {
+      this.model.setShuffleActive(false);
+      this.sim.setLiveScrub(0, 0, 0);
+
+      if (g.isShuffling) {
+        if (!g.shuffledDuringDrag) {
+          const speedNorm = Math.max(0.25, Math.min(1, g.peakSpeed / 1550));
+          if (speedNorm >= 0.52 && g.reversals >= 2) {
+            this.actions.aggressiveShuffle(speedNorm);
+          } else {
+            this.actions.gentleShuffle();
+          }
+        }
+        return;
+      }
+
+      const elapsed = performance.now() - g.startTs;
+      // Single clean flick off the held deck throws the top card down onto the table!
+      if (distTotal > 42 && g.reversals === 0 && (elapsed < 340 || g.peakSpeed > 420)) {
+        const len = distTotal || 1;
+        this.actions.throwTopCard({
+          dirX: dxTotal / len,
+          dirY: -dyTotal / len,
+        });
+        return;
+      }
+
+      // Double-tap top of held deck throws top card down onto the table!
+      if (distTotal < 16) {
+        const now = performance.now();
+        if (now - this.lastDeckTapTs < 340) {
+          this.lastDeckTapTs = 0;
+          this.actions.throwTopCard({ dirX: 0, dirY: -1 });
+        } else {
+          this.lastDeckTapTs = now;
+          this.actions.nudgeHint('Swipe up & down to shuffle (faster = jumpers) · Flick or double-tap to throw a card down.');
+        }
+      }
+      return;
+    }
+
+    // 4. Table deck tap / double-tap
+    if (g.kind === 'table-deck-pending') {
+      if (distTotal < 14) {
+        if (this.model.isCutOpen) {
+          this.actions.cutOrRejoin();
+          return;
+        }
+        const now = performance.now();
+        if (now - this.lastDeckTapTs < 260) {
+          // Double-tap resting deck -> quick-draw top card onto table!
+          this._clearPendingDeckTap();
+          this.lastDeckTapTs = 0;
+          this.actions.drawTopCard();
+        } else {
+          this.lastDeckTapTs = now;
+          this._clearPendingDeckTap();
+          this.pendingDeckTapTimer = setTimeout(() => {
+            this.pendingDeckTapTimer = null;
+            if (!this.sim.isInHand && !this.model.isFanned && !this.model.isCutOpen) {
+              this.actions.setViewMode('in-hand');
+            }
+          }, 260);
+        }
+      }
+      return;
+    }
+
+    // 5. Table card release / tap-to-flip
     if (g.kind === 'table-card') {
       if (g.dragging && this.model.heldCardId === g.cardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
@@ -414,12 +715,12 @@ export class DeckGestureController {
           this.actions.onStateChange('Placed card on reading surface');
         }
       } else if (distTotal <= 10) {
-        // Clean tap flips the table card
         this.actions.flipCard(g.cardId);
       }
       return;
     }
 
+    // 6. Fan release
     if (g.kind === 'fan-scrub') {
       if (g.pulledOut && this.model.heldCardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
@@ -431,7 +732,6 @@ export class DeckGestureController {
           this.actions.onStateChange('Placed fanned card on table');
         }
       } else if (distTotal < 16) {
-        // Tap on a fanned card draws it neatly onto the reading cloth
         const idx = this.sim.hoveredFanIndex >= 0 ? this.sim.hoveredFanIndex : g.fanIdx;
         const chosenId = this.model.fannedIds[idx] || g.cardId;
         if (chosenId) {
@@ -442,6 +742,7 @@ export class DeckGestureController {
       return;
     }
 
+    // 7. Drawn card release
     if (g.kind === 'deck-draw') {
       if (this.model.heldCardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
@@ -453,67 +754,41 @@ export class DeckGestureController {
           this.actions.onStateChange('Drew card onto table');
         }
       }
-      return;
-    }
-
-    if (g.kind === 'deck-shuffle') {
-      this.model.setShuffleActive(false);
-      this.sim.setLiveScrub(0, 0);
-      if (!g.shuffledDuringDrag) {
-        const energy = Math.max(0.25, Math.min(1, g.peakSpeed / 1450 + g.reversals * 0.08));
-        if (energy >= 0.65 && g.reversals >= 2) {
-          this.actions.aggressiveShuffle(energy);
-        } else {
-          this.actions.gentleShuffle();
-        }
-      }
-      return;
-    }
-
-    if (g.kind === 'deck-pending') {
-      this.model.setShuffleActive(false);
-
-      // Clean sideways swipe on stacked deck cuts the deck!
-      if (g.possibleCut && !this.model.isCutOpen && Math.abs(dxTotal) > 58) {
-        const ratio = Math.max(0.25, Math.min(0.75, 0.5 + (dyTotal / 220)));
-        this.actions.cutOrRejoin(ratio);
-        return;
-      }
-
-      // If cut is open and user taps or slides across a packet, complete the cut!
-      if (this.model.isCutOpen && (distTotal < 16 || Math.abs(dxTotal) > 45)) {
-        this.actions.cutOrRejoin();
-        return;
-      }
-
-      // Double-tap on deck draws top card; single-tap avoids accidental draw
-      const now = performance.now();
-      if (distTotal < 12) {
-        if (now - this.lastDeckTapTs < 340) {
-          this.lastDeckTapTs = 0;
-          this.actions.drawTopCard();
-        } else {
-          this.lastDeckTapTs = now;
-          this.actions.nudgeHint('Pull downward off the deck to draw, drag back & forth to shuffle, or double-tap to draw.');
-        }
-      }
     }
   }
 
   _onWheel(e) {
-    if (!this.model.selectedCardId) return;
-    const card = this.model.getCard(this.model.selectedCardId);
-    if (!card || card.zone !== CARD_ZONES.ON_TABLE) return;
     e.preventDefault();
-    const delta = Math.sign(e.deltaY) * (Math.PI / 12);
-    this.actions.rotateCard(card.id, delta);
+    // Shift + wheel rotates selected table card; normal wheel / trackpad pinch zooms table view!
+    if (e.shiftKey && this.model.selectedCardId) {
+      const card = this.model.getCard(this.model.selectedCardId);
+      if (card && card.zone === CARD_ZONES.ON_TABLE) {
+        this.actions.rotateCard(card.id, Math.sign(e.deltaY) * (Math.PI / 12));
+        return;
+      }
+    }
+
+    if (!this.sim.isInHand) {
+      const factor = e.deltaY < 0 ? 1.09 : 0.92;
+      this.renderer.zoomBy(factor);
+      this.actions.onCameraChange();
+    }
   }
 
   _onKeyDown(e) {
     if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
     const key = e.key.toLowerCase();
-    if (key === 's' && e.shiftKey) {
+    if (key === 'h' || key === 'p') {
+      e.preventDefault();
+      this.actions.setViewMode(this.sim.isInHand ? 'table' : 'in-hand');
+    } else if (key === 'b') {
+      e.preventDefault();
+      this.actions.bridgeShuffle();
+    } else if (key === 't') {
+      e.preventDefault();
+      this.actions.throwTopCard({ dirX: 0, dirY: -1 });
+    } else if (key === 's' && e.shiftKey) {
       e.preventDefault();
       this.actions.aggressiveShuffle(0.86);
     } else if (key === 's') {
@@ -543,6 +818,17 @@ export class DeckGestureController {
     } else if (key === 'e') {
       e.preventDefault();
       if (this.model.selectedCardId) this.actions.rotateCard(this.model.selectedCardId, Math.PI / 6);
+    } else if ((key === '=' || key === '+') && !this.sim.isInHand) {
+      e.preventDefault();
+      this.renderer.zoomBy(1.15);
+      this.actions.onCameraChange();
+    } else if (key === '-' && !this.sim.isInHand) {
+      e.preventDefault();
+      this.renderer.zoomBy(0.87);
+      this.actions.onCameraChange();
+    } else if (key === '0' && !this.sim.isInHand) {
+      e.preventDefault();
+      this.actions.recenterCamera();
     } else if (key === 'arrowleft' && this.model.isFanned) {
       e.preventDefault();
       const max = this.model.fannedIds.length - 1;

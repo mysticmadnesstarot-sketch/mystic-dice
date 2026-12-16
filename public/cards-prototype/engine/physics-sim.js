@@ -32,6 +32,10 @@ export class DeckPhysicsSim {
     this.bodies = new Map();
     this.reducedMotion = false;
 
+    // Spatial interaction mode: 'table' (deck resting on cloth) | 'in-hand' (deck lifted to foreground)
+    this.viewMode = 'table';
+    this.handLift = 0; // 0 = on table, 1 = held in foreground hands
+
     // Dynamic layout bounds updated by renderer whenever viewport resizes
     this.bounds = {
       halfW: 5.8,
@@ -46,17 +50,22 @@ export class DeckPhysicsSim {
     // Active shuffle animation state
     this.shuffleAnim = {
       active: false,
-      mode: 'gentle', // 'gentle' | 'aggressive'
+      mode: 'gentle', // 'gentle' | 'aggressive' | 'bridge'
       elapsed: 0,
       duration: 0.85,
       intensity: 0,
       seed: 1,
-      liveDragOffset: 0,
+      liveDragX: 0,
+      liveDragY: 0,
       liveScrubEnergy: 0,
     };
 
-    // Cut preview drag offset (when user drags upper packet)
-    this.cutVisualOffset = 0;
+    // Live-depth cut seam preview (shows gap moving up/down through the 3D stack)
+    this.cutPreview = {
+      active: false,
+      splitIndex: 39,
+      pullX: 0,
+    };
 
     // Fan hover / keyboard focus index (-1 = none)
     this.hoveredFanIndex = -1;
@@ -65,7 +74,7 @@ export class DeckPhysicsSim {
     this.heldTarget = { x: 0, y: 0, z: 0.7 };
     this.heldVelocity = { x: 0, y: 0 };
 
-    // Time accumulator for subtle motion
+    // Time accumulator
     this.time = 0;
 
     this._initBodies();
@@ -91,15 +100,6 @@ export class DeckPhysicsSim {
         rx: 0,
         ry: 0, // 0 = face down, Math.PI = face up
         rz: jitterRz,
-        vrx: 0,
-        vry: 0,
-        vrz: 0,
-        targetX: this.bounds.deckHomeX + jitterX,
-        targetY: this.bounds.deckHomeY + jitterY,
-        targetZ: CARD_T * 0.5 + i * CARD_T,
-        targetRx: 0,
-        targetRy: 0,
-        targetRz: jitterRz,
         jitterX,
         jitterY,
         jitterRz,
@@ -107,15 +107,55 @@ export class DeckPhysicsSim {
         tableY: -1.1,
         flipProgress: 0,
         flipping: false,
-        jumper: null, // ballistic state when in JUMPER_AIR
+        jumper: null,
         shufflePhaseOffset: hashFloat(id, 7),
         shuffleSide: i % 2 === 0 ? -1 : 1,
+        bridgeRank: i / Math.max(1, ids.length - 1),
       });
     }
   }
 
   setReducedMotion(enabled) {
     this.reducedMotion = Boolean(enabled);
+  }
+
+  setViewMode(mode) {
+    const next = mode === 'in-hand' ? 'in-hand' : 'table';
+    this.viewMode = next;
+    if (next === 'in-hand') {
+      this.clearCutPreview();
+    }
+  }
+
+  get isInHand() {
+    return this.viewMode === 'in-hand';
+  }
+
+  /**
+   * Returns the world anchor where the held deck floats in In-Hand view,
+   * leaving the velvet reading surface clearly visible underneath.
+   */
+  getInHandPose() {
+    return {
+      x: 0,
+      y: this.bounds.isPortrait ? -0.35 : -0.22,
+      z: this.bounds.isPortrait ? 3.9 : 3.45,
+      rx: this.bounds.isPortrait ? 0.30 : 0.36,
+    };
+  }
+
+  setCutPreview({ active, splitIndex, pullX = 0 }) {
+    this.cutPreview.active = Boolean(active);
+    if (typeof splitIndex === 'number') {
+      const max = Math.max(1, this.model.deckIds.length - 1);
+      this.cutPreview.splitIndex = clamp(Math.round(splitIndex), 1, max);
+    }
+    this.cutPreview.pullX = clamp(pullX, -2.0, 2.0);
+  }
+
+  clearCutPreview() {
+    this.cutPreview.active = false;
+    this.cutPreview.pullX = 0;
   }
 
   updateViewportBounds({ halfW, halfH, minY, maxY, isPortrait }) {
@@ -162,43 +202,53 @@ export class DeckPhysicsSim {
   }
 
   /**
-   * Feeds continuous gesture scrubbing energy from pointer drag or phone motion.
+   * Feeds continuous gesture scrubbing energy from pointer drag (1- or 2-handed) or phone motion.
    */
-  setLiveScrub(offsetNorm, energy) {
-    this.shuffleAnim.liveDragOffset = clamp(offsetNorm, -1, 1);
+  setLiveScrub(offsetX, energy, offsetY = 0) {
+    this.shuffleAnim.liveDragX = clamp(offsetX, -1, 1);
+    this.shuffleAnim.liveDragY = clamp(offsetY, -1, 1);
     this.shuffleAnim.liveScrubEnergy = clamp(energy, 0, 1);
   }
 
   /**
-   * Triggers a timed gentle or aggressive shuffle choreography.
+   * Triggers a timed gentle, aggressive, or 3D bridge shuffle choreography.
    */
   triggerShuffleAnimation(mode = 'gentle', intensity = 0.45) {
     this.shuffleAnim.active = true;
     this.shuffleAnim.mode = mode;
     this.shuffleAnim.elapsed = 0;
-    this.shuffleAnim.duration = this.reducedMotion ? 0.28 : mode === 'aggressive' ? 0.92 : 0.82;
+    if (this.reducedMotion) {
+      this.shuffleAnim.duration = 0.3;
+    } else if (mode === 'bridge') {
+      this.shuffleAnim.duration = 1.28;
+    } else if (mode === 'aggressive') {
+      this.shuffleAnim.duration = 0.88;
+    } else {
+      this.shuffleAnim.duration = 0.78;
+    }
     this.shuffleAnim.intensity = clamp(intensity, 0.2, 1.0);
     this.shuffleAnim.seed += 1;
 
-    // Re-roll organic stack jitter and riffle halves
     const ids = this.model.deckIds;
+    const half = Math.max(1, Math.floor(ids.length * 0.5));
     for (let i = 0; i < ids.length; i++) {
       const b = this.bodies.get(ids[i]);
       if (!b) continue;
-      const spread = mode === 'aggressive' ? 1.55 : 1.0;
+      const spread = mode === 'aggressive' ? 1.55 : mode === 'bridge' ? 0.65 : 1.0;
       b.jitterX = (hashFloat(b.id, this.shuffleAnim.seed * 13 + 1) - 0.5) * 0.042 * spread;
       b.jitterY = (hashFloat(b.id, this.shuffleAnim.seed * 13 + 2) - 0.5) * 0.042 * spread;
-      b.jitterRz = (hashFloat(b.id, this.shuffleAnim.seed * 13 + 3) - 0.5) * 0.058 * spread;
-      b.shuffleSide = i < ids.length * 0.5 ? -1 : 1;
-      b.shufflePhaseOffset = (i % Math.max(1, Math.floor(ids.length / 2))) / Math.max(1, ids.length / 2);
+      b.jitterRz = (hashFloat(b.id, this.shuffleAnim.seed * 13 + 3) - 0.5) * 0.056 * spread;
+      b.shuffleSide = mode === 'bridge' ? (i % 2 === 0 ? -1 : 1) : i < half ? -1 : 1;
+      b.shufflePhaseOffset = (i % half) / half;
+      b.bridgeRank = i / Math.max(1, ids.length - 1);
     }
   }
 
   /**
-   * Computes a neat open landing spot on the reading cloth for a newly drawn
-   * or jumped card so cards spread organically instead of stacking identically.
+   * Computes a neat open landing spot on the reading cloth for a newly drawn,
+   * thrown, or jumped card.
    */
-  chooseTableLandingSpot({ isJumper = false, indexOffset = 0 } = {}) {
+  chooseTableLandingSpot({ isJumper = false, indexOffset = 0, biasX = 0, biasY = 0 } = {}) {
     const { halfW, minY: boundMinY, maxY: boundMaxY, isPortrait, deckHomeY } = this.bounds;
     const count = this.model.tableIds.length + this.model.jumperAirIds.length + indexOffset;
     const padX = CARD_W * 0.68;
@@ -209,27 +259,26 @@ export class DeckPhysicsSim {
     const readingCenterY = (minY + maxY) * 0.5;
 
     if (isJumper) {
-      // Jumpers land organically in the open cloth below/beside the deck
-      const angleSpread = (Math.random() - 0.5) * 1.45;
-      const dist = (isPortrait ? 2.1 : 2.3) + Math.random() * 1.05;
-      const rawX = Math.sin(angleSpread) * dist * (isPortrait ? 0.72 : 1.35);
-      const rawY = deckHomeY - Math.cos(angleSpread) * dist * 0.85;
+      // Jumpers scatter organically across the velvet reading area below the deck
+      const angleSpread = (Math.random() - 0.5) * 1.65;
+      const dist = (isPortrait ? 1.9 : 2.3) + Math.random() * 1.25;
+      const rawX = Math.sin(angleSpread) * dist * (isPortrait ? 0.78 : 1.45) + biasX * 1.1;
+      const rawY = readingCenterY + (Math.random() - 0.5) * 1.45 + biasY * 0.7;
       return {
         x: clamp(rawX, -halfW + padX, halfW - padX),
         y: clamp(rawY, minY, maxY),
       };
     }
 
-    // Standard draw: neat spread arc/row in the reading space
     const cols = isPortrait ? 3 : 5;
     const slot = count % (cols * 2);
     const row = Math.floor(slot / cols);
     const col = slot % cols;
     const spacingX = Math.min(CARD_W * 1.18, ((halfW - padX) * 2) / Math.max(1, cols - 0.6));
     const totalRowW = (cols - 1) * spacingX;
-    const baseX = -totalRowW * 0.5 + col * spacingX + (Math.random() - 0.5) * 0.12;
+    const baseX = -totalRowW * 0.5 + col * spacingX + biasX * 0.7 + (Math.random() - 0.5) * 0.12;
     const rowShift = (row - 0.15) * (isPortrait ? -0.75 : -0.45);
-    const baseY = readingCenterY + rowShift + (Math.random() - 0.5) * 0.12;
+    const baseY = readingCenterY + rowShift + biasY * 0.4 + (Math.random() - 0.5) * 0.12;
 
     return {
       x: clamp(baseX, -halfW + padX, halfW - padX),
@@ -237,9 +286,6 @@ export class DeckPhysicsSim {
     };
   }
 
-  /**
-   * Assigns a physical landing slot when a card is drawn via button/tap.
-   */
   placeDrawnCard(cardId, spot = null) {
     const body = this.bodies.get(cardId);
     const card = this.model.getCard(cardId);
@@ -253,10 +299,66 @@ export class DeckPhysicsSim {
   }
 
   /**
-   * Launches one or more jumping cards with true ballistic flight & 3D spin.
+   * Throws/deals the top card cleanly down onto the reading table from the held deck
+   * (or from the resting deck) with a crisp physical arc.
+   */
+  launchThrownCard(cardId, { dirX = 0, dirY = -1 } = {}) {
+    const body = this.bodies.get(cardId);
+    const card = this.model.getCard(cardId);
+    if (!body || !card) return;
+
+    const handPose = this.getInHandPose();
+    const anchor = this.getDeckAnchor();
+    const lift = this.handLift;
+    const deckTopZ = Math.max(0.25, this.model.deckIds.length * CARD_T);
+
+    const startX = lerp(anchor.x, handPose.x, lift);
+    const startY = lerp(anchor.y, handPose.y, lift);
+    const startZ = lerp(deckTopZ, handPose.z + deckTopZ * 0.6, lift);
+
+    const landing = this.chooseTableLandingSpot({
+      isJumper: false,
+      biasX: clamp(dirX, -1, 1),
+      biasY: clamp(dirY, -1, 1),
+    });
+
+    const flightTime = this.reducedMotion ? 0.25 : 0.48;
+    const gravity = -18.0;
+
+    body.x = startX;
+    body.y = startY;
+    body.z = startZ;
+    body.vx = (landing.x - startX) / flightTime;
+    body.vy = (landing.y - startY) / flightTime;
+    body.vz = (0.04 - startZ - 0.5 * gravity * flightTime * flightTime) / flightTime;
+    body.tableX = landing.x;
+    body.tableY = landing.y;
+
+    const finalRz = (card.reversed ? Math.PI : 0) + (Math.random() - 0.5) * 0.16;
+    const finalRy = card.faceUp ? Math.PI : 0;
+
+    body.jumper = {
+      age: 0,
+      maxAge: flightTime + 0.35,
+      bounces: 0,
+      gravity,
+      finalRy,
+      finalRz,
+      spinX: this.reducedMotion ? 0 : -1.8,
+      spinY: this.reducedMotion ? 0 : card.faceUp ? 5.8 : 0.4,
+      spinZ: this.reducedMotion ? 0 : dirX * 2.2,
+    };
+  }
+
+  /**
+   * Launches one or more jumping cards from either the lifted In-Hand deck
+   * (tumbling down onto the reading table below!) or the resting deck.
    */
   launchJumpers(jumperIds, intensity = 0.85) {
     const anchor = this.getDeckAnchor();
+    const handPose = this.getInHandPose();
+    const lift = this.handLift;
+
     for (let idx = 0; idx < jumperIds.length; idx++) {
       const id = jumperIds[idx];
       const body = this.bodies.get(id);
@@ -264,25 +366,28 @@ export class DeckPhysicsSim {
       if (!body || !card) continue;
 
       const landing = this.chooseTableLandingSpot({ isJumper: true, indexOffset: idx });
-      const flightTime = this.reducedMotion ? 0.35 : 0.68 + Math.random() * 0.24;
-      const gravity = -15.5;
+      const flightTime = this.reducedMotion ? 0.32 : (lift > 0.3 ? 0.72 : 0.66) + Math.random() * 0.22;
+      const gravity = -15.8;
 
-      // Start from upper third of the deck stack
-      const startZ = Math.max(0.35, this.model.deckIds.length * CARD_T * 0.78);
-      body.x = anchor.x + (Math.random() - 0.5) * 0.35;
-      body.y = anchor.y + (Math.random() - 0.5) * 0.25;
+      const baseStackZ = Math.max(0.35, this.model.deckIds.length * CARD_T * 0.78);
+      const startX = lerp(anchor.x, handPose.x, lift) + (Math.random() - 0.5) * 0.4;
+      const startY = lerp(anchor.y, handPose.y, lift) + (Math.random() - 0.5) * 0.3;
+      const startZ = lerp(baseStackZ, handPose.z + baseStackZ * 0.45, lift);
+
+      body.x = startX;
+      body.y = startY;
       body.z = startZ;
 
-      const vx = (landing.x - body.x) / flightTime;
-      const vy = (landing.y - body.y) / flightTime;
+      const vx = (landing.x - startX) / flightTime;
+      const vy = (landing.y - startY) / flightTime;
       const vz = (0.04 - startZ - 0.5 * gravity * flightTime * flightTime) / flightTime;
 
-      const finalRz = (card.reversed ? Math.PI : 0) + (Math.random() - 0.5) * 0.42;
+      const finalRz = (card.reversed ? Math.PI : 0) + (Math.random() - 0.5) * 0.46;
       const finalRy = card.faceUp ? Math.PI : 0;
 
       body.vx = vx;
       body.vy = vy;
-      body.vz = Math.max(3.6, vz);
+      body.vz = lift > 0.4 ? Math.max(1.1, vz) : Math.max(3.6, vz);
       body.tableX = landing.x;
       body.tableY = landing.y;
 
@@ -293,16 +398,13 @@ export class DeckPhysicsSim {
         gravity,
         finalRy,
         finalRz,
-        spinX: this.reducedMotion ? 0 : (Math.random() > 0.5 ? 1 : -1) * (4.5 + intensity * 4.5),
-        spinY: this.reducedMotion ? 0 : (card.faceUp ? 1 : -1) * (5.2 + Math.random() * 3.5),
-        spinZ: this.reducedMotion ? 0 : (Math.random() - 0.5) * 7.0,
+        spinX: this.reducedMotion ? 0 : (Math.random() > 0.5 ? 1 : -1) * (4.2 + intensity * 4.8),
+        spinY: this.reducedMotion ? 0 : (card.faceUp ? 1 : -1) * (5.0 + Math.random() * 3.8),
+        spinZ: this.reducedMotion ? 0 : (Math.random() - 0.5) * 7.5,
       };
     }
   }
 
-  /**
-   * Begins smooth flip arc for a table card.
-   */
   triggerFlipAnimation(cardId) {
     const body = this.bodies.get(cardId);
     if (!body) return;
@@ -335,12 +437,9 @@ export class DeckPhysicsSim {
     this.hoveredFanIndex = index;
   }
 
-  /**
-   * Computes target pose of a fanned card at index `i` out of `count`.
-   */
   getFanCardPose(i, count) {
     const { halfW, halfH, isPortrait } = this.bounds;
-    const t = count <= 1 ? 0 : (i / (count - 1)) * 2 - 1; // -1 .. +1
+    const t = count <= 1 ? 0 : (i / (count - 1)) * 2 - 1;
 
     const usableW = Math.max(2.4, (halfW - CARD_W * 0.72) * 1.9);
     const maxAngle = isPortrait ? 0.62 : 0.72;
@@ -365,7 +464,6 @@ export class DeckPhysicsSim {
         z += this.reducedMotion ? 0.16 : 0.36;
         rx = -0.18;
       } else if (absDist <= 4) {
-        // Gentle parting ripple on neighboring cards
         const falloff = 1 - absDist / 5;
         const spreadShift = Math.sign(dist) * falloff * (this.reducedMotion ? 0.04 : 0.13);
         x += Math.cos(angle) * spreadShift;
@@ -377,12 +475,15 @@ export class DeckPhysicsSim {
     return { x, y, z, rx, ry, rz };
   }
 
-  /**
-   * Advances all 78 card bodies by `dt` seconds.
-   */
   step(dt) {
     const safeDt = Math.min(0.05, Math.max(0.001, dt));
     this.time += safeDt;
+
+    // Smooth In-Hand lift transition
+    const targetLift = this.viewMode === 'in-hand' && !this.model.isFanned ? 1 : 0;
+    const liftSpeed = this.reducedMotion ? 22 : 9.5;
+    this.handLift = lerp(this.handLift, targetLift, 1 - Math.exp(-liftSpeed * safeDt));
+    if (Math.abs(this.handLift - targetLift) < 0.002) this.handLift = targetLift;
 
     // Advance timed shuffle choreography
     if (this.shuffleAnim.active) {
@@ -394,78 +495,142 @@ export class DeckPhysicsSim {
       }
     }
 
-    // Smooth decay of live scrub energy when pointer/motion stops
-    this.shuffleAnim.liveScrubEnergy = Math.max(0, this.shuffleAnim.liveScrubEnergy - safeDt * 1.9);
-    this.shuffleAnim.liveDragOffset *= Math.pow(0.06, safeDt);
+    // Smooth decay of live scrub energy
+    this.shuffleAnim.liveScrubEnergy = Math.max(0, this.shuffleAnim.liveScrubEnergy - safeDt * 1.85);
+    this.shuffleAnim.liveDragX *= Math.pow(0.05, safeDt);
+    this.shuffleAnim.liveDragY *= Math.pow(0.05, safeDt);
     this.heldVelocity.x *= Math.pow(0.02, safeDt);
     this.heldVelocity.y *= Math.pow(0.02, safeDt);
 
     const followRate = this.reducedMotion ? 26 : 15;
     const alpha = 1 - Math.exp(-followRate * safeDt);
 
-    // 1. Main deck stack
+    // 1. Main deck stack (on table OR lifted In-Hand!)
     const deckAnchor = this.getDeckAnchor();
+    const handPose = this.getInHandPose();
+    const baseDeckX = lerp(deckAnchor.x, handPose.x, this.handLift);
+    const baseDeckY = lerp(deckAnchor.y, handPose.y, this.handLift);
+    const baseDeckZ = lerp(0, handPose.z, this.handLift);
+    const baseDeckRx = lerp(0, handPose.rx, this.handLift);
+
     const deckLen = this.model.deckIds.length;
     const animP = this.shuffleAnim.active
       ? clamp(this.shuffleAnim.elapsed / this.shuffleAnim.duration, 0, 1)
       : 0;
     const scrubEnergy = this.shuffleAnim.liveScrubEnergy;
-    const isAggro = this.shuffleAnim.mode === 'aggressive' || scrubEnergy > 0.58;
+    const isAggro = this.shuffleAnim.mode === 'aggressive' || scrubEnergy > 0.56;
+    const isBridge = this.shuffleAnim.active && this.shuffleAnim.mode === 'bridge';
 
     for (let i = 0; i < deckLen; i++) {
       const id = this.model.deckIds[i];
       const b = this.bodies.get(id);
       if (!b) continue;
 
-      let tx = deckAnchor.x + b.jitterX;
-      let ty = deckAnchor.y + b.jitterY;
-      let tz = CARD_T * 0.5 + i * CARD_T;
-      let trx = 0;
+      // Stack cards strictly along the deck's tilted local normal (0, -sin(rx), cos(rx))
+      // and apply jitterY along its local tangent (0, cos(rx), sin(rx)) so adjacent
+      // cards stay parallel and never interpenetrate when tilted In-Hand.
+      const stackOffset = CARD_T * 0.5 + i * CARD_T;
+      const sinRx = Math.sin(baseDeckRx);
+      const cosRx = Math.cos(baseDeckRx);
+
+      let tx = baseDeckX + b.jitterX;
+      let ty = baseDeckY - sinRx * stackOffset + b.jitterY * cosRx;
+      let tz = baseDeckZ + cosRx * stackOffset + b.jitterY * sinRx;
+      let trx = baseDeckRx;
       let tryAng = 0;
       let trz = b.jitterRz;
 
-      // Apply shuffle animation offsets
-      if (!this.reducedMotion && (this.shuffleAnim.active || scrubEnergy > 0.04)) {
-        const halfSplit = b.shuffleSide;
-        if (this.shuffleAnim.active) {
+      // Live-depth Cut Seam visualization on resting deck
+      if (this.cutPreview.active && this.handLift < 0.25 && i >= this.cutPreview.splitIndex) {
+        tz += 0.24;
+        tx += this.cutPreview.pullX;
+        trx += 0.05;
+        trz += clamp(this.cutPreview.pullX * 0.06, -0.08, 0.08);
+      }
+
+      // Shuffle animations (Bridge / Gentle / Aggressive / Live Vertical & Two-Handed Scrub)
+      if (!this.reducedMotion && (this.shuffleAnim.active || scrubEnergy > 0.03)) {
+        const side = b.shuffleSide;
+
+        if (isBridge) {
+          // 4-phase true 3D Bridge Shuffle!
+          if (animP < 0.22) {
+            // Phase 1: Split cleanly into left & right halves
+            const u = Math.sin((animP / 0.22) * Math.PI * 0.5);
+            tx += side * u * 1.18;
+            tz += u * 0.26;
+            tryAng += -side * u * 0.22;
+          } else if (animP < 0.52) {
+            // Phase 2: Crisp card-by-card riffle interleave into center overlap
+            const localStart = 0.22 + b.bridgeRank * 0.18;
+            const localU = clamp((animP - localStart) / 0.14, 0, 1);
+            const xDist = lerp(1.18, 0.44, localU);
+            tx += side * xDist;
+            tz += 0.26 + Math.sin(localU * Math.PI) * 0.22;
+            tryAng += -side * lerp(0.22, 0.06, localU);
+          } else if (animP < 0.76) {
+            // Phase 3: The dramatic 3D Bridge Arch!
+            const u = (animP - 0.52) / 0.24;
+            const arch = Math.sin(u * Math.PI * 0.5);
+            tx += side * lerp(0.44, 0.28, arch);
+            // Cards bow up into a tent crest, angling steeply inward
+            tz += 0.26 + arch * (0.48 + (1 - Math.abs(b.bridgeRank - 0.5) * 1.4) * 0.18);
+            tryAng += side * arch * 0.46;
+            trx += arch * 0.08;
+          } else {
+            // Phase 4: Staggered waterfall cascade back into squared stack!
+            const localStart = 0.76 + b.bridgeRank * 0.14;
+            const localU = clamp((animP - localStart) / 0.12, 0, 1);
+            const rem = 1 - localU;
+            tx += side * 0.28 * rem;
+            tz += rem * 0.62 + Math.sin(localU * Math.PI) * 0.12;
+            tryAng += side * 0.46 * rem;
+          }
+        } else if (this.shuffleAnim.active) {
           const intensity = this.shuffleAnim.intensity;
           if (animP < 0.34) {
-            // Part into left/right packets
-            const u = animP / 0.34;
-            const ease = Math.sin(u * Math.PI * 0.5);
-            tx += halfSplit * ease * (0.95 + intensity * 0.42);
-            tz += ease * (0.24 + intensity * 0.16);
-            tryAng += -halfSplit * ease * 0.16;
-            trz += halfSplit * ease * 0.08;
+            const u = Math.sin((animP / 0.34) * Math.PI * 0.5);
+            tx += side * u * (0.95 + intensity * 0.38);
+            ty += this.handLift * side * u * 0.35;
+            tz += u * (0.24 + intensity * 0.16);
+            tryAng += -side * u * 0.16;
+            trz += side * u * 0.08;
           } else if (animP < 0.8) {
-            // Staggered riffle cascade back to center
             const localStart = 0.34 + b.shufflePhaseOffset * 0.24;
             const localU = clamp((animP - localStart) / 0.24, 0, 1);
             const inv = 1 - localU;
             const arc = Math.sin(localU * Math.PI);
-            tx += halfSplit * inv * (0.95 + intensity * 0.42);
-            tz += arc * (0.45 + intensity * 0.28) + inv * 0.18;
-            trx += arc * (isAggro ? 0.22 : 0.11) * (i % 2 === 0 ? 1 : -1);
-            tryAng += -halfSplit * inv * 0.14;
-            trz += halfSplit * inv * 0.07;
+            tx += side * inv * (0.95 + intensity * 0.38);
+            ty += this.handLift * side * inv * 0.35;
+            tz += arc * (0.42 + intensity * 0.28) + inv * 0.16;
+            trx += arc * (isAggro ? 0.2 : 0.1) * (i % 2 === 0 ? 1 : -1);
+            tryAng += -side * inv * 0.14;
+            trz += side * inv * 0.07;
           }
           if (isAggro) {
             const vib = Math.sin(this.time * 48 + i * 0.9) * intensity;
             tx += vib * 0.14;
-            ty += Math.cos(this.time * 41 + i * 1.1) * intensity * 0.1;
+            ty += Math.cos(this.time * 41 + i * 1.1) * intensity * 0.12;
             trz += vib * 0.09;
           }
-        } else if (scrubEnergy > 0.04) {
-          // Live continuous scrubbing across the deck while finger/mouse moves
-          const wave = Math.sin(this.time * 24 + b.shufflePhaseOffset * 6.28);
-          const packetBias = i > deckLen * 0.48 ? 1 : -1;
-          tx += this.shuffleAnim.liveDragOffset * packetBias * (0.48 + scrubEnergy * 0.45);
-          ty += wave * scrubEnergy * 0.14 * packetBias;
-          tz += scrubEnergy * 0.22 * Math.abs(wave);
-          trz += this.shuffleAnim.liveDragOffset * packetBias * 0.12;
-          if (scrubEnergy > 0.55) {
-            tx += Math.sin(this.time * 52 + i) * (scrubEnergy - 0.5) * 0.24;
-            trz += Math.cos(this.time * 46 + i) * (scrubEnergy - 0.5) * 0.15;
+        } else if (scrubEnergy > 0.03) {
+          // Live continuous one-hand vertical / two-hand overhand shuffle feel
+          const packetGroup = i > deckLen * 0.52 ? 1 : i < deckLen * 0.24 ? -1 : (i % 3 === 0 ? 1 : -1);
+          const wave = Math.sin(this.time * (14 + scrubEnergy * 22) + b.shufflePhaseOffset * 6.28);
+          const vertShift = this.shuffleAnim.liveDragY * packetGroup * (0.58 + scrubEnergy * 0.55);
+          const horizShift = this.shuffleAnim.liveDragX * packetGroup * (0.45 + scrubEnergy * 0.42);
+
+          tx += horizShift + packetGroup * scrubEnergy * 0.22 * wave;
+          ty += vertShift + wave * scrubEnergy * 0.28 * packetGroup;
+          tz += scrubEnergy * 0.26 * Math.abs(wave);
+          trx += this.shuffleAnim.liveDragY * packetGroup * 0.12;
+          trz += (this.shuffleAnim.liveDragX * 0.1 + wave * scrubEnergy * 0.09) * packetGroup;
+
+          if (scrubEnergy > 0.5) {
+            const agg = scrubEnergy - 0.5;
+            tx += Math.sin(this.time * 54 + i) * agg * 0.28;
+            ty += Math.cos(this.time * 48 + i) * agg * 0.2;
+            trz += Math.cos(this.time * 44 + i) * agg * 0.18;
           }
         }
       }
@@ -480,19 +645,24 @@ export class DeckPhysicsSim {
 
     // 2. Cut pile (right-side split packet)
     const cutAnchor = this.getCutPileAnchor();
+    const cutBaseX = lerp(cutAnchor.x, handPose.x + 1.1, this.handLift);
+    const cutBaseY = lerp(cutAnchor.y, handPose.y, this.handLift);
     const cutLen = this.model.cutPileIds.length;
+    const cutSinRx = Math.sin(baseDeckRx);
+    const cutCosRx = Math.cos(baseDeckRx);
     for (let i = 0; i < cutLen; i++) {
       const id = this.model.cutPileIds[i];
       const b = this.bodies.get(id);
       if (!b) continue;
 
-      const tx = cutAnchor.x + b.jitterX;
-      const ty = cutAnchor.y + b.jitterY;
-      const tz = CARD_T * 0.5 + i * CARD_T;
+      const stackOffset = CARD_T * 0.5 + i * CARD_T;
+      const tx = cutBaseX + b.jitterX;
+      const ty = cutBaseY - cutSinRx * stackOffset + b.jitterY * cutCosRx;
+      const tz = baseDeckZ + cutCosRx * stackOffset + b.jitterY * cutSinRx;
       b.x = lerp(b.x, tx, alpha);
       b.y = lerp(b.y, ty, alpha);
       b.z = lerp(b.z, tz, alpha);
-      b.rx = lerp(b.rx, 0, alpha);
+      b.rx = lerp(b.rx, baseDeckRx, alpha);
       b.ry = lerpAngle(b.ry, 0, alpha);
       b.rz = lerpAngle(b.rz, b.jitterRz, alpha);
     }
@@ -513,7 +683,7 @@ export class DeckPhysicsSim {
       b.rz = lerpAngle(b.rz, pose.rz, alpha);
     }
 
-    // 4. Mid-air jumping cards (real ballistic flight + bounce + settle)
+    // 4. Mid-air jumping & thrown cards (real ballistic flight down onto table!)
     const { halfW, minY: boundMinY, maxY: boundMaxY } = this.bounds;
     const padX = CARD_W * 0.58;
     const padY = CARD_H * 0.54;
@@ -530,7 +700,6 @@ export class DeckPhysicsSim {
       b.y += b.vy * safeDt;
       b.z += b.vz * safeDt;
 
-      // Soft boundary reflection so jumpers stay on the reading cloth
       if (b.x < -halfW + padX) {
         b.x = -halfW + padX;
         b.vx = Math.abs(b.vx) * 0.45;
@@ -587,7 +756,7 @@ export class DeckPhysicsSim {
       }
     }
 
-    // 5. Held card (responsive pointer follow with subtle velocity tilt)
+    // 5. Held card (responsive pointer follow with velocity tilt)
     if (this.model.heldCardId) {
       const b = this.bodies.get(this.model.heldCardId);
       const card = this.model.getCard(this.model.heldCardId);
@@ -641,17 +810,13 @@ export class DeckPhysicsSim {
     }
   }
 
-  /**
-   * Returns all card bodies ordered for drawing (lowest Z first for translucent shadows).
-   */
   getAllBodies() {
     return Array.from(this.bodies.values());
   }
 
-  /**
-   * Snap bodies cleanly on full deck reset.
-   */
   resetBodies() {
+    this.viewMode = 'table';
+    this.clearCutPreview();
     this.shuffleAnim.active = false;
     this.shuffleAnim.elapsed = 0;
     this.shuffleAnim.intensity = 0;
@@ -665,6 +830,7 @@ export class DeckPhysicsSim {
       b.flipping = false;
       b.vx = b.vy = b.vz = 0;
       if (this.reducedMotion) {
+        this.handLift = 0;
         b.x = this.bounds.deckHomeX + b.jitterX;
         b.y = this.bounds.deckHomeY + b.jitterY;
         b.z = CARD_T * 0.5 + i * CARD_T;
