@@ -3,7 +3,7 @@
 Status: **Milestone 1 + In-Hand / Bridge / Live-Depth Cut / Table Pan-Zoom upgrade implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `64135612cc953688a55c4baa97f1e6f9401d5a5d` (`fix(card-engine): full-screen In-Hand mode and speed-calibrated shuffle gestures`)
+Last code commit: `fa2d4b5a86f1f4a8ab86f9265ebbf651e8453671` (`feat(card-engine): organic Poisson jumper slip model and near-slip peeks`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
@@ -25,7 +25,7 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
 - **Unified tactile input, phone motion, and accessibility:**
   - `public/cards-prototype/input/gesture-controller.js` — unified Pointer Events (`touch-action: none`):
     - **Table View:** two-finger **pinch-to-zoom** + **pan** (desktop: scroll wheel zoom, drag empty velvet or right-drag to pan, `+`/`-`/`0`); single tap deck to **Pick Up** into In-Hand view; double-tap deck to quick-draw; press & hold resting deck (~220ms) + slide up/down for **live 3D depth-cut** + pull sideways to split; pull off top to draw/place; single touch on table cards to drag, tap to flip, drag onto deck to return, `Shift`+drag / `Q`/`E` / selection buttons to rotate.
-    - **In-Hand View (full-screen handheld mode):** immersive hero framing with edge vignette and minimal 4-pill floating bar (`Set Down · Bridge · Fan · Throw`). Swiping up & down **anywhere on screen** (one thumb or two hands) shuffles continuously by **speed** (not distance): slow (`< 1150 px/s` or `< 3` reversals) stays calm with 0% jumpers; moderate-to-fast ramps jumper pace smoothly down onto the table. Fast deliberate sideways flick, double-tap on the deck, or **Throw** tosses the top card down onto the table. Stationary tap outside the deck (or **Set Down** / `Esc`) sets the deck down.
+    - **In-Hand View (full-screen handheld mode):** immersive hero framing centered directly on the lifted 3D stack (zero top/bottom cropping across `1280×720` desktop and `375×667` short iPhone Safari) with edge vignette and minimal 4-pill floating bar (`Set Down · Bridge · Fan · Throw`). Swiping up & down **anywhere on screen** (one thumb or two hands) uses a spike-free 350ms rolling-window speed + reversal-rate tracker: slow (`< ~1200 px/s` or `< 2` reversals) stays calm with 0% jumpers; moderate-to-fast enters an organic memoryless (Poisson) slip model (~1 jumper every 5–7s at moderate pace, gently rising to ~2.5–4s at fast agitation, with occasional clinging pairs of 2, subtle near-slip card peeks, and a randomized 1.35–2.75s breather after any jump). Fast deliberate horizontal flick, double-tap on the deck, or **Throw** tosses the top card down onto the table. Stationary tap outside the deck (or **Set Down** / `Esc`) sets the deck down.
     - **Bridge Shuffle:** two-finger double-tap anywhere (or **Bridge** / `B`).
     - Full keyboard shortcuts (`H`/`P`, `B`, `S`, `Shift+S`/`A`, `T`, `C`, `F`, `←`/`→`, `D`, `Space`/`Enter`, `Q`/`E`, `+`/`-`/`0`, `G`, `R`, `Esc`).
   - `public/cards-prototype/input/motion-sensor.js` — opt-in `DeviceMotionEvent` shake controller (handles iOS 13+ `requestPermission()` on explicit button tap, high-pass gravity filter, gentle vs aggressive shake thresholds, graceful fallback when unavailable or denied).
@@ -48,7 +48,7 @@ Open:
 - Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
 - Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
 
-Exact verification results recorded on commit `6413561` (plus full viewport pass on `9683d4f`):
+Exact verification results recorded on commit `fa2d4b5` (plus full viewport pass on `9683d4f` and framing pass on `e8aa986`):
 1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **9/9 passed (0 failed)**, HTTP 200, zero console/page errors:
    - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
    - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
