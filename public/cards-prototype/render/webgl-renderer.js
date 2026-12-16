@@ -164,7 +164,7 @@ const VERT_SRC = `
   void main() {
     vec4 wp = uModel * vec4(aPos, 1.0);
     vWorldPos = wp.xyz;
-    vNormal = normalize(mat3(uModel) * aNormal);
+    vNormal = normalize((uModel * vec4(aNormal, 0.0)).xyz);
     vUv = aUv;
     gl_Position = uViewProj * wp;
   }
@@ -272,13 +272,13 @@ export class WebGLDeckRenderer {
     this.model = deckModel;
     this.sim = physicsSim;
 
-    const gl = canvas.getContext('webgl', {
-      antialias: true,
-      alpha: false,
-      powerPreference: 'high-performance',
-    });
+    const gl =
+      canvas.getContext('webgl', { antialias: true, alpha: false }) ||
+      canvas.getContext('webgl', { antialias: false }) ||
+      canvas.getContext('experimental-webgl') ||
+      canvas.getContext('webgl2');
     if (!gl) {
-      throw new Error('WebGL is unavailable in this browser.');
+      throw new Error('WebGL context unavailable in this browser.');
     }
     this.gl = gl;
 
@@ -599,8 +599,12 @@ export class WebGLDeckRenderer {
     const effPanX = panX * (1 - focusLift);
     const effPanY = panY * (1 - focusLift);
 
-    const handPose = this.sim.getInHandPose();
-    const inspectPose = this.sim.getInspectCardPose();
+    const handPose = typeof this.sim.getInHandPose === 'function'
+      ? this.sim.getInHandPose()
+      : { x: 0, y: 0, z: 3.0, rx: 0.24 };
+    const inspectPose = typeof this.sim.getInspectCardPose === 'function'
+      ? this.sim.getInspectCardPose()
+      : { x: 0, y: 0, z: 3.1, rx: 0.25 };
     const subjectZ =
       inspectLift > handLift ? inspectPose.z + 0.04 : handPose.z + 0.38;
 
