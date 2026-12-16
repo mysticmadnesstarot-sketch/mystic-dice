@@ -684,38 +684,24 @@ export class WebGLDeckRenderer {
   }
 
   _applyCameraMatrix(zoom, panX, panY, handLift, inspectLift = 0) {
-    // Either holding the deck In-Hand OR holding a single card close up smoothly
-    // frames the held subject in centered full-screen focus while keeping the table below.
+    // Grounded real-world optics: keep the camera nearly stationary over the table
+    // (only a gentle ~6% breathing zoom) while lifting the held deck or held card
+    // physically up along the camera sightline into the foreground!
     const focusLift = Math.max(handLift, inspectLift);
-    const effZoom = zoom + (1 - zoom) * focusLift;
-    const effPanX = panX * (1 - focusLift);
-    const effPanY = panY * (1 - focusLift);
 
-    const handPose = typeof this.sim.getInHandPose === 'function'
-      ? this.sim.getInHandPose()
-      : { x: 0, y: 0, z: 3.0, rx: 0.24 };
-    const inspectPose = typeof this.sim.getInspectCardPose === 'function'
-      ? this.sim.getInspectCardPose()
-      : { x: 0, y: 0, z: 3.1, rx: 0.25 };
-    const subjectZ =
-      inspectLift > handLift ? inspectPose.z + 0.04 : handPose.z + 0.38;
+    // Subtle, natural settle toward default pan/zoom only when picking up the whole deck;
+    // when holding a single card, keep your Table View almost untouched in the background.
+    const camSettle = handLift * 0.55 + inspectLift * 0.18;
+    const effZoom = zoom + (1 - zoom) * camSettle;
+    const effPanX = panX * (1 - camSettle);
+    const effPanY = panY * (1 - camSettle);
 
-    const tableDist = this.baseDist / effZoom;
-    const inspectZoom = (this.sim.inspectOrbit && this.sim.inspectOrbit.zoom) || 1;
-    const closeDist =
-      inspectLift > handLift
-        ? Math.max(6.8, 2.35 / (0.689 * Math.max(0.42, this.aspect))) / inspectZoom
-        : Math.max(7.9, 2.55 / (0.689 * Math.max(0.42, this.aspect)));
-    const dist = tableDist + (closeDist - tableDist) * focusLift;
-
-    const focusPitch =
-      inspectLift > handLift
-        ? this.isPortrait ? 0.26 : 0.28
-        : this.isPortrait ? 0.32 : 0.36;
-    const pitch = this.basePitch * (1 - focusLift) + focusPitch * focusLift;
+    // Gentle ~6% natural camera nudge (never a jarring background zoom!)
+    const dist = (this.baseDist / effZoom) * (1 - 0.06 * focusLift);
+    const pitch = this.basePitch;
     const targetX = effPanX;
-    const targetY = (this.baseTargetY + effPanY) * (1 - focusLift) + -0.10 * focusLift;
-    const targetZ = subjectZ * focusLift;
+    const targetY = this.baseTargetY + effPanY;
+    const targetZ = 0;
 
     this.eyePos = [
       targetX,
@@ -723,6 +709,41 @@ export class WebGLDeckRenderer {
       targetZ + Math.cos(pitch) * dist,
     ];
     this.lookTarget = [targetX, targetY, targetZ];
+
+    // Place held deck / held card directly along the camera sightline so it always
+    // fills the exact comfortable foreground proportion while the table stays calm below!
+    let fx = this.lookTarget[0] - this.eyePos[0];
+    let fy = this.lookTarget[1] - this.eyePos[1];
+    let fz = this.lookTarget[2] - this.eyePos[2];
+    const fLen = Math.hypot(fx, fy, fz) || 1;
+    fx /= fLen; fy /= fLen; fz /= fLen;
+
+    const inspectZoom = (this.sim.inspectOrbit && this.sim.inspectOrbit.zoom) || 1;
+    const aspectSafe = Math.max(0.42, this.aspect);
+
+    // Desired distance from eye for consistent viewport proportion regardless of table zoom
+    const handEyeDist = Math.min(dist * 0.82, Math.max(7.2, 2.55 / (0.689 * aspectSafe)));
+    const inspectEyeDist = Math.min(
+      dist * 0.85,
+      Math.max(2.6, Math.max(6.2, 2.30 / (0.689 * aspectSafe)) / inspectZoom)
+    );
+
+    // Subtle upward/screen-center balance so bottom pills never crowd the held object
+    const inHandPose = {
+      x: this.eyePos[0] + fx * handEyeDist,
+      y: this.eyePos[1] + fy * handEyeDist + 0.06,
+      z: Math.max(1.8, this.eyePos[2] + fz * handEyeDist - 0.36),
+      rx: pitch * 0.72,
+    };
+    const inspectPose = {
+      x: this.eyePos[0] + fx * inspectEyeDist,
+      y: this.eyePos[1] + fy * inspectEyeDist + 0.04,
+      z: Math.max(1.8, this.eyePos[2] + fz * inspectEyeDist),
+      rx: pitch * 0.82,
+    };
+    if (typeof this.sim.setHeroPoses === 'function') {
+      this.sim.setHeroPoses({ inHand: inHandPose, inspect: inspectPose });
+    }
 
     const proj = mat4Perspective(this.fovRad, this.aspect, 0.5, 95);
     const view = mat4LookAt(this.eyePos, this.lookTarget, [0, 1, 0]);

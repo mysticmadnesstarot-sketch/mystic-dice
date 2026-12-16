@@ -127,6 +127,13 @@ export class DeckPhysicsSim {
       maxY: 8.5,
     };
 
+    // Dynamic foreground hero poses computed along the camera sightline so held cards
+    // and the held deck physically lift toward the viewer without zooming the background table!
+    this.heroPoses = {
+      inHand: { x: 0, y: -1.1, z: 3.4, rx: 0.36 },
+      inspect: { x: 0, y: -1.6, z: 4.5, rx: 0.36 },
+    };
+
     // Dynamic default-view bounds updated by renderer whenever viewport resizes
     this.bounds = {
       halfW: 5.8,
@@ -389,29 +396,24 @@ export class DeckPhysicsSim {
     return Boolean(this.inspectedCardId);
   }
 
-  /**
-   * World pose for a single table card held close up for reading/inspection.
-   */
-  getInspectCardPose() {
-    return {
-      x: 0,
-      y: 0,
-      z: this.bounds.isPortrait ? 3.25 : 2.95,
-      rx: this.bounds.isPortrait ? 0.24 : 0.28,
-    };
+  setHeroPoses({ inHand, inspect }) {
+    if (inHand) this.heroPoses.inHand = inHand;
+    if (inspect) this.heroPoses.inspect = inspect;
   }
 
   /**
-   * Returns the world anchor where the held deck floats in full-screen In-Hand view,
-   * centered cleanly with generous headroom on both desktop and mobile viewports.
+   * World pose for a single table card lifted high into foreground for 3D inspection.
+   */
+  getInspectCardPose() {
+    return this.heroPoses.inspect;
+  }
+
+  /**
+   * World pose where the held deck floats high in foreground In-Hand view,
+   * lifted toward the viewer while the table remains calm and un-zoomed below.
    */
   getInHandPose() {
-    return {
-      x: 0,
-      y: 0,
-      z: this.bounds.isPortrait ? 3.1 : 2.8,
-      rx: this.bounds.isPortrait ? 0.22 : 0.26,
-    };
+    return this.heroPoses.inHand;
   }
 
   setCutPreview({ active, splitIndex, pullX = 0 }) {
