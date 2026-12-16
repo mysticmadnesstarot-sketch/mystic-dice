@@ -1,12 +1,12 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=32';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=32';
-import { getSpreadById } from './data/spreads.js?v=32';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=32';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=32';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=32';
-import { DeckGestureController } from './input/gesture-controller.js?v=32';
-import { MotionShakeController } from './input/motion-sensor.js?v=32';
-import { CardAudioEngine } from './audio/card-audio.js?v=32';
+import { loadDeckManifest } from './data/deck-registry.js?v=33';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=33';
+import { getSpreadById } from './data/spreads.js?v=33';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=33';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=33';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=33';
+import { DeckGestureController } from './input/gesture-controller.js?v=33';
+import { MotionShakeController } from './input/motion-sensor.js?v=33';
+import { CardAudioEngine } from './audio/card-audio.js?v=33';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -527,12 +527,8 @@ async function initPrototype() {
 
     btnFabActions.classList.toggle('is-active', s.isCutOpen || s.isFanned);
     btnDraw.classList.toggle('is-active', activeSpreadId !== 'free');
-    btnActiveSpread.addEventListener('click', () => {
-    setOpenTray(null);
-    actions.selectSpread('free');
-  });
 
-  for (const btn of spreadButtons) {
+    for (const btn of spreadButtons) {
       btn.classList.toggle('is-active', btn.dataset.spread === activeSpreadId);
     }
 
@@ -788,6 +784,7 @@ async function initPrototype() {
       }
       if (res.jumperIds.length > 0) {
         sim.launchJumpers(res.jumperIds, res.intensity);
+        sim.pulseJumperAurora();
         audio.playCardThrow();
         const label =
           res.jumperIds.length === 1
@@ -1374,7 +1371,7 @@ async function initPrototype() {
     const energy = sim.getShuffleIntensity();
     const jumperZone = sim.shuffleAnim.jumperZone || 0;
     const auroraPulse = sim.shuffleAnim.auroraPulse || 0;
-    const inJumperState = sim.isInHand && (jumperZone >= 0.08 || auroraPulse > 0.05);
+    const inJumperState = (sim.isInHand && jumperZone >= 0.08) || auroraPulse > 0.05;
     const showCalmShuffleCue =
       sim.isInHand &&
       sim.shuffleAnim.calmInHandScrub &&

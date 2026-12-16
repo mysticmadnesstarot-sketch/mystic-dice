@@ -694,7 +694,8 @@ export class DeckGestureController {
         }
 
         // Rubbing back & forth on the resting deck (or upward rub) seamlessly lifts into In-Hand
-        // and starts calm shuffling immediately — skipping the extra tap, with no jumpers!
+        // and starts shuffling immediately — staying calm (0% jumpers) when steady, while
+        // speeding up or getting messy seamlessly blooms the aurora and pops jumpers!
         const isRubbingDeck =
           !this.model.isCutOpen &&
           this.model.deckIds.length >= 2 &&
@@ -727,14 +728,14 @@ export class DeckGestureController {
             smoothedSpeed: 400,
             lastBurstTs: 0,
             lastCheckTs: now,
-            nextJumperAllowedTs: now + 999999,
-            suppressJumpers: true,
+            nextJumperAllowedTs: now + 380,
+            suppressJumpers: false,
             autoSetDownOnRelease: true,
             isShuffling: true,
             shuffledDuringDrag: false,
           };
           this.model.setShuffleActive(true);
-          this.sim.setLiveScrub(0, 0.28, 0.25, ax, ay);
+          this.sim.setLiveScrub(0, 0.28, 0.25, ax, ay, { jumperZone: 0, calmInHand: true });
           this.canvas.style.cursor = 'ns-resize';
           return;
         }
