@@ -110,38 +110,113 @@ async function visitorKey(ip) {
   return new Date().toISOString().slice(0, 10) + '/' + [...new Uint8Array(h)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export default async (req, context) => {
-  if (req.method === 'GET') {
-    const host = new URL(req.url).hostname;
-    const limit = AI_LIMIT;
-    let used = 0;
-    try { used = Number(await getStore({ name: 'reading-limits', consistency: 'strong' }).get((host.startsWith('test-preview.') ? 'preview:' : '') + await visitorKey(context.ip))) || 0; } catch {
-      return Response.json({ error: 'Reading count unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
-    }
-    return Response.json({ limit, left: Math.max(0, limit - used) }, { headers: { 'Cache-Control': 'no-store' } });
+const BONUS_READINGS = 3;
+const bonusKey = k => 'welcome-bonus:' + k;
+const validEmail = e => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i.test(e);
+const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+async function allowance(store, k) {
+  const used = Number(await store.get(k)) || 0;
+  const claimed = Boolean(await store.get(bonusKey(k)));
+  const limit = AI_LIMIT + (claimed ? BONUS_READINGS : 0);
+  return { used, claimed, limit, left: Math.max(0, limit - used), bonusEligible: !claimed && used >= AI_LIMIT };
+}
+const publicAllowance = a => ({ limit: a.limit, left: a.left, bonusEligible: a.bonusEligible });
+async function claimWelcomeBonus(body, store, k, a) {
+  const email = String(body.email || '').trim().toLowerCase();
+  if (email.length > 254 || !validEmail(email)) return json({ error: 'Please enter a valid email address.' }, 400);
+  if (!Netlify.env.get('ANTHROPIC_API_KEY')) return json({ error: 'Reading service is unavailable. Please try again later.' }, 503);
+  if (a.claimed) return a.left > 0 ? json({ ...publicAllowance(a), claimed: true }) : json({ ...publicAllowance(a), error: 'Your readings return tomorrow.' }, 409);
+  if (!a.bonusEligible) return json({ ...publicAllowance(a), error: 'Use your daily readings first.' }, 409);
+  const emails = getStore({ name: k.startsWith('preview:') ? 'preview-emails' : 'emails', consistency: 'strong' });
+  const existing = JSON.parse((await emails.get(email)) || 'null');
+  const now = new Date().toISOString();
+  // An existing claim may be retried only for the same visitor and UTC day
+  // (e.g. when storing the daily allowance failed after storing the email).
+  if (existing?.bonusClaimedAt && existing.bonusClaimKey !== k) {
+    return json({ ...publicAllowance(a), alreadyClaimed: true, error: 'This email has already received its welcome readings.' }, 409);
   }
-  if (req.method !== 'POST') return new Response('', { status: 405 });
+  const record = existing || { email, first: now, optin: false, photos: 0 };
+  record.last = now;
+  if (body.optin === true) { record.optin = true; if (!record.optinAt) record.optinAt = now; }
+  record.bonusClaimedAt ||= now;
+  record.bonusClaimKey = k;
+  await emails.set(email, JSON.stringify(record));
+  await store.set(bonusKey(k), '1');
+  return json({ limit: AI_LIMIT + BONUS_READINGS, left: Math.max(0, AI_LIMIT + BONUS_READINGS - a.used), bonusEligible: false, claimed: true });
+}
+// Owner-only tester control. The private key is a Cloudflare/Netlify secret,
+// never embedded in browser code. A signed, HttpOnly cookie remembers authorization.
+const OWNER_COOKIE = 'mmtc_owner_reset';
+const OWNER_TTL = 30 * 86400;
+const ownerKey = () => String(Netlify.env.get('OWNER_RESET_KEY') || '');
+const ownerEmail = () => String(Netlify.env.get('OWNER_RESET_EMAIL') || 'mysticmadnesstarot@gmail.com').trim().toLowerCase();
+const hex = b => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function secureEqual(a,b) {
+  const [ah,bh] = await Promise.all([a,b].map(x=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(x))));
+  let diff=0; for(let i=0;i<32;i++)diff|=new Uint8Array(ah)[i]^new Uint8Array(bh)[i]; return diff===0;
+}
+async function ownerSign(value) {
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(ownerKey()),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  return hex(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode('mmtc-owner-reset-v1:'+value)));
+}
+async function isOwner(req) {
+  if(ownerKey().length<24)return false;
+  const token=(req.headers.get('cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(OWNER_COOKIE+'='))?.slice(OWNER_COOKIE.length+1)||'';
+  const [expire,sig,extra]=token.split('.');
+  if(extra||!/^\d{10}$/.test(expire||'')||!/^\w{64}$/.test(sig||'')||Number(expire)<=Math.floor(Date.now()/1000))return false;
+  return secureEqual(sig,await ownerSign(expire));
+}
+async function unlockOwner(req,body) {
+  const origin=req.headers.get('origin');
+  if(origin&&origin!==new URL(req.url).origin)return json({error:'Not authorized.'},403);
+  if(ownerKey().length<24)return json({error:'Owner access has not been configured.'},503);
+  const email=String(body.email||'').trim().toLowerCase(),pass=String(body.passcode||'');
+  if(email!==ownerEmail()||pass.length>512||!(await secureEqual(pass,ownerKey())))return json({error:'Owner email or access code is incorrect.'},403);
+  const exp=String(Math.floor(Date.now()/1000)+OWNER_TTL),signature=await ownerSign(exp);
+  return Response.json({owner:true},{headers:{'Cache-Control':'no-store','Set-Cookie':OWNER_COOKIE+'='+exp+'.'+signature+'; Path=/; Max-Age='+OWNER_TTL+'; HttpOnly; Secure; SameSite=Strict'}});
+}
+export default async (req, context) => {
+  if (req.method !== 'GET' && req.method !== 'POST') return new Response('', { status: 405 });
+  const host = new URL(req.url).hostname;
+  // Preview and production retain separate daily counters and claim markers.
+  const prefix = host.startsWith('test-preview.') || host.endsWith('.pages.dev') && host !== 'mystic-dice.pages.dev' ? 'preview:' : '';
+  let store, k, a, owner = false;
+  try {
+    owner = await isOwner(req);
+    store = getStore({ name: 'reading-limits', consistency: 'strong' });
+    k = prefix + await visitorKey(owner ? 'owner:' + ownerEmail() : context.ip);
+    a = await allowance(store, k);
+  } catch {
+    return json({ error: 'Reading count unavailable. Please try again later.' }, 503);
+  }
+  if (req.method === 'GET') return json({ ...publicAllowance(a), owner });
+  let body;
+  try { body = await req.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+  if (!body || typeof body !== 'object') return json({ error: 'Invalid request.' }, 400);
+  if (body.action === 'owner-unlock') return unlockOwner(req,body);
+  if (body.action === 'owner-reset') {
+    const origin=req.headers.get('origin');
+    if ((origin&&origin!==new URL(req.url).origin)||!owner) return json({ error: 'Not authorized.' }, 403);
+    try { await store.set(k, '0'); return json({ ...publicAllowance({ ...a, used:0,left:a.limit,bonusEligible:false }), owner:true }); }
+    catch { return json({ error: 'Could not reset readings. Please try again.' }, 503); }
+  }
+  if (body.action === 'claim-welcome-bonus') {
+    try { return await claimWelcomeBonus(body, store, k, a); }
+    catch { return json({ error: 'Could not unlock your readings. Please try again.' }, 503); }
+  }
   let c;
-  try { c = clean(await req.json()); } catch { return new Response('', { status: 400 }); }
+  try { c = clean(body); } catch { return new Response('', { status: 400 }); }
   if (!c.sections.length) return new Response('', { status: 400 });
   const key = Netlify.env.get('ANTHROPIC_API_KEY');
-  // Preview uses the normal allowance, with a separate counter from the live site.
-  let host = '';
-  try { host = new URL(req.url).hostname; } catch {}
-  const AI_PER_DAY = AI_LIMIT;
-  let store = null, k = null, used = 0;
-  try { store = getStore({ name: 'reading-limits', consistency: 'strong' }); k = (host.startsWith('test-preview.') ? 'preview:' : '') + await visitorKey(context.ip); used = Number(await store.get(k)) || 0; } catch { store = null; }
-  if (key && used < AI_PER_DAY) {
+  if (key && a.used < a.limit) {
     try {
       let reading;
       try { reading = await aiReading(c, key); } catch { reading = await aiReading(c, key); }
-      if (store) { try { await store.set(k, String(used + 1)); } catch {} }
-      return Response.json({ mode: 'ai', limit: AI_PER_DAY, left: Math.max(0, AI_PER_DAY - used - 1), reading });
+      await store.set(k, String(a.used + 1));
+      const left = Math.max(0, a.limit - a.used - 1);
+      return json({ mode: 'ai', limit: a.limit, left, bonusEligible: !a.claimed && left === 0, reading });
     } catch {}
   }
-  return Response.json({ mode: 'library', reason: key && used >= AI_PER_DAY ? 'limit' : 'unavailable', limit: AI_PER_DAY, left: Math.max(0, AI_PER_DAY - used), reading: libraryReading(c) });
+  return json({ mode: 'library', reason: key && a.used >= a.limit ? 'limit' : 'unavailable', ...publicAllowance(a), reading: libraryReading(c) });
 };
-
 export const config = { path: '/api/reading' };
-
-
