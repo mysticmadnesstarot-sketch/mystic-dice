@@ -1,11 +1,12 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=25';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=25';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=25';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=25';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=25';
-import { DeckGestureController } from './input/gesture-controller.js?v=25';
-import { MotionShakeController } from './input/motion-sensor.js?v=25';
-import { CardAudioEngine } from './audio/card-audio.js?v=25';
+import { loadDeckManifest } from './data/deck-registry.js?v=26';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=26';
+import { getSpreadById } from './data/spreads.js?v=26';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=26';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=26';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=26';
+import { DeckGestureController } from './input/gesture-controller.js?v=26';
+import { MotionShakeController } from './input/motion-sensor.js?v=26';
+import { CardAudioEngine } from './audio/card-audio.js?v=26';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -19,8 +20,12 @@ async function initPrototype() {
 
   const fabCluster = document.getElementById('fab-cluster');
   const btnFabActions = document.getElementById('btn-fab-actions');
+  const traySpreads = document.getElementById('tray-spreads');
+  const spreadButtons = Array.from(traySpreads.querySelectorAll('[data-spread]'));
   const trayActions = document.getElementById('tray-actions');
   const trayGather = document.getElementById('tray-gather');
+
+  let activeSpreadId = 'free';
 
   const btnHand = document.getElementById('btn-hand');
   const labelHand = document.getElementById('label-hand');
@@ -144,7 +149,7 @@ async function initPrototype() {
     }
   }
 
-  let openTray = null; // 'actions' | 'gather' | null
+  let openTray = null; // 'spreads' | 'actions' | 'gather' | null
 
   function clearTrayHover(trayEl) {
     if (!trayEl) return;
@@ -153,13 +158,18 @@ async function initPrototype() {
 
   function setOpenTray(which) {
     openTray = which;
+    const spreadsOpen = which === 'spreads';
     const actionsOpen = which === 'actions';
     const gatherOpen = which === 'gather';
+    traySpreads.hidden = !spreadsOpen;
     trayActions.hidden = !actionsOpen;
     trayGather.hidden = !gatherOpen;
+    btnDraw.classList.toggle('is-open', spreadsOpen);
+    btnDraw.setAttribute('aria-expanded', String(spreadsOpen));
     btnFabActions.classList.toggle('is-open', actionsOpen);
     btnFabActions.setAttribute('aria-expanded', String(actionsOpen));
     btnGather.classList.toggle('is-open', gatherOpen);
+    if (!spreadsOpen) clearTrayHover(traySpreads);
     if (!actionsOpen) clearTrayHover(trayActions);
     if (!gatherOpen) clearTrayHover(trayGather);
     if (which) toastEl.classList.add('faded');
@@ -511,9 +521,18 @@ async function initPrototype() {
     btnFan.classList.toggle('is-active', s.isFanned);
 
     btnFabActions.classList.toggle('is-active', s.isCutOpen || s.isFanned);
+    btnDraw.classList.toggle('is-active', activeSpreadId !== 'free');
+    for (const btn of spreadButtons) {
+      btn.classList.toggle('is-active', btn.dataset.spread === activeSpreadId);
+    }
 
-    btnDraw.setAttribute('aria-label', sim.isInHand ? 'Throw top card down' : 'Draw top card');
-    btnDraw.title = sim.isInHand ? 'Throw top card onto table (T)' : 'Draw top card onto table (D)';
+    btnDraw.setAttribute(
+      'aria-label',
+      sim.isInHand ? 'Throw top card down (hold for Spreads)' : 'Draw top card (press and hold for Spreads)'
+    );
+    btnDraw.title = sim.isInHand
+      ? 'Tap to throw card — press & hold for Spreads (T)'
+      : 'Tap to pull card — press & hold for Spreads (D)';
 
     btnGather.setAttribute(
       'aria-label',
@@ -527,11 +546,13 @@ async function initPrototype() {
     const inspected = sim.isInspectingCard ? model.getCard(sim.inspectedCardId) : null;
     if (inspected && inspected.zone === CARD_ZONES.ON_TABLE) {
       selectionBar.hidden = false;
+      const posLabel = sim.getCardSpreadLabel(inspected.id);
+      const posTag = posLabel ? ` · ${posLabel}` : '';
       const orient = inspected.faceUp ? (inspected.reversed ? ' · Reversed' : '') : ' · Face-down';
       const jumpTag = inspected.jumperOrigin ? ' ★' : '';
       selectionLabel.textContent = inspected.faceUp
-        ? `${inspected.name}${orient}${jumpTag}`
-        : `Held card${orient}${jumpTag}`;
+        ? `${inspected.name}${orient}${posTag}${jumpTag}`
+        : `Held card${posTag}${orient}${jumpTag}`;
       btnSelHold.textContent = 'Put Down';
       toastEl.classList.add('faded');
       toastVisible = false;
@@ -554,6 +575,9 @@ async function initPrototype() {
       model = new DeckModel(deckManifest);
       sim = new DeckPhysicsSim(model);
       sim.setReducedMotion(reducedMotion);
+      if (activeSpreadId !== 'free') {
+        sim.setActiveSpread(getSpreadById(activeSpreadId));
+      }
       if (wasInHand) sim.setViewMode('in-hand');
 
       renderer.setDeck(model, sim);
@@ -576,6 +600,22 @@ async function initPrototype() {
   const actions = {
     switchDeck,
 
+    selectSpread(spreadId) {
+      const spread = getSpreadById(spreadId);
+      activeSpreadId = spread.id;
+      sim.setActiveSpread(spread);
+      if (!sim.isInHand) {
+        renderer.frameSpread(spread);
+      }
+      audio.playCardSlide(0.4);
+      const hint =
+        spread.slots.length > 0
+          ? `${spread.name} (${spread.slots.length} cards) — pull, flick, or shuffle jumpers to fill`
+          : 'Free Table — place cards anywhere on the velvet';
+      showToast(hint, 2800);
+      updateHud();
+    },
+
     setViewMode(mode) {
       if (mode === 'in-hand') {
         if (model.getRemainingDeckCount() === 0) {
@@ -591,6 +631,9 @@ async function initPrototype() {
         }
       } else {
         sim.setViewMode('table');
+        if (activeSpreadId !== 'free') {
+          renderer.frameSpread(getSpreadById(activeSpreadId));
+        }
         holdCoachDuringMotion(420);
         audio.playDeckPickOrSet(false);
         if (!isOnboardingActive()) {
@@ -893,6 +936,7 @@ async function initPrototype() {
       sim.setInspectedCard(null);
       const count = model.gatherAllToDeck();
       sim.setHoveredFanIndex(-1);
+      sim.syncSpreadAssignments();
       completeOnboarding('gather');
       holdCoachDuringMotion(520);
       if (!isOnboardingActive()) {
@@ -904,7 +948,8 @@ async function initPrototype() {
     resetDeck() {
       const count = model.resetDeck();
       sim.resetBodies();
-      renderer.resetCamera();
+      sim.syncSpreadAssignments();
+      renderer.frameSpread(getSpreadById(activeSpreadId));
       showToast(`Reset and reassembled full ${count}-card deck`);
       updateHud();
     },
@@ -1084,6 +1129,22 @@ async function initPrototype() {
   }
 
   bindHoldTrayFab({
+    buttonEl: btnDraw,
+    trayName: 'spreads',
+    trayEl: traySpreads,
+    holdMs: 190,
+    allowHold: () => true,
+    onQuickTap: () => {
+      if (openTray === 'spreads') {
+        setOpenTray(null);
+      } else {
+        setOpenTray(null);
+        actions.drawTopCard();
+      }
+    },
+  });
+
+  bindHoldTrayFab({
     buttonEl: btnFabActions,
     trayName: 'actions',
     trayEl: trayActions,
@@ -1130,6 +1191,10 @@ async function initPrototype() {
     fn();
   };
 
+  for (const btn of spreadButtons) {
+    btn.addEventListener('click', runTrayAction(() => actions.selectSpread(btn.dataset.spread)));
+  }
+
   btnHand.addEventListener('click', runTrayAction(() =>
     actions.setViewMode(sim.isInHand ? 'table' : 'in-hand')
   ));
@@ -1138,10 +1203,6 @@ async function initPrototype() {
   btnCut.addEventListener('click', runTrayAction(() => actions.cutOrRejoin(0.5)));
   btnFan.addEventListener('click', runTrayAction(() => actions.toggleFan()));
   btnReset.addEventListener('click', runTrayAction(() => actions.resetDeck()));
-  btnDraw.addEventListener('click', () => {
-    setOpenTray(null);
-    actions.drawTopCard();
-  });
 
   btnSound.addEventListener('click', () => {
     const on = audio.toggle();

@@ -1037,12 +1037,17 @@ body {
   z-index: 16;
 }
 
-#fab-slot-actions .fab-tray {
+#fab-slot-actions .fab-tray,
+#fab-slot-draw .fab-tray {
   left: 50%;
   right: auto;
   transform: translateX(-50%);
   transform-origin: bottom center;
   animation-name: tray-unfold-center;
+}
+
+#fab-slot-draw .fab-tray {
+  min-width: 164px;
 }
 
 .fab-tray[hidden] {

@@ -183,6 +183,11 @@ export class DeckPhysicsSim {
     this.heldTarget = { x: 0, y: 0, z: 0.7 };
     this.heldVelocity = { x: 0, y: 0 };
 
+    // Active tarot spread template & slot-to-card assignments
+    this.activeSpread = null;
+    this.spreadAssignments = new Map(); // slotIndex -> cardId
+    this.cardSpreadLabels = new Map();  // cardId -> slot label
+
     // Time accumulator
     this.time = 0;
 
@@ -681,9 +686,14 @@ export class DeckPhysicsSim {
     const card = this.model.getCard(cardId);
     if (!body || !card) return;
 
-    const landing = spot || this.chooseTableLandingSpot({ isJumper: false });
+    const spreadSlot = !spot ? this.claimNextSpreadSlot(cardId) : null;
+    const landing = spot || spreadSlot || this.chooseTableLandingSpot({ isJumper: false });
     body.tableX = landing.x;
     body.tableY = landing.y;
+    if (spreadSlot && spreadSlot.rot) {
+      const baseRot = card.reversed ? Math.PI : 0;
+      card.tableRotation = ((baseRot + spreadSlot.rot) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    }
     body.flipping = card.faceUp;
     body.flipProgress = 0;
   }
@@ -706,11 +716,14 @@ export class DeckPhysicsSim {
     const startY = lerp(anchor.y, handPose.y, lift);
     const startZ = lerp(deckTopZ, handPose.z + deckTopZ * 0.6, lift);
 
-    const landing = this.chooseTableLandingSpot({
-      isJumper: false,
-      biasX: clamp(dirX, -1, 1),
-      biasY: clamp(dirY, -1, 1),
-    });
+    const spreadSlot = this.claimNextSpreadSlot(cardId);
+    const landing =
+      spreadSlot ||
+      this.chooseTableLandingSpot({
+        isJumper: false,
+        biasX: clamp(dirX, -1, 1),
+        biasY: clamp(dirY, -1, 1),
+      });
 
     const flightTime = this.reducedMotion ? 0.25 : 0.48;
     const gravity = -18.0;
@@ -724,7 +737,9 @@ export class DeckPhysicsSim {
     body.tableX = landing.x;
     body.tableY = landing.y;
 
-    const finalRz = (card.reversed ? Math.PI : 0) + (Math.random() - 0.5) * 0.16;
+    const slotRot = spreadSlot ? spreadSlot.rot : 0;
+    const jitterRot = spreadSlot ? (Math.random() - 0.5) * 0.05 : (Math.random() - 0.5) * 0.16;
+    const finalRz = (card.reversed ? Math.PI : 0) + slotRot + jitterRot;
     const finalRy = card.faceUp ? Math.PI : 0;
 
     body.jumper = {
@@ -734,6 +749,7 @@ export class DeckPhysicsSim {
       gravity,
       finalRy,
       finalRz,
+      spreadTarget: spreadSlot ? { x: spreadSlot.x, y: spreadSlot.y } : null,
       spinX: this.reducedMotion ? 0 : -1.8,
       spinY: this.reducedMotion ? 0 : card.faceUp ? 5.8 : 0.4,
       spinZ: this.reducedMotion ? 0 : dirX * 2.2,
@@ -755,7 +771,8 @@ export class DeckPhysicsSim {
       const card = this.model.getCard(id);
       if (!body || !card) continue;
 
-      const landing = this.chooseTableLandingSpot({ isJumper: true, indexOffset: idx });
+      const spreadSlot = this.claimNextSpreadSlot(id);
+      const landing = spreadSlot || this.chooseTableLandingSpot({ isJumper: true, indexOffset: idx });
       const flightTime = this.reducedMotion ? 0.32 : (lift > 0.3 ? 0.72 : 0.66) + Math.random() * 0.22;
       const gravity = -15.8;
 
@@ -772,12 +789,14 @@ export class DeckPhysicsSim {
       const vy = (landing.y - startY) / flightTime;
       const vz = (0.04 - startZ - 0.5 * gravity * flightTime * flightTime) / flightTime;
 
-      const finalRz = (card.reversed ? Math.PI : 0) + (Math.random() - 0.5) * 0.46;
+      const slotRot = spreadSlot ? spreadSlot.rot : 0;
+      const jitterRot = spreadSlot ? (Math.random() - 0.5) * 0.06 : (Math.random() - 0.5) * 0.46;
+      const finalRz = (card.reversed ? Math.PI : 0) + slotRot + jitterRot;
       const finalRy = card.faceUp ? Math.PI : 0;
 
       body.vx = vx;
       body.vy = vy;
-      body.vz = lift > 0.4 ? Math.max(1.1, vz) : Math.max(3.6, vz);
+      body.vz = spreadSlot ? vz : (lift > 0.4 ? Math.max(1.1, vz) : Math.max(3.6, vz));
       body.tableX = landing.x;
       body.tableY = landing.y;
 
@@ -788,6 +807,7 @@ export class DeckPhysicsSim {
         gravity,
         finalRy,
         finalRz,
+        spreadTarget: spreadSlot ? { x: spreadSlot.x, y: spreadSlot.y } : null,
         spinX: this.reducedMotion ? 0 : (Math.random() > 0.5 ? 1 : -1) * (4.2 + intensity * 4.8),
         spinY: this.reducedMotion ? 0 : (card.faceUp ? 1 : -1) * (5.0 + Math.random() * 3.8),
         spinZ: this.reducedMotion ? 0 : (Math.random() - 0.5) * 7.5,
@@ -815,16 +835,149 @@ export class DeckPhysicsSim {
 
   commitHeldDropPosition(cardId) {
     const body = this.bodies.get(cardId);
+    const card = this.model.getCard(cardId);
     if (!body) return;
     const { minX, maxX, minY, maxY } = this.tableSurface;
     const padX = CARD_W * 0.52;
     const padY = CARD_H * 0.50;
-    body.tableX = clamp(body.x, minX + padX, maxX - padX);
-    body.tableY = clamp(body.y, minY + padY, maxY - padY);
+    const clampedX = clamp(body.x, minX + padX, maxX - padX);
+    const clampedY = clamp(body.y, minY + padY, maxY - padY);
+
+    // If dropped near an open ghost spread slot, gently snap into that slot!
+    this.syncSpreadAssignments();
+    if (this.activeSpread) {
+      let bestIdx = -1;
+      let bestDist = 0.88;
+      for (let i = 0; i < this.activeSpread.slots.length; i++) {
+        const occ = this.spreadAssignments.get(i);
+        if (occ && occ !== cardId) continue;
+        const slot = this.activeSpread.slots[i];
+        const d = Math.hypot(clampedX - slot.x, clampedY - slot.y);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      }
+      if (bestIdx !== -1) {
+        const slot = this.activeSpread.slots[bestIdx];
+        // Release any previous slot held by this card
+        for (const [k, v] of this.spreadAssignments.entries()) {
+          if (v === cardId) this.spreadAssignments.delete(k);
+        }
+        this.spreadAssignments.set(bestIdx, cardId);
+        this.cardSpreadLabels.set(cardId, slot.label);
+        body.tableX = slot.x;
+        body.tableY = slot.y;
+        if (card && slot.rot) {
+          const baseRot = card.reversed ? Math.PI : 0;
+          card.tableRotation = ((baseRot + slot.rot) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        }
+        return;
+      }
+    }
+
+    body.tableX = clampedX;
+    body.tableY = clampedY;
   }
 
   setHoveredFanIndex(index) {
     this.hoveredFanIndex = index;
+  }
+
+  /**
+   * Activates (or clears) a spread template. If cards are already laid out on the table,
+   * they smoothly glide into the new spread's slots in reading order.
+   */
+  setActiveSpread(spread) {
+    this.activeSpread = spread && Array.isArray(spread.slots) && spread.slots.length > 0 ? spread : null;
+    this.spreadAssignments.clear();
+    this.cardSpreadLabels.clear();
+
+    if (!this.activeSpread) return;
+
+    const existing = [...this.model.tableIds].sort((a, b) => {
+      const ca = this.model.getCard(a);
+      const cb = this.model.getCard(b);
+      return (ca ? ca.tableOrder : 0) - (cb ? cb.tableOrder : 0);
+    });
+
+    for (let i = 0; i < existing.length && i < this.activeSpread.slots.length; i++) {
+      const cardId = existing[i];
+      const slot = this.activeSpread.slots[i];
+      const body = this.bodies.get(cardId);
+      const card = this.model.getCard(cardId);
+      if (!body || !card) continue;
+      this.spreadAssignments.set(i, cardId);
+      this.cardSpreadLabels.set(cardId, slot.label);
+      body.tableX = slot.x;
+      body.tableY = slot.y;
+      const baseRot = card.reversed ? Math.PI : 0;
+      card.tableRotation = ((baseRot + (slot.rot || 0)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    }
+  }
+
+  /**
+   * Keeps spread slot occupancy synced whenever cards are returned, gathered, or reset.
+   */
+  syncSpreadAssignments() {
+    if (!this.activeSpread) {
+      this.spreadAssignments.clear();
+      this.cardSpreadLabels.clear();
+      return;
+    }
+    for (const [slotIdx, cardId] of this.spreadAssignments.entries()) {
+      const card = this.model.getCard(cardId);
+      if (!card || (card.zone !== CARD_ZONES.ON_TABLE && card.zone !== CARD_ZONES.JUMPER_AIR)) {
+        this.spreadAssignments.delete(slotIdx);
+        this.cardSpreadLabels.delete(cardId);
+      }
+    }
+  }
+
+  /**
+   * Claims the next open slot in the active spread for `cardId`, returning
+   * `{ slotIndex, label, x, y, rot }` or `null` if no spread is active or all slots are filled.
+   */
+  claimNextSpreadSlot(cardId) {
+    this.syncSpreadAssignments();
+    if (!this.activeSpread) return null;
+    for (let i = 0; i < this.activeSpread.slots.length; i++) {
+      if (!this.spreadAssignments.has(i)) {
+        const slot = this.activeSpread.slots[i];
+        this.spreadAssignments.set(i, cardId);
+        this.cardSpreadLabels.set(cardId, slot.label);
+        return {
+          slotIndex: i,
+          label: slot.label,
+          x: slot.x,
+          y: slot.y,
+          rot: slot.rot || 0,
+        };
+      }
+    }
+    return null;
+  }
+
+  getCardSpreadLabel(cardId) {
+    return this.cardSpreadLabels.get(cardId) || null;
+  }
+
+  getSpreadRenderState() {
+    this.syncSpreadAssignments();
+    if (!this.activeSpread) return null;
+    let nextSlotIndex = -1;
+    for (let i = 0; i < this.activeSpread.slots.length; i++) {
+      if (!this.spreadAssignments.has(i)) {
+        nextSlotIndex = i;
+        break;
+      }
+    }
+    return {
+      spread: this.activeSpread,
+      slots: this.activeSpread.slots,
+      occupied: this.spreadAssignments,
+      nextSlotIndex,
+    };
   }
 
   getFanCardPose(i, count) {
@@ -1240,18 +1393,23 @@ export class DeckPhysicsSim {
       b.y += b.vy * safeDt;
       b.z += b.vz * safeDt;
 
-      if (b.x < -halfW + padX) {
-        b.x = -halfW + padX;
+      const wallMinX = j.spreadTarget ? this.tableSurface.minX + padX : -halfW + padX;
+      const wallMaxX = j.spreadTarget ? this.tableSurface.maxX - padX : halfW - padX;
+      const wallMinY = j.spreadTarget ? this.tableSurface.minY + padY : boundMinY + padY;
+      const wallMaxY = j.spreadTarget ? this.tableSurface.maxY - padY : boundMaxY - padY;
+
+      if (b.x < wallMinX) {
+        b.x = wallMinX;
         b.vx = Math.abs(b.vx) * 0.45;
-      } else if (b.x > halfW - padX) {
-        b.x = halfW - padX;
+      } else if (b.x > wallMaxX) {
+        b.x = wallMaxX;
         b.vx = -Math.abs(b.vx) * 0.45;
       }
-      if (b.y < boundMinY + padY) {
-        b.y = boundMinY + padY;
+      if (b.y < wallMinY) {
+        b.y = wallMinY;
         b.vy = Math.abs(b.vy) * 0.45;
-      } else if (b.y > boundMaxY - padY) {
-        b.y = boundMaxY - padY;
+      } else if (b.y > wallMaxY) {
+        b.y = wallMaxY;
         b.vy = -Math.abs(b.vy) * 0.45;
       }
 
@@ -1262,6 +1420,10 @@ export class DeckPhysicsSim {
         // Subtle air-resistance flex while airborne
         b.bend = lerp(b.bend || 0, this.reducedMotion ? 0 : -0.12, Math.min(1, safeDt * 12));
       } else {
+        if (j.spreadTarget) {
+          b.x = lerp(b.x, j.spreadTarget.x, Math.min(1, safeDt * 10));
+          b.y = lerp(b.y, j.spreadTarget.y, Math.min(1, safeDt * 10));
+        }
         b.rx = lerp(b.rx, 0, Math.min(1, safeDt * 14));
         b.ry = lerpAngle(b.ry, j.finalRy, Math.min(1, safeDt * 12));
         b.rz = lerpAngle(b.rz, j.finalRz, Math.min(1, safeDt * 9));
@@ -1283,8 +1445,8 @@ export class DeckPhysicsSim {
           j.bounces = Math.max(j.bounces, 1);
           const speedSq = b.vx * b.vx + b.vy * b.vy;
           if (speedSq < 0.05 || j.age >= j.maxAge) {
-            b.tableX = clamp(b.x, -halfW + padX, halfW - padX);
-            b.tableY = clamp(b.y, boundMinY + padY, boundMaxY - padY);
+            b.tableX = j.spreadTarget ? j.spreadTarget.x : clamp(b.x, wallMinX, wallMaxX);
+            b.tableY = j.spreadTarget ? j.spreadTarget.y : clamp(b.y, wallMinY, wallMaxY);
             b.rx = 0;
             b.ry = j.finalRy;
             b.rz = j.finalRz;

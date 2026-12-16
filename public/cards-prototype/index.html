@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=25" />
+    <link rel="stylesheet" href="./styles.css?v=26" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -104,7 +104,7 @@
           <li><strong>Ribbon fan &amp; scoop:</strong> Sweep horizontally across the resting deck to spread a 3D ribbon fan (slow slide to peek, tap or pull down to pick). Fast horizontal scoop across the fan gathers it back into a squared stack!</li>
           <li><strong>Table zoom &amp; pan:</strong> Drag empty velvet with one finger (or two fingers) to pan, double-tap empty velvet to recenter &amp; toggle Wide Spread / Close Reading zoom, or pinch to zoom freely (desktop: scroll wheel to zoom, <kbd>0</kbd> to recenter).</li>
           <li><strong>Table &amp; held cards:</strong> Tap a card to <strong>hold it close</strong> — tap the held card to <strong>flip it</strong>, drag up/down to tilt gently, trace a circular arc (or twist two fingers) to smoothly rotate upright ↔ reversed, pinch to zoom, or tap outside to put down. On the table: quick sideways flick flips, quick up/down flick rotates 180°, drag onto another card to stack with shadows.</li>
-          <li><strong>Bottom thumb buttons:</strong> Center button pulls the top card (or throws down while In-Hand); <strong>Shuffle</strong> just to its right shuffles on a quick tap or unfolds <em>Pick Up, Bridge, Agitate, Cut, Fan</em> on press &amp; hold; <strong>Gather</strong> in the bottom-right gathers all cards (press &amp; hold for <em>Reset</em>; turns into <em>Set Down</em> while In-Hand).</li>
+          <li><strong>Bottom thumb buttons:</strong> Center button pulls the top card (or throws down while In-Hand) and <strong>press &amp; hold unfolds Spreads</strong> (<em>Free Table, Single Pull, Three-Card, Five-Card Cross, Celtic Cross</em> — every draw, flick, jumper, or fan pick fills the next open slot automatically); <strong>Shuffle</strong> just to its right shuffles on tap or unfolds <em>Pick Up, Bridge, Agitate, Cut, Fan</em> on press &amp; hold; <strong>Gather</strong> in the bottom-right gathers all cards (press &amp; hold for <em>Reset</em>; turns into <em>Set Down</em> while In-Hand).</li>
         </ul>
       </section>
 
@@ -260,20 +260,57 @@
       </section>
 
       <nav class="fab-cluster" id="fab-cluster" aria-label="Deck actions">
-        <!-- 1. Center Hero: Draw / Throw top card -->
+        <!-- 1. Center Hero: Draw / Throw top card (press & hold unfolds Spreads tray directly above!) -->
         <div class="fab-slot fab-slot-center" id="fab-slot-draw">
+          <div class="fab-tray" id="tray-spreads" hidden role="menu" aria-label="Tarot spreads">
+            <button type="button" class="tray-item is-active" data-spread="free" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke-dasharray="3 3"/></svg>
+              </span>
+              <span class="tray-label">Free Table</span>
+            </button>
+            <button type="button" class="tray-item" data-spread="single" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="4.5" width="7" height="15" rx="1.5"/></svg>
+              </span>
+              <span class="tray-label">Single Pull</span>
+            </button>
+            <button type="button" class="tray-item" data-spread="three-card" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="4.8" height="12" rx="1"/><rect x="9.6" y="6" width="4.8" height="12" rx="1"/><rect x="16.2" y="6" width="4.8" height="12" rx="1"/></svg>
+              </span>
+              <span class="tray-label">Three-Card</span>
+            </button>
+            <button type="button" class="tray-item" data-spread="five-cross" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9.7" y="9" width="4.6" height="6" rx="0.9"/><rect x="9.7" y="2.5" width="4.6" height="5" rx="0.9"/><rect x="9.7" y="16.5" width="4.6" height="5" rx="0.9"/><rect x="3" y="9" width="4.6" height="6" rx="0.9"/><rect x="16.4" y="9" width="4.6" height="6" rx="0.9"/></svg>
+              </span>
+              <span class="tray-label">Five-Card Cross</span>
+            </button>
+            <button type="button" class="tray-item" data-spread="celtic-cross" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9.2" width="4" height="5.6" rx="0.8"/><rect x="6.2" y="10.4" width="5.6" height="3.2" rx="0.7"/><rect x="7" y="3" width="4" height="4.4" rx="0.7"/><rect x="7" y="16.6" width="4" height="4.4" rx="0.7"/><rect x="2" y="9.8" width="3.5" height="4.4" rx="0.7"/><rect x="12.5" y="9.8" width="3.5" height="4.4" rx="0.7"/><path d="M19.5 4v3M19.5 8.5v3M19.5 13v3M19.5 17.5v3"/></svg>
+              </span>
+              <span class="tray-label">Celtic Cross</span>
+            </button>
+          </div>
+
           <button
             type="button"
             class="fab-btn fab-hero"
             id="btn-draw"
-            aria-label="Draw top card"
-            title="Draw or throw top card onto table (D / T)"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="tray-spreads"
+            aria-label="Draw top card (press and hold for Spreads)"
+            title="Tap to pull card — press & hold to choose a Spread (D / T)"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="6" y="3.5" width="12" height="15" rx="2"/>
               <path d="M12 12v8.5"/>
               <path d="m9 17.5 3 3 3-3"/>
             </svg>
+            <span class="fab-hold-pip" aria-hidden="true"></span>
           </button>
         </div>
 
@@ -371,6 +408,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=25"></script>
+    <script type="module" src="./app.js?v=26"></script>
   </body>
 </html>

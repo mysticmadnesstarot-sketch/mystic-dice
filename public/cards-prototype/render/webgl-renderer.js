@@ -270,6 +270,31 @@ const SHADOW_FRAG_SRC = `
   }
 `;
 
+// Crisp achromatic rounded-card ghost outline for active tarot spread slots
+const SLOT_FRAG_SRC = `
+  precision mediump float;
+  uniform float uActive;
+  uniform float uPulse;
+  varying vec2 vLocal;
+
+  void main() {
+    // Signed distance to rounded card rectangle matching card proportions inside [-0.65..0.65]^2
+    vec2 halfSize = vec2(0.485, 0.49);
+    float r = 0.048;
+    vec2 q = abs(vLocal) - halfSize + vec2(r);
+    float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+
+    float rim = 1.0 - smoothstep(0.004, 0.018, abs(sd));
+    float fill = (1.0 - smoothstep(-0.01, 0.01, sd)) * (0.028 + uActive * 0.045);
+    float halo = exp(-max(sd, 0.0) * 16.0) * uActive * (0.16 + uPulse * 0.1);
+
+    float rimAlpha = rim * (0.24 + uActive * (0.36 + uPulse * 0.16));
+    float alpha = clamp(rimAlpha + fill + halo, 0.0, 0.88);
+    if (alpha < 0.004) discard;
+    gl_FragColor = vec4(1.0, 1.0, 1.0, alpha);
+  }
+`;
+
 function compileShader(gl, type, src) {
   const sh = gl.createShader(type);
   gl.shaderSource(sh, src);
@@ -400,6 +425,17 @@ export class WebGLDeckRenderer {
       uRotZ: gl.getUniformLocation(this.shadowProg, 'uRotZ'),
       uOpacity: gl.getUniformLocation(this.shadowProg, 'uOpacity'),
       uSoftness: gl.getUniformLocation(this.shadowProg, 'uSoftness'),
+    };
+
+    this.slotProg = linkProgram(gl, SHADOW_VERT_SRC, SLOT_FRAG_SRC);
+    this.slotLocs = {
+      aPos: gl.getAttribLocation(this.slotProg, 'aPos'),
+      uViewProj: gl.getUniformLocation(this.slotProg, 'uViewProj'),
+      uCenter: gl.getUniformLocation(this.slotProg, 'uCenter'),
+      uScale: gl.getUniformLocation(this.slotProg, 'uScale'),
+      uRotZ: gl.getUniformLocation(this.slotProg, 'uRotZ'),
+      uActive: gl.getUniformLocation(this.slotProg, 'uActive'),
+      uPulse: gl.getUniformLocation(this.slotProg, 'uPulse'),
     };
   }
 
@@ -779,6 +815,17 @@ export class WebGLDeckRenderer {
     this.camera.targetPanY = 0;
   }
 
+  frameSpread(spread) {
+    if (!spread || !spread.camera) {
+      this.resetCamera();
+      return;
+    }
+    const c = spread.camera;
+    this.camera.targetZoom = this.isPortrait ? c.zoomPortrait : c.zoomDesktop;
+    this.camera.targetPanX = c.panX || 0;
+    this.camera.targetPanY = c.panY || 0;
+  }
+
   /**
    * Toggles between two primary Table View zoom points on empty-cloth double-tap
    * AND smoothly recenters the reading table in both states:
@@ -988,6 +1035,34 @@ export class WebGLDeckRenderer {
     gl.bindTexture(gl.TEXTURE_2D, this.clothTex);
     gl.uniform1i(this.cardLocs.uTex, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    // 1b. Draw translucent achromatic ghost outlines for active spread slots on the velvet cloth
+    const spreadState =
+      typeof this.sim.getSpreadRenderState === 'function' ? this.sim.getSpreadRenderState() : null;
+    if (spreadState && spreadState.slots.length > 0) {
+      gl.depthMask(false);
+      gl.useProgram(this.slotProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
+      gl.enableVertexAttribArray(this.slotLocs.aPos);
+      gl.vertexAttribPointer(this.slotLocs.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniformMatrix4fv(this.slotLocs.uViewProj, false, this.viewProj);
+
+      const pulse = 0.5 + 0.5 * Math.sin(this.sim.time * 3.1);
+      for (let i = 0; i < spreadState.slots.length; i++) {
+        if (spreadState.occupied.has(i)) continue;
+        const slot = spreadState.slots[i];
+        const isNext = i === spreadState.nextSlotIndex;
+        // Raise crossed slots slightly so the crossing outline stays crisp even when card 1 is laid
+        const zSlot = slot.rot ? 0.018 : 0.004;
+        gl.uniform3f(this.slotLocs.uCenter, slot.x, slot.y, zSlot);
+        gl.uniform2f(this.slotLocs.uScale, CARD_W * 1.06, CARD_H * 1.05);
+        gl.uniform1f(this.slotLocs.uRotZ, slot.rot || 0);
+        gl.uniform1f(this.slotLocs.uActive, isNext ? 1.0 : 0.0);
+        gl.uniform1f(this.slotLocs.uPulse, isNext ? pulse : 0.0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+      gl.depthMask(true);
+    }
 
     // 2. Draw soft projected shadows on the cloth
     gl.depthMask(false);
