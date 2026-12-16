@@ -210,11 +210,12 @@ export class DeckGestureController {
         centerY,
         lastAngle: Math.atan2(e.clientY - centerY, e.clientX - centerX),
         accumAngle: 0,
-        dragMode: null, // 'tilt' | 'spin'
+        totalSpinRad: 0,
         lastTs: performance.now(),
         startTs: performance.now(),
         travelPx: 0,
-        orbiting: false,
+        spinning: false,
+        didSpin: false,
       };
       return;
     }
@@ -474,14 +475,14 @@ export class DeckGestureController {
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
     // 0. Holding/inspecting a single card close up:
-    //    - Up/down vertical drag -> smooth bounded tilt (±37°)
-    //    - Circular arc drag around card -> smooth 360° in-plane rotation (upright <-> reversed)
-    //    - Tap on card -> instant flip!
+    //    - Tap on card or quick side-to-side swipe -> full card flip (face-down <-> face-up)
+    //    - Quick up/down swipe -> crisp 180° flip (upright <-> reversed)
+    //    - Circular arc drag around card (or 2-finger twist) -> smooth 360° in-plane rotation
+    //    - Tap outside card -> Put Down cleanly onto the table
     if (g.kind === 'inspect-card') {
       const now = performance.now();
       const dx = e.clientX - g.lastX;
       const dy = e.clientY - g.lastY;
-      const dtSec = Math.max(0.008, (now - g.lastTs) / 1000);
       const curAngle = Math.atan2(e.clientY - g.centerY, e.clientX - g.centerX);
       let dAngle = curAngle - g.lastAngle;
       while (dAngle > Math.PI) dAngle -= Math.PI * 2;
@@ -494,40 +495,29 @@ export class DeckGestureController {
       g.lastTs = now;
 
       const elapsed = now - g.startTs;
-      if (!g.orbiting && g.travelPx > 12 && (elapsed > 125 || g.travelPx > 28)) {
-        g.orbiting = true;
-        const rFromCenter = Math.hypot(e.clientX - g.centerX, e.clientY - g.centerY);
-        const absDx = Math.abs(dxTotal);
-        const absDy = Math.abs(dyTotal);
-        // Horizontal / curved arc away from dead-center enters circular spin;
-        // clean up/down vertical motion enters bounded up/down tilt!
-        if (rFromCenter > 36 && absDx >= absDy * 0.72) {
-          g.dragMode = 'spin';
-        } else {
-          g.dragMode = 'tilt';
-        }
+      const rFromCenter = Math.hypot(e.clientX - g.centerX, e.clientY - g.centerY);
+      // Ignore center-crossing polar jumps (|dAngle| ~ PI when swiping straight across center!)
+      const isTangentialStep = rFromCenter > 32 && Math.abs(dAngle) < 0.65;
+      if (isTangentialStep) {
+        g.accumAngle += Math.abs(dAngle);
       }
 
-      if (g.orbiting) {
-        const rFromCenter = Math.hypot(e.clientX - g.centerX, e.clientY - g.centerY);
-        // If user starts curving into a clear circular arc during a drag, seamlessly engage spin
-        if (g.dragMode === 'tilt' && rFromCenter > 42 && Math.abs(dx) > Math.abs(dy) * 1.35) {
-          g.accumAngle += Math.abs(dAngle);
-          if (g.accumAngle > 0.16) {
-            g.dragMode = 'spin';
-          }
-        }
+      const straightness = distTotal / Math.max(1, g.travelPx);
+      const isCurvedArc = g.accumAngle > 0.52 && straightness < 0.91;
 
-        if (g.dragMode === 'spin') {
-          if (rFromCenter > 18) {
-            this.sim.rotateInspectSpin(-dAngle);
-          }
-          this.canvas.style.cursor = 'grabbing';
-        } else {
-          // Bounded up/down pitch tilt only (smooth physical inspection tilt toward the light)
-          this.sim.rotateInspectOrbit(0, dy * 0.0095, dtSec);
-          this.canvas.style.cursor = 'ns-resize';
+      // Never steal a fast straight swipe (<195ms) into spin, so quick sideways flips and
+      // quick up/down 180° reverse swipes across the center of the card fire 100% reliably!
+      if (!g.spinning && rFromCenter > 26 && ((elapsed > 195 && g.travelPx > 14) || isCurvedArc)) {
+        g.spinning = true;
+      }
+
+      if (g.spinning && isTangentialStep) {
+        this.sim.rotateInspectSpin(-dAngle);
+        g.totalSpinRad += Math.abs(dAngle);
+        if (g.totalSpinRad > 0.22) {
+          g.didSpin = true;
         }
+        this.canvas.style.cursor = 'grabbing';
       }
       return;
     }
@@ -981,6 +971,9 @@ export class DeckGestureController {
       const wasQuickTwoTap = elapsed < 260 && this.twoFingerMovedPx < 24;
       if (this.multi.mode === 'inspect-zoom' && this.multi.didTwist) {
         this.sim.settleInspectSpin();
+        if (typeof this.actions.onInspectCardSpun === 'function') {
+          this.actions.onInspectCardSpun();
+        }
         this.actions.onSelectionChange();
       }
       if (this.multi.didShuffle) {
@@ -1015,34 +1008,37 @@ export class DeckGestureController {
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
     // 0. Holding/inspecting a single card close up:
-    //    - Single tap ON card         -> Flip immediately (face-down <-> face-up)
-    //    - Quick crisp sideways flick -> Flip cleanly in flick direction
-    //    - Drag up / down             -> Bounded up/down 3D tilt (±37°)
-    //    - Tap OUTSIDE card           -> Put Down cleanly onto the table
+    //    - Single tap ON card           -> Full card flip (face-down <-> face-up)
+    //    - Quick crisp sideways swipe   -> Full card flip in swipe direction
+    //    - Quick crisp up/down swipe    -> Flip upright <-> reversed (180° in-plane)
+    //    - Circular arc drag around card -> Smooth 360° in-plane rotation
+    //    - Tap OUTSIDE card             -> Put Down cleanly onto the table
     if (g.kind === 'inspect-card') {
       const elapsed = Math.max(16, performance.now() - g.startTs);
       const avgSpeed = (distTotal / elapsed) * 1000;
-      const isQuickSideFlip =
-        !g.orbiting &&
-        distTotal > 36 &&
-        Math.abs(dxTotal) >= Math.abs(dyTotal) &&
-        elapsed < 225 &&
-        avgSpeed > 340;
+      const isQuickFlick = !g.didSpin && distTotal > 30 && elapsed < 270 && avgSpeed > 250;
 
-      if (isQuickSideFlip) {
-        this.actions.flipInspectedCard(Math.sign(dxTotal) || 1);
+      if (isQuickFlick) {
+        this.sim.endInspectOrbitDrag();
+        if (Math.abs(dxTotal) >= Math.abs(dyTotal)) {
+          this.actions.flipInspectedCard(Math.sign(dxTotal) || 1);
+        } else {
+          this.actions.rotateInspectedCard180(Math.sign(dyTotal) || 1);
+        }
         return;
       }
 
       this.sim.endInspectOrbitDrag();
-      if (g.dragMode === 'spin') {
+      if (g.didSpin) {
         this.sim.settleInspectSpin();
+        if (typeof this.actions.onInspectCardSpun === 'function') {
+          this.actions.onInspectCardSpun();
+        }
         this.actions.onSelectionChange();
+        return;
       }
-      if (g.orbiting && g.travelPx > 22 && typeof this.actions.onInspectCardExplored === 'function') {
-        this.actions.onInspectCardExplored();
-      }
-      if (g.travelPx < 14) {
+
+      if (g.travelPx < 16) {
         if (!g.startedOnCard) {
           this.actions.inspectCard(null);
         } else {

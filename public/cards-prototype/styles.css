@@ -473,7 +473,7 @@ body {
 }
 
 .coach-anchor[data-anchor="setdown"] {
-  top: 64%;
+  top: 76%;
   transform: translate(-50%, -50%);
 }
 
@@ -509,6 +509,20 @@ body {
   align-items: flex-end;
 }
 
+.coach-anchor[data-anchor="spreads"] {
+  top: auto;
+  left: 50%;
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 74px);
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 2px;
+  width: min(290px, calc(100vw - 32px));
+}
+
+.coach-anchor[data-anchor="spreads"] .onboarding-pill {
+  order: -1;
+}
+
 .coach-visual {
   display: flex;
   align-items: center;
@@ -523,6 +537,10 @@ body {
 .coach-svg-gather {
   width: 96px;
   margin-right: 12px;
+}
+
+.coach-svg-spreads {
+  width: 92px;
 }
 
 .coach-scene {
@@ -567,12 +585,20 @@ body {
   animation: coach-doubletap-motion 1.8s ease-in-out infinite;
 }
 
-.coach-anim-sweep {
-  animation: coach-sweep-motion 1.9s cubic-bezier(0.32, 0.82, 0.26, 1) infinite;
+.coach-anim-fan-openclose {
+  animation: coach-fan-openclose-motion 2.2s cubic-bezier(0.35, 0.08, 0.25, 1) infinite;
 }
 
-.coach-anim-shuffle {
-  animation: coach-shuffle-motion 1.7s ease-in-out infinite;
+.coach-anim-rub-liftset {
+  animation: coach-rub-liftset-motion 2.4s ease-in-out infinite;
+}
+
+.coach-anim-drag-return {
+  animation: coach-drag-return-motion 2.3s ease-in-out infinite;
+}
+
+.coach-anim-jumper {
+  animation: coach-jumper-motion 1.25s ease-in-out infinite;
 }
 
 .coach-anim-flickdown {
@@ -583,26 +609,183 @@ body {
   animation: coach-fanpick-motion 2.0s ease-in-out infinite;
 }
 
-.coach-anim-flip {
-  animation: coach-flip-motion 1.8s cubic-bezier(0.22, 0.9, 0.3, 1) infinite;
+.coach-anim-fanscoop {
+  animation: coach-fanscoop-motion 1.9s cubic-bezier(0.22, 0.88, 0.28, 1) infinite;
 }
 
-.coach-anim-tilt {
-  animation: coach-tilt-motion 1.8s ease-in-out infinite;
+.coach-anim-flip-double {
+  animation: coach-flip-double-motion 2.0s ease-in-out infinite;
+}
+
+.coach-anim-reverse-double {
+  animation: coach-reverse-double-motion 2.0s ease-in-out infinite;
+}
+
+.coach-anim-spin {
+  animation: coach-spin-motion 2.2s linear infinite;
 }
 
 .coach-anim-pointgather {
   animation: coach-point-gather 1.6s ease-in-out infinite;
 }
 
-@keyframes coach-tilt-motion {
-  0%, 100% {
+.coach-anim-pointspreads {
+  animation: coach-point-spreads 1.6s ease-in-out infinite;
+}
+
+@keyframes coach-fan-openclose-motion {
+  0%, 8% {
+    opacity: 0.92;
+    transform: translate(-22px, 4px) rotate(-6deg);
+  }
+  42%, 52% {
+    opacity: 1;
+    transform: translate(112px, -4px) rotate(10deg);
+  }
+  88%, 100% {
+    opacity: 0.92;
+    transform: translate(-22px, 4px) rotate(-6deg);
+  }
+}
+
+@keyframes coach-rub-liftset-motion {
+  0% {
+    opacity: 0.35;
+    transform: translate(0px, 8px) scale(0.96);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(0px, -28px) scale(1);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(0px, 28px) scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(0px, -28px) scale(1);
+  }
+  54% {
+    opacity: 1;
+    transform: translate(0px, 22px) scale(1);
+  }
+  68% {
+    opacity: 0.92;
+    transform: translate(0px, 0px) scale(1);
+  }
+  84%, 100% {
+    opacity: 0.22;
+    transform: translate(18px, -14px) scale(1.06);
+  }
+}
+
+@keyframes coach-drag-return-motion {
+  0%, 10% {
+    opacity: 0.92;
+    transform: translate(0px, 0px) scale(1);
+  }
+  46%, 56% {
+    opacity: 1;
+    transform: translate(0px, 94px) scale(0.96);
+  }
+  90%, 100% {
+    opacity: 0.92;
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes coach-jumper-motion {
+  0% {
     opacity: 0.94;
-    transform: translate(0px, -30px);
+    transform: translate(-18px, -36px) rotate(-7deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(22px, -8px) rotate(8deg);
   }
   50% {
     opacity: 1;
-    transform: translate(0px, 30px);
+    transform: translate(-22px, 20px) rotate(-9deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(20px, 44px) rotate(8deg);
+  }
+  100% {
+    opacity: 0.94;
+    transform: translate(-18px, -36px) rotate(-7deg);
+  }
+}
+
+@keyframes coach-fanscoop-motion {
+  0% {
+    opacity: 0;
+    transform: translate(18px, 6px) rotate(6deg);
+  }
+  16% {
+    opacity: 0.96;
+    transform: translate(18px, 0px) rotate(4deg);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(-112px, -4px) rotate(-10deg);
+  }
+  84%, 100% {
+    opacity: 0;
+    transform: translate(-124px, 4px) rotate(-12deg);
+  }
+}
+
+@keyframes coach-flip-double-motion {
+  0%, 8% {
+    opacity: 0.92;
+    transform: translate(-22px, 4px) rotate(-6deg);
+  }
+  44%, 54% {
+    opacity: 1;
+    transform: translate(96px, -4px) rotate(10deg);
+  }
+  90%, 100% {
+    opacity: 0.92;
+    transform: translate(-22px, 4px) rotate(-6deg);
+  }
+}
+
+@keyframes coach-reverse-double-motion {
+  0%, 8% {
+    opacity: 0.92;
+    transform: translate(0px, -38px);
+  }
+  44%, 54% {
+    opacity: 1;
+    transform: translate(0px, 38px);
+  }
+  90%, 100% {
+    opacity: 0.92;
+    transform: translate(0px, -38px);
+  }
+}
+
+@keyframes coach-spin-motion {
+  0% {
+    opacity: 0.96;
+    transform: translate(-38px, -38px);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(38px, -38px);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(42px, 28px);
+  }
+  75% {
+    opacity: 0.96;
+    transform: translate(-36px, 34px);
+  }
+  100% {
+    opacity: 0.96;
+    transform: translate(-38px, -38px);
   }
 }
 
@@ -614,6 +797,17 @@ body {
   50% {
     opacity: 1;
     transform: translate(4px, 5px);
+  }
+}
+
+@keyframes coach-point-spreads {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate(0px, -6px);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(0px, 5px);
   }
 }
 
@@ -1544,12 +1738,18 @@ body {
   .coach-ripple,
   .coach-anim-tap,
   .coach-anim-doubletap,
-  .coach-anim-sweep,
-  .coach-anim-shuffle,
+  .coach-anim-fan-openclose,
+  .coach-anim-rub-liftset,
+  .coach-anim-drag-return,
+  .coach-anim-jumper,
   .coach-anim-flickdown,
   .coach-anim-fanpick,
-  .coach-anim-flip,
-  .coach-anim-orbit,
+  .coach-anim-fanscoop,
+  .coach-anim-flip-double,
+  .coach-anim-reverse-double,
+  .coach-anim-spin,
+  .coach-anim-pointgather,
+  .coach-anim-pointspreads,
   .fab-btn.is-coached,
   .intensity-fill {
     transition: none;

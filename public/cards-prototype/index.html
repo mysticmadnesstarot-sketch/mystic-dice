@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=33" />
+    <link rel="stylesheet" href="./styles.css?v=35" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -113,47 +113,64 @@
           <li><strong>Live-depth cut:</strong> Press &amp; hold the resting deck, slide up/down to set grab depth, then pull sideways to split (or hold Shuffle → <strong>Cut</strong> / <kbd>C</kbd>).</li>
           <li><strong>Ribbon fan &amp; scoop:</strong> Sweep horizontally across the resting deck to spread a 3D ribbon fan (slow slide to peek, tap or pull down to pick). Fast horizontal scoop across the fan gathers it back into a squared stack!</li>
           <li><strong>Table zoom &amp; pan:</strong> Drag empty velvet with one finger (or two fingers) to pan, double-tap empty velvet to recenter &amp; toggle Wide Spread / Close Reading zoom, or pinch to zoom freely (desktop: scroll wheel to zoom, <kbd>0</kbd> to recenter).</li>
-          <li><strong>Table &amp; held cards:</strong> Tap a card to <strong>hold it close</strong> — tap the held card to <strong>flip it</strong>, drag up/down to tilt gently, trace a circular arc (or twist two fingers) to smoothly rotate upright ↔ reversed, pinch to zoom, or tap outside to put down. On the table: quick sideways flick flips, quick up/down flick rotates 180°, drag onto another card to stack with shadows.</li>
+          <li><strong>Table &amp; held cards:</strong> Tap a card to <strong>hold it close</strong> — tap or quick side-to-side swipe to <strong>flip</strong> face-down ↔ face-up, quick up/down swipe to <strong>reverse 180°</strong>, drag in a circle (or twist two fingers) to rotate freely, pinch to zoom, or tap outside to put down. On the table: quick sideways flick flips, quick up/down flick reverses 180°, drag onto another card to stack with shadows.</li>
           <li><strong>Bottom thumb buttons:</strong> Center button pulls the top card (or throws down while In-Hand) and <strong>press &amp; hold unfolds Spreads</strong> (<em>Free Table, Single Pull, Three-Card, Five-Card Cross, Celtic Cross</em> — every draw, flick, jumper, or fan pick fills the next open slot automatically); <strong>Shuffle</strong> just to its right shuffles on tap or unfolds <em>Pick Up, Bridge, Agitate, Cut, Fan</em> on press &amp; hold; <strong>Gather</strong> in the bottom-right gathers all cards (press &amp; hold for <em>Reset</em>; turns into <em>Set Down</em> while In-Hand).</li>
         </ul>
       </section>
 
-      <!-- Guided First Pull: bespoke animated hand + motion-arrow + connected larger caption -->
+      <!-- Guided First Pull: branching mode-aware animated hand + arrow overlays (no skip button) -->
       <div class="gesture-coach" id="gesture-coach" hidden>
         <div class="coach-anchor" id="coach-anchor" data-anchor="deck">
           <div class="coach-visual" aria-hidden="true">
-            <!-- Tap resting deck to pick up -->
-            <div class="coach-scene" data-scene="tap-deck" hidden>
-              <svg class="coach-svg" viewBox="0 0 200 142" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle class="coach-ripple" cx="100" cy="54" r="16" stroke="currentColor" stroke-width="2.4" />
-                <circle class="coach-ripple coach-ripple-delay" cx="100" cy="54" r="16" stroke="currentColor" stroke-width="1.8" />
-                <g class="coach-hand coach-anim-tap">
-                  <path d="M98 56 V85 C98 88 94 89 92 87 L86 80 C83 77 78 81 81 85 L93 104 C96 109 101 112 107 112 H118 C125 112 130 106 130 99 V83 C130 79 126 76 123 78 V76 C123 72 118 70 115 73 V72 C115 68 110 66 107 69 V56 C107 51 98 51 98 56 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
-                </g>
-              </svg>
-            </div>
-
-            <!-- Sweep horizontally across resting deck to spread ribbon fan -->
-            <div class="coach-scene" data-scene="sweep-fan" hidden>
-              <svg class="coach-svg" viewBox="0 0 230 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="coach-arrow" d="M 32 68 Q 115 28 198 68" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="7 7" />
+            <!-- Opening 1: Open fan, close fan (double motion) -->
+            <div class="coach-scene" data-scene="open-fan-close" hidden>
+              <svg class="coach-svg" viewBox="0 0 230 144" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 32 68 Q 115 24 198 68" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="7 7" />
                 <path class="coach-arrowhead" d="M 181 50 L 199 68 L 177 75" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-                <g class="coach-hand coach-anim-sweep">
+                <path class="coach-arrowhead" d="M 49 50 L 31 68 L 53 75" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-fan-openclose">
                   <circle cx="70" cy="60" r="9" fill="rgba(255,255,255,0.22)" />
                   <path d="M67 60 V89 C67 92 63 93 61 91 L55 84 C52 81 47 85 50 89 L62 108 C65 113 70 116 76 116 H87 C94 116 99 110 99 103 V87 C99 83 95 80 92 82 V80 C92 76 87 74 84 77 V76 C84 72 79 70 76 73 V60 C76 55 67 55 67 60 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
                 </g>
               </svg>
             </div>
 
-            <!-- In-Hand: swipe back & forth vertically to shuffle -->
-            <div class="coach-scene" data-scene="inhand-shuffle" hidden>
-              <svg class="coach-svg" viewBox="0 0 200 198" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="coach-arrow" d="M 100 22 L 100 172" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 8" />
-                <path class="coach-arrowhead" d="M 84 38 L 100 20 L 116 38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path class="coach-arrowhead" d="M 84 156 L 100 174 L 116 156" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-                <g class="coach-hand coach-anim-shuffle">
-                  <circle cx="100" cy="92" r="10" fill="rgba(255,255,255,0.22)" />
-                  <path d="M97 90 V119 C97 122 93 123 91 121 L85 114 C82 111 77 115 80 119 L92 138 C95 143 100 146 106 146 H117 C124 146 129 140 129 133 V117 C129 113 125 110 122 112 V110 C122 106 117 104 114 107 V106 C114 102 109 100 106 103 V90 C106 85 97 85 97 90 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+            <!-- Opening 2: Rub deck to pick up & shuffle, lift finger to set down -->
+            <div class="coach-scene" data-scene="rub-lift-set" hidden>
+              <svg class="coach-svg" viewBox="0 0 200 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 100 22 L 100 158" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="7 8" />
+                <path class="coach-arrowhead" d="M 85 37 L 100 20 L 115 37" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="coach-arrowhead" d="M 85 143 L 100 160 L 115 143" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-rub-liftset">
+                  <circle cx="100" cy="86" r="10" fill="rgba(255,255,255,0.22)" />
+                  <path d="M97 84 V113 C97 116 93 117 91 115 L85 108 C82 105 77 109 80 113 L92 132 C95 137 100 140 106 140 H117 C124 140 129 134 129 127 V111 C129 107 125 104 122 106 V104 C122 100 117 98 114 101 V100 C114 96 109 94 106 97 V84 C106 79 97 79 97 84 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Opening 3: Drag a card off the deck, place it back -->
+            <div class="coach-scene" data-scene="drag-card-return" hidden>
+              <svg class="coach-svg" viewBox="0 0 200 188" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 100 28 Q 114 94 100 158" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="6 7" />
+                <path class="coach-arrowhead" d="M 85 43 L 100 26 L 115 43" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="coach-arrowhead" d="M 85 143 L 100 160 L 115 143" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-drag-return">
+                  <rect x="82" y="28" width="36" height="54" rx="5" fill="rgba(255,255,255,0.10)" stroke="currentColor" stroke-width="2" stroke-opacity="0.72" />
+                  <circle cx="100" cy="54" r="8" fill="rgba(255,255,255,0.22)" />
+                  <path d="M97 54 V83 C97 86 93 87 91 85 L85 78 C82 75 77 79 80 83 L92 102 C95 107 100 110 106 110 H117 C124 110 129 104 129 97 V81 C129 77 125 74 122 76 V74 C122 70 117 68 114 71 V70 C114 66 109 64 106 67 V54 C106 49 97 49 97 54 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- In-Hand: fast & loose zig-zag shuffle for jumpers -->
+            <div class="coach-scene" data-scene="inhand-jumper" hidden>
+              <svg class="coach-svg" viewBox="0 0 210 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 86 24 L 124 62 L 82 104 L 122 146 L 94 170" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7" />
+                <path class="coach-arrowhead" d="M 74 37 L 86 22 L 103 27" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="coach-arrowhead" d="M 92 153 L 94 172 L 112 167" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-jumper">
+                  <circle cx="100" cy="88" r="10" fill="rgba(255,255,255,0.24)" />
+                  <path d="M97 86 V115 C97 118 93 119 91 117 L85 110 C82 107 77 111 80 115 L92 134 C95 139 100 142 106 142 H117 C124 142 129 136 129 129 V113 C129 109 125 106 122 108 V106 C122 102 117 100 114 103 V102 C114 98 109 96 106 99 V86 C106 81 97 81 97 86 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
                 </g>
               </svg>
             </div>
@@ -181,7 +198,7 @@
               </svg>
             </div>
 
-            <!-- In-Hand: tap outside the deck to set it back down -->
+            <!-- Tap outside to set deck or held card back down -->
             <div class="coach-scene" data-scene="set-down" hidden>
               <svg class="coach-svg" viewBox="0 0 200 142" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle class="coach-ripple" cx="100" cy="54" r="16" stroke="currentColor" stroke-width="2.4" />
@@ -203,37 +220,63 @@
               </svg>
             </div>
 
-            <!-- Table card: crisp sideways flick to flip face-up -->
-            <div class="coach-scene" data-scene="card-flip" hidden>
-              <svg class="coach-svg" viewBox="0 0 220 136" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="coach-arrow" d="M 38 62 Q 110 30 182 62" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" />
+            <!-- Fan: fast wide horizontal scoop to close fan back into stack -->
+            <div class="coach-scene" data-scene="fan-scoop" hidden>
+              <svg class="coach-svg" viewBox="0 0 230 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 196 66 Q 115 30 34 66" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                <path class="coach-arrowhead" d="M 51 48 L 33 66 L 55 73" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-fanscoop">
+                  <circle cx="160" cy="60" r="9" fill="rgba(255,255,255,0.22)" />
+                  <path d="M157 60 V89 C157 92 153 93 151 91 L145 84 C142 81 137 85 140 89 L152 108 C155 113 160 116 166 116 H177 C184 116 189 110 189 103 V87 C189 83 185 80 182 82 V80 C182 76 177 74 174 77 V76 C174 72 169 70 166 73 V60 C166 55 157 55 157 60 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Table or Held card: double sideways flip (flip over, flip back) -->
+            <div class="coach-scene" data-scene="card-flip-double" hidden>
+              <svg class="coach-svg" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 38 62 Q 110 26 182 62" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="6 7" />
                 <path class="coach-arrowhead" d="M 166 45 L 184 62 L 163 69" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-                <g class="coach-hand coach-anim-flip">
+                <path class="coach-arrowhead" d="M 54 45 L 36 62 L 57 69" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-flip-double">
                   <circle cx="72" cy="56" r="9" fill="rgba(255,255,255,0.22)" />
                   <path d="M69 56 V85 C69 88 65 89 63 87 L57 80 C54 77 49 81 52 85 L64 104 C67 109 72 112 78 112 H89 C96 112 101 106 101 99 V83 C101 79 97 76 94 78 V76 C94 72 89 70 86 73 V72 C86 68 81 66 78 69 V56 C78 51 69 51 69 56 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
                 </g>
               </svg>
             </div>
 
-            <!-- Table card: tap to hold & inspect in 3D -->
+            <!-- Table or Held card: double up/down 180° reverse (upright <-> reversed and back) -->
+            <div class="coach-scene" data-scene="card-reverse-double" hidden>
+              <svg class="coach-svg" viewBox="0 0 200 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 100 22 L 100 156" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="6 7" />
+                <path class="coach-arrowhead" d="M 85 37 L 100 20 L 115 37" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="coach-arrowhead" d="M 85 141 L 100 158 L 115 141" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-reverse-double">
+                  <circle cx="100" cy="84" r="9" fill="rgba(255,255,255,0.22)" />
+                  <path d="M97 84 V113 C97 116 93 117 91 115 L85 108 C82 105 77 109 80 113 L92 132 C95 137 100 140 106 140 H117 C124 140 129 134 129 127 V111 C129 107 125 104 122 106 V104 C122 100 117 98 114 101 V100 C114 96 109 94 106 97 V84 C106 79 97 79 97 84 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Table card: tap to hold & view close up -->
             <div class="coach-scene" data-scene="card-tap-hold" hidden>
               <svg class="coach-svg" viewBox="0 0 200 142" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle class="coach-ripple" cx="100" cy="54" r="16" stroke="currentColor" stroke-width="2.4" />
+                <circle class="coach-ripple coach-ripple-delay" cx="100" cy="54" r="16" stroke="currentColor" stroke-width="1.8" />
                 <g class="coach-hand coach-anim-tap">
                   <path d="M98 56 V85 C98 88 94 89 92 87 L86 80 C83 77 78 81 81 85 L93 104 C96 109 101 112 107 112 H118 C125 112 130 106 130 99 V83 C130 79 126 76 123 78 V76 C123 72 118 70 115 73 V72 C115 68 110 66 107 69 V56 C107 51 98 51 98 56 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
                 </g>
               </svg>
             </div>
 
-            <!-- Held 3D card: bounded up/down tilt arrows -->
-            <div class="coach-scene" data-scene="card-tilt" hidden>
-              <svg class="coach-svg" viewBox="0 0 200 182" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="coach-arrow" d="M 100 22 L 100 156" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 7" />
-                <path class="coach-arrowhead" d="M 86 37 L 100 20 L 114 37" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-                <path class="coach-arrowhead" d="M 86 141 L 100 158 L 114 141" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-                <g class="coach-hand coach-anim-tilt">
-                  <circle cx="100" cy="84" r="9" fill="rgba(255,255,255,0.22)" />
-                  <path d="M97 84 V113 C97 116 93 117 91 115 L85 108 C82 105 77 109 80 113 L92 132 C95 137 100 140 106 140 H117 C124 140 129 134 129 127 V111 C129 107 125 104 122 106 V104 C122 100 117 98 114 101 V100 C114 96 109 94 106 97 V84 C106 79 97 79 97 84 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+            <!-- Held card: smooth circular arc rotation -->
+            <div class="coach-scene" data-scene="card-spin" hidden>
+              <svg class="coach-svg" viewBox="0 0 210 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 62 48 A 56 56 0 1 1 56 122" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="6 7" />
+                <path class="coach-arrowhead" d="M 46 108 L 54 126 L 73 120" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-spin">
+                  <circle cx="105" cy="86" r="9" fill="rgba(255,255,255,0.22)" />
+                  <path d="M102 86 V115 C102 118 98 119 96 117 L90 110 C87 107 82 111 85 115 L97 134 C100 139 105 142 111 142 H122 C129 142 134 136 134 129 V113 C134 109 130 106 127 108 V106 C127 102 122 100 119 103 V102 C119 98 114 96 111 99 V86 C111 81 102 81 102 86 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
                 </g>
               </svg>
             </div>
@@ -245,16 +288,20 @@
                 <path class="coach-arrowhead coach-anim-pointgather" d="M 106 86 L 128 94 L 130 71" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
+
+            <!-- Point straight down at the center Pull button for press-and-hold Spreads -->
+            <div class="coach-scene" data-scene="point-spreads" hidden>
+              <svg class="coach-svg coach-svg-spreads" viewBox="0 0 150 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle class="coach-ripple" cx="75" cy="96" r="16" stroke="currentColor" stroke-width="2.4" />
+                <path class="coach-arrow coach-anim-pointspreads" d="M 75 16 L 75 86" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
+                <path class="coach-arrowhead coach-anim-pointspreads" d="M 59 70 L 75 88 L 91 70" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
           </div>
 
           <div class="onboarding-pill" id="onboarding-pill" role="status" aria-live="polite">
-            <span class="onboard-text" id="onboard-text">Rub the deck to shuffle</span>
-            <div class="onboard-meta">
-              <span class="onboard-step" id="onboard-step">1/6</span>
-              <button type="button" class="onboard-dismiss" id="btn-onboard-dismiss" aria-label="Skip this onboarding step" title="Skip this step">
-                Skip
-              </button>
-            </div>
+            <span class="onboard-text" id="onboard-text">Sweep across to fan · Scoop back to stack</span>
+            <span class="onboard-step" id="onboard-step">Ways to begin · 1 of 3</span>
           </div>
         </div>
       </div>
@@ -431,6 +478,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=33"></script>
+    <script type="module" src="./app.js?v=35"></script>
   </body>
 </html>
