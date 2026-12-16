@@ -833,6 +833,9 @@ export class DeckGestureController {
       }
 
       this.sim.endInspectOrbitDrag();
+      if (g.orbiting && g.travelPx > 28 && typeof this.actions.onInspectCardExplored === 'function') {
+        this.actions.onInspectCardExplored();
+      }
       if (g.travelPx < 14) {
         if (!g.startedOnCard) {
           this.actions.inspectCard(null);

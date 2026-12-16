@@ -1,11 +1,11 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=20';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=20';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=20';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=20';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=20';
-import { DeckGestureController } from './input/gesture-controller.js?v=20';
-import { MotionShakeController } from './input/motion-sensor.js?v=20';
-import { CardAudioEngine } from './audio/card-audio.js?v=20';
+import { loadDeckManifest } from './data/deck-registry.js?v=21';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=21';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=21';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=21';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=21';
+import { DeckGestureController } from './input/gesture-controller.js?v=21';
+import { MotionShakeController } from './input/motion-sensor.js?v=21';
+import { CardAudioEngine } from './audio/card-audio.js?v=21';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -210,6 +210,7 @@ async function initPrototype() {
         return [
           {
             scene: 'card-orbit',
+            milestone: 'inspectCard',
             text: 'Drag to spin in 3D · Flick to flip · Double-tap to square',
             twoBeatMs: 4000,
           },
@@ -224,11 +225,13 @@ async function initPrototype() {
         return [
           {
             scene: 'inhand-shuffle',
+            milestone: 'shuffle',
             text: 'Swipe back & forth to shuffle — faster lets jumpers fly',
             twoBeatMs: 3400,
           },
           {
             scene: 'inhand-bridge',
+            milestone: 'shuffle',
             text: 'Or two-finger double-tap for a 3D Bridge shuffle',
             twoBeatMs: 3600,
           },
@@ -238,6 +241,7 @@ async function initPrototype() {
         return [
           {
             scene: 'inhand-flick',
+            milestone: 'throwCard',
             text: 'Quick flick in any direction throws a card onto the velvet',
             twoBeatMs: 3400,
           },
@@ -246,6 +250,7 @@ async function initPrototype() {
       return [
         {
           scene: 'set-down',
+          milestone: null,
           text: 'Tap outside the deck (or ↓) to set it down and view your card',
           twoBeatMs: 3400,
         },
@@ -257,6 +262,7 @@ async function initPrototype() {
       return [
         {
           scene: 'fan-pick',
+          milestone: 'fanPick',
           text: 'Slide across to peek · Tap or pull down to pick a card',
           twoBeatMs: 4000,
         },
@@ -269,6 +275,7 @@ async function initPrototype() {
       if (!d.flipCard) {
         cardSteps.push({
           scene: 'card-flip',
+          milestone: 'flipCard',
           text: 'Quick sideways flick flips a card face-up',
           twoBeatMs: 3600,
         });
@@ -276,6 +283,7 @@ async function initPrototype() {
       if (!d.inspectCard) {
         cardSteps.push({
           scene: 'card-tap-hold',
+          milestone: 'inspectCard',
           text: 'Tap a card to hold & explore it in 3D',
           twoBeatMs: 3400,
         });
@@ -287,6 +295,7 @@ async function initPrototype() {
         return [
           {
             scene: 'sweep-fan',
+            milestone: 'fanPick',
             text: 'Try another path: sweep across the deck to pull a card from a fan',
             twoBeatMs: 3800,
           },
@@ -296,6 +305,7 @@ async function initPrototype() {
         return [
           {
             scene: 'tap-deck',
+            milestone: !d.pickUp ? 'pickUp' : !d.shuffle ? 'shuffle' : 'throwCard',
             text: 'Now try holding the deck: tap it to shuffle & flick a card out',
             twoBeatMs: 3400,
           },
@@ -305,6 +315,7 @@ async function initPrototype() {
         return [
           {
             scene: null,
+            milestone: 'gather',
             coachGather: true,
             text: 'Tap Gather in the corner to close your first reading',
             twoBeatMs: 3600,
@@ -319,6 +330,7 @@ async function initPrototype() {
     if (!d.pickUp || !d.shuffle || !d.throwCard) {
       startSteps.push({
         scene: 'tap-deck',
+        milestone: !d.pickUp ? 'pickUp' : !d.shuffle ? 'shuffle' : 'throwCard',
         text: 'Tap the deck to pick it up in hand',
         twoBeatMs: 3400,
       });
@@ -326,6 +338,7 @@ async function initPrototype() {
     if (!d.fanPick) {
       startSteps.push({
         scene: 'sweep-fan',
+        milestone: 'fanPick',
         text: 'Or sweep sideways across the deck to spread a fan',
         twoBeatMs: 3800,
       });
@@ -336,6 +349,7 @@ async function initPrototype() {
       return [
         {
           scene: null,
+          milestone: 'gather',
           coachGather: true,
           text: 'Tap Gather in the corner to finish your guided pull',
           twoBeatMs: 3600,
@@ -592,6 +606,7 @@ async function initPrototype() {
       const card = model.rotateCard(id, Math.PI);
       if (!card) return;
       sim.triggerInspectSnap('rotate180', dirSign);
+      completeOnboarding('inspectCard');
       audio.playCardSlide(0.45);
       if (card.faceUp) {
         showToast(`${card.name}${card.reversed ? ' (Reversed)' : ' (Upright)'}`, 2000);
@@ -602,12 +617,18 @@ async function initPrototype() {
     resetInspectedCardPose() {
       const card = sim.snapInspectToClosestFace();
       if (!card) return;
+      completeOnboarding('inspectCard');
       audio.playCardSlide(0.35);
       if (card.faceUp) {
         showToast(`Squared ${card.name}${card.reversed ? ' (Reversed)' : ''}`, 1600);
       } else {
         showToast('Squared card back', 1400);
       }
+      updateHud();
+    },
+
+    onInspectCardExplored() {
+      completeOnboarding('inspectCard');
       updateHud();
     },
 
@@ -1069,9 +1090,39 @@ async function initPrototype() {
     showToast(reducedMotion ? 'Reduced motion enabled' : 'Full tactile motion enabled', 2000);
   });
 
+  // Skip advances ONLY the current onboarding step (Settings -> Guided First Pull can disable/replay the whole guide)
   btnOnboardDismiss.addEventListener('click', () => {
-    onboardState.dismissed = true;
-    saveOnboarding();
+    const candidates = getCoachCandidates();
+    if (candidates.length === 0) {
+      updateOnboardingUi();
+      return;
+    }
+    const idx = Math.min(coachQueueIndex, candidates.length - 1);
+    const current = candidates[idx];
+    clearCoachCycleTimer();
+    coachQueueKey = '';
+
+    if (current.scene === 'set-down' && sim.isInHand) {
+      actions.setViewMode('table');
+      return;
+    }
+    if (current.scene === 'fan-pick' && model.isFanned) {
+      completeOnboarding('fanPick');
+      actions.toggleFan(false);
+      return;
+    }
+    if (current.scene === 'card-orbit' && sim.isInspectingCard) {
+      completeOnboarding('inspectCard');
+      actions.inspectCard(null);
+      return;
+    }
+
+    if (current.milestone) {
+      completeOnboarding(current.milestone);
+    } else {
+      const nextRemaining = ONBOARD_MILESTONES.find((k) => !onboardState.done[k]);
+      if (nextRemaining) completeOnboarding(nextRemaining);
+    }
     updateOnboardingUi();
   });
 
