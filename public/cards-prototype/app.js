@@ -1,10 +1,10 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=7';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=7';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=7';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=7';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=7';
-import { DeckGestureController } from './input/gesture-controller.js?v=7';
-import { MotionShakeController } from './input/motion-sensor.js?v=7';
+import { loadDeckManifest } from './data/deck-registry.js?v=8';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=8';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=8';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=8';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=8';
+import { DeckGestureController } from './input/gesture-controller.js?v=8';
+import { MotionShakeController } from './input/motion-sensor.js?v=8';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -213,6 +213,17 @@ async function initPrototype() {
       sim.triggerInspectSnap('rotate180', dirSign);
       if (card.faceUp) {
         showToast(`${card.name}${card.reversed ? ' (Reversed)' : ' (Upright)'}`, 2000);
+      }
+      updateHud();
+    },
+
+    resetInspectedCardPose() {
+      const card = sim.snapInspectToClosestFace();
+      if (!card) return;
+      if (card.faceUp) {
+        showToast(`Squared ${card.name}${card.reversed ? ' (Reversed)' : ''}`, 1600);
+      } else {
+        showToast('Squared card back', 1400);
       }
       updateHud();
     },

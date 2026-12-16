@@ -353,6 +353,38 @@ export class DeckPhysicsSim {
     return frontNormalWorld[2] > 0;
   }
 
+  /**
+   * Smoothly squares the held card back to the closest clean flat front or back
+   * orientation (and resets inspect zoom to 1x) on double-tap.
+   */
+  snapInspectToClosestFace() {
+    if (!this.inspectedCardId) return null;
+    const card = this.model.getCard(this.inspectedCardId);
+    if (!card) return null;
+
+    const frontNormal = quatRotateVec(this.inspectOrbit.quat, [0, 0, -1]);
+    const upVec = quatRotateVec(this.inspectOrbit.quat, [0, 1, 0]);
+    const isFront = frontNormal[2] > 0;
+    const isReversed = upVec[1] < 0;
+
+    card.faceUp = isFront;
+    card.reversed = isReversed;
+    card.tableRotation = isReversed ? Math.PI : 0;
+
+    const tiltRx = this.getInspectCardPose().rx;
+    const cleanBase = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
+    const tiltToViewer = quatFromAxisAngle(1, 0, 0, tiltRx);
+    const cleanQuat = quatNormalize(quatMultiply(tiltToViewer, cleanBase));
+
+    this.inspectOrbit.snap = null;
+    this.inspectOrbit.dragging = false;
+    this.inspectOrbit.vyaw = 0;
+    this.inspectOrbit.vpitch = 0;
+    this.inspectOrbit.targetQuat = cleanQuat;
+    this.inspectOrbit.targetZoom = 1;
+    return card;
+  }
+
   get isInspectingCard() {
     return Boolean(this.inspectedCardId);
   }

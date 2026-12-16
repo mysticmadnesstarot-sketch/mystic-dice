@@ -29,6 +29,7 @@ export class DeckGestureController {
     // Tap / double-tap & hold timers
     this.pendingDeckTapTimer = null;
     this.lastDeckTapTs = 0;
+    this.lastInspectTapTs = 0;
     this.holdCutTimer = null;
 
     // Two-finger double-tap detector for Bridge Shuffle
@@ -795,8 +796,18 @@ export class DeckGestureController {
       }
 
       this.sim.endInspectOrbitDrag();
-      if (g.travelPx < 14 && !g.startedOnCard) {
-        this.actions.inspectCard(null);
+      if (g.travelPx < 14) {
+        if (!g.startedOnCard) {
+          this.actions.inspectCard(null);
+        } else {
+          const now = performance.now();
+          if (now - this.lastInspectTapTs < 340) {
+            this.lastInspectTapTs = 0;
+            this.actions.resetInspectedCardPose();
+          } else {
+            this.lastInspectTapTs = now;
+          }
+        }
       }
       return;
     }
