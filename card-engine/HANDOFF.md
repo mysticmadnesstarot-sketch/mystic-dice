@@ -3,7 +3,7 @@
 Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `3a4aad9` (`feat(card-engine): add calm shuffle cue and aurora borealis viewport edge glow for jumper state`)
+Last code commit: `9657071` (`fix(card-engine): require pulling off deck footprint to draw so rubbing on deck never grabs a card`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
