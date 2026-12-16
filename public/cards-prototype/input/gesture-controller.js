@@ -402,20 +402,27 @@ export class DeckGestureController {
           this.multi.lastDirY = dir;
         }
 
-        const { windowSpeed, revCount } = this._recordRollingMotion(this.multi, stepY * 0.65, now);
+        const { windowSpeed, revCount, messiness } = this._recordRollingMotion(
+          this.multi,
+          stepY * 0.65,
+          now,
+          dxMid,
+          dyMid
+        );
         this.multi.smoothedSpeed = windowSpeed;
 
         if (this.multi.travelPx > 26) {
           this.model.setShuffleActive(true);
           this.multi.didShuffle = true;
-          const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2500));
+          const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2400));
+          const visualEnergy = Math.min(1, speedNorm + messiness * 0.34);
           const offsetY = Math.max(-1, Math.min(1, -dyMid / 28));
           const offsetX = Math.max(-1, Math.min(1, dxMid / 28));
           const moveLen = Math.hypot(dxMid, -dyMid);
           const ax = moveLen > 2 ? Math.abs(dxMid) / moveLen : 0;
           const ay = moveLen > 2 ? Math.abs(dyMid) / moveLen : 1;
-          this.sim.setLiveScrub(offsetX * 0.85, speedNorm, offsetY * 0.85, ax, ay);
-          this._maybeTriggerSpeedScaledShuffle(this.multi, speedNorm, revCount, now);
+          this.sim.setLiveScrub(offsetX * 0.85, visualEnergy, offsetY * 0.85, ax, ay);
+          this._maybeTriggerSpeedScaledShuffle(this.multi, speedNorm, revCount, messiness, now);
         }
       }
 
@@ -580,7 +587,13 @@ export class DeckGestureController {
         g.lastDirX = dirX;
       }
 
-      const { windowSpeed, revCount } = this._recordRollingMotion(g, stepDist, now);
+      const { windowSpeed, revCount, messiness } = this._recordRollingMotion(
+        g,
+        stepDist,
+        now,
+        stepDx,
+        stepDy
+      );
       g.smoothedSpeed = windowSpeed;
 
       // Enter continuous shuffle on ANY reversal OR once a slow/sustained drag passes 240ms.
@@ -607,14 +620,12 @@ export class DeckGestureController {
           g.axisY = g.axisY * 0.72 + dirY * 0.28;
         }
 
-        // Goldilocks rolling-window curve:
-        // Calm (< ~1120 px/s rolling avg OR < 2 reversals in 1.2s) = 0% jumpers
-        // Moderate-to-fast (~1120..2500+ px/s) = organic Poisson jumper pace
-        const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2500));
+        const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / 2400));
+        const visualEnergy = Math.min(1, speedNorm + messiness * 0.34);
         const offsetX = Math.max(-1, Math.min(1, stepDx / 24));
         const offsetY = Math.max(-1, Math.min(1, -stepDy / 24));
-        this.sim.setLiveScrub(offsetX, speedNorm, offsetY, g.axisX, g.axisY);
-        this._maybeTriggerSpeedScaledShuffle(g, speedNorm, revCount, now);
+        this.sim.setLiveScrub(offsetX, visualEnergy, offsetY, g.axisX, g.axisY);
+        this._maybeTriggerSpeedScaledShuffle(g, speedNorm, revCount, messiness, now);
       }
       return;
     }
@@ -821,10 +832,12 @@ export class DeckGestureController {
   }
 
   /**
-   * Computes spike-free rolling-window speed (over last 350ms) and reversal
-   * count (over last 1200ms) so 120Hz touch/trackpad bursts never cause false jumps.
+   * Computes spike-free rolling-window speed (over last 350ms), reversal count
+   * (over last 1200ms), and real shuffle "messiness" (direction wobble / cross-axis
+   * looseness over last 550ms) — tidy linear swipes keep the deck tight while loose,
+   * wobbly, or erratic swipes shake jumpers free!
    */
-  _recordRollingMotion(tracker, stepDist, now) {
+  _recordRollingMotion(tracker, stepDist, now, stepDx = 0, stepDy = 0) {
     tracker.recentSamples.push({ ts: now, dist: stepDist });
     const speedCutoff = now - 350;
     while (tracker.recentSamples.length > 0 && tracker.recentSamples[0].ts < speedCutoff) {
@@ -834,25 +847,50 @@ export class DeckGestureController {
     for (let i = 0; i < tracker.recentSamples.length; i++) {
       totalDist += tracker.recentSamples[i].dist;
     }
-    // Always divide by the full 0.35s window so short micro-movements stay calm
     const windowSpeed = totalDist / 0.35;
 
     const revCutoff = now - 1200;
     while (tracker.recentReversals.length > 0 && tracker.recentReversals[0] < revCutoff) {
       tracker.recentReversals.shift();
     }
-    return { windowSpeed, revCount: tracker.recentReversals.length };
+
+    if (!tracker.recentWobbles) tracker.recentWobbles = [];
+    if (stepDist > 5) {
+      const ux = stepDx / stepDist;
+      const uy = stepDy / stepDist;
+      if (tracker.prevUnit) {
+        // Tidy 0° or 180° back-and-forth along one line gives |dot| ≈ 1 -> wobble 0;
+        // wobbly curves, diagonal veers, or cross-direction jerks drop |dot| -> higher wobble!
+        const absDot = Math.abs(ux * tracker.prevUnit[0] + uy * tracker.prevUnit[1]);
+        const wobble = Math.min(1, Math.max(0, (1 - absDot) * 2.5));
+        tracker.recentWobbles.push({ ts: now, wobble });
+      }
+      tracker.prevUnit = [ux, uy];
+    }
+    const wobbleCutoff = now - 550;
+    while (tracker.recentWobbles.length > 0 && tracker.recentWobbles[0].ts < wobbleCutoff) {
+      tracker.recentWobbles.shift();
+    }
+    let wobbleSum = 0;
+    for (let i = 0; i < tracker.recentWobbles.length; i++) {
+      wobbleSum += tracker.recentWobbles[i].wobble;
+    }
+    const avgWobble = tracker.recentWobbles.length > 0 ? wobbleSum / tracker.recentWobbles.length : 0;
+    // Mixing both X and Y reversals inside a single shuffle loosens the stack further
+    const mixedAxisBonus = tracker.lastDirX !== 0 && tracker.lastDirY !== 0 ? 0.14 : 0;
+    const messiness = Math.min(1, avgWobble * 1.35 + mixedAxisBonus);
+
+    return { windowSpeed, revCount: tracker.recentReversals.length, messiness };
   }
 
   /**
-   * Organic memoryless (Poisson) jumper process during continuous shuffling:
-   * - Calm / Slow (< 0.48 -> ~1200 px/s, OR < 2 reversals in 1.2s): 0% jumpers!
-   * - Moderate brisk (~1200..1900 px/s): ~1 jumper every 5-7s on average (often 0 in a short shuffle,
-   *   sometimes 1, occasionally 2 clinging together) + subtle near-slip peeks.
-   * - Fast vigorous (~1900..2500+ px/s): gently rises to ~1 jumper every 2.5-4s, always with a
-   *   randomized 1.3-2.7s organic breather after any jump so it never machine-guns.
+   * Organic memoryless (Poisson) jumper process driven by BOTH speed and shuffle messiness:
+   * - Slow & tidy straight shuffling: 0% jumpers (deck stays square & calm).
+   * - Brisk shuffling OR getting a bit messy/loose/wobbly: deck visibly loosens with
+   *   near-slip peeks and pops jumpers organically (~1 every 3s at moderate, up to ~1/s
+   *   when fast & messy, with occasional clinging pairs of 2).
    */
-  _maybeTriggerSpeedScaledShuffle(tracker, speedNorm, recentRevCount, now) {
+  _maybeTriggerSpeedScaledShuffle(tracker, speedNorm, recentRevCount, messiness, now) {
     const dtSec = Math.min(0.12, Math.max(0.004, (now - (tracker.lastCheckTs || now)) / 1000));
     tracker.lastCheckTs = now;
 
@@ -863,36 +901,40 @@ export class DeckGestureController {
       this.actions.gentleShuffle({ silent: true, axisX: tracker.axisX, axisY: tracker.axisY });
     }
 
-    if (tracker.suppressJumpers || speedNorm < 0.45 || recentRevCount < 2) {
+    if (tracker.suppressJumpers || recentRevCount < 2) {
       return;
     }
 
-    const paceT = Math.max(0, Math.min(1, (speedNorm - 0.45) / 0.55)); // 0..1
+    const speedFactor = Math.max(0, Math.min(1, (speedNorm - 0.32) / 0.68));
+    const messFactor = Math.max(0, Math.min(1, (messiness - 0.14) / 0.62));
+    const looseness = Math.max(0, Math.min(1, speedFactor * 0.74 + messFactor * 0.78));
 
-    // Occasional subtle "near-slip" peek so the deck feels alive & loose without forcing a jump
-    const peekRate = 0.35 + paceT * 0.55; // events/sec
+    if (looseness < 0.08) {
+      return;
+    }
+
+    // Subtle "near-slip" peeks rise noticeably when shuffling gets messy/loose
+    const peekRate = 0.55 + looseness * 1.15;
     if (Math.random() < 1 - Math.exp(-peekRate * dtSec)) {
       this.sim.triggerNearSlipPeek();
     }
 
-    // Respect randomized organic breather after a jumper pops out (tightens slightly at high speed)
     if (now < (tracker.nextJumperAllowedTs || 0)) {
       return;
     }
 
-    // Memoryless Poisson hazard rate with stronger speed pull (~1/3 back toward speed control):
-    // Moderate brisk (~0.16/s, avg ~6s) -> fast vigorous (~0.68/s, avg ~1.5s)
-    const jumperRatePerSec = 0.16 + Math.pow(paceT, 1.15) * 0.52;
+    // Livelier organic Poisson rate: moderate/slightly loose (~0.34/s, ~3s avg)
+    // up to brisk & messy (~1.26/s, ~0.8s avg) while staying genuinely unpredictable!
+    const jumperRatePerSec = 0.34 + Math.pow(looseness, 1.05) * 0.92;
     const pJump = 1 - Math.exp(-jumperRatePerSec * dtSec);
 
     if (Math.random() < pJump) {
-      // Usually 1 card slips out; ~14%..26% chance that 2 cling together
-      const pairChance = 0.14 + paceT * 0.12;
+      const pairChance = 0.18 + looseness * 0.16;
       const count = Math.random() < pairChance ? 2 : 1;
-      const intensity = 0.52 + paceT * 0.46;
+      const intensity = 0.54 + looseness * 0.44;
       tracker.shuffledDuringDrag = true;
-      const minBreather = 1250 - paceT * 600; // 1.25s at moderate -> 0.65s at peak speed
-      const jitterBreather = 1100 - paceT * 500;
+      const minBreather = 760 - looseness * 400; // 760ms moderate -> 360ms fast & messy
+      const jitterBreather = 660 - looseness * 280;
       tracker.nextJumperAllowedTs = now + minBreather + Math.random() * jitterBreather;
       this.actions.organicJumper(count, intensity);
     }
