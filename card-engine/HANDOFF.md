@@ -3,7 +3,7 @@
 Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
 
 Branch: `card-engine`
-Last code commit: `839a7ed` (`feat(card-engine): add Settings menu, center hero Draw button, and gesture-first table without selection bar`)
+Last code commit: `ee5ec4c` (`feat(card-engine): switch UI to achromatic liquid-glass with light glows and contextual gesture onboarding`)
 Prototype page: `public/cards-prototype/index.html`
 Unit test page: `public/cards-prototype/tests/test-runner.html`
 Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
@@ -34,10 +34,11 @@ Dependencies added: **none** (zero external runtime or build dependencies; pure 
     - Full keyboard shortcuts (`H`/`P`, `B`, `S`, `Shift+S`/`A`, `T`, `C`, `F`, `←`/`→`, `D`, `Space`/`Enter`, `X`, `Q`/`E`, `+`/`-`/`0`, `G`, `R`, `Esc`).
   - `public/cards-prototype/audio/card-audio.js` — zero-dependency procedural Web Audio API cardstock & velvet foley engine (shuffle whispers, flicks, flips, muffled felt landing thuds, fan sweeps, and timed zipper-riffle + waterfall bridge foley), with a top-bar `♪` mute toggle and automatic iOS Safari touch unlock.
   - `public/cards-prototype/input/motion-sensor.js` — opt-in `DeviceMotionEvent` shake controller (handles iOS 13+ `requestPermission()` on explicit button tap, high-pass gravity filter, gentle vs aggressive shake thresholds, graceful fallback when unavailable or denied).
-  - `public/cards-prototype/index.html`, `styles.css`, `app.js` — full-viewport (`100dvh`, `overflow: hidden`, `overscroll-behavior: none`) minimal gesture-first reading table:
-    - **Minimal top bar:** quiet deck/table counter (`78 · 0`) + conditional `Recenter` pill on the left, and a single circular **Settings (`⚙`)** button on the right housing **Tarot Deck** switcher, **Card Sounds**, **Phone Shake**, **Motion**, and **Gestures & Shortcuts** guide.
-    - **Thumb-ergonomic bottom buttons:** slightly larger centered **Draw / Throw** hero button, **Deck Actions / Shuffle** button just to its right (tap or press-and-hold / glide-up unfolds *Pick Up, Bridge, Agitate, Cut, Fan* above it), and **Gather** in the bottom-right corner (press-and-hold unfolds *Reset*; switches to *Set Down* while In-Hand).
-    - **Pure gesture table:** no popup card selection bar on Table View (cards are handled purely via gestures); tapping a card to hold in 3D displays only a minimal bottom pill (`Card Name · 90° · Put Down`). Includes top shuffle-intensity gauge and `prefers-reduced-motion` support.
+  - `public/cards-prototype/index.html`, `styles.css`, `app.js` — full-viewport (`100dvh`, `overflow: hidden`, `overscroll-behavior: none`) **achromatic liquid-glass** reading table (zero colored tints or strokes; directional specular glass rims + pure white light glows for hover/active/open states so the tarot cards are the sole color on screen):
+    - **Minimal top bar:** quiet deck/table counter (`78 · 0`) + conditional `Recenter` pill on the left, and a single circular **Settings (`⚙`)** glass button on the right housing **Tarot Deck** switcher, **Card Sounds**, **Phone Shake**, **Motion**, **Gesture Hints** toggle, and **Gestures & Shortcuts** guide.
+    - **Thumb-ergonomic bottom buttons:** slightly larger centered **Draw / Throw** hero glass button, **Deck Actions / Shuffle** glass button just to its right (tap or press-and-hold / glide-up unfolds *Pick Up, Bridge, Agitate, Cut, Fan* above it), and **Gather** in the bottom-right corner (press-and-hold unfolds *Reset*; switches to *Set Down* while In-Hand).
+    - **Progressive contextual gesture onboarding:** 4 self-dismissing whisper hints (`1/4`..`4/4`) that appear right when relevant (Table deck → In-Hand shuffle/flick → Table card flip/hold → 3D card inspect), automatically fade out during menus/toasts, check themselves off in `localStorage` as each gesture is tried, and can be dismissed (`×`) or replayed anytime from **Settings → Gesture Hints**.
+    - **Pure gesture table:** no popup card selection bar on Table View; tapping a card to hold in 3D displays only a minimal glass bottom pill (`Card Name · 90° · Put Down`). Includes a pure white luminous top shuffle-intensity beam and `prefers-reduced-motion` support.
 
 ## Asset provenance & licensing
 
@@ -56,7 +57,7 @@ Open:
 - Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
 - Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
 
-Exact verification results recorded on commit `839a7ed` (with 9/9 unit tests on `2ae60a1`):
+Exact verification results recorded on commit `ee5ec4c` (with 9/9 unit tests on `2ae60a1`):
 1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **9/9 passed (0 failed)**, HTTP 200, zero console/page errors:
    - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
    - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
@@ -68,8 +69,8 @@ Exact verification results recorded on commit `839a7ed` (with 9/9 unit tests on 
    - Exact custom grab-depth `cutDeckAtIndex()` and In-Hand `throwTopCard()` transitions
    - Deck-agnostic compatibility verified with a custom 12-card oracle manifest
 2. **Browser verification across viewports (`/cards-prototype/index.html`, zero console/page errors):**
-   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified minimal top bar (`78 · 0` + `#btn-settings` gear opening `#settings-popover` with all 5 labeled rows and `View Guide`), centered `60×60` `#btn-draw`, `50×50` `#btn-fab-actions` just right of center, `50×50` `#btn-gather` in bottom-right corner, `#selection-bar` hidden on Table View after drawing, and minimal `90° · Put Down` pill appearing only while holding a card in 3D.
-   - **Narrow phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified `36×36` circular `#btn-settings`, centered `58×58` `#btn-draw`, `48×48` `#btn-fab-actions` just right of center (`12px` gap), `48×48` `#btn-gather` in bottom-right corner (`36.5px` gap), `#selection-bar` hidden on Table View, and zero clipping on unfolded `#tray-actions` and `#settings-popover`.
+   - **Desktop (`1280×800`):** Zero overflow (`1280×800`); verified achromatic liquid-glass surfaces and pure white glow states across `#btn-settings` (`38×38`), `#settings-popover`, `#btn-draw` (`60×60`), `#btn-fab-actions` (`50×50`), `#tray-actions`, and `#btn-gather` (`50×50`); verified progressive gesture onboarding stepping `1/4` → `2/4` (In-Hand) → `3/4` (Table card), auto-pausing cleanly when trays/settings open, and toggling Off/On cleanly from Settings (`Gesture Hints`).
+   - **Narrow phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`); verified crisp `36×36` `#btn-settings`, frosted liquid-glass `#settings-popover` with zero clipping, pure smoked-glass bottom buttons (`58×58` center, `48×48` right-of-center, `48×48` bottom-right), and sleek onboarding whisper pill.
    - **Tablet (`768×1024`, prior pass):** Zero overflow (`768×1024`); verified `Fan`, `Draw`, `Flip`, and `Reset`.
 
 ## Known issues & testing caveats
