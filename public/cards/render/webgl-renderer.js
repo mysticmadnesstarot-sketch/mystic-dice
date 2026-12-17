@@ -1434,11 +1434,22 @@ export class WebGLDeckRenderer {
         ? fanIds[this.sim.hoveredFanIndex]
         : null;
 
+    // Overlapping cards sit only a hair apart, so their depths can tie and the lower card's
+    // art shows through in jagged slivers. Rank cards by height and nudge each higher card
+    // a little further forward in the depth buffer so the upper card always wins.
+    const zRank = this._zRank || (this._zRank = new Map());
+    zRank.clear();
+    Array.from(this.sim.bodies.values())
+      .sort((a, b) => (a.z || 0) - (b.z || 0))
+      .forEach((b, i) => zRank.set(b.id, i));
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+
     let cardIndex = 0;
     for (const body of this.sim.bodies.values()) {
       cardIndex += 1;
       const card = this.model.getCard(body.id);
       if (!card) continue;
+      gl.polygonOffset(-1, -4 * (zRank.get(body.id) || 0));
 
       const modelMat = buildCardModelMatrixFromBody(body, this.tempModelMat);
       gl.uniformMatrix4fv(this.cardLocs.uModel, false, modelMat);
@@ -1523,6 +1534,8 @@ export class WebGLDeckRenderer {
       gl.uniform1f(this.cardLocs.uSpecStrength, this.foilConfig ? 0.56 : 0.34);
       gl.drawArrays(gl.TRIANGLES, this.edgeVertOffset, this.edgeVertCount);
     }
+    gl.polygonOffset(0, 0);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
 
     // 4. Cast crisp soft contact shadows ON TOP of lower stacked cards (Celtic Cross / clarifiers!)
     let hasStackedShadow = false;
