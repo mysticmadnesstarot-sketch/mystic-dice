@@ -2511,32 +2511,50 @@ body {
 
 /* Three face-down cards from the current deck hop in a little wave while the reading loads */
 #ldCards {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  height: 92px;
-  padding-top: 14px;
+  position: relative;
+  width: 132px;
+  height: 104px;
+  margin: 0 auto;
 }
+/* A little conveyor: every beat each card hops one spot to the right,
+   and the card on the end flips over everyone back to the front of the line. */
 #ldCards i {
-  --r: 0deg;
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
   width: 40px;
+  margin-left: -20px;
   aspect-ratio: var(--ld-ar, 0.583);
-  margin: 0 -3px;
   border-radius: 4px;
   background: var(--ld-back, linear-gradient(160deg, #3b2c52, #1b1426)) center / cover;
   box-shadow: 0 6px 12px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.08);
-  transform: rotate(var(--r));
-  animation: ldHop 1.5s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+  transform-origin: 50% 60%;
+  animation: ldConveyor 3s infinite;
 }
-#ldCards i:nth-child(1) { --r: -12deg; }
-#ldCards i:nth-child(2) { --r: 0deg; animation-delay: 0.16s; z-index: 1; }
-#ldCards i:nth-child(3) { --r: 12deg; animation-delay: 0.32s; }
-@keyframes ldHop {
-  0%, 55%, 100% { transform: translateY(0) rotate(var(--r)); }
-  18% { transform: translateY(-18px) rotate(calc(var(--r) * -0.6)) scale(1.05); }
-  34% { transform: translateY(0) rotate(var(--r)) scaleY(0.94); }
-  42% { transform: translateY(-4px) rotate(var(--r)); }
+#ldCards i:nth-child(2) { animation-delay: -1s; }
+#ldCards i:nth-child(3) { animation-delay: -2s; }
+@keyframes ldConveyor {
+  /* front of the line (left) -> middle */
+  0%     { transform: translate(-38px, 0) rotate(-12deg); z-index: 1; animation-timing-function: ease-out; }
+  4%     { transform: translate(-38px, 0) rotate(-12deg) scale(1.06, 0.88); }
+  13%    { transform: translate(-19px, -20px) rotate(-6deg); animation-timing-function: ease-in; }
+  21%    { transform: translate(0, 0) rotate(0) scale(1.08, 0.86); z-index: 2; }
+  26%    { transform: translate(0, -3px) rotate(0); }
+  33.3%  { transform: translate(0, 0) rotate(0); z-index: 2; animation-timing-function: ease-out; }
+  /* middle -> end of the line (right) */
+  37.3%  { transform: translate(0, 0) rotate(0) scale(1.06, 0.88); }
+  46.3%  { transform: translate(19px, -20px) rotate(6deg); animation-timing-function: ease-in; }
+  54.3%  { transform: translate(38px, 0) rotate(12deg) scale(1.08, 0.86); z-index: 1; }
+  59.3%  { transform: translate(38px, -3px) rotate(12deg); }
+  66.6%  { transform: translate(38px, 0) rotate(12deg); z-index: 3; animation-timing-function: ease-out; }
+  /* end -> a big spinning flip over the others back to the front */
+  70%    { transform: translate(38px, 0) rotate(12deg) scale(1.08, 0.84); z-index: 3; }
+  80%    { transform: translate(0, -46px) rotate(-170deg) scale(1.12); z-index: 3; animation-timing-function: ease-in; }
+  90%    { transform: translate(-38px, 0) rotate(-372deg) scale(1.1, 0.84); z-index: 1; }
+  95%    { transform: translate(-38px, -4px) rotate(-372deg); }
+  100%   { transform: translate(-38px, 0) rotate(-372deg); z-index: 1; }
 }
+
 
 #ldTxt {
   margin: 0;
