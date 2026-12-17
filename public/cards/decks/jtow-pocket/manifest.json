@@ -1,0 +1,2568 @@
+{
+ "schemaVersion": 1,
+ "id": "jtow-pocket",
+ "name": "Journey to Oz & Wonderland",
+ "subtitle": "Mystic Madness Tarot Co. · Pocket Edition",
+ "creator": "Mystic Madness Tarot Co.",
+ "description": "83-card poker-size Pocket Edition travel deck (tarot and playing cards in one) with five bonus Major Arcana and the Pocket Edition guidebook meanings.",
+ "cardCount": 83,
+ "dimensionsMm": {
+  "width": 63,
+  "height": 88,
+  "thickness": 0.3
+ },
+ "edgeColor": "#2f6b45",
+ "artworkLicense": "Original proprietary artwork © Mystic Madness Tarot Co. Bundled by owner permission.",
+ "back": {
+  "image": "back.webp",
+  "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+  "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+ },
+ "cards": [
+  {
+   "id": "major-00-fool",
+   "name": "The Fool",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 0,
+   "shortLabel": "0",
+   "image": "cards/major-00-fool.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "Alice",
+    "keywordsUp": [
+     "Beginnings",
+     "Innocence",
+     "Adventure"
+    ],
+    "keywordsRev": [
+     "Scattered",
+     "Ungrounded",
+     "Oblivious"
+    ],
+    "upright": "On a quiet riverbank in London, Alice's curiosity had attracted her to an adorable white rabbit, leading her down a rabbit- hole and into the strange world of Wonderland. Attuned: inspired, optimistic, open to new experiences.",
+    "reversed": "Adrift: scattered, ungrounded, oblivious.",
+    "advice": "To see anew: mindfulness, self- awareness, gentle structure.",
+    "quote": "“Alice had begun to think that very few things indeed were really impossible.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-01-magician",
+   "name": "The Magician",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 1,
+   "shortLabel": "I",
+   "image": "cards/major-01-magician.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Mad Hatter",
+    "keywordsUp": [
+     "Talent",
+     "Manifestation",
+     "Individuality"
+    ],
+    "keywordsRev": [
+     "Low self-esteem",
+     "Creatively blocked",
+     "Chaotic expression"
+    ],
+    "upright": "hat, weaving imagination into form and bending time with their eccentric brilliance. Attuned: creative, innovative, thinking clearly.",
+    "reversed": "Adrift: low self-esteem, creatively blocked, chaotic expression.",
+    "advice": "To see anew: express your truth, trust your ideas, reconnect with inspiration.",
+    "quote": "“If I had a world of my own, everything would be nonsense. Nothing would be what it is, because every- thing would be what it isn't.” In a world full of riddles and whimsy, the Mad Hatter dawns their favorite “10/6”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-02-high-priestess",
+   "name": "The High Priestess",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 2,
+   "shortLabel": "II",
+   "image": "cards/major-02-high-priestess.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The White Queen",
+    "keywordsUp": [
+     "Psychic",
+     "Intuition",
+     "Dreams"
+    ],
+    "keywordsRev": [
+     "Secretive",
+     "Detached",
+     "Avoiding accountability"
+    ],
+    "upright": "From her cosmic throne, the White Queen guides with riddles that unveil hidden truths, offering Alice glimpses of deeper wisdom. Attuned: intuitive, calm, wise, emotionally balanced.",
+    "reversed": "Adrift: secretive, detached, avoiding accountability, hiding truth.",
+    "advice": "To see anew: speak honestly, trust vulnerability, face what is hidden.",
+    "quote": "“It's a poor sort of memory that only works backwards.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-03-empress",
+   "name": "The Empress",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 3,
+   "shortLabel": "III",
+   "image": "cards/major-03-empress.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "Ozma of Oz",
+    "keywordsUp": [
+     "Birth of a new cycle",
+     "Fertility",
+     "Nurturing"
+    ],
+    "keywordsRev": [
+     "Overprotective",
+     "Creatively blocked"
+    ],
+    "upright": "Once bound by enchantment and hidden in the form of a boy named Tip, Ozma awakens as Oz's radiant ruler, embodying compassion and creative renewal toward all. Attuned: generous, warm, inviting, sovereign.",
+    "reversed": "Adrift: overprotective, creatively blocked.",
+    "advice": "To see anew: surrender control, foster growth, lead with care.",
+    "quote": "“You see, Glinda, if these are Oz people they are my subjects and I cannot allow any wars or troubles in the Land I rule, if I can possibly help it.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-04-emperor",
+   "name": "The Emperor",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 4,
+   "shortLabel": "IV",
+   "image": "cards/major-04-emperor.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "The Wizard of Oz",
+    "keywordsUp": [
+     "Authority",
+     "Structure",
+     "Leadership"
+    ],
+    "keywordsRev": [
+     "Controlling",
+     "Arrogant",
+     "Strict"
+    ],
+    "upright": "The Wizard projects commanding authority, inspiring fear and respect as he tasks Dorothy and her friends with defeating the Wicked Witch. Attuned: grounded, protective, assertive, firm but fair.",
+    "reversed": "Adrift: controlling, arrogant, strict, tyrant.",
+    "advice": "To see anew: lead with integrity, practice humility, be transparent, take accountability.",
+    "quote": "“I am Oz, the Great and Terrible! Who are you, and why do you seek me?”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-05-hierophant",
+   "name": "The Hierophant",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 5,
+   "shortLabel": "V",
+   "image": "cards/major-05-hierophant.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Blue Caterpillar",
+    "keywordsUp": [
+     "Guidance",
+     "Tradition",
+     "Institution"
+    ],
+    "keywordsRev": [
+     "Rigid",
+     "Dogmatic",
+     "Dismissive"
+    ],
+    "upright": "Shrunken to three inches, Alice meets the Blue Caterpillar amid towering mushrooms and plumes of smoke. With a single question, he compels her to confront who she truly is. Attuned: wise mentor, non- judgmental, spiritual.",
+    "reversed": "Adrift: rigid, dogmatic, dismissive, stuck in old beliefs.",
+    "advice": "To see anew: question assumptions, seek deeper understanding, honor truth, blend tradition with growth.",
+    "quote": "“Who are YOU?”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-06-lovers",
+   "name": "The Lovers",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 6,
+   "shortLabel": "VI",
+   "image": "cards/major-06-lovers.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "Dorothy & Scarecrow",
+    "keywordsUp": [
+     "Love",
+     "Synergy",
+     "Choice"
+    ],
+    "keywordsRev": [
+     "Miscommunication",
+     "Energy imbalance",
+     "Disharmony"
+    ],
+    "upright": "Beneath the moonlit plains, Dorothy and Scarecrow share a quiet bond, knowing they are stronger together on the path to defeating the Wicked Witch of the West. Attuned: connected, supportive, shared values.",
+    "reversed": "Adrift: miscommunication, energy imbalance, disharmony.",
+    "advice": "To see anew: listen with empathy, honor each perspective, choose unity.",
+    "quote": "“We shall go tomorrow morning,” returned the Scarecrow. “So now let us all get ready, for it will be a long journey.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-07-chariot",
+   "name": "The Chariot",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 7,
+   "shortLabel": "VII",
+   "image": "cards/major-07-chariot.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Flying Monkeys",
+    "keywordsUp": [
+     "Determination",
+     "Willpower",
+     "Forward movement"
+    ],
+    "keywordsRev": [
+     "Reckless",
+     "Unhinged",
+     "Aggressive"
+    ],
+    "upright": "After defeating the Wicked Witch, Dorothy summoned The Flying Monkeys with the power of the Golden Cap. Their strength and speed ensured her triumphant return to Emerald City. Attuned: focused, controlled, acts decisively.",
+    "reversed": "Adrift: reckless, unhinged, aggressive, chaotic.",
+    "advice": "To see anew: steady your pace, channel purpose, move with intention.",
+    "quote": "“We will carry you,” replied the Monkey King,”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-08-strength",
+   "name": "Strength",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 8,
+   "shortLabel": "VIII",
+   "image": "cards/major-08-strength.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "The Cowardly Lion",
+    "keywordsUp": [
+     "Courage",
+     "Inner power",
+     "Resilience"
+    ],
+    "keywordsRev": [
+     "Insecure",
+     "Easily overwhelmed",
+     "Meek"
+    ],
+    "upright": "Granted courage by the powerful Wizard of Oz, the Cowardly Lion served as a loyal guardian of Emerald City, proving his bravery through perseverance and heart. Attuned: brave, calm, compassionate.",
+    "reversed": "Adrift: insecure, easily overwhelmed, meek.",
+    "advice": "To see anew: act with intention, face your fears gently.",
+    "quote": "“Then, if you don't mind, I'll go with you,” said the Lion, “for my life is simply unbearable without a bit of courage.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-09-hermit",
+   "name": "The Hermit",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 9,
+   "shortLabel": "IX",
+   "image": "cards/major-09-hermit.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Dormouse",
+    "keywordsUp": [
+     "Solitude",
+     "Self-reflection",
+     "Introspection"
+    ],
+    "keywordsRev": [
+     "Isolated",
+     "Apathetic",
+     "Disconnected"
+    ],
+    "upright": "At the chaotic Mad Hatter's Tea Party, the Dormouse drifts into quiet retreat, showing the value of stillness amid the noise. Attuned: feels at home, studious.",
+    "reversed": "Adrift: isolated, apathetic, disconnected.",
+    "advice": "To see anew: seek quiet with intention to return with insight.",
+    "quote": "“Twinkle, twinkle, little bat! How I wonder what you're at! Up above the world you fly, Like a tea-tray in the sky.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-10-wheel-of-fortune",
+   "name": "Wheel of Fortune",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 10,
+   "shortLabel": "X",
+   "image": "cards/major-10-wheel-of-fortune.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "The White Rabbit",
+    "keywordsUp": [
+     "Fate",
+     "Destiny",
+     "Cycles"
+    ],
+    "keywordsRev": [
+     "Resistant",
+     "Anxious",
+     "Afraid of the unknown"
+    ],
+    "upright": "The ever-tardy White Rabbit rushes down the rabbit-hole and into Wonderland. He is late for a very important date, and this time he's got someone on his tail! Attuned: open to change, trusts in divine timing, adaptable.",
+    "reversed": "Adrift: resistant, anxious, afraid of the unknown.",
+    "advice": "To see anew: release control, follow curiosity, allow life to unfold.",
+    "quote": "“Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with a watch, and burning with curiosity, she ran across the field after it.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-11-justice",
+   "name": "Justice",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 11,
+   "shortLabel": "XI",
+   "image": "cards/major-11-justice.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The King of Hearts",
+    "keywordsUp": [
+     "Balance",
+     "Fairness",
+     "Truth"
+    ],
+    "keywordsRev": [
+     "Bias",
+     "Rigidity",
+     "Misuse of power"
+    ],
+    "upright": "The King of Hearts presides over the royal court, seeking the truth behind the Queen's missing tarts. His shifting rules reveal Wonderland's absurd justice—until Alice exposes that the tarts were never missing at all. Attuned: fairness, accountability, clear judgment.",
+    "reversed": "Adrift: bias, rigidity, misuse of power.",
+    "advice": "To see anew: seek truth, weigh all sides, choose integrity.",
+    "quote": "“Call the next witness!” said the King. “Give your evidence!”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-12-hanged-man",
+   "name": "The Hanged Man",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 12,
+   "shortLabel": "XII",
+   "image": "cards/major-12-hanged-man.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Tin Woodman",
+    "keywordsUp": [
+     "Surrender",
+     "New perspective",
+     "Inner peace"
+    ],
+    "keywordsRev": [
+     "Martyr",
+     "Stoic",
+     "Stagnant"
+    ],
+    "upright": "Once a humble lumberjack in love, The Woodman was cursed into tin and rusted into stillness and solitude after a dreadful rainy day. Exploring the depths of the Universe, his mind's eye was cracked open. Attuned: enlightened, at peace, going with the flow.",
+    "reversed": "Adrift: martyr, stoic, stagnant.",
+    "advice": "To see anew: release resistance, tend to the heart, allow for transformation.",
+    "quote": "“I shall take the heart,” returned the Tin Woodman; “for brains do not make one happy, and happiness is the best thing in the world.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-13-death",
+   "name": "Death",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 13,
+   "shortLabel": "XIII",
+   "image": "cards/major-13-death.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "Wicked Witch of the West",
+    "keywordsUp": [
+     "Transformation",
+     "Release",
+     "Rebirth"
+    ],
+    "keywordsRev": [
+     "Fearful",
+     "Resistant",
+     "Bitter"
+    ],
+    "upright": "After a desperate attempt to snatch the Silver Slippers from Dorothy, the Wicked Witch's fate was sealed when the little girl tossed a bucket of water at her. Oz was forever changed. Attuned: adaptable, accepting, evolved, renewed.",
+    "reversed": "Adrift: fearful, resistant, bitter, controlling, stagnant.",
+    "advice": "To see anew: face your fears, release control and trust the process, let endings clear the way for renewal.",
+    "quote": "“I have been wicked in my day, but I never thought a little girl like you would end my wicked deeds.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-14-temperance",
+   "name": "Temperance",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 14,
+   "shortLabel": "XIV",
+   "image": "cards/major-14-temperance.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Aunt Em",
+    "keywordsUp": [
+     "Alchemy",
+     "Harmony",
+     "Patience"
+    ],
+    "keywordsRev": [
+     "Irritable",
+     "Overworked",
+     "Unyielding"
+    ],
+    "upright": "In the dry Kansas heat, Aunt Em tended to her garden with care, balancing practicality with nurturing love. Her green thumb brought life to the earth where it was hard to grow. Attuned: grounded, patient, harmonious, compassionate, nurturing.",
+    "reversed": "Adrift: irritable, overworked, unyielding.",
+    "advice": "To see anew: slow down and breathe, practice moderation, blend heart and mind before acting.",
+    "quote": "“When Aunt Em first came to Kansas, she was a young wife. But the hot Kansas sun and dry wind had changed her, too.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-15-devil",
+   "name": "The Devil",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 15,
+   "shortLabel": "XV",
+   "image": "cards/major-15-devil.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Queen of Hearts",
+    "keywordsUp": [
+     "Obsession",
+     "Lust",
+     "Bondage"
+    ],
+    "keywordsRev": [
+     "Domineering",
+     "Obsessive",
+     "Manipulative"
+    ],
+    "upright": "Entrapped by her lust for power, the Queen of Hearts left her subjects trembling in fear. With no love left in her heart, it took a clever little girl to challenge her reign. Attuned: passionate, assertive, empowered, commanding, self-aware.",
+    "reversed": "Adrift: domineering, obsessive, manipulative, indulgent, vengeful.",
+    "advice": "To see anew: release the need for control, recognize when desire becomes dependency, take responsibility for your choices.",
+    "quote": "“Off with her head!' the Queen shouted at the top of her voice. — Nobody moved.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-16-tower",
+   "name": "The Tower",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 16,
+   "shortLabel": "XVI",
+   "image": "cards/major-16-tower.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "The Tornado",
+    "keywordsUp": [
+     "Upheaval",
+     "Revelation",
+     "Transformation"
+    ],
+    "keywordsRev": [
+     "Chaotic",
+     "Volatile",
+     "Overwhelmed"
+    ],
+    "upright": "Suddenly, a giant tornado swept through Kansas, taking Dorothy's home with it. The storm raged on, and when the calm had finally returned, the little girl and her dog were gone too. Attuned: awakened, resilient, clear-minded.",
+    "reversed": "Adrift: chaotic, volatile, overwhelmed, disoriented.",
+    "advice": "To see anew: let what must fall—fall, focus on what remains true, rebuild with intention.",
+    "quote": "“At first she had wondered if she'd be dashed away to pieces when the house fell again: but as the hours passed and nothing terrible happened, she stopped worrying and resolved to wait calmly and see what the future will bring.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-17-star",
+   "name": "The Star",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 17,
+   "shortLabel": "XVII",
+   "image": "cards/major-17-star.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "Glinda the Good Witch",
+    "keywordsUp": [
+     "Hope",
+     "Guidance",
+     "Renewal"
+    ],
+    "keywordsRev": [
+     "Doubtful",
+     "Disillusioned",
+     "Weary"
+    ],
+    "upright": "Glinda the Good radiated with glamour as she gracefully descended into Munchkin Country. The prophecy foretold of a girl who would one day rise over the Wicked and usher a new dawn in Oz. Attuned: hopeful, benevolent, inspired, radiant.",
+    "reversed": "Adrift: doubtful, disillusioned, weary, disconnected.",
+    "advice": "To see anew: have faith in what's unfolding, nurture hope through gratitude, open your heart to healing.",
+    "quote": "“Glinda the Good, who had been of great assistance to both Ozma and Dorothy, was as kind as she was powerful”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-18-moon",
+   "name": "The Moon",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 18,
+   "shortLabel": "XVIII",
+   "image": "cards/major-18-moon.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Cheshire Cat",
+    "keywordsUp": [
+     "Intuition",
+     "Illusion",
+     "The subconscious"
+    ],
+    "keywordsRev": [
+     "Confused",
+     "Anxious",
+     "Deceptive"
+    ],
+    "upright": "Deep within the Tulgey Wood, Alice encounters the elusive Cheshire Cat, grinning from ear to ear, his eyes glowing with the light of the moon. Through riddles and laughter, he guides her to trust her inner knowing—to see beyond illusion within the shadows. Attuned: intuitive, perceptive, imaginative, reflective.",
+    "reversed": "Adrift: confused, anxious, deceptive, fearful, delusional.",
+    "advice": "To see anew: quiet the mind and allow mystery to unfold, explore your dreams for hidden messages.",
+    "quote": "“Oh, you can't help that,' said the Cat: `we're all mad here. I'm mad. You're mad.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-19-sun",
+   "name": "The Sun",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 19,
+   "shortLabel": "XIX",
+   "image": "cards/major-19-sun.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Garden of Lively Flowers",
+    "keywordsUp": [
+     "Joy",
+     "Vitality",
+     "Harmony"
+    ],
+    "keywordsRev": [
+     "Arrogant",
+     "Drained",
+     "Attention-seeking"
+    ],
+    "upright": "In a sunlit garden of Wonderland, Alice came across the Lively Flowers and joined them in playful banter. Their singing was contagious, and surrounded her with warmth and vibrant life. Attuned: joyful, radiant, youthful, expressive, optimistic.",
+    "reversed": "Adrift: arrogant, drained, attention-seeking.",
+    "advice": "To see anew: reconnect with what truly brings you joy, celebrate life's simple pleasures.",
+    "quote": "“It's the fresh air that does it,' said the Rose: ‘ wonderfully fine air it is, out here.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-20-judgement",
+   "name": "Judgement",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 20,
+   "shortLabel": "XX",
+   "image": "cards/major-20-judgement.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "The Jabberwocky",
+    "keywordsUp": [
+     "Awakening",
+     "Reckoning",
+     "Rebirth"
+    ],
+    "keywordsRev": [
+     "Defensive",
+     "Guilt-ridden",
+     "Avoidant"
+    ],
+    "upright": "When Alice agreed to retrieve the vorpal sword to prove her worthiness of being queen, she never imagined facing the Jabberwocky. Would she fold in fear or fight for her place in Wonderland? Attuned: awakened, accountable,  discerning.",
+    "reversed": "Adrift: defensive, guilt-ridden, avoidant, judgmental.",
+    "advice": "To see anew: confront what you've been running from, accept responsibility, forgive, listen for the lesson behind each trial.",
+    "quote": "“She took her vorpal sword in hand: Long time the manxome foe she sought— So rested she by the Tumtum tree, And stood awhile in thought. And as in uffish thought she stood, The Jabberwock, with eyes of flame, Came whiffling through the tulgey wood, And burbled as it came!”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-21-world",
+   "name": "The World",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 21,
+   "shortLabel": "XXI",
+   "image": "cards/major-21-world.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Looking Glass",
+    "keywordsUp": [
+     "Completion",
+     "Unity",
+     "New beginning"
+    ],
+    "keywordsRev": [
+     "Fragmented",
+     "Restless",
+     "Disconnected"
+    ],
+    "upright": "At last, Alice found the Looking Glass hidden deep within the White Queen's courtyard. She stepped through the silver portal, returning home where another adventure beckoned... Attuned: fulfilled, integrated, enlightened, accomplished, whole.",
+    "reversed": "Adrift: fragmented, restless, disconnected, incomplete, stagnant.",
+    "advice": "To see anew: reflect on how far you've come, celebrate your growth without seeking perfection, step forward with confidence into the next chapter.",
+    "quote": "“And certainly the glass was beginning to melt away, just like a bright silvery mist.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-22-messenger",
+   "name": "The Messenger",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 22,
+   "shortLabel": "XXII",
+   "image": "cards/major-22-messenger.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Royal Footmen",
+    "keywordsUp": [
+     "Communication",
+     "Guidance",
+     "Revelation"
+    ],
+    "keywordsRev": [
+     "Distracted",
+     "Impulsive",
+     "Careless"
+    ],
+    "upright": "Alice met two strange footmen with a letter–an invitation to play Croquet with the Queen. Taking it as a sign, she followed along. Attuned: communicative, attentive, diplomatic, reliable.",
+    "reversed": "Adrift: distracted, impulsive, careless, evasive, overwhelmed.",
+    "advice": "To see anew: pause before responding, clarify your intentions,  stay grounded amidst chaos.",
+    "quote": "“For the Duchess. An invitation from the Queen to play croquet.” said the fish footman. “From the Queen. An invitation for the Duchess to play croquet.” replied the frog.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-23-empath",
+   "name": "The Empath",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 23,
+   "shortLabel": "XXIII",
+   "image": "cards/major-23-empath.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Hungry Tiger",
+    "keywordsUp": [
+     "Empathy",
+     "Compassion",
+     "Emotional wisdom"
+    ],
+    "keywordsRev": [
+     "Drained",
+     "Guilt- ridden",
+     "Self-sacrificing"
+    ],
+    "upright": "Tempering his beastly hunger with conscious care, The Hungry Tiger was chosen as one of Ozma's royal guards, protecting her throne alongside The Cowardly Lion. Attuned: compassionate, understanding, intuitive, nurturing, sincere.",
+    "reversed": "Adrift: drained, guilt- ridden, self-sacrificing.",
+    "advice": "To see anew: protect your energy, practice self-care before offering support, honor your own needs.",
+    "quote": "“If I had no conscience I would probably eat the babies and get hungry again, which would mean that I had sacrificed the poor babies for nothing.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-24-metamorphosis",
+   "name": "Metamorphosis",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 24,
+   "shortLabel": "XXIV",
+   "image": "cards/major-24-metamorphosis.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Blue Butterfly",
+    "keywordsUp": [
+     "Transformation",
+     "Renewal",
+     "Enlightenment"
+    ],
+    "keywordsRev": [
+     "Fearful",
+     "Resistant",
+     "Insecure"
+    ],
+    "upright": "At dawn, the birds sang in harmony as the Blue Butterfly emerged from its cocoon. Renewed and reborn, it fluttered away with a powerful sense of self-awareness. Attuned: evolving, self- aware, graceful, adaptable.",
+    "reversed": "Adrift: fearful, resistant, insecure, stagnant.",
+    "advice": "To see anew: trust the process, step out of your comfort zone, honor growth, be authentic without apology.",
+    "quote": "“Well, perhaps you haven't found it so yet,' said Alice; `but when you have to turn into a chrysalis —you will some day, you know— and then after that into a butterfly, I should think you'll feel it a little queer, won't you? — ‘Not a bit,' said the Caterpillar.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-25-witch",
+   "name": "The Witch",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 25,
+   "shortLabel": "XXV",
+   "image": "cards/major-25-witch.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Dorothy Gale",
+    "keywordsUp": [
+     "Magic",
+     "Empowerment",
+     "Inner-light"
+    ],
+    "keywordsRev": [
+     "Doubtful",
+     "Insecure",
+     "Repressed"
+    ],
+    "upright": "Once a frightened girl from Kansas, Dorothy returned home newly awakened to her true power. Attuned to nature, she radiated as a beacon of protection and light for those around her. Attuned: to nature, she radiated as a beacon of protection and light for those around her. Attuned: glowing, benevolent, protective.",
+    "reversed": "Adrift: doubtful, insecure, repressed, disconnected.",
+    "advice": "To see anew: stand firm in your truth, honor your gifts, remember your power comes from within.",
+    "quote": "“We dare not harm this girl, for she is protected by the power of Good.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "major-26-prism",
+   "name": "The Prism",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 26,
+   "shortLabel": "XXVI",
+   "image": "cards/major-26-prism.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Polychrome",
+    "keywordsUp": [
+     "Radiance",
+     "Soul expression",
+     "Divine alignment"
+    ],
+    "keywordsRev": [
+     "Scattered",
+     "Inconsistent",
+     "Vain"
+    ],
+    "upright": "When Dorothy returned to Oz, she found Polychrome dancing on a golden mist, light streaming through her in living color—joy in motion, radiant and free. Attuned: radiant, expressive, joyful, imaginative, inspired.",
+    "reversed": "Adrift: scattered, inconsistent, vain, restless, unfocused.",
+    "advice": "To see anew: channel your energy with intention, find beauty in stillness, let creativity flow.",
+    "quote": "“You were dancing,” remarked Dorothy, in a puzzled tone. “Oh, that was just to keep warm,” she explained. “It was not because I felt happy or gay, I assure you.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-01-ace",
+   "name": "Ace of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 1,
+   "court": false,
+   "shortLabel": "Ace",
+   "image": "cards/wands-01-ace.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Glinda's Wand",
+    "keywordsUp": [
+     "Ideas",
+     "Inspiration",
+     "Potential"
+    ],
+    "keywordsRev": [
+     "Stuck",
+     "Insecure",
+     "Lacking direction"
+    ],
+    "upright": "Glinda's Wand magically revealed the Silver Slippers, igniting Dorothy's path down the Yellow Brick Road and toward the Emerald City. Attuned: motivated, inspired, renewed.",
+    "reversed": "Adrift: stuck, insecure, lacking direction.",
+    "advice": "To see anew: kindle inspiration, take action, trust your curiosity.",
+    "quote": "“You must walk. It is a long journey, through a country that is pleasant and dark and terrible. However, I will use all the magic arts to keep you from harm.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-02-two",
+   "name": "Two of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 2,
+   "court": false,
+   "shortLabel": "II",
+   "image": "cards/wands-02-two.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "The Enchanted Forest",
+    "keywordsUp": [
+     "Choice",
+     "Vision",
+     "Potential"
+    ],
+    "keywordsRev": [
+     "Hesitation",
+     "Overthinking",
+     "Fear of uncertainty"
+    ],
+    "upright": "At the forest's edge, Dorothy paused between two paths—one bright, one shadowed. The air shimmered with promise as she stepped forward, trusting that courage would light the way. Attuned: focused, brave, has a sense of purpose.",
+    "reversed": "Adrift: hesitation, overthinking, fear of uncertainty.",
+    "advice": "To see anew: trust your instincts, take the first step, move toward growth.",
+    "quote": "“It was almost dark under the trees, for the branches shut out the daylight; but the travelers did not stop, and went on into the forest.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-03-three",
+   "name": "Three of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 3,
+   "court": false,
+   "shortLabel": "III",
+   "image": "cards/wands-03-three.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Chess Valley",
+    "keywordsUp": [
+     "Exploration",
+     "Vision",
+     "Expansion"
+    ],
+    "keywordsRev": [
+     "Restless",
+     "Impatient",
+     "Shortsighted"
+    ],
+    "upright": "At the edge of Chess Valley, Alice gazed across the checkered hills with her sight set on the 8th Square. She trusted that, with each step forward, the horizon would eventually reward her boldness. Attuned: visionary, prepared, patient, ambitious.",
+    "reversed": "Adrift: restless, impatient, shortsighted, hesitant.",
+    "advice": "To see anew: trust the process, take aligned action, expand your vision.",
+    "quote": "“It's a great huge game of chess that's being played. I wouldn't mind being a Pawn, —though of course I should like to be a Queen, best.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-04-four",
+   "name": "Four of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 4,
+   "court": false,
+   "shortLabel": "IV",
+   "image": "cards/wands-04-four.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Munchkin Country",
+    "keywordsUp": [
+     "Community",
+     "Celebration",
+     "Harmony"
+    ],
+    "keywordsRev": [
+     "Withdrawn",
+     "Unappreciative",
+     "Complacent"
+    ],
+    "upright": "Greeted warmly by laughter and song, Dorothy awoke to an odd celebration in Munchkin Country after a terrifying whirlwind had misplaced her from her home in Kansas. Attuned: joyful, united, grateful, harmonious.",
+    "reversed": "Adrift: withdrawn, unappreciative, complacent.",
+    "advice": "To see anew: celebrate small victories, reconnect with your community, share joy.",
+    "quote": "“While she stood looking eagerly at the strange and beautiful sights, she noticed coming toward her a group of the queerest people she had ever seen.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-05-five",
+   "name": "Five of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 5,
+   "court": false,
+   "shortLabel": "V",
+   "image": "cards/wands-05-five.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Croquet with the Queen",
+    "keywordsUp": [
+     "Competition",
+     "Challenge",
+     "Tension"
+    ],
+    "keywordsRev": [
+     "Conflict",
+     "Ego clashes",
+     "Disorder"
+    ],
+    "upright": "In the Queen's rose garden, Alice was caught in a wild croquet match of chaos and flaring tempers, learning to stay composed and turn conflict into grace. Attuned: healthy competition, courage, problem-solving.",
+    "reversed": "Adrift: conflict, ego clashes, disorder.",
+    "advice": "To see anew: stay grounded, communicate clearly, choose your battles wisely.",
+    "quote": "“The players all played at once without waiting for turns, quarrelling all the while, and fighting for the hedgehogs.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-06-six",
+   "name": "Six of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 6,
+   "court": false,
+   "shortLabel": "VI",
+   "image": "cards/wands-06-six.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Dorothy's Triumph",
+    "keywordsUp": [
+     "Victory",
+     "Recognition",
+     "Confidence"
+    ],
+    "keywordsRev": [
+     "Pride",
+     "Seeking validation",
+     "Fear of falling from grace"
+    ],
+    "upright": "said the Lion“ Amidst Emerald City's glow, Dorothy's triumph shone bright—a tale of courage and heart. Once a lost girl, she now stood as a symbol of hope, her victory over the Wicked Witch celebrated by all of Oz. Attuned: confidence, recognition, success shared with others.",
+    "reversed": "Adrift: pride, seeking validation, fear of falling from grace.",
+    "advice": "To see anew: celebrate progress, uplift others, lead with humility.",
+    "quote": "“Melted! Well, that is good news, indeed,” said the man. “Who melted her?” “It was Dorothy,”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-07-seven",
+   "name": "Seven of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 7,
+   "court": false,
+   "shortLabel": "VII",
+   "image": "cards/wands-07-seven.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Alice's Defense",
+    "keywordsUp": [
+     "Assertion",
+     "Conviction",
+     "Defense"
+    ],
+    "keywordsRev": [
+     "Defensive",
+     "Combative",
+     "Insecure"
+    ],
+    "upright": "In Wonderland's chaotic court, Alice grew so tall that she towered over everyone. Standing amid the nonsense, she refused to yield to the Queen's card soldiers. Attuned: determined, assertive, brave, resilient.",
+    "reversed": "Adrift: defensive, combative, insecure, inflexible.",
+    "advice": "To see anew: choose your battles wisely, trust your convictions, let integrity be your shield.",
+    "quote": "“Who cares for you?” said Alice, (she had grown to her full size by this time) “You're nothing but a pack of cards!”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-08-eight",
+   "name": "Eight of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 8,
+   "court": false,
+   "shortLabel": "VIII",
+   "image": "cards/wands-08-eight.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "The Looking Glass Railway",
+    "keywordsUp": [
+     "Momentum",
+     "Acceleration",
+     "Breakthrough"
+    ],
+    "keywordsRev": [
+     "Scattered",
+     "Impulsive",
+     "Impatient"
+    ],
+    "upright": "The Looking Glass Railway raced along the tracks of Wonderland, sweeping Alice into a blur of motion where she was instantly transported to a land of tall grass, giant mushrooms, and enormous insects. Attuned: focused, driven, enthusiastic, decisive, aligned.",
+    "reversed": "Adrift: scattered, impulsive, impatient, reckless, unfocused.",
+    "advice": "To see anew: pause before reacting, act swiftly but mindfully.",
+    "quote": "“So you'll go very quickly through the Third Square—by railway, I should think— and you'll find yourself in the Fourth Square in no time.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-09-nine",
+   "name": "Nine of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 9,
+   "court": false,
+   "shortLabel": "IX",
+   "image": "cards/wands-09-nine.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "The White Knight",
+    "keywordsUp": [
+     "Perseverance",
+     "Resilience",
+     "Fortitude"
+    ],
+    "keywordsRev": [
+     "Wounded",
+     "Distrustful",
+     "Defensive"
+    ],
+    "upright": "Weary from battle, the White Knight rose as Alice's hero, freeing her from the clutches of the Red Knight. Little did she know that the 8th Square was right around the corner. Attuned: steadfast, protective, vigilant.",
+    "reversed": "Adrift: wounded, distrustful, defensive, guarded.",
+    "advice": "To see anew: rest, hold your ground, stay open to support.",
+    "quote": "“It was a glorious victory, wasn't it?” said the White Knight, as he came up panting. “I don't know,” Alice said doubtfully. “I don't want to be anybody's prisoner. I want to be a Queen.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-10-ten",
+   "name": "Ten of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 10,
+   "court": false,
+   "shortLabel": "X",
+   "image": "cards/wands-10-ten.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Bill the Lizard",
+    "keywordsUp": [
+     "Burden",
+     "Strain",
+     "Responsibility"
+    ],
+    "keywordsRev": [
+     "Overburdened",
+     "Exhausted",
+     "Pressured"
+    ],
+    "upright": "Burdened by everyone's expectations, Bill the Lizard was faced with the seemingly impossible task of freeing Alice from the building she'd outgrown. Attuned: responsible, diligent, devoted, enduring.",
+    "reversed": "Adrift: overburdened, exhausted, pressured, resentful.",
+    "advice": "To see anew: ask for help, release responsibilities that aren't yours, honor effort over perfection.",
+    "quote": "“Oh! So Bill's got to come down the chimney, has he?” said Alice to herself. “Shy, they seem to put everything upon Bill!”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-11-page",
+   "name": "Page of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 11,
+   "court": true,
+   "shortLabel": "Page",
+   "image": "cards/wands-11-page.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Scraps the Patchwork Girl",
+    "keywordsUp": [
+     "Creativity",
+     "Spark",
+     "Individuality"
+    ],
+    "keywordsRev": [
+     "Impulsive",
+     "Naive",
+     "Restless"
+    ],
+    "upright": "Brought into existence by the Powder of Life, Scraps burst into a whirl of color and dance as she joined Dorothy on her quest to save Oz. Attuned: curious, enthusiastic, bold, expressive.",
+    "reversed": "Adrift: impulsive, naive, restless, inconsistent.",
+    "advice": "To see anew: follow your inspiration with intention, stay playful but focused.",
+    "quote": "“Because when you're made of patches, life is giddy all day! So I'll be singing my song, and dancing along, on my happy little way!”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-12-knight",
+   "name": "Knight of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 12,
+   "court": true,
+   "shortLabel": "Knight",
+   "image": "cards/wands-12-knight.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Jack Pumpkinhead",
+    "keywordsUp": [
+     "Enthusiasm",
+     "Adventure",
+     "Momentum"
+    ],
+    "keywordsRev": [
+     "Impulsive",
+     "Erratic",
+     "Impatient"
+    ],
+    "upright": "When Tip discovered the Powder of Life, he pieced together a companion and sprinkled some of the magic powder on it, and thus Jack was born. He sprang to life with charisma and helped Tip escape enslavement from the Wicked Witch Mombi. Attuned: passionate, daring, motivated, adventurous, bold.",
+    "reversed": "Adrift: impulsive, erratic, impatient, unfocused.",
+    "advice": "To see anew: ground your excitement, think before you leap, channel enthusiasm into direction.",
+    "quote": "“Are we going to see this queer King?” asked Jack, with interest. “I think we may as well,” replied Tip; “unless you have something better to do.”“Oh, no“ I am quite willing to go wherever you please.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-13-queen",
+   "name": "Queen of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 13,
+   "court": true,
+   "shortLabel": "Queen",
+   "image": "cards/wands-13-queen.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Billina the Hen",
+    "keywordsUp": [
+     "Magnetism",
+     "Confidence",
+     "Leadership"
+    ],
+    "keywordsRev": [
+     "Bossy",
+     "Sassy",
+     "Dismissive"
+    ],
+    "upright": "Billina was Dorothy's favorite hen that was magically able to speak. Sharp-witted and fiery, she aided Dorothy on her quest to defeat The Gnome King. Attuned: confident, magnetic, creative, vibrant, inspiring.",
+    "reversed": "Adrift: bossy, sassy, dismissive, impatient, self-centered.",
+    "advice": "To see anew: lead with warmth, encourage others, channel passion with grace.",
+    "quote": "“I've clucked and cackled all my life, but when you asked a question, it seemed the most natural thing in the world to answer you. So I spoke, and I seem to keep on speaking”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "wands-14-king",
+   "name": "King of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 14,
+   "court": true,
+   "shortLabel": "King",
+   "image": "cards/wands-14-king.webp",
+   "meaning": {
+    "element": "Fire",
+    "archetype": "Prince Inga",
+    "keywordsUp": [
+     "Leadership",
+     "Ingenuity",
+     "Vision"
+    ],
+    "keywordsRev": [
+     "Domineering",
+     "Inflexible",
+     "Overbearing"
+    ],
+    "upright": "Prince Inga sailed his vessel across the sea in search of his parents. His bravery and conviction lead others to join him, including a joyful King Rinkitink. Attuned: visionary, confident, charismatic, decisive.",
+    "reversed": "Adrift: domineering, inflexible, overbearing, egotistical.",
+    "advice": "To see anew: listen deeply, lead with humility, inspire through integrity.",
+    "quote": "“I may tell you one thing, at least: We are going to leave this island tomorrow morning. We shall not swim, but ride comfortably in a boat,” promised Inga.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-01-ace",
+   "name": "Ace of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 1,
+   "court": false,
+   "shortLabel": "Ace",
+   "image": "cards/cups-01-ace.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "“Drink Me” Vial",
+    "keywordsUp": [
+     "Love",
+     "Renewal",
+     "Curiosity"
+    ],
+    "keywordsRev": [
+     "Naive",
+     "Moody",
+     "Dependent"
+    ],
+    "upright": "After falling down the rabbit hole, Alice found herself inside of a long dark corridor lined with strange paintings, colorful wallpaper, and checkered floors. On the far end of the hall, a tiny vial of liquid peaked her curiosity. Attuned: open-hearted, emotionally renewed, receptive.",
+    "reversed": "Adrift: naive, moody, dependent, oversensitive.",
+    "advice": "To see anew: create space for stillness, let the heart breathe, nurture self-love.",
+    "quote": "“The bottle to say “Drink me,” and not marked “poison,” so Alice ventured to taste it, finding it very nice, a mixed flavour of cherry-tart, custard, pine-apple, roast turkey, toffee” and hot buttered toast”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-02-two",
+   "name": "Two of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 2,
+   "court": false,
+   "shortLabel": "II",
+   "image": "cards/cups-02-two.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "Tweedledum & Tweedledee",
+    "keywordsUp": [
+     "Harmony",
+     "Connection",
+     "Shared experience"
+    ],
+    "keywordsRev": [
+     "Codependent",
+     "Avoidant",
+     "Possessive"
+    ],
+    "upright": "When Alice met Tweedledum & Tweedledee, she noticed how odd they were and that they moved as one – mirroring each other in thought and mood. Attuned: harmonious, loving, trusting, supportive, connected.",
+    "reversed": "Adrift: codependent, avoidant, possessive, detached.",
+    "advice": "To see anew: honor individuality, communicate honestly, nurture reciprocity.",
+    "quote": "“We must have a bit of a fight, but I don't care about going on long,” said Tweedledum… “Let's fight till six, and then have dinner.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-03-three",
+   "name": "Three of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 3,
+   "court": false,
+   "shortLabel": "III",
+   "image": "cards/cups-03-three.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "A Mad Tea-Party",
+    "keywordsUp": [
+     "Celebration",
+     "Camaraderie",
+     "Friendship"
+    ],
+    "keywordsRev": [
+     "Exclusive",
+     "Gossipy",
+     "Overindulgent"
+    ],
+    "upright": "Amid laughter and riddles, Alice joined the March Hare's celebration without realizing what marvelous friends she would make – each one with their own unique quirks. Attuned: joyful, fun-loving, celebratory, supportive.",
+    "reversed": "Adrift: exclusive, gossipy, overindulgent, dramatic.",
+    "advice": "To see anew: cultivate harmony, uplift others, celebrate shared success, connect.",
+    "quote": "“‘Have some wine,' the March Hare said in an encouraging tone.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-04-four",
+   "name": "Four of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 4,
+   "court": false,
+   "shortLabel": "IV",
+   "image": "cards/cups-04-four.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "Tip's Discovery",
+    "keywordsUp": [
+     "Stagnation",
+     "Yearning",
+     "Unseen opportunity"
+    ],
+    "keywordsRev": [
+     "Apathetic",
+     "Disengaged",
+     "Discontent"
+    ],
+    "upright": "For Tip, Mombi's cottage felt like a cage, each day heavier than the last. Little did he know that The Powder of Life was right under his nose, and his freedom was just around the corner. Attuned: introspective, self-aware, contemplative, grounded, receptive.",
+    "reversed": "Adrift: apathetic, disengaged, discontent, withdrawn.",
+    "advice": "To see anew: seek new possibilities, open your heart to inspiration, shift perspective to gratitude.",
+    "quote": "“I'll be glad to get away,” said Tip, softly; “for I never did like that old woman. I wonder how I ever came to live with her.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-05-five",
+   "name": "Five of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 5,
+   "court": false,
+   "shortLabel": "V",
+   "image": "cards/cups-05-five.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Mock Turtle",
+    "keywordsUp": [
+     "Mourning",
+     "Memory",
+     "Healing"
+    ],
+    "keywordsRev": [
+     "Regretful",
+     "Fixated",
+     "Despairing"
+    ],
+    "upright": "Reminiscing about the Lobster Quadrille alongside the Gryphon, the Mock Turtle is stricken with grief as he recalls the joy of days past. Attuned: honest, reflective, accepting, healed, resilient.",
+    "reversed": "Adrift: regretful, fixated, despairing, hopeless.",
+    "advice": "To see anew: forgive yourself and others, find meaning in what remains, allow hope to return.",
+    "quote": "“Once,” said the Mock Turtle at last, with a deep sigh, “I was a real Turtle.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-06-six",
+   "name": "Six of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 6,
+   "court": false,
+   "shortLabel": "VI",
+   "image": "cards/cups-06-six.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Lobster Quadrille",
+    "keywordsUp": [
+     "Nostalgia",
+     "Joy",
+     "Memory"
+    ],
+    "keywordsRev": [
+     "Clingy",
+     "Avoidant",
+     "Stuck"
+    ],
+    "upright": "As the Gryphon rejoiced to the memory of The Lobster Quadrille, a very special dance performed by the sea creatures of Wonderland, Alice was delighted by the thought of dancing lobsters. Attuned: nostalgic, kind, generous, affectionate, heartfelt.",
+    "reversed": "Adrift: clingy, avoidant, stuck, idealistic, sentimental.",
+    "advice": "To see anew: cherish memories, stay present in gratitude, let the past inspire you.",
+    "quote": "“You may not have lived much under the sea—and perhaps you were never even introduced to a lobster—so you can have no idea what a delightful thing a Lobster Quadrille is!”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-07-seven",
+   "name": "Seven of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 7,
+   "court": false,
+   "shortLabel": "VII",
+   "image": "cards/cups-07-seven.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Gnome King's Ornaments",
+    "keywordsUp": [
+     "Choice",
+     "Illusion",
+     "Possibilities"
+    ],
+    "keywordsRev": [
+     "Confused",
+     "Tempted",
+     "Distracted"
+    ],
+    "upright": "In an attempt to rescue her friends from being permanently transformed into one of The Gnome King's Ornaments, Dorothy must listen to her heart to discern which of them they are. Attuned: discerning, imaginative, insightful, visionary.",
+    "reversed": "Adrift: confused, tempted, distracted, overwhelmed, unrealistic.",
+    "advice": "To see anew: slow down, look deeper, choose wisely, ground imagination in reality.",
+    "quote": "“She resolved not to be hasty, and strolled through all the rooms once more, gazing earnestly upon the various ornaments and trying to decide which she would touch.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-08-eight",
+   "name": "Eight of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 8,
+   "court": false,
+   "shortLabel": "VIII",
+   "image": "cards/cups-08-eight.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "Over the Rainbow",
+    "keywordsUp": [
+     "Change",
+     "Longing",
+     "Self-discovery"
+    ],
+    "keywordsRev": [
+     "Stagnant",
+     "Restless",
+     "Uncertain"
+    ],
+    "upright": "Dorothy longed for a life outside of Kansas, and one day she mustered up the courage to step beyond the familiar and answer the call of her becoming. Attuned: courageous, introspective, evolving, self-aware, guided.",
+    "reversed": "Adrift: stagnant, restless, uncertain.",
+    "advice": "To see anew: release what's empty, follow the call within, let change reveal your truth.",
+    "quote": "“When Dorothy stood in the doorway and looked around, she could see nothing but the great gray prairie on every side.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-09-nine",
+   "name": "Nine of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 9,
+   "court": false,
+   "shortLabel": "IX",
+   "image": "cards/cups-09-nine.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Wizard's Accolades",
+    "keywordsUp": [
+     "Wish fulfillment",
+     "Prosperity",
+     "Recognition"
+    ],
+    "keywordsRev": [
+     "Complacent",
+     "Dissatisfied",
+     "Indulgent"
+    ],
+    "upright": "for The Lion. Attuned: content, grateful, emotionally balanced.",
+    "reversed": "Adrift: complacent, dissatisfied, indulgent, boastful.",
+    "advice": "To see anew: honor growth, count your blessings, seek joy beyond material comfort.",
+    "quote": "“Oz, left to himself, smiled to think of his success in giving them exactly what they thought they wanted.” For their heroic efforts in helping Dorothy defeat the Wicked Witch, her friends all received accolades that aligned with their heart's true desire: bran for The Scarecrow, a silk heart for the Tin Woodman, and a bottle of “liquid courage”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-10-ten",
+   "name": "Ten of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 10,
+   "court": false,
+   "shortLabel": "X",
+   "image": "cards/cups-10-ten.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Yellow Brick Road",
+    "keywordsUp": [
+     "Family",
+     "Contentment",
+     "Harmony"
+    ],
+    "keywordsRev": [
+     "Disconnection",
+     "Striving",
+     "Emptiness"
+    ],
+    "upright": "As Dorothy and her companions skipped down the Yellow Brick Road, they basked in the glow of the warm sunlight. The journey to the Emerald City felt less frightening with true friends by her side. Attuned: fulfilled, harmonious, connected, spiritually aligned.",
+    "reversed": "Adrift: disconnection, striving, emptiness.",
+    "advice": "To see anew: appreciate the journey, nurture emotional connection, express gratitude often.",
+    "quote": "“The road to the City of Emeralds is paved with yellow brick.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-11-page",
+   "name": "Page of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 11,
+   "court": true,
+   "shortLabel": "Page",
+   "image": "cards/cups-11-page.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "Button-Bright",
+    "keywordsUp": [
+     "Innocence",
+     "Curiosity",
+     "Vulnerability"
+    ],
+    "keywordsRev": [
+     "Aimless",
+     "Oversensitive",
+     "Naive"
+    ],
+    "upright": "When Dorothy returned to Oz, she came across a lost boy digging in the sand.  He was quite adorable, so she welcomed him with open arms and let him tag along as she journeyed toward the Emerald City. Attuned: gentle, intuitive, imaginative, curious.",
+    "reversed": "Adrift: aimless, oversensitive, naive, detached.",
+    "advice": "To see anew: embrace wonder, express your feelings, stay grounded, listen to your heart.",
+    "quote": "“Papa always said I was bright as a button; so mamma always called me Button-Bright.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-12-knight",
+   "name": "Knight of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 12,
+   "court": true,
+   "shortLabel": "Knight",
+   "image": "cards/cups-12-knight.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The March Hare",
+    "keywordsUp": [
+     "Expression",
+     "Imagination",
+     "Genuine"
+    ],
+    "keywordsRev": [
+     "Moody",
+     "Impulsive",
+     "Dramatic"
+    ],
+    "upright": "At the Mad Tea Party, the March Hare swayed between madness and sincerity, as Alice joined them for delicious pastries and a spot of tea. Attuned: expressive, romantic, imaginative, sincere.",
+    "reversed": "Adrift: moody, impulsive, dramatic, inconsistent.",
+    "advice": "To see anew: act with sincerity, follow your inspiration, balance heart and logic.",
+    "quote": "“Take some more tea,” the March Hare said to Alice, very earnestly.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-13-queen",
+   "name": "Queen of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 13,
+   "court": true,
+   "shortLabel": "Queen",
+   "image": "cards/cups-13-queen.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "The Glass Cat",
+    "keywordsUp": [
+     "Intuition",
+     "Empathy",
+     "Grace"
+    ],
+    "keywordsRev": [
+     "Vain",
+     "Detached",
+     "Hypersensitive"
+    ],
+    "upright": "The Glass Cat shimmered in the light when the Powder of Life was sprinkled on top of her head. She was clear and made of glass, her heart visible for all to see. Attuned: empathetic, nurturing, intuitive.",
+    "reversed": "Adrift: vain, detached, hypersensitive, self-absorbed.",
+    "advice": "To see anew: listen deeply, connect from the heart, let empathy soften pride.",
+    "quote": "“You made me pretty—very pretty, indeed—and I love to see my precious red heart beat.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "cups-14-king",
+   "name": "King of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 14,
+   "court": true,
+   "shortLabel": "King",
+   "image": "cards/cups-14-king.webp",
+   "meaning": {
+    "element": "Water",
+    "archetype": "King Rinkitink",
+    "keywordsUp": [
+     "Compassion",
+     "Wisdom",
+     "Emotional mastery"
+    ],
+    "keywordsRev": [
+     "Avoidant",
+     "Overwhelmed",
+     "Indulgent"
+    ],
+    "upright": "When Prince Inga needed help finding his parents, King Rinkitink agreed to aid him on his quest. His jovial nature brought laughter and ease to what might have been a perilous journey. Attuned: compassionate, supportive, emotionally balanced, wise.",
+    "reversed": "Adrift: avoidant, overwhelmed, indulgent, passive.",
+    "advice": "To see anew: set boundaries, express feelings, balance heart with responsibility.",
+    "quote": "“I am King Rinkitink and I have come to see the monarch who sends so many beautiful pearls.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-01-ace",
+   "name": "Ace of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 1,
+   "court": false,
+   "shortLabel": "Ace",
+   "image": "cards/swords-01-ace.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Vorpal Sword",
+    "keywordsUp": [
+     "Clarity",
+     "Truth",
+     "Resolve"
+    ],
+    "keywordsRev": [
+     "Confused",
+     "Hesitant",
+     "Scattered"
+    ],
+    "upright": "After a long journey, Alice finally retrieved the elusive Vorpal Sword- a momentous occasion that signaled her coronation as the new Queen of Wonderland. Attuned: clear, courageous, purposeful, aligned.",
+    "reversed": "Adrift: confused, hesitant, scattered, uncertain.",
+    "advice": "To see anew: speak truth, act with conviction, move boldly toward what calls you.",
+    "quote": "“He took his vorpal sword in hand: Long time the manxome foe she sought— So rested she by the Tumtum tree, And stood awhile in thought.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-02-two",
+   "name": "Two of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 2,
+   "court": false,
+   "shortLabel": "II",
+   "image": "cards/swords-02-two.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "Tulgey Wood",
+    "keywordsUp": [
+     "Indecision",
+     "Stillness",
+     "Crossroads"
+    ],
+    "keywordsRev": [
+     "Avoidant",
+     "Indecisive",
+     "Doubtful"
+    ],
+    "upright": "In the Tulgey Wood, Alice paused between paths that offered no sense of direction, even though signs pointed everywhere. The Cheshire Cat gave only vague clues, leaving Alice to trust her intuition as she stepped into the spooky unknown. Attuned: calm, intuitive, discerning, perceptive.",
+    "reversed": "Adrift: avoidant, indecisive, doubtful, conflicted.",
+    "advice": "To see anew: pause and reflect, trust your intuition, choose with honesty.",
+    "quote": "“Would you tell me, please, which way I ought to go from here?” “That depends a good deal on where you want to get to,” said the Cat.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-03-three",
+   "name": "Three of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 3,
+   "court": false,
+   "shortLabel": "III",
+   "image": "cards/swords-03-three.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "Tin Woodman's Heart",
+    "keywordsUp": [
+     "Heartache",
+     "Loss",
+     "Healing"
+    ],
+    "keywordsRev": [
+     "Sorrowful",
+     "Detached",
+     "Bitter"
+    ],
+    "upright": "In the quiet forest of Oz, the Tin Woodman's heart ached with the ever- present sorrow of the love he'd lost. Little did he know that his happiness would one day be restored by a young girl and her little dog, Toto. Attuned: emotionally aware, vulnerable, honest.",
+    "reversed": "Adrift: sorrowful, detached, bitter, numb.",
+    "advice": "To see anew: seek support, open your heart to forgive, alchemize pain into love.",
+    "quote": "“Once I was in love, and I was the happiest man on earth; but no one can love who has not a heart.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-04-four",
+   "name": "Four of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 4,
+   "court": false,
+   "shortLabel": "IV",
+   "image": "cards/swords-04-four.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Red King",
+    "keywordsUp": [
+     "Rest",
+     "Stillness",
+     "Retreat"
+    ],
+    "keywordsRev": [
+     "Exhausted",
+     "Stagnant",
+     "Restless"
+    ],
+    "upright": "In the lush woods of Wonderland, Alice heard a strange snarl coming from behind the trees. She thought it was a creature of sorts, but when she took a closer look, she saw the Red King napping peacefully under a tree. Attuned: calm, renewed, centered, peaceful.",
+    "reversed": "Adrift: exhausted, stagnant, restless.",
+    "advice": "To see anew: protect your energy, allow stillness to restore clarity, honor the need for retreat.",
+    "quote": "“Are there any lions or tigers about here?” she asked timidly. “It's only the Red King snoring,” said Tweedledee. “Isn't he a lovely sight?” said Tweedledum.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-05-five",
+   "name": "Five of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 5,
+   "court": false,
+   "shortLabel": "V",
+   "image": "cards/swords-05-five.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Lion & The Unicorn",
+    "keywordsUp": [
+     "Conflict",
+     "Pride",
+     "Struggle"
+    ],
+    "keywordsRev": [
+     "Prideful",
+     "Competitive",
+     "Deceitful"
+    ],
+    "upright": "When Alice met the White King, he invited her to watch a grand spectacle — the Lion and the Unicorn battling for the crown, each fueled by pride and the need to win. Attuned: confident, strategic, self-aware, discerning, ambitious.",
+    "reversed": "Adrift: prideful, competitive, deceitful, resentful, self-serving.",
+    "advice": "To see anew: seek harmony, release ego, choose resolution, learn through humility.",
+    "quote": "“Who are at it again?” Alice ventured to ask. “Why, the Lion and the Unicorn, of course,” said the King. “And the best of the joke is, that it's my crown all the while!”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-06-six",
+   "name": "Six of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 6,
+   "court": false,
+   "shortLabel": "VI",
+   "image": "cards/swords-06-six.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "Wool & Water",
+    "keywordsUp": [
+     "Transition",
+     "Healing",
+     "Surrender"
+    ],
+    "keywordsRev": [
+     "Resistant",
+     "Stagnant",
+     "Sorrowful"
+    ],
+    "upright": "Amidst the dream-like confusion of Wonderland, Alice met a kindly sheep who, with a click of her needles, seemed to knit the very world around them into a boat that carried them across the river. Attuned: peaceful, reflective, adaptive, accepting.",
+    "reversed": "Adrift: resistant, stagnant, sorrowful, fearful, unsettled.",
+    "advice": "To see anew: seek calm, release emotional baggage, trust where the current carries you.",
+    "quote": "“Can you row?” asked the Sheep, handing her knitting-needles— but they turned into oars, and suddenly they were gliding in a little boat.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-07-seven",
+   "name": "Seven of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 7,
+   "court": false,
+   "shortLabel": "VII",
+   "image": "cards/swords-07-seven.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Walrus & The Carpenter",
+    "keywordsUp": [
+     "Deception",
+     "Discretion",
+     "Cunning"
+    ],
+    "keywordsRev": [
+     "Deceitful",
+     "Secretive",
+     "Manipulative"
+    ],
+    "upright": "The Walrus and the Carpenter were so desperate for a meal that they devised a clever plan to lure a bed of oysters to join them for dinner. Attuned: strategic, clever, adaptable, discreet, self-reliant.",
+    "reversed": "Adrift: deceitful, secretive, manipulative, mistrustful, evasive.",
+    "advice": "To see anew: act with integrity, be honest with yourself, take responsibility, rebuild trust.",
+    "quote": "“It seems a shame,' the Walrus said, ‘To play them such a trick, The Carpenter said nothing but ‘The butter's spread too thick!”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-08-eight",
+   "name": "Eight of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 8,
+   "court": false,
+   "shortLabel": "VIII",
+   "image": "cards/swords-08-eight.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "King of the Forest",
+    "keywordsUp": [
+     "Weakness",
+     "Limitation",
+     "Self-sabotage"
+    ],
+    "keywordsRev": [
+     "Fearful",
+     "Insecure",
+     "Paralyzed"
+    ],
+    "upright": "When Dorothy moved through the shadowy forest of Oz, she met the Cowardly Lion who was afraid to leave his comfort zone- paralyzed by his own fears of the world beyond the woods. Attuned: self-aware, cautious, reflective, discerning, humble.",
+    "reversed": "Adrift: fearful, insecure, paralyzed, doubtful.",
+    "advice": "To see anew: face your fears, challenge limiting beliefs, free yourself through courage.",
+    "quote": "“What makes you a coward?” asked Dorothy. “It's a mystery,” replied the Lion. “All the other animals expect me to be brave.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-09-nine",
+   "name": "Nine of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 9,
+   "court": false,
+   "shortLabel": "IX",
+   "image": "cards/swords-09-nine.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Wheelers",
+    "keywordsUp": [
+     "Anxiety",
+     "Anticipation",
+     "Unease"
+    ],
+    "keywordsRev": [
+     "Anxious",
+     "Fearful",
+     "Overthinking"
+    ],
+    "upright": "written in the sand — an ominous warning of the creatures that lay ahead. Attuned: aware, contemplative, honest, accountable.",
+    "reversed": "Adrift: anxious, fearful, overthinking, paranoid.",
+    "advice": "To see anew: confront your fears, ground yourself in reality, seek reassurance.",
+    "quote": "“Dorothy looked at each capitalized letter carefully: “BEWERE THE WHEELERS” When Dorothy and Billina the Hen washed up on the shores of Oz, they came across the word “BEWARE”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-10-ten",
+   "name": "Ten of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 10,
+   "court": false,
+   "shortLabel": "X",
+   "image": "cards/swords-10-ten.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Wicked Witch of the East",
+    "keywordsUp": [
+     "Betrayal",
+     "Endings",
+     "Release"
+    ],
+    "keywordsRev": [
+     "Bitter",
+     "Resistant",
+     "Defeated"
+    ],
+    "upright": "The Wicked Witch of the East had no idea her life would end in an instant when a storm brought in some very unusual debris — signaling the liberation of Munchkin Country. Attuned: accepting, awakened, liberated.",
+    "reversed": "Adrift: bitter, resistant, defeated, hopeless.",
+    "advice": "To see anew: release what's ended, embrace renewal.",
+    "quote": "“You are welcome, to the land of the Munchkins. We are so grateful to you for setting our people free.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-11-page",
+   "name": "Page of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 11,
+   "court": true,
+   "shortLabel": "Page",
+   "image": "cards/swords-11-page.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Gryphon",
+    "keywordsUp": [
+     "Curiosity",
+     "Intellect",
+     "Wit"
+    ],
+    "keywordsRev": [
+     "Gossipy",
+     "Blunt",
+     "Impatient"
+    ],
+    "upright": "The Gryphon spent his days lounging in the Queen's royal garden, sharing his knowledge of Wonderland in the most enchanting ways. Each riddle revealed a truth in disguise. Attuned: sharp-minded, insightful, alert, communicative.",
+    "reversed": "Adrift: gossipy, blunt, impatient, suspicious, defensive.",
+    "advice": "To see anew: listen before reacting, seek truth with compassion, stay open to learning.",
+    "quote": "“That's the reason they're called lessons,” the Gryphon remarked, “because they lessen from day to day.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-12-knight",
+   "name": "Knight of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 12,
+   "court": true,
+   "shortLabel": "Knight",
+   "image": "cards/swords-12-knight.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "Tik-Tok",
+    "keywordsUp": [
+     "Precision",
+     "Swift action",
+     "Momentum"
+    ],
+    "keywordsRev": [
+     "Rigid",
+     "Overbearing",
+     "Impulsive"
+    ],
+    "upright": "SMITH & TINKER'S Patent Double-Action, Extra-Responsive, Thought-Creating, Perfect-Talking MECHANICAL MAN Built of brass and certainty, Tik-Tok marched with flawless timing—each motion sharp, each purpose clear. Logic was his armor, precision his blade, and through order he carved the path to victory. Attuned: disciplined, direct, intelligent, efficient.",
+    "reversed": "Adrift: rigid, overbearing, impulsive, chaotic.",
+    "advice": "To see anew: think before charging ahead, balance logic with empathy, stay flexible.",
+    "quote": ""
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-13-queen",
+   "name": "Queen of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 13,
+   "court": true,
+   "shortLabel": "Queen",
+   "image": "cards/swords-13-queen.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Red Queen",
+    "keywordsUp": [
+     "Truth",
+     "Clarity",
+     "Independence"
+    ],
+    "keywordsRev": [
+     "Harsh",
+     "Critical",
+     "Domineering"
+    ],
+    "upright": "In the Garden of Lively Flowers, the Red Queen's aura cut through the air like a blade. She ruled with intellect, not chaos – seeing truth clearly and wielding it as both shield and sword. Attuned: perceptive, composed, articulate, discerning.",
+    "reversed": "Adrift: harsh, critical, domineering, intolerant, distant.",
+    "advice": "To see anew: speak truth with grace, lead through reason not pride, listen with empathy.",
+    "quote": "“Always speak the truth—think before you speak—and write it down afterwards.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "swords-14-king",
+   "name": "King of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 14,
+   "court": true,
+   "shortLabel": "King",
+   "image": "cards/swords-14-king.webp",
+   "meaning": {
+    "element": "Air",
+    "archetype": "The Gnat",
+    "keywordsUp": [
+     "Authority",
+     "Intelligence",
+     "Integrity"
+    ],
+    "keywordsRev": [
+     "Overcritical",
+     "Detached",
+     "Dismissive"
+    ],
+    "upright": "Amidst enormous blades of grass and giant mushrooms, Alice met the Gnat — a peculiar creature the size of a chicken. His sharp intellect challenged her perspective on the world around her. Attuned: wise, logical, fair, articulate, composed.",
+    "reversed": "Adrift: overcritical, detached, dismissive, strict.",
+    "advice": "To see anew: communicate clearly, act from integrity, listen openly.",
+    "quote": "“Well, if she said ‘Miss,' and didn't say anything more,” the Gnat remarked, “of course you'd miss your lessons. That's a joke.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-01-ace",
+   "name": "Ace of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 1,
+   "court": false,
+   "shortLabel": "Ace",
+   "image": "cards/pentacles-01-ace.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "Silver Slippers",
+    "keywordsUp": [
+     "New beginnings",
+     "Opportunity",
+     "Prosperity"
+    ],
+    "keywordsRev": [
+     "Greedy",
+     "Materialistic",
+     "Careless"
+    ],
+    "upright": "When Dorothy was gifted the Silver Slippers, the world shimmered with new possibilities as Glinda instructed her to follow the Yellow Brick Road to the Emerald City. Attuned: abundant, grounded, prosperous, grateful, secure.",
+    "reversed": "Adrift: greedy, materialistic, careless, unmotivated.",
+    "advice": "To see anew: stay grounded in gratitude, nurture what's growing, trust in new opportunities.",
+    "quote": "“The Silver Shoes have wonderful powers—all you need do is knock the heels together three times.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-02-two",
+   "name": "Two of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 2,
+   "court": false,
+   "shortLabel": "II",
+   "image": "cards/pentacles-02-two.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Mushroom",
+    "keywordsUp": [
+     "Balance",
+     "Adaptation",
+     "Duality"
+    ],
+    "keywordsRev": [
+     "Overwhelmed",
+     "Scattered",
+     "Overcommitted"
+    ],
+    "upright": "When the Blue Caterpillar advised Alice to take a bite from the mushroom, he warned that it would either make her grow or shrink even more — though he never clarified which. Attuned: adaptable, resourceful, flexible, organized.",
+    "reversed": "Adrift: overwhelmed, scattered, overcommitted, unstable.",
+    "advice": "To see anew: prioritize what matters, find rhythm in the chaos, manage energy wisely.",
+    "quote": "“One side will make you grow taller, and the other side will make you grow shorter.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-03-three",
+   "name": "Three of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 3,
+   "court": false,
+   "shortLabel": "III",
+   "image": "cards/pentacles-03-three.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "Dorothy's Rescue",
+    "keywordsUp": [
+     "Teamwork",
+     "Planning",
+     "Dedication"
+    ],
+    "keywordsRev": [
+     "Disorganized",
+     "Egotistical",
+     "Uninspired"
+    ],
+    "upright": "With Dorothy held captive in the Wicked Witch's castle, her friends came together to plot her escape — recognizing that their weaknesses were balanced by one another's strengths. Attuned: collaborative, skilled, dedicated, cooperative.",
+    "reversed": "Adrift: disorganized, egotistical, uninspired.",
+    "advice": "To see anew: recognize others' strengths, stay open to feedback, build with shared vision.",
+    "quote": "“I will go with you,” said the Lion. “I will go too,” declared the Scarecrow. “If you go I certainly shall go with you,” said the Tin Woodman.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-04-four",
+   "name": "Four of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 4,
+   "court": false,
+   "shortLabel": "IV",
+   "image": "cards/pentacles-04-four.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "Wicked Witch's Possessions",
+    "keywordsUp": [
+     "Power",
+     "Security",
+     "Greed"
+    ],
+    "keywordsRev": [
+     "Possessive",
+     "Fearful",
+     "Controlling"
+    ],
+    "upright": "High in her tower, the Wicked Witch stored all her magical artifacts — each one tightening her fear of loss and her lust for power. Attuned: secure, disciplined, stable, grounded.",
+    "reversed": "Adrift: possessive, fearful, controlling, materialistic.",
+    "advice": "To see anew: loosen your grip, release scarcity thinking, share what you have.",
+    "quote": "“‘You have no right to take my shoe from me.' ‘I shall keep it just the same,' said the Witch.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-05-five",
+   "name": "Five of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 5,
+   "court": false,
+   "shortLabel": "V",
+   "image": "cards/pentacles-05-five.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "Humpty Dumpty",
+    "keywordsUp": [
+     "Poverty",
+     "Isolation",
+     "Humility"
+    ],
+    "keywordsRev": [
+     "Insecure",
+     "Abandoned",
+     "Depleted"
+    ],
+    "upright": "After reaching for an egg in the sheep's shop, Alice was suddenly whisked away in a dreamlike manner. The egg had morphed into a man who seemed down on his luck, yet was oddly dismissive of her. Attuned: humble, resilient, resourceful, grounded.",
+    "reversed": "Adrift: insecure, abandoned, depleted, hopeless, impoverished.",
+    "advice": "To see anew: ask for support, nurture faith in renewal, find strength in connection.",
+    "quote": "“And when I found the door was shut, I tried to turn the handle, but— “Is that all?” Alice timidly asked. “That's all,” said Humpty Dumpty. “Good-bye.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-06-six",
+   "name": "Six of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 6,
+   "court": false,
+   "shortLabel": "VI",
+   "image": "cards/pentacles-06-six.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "White King's Plum Cake",
+    "keywordsUp": [
+     "Generosity",
+     "Balance",
+     "Exchange"
+    ],
+    "keywordsRev": [
+     "Self-serving",
+     "Prideful",
+     "Dependent"
+    ],
+    "upright": "When Alice met the noble White King, he greeted her graciously with plum cake — a simple and kind gesture. Attuned: generous, fair, kind, charitable.",
+    "reversed": "Adrift: self-serving, prideful, dependent, inequitable.",
+    "advice": "To see anew: give without expectation, receive with gratitude, share resources wisely, act from kindness not ego.",
+    "quote": "“Fair play with the cake, you know!”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-07-seven",
+   "name": "Seven of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 7,
+   "court": false,
+   "shortLabel": "VII",
+   "image": "cards/pentacles-07-seven.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "Aunt Em's Garden",
+    "keywordsUp": [
+     "Patience",
+     "Resilience",
+     "Devotion"
+    ],
+    "keywordsRev": [
+     "Impatient",
+     "Neglectful",
+     "Frustrated"
+    ],
+    "upright": "With quiet faith, Aunt Em tended her garden through every season, trusting her care would bear fruit and that her beloved Dorothy would one day return home. Attuned: patient, nurturing, diligent, devoted.",
+    "reversed": "Adrift: impatient, neglectful, frustrated, unmotivated.",
+    "advice": "To see anew: trust the process, tend what's growing, pause to appreciate progress, stay consistent.",
+    "quote": "“She looked up and saw Dorothy running toward her. ‘Oh, Aunt Em! I'm so glad to be at home again!'”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-08-eight",
+   "name": "Eight of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 8,
+   "court": false,
+   "shortLabel": "VIII",
+   "image": "cards/pentacles-08-eight.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Duchess' Cook",
+    "keywordsUp": [
+     "Skill",
+     "Dedication",
+     "Focus"
+    ],
+    "keywordsRev": [
+     "Obsessive",
+     "Irritable",
+     "Perfectionistic"
+    ],
+    "upright": "When Alice entered the Duchess's home, she noticed that the cook was cooking up a storm, as if a big event were just around the corner. The smell of spices filled the air as she tried to make sense of the chaos. Attuned: focused, skilled, committed, disciplined, meticulous.",
+    "reversed": "Adrift: obsessive, irritable, perfectionistic, overworked.",
+    "advice": "To see anew: refine your craft with care, balance effort with rest, let dedication serve inspiration.",
+    "quote": "“...but the Cook was busily stirring the soup, and seemed not to be listening.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-09-nine",
+   "name": "Nine of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 9,
+   "court": false,
+   "shortLabel": "IX",
+   "image": "cards/pentacles-09-nine.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "Queen Alice",
+    "keywordsUp": [
+     "Self-confidence",
+     "Independence",
+     "Mastery"
+    ],
+    "keywordsRev": [
+     "Self-indulgent",
+     "Isolated",
+     "Prideful"
+    ],
+    "upright": "After accomplishing the impossible feat of acquiring the Vorpal Sword, Alice was crowned the new Queen of Wonderland — her confidence and grace radiating in full bloom. Attuned: accomplished, independent, refined, fulfilled.",
+    "reversed": "Adrift: self-indulgent, isolated, prideful, complacent.",
+    "advice": "To see anew: appreciate simple pleasures, stay humble in success, nurture self-worth.",
+    "quote": "“Well, this is grand!” said Alice. “I never expected I should be a Queen so soon.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-10-ten",
+   "name": "Ten of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 10,
+   "court": false,
+   "shortLabel": "X",
+   "image": "cards/pentacles-10-ten.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Emerald City",
+    "keywordsUp": [
+     "Abundance",
+     "Legacy",
+     "Stability"
+    ],
+    "keywordsRev": [
+     "Materialistic",
+     "Entitled",
+     "Rigid"
+    ],
+    "upright": "When Dorothy and her friends finally reached the Emerald City, they were amazed by its grandeur. The city sparkled and gleamed with magnificence as they passed through the opulent gates. Attuned: prosperous, stable, generous, connected.",
+    "reversed": "Adrift: materialistic, entitled, rigid.",
+    "advice": "To see anew: celebrate shared success, invest in what endures, honor legacy with gratitude.",
+    "quote": "“Dorothy and her friends were dazzled by the brilliancy of the wonderful City.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-11-page",
+   "name": "Page of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 11,
+   "court": true,
+   "shortLabel": "Page",
+   "image": "cards/pentacles-11-page.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "Toto",
+    "keywordsUp": [
+     "Loyalty",
+     "Curiosity",
+     "Dedication"
+    ],
+    "keywordsRev": [
+     "Distracted",
+     "Stubborn",
+     "Restless"
+    ],
+    "upright": "Bathed in the golden light of the Yellow Brick Road, Toto's loyal heart kept Dorothy grounded and hopeful. Attuned: loyal, dependable, eager to learn.",
+    "reversed": "Adrift: distracted, stubborn, restless.",
+    "advice": "To see anew: stay focused on what matters, keep both paws on the path.",
+    "quote": "“It was Toto that made Dorothy laugh, and saved her from growing as gray as her surroundings.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-12-knight",
+   "name": "Knight of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 12,
+   "court": true,
+   "shortLabel": "Knight",
+   "image": "cards/pentacles-12-knight.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Shaggy Man",
+    "keywordsUp": [
+     "Practical",
+     "Steadfast",
+     "Devoted"
+    ],
+    "keywordsRev": [
+     "Sluggish",
+     "Resistant",
+     "Overly cautious"
+    ],
+    "upright": "Though the road was long, the Shaggy Man finally learned self-love after seeking it from others with the Love Magnet — a golden charm shaped like a horseshoe. Attuned: patient, reliable, hardworking, methodical, steady.",
+    "reversed": "Adrift: sluggish, resistant, overly cautious, dull.",
+    "advice": "To see anew: commit to progress, honor your routine, stay adaptable, find joy in persistence.",
+    "quote": "“Please, miss,” said the shaggy man, “can you tell me the road to Butterfield?” There was a twinkle in his eye that seemed pleasant and trustworthy.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-13-queen",
+   "name": "Queen of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 13,
+   "court": true,
+   "shortLabel": "Queen",
+   "image": "cards/pentacles-13-queen.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Duchess",
+    "keywordsUp": [
+     "Nurturing",
+     "Resourceful",
+     "Abundant"
+    ],
+    "keywordsRev": [
+     "Overbearing",
+     "Indulgent",
+     "Self- righteous"
+    ],
+    "upright": "which Alice soon discovered to be a tiny piglet. Attuned: nurturing, practical, resourceful, warm.",
+    "reversed": "Adrift: overbearing, indulgent, self- righteous, neglectful.",
+    "advice": "To see anew: take care without smothering, share from abundance not obligation.",
+    "quote": "“If everybody minded their own business, the world would go round a deal faster than it does.” The Duchess was as chaotic as she was nurturing, barking orders at her cook as if an important occasion were upon them. She coddled her “baby,”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  },
+  {
+   "id": "pentacles-14-king",
+   "name": "King of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "suitName": "Pentacles",
+   "rank": 14,
+   "court": true,
+   "shortLabel": "King",
+   "image": "cards/pentacles-14-king.webp",
+   "meaning": {
+    "element": "Earth",
+    "archetype": "The Gnome King",
+    "keywordsUp": [
+     "Practicality",
+     "Security",
+     "Wealth"
+    ],
+    "keywordsRev": [
+     "Greedy",
+     "Domineering",
+     "Possessive"
+    ],
+    "upright": "Beneath the caverns of Oz, the Gnome King ruled with mastery and discipline as he collected ancient artifacts to fulfill his legacy. Attuned: accomplished, disciplined, protective, prosperous.",
+    "reversed": "Adrift: greedy, domineering, possessive.",
+    "advice": "To see anew: rule with fairness not fear, value people over possessions, let generosity be your legacy.",
+    "quote": "“Who is this Gnome King?” asked Dorothy. “He is the ruler of the underground world,” said Ozma, “and commands the rocks and all they contain.”"
+   },
+   "rights": "Original deck artwork © Mystic Madness Tarot Co.",
+   "source": "Journey to Oz & Wonderland (Pocket Edition Print)"
+  }
+ ]
+}

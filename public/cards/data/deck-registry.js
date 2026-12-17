@@ -9,6 +9,13 @@ export const DECK_CATALOG = [
     baseUrl: './decks/jtow-2e/',
   },
   {
+    id: 'jtow-pocket',
+    label: 'Oz & Wonderland Pocket',
+    fullName: 'Journey to Oz & Wonderland · Pocket Edition (Poker Size)',
+    manifestUrl: './decks/jtow-pocket/manifest.json',
+    baseUrl: './decks/jtow-pocket/',
+  },
+  {
     id: 'rws-1909',
     label: '1909 Tarot',
     fullName: '1909 Traditional Tarot (Public Domain)',
