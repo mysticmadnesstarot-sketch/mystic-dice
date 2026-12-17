@@ -1318,7 +1318,7 @@ async function initTarotCards() {
     srcEl.hidden = !fromGuide;
     quoteEl.textContent = fromGuide && meaning.quote ? meaning.quote : '';
     quoteEl.hidden = !quoteEl.textContent;
-    renderDeckShop(document.getElementById('meaning-shop'), activeDeckId);
+    renderDeckShop(document.getElementById('meaning-shop'), activeDeckId, './decks/' + activeDeckId + '/');
     meaningTextEl.textContent = isRev ? meaning.reversed : meaning.upright;
     if (meaning.advice) {
       meaningAdviceEl.textContent = meaning.advice;
@@ -2168,7 +2168,7 @@ async function initTarotCards() {
       }
 
       const secMap = v.sections && typeof v.sections === 'object' ? v.sections : {};
-      renderDeckShop(document.getElementById('reading-shop'), activeDeckId);
+      renderDeckShop(document.getElementById('reading-shop'), activeDeckId, './decks/' + activeDeckId + '/');
       storyBodyEl.innerHTML = built.payload.sections
         .map((s) => {
           const text = String(secMap[s.id] || '').trim();

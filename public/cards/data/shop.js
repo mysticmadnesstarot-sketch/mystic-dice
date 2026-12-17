@@ -36,28 +36,35 @@ export const PRODUCTS = {
   },
 };
 
-// Deck id -> [heading, ordered product keys]
+// Deck id -> the deck's own listing (gallery first) and the other items after it.
+// gallery: listing photos, stored with the deck so they load fast (decks/<id>/shop/...).
 const DECK_SHOP = {
-  'jtow-pocket': ['Hold the real deck', ['ozPocket', 'tarotDice', 'animal', 'celestial', 'arcane']],
-  'jtow-2e': ['Hold the real deck', ['ozPocket', 'tarotDice', 'animal', 'celestial', 'arcane']],
+  'jtow-pocket': { product: 'ozPocket', gallery: [], more: ['tarotDice', 'animal', 'celestial', 'arcane'] },
+  'jtow-2e': { product: 'ozPocket', gallery: [], more: ['tarotDice', 'animal', 'celestial', 'arcane'] },
 };
-const DEFAULT_SHOP = ['From our studio', ['ozPocket', 'tarotDice', 'animal', 'celestial', 'arcane']];
+const DEFAULT_SHOP = { product: null, gallery: [], more: ['ozPocket', 'tarotDice', 'animal', 'celestial', 'arcane'] };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const card = (p) =>
+  `<a class="ds-card" href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>${esc(p.title)}</b><span>${esc(p.sub)}</span></a>`;
 
-export function renderDeckShop(el, deckId) {
+export function renderDeckShop(el, deckId, baseUrl = '') {
   if (!el) return;
-  const [heading, keys] = DECK_SHOP[deckId] || DEFAULT_SHOP;
-  el.innerHTML =
-    `<h3>${esc(heading)}</h3><div class="ds-row">` +
-    keys
-      .map((k) => PRODUCTS[k])
-      .filter(Boolean)
-      .map(
-        (p) =>
-          `<a class="ds-card" href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>${esc(p.title)}</b><span>${esc(p.sub)}</span></a>`
-      )
-      .join('') +
-    '</div>';
+  const cfg = DECK_SHOP[deckId] || DEFAULT_SHOP;
+  const p = cfg.product && PRODUCTS[cfg.product];
+  let html = '';
+  if (p) {
+    const shots = [p.img, ...cfg.gallery.map((g) => baseUrl + g)];
+    html +=
+      `<div class="ds-head"><h3>${esc(p.title)}</h3><a class="ds-buy" href="${esc(p.href)}" target="_blank" rel="noopener">View in shop</a></div>` +
+      `<div class="ds-row ds-gallery">` +
+      shots.map((src) => `<a class="ds-shot" href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('') +
+      `<div class="ds-more-label">More from our shop</div>` +
+      cfg.more.map((k) => PRODUCTS[k]).filter(Boolean).map(card).join('') +
+      `</div>`;
+  } else {
+    html += `<div class="ds-head"><h3>From our studio</h3></div><div class="ds-row">` + cfg.more.map((k) => PRODUCTS[k]).filter(Boolean).map(card).join('') + `</div>`;
+  }
+  el.innerHTML = html;
   el.hidden = false;
 }
