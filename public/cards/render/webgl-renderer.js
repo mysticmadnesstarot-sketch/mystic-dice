@@ -1314,6 +1314,7 @@ export class WebGLDeckRenderer {
     // 1. Draw velvet reading cloth table
     gl.useProgram(this.cardProg);
     gl.uniform2f(this.cardLocs.uHalf, CARD_W * 0.5, CARD_H * 0.5);
+    gl.uniform1f(this.cardLocs.uLinen, 0);
     this._bindCardAttributes(this.tableVbo);
     gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
     gl.uniformMatrix4fv(this.cardLocs.uModel, false, mat4Identity());
@@ -1440,6 +1441,7 @@ export class WebGLDeckRenderer {
     // 3. Draw all 78 3D cards with true depth buffer & gilded cardstock edges
     gl.useProgram(this.cardProg);
     gl.uniform2f(this.cardLocs.uHalf, CARD_W * 0.5, CARD_H * 0.5);
+    gl.uniform1f(this.cardLocs.uLinen, 0);
     this._bindCardAttributes(this.cardVbo);
     gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
     gl.uniform3fv(this.cardLocs.uLightDir, this.lightDir);
@@ -1577,6 +1579,7 @@ export class WebGLDeckRenderer {
     }
     gl.polygonOffset(0, 0);
     gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.uniform1f(this.cardLocs.uLinen, 0);
 
     // 4. Cast crisp soft contact shadows ON TOP of lower stacked cards (Celtic Cross / clarifiers!)
     let hasStackedShadow = false;
