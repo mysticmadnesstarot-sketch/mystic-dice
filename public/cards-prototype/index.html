@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=38" />
+    <link rel="stylesheet" href="./styles.css?v=39" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -107,9 +107,9 @@
           </button>
         </div>
         <ul class="help-list">
-          <li><strong>Pick up &amp; shuffle:</strong> Rub your finger back &amp; forth directly on the resting deck to lift it into hand and start a calm shuffle (or tap the deck / <kbd>H</kbd>). Faster swipes in hand let jumpers slip out onto the table!</li>
-          <li><strong>Throw card down:</strong> Single crisp flick in any direction while holding the deck, double-tap the deck, or tap the center Pull button (<kbd>T</kbd>).</li>
-          <li><strong>Bridge shuffle:</strong> Two-finger double-tap anywhere (or hold Shuffle → <strong>Bridge</strong> / <kbd>B</kbd>).</li>
+          <li><strong>Pick up &amp; shuffle:</strong> Rub your finger back &amp; forth directly on the resting deck to lift it into hand and shuffle (or tap the deck / <kbd>H</kbd>). Even if you accidentally start dragging a card, shaking it immediately switches into shuffle mode! Faster or messier swipes let jumpers slip out onto the table.</li>
+          <li><strong>Throw card down:</strong> Single crisp flick in any direction while holding the deck throws the top card right in that direction (or tap the center Pull button / <kbd>T</kbd>).</li>
+          <li><strong>Bridge shuffle:</strong> Double-tap the deck — either resting on the table or while holding it in hand (or hold Shuffle → <strong>Bridge</strong> / <kbd>B</kbd>).</li>
           <li><strong>Live-depth cut:</strong> Press &amp; hold the resting deck, slide up/down to set grab depth, then pull sideways to split (or hold Shuffle → <strong>Cut</strong> / <kbd>C</kbd>).</li>
           <li><strong>Ribbon fan &amp; scoop:</strong> Sweep horizontally across the resting deck to spread a 3D ribbon fan (slow slide to peek, tap or pull down to pick). Fast horizontal scoop across the fan gathers it back into a squared stack!</li>
           <li><strong>Table zoom &amp; pan:</strong> Drag empty velvet with one finger (or two fingers) to pan, double-tap empty velvet to recenter &amp; toggle Wide Spread / Close Reading zoom, or pinch to zoom freely (desktop: scroll wheel to zoom, <kbd>0</kbd> to recenter).</li>
@@ -186,13 +186,13 @@
               </svg>
             </div>
 
-            <!-- In-Hand: two-finger double-tap for 3D Bridge shuffle -->
+            <!-- Single-finger double-tap on deck for 3D Bridge shuffle -->
             <div class="coach-scene" data-scene="inhand-bridge" hidden>
-              <svg class="coach-svg" viewBox="0 0 210 156" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle class="coach-ripple" cx="84" cy="54" r="14" stroke="currentColor" stroke-width="2.4" />
-                <circle class="coach-ripple" cx="122" cy="54" r="14" stroke="currentColor" stroke-width="2.4" />
+              <svg class="coach-svg" viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle class="coach-ripple" cx="100" cy="54" r="16" stroke="currentColor" stroke-width="2.5" />
+                <circle class="coach-ripple coach-ripple-delay" cx="100" cy="54" r="22" stroke="currentColor" stroke-width="1.8" />
                 <g class="coach-hand coach-anim-doubletap">
-                  <path d="M80 56 V90 C80 93 75 94 73 91 L67 83 C64 80 59 84 62 88 L75 108 C79 114 85 118 92 118 H118 C126 118 132 112 132 104 V86 C132 81 127 79 124 81 V56 C124 50 114 50 114 56 V78 H99 V56 C99 50 80 50 80 56 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                  <path d="M98 56 V85 C98 88 94 89 92 87 L86 80 C83 77 78 81 81 85 L93 104 C96 109 101 112 107 112 H118 C125 112 130 106 130 99 V83 C130 79 126 76 123 78 V76 C123 72 118 70 115 73 V72 C115 68 110 66 107 69 V56 C107 51 98 51 98 56 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
                 </g>
               </svg>
             </div>
@@ -292,20 +292,45 @@
               </svg>
             </div>
 
-            <!-- Point down-right directly at the Gather / restack button -->
-            <div class="coach-scene" data-scene="point-gather" hidden>
-              <svg class="coach-svg coach-svg-gather" viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="coach-arrow coach-anim-pointgather" d="M 28 18 Q 92 34 126 92" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
-                <path class="coach-arrowhead coach-anim-pointgather" d="M 106 86 L 128 94 L 130 71" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Table space: double-tap empty cloth to zoom out & in -->
+            <div class="coach-scene" data-scene="cloth-zoom" hidden>
+              <svg class="coach-svg" viewBox="0 0 210 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle class="coach-ripple" cx="105" cy="54" r="17" stroke="currentColor" stroke-width="2.5" />
+                <circle class="coach-ripple coach-ripple-delay" cx="105" cy="54" r="26" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 5" />
+                <g class="coach-hand coach-anim-doubletap">
+                  <path d="M103 56 V85 C103 88 99 89 97 87 L91 80 C88 77 83 81 86 85 L98 104 C101 109 106 112 112 112 H123 C130 112 135 106 135 99 V83 C135 79 131 76 128 78 V76 C128 72 123 70 120 73 V72 C120 68 115 66 112 69 V56 C112 51 103 51 103 56 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                </g>
               </svg>
             </div>
 
-            <!-- Point straight down at the center Pull button for press-and-hold Spreads -->
+            <!-- Table card: drag any card across velvet to rearrange -->
+            <div class="coach-scene" data-scene="card-arrange" hidden>
+              <svg class="coach-svg" viewBox="0 0 230 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow" d="M 48 64 Q 116 44 184 74" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="6 7" />
+                <path class="coach-arrowhead" d="M 166 56 L 186 74 L 163 82" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="coach-arrowhead" d="M 65 49 L 46 64 L 68 74" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-arrange">
+                  <rect x="64" y="34" width="34" height="50" rx="5" fill="rgba(255,255,255,0.10)" stroke="currentColor" stroke-width="2" stroke-opacity="0.72" />
+                  <circle cx="81" cy="58" r="8" fill="rgba(255,255,255,0.22)" />
+                  <path d="M78 58 V87 C78 90 74 91 72 89 L66 82 C63 79 58 83 61 87 L73 106 C76 111 81 114 87 114 H98 C105 114 110 108 110 101 V85 C110 81 106 78 103 80 V78 C103 74 98 72 95 75 V74 C95 70 90 68 87 71 V58 C87 53 78 53 78 58 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Point straight into the exact center of the Gather button -->
+            <div class="coach-scene" data-scene="point-gather" hidden>
+              <svg class="coach-svg coach-svg-pointer" viewBox="0 0 140 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-arrow coach-anim-pointdown" d="M 48 16 Q 68 48 70 96" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" />
+                <path class="coach-arrowhead coach-anim-pointdown" d="M 54 79 L 70 98 L 86 79" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <!-- Point straight into the exact center of the Pull hero button for Spreads -->
             <div class="coach-scene" data-scene="point-spreads" hidden>
-              <svg class="coach-svg coach-svg-spreads" viewBox="0 0 150 118" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle class="coach-ripple" cx="75" cy="96" r="16" stroke="currentColor" stroke-width="2.4" />
-                <path class="coach-arrow coach-anim-pointspreads" d="M 75 16 L 75 86" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
-                <path class="coach-arrowhead coach-anim-pointspreads" d="M 59 70 L 75 88 L 91 70" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+              <svg class="coach-svg coach-svg-pointer" viewBox="0 0 140 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle class="coach-ripple" cx="70" cy="96" r="14" stroke="currentColor" stroke-width="2.3" />
+                <path class="coach-arrow coach-anim-pointdown" d="M 70 14 L 70 94" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" />
+                <path class="coach-arrowhead coach-anim-pointdown" d="M 54 77 L 70 96 L 86 77" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
           </div>
@@ -489,6 +514,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=38"></script>
+    <script type="module" src="./app.js?v=39"></script>
   </body>
 </html>

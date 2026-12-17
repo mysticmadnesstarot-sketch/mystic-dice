@@ -1,12 +1,12 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=38';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=38';
-import { getSpreadById } from './data/spreads.js?v=38';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=38';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=38';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=38';
-import { DeckGestureController } from './input/gesture-controller.js?v=38';
-import { MotionShakeController } from './input/motion-sensor.js?v=38';
-import { CardAudioEngine } from './audio/card-audio.js?v=38';
+import { loadDeckManifest } from './data/deck-registry.js?v=39';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=39';
+import { getSpreadById } from './data/spreads.js?v=39';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=39';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=39';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=39';
+import { DeckGestureController } from './input/gesture-controller.js?v=39';
+import { MotionShakeController } from './input/motion-sensor.js?v=39';
+import { CardAudioEngine } from './audio/card-audio.js?v=39';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -63,15 +63,17 @@ async function initPrototype() {
   const btnSelHold = document.getElementById('btn-sel-hold');
   const btnSelCross = document.getElementById('btn-sel-cross');
 
-  // Branching, mode-aware Guided First Pull with live 3D card choreography (no Skip button):
+  // Calm, live-animated branching Guided First Pull (no Skip button):
   // 1. Opening table carousel demonstrates all 3 avenues live on the 3D deck (each x2):
   //    Fan open/close, Rub to lift & shuffle / stop to set down, Drag a card & place back.
   // 2. First card pulled by ANY avenue triggers the Table Card -> Held Card walkthrough.
-  // 3. After putting that card down, onboarding moves straight into the remaining unexplored
-  //    card-picking avenues (Fan, Shuffle/Jumpers, Grab & Pull) — resuming wherever the reader
-  //    left off if they bail out of a mode early.
-  // 4. Only once ALL 3 avenues + card handling are explored do we introduce Gather & Spreads!
-  const ONBOARD_KEY = 'mm_tarot_guide_v4';
+  // 3. After putting that card down, moves straight into remaining unexplored avenues
+  //    (Fan, Shuffle/Jumpers + Double-Tap Bridge, Grab & Pull), resuming if bailed early.
+  // 4. Once ALL 3 avenues are explored, introduces Table Zoom (double-tap cloth) and
+  //    Rearranging Cards (drag any card), then finally Gather (refresh deck) and Spreads!
+  // 5. Calm free-roam breathing delay: never interrupts active play; waits gently until the
+  //    reader pauses before fading in the next cue.
+  const ONBOARD_KEY = 'mm_tarot_guide_v5';
   const ONBOARD_MILESTONES = [
     'firstPull',
     'tableFlip',
@@ -87,6 +89,8 @@ async function initPrototype() {
     'inhandJumper',
     'inhandFlick',
     'inhandBridge',
+    'tableZoom',
+    'tableArrange',
     'gather',
     'spreads',
   ];
@@ -127,13 +131,18 @@ async function initPrototype() {
     return fanDone && shuffleDone && grabDone;
   }
 
-  function holdCoachDuringMotion(ms = 520) {
+  function areTableSpaceStepsDone() {
+    const d = onboardState.done;
+    return d.tableZoom && d.tableArrange;
+  }
+
+  function holdCoachDuringMotion(ms = 900) {
     coachSettleUntil = Math.max(coachSettleUntil, performance.now() + ms);
     if (coachSettleTimer) clearTimeout(coachSettleTimer);
     coachSettleTimer = setTimeout(() => {
       coachSettleTimer = null;
       updateOnboardingUi();
-    }, ms + 30);
+    }, Math.max(40, coachSettleUntil - performance.now() + 30));
   }
 
   function clearCoachCycleTimer() {
@@ -161,6 +170,9 @@ async function initPrototype() {
       const wasActive = isOnboardingActive();
       onboardState.done[key] = true;
       saveOnboarding();
+      // Give the reader a calm ~1.5s free-roam breath after completing any step so the next
+      // cue never feels rushed or thrown into their face!
+      holdCoachDuringMotion(1500);
       if (wasActive && !isOnboardingActive()) {
         clearCoachCycleTimer();
         setTimeout(() => {
@@ -193,7 +205,7 @@ async function initPrototype() {
     if (!spreadsOpen) clearTrayHover(traySpreads);
     if (!actionsOpen) clearTrayHover(trayActions);
     if (!gatherOpen) clearTrayHover(trayGather);
-    if (spreadsOpen && onboardState.done.heldPutDown && areAllPullAvenuesExplored()) {
+    if (spreadsOpen && onboardState.done.heldPutDown && areAllPullAvenuesExplored() && areTableSpaceStepsDone()) {
       completeOnboarding('spreads');
     }
     if (which) hideToast();
@@ -355,9 +367,9 @@ async function initPrototype() {
           {
             scene: 'inhand-bridge',
             anchor: 'inhand',
-            text: 'Two-finger double-tap to bridge shuffle',
+            text: 'Double-tap the deck to bridge shuffle',
             stepLabel: 'In hand · 3 of 3',
-            twoBeatMs: 3600,
+            twoBeatMs: 4200,
           },
         ];
       }
@@ -453,9 +465,9 @@ async function initPrototype() {
           remainingAvenues.push({
             scene: 'inhand-bridge',
             anchor: 'deck',
-            text: 'Two-finger double-tap to bridge shuffle',
+            text: 'Double-tap the deck to bridge shuffle',
             stepLabel: 'Remaining path · Bridge',
-            twoBeatMs: 3600,
+            twoBeatMs: 4200,
           });
         }
       }
@@ -465,7 +477,7 @@ async function initPrototype() {
           anchor: 'deck',
           text: 'Now try grabbing · Drag a card off the deck',
           stepLabel: 'Remaining path · Grab & Pull',
-          twoBeatMs: 4600,
+          twoBeatMs: 5200,
         });
       }
 
@@ -473,7 +485,31 @@ async function initPrototype() {
         return remainingAvenues;
       }
 
-      // All 3 avenues explored! Now introduce clean up (Gather) and Spreads:
+      // All 3 picking avenues explored! Now introduce Table Space (zoom & rearrange cards):
+      if (!d.tableZoom) {
+        return [
+          {
+            scene: 'cloth-zoom',
+            anchor: 'cloth',
+            text: 'Double-tap empty cloth to zoom out & in',
+            stepLabel: 'Table space · 1 of 2',
+            twoBeatMs: 4200,
+          },
+        ];
+      }
+      if (!d.tableArrange && tableTotal > 0) {
+        return [
+          {
+            scene: 'card-arrange',
+            anchor: 'tableCard',
+            text: 'Drag any card to rearrange your reading',
+            stepLabel: 'Table space · 2 of 2',
+            twoBeatMs: 5200,
+          },
+        ];
+      }
+
+      // Now introduce clean up (Gather) and Spreads:
       if (!d.gather && tableTotal > 0) {
         return [
           {
@@ -482,7 +518,7 @@ async function initPrototype() {
             coachTarget: 'gather',
             text: 'Tap Gather to restack the deck',
             stepLabel: 'Refresh the deck',
-            twoBeatMs: 3400,
+            twoBeatMs: 4200,
           },
         ];
       }
@@ -494,7 +530,7 @@ async function initPrototype() {
             coachTarget: 'draw',
             text: 'Press & hold Pull to choose a spread',
             stepLabel: 'Explore spreads',
-            twoBeatMs: 3400,
+            twoBeatMs: 4200,
           },
         ];
       }
@@ -502,30 +538,102 @@ async function initPrototype() {
     }
 
     // 6. OPENING TABLE CAROUSEL (before first card is pulled onto the table):
-    //    Shows each deck interaction live on the 3D cards in pairs (x2 each).
+    //    Shows each deck interaction live on the 3D cards in pairs (x2 each), unhurried.
     return [
       {
         scene: 'open-fan-close',
         anchor: 'deck',
         text: 'Sweep across to fan · Scoop back to close',
         stepLabel: 'Ways to begin · 1 of 3',
-        twoBeatMs: 4400,
+        twoBeatMs: 4800,
       },
       {
         scene: 'rub-lift-set',
         anchor: 'deck',
         text: 'Rub deck to lift & shuffle · Stop to set down',
         stepLabel: 'Ways to begin · 2 of 3',
-        twoBeatMs: 4800,
+        twoBeatMs: 5200,
       },
       {
         scene: 'drag-card-return',
         anchor: 'deck',
         text: 'Drag a card from the deck · Place it back',
         stepLabel: 'Ways to begin · 3 of 3',
-        twoBeatMs: 4600,
+        twoBeatMs: 5000,
       },
     ];
+  }
+
+  /**
+   * Aligns #coach-anchor directly over the exact 3D projected deck/card OR right above
+   * the exact top-center pixel of #btn-gather / #btn-draw so every arrow lands dead-on!
+   */
+  function positionCoachAnchor(anchor) {
+    const stageRect = stageEl.getBoundingClientRect();
+    const w = stageRect.width || window.innerWidth;
+    const h = stageRect.height || window.innerHeight;
+    let x = w * 0.5;
+    let y = h * 0.28;
+
+    if (anchor === 'gather') {
+      const r = btnGather.getBoundingClientRect();
+      x = r.left - stageRect.left + r.width * 0.5;
+      y = r.top - stageRect.top - 6;
+    } else if (anchor === 'spreads') {
+      const r = btnDraw.getBoundingClientRect();
+      x = r.left - stageRect.left + r.width * 0.5;
+      y = r.top - stageRect.top - 6;
+    } else if (anchor === 'deck') {
+      const da = sim.getDeckAnchor();
+      const deckMidZ = Math.max(0.2, model.deckIds.length * 0.0115 * 0.65);
+      const pt = renderer.projectWorldToScreen(da.x, da.y, deckMidZ);
+      x = pt.x - stageRect.left;
+      y = pt.y - stageRect.top;
+    } else if (anchor === 'fan') {
+      const { halfH, isPortrait } = sim.bounds;
+      const pt = renderer.projectWorldToScreen(0, isPortrait ? halfH * 0.44 : halfH * 0.36, 0.25);
+      x = pt.x - stageRect.left;
+      y = pt.y - stageRect.top;
+    } else if (anchor === 'inhand') {
+      const hp = sim.getInHandPose();
+      const pt = renderer.projectWorldToScreen(hp.x, hp.y, hp.z);
+      x = pt.x - stageRect.left;
+      y = pt.y - stageRect.top;
+    } else if (anchor === 'tableCard') {
+      const lastId = model.tableIds[model.tableIds.length - 1];
+      const b = lastId ? sim.bodies.get(lastId) : null;
+      if (b) {
+        const pt = renderer.projectWorldToScreen(b.tableX, b.tableY, 0.25);
+        x = pt.x - stageRect.left;
+        y = pt.y - stageRect.top;
+      } else {
+        x = w * 0.5;
+        y = h * 0.55;
+      }
+    } else if (anchor === 'inspect') {
+      const ip = sim.getInspectCardPose();
+      const pt = renderer.projectWorldToScreen(ip.x, ip.y, ip.z);
+      x = pt.x - stageRect.left;
+      y = pt.y - stageRect.top;
+    } else if (anchor === 'cloth') {
+      // Clear open velvet spot beside the cards so double-tapping doesn't hit a card
+      x = w * 0.22;
+      y = h * 0.60;
+    } else if (anchor === 'setdown') {
+      x = w * 0.5;
+      y = h * 0.72;
+    }
+
+    const rx = Math.round(x);
+    const ry = Math.round(y);
+    if (coachAnchor._lastX !== rx) {
+      coachAnchor._lastX = rx;
+      coachAnchor.style.left = `${rx}px`;
+    }
+    if (coachAnchor._lastY !== ry) {
+      coachAnchor._lastY = ry;
+      coachAnchor.style.top = `${ry}px`;
+    }
   }
 
   function restartSceneCssAnimation(sceneEl) {
@@ -582,6 +690,7 @@ async function initPrototype() {
     onboardStep.hidden = !current.stepLabel;
     coachAnchor.dataset.anchor = anchor;
     gestureCoach.dataset.anchor = anchor;
+    positionCoachAnchor(anchor);
 
     const motionBusy =
       pointerDownOnCanvas ||
@@ -776,7 +885,7 @@ async function initPrototype() {
       if (!sim.isInHand) {
         renderer.frameSpread(spread);
       }
-      if (spread.slots.length > 0 && onboardState.done.heldPutDown && areAllPullAvenuesExplored()) {
+      if (spread.slots.length > 0 && onboardState.done.heldPutDown && areAllPullAvenuesExplored() && areTableSpaceStepsDone()) {
         completeOnboarding('spreads');
       }
       audio.playCardSlide(0.4);
@@ -1078,12 +1187,12 @@ async function initPrototype() {
       updateHud();
     },
 
-    flipCard(cardId) {
+    flipCard(cardId, dirSign = 1) {
       const card = model.flipCard(cardId);
       if (!card) return;
-      sim.triggerFlipAnimation(card.id);
+      sim.triggerFlipAnimation(card.id, dirSign);
       completeOnboarding('tableFlip');
-      holdCoachDuringMotion(450);
+      holdCoachDuringMotion(560);
       audio.playCardFlip();
       if (card.faceUp) {
         showToast(`${card.name}${card.reversed ? ' (Reversed)' : ''}`, 2200);
@@ -1097,8 +1206,9 @@ async function initPrototype() {
       const card = model.rotateCard(cardId, deltaRad);
       if (!card) return;
       if (Math.abs(deltaRad) >= Math.PI * 0.9) {
+        sim.triggerTableSpinAnimation(card.id, deltaRad);
         completeOnboarding('tableReverse');
-        holdCoachDuringMotion(420);
+        holdCoachDuringMotion(520);
         audio.playCardSlide(0.42);
       }
       updateHud();
@@ -1124,6 +1234,7 @@ async function initPrototype() {
         if (
           onboardState.done.heldPutDown &&
           areAllPullAvenuesExplored() &&
+          areTableSpaceStepsDone() &&
           model.tableIds.length === 0 &&
           model.jumperAirIds.length === 0
         ) {
@@ -1148,7 +1259,7 @@ async function initPrototype() {
       const count = model.gatherAllToDeck();
       sim.setHoveredFanIndex(-1);
       sim.syncSpreadAssignments();
-      if (onboardState.done.heldPutDown && areAllPullAvenuesExplored()) {
+      if (onboardState.done.heldPutDown && areAllPullAvenuesExplored() && areTableSpaceStepsDone()) {
         completeOnboarding('gather');
       }
       holdCoachDuringMotion(520);
@@ -1166,7 +1277,7 @@ async function initPrototype() {
       sim.resetBodies();
       sim.syncSpreadAssignments();
       renderer.frameSpread(getSpreadById(activeSpreadId));
-      if (onboardState.done.heldPutDown && areAllPullAvenuesExplored()) {
+      if (onboardState.done.heldPutDown && areAllPullAvenuesExplored() && areTableSpaceStepsDone()) {
         completeOnboarding('gather');
       }
       audio.playFanSweep(false);
@@ -1182,6 +1293,9 @@ async function initPrototype() {
 
     toggleTableZoom() {
       const dir = renderer.togglePrimaryTableZoom();
+      if (onboardState.done.heldPutDown && areAllPullAvenuesExplored()) {
+        completeOnboarding('tableZoom');
+      }
       if (!isOnboardingActive()) {
         showToast(dir === 'out' ? 'Wide spread view' : 'Close reading view', 1400);
       }
@@ -1189,7 +1303,13 @@ async function initPrototype() {
     },
 
     onCameraChange() {
-      // Table panning & zooming stay completely chrome-free; double-tap empty velvet recenters.
+      if (
+        onboardState.done.heldPutDown &&
+        areAllPullAvenuesExplored() &&
+        Math.abs(renderer.camera.targetZoom - 1) > 0.14
+      ) {
+        completeOnboarding('tableZoom');
+      }
     },
 
     onSelectionChange() {
@@ -1204,6 +1324,11 @@ async function initPrototype() {
       if (msg === 'Drew card onto table') {
         completeOnboarding('firstPull');
         completeOnboarding('dragPull');
+      }
+      if (msg === 'Placed card on reading surface') {
+        if (onboardState.done.heldPutDown && areAllPullAvenuesExplored()) {
+          completeOnboarding('tableArrange');
+        }
       }
       if (msg && !isOnboardingActive()) showToast(msg, 2200);
       updateHud();
@@ -1226,6 +1351,8 @@ async function initPrototype() {
   const releaseCanvasPointer = () => {
     if (!pointerDownOnCanvas) return;
     pointerDownOnCanvas = false;
+    // Calm free-roam breath after any touch release so onboarding never interrupts active play
+    holdCoachDuringMotion(950);
     updateOnboardingUi();
   };
   window.addEventListener('pointerup', releaseCanvasPointer);
@@ -1541,6 +1668,10 @@ async function initPrototype() {
     sim.step(dt);
     renderer.stepCamera(dt);
     renderer.render();
+
+    if (!gestureCoach.hidden && coachAnchor.dataset.anchor) {
+      positionCoachAnchor(coachAnchor.dataset.anchor);
+    }
 
     const energy = sim.getShuffleIntensity();
     const jumperZone = sim.shuffleAnim.jumperZone || 0;

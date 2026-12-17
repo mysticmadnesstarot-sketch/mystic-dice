@@ -761,6 +761,11 @@ export class DeckGestureController {
         if (topId && this.model.beginHoldCard(topId)) {
           g.kind = 'deck-draw';
           g.cardId = topId;
+          g.shakeReversals = [];
+          g.shakeDirX = 0;
+          g.shakeDirY = 0;
+          g.lastX = e.clientX;
+          g.lastY = e.clientY;
           const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.72);
           this.sim.setHeldPosition(pt.x, pt.y, 0.8);
           this.canvas.style.cursor = 'grabbing';
@@ -845,11 +850,97 @@ export class DeckGestureController {
       return;
     }
 
-    // 8. Active deck-draw drag
+    // 8. Active deck-draw drag — with automatic shake-to-shuffle recovery!
+    //    If the reader accidentally grabbed a card when trying to rub/shake-shuffle,
+    //    shaking it back & forth (>= 2 quick reversals) returns the card silently to the deck
+    //    and seamlessly lifts into In-Hand shuffle mode!
     if (g.kind === 'deck-draw' && this.model.heldCardId) {
+      const now = performance.now();
+      const stepDx = e.clientX - g.lastX;
+      const stepDy = e.clientY - g.lastY;
+      const stepDist = Math.hypot(stepDx, stepDy);
+      g.lastX = e.clientX;
+      g.lastY = e.clientY;
+      g.travelPx = (g.travelPx || 0) + stepDist;
+
+      if (!g.shakeReversals) g.shakeReversals = [];
+      if (Math.abs(stepDy) > 7) {
+        const dySign = Math.sign(stepDy);
+        if (g.shakeDirY && dySign !== g.shakeDirY) {
+          g.shakeReversals.push(now);
+        }
+        g.shakeDirY = dySign;
+      }
+      if (Math.abs(stepDx) > 9) {
+        const dxSign = Math.sign(stepDx);
+        if (g.shakeDirX && dxSign !== g.shakeDirX) {
+          g.shakeReversals.push(now);
+        }
+        g.shakeDirX = dxSign;
+      }
+      const cutoff = now - 540;
+      while (g.shakeReversals.length > 0 && g.shakeReversals[0] < cutoff) {
+        g.shakeReversals.shift();
+      }
+
+      if (g.shakeReversals.length >= 2 && this.model.deckIds.length >= 1) {
+        this.model.returnCardToDeck(g.cardId);
+        this.actions.enterInHandFromRub();
+        const axisLen = Math.hypot(stepDx, -stepDy) || 1;
+        const ax = stepDist > 2 ? Math.abs(stepDx) / axisLen : 0;
+        const ay = stepDist > 2 ? Math.abs(stepDy) / axisLen : 1;
+        this.gesture = {
+          kind: 'inhand-deck',
+          startedOnDeck: true,
+          startX: g.startX,
+          startY: g.startY,
+          lastX: e.clientX,
+          lastY: e.clientY,
+          startTs: g.startTs,
+          lastTs: now,
+          lastDirY: g.shakeDirY || 0,
+          lastDirX: g.shakeDirX || 0,
+          axisX: ax,
+          axisY: ay,
+          reversals: 2,
+          recentSamples: [{ ts: now, dist: stepDist }],
+          recentReversals: [...g.shakeReversals],
+          travelPx: g.travelPx,
+          smoothedSpeed: 480,
+          lastBurstTs: 0,
+          lastCheckTs: now,
+          nextJumperAllowedTs: now + 380,
+          suppressJumpers: false,
+          autoSetDownOnRelease: true,
+          isShuffling: true,
+          shuffledDuringDrag: false,
+        };
+        this.model.setShuffleActive(true);
+        this.sim.setLiveScrub(0, 0.32, 0.25, ax, ay, { jumperZone: 0, calmInHand: true });
+        this.canvas.style.cursor = 'ns-resize';
+        return;
+      }
+
       const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.72);
       this.sim.setHeldPosition(pt.x, pt.y, 0.8);
     }
+  }
+
+  /**
+   * Computes the physically natural rotation direction (+1 CCW, -1 CW in world +Z-out space)
+   * that a finger flick from (startX, startY) -> (endX, endY) imparts around a card center.
+   */
+  _computeFlickTorqueSign(startX, startY, endX, endY, centerX, centerY) {
+    const dx = endX - startX;
+    const dy = endY - startY;
+    const midX = (startX + endX) * 0.5 - centerX;
+    const midY = (startY + endY) * 0.5 - centerY;
+    // Screen coords (+X right, +Y down): positive cross product = clockwise on screen = -Z world rotation
+    const cross = midX * dy - midY * dx;
+    if (Math.abs(cross) > 420) {
+      return cross > 0 ? -1 : 1;
+    }
+    return dy >= 0 ? -1 : 1;
   }
 
   /**
@@ -984,15 +1075,6 @@ export class DeckGestureController {
           this.actions.gentleShuffle();
         }
       }
-      if (wasQuickTwoTap) {
-        const now = performance.now();
-        if (now - this.lastTwoFingerTapTs < 460) {
-          this.lastTwoFingerTapTs = 0;
-          this.actions.bridgeShuffle();
-        } else {
-          this.lastTwoFingerTapTs = now;
-        }
-      }
       this.multi = null;
     }
 
@@ -1024,7 +1106,15 @@ export class DeckGestureController {
         if (Math.abs(dxTotal) >= Math.abs(dyTotal)) {
           this.actions.flipInspectedCard(Math.sign(dxTotal) || 1);
         } else {
-          this.actions.rotateInspectedCard180(Math.sign(dyTotal) || 1);
+          const torqueSign = this._computeFlickTorqueSign(
+            g.startX,
+            g.startY,
+            e.clientX,
+            e.clientY,
+            g.centerX,
+            g.centerY
+          );
+          this.actions.rotateInspectedCard180(torqueSign);
         }
         return;
       }
@@ -1134,15 +1224,15 @@ export class DeckGestureController {
         return;
       }
 
-      // Double-tap top of held deck throws top card down onto the table!
+      // Double-tap top of held deck -> 3D Bridge Shuffle!
       if (g.travelPx < 18) {
         const now = performance.now();
         if (now - this.lastDeckTapTs < 340) {
           this.lastDeckTapTs = 0;
-          this.actions.throwTopCard({ dirX: 0, dirY: -1 });
+          this.actions.bridgeShuffle();
         } else {
           this.lastDeckTapTs = now;
-          this.actions.nudgeHint('Swipe back & forth to shuffle · Single flick in any direction (or double-tap) to throw a card down.');
+          this.actions.nudgeHint('Swipe to shuffle · Flick in any direction to throw · Double-tap deck to bridge.');
         }
       } else {
         // Any other slow single-direction drag safely counts as a calm shuffle along that direction
@@ -1178,11 +1268,11 @@ export class DeckGestureController {
           return;
         }
         const now = performance.now();
-        if (now - this.lastDeckTapTs < 260) {
-          // Double-tap resting deck -> quick-draw top card onto table!
+        if (now - this.lastDeckTapTs < 280) {
+          // Double-tap resting deck -> 3D Bridge Shuffle!
           this._clearPendingDeckTap();
           this.lastDeckTapTs = 0;
-          this.actions.drawTopCard();
+          this.actions.bridgeShuffle();
         } else {
           this.lastDeckTapTs = now;
           this._clearPendingDeckTap();
@@ -1191,7 +1281,7 @@ export class DeckGestureController {
             if (!this.sim.isInHand && !this.model.isFanned && !this.model.isCutOpen) {
               this.actions.setViewMode('in-hand');
             }
-          }, 260);
+          }, 280);
         }
       }
       return;
@@ -1217,9 +1307,21 @@ export class DeckGestureController {
           this.model.releaseHeldToTable();
         }
         if (Math.abs(dxTotal) >= Math.abs(dyTotal)) {
-          this.actions.flipCard(g.cardId);
+          this.actions.flipCard(g.cardId, Math.sign(dxTotal) || 1);
         } else {
-          this.actions.rotateCard(g.cardId, Math.PI);
+          const b = this.sim.bodies.get(g.cardId);
+          const centerScreen = b
+            ? this.renderer.projectWorldToScreen(b.x, b.y, b.z)
+            : { x: g.startX, y: g.startY };
+          const torqueSign = this._computeFlickTorqueSign(
+            g.startX,
+            g.startY,
+            e.clientX,
+            e.clientY,
+            centerScreen.x,
+            centerScreen.y
+          );
+          this.actions.rotateCard(g.cardId, torqueSign * Math.PI);
         }
         return;
       }

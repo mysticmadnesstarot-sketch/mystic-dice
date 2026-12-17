@@ -241,7 +241,9 @@ export class DeckPhysicsSim {
         ry: 0, // 0 = face down, Math.PI = face up
         rz: jitterRz,
         quat: null, // non-null during 3D screen-space trackball inspection
-        bend: 0, // parabolic 3D cardstock flex along long axis
+        bend: 0, // parabolic 3D cardstock flex along long axis (Y)
+        bendX: 0, // parabolic cross-axis flex (X) for grounded table flips
+        twist: 0, // corner-peel diagonal twist for invisible-hand realism
         jitterX,
         jitterY,
         jitterRz,
@@ -249,6 +251,9 @@ export class DeckPhysicsSim {
         tableY: -1.1,
         flipProgress: 0,
         flipping: false,
+        flipDir: 1,
+        flipStartRy: 0,
+        spinAnim: null,
         jumper: null,
         shufflePhaseOffset: hashFloat(id, 7),
         shuffleSide: i % 2 === 0 ? -1 : 1,
@@ -771,13 +776,29 @@ export class DeckPhysicsSim {
     if (spreadSlot) {
       card.faceUp = false;
     }
-    const landing =
-      spreadSlot ||
-      this.chooseTableLandingSpot({
-        isJumper: false,
-        biasX: clamp(dirX, -1, 1),
-        biasY: clamp(dirY, -1, 1),
-      });
+
+    // On Free Table, flicking in ANY direction from In-Hand sends the card flying cleanly
+    // in that exact direction across the velvet cloth!
+    let landing = spreadSlot;
+    if (!landing) {
+      const len = Math.hypot(dirX, dirY) || 1;
+      const nx = dirX / len;
+      const ny = dirY / len;
+      const { halfW, minY: boundMinY, maxY: boundMaxY, isPortrait, deckHomeY } = this.bounds;
+      const padX = CARD_W * 0.68;
+      const padY = CARD_H * 0.56;
+      const minY = boundMinY + padY;
+      const maxY = Math.max(minY + 0.2, Math.min(deckHomeY - CARD_H * 0.68, boundMaxY - padY));
+      const readingCenterY = (minY + maxY) * 0.5;
+      const rangeX = Math.max(1.4, halfW - padX - 0.15);
+      const rangeY = Math.max(1.2, (maxY - minY) * 0.48);
+      const rawX = nx * rangeX * 0.88 + (Math.random() - 0.5) * 0.24;
+      const rawY = readingCenterY + ny * rangeY * 0.92 + (Math.random() - 0.5) * 0.22;
+      landing = {
+        x: clamp(rawX, -halfW + padX, halfW - padX),
+        y: clamp(rawY, minY, maxY),
+      };
+    }
 
     const flightTime = this.reducedMotion ? 0.25 : 0.48;
     const gravity = -18.0;
@@ -806,7 +827,7 @@ export class DeckPhysicsSim {
       spreadTarget: spreadSlot ? { x: spreadSlot.x, y: spreadSlot.y } : null,
       spinX: this.reducedMotion ? 0 : -1.8,
       spinY: this.reducedMotion ? 0 : card.faceUp ? 5.8 : 0.4,
-      spinZ: this.reducedMotion ? 0 : dirX * 2.2,
+      spinZ: this.reducedMotion ? 0 : -dirX * 3.2,
     };
   }
 
@@ -872,11 +893,29 @@ export class DeckPhysicsSim {
     }
   }
 
-  triggerFlipAnimation(cardId) {
+  triggerFlipAnimation(cardId, dirSign = 1) {
     const body = this.bodies.get(cardId);
-    if (!body) return;
+    const card = this.model.getCard(cardId);
+    if (!body || !card) return;
     body.flipping = true;
     body.flipProgress = 0;
+    body.flipDir = dirSign >= 0 ? 1 : -1;
+    // card.faceUp was already toggled by model.flipCard(), so start from the previous face
+    body.flipStartRy = card.faceUp ? 0 : Math.PI;
+  }
+
+  /**
+   * Spins a table card smoothly by `deltaRad` (e.g., +-PI) in the exact torque direction
+   * of the reader's finger flick instead of taking an arbitrary shortest-path angle tie-break.
+   */
+  triggerTableSpinAnimation(cardId, deltaRad = Math.PI) {
+    const body = this.bodies.get(cardId);
+    if (!body) return;
+    body.spinAnim = {
+      progress: 0,
+      startRz: body.rz,
+      delta: deltaRad,
+    };
   }
 
   setHeldPosition(x, y, z = 0.78) {
@@ -1041,11 +1080,12 @@ export class DeckPhysicsSim {
     const { halfW, halfH, isPortrait } = this.bounds;
     const t = count <= 1 ? 0 : (i / (count - 1)) * 2 - 1;
 
-    const usableW = Math.max(2.4, (halfW - CARD_W * 0.72) * 1.9);
-    const maxAngle = isPortrait ? 0.62 : 0.72;
+    // Generous, sweeping magician's ribbon fan across the reading velvet
+    const usableW = Math.max(3.4, (halfW - CARD_W * 0.36) * 2.24);
+    const maxAngle = isPortrait ? 0.80 : 0.90;
     const angle = t * maxAngle;
-    const arcRadius = clamp(usableW / (2 * Math.sin(maxAngle)), 2.9, isPortrait ? 4.4 : 6.4);
-    const centerY = (isPortrait ? halfH * 0.56 : halfH * 0.44) - arcRadius;
+    const arcRadius = clamp(usableW / (2 * Math.sin(maxAngle)), 3.2, isPortrait ? 5.3 : 7.9);
+    const centerY = (isPortrait ? halfH * 0.58 : halfH * 0.48) - arcRadius;
 
     let x = Math.sin(angle) * arcRadius;
     let y = centerY + Math.cos(angle) * arcRadius;
@@ -1281,50 +1321,48 @@ export class DeckPhysicsSim {
           const preHalfZ = baseDeckZ + cosRx * (CARD_T * 0.5 + halfIdx * CARD_T);
           const flatInterleavedZ = baseDeckZ + cosRx * stackOffset;
 
-          // Pull deck gently toward center of viewport during Table View bridge so upturned arch never clips top edge
-          const centerPull = (1 - this.handLift) * Math.sin(Math.min(1, animP) * Math.PI) * 1.15;
+          // Pull deck gently toward center of viewport during Table View bridge so higher magic arch never clips top edge
+          const centerPull = (1 - this.handLift) * Math.sin(Math.min(1, animP) * Math.PI) * 1.55;
           ty -= centerPull;
 
           if (animP < 0.18) {
             // Phase 1: Split cleanly into left & right halves and turn 90° so short edges face each other
             const u = Math.sin((animP / 0.18) * Math.PI * 0.5);
-            tx += side * u * 1.48;
-            tz = lerp(tz, preHalfZ + u * 0.08, u);
+            tx += side * u * 1.56;
+            tz = lerp(tz, preHalfZ + u * 0.10, u);
             trz += u * turn90;
           } else if (animP < 0.46) {
             // Phase 2: Crisp bottom-to-top short-edge zipper riffle (40% overlap, zero interpenetration!)
             const riffleStart = 0.18 + rank * 0.20;
             const riffleU = clamp((animP - riffleStart) / 0.08, 0, 1);
             const ease = riffleU * riffleU * (3 - 2 * riffleU);
-            const preCurl = riffleU === 0 ? -0.14 : -0.14 * (1 - ease);
-            tx += side * lerp(1.48, 0.72, ease);
-            const snapArc = Math.sin(ease * Math.PI) * 0.12;
-            tz = lerp(preHalfZ + 0.08 + rank * 0.24, flatInterleavedZ, ease) + snapArc;
+            const preCurl = riffleU === 0 ? -0.18 : -0.18 * (1 - ease);
+            tx += side * lerp(1.56, 0.74, ease);
+            const snapArc = Math.sin(ease * Math.PI) * 0.14;
+            tz = lerp(preHalfZ + 0.10 + rank * 0.26, flatInterleavedZ, ease) + snapArc;
             trz += turn90;
-            trx += -side * (1 - ease) * 0.15;
+            trx += -side * (1 - ease) * 0.16;
             tbend = preCurl;
           } else if (animP < 0.64) {
-            // Phase 3: Exact Concentric-Parabola Bridge Arch (/‾‾‾\)!
+            // Phase 3: Dramatic Concentric-Parabola Magic-Trick Bridge Arch (/‾‾‾\)!
             // Every card lies on the shared parabola Z(X) = Z0 + i*spacing - A*X^2,
             // guaranteeing mathematically that adjacent cards stay strictly parallel
             // and NO lower card can ever cross over or clip through the top card!
             const u = (animP - 0.46) / 0.18;
             const flex = Math.sin(u * Math.PI * 0.5);
-            const d = lerp(0.72, 0.56, flex);
-            const A = 0.24 * flex; // shared arch curvature
+            const d = lerp(0.74, 0.52, flex);
+            const A = 0.36 * flex; // high magician's arch curvature
             const centerDrop = -A * d * d;
-            const layerSpread = i * CARD_T * 0.22 * flex;
+            const layerSpread = i * CARD_T * 0.28 * flex;
 
             tx += side * d;
-            tz = flatInterleavedZ + layerSpread + flex * 0.78 + centerDrop;
+            tz = flatInterleavedZ + layerSpread + flex * 1.18 + centerDrop;
             trz += turn90;
             // Exact tangent angle & curvature matching Z(X) = -A * X^2 at X = side * d:
             trx += side * Math.atan(2 * A * d);
-            tbend = -A * 1.44;
+            tbend = -A * 1.62;
           } else {
             // Phase 4: Exact Bottom-Up Arch Collapse / Waterfall Cascade!
-            // Upper cards remain cleanly on concentric parabolas while bottom cards peel
-            // off strictly from i=0 upward, unbending smoothly onto the squared stack below.
             const dropStart = 0.64 + rank * 0.22;
             const dropU = clamp((animP - dropStart) / 0.10, 0, 1);
             const easeDrop = dropU * dropU * (3 - 2 * dropU);
@@ -1333,16 +1371,16 @@ export class DeckPhysicsSim {
             const turnBackU = clamp((animP - 0.88) / 0.12, 0, 1);
             const turnSmooth = turnBackU * turnBackU * (3 - 2 * turnBackU);
 
-            const d = 0.56 * rem;
-            const A = 0.24 * rem;
+            const d = 0.52 * rem;
+            const A = 0.36 * rem;
             const centerDrop = -A * d * d;
-            const layerSpread = i * CARD_T * 0.22 * rem;
+            const layerSpread = i * CARD_T * 0.28 * rem;
 
             tx += side * d;
-            tz = flatInterleavedZ + layerSpread + rem * 0.78 + centerDrop;
+            tz = flatInterleavedZ + layerSpread + rem * 1.18 + centerDrop;
             trz += turn90 * (1 - turnSmooth);
             trx += side * Math.atan(2 * A * d);
-            tbend = -A * 1.44;
+            tbend = -A * 1.62;
           }
         } else if (this.shuffleAnim.active) {
           // True overhand chunk-peeling along the user's exact swipe axis (ax, ay)!
@@ -1511,6 +1549,8 @@ export class DeckPhysicsSim {
       b.ry = lerpAngle(b.ry, tryAng, cardFollow);
       b.rz = lerpAngle(b.rz, trz, cardFollow);
       b.bend = lerp(b.bend || 0, tbend, cardFollow);
+      b.bendX = lerp(b.bendX || 0, 0, cardFollow);
+      b.twist = lerp(b.twist || 0, 0, cardFollow);
     }
 
     // 2. Cut pile (right-side split packet)
@@ -1598,6 +1638,8 @@ export class DeckPhysicsSim {
       b.ry = lerpAngle(b.ry, fry, alpha);
       b.rz = lerpAngle(b.rz, frz, alpha);
       b.bend = lerp(b.bend || 0, fbend, alpha);
+      b.bendX = lerp(b.bendX || 0, 0, alpha);
+      b.twist = lerp(b.twist || 0, 0, alpha);
     }
 
     // 4. Mid-air jumping & thrown cards (real ballistic flight down onto table!)
@@ -1743,18 +1785,65 @@ export class DeckPhysicsSim {
       b.stackSupportZ = overlapsLower ? supportZ - 0.004 : 0;
       placedStacks.push({ id, x: b.tableX, y: b.tableY, topZ: restingZ + CARD_T * 0.5 });
 
+      // Grounded invisible-hand table flip: one side stays hinged against the velvet cloth
+      // while the opposite edge & corner peel upward with realistic cardstock flex before laying down!
+      let flipShiftX = 0;
+      let flipShiftY = 0;
       let flipLift = 0;
       let flipBend = 0;
+      let flipBendX = 0;
+      let flipTwist = 0;
+      let flipRx = 0;
+      let explicitFlipRy = null;
       if (b.flipping) {
-        const flipDur = this.reducedMotion ? 0.16 : 0.42;
+        const flipDur = this.reducedMotion ? 0.18 : 0.50;
         b.flipProgress += safeDt / flipDur;
         if (b.flipProgress >= 1) {
           b.flipProgress = 1;
           b.flipping = false;
         } else {
-          const arc = Math.sin(b.flipProgress * Math.PI);
-          flipLift = arc * (this.reducedMotion ? 0.25 : 0.68);
-          flipBend = this.reducedMotion ? 0 : arc * 0.13;
+          const p = b.flipProgress;
+          const u = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const theta = u * Math.PI;
+          const sinT = Math.sin(theta);
+          const dir = b.flipDir || 1;
+          explicitFlipRy = b.flipStartRy + dir * theta;
+
+          // Center rises strictly by halfWidth * sin(theta) so the planted hinge edge stays right on the felt!
+          const hw = CARD_W * 0.5;
+          flipLift = this.reducedMotion ? sinT * 0.25 : hw * sinT + 0.025 * sinT;
+
+          // Subtle lateral roll over the planted hinge edge (aligned with card's tableRotation)
+          const localRollX = this.reducedMotion ? 0 : dir * hw * sinT * 0.34;
+          const cosR = Math.cos(card.tableRotation);
+          const sinR = Math.sin(card.tableRotation);
+          flipShiftX = localRollX * cosR;
+          flipShiftY = localRollX * sinR;
+
+          if (!this.reducedMotion) {
+            // Card bows & peels diagonally at the lifted corner while the planted side resists against the velvet
+            const peelEnv = Math.sin(clamp(p / 0.84, 0, 1) * Math.PI);
+            const startFaceSign = b.flipStartRy === 0 ? -1 : 1;
+            flipBendX = startFaceSign * peelEnv * 0.24;
+            flipTwist = startFaceSign * dir * peelEnv * 0.19;
+            flipBend = startFaceSign * peelEnv * 0.06;
+            flipRx = sinT * 0.10;
+          }
+        }
+      }
+
+      // Directional 180° table card spin matching exact finger-flick torque
+      let explicitSpinRz = null;
+      if (b.spinAnim) {
+        const spinDur = this.reducedMotion ? 0.16 : 0.36;
+        b.spinAnim.progress += safeDt / spinDur;
+        if (b.spinAnim.progress >= 1) {
+          b.spinAnim = null;
+        } else {
+          const sp = b.spinAnim.progress;
+          const su = 1 - Math.pow(1 - sp, 3);
+          explicitSpinRz = b.spinAnim.startRz + b.spinAnim.delta * su;
+          flipLift += Math.sin(sp * Math.PI) * (this.reducedMotion ? 0.05 : 0.16);
         }
       }
 
@@ -1764,8 +1853,11 @@ export class DeckPhysicsSim {
         !this.inspectedCardId &&
         Boolean(demoScene) &&
         i === orderedTable.length - 1 &&
-        !b.flipping;
+        !b.flipping &&
+        !b.spinAnim;
 
+      let demoShiftX = 0;
+      let demoShiftY = 0;
       let demoRxAdd = 0;
       let demoRyAdd = 0;
       let demoRzAdd = 0;
@@ -1773,32 +1865,45 @@ export class DeckPhysicsSim {
         if (demoScene === 'card-flip-double') {
           const t = (demoT % 2.0) / 2.0;
           const flipP = roundTrip(t, 0.08, 0.44, 0.54, 0.90) * demoW;
-          demoRyAdd = flipP * Math.PI;
-          flipLift += Math.sin(flipP * Math.PI) * 0.68;
-          flipBend += Math.sin(flipP * Math.PI) * 0.12;
+          const theta = flipP * Math.PI;
+          const sinT = Math.sin(theta);
+          demoRyAdd = theta;
+          flipLift += CARD_W * 0.5 * sinT + 0.02 * sinT;
+          const faceSign = card.faceUp ? 1 : -1;
+          flipBendX += faceSign * sinT * 0.22;
+          flipTwist += faceSign * sinT * 0.16;
+          demoRxAdd += sinT * 0.09;
         } else if (demoScene === 'card-reverse-double') {
           const t = (demoT % 2.0) / 2.0;
           const revP = roundTrip(t, 0.08, 0.44, 0.54, 0.90) * demoW;
-          demoRzAdd = revP * Math.PI;
-          flipLift += Math.sin(revP * Math.PI) * 0.30;
+          demoRzAdd = -revP * Math.PI;
+          flipLift += Math.sin(revP * Math.PI) * 0.22;
         } else if (demoScene === 'card-tap-hold') {
           const t = (demoT % 1.7) / 1.7;
           const hopP = roundTrip(t, 0.22, 0.46, 0.56, 0.84) * demoW;
           flipLift += hopP * 0.68;
           demoRxAdd = hopP * 0.26;
+        } else if (demoScene === 'card-arrange') {
+          const t = (demoT % 2.4) / 2.4;
+          const arrP = roundTrip(t, 0.08, 0.46, 0.56, 0.90) * demoW;
+          const moveDir = b.tableX > 0.2 ? -1 : 1;
+          demoShiftX = moveDir * arrP * 1.55;
+          demoShiftY = -arrP * 0.35;
+          flipLift += Math.sin(arrP * Math.PI) * 0.46 + arrP * 0.14;
+          flipBend -= Math.sin(arrP * Math.PI) * 0.08;
         }
       }
 
-      const targetX = isInspected ? inspectPose.x : b.tableX;
-      const targetY = isInspected ? inspectPose.y : b.tableY;
+      const targetX = isInspected ? inspectPose.x : b.tableX + flipShiftX + demoShiftX;
+      const targetY = isInspected ? inspectPose.y : b.tableY + flipShiftY + demoShiftY;
       const targetZ = (isInspected ? inspectPose.z : restingZ) + flipLift;
-      const targetRx = (b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0) + demoRxAdd;
+      const targetRx = flipRx + demoRxAdd;
       const targetRy = (card.faceUp ? Math.PI : 0) + demoRyAdd;
       const targetRz = card.tableRotation + demoRzAdd;
-      const rotAlpha = b.flipping ? 1 - Math.exp(-13 * safeDt) : alpha;
+      const rotAlpha = b.flipping ? 1 - Math.exp(-26 * safeDt) : alpha;
 
-      b.x = lerp(b.x, targetX, alpha);
-      b.y = lerp(b.y, targetY, alpha);
+      b.x = lerp(b.x, targetX, b.flipping ? rotAlpha : alpha);
+      b.y = lerp(b.y, targetY, b.flipping ? rotAlpha : alpha);
       b.z = lerp(b.z, targetZ, isInspected ? alpha : rotAlpha);
       if (isInspected) {
         let finalQuat = this.inspectOrbit.quat;
@@ -1812,7 +1917,7 @@ export class DeckPhysicsSim {
           } else if (demoScene === 'card-reverse-double') {
             const t = (demoT % 2.0) / 2.0;
             const revP = roundTrip(t, 0.08, 0.44, 0.54, 0.90) * demoW;
-            const qDemo = quatFromAxisAngle(0, -Math.sin(tiltRx), Math.cos(tiltRx), revP * Math.PI);
+            const qDemo = quatFromAxisAngle(0, -Math.sin(tiltRx), Math.cos(tiltRx), -revP * Math.PI);
             finalQuat = quatNormalize(quatMultiply(qDemo, finalQuat));
           } else if (demoScene === 'card-spin') {
             const t = (demoT % 2.2) / 2.2;
@@ -1822,12 +1927,24 @@ export class DeckPhysicsSim {
         }
         b.quat = finalQuat;
         b.bend = lerp(b.bend || 0, 0, alpha);
+        b.bendX = lerp(b.bendX || 0, 0, alpha);
+        b.twist = lerp(b.twist || 0, 0, alpha);
       } else {
         b.quat = null;
         b.rx = lerp(b.rx, targetRx, rotAlpha);
-        b.ry = lerpAngle(b.ry, targetRy, rotAlpha);
-        b.rz = lerpAngle(b.rz, targetRz, alpha);
+        if (explicitFlipRy !== null) {
+          b.ry = explicitFlipRy;
+        } else {
+          b.ry = lerpAngle(b.ry, targetRy, rotAlpha);
+        }
+        if (explicitSpinRz !== null) {
+          b.rz = explicitSpinRz;
+        } else {
+          b.rz = lerpAngle(b.rz, targetRz, alpha);
+        }
         b.bend = lerp(b.bend || 0, flipBend, rotAlpha);
+        b.bendX = lerp(b.bendX || 0, flipBendX, rotAlpha);
+        b.twist = lerp(b.twist || 0, flipTwist, rotAlpha);
       }
     }
   }
@@ -1852,7 +1969,11 @@ export class DeckPhysicsSim {
       if (!b) continue;
       b.jumper = null;
       b.flipping = false;
+      b.spinAnim = null;
       b.quat = null;
+      b.bend = 0;
+      b.bendX = 0;
+      b.twist = 0;
       b.vx = b.vy = b.vz = 0;
       if (this.reducedMotion) {
         this.handLift = 0;

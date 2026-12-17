@@ -177,6 +177,8 @@ const VERT_SRC = `
   uniform mat4 uModel;
   uniform mat4 uViewProj;
   uniform float uBend;
+  uniform float uBendX;
+  uniform float uTwist;
 
   varying vec3 vWorldPos;
   varying vec3 vNormal;
@@ -185,14 +187,29 @@ const VERT_SRC = `
   void main() {
     vec3 pos = aPos;
     vec3 norm = aNormal;
+    float nx = pos.x / 0.7;
+    float ny = pos.y / 1.2;
+    float dzdx = 0.0;
+    float dzdy = 0.0;
+
     if (abs(uBend) > 0.0005) {
-      float ny = pos.y / 1.2;
       pos.z += uBend * (ny * ny);
-      float slope = (2.0 * uBend * ny) / 1.2;
-      if (abs(norm.z) > 0.5) {
-        norm = normalize(vec3(norm.x, -slope * norm.z, norm.z));
-      }
+      dzdy += (2.0 * uBend * ny) / 1.2;
     }
+    if (abs(uBendX) > 0.0005) {
+      // Zero at both outer edges (nx = +-1) so a grounded edge kisses the table while the card bows!
+      pos.z += uBendX * (nx * nx - 1.0);
+      dzdx += (2.0 * uBendX * nx) / 0.7;
+    }
+    if (abs(uTwist) > 0.0005) {
+      pos.z += uTwist * nx * ny;
+      dzdx += (uTwist * ny) / 0.7;
+      dzdy += (uTwist * nx) / 1.2;
+    }
+    if (abs(norm.z) > 0.5 && (abs(dzdx) > 0.0001 || abs(dzdy) > 0.0001)) {
+      norm = normalize(vec3(-dzdx * norm.z, -dzdy * norm.z, norm.z));
+    }
+
     vec4 wp = uModel * vec4(pos, 1.0);
     vWorldPos = wp.xyz;
     vNormal = normalize((uModel * vec4(norm, 0.0)).xyz);
@@ -407,6 +424,8 @@ export class WebGLDeckRenderer {
       uModel: gl.getUniformLocation(this.cardProg, 'uModel'),
       uViewProj: gl.getUniformLocation(this.cardProg, 'uViewProj'),
       uBend: gl.getUniformLocation(this.cardProg, 'uBend'),
+      uBendX: gl.getUniformLocation(this.cardProg, 'uBendX'),
+      uTwist: gl.getUniformLocation(this.cardProg, 'uTwist'),
       uTex: gl.getUniformLocation(this.cardProg, 'uTex'),
       uUseTex: gl.getUniformLocation(this.cardProg, 'uUseTex'),
       uColor: gl.getUniformLocation(this.cardProg, 'uColor'),
@@ -553,6 +572,7 @@ export class WebGLDeckRenderer {
     };
 
     const strips = ys.length - 1;
+    const xCols = 6; // horizontal subdivisions so cards physically bow & corner-peel across X too!
 
     // 1. Back face (+Z, CCW when viewed from +Z)
     this.backVertOffset = 0;
@@ -561,16 +581,23 @@ export class WebGLDeckRenderer {
       const w0 = halfWidthAtY(y0), w1 = halfWidthAtY(y1);
       const v0 = 0.5 - y0 / CARD_H;
       const v1 = 0.5 - y1 / CARD_H;
-      const ul0 = -w0 / CARD_W + 0.5, ur0 = w0 / CARD_W + 0.5;
-      const ul1 = -w1 / CARD_W + 0.5, ur1 = w1 / CARD_W + 0.5;
 
-      pushVert(-w1, y1, ht, 0, 0, 1, ul1, v1);
-      pushVert(-w0, y0, ht, 0, 0, 1, ul0, v0);
-      pushVert( w0, y0, ht, 0, 0, 1, ur0, v0);
+      for (let c = 0; c < xCols; c++) {
+        const f0 = -1 + (2 * c) / xCols;
+        const f1 = -1 + (2 * (c + 1)) / xCols;
+        const x00 = f0 * w0, x10 = f1 * w0;
+        const x01 = f0 * w1, x11 = f1 * w1;
+        const u00 = x00 / CARD_W + 0.5, u10 = x10 / CARD_W + 0.5;
+        const u01 = x01 / CARD_W + 0.5, u11 = x11 / CARD_W + 0.5;
 
-      pushVert(-w1, y1, ht, 0, 0, 1, ul1, v1);
-      pushVert( w0, y0, ht, 0, 0, 1, ur0, v0);
-      pushVert( w1, y1, ht, 0, 0, 1, ur1, v1);
+        pushVert(x01, y1, ht, 0, 0, 1, u01, v1);
+        pushVert(x00, y0, ht, 0, 0, 1, u00, v0);
+        pushVert(x10, y0, ht, 0, 0, 1, u10, v0);
+
+        pushVert(x01, y1, ht, 0, 0, 1, u01, v1);
+        pushVert(x10, y0, ht, 0, 0, 1, u10, v0);
+        pushVert(x11, y1, ht, 0, 0, 1, u11, v1);
+      }
     }
     this.backVertCount = vertList.length / 8 - this.backVertOffset;
 
@@ -581,16 +608,23 @@ export class WebGLDeckRenderer {
       const w0 = halfWidthAtY(y0), w1 = halfWidthAtY(y1);
       const v0 = 0.5 - y0 / CARD_H;
       const v1 = 0.5 - y1 / CARD_H;
-      const ul0 = 0.5 - w0 / CARD_W, ur0 = 0.5 + w0 / CARD_W;
-      const ul1 = 0.5 - w1 / CARD_W, ur1 = 0.5 + w1 / CARD_W;
 
-      pushVert( w1, y1, -ht, 0, 0, -1, ul1, v1);
-      pushVert( w0, y0, -ht, 0, 0, -1, ul0, v0);
-      pushVert(-w0, y0, -ht, 0, 0, -1, ur0, v0);
+      for (let c = 0; c < xCols; c++) {
+        const f0 = -1 + (2 * c) / xCols;
+        const f1 = -1 + (2 * (c + 1)) / xCols;
+        const x00 = f0 * w0, x10 = f1 * w0;
+        const x01 = f0 * w1, x11 = f1 * w1;
+        const u00 = 0.5 - x00 / CARD_W, u10 = 0.5 - x10 / CARD_W;
+        const u01 = 0.5 - x01 / CARD_W, u11 = 0.5 - x11 / CARD_W;
 
-      pushVert( w1, y1, -ht, 0, 0, -1, ul1, v1);
-      pushVert(-w0, y0, -ht, 0, 0, -1, ur0, v0);
-      pushVert(-w1, y1, -ht, 0, 0, -1, ur1, v1);
+        pushVert(x11, y1, -ht, 0, 0, -1, u11, v1);
+        pushVert(x10, y0, -ht, 0, 0, -1, u10, v0);
+        pushVert(x00, y0, -ht, 0, 0, -1, u00, v0);
+
+        pushVert(x11, y1, -ht, 0, 0, -1, u11, v1);
+        pushVert(x00, y0, -ht, 0, 0, -1, u00, v0);
+        pushVert(x01, y1, -ht, 0, 0, -1, u01, v1);
+      }
     }
     this.frontVertCount = vertList.length / 8 - this.frontVertOffset;
 
@@ -621,23 +655,27 @@ export class WebGLDeckRenderer {
       pushVert(-w0, y0,  ht, lnx0, lny0, 0, 1, 0);
     }
 
-    // Bottom & Top flat straight edges between rounded corners
+    // Bottom & Top flat straight edges subdivided along X so edges stay stitched during uBendX!
     const capW = hw - cornerR;
-    // Bottom edge (-Y)
-    pushVert(-capW, -hh,  ht, 0, -1, 0, 0, 0);
-    pushVert(-capW, -hh, -ht, 0, -1, 0, 0, 1);
-    pushVert( capW, -hh, -ht, 0, -1, 0, 1, 1);
-    pushVert(-capW, -hh,  ht, 0, -1, 0, 0, 0);
-    pushVert( capW, -hh, -ht, 0, -1, 0, 1, 1);
-    pushVert( capW, -hh,  ht, 0, -1, 0, 1, 0);
+    for (let c = 0; c < xCols; c++) {
+      const xa = -capW + (2 * capW * c) / xCols;
+      const xb = -capW + (2 * capW * (c + 1)) / xCols;
+      // Bottom edge (-Y)
+      pushVert(xa, -hh,  ht, 0, -1, 0, 0, 0);
+      pushVert(xa, -hh, -ht, 0, -1, 0, 0, 1);
+      pushVert(xb, -hh, -ht, 0, -1, 0, 1, 1);
+      pushVert(xa, -hh,  ht, 0, -1, 0, 0, 0);
+      pushVert(xb, -hh, -ht, 0, -1, 0, 1, 1);
+      pushVert(xb, -hh,  ht, 0, -1, 0, 1, 0);
 
-    // Top edge (+Y)
-    pushVert( capW,  hh,  ht, 0, 1, 0, 0, 0);
-    pushVert( capW,  hh, -ht, 0, 1, 0, 0, 1);
-    pushVert(-capW,  hh, -ht, 0, 1, 0, 1, 1);
-    pushVert( capW,  hh,  ht, 0, 1, 0, 0, 0);
-    pushVert(-capW,  hh, -ht, 0, 1, 0, 1, 1);
-    pushVert(-capW,  hh,  ht, 0, 1, 0, 1, 0);
+      // Top edge (+Y)
+      pushVert(xb,  hh,  ht, 0, 1, 0, 0, 0);
+      pushVert(xb,  hh, -ht, 0, 1, 0, 0, 1);
+      pushVert(xa,  hh, -ht, 0, 1, 0, 1, 1);
+      pushVert(xb,  hh,  ht, 0, 1, 0, 0, 0);
+      pushVert(xa,  hh, -ht, 0, 1, 0, 1, 1);
+      pushVert(xa,  hh,  ht, 0, 1, 0, 1, 0);
+    }
 
     this.edgeVertCount = vertList.length / 8 - this.edgeVertOffset;
 
@@ -908,6 +946,25 @@ export class WebGLDeckRenderer {
   }
 
   /**
+   * Projects a 3D world point (wx, wy, wz) into viewport client pixel coordinates
+   * so onboarding overlays and arrows align precisely with the actual 3D cards/deck.
+   */
+  projectWorldToScreen(wx, wy, wz = 0) {
+    const vp = this.viewProj;
+    const cx = vp[0] * wx + vp[4] * wy + vp[8] * wz + vp[12];
+    const cy = vp[1] * wx + vp[5] * wy + vp[9] * wz + vp[13];
+    const cw = vp[3] * wx + vp[7] * wy + vp[11] * wz + vp[15];
+    const invW = Math.abs(cw) > 1e-5 ? 1 / cw : 1;
+    const ndcX = cx * invW;
+    const ndcY = cy * invW;
+    const rect = this.canvas.getBoundingClientRect();
+    return {
+      x: rect.left + (ndcX * 0.5 + 0.5) * rect.width,
+      y: rect.top + (0.5 - ndcY * 0.5) * rect.height,
+    };
+  }
+
+  /**
    * Exact 3D ray-OBB hit test across all 78 cards. Returns closest card hit.
    */
   hitTestCard(clientX, clientY) {
@@ -1153,6 +1210,8 @@ export class WebGLDeckRenderer {
       const modelMat = buildCardModelMatrixFromBody(body, this.tempModelMat);
       gl.uniformMatrix4fv(this.cardLocs.uModel, false, modelMat);
       gl.uniform1f(this.cardLocs.uBend, body.bend || 0);
+      gl.uniform1f(this.cardLocs.uBendX, body.bendX || 0);
+      gl.uniform1f(this.cardLocs.uTwist, body.twist || 0);
 
       const isSelected =
         (card.zone === CARD_ZONES.ON_TABLE && body.id === selectedId) ||
