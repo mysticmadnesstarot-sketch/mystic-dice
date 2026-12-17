@@ -829,8 +829,12 @@ export class DeckPhysicsSim {
       const readingCenterY = (minY + Math.min(deckHomeY - CARD_H * 1.15, maxY)) * 0.5;
       const rangeX = Math.max(1.4, halfW - padX - 0.15);
       const rangeY = Math.max(1.2, (maxY - minY) * 0.46);
-      const rawX = nx * rangeX * 0.88 + (Math.random() - 0.5) * 0.24;
-      const rawY = readingCenterY + ny * rangeY * 0.92 + (Math.random() - 0.5) * 0.22;
+      // Land along the flick, measured from where the card leaves the deck, so it
+      // always flies the way the finger went.
+      const reach = Math.max(rangeX, rangeY) * 0.9;
+      const rawX = startX + nx * reach + (Math.random() - 0.5) * 0.24;
+      const rawY = startY + ny * reach + (Math.random() - 0.5) * 0.22;
+      void readingCenterY;
       landing = this._pushOutsideDeckLandingZone(rawX, rawY, minX, maxX, minY, maxY);
     }
 
@@ -933,7 +937,10 @@ export class DeckPhysicsSim {
     if (!body || !card) return;
     body.flipping = true;
     body.flipProgress = 0;
-    body.flipDir = dirSign >= 0 ? 1 : -1;
+    // The flip turns around the card's own axis, so a reversed (upside-down) card would
+    // turn the opposite way to the finger. Mirror it so the flip always follows the swipe.
+    const facingSign = Math.cos(card.tableRotation || 0) < 0 ? -1 : 1;
+    body.flipDir = (dirSign >= 0 ? 1 : -1) * facingSign;
     // card.faceUp was already toggled by model.flipCard(), so start from the previous face
     body.flipStartRy = card.faceUp ? 0 : Math.PI;
   }

@@ -1235,6 +1235,17 @@ export class DeckGestureController {
       this.model.setShuffleActive(false);
       this.sim.setLiveScrub(0, 0, 0);
 
+      // One quick straight flick is a throw, even if the first few pixels read as a shuffle.
+      {
+        const el = Math.max(16, performance.now() - g.startTs);
+        const sp = (distTotal / el) * 1000;
+        if (distTotal > 52 && !g.reversals && el < 260 && sp > 600 && !g.shuffledDuringDrag) {
+          const len = distTotal || 1;
+          this.actions.throwTopCard({ dirX: dxTotal / len, dirY: -dyTotal / len });
+          return;
+        }
+      }
+
       if (g.isShuffling) {
         // Never trigger a surprise jumper after the user stops shuffling; finish along swipe direction
         if (!g.shuffledDuringDrag) {
