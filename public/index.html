@@ -1104,13 +1104,21 @@ arrange();
  let photoRequested=false;
  const start=document.getElementById('phStart');
  const canPhoto=()=>!!readingBudget&&readingBudget.left>0;
- const show=()=>{const has=ok(email),allowed=canPhoto();setTimeout(paintTrace,0);card.hidden=!allowed;start.hidden=!allowed||has||photoRequested;step.hidden=!allowed||has||!photoRequested;pick.hidden=!allowed||!has;document.getElementById('phOr').hidden=!allowed;tip.hidden=!allowed||!has;chg.hidden=!allowed||!has;file.disabled=!allowed;card.classList.toggle('has-email',has||!photoRequested);};
+ // The first photo reading is free with no email; we ask for one after it (or before the second).
+ const freeUsed=()=>{try{return localStorage.getItem('mmtc-photo-free')==='1';}catch(e){return false;}};
+ const useFree=()=>{try{localStorage.setItem('mmtc-photo-free','1');}catch(e){}};
+ const h2=step.querySelector('h2'),sub=step.querySelector('.rsub');let askAfter=false;
+ const show=()=>{const has=ok(email),can=has||!freeUsed(),allowed=canPhoto();setTimeout(paintTrace,0);card.hidden=!allowed;
+  if(askAfter&&!has){h2.textContent='Want more readings from your box?';sub.textContent='Add your email and you can photograph your cast anytime.';go.textContent='Save my email';}
+  else{h2.textContent='Casting with your own dice?';sub.textContent="Add your email and we'll read your real box with you.";go.textContent='Continue';}
+  const ask=!has&&(askAfter||(!can&&photoRequested));
+  start.hidden=!allowed||can||photoRequested;step.hidden=!allowed||!ask;pick.hidden=!allowed||!can;document.getElementById('phOr').hidden=!allowed;tip.hidden=!allowed||!can;chg.hidden=!allowed||!has;file.disabled=!allowed;card.classList.toggle('has-email',!ask);};
  window.syncPhotoAccess=show;
  window.mmtcSetPhotoEmail=(value,consent)=>{email=value;em.value=value;opt.checked=consent;go.disabled=!ok(value);show();};
  start.addEventListener('click',()=>{if(!canPhoto())return;photoRequested=true;show();em.focus();});
  pick.addEventListener('click',e=>{if(!canPhoto()){e.preventDefault();show();}});
  em.value=email;em.addEventListener('input',()=>{go.disabled=!ok(em.value);say('');});go.disabled=!ok(em.value);
- const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}show();};
+ const done=()=>{if(!ok(em.value))return;email=em.value.trim();try{localStorage.setItem('mmtc-email',email);localStorage.setItem('mmtc-optin',opt.checked?'1':'0');}catch(e){}if(askAfter){askAfter=false;fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'email',email,optin:opt.checked})}).catch(()=>{});say('Saved. Photograph your cast anytime.');}show();};
  const top=()=>{if(ok(email))try{scrollTo({top:0,behavior:'smooth'});}catch(e){scrollTo(0,0);}};go.addEventListener('click',()=>{done();top();});em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();em.blur();done();top();}});
  chg.addEventListener('click',()=>{email='';try{localStorage.removeItem('mmtc-email');}catch(e){}em.value='';go.disabled=true;photoRequested=true;show();em.focus();});
  show();
@@ -1157,15 +1165,16 @@ arrange();
  pick.addEventListener('click',()=>{T('photo button tapped');picking=true;try{sessionStorage.setItem('mmtc-pick',String(Date.now()));}catch(e){}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
  window.addEventListener('focus',()=>{if(picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
- try{const t=+sessionStorage.getItem('mmtc-pick');if(t&&Date.now()-t<600000&&ok(email)){sessionStorage.removeItem('mmtc-pick');setTimeout(()=>say('Your phone reloaded the page while you picked the photo (it does this when it runs low on memory). Close a few other apps or tabs, then try again. Choosing it from your photo library uses less memory than the camera.'),600);}}catch(e){}
- file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];T('picked: '+(f?(f.type||'?')+' '+Math.round(f.size/1024)+'KB':'nothing'));file.value='';if(!f||!ok(email)||!canPhoto())return;
+ try{const t=+sessionStorage.getItem('mmtc-pick');if(t&&Date.now()-t<600000&&(ok(email)||!freeUsed())){sessionStorage.removeItem('mmtc-pick');setTimeout(()=>say('Your phone reloaded the page while you picked the photo (it does this when it runs low on memory). Close a few other apps or tabs, then try again. Choosing it from your photo library uses less memory than the camera.'),600);}}catch(e){}
+ file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];T('picked: '+(f?(f.type||'?')+' '+Math.round(f.size/1024)+'KB':'nothing'));file.value='';if(!f||!(ok(email)||!freeUsed())||!canPhoto())return;const wasFree=!ok(email);
   if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
   let img;try{img=await shrink(f);T('shrunk '+Math.round(img.length/1024)+'KB');}catch(e){T('photo would not open');say('That photo would not open. Try another one.');return;}
   const ctl=new AbortController();let cancelled=false;const t0=performance.now();window.cancelPhoto=()=>{if(performance.now()-t0<1200){T('cancel tap ignored (too soon)');return;}T('cancelled');cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
   pick.classList.add('busy');say('');window.clearPhotoEdit();document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   try{window.mmTrack&&mmTrack('photo',SETID);const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({set:SETID,email,optin:opt.checked,image:img}),signal:ctl.signal});T('server '+r.status);if(cancelled)return;
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
-   if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();say(j.error);return;}
+   if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();if(j.needEmail){useFree();photoRequested=true;show();}say(j.error);return;}
+   if(wasFree){useFree();askAfter=true;show();}
    orbit=0;window.clearPhotoEdit();lastPhoto=j.dice||[];const n=place(lastPhoto);T('placed '+n+' dice');if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
    say('');showHow(false);settle();updateEditor();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
    try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
