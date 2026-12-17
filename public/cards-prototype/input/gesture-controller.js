@@ -806,7 +806,9 @@ export class DeckGestureController {
 
     // 7. Fan scrub, pull-out selection, & fast horizontal scoop-to-stack
     if (g.kind === 'fan-scrub') {
-      g.travelPx += Math.hypot(e.clientX - g.lastX, e.clientY - g.lastY);
+      const stepDx = e.clientX - g.lastX;
+      const stepDy = e.clientY - g.lastY;
+      g.travelPx += Math.hypot(stepDx, stepDy);
       g.lastX = e.clientX;
       g.lastY = e.clientY;
       const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.45);
@@ -815,10 +817,27 @@ export class DeckGestureController {
         return;
       }
 
-      const pullDown = g.startWorld.y - pt.y;
-      if (pullDown > 0.65 && Math.abs(pt.x - g.startWorld.x) < 1.35) {
-        const idx = this.sim.hoveredFanIndex >= 0 ? this.sim.hoveredFanIndex : g.fanIdx;
-        const chosenId = this.model.fannedIds[idx] || g.cardId;
+      // Track intentional downward pull relative to the CURRENTLY selected/hovered fan card
+      // (so sliding all the way across the wide fan to peek and THEN pulling down works effortlessly!)
+      if (stepDy > 0 && stepDy >= Math.abs(stepDx) * 0.5) {
+        g.downPullPx = (g.downPullPx || 0) + stepDy;
+      } else if (Math.abs(stepDx) > Math.abs(stepDy) * 1.45 && stepDy < 3) {
+        g.downPullPx = (g.downPullPx || 0) * 0.55;
+      }
+
+      const idx = this.sim.hoveredFanIndex >= 0 ? this.sim.hoveredFanIndex : g.fanIdx;
+      const chosenId = this.model.fannedIds[idx] || g.cardId;
+      const cardBody = chosenId ? this.sim.bodies.get(chosenId) : null;
+      const cardPullDown = cardBody ? cardBody.y - pt.y : g.startWorld.y - pt.y;
+      const isHorizontalScoopMotion =
+        Math.abs(stepDx) > Math.abs(stepDy) * 1.85 && Math.abs(stepDx) > 5;
+
+      const shouldPullCard =
+        !isHorizontalScoopMotion &&
+        chosenId &&
+        ((g.downPullPx > 26 && cardPullDown > 0.32) || cardPullDown > 0.82);
+
+      if (shouldPullCard) {
         const picked = this.model.pickFromFan(chosenId, { hold: true, faceUp: false });
         if (picked) {
           g.pulledOut = true;
@@ -833,11 +852,11 @@ export class DeckGestureController {
 
       const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
       if (hit && hit.card.zone === CARD_ZONES.FANNED) {
-        const idx = this.model.fannedIds.indexOf(hit.cardId);
-        if (idx !== -1) {
-          this.sim.setHoveredFanIndex(idx);
+        const hitIdx = this.model.fannedIds.indexOf(hit.cardId);
+        if (hitIdx !== -1) {
+          this.sim.setHoveredFanIndex(hitIdx);
           g.cardId = hit.cardId;
-          g.fanIdx = idx;
+          g.fanIdx = hitIdx;
         }
       } else {
         const nearIdx = this._findClosestFanIndex(pt);
