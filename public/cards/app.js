@@ -302,6 +302,17 @@ async function initTarotCards() {
     deckManifest = { ...createPlaceholderTarotDeck(), backImageUrl: null, edgeRgb: [0.87, 0.79, 0.61] };
   }
 
+
+  // Load a deck's back art before showing the deck, so the placeholder back never flashes.
+  function preloadDeckBack(manifest) {
+    if (!manifest || !manifest.backImageUrl) return Promise.resolve();
+    const img = new Image();
+    img.src = manifest.backImageUrl;
+    manifest.__backImg = img;
+    const ready = img.decode ? img.decode().catch(() => {}) : new Promise((r) => { img.onload = img.onerror = r; });
+    return Promise.race([ready, new Promise((r) => setTimeout(r, 3000))]);
+  }
+  await preloadDeckBack(deckManifest);
   setCardSize(deckManifest && deckManifest.dimensionsMm);
   let model = new DeckModel(deckManifest);
   let sim = new DeckPhysicsSim(model);
@@ -622,6 +633,7 @@ async function initTarotCards() {
     if (deckId === activeDeckId) return;
     try {
       const nextManifest = await loadDeckManifest(deckId);
+      await preloadDeckBack(nextManifest);
       const wasInHand = sim.isInHand;
       deckManifest = nextManifest;
       activeDeckId = deckId;

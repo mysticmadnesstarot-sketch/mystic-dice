@@ -528,9 +528,12 @@ export class WebGLDeckRenderer {
     this.backSpotUvReady = false;
 
     // Reset back to procedural base immediately, then upgrade to deck back image + foil/SpotUV if present
-    gl.bindTexture(gl.TEXTURE_2D, this.backTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.proceduralBackCanvas);
-    this._loadDeckBackTexture(deckModel.manifest);
+    const m = deckModel.manifest;
+    if (!(m && m.__backImg && m.__backImg.complete && m.__backImg.naturalWidth)) {
+      gl.bindTexture(gl.TEXTURE_2D, this.backTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.proceduralBackCanvas);
+    }
+    this._loadDeckBackTexture(m);
     this.resize();
   }
 
@@ -645,7 +648,9 @@ export class WebGLDeckRenderer {
     if (!manifest) return;
     const epoch = this.deckEpoch;
 
-    if (manifest.backImageUrl) {
+    if (manifest.__backImg && manifest.__backImg.complete && manifest.__backImg.naturalWidth) {
+      this._uploadImageToTexture(this.backTex, manifest.__backImg);
+    } else if (manifest.backImageUrl) {
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => {
