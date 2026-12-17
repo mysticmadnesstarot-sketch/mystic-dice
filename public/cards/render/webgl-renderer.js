@@ -238,6 +238,9 @@ const FRAG_SRC = `
   uniform vec3 uFoilHighlight;
   uniform float uTime;
   uniform vec2 uTiltLight;
+  uniform float uLinen;
+  uniform vec2 uLinenFreq;
+  uniform float uLinenDetail;
 
   varying vec3 vWorldPos;
   varying vec3 vNormal;
@@ -256,6 +259,19 @@ const FRAG_SRC = `
 
     vec3 warmTint = vec3(1.04, 0.99, 0.92);
     vec3 lit = base.rgb * (ambient + diff * 0.52 * warmTint) + vec3(1.0, 0.93, 0.78) * spec;
+
+    // Linen card stock: a soft woven sheen. Threads alternate over/under, tilting the surface
+    // a little, so light catches the weave. Fine glints only appear when the card is big on screen.
+    if (uLinen > 0.5) {
+      vec2 q = vUv * uLinenFreq;
+      float over = mod(floor(q.x) + floor(q.y), 2.0);
+      vec2 slope = mix(vec2(0.0, sin(q.y * 6.2832)), vec2(sin(q.x * 6.2832), 0.0), over);
+      vec3 Nl = normalize(N + vec3(slope * 0.28 * uLinenDetail, 0.0));
+      float nh = max(dot(Nl, H), 0.0);
+      float sheen = pow(nh, 7.0);
+      float glint = pow(nh, 40.0);
+      lit += vec3(1.0, 0.97, 0.9) * (sheen * 0.13 + glint * 0.22 * uLinenDetail);
+    }
 
     // 1. Raised glossy clear/black Spot UV varnish layer (e.g. matte obsidian card back + glossy Cheshire Cat & mushrooms)
     if (uHasSpotUv > 0.5) {
@@ -567,6 +583,9 @@ export class WebGLDeckRenderer {
       uFoilHighlight: gl.getUniformLocation(this.cardProg, 'uFoilHighlight'),
       uTime: gl.getUniformLocation(this.cardProg, 'uTime'),
       uTiltLight: gl.getUniformLocation(this.cardProg, 'uTiltLight'),
+      uLinen: gl.getUniformLocation(this.cardProg, 'uLinen'),
+      uLinenFreq: gl.getUniformLocation(this.cardProg, 'uLinenFreq'),
+      uLinenDetail: gl.getUniformLocation(this.cardProg, 'uLinenDetail'),
     };
 
     this.shadowProg = linkProgram(gl, SHADOW_VERT_SRC, SHADOW_FRAG_SRC);
@@ -1448,12 +1467,30 @@ export class WebGLDeckRenderer {
       .forEach((b, i) => zRank.set(b.id, i));
     gl.enable(gl.POLYGON_OFFSET_FILL);
 
+    const linenOn = !!(this.model.manifest && this.model.manifest.cardStock === 'linen');
+    gl.uniform1f(this.cardLocs.uLinen, linenOn ? 1 : 0);
+    let linenThreads = 0;
+    let focalPx = 1;
+    if (linenOn) {
+      const dm = this.model.manifest.dimensionsMm || { width: 63, height: 88 };
+      const pitchMm = 0.45; // linen emboss spacing
+      gl.uniform2f(this.cardLocs.uLinenFreq, dm.width / pitchMm, dm.height / pitchMm);
+      linenThreads = dm.width / pitchMm;
+      focalPx = this.canvas.height / (2 * Math.tan(this.fovRad * 0.5));
+    }
+
     let cardIndex = 0;
     for (const body of this.sim.bodies.values()) {
       cardIndex += 1;
       const card = this.model.getCard(body.id);
       if (!card) continue;
       gl.polygonOffset(-1, -4 * (zRank.get(body.id) || 0));
+      if (linenOn) {
+        // Only show the fine weave when each thread spans a few pixels; otherwise it shimmers.
+        const dist = Math.hypot(this.eyePos[0] - body.x, this.eyePos[1] - body.y, this.eyePos[2] - (body.z || 0)) || 1;
+        const pxPerThread = (CARD_W * focalPx) / dist / linenThreads;
+        gl.uniform1f(this.cardLocs.uLinenDetail, Math.min(1, Math.max(0, (pxPerThread - 1.6) / 1.6)));
+      }
 
       const modelMat = buildCardModelMatrixFromBody(body, this.tempModelMat);
       gl.uniformMatrix4fv(this.cardLocs.uModel, false, modelMat);
