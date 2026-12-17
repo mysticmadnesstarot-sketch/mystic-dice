@@ -2989,3 +2989,15 @@ body {
     animation: none;
   }
 }
+
+/* Guidebook source + quote, and the product carousel under Meaning / Reading */
+.meaning-source{margin:0 0 6px;font-size:12px;letter-spacing:.02em;color:var(--accent,#d9ac45);opacity:.9}
+.meaning-quote{margin:0 0 12px;font-style:italic;line-height:1.5;opacity:.85}
+.deckshop{margin:22px 0 4px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.deckshop h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.ds-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ds-row::-webkit-scrollbar{display:none}
+.ds-card{flex:0 0 min(58%,190px);scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:#2b1d12;background:#fffaf1;border:1px solid #e3d5bd;border-radius:12px;padding:7px 7px 10px}
+.ds-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#ece2d0}
+.ds-card b{font-size:14px;line-height:1.25;margin-top:3px}
+.ds-card span{font-size:12px;color:#6b5a48}

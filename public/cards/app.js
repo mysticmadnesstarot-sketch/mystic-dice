@@ -2,6 +2,7 @@ import { loadDeckManifest } from './data/deck-registry.js?v=55';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=55';
 import { getSpreadById } from './data/spreads.js?v=55';
 import { getCardMeaning } from './data/rws-meanings.js?v=55';
+import { renderDeckShop } from './data/shop.js?v=55';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=55';
 import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=55';
 import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=55';
@@ -1298,6 +1299,14 @@ async function initTarotCards() {
     const kws = isRev ? meaning.keywordsRev : meaning.keywordsUp;
     meaningKeywordsEl.textContent = Array.isArray(kws) && kws.length ? kws.join(' · ') : '';
 
+    const fromGuide = activeDeckId.startsWith('jtow-');
+    const srcEl = document.getElementById('meaning-source');
+    const quoteEl = document.getElementById('meaning-quote');
+    srcEl.textContent = fromGuide ? 'From the Journey to Oz & Wonderland guidebook' : '';
+    srcEl.hidden = !fromGuide;
+    quoteEl.textContent = fromGuide && meaning.quote ? meaning.quote : '';
+    quoteEl.hidden = !quoteEl.textContent;
+    renderDeckShop(document.getElementById('meaning-shop'), activeDeckId);
     meaningTextEl.textContent = isRev ? meaning.reversed : meaning.upright;
     if (meaning.advice) {
       meaningAdviceEl.textContent = meaning.advice;
@@ -2147,6 +2156,7 @@ async function initTarotCards() {
       }
 
       const secMap = v.sections && typeof v.sections === 'object' ? v.sections : {};
+      renderDeckShop(document.getElementById('reading-shop'), activeDeckId);
       storyBodyEl.innerHTML = built.payload.sections
         .map((s) => {
           const text = String(secMap[s.id] || '').trim();
