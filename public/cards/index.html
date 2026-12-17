@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=52" />
+    <link rel="stylesheet" href="./styles.css?v=53" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -162,6 +162,7 @@
           <label class="settings-row" for="deck-select">
             <span class="settings-label">Tarot Deck</span>
             <select id="deck-select" class="util-select" aria-label="Choose tarot deck">
+              <option value="jtow-2e">Journey to Oz &amp; Wonderland</option>
               <option value="rws-1909">1909 Tarot</option>
               <option value="placeholder">Placeholder</option>
             </select>
@@ -568,6 +569,6 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="./app.js?v=52"></script>
+    <script type="module" src="./app.js?v=53"></script>
   </body>
 </html>

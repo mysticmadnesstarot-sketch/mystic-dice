@@ -222,12 +222,21 @@ const FRAG_SRC = `
   precision mediump float;
 
   uniform sampler2D uTex;
+  uniform sampler2D uFoilTex;
+  uniform sampler2D uSpotUvTex;
   uniform float uUseTex;
+  uniform float uHasFoil;
+  uniform float uHasSpotUv;
   uniform vec4 uColor;
   uniform vec3 uLightDir;
   uniform vec3 uEyePos;
   uniform float uSpecStrength;
   uniform float uHighlight;
+  uniform vec3 uFoilColor;
+  uniform vec3 uFoilShadow;
+  uniform vec3 uFoilHighlight;
+  uniform float uTime;
+  uniform vec2 uTiltLight;
 
   varying vec3 vWorldPos;
   varying vec3 vNormal;
@@ -246,6 +255,82 @@ const FRAG_SRC = `
 
     vec3 warmTint = vec3(1.04, 0.99, 0.92);
     vec3 lit = base.rgb * (ambient + diff * 0.52 * warmTint) + vec3(1.0, 0.93, 0.78) * spec;
+
+    // 1. Glossy clear/black Spot UV layer (e.g. matte obsidian card back + glossy Cheshire Cat & mushrooms)
+    if (uHasSpotUv > 0.5) {
+      float uvMask = texture2D(uSpotUvTex, vUv).r;
+      if (uvMask > 0.02) {
+        vec3 L1 = normalize(uLightDir + vec3(uTiltLight.x * 0.65, uTiltLight.y * 0.65, 0.0));
+        vec3 L2 = normalize(vec3(-0.52 + uTiltLight.x * 0.55, 0.42 + uTiltLight.y * 0.45, 0.74));
+        vec3 H1 = normalize(L1 + V);
+        vec3 H2 = normalize(L2 + V);
+        vec3 R = reflect(-V, N);
+        float sweepUv = 0.5 + 0.5 * sin(
+          dot(vWorldPos.xy, vec2(0.55, 0.35)) +
+          dot(R.xy, vec2(3.1, 2.5)) +
+          uTiltLight.x * 1.8 - uTiltLight.y * 1.2 +
+          sin(uTime * 0.52) * 0.9
+        );
+        float uvSpec1 = pow(max(dot(N, H1), 0.0), 46.0);
+        float uvSpec2 = pow(max(dot(N, H2), 0.0), 18.0);
+        float uvFresnel = pow(1.0 - max(dot(N, V), 0.0), 2.5);
+        float gloss = uvSpec1 * 0.95 + uvSpec2 * 0.42 + pow(sweepUv, 5.0) * 0.32 + uvFresnel * 0.24;
+        // Deepen lacquer slightly and add crisp glossy light reflection
+        vec3 lacquer = mix(lit, lit * 0.78, 0.45) + vec3(0.95, 0.92, 0.98) * gloss * 0.58;
+        lit = mix(lit, lacquer, smoothstep(0.04, 0.72, uvMask));
+      }
+    }
+
+    // 2. Real-time hot-stamped metallic foil shimmer layer (reacts to 3D angle, tilt, flip, bend, and light drift)
+    if (uHasFoil > 0.5) {
+      float foilRaw = texture2D(uFoilTex, vUv).r;
+      if (foilRaw > 0.015) {
+        // Subtle 2-tap embossed micro-bevel along foil stroke edges so foil looks physically stamped
+        vec2 texel = vec2(1.0 / 560.0, 1.0 / 967.0);
+        float dFx = texture2D(uFoilTex, vUv + vec2(texel.x, 0.0)).r - foilRaw;
+        float dFy = texture2D(uFoilTex, vUv + vec2(0.0, texel.y)).r - foilRaw;
+        vec3 Nf = normalize(N + vec3(-dFx * 0.32, dFy * 0.32, 0.0));
+
+        // Dual directional studio/window lights shifted smoothly by tilt & gentle ambient light drift
+        float drift = sin(uTime * 0.62) * 0.38;
+        float drift2 = cos(uTime * 0.41) * 0.30;
+        vec3 L1 = normalize(uLightDir + vec3(uTiltLight.x * 0.78 + drift * 0.55, uTiltLight.y * 0.78 + drift2 * 0.42, 0.0));
+        vec3 L2 = normalize(vec3(-0.62 + uTiltLight.x * 0.55 - drift * 0.45, 0.48 + uTiltLight.y * 0.50 + drift2 * 0.35, 0.64));
+        vec3 H1 = normalize(L1 + V);
+        vec3 H2 = normalize(L2 + V);
+        vec3 Rf = reflect(-V, Nf);
+
+        // Anisotropic diagonal sheen wave across the card face & world space
+        float sheenCoord =
+          dot(vUv - vec2(0.5), vec2(2.6, 1.7)) +
+          dot(vWorldPos.xy, vec2(0.32, 0.22)) +
+          dot(Rf.xy, vec2(2.9, 2.4)) +
+          uTiltLight.x * 1.9 - uTiltLight.y * 1.4;
+        float wave1 = 0.5 + 0.5 * sin(sheenCoord * 1.85 + drift * 1.65);
+        float wave2 = 0.5 + 0.5 * cos(sheenCoord * 3.4 - uTime * 0.48 + vUv.y * 1.9);
+
+        float ndl1 = max(dot(Nf, L1), 0.0);
+        float spec1 = pow(max(dot(Nf, H1), 0.0), 34.0);
+        float spec2 = pow(max(dot(Nf, H2), 0.0), 12.0);
+        float fresnel = pow(1.0 - max(dot(Nf, V), 0.0), 2.1);
+
+        // Rich metallic rose-gold base that stays luminous & legible even in shadow angles
+        float metalTone = clamp(0.34 + 0.44 * wave1 + 0.28 * ndl1 + 0.16 * wave2, 0.0, 1.0);
+        vec3 metalBase = mix(uFoilShadow, uFoilColor, metalTone);
+
+        // Subtle warm champagne-to-rose metallic shift across viewing angle
+        vec3 iridescence = mix(vec3(1.06, 0.90, 0.95), vec3(1.08, 0.99, 0.85), wave1);
+        metalBase *= iridescence;
+
+        // Crisp specular sparkle + broad satin sheen + mirror grazing catchlight
+        float gleam = spec1 * 1.05 + pow(wave1, 6.0) * 0.44 + pow(wave2, 5.0) * 0.24 + fresnel * 0.58;
+        vec3 foilLit = metalBase + uFoilColor * (spec2 * 0.58) + uFoilHighlight * gleam;
+
+        float foilAlpha = smoothstep(0.03, 0.68, foilRaw);
+        lit = mix(lit, foilLit, foilAlpha);
+      }
+    }
+
     lit += vec3(0.18, 0.14, 0.07) * uHighlight;
 
     gl_FragColor = vec4(lit, base.a);
@@ -380,13 +465,26 @@ export class WebGLDeckRenderer {
 
     this.frontTextures = new Map();
     this.frontLoading = new Set();
+    this.frontFoilTextures = new Map();
+    this.frontFoilLoading = new Set();
+    this.frontFoilReady = new Set();
+    this.backFoilReady = false;
+    this.backSpotUvReady = false;
     this.deckEpoch = 0;
     this.edgeRgb = (deckModel.manifest && deckModel.manifest.edgeRgb) || [0.87, 0.79, 0.61];
+    this.foilConfig = (deckModel.manifest && deckModel.manifest.foilConfig) || null;
+    this.tiltLight = [0, 0];
+    this.targetTiltLight = [0, 0];
     this._initShaders();
     this._initGeometry();
     this._initBaseTextures();
     this._loadDeckBackTexture(deckModel.manifest);
     this.resize();
+  }
+
+  setTiltLight(tx, ty) {
+    this.targetTiltLight[0] = Math.max(-1, Math.min(1, tx || 0));
+    this.targetTiltLight[1] = Math.max(-1, Math.min(1, ty || 0));
   }
 
   /**
@@ -399,15 +497,25 @@ export class WebGLDeckRenderer {
     this.model = deckModel;
     this.sim = physicsSim;
     this.edgeRgb = (deckModel.manifest && deckModel.manifest.edgeRgb) || [0.87, 0.79, 0.61];
+    this.foilConfig = (deckModel.manifest && deckModel.manifest.foilConfig) || null;
 
-    // Release previous deck's card front GPU textures cleanly
+    // Release previous deck's card front & foil GPU textures cleanly
     for (const tex of this.frontTextures.values()) {
       gl.deleteTexture(tex);
     }
     this.frontTextures.clear();
     this.frontLoading.clear();
 
-    // Reset back to procedural base immediately, then upgrade to deck back image if present
+    for (const tex of this.frontFoilTextures.values()) {
+      gl.deleteTexture(tex);
+    }
+    this.frontFoilTextures.clear();
+    this.frontFoilLoading.clear();
+    this.frontFoilReady.clear();
+    this.backFoilReady = false;
+    this.backSpotUvReady = false;
+
+    // Reset back to procedural base immediately, then upgrade to deck back image + foil/SpotUV if present
     gl.bindTexture(gl.TEXTURE_2D, this.backTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.proceduralBackCanvas);
     this._loadDeckBackTexture(deckModel.manifest);
@@ -427,12 +535,21 @@ export class WebGLDeckRenderer {
       uBendX: gl.getUniformLocation(this.cardProg, 'uBendX'),
       uTwist: gl.getUniformLocation(this.cardProg, 'uTwist'),
       uTex: gl.getUniformLocation(this.cardProg, 'uTex'),
+      uFoilTex: gl.getUniformLocation(this.cardProg, 'uFoilTex'),
+      uSpotUvTex: gl.getUniformLocation(this.cardProg, 'uSpotUvTex'),
       uUseTex: gl.getUniformLocation(this.cardProg, 'uUseTex'),
+      uHasFoil: gl.getUniformLocation(this.cardProg, 'uHasFoil'),
+      uHasSpotUv: gl.getUniformLocation(this.cardProg, 'uHasSpotUv'),
       uColor: gl.getUniformLocation(this.cardProg, 'uColor'),
       uLightDir: gl.getUniformLocation(this.cardProg, 'uLightDir'),
       uEyePos: gl.getUniformLocation(this.cardProg, 'uEyePos'),
       uSpecStrength: gl.getUniformLocation(this.cardProg, 'uSpecStrength'),
       uHighlight: gl.getUniformLocation(this.cardProg, 'uHighlight'),
+      uFoilColor: gl.getUniformLocation(this.cardProg, 'uFoilColor'),
+      uFoilShadow: gl.getUniformLocation(this.cardProg, 'uFoilShadow'),
+      uFoilHighlight: gl.getUniformLocation(this.cardProg, 'uFoilHighlight'),
+      uTime: gl.getUniformLocation(this.cardProg, 'uTime'),
+      uTiltLight: gl.getUniformLocation(this.cardProg, 'uTiltLight'),
     };
 
     this.shadowProg = linkProgram(gl, SHADOW_VERT_SRC, SHADOW_FRAG_SRC);
@@ -471,10 +588,35 @@ export class WebGLDeckRenderer {
     return tex;
   }
 
+  _createSolid1x1Texture(r = 0, g = 0, b = 0, a = 255) {
+    const gl = this.gl;
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA,
+      1,
+      1,
+      0,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      new Uint8Array([r, g, b, a])
+    );
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return tex;
+  }
+
   _initBaseTextures() {
     this.proceduralBackCanvas = createCardBackCanvas();
     this.backTex = this._createTextureFromCanvas(this.proceduralBackCanvas);
     this.clothTex = this._createTextureFromCanvas(createReadingClothCanvas());
+    this.emptyMaskTex = this._createSolid1x1Texture(0, 0, 0, 255);
+    this.backFoilTex = this._createSolid1x1Texture(0, 0, 0, 255);
+    this.backSpotUvTex = this._createSolid1x1Texture(0, 0, 0, 255);
   }
 
   _uploadImageToTexture(tex, imageSource) {
@@ -488,15 +630,40 @@ export class WebGLDeckRenderer {
   }
 
   _loadDeckBackTexture(manifest) {
-    if (!manifest || !manifest.backImageUrl) return;
+    if (!manifest) return;
     const epoch = this.deckEpoch;
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => {
-      if (epoch !== this.deckEpoch) return;
-      this._uploadImageToTexture(this.backTex, img);
-    };
-    img.src = manifest.backImageUrl;
+
+    if (manifest.backImageUrl) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        if (epoch !== this.deckEpoch) return;
+        this._uploadImageToTexture(this.backTex, img);
+      };
+      img.src = manifest.backImageUrl;
+    }
+
+    if (manifest.backFoilUrl) {
+      const foilImg = new Image();
+      foilImg.decoding = 'async';
+      foilImg.onload = () => {
+        if (epoch !== this.deckEpoch) return;
+        this._uploadImageToTexture(this.backFoilTex, foilImg);
+        this.backFoilReady = true;
+      };
+      foilImg.src = manifest.backFoilUrl;
+    }
+
+    if (manifest.backSpotUvUrl) {
+      const spotImg = new Image();
+      spotImg.decoding = 'async';
+      spotImg.onload = () => {
+        if (epoch !== this.deckEpoch) return;
+        this._uploadImageToTexture(this.backSpotUvTex, spotImg);
+        this.backSpotUvReady = true;
+      };
+      spotImg.src = manifest.backSpotUvUrl;
+    }
   }
 
   _getFrontTexture(card) {
@@ -523,6 +690,31 @@ export class WebGLDeckRenderer {
     }
 
     return tex;
+  }
+
+  _getFrontFoilTexture(card) {
+    if (!card || !card.foilUrl) return null;
+    if (this.frontFoilReady.has(card.id)) {
+      return this.frontFoilTextures.get(card.id) || null;
+    }
+    if (!this.frontFoilLoading.has(card.id)) {
+      this.frontFoilLoading.add(card.id);
+      const epoch = this.deckEpoch;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        if (epoch !== this.deckEpoch) return;
+        let tex = this.frontFoilTextures.get(card.id);
+        if (!tex) {
+          tex = this.gl.createTexture();
+          this.frontFoilTextures.set(card.id, tex);
+        }
+        this._uploadImageToTexture(tex, img);
+        this.frontFoilReady.add(card.id);
+      };
+      img.src = card.foilUrl;
+    }
+    return null;
   }
 
   _initGeometry() {
@@ -896,6 +1088,9 @@ export class WebGLDeckRenderer {
     this.camera.zoom += (this.camera.targetZoom - this.camera.zoom) * a;
     this.camera.panX += (this.camera.targetPanX - this.camera.panX) * a;
     this.camera.panY += (this.camera.targetPanY - this.camera.panY) * a;
+    const tiltRate = 1 - Math.exp(-8 * safeDt);
+    this.tiltLight[0] += (this.targetTiltLight[0] - this.tiltLight[0]) * tiltRate;
+    this.tiltLight[1] += (this.targetTiltLight[1] - this.tiltLight[1]) * tiltRate;
     this._applyCameraMatrix(
       this.camera.zoom,
       this.camera.panX,
@@ -1088,8 +1283,25 @@ export class WebGLDeckRenderer {
     gl.uniform3fv(this.cardLocs.uEyePos, this.eyePos);
     gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
     gl.uniform1f(this.cardLocs.uUseTex, 1);
+    gl.uniform1f(this.cardLocs.uHasFoil, 0);
+    gl.uniform1f(this.cardLocs.uHasSpotUv, 0);
     gl.uniform1f(this.cardLocs.uSpecStrength, 0.04);
     gl.uniform1f(this.cardLocs.uHighlight, 0);
+    const fc = this.foilConfig;
+    const foilCol = (fc && fc.colorRgb) || [0.95, 0.75, 0.63];
+    const foilShad = (fc && fc.shadowRgb) || [0.48, 0.29, 0.20];
+    const foilHi = (fc && fc.highlightRgb) || [1.0, 0.96, 0.92];
+    gl.uniform3fv(this.cardLocs.uFoilColor, foilCol);
+    gl.uniform3fv(this.cardLocs.uFoilShadow, foilShad);
+    gl.uniform3fv(this.cardLocs.uFoilHighlight, foilHi);
+    gl.uniform1f(this.cardLocs.uTime, this.sim.reducedMotion ? 0 : (this.sim.time || 0));
+    gl.uniform2fv(this.cardLocs.uTiltLight, this.tiltLight);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this.emptyMaskTex);
+    gl.uniform1i(this.cardLocs.uFoilTex, 1);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, this.emptyMaskTex);
+    gl.uniform1i(this.cardLocs.uSpotUvTex, 2);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.clothTex);
     gl.uniform1i(this.cardLocs.uTex, 0);
@@ -1222,14 +1434,31 @@ export class WebGLDeckRenderer {
         body.id === cutSeamId;
       gl.uniform1f(this.cardLocs.uHighlight, body.id === cutSeamId ? 0.85 : isSelected ? 0.55 : 0.0);
 
-      // Draw rounded card back (+Z face)
+      // Draw rounded card back (+Z face) with optional metallic foil & glossy Spot UV
+      gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, this.backTex);
+      if (this.backFoilReady) {
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, this.backFoilTex);
+        gl.uniform1f(this.cardLocs.uHasFoil, 1);
+      } else {
+        gl.uniform1f(this.cardLocs.uHasFoil, 0);
+      }
+      if (this.backSpotUvReady) {
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, this.backSpotUvTex);
+        gl.uniform1f(this.cardLocs.uHasSpotUv, 1);
+      } else {
+        gl.uniform1f(this.cardLocs.uHasSpotUv, 0);
+      }
+      gl.activeTexture(gl.TEXTURE0);
       gl.uniform1f(this.cardLocs.uUseTex, 1);
       gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
-      gl.uniform1f(this.cardLocs.uSpecStrength, 0.22);
+      gl.uniform1f(this.cardLocs.uSpecStrength, this.backSpotUvReady ? 0.09 : 0.22);
       gl.drawArrays(gl.TRIANGLES, this.backVertOffset, this.backVertCount);
 
-      // Draw rounded card front (-Z face) — always pre-load front for inspected card too
+      // Draw rounded card front (-Z face) — always pre-load front + foil for visible/inspected cards
+      gl.uniform1f(this.cardLocs.uHasSpotUv, 0);
       const needsFront =
         card.faceUp ||
         body.flipping ||
@@ -1237,20 +1466,33 @@ export class WebGLDeckRenderer {
         card.zone === CARD_ZONES.JUMPER_AIR ||
         Math.abs(body.ry) > 0.35;
       if (needsFront) {
+        gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, this._getFrontTexture(card));
+        const frontFoilTex = this._getFrontFoilTexture(card);
+        if (frontFoilTex) {
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, frontFoilTex);
+          gl.uniform1f(this.cardLocs.uHasFoil, 1);
+          gl.activeTexture(gl.TEXTURE0);
+        } else {
+          gl.uniform1f(this.cardLocs.uHasFoil, 0);
+        }
         gl.uniform1f(this.cardLocs.uUseTex, 1);
         gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
         gl.uniform1f(this.cardLocs.uSpecStrength, 0.14);
         gl.drawArrays(gl.TRIANGLES, this.frontVertOffset, this.frontVertCount);
       } else {
+        gl.uniform1f(this.cardLocs.uHasFoil, 0);
         gl.uniform1f(this.cardLocs.uUseTex, 0);
         gl.uniform4f(this.cardLocs.uColor, 0.92, 0.87, 0.76, 1);
         gl.uniform1f(this.cardLocs.uSpecStrength, 0.06);
         gl.drawArrays(gl.TRIANGLES, this.frontVertOffset, this.frontVertCount);
       }
 
-      // Draw smooth rounded cardstock edge skirt
+      // Draw smooth rounded cardstock edge skirt (extra metallic gleam on gilded foil decks)
       const stripe = 0.86 + ((cardIndex * 37) % 19) * 0.008;
+      gl.uniform1f(this.cardLocs.uHasFoil, 0);
+      gl.uniform1f(this.cardLocs.uHasSpotUv, 0);
       gl.uniform1f(this.cardLocs.uUseTex, 0);
       gl.uniform4f(
         this.cardLocs.uColor,
@@ -1259,7 +1501,7 @@ export class WebGLDeckRenderer {
         this.edgeRgb[2] * stripe,
         1
       );
-      gl.uniform1f(this.cardLocs.uSpecStrength, 0.34);
+      gl.uniform1f(this.cardLocs.uSpecStrength, this.foilConfig ? 0.56 : 0.34);
       gl.drawArrays(gl.TRIANGLES, this.edgeVertOffset, this.edgeVertCount);
     }
 

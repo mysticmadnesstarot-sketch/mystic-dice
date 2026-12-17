@@ -1,14 +1,14 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=52';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=52';
-import { getSpreadById } from './data/spreads.js?v=52';
-import { getCardMeaning } from './data/rws-meanings.js?v=52';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=52';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=52';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=52';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=52';
-import { DeckGestureController } from './input/gesture-controller.js?v=52';
-import { MotionShakeController } from './input/motion-sensor.js?v=52';
-import { CardAudioEngine } from './audio/card-audio.js?v=52';
+import { loadDeckManifest } from './data/deck-registry.js?v=53';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=53';
+import { getSpreadById } from './data/spreads.js?v=53';
+import { getCardMeaning } from './data/rws-meanings.js?v=53';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=53';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=53';
+import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=53';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=53';
+import { DeckGestureController } from './input/gesture-controller.js?v=53';
+import { MotionShakeController } from './input/motion-sensor.js?v=53';
+import { CardAudioEngine } from './audio/card-audio.js?v=53';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -276,10 +276,24 @@ async function initTarotCards() {
     updateOnboardingUi();
   }
 
-  let deckManifest;
-  let activeDeckId = 'rws-1909';
+  const DECK_STORAGE_KEY = 'mm_tarot_deck_v1';
+  const ALLOWED_DECK_IDS = new Set(['jtow-2e', 'rws-1909', 'placeholder']);
+  let requestedDeckId = 'jtow-2e';
   try {
-    deckManifest = await loadDeckManifest('rws-1909');
+    const qpDeck = new URLSearchParams(window.location.search).get('deck');
+    const savedDeck = window.localStorage.getItem(DECK_STORAGE_KEY);
+    if (qpDeck && ALLOWED_DECK_IDS.has(qpDeck)) {
+      requestedDeckId = qpDeck;
+    } else if (savedDeck && ALLOWED_DECK_IDS.has(savedDeck)) {
+      requestedDeckId = savedDeck;
+    }
+  } catch (_) {}
+
+  let deckManifest;
+  let activeDeckId = requestedDeckId;
+  try {
+    deckManifest = await loadDeckManifest(activeDeckId);
+    deckSelect.value = activeDeckId;
   } catch (err) {
     console.warn('Falling back to placeholder deck:', err);
     activeDeckId = 'placeholder';
@@ -313,6 +327,32 @@ async function initTarotCards() {
     btnReducedMotion.textContent = reducedMotion ? 'Reduced' : 'Full';
   };
   syncReducedMotion();
+
+  // Feed gentle pointer parallax & phone tilt into the 3D foil/Spot-UV light angle
+  let hasGyroTilt = false;
+  window.addEventListener(
+    'deviceorientation',
+    (e) => {
+      if (reducedMotion || typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
+      hasGyroTilt = true;
+      const tx = Math.max(-1, Math.min(1, e.gamma / 32));
+      const ty = Math.max(-1, Math.min(1, (e.beta - 42) / 32));
+      renderer.setTiltLight(tx, -ty);
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (reducedMotion || hasGyroTilt) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      renderer.setTiltLight(nx * 0.85, -ny * 0.85);
+    },
+    { passive: true }
+  );
 
   let toastTimer = null;
   let toastVisible = false;
@@ -583,6 +623,10 @@ async function initTarotCards() {
       const wasInHand = sim.isInHand;
       deckManifest = nextManifest;
       activeDeckId = deckId;
+      deckSelect.value = deckId;
+      try {
+        window.localStorage.setItem(DECK_STORAGE_KEY, deckId);
+      } catch (_) {}
       model = new DeckModel(deckManifest);
       sim = new DeckPhysicsSim(model);
       sim.setReducedMotion(reducedMotion);
@@ -1259,7 +1303,9 @@ async function initTarotCards() {
       card.arcana === 'major'
         ? `Major Arcana ${card.shortLabel}`
         : `Minor Arcana · ${card.suitName || ''}`;
-    meaningSubtitleEl.textContent = `${arcanaLabel} · ${meaning.element} · Rider-Waite-Smith`;
+    const deckLabel =
+      (deckManifest && deckManifest.name) || 'Rider-Waite-Smith';
+    meaningSubtitleEl.textContent = `${arcanaLabel} · ${meaning.element} · ${deckLabel}`;
   }
 
   function openCardMeaning(cardId, { showGuideNote = false } = {}) {

@@ -2,6 +2,13 @@ import { createPlaceholderTarotDeck } from './deck-tarot-78.js';
 
 export const DECK_CATALOG = [
   {
+    id: 'jtow-2e',
+    label: 'Journey to Oz & Wonderland',
+    fullName: 'Journey to Oz & Wonderland · 2nd Edition (Rose-Gold Foil)',
+    manifestUrl: './decks/jtow-2e/manifest.json',
+    baseUrl: './decks/jtow-2e/',
+  },
+  {
     id: 'rws-1909',
     label: '1909 Tarot',
     fullName: '1909 Traditional Tarot (Public Domain)',
@@ -36,7 +43,7 @@ function resolveRelative(baseUrl, relPath) {
   return `${baseUrl}${relPath}`;
 }
 
-export async function loadDeckManifest(deckId = 'rws-1909') {
+export async function loadDeckManifest(deckId = 'jtow-2e') {
   const entry = DECK_CATALOG.find((d) => d.id === deckId) || DECK_CATALOG[DECK_CATALOG.length - 1];
 
   if (!entry.manifestUrl) {
@@ -44,6 +51,9 @@ export async function loadDeckManifest(deckId = 'rws-1909') {
     return {
       ...manifest,
       backImageUrl: null,
+      backFoilUrl: null,
+      backSpotUvUrl: null,
+      foilConfig: null,
       edgeRgb: [0.87, 0.79, 0.61],
     };
   }
@@ -55,13 +65,26 @@ export async function loadDeckManifest(deckId = 'rws-1909') {
   const raw = await resp.json();
   const baseUrl = entry.baseUrl || './';
 
+  const foilConfig = raw.foil
+    ? {
+        colorRgb: hexToRgbNorm(raw.foil.color, [0.95, 0.75, 0.63]),
+        shadowRgb: hexToRgbNorm(raw.foil.shadow, [0.48, 0.29, 0.20]),
+        highlightRgb: hexToRgbNorm(raw.foil.highlight, [1.0, 0.96, 0.92]),
+        intensity: typeof raw.foil.intensity === 'number' ? raw.foil.intensity : 1.0,
+      }
+    : null;
+
   return {
     ...raw,
     backImageUrl: raw.back && raw.back.image ? resolveRelative(baseUrl, raw.back.image) : null,
+    backFoilUrl: raw.back && raw.back.foil ? resolveRelative(baseUrl, raw.back.foil) : null,
+    backSpotUvUrl: raw.back && raw.back.spotUv ? resolveRelative(baseUrl, raw.back.spotUv) : null,
+    foilConfig,
     edgeRgb: hexToRgbNorm(raw.edgeColor, [0.87, 0.82, 0.70]),
     cards: (raw.cards || []).map((c) => ({
       ...c,
       imageUrl: c.image ? resolveRelative(baseUrl, c.image) : null,
+      foilUrl: c.foil ? resolveRelative(baseUrl, c.foil) : null,
     })),
   };
 }
