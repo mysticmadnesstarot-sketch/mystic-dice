@@ -50,7 +50,7 @@ function resolveRelative(baseUrl, relPath) {
   return `${baseUrl}${relPath}`;
 }
 
-export async function loadDeckManifest(deckId = 'jtow-2e') {
+export async function loadDeckManifest(deckId = 'jtow-pocket') {
   const entry = DECK_CATALOG.find((d) => d.id === deckId) || DECK_CATALOG[DECK_CATALOG.length - 1];
 
   if (!entry.manifestUrl) {

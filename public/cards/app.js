@@ -278,8 +278,8 @@ async function initTarotCards() {
   }
 
   const DECK_STORAGE_KEY = 'mm_tarot_deck_v1';
-  const ALLOWED_DECK_IDS = new Set(['jtow-2e', 'jtow-pocket', 'rws-1909', 'placeholder']);
-  let requestedDeckId = 'jtow-2e';
+  const ALLOWED_DECK_IDS = new Set(['jtow-pocket', 'jtow-2e', 'rws-1909']);
+  let requestedDeckId = 'jtow-pocket';
   try {
     const qpDeck = new URLSearchParams(window.location.search).get('deck');
     const savedDeck = window.localStorage.getItem(DECK_STORAGE_KEY);
