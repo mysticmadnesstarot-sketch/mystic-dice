@@ -305,6 +305,13 @@ async function initTarotCards() {
 
   // Load a deck's back art before showing the deck, so the placeholder back never flashes.
   function preloadDeckBack(manifest) {
+    const ld = document.getElementById('ldCards');
+    if (ld) {
+      const dm = (manifest && manifest.dimensionsMm) || {};
+      ld.style.setProperty('--ld-ar', String((Number(dm.width) || 70) / (Number(dm.height) || 120)));
+      if (manifest && manifest.backImageUrl) ld.style.setProperty('--ld-back', `url("${manifest.backImageUrl}")`);
+      else ld.style.removeProperty('--ld-back');
+    }
     if (!manifest || !manifest.backImageUrl) return Promise.resolve();
     const img = new Image();
     img.src = manifest.backImageUrl;

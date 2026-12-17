@@ -2509,11 +2509,33 @@ body {
   display: none;
 }
 
-#ldImg {
-  width: 84px;
-  height: 84px;
-  animation: ldSpin 9s linear infinite, ldGlow 2.4s ease-in-out infinite;
-  filter: drop-shadow(0 0 6px rgb(215 173 91 / 0.6));
+/* Three face-down cards from the current deck hop in a little wave while the reading loads */
+#ldCards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 92px;
+  padding-top: 14px;
+}
+#ldCards i {
+  --r: 0deg;
+  width: 40px;
+  aspect-ratio: var(--ld-ar, 0.583);
+  margin: 0 -3px;
+  border-radius: 4px;
+  background: var(--ld-back, linear-gradient(160deg, #3b2c52, #1b1426)) center / cover;
+  box-shadow: 0 6px 12px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.08);
+  transform: rotate(var(--r));
+  animation: ldHop 1.5s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+#ldCards i:nth-child(1) { --r: -12deg; }
+#ldCards i:nth-child(2) { --r: 0deg; animation-delay: 0.16s; z-index: 1; }
+#ldCards i:nth-child(3) { --r: 12deg; animation-delay: 0.32s; }
+@keyframes ldHop {
+  0%, 55%, 100% { transform: translateY(0) rotate(var(--r)); }
+  18% { transform: translateY(-18px) rotate(calc(var(--r) * -0.6)) scale(1.05); }
+  34% { transform: translateY(0) rotate(var(--r)) scaleY(0.94); }
+  42% { transform: translateY(-4px) rotate(var(--r)); }
 }
 
 #ldTxt {
@@ -2982,7 +3004,7 @@ body {
   .fab-btn.is-coached,
   .start-overlay .tts,
   .coach-anim-draw-hint,
-  #ldImg,
+  #ldCards i,
   #ldTxt,
   .intensity-fill {
     transition: none;
