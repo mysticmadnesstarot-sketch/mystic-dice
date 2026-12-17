@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en" class="tarot">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Tarot Cards · Mystic Dice</title>
+    <meta
+      name="description"
+      content="Shuffle, draw and read virtual tarot cards on an interactive reading table by Mystic Madness Tarot Co."
+    />
+    <meta name="theme-color" content="#16130f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=46" />
+    <script>
+      // Prefetch shared daily reading allowance alongside the 3D scene
+      window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .catch(function () {
+          return null;
+        });
+    </script>
+  </head>
+  <body>
+    <header class="sitebar">
+      <a
+        class="sb-logo"
+        href="https://www.mysticmadnesstarot.com/?utm_source=cast&utm_medium=app"
+        aria-label="Mystic Madness Tarot Co. home"
+      >
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w"
+          alt="Mystic Madness Tarot Co."
+        />
+      </a>
+      <nav class="sets" aria-label="Dice and card sets">
+        <a class="set" id="setArcane" href="/?set=arcane">
+          <span class="lg">Visions of the Arcane</span>
+          <span class="sm">Arcane Dice</span>
+        </a>
+        <a class="set" id="setTarot" href="/?set=tarot">
+          <span class="lg">Tarot Dice</span>
+          <span class="sm">Tarot Dice</span>
+        </a>
+        <a class="set" id="setZodiac" href="/?set=zodiac">
+          <span class="lg">Zodiac Dice</span>
+          <span class="sm">Zodiac Dice</span>
+        </a>
+        <a class="set cards on" id="setCards" href="/cards/" aria-current="page">
+          <span class="lg">Tarot Cards</span>
+          <span class="sm">Tarot Cards</span>
+        </a>
+      </nav>
+      <span class="sb-right">
+        <a
+          class="sb-shop"
+          href="https://www.mysticmadnesstarot.com/shop?utm_source=cast&utm_medium=app"
+          aria-label="Shop"
+        >
+          <span class="sb-shop-t">Shop</span>
+          <svg
+            class="sb-gift"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3.5" y="8" width="17" height="4.5" rx="1" />
+            <path d="M5 12.5V20h14v-7.5M12 8v12" />
+            <path d="M12 8C10.5 4.5 7 4.6 7 6.6 7 8 9.5 8 12 8zM12 8c1.5-3.5 5-3.4 5-1.4C17 8 14.5 8 12 8z" />
+          </svg>
+        </a>
+        <button type="button" class="sb-share" id="sbShare" hidden aria-label="Share this page">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12M8 7l4-4 4 4" />
+            <path d="M5 11v9h14v-9" />
+          </svg>
+        </button>
+      </span>
+    </header>
+
+    <main class="stage" id="stage">
+      <canvas
+        id="deck-canvas"
+        aria-label="Interactive 3D tarot deck on reading surface"
+        role="application"
+      ></canvas>
+
+      <div class="top-bar" aria-label="Reading and settings">
+        <div class="brand-cluster">
+          <span class="counter-pill spread-counter" id="spread-counter" hidden aria-live="off">0 / 3</span>
+          <button
+            type="button"
+            class="util-btn read-trigger-btn"
+            id="btn-read"
+            hidden
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="reading-sheet"
+            aria-label="Read my cards"
+            title="Read my cards"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z" />
+            </svg>
+            <span id="btn-read-label">Read my cards</span>
+          </button>
+        </div>
+
+        <div class="utility-cluster">
+          <button
+            type="button"
+            class="util-btn icon-only settings-btn"
+            id="btn-settings"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="settings-popover"
+            aria-label="Settings and gesture guide"
+            title="Settings"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <section class="settings-popover" id="settings-popover" hidden aria-label="Deck settings">
+        <div class="help-header">
+          <h2>Settings</h2>
+          <button type="button" class="help-close" id="btn-settings-close" aria-label="Close settings">
+            ×
+          </button>
+        </div>
+        <div class="settings-list">
+          <label class="settings-row" for="deck-select">
+            <span class="settings-label">Tarot Deck</span>
+            <select id="deck-select" class="util-select" aria-label="Choose tarot deck">
+              <option value="rws-1909">1909 Tarot</option>
+              <option value="placeholder">Placeholder</option>
+            </select>
+          </label>
+          <div class="settings-row">
+            <span class="settings-label">Card Sounds</span>
+            <button type="button" class="util-btn" id="btn-sound" aria-pressed="true">On</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Phone Shake</span>
+            <button type="button" class="util-btn" id="btn-motion" aria-pressed="false">Off</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Motion</span>
+            <button type="button" class="util-btn" id="btn-reduced-motion" aria-pressed="false">Full</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">First-pull guide</span>
+            <button type="button" class="util-btn" id="btn-replay-guide">Replay guide</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Gestures &amp; Shortcuts</span>
+            <button
+              type="button"
+              class="util-btn"
+              id="btn-help"
+              aria-expanded="false"
+              aria-controls="gesture-help"
+            >
+              View Guide
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="intensity-track" aria-hidden="true">
+        <div class="intensity-fill" id="intensity-fill"></div>
+      </div>
+
+      <!-- Quiet upper shuffle cue: visible while calmly shuffling In-Hand below jumper threshold -->
+      <div class="shuffle-cue" id="shuffle-cue" aria-live="off">
+        Increase speed for jumpers
+      </div>
+
+      <!-- Ethereal aurora borealis viewport edge glow when jumper state is active -->
+      <div class="aurora-frame" id="aurora-frame" aria-hidden="true"></div>
+
+      <section class="help-popover" id="gesture-help" hidden aria-label="Gesture and keyboard guide">
+        <div class="help-header">
+          <h2>Tactile Controls</h2>
+          <button type="button" class="help-close" id="btn-help-close" aria-label="Close guide">
+            ×
+          </button>
+        </div>
+        <ul class="help-list">
+          <li><strong>Pick up &amp; shuffle:</strong> Rub your finger back &amp; forth directly on the resting deck to lift it into hand and shuffle (or tap the deck / <kbd>H</kbd>). Faster or messier swipes let jumpers slip out onto the table.</li>
+          <li><strong>Throw card down:</strong> Single crisp flick in any direction while the deck is picked up throws the top card in that direction (or tap <strong>Draw</strong> / <kbd>T</kbd>).</li>
+          <li><strong>Bridge shuffle:</strong> Double-tap the deck resting on the table or picked up in hand (or press &amp; hold Shuffle → <strong>Bridge</strong> / <kbd>B</kbd>).</li>
+          <li><strong>Live-depth cut:</strong> Press &amp; hold the resting deck, slide up/down for depth, then pull sideways to split (or press &amp; hold Shuffle → <strong>Cut</strong> / <kbd>C</kbd>).</li>
+          <li><strong>Ribbon fan &amp; scoop:</strong> Sweep horizontally across the resting deck to fan; pull down or tap to pick; fast swipe across closes the fan.</li>
+          <li><strong>Table zoom &amp; pan:</strong> Drag empty velvet to pan, double-tap empty velvet to zoom out/in and recenter, or pinch to zoom freely.</li>
+          <li><strong>Cards on the table:</strong> Swipe sideways to flip, swipe up/down to reverse 180°, drag to arrange left to right, or tap to pick up close and open its <strong>Meaning</strong>.</li>
+          <li><strong>Bottom buttons:</strong> Tap <strong>Draw</strong> to pull a card (press &amp; hold for Spreads), tap <strong>Shuffle</strong> to shuffle (press &amp; hold for Pick Up, Bridge, Agitate, Cut, Fan), tap <strong>Gather</strong> to restack (press &amp; hold for Reset).</li>
+        </ul>
+      </section>
+
+      <!-- Step 1: Start screen (deck resting, no hands/arrows, same heartbeat shimmer as dice) -->
+      <div class="start-overlay" id="start-overlay" hidden role="button" tabindex="0" aria-label="Tap to start">
+        <span class="tts">Tap to start</span>
+      </div>
+
+      <!-- Short guided first pull: one step at a time, one-line captions at 375px -->
+      <div class="gesture-coach" id="gesture-coach" hidden>
+        <div class="coach-anchor" id="coach-anchor" data-anchor="deck">
+          <div class="coach-visual" aria-hidden="true">
+            <!-- Step 3: Draw a card (one gentle hand hint only) -->
+            <div class="coach-scene" data-scene="draw-card" hidden>
+              <svg class="coach-svg" viewBox="0 0 180 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle class="coach-ripple" cx="90" cy="48" r="15" stroke="currentColor" stroke-width="2.3" />
+                <g class="coach-hand coach-anim-draw-hint">
+                  <path d="M88 50 V79 C88 82 84 83 82 81 L76 74 C73 71 68 75 71 79 L83 98 C86 103 91 106 97 106 H108 C115 106 120 100 120 93 V77 C120 73 116 70 113 72 V70 C113 66 108 64 105 67 V66 C105 62 100 60 97 63 V50 C97 45 88 45 88 50 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Step 4: Turn it over (single gentle tap/flip hint on drawn card) -->
+            <div class="coach-scene" data-scene="turn-card" hidden>
+              <svg class="coach-svg" viewBox="0 0 180 138" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle class="coach-ripple" cx="90" cy="52" r="15" stroke="currentColor" stroke-width="2.3" />
+                <g class="coach-hand coach-anim-tap">
+                  <path d="M88 54 V83 C88 86 84 87 82 85 L76 78 C73 75 68 79 71 83 L83 102 C86 107 91 110 97 110 H108 C115 110 120 104 120 97 V81 C120 77 116 74 113 76 V74 C113 70 108 68 105 71 V70 C105 66 100 64 97 67 V54 C97 49 88 49 88 54 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboarding-pill" id="onboarding-pill" role="status" aria-live="polite">
+          <span class="onboard-line" id="onboard-line-1">Hold your question in mind.</span>
+          <span class="onboard-line onboard-line-sub" id="onboard-line-2" hidden>Shuffle the deck.</span>
+        </div>
+      </div>
+
+      <div class="toast-hint faded" id="toast-hint" role="status" aria-live="polite"></div>
+
+      <section class="selection-bar" id="selection-bar" hidden aria-label="Picked-up card controls">
+        <span class="selection-label" id="selection-label">Card</span>
+        <div class="selection-actions">
+          <button type="button" class="mini-btn" id="btn-sel-meaning" hidden aria-haspopup="dialog" aria-controls="meaning-sheet">Meaning</button>
+          <button type="button" class="mini-btn" id="btn-sel-cross" aria-label="Cross card 90 degrees" title="Cross 90° (X)">90°</button>
+          <button type="button" class="mini-btn" id="btn-sel-hold">Put Down</button>
+        </div>
+      </section>
+
+      <!-- Free Card Meaning Drawer (no AI, no limit; always labeled "Meaning") -->
+      <div class="sheet-backdrop" id="meaning-backdrop" hidden>
+        <section
+          class="glass-sheet meaning-sheet"
+          id="meaning-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="meaning-title"
+        >
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <button type="button" class="sheet-back-btn" id="btn-meaning-back" hidden>← Back to Reading</button>
+              <span class="sheet-kicker">Meaning</span>
+              <h2 class="sheet-title" id="meaning-title">The Fool</h2>
+              <p class="sheet-subtitle" id="meaning-subtitle">Major Arcana · Air · Rider-Waite-Smith</p>
+            </div>
+            <button type="button" class="help-close" id="btn-meaning-close" aria-label="Close card meaning">×</button>
+          </div>
+
+          <div class="sheet-body" id="meaning-body">
+            <div class="meaning-badges" id="meaning-badges"></div>
+
+            <div class="orient-tabs" role="tablist" aria-label="Card orientation meaning">
+              <button type="button" class="orient-tab is-active" id="tab-orient-up" role="tab" aria-selected="true">Upright</button>
+              <button type="button" class="orient-tab" id="tab-orient-rev" role="tab" aria-selected="false">Reversed</button>
+            </div>
+
+            <div class="keyword-row" id="meaning-keywords"></div>
+
+            <div class="sheet-section">
+              <h3 class="sheet-section-title">Meaning</h3>
+              <p class="sheet-copy" id="meaning-text"></p>
+            </div>
+
+            <div class="sheet-section" id="meaning-imagery-wrap">
+              <h3 class="sheet-section-title">1909 Symbolism</h3>
+              <p class="sheet-copy sheet-copy-muted" id="meaning-imagery"></p>
+            </div>
+
+            <div class="sheet-guidance-box">
+              <span class="sheet-guidance-label">Guidance</span>
+              <p class="sheet-copy" id="meaning-advice"></p>
+            </div>
+
+            <p class="meaning-guide-note" id="meaning-guide-note" hidden>
+              Draw more cards, then read them together.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Shared Reading Drawer (reuses Mystic Dice reading markup, classes & /api/reading flow) -->
+      <div class="sheet-backdrop" id="reading-backdrop" hidden>
+        <section
+          class="glass-sheet reading-sheet dice-reading-sheet"
+          id="reading-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reading-drawer-title"
+        >
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <h2 class="sheet-title" id="reading-drawer-title">Read your cards</h2>
+            </div>
+            <button type="button" class="help-close" id="btn-reading-close" aria-label="Close reading">×</button>
+          </div>
+
+          <div class="sheet-body reading-sheet-body" id="reading-body">
+            <div class="qbox">
+              <label for="q" class="vh">Your question or intention</label>
+              <div class="qwrap">
+                <input
+                  id="q"
+                  maxlength="200"
+                  autocomplete="off"
+                  placeholder="Ask a question (optional)"
+                  enterkeyhint="done"
+                />
+                <button id="qclr" type="button" aria-label="Clear the question" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+                <button id="qmic" type="button" aria-label="Speak your question" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="3" width="6" height="11" rx="3" />
+                    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="reading-facedown-banner" id="reading-facedown-banner" hidden>
+              <span id="reading-facedown-text">Some cards are still face-down.</span>
+              <button type="button" class="mini-btn" id="btn-reveal-all">Turn cards over</button>
+            </div>
+
+            <div class="lens" id="reading-lens">
+              <label for="lensSel" class="lens-picker">Read as</label>
+              <div class="lsel lens-picker">
+                <select id="lensSel">
+                  <option value="0">Past · Present · Future</option>
+                  <option value="1">Field · Advice · Outcome</option>
+                  <option value="2">Mind · Body · Spirit</option>
+                </select>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h2 id="readingTitle" hidden></h2>
+              <p id="readingBudget" role="status" aria-live="polite">Checking readings remaining…</p>
+              <button id="readBtn" type="button">Read my cards</button>
+            </div>
+
+            <section id="story" hidden>
+              <div class="voicebar" hidden>
+                <button id="voice" type="button" aria-pressed="false" aria-label="Listen to the summary"></button>
+              </div>
+              <div id="loader" hidden aria-live="polite">
+                <img id="ldImg" src="/tarot/sun.png" alt="" />
+                <p id="ldTxt">Reading the cards…</p>
+              </div>
+              <div id="meaning" hidden>
+                <div id="mOut" aria-live="polite"></div>
+                <p id="mErr" hidden></p>
+              </div>
+              <div id="storyBody"></div>
+            </section>
+          </div>
+        </section>
+      </div>
+
+      <nav class="fab-cluster" id="fab-cluster" aria-label="Deck actions">
+        <!-- Bottom-left active spread chip (only visible when a spread is active; tap to close back to Free Table) -->
+        <button
+          type="button"
+          class="spread-active-pill"
+          id="btn-active-spread"
+          hidden
+          aria-label="Close active spread"
+          title="Close spread and return to Free Table"
+        >
+          <span class="spread-active-name" id="active-spread-name">Three-Card</span>
+          <span class="spread-active-x" aria-hidden="true">×</span>
+        </button>
+
+        <!-- 1. Center Hero: Draw / Throw top card (press & hold unfolds Spreads tray directly above) -->
+        <div class="fab-slot fab-slot-center" id="fab-slot-draw">
+          <div class="fab-tray" id="tray-spreads" hidden role="menu" aria-label="Tarot spreads">
+            <button type="button" class="tray-item is-active" data-spread="free" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke-dasharray="3 3" /></svg>
+              </span>
+              <span class="tray-label">Free Table</span>
+            </button>
+            <button type="button" class="tray-item" data-spread="single" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="4.5" width="7" height="15" rx="1.5" /></svg>
+              </span>
+              <span class="tray-label">Single Pull</span>
+            </button>
+            <button type="button" class="tray-item" data-spread="three-card" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="4.8" height="12" rx="1" /><rect x="9.6" y="6" width="4.8" height="12" rx="1" /><rect x="16.2" y="6" width="4.8" height="12" rx="1" /></svg>
+              </span>
+              <span class="tray-label">Three-Card</span>
+            </button>
+            <button type="button" class="tray-item" data-spread="five-cross" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9.7" y="9" width="4.6" height="6" rx="0.9" /><rect x="9.7" y="2.5" width="4.6" height="5" rx="0.9" /><rect x="9.7" y="16.5" width="4.6" height="5" rx="0.9" /><rect x="3" y="9" width="4.6" height="6" rx="0.9" /><rect x="16.4" y="9" width="4.6" height="6" rx="0.9" /></svg>
+              </span>
+              <span class="tray-label">Five-Card Cross</span>
+            </button>
+            <button type="button" class="tray-item" data-spread="celtic-cross" role="menuitem">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9.2" width="4" height="5.6" rx="0.8" /><rect x="6.2" y="10.4" width="5.6" height="3.2" rx="0.7" /><rect x="7" y="3" width="4" height="4.4" rx="0.7" /><rect x="7" y="16.6" width="4" height="4.4" rx="0.7" /><rect x="2" y="9.8" width="3.5" height="4.4" rx="0.7" /><rect x="12.5" y="9.8" width="3.5" height="4.4" rx="0.7" /><path d="M19.5 4v3M19.5 8.5v3M19.5 13v3M19.5 17.5v3" /></svg>
+              </span>
+              <span class="tray-label">Celtic Cross</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="fab-btn fab-hero"
+            id="btn-draw"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="tray-spreads"
+            aria-label="Draw top card (press and hold for Spreads)"
+            title="Tap to draw card — press & hold to choose a Spread (D / T)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="3.5" width="12" height="15" rx="2" />
+              <path d="M12 12v8.5" />
+              <path d="m9 17.5 3 3 3-3" />
+            </svg>
+            <span class="fab-hold-pip" aria-hidden="true"></span>
+          </button>
+          <span class="fab-label" id="label-fab-draw">Draw</span>
+        </div>
+
+        <!-- 2. Just right of center: Shuffle (press & hold unfolds Pick Up / Bridge / Agitate / Cut / Fan) -->
+        <div class="fab-slot fab-slot-right-of-center" id="fab-slot-actions">
+          <div class="fab-tray" id="tray-actions" hidden role="menu" aria-label="Deck ritual actions">
+            <button type="button" class="tray-item primary" id="btn-hand" role="menuitem" title="Pick up deck into In-Hand view or set it down (H)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></svg>
+              </span>
+              <span class="tray-label" id="label-hand">Pick Up</span>
+            </button>
+            <button type="button" class="tray-item" id="btn-bridge" role="menuitem" title="3D Bridge shuffle (B)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2.5-6.5 6-9.5 9-9.5s6.5 3 9 9.5" /><path d="M6.5 16c1.8-4 3.8-5.5 5.5-5.5s3.7 1.5 5.5 5.5" /></svg>
+              </span>
+              <span class="tray-label">Bridge</span>
+            </button>
+            <button type="button" class="tray-item accent tray-table-only" id="btn-agitate" role="menuitem" title="Vigorous shuffle with jumper chance (A)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z" /></svg>
+              </span>
+              <span class="tray-label">Agitate</span>
+            </button>
+            <button type="button" class="tray-item tray-table-only" id="btn-cut" role="menuitem" title="Cut or rejoin deck (C)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="10" height="7" rx="1.5" /><rect x="10" y="13" width="10" height="7" rx="1.5" /></svg>
+              </span>
+              <span class="tray-label" id="label-cut">Cut</span>
+            </button>
+            <button type="button" class="tray-item" id="btn-fan" role="menuitem" title="Fan or stack deck (F)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19 5.5 8.5a2 2 0 0 1 .7-2.7l1.8-1a2 2 0 0 1 2.7.7L12 8" /><path d="M12 19l6.5-10.5a2 2 0 0 0-.7-2.7l-1.8-1a2 2 0 0 0-2.7.7L12 8" /><rect x="9.5" y="5" width="5" height="14" rx="1.5" /></svg>
+              </span>
+              <span class="tray-label" id="label-fan">Fan</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="fab-btn fab-menu"
+            id="btn-fab-actions"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="tray-actions"
+            aria-label="Shuffle deck (press and hold for Pick Up, Bridge, Agitate, Cut, Fan)"
+            title="Tap to shuffle — press & hold for Pick Up, Bridge, Agitate, Cut, Fan"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 4h4v4" />
+              <path d="m4 20 16-16" />
+              <path d="M20 16v4h-4" />
+              <path d="m14.5 14.5 5.5 5.5" />
+              <path d="m4 4 5.5 5.5" />
+            </svg>
+            <span class="fab-hold-pip" aria-hidden="true"></span>
+          </button>
+          <span class="fab-label">Shuffle</span>
+        </div>
+
+        <!-- 3. Bottom-right corner: Gather (press & hold unfolds Reset; acts as Set Down while In-Hand) -->
+        <div class="fab-slot fab-slot-corner" id="fab-slot-gather">
+          <div class="fab-tray" id="tray-gather" hidden role="menu" aria-label="Deck reset option">
+            <button type="button" class="tray-item subtle" id="btn-reset" role="menuitem" title="Reassemble full 78-card deck (R)">
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+              </span>
+              <span class="tray-label">Reset</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="fab-btn primary"
+            id="btn-gather"
+            aria-label="Gather cards back into deck (hold for Reset)"
+            title="Gather table cards back into deck (G) — hold for Reset"
+          >
+            <svg class="icon-gather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 7.5 12 12l8-4.5L12 3Z" />
+              <path d="m4 12 8 4.5 8-4.5" />
+              <path d="m4 16.5 8 4.5 8-4.5" />
+            </svg>
+            <svg class="icon-setdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v12" />
+              <path d="m7 12 5 5 5-5" />
+              <path d="M5 20h14" />
+            </svg>
+            <span class="fab-hold-pip" aria-hidden="true"></span>
+          </button>
+          <span class="fab-label" id="label-fab-gather">Gather</span>
+        </div>
+      </nav>
+
+      <div class="webgl-fallback" id="webgl-fallback" hidden>
+        <p>WebGL is required to render the 3D tarot deck. Please enable hardware acceleration or try a modern browser.</p>
+      </div>
+    </main>
+
+    <script type="module" src="./app.js?v=45"></script>
+  </body>
+</html>

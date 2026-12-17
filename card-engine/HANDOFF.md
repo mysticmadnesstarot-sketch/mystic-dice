@@ -1,12 +1,28 @@
 # Current handoff
 
-Status: **Milestone 1 + Tactile In-Hand/Bridge/Depth-Cut upgrade + Image Deck Manifest Loader & 1909 Traditional Tarot (Roses & Lilies) deck implemented and verified locally** on branch `card-engine`. Live Mystic Dice app, `main`, and `test-preview` remain untouched.
+Status: **Part 1 (short 5-step ritual onboarding, one-time tips, shared Mystic Dice header, labeled bottom buttons, `/cards/` move & redirect) and Part 2 card side (question box, `Read as` lenses, `Read my cards` `/api/reading` contract with `set: 'cards'`, left-to-right thirds mapping, dice-matching reading layout & voice, free `Meaning` relabel)** implemented and verified locally on branch `test-preview`. `main` (live) remains untouched.
 
-Branch: `card-engine`
-Last code commit: `f9395c7` (`feat(card-engine): add 78-card Rider-Waite-Smith guidebook and traditional AI spread/table readings`)
-Prototype page: `public/cards-prototype/index.html`
-Unit test page: `public/cards-prototype/tests/test-runner.html`
-Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0).
+Branch: `test-preview`
+Card page: `public/cards/index.html` (redirect preserved at `public/cards-prototype/index.html`)
+Unit test page: `public/cards/tests/test-runner.html`
+Dependencies added: **none** (zero external runtime or build dependencies; pure browser ES modules + WebGL 1.0, sharing Google Fonts `Cinzel` & `Figtree` with the dice site).
+
+## Implemented in this session (`SPEC-onboarding-and-readings.md` Part 1 & Part 2, card side)
+
+- **Move & rename (`/cards-prototype/` → `/cards/`):**
+  - Moved the card engine to `public/cards/`, kept an instant redirect at `public/cards-prototype/index.html`, updated the `#setCards` tab link in `public/index.html` from `/cards-prototype/` to `/cards/`, and renamed the page title to `Tarot Cards · Mystic Dice`.
+- **Shared Mystic Dice site header & UI cleanup:**
+  - Added the exact `.sitebar` header (logo, `Arcane Dice / Tarot Dice / Zodiac Dice / Tarot Cards` tabs with `Tarot Cards` active `.on` gold underline, Shop, Share) cleanly above the flex-sized 3D canvas stage.
+  - Added crisp text labels beneath the bottom icon buttons: `Draw`, `Shuffle`, `Gather` (`Set Down` while In-Hand).
+  - Kept all onboarding caption and tip lines single-line at `375px` phone width.
+- **Part 1 — Short 5-step ritual guide (`mm_tarot_guide_v6`) & 4 one-time tips (`mm_tarot_tips_v1`):**
+  - Replaced the old ~25-step branching guide and 3-way loop with: (1) `Tap to start` start screen with the dice `.tts` heartbeat shimmer over the calm resting deck (no hands/arrows) → (2) `Hold your question in mind.` / `Shuffle the deck.` (advances ~1s after any rub, fan, bridge, drag, or button shuffle stops) → (3) `Draw a card.` (one gentle hand hint; single tap on deck also forgivingly draws) → (4) `Turn it over.` (tap or swipe flips face-up) → (5) free `Meaning` drawer opens automatically with `Draw more cards, then read them together.` and ends the guide.
+  - Added `Replay guide` in Settings.
+  - Added the 4 one-time `localStorage` tips (`Drag cards to arrange them, left to right.` on 2nd card; `Ready? Read your cards.` on 3rd card when the Read button appears; `Swipe up or down to reverse it.` on first card picked up; `Tap Gather to restack the deck.` when 10+ cards are out or deck is low). No tips for jumpers, bridge, spin, zoom, or throws.
+- **Part 2 — Shared reading flow (`/api/reading`, `set: 'cards'`):**
+  - Added `buildCardReadingRequest()` in `public/cards/engine/tarot-reader.js`: maps free-table face-up cards left to right into thirds (`Past · Present · Future`, `Field · Advice · Outcome`, `Mind · Body · Spirit`), detects nearby cards vs cards standing apart, marks reversed cards and jumpers, and switches to spread position names when a traditional spread is active.
+  - Reused the Mystic Dice reading markup, CSS tokens, and interaction behavior in `#reading-sheet`: optional question input (`Ask a question (optional)` with clear + mic dictation, shared `mmtc-q`), `Read as` lens dropdown (hidden when a traditional spread is active, shared `mmtc-frame`), shared daily budget check (`GET /api/reading`, `N of 3 deep readings left today · Resets daily`), `Read my cards` button (disabled `Readings return tomorrow` when out), spinning sun loader, titled reading (`#readingTitle`), summary (`#mOut`), `.sec` sections, `Listen` button (`/api/voice` with Web Speech API fallback), and dice-matching error/limit copy (`The reading didn't come through…` / `That's today's readings…`) with **no** stand-in local reading.
+  - Relabeled the free card meaning panel strictly as `Meaning` and removed all UI `"AI"` labels (in-browser `tarot-reader.js` synthesis is no longer rendered as a reading).
 
 ## Implemented features (Milestone 1 + tactile ritual upgrade)
 
@@ -58,33 +74,27 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory public
 ```
 
 Open:
-- Prototype: `http://127.0.0.1:8765/cards-prototype/index.html`
-- Unit tests: `http://127.0.0.1:8765/cards-prototype/tests/test-runner.html`
+- Cards page: `http://127.0.0.1:8765/cards/` (old `/cards-prototype/` redirects here)
+- Unit tests: `http://127.0.0.1:8765/cards/tests/test-runner.html`
 
-Exact verification results recorded on commit `f9395c7` (including 10/10 unit tests verified on `f9395c7`):
-1. **Unit test suite (`/cards-prototype/tests/test-runner.html`):** **10/10 passed (0 failed)**, HTTP 200, zero console/page errors:
-   - 78-card placeholder deck uniqueness (22 Major + 56 Minor)
-   - Unbiased Fisher–Yates shuffle distribution across 3,000 trials
-   - Active shuffle blocks accidental draws
-   - Cut & rejoin preserves 78 unique cards and inverts packet order
-   - Fan, pick, stack remaining, and combined shuffle preserves table cards
-   - Aggressive shuffle jumpers are intensity-gated, bounded (`<= 3`), non-guaranteed, and never duplicate
-   - Gather and Reset restore exact 78-card state from mixed zones
-   - Exact custom grab-depth `cutDeckAtIndex()` and In-Hand `throwTopCard()` transitions
-   - Deck-agnostic compatibility verified with a custom 12-card oracle manifest
-   - All 78 Rider-Waite-Smith tarot cards resolve complete traditional meanings (element, upright/reversed keywords & text, 1909 symbolism, and advice)
-2. **Browser verification across viewports (`/cards-prototype/index.html`, zero console/page errors):**
-   - **Mobile Phone (`375×667`):** Zero horizontal or vertical overflow (`375×667`), zero console/page errors; verified single-card RWS `Meaning` drawer (hidden while face-down, visible face-up, Upright/Reversed tab switching), full `Three-Card` spread glowing `Read Spread` pill → `Reveal All & Read` flipping all 3 cards + weaving custom reader question (`"Next creative chapter"`) + `Traditional Patterns` + `Guidance` + tappable card rows with `← Back to Reading`, and `Free Table Reading` synthesis across table cards. Also verified rigid cardstock, deck landing exclusion, grounded flip with clean velvet background (`64c8479`), fan slide-and-pull (`d7a0bdf`), high Bridge double-tap, shake-to-shuffle recovery, and calm aligned onboarding (`128a349`).
-   - **Desktop (`1280×800`):** Zero overflow (`1280×800`), zero console/page errors; verified 1909 deck + opening overlay + liquid-glass controls rendering cleanly.
-   - **Tablet (`768×1024`, prior pass):** Zero overflow (`768×1024`); verified `Fan`, `Draw`, `Flip`, and `Reset`.
+Exact verification results recorded on `test-preview` (Part 1 & Part 2, card side):
+1. **Unit test suite (`/cards/tests/test-runner.html`):** **12/12 passed (0 failed)**, HTTP 200, zero console/page errors:
+   - All 10 existing deck-model / physics / oracle / 78-card RWS meaning tests
+   - `buildCardReadingRequest` free-table left-to-right thirds mapping, proximity (`near`) / `apart` detection, reversed notes, and exact `/api/reading` payload contract (`set: 'cards'`, `deck: 'rws'`)
+   - `buildCardReadingRequest` active spread override using spread position names instead of thirds
+2. **Browser verification at `375×667` phone width (zero JS console errors, zero uncaught page errors):**
+   - **Navigation & redirect:** `/cards-prototype/` redirected cleanly to `/cards/` (`document.title === "Tarot Cards · Mystic Dice"`), and clicking the `Tarot Cards` tab on `/` navigated cleanly to `/cards/`.
+   - **Layout & shared header (`375×667`):** `html`/`body` measured `375×667` (zero horizontal overflow); `.sitebar` logo, 4 tabs (`Tarot Cards` active `.on`), and Shop icon fit cleanly; bottom buttons `Draw`, `Shuffle`, and `Gather` rendered cleanly with labels under the icons.
+   - **Part 1 — 5-step guided first pull (`375×667`):** verified Step 1 `Tap to start` → Step 2 `Hold your question in mind.` (`190.9×20.4px`) / `Shuffle the deck.` (`116.1×20.4px`, both single-line) → shuffle advances after ~1s to Step 3 `Draw a card.` (`86.7×20.4px`, forgiving tap on deck draws) → Step 4 `Turn it over.` (`82.4×20.4px`, forgiving tap flips face-up) → Step 5 free `Meaning` drawer opens automatically with `Draw more cards, then read them together.` and zero `"AI"` text. Also verified Settings → `Replay guide` returns to `Tap to start`.
+   - **Part 1 — One-time tips (`375×667`):** verified single-line fit for `Drag cards to arrange them, left to right.` (`257.5×30.3px` on 2nd card), `Ready? Read your cards.` (`166.3×30.3px` on 3rd card, with top-left `Read my cards` button appearing), and `Swipe up or down to reverse it.` (`204.1×30.3px` on first picked-up card).
+   - **Part 2 — Reading sheet (`375×667`):** verified question box placeholder (`Ask a question (optional)`), `Read as` 3 lenses, `Read my cards` button, real `POST /api/reading` graceful error (`The reading didn't come through. Give it a moment, then try again.` with no stand-in local reading), and `Read as` dropdown hiding when `Three-Card` spread is active. Fixed a minor `<select>` `display: block` arrow rendering artifact (`styles.css?v=46`).
 
-## Known issues & testing caveats
+## What could NOT be tested locally in this session
 
-- **Physical phone motion NOT yet tested:** `DeviceMotionEvent` / iOS permission flow and shake thresholds (`motion-sensor.js`) have not been verified on a real smartphone yet (desktop/headless browser emulation cannot verify real accelerometer physics). Test on actual iOS Safari (HTTPS required for `DeviceMotionEvent.requestPermission()`) and Android Chrome in Milestone 2.
-- **Real touch feel on hardware:** Multi-touch two-finger spread/pinch (fan/stack) and two-finger twist (rotate) were implemented via Pointer Events and verified in logic, but should be physically playtested on phone/tablet touchscreens for threshold tuning.
-- **Desktop vertical gap between full 76+ card stack and center reading card:** After spacing polish, drawn cards sit cleanly above the selection bar with zero overlap, though the bottom 3D edge of a nearly full deck still sits fairly close to the top edge of a card drawn into the center slot on `1280×800`. Fine-tuning camera angle / reading-row placement is a good Milestone 2 tactile polish item.
+- **Live `/api/reading` (`set: 'cards'`) success & shared daily limit (`2 dice + 1 card = 3/day`):** Part 3 of the reading service has not landed yet and local static serving (`python3 -m http.server`) does not run Cloudflare/Netlify Functions, so live AI reading rendering, `/api/voice` audio playback, and live cross-product 3/day quota decrement could not be tested end-to-end here (request structure is unit-tested in test #11–12; live testing awaits Claude's Part 3 deployment on `test-preview`).
+- **Real physical iPhone/Android hardware:** Touch ergonomics, iOS Safari `navigator.share`, and `DeviceMotionEvent` phone shake over HTTPS still require real-device testing on the `test-preview` deploy.
 
-## Immediate next action (Milestone 2)
+## Known issues & next actions
 
-1. Have Matt and Jerry playtest `public/cards-prototype/index.html` on desktop and real phones (over HTTPS for iOS motion sensors) and gather feedback on shuffle feel, cut ergonomics, fan curve, jumper frequency/physics, and table spacing.
-2. Iterate on Milestone 2 tactile refinements (edge bevels/foil detail, overhand vs riffle timing, optional soft cardstock audio & haptic vibration, real-phone shake tuning, and reversible orientation toggle).
+- **Next:** Claude lands Part 3 (`/api/reading` support for `set: 'cards'` with shared daily limit), then verify a 3-card row + `Read my cards` and the shared 3/day quota across dice and cards on the live `test-preview` deploy at `375px`.
+- **Minor visual check:** After the `styles.css?v=46` fix removing `display: block` on `.lsel select`, confirm the `Read as` dropdown arrow on iOS Safari / preview deploy renders with only the single right-hand chevron.

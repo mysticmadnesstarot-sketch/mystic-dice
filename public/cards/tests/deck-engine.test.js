@@ -1,6 +1,8 @@
 import { createPlaceholderTarotDeck } from '../data/deck-tarot-78.js';
 import { getCardMeaning } from '../data/rws-meanings.js';
+import { getSpreadById } from '../data/spreads.js';
 import { DeckModel, CARD_ZONES, fisherYatesShuffle } from '../engine/deck-model.js';
+import { buildCardReadingRequest } from '../engine/tarot-reader.js';
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg || 'Assertion failed');
@@ -199,6 +201,62 @@ export function runDeckEngineTests() {
       assert(typeof m.imagery === 'string' && m.imagery.length > 20, `Missing 1909 imagery note for ${card.id}`);
       assert(typeof m.advice === 'string' && m.advice.length > 20, `Missing advice for ${card.id}`);
     }
+  });
+
+  test('buildCardReadingRequest maps free-table cards left to right in thirds with proximity and reversed notes', () => {
+    const deck = createPlaceholderTarotDeck();
+    const fool = deck.cards.find((c) => c.id === 'major-00-fool');
+    const tower = deck.cards.find((c) => c.id === 'major-16-tower');
+    const star = deck.cards.find((c) => c.id === 'major-17-star');
+
+    const res = buildCardReadingRequest({
+      entries: [
+        { card: star, x: 4.5, y: 0, faceUp: true, reversed: false, slotIndex: -1, slotLabel: null },
+        { card: fool, x: -3.0, y: 0, faceUp: true, reversed: false, slotIndex: -1, slotLabel: null },
+        { card: tower, x: -1.4, y: 0.2, faceUp: true, reversed: true, slotIndex: -1, slotLabel: null },
+      ],
+      spread: getSpreadById('free'),
+      frameIndex: 0,
+      question: 'What is shifting?',
+      deckId: 'rws-1909',
+    });
+
+    assert(res.payload.set === 'cards', `Expected set=cards, got ${res.payload.set}`);
+    assert(res.payload.deck === 'rws', `Expected deck=rws, got ${res.payload.deck}`);
+    assert(res.payload.q === 'What is shifting?', 'Question mismatch');
+    assert(res.payload.frame.join('|') === 'Past|Present|Future', 'Lens frame mismatch');
+    assert(res.payload.sections.length === 2, `Expected 2 populated thirds, got ${res.payload.sections.length}`);
+    assert(res.payload.sections[0].id === 'c0' && res.payload.sections[0].plain.includes('The Tower (reversed)'), 'Left third should contain Fool and Tower (reversed)');
+    assert(res.payload.sections[1].id === 'c2' && res.payload.sections[1].plain === 'The Star', 'Right third should contain The Star');
+    assert(res.payload.castText.includes('near The Tower'), 'Expected proximity note for Fool near Tower');
+    assert(res.payload.castText.includes('apart'), 'Expected apart note for distant Star card');
+  });
+
+  test('buildCardReadingRequest uses spread position names instead of thirds when a spread is active', () => {
+    const deck = createPlaceholderTarotDeck();
+    const c1 = deck.cards[0];
+    const c2 = deck.cards[1];
+    const c3 = deck.cards[2];
+    const spread = getSpreadById('three-card');
+
+    const res = buildCardReadingRequest({
+      entries: [
+        { card: c1, x: -2, y: 0, faceUp: true, reversed: false, slotIndex: 0, slotLabel: 'Past' },
+        { card: c2, x: 0, y: 0, faceUp: true, reversed: true, slotIndex: 1, slotLabel: 'Present' },
+        { card: c3, x: 2, y: 0, faceUp: true, reversed: false, slotIndex: 2, slotLabel: 'Future' },
+      ],
+      spread,
+      frameIndex: 2,
+      question: '',
+      deckId: 'rws-1909',
+    });
+
+    assert(res.isSpread === true, 'Expected active spread flag');
+    assert(res.title === 'Three-Card', `Expected Three-Card title, got ${res.title}`);
+    assert(res.payload.sections.length === 3, 'Expected 3 spread sections');
+    assert(res.payload.sections[1].title === 'Present' && res.payload.sections[1].plain.includes('(reversed)'), 'Expected Present reversed card');
+    assert(res.payload.castText.includes('position: Present'), 'Expected spread position name in castText');
+    assert(!res.payload.castText.includes('middle third'), 'Spread castText should use position names, not thirds');
   });
 
   const passed = results.filter((r) => r.passed).length;

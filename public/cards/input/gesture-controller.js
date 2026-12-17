@@ -1093,6 +1093,9 @@ export class DeckGestureController {
         if (!this.multi.shuffledDuringDrag) {
           this.actions.gentleShuffle();
         }
+        if (typeof this.actions.onShuffleGestureEnd === 'function') {
+          this.actions.onShuffleGestureEnd();
+        }
       }
       this.multi = null;
     }
@@ -1204,6 +1207,9 @@ export class DeckGestureController {
         if (!g.shuffledDuringDrag) {
           this.actions.gentleShuffle({ axisX: g.axisX, axisY: g.axisY });
         }
+        if (typeof this.actions.onShuffleGestureEnd === 'function') {
+          this.actions.onShuffleGestureEnd();
+        }
         // If this shuffle started by rubbing the resting deck on the table, smoothly
         // set the deck right back down on the velvet once the user lifts their finger!
         if (g.autoSetDownOnRelease && this.sim.isInHand) {
@@ -1243,15 +1249,18 @@ export class DeckGestureController {
         return;
       }
 
-      // Double-tap top of held deck -> 3D Bridge Shuffle!
+      // Double-tap top of held deck -> 3D Bridge Shuffle! (Or forgiving draw during onboarding Draw step)
       if (g.travelPx < 18) {
+        if (this.actions.isForgivingDrawStep && this.actions.isForgivingDrawStep()) {
+          this.actions.throwTopCard({ dirX: 0, dirY: -1 });
+          return;
+        }
         const now = performance.now();
         if (now - this.lastDeckTapTs < 340) {
           this.lastDeckTapTs = 0;
           this.actions.bridgeShuffle();
         } else {
           this.lastDeckTapTs = now;
-          this.actions.nudgeHint('Swipe to shuffle · Flick in any direction to throw · Double-tap deck to bridge.');
         }
       } else {
         // Any other slow single-direction drag safely counts as a calm shuffle along that direction
@@ -1260,6 +1269,9 @@ export class DeckGestureController {
           axisX: Math.abs(dxTotal) / len >= 0.2 ? (dxTotal / len) : 0,
           axisY: Math.abs(dyTotal) / len,
         });
+        if (typeof this.actions.onShuffleGestureEnd === 'function') {
+          this.actions.onShuffleGestureEnd();
+        }
       }
       return;
     }
@@ -1286,6 +1298,13 @@ export class DeckGestureController {
           this.actions.cutOrRejoin();
           return;
         }
+        // During guided Draw step, tapping the resting deck forgivingly draws a card right away
+        if (this.actions.isForgivingDrawStep && this.actions.isForgivingDrawStep()) {
+          this._clearPendingDeckTap();
+          this.lastDeckTapTs = 0;
+          this.actions.drawTopCard();
+          return;
+        }
         const now = performance.now();
         if (now - this.lastDeckTapTs < 280) {
           // Double-tap resting deck -> 3D Bridge Shuffle!
@@ -1301,6 +1320,16 @@ export class DeckGestureController {
               this.actions.setViewMode('in-hand');
             }
           }, 280);
+        }
+      } else if (this.actions.isForgivingShuffleStep && this.actions.isForgivingShuffleStep()) {
+        // Forgiving: any drag on the deck during the Shuffle ritual step counts as a shuffle
+        const len = distTotal || 1;
+        this.actions.gentleShuffle({
+          axisX: Math.abs(dxTotal) / len >= 0.2 ? (dxTotal / len) : 0,
+          axisY: Math.abs(dyTotal) / len,
+        });
+        if (typeof this.actions.onShuffleGestureEnd === 'function') {
+          this.actions.onShuffleGestureEnd();
         }
       }
       return;
@@ -1355,7 +1384,13 @@ export class DeckGestureController {
           this.actions.onStateChange('Placed card on reading surface');
         }
       } else if (g.travelPx <= 14) {
-        this.actions.inspectCard(g.cardId);
+        const card = this.model.getCard(g.cardId);
+        // During guided Turn step, tapping a face-down card forgivingly flips it face-up
+        if (card && !card.faceUp && this.actions.isForgivingTurnStep && this.actions.isForgivingTurnStep()) {
+          this.actions.flipCard(g.cardId, 1);
+        } else {
+          this.actions.inspectCard(g.cardId);
+        }
       }
       return;
     }

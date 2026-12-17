@@ -1,12 +1,10 @@
 import { getCardMeaning, ELEMENT_DESCRIPTIONS } from '../data/rws-meanings.js';
 
 /**
- * Traditional Rider-Waite-Smith (1910 *Pictorial Key*) AI Reading & Spread Synthesis Engine.
+ * Traditional Rider-Waite-Smith (1910 *Pictorial Key*) card reading structure helper.
  *
- * Pure client-side ES module (zero external dependencies) that reads either a full spread
- * (Single Pull, Three-Card, Five-Card Cross, Celtic Cross) or any freeform arrangement of
- * cards present on the reading velvet. Also exposes an optional async provider hook so a
- * live LLM backend can seamlessly enhance the same structured RWS context in future milestones.
+ * Builds the structured `/api/reading` request payload (`set: 'cards'`) with left-to-right
+ * thirds mapping, proximity/apart detection, reversed flags, and spread position labels.
  */
 
 let externalProvider = null;
@@ -493,5 +491,165 @@ export async function generateTarotReading({ entries = [], spread = null, questi
     signals,
     guidance,
     cardNotes,
+  };
+}
+
+export const READING_FRAMES = [
+  ['Past', 'Present', 'Future'],
+  ['Field', 'Advice', 'Outcome'],
+  ['Mind', 'Body', 'Spirit'],
+];
+
+const THIRD_NAMES = ['left third', 'middle third', 'right third'];
+const NEAR_CARD_DIST = 2.55;
+const APART_CARD_DIST = 3.6;
+
+function formatCardPlain(entry) {
+  return `${entry.card.name}${entry.reversed ? ' (reversed)' : ''}`;
+}
+
+function formatCardLineName(entry) {
+  return `${entry.card.name} (${entry.reversed ? 'reversed' : 'upright'})`;
+}
+
+/**
+ * Builds the `/api/reading` POST payload for cards (`set: 'cards'`), matching
+ * `SPEC-onboarding-and-readings.md` Part 2:
+ * - Free table: left-to-right thirds mapped to the chosen lens columns (`frame`),
+ *   noting nearby cards and cards standing apart.
+ * - Active traditional spread: position names replace thirds & lens columns.
+ */
+export function buildCardReadingRequest({
+  entries = [],
+  spread = null,
+  frameIndex = 0,
+  question = '',
+  deckId = 'rws-1909',
+  pass = '',
+} = {}) {
+  const revealed = entries.filter((e) => e && e.card && e.faceUp);
+  const cleanQ = String(question || '').trim().slice(0, 200);
+  const deck = !deckId || deckId === 'rws-1909' ? 'rws' : String(deckId).slice(0, 40);
+  const isSpread = Boolean(
+    spread && spread.id && spread.id !== 'free' && Array.isArray(spread.slots) && spread.slots.length > 0
+  );
+
+  // Pairwise spatial proximity (cards close together read together; distant card noted as "apart")
+  const proximity = new Map();
+  for (let i = 0; i < revealed.length; i++) {
+    const a = revealed[i];
+    const ax = Number.isFinite(a.x) ? a.x : 0;
+    const ay = Number.isFinite(a.y) ? a.y : 0;
+    const nearNames = [];
+    let minDist = Infinity;
+    for (let j = 0; j < revealed.length; j++) {
+      if (i === j) continue;
+      const b = revealed[j];
+      const bx = Number.isFinite(b.x) ? b.x : 0;
+      const by = Number.isFinite(b.y) ? b.y : 0;
+      const d = Math.hypot(ax - bx, ay - by);
+      if (d < minDist) minDist = d;
+      if (d < NEAR_CARD_DIST) {
+        nearNames.push(b.card.name);
+      }
+    }
+    proximity.set(a.card.id, {
+      nearNames,
+      apart: revealed.length >= 2 && minDist >= APART_CARD_DIST,
+    });
+  }
+
+  let frame;
+  let sections = [];
+  let lines = [];
+
+  if (isSpread) {
+    const ordered = [...revealed].sort((a, b) => {
+      const sa = Number.isInteger(a.slotIndex) && a.slotIndex >= 0 ? a.slotIndex : 999;
+      const sb = Number.isInteger(b.slotIndex) && b.slotIndex >= 0 ? b.slotIndex : 999;
+      if (sa !== sb) return sa - sb;
+      return (a.x || 0) - (b.x || 0);
+    });
+
+    frame = spread.slots.map((s) => s.label);
+    sections = ordered.map((e, idx) => ({
+      id: `c${idx}`,
+      title: e.slotLabel || `Card ${idx + 1}`,
+      plain: formatCardPlain(e),
+    }));
+
+    lines = ordered.map((e, idx) => {
+      const pos = e.slotLabel || `Card ${idx + 1}`;
+      const jump = e.jumperOrigin ? ', jumper' : '';
+      return `- ${formatCardLineName(e)} — position: ${pos}${jump}`;
+    });
+  } else {
+    frame = READING_FRAMES[frameIndex] ? [...READING_FRAMES[frameIndex]] : [...READING_FRAMES[0]];
+    const ordered = [...revealed].sort((a, b) => {
+      const dx = (a.x || 0) - (b.x || 0);
+      if (Math.abs(dx) > 0.01) return dx;
+      return (b.y || 0) - (a.y || 0);
+    });
+
+    const xs = ordered.map((e) => (Number.isFinite(e.x) ? e.x : 0));
+    const minX = xs.length ? Math.min(...xs) : 0;
+    const maxX = xs.length ? Math.max(...xs) : 0;
+    const span = maxX - minX;
+
+    const cols = [[], [], []];
+    for (const e of ordered) {
+      const x = Number.isFinite(e.x) ? e.x : 0;
+      let col;
+      if (ordered.length > 1 && span >= 2.2) {
+        const t = (x - minX) / span;
+        col = t < 1 / 3 ? 0 : t <= 2 / 3 ? 1 : 2;
+      } else {
+        col = x < -1.35 ? 0 : x > 1.35 ? 2 : 1;
+      }
+      cols[col].push(e);
+
+      const prox = proximity.get(e.card.id) || { nearNames: [], apart: false };
+      const proxNote = prox.nearNames.length
+        ? `, near ${prox.nearNames.join(' and ')}`
+        : prox.apart
+          ? ', apart'
+          : '';
+      const jump = e.jumperOrigin ? ', jumper' : '';
+      lines.push(`- ${formatCardLineName(e)} — ${THIRD_NAMES[col]} (${frame[col]})${proxNote}${jump}`);
+    }
+
+    sections = cols
+      .map((colEntries, colIdx) =>
+        colEntries.length
+          ? {
+              id: `c${colIdx}`,
+              title: frame[colIdx],
+              plain: colEntries.map(formatCardPlain).join(', '),
+            }
+          : null
+      )
+      .filter(Boolean);
+  }
+
+  const header = isSpread
+    ? `Cards drawn (${spread.name} spread):`
+    : 'Cards on the table (left to right):';
+  const castText = lines.length ? `${header}\n${lines.join('\n')}` : header;
+
+  const payload = {
+    set: 'cards',
+    deck,
+    q: cleanQ,
+    frame,
+    castText,
+    sections,
+  };
+  if (pass) payload.pass = String(pass).slice(0, 254);
+
+  return {
+    payload,
+    isSpread,
+    title: isSpread ? spread.name : frame.join(' · '),
+    revealedCount: revealed.length,
   };
 }
