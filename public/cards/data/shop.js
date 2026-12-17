@@ -38,9 +38,10 @@ export const PRODUCTS = {
 
 // Deck id -> the deck's own listing (gallery first) and the other items after it.
 // gallery: listing photos, stored with the deck so they load fast (decks/<id>/shop/...).
+const OZ_GALLERY = ['/cards/decks/jtow-pocket/shop/1.webp', '/cards/decks/jtow-pocket/shop/2.webp', '/cards/decks/jtow-pocket/shop/3.webp', '/cards/decks/jtow-pocket/shop/4.webp', '/cards/decks/jtow-pocket/shop/5.webp', '/cards/decks/jtow-pocket/shop/6.webp'];
 const DECK_SHOP = {
-  'jtow-pocket': { product: 'ozPocket', gallery: [], more: ['tarotDice', 'animal', 'celestial', 'arcane'] },
-  'jtow-2e': { product: 'ozPocket', gallery: [], more: ['tarotDice', 'animal', 'celestial', 'arcane'] },
+  'jtow-pocket': { product: 'ozPocket', gallery: OZ_GALLERY, more: ['tarotDice', 'animal', 'celestial', 'arcane'] },
+  'jtow-2e': { product: 'ozPocket', gallery: OZ_GALLERY, more: ['tarotDice', 'animal', 'celestial', 'arcane'] },
 };
 const DEFAULT_SHOP = { product: null, gallery: [], more: ['ozPocket', 'tarotDice', 'animal', 'celestial', 'arcane'] };
 
@@ -54,7 +55,7 @@ export function renderDeckShop(el, deckId, baseUrl = '') {
   const p = cfg.product && PRODUCTS[cfg.product];
   let html = '';
   if (p) {
-    const shots = [p.img, ...cfg.gallery.map((g) => baseUrl + g)];
+    const shots = cfg.gallery.length ? cfg.gallery.map((g) => (g.startsWith('/') ? g : baseUrl + g)) : [p.img];
     html +=
       `<div class="ds-head"><h3>${esc(p.title)}</h3><a class="ds-buy" href="${esc(p.href)}" target="_blank" rel="noopener">View in shop</a></div>` +
       `<div class="ds-row ds-gallery">` +
