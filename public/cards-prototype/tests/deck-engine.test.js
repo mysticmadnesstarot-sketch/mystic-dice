@@ -1,0 +1,206 @@
+import { createPlaceholderTarotDeck } from '../data/deck-tarot-78.js';
+import { getCardMeaning } from '../data/rws-meanings.js';
+import { DeckModel, CARD_ZONES, fisherYatesShuffle } from '../engine/deck-model.js';
+
+function assert(cond, msg) {
+  if (!cond) throw new Error(msg || 'Assertion failed');
+}
+
+function makeSeededRng(seed = 123456789) {
+  let s = seed >>> 0;
+  return () => {
+    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+    return s / 0x100000000;
+  };
+}
+
+export function runDeckEngineTests() {
+  const results = [];
+  const test = (name, fn) => {
+    try {
+      fn();
+      results.push({ name, passed: true });
+    } catch (err) {
+      results.push({ name, passed: false, error: err.message });
+    }
+  };
+
+  test('78-card placeholder deck has 78 stable unique IDs (22 Major + 56 Minor)', () => {
+    const manifest = createPlaceholderTarotDeck();
+    assert(manifest.cards.length === 78, `Expected 78 cards, got ${manifest.cards.length}`);
+    const ids = new Set(manifest.cards.map((c) => c.id));
+    assert(ids.size === 78, `Expected 78 unique IDs, got ${ids.size}`);
+    const majors = manifest.cards.filter((c) => c.arcana === 'major');
+    const minors = manifest.cards.filter((c) => c.arcana === 'minor');
+    assert(majors.length === 22, `Expected 22 Major Arcana, got ${majors.length}`);
+    assert(minors.length === 56, `Expected 56 Minor Arcana, got ${minors.length}`);
+  });
+
+  test('Fisher-Yates shuffle preserves uniqueness and is unbiased across positions', () => {
+    const rng = makeSeededRng(42);
+    const n = 10;
+    const trials = 3000;
+    const counts = Array.from({ length: n }, () => Array(n).fill(0));
+    for (let t = 0; t < trials; t++) {
+      const arr = Array.from({ length: n }, (_, i) => i);
+      fisherYatesShuffle(arr, rng);
+      const unique = new Set(arr);
+      assert(unique.size === n, 'Shuffle lost or duplicated element');
+      for (let pos = 0; pos < n; pos++) {
+        counts[arr[pos]][pos] += 1;
+      }
+    }
+    const expected = trials / n; // 300
+    for (let val = 0; val < n; val++) {
+      for (let pos = 0; pos < n; pos++) {
+        const diff = Math.abs(counts[val][pos] - expected);
+        assert(diff < 75, `Biased distribution at val=${val}, pos=${pos}: ${counts[val][pos]} vs ${expected}`);
+      }
+    }
+  });
+
+  test('Shuffle blocks accidental draws while shuffleActive is locked', () => {
+    const model = new DeckModel(createPlaceholderTarotDeck(), { rng: makeSeededRng(7) });
+    model.setShuffleActive(true);
+    const drawn = model.drawTopCard();
+    assert(drawn === null, 'Expected drawTopCard to be blocked during active shuffle');
+    assert(model.deckIds.length === 78, 'Deck should remain at 78 cards');
+    model.setShuffleActive(false);
+    const okDraw = model.drawTopCard();
+    assert(okDraw !== null && okDraw.zone === CARD_ZONES.ON_TABLE, 'Draw should succeed after shuffle lock ends');
+    assert(model.deckIds.length === 77 && model.tableIds.length === 1, 'Expected 77 in deck, 1 on table');
+  });
+
+  test('Cut and completeCut preserve 78 unique cards and invert packet order', () => {
+    const model = new DeckModel(createPlaceholderTarotDeck(), { rng: makeSeededRng(99) });
+    const origBottom = model.deckIds[0];
+    const origTop = model.deckIds[77];
+    const cutRes = model.cutDeck(0.5);
+    assert(cutRes.action === 'cut', 'Expected cut action');
+    assert(cutRes.bottomCount + cutRes.topCount === 78, 'Cut packets must sum to 78');
+    assert(model.isCutOpen, 'Expected cut to be open');
+
+    const rejoinRes = model.completeCut({ swapOrder: true });
+    assert(rejoinRes.action === 'rejoined-swapped', 'Expected swapped rejoin');
+    assert(!model.isCutOpen && model.deckIds.length === 78, 'Expected 78 cards back in single stack');
+    assert(model.deckIds[0] !== origBottom && model.deckIds[77] !== origTop, 'Cut should change bottom/top cards');
+  });
+
+  test('Fan, pick from fan, stack remaining, and combine with shuffle preserves table cards', () => {
+    const model = new DeckModel(createPlaceholderTarotDeck(), { rng: makeSeededRng(101) });
+    model.fanDeck();
+    assert(model.isFanned && model.fannedIds.length === 78, 'Expected 78 fanned cards');
+
+    const picked1 = model.pickFromFan(model.fannedIds[20], { faceUp: true });
+    const picked2 = model.pickFromFan(model.fannedIds[50], { faceUp: false });
+    assert(picked1 && picked2, 'Expected two cards picked from fan');
+    assert(model.fannedIds.length === 76 && model.tableIds.length === 2, 'Expected 76 fanned, 2 on table');
+
+    model.unfanDeck();
+    assert(!model.isFanned && model.deckIds.length === 76, 'Unfanning should stack remaining 76 cards');
+
+    model.shuffleDeck();
+    assert(model.deckIds.length === 76 && model.tableIds.length === 2, 'Shuffling remaining deck must keep table cards intact');
+    assert(model.tableIds.includes(picked1.id) && model.tableIds.includes(picked2.id), 'Table cards must stay unchanged');
+  });
+
+  test('Aggressive shuffle jumpers are bounded, intensity-gated, non-guaranteed, and never duplicate', () => {
+    // Low intensity -> never pops jumpers
+    const gentleModel = new DeckModel(createPlaceholderTarotDeck(), { rng: makeSeededRng(555) });
+    for (let i = 0; i < 40; i++) {
+      const res = gentleModel.aggressiveShuffleBurst(0.3);
+      assert(res.jumperIds.length === 0, 'Low intensity should not produce jumpers');
+    }
+
+    // High intensity -> bounded probability (not 0%, not 100%, <= maxJumpers per burst)
+    const rng = makeSeededRng(2026);
+    let hits = 0;
+    let misses = 0;
+    let totalJumpers = 0;
+    for (let i = 0; i < 100; i++) {
+      const m = new DeckModel(createPlaceholderTarotDeck(), { rng });
+      const res = m.aggressiveShuffleBurst(0.9, { maxJumpers: 3 });
+      assert(res.jumperIds.length <= 3, `Exceeded maxJumpers cap: ${res.jumperIds.length}`);
+      if (res.jumperIds.length > 0) {
+        hits += 1;
+        totalJumpers += res.jumperIds.length;
+        for (const jId of res.jumperIds) {
+          assert(m.settleJumper(jId), 'Jumper should settle cleanly onto table');
+        }
+        assert(m.deckIds.length + m.tableIds.length === 78, 'Card conservation violated after jumper settle');
+      } else {
+        misses += 1;
+      }
+    }
+    assert(hits > 10 && misses > 20, `Expected non-guaranteed bounded jumpers, got hits=${hits}, misses=${misses}`);
+    assert(totalJumpers >= hits, 'Sanity check on total jumpers');
+  });
+
+  test('Gather and Reset restore exact 78-card stack cleanly from mixed states', () => {
+    const model = new DeckModel(createPlaceholderTarotDeck(), { rng: makeSeededRng(888) });
+    model.shuffleDeck();
+    const d1 = model.drawTopCard({ faceUp: true });
+    model.cutDeck(0.4);
+    const d2 = model.drawTopCard({ fromCutPile: true });
+    model.beginHoldCard(d1.id);
+    model.flipCard(d2.id);
+    model.rotateCard(d2.id, Math.PI / 2);
+
+    const gathered = model.gatherAllToDeck();
+    assert(gathered === 78 && model.tableIds.length === 0 && !model.isCutOpen && model.heldCardId === null, 'Gather must collect all 78 cards');
+
+    const resetCount = model.resetDeck();
+    assert(resetCount === 78, 'Reset must restore 78 cards');
+    assert(model.deckIds[0] === 'major-00-fool', 'Reset should restore factory order');
+    assert(model.cardsById.get(d1.id).faceUp === false, 'Reset should turn all cards face-down');
+  });
+
+  test('cutDeckAtIndex splits at exact custom grab depth and throwTopCard moves card cleanly to air then table', () => {
+    const model = new DeckModel(createPlaceholderTarotDeck(), { rng: makeSeededRng(303) });
+    const cut = model.cutDeckAtIndex(22);
+    assert(cut.action === 'cut' && cut.bottomCount === 22 && cut.topCount === 56, `Expected 22/56 split, got ${cut.bottomCount}/${cut.topCount}`);
+    model.completeCut({ swapOrder: true });
+    assert(model.deckIds.length === 78, 'Rejoined deck must stay 78 cards');
+
+    const thrown = model.throwTopCard({ faceUp: false });
+    assert(thrown && thrown.zone === CARD_ZONES.JUMPER_AIR && !thrown.jumperOrigin, 'Thrown card should enter JUMPER_AIR with jumperOrigin=false');
+    assert(model.settleJumper(thrown.id), 'Thrown card should settle onto table');
+    assert(model.deckIds.length === 77 && model.tableIds.length === 1, 'Expected 77 in deck and 1 on table after throw');
+  });
+
+  test('Engine is deck-agnostic and works with a custom 12-card oracle manifest', () => {
+    const oracleManifest = {
+      id: 'test-oracle-12',
+      name: 'Test Oracle',
+      cards: Array.from({ length: 12 }, (_, i) => ({
+        id: `oracle-${i + 1}`,
+        name: `Oracle Card ${i + 1}`,
+        arcana: 'oracle',
+      })),
+    };
+    const model = new DeckModel(oracleManifest, { rng: makeSeededRng(12) });
+    model.shuffleDeck();
+    model.fanDeck();
+    model.pickFromFan(model.fannedIds[3], { faceUp: true });
+    model.unfanDeck();
+    assert(model.totalCards === 12 && model.deckIds.length === 11 && model.tableIds.length === 1, 'Oracle deck invariants failed');
+  });
+
+  test('All 78 Rider-Waite-Smith tarot cards have complete traditional meanings', () => {
+    const deck = createPlaceholderTarotDeck();
+    for (const card of deck.cards) {
+      const m = getCardMeaning(card);
+      assert(m, `Missing RWS meaning for ${card.id}`);
+      assert(m.element && ['Fire', 'Water', 'Air', 'Earth'].includes(m.element), `Invalid element for ${card.id}`);
+      assert(Array.isArray(m.keywordsUp) && m.keywordsUp.length >= 3, `Missing upright keywords for ${card.id}`);
+      assert(Array.isArray(m.keywordsRev) && m.keywordsRev.length >= 3, `Missing reversed keywords for ${card.id}`);
+      assert(typeof m.upright === 'string' && m.upright.length > 40, `Missing upright text for ${card.id}`);
+      assert(typeof m.reversed === 'string' && m.reversed.length > 40, `Missing reversed text for ${card.id}`);
+      assert(typeof m.imagery === 'string' && m.imagery.length > 20, `Missing 1909 imagery note for ${card.id}`);
+      assert(typeof m.advice === 'string' && m.advice.length > 20, `Missing advice for ${card.id}`);
+    }
+  });
+
+  const passed = results.filter((r) => r.passed).length;
+  return { total: results.length, passed, failed: results.length - passed, results };
+}
