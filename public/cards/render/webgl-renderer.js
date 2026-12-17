@@ -260,17 +260,16 @@ const FRAG_SRC = `
     vec3 warmTint = vec3(1.04, 0.99, 0.92);
     vec3 lit = base.rgb * (ambient + diff * 0.52 * warmTint) + vec3(1.0, 0.93, 0.78) * spec;
 
-    // Linen card stock: a soft woven sheen. Threads alternate over/under, tilting the surface
-    // a little, so light catches the weave. Fine glints only appear when the card is big on screen.
+    // Linen card stock: a matte card whose woven threads catch tiny glints of light as it moves.
+    // The glints only appear when the card is big enough on screen for the weave to read.
     if (uLinen > 0.5) {
       vec2 q = vUv * uLinenFreq;
       float over = mod(floor(q.x) + floor(q.y), 2.0);
       vec2 slope = mix(vec2(0.0, sin(q.y * 6.2832)), vec2(sin(q.x * 6.2832), 0.0), over);
       vec3 Nl = normalize(N + vec3(slope * 0.28 * uLinenDetail, 0.0));
       float nh = max(dot(Nl, H), 0.0);
-      float sheen = pow(nh, 7.0);
-      float glint = pow(nh, 40.0);
-      lit += vec3(1.0, 0.97, 0.9) * (sheen * 0.13 + glint * 0.22 * uLinenDetail);
+      float glint = pow(nh, 46.0);
+      lit += vec3(1.0, 0.97, 0.9) * glint * 0.26 * uLinenDetail;
     }
 
     // 1. Raised glossy clear/black Spot UV varnish layer (e.g. matte obsidian card back + glossy Cheshire Cat & mushrooms)
@@ -1527,7 +1526,7 @@ export class WebGLDeckRenderer {
       gl.activeTexture(gl.TEXTURE0);
       gl.uniform1f(this.cardLocs.uUseTex, 1);
       gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
-      gl.uniform1f(this.cardLocs.uSpecStrength, this.backSpotUvReady ? 0.035 : 0.22);
+      gl.uniform1f(this.cardLocs.uSpecStrength, linenOn ? 0.02 : this.backSpotUvReady ? 0.035 : 0.22);
       gl.drawArrays(gl.TRIANGLES, this.backVertOffset, this.backVertCount);
 
       // Draw rounded card front (-Z face) — always pre-load front + foil for visible/inspected cards
@@ -1552,13 +1551,13 @@ export class WebGLDeckRenderer {
         }
         gl.uniform1f(this.cardLocs.uUseTex, 1);
         gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
-        gl.uniform1f(this.cardLocs.uSpecStrength, 0.14);
+        gl.uniform1f(this.cardLocs.uSpecStrength, linenOn ? 0.02 : 0.14);
         gl.drawArrays(gl.TRIANGLES, this.frontVertOffset, this.frontVertCount);
       } else {
         gl.uniform1f(this.cardLocs.uHasFoil, 0);
         gl.uniform1f(this.cardLocs.uUseTex, 0);
         gl.uniform4f(this.cardLocs.uColor, 0.92, 0.87, 0.76, 1);
-        gl.uniform1f(this.cardLocs.uSpecStrength, 0.06);
+        gl.uniform1f(this.cardLocs.uSpecStrength, linenOn ? 0.02 : 0.06);
         gl.drawArrays(gl.TRIANGLES, this.frontVertOffset, this.frontVertCount);
       }
 
