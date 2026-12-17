@@ -1,14 +1,14 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=54';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=54';
-import { getSpreadById } from './data/spreads.js?v=54';
-import { getCardMeaning } from './data/rws-meanings.js?v=54';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=54';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=54';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=54';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=54';
-import { DeckGestureController } from './input/gesture-controller.js?v=54';
-import { MotionShakeController } from './input/motion-sensor.js?v=54';
-import { CardAudioEngine } from './audio/card-audio.js?v=54';
+import { loadDeckManifest } from './data/deck-registry.js?v=55';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=55';
+import { getSpreadById } from './data/spreads.js?v=55';
+import { getCardMeaning } from './data/rws-meanings.js?v=55';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=55';
+import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=55';
+import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=55';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=55';
+import { DeckGestureController } from './input/gesture-controller.js?v=55';
+import { MotionShakeController } from './input/motion-sensor.js?v=55';
+import { CardAudioEngine } from './audio/card-audio.js?v=55';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -301,6 +301,7 @@ async function initTarotCards() {
     deckManifest = { ...createPlaceholderTarotDeck(), backImageUrl: null, edgeRgb: [0.87, 0.79, 0.61] };
   }
 
+  setCardSize(deckManifest && deckManifest.dimensionsMm);
   let model = new DeckModel(deckManifest);
   let sim = new DeckPhysicsSim(model);
   const audio = new CardAudioEngine();
@@ -627,6 +628,7 @@ async function initTarotCards() {
       try {
         window.localStorage.setItem(DECK_STORAGE_KEY, deckId);
       } catch (_) {}
+      setCardSize(deckManifest && deckManifest.dimensionsMm);
       model = new DeckModel(deckManifest);
       sim = new DeckPhysicsSim(model);
       sim.setReducedMotion(reducedMotion);

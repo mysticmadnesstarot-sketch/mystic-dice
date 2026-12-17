@@ -1,4 +1,4 @@
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=55';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
@@ -504,6 +504,7 @@ export class WebGLDeckRenderer {
    */
   setDeck(deckModel, physicsSim) {
     const gl = this.gl;
+    if (this._geomW !== CARD_W || this._geomH !== CARD_H) this._initGeometry();
     this.deckEpoch += 1;
     this.model = deckModel;
     this.sim = physicsSim;
@@ -730,6 +731,8 @@ export class WebGLDeckRenderer {
 
   _initGeometry() {
     const gl = this.gl;
+    this._geomW = CARD_W;
+    this._geomH = CARD_H;
     const hw = CARD_W * 0.5;
     const hh = CARD_H * 0.5;
     const ht = CARD_T * 0.5;

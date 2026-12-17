@@ -1,7 +1,16 @@
 import { CARD_ZONES } from './deck-model.js';
 
-export const CARD_W = 1.4;
-export const CARD_H = 2.4;
+export let CARD_W = 1.4;
+export let CARD_H = 2.4;
+
+// Per-deck card size: tarot stock (70x120mm) keeps 1.4 x 2.4; smaller stock such as
+// poker size (63x88mm) keeps its true proportions at a readable height (min 2.2).
+export function setCardSize(dimensionsMm) {
+  const w = Number(dimensionsMm && dimensionsMm.width) || 70;
+  const h = Number(dimensionsMm && dimensionsMm.height) || 120;
+  CARD_H = Math.max(2.2, h * 0.02);
+  CARD_W = CARD_H * (w / h);
+}
 export const CARD_T = 0.0115;
 
 function clamp(v, lo, hi) {
