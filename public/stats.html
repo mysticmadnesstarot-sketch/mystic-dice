@@ -55,7 +55,10 @@ function render() {
   const casts = sumBy(days, 'cast'), reads = sumBy(days, 'reading'), photos = sumBy(days, 'photo'), draws = sumBy(days, 'draw'), creads = sumBy(days, 'cardReading'), shop = sumBy(days, 'shop');
   const src = {}; for (const d of days) for (const [k, v] of Object.entries(d.sources)) src[k] = (src[k] || 0) + v;
   const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
-  let h = '<div class="tiles">' + tile(sDice, 'Dice visits') + tile(sCards, 'Card visits') + tile(tot(casts), 'Dice casts') + tile(tot(reads), 'Dice readings') + tile(tot(photos), 'Photo readings') + tile(tot(draws), 'Cards drawn') + tile(tot(creads), 'Card readings') + tile(tot(shop), 'Shop clicks') + '</div>';
+  const newV = tot(sumBy(days, 'new')), back = sumBy(days, 'back'), mins = tot(sumBy(days, 'mins'));
+  const BL = { sameday: 'Same day again', day1: 'Next day', week: 'Within a week', month: 'Within a month', later: 'After a month' };
+  let h = '<div class="tiles">' + tile(newV, 'New visitors') + tile(tot(back), 'Returning visits') + tile((sDice + sCards) ? (mins / (sDice + sCards)).toFixed(1) : '0', 'Avg minutes per visit') + tile(sDice, 'Dice visits') + tile(sCards, 'Card visits') + tile(tot(casts), 'Dice casts') + tile(tot(reads), 'Dice readings') + tile(tot(photos), 'Photo readings') + tile(tot(draws), 'Cards drawn') + tile(tot(creads), 'Card readings') + tile(tot(shop), 'Shop clicks') + '</div>';
+  h += '<h2>Returning visitors (time since their first visit)</h2><div class="wrap"><table>' + rows(back, (k) => BL[k] || k) + '</table></div>';
   h += '<h2>Shop clicks by product</h2><div class="wrap"><table>' + rows(shop, nice) + '</table></div>';
   h += '<h2>Where visits came from (utm_source)</h2><div class="wrap"><table>' + rows(src, (k) => k === 'qr' ? 'qr (insert card)' : k) + '</table></div>';
   h += '<h2>Dice casts by set</h2><div class="wrap"><table>' + rows(casts) + '</table></div>';

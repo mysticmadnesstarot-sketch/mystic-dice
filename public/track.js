@@ -30,6 +30,23 @@
     } catch {}
   }
   if (!get('mm-v-' + page)) { put('mm-v-' + page, '1'); track('visit', page); }
+  // New vs returning, once per browser session (first-seen date kept on this device).
+  if (!get('mm-rv')) {
+    put('mm-rv', '1');
+    let first = null;
+    try { first = localStorage.getItem('mm-first'); } catch {}
+    const today = new Date().toISOString().slice(0, 10);
+    if (!first) { try { localStorage.setItem('mm-first', today); } catch {} track('new'); }
+    else {
+      const days = Math.round((Date.parse(today) - Date.parse(first)) / 86400000);
+      track('back', days < 1 ? 'sameday' : days <= 1 ? 'day1' : days <= 7 ? 'week' : days <= 30 ? 'month' : 'later');
+    }
+  }
+  // Time spent: one tick per full minute the page is on screen.
+  let shown = document.visibilityState === 'visible' ? Date.now() : 0, acc = 0;
+  const tick = () => { if (shown) { acc += Date.now() - shown; shown = Date.now(); } while (acc >= 60000) { acc -= 60000; track('mins'); } };
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') shown = Date.now(); else { tick(); shown = 0; } });
+  setInterval(tick, 15000);
   if (window.matchMedia && matchMedia('(display-mode: standalone)').matches && !get('mm-app')) { put('mm-app', '1'); track('homescreen'); }
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href*="mysticmadnesstarot.com"]');

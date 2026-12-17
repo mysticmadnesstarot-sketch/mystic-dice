@@ -28,7 +28,7 @@ async function isOwner(req) {
   return secureEqual(sig, await ownerSign(expire));
 }
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-const EVENTS = new Set(['visit', 'cast', 'reading', 'photo', 'draw', 'cardReading', 'shop', 'share', 'homescreen']);
+const EVENTS = new Set(['visit', 'cast', 'reading', 'photo', 'draw', 'cardReading', 'shop', 'share', 'homescreen', 'new', 'back', 'mins']);
 
 return async (req) => {
   const host = new URL(req.url).hostname;
