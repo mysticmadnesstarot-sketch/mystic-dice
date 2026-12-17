@@ -1049,10 +1049,12 @@ const clearAll=()=>{resetOut();freeze(false);document.body.classList.remove('cas
 {const f=document.getElementById('fig');['selectstart','contextmenu','dragstart'].forEach(ev=>f.addEventListener(ev,e=>e.preventDefault()));f.addEventListener('touchstart',e=>{if(e.target.closest('button,a,input,select'))return;e.preventDefault();},{passive:false});}
 // the question: an X clears it; changing it while a reading is open reads the cast again
 {const qi=document.getElementById('q'),qx=document.getElementById('qclr'),sync=()=>{qx.hidden=!qi.value;};
+ const looksLikeOwnerPass=v=>/^(?=.*[a-zA-Z])(?=.*\d)\S{8,64}$/.test(v)&&!v.includes('@');
+ const tryOwnerFromQuestion=async v=>{if(window.claude||!looksLikeOwnerPass(v))return false;try{const j=await ownerRequest({action:'claim-welcome-bonus',email:v,optin:false});if(j&&j.ok&&j.owner===true){qi.value='';sync();try{localStorage.removeItem('mmtc-q');}catch(e){}paintBudget(j);ownerFeedback('Reset button unlocked');return true;}}catch(e){}return false;};
  const reread=()=>{const b=document.body.classList;if(!lastStory||!b.contains('has-reading')||b.contains('await-read'))return;const tg=lastStory.targets;stopSpeak();setVoice(false);clearMarks();lastAI=null;lastStory.targets=tg;resetMeaning();loading(false);openReadGate();runMeaning();};
  let was='';qi.addEventListener('focus',()=>{was=qi.value.trim();});qi.addEventListener('input',sync);
  qi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qi.blur();}});
- qi.addEventListener('change',()=>{if(qi.value.trim()!==was){was=qi.value.trim();reread();}});
+ qi.addEventListener('change',async()=>{const cur=qi.value.trim();if(cur===was)return;if(await tryOwnerFromQuestion(cur)){was='';return;}was=cur;reread();});
  qx.addEventListener('click',()=>{const had=qi.value.trim();qi.value='';sync();if(had){was='';reread();}else qi.focus();});
  addEventListener('pageshow',sync);document.getElementById('again').addEventListener('click',sync);sync();
  // a tap anywhere else (the box included) lets go of the field and puts the keyboard away

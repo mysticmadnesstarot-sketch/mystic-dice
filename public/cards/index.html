@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=50" />
+    <link rel="stylesheet" href="./styles.css?v=51" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -561,6 +561,13 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=50"></script>
+    <button id="ownerReset" type="button" hidden title="Reset my reading count" aria-label="Reset my reading count">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 1 3 6.7M3 12V5m0 7h7" />
+      </svg>
+    </button>
+    <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./app.js?v=51"></script>
   </body>
 </html>

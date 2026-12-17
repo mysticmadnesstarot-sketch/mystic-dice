@@ -2774,6 +2774,50 @@ body {
   display: none;
 }
 
+/* Owner-only hot-pink reading count reset button (matches Mystic Dice) */
+#ownerReset[hidden],
+#ownerNotice[hidden] {
+  display: none !important;
+}
+
+#ownerReset {
+  position: fixed !important;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 84px);
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ff2499;
+  color: #191018;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#ownerReset:disabled {
+  opacity: 0.6;
+}
+
+#ownerNotice {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 138px);
+  z-index: 9999;
+  background: #21141e;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: calc(100vw - 24px);
+  font: 14px Figtree, system-ui, sans-serif;
+  pointer-events: none;
+}
+
 /* Tablet & narrow phone responsive sizing (guaranteed zero horizontal overflow at 375px) */
 @media (max-width: 680px) {
   .top-bar {

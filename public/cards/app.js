@@ -1,14 +1,14 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=50';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=50';
-import { getSpreadById } from './data/spreads.js?v=50';
-import { getCardMeaning } from './data/rws-meanings.js?v=50';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=50';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=50';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=50';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=50';
-import { DeckGestureController } from './input/gesture-controller.js?v=50';
-import { MotionShakeController } from './input/motion-sensor.js?v=50';
-import { CardAudioEngine } from './audio/card-audio.js?v=50';
+import { loadDeckManifest } from './data/deck-registry.js?v=51';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=51';
+import { getSpreadById } from './data/spreads.js?v=51';
+import { getCardMeaning } from './data/rws-meanings.js?v=51';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=51';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=51';
+import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=51';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=51';
+import { DeckGestureController } from './input/gesture-controller.js?v=51';
+import { MotionShakeController } from './input/motion-sensor.js?v=51';
+import { CardAudioEngine } from './audio/card-audio.js?v=51';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -130,6 +130,8 @@ async function initTarotCards() {
   const mOutEl = document.getElementById('mOut');
   const mErrEl = document.getElementById('mErr');
   const storyBodyEl = document.getElementById('storyBody');
+  const ownerResetEl = document.getElementById('ownerReset');
+  const ownerNoticeEl = document.getElementById('ownerNotice');
 
   // ---------- Part 1: Short Ritual Guide & One-Time Tips State ----------
   const GUIDE_KEY = 'mm_tarot_guide_v6';
@@ -1463,6 +1465,18 @@ async function initTarotCards() {
       qIn.blur();
     }
   });
+  qIn.addEventListener('change', () => {
+    tryOwnerUnlockFromQuestion(qIn.value.trim());
+  });
+  window.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (document.activeElement === qIn && !e.target.closest('.qbox')) {
+        qIn.blur();
+      }
+    },
+    { capture: true }
+  );
   qClr.addEventListener('click', () => {
     qIn.value = '';
     syncQuestionClear();
@@ -1680,6 +1694,68 @@ async function initTarotCards() {
   let readingBudget = null;
   let readingAbort = null;
   let loaderTimer = null;
+  let ownerNoticeTimer = null;
+
+  function ownerFeedback(msg) {
+    if (!ownerNoticeEl) return;
+    ownerNoticeEl.textContent = msg;
+    ownerNoticeEl.hidden = false;
+    clearTimeout(ownerNoticeTimer);
+    ownerNoticeTimer = setTimeout(() => {
+      ownerNoticeEl.hidden = true;
+    }, 2200);
+  }
+
+  async function ownerRequest(body) {
+    const r = await fetch('/api/reading', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const j = await r.json().catch(() => ({}));
+    return { ok: r.ok, ...j };
+  }
+
+  const looksLikeOwnerPass = (v) => /^(?=.*[a-zA-Z])(?=.*\d)\S{8,64}$/.test(v) && !v.includes('@');
+
+  async function tryOwnerUnlockFromQuestion(val) {
+    if (!looksLikeOwnerPass(val)) return false;
+    try {
+      const j = await ownerRequest({ action: 'claim-welcome-bonus', email: val, optin: false });
+      if (j && j.ok && j.owner === true) {
+        qIn.value = '';
+        syncQuestionClear();
+        try {
+          window.localStorage.removeItem('mmtc-q');
+        } catch {
+          // ignore
+        }
+        paintBudget(j);
+        ownerFeedback('Reset button unlocked');
+        return true;
+      }
+    } catch {
+      // ignore network failures
+    }
+    return false;
+  }
+
+  if (ownerResetEl) {
+    ownerResetEl.addEventListener('click', async () => {
+      if (ownerResetEl.disabled) return;
+      ownerResetEl.disabled = true;
+      try {
+        const j = await ownerRequest({ action: 'owner-reset' });
+        if (!j.ok) throw new Error(j.error || 'Reset failed.');
+        paintBudget(j);
+        ownerFeedback('Readings reset');
+      } catch (err) {
+        ownerFeedback((err && err.message) || 'Reset failed');
+      } finally {
+        ownerResetEl.disabled = false;
+      }
+    });
+  }
 
   const LD_LINES = [
     'Reading the cards…',
@@ -1707,6 +1783,9 @@ async function initTarotCards() {
   }
 
   function paintBudget(j) {
+    if (j && typeof j.owner === 'boolean' && ownerResetEl) {
+      ownerResetEl.hidden = !j.owner;
+    }
     if (j && Number.isFinite(j.left) && Number.isFinite(j.limit)) {
       readingBudget = j;
     }
@@ -1904,6 +1983,7 @@ async function initTarotCards() {
   }
 
   async function requestCardReading() {
+    if (await tryOwnerUnlockFromQuestion(qIn.value.trim())) return;
     if (readBtn.disabled) return;
     if (aiOut() || (readingBudget && readingBudget.left <= 0)) {
       syncReadButton();
