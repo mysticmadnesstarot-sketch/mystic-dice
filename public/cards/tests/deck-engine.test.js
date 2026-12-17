@@ -2,6 +2,7 @@ import { createPlaceholderTarotDeck } from '../data/deck-tarot-78.js';
 import { getCardMeaning } from '../data/rws-meanings.js';
 import { getSpreadById } from '../data/spreads.js';
 import { DeckModel, CARD_ZONES, fisherYatesShuffle } from '../engine/deck-model.js';
+import { DeckPhysicsSim } from '../engine/physics-sim.js';
 import { buildCardReadingRequest } from '../engine/tarot-reader.js';
 
 function assert(cond, msg) {
@@ -257,6 +258,25 @@ export function runDeckEngineTests() {
     assert(res.payload.sections[1].title === 'Present' && res.payload.sections[1].plain.includes('(reversed)'), 'Expected Present reversed card');
     assert(res.payload.castText.includes('position: Present'), 'Expected spread position name in castText');
     assert(!res.payload.castText.includes('middle third'), 'Spread castText should use position names, not thirds');
+  });
+
+  test('Fan arc hit-mapping tracks monotonically left to right even while a card is lifted', () => {
+    const model = new DeckModel(createPlaceholderTarotDeck(), { rng: makeSeededRng(77) });
+    const sim = new DeckPhysicsSim(model);
+    sim.updateViewportBounds({ halfW: 3.1, halfH: 4.8, isPortrait: true });
+    model.fanDeck();
+    sim.setHoveredFanIndex(38); // simulate lifted center card
+
+    const count = model.fannedIds.length;
+    let prevIdx = -1;
+    for (let step = 0; step <= 10; step++) {
+      const targetIdx = Math.round((step / 10) * (count - 1));
+      const base = sim.getBaseFanCardPose(targetIdx, count);
+      const mapped = sim.getFanIndexAtWorldPoint(base.x, base.y, { clampToRange: true });
+      assert(Math.abs(mapped - targetIdx) <= 1, `Expected mapped index near ${targetIdx}, got ${mapped}`);
+      assert(mapped >= prevIdx, `Expected monotonic left-to-right tracking, went from ${prevIdx} to ${mapped}`);
+      prevIdx = mapped;
+    }
   });
 
   const passed = results.filter((r) => r.passed).length;

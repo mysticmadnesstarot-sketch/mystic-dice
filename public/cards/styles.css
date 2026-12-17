@@ -1139,10 +1139,9 @@ body {
 
 .start-overlay .tts {
   font-family: Figtree, system-ui, sans-serif;
-  font-size: clamp(16px, 4.4vw, 20px);
+  font-size: clamp(17px, 4.6vw, 21px);
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   white-space: nowrap;
   color: transparent;
   background: linear-gradient(115deg, rgb(241 230 211 / 0.72) 42%, #fff 50%, rgb(241 230 211 / 0.72) 58%) 0 0 / 300% 100% no-repeat;
@@ -1327,62 +1326,64 @@ body {
   outline: none;
 }
 
-/* Bottom floating thumb controls with short text labels under icons: Draw, Shuffle, Gather */
+/* Bottom floating thumb controls: evenly spaced Draw / Shuffle / Gather with labels under icons */
 .fab-cluster {
   position: absolute;
-  inset: auto 0 max(12px, env(safe-area-inset-bottom)) 0;
-  height: 78px;
+  left: 0;
+  right: 0;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  justify-items: center;
   z-index: 14;
   pointer-events: none;
 }
 
 .fab-slot {
-  position: absolute;
-  bottom: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   pointer-events: auto;
 }
 
 .fab-label {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: 0.02em;
-  color: rgba(241, 230, 211, 0.84);
+  color: rgba(241, 230, 211, 0.86);
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.88);
   pointer-events: none;
   white-space: nowrap;
 }
 
-.fab-slot-center {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.fab-slot-right-of-center {
-  left: calc(50% + 44px);
-  bottom: 0;
-}
-
+.fab-slot-center,
+.fab-slot-right-of-center,
 .fab-slot-corner {
-  right: max(16px, env(safe-area-inset-right));
-  bottom: 0;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
 }
 
-/* Bottom-left active spread pill (smoked liquid glass, tap to close spread) */
+/* Active spread pill (centered cleanly above the bottom controls; tap to close spread) */
 .spread-active-pill {
   position: absolute;
-  left: max(16px, env(safe-area-inset-left));
-  bottom: 11px;
-  max-width: calc(50vw - 52px);
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 0 11px 0 14px;
-  height: 38px;
+  height: 36px;
   appearance: none;
   border: none;
   border-radius: var(--radius-pill);
@@ -1566,8 +1567,7 @@ body {
   z-index: 16;
 }
 
-#fab-slot-actions .fab-tray,
-#fab-slot-draw .fab-tray {
+#fab-slot-actions .fab-tray {
   left: 50%;
   right: auto;
   transform: translateX(-50%);
@@ -1576,6 +1576,11 @@ body {
 }
 
 #fab-slot-draw .fab-tray {
+  left: 0;
+  right: auto;
+  transform: none;
+  transform-origin: bottom left;
+  animation-name: tray-unfold;
   min-width: 164px;
 }
 
@@ -2640,24 +2645,14 @@ body {
 
   .fab-cluster {
     bottom: max(10px, env(safe-area-inset-bottom));
-    height: 74px;
-  }
-
-  .fab-slot-right-of-center {
-    left: calc(50% + 41px);
-    bottom: 0;
-  }
-
-  .fab-slot-corner {
-    right: max(14px, env(safe-area-inset-right));
-    bottom: 0;
+    max-width: 348px;
+    padding: 0 10px;
   }
 
   .spread-active-pill {
-    left: max(12px, env(safe-area-inset-left));
-    bottom: 20px;
-    max-width: calc(50vw - 44px);
-    height: 36px;
+    bottom: calc(100% + 10px);
+    max-width: calc(100vw - 28px);
+    height: 34px;
     padding: 0 9px 0 12px;
     gap: 6px;
     font-size: 0.73rem;
@@ -2669,8 +2664,8 @@ body {
   }
 
   .fab-btn.fab-hero {
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
   }
 
   .fab-btn svg {

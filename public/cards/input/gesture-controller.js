@@ -257,6 +257,29 @@ export class DeckGestureController {
 
     // ---------- TABLE VIEW ----------
     if (!hit) {
+      // If the deck is fanned and the touch lands on the fan ribbon arc, start scrubbing the fan
+      if (this.model.isFanned && this.model.fannedIds.length > 0) {
+        const arcIdx = this.sim.getFanIndexAtWorldPoint(worldPt.x, worldPt.y, { clampToRange: false });
+        if (arcIdx !== -1) {
+          const arcCardId = this.model.fannedIds[arcIdx];
+          this.sim.setHoveredFanIndex(arcIdx);
+          this.gesture = {
+            kind: 'fan-scrub',
+            cardId: arcCardId,
+            fanIdx: arcIdx,
+            startX: e.clientX,
+            startY: e.clientY,
+            lastX: e.clientX,
+            lastY: e.clientY,
+            startTs: performance.now(),
+            travelPx: 0,
+            downPullPx: 0,
+            startWorld: worldPt,
+            pulledOut: false,
+          };
+          return;
+        }
+      }
       this.sim.setHoveredFanIndex(-1);
       // Dragging empty reading cloth with one finger (or mouse) pans the table smoothly;
       // double-tapping empty cloth toggles between Wide Spread & Close Reading zoom points.
@@ -296,11 +319,13 @@ export class DeckGestureController {
     }
 
     if (card.zone === CARD_ZONES.FANNED) {
-      const fanIdx = this.model.fannedIds.indexOf(cardId);
+      const arcIdx = this.sim.getFanIndexAtWorldPoint(worldPt.x, worldPt.y, { clampToRange: true });
+      const fanIdx = arcIdx !== -1 ? arcIdx : this.model.fannedIds.indexOf(cardId);
+      const activeId = this.model.fannedIds[fanIdx] || cardId;
       this.sim.setHoveredFanIndex(fanIdx);
       this.gesture = {
         kind: 'fan-scrub',
-        cardId,
+        cardId: activeId,
         fanIdx,
         startX: e.clientX,
         startY: e.clientY,
@@ -308,6 +333,7 @@ export class DeckGestureController {
         lastY: e.clientY,
         startTs: performance.now(),
         travelPx: 0,
+        downPullPx: 0,
         startWorld: worldPt,
         pulledOut: false,
       };
@@ -451,11 +477,13 @@ export class DeckGestureController {
     if (this.primaryId === null) {
       if (e.pointerType === 'mouse') {
         if (this.model.isFanned && !this.sim.isInHand) {
-          const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
-          if (hit && hit.card.zone === CARD_ZONES.FANNED) {
-            this.sim.setHoveredFanIndex(this.model.fannedIds.indexOf(hit.cardId));
+          const hoverPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.25);
+          const arcIdx = this.sim.getFanIndexAtWorldPoint(hoverPt.x, hoverPt.y, { clampToRange: false });
+          if (arcIdx !== -1) {
+            this.sim.setHoveredFanIndex(arcIdx);
             this.canvas.style.cursor = 'pointer';
           } else {
+            const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
             this.sim.setHoveredFanIndex(-1);
             this.canvas.style.cursor = hit ? 'grab' : 'default';
           }
@@ -804,66 +832,55 @@ export class DeckGestureController {
       return;
     }
 
-    // 7. Fan scrub, pull-out selection, & fast horizontal scoop-to-stack
+    // 7. Fan slide-and-pull selection:
+    //    - Sliding sideways ALWAYS highlights and lifts the exact card under the finger
+    //      along the mathematical fan arc (never sticks on the lifted card, never draws or scoops).
+    //    - ONLY a deliberate downward pull draws the currently lifted card onto the table.
     if (g.kind === 'fan-scrub') {
       const stepDx = e.clientX - g.lastX;
       const stepDy = e.clientY - g.lastY;
-      g.travelPx += Math.hypot(stepDx, stepDy);
+      const stepDist = Math.hypot(stepDx, stepDy);
+      g.travelPx += stepDist;
       g.lastX = e.clientX;
       g.lastY = e.clientY;
-      const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.45);
+
+      const pt = this.renderer.screenToTable(e.clientX, e.clientY, 0.35);
       if (g.pulledOut && this.model.heldCardId) {
         this.sim.setHeldPosition(pt.x, pt.y, 0.8);
         return;
       }
 
-      // Track intentional downward pull relative to the CURRENTLY selected/hovered fan card
-      // (so sliding all the way across the wide fan to peek and THEN pulling down works effortlessly!)
-      if (stepDy > 0 && stepDy >= Math.abs(stepDx) * 0.5) {
+      const isPullingDown = stepDy > 0.5 && stepDy > Math.abs(stepDx) * 1.15;
+
+      if (isPullingDown) {
+        // Lock onto the currently lifted card while pulling down so it doesn't shift mid-pull
         g.downPullPx = (g.downPullPx || 0) + stepDy;
-      } else if (Math.abs(stepDx) > Math.abs(stepDy) * 1.45 && stepDy < 3) {
-        g.downPullPx = (g.downPullPx || 0) * 0.55;
-      }
+        const idx = this.sim.hoveredFanIndex >= 0 ? this.sim.hoveredFanIndex : g.fanIdx;
+        const chosenId = this.model.fannedIds[idx] || g.cardId;
 
-      const idx = this.sim.hoveredFanIndex >= 0 ? this.sim.hoveredFanIndex : g.fanIdx;
-      const chosenId = this.model.fannedIds[idx] || g.cardId;
-      const cardBody = chosenId ? this.sim.bodies.get(chosenId) : null;
-      const cardPullDown = cardBody ? cardBody.y - pt.y : g.startWorld.y - pt.y;
-      const isHorizontalScoopMotion =
-        Math.abs(stepDx) > Math.abs(stepDy) * 1.85 && Math.abs(stepDx) > 5;
-
-      const shouldPullCard =
-        !isHorizontalScoopMotion &&
-        chosenId &&
-        ((g.downPullPx > 26 && cardPullDown > 0.32) || cardPullDown > 0.82);
-
-      if (shouldPullCard) {
-        const picked = this.model.pickFromFan(chosenId, { hold: true, faceUp: false });
-        if (picked) {
-          g.pulledOut = true;
-          g.cardId = chosenId;
-          this.sim.setHoveredFanIndex(-1);
-          this.sim.setHeldPosition(pt.x, pt.y, 0.8);
-          this.actions.onStateChange('Picked card from fan');
-          this.canvas.style.cursor = 'grabbing';
+        if (chosenId && g.downPullPx >= 36) {
+          const picked = this.model.pickFromFan(chosenId, { hold: true, faceUp: false });
+          if (picked) {
+            g.pulledOut = true;
+            g.cardId = chosenId;
+            this.sim.setHoveredFanIndex(-1);
+            this.sim.setHeldPosition(pt.x, pt.y, 0.8);
+            this.actions.onStateChange('Picked card from fan');
+            this.canvas.style.cursor = 'grabbing';
+          }
         }
         return;
       }
 
-      const hit = this.renderer.hitTestCard(e.clientX, e.clientY);
-      if (hit && hit.card.zone === CARD_ZONES.FANNED) {
-        const hitIdx = this.model.fannedIds.indexOf(hit.cardId);
-        if (hitIdx !== -1) {
-          this.sim.setHoveredFanIndex(hitIdx);
-          g.cardId = hit.cardId;
-          g.fanIdx = hitIdx;
-        }
-      } else {
-        const nearIdx = this._findClosestFanIndex(pt);
-        if (nearIdx !== -1) {
-          this.sim.setHoveredFanIndex(nearIdx);
-          g.cardId = this.model.fannedIds[nearIdx];
-          g.fanIdx = nearIdx;
+      // Any sideways or upward movement resets downward-pull intent and smoothly tracks
+      // the exact card directly beneath the finger across the entire fan arc!
+      if (stepDist > 0.5) {
+        g.downPullPx = 0;
+        const nextIdx = this.sim.getFanIndexAtWorldPoint(pt.x, pt.y, { clampToRange: true });
+        if (nextIdx !== -1) {
+          this.sim.setHoveredFanIndex(nextIdx);
+          g.fanIdx = nextIdx;
+          g.cardId = this.model.fannedIds[nextIdx];
         }
       }
       return;
@@ -1395,7 +1412,7 @@ export class DeckGestureController {
       return;
     }
 
-    // 6. Fan release (tap to pick, pull down to drag out, fast horizontal scoop to stack)
+    // 6. Fan release (only draws if pulled down; sliding sideways never draws or scoops)
     if (g.kind === 'fan-scrub') {
       if (g.pulledOut && this.model.heldCardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
@@ -1405,24 +1422,6 @@ export class DeckGestureController {
           this.sim.commitHeldDropPosition(this.model.heldCardId);
           this.model.releaseHeldToTable();
           this.actions.onStateChange('Placed fanned card on table');
-        }
-      } else {
-        const elapsed = Math.max(16, performance.now() - g.startTs);
-        const avgSpeed = (distTotal / elapsed) * 1000;
-        const isFastHorizontalScoop =
-          Math.abs(dxTotal) > 96 &&
-          Math.abs(dxTotal) > Math.abs(dyTotal) * 1.8 &&
-          elapsed < 360 &&
-          avgSpeed > 420;
-
-        if (isFastHorizontalScoop) {
-          this.actions.toggleFan(false);
-        } else if (distTotal < 16) {
-          const idx = this.sim.hoveredFanIndex >= 0 ? this.sim.hoveredFanIndex : g.fanIdx;
-          const chosenId = this.model.fannedIds[idx] || g.cardId;
-          if (chosenId) {
-            this.actions.pickCardFromFan(chosenId);
-          }
         }
       }
       this.sim.setHoveredFanIndex(-1);

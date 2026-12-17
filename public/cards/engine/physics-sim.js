@@ -1101,36 +1101,75 @@ export class DeckPhysicsSim {
     };
   }
 
-  getFanCardPose(i, count) {
+  getFanArcParams() {
     const { halfW, halfH, isPortrait } = this.bounds;
-    const t = count <= 1 ? 0 : (i / (count - 1)) * 2 - 1;
-
     // Generous, sweeping magician's ribbon fan across the reading velvet
     const usableW = Math.max(3.4, (halfW - CARD_W * 0.36) * 2.24);
     const maxAngle = isPortrait ? 0.80 : 0.90;
-    const angle = t * maxAngle;
     const arcRadius = clamp(usableW / (2 * Math.sin(maxAngle)), 3.2, isPortrait ? 5.3 : 7.9);
     const centerY = (isPortrait ? halfH * 0.58 : halfH * 0.48) - arcRadius;
+    return { usableW, maxAngle, arcRadius, centerY };
+  }
 
-    let x = Math.sin(angle) * arcRadius;
-    let y = centerY + Math.cos(angle) * arcRadius;
-    let z = 0.03 + i * 0.0046;
-    let rx = -0.06;
-    let ry = 0;
-    let rz = -angle * 0.92;
+  getBaseFanCardPose(i, count) {
+    const { maxAngle, arcRadius, centerY } = this.getFanArcParams();
+    const t = count <= 1 ? 0 : (i / (count - 1)) * 2 - 1;
+    const angle = t * maxAngle;
+    return {
+      x: Math.sin(angle) * arcRadius,
+      y: centerY + Math.cos(angle) * arcRadius,
+      z: 0.03 + i * 0.0046,
+      rx: -0.06,
+      ry: 0,
+      rz: -angle * 0.92,
+      angle,
+    };
+  }
+
+  /**
+   * Maps a world (wx, wy) point onto the exact card index along the un-lifted fan arc.
+   * Immune to the lifted hovered card occluding neighboring cards as the finger slides across.
+   */
+  getFanIndexAtWorldPoint(wx, wy, { clampToRange = false } = {}) {
+    const count = this.model.fannedIds.length;
+    if (count === 0) return -1;
+    if (count === 1) return 0;
+
+    const { maxAngle, arcRadius, centerY } = this.getFanArcParams();
+    const dx = wx;
+    const dy = wy - centerY;
+    const dist = Math.hypot(dx, dy);
+    const angle = Math.atan2(dx, dy);
+
+    if (!clampToRange) {
+      const radialPad = CARD_H * 0.72;
+      const anglePad = 0.22;
+      if (Math.abs(dist - arcRadius) > radialPad || Math.abs(angle) > maxAngle + anglePad) {
+        return -1;
+      }
+    }
+
+    const t = clamp(angle / maxAngle, -1, 1);
+    return Math.max(0, Math.min(count - 1, Math.round(((t + 1) * 0.5) * (count - 1))));
+  }
+
+  getFanCardPose(i, count) {
+    const base = this.getBaseFanCardPose(i, count);
+    let { x, y, z, rx, ry, rz } = base;
+    const { angle } = base;
 
     if (this.hoveredFanIndex >= 0 && this.hoveredFanIndex < count) {
       const dist = i - this.hoveredFanIndex;
       const absDist = Math.abs(dist);
       if (absDist === 0) {
-        const liftOut = this.reducedMotion ? 0.2 : 0.42;
+        const liftOut = this.reducedMotion ? 0.24 : 0.52;
         x += Math.sin(angle) * liftOut;
         y += Math.cos(angle) * liftOut;
-        z += this.reducedMotion ? 0.16 : 0.36;
-        rx = -0.18;
+        z += this.reducedMotion ? 0.18 : 0.42;
+        rx = -0.22;
       } else if (absDist <= 4) {
         const falloff = 1 - absDist / 5;
-        const spreadShift = Math.sign(dist) * falloff * (this.reducedMotion ? 0.04 : 0.13);
+        const spreadShift = Math.sign(dist) * falloff * (this.reducedMotion ? 0.04 : 0.14);
         x += Math.cos(angle) * spreadShift;
         y -= Math.sin(angle) * spreadShift;
         z += falloff * 0.03;
