@@ -1082,6 +1082,8 @@ export class WebGLDeckRenderer {
     gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
     gl.uniformMatrix4fv(this.cardLocs.uModel, false, mat4Identity());
     gl.uniform1f(this.cardLocs.uBend, 0);
+    gl.uniform1f(this.cardLocs.uBendX, 0);
+    gl.uniform1f(this.cardLocs.uTwist, 0);
     gl.uniform3fv(this.cardLocs.uLightDir, this.lightDir);
     gl.uniform3fv(this.cardLocs.uEyePos, this.eyePos);
     gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
