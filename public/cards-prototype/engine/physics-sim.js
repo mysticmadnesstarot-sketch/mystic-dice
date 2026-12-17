@@ -17,6 +17,21 @@ function lerpAngle(a, b, t) {
   return a + diff * t;
 }
 
+function smoothstep(u) {
+  const c = clamp(u, 0, 1);
+  return c * c * (3 - 2 * c);
+}
+
+/**
+ * Smooth round-trip envelope: 0 -> 1 over [a, b], holds 1 over [b, c], 1 -> 0 over [c, d].
+ */
+function roundTrip(t, a, b, c, d) {
+  if (t <= a || t >= d) return 0;
+  if (t < b) return smoothstep((t - a) / (b - a));
+  if (t <= c) return 1;
+  return 1 - smoothstep((t - c) / (d - c));
+}
+
 // ---------- Lightweight unit-quaternion helpers for screen-space 3D card inspection ----------
 function quatNormalize(q) {
   const len = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
@@ -191,6 +206,14 @@ export class DeckPhysicsSim {
     this.spreadAssignments = new Map(); // slotIndex -> cardId
     this.cardSpreadLabels = new Map();  // cardId -> slot label
 
+    // Live 3D card preview choreography synced with onboarding overlays (pure visual; never mutates state)
+    this.coachDemo = {
+      scene: null,
+      activeScene: null,
+      elapsed: 0,
+      blend: 0,
+    };
+
     // Time accumulator
     this.time = 0;
 
@@ -238,6 +261,21 @@ export class DeckPhysicsSim {
 
   setReducedMotion(enabled) {
     this.reducedMotion = Boolean(enabled);
+  }
+
+  /**
+   * Drives a pure-visual 3D preview on the real cards matching the active onboarding scene
+   * so readers see the actual deck/cards perform each gesture live. Passing `null` blends
+   * cards immediately and smoothly back to their true resting pose.
+   */
+  setCoachDemo(scene) {
+    const next = scene || null;
+    if (next === this.coachDemo.scene) return;
+    this.coachDemo.scene = next;
+    if (next) {
+      this.coachDemo.activeScene = next;
+      this.coachDemo.elapsed = 0;
+    }
   }
 
   setViewMode(mode) {
@@ -1127,6 +1165,30 @@ export class DeckPhysicsSim {
     this.heldVelocity.x *= Math.pow(0.02, safeDt);
     this.heldVelocity.y *= Math.pow(0.02, safeDt);
 
+    // Advance live onboarding 3D card demo (instant release whenever the reader interacts!)
+    const demoBlocked =
+      this.reducedMotion ||
+      this.shuffleAnim.active ||
+      this.shuffleAnim.liveScrubEnergy > 0.04 ||
+      this.cutPreview.active ||
+      Boolean(this.model.heldCardId) ||
+      this.model.jumperAirIds.length > 0 ||
+      this.inspectOrbit.dragging ||
+      Boolean(this.inspectOrbit.snap);
+    const targetDemoBlend = !demoBlocked && this.coachDemo.scene ? 1 : 0;
+    const demoRate = targetDemoBlend > this.coachDemo.blend ? 9 : 24;
+    this.coachDemo.blend = lerp(this.coachDemo.blend, targetDemoBlend, 1 - Math.exp(-demoRate * safeDt));
+    if (this.coachDemo.blend < 0.005 && !this.coachDemo.scene) {
+      this.coachDemo.blend = 0;
+      this.coachDemo.activeScene = null;
+    }
+    if (this.coachDemo.activeScene) {
+      this.coachDemo.elapsed += safeDt;
+    }
+    const demoScene = this.coachDemo.blend > 0.005 ? this.coachDemo.activeScene : null;
+    const demoW = this.coachDemo.blend;
+    const demoT = this.coachDemo.elapsed;
+
     const followRate = this.reducedMotion ? 26 : 15;
     const alpha = 1 - Math.exp(-followRate * safeDt);
 
@@ -1147,12 +1209,20 @@ export class DeckPhysicsSim {
         (1 - clamp((animP - 0.88) / 0.12, 0, 1))
       : 0;
 
-    const baseDeckX = lerp(deckAnchor.x, handPose.x, this.handLift);
-    const baseDeckY = lerp(deckAnchor.y, handPose.y, this.handLift);
-    const baseDeckZ = lerp(0, handPose.z, this.handLift);
-    const baseDeckRx = lerp(0, handPose.rx || 0, this.handLift);
-    const baseDeckRy = lerp(0, (handPose.ry || 0) * (1 - bridgeLevel), this.handLift);
-    const baseDeckRz = lerp(0, (handPose.rz || 0) * (1 - bridgeLevel), this.handLift);
+    // Live onboarding demo lift for 'rub-lift-set' (deck lifts up, shuffles, sets right back down!)
+    const demoRubT = demoScene === 'rub-lift-set' ? (demoT % 2.4) / 2.4 : 0;
+    const demoRubLift =
+      demoScene === 'rub-lift-set' && this.handLift < 0.15
+        ? roundTrip(demoRubT, 0.02, 0.16, 0.62, 0.84) * demoW * 0.68
+        : 0;
+    const effDeckLift = Math.max(this.handLift, demoRubLift);
+
+    const baseDeckX = lerp(deckAnchor.x, handPose.x, effDeckLift);
+    const baseDeckY = lerp(deckAnchor.y, handPose.y, effDeckLift);
+    const baseDeckZ = lerp(0, handPose.z, effDeckLift);
+    const baseDeckRx = lerp(0, handPose.rx || 0, effDeckLift);
+    const baseDeckRy = lerp(0, (handPose.ry || 0) * (1 - bridgeLevel), effDeckLift);
+    const baseDeckRz = lerp(0, (handPose.rz || 0) * (1 - bridgeLevel), effDeckLift);
 
     // Exact local basis (uX, uY, uZ) for R = Rz(baseDeckRz) * Ry(baseDeckRy) * Rx(baseDeckRx)
     // so every card in the 3/4 rotated & tilted In-Hand stack sits strictly parallel with zero clipping!
@@ -1347,6 +1417,92 @@ export class DeckPhysicsSim {
         }
       }
 
+      // Live onboarding 3D deck demonstrations (synced 1:1 with the animated hand!)
+      if (demoScene && !this.shuffleAnim.active && scrubEnergy <= 0.03) {
+        if (demoScene === 'open-fan-close' && this.handLift < 0.15) {
+          const t = (demoT % 2.2) / 2.2;
+          const fanP = roundTrip(t, 0.06, 0.44, 0.54, 0.90) * demoW;
+          if (fanP > 0.002) {
+            const fp = this.getFanCardPose(i, deckLen);
+            tx = lerp(tx, fp.x, fanP);
+            ty = lerp(ty, fp.y, fanP);
+            tz = lerp(tz, fp.z, fanP) + Math.sin(fanP * Math.PI) * 0.12;
+            trx = lerp(trx, fp.rx, fanP);
+            tryAng = lerpAngle(tryAng, fp.ry, fanP);
+            trz = lerpAngle(trz, fp.rz, fanP);
+            tbend = -Math.sin(fanP * Math.PI) * 0.05;
+          }
+        } else if (demoScene === 'rub-lift-set' && this.handLift < 0.15) {
+          const rubEnv = roundTrip(demoRubT, 0.10, 0.18, 0.56, 0.66) * demoW;
+          if (rubEnv > 0.002) {
+            const cIdx = Math.floor(i / 8);
+            const chunkDir = cIdx % 2 === 0 ? 1 : -1;
+            const wave = Math.sin((demoRubT - 0.10) * Math.PI * 7.5 - cIdx * 0.72);
+            const liftWave = Math.max(0, Math.cos((demoRubT - 0.10) * Math.PI * 7.5 - cIdx * 0.72));
+            ty += wave * rubEnv * 0.46 * chunkDir;
+            tz += rubEnv * (0.12 + liftWave * 0.16) * (cIdx === 0 ? 0.25 : 1);
+            trx += wave * rubEnv * 0.11 * chunkDir;
+            trz += wave * rubEnv * 0.05 * chunkDir;
+            tbend = -liftWave * rubEnv * 0.08;
+          }
+        } else if (demoScene === 'drag-card-return' && this.handLift < 0.15 && i === deckLen - 1) {
+          const t = (demoT % 2.3) / 2.3;
+          const dragP = roundTrip(t, 0.08, 0.46, 0.56, 0.90) * demoW;
+          if (dragP > 0.002) {
+            const liftArc = Math.sin(dragP * Math.PI);
+            ty -= dragP * 2.55;
+            tz += liftArc * 0.58 + dragP * 0.16;
+            trx += liftArc * 0.14;
+            tbend = -liftArc * 0.09;
+          }
+        } else if (demoScene === 'inhand-jumper' && this.handLift > 0.5) {
+          const t = (demoT % 1.25) / 1.25;
+          const cIdx = Math.floor(i / 8);
+          const chunkDir = cIdx % 2 === 0 ? 1 : -1;
+          const wave = Math.sin(t * Math.PI * 4 - cIdx * 0.85) * demoW;
+          tx += wave * 0.26 * chunkDir;
+          ty += Math.cos(t * Math.PI * 4 - cIdx * 0.75) * demoW * 0.42 * chunkDir;
+          tz += Math.abs(wave) * 0.16;
+          trz += wave * 0.09 * chunkDir;
+          // Dedicated preview jumper visibly slips halfway out the side of the deck and tucks back!
+          if (i === Math.floor(deckLen * 0.74)) {
+            const peek = roundTrip(t, 0.24, 0.54, 0.64, 0.92) * demoW;
+            tx += peek * 1.15;
+            ty -= peek * 0.62;
+            tz += peek * 0.32;
+            trz -= peek * 0.42;
+            tbend = -peek * 0.14;
+          }
+        } else if (demoScene === 'inhand-flick' && this.handLift > 0.5 && i === deckLen - 1) {
+          const t = (demoT % 1.7) / 1.7;
+          const flickP = roundTrip(t, 0.14, 0.56, 0.64, 0.88) * demoW;
+          if (flickP > 0.002) {
+            ty -= flickP * 2.25;
+            tz -= flickP * 0.95;
+            trx -= flickP * 0.42;
+            tbend = -flickP * 0.13;
+          }
+        } else if (demoScene === 'tap-deck' && this.handLift < 0.15) {
+          const t = (demoT % 1.7) / 1.7;
+          const hopP = roundTrip(t, 0.22, 0.46, 0.56, 0.84) * demoW;
+          if (hopP > 0.002) {
+            tz += hopP * 0.62;
+            trx += hopP * 0.20;
+            trz -= hopP * 0.14;
+          }
+        } else if (demoScene === 'inhand-bridge') {
+          const t = (demoT % 1.8) / 1.8;
+          const splitP = roundTrip(t, 0.16, 0.44, 0.58, 0.86) * demoW;
+          if (splitP > 0.002) {
+            const halfSide = i < deckLen * 0.5 ? -1 : 1;
+            tx += halfSide * splitP * 0.92;
+            trz += splitP * 0.52;
+            tz += splitP * 0.22;
+            tbend = -splitP * 0.16;
+          }
+        }
+      }
+
       const cardFollow = isBridge ? 1 - Math.exp(-28 * safeDt) : alpha;
       b.x = lerp(b.x, tx, cardFollow);
       b.y = lerp(b.y, ty, cardFollow);
@@ -1382,22 +1538,66 @@ export class DeckPhysicsSim {
       b.bend = lerp(b.bend || 0, 0, alpha);
     }
 
-    // 3. Fanned cards (with subtle corner flex peel when hovered/focused!)
+    // 3. Fanned cards (with subtle corner flex peel when hovered/focused + live onboarding demos!)
     const fanLen = this.model.fannedIds.length;
+    const demoFanPickT = demoScene === 'fan-pick' ? (demoT % 2.0) / 2.0 : 0;
+    const demoFanSweepIdx =
+      demoScene === 'fan-pick'
+        ? lerp(fanLen * 0.22, fanLen * 0.58, smoothstep((demoFanPickT - 0.10) / 0.36))
+        : -1;
+    const demoFanTargetIdx = Math.floor(fanLen * 0.58);
+    const demoFanPullP =
+      demoScene === 'fan-pick' ? roundTrip(demoFanPickT, 0.46, 0.78, 0.84, 0.98) * demoW : 0;
+    const demoFanScoopP =
+      demoScene === 'fan-scoop'
+        ? roundTrip((demoT % 1.9) / 1.9, 0.14, 0.58, 0.66, 0.92) * demoW * 0.72
+        : 0;
+
     for (let i = 0; i < fanLen; i++) {
       const id = this.model.fannedIds[i];
       const b = this.bodies.get(id);
       if (!b) continue;
 
       const pose = this.getFanCardPose(i, fanLen);
-      const isHover = i === this.hoveredFanIndex && !this.reducedMotion;
-      b.x = lerp(b.x, pose.x, alpha);
-      b.y = lerp(b.y, pose.y, alpha);
-      b.z = lerp(b.z, pose.z, alpha);
-      b.rx = lerp(b.rx, pose.rx, alpha);
-      b.ry = lerpAngle(b.ry, pose.ry, alpha);
-      b.rz = lerpAngle(b.rz, pose.rz, alpha);
-      b.bend = lerp(b.bend || 0, isHover ? -0.11 : 0, alpha);
+      let fx = pose.x;
+      let fy = pose.y;
+      let fz = pose.z;
+      let frx = pose.rx;
+      let fry = pose.ry;
+      let frz = pose.rz;
+      let fbend = i === this.hoveredFanIndex && !this.reducedMotion ? -0.11 : 0;
+
+      if (demoScene === 'fan-pick' && this.hoveredFanIndex < 0 && fanLen > 3) {
+        // Gentle ripple wave glides across fanned cards as the hand peeks, then pulls one card down!
+        const distFromWave = Math.abs(i - demoFanSweepIdx);
+        if (demoFanPickT >= 0.08 && demoFanPickT <= 0.55 && distFromWave < 5) {
+          const waveBump = Math.cos((distFromWave / 5) * Math.PI * 0.5) * demoW;
+          fy += waveBump * 0.24;
+          fz += waveBump * 0.22;
+          fbend = Math.min(fbend, -waveBump * 0.09);
+        }
+        if (i === demoFanTargetIdx && demoFanPullP > 0.002) {
+          fy -= demoFanPullP * 1.45;
+          fz += demoFanPullP * 0.48;
+          frz = lerpAngle(frz, 0, demoFanPullP * 0.8);
+          fbend = -demoFanPullP * 0.11;
+        }
+      } else if (demoFanScoopP > 0.002) {
+        const stackZ = CARD_T * 0.5 + i * CARD_T;
+        fx = lerp(fx, deckAnchor.x, demoFanScoopP);
+        fy = lerp(fy, deckAnchor.y, demoFanScoopP);
+        fz = lerp(fz, stackZ, demoFanScoopP) + Math.sin(demoFanScoopP * Math.PI) * 0.10;
+        frz = lerpAngle(frz, b.jitterRz, demoFanScoopP);
+        fbend = -Math.sin(demoFanScoopP * Math.PI) * 0.06;
+      }
+
+      b.x = lerp(b.x, fx, alpha);
+      b.y = lerp(b.y, fy, alpha);
+      b.z = lerp(b.z, fz, alpha);
+      b.rx = lerp(b.rx, frx, alpha);
+      b.ry = lerpAngle(b.ry, fry, alpha);
+      b.rz = lerpAngle(b.rz, frz, alpha);
+      b.bend = lerp(b.bend || 0, fbend, alpha);
     }
 
     // 4. Mid-air jumping & thrown cards (real ballistic flight down onto table!)
@@ -1559,24 +1759,74 @@ export class DeckPhysicsSim {
       }
 
       const isInspected = id === this.inspectedCardId;
+      const isDemoTableCard =
+        !isInspected &&
+        !this.inspectedCardId &&
+        Boolean(demoScene) &&
+        i === orderedTable.length - 1 &&
+        !b.flipping;
+
+      let demoRxAdd = 0;
+      let demoRyAdd = 0;
+      let demoRzAdd = 0;
+      if (isDemoTableCard) {
+        if (demoScene === 'card-flip-double') {
+          const t = (demoT % 2.0) / 2.0;
+          const flipP = roundTrip(t, 0.08, 0.44, 0.54, 0.90) * demoW;
+          demoRyAdd = flipP * Math.PI;
+          flipLift += Math.sin(flipP * Math.PI) * 0.68;
+          flipBend += Math.sin(flipP * Math.PI) * 0.12;
+        } else if (demoScene === 'card-reverse-double') {
+          const t = (demoT % 2.0) / 2.0;
+          const revP = roundTrip(t, 0.08, 0.44, 0.54, 0.90) * demoW;
+          demoRzAdd = revP * Math.PI;
+          flipLift += Math.sin(revP * Math.PI) * 0.30;
+        } else if (demoScene === 'card-tap-hold') {
+          const t = (demoT % 1.7) / 1.7;
+          const hopP = roundTrip(t, 0.22, 0.46, 0.56, 0.84) * demoW;
+          flipLift += hopP * 0.68;
+          demoRxAdd = hopP * 0.26;
+        }
+      }
+
       const targetX = isInspected ? inspectPose.x : b.tableX;
       const targetY = isInspected ? inspectPose.y : b.tableY;
       const targetZ = (isInspected ? inspectPose.z : restingZ) + flipLift;
-      const targetRx = b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0;
-      const targetRy = card.faceUp ? Math.PI : 0;
+      const targetRx = (b.flipping ? Math.sin(b.flipProgress * Math.PI) * 0.14 : 0) + demoRxAdd;
+      const targetRy = (card.faceUp ? Math.PI : 0) + demoRyAdd;
+      const targetRz = card.tableRotation + demoRzAdd;
       const rotAlpha = b.flipping ? 1 - Math.exp(-13 * safeDt) : alpha;
 
       b.x = lerp(b.x, targetX, alpha);
       b.y = lerp(b.y, targetY, alpha);
       b.z = lerp(b.z, targetZ, isInspected ? alpha : rotAlpha);
       if (isInspected) {
-        b.quat = this.inspectOrbit.quat;
+        let finalQuat = this.inspectOrbit.quat;
+        if (demoScene && !this.inspectOrbit.dragging && !this.inspectOrbit.snap) {
+          const tiltRx = inspectPose.rx;
+          if (demoScene === 'card-flip-double') {
+            const t = (demoT % 2.0) / 2.0;
+            const flipP = roundTrip(t, 0.08, 0.44, 0.54, 0.90) * demoW;
+            const qDemo = quatFromAxisAngle(0, Math.cos(tiltRx), Math.sin(tiltRx), flipP * Math.PI);
+            finalQuat = quatNormalize(quatMultiply(qDemo, finalQuat));
+          } else if (demoScene === 'card-reverse-double') {
+            const t = (demoT % 2.0) / 2.0;
+            const revP = roundTrip(t, 0.08, 0.44, 0.54, 0.90) * demoW;
+            const qDemo = quatFromAxisAngle(0, -Math.sin(tiltRx), Math.cos(tiltRx), revP * Math.PI);
+            finalQuat = quatNormalize(quatMultiply(qDemo, finalQuat));
+          } else if (demoScene === 'card-spin') {
+            const t = (demoT % 2.2) / 2.2;
+            const qDemo = quatFromAxisAngle(0, -Math.sin(tiltRx), Math.cos(tiltRx), -t * Math.PI * 2 * demoW);
+            finalQuat = quatNormalize(quatMultiply(qDemo, finalQuat));
+          }
+        }
+        b.quat = finalQuat;
         b.bend = lerp(b.bend || 0, 0, alpha);
       } else {
         b.quat = null;
         b.rx = lerp(b.rx, targetRx, rotAlpha);
         b.ry = lerpAngle(b.ry, targetRy, rotAlpha);
-        b.rz = lerpAngle(b.rz, card.tableRotation, alpha);
+        b.rz = lerpAngle(b.rz, targetRz, alpha);
         b.bend = lerp(b.bend || 0, flipBend, rotAlpha);
       }
     }

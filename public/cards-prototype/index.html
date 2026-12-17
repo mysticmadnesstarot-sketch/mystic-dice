@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=36" />
+    <link rel="stylesheet" href="./styles.css?v=38" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -122,6 +122,17 @@
       <div class="gesture-coach" id="gesture-coach" hidden>
         <div class="coach-anchor" id="coach-anchor" data-anchor="deck">
           <div class="coach-visual" aria-hidden="true">
+            <!-- Tap resting deck to pick up -->
+            <div class="coach-scene" data-scene="tap-deck" hidden>
+              <svg class="coach-svg" viewBox="0 0 200 142" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle class="coach-ripple" cx="100" cy="54" r="16" stroke="currentColor" stroke-width="2.4" />
+                <circle class="coach-ripple coach-ripple-delay" cx="100" cy="54" r="16" stroke="currentColor" stroke-width="1.8" />
+                <g class="coach-hand coach-anim-tap">
+                  <path d="M98 56 V85 C98 88 94 89 92 87 L86 80 C83 77 78 81 81 85 L93 104 C96 109 101 112 107 112 H118 C125 112 130 106 130 99 V83 C130 79 126 76 123 78 V76 C123 72 118 70 115 73 V72 C115 68 110 66 107 69 V56 C107 51 98 51 98 56 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
             <!-- Opening 1: Open fan, close fan (double motion) -->
             <div class="coach-scene" data-scene="open-fan-close" hidden>
               <svg class="coach-svg" viewBox="0 0 230 144" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -298,11 +309,11 @@
               </svg>
             </div>
           </div>
+        </div>
 
-          <div class="onboarding-pill" id="onboarding-pill" role="status" aria-live="polite">
-            <span class="onboard-text" id="onboard-text">Sweep across to fan · Scoop back to stack</span>
-            <span class="onboard-step" id="onboard-step">Ways to begin · 1 of 3</span>
-          </div>
+        <div class="onboarding-pill" id="onboarding-pill" role="status" aria-live="polite">
+          <span class="onboard-text" id="onboard-text">Sweep across to fan · Scoop back to close</span>
+          <span class="onboard-step" id="onboard-step">Ways to begin · 1 of 3</span>
         </div>
       </div>
 
@@ -478,6 +489,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=36"></script>
+    <script type="module" src="./app.js?v=38"></script>
   </body>
 </html>
