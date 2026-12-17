@@ -1,12 +1,12 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=40';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=40';
-import { getSpreadById } from './data/spreads.js?v=40';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=40';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=40';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=40';
-import { DeckGestureController } from './input/gesture-controller.js?v=40';
-import { MotionShakeController } from './input/motion-sensor.js?v=40';
-import { CardAudioEngine } from './audio/card-audio.js?v=40';
+import { loadDeckManifest } from './data/deck-registry.js?v=41';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=41';
+import { getSpreadById } from './data/spreads.js?v=41';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=41';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=41';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=41';
+import { DeckGestureController } from './input/gesture-controller.js?v=41';
+import { MotionShakeController } from './input/motion-sensor.js?v=41';
+import { CardAudioEngine } from './audio/card-audio.js?v=41';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -268,7 +268,7 @@ async function initPrototype() {
             scene: 'card-flip-double',
             anchor: 'inspect',
             text: 'Tap or swipe sideways to flip',
-            stepLabel: `Holding card · ${heldStepsDone + 1} of 4`,
+            stepLabel: `Viewing card · ${heldStepsDone + 1} of 4`,
             twoBeatMs: 4000,
           },
         ];
@@ -279,7 +279,7 @@ async function initPrototype() {
             scene: 'card-reverse-double',
             anchor: 'inspect',
             text: 'Swipe up or down to reverse 180°',
-            stepLabel: `Holding card · ${heldStepsDone + 1} of 4`,
+            stepLabel: `Viewing card · ${heldStepsDone + 1} of 4`,
             twoBeatMs: 4000,
           },
         ];
@@ -290,7 +290,7 @@ async function initPrototype() {
             scene: 'card-spin',
             anchor: 'inspect',
             text: 'Drag in a circle to rotate freely',
-            stepLabel: `Holding card · ${heldStepsDone + 1} of 4`,
+            stepLabel: `Viewing card · ${heldStepsDone + 1} of 4`,
             twoBeatMs: 4400,
           },
         ];
@@ -301,7 +301,7 @@ async function initPrototype() {
             scene: 'set-down',
             anchor: 'setdown',
             text: 'Tap outside the card to put it down',
-            stepLabel: 'Holding card · 4 of 4',
+            stepLabel: 'Viewing card · 4 of 4',
             twoBeatMs: 3400,
           },
         ];
@@ -416,7 +416,7 @@ async function initPrototype() {
         {
           scene: 'card-tap-hold',
           anchor: 'tableCard',
-          text: 'Tap your card to hold & view it',
+          text: 'Tap your card to pick it up & view it',
           stepLabel: 'Table card · 3 of 3',
           twoBeatMs: 3400,
         },
@@ -457,7 +457,7 @@ async function initPrototype() {
           remainingAvenues.push({
             scene: 'tap-deck',
             anchor: 'deck',
-            text: 'Tap deck to hold · Flick a card down',
+            text: 'Tap deck to pick up · Flick a card down',
             stepLabel: 'Remaining path · In Hand',
             twoBeatMs: 3600,
           });
@@ -831,7 +831,7 @@ async function initPrototype() {
       const jumpTag = inspected.jumperOrigin ? ' ★' : '';
       selectionLabel.textContent = inspected.faceUp
         ? `${inspected.name}${orient}${posTag}${jumpTag}`
-        : `Held card${posTag}${orient}${jumpTag}`;
+        : `Face-down card${posTag}${jumpTag}`;
       btnSelHold.textContent = 'Put Down';
       hideToast();
     } else {

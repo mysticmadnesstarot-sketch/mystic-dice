@@ -693,6 +693,36 @@ export class DeckPhysicsSim {
   }
 
   /**
+   * Ensures a falling card (jumper or thrown card) never lands underneath the
+   * footprint where the resting deck will be set back down!
+   */
+  _pushOutsideDeckLandingZone(x, y, minX, maxX, minY, maxY) {
+    const anchor = this.getDeckAnchor();
+    const clearX = CARD_W * 1.2;
+    const clearY = CARD_H * 1.15;
+    const dx = x - anchor.x;
+    const dy = y - anchor.y;
+
+    if (Math.abs(dx) < clearX && Math.abs(dy) < clearY) {
+      // If the card is already clearly off to the left/right side and there's room, keep it on that flank
+      const sideSign = dx >= 0 ? 1 : -1;
+      const sideX = anchor.x + sideSign * (clearX + 0.08);
+      if (Math.abs(dx) > CARD_W * 0.55 && sideX >= minX && sideX <= maxX) {
+        return { x: sideX, y: clamp(y, minY, maxY) };
+      }
+      // Otherwise place it cleanly below the resting deck footprint
+      return {
+        x: clamp(x, minX, maxX),
+        y: clamp(anchor.y - clearY - 0.06, minY, maxY),
+      };
+    }
+    return {
+      x: clamp(x, minX, maxX),
+      y: clamp(y, minY, maxY),
+    };
+  }
+
+  /**
    * Computes a neat open landing spot on the reading cloth for a newly drawn,
    * thrown, or jumped card.
    */
@@ -702,20 +732,19 @@ export class DeckPhysicsSim {
     const padX = CARD_W * 0.68;
     const padY = CARD_H * 0.54;
 
+    const minX = -halfW + padX;
+    const maxX = halfW - padX;
     const minY = boundMinY + padY;
-    const maxY = Math.max(minY + 0.15, Math.min(deckHomeY - CARD_H * 0.9, boundMaxY - padY));
+    const maxY = Math.max(minY + 0.15, Math.min(deckHomeY - CARD_H * 1.16, boundMaxY - padY));
     const readingCenterY = (minY + maxY) * 0.5;
 
     if (isJumper) {
-      // Jumpers scatter organically across the velvet reading area below the deck
+      // Jumpers scatter organically across the velvet reading area, never under the deck spot
       const angleSpread = (Math.random() - 0.5) * 1.65;
       const dist = (isPortrait ? 1.9 : 2.3) + Math.random() * 1.25;
       const rawX = Math.sin(angleSpread) * dist * (isPortrait ? 0.78 : 1.45) + biasX * 1.1;
       const rawY = readingCenterY + (Math.random() - 0.5) * 1.45 + biasY * 0.7;
-      return {
-        x: clamp(rawX, -halfW + padX, halfW - padX),
-        y: clamp(rawY, minY, maxY),
-      };
+      return this._pushOutsideDeckLandingZone(rawX, rawY, minX, maxX, minY, maxY);
     }
 
     const cols = isPortrait ? 3 : 5;
@@ -728,10 +757,7 @@ export class DeckPhysicsSim {
     const rowShift = (row - 0.15) * (isPortrait ? -0.75 : -0.45);
     const baseY = readingCenterY + rowShift + biasY * 0.4 + (Math.random() - 0.5) * 0.12;
 
-    return {
-      x: clamp(baseX, -halfW + padX, halfW - padX),
-      y: clamp(baseY, minY, maxY),
-    };
+    return this._pushOutsideDeckLandingZone(baseX, baseY, minX, maxX, minY, maxY);
   }
 
   placeDrawnCard(cardId, spot = null) {
@@ -778,26 +804,25 @@ export class DeckPhysicsSim {
     }
 
     // On Free Table, flicking in ANY direction from In-Hand sends the card flying cleanly
-    // in that exact direction across the velvet cloth!
+    // in that exact direction across the velvet cloth while always staying clear of the deck's resting spot!
     let landing = spreadSlot;
     if (!landing) {
       const len = Math.hypot(dirX, dirY) || 1;
       const nx = dirX / len;
       const ny = dirY / len;
-      const { halfW, minY: boundMinY, maxY: boundMaxY, isPortrait, deckHomeY } = this.bounds;
+      const { halfW, minY: boundMinY, maxY: boundMaxY, deckHomeY } = this.bounds;
       const padX = CARD_W * 0.68;
       const padY = CARD_H * 0.56;
+      const minX = -halfW + padX;
+      const maxX = halfW - padX;
       const minY = boundMinY + padY;
-      const maxY = Math.max(minY + 0.2, Math.min(deckHomeY - CARD_H * 0.68, boundMaxY - padY));
-      const readingCenterY = (minY + maxY) * 0.5;
+      const maxY = Math.max(minY + 0.2, boundMaxY - padY);
+      const readingCenterY = (minY + Math.min(deckHomeY - CARD_H * 1.15, maxY)) * 0.5;
       const rangeX = Math.max(1.4, halfW - padX - 0.15);
-      const rangeY = Math.max(1.2, (maxY - minY) * 0.48);
+      const rangeY = Math.max(1.2, (maxY - minY) * 0.46);
       const rawX = nx * rangeX * 0.88 + (Math.random() - 0.5) * 0.24;
       const rawY = readingCenterY + ny * rangeY * 0.92 + (Math.random() - 0.5) * 0.22;
-      landing = {
-        x: clamp(rawX, -halfW + padX, halfW - padX),
-        y: clamp(rawY, minY, maxY),
-      };
+      landing = this._pushOutsideDeckLandingZone(rawX, rawY, minX, maxX, minY, maxY);
     }
 
     const flightTime = this.reducedMotion ? 0.25 : 0.48;
@@ -1336,7 +1361,7 @@ export class DeckPhysicsSim {
             const riffleStart = 0.18 + rank * 0.20;
             const riffleU = clamp((animP - riffleStart) / 0.08, 0, 1);
             const ease = riffleU * riffleU * (3 - 2 * riffleU);
-            const preCurl = riffleU === 0 ? -0.18 : -0.18 * (1 - ease);
+            const preCurl = riffleU === 0 ? -0.10 : -0.10 * (1 - ease);
             tx += side * lerp(1.56, 0.74, ease);
             const snapArc = Math.sin(ease * Math.PI) * 0.14;
             tz = lerp(preHalfZ + 0.10 + rank * 0.26, flatInterleavedZ, ease) + snapArc;
@@ -1360,7 +1385,7 @@ export class DeckPhysicsSim {
             trz += turn90;
             // Exact tangent angle & curvature matching Z(X) = -A * X^2 at X = side * d:
             trx += side * Math.atan(2 * A * d);
-            tbend = -A * 1.62;
+            tbend = -A * 1.46;
           } else {
             // Phase 4: Exact Bottom-Up Arch Collapse / Waterfall Cascade!
             const dropStart = 0.64 + rank * 0.22;
@@ -1380,7 +1405,7 @@ export class DeckPhysicsSim {
             tz = flatInterleavedZ + layerSpread + rem * 1.18 + centerDrop;
             trz += turn90 * (1 - turnSmooth);
             trx += side * Math.atan(2 * A * d);
-            tbend = -A * 1.62;
+            tbend = -A * 1.46;
           }
         } else if (this.shuffleAnim.active) {
           // True overhand chunk-peeling along the user's exact swipe axis (ax, ay)!
@@ -1413,7 +1438,7 @@ export class DeckPhysicsSim {
               trx += chunkSign * ay * outCurve * 0.14;
               tryAng += -chunkSign * ax * outCurve * 0.15;
               trz += chunkSign * outCurve * 0.06;
-              tbend = -outCurve * (0.09 + intensity * 0.07);
+              tbend = -outCurve * (0.032 + intensity * 0.028);
             }
           }
           if (isAggro) {
@@ -1444,7 +1469,7 @@ export class DeckPhysicsSim {
           trx += ay * alongShift * 0.16;
           tryAng += -ax * alongShift * 0.15;
           trz += (signedSlide * 0.07 + peelWave * scrubEnergy * 0.08) * chunkDir;
-          tbend = -liftWave * scrubEnergy * 0.12;
+          tbend = -liftWave * scrubEnergy * 0.042;
 
           if (scrubEnergy > 0.5) {
             const agg = scrubEnergy - 0.5;
@@ -1468,7 +1493,7 @@ export class DeckPhysicsSim {
             trx = lerp(trx, fp.rx, fanP);
             tryAng = lerpAngle(tryAng, fp.ry, fanP);
             trz = lerpAngle(trz, fp.rz, fanP);
-            tbend = -Math.sin(fanP * Math.PI) * 0.05;
+            tbend = -Math.sin(fanP * Math.PI) * 0.02;
           }
         } else if (demoScene === 'rub-lift-set' && this.handLift < 0.15) {
           const rubEnv = roundTrip(demoRubT, 0.10, 0.18, 0.56, 0.66) * demoW;
@@ -1481,7 +1506,7 @@ export class DeckPhysicsSim {
             tz += rubEnv * (0.12 + liftWave * 0.16) * (cIdx === 0 ? 0.25 : 1);
             trx += wave * rubEnv * 0.11 * chunkDir;
             trz += wave * rubEnv * 0.05 * chunkDir;
-            tbend = -liftWave * rubEnv * 0.08;
+            tbend = -liftWave * rubEnv * 0.03;
           }
         } else if (demoScene === 'drag-card-return' && this.handLift < 0.15 && i === deckLen - 1) {
           const t = (demoT % 2.3) / 2.3;
@@ -1491,7 +1516,7 @@ export class DeckPhysicsSim {
             ty -= dragP * 2.55;
             tz += liftArc * 0.58 + dragP * 0.16;
             trx += liftArc * 0.14;
-            tbend = -liftArc * 0.09;
+            tbend = -liftArc * 0.032;
           }
         } else if (demoScene === 'inhand-jumper' && this.handLift > 0.5) {
           const t = (demoT % 1.25) / 1.25;
@@ -1509,7 +1534,7 @@ export class DeckPhysicsSim {
             ty -= peek * 0.62;
             tz += peek * 0.32;
             trz -= peek * 0.42;
-            tbend = -peek * 0.14;
+            tbend = -peek * 0.048;
           }
         } else if (demoScene === 'inhand-flick' && this.handLift > 0.5 && i === deckLen - 1) {
           const t = (demoT % 1.7) / 1.7;
@@ -1518,7 +1543,7 @@ export class DeckPhysicsSim {
             ty -= flickP * 2.25;
             tz -= flickP * 0.95;
             trx -= flickP * 0.42;
-            tbend = -flickP * 0.13;
+            tbend = -flickP * 0.045;
           }
         } else if (demoScene === 'tap-deck' && this.handLift < 0.15) {
           const t = (demoT % 1.7) / 1.7;
@@ -1536,7 +1561,7 @@ export class DeckPhysicsSim {
             tx += halfSide * splitP * 0.92;
             trz += splitP * 0.52;
             tz += splitP * 0.22;
-            tbend = -splitP * 0.16;
+            tbend = -splitP * 0.075;
           }
         }
       }
@@ -1605,7 +1630,7 @@ export class DeckPhysicsSim {
       let frx = pose.rx;
       let fry = pose.ry;
       let frz = pose.rz;
-      let fbend = i === this.hoveredFanIndex && !this.reducedMotion ? -0.11 : 0;
+      let fbend = i === this.hoveredFanIndex && !this.reducedMotion ? -0.04 : 0;
 
       if (demoScene === 'fan-pick' && this.hoveredFanIndex < 0 && fanLen > 3) {
         // Gentle ripple wave glides across fanned cards as the hand peeks, then pulls one card down!
@@ -1614,13 +1639,13 @@ export class DeckPhysicsSim {
           const waveBump = Math.cos((distFromWave / 5) * Math.PI * 0.5) * demoW;
           fy += waveBump * 0.24;
           fz += waveBump * 0.22;
-          fbend = Math.min(fbend, -waveBump * 0.09);
+          fbend = Math.min(fbend, -waveBump * 0.035);
         }
         if (i === demoFanTargetIdx && demoFanPullP > 0.002) {
           fy -= demoFanPullP * 1.45;
           fz += demoFanPullP * 0.48;
           frz = lerpAngle(frz, 0, demoFanPullP * 0.8);
-          fbend = -demoFanPullP * 0.11;
+          fbend = -demoFanPullP * 0.04;
         }
       } else if (demoFanScoopP > 0.002) {
         const stackZ = CARD_T * 0.5 + i * CARD_T;
@@ -1628,7 +1653,7 @@ export class DeckPhysicsSim {
         fy = lerp(fy, deckAnchor.y, demoFanScoopP);
         fz = lerp(fz, stackZ, demoFanScoopP) + Math.sin(demoFanScoopP * Math.PI) * 0.10;
         frz = lerpAngle(frz, b.jitterRz, demoFanScoopP);
-        fbend = -Math.sin(demoFanScoopP * Math.PI) * 0.06;
+        fbend = -Math.sin(demoFanScoopP * Math.PI) * 0.025;
       }
 
       b.x = lerp(b.x, fx, alpha);
@@ -1683,8 +1708,8 @@ export class DeckPhysicsSim {
         b.rx += j.spinX * safeDt;
         b.ry += j.spinY * safeDt;
         b.rz += j.spinZ * safeDt;
-        // Subtle air-resistance flex while airborne
-        b.bend = lerp(b.bend || 0, this.reducedMotion ? 0 : -0.12, Math.min(1, safeDt * 12));
+        // Crisp thick-cardstock whisper of air flex while airborne
+        b.bend = lerp(b.bend || 0, this.reducedMotion ? 0 : -0.04, Math.min(1, safeDt * 12));
       } else {
         if (j.spreadTarget) {
           b.x = lerp(b.x, j.spreadTarget.x, Math.min(1, safeDt * 10));
@@ -1711,8 +1736,21 @@ export class DeckPhysicsSim {
           j.bounces = Math.max(j.bounces, 1);
           const speedSq = b.vx * b.vx + b.vy * b.vy;
           if (speedSq < 0.05 || j.age >= j.maxAge) {
-            b.tableX = j.spreadTarget ? j.spreadTarget.x : clamp(b.x, wallMinX, wallMaxX);
-            b.tableY = j.spreadTarget ? j.spreadTarget.y : clamp(b.y, wallMinY, wallMaxY);
+            if (j.spreadTarget) {
+              b.tableX = j.spreadTarget.x;
+              b.tableY = j.spreadTarget.y;
+            } else {
+              const safeSpot = this._pushOutsideDeckLandingZone(
+                b.x,
+                b.y,
+                wallMinX,
+                wallMaxX,
+                wallMinY,
+                wallMaxY
+              );
+              b.tableX = safeSpot.x;
+              b.tableY = safeSpot.y;
+            }
             b.rx = 0;
             b.ry = j.finalRy;
             b.rz = j.finalRz;
@@ -1745,9 +1783,9 @@ export class DeckPhysicsSim {
         b.rx = lerp(b.rx, targetRx, heldAlpha);
         b.ry = lerpAngle(b.ry, targetRy, heldAlpha);
         b.rz = lerpAngle(b.rz, card.tableRotation, heldAlpha);
-        // Subtle paper flex responding to drag speed
+        // Rigid heavy-stock drag whisper
         const dragSpeed = Math.hypot(this.heldVelocity.x, this.heldVelocity.y);
-        const dragFlex = this.reducedMotion ? 0 : -clamp(dragSpeed * 0.24, 0, 0.11);
+        const dragFlex = this.reducedMotion ? 0 : -clamp(dragSpeed * 0.09, 0, 0.036);
         b.bend = lerp(b.bend || 0, dragFlex, heldAlpha);
       }
     }
@@ -1821,13 +1859,13 @@ export class DeckPhysicsSim {
           flipShiftY = localRollX * sinR;
 
           if (!this.reducedMotion) {
-            // Card bows & peels diagonally at the lifted corner while the planted side resists against the velvet
+            // Crisp thick tarot cardstock gives just a subtle, rigid bend & corner tension as it peels off the felt
             const peelEnv = Math.sin(clamp(p / 0.84, 0, 1) * Math.PI);
             const startFaceSign = b.flipStartRy === 0 ? -1 : 1;
-            flipBendX = startFaceSign * peelEnv * 0.24;
-            flipTwist = startFaceSign * dir * peelEnv * 0.19;
-            flipBend = startFaceSign * peelEnv * 0.06;
-            flipRx = sinT * 0.10;
+            flipBendX = startFaceSign * peelEnv * 0.075;
+            flipTwist = startFaceSign * dir * peelEnv * 0.055;
+            flipBend = startFaceSign * peelEnv * 0.02;
+            flipRx = sinT * 0.07;
           }
         }
       }
@@ -1870,9 +1908,9 @@ export class DeckPhysicsSim {
           demoRyAdd = theta;
           flipLift += CARD_W * 0.5 * sinT + 0.02 * sinT;
           const faceSign = card.faceUp ? 1 : -1;
-          flipBendX += faceSign * sinT * 0.22;
-          flipTwist += faceSign * sinT * 0.16;
-          demoRxAdd += sinT * 0.09;
+          flipBendX += faceSign * sinT * 0.072;
+          flipTwist += faceSign * sinT * 0.052;
+          demoRxAdd += sinT * 0.065;
         } else if (demoScene === 'card-reverse-double') {
           const t = (demoT % 2.0) / 2.0;
           const revP = roundTrip(t, 0.08, 0.44, 0.54, 0.90) * demoW;
@@ -1890,7 +1928,7 @@ export class DeckPhysicsSim {
           demoShiftX = moveDir * arrP * 1.55;
           demoShiftY = -arrP * 0.35;
           flipLift += Math.sin(arrP * Math.PI) * 0.46 + arrP * 0.14;
-          flipBend -= Math.sin(arrP * Math.PI) * 0.08;
+          flipBend -= Math.sin(arrP * Math.PI) * 0.03;
         }
       }
 
