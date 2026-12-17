@@ -1178,9 +1178,16 @@ export class DeckGestureController {
       return;
     }
 
-    // 0b. Double-tap on empty velvet cloth -> toggle between Wide Spread & Close Reading zoom!
+    // 0b. Tap empty velvet cloth:
+    //     - If deck is fanned -> close the fan cleanly back into a stack
+    //     - Otherwise double-tap -> toggle between Wide Spread & Close Reading zoom
     if (g.kind === 'pan-table') {
       if ((g.travelPx || 0) < 14) {
+        if (this.model.isFanned) {
+          this.lastClothTapTs = 0;
+          this.actions.toggleFan(false);
+          return;
+        }
         const now = performance.now();
         if (now - this.lastClothTapTs < 340) {
           this.lastClothTapTs = 0;
