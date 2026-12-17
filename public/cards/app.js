@@ -1,14 +1,14 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=51';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=51';
-import { getSpreadById } from './data/spreads.js?v=51';
-import { getCardMeaning } from './data/rws-meanings.js?v=51';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=51';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=51';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=51';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=51';
-import { DeckGestureController } from './input/gesture-controller.js?v=51';
-import { MotionShakeController } from './input/motion-sensor.js?v=51';
-import { CardAudioEngine } from './audio/card-audio.js?v=51';
+import { loadDeckManifest } from './data/deck-registry.js?v=52';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=52';
+import { getSpreadById } from './data/spreads.js?v=52';
+import { getCardMeaning } from './data/rws-meanings.js?v=52';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=52';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=52';
+import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=52';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=52';
+import { DeckGestureController } from './input/gesture-controller.js?v=52';
+import { MotionShakeController } from './input/motion-sensor.js?v=52';
+import { CardAudioEngine } from './audio/card-audio.js?v=52';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -789,6 +789,10 @@ async function initTarotCards() {
         scheduleAdvanceAfterShuffle(1000);
       }
       updateHud();
+    },
+
+    onCutSeamOpen() {
+      audio.playCardSlide(0.38);
     },
 
     onCutDepthPreview() {

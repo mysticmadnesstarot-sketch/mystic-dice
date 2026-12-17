@@ -359,21 +359,31 @@ export class DeckGestureController {
         cutPullX: 0,
       };
 
-      // Press & hold (~220ms) on the resting deck opens the live 3D depth-cut seam!
+      // Deliberate press & hold (~480ms) on the resting deck cracks open the live 3D depth-cut seam,
+      // keeping a clean separation from an instant sideways sweep to fan!
       if (canLiveCut) {
         this._clearHoldCutTimer();
         this.holdCutTimer = setTimeout(() => {
           if (this.gesture && this.gesture.kind === 'table-deck-pending') {
             this.gesture.kind = 'live-depth-cut';
+            this.gesture.cutStartX = this.gesture.lastX;
             this.gesture.cutStartY = this.gesture.lastY;
             const total = this.model.deckIds.length;
             const initialSplit = Math.max(1, Math.min(total - 1, Math.round(total * 0.5)));
             this.gesture.cutSplitIndex = initialSplit;
             this.sim.setCutPreview({ active: true, splitIndex: initialSplit, pullX: 0 });
+            if (typeof this.actions.onCutSeamOpen === 'function') {
+              this.actions.onCutSeamOpen(initialSplit, total);
+            }
             this.actions.onCutDepthPreview(initialSplit, total);
+            try {
+              if (navigator.vibrate) navigator.vibrate(16);
+            } catch {
+              // ignore if unsupported
+            }
             this.canvas.style.cursor = 'ns-resize';
           }
-        }, 220);
+        }, 480);
       }
     }
   }
@@ -571,11 +581,11 @@ export class DeckGestureController {
       const total = this.model.deckIds.length;
       if (total < 2) return;
       const dy = e.clientY - g.cutStartY;
-      const dx = e.clientX - g.startX;
+      const dx = e.clientX - (g.cutStartX ?? g.startX);
       // Sliding down grabs deeper (fewer cards in bottom, larger top grab); sliding up grabs thinner top!
       const deltaCards = Math.round((dy / 140) * total);
       const splitIndex = Math.max(1, Math.min(total - 1, Math.round(total * 0.5) - deltaCards));
-      const pullX = Math.abs(dx) > 22 ? Math.max(-1.6, Math.min(1.6, dx / 75)) : 0;
+      const pullX = Math.abs(dx) > 18 ? Math.max(-1.6, Math.min(1.6, dx / 72)) : 0;
 
       g.cutSplitIndex = splitIndex;
       g.cutPullX = pullX;
@@ -691,9 +701,8 @@ export class DeckGestureController {
         g.lastDirX = dirX;
       }
 
-      if (distTotal > 14 || g.travelPx > 18) {
+      if (distTotal > 12 || g.travelPx > 16) {
         this._clearHoldCutTimer();
-        const elapsed = now - g.startTs;
         const canRibbonSpread =
           g.sourceZone === CARD_ZONES.IN_DECK &&
           !this.model.isCutOpen &&
@@ -701,10 +710,11 @@ export class DeckGestureController {
         const isHorizontalSweep =
           canRibbonSpread &&
           g.reversals === 0 &&
-          Math.abs(dxTotal) > Math.abs(dyTotal) * 1.75 &&
-          Math.abs(dyTotal) < 38;
+          Math.abs(dxTotal) > Math.abs(dyTotal) * 1.45 &&
+          Math.abs(dyTotal) < 42;
 
-        if (isHorizontalSweep && Math.abs(dxTotal) >= 72 && elapsed < 360) {
+        // Instant sideways sweep (fast or gentle) immediately spreads the 3D ribbon fan!
+        if (isHorizontalSweep && Math.abs(dxTotal) >= 48) {
           this.gesture = null;
           this.primaryId = null;
           this.canvas.style.cursor = 'default';
@@ -759,8 +769,8 @@ export class DeckGestureController {
           return;
         }
 
-        // Wait briefly during fast horizontal sweep so fan can finish opening
-        if (isHorizontalSweep && elapsed < 220) {
+        // Let sideways sweeps finish opening the fan without accidentally drawing a card
+        if (isHorizontalSweep) {
           return;
         }
 
@@ -1203,12 +1213,11 @@ export class DeckGestureController {
     // 1. Live 3D Depth-Cut release
     if (g.kind === 'live-depth-cut') {
       const splitIndex = g.cutSplitIndex;
-      const pulledSideways = Math.abs(dxTotal) > 46;
+      const cutDx = e.clientX - (g.cutStartX ?? g.startX);
+      const pulledSideways = Math.abs(cutDx) > 44;
       this.sim.clearCutPreview();
       if (pulledSideways) {
         this.actions.cutAtIndex(splitIndex);
-      } else {
-        this.actions.nudgeHint('Cut cancelled — hold deck, slide up/down for depth, then pull sideways to split.');
       }
       return;
     }
@@ -1300,18 +1309,16 @@ export class DeckGestureController {
       return;
     }
 
-    // 4. Table deck tap / double-tap / fast horizontal ribbon-spread sweep
+    // 4. Table deck tap / double-tap / horizontal ribbon-spread sweep
     if (g.kind === 'table-deck-pending') {
-      const elapsed = Math.max(16, performance.now() - g.startTs);
       const canRibbonSpread =
         g.sourceZone === CARD_ZONES.IN_DECK &&
         !this.model.isCutOpen &&
         this.model.deckIds.length >= 2;
       if (
         canRibbonSpread &&
-        Math.abs(dxTotal) > 62 &&
-        Math.abs(dxTotal) > Math.abs(dyTotal) * 1.65 &&
-        elapsed < 340
+        Math.abs(dxTotal) > 42 &&
+        Math.abs(dxTotal) > Math.abs(dyTotal) * 1.45
       ) {
         this.actions.toggleFan(true);
         return;
