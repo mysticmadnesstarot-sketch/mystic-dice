@@ -277,7 +277,7 @@ async function initTarotCards() {
   }
 
   const DECK_STORAGE_KEY = 'mm_tarot_deck_v1';
-  const ALLOWED_DECK_IDS = new Set(['jtow-2e', 'rws-1909', 'placeholder']);
+  const ALLOWED_DECK_IDS = new Set(['jtow-2e', 'jtow-pocket', 'rws-1909', 'placeholder']);
   let requestedDeckId = 'jtow-2e';
   try {
     const qpDeck = new URLSearchParams(window.location.search).get('deck');
@@ -1312,7 +1312,7 @@ async function initTarotCards() {
     const deckLabel =
       (deckManifest && deckManifest.name) || 'Rider-Waite-Smith';
     const metaParts = [];
-    if (meaning.archetype && activeDeckId === 'jtow-2e') {
+    if (meaning.archetype && activeDeckId.startsWith('jtow-')) {
       metaParts.push(meaning.archetype);
     }
     metaParts.push(arcanaLabel);
