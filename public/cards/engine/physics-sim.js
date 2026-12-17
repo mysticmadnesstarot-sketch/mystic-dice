@@ -960,7 +960,13 @@ export class DeckPhysicsSim {
     this.heldVelocity.y = clampedY - this.heldTarget.y;
     this.heldTarget.x = clampedX;
     this.heldTarget.y = clampedY;
-    this.heldTarget.z = z;
+    // Carry the card over the resting deck, not through it: near the deck, lift it
+    // clear of the stack's full height (a full deck stands taller than the usual carry height).
+    const nearDeck =
+      Math.abs(clampedX - this.bounds.deckHomeX) < CARD_W * 1.15 &&
+      Math.abs(clampedY - this.bounds.deckHomeY) < CARD_H * 1.1;
+    const deckTop = this.model.deckIds.length * CARD_T;
+    this.heldTarget.z = nearDeck ? Math.max(z, deckTop + 0.22) : z;
   }
 
   commitHeldDropPosition(cardId) {
