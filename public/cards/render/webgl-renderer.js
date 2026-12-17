@@ -177,6 +177,7 @@ const VERT_SRC = `
   uniform mat4 uModel;
   uniform mat4 uViewProj;
   uniform float uBend;
+  uniform vec2 uHalf; // half card width/height, so bends fit every deck size
   uniform float uBendX;
   uniform float uTwist;
 
@@ -187,24 +188,24 @@ const VERT_SRC = `
   void main() {
     vec3 pos = aPos;
     vec3 norm = aNormal;
-    float nx = pos.x / 0.7;
-    float ny = pos.y / 1.2;
+    float nx = pos.x / uHalf.x;
+    float ny = pos.y / uHalf.y;
     float dzdx = 0.0;
     float dzdy = 0.0;
 
     if (abs(uBend) > 0.0005) {
       pos.z += uBend * (ny * ny);
-      dzdy += (2.0 * uBend * ny) / 1.2;
+      dzdy += (2.0 * uBend * ny) / uHalf.y;
     }
     if (abs(uBendX) > 0.0005) {
       // Zero at both outer edges (nx = +-1) so a grounded edge kisses the table while the card bows!
       pos.z += uBendX * (nx * nx - 1.0);
-      dzdx += (2.0 * uBendX * nx) / 0.7;
+      dzdx += (2.0 * uBendX * nx) / uHalf.x;
     }
     if (abs(uTwist) > 0.0005) {
       pos.z += uTwist * nx * ny;
-      dzdx += (uTwist * ny) / 0.7;
-      dzdy += (uTwist * nx) / 1.2;
+      dzdx += (uTwist * ny) / uHalf.x;
+      dzdy += (uTwist * nx) / uHalf.y;
     }
     if (abs(norm.z) > 0.5 && (abs(dzdx) > 0.0001 || abs(dzdy) > 0.0001)) {
       norm = normalize(vec3(-dzdx * norm.z, -dzdy * norm.z, norm.z));
@@ -547,6 +548,7 @@ export class WebGLDeckRenderer {
       uModel: gl.getUniformLocation(this.cardProg, 'uModel'),
       uViewProj: gl.getUniformLocation(this.cardProg, 'uViewProj'),
       uBend: gl.getUniformLocation(this.cardProg, 'uBend'),
+      uHalf: gl.getUniformLocation(this.cardProg, 'uHalf'),
       uBendX: gl.getUniformLocation(this.cardProg, 'uBendX'),
       uTwist: gl.getUniformLocation(this.cardProg, 'uTwist'),
       uTex: gl.getUniformLocation(this.cardProg, 'uTex'),
@@ -1292,6 +1294,7 @@ export class WebGLDeckRenderer {
 
     // 1. Draw velvet reading cloth table
     gl.useProgram(this.cardProg);
+    gl.uniform2f(this.cardLocs.uHalf, CARD_W * 0.5, CARD_H * 0.5);
     this._bindCardAttributes(this.tableVbo);
     gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
     gl.uniformMatrix4fv(this.cardLocs.uModel, false, mat4Identity());
@@ -1417,6 +1420,7 @@ export class WebGLDeckRenderer {
 
     // 3. Draw all 78 3D cards with true depth buffer & gilded cardstock edges
     gl.useProgram(this.cardProg);
+    gl.uniform2f(this.cardLocs.uHalf, CARD_W * 0.5, CARD_H * 0.5);
     this._bindCardAttributes(this.cardVbo);
     gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
     gl.uniform3fv(this.cardLocs.uLightDir, this.lightDir);
