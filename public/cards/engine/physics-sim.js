@@ -1353,6 +1353,9 @@ export class DeckPhysicsSim {
     const uzX = cz * sy * cx + sz * sx,   uzY = sz * sy * cx - cz * sx,   uzZ = cy * cx;
     const cosRx = cx;
 
+    // Track which cards were already in the deck last frame, so newly returned ones can glide in.
+    const prevDeck = this._deckIdSet || new Set(this.model.deckIds);
+    const nextDeck = new Set();
     for (let i = 0; i < deckLen; i++) {
       const id = this.model.deckIds[i];
       const b = this.bodies.get(id);
@@ -1621,16 +1624,36 @@ export class DeckPhysicsSim {
       }
 
       const cardFollow = isBridge ? 1 - Math.exp(-28 * safeDt) : alpha;
+
+      // A card sliding back into the resting deck travels flat and above the whole stack,
+      // and only settles down onto its spot once it's lined up, so it never cuts through
+      // the cards already there.
+      let rotFollow = cardFollow;
+      if (!prevDeck.has(id)) b.arrivingToDeck = true;
+      nextDeck.add(id);
+      if (b.arrivingToDeck) {
+        const away = Math.hypot(b.x - tx, b.y - ty);
+        if (isBridge || effDeckLift > 0.05 || away < CARD_W * 0.06) {
+          b.arrivingToDeck = false;
+        } else {
+          tz = Math.max(tz, deckLen * CARD_T + 0.14);
+          tbend = 0;
+          rotFollow = Math.max(cardFollow, 1 - Math.exp(-16 * safeDt));
+        }
+      }
+
       b.x = lerp(b.x, tx, cardFollow);
       b.y = lerp(b.y, ty, cardFollow);
       b.z = lerp(b.z, tz, cardFollow);
-      b.rx = lerp(b.rx, trx, cardFollow);
-      b.ry = lerpAngle(b.ry, tryAng, cardFollow);
+      b.rx = lerp(b.rx, trx, rotFollow);
+      b.ry = lerpAngle(b.ry, tryAng, rotFollow);
       b.rz = lerpAngle(b.rz, trz, cardFollow);
-      b.bend = lerp(b.bend || 0, tbend, cardFollow);
-      b.bendX = lerp(b.bendX || 0, 0, cardFollow);
-      b.twist = lerp(b.twist || 0, 0, cardFollow);
+      b.bend = lerp(b.bend || 0, tbend, rotFollow);
+      b.bendX = lerp(b.bendX || 0, 0, rotFollow);
+      b.twist = lerp(b.twist || 0, 0, rotFollow);
     }
+
+    this._deckIdSet = nextDeck;
 
     // 2. Cut pile (right-side split packet)
     const cutAnchor = this.getCutPileAnchor();
