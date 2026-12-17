@@ -55,10 +55,11 @@ export function renderDeckShop(el, deckId, baseUrl = '') {
   const p = cfg.product && PRODUCTS[cfg.product];
   let html = '';
   if (p) {
-    const shots = cfg.gallery.length ? cfg.gallery.map((g) => (g.startsWith('/') ? g : baseUrl + g)) : [p.img];
+    const shots = cfg.gallery.map((g) => (g.startsWith('/') ? g : baseUrl + g));
     html +=
-      `<div class="ds-head"><h3>${esc(p.title)}</h3><a class="ds-buy" href="${esc(p.href)}" target="_blank" rel="noopener">View in shop</a></div>` +
+      `<div class="ds-head"><h3>Hold the real deck</h3></div>` +
       `<div class="ds-row ds-gallery">` +
+      card(p) +
       shots.map((src) => `<a class="ds-shot" href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('') +
       `<div class="ds-more-label">More from our shop</div>` +
       cfg.more.map((k) => PRODUCTS[k]).filter(Boolean).map(card).join('') +
