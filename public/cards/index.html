@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=47" />
+    <link rel="stylesheet" href="./styles.css?v=48" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -267,14 +267,21 @@
 
       <div class="toast-hint faded" id="toast-hint" role="status" aria-live="polite"></div>
 
-      <section class="selection-bar" id="selection-bar" hidden aria-label="Picked-up card controls">
-        <span class="selection-label" id="selection-label">Card</span>
-        <div class="selection-actions">
-          <button type="button" class="mini-btn" id="btn-sel-meaning" hidden aria-haspopup="dialog" aria-controls="meaning-sheet">Meaning</button>
-          <button type="button" class="mini-btn" id="btn-sel-cross" aria-label="Cross card 90 degrees" title="Cross 90° (X)">90°</button>
-          <button type="button" class="mini-btn" id="btn-sel-hold">Put Down</button>
-        </div>
-      </section>
+      <button
+        type="button"
+        class="selection-bar"
+        id="selection-bar"
+        hidden
+        aria-haspopup="dialog"
+        aria-controls="meaning-sheet"
+        aria-label="Open card meaning"
+      >
+        <span class="selection-bar-head">
+          <span class="selection-label" id="selection-label">Card</span>
+          <span class="selection-cta" aria-hidden="true">Meaning ›</span>
+        </span>
+        <span class="selection-summary" id="selection-summary"></span>
+      </button>
 
       <!-- Free Card Meaning Drawer (no AI, no limit; always labeled "Meaning") -->
       <div class="sheet-backdrop" id="meaning-backdrop" hidden>
@@ -575,6 +582,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=47"></script>
+    <script type="module" src="./app.js?v=48"></script>
   </body>
 </html>

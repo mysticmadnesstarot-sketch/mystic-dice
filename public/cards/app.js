@@ -1,14 +1,14 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=47';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=47';
-import { getSpreadById } from './data/spreads.js?v=47';
-import { getCardMeaning } from './data/rws-meanings.js?v=47';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=47';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=47';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=47';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=47';
-import { DeckGestureController } from './input/gesture-controller.js?v=47';
-import { MotionShakeController } from './input/motion-sensor.js?v=47';
-import { CardAudioEngine } from './audio/card-audio.js?v=47';
+import { loadDeckManifest } from './data/deck-registry.js?v=48';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=48';
+import { getSpreadById } from './data/spreads.js?v=48';
+import { getCardMeaning } from './data/rws-meanings.js?v=48';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=48';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=48';
+import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=48';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=48';
+import { DeckGestureController } from './input/gesture-controller.js?v=48';
+import { MotionShakeController } from './input/motion-sensor.js?v=48';
+import { CardAudioEngine } from './audio/card-audio.js?v=48';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -32,6 +32,7 @@ async function initTarotCards() {
   const toastEl = document.getElementById('toast-hint');
   const selectionBar = document.getElementById('selection-bar');
   const selectionLabel = document.getElementById('selection-label');
+  const selectionSummary = document.getElementById('selection-summary');
 
   const fabCluster = document.getElementById('fab-cluster');
   const btnActiveSpread = document.getElementById('btn-active-spread');
@@ -89,10 +90,6 @@ async function initTarotCards() {
   const coachScenes = Array.from(gestureCoach.querySelectorAll('.coach-scene'));
   const onboardLine1 = document.getElementById('onboard-line-1');
   const onboardLine2 = document.getElementById('onboard-line-2');
-
-  const btnSelMeaning = document.getElementById('btn-sel-meaning');
-  const btnSelHold = document.getElementById('btn-sel-hold');
-  const btnSelCross = document.getElementById('btn-sel-cross');
 
   // Free Card Meaning Drawer
   const meaningBackdrop = document.getElementById('meaning-backdrop');
@@ -556,20 +553,20 @@ async function initTarotCards() {
       : 'Gather table cards back into deck (G) — hold for Reset';
 
     const inspected = sim.isInspectingCard ? model.getCard(sim.inspectedCardId) : null;
-    if (inspected && inspected.zone === CARD_ZONES.ON_TABLE) {
+    if (inspected && inspected.zone === CARD_ZONES.ON_TABLE && inspected.faceUp) {
       selectionBar.hidden = false;
       const posLabel = sim.getCardSpreadLabel(inspected.id);
       const posTag = posLabel ? ` · ${posLabel}` : '';
-      const orient = inspected.faceUp ? (inspected.reversed ? ' · Reversed' : '') : ' · Face-down';
+      const orient = inspected.reversed ? ' · Reversed' : '';
       const jumpTag = inspected.jumperOrigin ? ' ★' : '';
-      selectionLabel.textContent = inspected.faceUp
-        ? `${inspected.name}${orient}${posTag}${jumpTag}`
-        : `Face-down card${posTag}${jumpTag}`;
-      btnSelMeaning.hidden = !inspected.faceUp;
-      btnSelHold.textContent = 'Put Down';
+      selectionLabel.textContent = `${inspected.name}${orient}${posTag}${jumpTag}`;
+      const meaning = getCardMeaning(inspected);
+      const kws = meaning ? (inspected.reversed ? meaning.keywordsRev : meaning.keywordsUp) : null;
+      selectionSummary.textContent = Array.isArray(kws) && kws.length ? kws.join(' · ') : '';
+      selectionBar.setAttribute('aria-label', `${inspected.name}${orient} — open meaning`);
     } else {
       selectionBar.hidden = true;
-      btnSelMeaning.hidden = true;
+      selectionSummary.textContent = '';
     }
 
     updateOnboardingUi();
@@ -1927,7 +1924,7 @@ async function initTarotCards() {
     if (e.target === readingBackdrop) closeTableReading();
   });
 
-  btnSelMeaning.addEventListener('click', () => {
+  selectionBar.addEventListener('click', () => {
     const id = sim.inspectedCardId || model.selectedCardId;
     if (id) openCardMeaning(id, { fromReading: false });
   });
@@ -1946,16 +1943,6 @@ async function initTarotCards() {
   tabOrientRev.addEventListener('click', () => {
     activeMeaningReversedTab = true;
     renderCardMeaningView();
-  });
-
-  btnSelHold.addEventListener('click', () => {
-    if (sim.isInspectingCard) {
-      actions.inspectCard(null);
-    }
-  });
-  btnSelCross.addEventListener('click', () => {
-    const id = sim.inspectedCardId || model.selectedCardId;
-    if (id) actions.crossCard90(id);
   });
 
   const setSettingsOpen = (open) => {
