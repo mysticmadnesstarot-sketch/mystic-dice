@@ -256,28 +256,39 @@ const FRAG_SRC = `
     vec3 warmTint = vec3(1.04, 0.99, 0.92);
     vec3 lit = base.rgb * (ambient + diff * 0.52 * warmTint) + vec3(1.0, 0.93, 0.78) * spec;
 
-    // 1. Glossy clear/black Spot UV layer (e.g. matte obsidian card back + glossy Cheshire Cat & mushrooms)
+    // 1. Raised glossy clear/black Spot UV varnish layer (e.g. matte obsidian card back + glossy Cheshire Cat & mushrooms)
     if (uHasSpotUv > 0.5) {
       float uvMask = texture2D(uSpotUvTex, vUv).r;
-      if (uvMask > 0.02) {
-        vec3 L1 = normalize(uLightDir + vec3(uTiltLight.x * 0.65, uTiltLight.y * 0.65, 0.0));
-        vec3 L2 = normalize(vec3(-0.52 + uTiltLight.x * 0.55, 0.42 + uTiltLight.y * 0.45, 0.74));
+      if (uvMask > 0.015) {
+        // 2-tap raised UV lacquer edge catchlight so fine whiskers, gills, and filigree feel physically embossed
+        vec2 uvTexel = vec2(1.0 / 560.0, 1.0 / 967.0);
+        float dUx = texture2D(uSpotUvTex, vUv + vec2(uvTexel.x, 0.0)).r - uvMask;
+        float dUy = texture2D(uSpotUvTex, vUv + vec2(0.0, uvTexel.y)).r - uvMask;
+        vec3 Nu = normalize(N + vec3(-dUx * 0.45, dUy * 0.45, 0.0));
+
+        float uvDrift = sin(uTime * 0.58) * 0.42;
+        float uvDrift2 = cos(uTime * 0.39) * 0.34;
+        vec3 L1 = normalize(uLightDir + vec3(uTiltLight.x * 0.85 + uvDrift * 0.55, uTiltLight.y * 0.85 + uvDrift2 * 0.45, 0.0));
+        vec3 L2 = normalize(vec3(-0.56 + uTiltLight.x * 0.60 - uvDrift * 0.45, 0.46 + uTiltLight.y * 0.55 + uvDrift2 * 0.35, 0.68));
         vec3 H1 = normalize(L1 + V);
         vec3 H2 = normalize(L2 + V);
-        vec3 R = reflect(-V, N);
-        float sweepUv = 0.5 + 0.5 * sin(
-          dot(vWorldPos.xy, vec2(0.55, 0.35)) +
-          dot(R.xy, vec2(3.1, 2.5)) +
-          uTiltLight.x * 1.8 - uTiltLight.y * 1.2 +
-          sin(uTime * 0.52) * 0.9
-        );
-        float uvSpec1 = pow(max(dot(N, H1), 0.0), 46.0);
-        float uvSpec2 = pow(max(dot(N, H2), 0.0), 18.0);
-        float uvFresnel = pow(1.0 - max(dot(N, V), 0.0), 2.5);
-        float gloss = uvSpec1 * 0.95 + uvSpec2 * 0.42 + pow(sweepUv, 5.0) * 0.32 + uvFresnel * 0.24;
-        // Deepen lacquer slightly and add crisp glossy light reflection
-        vec3 lacquer = mix(lit, lit * 0.78, 0.45) + vec3(0.95, 0.92, 0.98) * gloss * 0.58;
-        lit = mix(lit, lacquer, smoothstep(0.04, 0.72, uvMask));
+        vec3 Ru = reflect(-V, Nu);
+
+        float uvCoord =
+          dot(vUv - vec2(0.5), vec2(2.8, 1.8)) +
+          dot(vWorldPos.xy, vec2(0.36, 0.24)) +
+          dot(Ru.xy, vec2(3.1, 2.5)) +
+          uTiltLight.x * 2.1 - uTiltLight.y * 1.5;
+        float uvSweep = pow(0.5 + 0.5 * sin(uvCoord * 1.85 + uvDrift * 1.75), 3.2);
+        float uvSpec1 = pow(max(dot(Nu, H1), 0.0), 38.0);
+        float uvSpec2 = pow(max(dot(Nu, H2), 0.0), 14.0);
+        float uvFresnel = pow(1.0 - max(dot(Nu, V), 0.0), 2.1);
+
+        // Rich wet obsidian lacquer base + crisp clear-coat glass highlight sweeping across the raised UV
+        float gloss = uvSpec1 * 0.95 + uvSpec2 * 0.46 + uvSweep * 0.44 + uvFresnel * 0.38;
+        vec3 wetBase = lit * 0.92 + vec3(0.048, 0.046, 0.062);
+        vec3 lacquer = wetBase + vec3(0.94, 0.92, 1.0) * gloss * 0.68;
+        lit = mix(lit, lacquer, smoothstep(0.03, 0.66, uvMask));
       }
     }
 
@@ -1454,7 +1465,7 @@ export class WebGLDeckRenderer {
       gl.activeTexture(gl.TEXTURE0);
       gl.uniform1f(this.cardLocs.uUseTex, 1);
       gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
-      gl.uniform1f(this.cardLocs.uSpecStrength, this.backSpotUvReady ? 0.09 : 0.22);
+      gl.uniform1f(this.cardLocs.uSpecStrength, this.backSpotUvReady ? 0.035 : 0.22);
       gl.drawArrays(gl.TRIANGLES, this.backVertOffset, this.backVertCount);
 
       // Draw rounded card front (-Z face) — always pre-load front + foil for visible/inspected cards

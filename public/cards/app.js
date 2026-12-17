@@ -1,14 +1,14 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=53';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=53';
-import { getSpreadById } from './data/spreads.js?v=53';
-import { getCardMeaning } from './data/rws-meanings.js?v=53';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=53';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=53';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=53';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=53';
-import { DeckGestureController } from './input/gesture-controller.js?v=53';
-import { MotionShakeController } from './input/motion-sensor.js?v=53';
-import { CardAudioEngine } from './audio/card-audio.js?v=53';
+import { loadDeckManifest } from './data/deck-registry.js?v=54';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=54';
+import { getSpreadById } from './data/spreads.js?v=54';
+import { getCardMeaning } from './data/rws-meanings.js?v=54';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=54';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=54';
+import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=54';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=54';
+import { DeckGestureController } from './input/gesture-controller.js?v=54';
+import { MotionShakeController } from './input/motion-sensor.js?v=54';
+import { CardAudioEngine } from './audio/card-audio.js?v=54';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -1297,7 +1297,13 @@ async function initTarotCards() {
     meaningKeywordsEl.textContent = Array.isArray(kws) && kws.length ? kws.join(' · ') : '';
 
     meaningTextEl.textContent = isRev ? meaning.reversed : meaning.upright;
-    meaningAdviceEl.textContent = meaning.advice || '';
+    if (meaning.advice) {
+      meaningAdviceEl.textContent = meaning.advice;
+      meaningAdviceEl.hidden = false;
+    } else {
+      meaningAdviceEl.textContent = '';
+      meaningAdviceEl.hidden = true;
+    }
 
     const arcanaLabel =
       card.arcana === 'major'
@@ -1305,7 +1311,14 @@ async function initTarotCards() {
         : `Minor Arcana · ${card.suitName || ''}`;
     const deckLabel =
       (deckManifest && deckManifest.name) || 'Rider-Waite-Smith';
-    meaningSubtitleEl.textContent = `${arcanaLabel} · ${meaning.element} · ${deckLabel}`;
+    const metaParts = [];
+    if (meaning.archetype && activeDeckId === 'jtow-2e') {
+      metaParts.push(meaning.archetype);
+    }
+    metaParts.push(arcanaLabel);
+    if (meaning.element) metaParts.push(meaning.element);
+    metaParts.push(deckLabel);
+    meaningSubtitleEl.textContent = metaParts.join(' · ');
   }
 
   function openCardMeaning(cardId, { showGuideNote = false } = {}) {

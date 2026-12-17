@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "jtow-2e",
   "name": "Journey to Oz & Wonderland",
-  "subtitle": "Mystic Madness Tarot Co. \u00b7 Second Edition (Rose-Gold Foil)",
+  "subtitle": "Mystic Madness Tarot Co. \u00b7 Second Edition (Rose-Gold Foil & Spot UV)",
   "creator": "Mystic Madness Tarot Co.",
-  "description": "83-card Second Edition deck featuring five bonus Major Arcana, hot-stamped rose-gold metallic foil accents, and glossy Spot UV card backs.",
+  "description": "83-card Second Edition deck with five bonus Major Arcana, hot-stamped rose-gold foil fronts, glossy Spot UV matte-black card backs, and full Journey to Oz & Wonderland guidebook meanings.",
   "cardCount": 83,
   "dimensionsMm": {
     "width": 70,
@@ -21,7 +21,6 @@
   "artworkLicense": "Original proprietary artwork \u00a9 Mystic Madness Tarot Co. Bundled by owner permission.",
   "back": {
     "image": "back.webp",
-    "foil": "back-foil.webp",
     "spotUv": "back-spotuv.webp",
     "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
     "source": "Journey to Oz & Wonderland (Second Edition Print)"
@@ -37,6 +36,23 @@
       "shortLabel": "0",
       "image": "cards/major-00-fool.webp",
       "foil": "foil/major-00-fool.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "Alice",
+        "keywordsUp": [
+          "Beginnings",
+          "Innocence",
+          "Adventure"
+        ],
+        "keywordsRev": [
+          "Scattered",
+          "Ungrounded",
+          "Oblivious"
+        ],
+        "upright": "Like the White Rabbit she follows, Alice's trust in her intuition guides her through the mysteries of Wonderland. Her belief in limitless possibilities illuminates her path, inspiring awe and openness. Alice reminds us to harness our curiosity and daring spirit. With a grounded sense of self, we can explore without losing direction, unlocking deep self-discovery.",
+        "reversed": "Reversed, The Fool (Alice) invites gentle awareness around scattered, ungrounded, or oblivious. Pause and reconnect with beginnings, innocence, or adventure to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -50,6 +66,23 @@
       "shortLabel": "I",
       "image": "cards/major-01-magician.webp",
       "foil": "foil/major-01-magician.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Mad Hatter",
+        "keywordsUp": [
+          "Talent",
+          "Manifestation",
+          "Individuality"
+        ],
+        "keywordsRev": [
+          "Low self-esteem",
+          "Creatively blocked",
+          "Chaotic expression"
+        ],
+        "upright": "The Mad Hatter teaches us that, just as she weaves her imagination into her hats, we too have the power to manifest our dreams into reality. Trust your abilities and let your uniqueness shine. Embrace your individuality and communicate with clarity. Craft a life of enchantment and authenticity, for there is a Magician within you, waiting to reveal your inner magic.",
+        "reversed": "Reversed, The Magician (The Mad Hatter) invites gentle awareness around low self-esteem, creatively blocked, or chaotic expression. Pause and reconnect with talent, manifestation, or individuality to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -63,6 +96,24 @@
       "shortLabel": "II",
       "image": "cards/major-02-high-priestess.webp",
       "foil": "foil/major-02-high-priestess.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The White Queen",
+        "keywordsUp": [
+          "Psychic",
+          "Intuition",
+          "Dreams"
+        ],
+        "keywordsRev": [
+          "Secretive",
+          "Detached",
+          "Avoiding accountability",
+          "Hiding truth"
+        ],
+        "upright": "The White Queen radiates a sense of calm amid chaos, urging us to trust our intuition during trials. She embodies the divine feminine, yin's strength, and profound wisdom from a higher source. Embrace your inner guidance when going through life's challenges.",
+        "reversed": "Reversed, The High Priestess (The White Queen) invites gentle awareness around secretive, detached, avoiding accountability, or hiding truth. Pause and reconnect with psychic, intuition, or dreams to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -76,6 +127,22 @@
       "shortLabel": "III",
       "image": "cards/major-03-empress.webp",
       "foil": "foil/major-03-empress.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "Ozma of Oz",
+        "keywordsUp": [
+          "Birth of a new cycle",
+          "Fertility",
+          "Nurturing"
+        ],
+        "keywordsRev": [
+          "Overprotective",
+          "Creatively blocked"
+        ],
+        "upright": "Ozma reminds us that nurturing and fostering individual creativity brings freedom and growth. Her energy mirrors nature's beauty and abundance, symbolizing a deep connection to the earth's cycles. Her presence signifies peace and love.",
+        "reversed": "Reversed, The Empress (Ozma of Oz) invites gentle awareness around overprotective and creatively blocked. Pause and reconnect with birth of a new cycle, fertility, or nurturing to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -89,6 +156,24 @@
       "shortLabel": "IV",
       "image": "cards/major-04-emperor.webp",
       "foil": "foil/major-04-emperor.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "The Wizard of Oz",
+        "keywordsUp": [
+          "Authority",
+          "Structure",
+          "Leadership"
+        ],
+        "keywordsRev": [
+          "Controlling",
+          "Arrogant",
+          "Strict",
+          "Tyrant"
+        ],
+        "upright": "The Wizard's journey is one of self-discovery and balance. He learns that genuine power and authority stem from honesty and authenticity, not deception and illusion. He reminds us of the significance of strong yet compassionate leadership.",
+        "reversed": "Reversed, The Emperor (The Wizard of Oz) invites gentle awareness around controlling, arrogant, strict, or tyrant. Pause and reconnect with authority, structure, or leadership to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -102,6 +187,24 @@
       "shortLabel": "V",
       "image": "cards/major-05-hierophant.webp",
       "foil": "foil/major-05-hierophant.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Blue Caterpillar",
+        "keywordsUp": [
+          "Guidance",
+          "Wisdom",
+          "Higher power"
+        ],
+        "keywordsRev": [
+          "Rigid",
+          "Dogmatic",
+          "Dismissive",
+          "Stuck in old beliefs"
+        ],
+        "upright": "The Blue Caterpillar offers guidance as Alice navigates the perplexing realm of Wonderland. He's a guiding light that signals the right path by challenging her beliefs. Trust your intuition and embrace freedom from tradition. Balance new experiences with tradition and seek wisdom from trusted sources.",
+        "reversed": "Reversed, The Hierophant (The Blue Caterpillar) invites gentle awareness around rigid, dogmatic, dismissive, or stuck in old beliefs. Pause and reconnect with guidance, wisdom, or higher power to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -115,6 +218,23 @@
       "shortLabel": "VI",
       "image": "cards/major-06-lovers.webp",
       "foil": "foil/major-06-lovers.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "Dorothy & Scarecrow",
+        "keywordsUp": [
+          "Love",
+          "Harmony",
+          "Choice"
+        ],
+        "keywordsRev": [
+          "Miscommunication",
+          "Energy imbalance",
+          "Disharmony"
+        ],
+        "upright": "Dorothy and Scarecrow's connection signifies a profound and balanced love. It reminds us to cherish and nurture the connections we have in our lives, for they hold the potential for profound growth and understanding. Embrace the mystery of love and the deeper layers it can reveal. Remember, love is a force that transcends boundaries, and its power lies in the harmony of two souls coming together as one.",
+        "reversed": "Reversed, The Lovers (Dorothy & Scarecrow) invites gentle awareness around miscommunication, energy imbalance, or disharmony. Pause and reconnect with love, harmony, or choice to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -128,6 +248,24 @@
       "shortLabel": "VII",
       "image": "cards/major-07-chariot.webp",
       "foil": "foil/major-07-chariot.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Winged Monkeys",
+        "keywordsUp": [
+          "Determination",
+          "Willpower",
+          "Forward movement"
+        ],
+        "keywordsRev": [
+          "Reckless",
+          "Unhinged",
+          "Aggressive",
+          "Chaotic"
+        ],
+        "upright": "The winged monkeys teach us that success requires determination, balance, and mindful actions. We must work hard, make choices wisely, and consider our impact on the world around us. Focus your energies, persevere, and take calculated risks to achieve your desires.",
+        "reversed": "Reversed, The Chariot (The Winged Monkeys) invites gentle awareness around reckless, unhinged, aggressive, or chaotic. Pause and reconnect with determination, willpower, or forward movement to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -141,6 +279,23 @@
       "shortLabel": "VIII",
       "image": "cards/major-08-strength.webp",
       "foil": "foil/major-08-strength.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "The Cowardly Lion",
+        "keywordsUp": [
+          "Courage",
+          "Inner power",
+          "Resilience"
+        ],
+        "keywordsRev": [
+          "Insecure",
+          "Easily overwhelmed",
+          "Meek"
+        ],
+        "upright": "The Cowardly Lion embodies the courage to confront fears, step beyond comfort zones, and chase dreams. He symbolizes both our fearful and brave selves, reminding us that inner strength is always accessible. He inspires us to overcome any obstacle, encouraging us not to be held back by fear. Face your fears boldly and never give up.",
+        "reversed": "Reversed, Strength (The Cowardly Lion) invites gentle awareness around insecure, easily overwhelmed, or meek. Pause and reconnect with courage, inner power, or resilience to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -154,6 +309,23 @@
       "shortLabel": "IX",
       "image": "cards/major-09-hermit.webp",
       "foil": "foil/major-09-hermit.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Dormouse",
+        "keywordsUp": [
+          "Solitude",
+          "Self-reflection",
+          "Introspection"
+        ],
+        "keywordsRev": [
+          "Isolated",
+          "Apathetic",
+          "Disconnected"
+        ],
+        "upright": "The Dormouse teaches balance between introspection and connection. We must embrace both solitude and engagement to gain wisdom and selfunderstanding.",
+        "reversed": "Reversed, The Hermit (The Dormouse) invites gentle awareness around isolated, apathetic, or disconnected. Pause and reconnect with solitude, self-reflection, or introspection to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -167,6 +339,23 @@
       "shortLabel": "X",
       "image": "cards/major-10-wheel-of-fortune.webp",
       "foil": "foil/major-10-wheel-of-fortune.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "The White Rabbit",
+        "keywordsUp": [
+          "Fate",
+          "Destiny",
+          "Cycles"
+        ],
+        "keywordsRev": [
+          "Resistant",
+          "Anxious",
+          "Afraid of the unknown"
+        ],
+        "upright": "The White Rabbit symbolizes embracing new experiences amid uncertainty. Trust in the universe's timing and have faith that opportunities, even the mad ones, contribute to personal growth.",
+        "reversed": "Reversed, Wheel of Fortune (The White Rabbit) invites gentle awareness around resistant, anxious, or afraid of the unknown. Pause and reconnect with fate, destiny, or cycles to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -180,6 +369,23 @@
       "shortLabel": "XI",
       "image": "cards/major-11-justice.webp",
       "foil": "foil/major-11-justice.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The King of Hearts",
+        "keywordsUp": [
+          "Balance",
+          "Fairness",
+          "Truth"
+        ],
+        "keywordsRev": [
+          "Bias",
+          "Rigidity",
+          "Misuse of power"
+        ],
+        "upright": "The King of Hearts embodies fairness and impartiality, a mediator in Wonderland's chaotic court. He inspires respect and balance, urging us to seek fairness and harmony in our decisions. Approach disputes with an open mind and strive for solutions benefiting all.",
+        "reversed": "Reversed, Justice (The King of Hearts) invites gentle awareness around bias, rigidity, or misuse of power. Pause and reconnect with balance, fairness, or truth to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -193,6 +399,23 @@
       "shortLabel": "XII",
       "image": "cards/major-12-hanged-man.webp",
       "foil": "foil/major-12-hanged-man.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Tin Woodman",
+        "keywordsUp": [
+          "Surrender",
+          "New perspective",
+          "Inner peace"
+        ],
+        "keywordsRev": [
+          "Martyr",
+          "Stoic",
+          "Stagnant"
+        ],
+        "upright": "The Hanged Man signals selfsacrifice and surrender, urging us to release old beliefs for a fresh perspective. It emphasizes self-care and nurturing, reminding us to tend to ourselves before others.",
+        "reversed": "Reversed, The Hanged Man (The Tin Woodman) invites gentle awareness around martyr, stoic, or stagnant. Pause and reconnect with surrender, new perspective, or inner peace to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -206,6 +429,25 @@
       "shortLabel": "XIII",
       "image": "cards/major-13-death.webp",
       "foil": "foil/major-13-death.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Wicked Witch of the West",
+        "keywordsUp": [
+          "Transformation",
+          "Release",
+          "Rebirth"
+        ],
+        "keywordsRev": [
+          "Fearful",
+          "Resistant",
+          "Bitter",
+          "Controlling",
+          "Stagnant"
+        ],
+        "upright": "The Wicked Witch's demise symbolizes the necessity of profound change for renewal. Just like the Death card signifies transformation, her death marks the end of tyranny and the dawn of peace in Oz It teaches us that even the mightiest can be overcome, and new beginnings are always possible.",
+        "reversed": "Reversed, Death (The Wicked Witch of the West) invites gentle awareness around fearful, resistant, bitter, controlling, or stagnant. Pause and reconnect with transformation, release, or rebirth to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -219,6 +461,23 @@
       "shortLabel": "XIV",
       "image": "cards/major-14-temperance.webp",
       "foil": "foil/major-14-temperance.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Aunt Em",
+        "keywordsUp": [
+          "Balance",
+          "Harmony",
+          "Patience"
+        ],
+        "keywordsRev": [
+          "Irritable",
+          "Overworked",
+          "Unyielding"
+        ],
+        "upright": "The Temperance card is a reminder that we must learn to balance different elements of our lives, such as work and play, to create a harmonious and fulfilling existence. 'We must also learn to exercise patience, stay focused, and remain calm in the face of adversity. By achieving balance, we can live a life that is both practical and imaginative, and one that brings us joy and contentment.",
+        "reversed": "Reversed, Temperance (Aunt Em) invites gentle awareness around irritable, overworked, or unyielding. Pause and reconnect with balance, harmony, or patience to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -232,6 +491,25 @@
       "shortLabel": "XV",
       "image": "cards/major-15-devil.webp",
       "foil": "foil/major-15-devil.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Queen of Hearts",
+        "keywordsUp": [
+          "Obsession",
+          "Control",
+          "Bondage"
+        ],
+        "keywordsRev": [
+          "Domineering",
+          "Obsessive",
+          "Manipulative",
+          "Indulgent",
+          "Vengeful"
+        ],
+        "upright": "The Queen of Hearts, like the Devil card, represents destructive attachments and manipulation. Beware of those who seek to control or exploit you. Stay true to yourself and resist anyone or anything that hinders your dreams. If battling addiction or obsession, seek help to break free from these patterns and lead a happier, healthier life.",
+        "reversed": "Reversed, The Devil (The Queen of Hearts) invites gentle awareness around domineering, obsessive, manipulative, indulgent, or vengeful. Pause and reconnect with obsession, control, or bondage to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -245,6 +523,24 @@
       "shortLabel": "XVI",
       "image": "cards/major-16-tower.webp",
       "foil": "foil/major-16-tower.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "The Tornado",
+        "keywordsUp": [
+          "Upheaval",
+          "Revelation",
+          "Transformation"
+        ],
+        "keywordsRev": [
+          "Chaotic",
+          "Volatile",
+          "Overwhelmed",
+          "Disoriented"
+        ],
+        "upright": "The Tornado represents a powerful force of change, sweeping through our lives, destroying old structures, and bringing catharsis and transformation. It may also reveal the truth behind illusions, catalyzing personal growth and pushing us out of our comfort zones. From chaos comes clarity, and from destruction comes rebirth.",
+        "reversed": "Reversed, The Tower (The Tornado) invites gentle awareness around chaotic, volatile, overwhelmed, or disoriented. Pause and reconnect with upheaval, revelation, or transformation to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -258,6 +554,24 @@
       "shortLabel": "XVII",
       "image": "cards/major-17-star.webp",
       "foil": "foil/major-17-star.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "Glinda the Good Witch",
+        "keywordsUp": [
+          "Hope",
+          "Guidance",
+          "Renewal"
+        ],
+        "keywordsRev": [
+          "Doubtful",
+          "Disillusioned",
+          "Weary",
+          "Disconnected"
+        ],
+        "upright": "As the most powerful witch in Oz, Glinda inspires with her wisdom. Her presence radiates solace and optimism, nurturing self-belief and inner strength, lighting the path to a brighter future. Believe in yourself, and never give up on your dreams. With courage, determination, and a little bit of magic, anything is possible.",
+        "reversed": "Reversed, The Star (Glinda the Good Witch) invites gentle awareness around doubtful, disillusioned, weary, or disconnected. Pause and reconnect with hope, guidance, or renewal to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -271,6 +585,25 @@
       "shortLabel": "XVIII",
       "image": "cards/major-18-moon.webp",
       "foil": "foil/major-18-moon.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Cheshire Cat",
+        "keywordsUp": [
+          "Intuition",
+          "Illusion",
+          "The subconscious"
+        ],
+        "keywordsRev": [
+          "Confused",
+          "Anxious",
+          "Deceptive",
+          "Fearful",
+          "Delusional"
+        ],
+        "upright": "The Cheshire Cat unveils the dance of reality and illusion, hidden truths in shadows are being illuminated by the moon. Trust your intuition and logic in times of uncertainty. Finding clarity in the enigma will allow your insights to reveal truth. Embrace life's mysteries, for within them, profound growth awaits.",
+        "reversed": "Reversed, The Moon (The Cheshire Cat) invites gentle awareness around confused, anxious, deceptive, fearful, or delusional. Pause and reconnect with intuition, illusion, or the subconscious to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -284,6 +617,23 @@
       "shortLabel": "XIX",
       "image": "cards/major-19-sun.webp",
       "foil": "foil/major-19-sun.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "The Garden of Lively Flowers",
+        "keywordsUp": [
+          "Joy",
+          "Vitality",
+          "Harmony"
+        ],
+        "keywordsRev": [
+          "Arrogant",
+          "Drained",
+          "Attention-seeking"
+        ],
+        "upright": "The Sun card signifies a time of self-discovery and the blossoming of your true essence. Embrace this garden's warmth, joy, and vitality, just as Alice did. These lovely flowers encourage you to express your creativity freely, pursue your passions wholeheartedly, and bask in the glory of your uniqueness. Celebrate your achievements and let your inner light shine brightly.",
+        "reversed": "Reversed, The Sun (The Garden of Lively Flowers) invites gentle awareness around arrogant, drained, or attention-seeking. Pause and reconnect with joy, vitality, or harmony to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -297,6 +647,24 @@
       "shortLabel": "XX",
       "image": "cards/major-20-judgement.webp",
       "foil": "foil/major-20-judgement.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "The Jabberwocky",
+        "keywordsUp": [
+          "Awakening",
+          "Reckoning",
+          "Rebirth"
+        ],
+        "keywordsRev": [
+          "Defensive",
+          "Guilt-ridden",
+          "Avoidant",
+          "Judgmental"
+        ],
+        "upright": "Jabberwocky signifies awakening and decisive action. It calls for self-reflection, courage, and embracing change. Just as Alice confronted the monstrous beast, we must confront our inner battles, shed old beliefs, and embrace our true selves. Seek clarity, face fears, and welcome transformation.",
+        "reversed": "Reversed, Judgement (The Jabberwocky) invites gentle awareness around defensive, guilt-ridden, avoidant, or judgmental. Pause and reconnect with awakening, reckoning, or rebirth to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -310,6 +678,25 @@
       "shortLabel": "XXI",
       "image": "cards/major-21-world.webp",
       "foil": "foil/major-21-world.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Looking Glass",
+        "keywordsUp": [
+          "Completion",
+          "Unity",
+          "New beginning"
+        ],
+        "keywordsRev": [
+          "Fragmented",
+          "Restless",
+          "Disconnected",
+          "Incomplete",
+          "Stagnant"
+        ],
+        "upright": "The Looking Glass signifies a harmonious blend of reality and imagination, showing your journey's wisdom and growth. Use your imagination to manifest dreams, explore new perspectives, and understand the world deeply. Achieve balance, aligning your inner and outer worlds for fulfillment.",
+        "reversed": "Reversed, The World (The Looking Glass) invites gentle awareness around fragmented, restless, disconnected, incomplete, or stagnant. Pause and reconnect with completion, unity, or new beginning to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -338,9 +725,9 @@
           "Evasive",
           "Overwhelmed"
         ],
-        "upright": "This card reveals the profound role of communication in your current journey. Messages from loved ones or colleagues bring valuable insights. Be attuned to subtle signs from the Universe, reserved solely for you. Observe your surroundings and heed these essential details.",
-        "reversed": "Noise, distraction, or rushing past the details may be clouding an important message. Slow down, clear away overwhelm, and check what you have been avoiding hearing or saying.",
-        "advice": "Embrace clear expression and attentive listening, for communication is a sacred, two-way bridge."
+        "upright": "This card reveals the profound role of communication in your current journey. Messages from loved ones or colleagues bring valuable insights. Be attuned to subtle signs from the Universe, reserved solely for you. Observe your surroundings and heed these essential details. Embrace clear expression and attentive listening, for communication is a sacred, two-way bridge.",
+        "reversed": "Reversed, The Messenger (The Royal Footmen) invites gentle awareness around distracted, impulsive, careless, evasive, or overwhelmed. Pause and reconnect with communication, guidance, or revelation to bring this energy back into balance.",
+        "advice": ""
       },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
@@ -368,9 +755,9 @@
           "Guilt-ridden",
           "Self-sacrificing"
         ],
-        "upright": "The Hungry Tiger embodies profound empathy, intuitively connecting with others' emotions and needs. This empathetic nature brings comfort and support to those around you, fostering emotional understanding and harmony.",
-        "reversed": "Carrying everyone else's feelings without boundaries can leave you drained or weighed down by guilt. Remember that real compassion includes tending to your own heart.",
-        "advice": "Maintain a balance between empathy and self-care, protecting your emotional well-being while offering compassion to others."
+        "upright": "The Hungry Tiger embodies profound empathy, intuitively connecting with others' emotions and needs. This empathetic nature brings comfort and support to those around them, fostering emotional understanding and harmony. However, it's essential to maintain a balance between empathy and self-care, protecting one's emotional well-being while offering compassion to others.",
+        "reversed": "Reversed, The Empath (The Hungry Tiger) invites gentle awareness around drained, guilt-ridden, or self-sacrificing. Pause and reconnect with empathy, compassion, or emotional wisdom to bring this energy back into balance.",
+        "advice": ""
       },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
@@ -399,9 +786,9 @@
           "Insecure",
           "Stagnant"
         ],
-        "upright": "The Blue Butterfly embodies the metamorphic rhythm, gracefully embracing change and accepting it with unwavering confidence. Through transformation, you align with the potential of renewal and allow your true essence to shine.",
-        "reversed": "Holding tightly to an old chrysalis out of fear or doubt can make a natural shift feel stagnant. Give yourself permission to outgrow what no longer fits.",
-        "advice": "Embrace change, trust the journey, and allow yourself to emerge wiser, lighter, and ready to soar."
+        "upright": "The Blue Butterfly embodies the metamorphic rhythm, gracefully embracing change and accepting it with unwavering confidence. Through transformation, it aligns with the potential of renewal and allows its true essence to shine. Embrace change, trust the journey, and you too can emerge wiser, more beautiful, and ready to soar.",
+        "reversed": "Reversed, Metamorphosis (The Blue Butterfly) invites gentle awareness around fearful, resistant, insecure, or stagnant. Pause and reconnect with transformation, renewal, or enlightenment to bring this energy back into balance.",
+        "advice": ""
       },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
@@ -430,9 +817,9 @@
           "Repressed",
           "Disconnected"
         ],
-        "upright": "When Dorothy aligns with her highest good, she awakens her dormant powers, embodying personal empowerment, spiritual growth, and self-reliance. She trusts her instincts, faces challenges courageously, and believes in herself.",
-        "reversed": "Self-doubt or dimming your own intuition has pulled you out of step with your power. Reconnect with your inner compass and trust what you already carry within.",
-        "advice": "Stay true to your values, walk your own path, and listen closely to your intuition."
+        "upright": "When Dorothy aligns with her highest good, she awakens her dormant powers, embodying personal empowerment, spiritual growth, and self-reliance. She trusts her instincts, faces challenges courageously, and believes in herself. Her journey teaches us to stay true to our morals, follow our path, and listen to our intuition.",
+        "reversed": "Reversed, The Witch (Dorothy Gale) invites gentle awareness around doubtful, insecure, repressed, or disconnected. Pause and reconnect with transcendence, spiritually gifted, or protection to bring this energy back into balance.",
+        "advice": ""
       },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
@@ -458,12 +845,13 @@
         "keywordsRev": [
           "Scattered",
           "Inconsistent",
+          "Vain",
           "Restless",
           "Unfocused"
         ],
-        "upright": "Polychrome appears when it is time to embrace your full spectrum of light through the alchemy of yin and yang\u2014turning sorrow into joy and pain into pleasure. When you express yourself freely and authentically, your natural radiance inspires others without effort.",
-        "reversed": "Your light may feel scattered across too many directions or dulled by holding back. Gather your focus and let your genuine colors shine without performing.",
-        "advice": "Play, follow the rhythm of your heart, and have the courage to be seen as you are."
+        "upright": "Polychrome appears when it is time to embrace your full spectrum of light through the alchemy of yin and yang\u2014turning sorrow into joy and pain into pleasure. When we express ourselves freely and authentically, our natural radiance inspires others without effort. This card invites you to play, follow the rhythm of your heart, and have the courage to be seen as you are.",
+        "reversed": "Reversed, The Prism (Polychrome) invites gentle awareness around scattered, inconsistent, vain, restless, or unfocused. Pause and reconnect with radiance, soul expression, or divine alignment to bring this energy back into balance.",
+        "advice": ""
       },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
@@ -479,6 +867,23 @@
       "shortLabel": "Ace",
       "image": "cards/wands-01-ace.webp",
       "foil": "foil/wands-01-ace.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Glinda's Wand",
+        "keywordsUp": [
+          "Ideas",
+          "Inspiration",
+          "Potential"
+        ],
+        "keywordsRev": [
+          "Stuck",
+          "Insecure",
+          "Lacking direction"
+        ],
+        "upright": "In a shimmering moment foretold by a prophecy, Glinda's wand miraculously introduced Dorothy to the silver slippers. Glinda's Wand, bursting with inspiration and boundless potential, beckons the dawn of new ventures and dreams. Just as the slippers found their rightful place, so too will your aspirations. Embrace your inner magic, for within you lies the power and creativity to manifest wonders.",
+        "reversed": "Reversed, Ace of Wands (Glinda's Wand) invites gentle awareness around stuck, insecure, or lacking direction. Pause and reconnect with ideas, inspiration, or potential to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -493,6 +898,23 @@
       "shortLabel": "II",
       "image": "cards/wands-02-two.webp",
       "foil": "foil/wands-02-two.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "The Enchanted Forest",
+        "keywordsUp": [
+          "Choice",
+          "Vision",
+          "Path"
+        ],
+        "keywordsRev": [
+          "Hesitation",
+          "Overthinking",
+          "Fear of uncertainty"
+        ],
+        "upright": "On their quest to the Emerald City, Dorothy and Scarecrow stood at a crossroads, one path bathed in sunlight and the other shadowed in mystery. Guided by intuition, Dorothy chose the veiled path. The II of Wands whispers to you similarly, urging you to harness your inner compass. Embrace the allure of the unknown, keeping a clear vision, and trusting your gut. In the balance of caution and curiosity lies a world of potential waiting to be discovered.",
+        "reversed": "Reversed, Two of Wands (The Enchanted Forest) invites gentle awareness around hesitation, overthinking, or fear of uncertainty. Pause and reconnect with choice, vision, or path to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -507,6 +929,24 @@
       "shortLabel": "III",
       "image": "cards/wands-03-three.webp",
       "foil": "foil/wands-03-three.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Chess Valley",
+        "keywordsUp": [
+          "Exploration",
+          "Vision",
+          "Expansion"
+        ],
+        "keywordsRev": [
+          "Restless",
+          "Impatient",
+          "Shortsighted",
+          "Hesitant"
+        ],
+        "upright": "Atop a cliff, Alice beheld the vast, puzzling expanse of Chess Valley. Calculating her journey from the 2nd to the 8th Square, she embodied the balance of foresight, strategy, and initiative. The III of Wands speaks of this harmony, urging you to plan with vision, yet bravely step into uncharted territories. Trust your intuition and be poised; for with preparation and courage, success is but a move away.",
+        "reversed": "Reversed, Three of Wands (Chess Valley) invites gentle awareness around restless, impatient, shortsighted, or hesitant. Pause and reconnect with exploration, vision, or expansion to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -521,6 +961,23 @@
       "shortLabel": "IV",
       "image": "cards/wands-04-four.webp",
       "foil": "foil/wands-04-four.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "The Munchkin Country",
+        "keywordsUp": [
+          "Community",
+          "Celebration",
+          "Harmony"
+        ],
+        "keywordsRev": [
+          "Withdrawn",
+          "Unappreciative",
+          "Complacent"
+        ],
+        "upright": "Emerging from her displaced home, Dorothy found herself amidst the jubilant Munchkins, who, freed from the Wicked Witch of the East, enveloped her in gratitude and joyous celebration. Munchkin Country, a realm brimming with harmony and unity, imparts the lesson of cherishing shared triumphs and treasuring communal bonds. It beckons us to embrace the joy found in togetherness, rejoicing in our collective achievements and finding solace in community.",
+        "reversed": "Reversed, Four of Wands (The Munchkin Country) invites gentle awareness around withdrawn, unappreciative, or complacent. Pause and reconnect with community, celebration, or harmony to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -535,6 +992,23 @@
       "shortLabel": "V",
       "image": "cards/wands-05-five.webp",
       "foil": "foil/wands-05-five.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Croquet with the Queen",
+        "keywordsUp": [
+          "Competition",
+          "Challenge",
+          "Tension"
+        ],
+        "keywordsRev": [
+          "Conflict",
+          "Ego clashes",
+          "Disorder"
+        ],
+        "upright": "In the heart of an enchanted rose garden, Alice was ensnared in a mad croquet game dictated by the tempestuous Queen of Hearts. Amid the tumult, using cunning and grace, Alice deftly evaded further chaos. The V of Wands mirrors this challenge, teaching the dance between confronting adversity and tactfully retreating. Navigate life's trials with strategic finesse, but also discern when the stage is set for a graceful exit.",
+        "reversed": "Reversed, Five of Wands (Croquet with the Queen) invites gentle awareness around conflict, ego clashes, or disorder. Pause and reconnect with competition, challenge, or tension to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -549,6 +1023,23 @@
       "shortLabel": "VI",
       "image": "cards/wands-06-six.webp",
       "foil": "foil/wands-06-six.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Dorothy's Triumph",
+        "keywordsUp": [
+          "Victory",
+          "Recognition",
+          "Confidence"
+        ],
+        "keywordsRev": [
+          "Pride",
+          "Seeking validation",
+          "Fear of falling from grace"
+        ],
+        "upright": "Amidst the Emerald City's radiant glow, Dorothy's conquest echoes as a legendary tale of valor. From a lost girl to a beacon outshining even the Great Oz, her journey sings of bravery and unexpected heroism. The VI of Wands heralds triumphant recognition, urging you to embrace challenges as stepping stones to your own epic story. Beyond the world's applause, the true triumph lies in the soul's resilience, shaped and tested by life's trials.",
+        "reversed": "Reversed, Six of Wands (Dorothy's Triumph) invites gentle awareness around pride, seeking validation, or fear of falling from grace. Pause and reconnect with victory, recognition, or confidence to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -563,6 +1054,24 @@
       "shortLabel": "VII",
       "image": "cards/wands-07-seven.webp",
       "foil": "foil/wands-07-seven.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Alice's Defense",
+        "keywordsUp": [
+          "Assertion",
+          "Conviction",
+          "Courage"
+        ],
+        "keywordsRev": [
+          "Defensive",
+          "Combative",
+          "Insecure",
+          "Inflexible"
+        ],
+        "upright": "Amid the eccentricities of Wonderland's court, Alice, towering and bold, took center stage. Thrust into a whimsical trial, her bravery shined as she defended the Knave of Hearts against a ludicrous accusation. The VII of Wands is a reminder to stand with conviction, holding true to your beliefs, and challenge the nonsensical with unwavering courage, even as the world tilts askew.",
+        "reversed": "Reversed, Seven of Wands (Alice's Defense) invites gentle awareness around defensive, combative, insecure, or inflexible. Pause and reconnect with assertion, conviction, or courage to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -577,6 +1086,25 @@
       "shortLabel": "VIII",
       "image": "cards/wands-08-eight.webp",
       "foil": "foil/wands-08-eight.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Looking Glass Railway",
+        "keywordsUp": [
+          "Momentum",
+          "Acceleration",
+          "Breakthrough"
+        ],
+        "keywordsRev": [
+          "Scattered",
+          "Impulsive",
+          "Impatient",
+          "Reckless",
+          "Unfocused"
+        ],
+        "upright": "Upon the Looking Glass Railway, Alice navigated curious encounters as the world around her merged in a dizzying dance of reality and fantasy. From demanding guards to giant insects, the unexpected had awaited her at every turn. The VIII of Wands mirrors this spirited voyage into the uncharted, urging a leap into life's whirlwind pace. Amidst swift transitions, embrace the exhilarating unknown, and trust in the narrative that's swiftly writing itself.",
+        "reversed": "Reversed, Eight of Wands (Looking Glass Railway) invites gentle awareness around scattered, impulsive, impatient, reckless, or unfocused. Pause and reconnect with momentum, acceleration, or breakthrough to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -591,6 +1119,24 @@
       "shortLabel": "IX",
       "image": "cards/wands-09-nine.webp",
       "foil": "foil/wands-09-nine.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "The White Knight",
+        "keywordsUp": [
+          "Perseverance",
+          "Resilience",
+          "Courage"
+        ],
+        "keywordsRev": [
+          "Wounded",
+          "Distrustful",
+          "Defensive",
+          "Guarded"
+        ],
+        "upright": "Amidst peril, the gleaming White Knight emerged, a beacon of hope in Alice's darkest hour. With blades glimmering and determination unwavering, he championed her cause, a symbol of valor and unyielding spirit. Similarly, the White Knight's aura envelops you, urging you to face life's battles with unyielding tenacity and noble grace. Harness your inner strength and charisma, letting these virtues guide you towards your own 8th Square of triumph. Every challenge is but a step closer to your destined victory.",
+        "reversed": "Reversed, Nine of Wands (The White Knight) invites gentle awareness around wounded, distrustful, defensive, or guarded. Pause and reconnect with perseverance, resilience, or courage to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -605,6 +1151,24 @@
       "shortLabel": "X",
       "image": "cards/wands-10-ten.webp",
       "foil": "foil/wands-10-ten.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Bill the Lizard",
+        "keywordsUp": [
+          "Burden",
+          "Strain",
+          "Responsibility"
+        ],
+        "keywordsRev": [
+          "Overburdened",
+          "Exhausted",
+          "Pressured",
+          "Resentful"
+        ],
+        "upright": "Caught in her impulsive curiosity, Alice found herself stretched tall and confined within the White Rabbit's home! Overburdened Bill, rallied to her aid in good faith. The X of Wands reflect these moments of overwhelm, nudging you to assess your burdens. Life's trials may stretch you, but true strength lies in knowing when to shoulder responsibilities and when to seek a helping hand.",
+        "reversed": "Reversed, Ten of Wands (Bill the Lizard) invites gentle awareness around overburdened, exhausted, pressured, or resentful. Pause and reconnect with burden, strain, or responsibility to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -619,6 +1183,24 @@
       "shortLabel": "Page",
       "image": "cards/wands-11-page.webp",
       "foil": "foil/wands-11-page.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Scraps the Patchwork Girl",
+        "keywordsUp": [
+          "Creativity",
+          "Spark",
+          "Individuality"
+        ],
+        "keywordsRev": [
+          "Impulsive",
+          "Naive",
+          "Restless",
+          "Inconsistent"
+        ],
+        "upright": "Amidst their journey, Dorothy and Scarecrow were graced by Scraps, a being sparked to life by the Powder of Life. Her vibrant demeanor and unwavering optimism became their guiding light. The Page of Wands calls you to a world of boundless creativity and authentic expression. Like Scraps, you too possess a magnetic energy waiting to be released.",
+        "reversed": "Reversed, Page of Wands (Scraps the Patchwork Girl) invites gentle awareness around impulsive, naive, restless, or inconsistent. Pause and reconnect with creativity, spark, or individuality to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -633,6 +1215,24 @@
       "shortLabel": "Knight",
       "image": "cards/wands-12-knight.webp",
       "foil": "foil/wands-12-knight.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Jack Pumpkinhead",
+        "keywordsUp": [
+          "Enthusiasm",
+          "Adventure",
+          "Momentum"
+        ],
+        "keywordsRev": [
+          "Impulsive",
+          "Erratic",
+          "Impatient",
+          "Unfocused"
+        ],
+        "upright": "Born from mischief but propelled by magic, Jack Pumpkinhead emerges, not just as Tip's creation, but as a symbol of fearless adventure. Together, they evade the clutches of Mombi, and become a beacon of hope and valor. The Knight of Wands rides forth, igniting in you an unbridled passion for exploration. Venture forth with bold curiosity into the horizon. Let your heart blaze the trail and inspire, and there youll find allies drawn to your infectious spirit of adventure.",
+        "reversed": "Reversed, Knight of Wands (Jack Pumpkinhead) invites gentle awareness around impulsive, erratic, impatient, or unfocused. Pause and reconnect with enthusiasm, adventure, or momentum to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -647,6 +1247,25 @@
       "shortLabel": "Queen",
       "image": "cards/wands-13-queen.webp",
       "foil": "foil/wands-13-queen.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Billina the Hen",
+        "keywordsUp": [
+          "Magnetism",
+          "Confidence",
+          "Influence"
+        ],
+        "keywordsRev": [
+          "Bossy",
+          "Sassy",
+          "Dismissive",
+          "Impatient",
+          "Self-centered"
+        ],
+        "upright": "In an unexpected twist, Dorothy found herself enveloped by the mysteries of Oz once again. Adrift on tumultuous seas, fate guided her to a wooden coop, and within it was the steadfast Billina. Embodying the essence of the Queen of Wands, Billina shines as a beacon of wit, resilience, and assured leadership. Just as she resourcefully aids in vanquishing foes, you too possess an inner fire of creativity and command. Harness this fervent energy, stand assertive in your convictions, and let your influential spirit inspire those around you.",
+        "reversed": "Reversed, Queen of Wands (Billina the Hen) invites gentle awareness around bossy, sassy, dismissive, impatient, or self-centered. Pause and reconnect with magnetism, confidence, or influence to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -661,6 +1280,24 @@
       "shortLabel": "King",
       "image": "cards/wands-14-king.webp",
       "foil": "foil/wands-14-king.webp",
+      "meaning": {
+        "element": "Fire",
+        "archetype": "Prince Inga",
+        "keywordsUp": [
+          "Pride",
+          "Ingenuity",
+          "Vision"
+        ],
+        "keywordsRev": [
+          "Domineering",
+          "Inflexible",
+          "Overbearing",
+          "Egotistical"
+        ],
+        "upright": "Amidst a tempest of challenges, Prince Inga emerges as a pillar of unwavering leadership. Joining forces with Dorothy, his use of the Magic Pearls showcase unparalleled ingenuity. The King of Wands, reflecting Inga's essence, . heralds your own leadership potential. It's your moment to shine, unite, and guide as you emanate integrity, charisma, and morality. Let your intuitive heart chart the course, casting a luminous influence on those who follow.",
+        "reversed": "Reversed, King of Wands (Prince Inga) invites gentle awareness around domineering, inflexible, overbearing, or egotistical. Pause and reconnect with pride, ingenuity, or vision to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -675,6 +1312,24 @@
       "shortLabel": "Ace",
       "image": "cards/cups-01-ace.webp",
       "foil": "foil/cups-01-ace.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "\"Drink Me\" Vial",
+        "keywordsUp": [
+          "New beginnings",
+          "Emotion",
+          "Curiosity"
+        ],
+        "keywordsRev": [
+          "Naive",
+          "Moody",
+          "Dependent",
+          "Oversensitive"
+        ],
+        "upright": "After her fateful fall, Alice discovered a peculiar hall with a glass bottle inscribed \"Drink Me.\" One sip spiraled her into Wonderland's embrace. The Ace of Cups heralds beginnings teeming with emotional depth and uninhibited curiosity. Embrace this invitation for introspection and transformation; trust your heart's whispers and venture fearlessly into your own wonder-filled explorations.",
+        "reversed": "Reversed, Ace of Cups (\"Drink Me\" Vial) invites gentle awareness around naive, moody, dependent, or oversensitive. Pause and reconnect with new beginnings, emotion, or curiosity to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -689,6 +1344,24 @@
       "shortLabel": "II",
       "image": "cards/cups-02-two.webp",
       "foil": "foil/cups-02-two.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "Tweedledum & Tweedledee",
+        "keywordsUp": [
+          "Harmony",
+          "Connection",
+          "Shared experience"
+        ],
+        "keywordsRev": [
+          "Codependent",
+          "Avoidant",
+          "Possessive",
+          "Detached"
+        ],
+        "upright": "Upon a forked path, Alice's curiosity drew her to the intriguing duo, Tweedledee and Tweedledum. Reflecting their spirited camaraderie, the IJ of Cups signifies a bond of mutual respect and joyous unity. Their tale reminds us of the magic that arises from heartfelt connections and the joy in cherishing shared experiences.",
+        "reversed": "Reversed, Two of Cups (Tweedledum & Tweedledee) invites gentle awareness around codependent, avoidant, possessive, or detached. Pause and reconnect with harmony, connection, or shared experience to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -703,6 +1376,24 @@
       "shortLabel": "III",
       "image": "cards/cups-03-three.webp",
       "foil": "foil/cups-03-three.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "A Mad Tea-Party",
+        "keywordsUp": [
+          "Celebration",
+          "Camaraderie",
+          "Friendship"
+        ],
+        "keywordsRev": [
+          "Exclusive",
+          "Gossipy",
+          "Overindulgent",
+          "Dramatic"
+        ],
+        "upright": "After her whimsical rendezvous with the Cheshire Cat, Alice stumbled upon an endless tea party, hosted by the March Hare and the Mad Hatter. Their quirky banter and good humor epitomizes unity in diversity. The III of Cups heralds a time of joyful celebration and camaraderie. Amidst the laughter and perplexing riddles, the message stands clear: cherish shared moments and relish in the beauty of diverse connections. Celebrate togetherness, no matter how mad it may seem.",
+        "reversed": "Reversed, Three of Cups (A Mad Tea-Party) invites gentle awareness around exclusive, gossipy, overindulgent, or dramatic. Pause and reconnect with celebration, camaraderie, or friendship to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -717,6 +1408,24 @@
       "shortLabel": "IV",
       "image": "cards/cups-04-four.webp",
       "foil": "foil/cups-04-four.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "Tip's Discovery",
+        "keywordsUp": [
+          "Stagnation",
+          "Yearning",
+          "Unseen opportunity"
+        ],
+        "keywordsRev": [
+          "Apathetic",
+          "Disengaged",
+          "Discontent",
+          "Withdrawn"
+        ],
+        "upright": "Within the confinements of Mombi's lair, young Tip's spirit longed for freedom and wonder. His discovery of the Powder of Life not only broke his chains but also opened doors to a world of enchantment and potential. The IV of Cups calls you to dive deep, embrace the boundless realms of imagination, and let intuition guide your steps. In this exploration, you won't just find purpose, but also a renewed zest for life.",
+        "reversed": "Reversed, Four of Cups (Tip's Discovery) invites gentle awareness around apathetic, disengaged, discontent, or withdrawn. Pause and reconnect with stagnation, yearning, or unseen opportunity to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -731,6 +1440,24 @@
       "shortLabel": "V",
       "image": "cards/cups-05-five.webp",
       "foil": "foil/cups-05-five.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Mock Turtle",
+        "keywordsUp": [
+          "Mourning",
+          "Memory",
+          "Healing"
+        ],
+        "keywordsRev": [
+          "Regretful",
+          "Fixated",
+          "Despairing",
+          "Hopeless"
+        ],
+        "upright": "Amidst Wonderland's quirks, Alice meets the melancholic Mock Turtle, a being ensnared in nostalgia and regrets. His perpetual aura of sorrow serves as a poignant reminder: to not be shackled by the past but to harness emotions, transform them, and embrace the present. Through healing and support, pivot from the shadows of yesterday towards the radiant promises of tomorrow. Embrace the journey, for within it lies newfound hope and endless possibilities.",
+        "reversed": "Reversed, Five of Cups (The Mock Turtle) invites gentle awareness around regretful, fixated, despairing, or hopeless. Pause and reconnect with mourning, memory, or healing to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -745,6 +1472,25 @@
       "shortLabel": "VI",
       "image": "cards/cups-06-six.webp",
       "foil": "foil/cups-06-six.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Lobster Quadrille",
+        "keywordsUp": [
+          "Nostalgia",
+          "Joy",
+          "Memory"
+        ],
+        "keywordsRev": [
+          "Clingy",
+          "Avoidant",
+          "Stuck",
+          "Idealistic",
+          "Sentimental"
+        ],
+        "upright": "In the company of the Gryphon and Mock Turtle, Alice learns of the enchanting \"Lobster Quadrille\" a dance resonating with cherished memories and laughter from days gone by. The VI of Cups channels this nostalgic magic, encouraging a harmonious dance with the past. Bask in the comforting embrace of yesterday, let them inspire today, and rekindle connections. As you cherish old bonds, remain receptive to the new, and weave a tapestry rich in relationships and shared memories.",
+        "reversed": "Reversed, Six of Cups (The Lobster Quadrille) invites gentle awareness around clingy, avoidant, stuck, idealistic, or sentimental. Pause and reconnect with nostalgia, joy, or memory to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -759,6 +1505,25 @@
       "shortLabel": "VII",
       "image": "cards/cups-07-seven.webp",
       "foil": "foil/cups-07-seven.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Gnome King's Ornaments",
+        "keywordsUp": [
+          "Choice",
+          "Illusion",
+          "Possibilities"
+        ],
+        "keywordsRev": [
+          "Confused",
+          "Tempted",
+          "Distracted",
+          "Overwhelmed",
+          "Unrealistic"
+        ],
+        "upright": "In the Gnome King's lair, Dorothy faces a daunting game of choice, with each ornament holding the potential fate of a dear friend. This pivotal moment mirrors the realm of options before you. The ornaments stand testament to your inherent talents, precision, and the power to transform dreams into reality. Harness this inner authority and magnetism, ensuring that every choice resonates with your authentic self, leading you towards abundance and fulfillment.",
+        "reversed": "Reversed, Seven of Cups (The Gnome King's Ornaments) invites gentle awareness around confused, tempted, distracted, overwhelmed, or unrealistic. Pause and reconnect with choice, illusion, or possibilities to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -773,6 +1538,23 @@
       "shortLabel": "VIII",
       "image": "cards/cups-08-eight.webp",
       "foil": "foil/cups-08-eight.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "Over the Rainbow",
+        "keywordsUp": [
+          "Change",
+          "Leaving",
+          "Self-discovery"
+        ],
+        "keywordsRev": [
+          "Stagnant",
+          "Restless",
+          "Uncertain"
+        ],
+        "upright": "While on a mundane errand in Kansas, Dorothy's heart drifts to the bright lights of Vaudeville, yearning for a life filled with melody and dance. Yet, beneath her dreams lies a somber realization of unattained desires. The VIII of Cups speaks to the essence of self-awareness and evolution. Take a moment to reflect on what anchors your spirit and boldly move towards what resonates with your true essence, seeking a richer tapestry of experiences and growth.",
+        "reversed": "Reversed, Eight of Cups (Over the Rainbow) invites gentle awareness around stagnant, restless, or uncertain. Pause and reconnect with change, leaving, or self-discovery to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -787,6 +1569,24 @@
       "shortLabel": "IX",
       "image": "cards/cups-09-nine.webp",
       "foil": "foil/cups-09-nine.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Wizard's Accolades",
+        "keywordsUp": [
+          "Fulfillment",
+          "Contentment",
+          "Prosperity"
+        ],
+        "keywordsRev": [
+          "Complacent",
+          "Dissatisfied",
+          "Indulgent",
+          "Boastful"
+        ],
+        "upright": "Having stood beside Dorothy in her quest against the Wicked Witch, Scarecrow, Tinman, and Lion were bestowed symbolic gifts by the Great Wizard. Each gift, from Scarecrow's sack of bran for brains, Tinman's silk heart, to Lion's potion of \"liquid courage,\" encapsulates a deeper truth. The IX of Cups mirrors this journey, emphasizing that true fulfillment lies in a harmonious blend of wisdom, heart, and bravery. Embrace these virtues and cherish the equilibrium they bring, for therein lies the essence of genuine happiness.",
+        "reversed": "Reversed, Nine of Cups (The Wizard's Accolades) invites gentle awareness around complacent, dissatisfied, indulgent, or boastful. Pause and reconnect with fulfillment, contentment, or prosperity to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -801,6 +1601,23 @@
       "shortLabel": "X",
       "image": "cards/cups-10-ten.webp",
       "foil": "foil/cups-10-ten.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Yellow Brick Road",
+        "keywordsUp": [
+          "Family",
+          "Happiness",
+          "Harmony"
+        ],
+        "keywordsRev": [
+          "Disconnected",
+          "Striving",
+          "Emptiness"
+        ],
+        "upright": "Walking the serene stretches of the Yellow Brick Road, Dorothy and her friends revel in the joy of camaraderie, a bond forged from shared adventures and mutual support. Their unwavering faith in each other reflects the essence of profound happiness. The Yellow Brick Road signifies not just a path, but a journey brimming with contentment and heartwarming relationships. Anchor yourself in this spirit by fostering harmony, love, and unity, and illuminating the world around you with the radiant glow of shared peace.",
+        "reversed": "Reversed, Ten of Cups (The Yellow Brick Road) invites gentle awareness around disconnected, striving, or emptiness. Pause and reconnect with family, happiness, or harmony to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -815,6 +1632,24 @@
       "shortLabel": "Page",
       "image": "cards/cups-11-page.webp",
       "foil": "foil/cups-11-page.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "Button-Bright",
+        "keywordsUp": [
+          "Innocence",
+          "Curiosity",
+          "Emotional openness"
+        ],
+        "keywordsRev": [
+          "Aimless",
+          "Oversensitive",
+          "Naive",
+          "Detached"
+        ],
+        "upright": "In the midst of their travels, Button-Bright, eyes lit with wonder, joins Dorothy and her companions. His infectious curiosity and guileless spirit bring a fresh perspective, guiding the group to reevaluate their course. The Page of Cups speaks to the heart, urging a balance of childlike wonder with the wisdom of experience. Let curiosity lead you, embrace the magic of fresh connections, yet ground your pursuits with a touch of pragmatism.",
+        "reversed": "Reversed, Page of Cups (Button-Bright) invites gentle awareness around aimless, oversensitive, naive, or detached. Pause and reconnect with innocence, curiosity, or emotional openness to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -829,6 +1664,24 @@
       "shortLabel": "Knight",
       "image": "cards/cups-12-knight.webp",
       "foil": "foil/cups-12-knight.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The March Hare",
+        "keywordsUp": [
+          "Love",
+          "Imagination",
+          "Expression"
+        ],
+        "keywordsRev": [
+          "Moody",
+          "Impulsive",
+          "Dramatic",
+          "Inconsistent"
+        ],
+        "upright": "In the whimsy of Wonderland, Alice found herself amidst the Hatter's tea party, where the seemingly gruff March Hare revealed layers of eccentric kindness. His capricious nature, teeming with emotion and intuition, mirrors the call to dance with life's unpredictable rhythms. Embrace the quirks and riddles of existence, showcasing your emotional depth and creativity. Like the March Hare, inspire with your compassionate spirit, while delighting in life's nonsensical joys.",
+        "reversed": "Reversed, Knight of Cups (The March Hare) invites gentle awareness around moody, impulsive, dramatic, or inconsistent. Pause and reconnect with love, imagination, or expression to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -843,6 +1696,24 @@
       "shortLabel": "Queen",
       "image": "cards/cups-13-queen.webp",
       "foil": "foil/cups-13-queen.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "The Glass Cat",
+        "keywordsUp": [
+          "Intuition",
+          "Empathy",
+          "Grace"
+        ],
+        "keywordsRev": [
+          "Vain",
+          "Detached",
+          "Hypersensitive",
+          "Self-absorbed"
+        ],
+        "upright": "In a world of enchantment, Bungle the Glass Cat embarks on a noble mission alongside Scraps the Patchwork Girl. Journeying to the Emerald City, they join forces with Dorothy in seeking the wisdom of the revered Wizard. The Glass Cat, in its luminous essence, becomes a symbol of piercing emotional insight and genuine connection. It serves as a reminder to embrace your own emotional depth. See through life's pretenses, forge sincere bonds, and cherish the lucid truth of heartfelt interactions.",
+        "reversed": "Reversed, Queen of Cups (The Glass Cat) invites gentle awareness around vain, detached, hypersensitive, or self-absorbed. Pause and reconnect with intuition, empathy, or grace to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -857,6 +1728,24 @@
       "shortLabel": "King",
       "image": "cards/cups-14-king.webp",
       "foil": "foil/cups-14-king.webp",
+      "meaning": {
+        "element": "Water",
+        "archetype": "King Rinkitink",
+        "keywordsUp": [
+          "Compassion",
+          "Wisdom",
+          "Emotional mastery"
+        ],
+        "keywordsRev": [
+          "Avoidant",
+          "Overwhelmed",
+          "Indulgent",
+          "Passive"
+        ],
+        "upright": "In the shadow of adversity, King Rinkitink, a person of merriment and poise, stands beside the young Prince Inga on his journey of reclaiming Pingaree from the pirates. Rinkitink's joviality belies a deep well of wisdom and diplomacy for his people. His essence brings about emotional grounding and benevolence. Learn to find your center, exude warmth and understanding, and it will illuminate the path to harmonious bonds and inner contentment.",
+        "reversed": "Reversed, King of Cups (King Rinkitink) invites gentle awareness around avoidant, overwhelmed, indulgent, or passive. Pause and reconnect with compassion, wisdom, or emotional mastery to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -871,6 +1760,24 @@
       "shortLabel": "Ace",
       "image": "cards/swords-01-ace.webp",
       "foil": "foil/swords-01-ace.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Vorpal Sword",
+        "keywordsUp": [
+          "Clarity",
+          "Truth",
+          "Triumph"
+        ],
+        "keywordsRev": [
+          "Confused",
+          "Hesitant",
+          "Scattered",
+          "Uncertain"
+        ],
+        "upright": "In the twisting labyrinths of Wonderland, Alice sets her sights on the elusive Vorpal Sword, a symbol of might and resolve. As rumors whisper of its guarded location, either hidden in the Queen's fortress or protected by a forest beast, Alice's determination remains unshaken. Echoing her resolve, the Ace of Swords emerges as a source of mental prowess and discernment. Harness your inner clarity, wield your intellect like a finely honed blade, and slice through life's challenges with unwavering conviction. Trust in your wisdom to light the path ahead.",
+        "reversed": "Reversed, Ace of Swords (The Vorpal Sword) invites gentle awareness around confused, hesitant, scattered, or uncertain. Pause and reconnect with clarity, truth, or triumph to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -885,6 +1792,24 @@
       "shortLabel": "II",
       "image": "cards/swords-02-two.webp",
       "foil": "foil/swords-02-two.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "Tulgey Wood",
+        "keywordsUp": [
+          "Indecision",
+          "Stillness",
+          "Intuition"
+        ],
+        "keywordsRev": [
+          "Avoidant",
+          "Indecisive",
+          "Doubtful",
+          "Conflicted"
+        ],
+        "upright": "Navigating the maze-like expanse of the Tulgey Wood, Alice finds herself at a crossroads, with the elusive Cheshire Cat offering riddles more than answers. Her dilemma mirrors the II of Swords, signifying a moment of pause amidst choices. In this stillness, the message is clear: shut out the noise, find your inner compass, and trust its guidance. Even in the face of ambiguity, delve deep within, aligning thoughts and emotions to illuminate the path forward.",
+        "reversed": "Reversed, Two of Swords (Tulgey Wood) invites gentle awareness around avoidant, indecisive, doubtful, or conflicted. Pause and reconnect with indecision, stillness, or intuition to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -899,6 +1824,24 @@
       "shortLabel": "III",
       "image": "cards/swords-03-three.webp",
       "foil": "foil/swords-03-three.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "Tin Woodman's Heart",
+        "keywordsUp": [
+          "Heartache",
+          "Loss",
+          "Healing"
+        ],
+        "keywordsRev": [
+          "Sorrowful",
+          "Detached",
+          "Bitter",
+          "Numb"
+        ],
+        "upright": "Haunted by a love lost to magic's cruel whims, the Tin Woodman's silent heart echoes a sorrow of memories past. Yet, as he walks the Yellow Brick Road with Dorothy, a transformation unfurls. His tale speaks to the power of resilience and redemption. Though once emotionally distant, the Tin Man discovers the importance of vulnerability, empathy, and compassion. His journey is a testament to the magic of healing, urging you to embrace your emotions, connect deeply, and let your heart find its rhythm once more.",
+        "reversed": "Reversed, Three of Swords (Tin Woodman's Heart) invites gentle awareness around sorrowful, detached, bitter, or numb. Pause and reconnect with heartache, loss, or healing to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -913,6 +1856,23 @@
       "shortLabel": "IV",
       "image": "cards/swords-04-four.webp",
       "foil": "foil/swords-04-four.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Red King",
+        "keywordsUp": [
+          "Rest",
+          "Stillness",
+          "Retreat"
+        ],
+        "keywordsRev": [
+          "Exhausted",
+          "Stagnant",
+          "Restless"
+        ],
+        "upright": "Amidst Wonderland's whimsical landscape, Alice is beckoned by a mysterious rumble off through the trees. In the heart of the woods, the Red King's serene sleep amidst stark surroundings paints a portrait of retreat and reflection that one might find within the poppy fields. The IV of Swords calls you towards the tranquility of introspection. It's a gentle nudge to seek sanctuary within, recharge your spirit, and embrace the ethereal realm of dreams. Let the quiet moments guide your inner journey, revealing clarity and renewed vigor.",
+        "reversed": "Reversed, Four of Swords (The Red King) invites gentle awareness around exhausted, stagnant, or restless. Pause and reconnect with rest, stillness, or retreat to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -927,6 +1887,25 @@
       "shortLabel": "V",
       "image": "cards/swords-05-five.webp",
       "foil": "foil/swords-05-five.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Lion & The Unicorn",
+        "keywordsUp": [
+          "Conflict",
+          "Pride",
+          "Struggle"
+        ],
+        "keywordsRev": [
+          "Prideful",
+          "Competitive",
+          "Deceitful",
+          "Resentful",
+          "Self-serving"
+        ],
+        "upright": "In Wonderland's heart, a fierce duel unfolds as the Lion, a symbol of raw power, and the Unicorn, an emblem of ethereal grace, clash over the White King's crown. Their battle, echoing the ebb and flow of opposing energies, tells a tale of balance and competition. Drawing from their dance, the message is clear: life is a tapestry of conflicts and contrasts. Embrace them. Whether you choose the Lion's might or the Unicorn's elegance, remember that every challenge is an opportunity to evolve, grow, and refine your essence.",
+        "reversed": "Reversed, Five of Swords (The Lion & The Unicorn) invites gentle awareness around prideful, competitive, deceitful, resentful, or self-serving. Pause and reconnect with conflict, pride, or struggle to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -941,6 +1920,25 @@
       "shortLabel": "VI",
       "image": "cards/swords-06-six.webp",
       "foil": "foil/swords-06-six.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "Wool & Water",
+        "keywordsUp": [
+          "Transition",
+          "Healing",
+          "Surrender"
+        ],
+        "keywordsRev": [
+          "Resistant",
+          "Stagnant",
+          "Sorrowful",
+          "Fearful",
+          "Unsettled"
+        ],
+        "upright": "Fleeing the aggressive pursuit of an enourmous crow, Alice unexpectedly stumbles into a serene shop, where magic unfolds as a knitting sheep transforms into a boat, guiding her down a fragrant river. This gentle passage mirrors the essence of the VI of Swords: the tranquil journey after weathering life's tempests. As Alice lets the river's flow guide her, you too are encouraged to move past challenges, sailing towards new horizons. Embrace the tides of change, letting them steer you towards peace, rejuvenation, and newfound clarity.",
+        "reversed": "Reversed, Six of Swords (Wool & Water) invites gentle awareness around resistant, stagnant, sorrowful, fearful, or unsettled. Pause and reconnect with transition, healing, or surrender to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -955,6 +1953,25 @@
       "shortLabel": "VII",
       "image": "cards/swords-07-seven.webp",
       "foil": "foil/swords-07-seven.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Walrus & The Carpenter",
+        "keywordsUp": [
+          "Deception",
+          "Illusion",
+          "Manipulation"
+        ],
+        "keywordsRev": [
+          "Deceitful",
+          "Secretive",
+          "Manipulative",
+          "Mistrustful",
+          "Evasive"
+        ],
+        "upright": "With infectious enthusiasm, the Tweedle Brothers recite a tale of the sly Walrus and Carpenter and their scheme against unsuspecting oysters. This story, rife with trickery, mirrors the essence of the VII of Swords: a call for discernment amidst deception. As the oysters were beguiled by charming words, you're reminded to remain wary, to see beyond facades, and to champion authenticity. Tread the path of sincerity, ensuring that your journey and relationships are anchored in trust, transparency, and unwavering integrity.",
+        "reversed": "Reversed, Seven of Swords (The Walrus & The Carpenter) invites gentle awareness around deceitful, secretive, manipulative, mistrustful, or evasive. Pause and reconnect with deception, illusion, or manipulation to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -969,6 +1986,24 @@
       "shortLabel": "VIII",
       "image": "cards/swords-08-eight.webp",
       "foil": "foil/swords-08-eight.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Cowardly Lion",
+        "keywordsUp": [
+          "Fear",
+          "Limitation",
+          "Vulnerability"
+        ],
+        "keywordsRev": [
+          "Fearful",
+          "Insecure",
+          "Paralyzed",
+          "Doubtful"
+        ],
+        "upright": "Deep within the Enchanted Forest, The Lion finds himself ensnared in an atmosphere of mounting uncertainty as shadows dance and ominous sounds linger around him. This haunting scene mirrors the VIII of Swords, which speaks to internal constraints and anxieties displayed by his reluctance born from fear. It's a prompt to observe the chains of doubt holding you back. Dive deep within, challenging the phantoms of fear, and discover the courage to liberate yourself, paving the path for growth and enlightenment.",
+        "reversed": "Reversed, Eight of Swords (The Cowardly Lion) invites gentle awareness around fearful, insecure, paralyzed, or doubtful. Pause and reconnect with fear, limitation, or vulnerability to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -983,6 +2018,24 @@
       "shortLabel": "IX",
       "image": "cards/swords-09-nine.webp",
       "foil": "foil/swords-09-nine.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Wheelers",
+        "keywordsUp": [
+          "Anxiety",
+          "Anticipation",
+          "Unease"
+        ],
+        "keywordsRev": [
+          "Anxious",
+          "Fearful",
+          "Overthinking",
+          "Paranoid"
+        ],
+        "upright": "As Dorothy and Billina wandered the shore, mysterious signs of warning and the discovery of a strange Gz copper turn-key piqued their curiosity. However, the sudden appearance of the Wheelers, with their bizarre and intimidating demeanor, added a layer of trepidation. Much like these surreal creatures, the message captures the essence of our mind's ability to amplify anxiety, doubt, and overthinking. They are a stark reminder of the mental mazes we create for ourselves. To navigate these labyrinths, delve deep within, harness your inner fortitude, and engage in introspection. Challenge and dismantle the wheels of undue worry to pave a path of clarity and confidence.",
+        "reversed": "Reversed, Nine of Swords (The Wheelers) invites gentle awareness around anxious, fearful, overthinking, or paranoid. Pause and reconnect with anxiety, anticipation, or unease to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -997,6 +2050,24 @@
       "shortLabel": "X",
       "image": "cards/swords-10-ten.webp",
       "foil": "foil/swords-10-ten.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Wicked Witch of the East",
+        "keywordsUp": [
+          "Betrayal",
+          "Ending",
+          "Release"
+        ],
+        "keywordsRev": [
+          "Bitter",
+          "Resistant",
+          "Defeated",
+          "Hopeless"
+        ],
+        "upright": "Amidst the hushed meadows of Munchkin Country, the Wicked Witch of the East's dominion reigned, with her dark arts cloaking the land in fear. Yet, nature had its own tale to weave. As the Witch stood beneath the foreboding skies, she sensed the winds of change, her end written in the gathering storm. This pivotal moment mirrors the essence of the X of Swords: a finale to a tumultuous saga. The card beckons a release from heavy shackles, urging a shedding of past wounds and constraints. As the Munchkins found liberation in the Witch's demise, let this card be your guide to embrace rebirth, shedding the old and stepping into a dawn of fresh prospects and renewed hope.",
+        "reversed": "Reversed, Ten of Swords (The Wicked Witch of the East) invites gentle awareness around bitter, resistant, defeated, or hopeless. Pause and reconnect with betrayal, ending, or release to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1011,6 +2082,25 @@
       "shortLabel": "Page",
       "image": "cards/swords-11-page.webp",
       "foil": "foil/swords-11-page.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Gryphon",
+        "keywordsUp": [
+          "Curiosity",
+          "Intellect",
+          "Wit"
+        ],
+        "keywordsRev": [
+          "Gossipy",
+          "Blunt",
+          "Impatient",
+          "Suspicious",
+          "Defensive"
+        ],
+        "upright": "Navigating Wonderland's maze, Alice's encounter with the Gryphon unveils layers of eccentric wisdom. and enigmatic tales. This creature, a blend of majesty and mystery, embodies the fusion of keen intellect with wild imagination. The message it carries is a call to the adventurous spirit of the mind. The Gryphon stands as a symbol for embracing diverse wisdom, celebrating unorthodox views, and nurturing an insatiable curiosity. Now may be a golden phase where your creativity bursts forth, mingling seamlessly with rational thought. Channel the Gryphon's essence: delight in learning, explore the world with a fresh gaze, and let your intellectual wings soar freely above conventional horizons.",
+        "reversed": "Reversed, Page of Swords (The Gryphon) invites gentle awareness around gossipy, blunt, impatient, suspicious, or defensive. Pause and reconnect with curiosity, intellect, or wit to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1025,6 +2115,24 @@
       "shortLabel": "Knight",
       "image": "cards/swords-12-knight.webp",
       "foil": "foil/swords-12-knight.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "Tik-Tok",
+        "keywordsUp": [
+          "Precision",
+          "Confusion",
+          "Momentum"
+        ],
+        "keywordsRev": [
+          "Rigid",
+          "Overbearing",
+          "Impulsive",
+          "Chaotic"
+        ],
+        "upright": "Navigating the perils of the sandy shore, Dorothy and Billina's escape from the relentless Wheelers brings them to an unexpected ally: Tik-Tok. This mechanical marvel, with his unwavering precision and timely interventions, stands as a testament to sharp wit and logical thinking amidst chaos. His essence resonates with the energy of the Knight of Swords\u2014a call to swift, informed action and clear, confident communication. As Tik-Tok provides a guiding rhythm in Dorothy's journey, let his clockwork nature inspire you: charge ahead with intellect, take decisive steps, and voice your ideas with both confidence and precision.",
+        "reversed": "Reversed, Knight of Swords (Tik-Tok) invites gentle awareness around rigid, overbearing, impulsive, or chaotic. Pause and reconnect with precision, confusion, or momentum to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1039,6 +2147,25 @@
       "shortLabel": "Queen",
       "image": "cards/swords-13-queen.webp",
       "foil": "foil/swords-13-queen.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Red Queen",
+        "keywordsUp": [
+          "Tactful",
+          "Logic",
+          "Creative thinking"
+        ],
+        "keywordsRev": [
+          "Harsh",
+          "Critical",
+          "Domineering",
+          "Intolerant",
+          "Distant"
+        ],
+        "upright": "In the tranquil embrace of the Garden of Lively Flowers, Alice's melodious celebration intertwines with nature's chorus. This idyllic moment, however, is soon pierced by the commanding presence of the Red Queen. A figure draped in regality, her cerebral might dominates Wonderland. Her challenge to Alice serves as a potent reminder of the need for both strategy and wit, much like a game of chess. The Red Queen's aura encapsulates the mastery of intellect, urging one to think steps ahead, weigh decisions carefully, and maneuver life's board with both authority and finesse.",
+        "reversed": "Reversed, Queen of Swords (The Red Queen) invites gentle awareness around harsh, critical, domineering, intolerant, or distant. Pause and reconnect with tactful, logic, or creative thinking to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1053,6 +2180,24 @@
       "shortLabel": "King",
       "image": "cards/swords-14-king.webp",
       "foil": "foil/swords-14-king.webp",
+      "meaning": {
+        "element": "Air",
+        "archetype": "The Gnat",
+        "keywordsUp": [
+          "Clarity",
+          "Authority",
+          "Strategy"
+        ],
+        "keywordsRev": [
+          "Overcritical",
+          "Detached",
+          "Dismissive",
+          "Strict"
+        ],
+        "upright": "Amidst the labyrinth of wonders, Alice's chance meeting with the Gnat pushes her boundaries of comprehension. Though intimidating in size, the Gnat's true nature is rooted in knowledge, wisdom, and the insatiable quest for understanding. This sage insect, much like the King of Swords, prompts Alice to pierce through superficial fears, delve deep into philosophical discussions, and challenge her own perceptions. The Gnat stands as a symbol for critical thinking, urging you to embrace intellectual pursuits, dissect ingrained beliefs, and soar in the vast skies of profound contemplation.",
+        "reversed": "Reversed, King of Swords (The Gnat) invites gentle awareness around overcritical, detached, dismissive, or strict. Pause and reconnect with clarity, authority, or strategy to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1067,6 +2212,24 @@
       "shortLabel": "Ace",
       "image": "cards/pentacles-01-ace.webp",
       "foil": "foil/pentacles-01-ace.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "Silver Slippers",
+        "keywordsUp": [
+          "New beginnings",
+          "Opportunity",
+          "Prosperity"
+        ],
+        "keywordsRev": [
+          "Greedy",
+          "Materialistic",
+          "Careless",
+          "Unmotivated"
+        ],
+        "upright": "In the heart of Oz, Dorothy's destiny pivots upon receiving the luminous Silver Slippers, a gift shimmering with potential and enchantment. They hold the power of the Ace of Pentacles\u2014a symbol of prosperous beginnings and tangible opportunities. Just as the Slippers empower Dorothy's journey, this card illuminates paths leading to material success and well-being. Harness your innate talents, ground yourself in pragmatism, and confidently stride towards a future flourishing with promise.",
+        "reversed": "Reversed, Ace of Pentacles (Silver Slippers) invites gentle awareness around greedy, materialistic, careless, or unmotivated. Pause and reconnect with new beginnings, opportunity, or prosperity to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1081,6 +2244,24 @@
       "shortLabel": "II",
       "image": "cards/pentacles-02-two.webp",
       "foil": "foil/pentacles-02-two.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Mushroom",
+        "keywordsUp": [
+          "Balance",
+          "Adaptation",
+          "Duality"
+        ],
+        "keywordsRev": [
+          "Overwhelmed",
+          "Scattered",
+          "Overcommitted",
+          "Unstable"
+        ],
+        "upright": "In the whimsical expanse of Wonderland, Alice encounters the enigmatic Blue Caterpillar, guardian of transformative choices. Presenting the Mushroom, he lays before her a pivotal decision... As Alice grapples with the mushroom's dual nature, she must balance her desires and risks, illuminating the art of juggling life's challenges. Cultivate balance, harness adaptability, and trust in your innate wisdom to guide you through life's intricate dance.",
+        "reversed": "Reversed, Two of Pentacles (The Mushroom) invites gentle awareness around overwhelmed, scattered, overcommitted, or unstable. Pause and reconnect with balance, adaptation, or duality to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1095,6 +2276,23 @@
       "shortLabel": "III",
       "image": "cards/pentacles-03-three.webp",
       "foil": "foil/pentacles-03-three.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "Dorothy's Rescue",
+        "keywordsUp": [
+          "Teamwork",
+          "Planning",
+          "Devotion"
+        ],
+        "keywordsRev": [
+          "Disorganized",
+          "Egotistical",
+          "Uninspired"
+        ],
+        "upright": "Beneath the flickering glow of a campfire, the Scarecrow, Lion, and Tin Woodman convened, united by a shared purpose to rescue Dorothy. The III of Pentacles embodies their collaborative spirit, as each contributes unique strengths amidst self-doubt. The Tin Woodman's wise strategy embodies the essence of this card, reminding us of the magic birthed from collective effort and synergy. When you merge diverse talents, respect individual contributions, and foster unity, you create a potent force capable of overcoming any challenge.",
+        "reversed": "Reversed, Three of Pentacles (Dorothy's Rescue) invites gentle awareness around disorganized, egotistical, or uninspired. Pause and reconnect with teamwork, planning, or devotion to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1109,6 +2307,24 @@
       "shortLabel": "IV",
       "image": "cards/pentacles-04-four.webp",
       "foil": "foil/pentacles-04-four.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Wicked Witch's Possessions",
+        "keywordsUp": [
+          "Control",
+          "Security",
+          "Greed"
+        ],
+        "keywordsRev": [
+          "Possessive",
+          "Fearful",
+          "Controlling",
+          "Materialistic"
+        ],
+        "upright": "The Wicked Witch of the West, captive to her hunger for power and material gain, uses her crystal ball and the Golden Cap in a desperate bid for control over Dorothy. Represented by the IV of Pentacles, her obsessive grip on material wealth and desire for dominance become her undoing. This card serves as a reminder that a tight grasp on possessions and power can hinder personal growth and happiness. Let go of undue attachments. Trust in the universe's abundance, and focus on genuine connections and experiences.",
+        "reversed": "Reversed, Four of Pentacles (The Wicked Witch's Possessions) invites gentle awareness around possessive, fearful, controlling, or materialistic. Pause and reconnect with control, security, or greed to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1123,6 +2339,25 @@
       "shortLabel": "V",
       "image": "cards/pentacles-05-five.webp",
       "foil": "foil/pentacles-05-five.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "Humpty Dumpty",
+        "keywordsUp": [
+          "Poverty",
+          "Isolation",
+          "Humility"
+        ],
+        "keywordsRev": [
+          "Insecure",
+          "Abandoned",
+          "Depleted",
+          "Hopeless",
+          "Impoverished"
+        ],
+        "upright": "The V of Pentacles depicts challenges and humility, embodied by a surprise encounter with the haughty Humpty Dumpty sitting alone, isolated on a ledge. Amidst the snow, he remains proud and aloof. His precarious perch reminds us that overconfidence can lead to downfall, calling for introspection and understanding one's own limitations. To truly flourish, you must be open to seeking guidance and appreciating the wisdom of others. In times of uncertainty, build bridges rather than walls, and find wealth in community and collaboration.",
+        "reversed": "Reversed, Five of Pentacles (Humpty Dumpty) invites gentle awareness around insecure, abandoned, depleted, hopeless, or impoverished. Pause and reconnect with poverty, isolation, or humility to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1137,6 +2372,24 @@
       "shortLabel": "VI",
       "image": "cards/pentacles-06-six.webp",
       "foil": "foil/pentacles-06-six.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The White King's Plum Cake",
+        "keywordsUp": [
+          "Generosity",
+          "Balance",
+          "Exchange"
+        ],
+        "keywordsRev": [
+          "Self-serving",
+          "Prideful",
+          "Dependent",
+          "Inequitable"
+        ],
+        "upright": "The VI of Pentacles emphasizes the value of charity, balance, and the mutual exchange of energy, mirrored by the White King's kindness to Alice amidst Wonderland's chaos as he provides all in company with plum cake. Like the White King, you must understand that genuine abundance isn't solely about material wealth; it's also about sharing time, wisdom, and support. Let this card guide you towards acts of kindness and encourage you to find harmony in both giving and accepting graciously. In life's journey, both acts of giving and receiving play vital roles in fostering deeper connections and mutual growth.",
+        "reversed": "Reversed, Six of Pentacles (The White King's Plum Cake) invites gentle awareness around self-serving, prideful, dependent, or inequitable. Pause and reconnect with generosity, balance, or exchange to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1151,6 +2404,24 @@
       "shortLabel": "VII",
       "image": "cards/pentacles-07-seven.webp",
       "foil": "foil/pentacles-07-seven.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "Aunt Em's Garden",
+        "keywordsUp": [
+          "Patience",
+          "Resilience",
+          "Devotion"
+        ],
+        "keywordsRev": [
+          "Impatient",
+          "Neglectful",
+          "Frustrated",
+          "Unmotivated"
+        ],
+        "upright": "The fruits of Aunt Em's labor are not merely the ripe tomatoes she harvests but also the unwavering hope and resilience she holds onto during Dorothy's absence. Just as seeds need time to grow into fruitful plants, life's endeavors and challenges require patience and perseverance. The VII of Pentacles reminds us that even when immediate results aren't visible, our dedication and commitment will eventually bring forth the rewards we seek. Trust in the process and cherish the moments of realization that your efforts have come to fruition.",
+        "reversed": "Reversed, Seven of Pentacles (Aunt Em's Garden) invites gentle awareness around impatient, neglectful, frustrated, or unmotivated. Pause and reconnect with patience, resilience, or devotion to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1165,6 +2436,24 @@
       "shortLabel": "VIII",
       "image": "cards/pentacles-08-eight.webp",
       "foil": "foil/pentacles-08-eight.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Duchess' Cook",
+        "keywordsUp": [
+          "Skill",
+          "Dedication",
+          "Focus"
+        ],
+        "keywordsRev": [
+          "Obsessive",
+          "Irritable",
+          "Perfectionistic",
+          "Overworked"
+        ],
+        "upright": "In the midst of chaos and overpowering sensations, the Duchess' Cook remains dedicated, honing her craft with precision and innovation. Just as she diligently works through the overwhelming aroma of spices, we too are reminded that passion and determination can lead to unmatched expertise. The VIII of Pentacles encourages us to persevere, refine our skills, and be open to unconventional methods. With focus and commitment, we can turn our efforts into masterpieces. Embrace the journey of continuous learning and let your unique talents shine through.",
+        "reversed": "Reversed, Eight of Pentacles (The Duchess' Cook) invites gentle awareness around obsessive, irritable, perfectionistic, or overworked. Pause and reconnect with skill, dedication, or focus to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1179,6 +2468,24 @@
       "shortLabel": "IX",
       "image": "cards/pentacles-09-nine.webp",
       "foil": "foil/pentacles-09-nine.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "Queen Alice",
+        "keywordsUp": [
+          "Confidence",
+          "Independence",
+          "Mastery"
+        ],
+        "keywordsRev": [
+          "Self-indulgent",
+          "Isolated",
+          "Prideful",
+          "Complacent"
+        ],
+        "upright": "Alice's ascension to the throne, celebrated with joy and merriment, epitomizes the journey to self-realization and achievement. Her steadfast determination and the lessons she's gathered along the way culminate in this triumphant moment. The IX of Pentacles serves as a reminder of the luxury and self-contentment that arise from hard work and resilience. As you step into your power, relish in the fruits of your labor, embodying both grace and confidence in your well-deserved success. Celebrate your accomplishments and cherish the journey that led you there.",
+        "reversed": "Reversed, Nine of Pentacles (Queen Alice) invites gentle awareness around self-indulgent, isolated, prideful, or complacent. Pause and reconnect with confidence, independence, or mastery to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1193,6 +2500,23 @@
       "shortLabel": "X",
       "image": "cards/pentacles-10-ten.webp",
       "foil": "foil/pentacles-10-ten.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Emerald City",
+        "keywordsUp": [
+          "Abundance",
+          "Legacy",
+          "Harmony"
+        ],
+        "keywordsRev": [
+          "Materialistic",
+          "Entitled",
+          "Rigid"
+        ],
+        "upright": "The Emerald City, with its gleaming streets and vibrant community, stands as a testament to achievement, unity, and prosperity. Just as Dorothy and her companions find solace and marvel in the grandeur of the city, the X of Pentacles heralds a time of culmination and harmony. It speaks to the joys of community, the rewards of perseverance, and the shared wealth of experiences. In your journey, cherish the milestones, the companionship, and the legacy you create. This card beckons you to relish in the fruits of collective effort, basking in the glow of accomplishment and familial bond.",
+        "reversed": "Reversed, Ten of Pentacles (The Emerald City) invites gentle awareness around materialistic, entitled, or rigid. Pause and reconnect with abundance, legacy, or harmony to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1207,6 +2531,23 @@
       "shortLabel": "Page",
       "image": "cards/pentacles-11-page.webp",
       "foil": "foil/pentacles-11-page.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "Toto",
+        "keywordsUp": [
+          "Loyalty",
+          "Curiosity",
+          "Dedication"
+        ],
+        "keywordsRev": [
+          "Distracted",
+          "Stubborn",
+          "Restless"
+        ],
+        "upright": "Toto's unwavering loyalty, combined with his spirited nature, embodies the essence of the Page of Pentacles. With eyes bright with curiosity and a heart full of dedication, he stands as a symbol of embarking on new journeys while staying true to one's roots. Much like Toto, this card calls you to embrace opportunities with a genuine passion, ensuring your intentions align with your core values. Dive into new adventures, but let your loyalty and dedication be your guiding light. Every experience is a chance to learn, grow, and show your commitment to your goals.",
+        "reversed": "Reversed, Page of Pentacles (Toto) invites gentle awareness around distracted, stubborn, or restless. Pause and reconnect with loyalty, curiosity, or dedication to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1221,6 +2562,24 @@
       "shortLabel": "Knight",
       "image": "cards/pentacles-12-knight.webp",
       "foil": "foil/pentacles-12-knight.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Shaggy Man",
+        "keywordsUp": [
+          "Practical",
+          "Steadfast",
+          "Devoted"
+        ],
+        "keywordsRev": [
+          "Sluggish",
+          "Resistant",
+          "Overly cautious",
+          "Dull"
+        ],
+        "upright": "The Shaggy Man's unwavering journey to find self-love and purpose resonates with the steadfast determination of the Knight of Pentacles. His discovery of the Love Magnet not only highlights the power of love and attraction but also speaks to the principle of drawing good to oneself through perseverance and purity of intent. This card calls on you to stay true to your path, embrace dedication, and find value in patience. Remember that sometimes the most profound treasures are found not at the destination but throughout the journey. Embrace the qualities of diligence and dedication, for they often lead to profound transformations and lasting rewards.",
+        "reversed": "Reversed, Knight of Pentacles (The Shaggy Man) invites gentle awareness around sluggish, resistant, overly cautious, or dull. Pause and reconnect with practical, steadfast, or devoted to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1235,6 +2594,23 @@
       "shortLabel": "Queen",
       "image": "cards/pentacles-13-queen.webp",
       "foil": "foil/pentacles-13-queen.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Duchess",
+        "keywordsUp": [
+          "Nurturing",
+          "Resourceful",
+          "Grounded"
+        ],
+        "keywordsRev": [
+          "Overbearing",
+          "Indulgent",
+          "Neglectful"
+        ],
+        "upright": "The Queen of Pentacles symbolizes a nurturing spirit coupled with the prowess to manifest abundance. The Duchess, even amidst chaos, showcases her ability to care and provide, exemplifying a balance between emotional warmth and material well-being. Her commitment to the baby piglet, despite the bedlam around her, highlights the essence of maternal affection and practicality. This card beckons you to ground yourself in the practicalities of life while still radiating warmth and care from within. Ensure that your pursuit of material wealth does not overshadow the genuine connections and emotional richness life has to offer. Remember, true abundance isn't just material - it's a harmonious blend of love, care, and worldly comforts.",
+        "reversed": "Reversed, Queen of Pentacles (The Duchess) invites gentle awareness around overbearing, indulgent, or neglectful. Pause and reconnect with nurturing, resourceful, or grounded to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     },
@@ -1249,6 +2625,23 @@
       "shortLabel": "King",
       "image": "cards/pentacles-14-king.webp",
       "foil": "foil/pentacles-14-king.webp",
+      "meaning": {
+        "element": "Earth",
+        "archetype": "The Gnome King",
+        "keywordsUp": [
+          "Authority",
+          "Wealth",
+          "Responsibility"
+        ],
+        "keywordsRev": [
+          "Greedy",
+          "Domineering",
+          "Possessive"
+        ],
+        "upright": "The King of Pentacles embodies mastery over the material realm, much like the Gnome King's dominance in Oz's underground. While his power and wealth are commendable, his misuse of influence serves as a cautionary tale. This card advises you to wield your resources and influence judiciously, ensuring they benefit not just you, but the broader community. Just as Dorothy, Ozma, and their companions united to restore balance, you too are reminded to cultivate an environment of mutual respect, generosity, and collaboration. True success isn't solely defined by material wealth but by the positive impact you create in the world around you.",
+        "reversed": "Reversed, King of Pentacles (The Gnome King) invites gentle awareness around greedy, domineering, or possessive. Pause and reconnect with authority, wealth, or responsibility to bring this energy back into balance.",
+        "advice": ""
+      },
       "rights": "Original deck artwork \u00a9 Mystic Madness Tarot Co.",
       "source": "Journey to Oz & Wonderland (Second Edition Print)"
     }
