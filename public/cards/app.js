@@ -218,6 +218,7 @@ async function initTarotCards() {
   }
 
   function notifyCardDrawnForGuide(card) {
+    if (window.mmTrack) window.mmTrack('draw', activeDeckId);
     if (guideStep === 'start') {
       guideStep = 'turn';
     } else if (guideStep === 'shuffle' || guideStep === 'draw') {
@@ -2125,6 +2126,7 @@ async function initTarotCards() {
     const sig = readingAbort.signal;
 
     try {
+      if (window.mmTrack) window.mmTrack('cardReading', activeDeckId);
       const resp = await fetch('/api/reading', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

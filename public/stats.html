@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mystic Dice · Stats</title>
+<style>
+  body{margin:0;font:15px/1.45 system-ui,-apple-system,sans-serif;background:#16121c;color:#efe6d6}
+  main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+  h1{font:600 22px Georgia,serif;margin:0 0 4px}
+  .sub{opacity:.65;font-size:13px;margin:0 0 18px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+  .tile{background:#221b2b;border:1px solid #33283f;border-radius:12px;padding:12px}
+  .tile b{display:block;font-size:24px;color:#ecc865}
+  .tile span{font-size:13px;opacity:.75}
+  h2{font-size:15px;margin:22px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:right;padding:6px 6px;border-bottom:1px solid #2e2538;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{font-weight:600;opacity:.7}
+  .wrap{overflow-x:auto}
+  .err{color:#f2a07b}
+  select{background:#221b2b;color:inherit;border:1px solid #33283f;border-radius:8px;padding:6px 8px;font:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mystic Dice stats</h1>
+  <p class="sub">Anonymous counts. Days are UTC. Your own testing isn't counted while you're unlocked.
+    <select id="range"><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option><option value="30">Last 30 days</option></select></p>
+  <div id="out">Loading…</div>
+</main>
+<script>
+const NAMES = {
+  'journey-to-oz-wonderland-tarot-deck-pocket-edition': 'Oz & Wonderland Pocket deck',
+  'tarot-dice-box-set': 'Tarot Dice Box Set',
+  'arcane-divination-dice-set-handcrafted-wooden-oracle-dice': 'Arcane Dice Box Set',
+  'zodiac-divination-dice-set-wood-handcrafted-celestial-ora': 'Zodiac Dice Box Set',
+  'wooden-tarot-cards-set-engraved-major-arcana-22-pieces-ha': 'Animal Arcana Tiles',
+  'celestial-tile-set-astrology-gift-wooden-tarot-deck-zodia': 'Celestial Tiles',
+  'shop-home': 'Shop page', 'main-site': 'Main website'
+};
+const nice = (k) => NAMES[k] || Object.entries(NAMES).find(([s]) => k.startsWith(s.slice(0, 30)))?.[1] || k;
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+let DATA = null;
+function sumBy(days, pre) { const o = {}; for (const d of days) for (const [k, n] of Object.entries(d.counts)) if (k === pre || k.startsWith(pre + ':')) { const s = k.split(':')[1] || '—'; o[s] = (o[s] || 0) + n; } return o; }
+function tot(o) { return Object.values(o).reduce((a, b) => a + b, 0); }
+function rows(o, fmt = (k) => k) { return Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(fmt(k))}</td><td>${n}</td></tr>`).join('') || '<tr><td>None yet</td><td></td></tr>'; }
+function render() {
+  const n = Number(document.getElementById('range').value);
+  const keys = Object.keys(DATA.days).sort().reverse().slice(0, n);
+  const days = keys.map((k) => DATA.days[k]);
+  const sDice = days.reduce((a, d) => a + (d.sessions.dice || 0), 0), sCards = days.reduce((a, d) => a + (d.sessions.cards || 0), 0);
+  const casts = sumBy(days, 'cast'), reads = sumBy(days, 'reading'), photos = sumBy(days, 'photo'), draws = sumBy(days, 'draw'), creads = sumBy(days, 'cardReading'), shop = sumBy(days, 'shop');
+  const src = {}; for (const d of days) for (const [k, v] of Object.entries(d.sources)) src[k] = (src[k] || 0) + v;
+  const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
+  let h = '<div class="tiles">' + tile(sDice, 'Dice visits') + tile(sCards, 'Card visits') + tile(tot(casts), 'Dice casts') + tile(tot(reads), 'Dice readings') + tile(tot(photos), 'Photo readings') + tile(tot(draws), 'Cards drawn') + tile(tot(creads), 'Card readings') + tile(tot(shop), 'Shop clicks') + '</div>';
+  h += '<h2>Shop clicks by product</h2><div class="wrap"><table>' + rows(shop, nice) + '</table></div>';
+  h += '<h2>Where visits came from (utm_source)</h2><div class="wrap"><table>' + rows(src, (k) => k === 'qr' ? 'qr (insert card)' : k) + '</table></div>';
+  h += '<h2>Dice casts by set</h2><div class="wrap"><table>' + rows(casts) + '</table></div>';
+  h += '<h2>Cards drawn by deck</h2><div class="wrap"><table>' + rows(draws) + '</table></div>';
+  h += '<h2>By day</h2><div class="wrap"><table><tr><th>Day</th><th>Dice visits</th><th>Card visits</th><th>Casts</th><th>Readings</th><th>Draws</th><th>Card readings</th><th>Shop</th></tr>' +
+    keys.map((k, i) => { const d = days[i], c = (p) => tot(sumBy([d], p)); return `<tr><td>${k}</td><td>${d.sessions.dice || 0}</td><td>${d.sessions.cards || 0}</td><td>${c('cast')}</td><td>${c('reading') + c('photo')}</td><td>${c('draw')}</td><td>${c('cardReading')}</td><td>${c('shop')}</td></tr>`; }).join('') + '</table></div>';
+  if (!keys.length) h = '<p>No data yet. Counts start appearing as people use the app.</p>';
+  document.getElementById('out').innerHTML = h;
+}
+(async () => {
+  const key = new URLSearchParams(location.search).get('key');
+  try {
+    const r = await fetch('/api/track' + (key ? '?key=' + encodeURIComponent(key) : ''), { cache: 'no-store' });
+    if (r.status === 404) throw new Error('Not unlocked. Open this page on a device where you\'ve entered your owner pass in the app, or add ?key= with your export key.');
+    if (!r.ok) throw new Error('Stats unavailable right now (' + r.status + ').');
+    DATA = await r.json(); render();
+    document.getElementById('range').onchange = render;
+  } catch (e) { document.getElementById('out').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }
+})();
+</script>
+</body>
+</html>

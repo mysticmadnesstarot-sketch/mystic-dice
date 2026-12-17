@@ -14,7 +14,7 @@ const getStore = ({ name }) => { if (!ENV.STORE) throw new Error('no store'); co
 reading = open(os.path.join(root, 'netlify/functions/reading.mjs')).read()
 guide = re.search(r"^const ARCANE_HEAD = (`[\s\S]*?`);", reading, flags=re.M).group(1) + " + " + re.search(r"^const GUIDE_TAIL = (`[\s\S]*?`);", reading, flags=re.M).group(1)
 SOURCES = {'reading': 'netlify/functions/reading.mjs', 'voice': 'netlify/functions/voice.mjs',
-           'photo': 'tools/photo.src.mjs', 'emails': 'tools/emails.src.mjs'}
+           'photo': 'tools/photo.src.mjs', 'emails': 'tools/emails.src.mjs', 'track': 'tools/track.src.mjs'}
 for n, src in SOURCES.items():
     s = open(os.path.join(root, src)).read()
     s = re.sub(r"^import \{ getStore \} from '@netlify/blobs';\n", '', s, flags=re.M)

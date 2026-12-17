@@ -1,0 +1,46 @@
+// Anonymous usage counts: no cookies, no personal data. One record per browser tab session per page,
+// sent when the page is hidden or every 30s. View totals at /stats.html (owner only).
+(() => {
+  const page = location.pathname.startsWith('/cards') ? 'cards' : 'dice';
+  const ss = (() => { try { return window.sessionStorage; } catch { return null; } })();
+  const get = (k) => { try { return ss && ss.getItem(k); } catch { return null; } };
+  const put = (k, v) => { try { ss && ss.setItem(k, v); } catch {} };
+  let sid = get('mm-sid');
+  if (!sid) { sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); put('mm-sid', sid); }
+  const q = new URLSearchParams(location.search);
+  const src = (q.get('utm_source') || get('mm-src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 30);
+  if (src) put('mm-src', src);
+  let c = {};
+  try { c = JSON.parse(get('mm-c-' + page) || '{}') || {}; } catch {}
+  let dirty = false;
+  const clean = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+  function track(name, detail) {
+    const k = detail ? name + ':' + clean(detail) : name;
+    c[k] = (c[k] || 0) + 1;
+    dirty = true;
+    put('mm-c-' + page, JSON.stringify(c));
+  }
+  function flush() {
+    if (!dirty) return;
+    dirty = false;
+    const body = JSON.stringify({ sid, p: page, src, c });
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }));
+      else fetch('/api/track', { method: 'POST', body, keepalive: true, headers: { 'content-type': 'application/json' } });
+    } catch {}
+  }
+  if (!get('mm-v-' + page)) { put('mm-v-' + page, '1'); track('visit', page); }
+  if (window.matchMedia && matchMedia('(display-mode: standalone)').matches && !get('mm-app')) { put('mm-app', '1'); track('homescreen'); }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="mysticmadnesstarot.com"]');
+    if (!a) return;
+    const m = a.href.match(/\/shop\/p\/([^?#]+)/);
+    track('shop', m ? m[1].replace(/-\d+$/, '') : a.href.includes('/shop') ? 'shop-home' : 'main-site');
+    flush();
+  }, true);
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+  addEventListener('pagehide', flush);
+  setInterval(flush, 30000);
+  setTimeout(flush, 4000);
+  window.mmTrack = track;
+})();
