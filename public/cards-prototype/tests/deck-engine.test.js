@@ -1,4 +1,5 @@
 import { createPlaceholderTarotDeck } from '../data/deck-tarot-78.js';
+import { getCardMeaning } from '../data/rws-meanings.js';
 import { DeckModel, CARD_ZONES, fisherYatesShuffle } from '../engine/deck-model.js';
 
 function assert(cond, msg) {
@@ -183,6 +184,21 @@ export function runDeckEngineTests() {
     model.pickFromFan(model.fannedIds[3], { faceUp: true });
     model.unfanDeck();
     assert(model.totalCards === 12 && model.deckIds.length === 11 && model.tableIds.length === 1, 'Oracle deck invariants failed');
+  });
+
+  test('All 78 Rider-Waite-Smith tarot cards have complete traditional meanings', () => {
+    const deck = createPlaceholderTarotDeck();
+    for (const card of deck.cards) {
+      const m = getCardMeaning(card);
+      assert(m, `Missing RWS meaning for ${card.id}`);
+      assert(m.element && ['Fire', 'Water', 'Air', 'Earth'].includes(m.element), `Invalid element for ${card.id}`);
+      assert(Array.isArray(m.keywordsUp) && m.keywordsUp.length >= 3, `Missing upright keywords for ${card.id}`);
+      assert(Array.isArray(m.keywordsRev) && m.keywordsRev.length >= 3, `Missing reversed keywords for ${card.id}`);
+      assert(typeof m.upright === 'string' && m.upright.length > 40, `Missing upright text for ${card.id}`);
+      assert(typeof m.reversed === 'string' && m.reversed.length > 40, `Missing reversed text for ${card.id}`);
+      assert(typeof m.imagery === 'string' && m.imagery.length > 20, `Missing 1909 imagery note for ${card.id}`);
+      assert(typeof m.advice === 'string' && m.advice.length > 20, `Missing advice for ${card.id}`);
+    }
   });
 
   const passed = results.filter((r) => r.passed).length;

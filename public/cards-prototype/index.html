@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <title>Mystic Madness · Tactile Tarot Deck Prototype</title>
-    <link rel="stylesheet" href="./styles.css?v=42" />
+    <link rel="stylesheet" href="./styles.css?v=43" />
   </head>
   <body>
     <main class="stage" id="stage">
@@ -20,6 +20,22 @@
       <header class="top-bar" aria-label="Spread progress and settings">
         <div class="brand-cluster">
           <span class="counter-pill spread-counter" id="spread-counter" hidden aria-live="off">0 / 3</span>
+          <button
+            type="button"
+            class="util-btn read-trigger-btn"
+            id="btn-read"
+            hidden
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="reading-sheet"
+            aria-label="Read the cards on the table"
+            title="Traditional Rider-Waite-Smith AI Reading"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/>
+            </svg>
+            <span id="btn-read-label">Read</span>
+          </button>
         </div>
 
         <div class="utility-cluster">
@@ -344,13 +360,95 @@
 
       <div class="toast-hint faded" id="toast-hint" role="status" aria-live="polite"></div>
 
-      <section class="selection-bar" id="selection-bar" hidden aria-label="Held card controls">
+      <section class="selection-bar" id="selection-bar" hidden aria-label="Picked-up card controls">
         <span class="selection-label" id="selection-label">Card</span>
         <div class="selection-actions">
+          <button type="button" class="mini-btn" id="btn-sel-meaning" hidden aria-haspopup="dialog" aria-controls="meaning-sheet">Meaning</button>
           <button type="button" class="mini-btn" id="btn-sel-cross" aria-label="Cross card 90 degrees" title="Cross 90° (X)">90°</button>
           <button type="button" class="mini-btn" id="btn-sel-hold">Put Down</button>
         </div>
       </section>
+
+      <!-- Liquid-glass Rider-Waite-Smith Single-Card Meaning Drawer -->
+      <div class="sheet-backdrop" id="meaning-backdrop" hidden>
+        <section
+          class="glass-sheet meaning-sheet"
+          id="meaning-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="meaning-title"
+        >
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <button type="button" class="sheet-back-btn" id="btn-meaning-back" hidden>← Back to Reading</button>
+              <h2 class="sheet-title" id="meaning-title">The Fool</h2>
+              <p class="sheet-subtitle" id="meaning-subtitle">Major Arcana · Air · Rider-Waite-Smith (1910)</p>
+            </div>
+            <button type="button" class="help-close" id="btn-meaning-close" aria-label="Close card meaning">×</button>
+          </div>
+
+          <div class="sheet-body" id="meaning-body">
+            <div class="meaning-badges" id="meaning-badges"></div>
+
+            <div class="orient-tabs" role="tablist" aria-label="Card orientation meaning">
+              <button type="button" class="orient-tab is-active" id="tab-orient-up" role="tab" aria-selected="true">Upright</button>
+              <button type="button" class="orient-tab" id="tab-orient-rev" role="tab" aria-selected="false">Reversed</button>
+            </div>
+
+            <div class="keyword-row" id="meaning-keywords"></div>
+
+            <div class="sheet-section">
+              <h3 class="sheet-section-title">Traditional Meaning</h3>
+              <p class="sheet-copy" id="meaning-text"></p>
+            </div>
+
+            <div class="sheet-section" id="meaning-imagery-wrap">
+              <h3 class="sheet-section-title">1909 Symbolism</h3>
+              <p class="sheet-copy sheet-copy-muted" id="meaning-imagery"></p>
+            </div>
+
+            <div class="sheet-guidance-box">
+              <span class="sheet-guidance-label">Guidance</span>
+              <p class="sheet-copy" id="meaning-advice"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Liquid-glass Rider-Waite-Smith AI Spread & Table Reading Drawer -->
+      <div class="sheet-backdrop" id="reading-backdrop" hidden>
+        <section
+          class="glass-sheet reading-sheet"
+          id="reading-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reading-title"
+        >
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div class="sheet-title-group">
+              <h2 class="sheet-title" id="reading-title">Table Reading</h2>
+              <p class="sheet-subtitle" id="reading-subtitle">Rider-Waite-Smith Traditional Guide</p>
+            </div>
+            <button type="button" class="help-close" id="btn-reading-close" aria-label="Close reading">×</button>
+          </div>
+
+          <form class="reading-focus-form" id="reading-focus-form">
+            <input
+              type="text"
+              class="reading-focus-input"
+              id="reading-question"
+              placeholder="Focus or question (optional)…"
+              maxlength="140"
+              autocomplete="off"
+            />
+            <button type="submit" class="mini-btn reading-refresh-btn" id="btn-reading-refresh">Interpret</button>
+          </form>
+
+          <div class="sheet-body" id="reading-body"></div>
+        </section>
+      </div>
 
       <nav class="fab-cluster" id="fab-cluster" aria-label="Deck actions">
         <!-- Bottom-left active spread chip (only visible when a spread is active; tap to close back to Free Table) -->
@@ -514,6 +612,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=42"></script>
+    <script type="module" src="./app.js?v=43"></script>
   </body>
 </html>

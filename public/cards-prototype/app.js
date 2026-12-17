@@ -1,12 +1,14 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=42';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=42';
-import { getSpreadById } from './data/spreads.js?v=42';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=42';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=42';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=42';
-import { DeckGestureController } from './input/gesture-controller.js?v=42';
-import { MotionShakeController } from './input/motion-sensor.js?v=42';
-import { CardAudioEngine } from './audio/card-audio.js?v=42';
+import { loadDeckManifest } from './data/deck-registry.js?v=43';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=43';
+import { getSpreadById } from './data/spreads.js?v=43';
+import { getCardMeaning } from './data/rws-meanings.js?v=43';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=43';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=43';
+import { generateTarotReading } from './engine/tarot-reader.js?v=43';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=43';
+import { DeckGestureController } from './input/gesture-controller.js?v=43';
+import { MotionShakeController } from './input/motion-sensor.js?v=43';
+import { CardAudioEngine } from './audio/card-audio.js?v=43';
 
 async function initPrototype() {
   const stageEl = document.getElementById('stage');
@@ -14,6 +16,8 @@ async function initPrototype() {
   const fallbackEl = document.getElementById('webgl-fallback');
   const deckSelect = document.getElementById('deck-select');
   const spreadCounterEl = document.getElementById('spread-counter');
+  const btnRead = document.getElementById('btn-read');
+  const btnReadLabel = document.getElementById('btn-read-label');
   const intensityFill = document.getElementById('intensity-fill');
   const shuffleCueEl = document.getElementById('shuffle-cue');
   const auroraFrameEl = document.getElementById('aurora-frame');
@@ -60,8 +64,32 @@ async function initPrototype() {
   const onboardText = document.getElementById('onboard-text');
   const onboardStep = document.getElementById('onboard-step');
 
+  const btnSelMeaning = document.getElementById('btn-sel-meaning');
   const btnSelHold = document.getElementById('btn-sel-hold');
   const btnSelCross = document.getElementById('btn-sel-cross');
+
+  // Card Meaning & AI Reading drawers
+  const meaningBackdrop = document.getElementById('meaning-backdrop');
+  const btnMeaningBack = document.getElementById('btn-meaning-back');
+  const btnMeaningClose = document.getElementById('btn-meaning-close');
+  const meaningTitleEl = document.getElementById('meaning-title');
+  const meaningSubtitleEl = document.getElementById('meaning-subtitle');
+  const meaningBadgesEl = document.getElementById('meaning-badges');
+  const tabOrientUp = document.getElementById('tab-orient-up');
+  const tabOrientRev = document.getElementById('tab-orient-rev');
+  const meaningKeywordsEl = document.getElementById('meaning-keywords');
+  const meaningTextEl = document.getElementById('meaning-text');
+  const meaningImageryWrap = document.getElementById('meaning-imagery-wrap');
+  const meaningImageryEl = document.getElementById('meaning-imagery');
+  const meaningAdviceEl = document.getElementById('meaning-advice');
+
+  const readingBackdrop = document.getElementById('reading-backdrop');
+  const btnReadingClose = document.getElementById('btn-reading-close');
+  const readingTitleEl = document.getElementById('reading-title');
+  const readingSubtitleEl = document.getElementById('reading-subtitle');
+  const readingFocusForm = document.getElementById('reading-focus-form');
+  const readingQuestionInput = document.getElementById('reading-question');
+  const readingBodyEl = document.getElementById('reading-body');
 
   // Calm, live-animated branching Guided First Pull (no Skip button):
   // 1. Opening table carousel demonstrates all 3 avenues live on the 3D deck (each x2):
@@ -704,7 +732,9 @@ async function initPrototype() {
       toastVisible ||
       Boolean(openTray) ||
       !settingsPopover.hidden ||
-      !helpPopover.hidden;
+      !helpPopover.hidden ||
+      !meaningBackdrop.hidden ||
+      !readingBackdrop.hidden;
 
     gestureCoach.hidden = false;
     gestureCoach.classList.toggle('is-paused', paused);
@@ -788,13 +818,16 @@ async function initPrototype() {
     }
 
     const spreadState = sim.getSpreadRenderState();
+    const spreadFull = Boolean(
+      spreadState && spreadState.slots.length > 0 && spreadState.occupied.size >= spreadState.slots.length
+    );
     if (spreadState && spreadState.slots.length > 0) {
       const filled = spreadState.occupied.size;
       const total = spreadState.slots.length;
       spreadCounterEl.hidden = false;
       spreadCounterEl.textContent = `${filled} / ${total}`;
       spreadCounterEl.setAttribute('aria-label', `${spreadState.spread.name}: ${filled} of ${total} slots filled`);
-      spreadCounterEl.classList.toggle('is-complete', filled >= total);
+      spreadCounterEl.classList.toggle('is-complete', spreadFull);
 
       btnActiveSpread.hidden = false;
       activeSpreadNameEl.textContent = spreadState.spread.name;
@@ -804,6 +837,12 @@ async function initPrototype() {
       spreadCounterEl.classList.remove('is-complete');
       btnActiveSpread.hidden = true;
     }
+
+    // Show clean Read pill top-left whenever cards are present on the velvet in Table View
+    const canReadTable = !sim.isInHand && !sim.isInspectingCard && model.tableIds.length > 0;
+    btnRead.hidden = !canReadTable;
+    btnRead.classList.toggle('is-ready', spreadFull);
+    btnReadLabel.textContent = spreadFull ? 'Read Spread' : 'Read';
 
     btnDraw.setAttribute(
       'aria-label',
@@ -832,10 +871,12 @@ async function initPrototype() {
       selectionLabel.textContent = inspected.faceUp
         ? `${inspected.name}${orient}${posTag}${jumpTag}`
         : `Face-down card${posTag}${jumpTag}`;
+      btnSelMeaning.hidden = !inspected.faceUp;
       btnSelHold.textContent = 'Put Down';
       hideToast();
     } else {
       selectionBar.hidden = true;
+      btnSelMeaning.hidden = true;
     }
 
     updateOnboardingUi();
@@ -1597,6 +1638,366 @@ async function initPrototype() {
     updateOnboardingUi();
   });
 
+  // ---------- Rider-Waite-Smith Card Definition & AI Spread Reading Drawers ----------
+  let activeMeaningCardId = null;
+  let activeMeaningReversedTab = false;
+  let meaningOpenedFromReading = false;
+
+  function makeChip(text, emphasis = false) {
+    const span = document.createElement('span');
+    span.className = emphasis ? 'glass-chip is-emphasis' : 'glass-chip';
+    span.textContent = text;
+    return span;
+  }
+
+  function renderCardMeaningView() {
+    const card = activeMeaningCardId ? model.getCard(activeMeaningCardId) : null;
+    const meaning = getCardMeaning(card);
+    if (!card || !meaning) return;
+
+    meaningTitleEl.textContent = card.name;
+    const arcanaLabel =
+      card.arcana === 'major'
+        ? `Major Arcana ${card.shortLabel}`
+        : `Minor Arcana · ${card.suitName || ''}`;
+    meaningSubtitleEl.textContent = `${arcanaLabel} · ${meaning.element} · Rider-Waite-Smith (1910)`;
+
+    meaningBadgesEl.textContent = '';
+    meaningBadgesEl.appendChild(
+      makeChip(card.reversed ? 'Drawn Reversed' : 'Drawn Upright', true)
+    );
+    const posLabel = sim.getCardSpreadLabel(card.id);
+    if (posLabel) {
+      meaningBadgesEl.appendChild(makeChip(`Position: ${posLabel}`));
+    }
+    if (card.jumperOrigin) {
+      meaningBadgesEl.appendChild(makeChip('★ Jumper'));
+    }
+
+    const showRev = activeMeaningReversedTab;
+    tabOrientUp.classList.toggle('is-active', !showRev);
+    tabOrientUp.setAttribute('aria-selected', String(!showRev));
+    tabOrientRev.classList.toggle('is-active', showRev);
+    tabOrientRev.setAttribute('aria-selected', String(showRev));
+
+    meaningKeywordsEl.textContent = '';
+    const kws = showRev ? meaning.keywordsRev : meaning.keywordsUp;
+    for (const kw of kws || []) {
+      meaningKeywordsEl.appendChild(makeChip(kw));
+    }
+
+    meaningTextEl.textContent = showRev ? meaning.reversed : meaning.upright;
+    if (meaning.imagery) {
+      meaningImageryWrap.hidden = false;
+      meaningImageryEl.textContent = meaning.imagery;
+    } else {
+      meaningImageryWrap.hidden = true;
+    }
+    meaningAdviceEl.textContent = meaning.advice || '';
+  }
+
+  function openCardMeaning(cardId, { fromReading = false } = {}) {
+    const card = model.getCard(cardId);
+    if (!card || !getCardMeaning(card)) return;
+    activeMeaningCardId = cardId;
+    activeMeaningReversedTab = Boolean(card.reversed);
+    meaningOpenedFromReading = Boolean(fromReading);
+    btnMeaningBack.hidden = !meaningOpenedFromReading;
+
+    if (fromReading) {
+      readingBackdrop.hidden = true;
+      btnRead.setAttribute('aria-expanded', 'false');
+    }
+    setOpenTray(null);
+    setSettingsOpen(false);
+    setHelpOpen(false);
+
+    renderCardMeaningView();
+    meaningBackdrop.hidden = false;
+    updateOnboardingUi();
+  }
+
+  function closeCardMeaning() {
+    meaningBackdrop.hidden = true;
+    activeMeaningCardId = null;
+    updateOnboardingUi();
+  }
+
+  function collectTableEntriesForReading() {
+    const spreadState = sim.getSpreadRenderState();
+    const spread = spreadState ? spreadState.spread : getSpreadById(activeSpreadId);
+    const entries = [];
+    const seen = new Set();
+
+    // 1. Spread cards in exact slot order (0..N-1)
+    if (spreadState && spreadState.slots.length > 0) {
+      for (let i = 0; i < spreadState.slots.length; i++) {
+        const cardId = spreadState.occupied.get(i);
+        if (!cardId) continue;
+        const card = model.getCard(cardId);
+        if (!card || card.zone !== CARD_ZONES.ON_TABLE) continue;
+        seen.add(cardId);
+        entries.push({
+          card,
+          slotIndex: i,
+          slotLabel: spreadState.slots[i].label,
+          faceUp: Boolean(card.faceUp),
+          reversed: Boolean(card.reversed),
+          jumperOrigin: Boolean(card.jumperOrigin),
+        });
+      }
+    }
+
+    // 2. Any remaining / free-table cards in reading draw order
+    const remaining = [...model.tableIds]
+      .filter((id) => !seen.has(id))
+      .sort((a, b) => {
+        const ca = model.getCard(a);
+        const cb = model.getCard(b);
+        return (ca ? ca.tableOrder : 0) - (cb ? cb.tableOrder : 0);
+      });
+
+    for (const cardId of remaining) {
+      const card = model.getCard(cardId);
+      if (!card) continue;
+      entries.push({
+        card,
+        slotIndex: -1,
+        slotLabel: null,
+        faceUp: Boolean(card.faceUp),
+        reversed: Boolean(card.reversed),
+        jumperOrigin: Boolean(card.jumperOrigin),
+      });
+    }
+
+    return { entries, spread };
+  }
+
+  function revealAllTableCards() {
+    let flipped = 0;
+    for (const id of model.tableIds) {
+      const card = model.getCard(id);
+      if (card && !card.faceUp) {
+        model.flipCard(id);
+        sim.triggerFlipAnimation(id, 1);
+        flipped += 1;
+      }
+    }
+    if (flipped > 0) {
+      audio.playCardFlip();
+      updateHud();
+    }
+    return flipped;
+  }
+
+  async function renderTableReading() {
+    const { entries, spread } = collectTableEntriesForReading();
+    const reading = await generateTarotReading({
+      entries,
+      spread,
+      question: readingQuestionInput.value,
+    });
+
+    readingTitleEl.textContent = reading.spreadName;
+    readingSubtitleEl.textContent =
+      reading.revealedCount > 0
+        ? `${reading.headline} · Rider-Waite-Smith Guide`
+        : 'Rider-Waite-Smith Traditional Guide';
+
+    readingBodyEl.textContent = '';
+
+    // Case A: Cards exist on table, but all are currently face-down
+    if (reading.revealedCount === 0) {
+      const box = document.createElement('div');
+      box.className = 'reading-reveal-banner is-centered';
+      const msg = document.createElement('p');
+      msg.className = 'sheet-copy';
+      msg.textContent =
+        reading.totalCards === 0
+          ? 'Pull or deal at least one card onto the velvet to begin a reading.'
+          : `${reading.headline}. Flip cards individually on the table, or reveal them all now for a full Rider-Waite-Smith reading.`;
+      box.appendChild(msg);
+
+      if (reading.totalCards > 0) {
+        const revealBtn = document.createElement('button');
+        revealBtn.type = 'button';
+        revealBtn.className = 'util-btn';
+        revealBtn.id = 'btn-reveal-all-read';
+        revealBtn.textContent = 'Reveal All & Read';
+        revealBtn.addEventListener('click', () => {
+          revealAllTableCards();
+          renderTableReading();
+        });
+        box.appendChild(revealBtn);
+      }
+      readingBodyEl.appendChild(box);
+      return;
+    }
+
+    // Case B: Some cards are still face-down — read revealed cards & offer 1-tap Reveal All
+    if (reading.hiddenCount > 0) {
+      const banner = document.createElement('div');
+      banner.className = 'reading-reveal-banner';
+      const note = document.createElement('span');
+      note.textContent = `${reading.hiddenCount} face-down ${
+        reading.hiddenCount === 1 ? 'card' : 'cards'
+      } not yet revealed`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mini-btn';
+      btn.textContent = 'Reveal All';
+      btn.addEventListener('click', () => {
+        revealAllTableCards();
+        renderTableReading();
+      });
+      banner.appendChild(note);
+      banner.appendChild(btn);
+      readingBodyEl.appendChild(banner);
+    }
+
+    // Narrative synthesis sections
+    for (const sec of reading.sections) {
+      const wrap = document.createElement('div');
+      wrap.className = 'sheet-section';
+      const h = document.createElement('h3');
+      h.className = 'sheet-section-title';
+      h.textContent = sec.heading;
+      const p = document.createElement('p');
+      p.className = 'sheet-copy';
+      p.textContent = sec.body;
+      wrap.appendChild(h);
+      wrap.appendChild(p);
+      readingBodyEl.appendChild(wrap);
+    }
+
+    // Traditional RWS Signals & Patterns (elements, arcana balance, jumpers, multiples)
+    if (reading.signals.length > 0) {
+      const sigWrap = document.createElement('div');
+      sigWrap.className = 'sheet-section';
+      const h = document.createElement('h3');
+      h.className = 'sheet-section-title';
+      h.textContent = 'Traditional Patterns';
+      const list = document.createElement('div');
+      list.className = 'reading-signal-list';
+      for (const sig of reading.signals) {
+        const item = document.createElement('div');
+        item.className = 'reading-signal-item';
+        const strong = document.createElement('strong');
+        strong.textContent = `${sig.label}:`;
+        item.appendChild(strong);
+        item.appendChild(document.createTextNode(sig.text));
+        list.appendChild(item);
+      }
+      sigWrap.appendChild(h);
+      sigWrap.appendChild(list);
+      readingBodyEl.appendChild(sigWrap);
+    }
+
+    // Closing Guidance
+    if (reading.guidance) {
+      const guideBox = document.createElement('div');
+      guideBox.className = 'sheet-guidance-box';
+      const lbl = document.createElement('span');
+      lbl.className = 'sheet-guidance-label';
+      lbl.textContent = 'Guidance';
+      const p = document.createElement('p');
+      p.className = 'sheet-copy';
+      p.textContent = reading.guidance;
+      guideBox.appendChild(lbl);
+      guideBox.appendChild(p);
+      readingBodyEl.appendChild(guideBox);
+    }
+
+    // Interactive Card-by-Card Breakdown (tap any card row to inspect its full RWS definition!)
+    if (reading.cardNotes.length > 0) {
+      const cardsWrap = document.createElement('div');
+      cardsWrap.className = 'sheet-section';
+      const h = document.createElement('h3');
+      h.className = 'sheet-section-title';
+      h.textContent = 'Cards Present (Tap for Full Meaning)';
+      const list = document.createElement('div');
+      list.className = 'reading-card-list';
+
+      for (const cn of reading.cardNotes) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'reading-card-row';
+
+        const top = document.createElement('div');
+        top.className = 'reading-card-row-top';
+        const nameEl = document.createElement('span');
+        nameEl.className = 'reading-card-name';
+        nameEl.textContent = `${cn.name}${cn.reversed ? ' (Reversed)' : ''}${cn.jumperOrigin ? ' ★' : ''}`;
+        const posEl = document.createElement('span');
+        posEl.className = 'reading-card-pos';
+        posEl.textContent = `${cn.position} · ${cn.element}`;
+        top.appendChild(nameEl);
+        top.appendChild(posEl);
+
+        const sumEl = document.createElement('span');
+        sumEl.className = 'reading-card-summary';
+        sumEl.textContent = cn.summary;
+
+        row.appendChild(top);
+        row.appendChild(sumEl);
+        row.addEventListener('click', () => openCardMeaning(cn.cardId, { fromReading: true }));
+        list.appendChild(row);
+      }
+
+      cardsWrap.appendChild(h);
+      cardsWrap.appendChild(list);
+      readingBodyEl.appendChild(cardsWrap);
+    }
+  }
+
+  async function openTableReading() {
+    setOpenTray(null);
+    setSettingsOpen(false);
+    setHelpOpen(false);
+    meaningBackdrop.hidden = true;
+    readingBackdrop.hidden = false;
+    btnRead.setAttribute('aria-expanded', 'true');
+    updateOnboardingUi();
+    await renderTableReading();
+  }
+
+  function closeTableReading() {
+    readingBackdrop.hidden = true;
+    btnRead.setAttribute('aria-expanded', 'false');
+    updateOnboardingUi();
+  }
+
+  btnRead.addEventListener('click', () => openTableReading());
+  btnReadingClose.addEventListener('click', () => closeTableReading());
+  readingBackdrop.addEventListener('click', (e) => {
+    if (e.target === readingBackdrop) closeTableReading();
+  });
+  readingFocusForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    renderTableReading();
+  });
+
+  btnSelMeaning.addEventListener('click', () => {
+    const id = sim.inspectedCardId || model.selectedCardId;
+    if (id) openCardMeaning(id, { fromReading: false });
+  });
+  btnMeaningClose.addEventListener('click', () => closeCardMeaning());
+  btnMeaningBack.addEventListener('click', () => {
+    closeCardMeaning();
+    openTableReading();
+  });
+  meaningBackdrop.addEventListener('click', (e) => {
+    if (e.target === meaningBackdrop) closeCardMeaning();
+  });
+  tabOrientUp.addEventListener('click', () => {
+    activeMeaningReversedTab = false;
+    renderCardMeaningView();
+  });
+  tabOrientRev.addEventListener('click', () => {
+    activeMeaningReversedTab = true;
+    renderCardMeaningView();
+  });
+
   btnSelHold.addEventListener('click', () => {
     if (sim.isInspectingCard) {
       actions.inspectCard(null);
@@ -1628,7 +2029,11 @@ async function initPrototype() {
   btnHelpClose.addEventListener('click', () => setHelpOpen(false));
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (openTray) {
+      if (!meaningBackdrop.hidden) {
+        closeCardMeaning();
+      } else if (!readingBackdrop.hidden) {
+        closeTableReading();
+      } else if (openTray) {
         setOpenTray(null);
       } else if (!settingsPopover.hidden) {
         setSettingsOpen(false);
@@ -1654,6 +2059,8 @@ async function initPrototype() {
     renderer,
     actions,
     motion,
+    getCardMeaning,
+    generateTarotReading,
   };
 
   updateHud();
