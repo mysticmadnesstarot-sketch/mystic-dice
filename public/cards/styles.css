@@ -1263,88 +1263,205 @@ body {
   opacity: 0;
 }
 
-/* Picked-up card title & meaning pill (single tap jumps straight into full Meaning drawer) */
-.selection-bar {
+/* Tactile peeking Meaning Card: peeks from below the fold when a face-up card is in focus,
+   and pulls / swipes / taps smoothly upward to reveal the simplified meaning & guidance */
+.meaning-scrim {
   position: absolute;
-  left: 50%;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  width: min(350px, calc(100vw - 24px));
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 3px;
-  padding: 11px 16px;
-  text-align: left;
-  background: rgba(18, 15, 13, 0.82);
-  border: 1px solid rgba(236, 200, 101, 0.24);
-  box-shadow: var(--glass-rim), 0 12px 30px rgba(0, 0, 0, 0.52);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-radius: 18px;
-  color: var(--ink);
-  cursor: pointer;
-  z-index: 11;
-  transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  inset: 0;
+  z-index: 24;
+  background: rgba(6, 5, 10, 0.52);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.28s ease;
 }
 
-.selection-bar[hidden] {
+.meaning-scrim[hidden] {
   display: none;
 }
 
-.selection-bar:hover,
-.selection-bar:focus-visible {
-  background: rgba(28, 22, 17, 0.9);
-  border-color: rgba(236, 200, 101, 0.45);
-  box-shadow: var(--glass-rim-hover), 0 14px 34px rgba(0, 0, 0, 0.56);
+.meaning-scrim.is-visible {
+  opacity: 1;
+}
+
+.meaning-card {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 25;
+  width: min(500px, 100%);
+  max-height: min(68dvh, 500px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(24, 19, 15, 0.94);
+  border-top: 1px solid rgba(236, 200, 101, 0.24);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(22px) saturate(115%);
+  -webkit-backdrop-filter: blur(22px) saturate(115%);
+  color: var(--ink);
+  transform: translate3d(-50%, 110%, 0);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.34s step-end;
+  will-change: transform;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.meaning-card[data-state="peek"],
+.meaning-card[data-state="expanded"] {
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+.meaning-card.is-dragging {
+  transition: none !important;
+}
+
+.meaning-card-top {
+  flex: 0 0 auto;
+  padding: 2px 18px calc(14px + env(safe-area-inset-bottom));
+  cursor: grab;
+  touch-action: none;
   outline: none;
 }
 
-.selection-bar:active {
-  transform: translateX(-50%) scale(0.98);
+.meaning-card[data-state="expanded"] .meaning-card-top {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.selection-bar-head {
+.meaning-card.is-dragging .meaning-card-top {
+  cursor: grabbing;
+}
+
+.meaning-card-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-top: 4px;
+}
+
+.meaning-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 8px;
   min-width: 0;
 }
 
-.selection-label {
+.meaning-card-title {
+  margin: 0;
   font-family: Cinzel, Georgia, serif;
-  font-size: 0.96rem;
+  font-size: 1.08rem;
   font-weight: 600;
+  line-height: 1.2;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  min-width: 0;
 }
 
-.selection-cta {
+.meaning-tag {
   flex: none;
   font-family: Figtree, system-ui, sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(236, 200, 101, 0.14);
   color: var(--accent);
   white-space: nowrap;
 }
 
-.selection-summary {
+.meaning-tag[hidden] {
+  display: none;
+}
+
+.meaning-chevron {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--soft);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
+}
+
+.meaning-chevron svg {
+  width: 18px;
+  height: 18px;
+}
+
+.meaning-card[data-state="expanded"] .meaning-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.meaning-keywords-line {
+  margin: 5px 0 0;
   font-family: Figtree, system-ui, sans-serif;
-  font-size: 0.8rem;
-  line-height: 1.3;
+  font-size: 0.84rem;
+  line-height: 1.35;
   color: var(--soft);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.selection-summary:empty {
+.meaning-card[data-state="expanded"] .meaning-keywords-line {
+  white-space: normal;
+}
+
+.meaning-card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 18px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.meaning-copy {
+  margin: 0;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.56;
+  color: var(--ink);
+}
+
+.meaning-guidance {
+  margin: 0;
+  padding: 10px 13px;
+  border-left: 2px solid var(--accent);
+  background: rgba(236, 200, 101, 0.06);
+  border-radius: 0 10px 10px 0;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: rgba(241, 230, 211, 0.9);
+}
+
+.meaning-guidance:empty {
   display: none;
+}
+
+.meaning-meta {
+  margin: 2px 0 0;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 0.76rem;
+  color: var(--soft);
+  opacity: 0.82;
 }
 
 .mini-btn {
@@ -2748,12 +2865,16 @@ body {
     padding: 9px 16px;
   }
 
-  .selection-bar {
-    padding: 10px 14px;
+  .meaning-card {
+    max-height: 70dvh;
   }
 
-  .selection-label {
-    font-size: 0.9rem;
+  .meaning-card-top {
+    padding: 2px 16px calc(13px + env(safe-area-inset-bottom));
+  }
+
+  .meaning-card-body {
+    padding: 13px 16px calc(18px + env(safe-area-inset-bottom));
   }
 
   .read-trigger-btn {

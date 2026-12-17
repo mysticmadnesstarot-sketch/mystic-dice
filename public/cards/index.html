@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=49" />
+    <link rel="stylesheet" href="./styles.css?v=50" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -267,73 +267,52 @@
 
       <div class="toast-hint faded" id="toast-hint" role="status" aria-live="polite"></div>
 
-      <button
-        type="button"
-        class="selection-bar"
-        id="selection-bar"
-        hidden
-        aria-haspopup="dialog"
-        aria-controls="meaning-sheet"
-        aria-label="Open card meaning"
-      >
-        <span class="selection-bar-head">
-          <span class="selection-label" id="selection-label">Card</span>
-          <span class="selection-cta" aria-hidden="true">Meaning ›</span>
-        </span>
-        <span class="selection-summary" id="selection-summary"></span>
-      </button>
+      <!-- Subtle dim scrim only active while Meaning card is pulled/expanded upward -->
+      <div class="meaning-scrim" id="meaning-scrim" hidden></div>
 
-      <!-- Free Card Meaning Drawer (no AI, no limit; always labeled "Meaning") -->
-      <div class="sheet-backdrop" id="meaning-backdrop" hidden>
-        <section
-          class="glass-sheet meaning-sheet"
-          id="meaning-sheet"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="meaning-title"
+      <!-- Tactile Peeking Meaning Card (free, no AI, no limit; peeks from below fold when card is in focus) -->
+      <section
+        class="meaning-card"
+        id="meaning-sheet"
+        data-state="hidden"
+        role="region"
+        aria-label="Card meaning"
+        aria-labelledby="meaning-title"
+      >
+        <div
+          class="meaning-card-top"
+          id="meaning-handle"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          aria-controls="meaning-body"
+          aria-label="Expand or collapse card meaning"
         >
           <div class="sheet-handle" aria-hidden="true"></div>
-          <div class="sheet-header">
-            <div class="sheet-title-group">
-              <button type="button" class="sheet-back-btn" id="btn-meaning-back" hidden>← Back to Reading</button>
-              <span class="sheet-kicker">Meaning</span>
-              <h2 class="sheet-title" id="meaning-title">The Fool</h2>
-              <p class="sheet-subtitle" id="meaning-subtitle">Major Arcana · Air · Rider-Waite-Smith</p>
+          <div class="meaning-card-head">
+            <div class="meaning-title-row">
+              <h2 class="meaning-card-title" id="meaning-title">The Fool</h2>
+              <span class="meaning-tag" id="meaning-orient-tag" hidden>Reversed</span>
+              <span class="meaning-tag" id="meaning-pos-tag" hidden>Heart</span>
             </div>
-            <button type="button" class="help-close" id="btn-meaning-close" aria-label="Close card meaning">×</button>
+            <span class="meaning-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 15l6-6 6 6" />
+              </svg>
+            </span>
           </div>
+          <p class="meaning-keywords-line" id="meaning-keywords"></p>
+        </div>
 
-          <div class="sheet-body" id="meaning-body">
-            <div class="meaning-badges" id="meaning-badges"></div>
-
-            <div class="orient-tabs" role="tablist" aria-label="Card orientation meaning">
-              <button type="button" class="orient-tab is-active" id="tab-orient-up" role="tab" aria-selected="true">Upright</button>
-              <button type="button" class="orient-tab" id="tab-orient-rev" role="tab" aria-selected="false">Reversed</button>
-            </div>
-
-            <div class="keyword-row" id="meaning-keywords"></div>
-
-            <div class="sheet-section">
-              <h3 class="sheet-section-title">Meaning</h3>
-              <p class="sheet-copy" id="meaning-text"></p>
-            </div>
-
-            <div class="sheet-section" id="meaning-imagery-wrap">
-              <h3 class="sheet-section-title">1909 Symbolism</h3>
-              <p class="sheet-copy sheet-copy-muted" id="meaning-imagery"></p>
-            </div>
-
-            <div class="sheet-guidance-box">
-              <span class="sheet-guidance-label">Guidance</span>
-              <p class="sheet-copy" id="meaning-advice"></p>
-            </div>
-
-            <p class="meaning-guide-note" id="meaning-guide-note" hidden>
-              Draw more cards, then read them together.
-            </p>
-          </div>
-        </section>
-      </div>
+        <div class="meaning-card-body" id="meaning-body">
+          <p class="meaning-copy" id="meaning-text"></p>
+          <p class="meaning-guidance" id="meaning-advice"></p>
+          <p class="meaning-meta" id="meaning-subtitle">Major Arcana · Air · Rider-Waite-Smith</p>
+          <p class="meaning-guide-note" id="meaning-guide-note" hidden>
+            Draw more cards, then read them together.
+          </p>
+        </div>
+      </section>
 
       <!-- Shared Reading Drawer (reuses Mystic Dice reading markup, classes & /api/reading flow) -->
       <div class="sheet-backdrop" id="reading-backdrop" hidden>
@@ -582,6 +561,6 @@
       </div>
     </main>
 
-    <script type="module" src="./app.js?v=49"></script>
+    <script type="module" src="./app.js?v=50"></script>
   </body>
 </html>

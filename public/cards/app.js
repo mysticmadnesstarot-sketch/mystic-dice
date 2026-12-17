@@ -1,14 +1,14 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=49';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=49';
-import { getSpreadById } from './data/spreads.js?v=49';
-import { getCardMeaning } from './data/rws-meanings.js?v=49';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=49';
-import { DeckPhysicsSim } from './engine/physics-sim.js?v=49';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=49';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=49';
-import { DeckGestureController } from './input/gesture-controller.js?v=49';
-import { MotionShakeController } from './input/motion-sensor.js?v=49';
-import { CardAudioEngine } from './audio/card-audio.js?v=49';
+import { loadDeckManifest } from './data/deck-registry.js?v=50';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=50';
+import { getSpreadById } from './data/spreads.js?v=50';
+import { getCardMeaning } from './data/rws-meanings.js?v=50';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=50';
+import { DeckPhysicsSim } from './engine/physics-sim.js?v=50';
+import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=50';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=50';
+import { DeckGestureController } from './input/gesture-controller.js?v=50';
+import { MotionShakeController } from './input/motion-sensor.js?v=50';
+import { CardAudioEngine } from './audio/card-audio.js?v=50';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -30,9 +30,6 @@ async function initTarotCards() {
   const shuffleCueEl = document.getElementById('shuffle-cue');
   const auroraFrameEl = document.getElementById('aurora-frame');
   const toastEl = document.getElementById('toast-hint');
-  const selectionBar = document.getElementById('selection-bar');
-  const selectionLabel = document.getElementById('selection-label');
-  const selectionSummary = document.getElementById('selection-summary');
 
   const fabCluster = document.getElementById('fab-cluster');
   const btnActiveSpread = document.getElementById('btn-active-spread');
@@ -91,21 +88,23 @@ async function initTarotCards() {
   const onboardLine1 = document.getElementById('onboard-line-1');
   const onboardLine2 = document.getElementById('onboard-line-2');
 
-  // Free Card Meaning Drawer
-  const meaningBackdrop = document.getElementById('meaning-backdrop');
-  const btnMeaningBack = document.getElementById('btn-meaning-back');
-  const btnMeaningClose = document.getElementById('btn-meaning-close');
+  // Tactile Peeking Meaning Card (free, no AI, no limit)
+  const meaningScrimEl = document.getElementById('meaning-scrim');
+  const meaningSheetEl = document.getElementById('meaning-sheet');
+  const meaningHandleEl = document.getElementById('meaning-handle');
+  const meaningBodyEl = document.getElementById('meaning-body');
   const meaningTitleEl = document.getElementById('meaning-title');
-  const meaningSubtitleEl = document.getElementById('meaning-subtitle');
-  const meaningBadgesEl = document.getElementById('meaning-badges');
-  const tabOrientUp = document.getElementById('tab-orient-up');
-  const tabOrientRev = document.getElementById('tab-orient-rev');
+  const meaningOrientTagEl = document.getElementById('meaning-orient-tag');
+  const meaningPosTagEl = document.getElementById('meaning-pos-tag');
   const meaningKeywordsEl = document.getElementById('meaning-keywords');
   const meaningTextEl = document.getElementById('meaning-text');
-  const meaningImageryWrap = document.getElementById('meaning-imagery-wrap');
-  const meaningImageryEl = document.getElementById('meaning-imagery');
   const meaningAdviceEl = document.getElementById('meaning-advice');
+  const meaningSubtitleEl = document.getElementById('meaning-subtitle');
   const meaningGuideNoteEl = document.getElementById('meaning-guide-note');
+
+  let meaningState = 'hidden'; // 'hidden' | 'peek' | 'expanded'
+  let activeMeaningCardId = null;
+  let meaningStandalone = false;
 
   // Part 2: Shared Reading Drawer (matching Mystic Dice markup & /api/reading)
   const readingBackdrop = document.getElementById('reading-backdrop');
@@ -447,7 +446,7 @@ async function initTarotCards() {
       Boolean(openTray) ||
       !settingsPopover.hidden ||
       !helpPopover.hidden ||
-      !meaningBackdrop.hidden ||
+      meaningState === 'expanded' ||
       !readingBackdrop.hidden;
 
     gestureCoach.hidden = false;
@@ -554,19 +553,19 @@ async function initTarotCards() {
 
     const inspected = sim.isInspectingCard ? model.getCard(sim.inspectedCardId) : null;
     if (inspected && inspected.zone === CARD_ZONES.ON_TABLE && inspected.faceUp) {
-      selectionBar.hidden = false;
-      const posLabel = sim.getCardSpreadLabel(inspected.id);
-      const posTag = posLabel ? ` · ${posLabel}` : '';
-      const orient = inspected.reversed ? ' · Reversed' : '';
-      const jumpTag = inspected.jumperOrigin ? ' ★' : '';
-      selectionLabel.textContent = `${inspected.name}${orient}${posTag}${jumpTag}`;
-      const meaning = getCardMeaning(inspected);
-      const kws = meaning ? (inspected.reversed ? meaning.keywordsRev : meaning.keywordsUp) : null;
-      selectionSummary.textContent = Array.isArray(kws) && kws.length ? kws.join(' · ') : '';
-      selectionBar.setAttribute('aria-label', `${inspected.name}${orient} — open meaning`);
-    } else {
-      selectionBar.hidden = true;
-      selectionSummary.textContent = '';
+      const switchedCard = activeMeaningCardId !== inspected.id;
+      activeMeaningCardId = inspected.id;
+      meaningStandalone = false;
+      meaningGuideNoteEl.hidden = true;
+      renderCardMeaningView();
+      if (meaningState === 'hidden' || switchedCard) {
+        applyMeaningState('peek');
+      } else {
+        applyMeaningState(meaningState);
+      }
+    } else if (!meaningStandalone && meaningState !== 'hidden') {
+      applyMeaningState('hidden');
+      activeMeaningCardId = null;
     }
 
     updateOnboardingUi();
@@ -1190,16 +1189,41 @@ async function initTarotCards() {
     updateHud();
   });
 
-  // ---------- Free Card Meaning Drawer (no AI, no limit, labeled "Meaning") ----------
-  let activeMeaningCardId = null;
-  let activeMeaningReversedTab = false;
-  let meaningOpenedFromReading = false;
+  // ---------- Tactile Peeking Meaning Card (free, no AI, no limit) ----------
+  function measureMeaningOffsets() {
+    const sheetH = meaningSheetEl.offsetHeight || 320;
+    const peekH = meaningHandleEl.offsetHeight || 88;
+    const peekY = Math.max(0, sheetH - peekH);
+    const hiddenY = sheetH + 28;
+    return { sheetH, peekH, peekY, hiddenY };
+  }
 
-  function makeChip(text, emphasis = false) {
-    const span = document.createElement('span');
-    span.className = emphasis ? 'glass-chip is-emphasis' : 'glass-chip';
-    span.textContent = text;
-    return span;
+  function applyMeaningState(nextState) {
+    meaningState = nextState;
+    meaningSheetEl.dataset.state = nextState;
+    meaningSheetEl.classList.remove('is-dragging');
+    meaningHandleEl.setAttribute('aria-expanded', String(nextState === 'expanded'));
+    meaningScrimEl.style.opacity = '';
+
+    const { peekY, hiddenY } = measureMeaningOffsets();
+    if (nextState === 'expanded') {
+      meaningSheetEl.style.transform = 'translate3d(-50%, 0px, 0)';
+      meaningScrimEl.hidden = false;
+      requestAnimationFrame(() => {
+        if (meaningState === 'expanded') meaningScrimEl.classList.add('is-visible');
+      });
+    } else if (nextState === 'peek') {
+      meaningSheetEl.style.transform = `translate3d(-50%, ${Math.round(peekY)}px, 0)`;
+      meaningScrimEl.classList.remove('is-visible');
+      meaningScrimEl.hidden = true;
+      meaningBodyEl.scrollTop = 0;
+    } else {
+      meaningSheetEl.style.transform = `translate3d(-50%, ${Math.round(hiddenY)}px, 0)`;
+      meaningScrimEl.classList.remove('is-visible');
+      meaningScrimEl.hidden = true;
+      meaningGuideNoteEl.hidden = true;
+      meaningBodyEl.scrollTop = 0;
+    }
   }
 
   function renderCardMeaningView() {
@@ -1207,75 +1231,203 @@ async function initTarotCards() {
     const meaning = getCardMeaning(card);
     if (!card || !meaning) return;
 
+    const isRev = Boolean(card.reversed);
     meaningTitleEl.textContent = card.name;
+    meaningOrientTagEl.hidden = !isRev;
+
+    const posLabel = sim.getCardSpreadLabel(card.id);
+    if (posLabel) {
+      meaningPosTagEl.textContent = posLabel;
+      meaningPosTagEl.hidden = false;
+    } else {
+      meaningPosTagEl.hidden = true;
+    }
+
+    const kws = isRev ? meaning.keywordsRev : meaning.keywordsUp;
+    meaningKeywordsEl.textContent = Array.isArray(kws) && kws.length ? kws.join(' · ') : '';
+
+    meaningTextEl.textContent = isRev ? meaning.reversed : meaning.upright;
+    meaningAdviceEl.textContent = meaning.advice || '';
+
     const arcanaLabel =
       card.arcana === 'major'
         ? `Major Arcana ${card.shortLabel}`
         : `Minor Arcana · ${card.suitName || ''}`;
     meaningSubtitleEl.textContent = `${arcanaLabel} · ${meaning.element} · Rider-Waite-Smith`;
-
-    meaningBadgesEl.textContent = '';
-    meaningBadgesEl.appendChild(
-      makeChip(card.reversed ? 'Reversed' : 'Upright', true)
-    );
-    const posLabel = sim.getCardSpreadLabel(card.id);
-    if (posLabel) {
-      meaningBadgesEl.appendChild(makeChip(`Position: ${posLabel}`));
-    }
-    if (card.jumperOrigin) {
-      meaningBadgesEl.appendChild(makeChip('★ Jumper'));
-    }
-
-    const showRev = activeMeaningReversedTab;
-    tabOrientUp.classList.toggle('is-active', !showRev);
-    tabOrientUp.setAttribute('aria-selected', String(!showRev));
-    tabOrientRev.classList.toggle('is-active', showRev);
-    tabOrientRev.setAttribute('aria-selected', String(showRev));
-
-    meaningKeywordsEl.textContent = '';
-    const kws = showRev ? meaning.keywordsRev : meaning.keywordsUp;
-    for (const kw of kws || []) {
-      meaningKeywordsEl.appendChild(makeChip(kw));
-    }
-
-    meaningTextEl.textContent = showRev ? meaning.reversed : meaning.upright;
-    if (meaning.imagery) {
-      meaningImageryWrap.hidden = false;
-      meaningImageryEl.textContent = meaning.imagery;
-    } else {
-      meaningImageryWrap.hidden = true;
-    }
-    meaningAdviceEl.textContent = meaning.advice || '';
   }
 
-  function openCardMeaning(cardId, { fromReading = false, showGuideNote = false } = {}) {
+  function openCardMeaning(cardId, { showGuideNote = false } = {}) {
     const card = model.getCard(cardId);
     if (!card || !getCardMeaning(card)) return;
     activeMeaningCardId = cardId;
-    activeMeaningReversedTab = Boolean(card.reversed);
-    meaningOpenedFromReading = Boolean(fromReading);
-    btnMeaningBack.hidden = !meaningOpenedFromReading;
+    meaningStandalone = !(sim.isInspectingCard && sim.inspectedCardId === cardId);
     meaningGuideNoteEl.hidden = !showGuideNote;
 
-    if (fromReading) {
-      readingBackdrop.hidden = true;
-      btnRead.setAttribute('aria-expanded', 'false');
-    }
     setOpenTray(null);
     setSettingsOpen(false);
     setHelpOpen(false);
 
     renderCardMeaningView();
-    meaningBackdrop.hidden = false;
+    applyMeaningState('expanded');
     updateOnboardingUi();
   }
 
   function closeCardMeaning() {
-    meaningBackdrop.hidden = true;
-    activeMeaningCardId = null;
-    meaningGuideNoteEl.hidden = true;
+    meaningStandalone = false;
+    if (sim.isInspectingCard && activeMeaningCardId === sim.inspectedCardId) {
+      applyMeaningState('peek');
+    } else {
+      activeMeaningCardId = null;
+      applyMeaningState('hidden');
+    }
     updateOnboardingUi();
   }
+
+  // Tactile pull-up / swipe-up / tap gestures on the peeking Meaning Card
+  (() => {
+    let drag = null;
+
+    const startSheetDrag = (e, fromBody = false) => {
+      if (meaningState === 'hidden') return;
+      if (e.button === 2) return;
+      if (fromBody && meaningState === 'expanded' && meaningBodyEl.scrollTop > 2) return;
+
+      const { peekY, hiddenY } = measureMeaningOffsets();
+      const startOffset = meaningState === 'expanded' ? 0 : peekY;
+      drag = {
+        pointerId: e.pointerId,
+        fromBody,
+        startState: meaningState,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastY: e.clientY,
+        lastTs: performance.now(),
+        vy: 0,
+        startOffset,
+        peekY,
+        hiddenY,
+        currentY: startOffset,
+        dragging: false,
+      };
+      if (!fromBody) {
+        try {
+          meaningHandleEl.setPointerCapture(e.pointerId);
+        } catch {
+          // ignore
+        }
+      }
+    };
+
+    const moveSheetDrag = (e) => {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+
+      if (!drag.dragging) {
+        if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+        if (drag.fromBody) {
+          if (dy <= 0 || Math.abs(dx) > Math.abs(dy)) {
+            drag = null;
+            return;
+          }
+        }
+        drag.dragging = true;
+        meaningSheetEl.classList.add('is-dragging');
+      }
+
+      e.preventDefault();
+      const now = performance.now();
+      const dt = Math.max(1, now - drag.lastTs);
+      drag.vy = (e.clientY - drag.lastY) / dt;
+      drag.lastY = e.clientY;
+      drag.lastTs = now;
+
+      const rawY = drag.startOffset + dy;
+      const maxY = drag.startState === 'expanded' && !meaningStandalone ? drag.peekY + 32 : drag.hiddenY;
+      const clampedY = rawY < 0 ? rawY * 0.2 : Math.min(rawY, maxY);
+      drag.currentY = clampedY;
+      meaningSheetEl.style.transform = `translate3d(-50%, ${clampedY.toFixed(1)}px, 0)`;
+
+      const progress = drag.peekY > 0 ? Math.max(0, Math.min(1, 1 - clampedY / drag.peekY)) : 1;
+      if (progress > 0.03) {
+        meaningScrimEl.hidden = false;
+        meaningScrimEl.style.opacity = progress.toFixed(3);
+      } else {
+        meaningScrimEl.hidden = true;
+        meaningScrimEl.style.opacity = '';
+      }
+    };
+
+    const endSheetDrag = (e) => {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      const d = drag;
+      drag = null;
+
+      if (!d.dragging) {
+        if (!d.fromBody) {
+          if (d.startState === 'peek') {
+            applyMeaningState('expanded');
+          } else if (d.startState === 'expanded') {
+            if (meaningStandalone) {
+              closeCardMeaning();
+            } else {
+              applyMeaningState('peek');
+            }
+          }
+          updateOnboardingUi();
+        }
+        return;
+      }
+
+      const wantExpand = d.vy < -0.32 || (d.vy <= 0.32 && d.currentY < d.peekY * 0.62);
+      if (wantExpand) {
+        applyMeaningState('expanded');
+      } else if (d.startState === 'peek' && !meaningStandalone && (d.vy > 0.55 || d.currentY > d.peekY + 46)) {
+        actions.inspectCard(null);
+      } else if (meaningStandalone) {
+        closeCardMeaning();
+      } else {
+        applyMeaningState('peek');
+      }
+      updateOnboardingUi();
+    };
+
+    meaningHandleEl.addEventListener('pointerdown', (e) => startSheetDrag(e, false));
+    meaningBodyEl.addEventListener('pointerdown', (e) => startSheetDrag(e, true));
+    window.addEventListener('pointermove', moveSheetDrag, { passive: false });
+    window.addEventListener('pointerup', endSheetDrag);
+    window.addEventListener('pointercancel', endSheetDrag);
+
+    meaningHandleEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (meaningState === 'peek') {
+          applyMeaningState('expanded');
+        } else if (meaningState === 'expanded') {
+          if (meaningStandalone) closeCardMeaning();
+          else applyMeaningState('peek');
+        }
+        updateOnboardingUi();
+      }
+    });
+
+    meaningHandleEl.addEventListener(
+      'wheel',
+      (e) => {
+        if (meaningState === 'peek' && e.deltaY > 12) {
+          e.preventDefault();
+          applyMeaningState('expanded');
+          updateOnboardingUi();
+        } else if (meaningState === 'expanded' && e.deltaY < -12) {
+          e.preventDefault();
+          if (meaningStandalone) closeCardMeaning();
+          else applyMeaningState('peek');
+          updateOnboardingUi();
+        }
+      },
+      { passive: false }
+    );
+  })();
 
   // ---------- Part 2: Shared Reading Flow (matches Mystic Dice /api/reading + Voice) ----------
   let frameIndex = 0;
@@ -1878,7 +2030,10 @@ async function initTarotCards() {
     setOpenTray(null);
     setSettingsOpen(false);
     setHelpOpen(false);
-    meaningBackdrop.hidden = true;
+    if (meaningState !== 'hidden') {
+      meaningStandalone = false;
+      applyMeaningState('hidden');
+    }
     readingBackdrop.hidden = false;
     btnRead.setAttribute('aria-expanded', 'true');
     syncReadingSheetControls();
@@ -1924,26 +2079,7 @@ async function initTarotCards() {
     if (e.target === readingBackdrop) closeTableReading();
   });
 
-  selectionBar.addEventListener('click', () => {
-    const id = sim.inspectedCardId || model.selectedCardId;
-    if (id) openCardMeaning(id, { fromReading: false });
-  });
-  btnMeaningClose.addEventListener('click', () => closeCardMeaning());
-  btnMeaningBack.addEventListener('click', () => {
-    closeCardMeaning();
-    openTableReading();
-  });
-  meaningBackdrop.addEventListener('click', (e) => {
-    if (e.target === meaningBackdrop) closeCardMeaning();
-  });
-  tabOrientUp.addEventListener('click', () => {
-    activeMeaningReversedTab = false;
-    renderCardMeaningView();
-  });
-  tabOrientRev.addEventListener('click', () => {
-    activeMeaningReversedTab = true;
-    renderCardMeaningView();
-  });
+  meaningScrimEl.addEventListener('click', () => closeCardMeaning());
 
   const setSettingsOpen = (open) => {
     settingsPopover.hidden = !open;
@@ -1966,7 +2102,7 @@ async function initTarotCards() {
   btnHelpClose.addEventListener('click', () => setHelpOpen(false));
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (!meaningBackdrop.hidden) {
+      if (meaningState === 'expanded') {
         closeCardMeaning();
       } else if (!readingBackdrop.hidden) {
         closeTableReading();
