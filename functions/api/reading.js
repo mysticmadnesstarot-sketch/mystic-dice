@@ -3,7 +3,7 @@ function make(ENV) {
 const Netlify = { env: { get: (k) => ENV[k] } };
 const getStore = ({ name }) => { if (!ENV.STORE) throw new Error('no store'); const P = name + ':'; return {
   get: (k) => ENV.STORE.get(P + k),
-  set: (k, v) => ENV.STORE.put(P + k, v, name === 'emails' ? {} : { expirationTtl: 3456000 }),
+  set: (k, v) => ENV.STORE.put(P + k, v, (name === 'emails' || name === 'feedback') ? {} : { expirationTtl: 3456000 }),
   list: async (cursor) => { const r = await ENV.STORE.list({ prefix: P, cursor }); return { keys: r.keys.map((x) => x.name.slice(P.length)), cursor: r.list_complete ? null : r.cursor }; } }; };
 // Writes the reading for a cast on the public site.
 // The reading guide and the meaning library live only here, never in the page.
