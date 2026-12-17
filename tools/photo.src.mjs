@@ -98,6 +98,28 @@ function readJSON(t) {
   return null;
 }
 
+// Owner check (same signed cookie as the reading unlock): Matthew's own photos aren't capped.
+const OWNER_COOKIE = 'mmtc_owner_reset';
+const ownerKey = () => String(Netlify.env.get('OWNER_RESET_KEY') || '');
+const ownerReady = () => ownerKey().length >= 8 && Boolean(Netlify.env.get('ANTHROPIC_API_KEY'));
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+async function secureEqual(a, b) {
+  const [ah, bh] = await Promise.all([a, b].map((x) => crypto.subtle.digest('SHA-256', new TextEncoder().encode(x))));
+  let diff = 0; for (let i = 0; i < 32; i++) diff |= new Uint8Array(ah)[i] ^ new Uint8Array(bh)[i]; return diff === 0;
+}
+async function ownerSign(value) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(Netlify.env.get('ANTHROPIC_API_KEY')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('mmtc-owner-reset-v2:' + ownerKey() + ':' + value)));
+}
+async function isOwner(req) {
+  if (!ownerReady()) return false;
+  const token = (req.headers.get('cookie') || '').split(';').map((x) => x.trim()).find((x) => x.startsWith(OWNER_COOKIE + '='))?.slice(OWNER_COOKIE.length + 1) || '';
+  const [expire, sig, extra] = token.split('.');
+  if (extra || !/^\d{10}$/.test(expire || '') || !/^\w{64}$/.test(sig || '') || Number(expire) <= Math.floor(Date.now() / 1000)) return false;
+  return secureEqual(sig, await ownerSign(expire));
+}
+const PHOTO_LIMIT = Number(Netlify.env.get('PHOTO_READINGS_PER_DAY') || 10);
+
 export default async (req, context) => {
   if (req.method !== 'POST') return new Response('', { status: 405 });
   let b;
@@ -128,6 +150,19 @@ export default async (req, context) => {
     } catch { free = true; }
     if (!free) return Response.json({ error: 'Add your email to keep reading your box.', needEmail: true }, { status: 401 });
   } else if (!tester && !okEmail(email)) return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+
+  // Daily photo cap per person (resets at midnight UTC), so the vision model can't be run without end.
+  if (!tester && !(await isOwner(req))) {
+    try {
+      const day = new Date().toISOString().slice(0, 10);
+      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mmtc-photo:' + ((context && context.ip) || 'unknown')));
+      const ck = 'photo:' + day + '/' + [...new Uint8Array(h)].slice(0, 12).map((x) => x.toString(16).padStart(2, '0')).join('');
+      const ls = getStore({ name: 'reading-limits' });
+      const used = Number(await ls.get(ck)) || 0;
+      if (used >= PHOTO_LIMIT) return Response.json({ error: `That's today's ${PHOTO_LIMIT} photo readings.`, photoLimit: true, limit: PHOTO_LIMIT }, { status: 429 });
+      await ls.set(ck, String(used + 1));
+    } catch {}
+  }
   const tarot = b.set === 'tarot', zodiac = b.set === 'zodiac';
   const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
   if (!m || m[2].length > 6_000_000) return Response.json({ error: 'Please choose a photo (JPEG or PNG).' }, { status: 400 });

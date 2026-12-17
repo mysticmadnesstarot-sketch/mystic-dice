@@ -1108,7 +1108,13 @@ arrange();
  const freeUsed=()=>{try{return localStorage.getItem('mmtc-photo-free')==='1';}catch(e){return false;}};
  const useFree=()=>{try{localStorage.setItem('mmtc-photo-free','1');}catch(e){}};
  const h2=step.querySelector('h2'),sub=step.querySelector('.rsub');let askAfter=false;
- const show=()=>{const has=ok(email),can=has||!freeUsed(),allowed=canPhoto();setTimeout(paintTrace,0);card.hidden=!allowed;
+ // When photos are used up, keep the button but lock it, with why and when it comes back.
+ const backAt=()=>{const n=new Date(),r=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1)),t=r.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return (r.getDate()!==n.getDate()?'tomorrow at ':'today at ')+t;};
+ const capHit=()=>{try{return localStorage.getItem('mmtc-photo-cap')===new Date().toISOString().slice(0,10);}catch(e){return false;}};
+ const lockWhy=()=>capHit()?"That's today's photo readings. Each photo is read fresh, so they're limited each day. Back "+backAt()+'.':(readingBudget&&readingBudget.left<=0)?"Each photo reading uses one of your daily readings, and you've used today's. Back "+backAt()+'.':'';
+ const show=()=>{const has=ok(email),can=has||!freeUsed(),why=lockWhy(),allowed=!why;setTimeout(paintTrace,0);card.hidden=!readingBudget;
+  start.classList.toggle('off',!allowed);if(!allowed){start.hidden=false;step.hidden=true;pick.hidden=true;tip.hidden=true;chg.hidden=true;file.disabled=true;document.getElementById('phOr').hidden=false;card.classList.add('has-email');msg.textContent=why;msg.hidden=false;return;}
+  if(msg.textContent&&msg.dataset.lock!=='0'&&/^(That's today's photo|Each photo reading uses)/.test(msg.textContent)){msg.textContent='';msg.hidden=true;}
   if(askAfter&&!has){h2.textContent='Want more readings from your box?';sub.textContent='Add your email and you can photograph your cast anytime.';go.textContent='Save my email';}
   else{h2.textContent='Casting with your own dice?';sub.textContent="Add your email and we'll read your real box with you.";go.textContent='Continue';}
   const ask=!has&&(askAfter||(!can&&photoRequested));
@@ -1173,7 +1179,7 @@ arrange();
   pick.classList.add('busy');say('');window.clearPhotoEdit();document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
   try{window.mmTrack&&mmTrack('photo',SETID);const r=await fetch('/api/photo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({set:SETID,email,optin:opt.checked,image:img}),signal:ctl.signal});T('server '+r.status);if(cancelled)return;
    const j=await r.json().catch(()=>({error:'The photo did not come through. Please try again.'}));if(cancelled)return;document.body.classList.remove('photo-loading');
-   if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();if(j.needEmail){useFree();photoRequested=true;show();}say(j.error);return;}
+   if(j.error){T('error: '+String(j.error).slice(0,120));orbit=0;showHow(false);arrange();if(j.needEmail){useFree();photoRequested=true;show();}if(j.photoLimit){try{localStorage.setItem('mmtc-photo-cap',new Date().toISOString().slice(0,10));}catch(e){}show();return;}say(j.error);return;}
    if(wasFree){useFree();askAfter=true;show();}
    orbit=0;window.clearPhotoEdit();lastPhoto=j.dice||[];const n=place(lastPhoto);T('placed '+n+' dice');if(!n){showHow(false);arrange();say("We couldn't find the dice in that photo. Try again from straight above, in good light.");return;}
    say('');showHow(false);settle();updateEditor();turnB.hidden=false;statusEl.textContent=j.upright?'Your cast, set in the box':'Your cast, set in the box (we had to guess which way was up)';
