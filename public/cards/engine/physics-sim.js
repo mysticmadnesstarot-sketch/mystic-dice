@@ -963,6 +963,7 @@ export class DeckPhysicsSim {
     // Carry the card over the resting deck, not through it: near the deck, lift it
     // clear of the stack's full height (a full deck stands taller than the usual carry height).
     const nearDeck =
+      !this.model.isFanned &&
       Math.abs(clampedX - this.bounds.deckHomeX) < CARD_W * 1.15 &&
       Math.abs(clampedY - this.bounds.deckHomeY) < CARD_H * 1.1;
     const deckTop = this.model.deckIds.length * CARD_T;
