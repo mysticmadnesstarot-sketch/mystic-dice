@@ -1,5 +1,5 @@
 import { TABLE_TOOLS } from './tools.js?v=73';
-import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=73';
+import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
 
 /**
  * Top pull-down tool drawer for the unified table.

@@ -6,11 +6,11 @@ import { renderDeckShop } from './data/shop.js?v=59';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
 import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=71';
 import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=73';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=74';
 import { DeckGestureController } from './input/gesture-controller.js?v=71';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=73';
+import { TableDrawerController } from '../table/drawer.js?v=74';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=73';
 
 function escapeHtml(str) {

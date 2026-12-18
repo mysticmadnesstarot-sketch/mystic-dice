@@ -473,6 +473,7 @@ export function getDiceBoxCanvases(boxId) {
   const dg = drawerCanvas.getContext('2d');
   entry.drawerCanvas = drawerCanvas;
   const diceLayout = layoutDrawerDice(boxId, W, H);
+  let diceSheet = null; // real face art from this set's dice, one row per die
 
   const compose = (lidArt, pad, rimBurn, rimBrass) => {
     // Drawer picture: same box, with a loose handful of dice resting under the glass
@@ -488,7 +489,7 @@ export function getDiceBoxCanvases(boxId) {
     paintBase();
     if (rimBurn) { G.save(); G.globalAlpha = 0.65; G.drawImage(rimBurn, 0, 0, W, H); G.restore(); }
     if (rimBrass) { G.save(); G.globalAlpha = 0.82; G.drawImage(rimBrass, 0, 0, W, H); G.restore(); }
-    if (withDice) drawDrawerDice(G, diceLayout, boxId);
+    if (withDice && diceSheet) drawDrawerDice(G, diceLayout, diceSheet);
     paintGlass();
     engrave(lidArt, pad);
     paintSheen();
@@ -499,6 +500,7 @@ export function getDiceBoxCanvases(boxId) {
 
   entry.ready = (async () => {
     try {
+      diceSheet = await loadImageCached('/table/dice/' + boxId + '.webp');
       if (boxId === 'tarot') {
         const [lidImg, floorPng] = await Promise.all([
           loadImageCached('/tarot/lid.png'),
@@ -544,47 +546,51 @@ export function getDiceBoxCanvases(boxId) {
 
 
 // ---------- Dice resting in a box, for the drawer picture ----------
+// Faces come from the set's real dice (table/dice/<box>.webp: one row per die, six faces of 80px,
+// captured from the dice page). Blank faces are left out so every die shows its engraving.
+const DICE_FACES = {
+  arcane: [[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]],
+  tarot: [[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3,4],[0,1,2,3,4],[0,1,2,3,4],[0,1,2,3,4],[0,1,2,3],[0,1,2,3],[0,1,2,3]],
+  zodiac: [[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3]],
+};
 // Open floor areas per lid (fractions of the lid), chosen to stay clear of the key artwork.
 const DICE_ZONES = {
-  arcane: [[0.15, 0.335, 0.27, 0.37], [0.69, 0.36, 0.72, 0.62], [0.3, 0.74, 0.35, 0.85], [0.63, 0.74, 0.69, 0.85]],
-  tarot: [[0.62, 0.56, 0.9, 0.86], [0.36, 0.5, 0.46, 0.64]],
-  zodiac: [[0.08, 0.3, 0.28, 0.75], [0.68, 0.14, 0.92, 0.42], [0.55, 0.79, 0.75, 0.9]],
+  arcane: [[0.15, 0.335, 0.27, 0.37], [0.69, 0.36, 0.72, 0.62], [0.3, 0.72, 0.35, 0.78], [0.63, 0.72, 0.69, 0.78]],
+  tarot: [[0.62, 0.56, 0.87, 0.78], [0.36, 0.5, 0.46, 0.64]],
+  zodiac: [[0.13, 0.3, 0.28, 0.75], [0.68, 0.17, 0.87, 0.42], [0.6, 0.72, 0.74, 0.78]],
 };
-const DICE_GLYPHS = {
-  arcane: ['\u2726', '\u263E', '\u2609', '\u2640', '\u2642', '\u2643', '\u2644'],
-  tarot: ['\u263D', '\u2609', '\u2736', '\u2694', '\u2641', '\u2665', '\u2660'],
-  zodiac: ['\u2648', '\u264B', '\u264C', '\u264F', '\u2650', '\u2653', '\u2609', '\u263D', '\u2644'],
-};
+// The floor inside the walls (rim is 0.45 of 7.3 x 5.6): dice never sit on the ledge
+const FLOOR = { x0: 0.45 / 7.3, x1: 1 - 0.45 / 7.3, y0: 0.45 / 5.6, y1: 1 - 0.45 / 5.6 };
 
 function layoutDrawerDice(boxId, W, H) {
   const zones = DICE_ZONES[boxId] || DICE_ZONES.arcane;
+  const faces = DICE_FACES[boxId] || DICE_FACES.arcane;
   const size = W * 0.092;
+  const reach = size * 0.72; // half-diagonal of a turned die
   const count = 5 + Math.floor(Math.random() * 3);
+  const dieRows = faces.map((_, i) => i).sort(() => Math.random() - 0.5);
   const placed = [];
   let tries = 0;
-  while (placed.length < count && tries < 400) {
+  while (placed.length < count && tries < 600) {
     tries++;
     const z = zones[Math.floor(Math.random() * zones.length)];
     const x = (z[0] + Math.random() * (z[2] - z[0])) * W;
     const y = (z[1] + Math.random() * (z[3] - z[1])) * H;
-    if (placed.some((d) => Math.hypot(d.x - x, d.y - y) < size * 1.18)) continue;
-    const r = Math.random();
-    const kind = r < 0.34 ? 'pips' : r < 0.72 ? 'glyph' : 'word';
-    const glyphs = DICE_GLYPHS[boxId] || DICE_GLYPHS.arcane;
-    placed.push({
-      x, y, size,
-      rot: (Math.random() - 0.5) * 1.4,
-      kind,
-      n: 1 + Math.floor(Math.random() * 6),
-      glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
-    });
+    const pad = 3;
+    if (x - reach < FLOOR.x0 * W + pad || x + reach > FLOOR.x1 * W - pad) continue;
+    if (y - reach < FLOOR.y0 * H + pad || y + reach > FLOOR.y1 * H - pad) continue;
+    if (placed.some((d) => Math.hypot(d.x - x, d.y - y) < size * 1.2)) continue;
+    const row = dieRows[placed.length % dieRows.length];
+    const col = faces[row][Math.floor(Math.random() * faces[row].length)];
+    placed.push({ x, y, size, rot: (Math.random() - 0.5) * 1.4, row, col });
   }
   return placed;
 }
 
-function drawDrawerDice(ctx, dice, boxId) {
+function drawDrawerDice(ctx, dice, sheet) {
+  const C = 80;
   for (const d of dice) {
-    const s = d.size, h = s / 2, rr = s * 0.18;
+    const s = d.size, h = s / 2, rr = s * 0.16;
     ctx.save();
     ctx.translate(d.x, d.y);
     // contact shadow
@@ -597,50 +603,29 @@ function drawDrawerDice(ctx, dice, boxId) {
     ctx.fill();
     ctx.restore();
     ctx.rotate(d.rot);
-    // a sliver of the side, so it reads as a cube
-    ctx.fillStyle = boxId === 'zodiac' ? '#8d8297' : '#a88a5c';
-    roundRectPath(ctx, -h, -h + s * 0.06, s, s, rr);
-    ctx.fill();
-    // top face
-    let c1 = '#efdcb6', c2 = '#d6bb8c';
-    if (d.kind === 'glyph') {
-      if (boxId === 'arcane') { c1 = '#5aa35a'; c2 = '#2e7b3b'; }
-      else if (boxId === 'zodiac') { c1 = '#5d86ad'; c2 = '#2f5c86'; }
-    }
-    const gr = ctx.createLinearGradient(-h, -h, h, h);
-    gr.addColorStop(0, c1);
-    gr.addColorStop(1, c2);
-    ctx.fillStyle = gr;
+    // a sliver of the side, in the face's own wood darkened, so it reads as a cube
+    ctx.save();
+    roundRectPath(ctx, -h, -h + s * 0.07, s, s, rr);
+    ctx.clip();
+    ctx.drawImage(sheet, d.col * C, d.row * C, C, C, -h, -h + s * 0.07, s, s);
+    ctx.fillStyle = 'rgba(30,16,6,0.45)';
+    ctx.fillRect(-h, -h, s, s * 1.2);
+    ctx.restore();
+    // top face: the real engraved face
+    ctx.save();
     roundRectPath(ctx, -h, -h, s, s, rr);
-    ctx.fill();
+    ctx.clip();
+    ctx.drawImage(sheet, d.col * C, d.row * C, C, C, -h, -h, s, s);
+    const gl = ctx.createLinearGradient(-h, -h, h, h);
+    gl.addColorStop(0, 'rgba(255,248,230,0.12)');
+    gl.addColorStop(1, 'rgba(30,16,6,0.12)');
+    ctx.fillStyle = gl;
+    ctx.fillRect(-h, -h, s, s);
+    ctx.restore();
+    roundRectPath(ctx, -h, -h, s, s, rr);
     ctx.strokeStyle = 'rgba(40,22,8,0.35)';
     ctx.lineWidth = 1;
     ctx.stroke();
-    // engraving on the face
-    const ink = d.kind === 'glyph' && boxId !== 'tarot' ? 'rgba(245,238,220,0.92)' : '#2a170a';
-    ctx.fillStyle = ink;
-    if (d.kind === 'pips') {
-      const p = s * 0.25, r = s * 0.075;
-      const spots = {
-        1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]],
-        4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
-        6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]],
-      }[d.n];
-      for (const [sx, sy] of spots) {
-        ctx.beginPath();
-        ctx.arc(sx * p, sy * p, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else if (d.kind === 'glyph') {
-      ctx.font = `${Math.round(s * 0.62)}px "Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(d.glyph + '\uFE0E', 0, s * 0.03);
-    } else {
-      // a word die: two short engraved lines read as a word at this size
-      ctx.fillRect(-s * 0.28, -s * 0.07, s * 0.56, s * 0.07);
-      ctx.fillRect(-s * 0.18, s * 0.06, s * 0.36, s * 0.05);
-    }
     ctx.restore();
   }
 }
