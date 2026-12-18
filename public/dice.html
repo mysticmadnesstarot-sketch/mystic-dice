@@ -116,7 +116,7 @@ h1{font-size:clamp(24px,5vw,36px)}
  #fcast{display:block;position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:12px;min-height:44px;padding:0 18px}
  #fhelp{display:block;position:fixed;z-index:4;right:calc(max(12px,env(safe-area-inset-right)) + 104px);bottom:12px;width:44px;min-height:44px;padding:0;border-radius:99px;background:rgb(20 12 6/.6);color:#f1e6d3;border:1px solid rgb(241 230 211/.25)}
  #fclear{display:block;position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:12px;min-height:44px;padding:0 16px;background:rgb(20 12 6/.6);color:#f1e6d3;border:1px solid rgb(241 230 211/.25)}
- #ldImg{width:64px!important;height:64px!important}#loader{padding:8px 0 6px!important}#ldTxt{font-size:13px!important}
+ #loader{padding:8px 0 6px!important}#ldTxt{font-size:13px!important}
  #status{left:max(10px,env(safe-area-inset-left))}
 }
 </style>
@@ -309,7 +309,7 @@ window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget
 <style>
 #loader{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0 14px;text-align:center}
 #loader[hidden]{display:none}
-#ldImg{width:96px;height:96px;animation:ldSpin 9s linear infinite,ldGlow 2.4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgb(215 173 91/.6))}
+#ldDice{position:relative;width:60px;height:40px;margin:0 auto}#ldDice i{position:absolute;left:50%;bottom:4px;width:12px;height:12px;margin-left:-6px;border-radius:2.5px;box-shadow:0 3px 5px rgb(0 0 0/.5),0 0 0 .5px rgb(0 0 0/.35);animation:ldDiceLine 3s infinite}#ldDice i:nth-child(2){animation-delay:-1s}#ldDice i:nth-child(3){animation-delay:-2s}@keyframes ldDiceLine{0%{transform:translate(-16px,0) rotate(-8deg);z-index:1;animation-timing-function:ease-out}4%{transform:translate(-16px,0) rotate(-8deg) scale(1.1,.85)}13%{transform:translate(-8px,-9px) rotate(40deg);animation-timing-function:ease-in}21%{transform:translate(0,0) rotate(90deg) scale(1.1,.86);z-index:2}26%{transform:translate(0,-1.5px) rotate(90deg)}33.3%{transform:translate(0,0) rotate(90deg);z-index:2;animation-timing-function:ease-out}37.3%{transform:translate(0,0) rotate(90deg) scale(1.1,.85)}46.3%{transform:translate(8px,-9px) rotate(140deg);animation-timing-function:ease-in}54.3%{transform:translate(16px,0) rotate(180deg) scale(1.1,.86);z-index:1}59.3%{transform:translate(16px,-1.5px) rotate(180deg)}66.6%{transform:translate(16px,0) rotate(180deg);z-index:3;animation-timing-function:ease-out}70%{transform:translate(16px,0) rotate(180deg) scale(1.1,.84);z-index:3}80%{transform:translate(0,-22px) rotate(0deg) scale(1.15);z-index:3;animation-timing-function:ease-in}90%{transform:translate(-16px,0) rotate(-8deg) scale(1.1,.84);z-index:1}95%{transform:translate(-16px,-2px) rotate(-8deg)}100%{transform:translate(-16px,0) rotate(-8deg);z-index:1}}@media (prefers-reduced-motion:reduce){#ldDice i{animation:none}#ldDice i:nth-child(1){transform:translateX(-16px)}#ldDice i:nth-child(3){transform:translateX(16px)}}
 #ldTxt{margin:0;font:600 15px Cinzel,Georgia,serif;letter-spacing:.02em;color:var(--brass);animation:ldPulse 2.4s ease-in-out infinite;min-height:1.4em}
 @keyframes ldSpin{to{transform:rotate(360deg)}}
 @keyframes ldGlow{0%,100%{opacity:.55}50%{opacity:1}}
@@ -317,7 +317,7 @@ window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget
 .fadein{animation:fadeIn .9s ease both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
-<div class="voicebar"><button id="voice" type="button" aria-pressed="false" aria-label="Read the reading aloud"></button></div><div id="loader" hidden aria-live="polite"><img id="ldImg" alt=""><p id="ldTxt">Reading the field…</p></div>
+<div class="voicebar"><button id="voice" type="button" aria-pressed="false" aria-label="Read the reading aloud"></button></div><div id="loader" hidden aria-live="polite"><div id="ldDice" aria-hidden="true"><i></i><i></i><i></i></div><p id="ldTxt">Reading the field…</p></div>
 <div id="meaning" hidden><div id="mOut" aria-live="polite"></div><p id="mErr" hidden></p></div>
 <div id="storyBody"></div><button id="mBtn" hidden>Request another reading</button>
 </section>
@@ -956,7 +956,12 @@ function paintAI(){if(!lastAI)return;emojiText(mOut,lastAI.summary||'');mBox.hid
 
 // Mystic loading state while the reading is written
 const loader=document.getElementById('loader'),ldTxt=document.getElementById('ldTxt'),storyBody=document.getElementById('storyBody');
-document.getElementById('ldImg').src=TAROT?'tarot/sun.png':(ART.emblem||'');
+// Three tiny dice from this set hop along in a line while the reading is written (like the cards' loader)
+(function(){const set=document.documentElement.classList.contains('tarot')?'tarot':document.documentElement.classList.contains('zodiac')?'zodiac':'arcane';
+ const S=12,rows=[0,1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5),dice=[...document.querySelectorAll('#ldDice i')];
+ const face=(el,k)=>{const row=rows[k%10],col=Math.floor(Math.random()*4);el.style.backgroundPosition=(-col*S)+'px '+(-row*S)+'px';};
+ dice.forEach((el,k)=>{el.style.backgroundImage='url(/table/dice/'+set+'.webp)';el.style.backgroundSize=(S*6)+'px '+(S*10)+'px';face(el,k);
+  let n=k;el.addEventListener('animationiteration',()=>{n+=3;face(el,n);});});})();
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
 function loading(on){document.body.classList.toggle('reading-loading',on);document.getElementById('lensSel').disabled=on;loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
 function reveal(){loading(false);const title=document.getElementById('readingTitle');title.textContent=FRAMES[frame].join(' · ');title.hidden=false;document.body.classList.add('reading-complete');if(window.offerApp)setTimeout(window.offerApp,2500);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}
