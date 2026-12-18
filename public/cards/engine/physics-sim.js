@@ -135,7 +135,10 @@ export class DeckPhysicsSim {
     this.inspectOrbit = {
       quat: [0, 0, 0, 1],
       targetQuat: [0, 0, 0, 1],
-      targetPitch: 0, // bounded up/down tilt around viewer-facing X axis (±0.64 rad ≈ ±37°)
+      targetYaw: 0, // bounded left/right 3D foil tilt (±0.62 rad ≈ ±35°)
+      targetPitch: 0, // bounded up/down 3D foil tilt (±0.56 rad ≈ ±32°)
+      gyroYaw: 0,
+      gyroPitch: 0,
       vyaw: 0,
       vpitch: 0,
       dragging: false,
@@ -336,6 +339,7 @@ export class DeckPhysicsSim {
 
     this.inspectOrbit.quat = startQ;
     this.inspectOrbit.targetQuat = startQ;
+    this.inspectOrbit.targetYaw = 0;
     this.inspectOrbit.targetPitch = 0;
     this.inspectOrbit.vyaw = 0;
     this.inspectOrbit.vpitch = 0;
@@ -345,12 +349,22 @@ export class DeckPhysicsSim {
     this.inspectOrbit.snap = null;
   }
 
-  _buildInspectTiltQuat(card, pitchOffset = 0) {
+  _buildInspectTiltQuat(card, yawOffset = 0, pitchOffset = 0) {
     const tiltRx = this.getInspectCardPose().rx;
-    const clampedPitch = clamp(pitchOffset, -0.64, 0.64);
+    const clampedYaw = clamp(yawOffset, -0.62, 0.62);
+    const clampedPitch = clamp(pitchOffset, -0.56, 0.56);
     const baseQ = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
-    const tiltQ = quatFromAxisAngle(1, 0, 0, tiltRx + clampedPitch);
-    return quatNormalize(quatMultiply(tiltQ, baseQ));
+    const tiltToViewer = quatFromAxisAngle(1, 0, 0, tiltRx);
+    const viewerAligned = quatNormalize(quatMultiply(tiltToViewer, baseQ));
+    // Apply bounded left/right yaw around the viewer-facing vertical spine, then up/down pitch around X
+    const yawQ = quatFromAxisAngle(0, Math.cos(tiltRx), Math.sin(tiltRx), clampedYaw);
+    const pitchQ = quatFromAxisAngle(1, 0, 0, clampedPitch);
+    return quatNormalize(quatMultiply(pitchQ, quatMultiply(yawQ, viewerAligned)));
+  }
+
+  setGyroTilt(yawRad, pitchRad) {
+    this.inspectOrbit.gyroYaw = clamp(yawRad || 0, -0.32, 0.32);
+    this.inspectOrbit.gyroPitch = clamp(pitchRad || 0, -0.26, 0.26);
   }
 
   /**
@@ -363,6 +377,7 @@ export class DeckPhysicsSim {
     if (!card) return;
 
     this.inspectOrbit.dragging = false;
+    this.inspectOrbit.targetYaw = 0;
     this.inspectOrbit.targetPitch = 0;
     this.inspectOrbit.vyaw = 0;
     this.inspectOrbit.vpitch = 0;
@@ -405,26 +420,32 @@ export class DeckPhysicsSim {
   }
 
   /**
-   * Tilts the held card smoothly up and down within a comfortable physical limit (±37°),
-   * keeping the card oriented squarely toward the reader with no disorienting sideways roll.
+   * Tilts the held card smoothly in 3D (left/right yaw ±35° and up/down pitch ±32°)
+   * so readers can rock the card under the light to admire foil & Spot UV shimmer.
    */
-  rotateInspectOrbit(_dYaw, dPitch, dtSec = 0.016) {
+  rotateInspectOrbit(dYaw, dPitch, dtSec = 0.016) {
     if (!this.inspectedCardId) return;
     const card = this.model.getCard(this.inspectedCardId);
     if (!card) return;
     this.inspectOrbit.snap = null;
     this.inspectOrbit.dragging = true;
-    const nextPitch = clamp((this.inspectOrbit.targetPitch || 0) + dPitch, -0.64, 0.64);
+    const curYaw = this.inspectOrbit.targetYaw || 0;
+    const curPitch = this.inspectOrbit.targetPitch || 0;
+    const yawResist = Math.sign(dYaw) === Math.sign(curYaw) ? Math.max(0.22, 1 - Math.abs(curYaw) / 0.72) : 1;
+    const pitchResist = Math.sign(dPitch) === Math.sign(curPitch) ? Math.max(0.22, 1 - Math.abs(curPitch) / 0.66) : 1;
+    const nextYaw = clamp(curYaw + dYaw * yawResist, -0.62, 0.62);
+    const nextPitch = clamp(curPitch + dPitch * pitchResist, -0.56, 0.56);
+    this.inspectOrbit.targetYaw = nextYaw;
     this.inspectOrbit.targetPitch = nextPitch;
-    this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(card, nextPitch);
+    this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(card, nextYaw, nextPitch);
     const safeDt = Math.max(0.008, Math.min(0.05, dtSec));
-    this.inspectOrbit.vyaw = 0;
-    this.inspectOrbit.vpitch = clamp(dPitch / safeDt, -7, 7);
+    this.inspectOrbit.vyaw = clamp((dYaw * yawResist) / safeDt, -5, 5);
+    this.inspectOrbit.vpitch = clamp((dPitch * pitchResist) / safeDt, -5, 5);
   }
 
   /**
    * Smoothly rotates the held card in-plane (upright <-> sideways <-> reversed)
-   * from either a single-finger circular arc or a two-finger twist gesture.
+   * from a two-finger twist gesture.
    */
   rotateInspectSpin(deltaRad) {
     if (!this.inspectedCardId || !deltaRad) return;
@@ -435,7 +456,11 @@ export class DeckPhysicsSim {
     card.tableRotation = ((card.tableRotation + deltaRad) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
     const distToPi = Math.abs(card.tableRotation - Math.PI);
     card.reversed = distToPi < Math.PI / 2;
-    this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(card, this.inspectOrbit.targetPitch || 0);
+    this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(
+      card,
+      this.inspectOrbit.targetYaw || 0,
+      this.inspectOrbit.targetPitch || 0
+    );
   }
 
   /**
@@ -451,7 +476,11 @@ export class DeckPhysicsSim {
     if (Math.abs(card.tableRotation - nearest) < 0.24) {
       card.tableRotation = ((nearest % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
       card.reversed = Math.abs(card.tableRotation - Math.PI) < Math.PI / 2;
-      this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(card, this.inspectOrbit.targetPitch || 0);
+      this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(
+        card,
+        this.inspectOrbit.targetYaw || 0,
+        this.inspectOrbit.targetPitch || 0
+      );
     }
   }
 
@@ -499,6 +528,7 @@ export class DeckPhysicsSim {
 
     this.inspectOrbit.snap = null;
     this.inspectOrbit.dragging = false;
+    this.inspectOrbit.targetYaw = 0;
     this.inspectOrbit.targetPitch = 0;
     this.inspectOrbit.vyaw = 0;
     this.inspectOrbit.vpitch = 0;
@@ -1238,21 +1268,28 @@ export class DeckPhysicsSim {
         }
       } else {
         if (!this.inspectOrbit.dragging) {
-          const damp = Math.exp(-8.5 * safeDt);
-          const stepPitch = this.inspectOrbit.vpitch * safeDt;
-          if (Math.abs(stepPitch) > 1e-4) {
-            const inspectedCard = this.model.getCard(this.inspectedCardId);
-            if (inspectedCard) {
-              const nextPitch = clamp((this.inspectOrbit.targetPitch || 0) + stepPitch, -0.64, 0.64);
-              this.inspectOrbit.targetPitch = nextPitch;
-              this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(inspectedCard, nextPitch);
-              if (Math.abs(nextPitch) >= 0.639) this.inspectOrbit.vpitch = 0;
-            }
+          // Gently spring back to square (or subtle phone gyro angle) after releasing a tilt drag
+          // so the foil shimmer glides smoothly as the card floats back into resting alignment!
+          const restYaw = this.reducedMotion ? 0 : (this.inspectOrbit.gyroYaw || 0);
+          const restPitch = this.reducedMotion ? 0 : (this.inspectOrbit.gyroPitch || 0);
+          const springRate = this.reducedMotion ? 16 : 5.2;
+          const sAlpha = 1 - Math.exp(-springRate * safeDt);
+          const nextYaw = lerp(this.inspectOrbit.targetYaw || 0, restYaw, sAlpha);
+          const nextPitch = lerp(this.inspectOrbit.targetPitch || 0, restPitch, sAlpha);
+          this.inspectOrbit.targetYaw = Math.abs(nextYaw - restYaw) < 0.001 ? restYaw : nextYaw;
+          this.inspectOrbit.targetPitch = Math.abs(nextPitch - restPitch) < 0.001 ? restPitch : nextPitch;
+          const inspectedCard = this.model.getCard(this.inspectedCardId);
+          if (inspectedCard) {
+            this.inspectOrbit.targetQuat = this._buildInspectTiltQuat(
+              inspectedCard,
+              this.inspectOrbit.targetYaw,
+              this.inspectOrbit.targetPitch
+            );
           }
           this.inspectOrbit.vyaw = 0;
-          this.inspectOrbit.vpitch *= damp;
+          this.inspectOrbit.vpitch = 0;
         }
-        const rotAlpha = 1 - Math.exp(-26 * safeDt);
+        const rotAlpha = 1 - Math.exp(-22 * safeDt);
         this.inspectOrbit.quat = quatSlerp(this.inspectOrbit.quat, this.inspectOrbit.targetQuat, rotAlpha);
       }
       const zoomAlpha = 1 - Math.exp(-16 * safeDt);

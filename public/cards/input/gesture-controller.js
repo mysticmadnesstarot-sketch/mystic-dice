@@ -209,14 +209,13 @@ export class DeckGestureController {
         lastY: e.clientY,
         centerX,
         centerY,
-        lastAngle: Math.atan2(e.clientY - centerY, e.clientX - centerX),
-        accumAngle: 0,
-        totalSpinRad: 0,
+        lastDirX: 0,
+        lastDirY: 0,
+        reversals: 0,
         lastTs: performance.now(),
         startTs: performance.now(),
         travelPx: 0,
-        spinning: false,
-        didSpin: false,
+        didTilt: false,
       };
       return;
     }
@@ -514,48 +513,36 @@ export class DeckGestureController {
     const distTotal = Math.hypot(dxTotal, dyTotal);
 
     // 0. Holding/inspecting a single card close up:
-    //    - Tap on card or quick side-to-side swipe -> full card flip (face-down <-> face-up)
-    //    - Quick up/down swipe -> crisp 180° flip (upright <-> reversed)
-    //    - Circular arc drag around card (or 2-finger twist) -> smooth 360° in-plane rotation
-    //    - Tap outside card -> Put Down cleanly onto the table
+    //    - Drag anywhere (left/right/up/down/circles) -> smooth bounded 3D foil & Spot UV tilt (springs back on release)
+    //    - Tap on card or quick crisp sideways flick  -> full card flip (face-down <-> face-up)
+    //    - Quick crisp up/down flick                  -> crisp 180° flip (upright <-> reversed)
+    //    - Two-finger pinch / twist                   -> zoom & 360° rotation
+    //    - Tap outside card                           -> Put Down cleanly onto the table
     if (g.kind === 'inspect-card') {
       const now = performance.now();
       const dx = e.clientX - g.lastX;
       const dy = e.clientY - g.lastY;
-      const curAngle = Math.atan2(e.clientY - g.centerY, e.clientX - g.centerX);
-      let dAngle = curAngle - g.lastAngle;
-      while (dAngle > Math.PI) dAngle -= Math.PI * 2;
-      while (dAngle < -Math.PI) dAngle += Math.PI * 2;
+      const dtSec = Math.max(0.008, Math.min(0.05, (now - g.lastTs) / 1000));
 
       g.travelPx += Math.hypot(dx, dy);
       g.lastX = e.clientX;
       g.lastY = e.clientY;
-      g.lastAngle = curAngle;
       g.lastTs = now;
 
-      const elapsed = now - g.startTs;
-      const rFromCenter = Math.hypot(e.clientX - g.centerX, e.clientY - g.centerY);
-      // Ignore center-crossing polar jumps (|dAngle| ~ PI when swiping straight across center!)
-      const isTangentialStep = rFromCenter > 32 && Math.abs(dAngle) < 0.65;
-      if (isTangentialStep) {
-        g.accumAngle += Math.abs(dAngle);
+      if (Math.abs(dx) > 5) {
+        const dirX = Math.sign(dx);
+        if (g.lastDirX !== 0 && dirX !== g.lastDirX) g.reversals += 1;
+        g.lastDirX = dirX;
+      }
+      if (Math.abs(dy) > 5) {
+        const dirY = Math.sign(dy);
+        if (g.lastDirY !== 0 && dirY !== g.lastDirY) g.reversals += 1;
+        g.lastDirY = dirY;
       }
 
-      const straightness = distTotal / Math.max(1, g.travelPx);
-      const isCurvedArc = g.accumAngle > 0.52 && straightness < 0.91;
-
-      // Never steal a fast straight swipe (<195ms) into spin, so quick sideways flips and
-      // quick up/down 180° reverse swipes across the center of the card fire 100% reliably!
-      if (!g.spinning && rFromCenter > 26 && ((elapsed > 195 && g.travelPx > 14) || isCurvedArc)) {
-        g.spinning = true;
-      }
-
-      if (g.spinning && isTangentialStep) {
-        this.sim.rotateInspectSpin(-dAngle);
-        g.totalSpinRad += Math.abs(dAngle);
-        if (g.totalSpinRad > 0.22) {
-          g.didSpin = true;
-        }
+      if (g.travelPx > 4) {
+        this.sim.rotateInspectOrbit(dx * 0.0085, dy * 0.0085, dtSec);
+        g.didTilt = true;
         this.canvas.style.cursor = 'grabbing';
       }
       return;
@@ -1141,14 +1128,20 @@ export class DeckGestureController {
 
     // 0. Holding/inspecting a single card close up:
     //    - Single tap ON card           -> Full card flip (face-down <-> face-up)
-    //    - Quick crisp sideways swipe   -> Full card flip in swipe direction
-    //    - Quick crisp up/down swipe    -> Flip upright <-> reversed (180° in-plane)
-    //    - Circular arc drag around card -> Smooth 360° in-plane rotation
+    //    - Quick crisp sideways flick   -> Full card flip in swipe direction
+    //    - Quick crisp up/down flick    -> Flip upright <-> reversed (180° in-plane)
+    //    - Drag/rock anywhere           -> Bounded 3D foil & Spot UV tilt (springs back cleanly on release)
     //    - Tap OUTSIDE card             -> Put Down cleanly onto the table
     if (g.kind === 'inspect-card') {
       const elapsed = Math.max(16, performance.now() - g.startTs);
       const avgSpeed = (distTotal / elapsed) * 1000;
-      const isQuickFlick = !g.didSpin && distTotal > 30 && elapsed < 270 && avgSpeed > 250;
+      const straightness = distTotal / Math.max(1, g.travelPx);
+      const isQuickFlick =
+        g.reversals === 0 &&
+        distTotal > 36 &&
+        elapsed < 235 &&
+        avgSpeed > 320 &&
+        straightness > 0.82;
 
       if (isQuickFlick) {
         this.sim.endInspectOrbitDrag();
@@ -1169,14 +1162,6 @@ export class DeckGestureController {
       }
 
       this.sim.endInspectOrbitDrag();
-      if (g.didSpin) {
-        this.sim.settleInspectSpin();
-        if (typeof this.actions.onInspectCardSpun === 'function') {
-          this.actions.onInspectCardSpun();
-        }
-        this.actions.onSelectionChange();
-        return;
-      }
 
       if (g.travelPx < 16) {
         if (!g.startedOnCard) {

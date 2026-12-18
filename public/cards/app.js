@@ -1,15 +1,15 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=55';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=55';
-import { getSpreadById } from './data/spreads.js?v=55';
-import { getCardMeaning } from './data/rws-meanings.js?v=55';
-import { renderDeckShop } from './data/shop.js?v=55';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=55';
-import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=55';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=55';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=55';
-import { DeckGestureController } from './input/gesture-controller.js?v=55';
-import { MotionShakeController } from './input/motion-sensor.js?v=55';
-import { CardAudioEngine } from './audio/card-audio.js?v=55';
+import { loadDeckManifest } from './data/deck-registry.js?v=56';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=56';
+import { getSpreadById } from './data/spreads.js?v=56';
+import { getCardMeaning } from './data/rws-meanings.js?v=56';
+import { renderDeckShop } from './data/shop.js?v=56';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=56';
+import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=56';
+import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=56';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=56';
+import { DeckGestureController } from './input/gesture-controller.js?v=56';
+import { MotionShakeController } from './input/motion-sensor.js?v=56';
+import { CardAudioEngine } from './audio/card-audio.js?v=56';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -349,16 +349,19 @@ async function initTarotCards() {
   };
   syncReducedMotion();
 
-  // Feed gentle pointer parallax & phone tilt into the 3D foil/Spot-UV light angle
+  // Feed gentle pointer parallax & phone tilt into both the 3D foil/Spot-UV light angle and focused card gyro rock
   let hasGyroTilt = false;
   window.addEventListener(
     'deviceorientation',
     (e) => {
       if (reducedMotion || typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
       hasGyroTilt = true;
-      const tx = Math.max(-1, Math.min(1, e.gamma / 32));
-      const ty = Math.max(-1, Math.min(1, (e.beta - 42) / 32));
+      const tx = Math.max(-1, Math.min(1, e.gamma / 30));
+      const ty = Math.max(-1, Math.min(1, (e.beta - 42) / 30));
       renderer.setTiltLight(tx, -ty);
+      if (typeof sim.setGyroTilt === 'function') {
+        sim.setGyroTilt(tx * 0.28, ty * 0.22);
+      }
     },
     { passive: true }
   );
@@ -1233,7 +1236,15 @@ async function initTarotCards() {
     btnSound.textContent = on ? 'On' : 'Muted';
   });
 
-  btnMotion.addEventListener('click', () => motion.toggle());
+  btnMotion.addEventListener('click', () => {
+    motion.toggle();
+    if (
+      typeof window.DeviceOrientationEvent !== 'undefined' &&
+      typeof window.DeviceOrientationEvent.requestPermission === 'function'
+    ) {
+      window.DeviceOrientationEvent.requestPermission().catch(() => {});
+    }
+  });
   btnReducedMotion.addEventListener('click', () => {
     reducedMotion = !reducedMotion;
     syncReducedMotion();

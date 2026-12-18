@@ -238,6 +238,8 @@ const FRAG_SRC = `
   uniform vec3 uFoilHighlight;
   uniform float uTime;
   uniform vec2 uTiltLight;
+  uniform vec3 uCandlePos;
+  uniform vec2 uCandleFlicker;
   uniform float uLinen;
   uniform vec2 uLinenFreq;
   uniform float uLinenDetail;
@@ -253,14 +255,32 @@ const FRAG_SRC = `
     vec3 V = normalize(uEyePos - vWorldPos);
     vec3 H = normalize(L + V);
 
+    // Candlelit reading table matching Mystic Dice:
+    // warm ambient (0xfff2e0) + flickering upper-left key candle (0xffe8ca) + local right-side fill candle (0xffdbad)
+    float keyInt = 0.56 + uCandleFlicker.x * 0.58;
+    float fillInt = 0.44 + uCandleFlicker.y * 0.52;
+
     float diff = max(dot(N, L), 0.0);
-    float ambient = 0.58;
     float spec = pow(max(dot(N, H), 0.0), 28.0) * uSpecStrength;
 
-    vec3 warmTint = vec3(1.04, 0.99, 0.92);
-    vec3 lit = base.rgb * (ambient + diff * 0.52 * warmTint) + vec3(1.0, 0.93, 0.78) * spec;
+    vec3 toCandle = uCandlePos - vWorldPos;
+    float cDist = length(toCandle);
+    vec3 Lc = toCandle / max(cDist, 0.001);
+    vec3 Hc = normalize(Lc + V);
+    float cAtten = 1.0 / (1.0 + 0.030 * cDist * cDist);
+    float cDiff = max(dot(N, Lc), 0.0) * cAtten * fillInt;
+    float cSpec = pow(max(dot(N, Hc), 0.0), 22.0) * uSpecStrength * cAtten * fillInt;
 
-    // Linen card stock: a matte card whose woven threads catch tiny glints of light as it moves.
+    vec3 ambientCol = vec3(0.47, 0.44, 0.40);
+    vec3 keyCol = vec3(1.04, 0.94, 0.81);
+    vec3 fillCol = vec3(1.02, 0.86, 0.66);
+
+    vec3 lit =
+      base.rgb * (ambientCol + diff * keyInt * keyCol + cDiff * fillCol) +
+      vec3(1.0, 0.90, 0.74) * (spec * (0.92 + uCandleFlicker.x * 0.7)) +
+      vec3(1.0, 0.84, 0.62) * (cSpec * 0.95);
+
+    // Linen card stock: a matte card whose woven threads catch tiny warm candlelit glints as it moves.
     // The glints only appear when the card is big enough on screen for the weave to read.
     if (uLinen > 0.5) {
       vec2 q = vUv * uLinenFreq;
@@ -268,8 +288,9 @@ const FRAG_SRC = `
       vec2 slope = mix(vec2(0.0, sin(q.y * 6.2832)), vec2(sin(q.x * 6.2832), 0.0), over);
       vec3 Nl = normalize(N + vec3(slope * 0.28 * uLinenDetail, 0.0));
       float nh = max(dot(Nl, H), 0.0);
-      float glint = pow(nh, 46.0);
-      lit += vec3(1.0, 0.97, 0.9) * glint * 0.26 * uLinenDetail;
+      float nhc = max(dot(Nl, Hc), 0.0);
+      float glint = pow(nh, 46.0) * (1.0 + uCandleFlicker.x * 0.65) + pow(nhc, 34.0) * cAtten * fillInt * 0.85;
+      lit += vec3(1.0, 0.93, 0.80) * glint * 0.26 * uLinenDetail;
     }
 
     // 1. Raised glossy clear/black Spot UV varnish layer (e.g. matte obsidian card back + glossy Cheshire Cat & mushrooms)
@@ -285,7 +306,7 @@ const FRAG_SRC = `
         float uvDrift = sin(uTime * 0.58) * 0.42;
         float uvDrift2 = cos(uTime * 0.39) * 0.34;
         vec3 L1 = normalize(uLightDir + vec3(uTiltLight.x * 0.85 + uvDrift * 0.55, uTiltLight.y * 0.85 + uvDrift2 * 0.45, 0.0));
-        vec3 L2 = normalize(vec3(-0.56 + uTiltLight.x * 0.60 - uvDrift * 0.45, 0.46 + uTiltLight.y * 0.55 + uvDrift2 * 0.35, 0.68));
+        vec3 L2 = normalize(Lc + vec3(uTiltLight.x * 0.45 - uvDrift * 0.35, uTiltLight.y * 0.45 + uvDrift2 * 0.30, 0.12));
         vec3 H1 = normalize(L1 + V);
         vec3 H2 = normalize(L2 + V);
         vec3 Ru = reflect(-V, Nu);
@@ -296,19 +317,19 @@ const FRAG_SRC = `
           dot(Ru.xy, vec2(3.1, 2.5)) +
           uTiltLight.x * 2.1 - uTiltLight.y * 1.5;
         float uvSweep = pow(0.5 + 0.5 * sin(uvCoord * 1.85 + uvDrift * 1.75), 3.2);
-        float uvSpec1 = pow(max(dot(Nu, H1), 0.0), 38.0);
-        float uvSpec2 = pow(max(dot(Nu, H2), 0.0), 14.0);
+        float uvSpec1 = pow(max(dot(Nu, H1), 0.0), 38.0) * (1.0 + uCandleFlicker.x * 0.7);
+        float uvSpec2 = pow(max(dot(Nu, H2), 0.0), 14.0) * (1.0 + uCandleFlicker.y * 0.65);
         float uvFresnel = pow(1.0 - max(dot(Nu, V), 0.0), 2.1);
 
-        // Rich wet obsidian lacquer base + crisp clear-coat glass highlight sweeping across the raised UV
-        float gloss = uvSpec1 * 0.95 + uvSpec2 * 0.46 + uvSweep * 0.44 + uvFresnel * 0.38;
-        vec3 wetBase = lit * 0.92 + vec3(0.048, 0.046, 0.062);
-        vec3 lacquer = wetBase + vec3(0.94, 0.92, 1.0) * gloss * 0.68;
+        // Rich wet obsidian lacquer base + crisp warm candlelit clear-coat highlight sweeping across the raised UV
+        float gloss = uvSpec1 * 0.95 + uvSpec2 * 0.48 + uvSweep * 0.44 + uvFresnel * 0.38;
+        vec3 wetBase = lit * 0.92 + vec3(0.050, 0.044, 0.052);
+        vec3 lacquer = wetBase + vec3(1.0, 0.93, 0.86) * gloss * 0.68;
         lit = mix(lit, lacquer, smoothstep(0.03, 0.66, uvMask));
       }
     }
 
-    // 2. Real-time hot-stamped metallic foil shimmer layer (reacts to 3D angle, tilt, flip, bend, and light drift)
+    // 2. Real-time hot-stamped metallic foil shimmer layer (reacts to 3D tilt, flip, bend, and flickering candlelight)
     if (uHasFoil > 0.5) {
       float foilRaw = texture2D(uFoilTex, vUv).r;
       if (foilRaw > 0.015) {
@@ -318,11 +339,11 @@ const FRAG_SRC = `
         float dFy = texture2D(uFoilTex, vUv + vec2(0.0, texel.y)).r - foilRaw;
         vec3 Nf = normalize(N + vec3(-dFx * 0.32, dFy * 0.32, 0.0));
 
-        // Dual directional studio/window lights shifted smoothly by tilt & gentle ambient light drift
+        // Dual candle lights shifted smoothly by tilt & gentle flame breath
         float drift = sin(uTime * 0.62) * 0.38;
         float drift2 = cos(uTime * 0.41) * 0.30;
         vec3 L1 = normalize(uLightDir + vec3(uTiltLight.x * 0.78 + drift * 0.55, uTiltLight.y * 0.78 + drift2 * 0.42, 0.0));
-        vec3 L2 = normalize(vec3(-0.62 + uTiltLight.x * 0.55 - drift * 0.45, 0.48 + uTiltLight.y * 0.50 + drift2 * 0.35, 0.64));
+        vec3 L2 = normalize(Lc + vec3(uTiltLight.x * 0.45 - drift * 0.35, uTiltLight.y * 0.45 + drift2 * 0.30, 0.14));
         vec3 H1 = normalize(L1 + V);
         vec3 H2 = normalize(L2 + V);
         vec3 Rf = reflect(-V, Nf);
@@ -336,21 +357,22 @@ const FRAG_SRC = `
         float wave1 = 0.5 + 0.5 * sin(sheenCoord * 1.85 + drift * 1.65);
         float wave2 = 0.5 + 0.5 * cos(sheenCoord * 3.4 - uTime * 0.48 + vUv.y * 1.9);
 
+        float candleBoost = 1.0 + uCandleFlicker.x * 0.60 + uCandleFlicker.y * 0.35;
         float ndl1 = max(dot(Nf, L1), 0.0);
-        float spec1 = pow(max(dot(Nf, H1), 0.0), 34.0);
-        float spec2 = pow(max(dot(Nf, H2), 0.0), 12.0);
+        float spec1 = pow(max(dot(Nf, H1), 0.0), 34.0) * candleBoost;
+        float spec2 = pow(max(dot(Nf, H2), 0.0), 12.0) * (1.0 + uCandleFlicker.y * 0.65);
         float fresnel = pow(1.0 - max(dot(Nf, V), 0.0), 2.1);
 
         // Rich metallic rose-gold base that stays luminous & legible even in shadow angles
         float metalTone = clamp(0.34 + 0.44 * wave1 + 0.28 * ndl1 + 0.16 * wave2, 0.0, 1.0);
         vec3 metalBase = mix(uFoilShadow, uFoilColor, metalTone);
 
-        // Subtle warm champagne-to-rose metallic shift across viewing angle
-        vec3 iridescence = mix(vec3(1.06, 0.90, 0.95), vec3(1.08, 0.99, 0.85), wave1);
-        metalBase *= iridescence;
+        // Subtle warm champagne-to-rose metallic shift across viewing angle under candlelight
+        vec3 iridescence = mix(vec3(1.08, 0.90, 0.90), vec3(1.10, 0.98, 0.80), wave1);
+        metalBase *= iridescence * (0.96 + uCandleFlicker.x * 0.30);
 
         // Crisp specular sparkle + broad satin sheen + mirror grazing catchlight
-        float gleam = spec1 * 1.05 + pow(wave1, 6.0) * 0.44 + pow(wave2, 5.0) * 0.24 + fresnel * 0.58;
+        float gleam = spec1 * 1.05 + pow(wave1, 6.0) * 0.44 * candleBoost + pow(wave2, 5.0) * 0.24 + fresnel * 0.58;
         vec3 foilLit = metalBase + uFoilColor * (spec2 * 0.58) + uFoilHighlight * gleam;
 
         float foilAlpha = smoothstep(0.03, 0.68, foilRaw);
@@ -472,7 +494,10 @@ export class WebGLDeckRenderer {
     this.fovRad = (38 * Math.PI) / 180;
     this.viewProj = mat4Identity();
     this.invViewProj = mat4Identity();
-    this.lightDir = [0.24, -0.28, 0.93];
+    this.lightDir = [-0.34, 0.30, 0.89];
+    this.baseLightDir = [-0.34, 0.30, 0.89];
+    this.candlePos = [3.6, 2.7, 2.9];
+    this.candleFlicker = [0, 0];
     this.tempModelMat = new Float32Array(16);
 
     // Responsive base camera & interactive Table View pan/zoom state
@@ -582,6 +607,8 @@ export class WebGLDeckRenderer {
       uFoilHighlight: gl.getUniformLocation(this.cardProg, 'uFoilHighlight'),
       uTime: gl.getUniformLocation(this.cardProg, 'uTime'),
       uTiltLight: gl.getUniformLocation(this.cardProg, 'uTiltLight'),
+      uCandlePos: gl.getUniformLocation(this.cardProg, 'uCandlePos'),
+      uCandleFlicker: gl.getUniformLocation(this.cardProg, 'uCandleFlicker'),
       uLinen: gl.getUniformLocation(this.cardProg, 'uLinen'),
       uLinenFreq: gl.getUniformLocation(this.cardProg, 'uLinenFreq'),
       uLinenDetail: gl.getUniformLocation(this.cardProg, 'uLinenDetail'),
@@ -1310,6 +1337,32 @@ export class WebGLDeckRenderer {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
+    // Smooth, bounded candlelight flicker matching Mystic Dice (honors reduced motion)
+    const t = this.sim.reducedMotion ? 0 : (this.sim.time || 0);
+    const fKey = this.sim.reducedMotion
+      ? 0
+      : Math.sin(t * 2.7) * 0.11 + Math.sin(t * 5.3 + 0.8) * 0.055 + Math.sin(t * 9.1 + 2.0) * 0.025;
+    const fFill = this.sim.reducedMotion
+      ? 0
+      : Math.sin(t * 3.1 + 1.3) * 0.10 + Math.sin(t * 6.1 + 0.4) * 0.05 + Math.sin(t * 9.7 + 1.7) * 0.022;
+    this.candleFlicker[0] = fKey;
+    this.candleFlicker[1] = fFill;
+
+    const swayX = this.sim.reducedMotion ? 0 : Math.sin(t * 1.9) * 0.018 + Math.sin(t * 4.3) * 0.008;
+    const swayY = this.sim.reducedMotion ? 0 : Math.cos(t * 2.3) * 0.015 + Math.cos(t * 5.1) * 0.007;
+    const lx = this.baseLightDir[0] + swayX;
+    const ly = this.baseLightDir[1] + swayY;
+    const lz = this.baseLightDir[2];
+    const lLen = Math.hypot(lx, ly, lz) || 1;
+    this.lightDir[0] = lx / lLen;
+    this.lightDir[1] = ly / lLen;
+    this.lightDir[2] = lz / lLen;
+
+    const focusLift = Math.max(this.sim.handLift || 0, this.sim.inspectLift || 0);
+    this.candlePos[0] = 3.6 + swayX * 7.0;
+    this.candlePos[1] = 2.7 + swayY * 7.0;
+    this.candlePos[2] = 2.9 + focusLift * 2.1;
+
     // 1. Draw velvet reading cloth table
     gl.useProgram(this.cardProg);
     gl.uniform2f(this.cardLocs.uHalf, CARD_W * 0.5, CARD_H * 0.5);
@@ -1322,6 +1375,8 @@ export class WebGLDeckRenderer {
     gl.uniform1f(this.cardLocs.uTwist, 0);
     gl.uniform3fv(this.cardLocs.uLightDir, this.lightDir);
     gl.uniform3fv(this.cardLocs.uEyePos, this.eyePos);
+    gl.uniform3fv(this.cardLocs.uCandlePos, this.candlePos);
+    gl.uniform2fv(this.cardLocs.uCandleFlicker, this.candleFlicker);
     gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
     gl.uniform1f(this.cardLocs.uUseTex, 1);
     gl.uniform1f(this.cardLocs.uHasFoil, 0);
