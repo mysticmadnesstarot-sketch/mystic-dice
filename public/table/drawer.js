@@ -1,5 +1,5 @@
-import { TABLE_TOOLS } from './tools.js?v=61';
-import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=61';
+import { TABLE_TOOLS } from './tools.js?v=73';
+import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=73';
 
 /**
  * Top pull-down tool drawer for the unified table.
@@ -190,7 +190,7 @@ export class TableDrawerController {
     const paint = () => {
       try {
         const art = getDiceBoxCanvases(item.id);
-        c.getContext('2d').drawImage(art.lidCanvas, 0, 0, c.width, c.height);
+        c.getContext('2d').drawImage(art.drawerCanvas || art.lidCanvas, 0, 0, c.width, c.height);
       } catch (_) {}
     };
     paint();

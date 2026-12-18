@@ -5,7 +5,7 @@ import {
   createReadingClothCanvas,
 } from './card-artwork.js';
 import { CARD_ZONES } from '../engine/deck-model.js';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=64';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=73';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
