@@ -9,6 +9,7 @@
   const ss = (() => { try { return window.sessionStorage; } catch { return null; } })();
   const get = (k) => { try { return ss && ss.getItem(k); } catch { return null; } };
   const put = (k, v) => { try { ss && ss.setItem(k, v); } catch {} };
+  if (!get('mm-t0')) put('mm-t0', String(Date.now())); // when this visit began (Home Screen ask waits a few minutes)
   let sid = get('mm-sid');
   if (!sid) { sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); put('mm-sid', sid); }
   const q = new URLSearchParams(location.search);

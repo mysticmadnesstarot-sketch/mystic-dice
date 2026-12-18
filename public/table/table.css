@@ -633,3 +633,23 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 #open-drawer-cta.is-visible { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
 #open-drawer-cta:hover { box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.48), inset -1px -1px 2px rgba(255, 255, 255, 0.18), 0 0 32px rgba(255, 255, 255, 0.22), 0 10px 28px rgba(0, 0, 0, 0.48); }
 #open-drawer-cta:active { transform: translate(-50%, -50%) scale(0.97); }
+
+/* "New" tag on recently added tools: a small glass pill on the cubby's corner */
+.drawer-item.cubby { position: relative; }
+.cubby-new {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font: 700 10px/1 Figtree, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.96);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.drawer-item.cubby.is-out .cubby-new { opacity: 0.35; }

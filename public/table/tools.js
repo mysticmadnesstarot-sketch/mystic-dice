@@ -12,6 +12,7 @@ export const TABLE_TOOLS = [
   // Row 1: Tarot Decks
   {
     id: 'jtow-pocket',
+    addedOn: '2026-12-15', // drawer shows a "New" tag for 45 days
     kind: 'deck',
     row: 'decks',
     label: 'Oz & Wonderland Pocket',
@@ -73,6 +74,7 @@ export const TABLE_TOOLS = [
   },
   {
     id: 'zodiac',
+    addedOn: '2026-12-17', // drawer shows a "New" tag for 45 days
     kind: 'dice-box',
     row: 'boxes',
     label: 'Zodiac Dice',
@@ -164,4 +166,11 @@ export function findOpenTableSpot(toolId, existingItems, area, outer) {
   }
   if (near) return { x: near.x, y: near.y };
   return best ? { x: best.x, y: best.y } : { x: 0, y: 0 };
+}
+
+/** True while a tool is fresh enough to wear the drawer's "New" tag. */
+export function isNewTool(tool, now = Date.now()) {
+  if (!tool || !tool.addedOn) return false;
+  const t = Date.parse(tool.addedOn);
+  return Number.isFinite(t) && now - t < 45 * 86400000;
 }

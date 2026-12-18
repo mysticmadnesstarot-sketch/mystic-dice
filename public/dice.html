@@ -1287,10 +1287,12 @@ requestAnimationFrame(loop);
 (function(){const pill=document.getElementById('appPill'),sheet=document.getElementById('appSheet'),ios=document.getElementById('appIOS'),go=document.getElementById('appGo');
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(standalone)return;
  const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- let prompt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;offer();});
+ let prompt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;});
  const can=()=>isIOS||!!prompt;
  const seen=()=>{try{return localStorage.getItem('mmtc-app-x')==='1';}catch(e){return false;}};
- const offer=()=>{if(can()&&!seen()&&sheet.hidden)pill.hidden=false;};
+ // Ask only once they've had a reading and spent a few minutes looking around (time counts across the table)
+ const explored=()=>{let t0=0;try{t0=+sessionStorage.getItem('mm-t0')||0;}catch(e){}return t0&&Date.now()-t0>=180000;};
+ const offer=()=>{if(can()&&!seen()&&sheet.hidden&&explored())pill.hidden=false;};
  const arrow=document.getElementById('appArrow'),ua=navigator.userAgent,other=/CriOS|FxiOS|EdgiOS|GSA\//.test(ua),vm=ua.match(/Version\/(\d+)/),v26=!vm||+vm[1]>=26;
  const open=()=>{pill.hidden=true;ios.hidden=!isIOS;go.hidden=isIOS;sheet.classList.toggle('ios',isIOS);sheet.hidden=false;
   // point at where Safari keeps the way in: the ··· button bottom right (iOS 26+), or the Share button bottom middle before that
@@ -1307,7 +1309,7 @@ requestAnimationFrame(loop);
  const sb=document.getElementById('sbShare');
  if(navigator.share){sb.hidden=false;sb.addEventListener('click',()=>{(window.mmTrack&&mmTrack('share'),navigator).share({title:'Mystic Divination Dice',text:'Cast the dice with Mystic Madness Tarot Co.',url:location.origin+'/'}).catch(()=>{});});}
 
- window.offerApp=offer;setTimeout(offer,25000);})();
+ window.offerApp=offer;})();
 </script>
 <script src="/track.js" defer></script>
 </body>

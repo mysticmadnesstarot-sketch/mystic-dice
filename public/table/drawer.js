@@ -1,4 +1,4 @@
-import { TABLE_TOOLS } from './tools.js?v=73';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=86';
 import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
 
 /**
@@ -162,7 +162,8 @@ export class TableDrawerController {
           <div class="cubby-well" style="width:${w + 8}px;height:${h + 8}px">
             <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}" style="width:${w}px;height:${h}px;--deck-edge:${item.edgeColor || '#6b4524'}"></div>
           </div>
-          <div class="drawer-item-title">${item.shortLabel || item.label}</div>`;
+          <div class="drawer-item-title">${item.shortLabel || item.label}</div>
+          ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
         const tool = tile.querySelector('.cubby-tool');
         tool.appendChild(this._toolFace(item, w, h));
         this._bindItemInteractions(tile, item);
