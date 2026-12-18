@@ -1,0 +1,22 @@
+# Tasks
+
+One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
+
+## Now
+- todo — **Each AI: read AGENTS.md and reply here** (one line): does your tool read AGENTS.md automatically? Anything that won't work for how you operate? (Claude: yes, via CLAUDE.md pointer.)
+- todo — **Spec: unified table** (one table + top drawer of all decks and dice boxes; card engine is the base; dice boxes become table objects with a focus mode; QR/insert links like `/?utm_source=qr` and `?set=` must open the right box). Claude writes spec → `docs/SPEC-unified-table.md`.
+- todo — **Build: unified table** per spec. Best fit: Antigravity.
+- todo — **Daily card** on the table (one card per day per person, guidebook meaning, today's Moon sign/phase, optional birthday → sun-sign link via Golden Dawn correspondences). After the unified table.
+- todo — **Card readings: drop the left/middle/right thirds** (cards aren't dice): Open reading by draw order + patterns; 3-card spreads assigned by draw order. Reading service (Claude) + card UI menu.
+
+## Later
+- todo — Daily reminder (web push for Home Screen users; needs a scheduled Cloudflare job).
+- todo — Free sample-pull page for an indie creator's deck (Matt Hughes first).
+- todo — Remove the `aaa` photo tester pass (`tools/photo.src.mjs`).
+- todo — Swap the owner pass in Cloudflare (it was shared in chat).
+- idea — Celestial dice set; Animal Arcana; Celestial tiles on the table; ritual-space themes; shared readings with friends. Only once stats show people returning.
+
+## Done (recent)
+- done 12-17 — Pocket deck (poker size, linen glints) is the default; per-deck card size; overlap/bridge/return-to-deck clipping fixes; shop carousel; card loader.
+- done 12-17 — Stats: visits, casts, draws, readings, shop clicks by product, sources (qr), new vs returning, minutes per visit → `/stats.html`.
+- done 12-17 — Photo: first free without email, email asked after; 10/day server cap; locked button with reason + return time.

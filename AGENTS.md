@@ -1,0 +1,35 @@
+# Mystic Dice — rules for every AI working here (Claude, ChatGPT, Antigravity)
+
+Owner: Matthew (Mystic Madness Tarot Co., with Jerry). He hands a task to whichever AI has credits; this file, `TASKS.md` and `HANDOFF.md` are how we hand off to each other. Read all three before starting. Keep them short.
+
+## What this is
+A free web app that sells MMTC's physical products: 3D divination dice boxes (Arcane, Tarot, Zodiac), a 3D tarot card table (Oz & Wonderland Pocket + tarot-size decks, 1909 RWS), AI readings, photo readings of a real cast, shop links, anonymous stats.
+- Live: https://cast.mysticmadnesstarot.com (branch `main`)
+- Dev: https://test-preview.mystic-dice.pages.dev (branch `test-preview`)
+- Every branch gets its own preview on Cloudflare Pages: `https://<branch-name-with-dashes>.mystic-dice.pages.dev`
+
+## Hard rules
+1. **Nothing reaches `main` until Matthew says "push".** Dev pushes are fine.
+2. **Never force-push.** Pull first, add on top. Work on your own branch (`claude/…`, `gpt/…`, `ag/…`), merge into `test-preview` when done.
+3. **Never put keys or passwords in files, logs or chat.** Secrets live only in Cloudflare.
+4. **Sign every commit** with which AI made it (e.g. `Co-Authored-By: Claude …`, `Co-Authored-By: ChatGPT`, `Co-Authored-By: Antigravity`).
+5. **Never take away something users already get for free.** Limits are shown as a locked state with why and when it returns, never hidden.
+6. Art needs documented rights (MMTC originals or verified public-domain scans). Record provenance.
+7. Copy voice: plain, warm, no salesy lines. State MMTC's spiritual beliefs plainly. Never the word "manifestation". Always "maple wood", never just "maple". Marketing opt-in checkbox stays unticked by default.
+
+## Map
+- `public/index.html` — dice app (three.js r128 + cannon.js). Edit directly.
+- `public/cards/` — card table (own WebGL engine, ES modules). Tests: `/cards/tests/test-runner.html`.
+- `public/track.js` + `/api/track` + `public/stats.html` — anonymous usage counts (owner-only stats page).
+- `netlify/functions/reading.mjs`, `voice.mjs`, `tools/*.src.mjs` — server source. **Run `python3 tools/cf.py` after editing**; it generates `functions/api/*.js` (Cloudflare Pages Functions). Never edit `functions/api/*.js` by hand.
+- Secrets/vars (names only): `ANTHROPIC_API_KEY`, `GOOGLE_TTS_KEY`, `OWNER_RESET_KEY`, `EXPORT_KEY`, `AI_READINGS_PER_DAY`, `PHOTO_READINGS_PER_DAY`, `READING_MODEL`, `PHOTO_MODEL`, `TTS_VOICE`, `TTS_MONTHLY_CHARS`. KV binding: `STORE`.
+- Local test: `python3 -m http.server 8765 --directory public` (no server functions locally; dev site has them).
+
+## Limits (current)
+3 AI readings/day per person, shared by dice and cards (+3 one-time welcome bonus with email). Photos: first one free without email, then email required; 10/day server cap. Owner (unlocked via owner pass in the question box) is unlimited and not counted in stats.
+
+## Coordination
+- **Start:** read `TASKS.md` and the latest `HANDOFF.md`. If someone claimed the area you're touching and left it half done, continue from their note instead of starting over.
+- **Claim:** put your name + date on the task in `TASKS.md` before building.
+- **Stop (done or out of credits):** update `TASKS.md` (one line) and replace `HANDOFF.md` with a short note: what changed, what's broken, what's next, how you tested. Max ~30 lines. Older notes are dropped, not stacked.
+- Soft preference: big 3D/card-engine work suits Antigravity; anyone may do anything.
