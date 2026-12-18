@@ -141,7 +141,7 @@ async function initTarotCards() {
   const GUIDE_KEY = 'mm_tarot_guide_v6';
   const TIPS_KEY = 'mm_tarot_tips_v1';
 
-  let guideStep = 'start'; // 'start' | 'shuffle' | 'draw' | 'turn' | 'done'
+  let guideStep = 'start'; // 'start' | 'shuffle' | 'draw' | 'turn' | 'meaning' | 'done'
   try {
     if (window.localStorage.getItem(GUIDE_KEY) === 'done') {
       guideStep = 'done';
@@ -253,14 +253,9 @@ async function initTarotCards() {
   function notifyCardTurnedFaceUpForGuide(card) {
     if (guideStep !== 'turn' || !card || !card.faceUp) return;
     clearGuideTimers();
-    guideStep = 'done';
-    saveGuideDone();
+    // Last step teaches the real way in: tap the card, its meaning peeks up from the bottom
+    guideStep = 'meaning';
     updateOnboardingUi();
-    // Let the grounded flip finish cleanly, then open the card's free Meaning drawer
-    meaningOpenTimer = setTimeout(() => {
-      meaningOpenTimer = null;
-      openCardMeaning(card.id, { fromReading: false, showGuideNote: true });
-    }, 520);
   }
 
   let openTray = null; // 'spreads' | 'actions' | 'gather' | null
@@ -548,6 +543,11 @@ async function initTarotCards() {
     } else if (guideStep === 'turn') {
       line1 = 'Turn it over.';
       line2 = '';
+      scene = 'turn-card';
+      anchor = 'tableCard';
+    } else if (guideStep === 'meaning') {
+      line1 = 'Tap the card to see its meaning.';
+      line2 = 'Pull the panel up to read more.';
       scene = 'turn-card';
       anchor = 'tableCard';
     }
@@ -905,6 +905,14 @@ async function initTarotCards() {
         model.selectedCardId = cardId;
         sim.setInspectedCard(cardId);
         audio.playCardSlide(0.5);
+        if (guideStep === 'meaning') {
+          const c = model.getCard(cardId);
+          if (c && c.faceUp) {
+            guideStep = 'done';
+            saveGuideDone();
+            updateOnboardingUi();
+          }
+        }
         showOneTimeTip('firstPickUp', 'Swipe up or down to reverse it.', 4200);
       }
       updateHud();
