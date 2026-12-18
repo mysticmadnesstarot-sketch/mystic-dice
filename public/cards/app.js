@@ -491,6 +491,16 @@ async function initTarotCards() {
       (k, T) => { const a = (k / N) * 360 - T * 90, R = 26; return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + 90 }; },
       // synchronized line: side by side, tipping in a travelling wave like swimmers
       (k, T) => { const w = swim(T, k); return { x: u(k) * 42, y: -w * 6, r: w * 28 }; },
+      // house of cards: two leaning pairs, a card laid across them, and one more pair on top
+      (k, T) => {
+        const lean = 16, hgt = CH * Math.cos(lean * D), base = 28, sway = Math.sin(T * 1.8) * 1.2;
+        const P = [
+          [-20, base, lean], [-8, base, -lean], [8, base, lean], [20, base, -lean],
+          [0, base - hgt / 2 - CW / 2, 90],
+          [-6, base - hgt - CW, lean], [6, base - hgt - CW, -lean],
+        ][k % 7];
+        return { x: P[0] + sway * (P[1] < base ? 1 : 0.3), y: P[1], r: P[2] };
+      },
       // the lift: the group gathers in a tight fan and one card rises high above them, turns, and settles
       (k, T) => { if (k === N - 1) { const ph = (T % 2.2) / 2.2, h = Math.sin(Math.min(1, ph / 0.8) * Math.PI); return { x: 0, y: -h * 30 - 4, r: h > 0 ? Math.min(1, ph / 0.8) * 360 : 0 }; } const a = u(k) * 16, R = 30; return { x: R * Math.sin(a * D), y: R - R * Math.cos(a * D) + 6, r: a }; },
     ];
