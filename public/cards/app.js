@@ -450,55 +450,45 @@ async function initTarotCards() {
   }
 
 
-  // Reading loader: three face-down cards build a little card tower, hold it, open into a fan that sways,
-  // then gather back into a stack as the top card turns over the others, and begin again. Smooth, never squashed.
+  // Reading loader: like the end of Alice in Wonderland, the deck's cards whirl up into a fluttering
+  // 3D cyclone, tumbling and flexing as they spiral, with a gust every few seconds that flings them wide.
   (() => {
     const ld = document.getElementById('ldCards');
     if (!ld) return;
+    while (ld.children.length < 8) ld.appendChild(document.createElement('i'));
     const cards = [...ld.querySelectorAll('i')];
+    const N = cards.length;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const W = 34, H = W / 0.583;
-    const peak = -(H / 2) * Math.cos((16 * Math.PI) / 180);
-    const fan = (deg) => { const a = (deg * Math.PI) / 180, R = H / 2 + 12; return { x: R * Math.sin(a), y: R - R * Math.cos(a), r: deg }; };
-    const STACK = [{ x: -1, y: 1, r: -2 }, { x: 1, y: 0, r: 1 }, { x: 0, y: -1, r: 0 }];
-    const TOWER = [{ x: -10, y: 0, r: 16 }, { x: 10, y: 0, r: -16 }, { x: 0, y: peak - W / 2, r: 90 }];
-    const FAN = [fan(-24), fan(24), fan(0)];
-    const FANSWAY = [fan(-30), fan(18), fan(-6)];
-    // [time ms, pose per card]; each card moves on its own time so the tower builds one card at a time
-    const TL = [
-      [0, [STACK[0], STACK[1], STACK[2]]],
-      [650, [TOWER[0], STACK[1], STACK[2]]],
-      [1300, [TOWER[0], TOWER[1], STACK[2]]],
-      [2050, [TOWER[0], TOWER[1], TOWER[2]]],
-      [3100, [TOWER[0], TOWER[1], TOWER[2]]],
-      [3800, [FAN[0], FAN[1], FAN[2]]],
-      [4500, [FANSWAY[0], FANSWAY[1], FANSWAY[2]]],
-      [5200, [FAN[0], FAN[1], FAN[2]]],
-      [5900, [STACK[0], STACK[1], { x: 0, y: -1, r: 360 }]],
-      [6400, [STACK[0], STACK[1], { x: 0, y: -1, r: 360 }]],
-    ];
-    const LOOP = 6400;
-    const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
-    cards.forEach((el) => { el.style.width = W + 'px'; el.style.marginLeft = -W / 2 + 'px'; el.style.transformOrigin = '50% 50%'; el.style.bottom = '14px'; });
-    let t0 = null;
+    ld.style.perspective = '320px';
+    ld.style.transformStyle = 'preserve-3d';
+    cards.forEach((el) => {
+      el.style.width = '24px';
+      el.style.marginLeft = '-12px';
+      el.style.bottom = 'auto';
+      el.style.top = '38%';
+      el.style.transformOrigin = '50% 50%';
+      el.style.backfaceVisibility = 'visible';
+    });
     const tick = (t) => {
       requestAnimationFrame(tick);
-      if (!ld.offsetParent) { t0 = null; return; }
-      if (t0 === null) t0 = t;
-      const ms = still ? 2500 : (t - t0) % LOOP;
-      let i = 0;
-      while (i < TL.length - 2 && TL[i + 1][0] <= ms) i++;
-      const [ta, A] = TL[i], [tb, B] = TL[i + 1];
-      const e = ease(Math.min(1, (ms - ta) / (tb - ta)));
+      if (!ld.offsetParent) return;
+      const T = still ? 1.2 : t / 1000;
+      // a gust every ~4.5s: the cyclone swells, cards fling outward and up, then it gathers again
+      const g = Math.pow(Math.max(0, Math.sin((T * Math.PI * 2) / 4.5)), 6);
       cards.forEach((el, k) => {
-        const a = A[k], b = B[k];
-        let r = a.r + (b.r - a.r) * e;
-        if (b.r === 360 && a.r !== 360) r = a.r + (360 - a.r) * e;
-        const lift = b.r === 360 && a.r !== 360 ? Math.sin(Math.PI * e) * 26 : 0;
-        const x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e - lift;
-        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(r % 360).toFixed(1)}deg)`;
-        el.style.zIndex = k + 1;
-        el.style.filter = lift > 2 ? `drop-shadow(0 0 ${(6 + lift / 2).toFixed(0)}px rgba(255,236,190,.55))` : '';
+        const ph = (k / N) * Math.PI * 2;
+        const a = ph + T * 2.1;
+        const rad = 34 + 8 * Math.sin(T * 1.3 + k) + g * 22;
+        const x = Math.cos(a) * rad;
+        const z = Math.sin(a) * rad * 0.9;
+        const y = 22 * Math.sin(T * 1.6 + k * 0.85) - g * (14 + (k % 3) * 8);
+        const rx = Math.sin(T * 2.3 + k * 1.7) * 45 + g * 160;
+        const ry = (a * 180) / Math.PI + 90;
+        const rz = Math.cos(T * 1.7 + k) * 28;
+        const flex = Math.sin(T * 4 + k * 2) * 10; // a little give, like a card bending in the wind
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) skewY(${flex.toFixed(1)}deg)`;
+        el.style.zIndex = Math.round(50 + z);
+        el.style.filter = g > 0.3 ? `drop-shadow(0 0 ${(4 + g * 8).toFixed(0)}px rgba(255,236,190,${(g * 0.5).toFixed(2)}))` : '';
       });
     };
     requestAnimationFrame(tick);
