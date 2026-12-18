@@ -601,3 +601,28 @@ body.box-open main.stage > *:not(canvas) { visibility: hidden !important; }
 #box-view.is-leaving { opacity: 0; transform: translateY(-10px); pointer-events: none; }
 /* One tool at a time: an empty table never shows; the drawer stays open instead */
 body.one-tool .empty-table-prompt { display: none !important; }
+
+/* Empty table (first visit, or everything put away): one centered button to the drawer */
+body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: hidden !important; }
+#open-drawer-cta {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 30;
+  transform: translate(-50%, calc(-50% + 10px));
+  opacity: 0;
+  pointer-events: none;
+  min-height: 52px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f0d48a 0%, #d7ad5b 100%);
+  color: #22170a;
+  font: 700 17px Figtree, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 28px rgba(236, 200, 101, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#open-drawer-cta.is-visible { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
+#open-drawer-cta:active { transform: translate(-50%, -50%) scale(0.97); }

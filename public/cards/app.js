@@ -280,6 +280,9 @@ async function initTarotCards() {
     updateOnboardingUi();
   }
 
+  // Launch mode: one tool on the table at a time. Taking one out puts the current one back.
+  // Flip to false when mixed decks are built; all the multi-tool code stays in.
+  const ONE_TOOL = true;
   const TABLE_STATE_KEY = 'mm_table_state_v1';
   const DECK_STORAGE_KEY = 'mm_tarot_deck_v1';
   const ALLOWED_DECK_IDS = new Set(['jtow-pocket', 'jtow-2e', 'rws-1909']);
@@ -303,6 +306,14 @@ async function initTarotCards() {
       }
     } else if (savedDeck && ALLOWED_DECK_IDS.has(savedDeck)) {
       requestedDeckId = savedDeck;
+    }
+    // One tool at a time: no deck on the cloth when a box is coming, or on a first visit
+    // (that lands on an empty table with an Open Drawer button)
+    if (ONE_TOOL && !(qpDeck && ALLOWED_DECK_IDS.has(qpDeck))) {
+      const qpSet = new URLSearchParams(window.location.search).get('set');
+      let tools = null;
+      try { tools = JSON.parse(window.localStorage.getItem('mm_table_tools_v1') || 'null'); } catch (_) {}
+      if (['arcane', 'tarot', 'zodiac'].includes(qpSet) || !tools || tools.live === null) deckOnTable = false;
     }
   } catch (_) {}
 
@@ -1228,7 +1239,7 @@ async function initTarotCards() {
   }
   var afterSync = null; // var: syncProps can run before this line during setup
   function syncProps() {
-    renderer.setProps(tableTools.map(propFor));
+    renderer.setProps(ONE_TOOL ? [] : tableTools.map(propFor));
     if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds()]);
     // Header button names the tool in use
     const label = document.getElementById('drawer-handle-label');
@@ -1265,9 +1276,6 @@ async function initTarotCards() {
       y: minY > maxY ? (ts.minY + ts.maxY) / 2 : Math.min(maxY, Math.max(minY, y)),
     };
   }
-  // Launch mode: one tool on the table at a time. Taking one out puts the current one back.
-  // Flip to false when mixed decks are built; all the multi-tool code stays in.
-  const ONE_TOOL = true;
   function centerSpot(id) {
     const bd = sim.bounds || {};
     const y = typeof bd.minY === 'number' ? (bd.minY + bd.maxY) / 2 + 0.35 : 0.5;
@@ -1361,14 +1369,30 @@ async function initTarotCards() {
       try { window.localStorage.setItem('mm_drawer_opened', '1'); } catch (_) {}
       if (handleEl) handleEl.classList.remove('is-inviting');
       origOpen();
+      updateOpenDrawerCta();
     };
-    // Nothing out = nothing to look at: the drawer stays open until a tool is picked
+    // Nothing out: a centered Open Drawer button; once the drawer is open it stays open until a tool is picked
     const tableEmpty = () => !deckOnTable && tableTools.length === 0;
+    let openDrawerCta = null;
+    function updateOpenDrawerCta() {
+      if (!ONE_TOOL) return;
+      if (!openDrawerCta) {
+        openDrawerCta = document.createElement('button');
+        openDrawerCta.type = 'button';
+        openDrawerCta.id = 'open-drawer-cta';
+        openDrawerCta.textContent = 'Open Drawer';
+        openDrawerCta.addEventListener('click', () => tableDrawer.open());
+        (document.querySelector('main.stage') || document.body).appendChild(openDrawerCta);
+      }
+      openDrawerCta.classList.toggle('is-visible', tableEmpty() && !tableDrawer.isOpen);
+      document.body.classList.toggle('table-empty', tableEmpty());
+    }
     if (ONE_TOOL) document.body.classList.add('one-tool');
     tableDrawer.close = () => {
       if (tableEmpty()) return;
       if (tableDrawer.isOpen) audio.playDrawer(false);
       origClose();
+      updateOpenDrawerCta();
     };
     try {
       if (handleEl && !window.localStorage.getItem('mm_drawer_opened')) handleEl.classList.add('is-inviting');
@@ -1382,11 +1406,8 @@ async function initTarotCards() {
       tableTools = saved.tools.filter((t) => getToolById(t.id) && t.id !== activeDeckId).map((t) => ({ ...t, ...clampToCloth(t.id, t.x, t.y) }));
       if (saved.livePos && deckOnTable && sim.setDeckHome) sim.setDeckHome(saved.livePos.x, saved.livePos.y, true);
     } else if (ONE_TOOL && !qp.get('deck')) {
-      // First visit: open on a dice box (the one they used on the old dice page, else Tarot Dice)
-      let pref = null;
-      try { pref = window.localStorage.getItem('mmtc-set'); } catch (_) {}
-      const id = ['arcane', 'tarot', 'zodiac'].includes(pref) ? pref : 'tarot';
-      tableTools = [{ id, x: 0, y: 0 }];
+      // First visit: an empty cloth with an Open Drawer button, so people see everything there is
+      tableTools = [];
     } else {
       const defaults = getDefaultTableTools();
       tableTools = defaults.filter((d) => getToolById(d.id) && getToolById(d.id).kind !== 'deck').map((t) => ({ ...t, ...clampToCloth(t.id, t.x, t.y) }));
@@ -1464,7 +1485,7 @@ async function initTarotCards() {
       }, 280);
     }
     afterSync = () => {
-      if (ONE_TOOL && tableEmpty() && !tableDrawer.isOpen) setTimeout(() => tableEmpty() && tableDrawer.open(), 320);
+      updateOpenDrawerCta();
       if (!BOX_DIRECT) return;
       const box = !deckOnTable && tableTools.find((t) => getToolById(t.id).kind === 'dice-box');
       const isOpen = boxView && boxView.classList.contains('is-open');
