@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(/[?&]embed=1\b/.test(location.search))document.documentElement.classList.add('embed');</script>
-<style>.embed .sitebar,.embed nav.sets,.embed .learn,.embed .shop,.embed footer.foot{display:none!important}.embed body{padding-top:0}.embed .app{padding-top:0}.embed{--bg:transparent;--panel:rgb(20 22 30/.52);--line:rgb(255 255 255/.14);--soft:rgb(255 255 255/.64);--ink:rgb(255 255 255/.92)}html.embed,.embed body{background:transparent!important}.embed .qbox input,.embed .lsel select,.embed #phEmail,.embed #bonusEmail,.embed .photo-edit-fields select,.embed #again,.embed #fclear,.embed .rbig,.embed .rcont,.embed #voice,.embed .secplay,.embed #mBtn,.embed #showReading,.embed #snd,.embed #resetB,.embed #turnB{background:linear-gradient(145deg,rgb(255 255 255/.11) 0%,rgb(255 255 255/.04) 55%,rgb(255 255 255/.075) 100%)!important;border:0!important;box-shadow:inset 1px 1px 1px rgb(255 255 255/.24),inset -1px -1px 1.25px rgb(255 255 255/.09),0 8px 24px rgb(0 0 0/.42)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:rgb(255 255 255/.92)!important}.embed .qbox input::placeholder{color:rgb(255 255 255/.55)}.embed .lsel select option{background:#1a1622;color:#fff}</style>
+<style>.embed .sitebar,.embed nav.sets,.embed .learn,.embed .shop,.embed footer.foot{display:none!important}.embed body{padding-top:0}.embed .app{padding-top:0}.embed{--bg:transparent;--panel:rgb(20 22 30/.52);--line:rgb(255 255 255/.14);--soft:rgb(255 255 255/.64);--ink:rgb(255 255 255/.92)}html.embed,.embed body{background:transparent!important}.embed .qbox input,.embed .lsel select,.embed #phEmail,.embed #bonusEmail,.embed .photo-edit-fields select,.embed #again,.embed #fclear,.embed .rbig,.embed .rcont,.embed #voice,.embed .secplay,.embed #mBtn,.embed #showReading,.embed #snd,.embed #resetB,.embed #turnB{background:linear-gradient(145deg,rgb(255 255 255/.11) 0%,rgb(255 255 255/.04) 55%,rgb(255 255 255/.075) 100%)!important;border:0!important;box-shadow:inset 1px 1px 1px rgb(255 255 255/.24),inset -1px -1px 1.25px rgb(255 255 255/.09),0 8px 24px rgb(0 0 0/.42)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:rgb(255 255 255/.92)!important}.embed .qbox input::placeholder{color:rgb(255 255 255/.55)}.embed .lsel select option{background:#1a1622;color:#fff}.embed .fig,.embed #load{background:transparent!important}.embed .fig:not(:has(#load)){box-shadow:0 3px 4px rgb(0 0 0/.75),0 12px 18px -2px rgb(0 0 0/.85),0 30px 48px -6px rgb(0 0 0/.7)}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Online Divination Dice & Tarot Dice | Mystic Dice</title>
 <meta name="description" content="Cast virtual divination dice, tarot dice and zodiac dice in an interactive casting box by Mystic Madness Tarot Co. Explore the field and request optional reading guidance.">
@@ -462,10 +462,14 @@ function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new 
 if(!window.THREE||!window.CANNON){const l=document.getElementById('load');if(l){l.classList.add('err');l.textContent='Could not load the 3D engine. Check your connection and reload.';}}
 else{
 requestAnimationFrame(()=>{const l=document.getElementById('load');if(l)l.remove();});
-const renderer=new THREE.WebGLRenderer({antialias:true});window.__snapBox=()=>{const lid=typeof howto!='undefined'&&!howto.hidden&&!/\b(rc|ph|ld)\b/.test(howto.className),dv=lid?dice.map(o=>{const v=o.mesh.visible;o.mesh.visible=false;return v;}):null;renderer.render(scene,camera);if(dv)dice.forEach((o,i)=>{o.mesh.visible=dv[i];});return renderer.domElement;};window.__hideDice=()=>{scene.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)&&o.material.length===6)o.visible=false;});};
+const EMBED=document.documentElement.classList.contains('embed');const renderer=new THREE.WebGLRenderer({antialias:true,alpha:EMBED});window.__snapBox=()=>{const lid=typeof howto!='undefined'&&!howto.hidden&&!/\b(rc|ph|ld)\b/.test(howto.className),dv=lid?dice.map(o=>{const v=o.mesh.visible;o.mesh.visible=false;return v;}):null;renderer.render(scene,camera);if(dv)dice.forEach((o,i)=>{o.mesh.visible=dv[i];});return renderer.domElement;};window.__hideDice=()=>{scene.traverse(o=>{if(o.isMesh&&Array.isArray(o.material)&&o.material.length===6)o.visible=false;});};
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 fig.prepend(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x16130f);
+const scene=new THREE.Scene();scene.background=EMBED?null:new THREE.Color(0x16130f);
+// Inside the table the page is see-through, so fake a soft contact shadow under the box
+let boxShadow=null;
+if(EMBED){const sc=document.createElement('canvas');sc.width=512;sc.height=512;const sg=sc.getContext('2d');sg.filter='blur(26px)';sg.fillStyle='rgba(0,0,0,.85)';sg.fillRect(70,70,372,372);
+ boxShadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));boxShadow.rotation.x=-Math.PI/2;boxShadow.position.y=-.02;boxShadow.renderOrder=-1;scene.add(boxShadow);}
 const camera=new THREE.PerspectiveCamera(24,OW/OD,.1,200);camera.up.set(0,0,-1);
 scene.add(new THREE.AmbientLight(0xfff2e0,.35));
 const sun=new THREE.DirectionalLight(0xffe8ca,.69);sun.position.set(-5,8,4);sun.castShadow=true;
@@ -530,6 +534,7 @@ const moonRingP=ZODIAC?loadImg('zodiac-moon-ring.svg').then(i=>moonRingImg=i):Pr
 const wallMat=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(ZODIAC?zodiacWoodCanvas(512,128,24,true)[0]:TAROT?woodCanvas(512,128,'#744c2a','#452b16',24)[0]:woodCanvas(512,128,'#6b4524','#3e2612',24)[0]),roughness:.8});
 let rimMesh=null;
 function buildBoxMeshes(){
+ if(boxShadow){boxShadow.scale.set((OW+.5)*1.38,(OD+.5)*1.38,1);boxShadow.position.z=.32;}
  if(floorMesh){scene.remove(floorMesh);floorMesh.geometry.dispose();floorMesh.material.map.dispose();floorMesh.material.dispose();}
  wallMeshes.forEach(m=>{scene.remove(m);m.geometry.dispose();});wallMeshes=[];
  const HL=IW*HLR,FW=Math.round(IW*px),FH=Math.round(ID*px);const [c,g]=ZODIAC?zodiacWoodCanvas(FW,FH,60):TAROT?woodCanvas(FW,FH,'#c2935a','#976b3b',60):woodCanvas(FW,FH,'#b98a52','#8f6433',60);
