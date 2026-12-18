@@ -545,3 +545,49 @@
   50% { box-shadow: 0 0 18px rgba(236, 200, 101, 0.55); }
 }
 @media (prefers-reduced-motion: reduce) { .drawer-handle.is-inviting { animation: none; } }
+
+/* Opened dice box: the casting view sits over the table, under the header */
+#box-view {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(54px + env(safe-area-inset-top));
+  z-index: 40;
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+  transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#box-view.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+#box-view iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: transparent;
+}
+.box-view-close {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 14px 0 8px;
+  border-radius: 99px;
+  border: 1px solid rgba(241, 230, 211, 0.35);
+  background: rgba(20, 12, 6, 0.78);
+  color: #f1e6d3;
+  font: 600 13px Figtree, system-ui, sans-serif;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  #box-view { transition: opacity 0.2s ease; transform: none; }
+}

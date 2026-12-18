@@ -11,6 +11,12 @@ Done:
 - Tap a resting deck = make it live. Double-tap a box = knock. Single tap = toast (opening boxes is step 2).
 - State saved in localStorage mm_table_tools_v1.
 
+Dec 17 later (Claude):
+- Launch line agreed with Matthew: ONE tool at a time (const ONE_TOOL in cards/app.js; flip to false when mixed decks land). Taking a tool out puts the current one back.
+- Boxes: real interior (rim, inner walls, sunken floor) + see-through acrylic lid (wood.js floorCanvas/glassCanvas/rimCanvas).
+- Tap a box = camera glides in, then the dice page opens over the table in an iframe: `/?set=<id>&embed=1` (index.html hides header, set tabs, shop, footer in .embed). "Table" button closes.
+- Next for launch: routing (`/`, `?utm_source=qr`, `?set=`, SEO pages land on the table) without breaking the iframe's `/?embed=1`.
+
 Not done / known:
 - Depth cut moved off hold; the two-finger-hold cut is NOT implemented yet.
 - Switching the live deck gathers its drawn cards.

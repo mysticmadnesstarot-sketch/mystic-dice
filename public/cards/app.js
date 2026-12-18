@@ -1239,7 +1239,16 @@ async function initTarotCards() {
       y: minY > maxY ? (ts.minY + ts.maxY) / 2 : Math.min(maxY, Math.max(minY, y)),
     };
   }
+  // Launch mode: one tool on the table at a time. Taking one out puts the current one back.
+  // Flip to false when mixed decks are built; all the multi-tool code stays in.
+  const ONE_TOOL = true;
+  function centerSpot(id) {
+    const bd = sim.bounds || {};
+    const y = typeof bd.minY === 'number' ? (bd.minY + bd.maxY) / 2 + 0.35 : 0.5;
+    return clampToCloth(id, 0, y);
+  }
   function tablePointFor(id, opts) {
+    if (ONE_TOOL && !(opts && typeof opts.clientX === 'number')) return centerSpot(id);
     if (opts && typeof opts.clientX === 'number') {
       const p = renderer.screenToTable(opts.clientX, opts.clientY, 0);
       if (p) return clampToCloth(id, p.x, p.y);
@@ -1272,6 +1281,10 @@ async function initTarotCards() {
     }
     const tool = getToolById(id);
     if (!tool) return;
+    if (ONE_TOOL) {
+      if (deckOnTable) putAwayDeck();
+      tableTools = [];
+    }
     const at = tablePointFor(id, opts);
     if (window.mmTrack) window.mmTrack('drawer', id);
     if (tool.kind === 'deck' && !deckOnTable) {
@@ -1340,19 +1353,97 @@ async function initTarotCards() {
       const deckSpot = defaults.find((d) => d.id === activeDeckId);
       if (deckSpot && deckOnTable && sim.setDeckHome) sim.setDeckHome(deckSpot.x, deckSpot.y, true);
     }
+    let deferDeckAway = false;
+    if (ONE_TOOL) {
+      const boxWasOut = saved && saved.live === null && tableTools.length;
+      if (deckOnTable && !boxWasOut) {
+        tableTools = [];
+        if (sim.setDeckHome) { const c = centerSpot(activeDeckId); sim.setDeckHome(c.x, c.y, true); }
+      } else {
+        tableTools = tableTools.slice(-1).map((t) => ({ ...t, ...centerSpot(t.id) }));
+        if (deckOnTable) deferDeckAway = true;
+      }
+    }
     // A link about a dice box (?set=, the QR insert, ?box) makes sure that box is out.
     const setParam = qp.get('set');
     if (setParam && getToolById(setParam) && !isOut(setParam)) {
-      const at = findOpenTableSpot(setParam, occupied());
+      if (ONE_TOOL) {
+        if (deckOnTable) deferDeckAway = true;
+        tableTools = [];
+      }
+      const at = ONE_TOOL ? centerSpot(setParam) : findOpenTableSpot(setParam, occupied());
       tableTools.push({ id: setParam, x: at.x, y: at.y });
     }
     syncProps();
     saveTools();
+    // The live deck can only be put away once the whole app has finished setting up
+    if (deferDeckAway) {
+      setTimeout(() => {
+        if (deckOnTable) putAwayDeck();
+        syncProps();
+        saveTools();
+      }, 0);
+    }
 
     // Press & hold (or drag) a resting tool to move it; tap a resting deck to bring it to life;
     // knock twice on a box lid.
     let press = null;
     let lastBoxTap = { id: null, t: 0 };
+    let boxOpenTimer = null;
+
+    // Opening a box: the camera glides down over it, the glass lid lifts, and the
+    // casting view (the dice page in embed mode) fades in right where the box is.
+    let boxView = null;
+    let boxFrame = null;
+    let boxViewId = null;
+    let camBefore = null;
+    function ensureBoxView() {
+      if (boxView) return;
+      boxView = document.createElement('div');
+      boxView.id = 'box-view';
+      boxView.innerHTML = '<iframe title="Casting box" allow="camera; microphone; clipboard-write; web-share"></iframe>' +
+        '<button type="button" class="box-view-close" aria-label="Close the box and go back to the table">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Table</button>';
+      document.body.appendChild(boxView);
+      boxFrame = boxView.querySelector('iframe');
+      boxView.querySelector('.box-view-close').addEventListener('click', closeBox);
+    }
+    function openBox(t) {
+      ensureBoxView();
+      const cam = renderer.camera;
+      camBefore = { z: cam.targetZoom, x: cam.targetPanX, y: cam.targetPanY };
+      cam.targetZoom = 2.1;
+      cam.targetPanX = t.x;
+      cam.targetPanY = t.y - renderer.baseTargetY;
+      t.lift = 0.18;
+      syncProps();
+      audio.playDrawer(true);
+      const src = '/?set=' + encodeURIComponent(t.id) + '&embed=1';
+      if (boxViewId !== t.id) {
+        boxViewId = t.id;
+        boxFrame.src = src;
+      }
+      if (window.mmTrack) window.mmTrack('openbox', t.id);
+      setTimeout(() => {
+        boxView.classList.add('is-open');
+        t.lift = 0;
+        syncProps();
+      }, 420);
+    }
+    function closeBox() {
+      if (!boxView) return;
+      boxView.classList.remove('is-open');
+      audio.playWoodSet(true);
+      const cam = renderer.camera;
+      if (camBefore) {
+        cam.targetZoom = camBefore.z;
+        cam.targetPanX = camBefore.x;
+        cam.targetPanY = camBefore.y;
+      }
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && boxView && boxView.classList.contains('is-open')) closeBox();
+    });
     const hitProp = (cx, cy) => {
       for (let i = tableTools.length - 1; i >= 0; i--) {
         const t = tableTools[i];
@@ -1428,7 +1519,10 @@ async function initTarotCards() {
         return;
       }
       lastBoxTap = { id: tool.id, t: now };
-      showToast(`${tool.label}: opening the box comes next. Hold to move it.`, 2200);
+      clearTimeout(boxOpenTimer);
+      boxOpenTimer = setTimeout(() => {
+        if (lastBoxTap.id === tool.id) openBox(st.t);
+      }, 300);
     };
     window.addEventListener('pointerup', endPress, true);
     window.addEventListener('pointercancel', endPress, true);
