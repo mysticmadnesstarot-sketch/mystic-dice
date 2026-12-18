@@ -1314,7 +1314,8 @@ requestAnimationFrame(loop);
  const sb=document.getElementById('sbShare');
  if(navigator.share){sb.hidden=false;sb.addEventListener('click',()=>{(window.mmTrack&&mmTrack('share'),navigator).share({title:'Mystic Divination Dice',text:'Cast the dice with Mystic Madness Tarot Co.',url:location.origin+'/'}).catch(()=>{});});}
 
- window.offerApp=offer;})();
+ // Inside the table, the table asks (Android's install prompt only reaches the top page)
+ window.offerApp=document.documentElement.classList.contains('embed')?function(){try{parent.mmOfferHome&&parent.mmOfferHome();}catch(e){}}:offer;})();
 </script>
 <script src="/track.js" defer></script>
 </body>

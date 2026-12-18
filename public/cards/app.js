@@ -11,6 +11,7 @@ import { DeckGestureController } from './input/gesture-controller.js?v=80';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=88';
+import { initHomeScreenAsk } from '../table/home-screen.js?v=91';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=88';
 
 function escapeHtml(str) {
@@ -1394,6 +1395,7 @@ async function initTarotCards() {
       document.body.classList.toggle('table-empty', tableEmpty());
     }
     if (ONE_TOOL) document.body.classList.add('one-tool');
+    initHomeScreenAsk();
     tableDrawer.close = () => {
       if (tableEmpty()) return;
       if (tableDrawer.isOpen) audio.playDrawer(false);
@@ -2737,6 +2739,7 @@ async function initTarotCards() {
 
     try {
       if (window.mmTrack) window.mmTrack('cardReading', activeDeckId);
+      if (window.mmOfferHome) setTimeout(window.mmOfferHome, 2500);
       const resp = await fetch('/api/reading', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
