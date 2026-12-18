@@ -1209,9 +1209,18 @@ async function initTarotCards() {
       highlight: t.lift ? 0.25 : 0,
     };
   }
+  var afterSync = null; // var: syncProps can run before this line during setup
   function syncProps() {
     renderer.setProps(tableTools.map(propFor));
     if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds()]);
+    // Header button names the tool in use
+    const label = document.getElementById('drawer-handle-label');
+    if (label) {
+      const cur = deckOnTable ? activeDeckId : tableTools.length ? tableTools[tableTools.length - 1].id : null;
+      const tool = cur ? getToolById(cur) : null;
+      label.textContent = tool ? tool.label : 'Drawer';
+    }
+    if (afterSync) afterSync();
   }
   function saveTools() {
     try {
@@ -1408,7 +1417,27 @@ async function initTarotCards() {
       boxFrame = boxView.querySelector('iframe');
       boxView.querySelector('.box-view-close').addEventListener('click', closeBox);
     }
+    // Launch mode: a box out of the drawer goes straight to casting, no table step in between.
+    // (openBox/closeBox with the camera glide stay for when several tools share the table.)
+    const BOX_DIRECT = ONE_TOOL;
+    afterSync = () => {
+      if (!BOX_DIRECT) return;
+      const box = !deckOnTable && tableTools.find((t) => getToolById(t.id).kind === 'dice-box');
+      if (box) showBoxDirect(box.id);
+      else if (boxView && boxView.classList.contains('is-open')) boxView.classList.remove('is-open');
+    };
+    setTimeout(() => afterSync(), 0);
+    function showBoxDirect(id) {
+      ensureBoxView();
+      boxView.classList.add('is-direct');
+      if (boxViewId !== id) {
+        boxViewId = id;
+        boxFrame.src = '/?set=' + encodeURIComponent(id) + '&embed=1';
+      }
+      boxView.classList.add('is-open');
+    }
     function openBox(t) {
+      if (BOX_DIRECT) return showBoxDirect(t.id);
       ensureBoxView();
       const cam = renderer.camera;
       camBefore = { z: cam.targetZoom, x: cam.targetPanX, y: cam.targetPanY };

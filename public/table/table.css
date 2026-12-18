@@ -591,3 +591,6 @@
 @media (prefers-reduced-motion: reduce) {
   #box-view { transition: opacity 0.2s ease; transform: none; }
 }
+#box-view.is-direct .box-view-close { display: none; }
+#box-view.is-direct { transition: opacity 0.3s ease; transform: none; }
+.drawer-handle-row #drawer-handle-label { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
