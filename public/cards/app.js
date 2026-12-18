@@ -450,6 +450,31 @@ async function initTarotCards() {
   }
 
 
+  // Reading loader: three face-down cards drift in a slow orbit (cosmic, never squashed)
+  (() => {
+    const ld = document.getElementById('ldCards');
+    if (!ld) return;
+    const cards = [...ld.querySelectorAll('i')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = (t) => {
+      requestAnimationFrame(tick);
+      if (!ld.offsetParent) return;
+      const T = still ? 0 : t / 1000;
+      cards.forEach((el, k) => {
+        const a = (k / cards.length) * Math.PI * 2 + T * ((Math.PI * 2) / 7);
+        const x = Math.cos(a) * 36;
+        const depth = Math.sin(a);
+        const y = depth * 8 + Math.sin(T * 1.1 + k * 2) * 4 - 6;
+        const sc = 0.8 + (depth + 1) * 0.13;
+        const r = Math.cos(a) * 14 + Math.sin(T * 0.8 + k) * 4;
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+        el.style.opacity = (0.6 + (depth + 1) * 0.2).toFixed(2);
+        el.style.zIndex = depth > 0 ? 2 : 1;
+      });
+    };
+    requestAnimationFrame(tick);
+  })();
+
   // Load a deck's back art before showing the deck, so the placeholder back never flashes.
   function preloadDeckBack(manifest) {
     const ld = document.getElementById('ldCards');

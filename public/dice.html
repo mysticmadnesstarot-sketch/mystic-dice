@@ -309,7 +309,7 @@ window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget
 <style>
 #loader{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0 14px;text-align:center}
 #loader[hidden]{display:none}
-#ldDice{position:relative;display:flex;gap:7px;align-items:flex-end;justify-content:center;height:58px;margin:0 auto}#ldDice i{position:relative;width:16px;height:16px;border-radius:3px;box-shadow:0 3px 6px rgb(0 0 0/.5),0 0 0 .5px rgb(0 0 0/.35);will-change:transform}#ldDice i::after{content:'';position:absolute;left:1px;right:1px;bottom:-5px;height:3px;border-radius:50%;background:rgb(0 0 0/.35);filter:blur(1px)}
+#ldDice{position:relative;width:96px;height:56px;margin:0 auto}#ldDice i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:3px;box-shadow:0 0 10px rgb(255 236 190/.28),0 4px 8px rgb(0 0 0/.45);will-change:transform,opacity}
 #ldTxt{margin:0;font:600 15px Cinzel,Georgia,serif;letter-spacing:.02em;color:var(--brass);animation:ldPulse 2.4s ease-in-out infinite;min-height:1.4em}
 @keyframes ldSpin{to{transform:rotate(360deg)}}
 @keyframes ldGlow{0%,100%{opacity:.55}50%{opacity:1}}
@@ -958,20 +958,18 @@ function paintAI(){if(!lastAI)return;emojiText(mOut,lastAI.summary||'');mBox.hid
 const loader=document.getElementById('loader'),ldTxt=document.getElementById('ldTxt'),storyBody=document.getElementById('storyBody');
 // Three tiny dice from this set hop along in a line while the reading is written (like the cards' loader)
 (function(){const set=document.documentElement.classList.contains('tarot')?'tarot':document.documentElement.classList.contains('zodiac')?'zodiac':'arcane';
- // Popcorn loader: tiny real dice from this set pop up at random, spin, land with a squash and show a new face
+ // Cosmic loader: five real dice from this set drift in a slow orbit, turning as they go; each shows a new face as it passes behind
  const S=16,dice=[...document.querySelectorAll('#ldDice i')],rows=[0,1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);let n=0;
  const face=el=>{const row=rows[n++%10],col=Math.floor(Math.random()*4);el.style.backgroundPosition=(-col*S)+'px '+(-row*S)+'px';};
- dice.forEach(el=>{el.style.backgroundImage='url(/table/dice/'+set+'.webp)';el.style.backgroundSize=(S*6)+'px '+(S*10)+'px';face(el);});
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches,loader=document.getElementById('loader');let last=-1;
- const pop=()=>{if(loader.hidden||!loader.offsetParent){setTimeout(pop,400);return;}
-  let k;do{k=Math.floor(Math.random()*dice.length);}while(k===last&&dice.length>1);last=k;const el=dice[k];
-  const h=16+Math.random()*24,sp=(Math.random()<.5?-1:1)*(180+Math.floor(Math.random()*3)*90),dur=520+h*9;
-  setTimeout(()=>face(el),dur*.45);
-  el.animate([{transform:'translateY(0) rotate(0) scale(1.15,.8)'},{transform:'translateY(-'+(h*.6)+'px) rotate('+(sp*.4)+'deg) scale(.95,1.1)',offset:.25},
-   {transform:'translateY(-'+h+'px) rotate('+(sp*.7)+'deg)',offset:.5},{transform:'translateY(0) rotate('+sp+'deg) scale(1.2,.78)',offset:.86},
-   {transform:'translateY(-2px) rotate('+sp+'deg) scale(.96,1.05)',offset:.93},{transform:'translateY(0) rotate('+sp+'deg)'}],{duration:dur,easing:'cubic-bezier(.3,.6,.4,1)'});
-  setTimeout(pop,170+Math.random()*260);};
- if(!still)pop();})();
+ const st=dice.map((el,k)=>{el.style.backgroundImage='url(/table/dice/'+set+'.webp)';el.style.backgroundSize=(S*6)+'px '+(S*10)+'px';face(el);return{el,ph:k/dice.length*Math.PI*2,spin:Math.random()*360,back:false};});
+ const loader=document.getElementById('loader'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const tick=t=>{requestAnimationFrame(tick);if(loader.hidden||!loader.offsetParent)return;const T=still?0:t/1000;
+  st.forEach((d,k)=>{const a=d.ph+T*(Math.PI*2/6),x=Math.cos(a)*34,depth=Math.sin(a),y=depth*9+Math.sin(T*1.3+k)*3;
+   const sc=.78+(depth+1)*.17,r=d.spin+T*(k%2?38:-30);
+   d.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+r.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
+   d.el.style.opacity=(.55+(depth+1)*.225).toFixed(2);d.el.style.zIndex=depth>0?2:1;
+   if(depth<-.92&&!d.back){d.back=true;face(d.el);}else if(depth>0)d.back=false;});};
+ requestAnimationFrame(tick);})();
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
 function loading(on){document.body.classList.toggle('reading-loading',on);document.getElementById('lensSel').disabled=on;loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
 function reveal(){loading(false);const title=document.getElementById('readingTitle');title.textContent=FRAMES[frame].join(' · ');title.hidden=false;document.body.classList.add('reading-complete');if(window.offerApp)setTimeout(window.offerApp,2500);const rb=document.getElementById('reread');if(rb)rb.hidden=false;[mBox,storyBody].forEach(el=>{el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');});storyBody.hidden=false;}

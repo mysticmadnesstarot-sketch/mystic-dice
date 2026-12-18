@@ -801,3 +801,6 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   100% { transform: translateY(-30px); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .coach-anim-swipe-y { animation: none; } }
+
+/* Card reading loader: the orbit is driven from app.js; no hopping or squashing */
+#ldCards i { animation: none !important; box-shadow: 0 0 14px rgba(255, 236, 190, 0.22), 0 6px 12px rgba(0, 0, 0, 0.45) !important; }
