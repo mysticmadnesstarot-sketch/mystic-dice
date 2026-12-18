@@ -501,6 +501,12 @@ async function initTarotCards() {
       (k, T) => { const w = swim(T, k); return { x: u(k) * 42, y: -w * 6, r: w * 28 }; },
       // the lift: the group gathers in a tight fan and one card rises high above them, turns, and settles
       (k, T) => { if (k === N - 1) { const ph = (T % 2.2) / 2.2, h = Math.sin(Math.min(1, ph / 0.8) * Math.PI); return { x: 0, y: -h * 30 - 4, r: h > 0 ? Math.min(1, ph / 0.8) * 360 : 0 }; } const a = u(k) * 16, R = 30; return { x: R * Math.sin(a * D), y: R - R * Math.cos(a * D) + 6, r: a }; },
+      // snowfall: cards drift down like leaves, swaying side to side and turning slowly
+      (k, T) => { const sp = 0.16 + (k % 3) * 0.03, ph = ((T * sp + k / N) % 1 + 1) % 1; return { x: u(k) * 40 + Math.sin(T * 1.5 + k * 1.3) * 10, y: -46 + ph * 92, r: Math.sin(T * 1.1 + k) * 50 + T * (k % 2 ? 40 : -40) }; },
+      // kaleidoscope dance: two mirrored rings turning opposite ways, breathing in and out together
+      (k, T) => { const ring = k % 2, a = (k / N) * 360 + (ring ? 1 : -1) * T * 70, R = (ring ? 26 : 14) + 5 * Math.sin(T * 3); return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + (ring ? 90 : -90) }; },
+      // flying fish: the line glides along and every other card leaps out with a spin on alternating beats
+      (k, T) => { const beat = Math.floor(T / 0.6), even = beat % 2 === k % 2, ph = (T % 0.6) / 0.6, leap = even ? Math.sin(ph * Math.PI) : 0; const x = u(k) * 44 + Math.sin(T * 0.9) * 10; return { x, y: -leap * 22 + Math.sin(T * 3 + k) * 2, r: even ? ph * 360 : Math.sin(T * 3 + k) * 8 }; },
       // the bow: the line takes a bow together, dipping and tipping forward, then rising
       (k, T) => { const b = Math.max(0, Math.sin(T * 2.2)), d = Math.pow(b, 2); return { x: u(k) * 44, y: d * 8, r: -d * 24 }; },
     ];
