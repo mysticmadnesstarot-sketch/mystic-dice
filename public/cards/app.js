@@ -1296,6 +1296,7 @@ async function initTarotCards() {
     return tableTools.some((t) => t.id === id) || (deckOnTable && activeDeckId === id);
   }
 
+  var deckLoading = false; // a deck picked from the drawer is still loading: the table isn't empty
   async function makeDeckLive(id, at) {
     // The current live deck goes back to resting as a closed stack where it sat.
     if (deckOnTable && activeDeckId !== id && sim.getDeckHome) {
@@ -1303,7 +1304,12 @@ async function initTarotCards() {
       tableTools.push({ id: activeDeckId, x: h.x, y: h.y });
     }
     tableTools = tableTools.filter((t) => t.id !== id);
-    await switchDeck(id, { tablePoint: at, trackDrawer: false });
+    deckLoading = true;
+    try {
+      await switchDeck(id, { tablePoint: at, trackDrawer: false });
+    } finally {
+      deckLoading = false;
+    }
     syncProps();
     saveTools();
   }
@@ -1372,7 +1378,7 @@ async function initTarotCards() {
       updateOpenDrawerCta();
     };
     // Nothing out: a centered Open Drawer button; once the drawer is open it stays open until a tool is picked
-    const tableEmpty = () => !deckOnTable && tableTools.length === 0;
+    const tableEmpty = () => !deckOnTable && !deckLoading && tableTools.length === 0;
     let openDrawerCta = null;
     function updateOpenDrawerCta() {
       if (!ONE_TOOL) return;
