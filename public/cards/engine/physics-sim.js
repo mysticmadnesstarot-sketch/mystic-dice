@@ -1493,8 +1493,9 @@ export class DeckPhysicsSim {
 
     const baseDeckX = lerp(lerp(deckAnchor.x, this.deckDrawerDrag.x, dragW), handPose.x, effDeckLift);
     const baseDeckY = lerp(lerp(deckAnchor.y, this.deckDrawerDrag.y, dragW), handPose.y, effDeckLift);
-    const baseDeckZ = lerp(0.55 * dragW, handPose.z, effDeckLift);
-    const baseDeckRx = lerp(-0.14 * dragW, handPose.rx || 0, effDeckLift);
+    // A picked-up deck rises a little and tips toward you: clearly the whole deck, not one card
+    const baseDeckZ = lerp(0.36 * dragW, handPose.z, effDeckLift);
+    const baseDeckRx = lerp(-0.08 * dragW, handPose.rx || 0, effDeckLift);
     const baseDeckRy = lerp(0, (handPose.ry || 0) * (1 - bridgeLevel), effDeckLift);
     const baseDeckRz = lerp(0, (handPose.rz || 0) * (1 - bridgeLevel), effDeckLift);
 

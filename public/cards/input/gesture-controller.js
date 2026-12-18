@@ -1,5 +1,5 @@
 import { CARD_ZONES } from '../engine/deck-model.js';
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=62';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=71';
 
 /**
  * Unified pointer (touch + mouse) & keyboard gesture controller supporting:
@@ -573,7 +573,7 @@ export class DeckGestureController {
 
     // 1b. Dragging resting deck upward toward the top drawer to put it away
     if (g.kind === 'deck-to-drawer') {
-      const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.55);
+      const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.36);
       this.sim.setDeckDrawerDrag(true, worldPt.x, worldPt.y);
       if (typeof this.actions.onDeckDrawerDragMove === 'function') {
         this.actions.onDeckDrawerDragMove(e.clientX, e.clientY);
@@ -748,7 +748,7 @@ export class DeckGestureController {
             clearTimeout(g.cutTimer);
             g.cutTimer = null;
           }
-          const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.55);
+          const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.36);
           this.gesture = {
             kind: 'deck-to-drawer',
             startX: g.startX,

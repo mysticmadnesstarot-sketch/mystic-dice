@@ -4,10 +4,10 @@ import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=59';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
-import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=62';
+import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=71';
 import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=64';
-import { DeckGestureController } from './input/gesture-controller.js?v=62';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=71';
+import { DeckGestureController } from './input/gesture-controller.js?v=71';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=62';
@@ -770,15 +770,23 @@ async function initTarotCards() {
     putAwayDeck,
 
     // Unified table: press & hold the live deck to carry it somewhere else on the cloth
-    beginDeckMove() {
+    beginDeckMove(clientX, clientY) {
       audio.playDeckPickOrSet(false);
+      const h = sim.getDeckHome ? sim.getDeckHome() : null;
+      if (h) sim.setDeckDrawerDrag(true, h.x, h.y);
     },
     moveDeck(clientX, clientY) {
-      const pt = renderer.screenToTable(clientX, clientY, 0);
-      if (pt && sim.setDeckHome) sim.setDeckHome(pt.x, pt.y, true);
+      const pt = renderer.screenToTable(clientX, clientY, 0.36);
+      if (pt) sim.setDeckDrawerDrag(true, pt.x, pt.y);
       if (tableDrawer) tableDrawer.updatePutAwayDropZone(true, clientY);
     },
     endDeckMove(_clientX, clientY) {
+      sim.setDeckDrawerDrag(false);
+      const pt = renderer.screenToTable(_clientX, clientY, 0);
+      if (pt && sim.setDeckHome) {
+        const c = clampToCloth(activeDeckId, pt.x, pt.y);
+        sim.setDeckHome(c.x, c.y, false);
+      }
       if (tableDrawer) {
         const away = tableDrawer.isInPutAwayZone(clientY);
         tableDrawer.updatePutAwayDropZone(false);
