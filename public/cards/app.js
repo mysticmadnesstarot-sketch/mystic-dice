@@ -461,7 +461,9 @@ async function initTarotCards() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const CW = 24;
     const CH = CW / 0.583;
+    ld.style.perspective = '320px';
     cards.forEach((el) => {
+      el.style.backfaceVisibility = 'visible';
       el.style.width = CW + 'px';
       el.style.marginLeft = -CW / 2 + 'px';
       el.style.bottom = 'auto';
@@ -485,20 +487,16 @@ async function initTarotCards() {
       (k, T) => { const side = k < N / 2 ? -1 : 1, j = side < 0 ? k : N - 1 - k, flap = 0.6 + 0.4 * Math.sin(T * 3.4); const a = side * (24 + j * 20) * flap; return { x: side * 8 + Math.sin(a * D) * 34, y: 30 - Math.cos(a * D) * 34, r: a }; },
       // ballet leg: one card at a time rises straight up out of the line and sinks back, down the row
       (k, T) => { const ph = ((T * 0.75 - k / N) % 1 + 1) % 1, up = ph < 0.22 ? Math.sin((ph / 0.22) * Math.PI) : 0; return { x: u(k) * 42, y: -up * 22, r: 0 }; },
-      // house of cards: two leaning pairs, a card laid across them, and one more pair on top
+      // house of cards: the cards turn sideways in 3D and lean in pairs, one lies flat across them, one more pair on top
       (k, T) => {
-        const lean = 16, hgt = CH * Math.cos(lean * D), base = 28, sway = Math.sin(T * 1.8) * 1.2;
+        const lean = 18, turn = 62, hgt = CH * Math.cos(lean * D), base = 28, sway = Math.sin(T * 1.8) * 1;
         const P = [
-          [-20, base, lean], [-8, base, -lean], [8, base, lean], [20, base, -lean],
-          [0, base - hgt / 2 - CW / 2, 90],
-          [-6, base - hgt - CW, lean], [6, base - hgt - CW, -lean],
+          [-17, base, lean, turn, 0], [-7, base, -lean, -turn, 0], [7, base, lean, turn, 0], [17, base, -lean, -turn, 0],
+          [0, base - hgt / 2 - 2, 90, 0, 76],
+          [-5, base - hgt - 4, lean, turn, 0], [5, base - hgt - 4, -lean, -turn, 0],
         ][k % 7];
-        return { x: P[0] + sway * (P[1] < base ? 1 : 0.3), y: P[1], r: P[2] };
+        return { x: P[0] + sway, y: P[1], r: P[2], ry: P[3], rx: P[4] };
       },
-      // a wide spread where a spin ripples down the line, one card after another
-      (k, T) => { const a = u(k) * 62, R = 26, ph = ((T * 0.9 - k * 0.11) % 1 + 1) % 1, spin = ph < 0.3 ? (ph / 0.3) * 360 : 0; return { x: R * Math.sin(a * D) * 1.4, y: R - R * Math.cos(a * D) - 4 - (ph < 0.3 ? Math.sin((ph / 0.3) * Math.PI) * 6 : 0), r: a * 0.9 + spin }; },
-      // synchronized line: side by side, tipping in a travelling wave like swimmers
-      (k, T) => { const w = swim(T, k); return { x: u(k) * 42, y: -w * 6, r: w * 28 }; },
       // the lift: the group gathers in a tight fan and one card rises high above them, turns, and settles
       (k, T) => { if (k === N - 1) { const ph = (T % 2.2) / 2.2, h = Math.sin(Math.min(1, ph / 0.8) * Math.PI); return { x: 0, y: -h * 30 - 4, r: h > 0 ? Math.min(1, ph / 0.8) * 360 : 0 }; } const a = u(k) * 16, R = 30; return { x: R * Math.sin(a * D), y: R - R * Math.cos(a * D) + 6, r: a }; },
       // snowfall: cards drift down like leaves, swaying side to side and turning slowly
@@ -535,9 +533,9 @@ async function initTarotCards() {
         if (p > 0) {
           const B = shapes[next](k, T);
           const e = ease(p);
-          pose = { x: A.x + (B.x - A.x) * e, y: A.y + (B.y - A.y) * e - Math.sin(Math.PI * e) * 8, r: A.r + angleTo(A.r, B.r) * e };
+          pose = { x: A.x + (B.x - A.x) * e, y: A.y + (B.y - A.y) * e - Math.sin(Math.PI * e) * 8, r: A.r + angleTo(A.r, B.r) * e, ry: (A.ry || 0) + ((B.ry || 0) - (A.ry || 0)) * e, rx: (A.rx || 0) + ((B.rx || 0) - (A.rx || 0)) * e };
         }
-        el.style.transform = `translate(${pose.x.toFixed(1)}px, ${pose.y.toFixed(1)}px) rotate(${pose.r.toFixed(1)}deg)`;
+        el.style.transform = `translate(${pose.x.toFixed(1)}px, ${pose.y.toFixed(1)}px) rotateX(${(pose.rx || 0).toFixed(1)}deg) rotateZ(${pose.r.toFixed(1)}deg) rotateY(${(pose.ry || 0).toFixed(1)}deg)`;
         el.style.zIndex = k + 1;
         el.style.filter = '';
       });
