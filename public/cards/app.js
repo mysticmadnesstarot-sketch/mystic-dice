@@ -1382,10 +1382,10 @@ async function initTarotCards() {
       tableTools = saved.tools.filter((t) => getToolById(t.id) && t.id !== activeDeckId).map((t) => ({ ...t, ...clampToCloth(t.id, t.x, t.y) }));
       if (saved.livePos && deckOnTable && sim.setDeckHome) sim.setDeckHome(saved.livePos.x, saved.livePos.y, true);
     } else if (ONE_TOOL && !qp.get('deck')) {
-      // First visit: open on a dice box (the one they used on the old dice page, else Arcane)
+      // First visit: open on a dice box (the one they used on the old dice page, else Tarot Dice)
       let pref = null;
       try { pref = window.localStorage.getItem('mmtc-set'); } catch (_) {}
-      const id = ['arcane', 'tarot', 'zodiac'].includes(pref) ? pref : 'arcane';
+      const id = ['arcane', 'tarot', 'zodiac'].includes(pref) ? pref : 'tarot';
       tableTools = [{ id, x: 0, y: 0 }];
     } else {
       const defaults = getDefaultTableTools();
