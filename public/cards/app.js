@@ -255,6 +255,12 @@ async function initTarotCards() {
       const c = guideJumperId ? model.getCard(guideJumperId) : null;
       guideStep = c && c.faceUp ? 'meaning' : 'turn';
       changed = true;
+    } else if (guideStep === 'unreverse') {
+      const c = guideJumperId ? model.getCard(guideJumperId) : null;
+      if (c && !c.reversed) {
+        guideStep = 'meaning';
+        changed = true;
+      }
     } else if (guideStep === 'setcard' && !sim.isInspectingCard) {
       changed = true;
       startGuideTour();
@@ -353,8 +359,8 @@ async function initTarotCards() {
   function notifyCardTurnedFaceUpForGuide(card) {
     if (guideStep !== 'turn' || !card || !card.faceUp) return;
     clearGuideTimers();
-    // Last step teaches the real way in: tap the card, its meaning peeks up from the bottom
-    guideStep = 'meaning';
+    // Face up but upside down: turn it upright first, then read it
+    guideStep = card.reversed ? 'unreverse' : 'meaning';
     updateOnboardingUi();
   }
 
@@ -621,7 +627,7 @@ async function initTarotCards() {
     startOverlay.hidden = true;
 
     // Everything but the deck stays out of the way until the cards have been handled once
-    stageEl.classList.toggle('guide-lock', ['pickup', 'shuffle', 'setdown', 'turn', 'meaning', 'setcard'].includes(guideStep));
+    stageEl.classList.toggle('guide-lock', ['pickup', 'shuffle', 'setdown', 'turn', 'unreverse', 'meaning', 'setcard'].includes(guideStep));
     let skipBtn = document.getElementById('guide-skip');
     if (!skipBtn) {
       skipBtn = document.createElement('button');
@@ -665,13 +671,18 @@ async function initTarotCards() {
       line2 = '';
       scene = 'swipe-card';
       anchor = 'tableCard';
+    } else if (guideStep === 'unreverse') {
+      line1 = 'It\u2019s upside down: a reversed card.';
+      line2 = 'Swipe it up or down to turn it upright.';
+      scene = 'swipe-card-y';
+      anchor = 'tableCard';
     } else if (guideStep === 'meaning') {
       line1 = 'Tap the card to see its meaning.';
       line2 = 'Pull the panel up to read more.';
       scene = 'turn-card';
       anchor = 'tableCard';
     } else if (guideStep === 'setcard') {
-      line1 = 'Tap the card again to set it down.';
+      line1 = 'Tap the table to set the card down.';
       line2 = '';
       scene = null;
       anchor = 'deck';
@@ -1344,6 +1355,7 @@ async function initTarotCards() {
       case 'shuffle': return SHUFFLES.includes(name) || name === 'setViewMode';
       case 'setdown': return name === 'setViewMode' && a0 !== 'in-hand';
       case 'turn': return name === 'flipCard' && a0 === guideJumperId;
+      case 'unreverse': return name === 'rotateCard' && a0 === guideJumperId;
       case 'meaning': return name === 'inspectCard' && a0 === guideJumperId;
       case 'setcard': return name === 'inspectCard' && (!a0 || a0 === guideJumperId);
       default: return true;
