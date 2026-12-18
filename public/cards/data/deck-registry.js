@@ -1,33 +1,56 @@
 import { createPlaceholderTarotDeck } from './deck-tarot-78.js';
 
+const DECKS_ROOT = new URL('../decks/', import.meta.url).href;
+
 export const DECK_CATALOG = [
-  {
-    id: 'jtow-2e',
-    label: 'Journey to Oz & Wonderland',
-    fullName: 'Journey to Oz & Wonderland · 2nd Edition (Rose-Gold Foil)',
-    manifestUrl: './decks/jtow-2e/manifest.json',
-    baseUrl: './decks/jtow-2e/',
-  },
   {
     id: 'jtow-pocket',
     label: 'Oz & Wonderland Pocket',
+    shortLabel: 'Oz & Wonderland Pocket',
+    subtitle: 'Poker size · Linen',
     fullName: 'Journey to Oz & Wonderland · Pocket Edition (Poker Size)',
-    manifestUrl: './decks/jtow-pocket/manifest.json',
-    baseUrl: './decks/jtow-pocket/',
+    manifestUrl: `${DECKS_ROOT}jtow-pocket/manifest.json`,
+    baseUrl: `${DECKS_ROOT}jtow-pocket/`,
+    thumbUrl: `${DECKS_ROOT}jtow-pocket/back.webp`,
+    aspect: 63 / 88,
+    edgeColor: '#1b1d1e',
+  },
+  {
+    id: 'jtow-2e',
+    label: 'Oz & Wonderland',
+    shortLabel: 'Oz & Wonderland',
+    subtitle: 'Tarot size · Rose-Gold Foil',
+    fullName: 'Journey to Oz & Wonderland · 2nd Edition (Rose-Gold Foil)',
+    manifestUrl: `${DECKS_ROOT}jtow-2e/manifest.json`,
+    baseUrl: `${DECKS_ROOT}jtow-2e/`,
+    thumbUrl: `${DECKS_ROOT}jtow-2e/back.webp`,
+    aspect: 70 / 120,
+    edgeColor: '#e2ad90',
   },
   {
     id: 'rws-1909',
     label: '1909 Tarot',
+    shortLabel: '1909 Tarot',
+    subtitle: 'Traditional · Public Domain',
     fullName: '1909 Traditional Tarot (Public Domain)',
-    manifestUrl: './decks/rws-1909/manifest.json',
-    baseUrl: './decks/rws-1909/',
+    manifestUrl: `${DECKS_ROOT}rws-1909/manifest.json`,
+    baseUrl: `${DECKS_ROOT}rws-1909/`,
+    thumbUrl: `${DECKS_ROOT}rws-1909/back.webp`,
+    aspect: 70 / 120,
+    edgeColor: '#dfd2b4',
   },
   {
     id: 'placeholder',
     label: 'Placeholder',
+    shortLabel: 'Placeholder',
+    subtitle: 'Procedural fallback',
     fullName: 'Mystic Madness Placeholder Tarot',
     manifestUrl: null,
     baseUrl: null,
+    thumbUrl: null,
+    aspect: 70 / 120,
+    edgeColor: '#dfc99b',
+    hiddenInDrawer: true,
   },
 ];
 

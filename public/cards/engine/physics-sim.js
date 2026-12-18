@@ -194,6 +194,9 @@ export class DeckPhysicsSim {
       inspect: { x: 0, y: -1.6, z: 4.5, rx: 0.36 },
     };
 
+    // Dragging the resting deck upward toward the top drawer to put it away
+    this.deckDrawerDrag = { active: false, x: 0, y: 0, lift: 0 };
+
     // Dynamic default-view bounds updated by renderer whenever viewport resizes
     this.bounds = {
       halfW: 5.8,
@@ -605,6 +608,34 @@ export class DeckPhysicsSim {
   clearCutPreview() {
     this.cutPreview.active = false;
     this.cutPreview.pullX = 0;
+  }
+
+  setDeckDrawerDrag(active, worldX = 0, worldY = 0) {
+    this.deckDrawerDrag.active = Boolean(active);
+    if (active) {
+      this.deckDrawerDrag.x = worldX;
+      this.deckDrawerDrag.y = worldY;
+    }
+  }
+
+  /**
+   * Drops a freshly placed deck gently down onto the cloth from a drawer drop point.
+   */
+  triggerDeckDropIn(startX, startY) {
+    const anchor = this.getDeckAnchor();
+    const sx = typeof startX === 'number' ? startX : anchor.x;
+    const sy = typeof startY === 'number' ? startY : anchor.y + 3.4;
+    const deckIds = this.model.deckIds;
+    for (let i = 0; i < deckIds.length; i++) {
+      const b = this.bodies.get(deckIds[i]);
+      if (!b) continue;
+      b.x = sx;
+      b.y = sy;
+      b.z = 2.0 + i * CARD_T;
+      b.rx = -0.18;
+      b.ry = 0;
+      b.rz = b.jitterRz;
+    }
   }
 
   /**
@@ -1413,10 +1444,18 @@ export class DeckPhysicsSim {
         : 0;
     const effDeckLift = Math.max(this.handLift, demoRubLift);
 
-    const baseDeckX = lerp(deckAnchor.x, handPose.x, effDeckLift);
-    const baseDeckY = lerp(deckAnchor.y, handPose.y, effDeckLift);
-    const baseDeckZ = lerp(0, handPose.z, effDeckLift);
-    const baseDeckRx = lerp(0, handPose.rx || 0, effDeckLift);
+    const targetDragLift = this.deckDrawerDrag.active ? 1 : 0;
+    this.deckDrawerDrag.lift = lerp(
+      this.deckDrawerDrag.lift,
+      targetDragLift,
+      1 - Math.exp(-16 * safeDt)
+    );
+    const dragW = this.deckDrawerDrag.lift;
+
+    const baseDeckX = lerp(lerp(deckAnchor.x, this.deckDrawerDrag.x, dragW), handPose.x, effDeckLift);
+    const baseDeckY = lerp(lerp(deckAnchor.y, this.deckDrawerDrag.y, dragW), handPose.y, effDeckLift);
+    const baseDeckZ = lerp(0.55 * dragW, handPose.z, effDeckLift);
+    const baseDeckRx = lerp(-0.14 * dragW, handPose.rx || 0, effDeckLift);
     const baseDeckRy = lerp(0, (handPose.ry || 0) * (1 - bridgeLevel), effDeckLift);
     const baseDeckRz = lerp(0, (handPose.rz || 0) * (1 - bridgeLevel), effDeckLift);
 

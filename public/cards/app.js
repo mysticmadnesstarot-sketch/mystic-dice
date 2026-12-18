@@ -1,15 +1,16 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=57';
-import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=57';
-import { getSpreadById } from './data/spreads.js?v=57';
-import { getCardMeaning } from './data/rws-meanings.js?v=57';
-import { renderDeckShop } from './data/shop.js?v=57';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=57';
-import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=57';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=57';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=57';
-import { DeckGestureController } from './input/gesture-controller.js?v=57';
-import { MotionShakeController } from './input/motion-sensor.js?v=57';
-import { CardAudioEngine } from './audio/card-audio.js?v=57';
+import { loadDeckManifest } from './data/deck-registry.js?v=59';
+import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
+import { getSpreadById } from './data/spreads.js?v=59';
+import { getCardMeaning } from './data/rws-meanings.js?v=59';
+import { renderDeckShop } from './data/shop.js?v=59';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
+import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=59';
+import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=59';
+import { DeckGestureController } from './input/gesture-controller.js?v=59';
+import { MotionShakeController } from './input/motion-sensor.js?v=59';
+import { CardAudioEngine } from './audio/card-audio.js?v=59';
+import { TableDrawerController } from '../table/drawer.js?v=59';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -73,9 +74,9 @@ async function initTarotCards() {
     sbShare.addEventListener('click', () => {
       navigator
         .share({
-          title: 'Tarot Cards · Mystic Dice',
+          title: document.title || 'Reading Table · Mystic Madness',
           text: 'Draw and read tarot cards with Mystic Madness Tarot Co.',
-          url: `${location.origin}/cards/`,
+          url: `${location.origin}${location.pathname}`,
         })
         .catch(() => {});
     });
@@ -278,28 +279,50 @@ async function initTarotCards() {
     updateOnboardingUi();
   }
 
+  const TABLE_STATE_KEY = 'mm_table_state_v1';
   const DECK_STORAGE_KEY = 'mm_tarot_deck_v1';
   const ALLOWED_DECK_IDS = new Set(['jtow-pocket', 'jtow-2e', 'rws-1909']);
   let requestedDeckId = 'jtow-pocket';
+  let deckOnTable = true;
   try {
     const qpDeck = new URLSearchParams(window.location.search).get('deck');
+    const rawTableState = window.localStorage.getItem(TABLE_STATE_KEY);
     const savedDeck = window.localStorage.getItem(DECK_STORAGE_KEY);
     if (qpDeck && ALLOWED_DECK_IDS.has(qpDeck)) {
       requestedDeckId = qpDeck;
+      deckOnTable = true;
+    } else if (rawTableState) {
+      const parsed = JSON.parse(rawTableState);
+      if (parsed && parsed.deckId === null) {
+        deckOnTable = false;
+        if (savedDeck && ALLOWED_DECK_IDS.has(savedDeck)) requestedDeckId = savedDeck;
+      } else if (parsed && ALLOWED_DECK_IDS.has(parsed.deckId)) {
+        requestedDeckId = parsed.deckId;
+        deckOnTable = true;
+      }
     } else if (savedDeck && ALLOWED_DECK_IDS.has(savedDeck)) {
       requestedDeckId = savedDeck;
     }
   } catch (_) {}
 
+  function saveTableState(nextDeckId) {
+    try {
+      window.localStorage.setItem(TABLE_STATE_KEY, JSON.stringify({ deckId: nextDeckId || null }));
+      if (nextDeckId && ALLOWED_DECK_IDS.has(nextDeckId)) {
+        window.localStorage.setItem(DECK_STORAGE_KEY, nextDeckId);
+      }
+    } catch (_) {}
+  }
+
   let deckManifest;
   let activeDeckId = requestedDeckId;
   try {
     deckManifest = await loadDeckManifest(activeDeckId);
-    deckSelect.value = activeDeckId;
+    if (deckSelect) deckSelect.value = activeDeckId;
   } catch (err) {
     console.warn('Falling back to placeholder deck:', err);
     activeDeckId = 'placeholder';
-    deckSelect.value = 'placeholder';
+    if (deckSelect) deckSelect.value = 'placeholder';
     deckManifest = { ...createPlaceholderTarotDeck(), backImageUrl: null, edgeRgb: [0.87, 0.79, 0.61] };
   }
 
@@ -332,6 +355,7 @@ async function initTarotCards() {
   let renderer;
   try {
     renderer = new WebGLDeckRenderer(canvas, model, sim);
+    renderer.setDeckVisible(deckOnTable);
   } catch (err) {
     console.error(err);
     fallbackEl.textContent = `Could not start 3D deck renderer: ${err && err.message ? err.message : err}. Try reloading the page.`;
@@ -465,6 +489,12 @@ async function initTarotCards() {
   function updateOnboardingUi() {
     sim.setCoachDemo(null);
 
+    if (!deckOnTable) {
+      startOverlay.hidden = true;
+      gestureCoach.hidden = true;
+      return;
+    }
+
     if (guideStep === 'start') {
       startOverlay.hidden = false;
       gestureCoach.hidden = true;
@@ -593,6 +623,7 @@ async function initTarotCards() {
 
     // Part 2: Show the Read button once 3+ cards are on the table (or an active spread is filled)
     const canReadTable =
+      deckOnTable &&
       !sim.isInHand &&
       !sim.isInspectingCard &&
       !isGuideActive() &&
@@ -600,6 +631,15 @@ async function initTarotCards() {
     btnRead.hidden = !canReadTable;
     btnRead.classList.toggle('is-ready', spreadFull || model.tableIds.length >= 3);
     btnReadLabel.textContent = 'Read my cards';
+
+    if (!deckOnTable) {
+      fabCluster.hidden = true;
+      spreadCounterEl.hidden = true;
+      btnActiveSpread.hidden = true;
+      startOverlay.hidden = true;
+    } else {
+      fabCluster.hidden = false;
+    }
 
     btnDraw.setAttribute(
       'aria-label',
@@ -639,19 +679,27 @@ async function initTarotCards() {
   }
 
   let gestures;
+  let tableDrawer = null;
 
-  async function switchDeck(deckId) {
-    if (deckId === activeDeckId) return;
+  async function switchDeck(deckId, { dropPoint = null, trackDrawer = false } = {}) {
+    const wasHidden = !deckOnTable;
+    if (deckId === activeDeckId && deckOnTable) {
+      if (dropPoint) {
+        const pt = renderer.screenToTable(dropPoint.clientX, dropPoint.clientY, 0.2);
+        sim.triggerDeckDropIn(pt.x, pt.y);
+        audio.playCardLand(false);
+      }
+      return;
+    }
     try {
-      const nextManifest = await loadDeckManifest(deckId);
+      const nextManifest = deckId === activeDeckId ? deckManifest : await loadDeckManifest(deckId);
       await preloadDeckBack(nextManifest);
-      const wasInHand = sim.isInHand;
+      const wasInHand = !wasHidden && sim.isInHand;
       deckManifest = nextManifest;
       activeDeckId = deckId;
-      deckSelect.value = deckId;
-      try {
-        window.localStorage.setItem(DECK_STORAGE_KEY, deckId);
-      } catch (_) {}
+      deckOnTable = true;
+      if (deckSelect) deckSelect.value = deckId;
+      saveTableState(deckId);
       setCardSize(deckManifest && deckManifest.dimensionsMm);
       model = new DeckModel(deckManifest);
       sim = new DeckPhysicsSim(model);
@@ -662,23 +710,76 @@ async function initTarotCards() {
       if (wasInHand) sim.setViewMode('in-hand');
 
       renderer.setDeck(model, sim);
+      renderer.setDeckVisible(true);
       renderer.frameSpread(getSpreadById(activeSpreadId));
       gestures.setDeck(model, sim);
+
+      if (dropPoint) {
+        const pt = renderer.screenToTable(dropPoint.clientX, dropPoint.clientY, 0.2);
+        sim.triggerDeckDropIn(pt.x, pt.y);
+      } else {
+        sim.triggerDeckDropIn();
+      }
+      audio.playCardLand(false);
 
       window.__CARD_ENGINE__.manifest = deckManifest;
       window.__CARD_ENGINE__.model = model;
       window.__CARD_ENGINE__.sim = sim;
 
+      if (tableDrawer) tableDrawer.setActiveDeck(activeDeckId);
+      if (trackDrawer && window.mmTrack) {
+        window.mmTrack('drawer', deckId);
+      }
+
       updateHud();
     } catch (err) {
       console.error(err);
-      deckSelect.value = activeDeckId;
+      if (deckSelect) deckSelect.value = activeDeckId;
       showToast('Could not load selected deck.', 2400);
     }
   }
 
+  function putAwayDeck() {
+    if (!deckOnTable) return;
+    setOpenTray(null);
+    setSettingsOpen(false);
+    setHelpOpen(false);
+    closeCardMeaning();
+    sim.setInspectedCard(null);
+    sim.setViewMode('table');
+    sim.setDeckDrawerDrag(false);
+    if (activeSpreadId !== 'free') {
+      activeSpreadId = 'free';
+      sim.setActiveSpread(getSpreadById('free'));
+    }
+    deckOnTable = false;
+    renderer.setDeckVisible(false);
+    saveTableState(null);
+    audio.playDeckPickOrSet(true);
+    if (tableDrawer) {
+      tableDrawer.updatePutAwayDropZone(false);
+      tableDrawer.setActiveDeck(null);
+    }
+    updateHud();
+  }
+
   const actions = {
     switchDeck,
+    putAwayDeck,
+
+    onDeckDrawerDragMove(_clientX, clientY) {
+      if (!tableDrawer) return;
+      tableDrawer.updatePutAwayDropZone(true, clientY);
+    },
+
+    onDeckDrawerDragEnd(_clientX, clientY) {
+      if (!tableDrawer) return;
+      const shouldPutAway = tableDrawer.isInPutAwayZone(clientY);
+      tableDrawer.updatePutAwayDropZone(false);
+      if (shouldPutAway) {
+        putAwayDeck();
+      }
+    },
 
     isForgivingShuffleStep() {
       return guideStep === 'shuffle';
@@ -1050,7 +1151,30 @@ async function initTarotCards() {
     btnMotion.textContent = 'N/A';
   }
 
-  deckSelect.addEventListener('change', () => switchDeck(deckSelect.value));
+  if (deckSelect) {
+    deckSelect.addEventListener('change', () => switchDeck(deckSelect.value));
+  }
+
+  // Initialize Unified Table pull-down drawer if present on the page
+  const drawerEl = document.getElementById('tool-drawer');
+  if (drawerEl) {
+    tableDrawer = new TableDrawerController({
+      headerEl: document.querySelector('.sitebar'),
+      handleEl: document.getElementById('drawer-handle'),
+      drawerEl,
+      scrimEl: document.getElementById('drawer-scrim'),
+      shelfEl: document.getElementById('drawer-shelf'),
+      ghostEl: document.getElementById('drawer-drag-ghost'),
+      dropZoneEl: document.getElementById('drawer-drop-zone'),
+      emptyPromptEl: document.getElementById('empty-table-prompt'),
+      onPlaceDeck: (deckId, opts) => {
+        const dropPoint = opts && opts.via === 'drag' ? opts : null;
+        switchDeck(deckId, { dropPoint, trackDrawer: true });
+      },
+      onPutAwayDeck: () => putAwayDeck(),
+    });
+    tableDrawer.setActiveDeck(deckOnTable ? activeDeckId : null);
+  }
 
   function bindHoldTrayFab({ buttonEl, trayName, trayEl, holdMs = 190, allowHold = () => true, onQuickTap }) {
     let holdTimer = null;

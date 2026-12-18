@@ -563,6 +563,17 @@ export class DeckGestureController {
       return;
     }
 
+    // 1b. Dragging resting deck upward toward the top drawer to put it away
+    if (g.kind === 'deck-to-drawer') {
+      const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.55);
+      this.sim.setDeckDrawerDrag(true, worldPt.x, worldPt.y);
+      if (typeof this.actions.onDeckDrawerDragMove === 'function') {
+        this.actions.onDeckDrawerDragMove(e.clientX, e.clientY);
+      }
+      this.canvas.style.cursor = 'grabbing';
+      return;
+    }
+
     // 2. Live 3D Depth-Cut: slide up/down for cut depth, slide sideways to pull packet!
     if (g.kind === 'live-depth-cut') {
       const total = this.model.deckIds.length;
@@ -709,14 +720,40 @@ export class DeckGestureController {
           return;
         }
 
-        // Rubbing back & forth on the resting deck (or upward rub) seamlessly lifts into In-Hand
+        // Dragging the resting deck straight upward toward the top drawer lifts it to put away!
+        const isUpwardToDrawer =
+          !this.model.isCutOpen &&
+          typeof this.actions.onDeckDrawerDragMove === 'function' &&
+          g.reversals === 0 &&
+          dyTotal < -46 &&
+          Math.abs(dyTotal) > Math.abs(dxTotal) * 1.35;
+
+        if (isUpwardToDrawer) {
+          this._clearPendingDeckTap();
+          if (g.cutTimer) {
+            clearTimeout(g.cutTimer);
+            g.cutTimer = null;
+          }
+          const worldPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.55);
+          this.gesture = {
+            kind: 'deck-to-drawer',
+            startX: g.startX,
+            startY: g.startY,
+          };
+          this.sim.setDeckDrawerDrag(true, worldPt.x, worldPt.y);
+          this.actions.onDeckDrawerDragMove(e.clientX, e.clientY);
+          this.canvas.style.cursor = 'grabbing';
+          return;
+        }
+
+        // Rubbing back & forth on the resting deck seamlessly lifts into In-Hand
         // and starts shuffling immediately — staying calm (0% jumpers) when steady, while
         // speeding up or getting messy seamlessly blooms the aurora and pops jumpers!
         const isRubbingDeck =
           !this.model.isCutOpen &&
           this.model.deckIds.length >= 2 &&
-          ((g.reversals >= 1 && g.travelPx > 16) ||
-            (dyTotal < -22 && Math.abs(dyTotal) > Math.abs(dxTotal) * 1.05));
+          g.reversals >= 1 &&
+          g.travelPx > 16;
 
         if (isRubbingDeck) {
           this._clearPendingDeckTap();
@@ -1191,6 +1228,15 @@ export class DeckGestureController {
         } else {
           this.lastClothTapTs = now;
         }
+      }
+      return;
+    }
+
+    // 0c. Release deck dragged toward top drawer
+    if (g.kind === 'deck-to-drawer') {
+      this.sim.setDeckDrawerDrag(false);
+      if (typeof this.actions.onDeckDrawerDragEnd === 'function') {
+        this.actions.onDeckDrawerDragEnd(e.clientX, e.clientY);
       }
       return;
     }

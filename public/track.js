@@ -1,7 +1,7 @@
 // Anonymous usage counts: no cookies, no personal data. One record per browser tab session per page,
 // sent when the page is hidden or every 30s. View totals at /stats.html (owner only).
 (() => {
-  const page = location.pathname.startsWith('/cards') ? 'cards' : 'dice';
+  const page = location.pathname.startsWith('/cards') || location.pathname.startsWith('/table') ? 'cards' : 'dice';
   const ss = (() => { try { return window.sessionStorage; } catch { return null; } })();
   const get = (k) => { try { return ss && ss.getItem(k); } catch { return null; } };
   const put = (k, v) => { try { ss && ss.setItem(k, v); } catch {} };

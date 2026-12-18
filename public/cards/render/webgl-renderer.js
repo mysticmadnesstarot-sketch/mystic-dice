@@ -525,6 +525,7 @@ export class WebGLDeckRenderer {
     this.deckEpoch = 0;
     this.edgeRgb = (deckModel.manifest && deckModel.manifest.edgeRgb) || [0.87, 0.79, 0.61];
     this.foilConfig = (deckModel.manifest && deckModel.manifest.foilConfig) || null;
+    this.deckVisible = true;
     this.tiltLight = [0, 0];
     this.targetTiltLight = [0, 0];
     this._initShaders();
@@ -537,6 +538,10 @@ export class WebGLDeckRenderer {
   setTiltLight(tx, ty) {
     this.targetTiltLight[0] = Math.max(-1, Math.min(1, tx || 0));
     this.targetTiltLight[1] = Math.max(-1, Math.min(1, ty || 0));
+  }
+
+  setDeckVisible(visible) {
+    this.deckVisible = Boolean(visible);
   }
 
   /**
@@ -1229,6 +1234,7 @@ export class WebGLDeckRenderer {
    * Exact 3D ray-OBB hit test across all 78 cards. Returns closest card hit.
    */
   hitTestCard(clientX, clientY) {
+    if (!this.deckVisible) return null;
     const { origin, dir } = this.getScreenRay(clientX, clientY);
     const hw = CARD_W * 0.5;
     const hh = CARD_H * 0.5;
@@ -1402,6 +1408,11 @@ export class WebGLDeckRenderer {
     gl.bindTexture(gl.TEXTURE_2D, this.clothTex);
     gl.uniform1i(this.cardLocs.uTex, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    // Empty candlelit table when no deck is currently placed out
+    if (!this.deckVisible) {
+      return;
+    }
 
     // 1b. Draw translucent achromatic ghost outlines for active spread slots on the velvet cloth
     const spreadState =
