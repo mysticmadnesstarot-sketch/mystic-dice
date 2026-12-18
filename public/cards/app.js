@@ -488,15 +488,15 @@ async function initTarotCards() {
         const lean = 18, turn = 62, hgt = CH * Math.cos(lean * D), base = 28, sway = Math.sin(T * 1.8) * 1;
         const P = [
           [-17, base, lean, turn, 0], [-7, base, -lean, -turn, 0], [7, base, lean, turn, 0], [17, base, -lean, -turn, 0],
-          [0, base - hgt / 2 - 2, 90, 0, 76],
+          [0, base - hgt / 2 - 2, 90, 0, 62],
           [-5, base - hgt - 4, lean, turn, 0], [5, base - hgt - 4, -lean, -turn, 0],
         ][k % 7];
         return { x: P[0] + sway, y: P[1], r: P[2], ry: P[3], rx: P[4] };
       },
       // the lift: the group gathers in a tight fan and one card rises high above them, turns, and settles
       (k, T) => { if (k === N - 1) { const ph = (T % 2.2) / 2.2, h = Math.sin(Math.min(1, ph / 0.8) * Math.PI); return { x: 0, y: -h * 30 - 4, r: h > 0 ? Math.min(1, ph / 0.8) * 360 : 0 }; } const a = u(k) * 16, R = 30; return { x: R * Math.sin(a * D), y: R - R * Math.cos(a * D) + 6, r: a }; },
-      // snowfall: cards drift down like leaves, swaying side to side and turning slowly
-      (k, T) => { const sp = 0.16 + (k % 3) * 0.03, ph = ((T * sp + k / N) % 1 + 1) % 1; return { x: u(k) * 40 + Math.sin(T * 1.5 + k * 1.3) * 10, y: -46 + ph * 92, r: Math.sin(T * 1.1 + k) * 50 + T * (k % 2 ? 40 : -40) }; },
+      // snow globe: cards drift down like leaves, swaying and turning, then the swirl carries them back up — no card ever leaves
+      (k, T) => { const ph = T * 0.55 + k * (Math.PI * 2 / N); return { x: u(k) * 34 + Math.sin(T * 1.5 + k * 1.3) * 10, y: -Math.cos(ph) * 34, r: Math.sin(T * 1.1 + k) * 50 + T * (k % 2 ? 40 : -40) }; },
       // kaleidoscope dance: two mirrored rings turning opposite ways, breathing in and out together
       (k, T) => { const ring = k % 2, a = (k / N) * 360 + (ring ? 1 : -1) * T * 70, R = (ring ? 26 : 14) + 5 * Math.sin(T * 3); return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + (ring ? 90 : -90) }; },
       // flying fish: the line glides along and every other card leaps out with a spin on alternating beats
