@@ -267,7 +267,6 @@ export function getDiceBoxCanvases(boxId) {
     lg.fillRect(cx - 24, cy - 3.5, 48, 7);
   };
 
-  drawLidBaseFinish();
 
   // Horizontal join seam between lid and base on the wooden walls
   wg.fillStyle = 'rgba(18, 10, 4, 0.52)';
@@ -311,79 +310,171 @@ export function getDiceBoxCanvases(boxId) {
     }
   };
 
+  // Clear acrylic lid: you look down through the glass into the box, like the
+  // old standalone dice view: wooden rim, wood floor with the casting lines and
+  // emblem, a dark glass tint, and the lid art engraved frosted white at 50%.
+  const OW = 7.3, OD = 5.6, RIM = 0.45, IW = 6.4, ID = 4.7;
+  const kx = W / OW, ky = H / OD, k = (kx + ky) / 2;
+  const rx = Math.round(RIM * kx), ry = Math.round(RIM * ky);
+  const fw = W - rx * 2, fh = H - ry * 2;
+  const [floorC, fg] = boxId === 'zodiac'
+    ? zodiacWoodCanvas(fw, fh, 60, false)
+    : boxId === 'tarot'
+      ? woodCanvas(fw, fh, '#c2935a', '#976b3b', 60, false)
+      : woodCanvas(fw, fh, '#b98a52', '#8f6433', 60, false);
+
+  const paintBase = () => {
+    // Rim = top edge of the box walls
+    lg.drawImage(wallCanvas, 0, 0, W, H);
+    lg.fillStyle = 'rgba(0,0,0,0.18)';
+    lg.fillRect(0, 0, W, H);
+    // Floor
+    lg.drawImage(floorC, rx, ry);
+    // Inner walls throw shade onto the floor edges
+    const sh = 16;
+    const edges = [
+      [rx, ry, fw, sh, 0, ry, 0, ry + sh],
+      [rx, ry + fh - sh, fw, sh, 0, ry + fh, 0, ry + fh - sh],
+      [rx, ry, sh, fh, rx, 0, rx + sh, 0],
+      [rx + fw - sh, ry, sh, fh, rx + fw, 0, rx + fw - sh, 0],
+    ];
+    for (const [x, y, w, h, x0, y0, x1, y1] of edges) {
+      const gr = lg.createLinearGradient(x0, y0, x1, y1);
+      gr.addColorStop(0, 'rgba(20,10,3,0.55)');
+      gr.addColorStop(1, 'rgba(20,10,3,0)');
+      lg.fillStyle = gr;
+      lg.fillRect(x, y, w, h);
+    }
+    lg.strokeStyle = 'rgba(15,8,3,0.7)';
+    lg.lineWidth = 2;
+    lg.strokeRect(rx, ry, fw, fh);
+  };
+
+  const paintGlass = () => {
+    // Dark glass tint (old view used .62 on top of the lit 3D box; flat texture needs less)
+    lg.fillStyle = 'rgba(10,6,3,0.42)';
+    lg.fillRect(0, 0, W, H);
+  };
+
+  const paintSheen = () => {
+    const gr = lg.createLinearGradient(0, 0, W * 0.75, H);
+    gr.addColorStop(0, 'rgba(255,255,255,0.16)');
+    gr.addColorStop(0.32, 'rgba(255,255,255,0.03)');
+    gr.addColorStop(0.5, 'rgba(255,255,255,0)');
+    gr.addColorStop(0.62, 'rgba(255,255,255,0.05)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    lg.fillStyle = gr;
+    lg.fillRect(0, 0, W, H);
+    lg.strokeStyle = 'rgba(255,255,255,0.22)';
+    lg.lineWidth = 2;
+    lg.strokeRect(1, 1, W - 2, H - 2);
+  };
+
+  const drawFloorArt = (emblemImg, moonRingImg, floorPng) => {
+    const cx = fw / 2, cy = fh / 2, P = (v) => v * k;
+    fg.save();
+    const vg = fg.createRadialGradient(cx, cy, fh * 0.2, cx, cy, fw * 0.62);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(40,20,5,.45)');
+    fg.fillStyle = vg;
+    fg.fillRect(0, 0, fw, fh);
+    if (boxId === 'tarot') {
+      if (floorPng) {
+        const ew = fw, eh = (ew * floorPng.height) / floorPng.width;
+        fg.globalAlpha = 0.92;
+        fg.drawImage(floorPng, cx - ew / 2, cy - eh * 0.4874, ew, eh);
+      }
+      fg.restore();
+      return;
+    }
+    const CR = 1.43, VX = 1.0, VL = 1.98, HL = 2.65;
+    fg.strokeStyle = '#1e1209';
+    fg.lineCap = 'round';
+    fg.lineWidth = P(0.1);
+    fg.beginPath();
+    fg.moveTo(cx - P(HL), cy); fg.lineTo(cx - P(CR), cy);
+    fg.moveTo(cx + P(CR), cy); fg.lineTo(cx + P(HL), cy);
+    fg.stroke();
+    const dy = Math.sqrt(CR * CR - VX * VX);
+    [-1, 1].forEach((sg) => {
+      const x = cx + sg * P(VX);
+      fg.beginPath();
+      fg.moveTo(x, cy - P(VL)); fg.lineTo(x, cy - P(dy));
+      fg.moveTo(x, cy + P(dy)); fg.lineTo(x, cy + P(VL));
+      fg.stroke();
+    });
+    fg.lineWidth = P(0.09);
+    fg.beginPath();
+    fg.arc(cx, cy, P(CR), 0, 7);
+    fg.stroke();
+    fg.globalAlpha = 0.92;
+    if (moonRingImg) {
+      const size = P(4.2);
+      fg.drawImage(moonRingImg, cx - size / 2, cy - size / 2, size, size);
+    }
+    if (emblemImg) {
+      const d = P(CR * 1.86);
+      fg.drawImage(emblemImg, cx - d / 2, cy - d / 2, d, d);
+    }
+    fg.restore();
+  };
+
+  const engrave = (img, pad) => {
+    if (!img) return;
+    const sc = Math.min((W - pad * 2) / img.width, (H - pad * 2) / img.height);
+    const dw = img.width * sc, dh = img.height * sc;
+    drawTintedArt(lg, img, (W - dw) * 0.5, (H - dh) * 0.5, dw, dh, '#ffffff', 0.5);
+  };
+
+  const compose = (lidArt, pad, rimBurn, rimBrass) => {
+    lg.clearRect(0, 0, W, H);
+    paintBase();
+    if (rimBurn) { lg.save(); lg.globalAlpha = 0.65; lg.drawImage(rimBurn, 0, 0, W, H); lg.restore(); }
+    if (rimBrass) { lg.save(); lg.globalAlpha = 0.82; lg.drawImage(rimBrass, 0, 0, W, H); lg.restore(); }
+    paintGlass();
+    engrave(lidArt, pad);
+    paintSheen();
+  };
+
+  drawFloorArt(null, null, null);
+  compose(null, 0);
+
   entry.ready = (async () => {
     try {
       if (boxId === 'tarot') {
-        const lidImg = await loadImageCached('/tarot/lid.png');
-        if (lidImg) {
-          const pad = 28;
-          const maxW = W - pad * 2;
-          const maxH = H - pad * 2;
-          const sc = Math.min(maxW / lidImg.width, maxH / lidImg.height);
-          const dw = lidImg.width * sc;
-          const dh = lidImg.height * sc;
-          drawTintedArt(lg, lidImg, (W - dw) * 0.5, (H - dh) * 0.5, dw, dh, '#231308', 0.88);
-        }
+        const [lidImg, floorPng] = await Promise.all([
+          loadImageCached('/tarot/lid.png'),
+          loadImageCached('/tarot/floor.png'),
+        ]);
+        floorC.getContext('2d');
+        const [fresh] = woodCanvas(fw, fh, '#c2935a', '#976b3b', 60, false);
+        fg.drawImage(fresh, 0, 0);
+        drawFloorArt(null, null, floorPng);
+        compose(lidImg, 28);
       } else if (boxId === 'arcane') {
-        if (!window.MMTC_ART) {
-          await loadScriptOnce('/assets.js');
-        }
+        if (!window.MMTC_ART) await loadScriptOnce('/assets.js');
         const art = window.MMTC_ART || {};
-        const [frameImg, rimBurnImg, rimBrassImg] = await Promise.all([
+        const [frameImg, rimBurnImg, rimBrassImg, emblemImg] = await Promise.all([
           loadImageCached(art.howFrame),
           loadImageCached(art.rimBurn),
           loadImageCached(art.rimBrass),
+          loadImageCached(art.emblem),
         ]);
-        if (rimBurnImg) {
-          lg.save();
-          lg.globalAlpha = 0.65;
-          lg.drawImage(rimBurnImg, 10, 10, W - 20, H - 20);
-          lg.restore();
-        }
-        if (rimBrassImg) {
-          lg.save();
-          lg.globalAlpha = 0.82;
-          lg.drawImage(rimBrassImg, 10, 10, W - 20, H - 20);
-          lg.restore();
-        }
-        if (frameImg) {
-          const pad = 34;
-          const maxW = W - pad * 2;
-          const maxH = H - pad * 2;
-          const sc = Math.min(maxW / frameImg.width, maxH / frameImg.height);
-          const dw = frameImg.width * sc;
-          const dh = frameImg.height * sc;
-          drawTintedArt(lg, frameImg, (W - dw) * 0.5, (H - dh) * 0.5, dw, dh, '#211207', 0.9);
-        }
+        drawFloorArt(emblemImg, null, null);
+        compose(frameImg, 34, rimBurnImg, rimBrassImg);
       } else if (boxId === 'zodiac') {
-        if (!window.MMTC_ZODIAC) {
-          await loadScriptOnce('/zodiac.js');
-        }
+        if (!window.MMTC_ZODIAC) await loadScriptOnce('/zodiac.js');
         const zArt = (window.MMTC_ZODIAC && window.MMTC_ZODIAC.art) || {};
-        const frameImg = await loadImageCached(zArt.howFrame);
-        if (frameImg) {
-          const pad = 32;
-          const maxW = W - pad * 2;
-          const maxH = H - pad * 2;
-          const sc = Math.min(maxW / frameImg.width, maxH / frameImg.height);
-          const dw = frameImg.width * sc;
-          const dh = frameImg.height * sc;
-          // Crisp dark-indigo laser engraving with subtle pale catchlight on dyed blue-violet maple wood
-          drawTintedArt(
-            lg,
-            frameImg,
-            (W - dw) * 0.5 + 1,
-            (H - dh) * 0.5 + 1,
-            dw,
-            dh,
-            '#ebe1ff',
-            0.22
-          );
-          drawTintedArt(lg, frameImg, (W - dw) * 0.5, (H - dh) * 0.5, dw, dh, '#130c24', 0.9);
-        }
+        const [frameImg, emblemImg, ringImg] = await Promise.all([
+          loadImageCached(zArt.howFrame),
+          loadImageCached(zArt.emblem),
+          loadImageCached('/zodiac-moon-ring.svg'),
+        ]);
+        drawFloorArt(emblemImg, ringImg, null);
+        compose(frameImg, 32);
       }
     } catch (_) {
-      // Fallback: procedural maple wood finish already painted
+      // Fallback: clear lid without art already painted
     }
     notify();
     return entry;

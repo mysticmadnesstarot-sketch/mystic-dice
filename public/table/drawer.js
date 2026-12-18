@@ -268,7 +268,6 @@ export class TableDrawerController {
         cleanupGhost();
         const droppedOnCloth = e.clientY > this.getHeaderBottom() + 28;
         if (droppedOnCloth) {
-          this.close();
           if (typeof this.onPlaceDeck === 'function') {
             this.onPlaceDeck(item.id, { clientX: e.clientX, clientY: e.clientY, via: 'drag' });
           }
@@ -279,7 +278,6 @@ export class TableDrawerController {
       if (!st.canceledForScroll) {
         const dist = Math.hypot(e.clientX - st.startX, e.clientY - st.startY);
         if (dist < 14) {
-          this.close();
           if (typeof this.onPlaceDeck === 'function') {
             this.onPlaceDeck(item.id, { via: 'tap' });
           }
@@ -299,7 +297,6 @@ export class TableDrawerController {
     tile.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        this.close();
         if (typeof this.onPlaceDeck === 'function') {
           this.onPlaceDeck(item.id, { via: 'tap' });
         }

@@ -655,7 +655,7 @@ export class DeckPhysicsSim {
   /**
    * Drops a freshly placed deck gently down onto the cloth from a drawer drop point.
    */
-  triggerDeckDropIn(startX, startY) {
+  triggerDeckDropIn(startX, startY, startZ = 2.0) {
     const anchor = this.getDeckAnchor();
     const sx = typeof startX === 'number' ? startX : anchor.x;
     const sy = typeof startY === 'number' ? startY : anchor.y + 3.4;
@@ -665,8 +665,8 @@ export class DeckPhysicsSim {
       if (!b) continue;
       b.x = sx;
       b.y = sy;
-      b.z = 2.0 + i * CARD_T;
-      b.rx = -0.18;
+      b.z = startZ + i * CARD_T;
+      b.rx = startZ < 1 ? 0 : -0.18;
       b.ry = 0;
       b.rz = b.jitterRz;
     }

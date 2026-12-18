@@ -1,11 +1,11 @@
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=60';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=62';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
 import { CARD_ZONES } from '../engine/deck-model.js';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=60';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=62';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -608,10 +608,13 @@ export class WebGLDeckRenderer {
     gl.activeTexture(gl.TEXTURE0);
     gl.uniform1i(this.cardLocs.uTex, 0);
     const m = this.propModelMat || (this.propModelMat = new Float32Array(16));
+    let stackIdx = 0;
     for (const p of props) {
+      stackIdx += 1;
       const tex = this._propTextures(p);
       const lift = p.lift || 0;
-      buildBoxModelMatrix(p.x, p.y, p.d * 0.5 + lift, 0, 0, p.rot || 0, p.w, p.h, p.d, m);
+      // Later-placed tools sit a hair higher so overlapping lids never z-fight
+      buildBoxModelMatrix(p.x, p.y, p.d * 0.5 + lift + stackIdx * 0.012, 0, 0, p.rot || 0, p.w, p.h, p.d, m);
       gl.uniformMatrix4fv(this.cardLocs.uModel, false, m);
       gl.uniform1f(this.cardLocs.uHighlight, p.highlight || 0);
       gl.uniform1f(this.cardLocs.uSpecStrength, p.kind === 'dice-box' ? 0.12 : 0.05);

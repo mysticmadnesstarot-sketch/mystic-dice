@@ -4,14 +4,14 @@ import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=59';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
-import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=59';
+import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=62';
 import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=59';
-import { DeckGestureController } from './input/gesture-controller.js?v=59';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=62';
+import { DeckGestureController } from './input/gesture-controller.js?v=62';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=61';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=61';
+import { TableDrawerController } from '../table/drawer.js?v=62';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=62';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -712,13 +712,13 @@ async function initTarotCards() {
 
       renderer.setDeck(model, sim);
       renderer.setDeckVisible(true);
-      renderer.frameSpread(getSpreadById(activeSpreadId));
+      if (!tableDrawer) renderer.frameSpread(getSpreadById(activeSpreadId));
       gestures.setDeck(model, sim);
 
       const landAt = tablePoint || (dropPoint ? renderer.screenToTable(dropPoint.clientX, dropPoint.clientY, 0.2) : null);
       if (landAt && tableDrawer && sim.setDeckHome) sim.setDeckHome(landAt.x, landAt.y, false);
       if (landAt) {
-        sim.triggerDeckDropIn(landAt.x, landAt.y);
+        sim.triggerDeckDropIn(landAt.x, landAt.y, tableDrawer ? 0.5 : 2.0);
       } else {
         sim.triggerDeckDropIn();
       }
@@ -1244,7 +1244,9 @@ async function initTarotCards() {
       const p = renderer.screenToTable(opts.clientX, opts.clientY, 0);
       if (p) return clampToCloth(id, p.x, p.y);
     }
-    const spot = findOpenTableSpot(id, occupied());
+    const bd = sim.bounds || {};
+    const area = bd.halfW ? { minX: -bd.halfW, maxX: bd.halfW, minY: bd.minY, maxY: bd.maxY } : null;
+    const spot = findOpenTableSpot(id, occupied(), area);
     return clampToCloth(id, spot.x, spot.y);
   }
   function isOut(id) {

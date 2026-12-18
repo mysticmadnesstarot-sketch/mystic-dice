@@ -126,52 +126,30 @@ export function getDefaultTableTools() {
 /**
  * Finds an open spot on the cloth that doesn't sit on top of tools already placed out.
  */
-export function findOpenTableSpot(toolId, existingItems) {
+export function findOpenTableSpot(toolId, existingItems, area) {
   const tool = getToolById(toolId);
   const sz = getToolWorldSize(tool);
-  const candidates =
-    tool && tool.kind === 'dice-box'
-      ? [
-          { x: 1.32, y: 2.05 },
-          { x: -1.55, y: 2.05 },
-          { x: 0.0, y: 2.15 },
-          { x: 1.55, y: -1.05 },
-          { x: -1.55, y: -1.05 },
-          { x: 0.0, y: -1.2 },
-          { x: 2.45, y: 0.45 },
-          { x: -2.45, y: 0.45 },
-        ]
-      : [
-          { x: -1.65, y: 2.05 },
-          { x: 0.0, y: 2.25 },
-          { x: 1.65, y: 2.05 },
-          { x: -2.55, y: 0.35 },
-          { x: 2.55, y: 0.35 },
-          { x: -1.65, y: -1.35 },
-          { x: 1.65, y: -1.35 },
-          { x: 0.0, y: -1.35 },
-        ];
-
-  for (const cand of candidates) {
-    let collides = false;
+  const A = area || { minX: -3.2, maxX: 3.2, minY: -3.4, maxY: 3.6 };
+  const overlap = (x, y) => {
+    let o = 0;
     for (const item of existingItems) {
-      const other = getToolById(item.id);
-      const osz = getToolWorldSize(other);
-      const minDx = (sz.w + osz.w) * 0.5 + 0.35;
-      const minDy = (sz.h + osz.h) * 0.5 + 0.35;
-      if (Math.abs(cand.x - item.x) < minDx && Math.abs(cand.y - item.y) < minDy) {
-        collides = true;
-        break;
-      }
+      const osz = getToolWorldSize(getToolById(item.id));
+      const ox = (sz.w + osz.w) * 0.5 + 0.25 - Math.abs(x - item.x);
+      const oy = (sz.h + osz.h) * 0.5 + 0.25 - Math.abs(y - item.y);
+      if (ox > 0 && oy > 0) o += ox * oy;
     }
-    if (!collides) return cand;
-  }
-
-  // Fallback spiral offset if the table is crowded
-  const n = existingItems.length;
-  const angle = n * 1.45;
-  return {
-    x: Math.max(-2.7, Math.min(2.7, Math.cos(angle) * 2.1)),
-    y: Math.max(-2.1, Math.min(2.4, Math.sin(angle) * 1.6 + 0.4)),
+    return o;
   };
+  const x0 = A.minX + sz.w / 2, x1 = A.maxX - sz.w / 2;
+  const y0 = A.minY + sz.h / 2, y1 = A.maxY - sz.h / 2;
+  let best = null;
+  // Top rows first, left to right: fills the visible cloth like setting things down
+  for (let y = y1; y >= y0 - 1e-6; y -= 0.2) {
+    for (let x = x0; x <= x1 + 1e-6; x += 0.2) {
+      const o = overlap(x, y);
+      if (o === 0) return { x, y };
+      if (!best || o < best.o) best = { x, y, o };
+    }
+  }
+  return best ? { x: best.x, y: best.y } : { x: 0, y: 0 };
 }

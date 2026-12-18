@@ -101,7 +101,7 @@
   position: fixed;
   inset: 0;
   z-index: 48;
-  background: rgba(5, 4, 9, 0.56);
+  background: rgba(5, 4, 9, 0.22);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.24s ease;
