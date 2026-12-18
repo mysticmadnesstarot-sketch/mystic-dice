@@ -450,27 +450,54 @@ async function initTarotCards() {
   }
 
 
-  // Reading loader: three face-down cards drift in a slow orbit (cosmic, never squashed)
+  // Reading loader: three face-down cards circle slowly; every so often two trade places,
+  // sailing up and over the middle with a full turn and a flare of light (cosmic, never squashed)
   (() => {
     const ld = document.getElementById('ldCards');
     if (!ld) return;
     const cards = [...ld.querySelectorAll('i')];
+    const N = cards.length;
+    const st = cards.map((el, k) => ({ el, ph: (k / N) * Math.PI * 2 }));
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+    const at = (ph, T) => { const a = ph + T * ((Math.PI * 2) / 8); return { x: Math.cos(a) * 36, d: Math.sin(a) }; };
+    let swap = null;
+    let nextSwap = 1000;
     const tick = (t) => {
       requestAnimationFrame(tick);
       if (!ld.offsetParent) return;
       const T = still ? 0 : t / 1000;
-      cards.forEach((el, k) => {
-        const a = (k / cards.length) * Math.PI * 2 + T * ((Math.PI * 2) / 7);
-        const x = Math.cos(a) * 36;
-        const depth = Math.sin(a);
-        const y = depth * 8 + Math.sin(T * 1.1 + k * 2) * 4 - 6;
-        const sc = 0.8 + (depth + 1) * 0.13;
-        const r = Math.cos(a) * 14 + Math.sin(T * 0.8 + k) * 4;
-        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-        el.style.opacity = (0.6 + (depth + 1) * 0.2).toFixed(2);
-        el.style.zIndex = depth > 0 ? 2 : 1;
+      if (!still && !swap && t > nextSwap) {
+        const i = Math.floor(Math.random() * N);
+        swap = { i, j: (i + 1 + Math.floor(Math.random() * (N - 1))) % N, t0: t, dur: 1300 };
+      }
+      const p = swap ? Math.min(1, (t - swap.t0) / swap.dur) : 0;
+      st.forEach((c, k) => {
+        const A = at(c.ph, T);
+        let x = A.x, depth = A.d, lift = 0, extra = 0, glow = 0;
+        if (swap && (k === swap.i || k === swap.j)) {
+          const o = st[k === swap.i ? swap.j : swap.i];
+          const B = at(o.ph, T);
+          const e = ease(p);
+          x = A.x + (B.x - A.x) * e;
+          depth = A.d + (B.d - A.d) * e;
+          lift = Math.sin(Math.PI * p) * (k === swap.i ? 30 : 16);
+          extra = (k === swap.i ? 360 : -360) * e;
+          glow = Math.sin(Math.PI * p);
+        }
+        const y = depth * 8 + Math.sin(T * 1.1 + k * 2) * 3 - 6 - lift;
+        const sc = 0.8 + (depth + 1) * 0.13 + glow * 0.18;
+        const r = Math.cos((c.ph + T * ((Math.PI * 2) / 8))) * 12 + extra;
+        c.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+        c.el.style.opacity = Math.min(1, 0.62 + (depth + 1) * 0.19 + glow).toFixed(2);
+        c.el.style.zIndex = glow > 0 ? 3 : depth > 0 ? 2 : 1;
+        c.el.style.filter = glow > 0 ? `drop-shadow(0 0 ${(6 + glow * 14).toFixed(0)}px rgba(255,236,190,${(0.25 + glow * 0.45).toFixed(2)}))` : '';
       });
+      if (swap && p >= 1) {
+        const a = st[swap.i].ph; st[swap.i].ph = st[swap.j].ph; st[swap.j].ph = a;
+        swap = null;
+        nextSwap = t + 900 + Math.random() * 1000;
+      }
     };
     requestAnimationFrame(tick);
   })();
