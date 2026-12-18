@@ -126,7 +126,7 @@ export function getDefaultTableTools() {
 /**
  * Finds an open spot on the cloth that doesn't sit on top of tools already placed out.
  */
-export function findOpenTableSpot(toolId, existingItems, area) {
+export function findOpenTableSpot(toolId, existingItems, area, outer) {
   const tool = getToolById(toolId);
   const sz = getToolWorldSize(tool);
   const A = area || { minX: -3.2, maxX: 3.2, minY: -3.4, maxY: 3.6 };
@@ -151,5 +151,17 @@ export function findOpenTableSpot(toolId, existingItems, area) {
       if (!best || o < best.o) best = { x, y, o };
     }
   }
+  // Visible cloth is full: set it just past the edge (zoom out to see it), nearest free spot wins
+  const W = outer || { minX: -13.5, maxX: 13.5, minY: -10.5, maxY: 8.5 };
+  const cx = (A.minX + A.maxX) / 2, cy = (A.minY + A.maxY) / 2;
+  let near = null;
+  for (let y = W.maxY - sz.h / 2; y >= W.minY + sz.h / 2; y -= 0.25) {
+    for (let x = W.minX + sz.w / 2; x <= W.maxX - sz.w / 2; x += 0.25) {
+      if (overlap(x, y) > 0) continue;
+      const d = Math.hypot(x - cx, (y - cy) * 1.4);
+      if (!near || d < near.d) near = { x, y, d };
+    }
+  }
+  if (near) return { x: near.x, y: near.y };
   return best ? { x: best.x, y: best.y } : { x: 0, y: 0 };
 }

@@ -11,7 +11,7 @@ import { DeckGestureController } from './input/gesture-controller.js?v=62';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=62';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=62';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=63';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -1246,7 +1246,7 @@ async function initTarotCards() {
     }
     const bd = sim.bounds || {};
     const area = bd.halfW ? { minX: -bd.halfW, maxX: bd.halfW, minY: bd.minY, maxY: bd.maxY } : null;
-    const spot = findOpenTableSpot(id, occupied(), area);
+    const spot = findOpenTableSpot(id, occupied(), area, sim.tableSurface);
     return clampToCloth(id, spot.x, spot.y);
   }
   function isOut(id) {
