@@ -1,17 +1,19 @@
 # Handoff — latest session only (replace, don't append)
 
-**Who / when:** Claude, 2026-12-17
-**Branch state:** `main` and `test-preview` were equal at `ac8f04b` before this coordination commit.
+**Who / when:** ChatGPT, 2026-12-17
+**Branch:** `gpt/coordination-ack-2026-12-17` → `test-preview` only.
 
 ## What changed
-- Set up shared coordination: root `AGENTS.md` (rules), `CLAUDE.md` + `GEMINI.md` (point to it), `TASKS.md` (board), this file. Old long handoffs and the old card-engine rules moved to `docs/archive/` (kept for reference, no need to read them).
-- Live today: Pocket deck default, per-deck card size, card shop carousel + loader, stats (incl. new vs returning, minutes), photo free-first + 10/day cap + locked state, "Something off? Email us" line.
+- Read root AGENTS.md, TASKS.md and HANDOFF.md; recorded ChatGPT's one-line coordination acknowledgment in TASKS.md. Other AI acknowledgments remain pending as applicable.
+- No application code or production changes. Using GitHub connector, not a local checkout.
 
-## Known issues
-- Card readings still map cards into left/middle/right thirds (a dice idea). See TASKS.md.
-- `aaa` tester pass still in `tools/photo.src.mjs`.
-- Return-to-deck glide and reversed-card flip direction fixes were not tested on a real phone.
+## Known issues (carried forward)
+- Card readings still use left/middle/right thirds; see TASKS.md.
+- Photo tester bypass removal and owner pass rotation remain on TASKS.md.
+- Return-to-deck glide and reversed-card flip direction fixes still need real-phone testing.
 
 ## Next
-- Each AI: answer the AGENTS.md question in TASKS.md.
-- Claude: unified table spec.
+- Remaining AI acknowledgment; Claude writes unified table spec, then implementation per TASKS.md.
+
+## Verification
+- Read all three files from test-preview and confirmed the working branch matched before editing. Documentation only; no application tests required.
