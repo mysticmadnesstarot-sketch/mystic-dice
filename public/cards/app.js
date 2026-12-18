@@ -475,8 +475,6 @@ async function initTarotCards() {
     const u = (k) => (k / (N - 1)) * 2 - 1; // -1..1 across the cards
     const swim = (T, k, n = N) => Math.sin(T * 2.6 - k * (Math.PI * 2 / n)); // a beat that travels through the cards
     const shapes = [
-      // the cast walks on: a line of cards strolling in step, each with a little lean
-      (k, T) => { const st = Math.sin(T * 6 + k * 0.6); return { x: u(k) * 44, y: -Math.abs(st) * 4, r: st * 10 }; },
       // a fan that breathes open and closed
       (k, T) => { const a = u(k) * (38 + 14 * Math.sin(T * 2.4)), R = 34; return { x: R * Math.sin(a * D), y: R - R * Math.cos(a * D) - 6, r: a }; },
       // a full wheel that turns
@@ -485,8 +483,6 @@ async function initTarotCards() {
       (k, T) => { const a = (k / N) * 360 + T * 55, R = 14 + 6 * Math.sin(T * 2.6); return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + 180 + 30 * Math.sin(T * 2.6) }; },
       // butterfly: two mirrored fans flapping together
       (k, T) => { const side = k < N / 2 ? -1 : 1, j = side < 0 ? k : N - 1 - k, flap = 0.6 + 0.4 * Math.sin(T * 3.4); const a = side * (24 + j * 20) * flap; return { x: side * 8 + Math.sin(a * D) * 34, y: 30 - Math.cos(a * D) * 34, r: a }; },
-      // ballet leg: one card at a time rises straight up out of the line and sinks back, down the row
-      (k, T) => { const ph = ((T * 0.75 - k / N) % 1 + 1) % 1, up = ph < 0.22 ? Math.sin((ph / 0.22) * Math.PI) : 0; return { x: u(k) * 42, y: -up * 22, r: 0 }; },
       // house of cards: the cards turn sideways in 3D and lean in pairs, one lies flat across them, one more pair on top
       (k, T) => {
         const lean = 18, turn = 62, hgt = CH * Math.cos(lean * D), base = 28, sway = Math.sin(T * 1.8) * 1;
@@ -505,8 +501,6 @@ async function initTarotCards() {
       (k, T) => { const ring = k % 2, a = (k / N) * 360 + (ring ? 1 : -1) * T * 70, R = (ring ? 26 : 14) + 5 * Math.sin(T * 3); return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + (ring ? 90 : -90) }; },
       // flying fish: the line glides along and every other card leaps out with a spin on alternating beats
       (k, T) => { const beat = Math.floor(T / 0.6), even = beat % 2 === k % 2, ph = (T % 0.6) / 0.6, leap = even ? Math.sin(ph * Math.PI) : 0; const x = u(k) * 44 + Math.sin(T * 0.9) * 10; return { x, y: -leap * 22 + Math.sin(T * 3 + k) * 2, r: even ? ph * 360 : Math.sin(T * 3 + k) * 8 }; },
-      // the bow: the line takes a bow together, dipping and tipping forward, then rising
-      (k, T) => { const b = Math.max(0, Math.sin(T * 2.2)), d = Math.pow(b, 2); return { x: u(k) * 44, y: d * 8, r: -d * 24 }; },
     ];
     const HOLD = 1250;
     const MOVE = 650;
