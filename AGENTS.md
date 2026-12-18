@@ -21,7 +21,7 @@ A free web app that sells MMTC's physical products: 3D divination dice boxes (Ar
 - `public/index.html` — dice app (three.js r128 + cannon.js). Edit directly.
 - `public/cards/` — card table (own WebGL engine, ES modules). Tests: `/cards/tests/test-runner.html`.
 - `public/track.js` + `/api/track` + `public/stats.html` — anonymous usage counts (owner-only stats page).
-- `netlify/functions/reading.mjs`, `voice.mjs`, `tools/*.src.mjs` — server source. **Run `python3 tools/cf.py` after editing**; it generates `functions/api/*.js` (Cloudflare Pages Functions). Never edit `functions/api/*.js` by hand.
+- `netlify/functions/reading.mjs`, `voice.mjs`, `tools/*.src.mjs` — server source. **Run `python3 tools/cf.py` after editing**; it generates `functions/api/*.js` (Cloudflare Pages Functions). Never edit `functions/api/*.js` by hand. If you can't run it (no checkout, e.g. a GitHub-connector session), say so in `HANDOFF.md` and add a TASKS line "run tools/cf.py" so the next AI with a checkout does it before anything goes live.
 - Secrets/vars (names only): `ANTHROPIC_API_KEY`, `GOOGLE_TTS_KEY`, `OWNER_RESET_KEY`, `EXPORT_KEY`, `AI_READINGS_PER_DAY`, `PHOTO_READINGS_PER_DAY`, `READING_MODEL`, `PHOTO_MODEL`, `TTS_VOICE`, `TTS_MONTHLY_CHARS`. KV binding: `STORE`.
 - Local test: `python3 -m http.server 8765 --directory public` (no server functions locally; dev site has them).
 
