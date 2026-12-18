@@ -63,7 +63,11 @@ export function initHomeScreenAsk() {
   const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const otherBrowser = /CriOS|FxiOS|EdgiOS|GSA\//.test(ua);
   let prompt = null;
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; });
+  // Always-there entry points (drawer + settings) appear wherever adding is possible
+  const showEntries = () => {
+    document.querySelectorAll('[data-home-add]').forEach((el) => { el.hidden = !can(); });
+  };
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; showEntries(); });
 
   const can = () => isIOS || !!prompt;
   const seen = () => { try { return localStorage.getItem('mmtc-app-x') === '1'; } catch { return false; } };
@@ -104,7 +108,17 @@ export function initHomeScreenAsk() {
   });
   document.getElementById('hsDone').addEventListener('click', close);
   sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
-  addEventListener('appinstalled', () => { pill.hidden = true; sheet.hidden = true; arrow.hidden = true; });
+  addEventListener('appinstalled', () => {
+    pill.hidden = true; sheet.hidden = true; arrow.hidden = true;
+    document.querySelectorAll('[data-home-add]').forEach((el) => { el.hidden = true; });
+  });
+  const addNow = () => {
+    if (window.mmTrack) window.mmTrack('homeadd');
+    if (prompt && !isIOS) { prompt.prompt(); prompt.userChoice.finally(() => { prompt = null; showEntries(); }); return; }
+    open();
+  };
+  document.querySelectorAll('.drawer-home[data-home-add], [data-home-add-btn]').forEach((el) => el.addEventListener('click', (e) => { e.stopPropagation(); addNow(); }));
+  showEntries();
 
   // Called after a finished reading (cards here, dice from inside a box)
   window.mmOfferHome = offer;

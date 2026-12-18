@@ -653,3 +653,24 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   pointer-events: none;
 }
 .drawer-item.cubby.is-out .cubby-new { opacity: 0.35; }
+
+/* Always-there "Add to Home Screen" under the drawer's tools */
+.drawer-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px auto 10px;
+  min-height: 36px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(20, 12, 6, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.3);
+  color: rgba(255, 248, 235, 0.92);
+  font: 600 13px Figtree, system-ui, sans-serif;
+  cursor: pointer;
+}
+.drawer-home[hidden] { display: none; }
+.drawer-home img { border-radius: 5px; }
+.settings-row[hidden] { display: none; }
