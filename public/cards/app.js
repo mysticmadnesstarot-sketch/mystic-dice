@@ -802,6 +802,15 @@ async function initTarotCards() {
       tableDrawer.updatePutAwayDropZone(false);
       if (shouldPutAway) {
         putAwayDeck();
+        return;
+      }
+      // Not in the put-away area: set the deck down where it was let go, not back where it started
+      const pt = renderer.screenToTable(_clientX, clientY, 0);
+      if (pt && sim.setDeckHome) {
+        const c = clampToCloth(activeDeckId, pt.x, pt.y);
+        sim.setDeckHome(c.x, c.y, false);
+        audio.playCardLand(false);
+        saveTools();
       }
     },
 
@@ -2834,6 +2843,7 @@ async function initTarotCards() {
     sim,
     renderer,
     actions,
+    get gestures() { return gestures; },
     motion,
     getCardMeaning,
     buildCardReadingRequest,
