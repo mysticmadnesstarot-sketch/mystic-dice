@@ -155,6 +155,7 @@ async function initTarotCards() {
     thirdCard: false,
     firstPickUp: false,
     manyCards: false,
+    jumper: false,
   };
   try {
     const rawTips = window.localStorage.getItem(TIPS_KEY);
@@ -180,6 +181,14 @@ async function initTarotCards() {
     } catch {
       // ignore
     }
+  }
+
+  // The first time a card flies out of a shuffle, say what it is
+  function explainJumperOnce() {
+    if (tipsSeen.jumper) return;
+    tipsSeen.jumper = true;
+    saveTips();
+    setTimeout(() => showToast('A card jumped out: that\u2019s a jumper. It\u2019s asking to be read, so turn it over.', 5200), 700);
   }
 
   function saveTips() {
@@ -527,9 +536,9 @@ async function initTarotCards() {
     let anchor = 'deck';
 
     if (guideStep === 'shuffle') {
-      line1 = 'Hold your question in mind.';
-      line2 = 'Shuffle the deck.';
-      scene = null;
+      line1 = 'Hold your question in mind and shuffle.';
+      line2 = 'Swipe up and down on the deck. Shuffle hard and a card may jump out.';
+      scene = 'shuffle';
       anchor = 'deck';
     } else if (guideStep === 'draw') {
       line1 = 'Draw a card.';
@@ -963,6 +972,7 @@ async function initTarotCards() {
         scheduleAdvanceAfterShuffle(1000);
       }
       if (res.jumperIds.length > 0) {
+        explainJumperOnce();
         sim.launchJumpers(res.jumperIds, res.intensity);
         sim.pulseJumperAurora();
         audio.playCardThrow();
@@ -975,6 +985,7 @@ async function initTarotCards() {
       model.shuffleDeck({ allowReversals: true });
       const jumperIds = model.popOrganicJumpers(count);
       if (jumperIds.length > 0) {
+        explainJumperOnce();
         sim.launchJumpers(jumperIds, intensity);
         sim.pulseJumperAurora();
         audio.playCardThrow();
@@ -1297,6 +1308,28 @@ async function initTarotCards() {
     return tableTools.some((t) => t.id === id) || (deckOnTable && activeDeckId === id);
   }
 
+  // After someone picks their first tool: an arrow up to the header button, once
+  function showDrawerTipOnce() {
+    try {
+      if (window.localStorage.getItem('mm_drawer_tip') === '1') return;
+      window.localStorage.setItem('mm_drawer_tip', '1');
+    } catch (_) { return; }
+    const tip = document.createElement('div');
+    tip.id = 'drawer-tip';
+    tip.setAttribute('role', 'status');
+    tip.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Switch tools anytime up here</span>';
+    document.body.appendChild(tip);
+    const hide = () => {
+      tip.classList.remove('is-visible');
+      setTimeout(() => tip.remove(), 400);
+      window.removeEventListener('pointerdown', hide, true);
+    };
+    setTimeout(() => {
+      tip.classList.add('is-visible');
+      window.addEventListener('pointerdown', hide, true);
+    }, 1400);
+    setTimeout(hide, 7400);
+  }
   var deckLoading = false; // a deck picked from the drawer is still loading: the table isn't empty
   async function makeDeckLive(id, at) {
     // The current live deck goes back to resting as a closed stack where it sat.
@@ -1361,6 +1394,7 @@ async function initTarotCards() {
       emptyPromptEl: document.getElementById('empty-table-prompt'),
       onPlaceTool: (id, opts) => {
         placeTool(id, opts && opts.via === 'drag' ? opts : null);
+        showDrawerTipOnce();
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open.
         if (ONE_TOOL && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
       },

@@ -31,7 +31,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=89" />
-    <link rel="stylesheet" href="/table/table.css?v=92" />
+    <link rel="stylesheet" href="/table/table.css?v=94" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -286,6 +286,13 @@
               <svg class="coach-svg" viewBox="0 0 180 154" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle class="coach-ripple" cx="90" cy="48" r="15" stroke="currentColor" stroke-width="2.3" />
                 <g class="coach-hand coach-anim-draw-hint">
+                  <path d="M88 50 V79 C88 82 84 83 82 81 L76 74 C73 71 68 75 71 79 L83 98 C86 103 91 106 97 106 H108 C115 106 120 100 120 93 V77 C120 73 116 70 113 72 V70 C113 66 108 64 105 67 V66 C105 62 100 60 97 63 V50 C97 45 88 45 88 50 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+            <div class="coach-scene" data-scene="shuffle" hidden>
+              <svg class="coach-svg" viewBox="0 0 180 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g class="coach-hand coach-anim-rub-liftset">
                   <path d="M88 50 V79 C88 82 84 83 82 81 L76 74 C73 71 68 75 71 79 L83 98 C86 103 91 106 97 106 H108 C115 106 120 100 120 93 V77 C120 73 116 70 113 72 V70 C113 66 108 64 105 67 V66 C105 62 100 60 97 63 V50 C97 45 88 45 88 50 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
                 </g>
               </svg>
@@ -607,7 +614,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=92"></script>
+    <script type="module" src="/cards/app.js?v=93"></script>
     <script src="/track.js" defer></script>
   </body>
 </html>
