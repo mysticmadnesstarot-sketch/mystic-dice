@@ -17,7 +17,7 @@ Dec 17 later (Claude):
 - Tap a box = camera glides in, then the dice page opens over the table in an iframe: `/?set=<id>&embed=1` (index.html hides header, set tabs, shop, footer in .embed). "Table" button closes.
 - Routing done: `/` = table, dice page moved to `/dice` (noindex). `?set=` opens that box, `?deck=` / `/cards/` open that deck, first visit = last used box (mmtc-set) else Arcane.
 - Card table stops rendering while a box is open. Stats: table = 'cards' sessions; embedded dice page counts only casts/readings/shop (no visit/new/mins).
-- Waiting on Matthew's phone test, then he says push (merge ag/unified-table -> test-preview -> main).
+- LIVE Dec 17 ~10pm: main = test-preview = ag/unified-table = 4257cd1. Photo readings still to be tested by Matthew on live.
 
 Not done / known:
 - Depth cut moved off hold; the two-finger-hold cut is NOT implemented yet.
