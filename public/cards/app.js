@@ -1327,7 +1327,11 @@ async function initTarotCards() {
       ghostEl: document.getElementById('drawer-drag-ghost'),
       dropZoneEl: document.getElementById('drawer-drop-zone'),
       emptyPromptEl: document.getElementById('empty-table-prompt'),
-      onPlaceTool: (id, opts) => placeTool(id, opts && opts.via === 'drag' ? opts : null),
+      onPlaceTool: (id, opts) => {
+        placeTool(id, opts && opts.via === 'drag' ? opts : null);
+        // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open.
+        if (ONE_TOOL && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
+      },
       onPutAwayDeck: () => putAwayTool(activeDeckId),
     });
 
