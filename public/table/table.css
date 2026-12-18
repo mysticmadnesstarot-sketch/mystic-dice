@@ -788,3 +788,8 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 .gesture-coach.is-nudged .onboarding-pill { animation: guideNudge 0.45s ease; }
 @keyframes guideNudge { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .coach-anim-swipe-x, .gesture-coach.is-nudged .onboarding-pill { animation: none; } }
+
+/* Guide calls to action read big; the helper line stays supporting */
+#onboard-line-1 { font-size: 1.32rem; font-weight: 700; line-height: 1.25; white-space: normal; max-width: 320px; margin: 0 auto; text-align: center; }
+#onboard-line-2 { font-size: 1rem; }
+#guide-tour .tour-label { font-size: 17px; }
