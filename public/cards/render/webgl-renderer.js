@@ -5,7 +5,7 @@ import {
   createReadingClothCanvas,
 } from './card-artwork.js';
 import { CARD_ZONES } from '../engine/deck-model.js';
-import { getDiceBoxCanvases } from '../../table/wood.js?v=62';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=64';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -620,9 +620,38 @@ export class WebGLDeckRenderer {
       gl.uniform1f(this.cardLocs.uSpecStrength, p.kind === 'dice-box' ? 0.12 : 0.05);
       gl.bindTexture(gl.TEXTURE_2D, tex.wallTex);
       gl.drawArrays(gl.TRIANGLES, this.boxWallOffset, this.boxWallCount);
-      gl.bindTexture(gl.TEXTURE_2D, tex.lidTex);
+      if (tex.open) {
+        gl.bindTexture(gl.TEXTURE_2D, tex.rimTex);
+        gl.drawArrays(gl.TRIANGLES, this.boxRimOffset, this.boxRimCount);
+        gl.uniform4f(this.cardLocs.uColor, 0.72, 0.68, 0.64, 1);
+        gl.bindTexture(gl.TEXTURE_2D, tex.wallTex);
+        gl.drawArrays(gl.TRIANGLES, this.boxInnerOffset, this.boxInnerCount);
+        gl.uniform4f(this.cardLocs.uColor, 0.9, 0.88, 0.85, 1);
+        gl.bindTexture(gl.TEXTURE_2D, tex.floorTex);
+        gl.drawArrays(gl.TRIANGLES, this.boxFloorOffset, this.boxFloorCount);
+        gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
+        if (this.onDrawBoxInterior) this.onDrawBoxInterior(p, m);
+      } else {
+        gl.bindTexture(gl.TEXTURE_2D, tex.lidTex);
+        gl.drawArrays(gl.TRIANGLES, this.boxLidOffset, this.boxLidCount);
+      }
+    }
+    // Clear acrylic lids last, see-through, no depth writes
+    gl.depthMask(false);
+    stackIdx = 0;
+    for (const p of props) {
+      stackIdx += 1;
+      if (p.kind !== 'dice-box') continue;
+      const tex = this._propTextures(p);
+      if (!tex.open) continue;
+      const lift = p.lift || 0;
+      buildBoxModelMatrix(p.x, p.y, p.d * 0.5 + lift + stackIdx * 0.012 + 0.004, 0, 0, p.rot || 0, p.w, p.h, p.d, m);
+      gl.uniformMatrix4fv(this.cardLocs.uModel, false, m);
+      gl.uniform1f(this.cardLocs.uSpecStrength, 0.55);
+      gl.bindTexture(gl.TEXTURE_2D, tex.glassTex);
       gl.drawArrays(gl.TRIANGLES, this.boxLidOffset, this.boxLidCount);
     }
+    gl.depthMask(true);
   }
 
   /**
@@ -769,11 +798,17 @@ export class WebGLDeckRenderer {
     const art = getDiceBoxCanvases(boxId);
     const lidTex = this._createTextureFromCanvas(art.lidCanvas);
     const wallTex = this._createTextureFromCanvas(art.wallCanvas);
-    entry = { lidTex, wallTex };
+    const floorTex = art.floorCanvas ? this._createTextureFromCanvas(art.floorCanvas) : null;
+    const glassTex = art.glassCanvas ? this._createTextureFromCanvas(art.glassCanvas) : null;
+    const rimTex = art.rimCanvas ? this._createTextureFromCanvas(art.rimCanvas) : wallTex;
+    entry = { lidTex, wallTex, floorTex, glassTex, rimTex, open: !!(floorTex && glassTex) };
     this.diceBoxTextures.set(boxId, entry);
 
     art.onUpdate(() => {
       this._uploadImageToTexture(entry.lidTex, art.lidCanvas);
+      if (floorTex) this._uploadImageToTexture(floorTex, art.floorCanvas);
+      if (glassTex) this._uploadImageToTexture(glassTex, art.glassCanvas);
+      if (art.rimCanvas && rimTex !== wallTex) this._uploadImageToTexture(rimTex, art.rimCanvas);
     });
     return entry;
   }
@@ -1223,6 +1258,37 @@ export class WebGLDeckRenderer {
     p( h,  h, -h,  0, 0, -1,  0.4, 1);
     p( h, -h, -h,  0, 0, -1,  0.4, 0);
     this.boxWallCount = 30;
+
+    // 3. Open-box interior seen through the clear lid: rim ring, inner walls, sunken floor
+    const rxF = 0.45 / 7.3, ryF = 0.45 / 5.6;
+    const ix = h - rxF, iy = h - ryF, fz = -h + 0.16;
+    const quad = (a, b, c, d, n, ua, ub, uc, ud) => {
+      p(...a, ...n, ...ua); p(...b, ...n, ...ub); p(...c, ...n, ...uc);
+      p(...a, ...n, ...ua); p(...c, ...n, ...uc); p(...d, ...n, ...ud);
+    };
+    const uvTop = (x, y) => [x + 0.5, 0.5 - y];
+    this.boxRimOffset = v.length / 8;
+    const up = [0, 0, 1];
+    // back strip, front strip, left strip, right strip (top face of the walls)
+    quad([-h, h, h], [-h, iy, h], [h, iy, h], [h, h, h], up, uvTop(-h, h), uvTop(-h, iy), uvTop(h, iy), uvTop(h, h));
+    quad([-h, -iy, h], [-h, -h, h], [h, -h, h], [h, -iy, h], up, uvTop(-h, -iy), uvTop(-h, -h), uvTop(h, -h), uvTop(h, -iy));
+    quad([-h, iy, h], [-h, -iy, h], [-ix, -iy, h], [-ix, iy, h], up, uvTop(-h, iy), uvTop(-h, -iy), uvTop(-ix, -iy), uvTop(-ix, iy));
+    quad([ix, iy, h], [ix, -iy, h], [h, -iy, h], [h, iy, h], up, uvTop(ix, iy), uvTop(ix, -iy), uvTop(h, -iy), uvTop(h, iy));
+    this.boxRimCount = v.length / 8 - this.boxRimOffset;
+
+    this.boxInnerOffset = v.length / 8;
+    // Inner walls face into the box
+    quad([-ix, iy, h], [-ix, iy, fz], [ix, iy, fz], [ix, iy, h], [0, -1, 0], [0, 0], [0, 0.7], [1, 0.7], [1, 0]);      // back wall (faces viewer)
+    quad([ix, -iy, h], [ix, -iy, fz], [-ix, -iy, fz], [-ix, -iy, h], [0, 1, 0], [0, 0], [0, 0.7], [1, 0.7], [1, 0]);   // front wall
+    quad([-ix, -iy, h], [-ix, -iy, fz], [-ix, iy, fz], [-ix, iy, h], [1, 0, 0], [0, 0], [0, 0.7], [0.75, 0.7], [0.75, 0]);
+    quad([ix, iy, h], [ix, iy, fz], [ix, -iy, fz], [ix, -iy, h], [-1, 0, 0], [0, 0], [0, 0.7], [0.75, 0.7], [0.75, 0]);
+    this.boxInnerCount = v.length / 8 - this.boxInnerOffset;
+
+    this.boxFloorOffset = v.length / 8;
+    quad([-ix, iy, fz], [-ix, -iy, fz], [ix, -iy, fz], [ix, iy, fz], up, [0, 0], [0, 1], [1, 1], [1, 0]);
+    this.boxFloorCount = 6;
+    this.boxFloorZ = fz;
+    this.boxInner = { ix, iy };
 
     this.boxVbo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, this.boxVbo);

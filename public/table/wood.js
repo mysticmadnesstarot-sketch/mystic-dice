@@ -426,7 +426,49 @@ export function getDiceBoxCanvases(boxId) {
     drawTintedArt(lg, img, (W - dw) * 0.5, (H - dh) * 0.5, dw, dh, '#ffffff', 0.5);
   };
 
+  const glassCanvas = document.createElement('canvas');
+  glassCanvas.width = W;
+  glassCanvas.height = H;
+  const gg = glassCanvas.getContext('2d');
+  const rimCanvas = document.createElement('canvas');
+  rimCanvas.width = W;
+  rimCanvas.height = H;
+  const rg = rimCanvas.getContext('2d');
+  entry.floorCanvas = floorC;
+  entry.glassCanvas = glassCanvas;
+  entry.rimCanvas = rimCanvas;
+
+  const composeGlass = (lidArt, pad) => {
+    gg.clearRect(0, 0, W, H);
+    gg.fillStyle = 'rgba(12,8,5,0.16)';
+    gg.fillRect(0, 0, W, H);
+    if (lidArt) {
+      const sc = Math.min((W - pad * 2) / lidArt.width, (H - pad * 2) / lidArt.height);
+      const dw = lidArt.width * sc, dh = lidArt.height * sc;
+      drawTintedArt(gg, lidArt, (W - dw) * 0.5, (H - dh) * 0.5, dw, dh, '#ffffff', 0.55);
+    }
+    const gr = gg.createLinearGradient(0, 0, W * 0.75, H);
+    gr.addColorStop(0, 'rgba(255,255,255,0.14)');
+    gr.addColorStop(0.32, 'rgba(255,255,255,0.02)');
+    gr.addColorStop(0.5, 'rgba(255,255,255,0)');
+    gr.addColorStop(0.62, 'rgba(255,255,255,0.05)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    gg.fillStyle = gr;
+    gg.fillRect(0, 0, W, H);
+    gg.strokeStyle = 'rgba(255,255,255,0.3)';
+    gg.lineWidth = 3;
+    gg.strokeRect(1.5, 1.5, W - 3, H - 3);
+  };
+
+  const composeRim = (rimBurn, rimBrass) => {
+    rg.drawImage(wallCanvas, 0, 0, W, H);
+    if (rimBurn) { rg.save(); rg.globalAlpha = 0.65; rg.drawImage(rimBurn, 0, 0, W, H); rg.restore(); }
+    if (rimBrass) { rg.save(); rg.globalAlpha = 0.82; rg.drawImage(rimBrass, 0, 0, W, H); rg.restore(); }
+  };
+
   const compose = (lidArt, pad, rimBurn, rimBrass) => {
+    composeGlass(lidArt, pad);
+    composeRim(rimBurn, rimBrass);
     lg.clearRect(0, 0, W, H);
     paintBase();
     if (rimBurn) { lg.save(); lg.globalAlpha = 0.65; lg.drawImage(rimBurn, 0, 0, W, H); lg.restore(); }
