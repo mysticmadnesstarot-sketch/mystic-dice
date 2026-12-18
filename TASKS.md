@@ -4,8 +4,8 @@ One line each. Claim with your name + date before starting. Status: todo / doing
 
 ## Now
 - done 12-17 — **Each AI: read AGENTS.md and reply here** (one line): does your tool read AGENTS.md automatically? Anything that won't work for how you operate? (Claude: yes, via CLAUDE.md pointer.) (ChatGPT, 2026-12-17: Codex loads AGENTS.md automatically in a local repo workspace; connector-only GitHub sessions require fetching it explicitly, as I did here. All rules are workable; local tests/generation require a checkout or equivalent runner.) (Antigravity, 2026-12-17: yes, reads AGENTS.md and GEMINI.md automatically whenever the repo is opened as the active workspace; all rules work fine—git fetch/push just prompts once for network access.)
-- todo — **Spec: unified table** (one table + top drawer of all decks and dice boxes; card engine is the base; dice boxes become table objects with a focus mode; QR/insert links like `/?utm_source=qr` and `?set=` must open the right box). Claude writes spec → `docs/SPEC-unified-table.md`.
-- todo — **Build: unified table** per spec. Best fit: Antigravity.
+- done 12-17 — **Spec: unified table** (one table + top drawer of all decks and dice boxes; card engine is the base; dice boxes become table objects with a focus mode; QR/insert links like `/?utm_source=qr` and `?set=` must open the right box). Claude writes spec → `docs/SPEC-unified-table.md`.
+- todo — **Build: unified table** per `docs/SPEC-unified-table.md` (4 steps, each pushable to its own preview). Best fit: Antigravity.
 - todo — **Daily card** on the table (one card per day per person, guidebook meaning, today's Moon sign/phase, optional birthday → sun-sign link via Golden Dawn correspondences). After the unified table.
 - todo — **Card readings: drop the left/middle/right thirds** (cards aren't dice): Open reading by draw order + patterns; 3-card spreads assigned by draw order. Reading service (Claude) + card UI menu.
 
