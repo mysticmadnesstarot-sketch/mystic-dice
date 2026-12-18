@@ -26,6 +26,15 @@ One table instead of separate dice and card pages. A drawer pulls down from the 
 - First visit with no link: the Pocket deck and the Tarot Dice box are already out.
 - Cards drawn from different decks can share the table; each card remembers its deck.
 
+## The first 30 seconds (the bar for everything)
+Someone opening this for the first time should think "woah, this is like a free video game" and "I need to remember this." Build every step toward that, not as polish at the end.
+- **Instant and alive:** no loading screen, popups or sign-up. The table appears with something already moving (candle flicker, dust drifting in the light).
+- **One clear invitation:** the drawer handle glows softly ("Pull me"). Nothing else asks for attention.
+- **The drawer opening is the hero moment:** wood slides, a soft thunk as it stops, tools settled in their cubbies.
+- **Every touch answers back:** sound on every action (wood knocks, card riffles, dice rattle, lid lifting); on by default, quiet, easy mute in Settings. Haptic taps where the browser allows (Android; iPhone web can't). Things lift with a shadow and land with a small settle.
+- **Secrets to find, never explained:** e.g. knock twice on a box lid, flick a card to spin it, jumpers mid-shuffle. Add a few; they're what people talk about.
+- **Ask at the peak, not the start:** right after the first reading lands, a soft "Keep your table: add it to your Home Screen." Never on arrival.
+
 ## Dice boxes on the table
 - A box sits closed on the cloth at real proportion to the cards (box ~ 160 × 125 mm, the Tarot box is 6.3 × 4.9 × 1.8 in).
 - **Tap → focus mode:** the camera glides down over the box, the lid lifts away, and it plays exactly like today's dice app: "Tap to start", "Hold your question or intention in mind.", press · swirl · let go, settle, reading, Listen, photo of your own cast, editor to correct a die. Same per-set art (floor, lid, rim), wood, accent color.
