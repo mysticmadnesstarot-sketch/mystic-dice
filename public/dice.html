@@ -309,7 +309,7 @@ window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget
 <style>
 #loader{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0 14px;text-align:center}
 #loader[hidden]{display:none}
-#ldDice{position:relative;width:96px;height:56px;margin:0 auto}#ldDice i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:3px;box-shadow:0 0 10px rgb(255 236 190/.28),0 4px 8px rgb(0 0 0/.45);will-change:transform,opacity}
+#ldDice{position:relative;width:120px;height:72px;margin:0 auto}#ldDice i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:3px;box-shadow:0 0 10px rgb(255 236 190/.28),0 4px 8px rgb(0 0 0/.45);will-change:transform,opacity}
 #ldTxt{margin:0;font:600 15px Cinzel,Georgia,serif;letter-spacing:.02em;color:var(--brass);animation:ldPulse 2.4s ease-in-out infinite;min-height:1.4em}
 @keyframes ldSpin{to{transform:rotate(360deg)}}
 @keyframes ldGlow{0%,100%{opacity:.55}50%{opacity:1}}
@@ -317,7 +317,7 @@ window.mmtcReadingCount.then(j=>{const el=document.getElementById('readingBudget
 .fadein{animation:fadeIn .9s ease both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
-<div class="voicebar"><button id="voice" type="button" aria-pressed="false" aria-label="Read the reading aloud"></button></div><div id="loader" hidden aria-live="polite"><div id="ldDice" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="ldTxt">Reading the field…</p></div>
+<div class="voicebar"><button id="voice" type="button" aria-pressed="false" aria-label="Read the reading aloud"></button></div><div id="loader" hidden aria-live="polite"><div id="ldDice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="ldTxt">Reading the field…</p></div>
 <div id="meaning" hidden><div id="mOut" aria-live="polite"></div><p id="mErr" hidden></p></div>
 <div id="storyBody"></div><button id="mBtn" hidden>Request another reading</button>
 </section>
@@ -958,23 +958,30 @@ function paintAI(){if(!lastAI)return;emojiText(mOut,lastAI.summary||'');mBox.hid
 const loader=document.getElementById('loader'),ldTxt=document.getElementById('ldTxt'),storyBody=document.getElementById('storyBody');
 // Three tiny dice from this set hop along in a line while the reading is written (like the cards' loader)
 (function(){const set=document.documentElement.classList.contains('tarot')?'tarot':document.documentElement.classList.contains('zodiac')?'zodiac':'arcane';
- // Leapfrog loader: four real dice in a line; the one at the back leaps over the others to the front with a full
- // spin and a flash of light, landing on a new face, while the line glides back so it stays centred.
- const S=16,GAP=21,LEAP=760,dice=[...document.querySelectorAll('#ldDice i')],rows=[0,1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);let n=0;
+ // Dice dance: six real dice from this set flow from formation to formation like synchronized swimmers,
+ // turning up new faces as they move: a tipping line, a turning ring, a pyramid, the six-pip pattern, twin orbits, a hop wave.
+ const S=16,dice=[...document.querySelectorAll('#ldDice i')],N=dice.length,rows=[0,1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);let n=0;
  const face=el=>{const row=rows[n++%10],col=Math.floor(Math.random()*4);el.style.backgroundPosition=(-col*S)+'px '+(-row*S)+'px';};
- const N=dice.length;let order=dice.map((el,k)=>{el.style.backgroundImage='url(/table/dice/'+set+'.webp)';el.style.backgroundSize=(S*6)+'px '+(S*10)+'px';face(el);return el;});
- const loader=document.getElementById('loader'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;let t0=null,faced=false;
+ dice.forEach(el=>{el.style.backgroundImage='url(/table/dice/'+set+'.webp)';el.style.backgroundSize=(S*6)+'px '+(S*10)+'px';face(el);});
+ const loader=document.getElementById('loader'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,D=Math.PI/180,G=21;
+ const swim=(T,k)=>Math.sin(T*2.8-k*(Math.PI*2/N));
+ const shapes=[
+  (k,T)=>{const w=swim(T,k);return{x:(k-(N-1)/2)*G,y:-w*5,r:w*30};}, // a line tipping in a travelling wave
+  (k,T)=>{const a=k/N*360+T*80,R=24;return{x:R*Math.sin(a*D),y:-R*Math.cos(a*D),r:a};}, // a ring that turns
+  (k,T)=>{const P=[[0,-1],[-.5,0],[.5,0],[-1,1],[0,1],[1,1]][k],b=Math.sin(T*3+k)*1.5;return{x:P[0]*G,y:P[1]*G-2+b,r:Math.sin(T*2+k)*8};}, // a pyramid
+  (k,T)=>{const P=[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]][k],sp=T*60;const x=P[0]*13,y=P[1]*19,c=Math.cos(sp*D),s=Math.sin(sp*D);return{x:x*c-y*s,y:x*s+y*c,r:sp};}, // the six-pip pattern, turning
+  (k,T)=>{const pair=k<3?-1:1,j=k%3,a=j/3*360+T*150*pair;return{x:pair*26+Math.sin(a*D)*11,y:Math.cos(a*D)*11,r:a};}, // twin orbits spinning opposite ways
+  (k,T)=>{const ph=((T*1.1-k*.12)%1+1)%1,hop=ph<.35?Math.sin(ph/.35*Math.PI):0;return{x:(k-(N-1)/2)*G,y:-hop*14,r:hop?ph/.35*360:0};}, // a hop that ripples down the line
+ ];
+ const HOLD=1500,MOVE=750,STEP=HOLD+MOVE,ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+ const turn=(a,b)=>{let d=(b-a)%360;if(d>180)d-=360;if(d<-180)d+=360;return d;};
+ const swapped=new Array(N).fill(-1);let t0=null;
  const tick=t=>{requestAnimationFrame(tick);if(loader.hidden||!loader.offsetParent){t0=null;return;}if(t0===null)t0=t;
-  let p=still?0:(t-t0)/LEAP;if(p>=1){order.push(order.shift());t0=t;p=0;faced=false;}
-  const e=ease(Math.min(1,p)),mid=(N-1)/2;
-  if(!faced&&p>.5){faced=true;face(order[0]);}
-  order.forEach((el,k)=>{let x,y=0,r=0,sc=1,glow=0;
-   if(k===0){const from=(0-mid)*GAP,to=(N-mid)*GAP;x=from+(to-from)*e-e*GAP;y=-Math.sin(Math.PI*e)*24;r=360*e;sc=1+Math.sin(Math.PI*e)*.18;glow=Math.sin(Math.PI*e);}
-   else{x=(k-mid)*GAP-e*GAP;y=Math.sin((t/1000)*2+k)*1.2;}
-   el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+r.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
-   el.style.zIndex=k===0?3:1;el.style.opacity='1';
-   el.style.boxShadow=glow>0?'0 0 '+(8+glow*16).toFixed(0)+'px rgb(255 236 190/'+(.25+glow*.5).toFixed(2)+'),0 4px 8px rgb(0 0 0/.45)':'';});};
+  const el=still?0:t-t0,T=el/1000,i=Math.floor(el/STEP)%shapes.length,into=el%STEP;
+  dice.forEach((d,k)=>{const A=shapes[i](k,T);let P=A;const p=Math.min(1,Math.max(0,(into-HOLD-k*50)/(MOVE-(N-1)*50)));
+   if(p>0){const B=shapes[(i+1)%shapes.length](k,T),e=ease(p);P={x:A.x+(B.x-A.x)*e,y:A.y+(B.y-A.y)*e-Math.sin(Math.PI*e)*10,r:A.r+(turn(A.r,B.r)+360)*e};
+    const key=Math.floor(el/STEP);if(p>.5&&swapped[k]!==key){swapped[k]=key;face(d);}}
+   d.style.transform='translate('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px) rotate('+P.r.toFixed(1)+'deg)';d.style.opacity='1';d.style.zIndex=k+1;d.style.boxShadow='';});};
  requestAnimationFrame(tick);})();
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
 function loading(on){document.body.classList.toggle('reading-loading',on);document.getElementById('lensSel').disabled=on;loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
