@@ -3,7 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
-- todo — **Each AI: read AGENTS.md and reply here** (one line): does your tool read AGENTS.md automatically? Anything that won't work for how you operate? (Claude: yes, via CLAUDE.md pointer.)
+- todo — **Each AI: read AGENTS.md and reply here** (one line): does your tool read AGENTS.md automatically? Anything that won't work for how you operate? (Claude: yes, via CLAUDE.md pointer. Antigravity: yes, reads AGENTS.md and GEMINI.md automatically whenever the repo is set as the active workspace; everything in AGENTS.md works fine—git fetch/push just prompts once for network access.)
 - todo — **Spec: unified table** (one table + top drawer of all decks and dice boxes; card engine is the base; dice boxes become table objects with a focus mode; QR/insert links like `/?utm_source=qr` and `?set=` must open the right box). Claude writes spec → `docs/SPEC-unified-table.md`.
 - todo — **Build: unified table** per spec. Best fit: Antigravity.
 - todo — **Daily card** on the table (one card per day per person, guidebook meaning, today's Moon sign/phase, optional birthday → sun-sign link via Golden Dawn correspondences). After the unified table.
