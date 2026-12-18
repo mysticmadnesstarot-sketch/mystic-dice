@@ -471,27 +471,27 @@ async function initTarotCards() {
     });
     const D = Math.PI / 180;
     const u = (k) => (k / (N - 1)) * 2 - 1; // -1..1 across the cards
-    // Breaking, card style: moves land on a beat, snap into place, and hold sharp freezes
-    const BEAT = 0.36;
-    const snap = (T) => { const f = T / BEAT, i = Math.floor(f), p = f - i; return i + (p < 0.45 ? 1 - Math.pow(1 - p / 0.45, 3) : 1); };
+    const swim = (T, k, n = N) => Math.sin(T * 2.6 - k * (Math.PI * 2 / n)); // a beat that travels through the cards
     const shapes = [
-      // toprock: the line steps side to side on the beat, every other card leaning opposite
-      (k, T) => { const st = Math.floor(T / BEAT) % 2 ? 1 : -1, e = snap(T) % 1 || 1, side = st * (k % 2 ? -1 : 1); return { x: u(k) * 42 + st * 5 * e, y: (k % 2 ? -3 : 0) * e, r: side * 16 }; },
-      // six-step: the cards circle the floor in quick stepped beats
-      (k, T) => { const a = (k / N) * 360 + snap(T) * (360 / 6), R = 24; return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + 90 }; },
-      // windmill: spokes whipping round while each card spins on itself
-      (k, T) => { const a = (k / N) * 360 + T * 260, R = 20 + 6 * Math.sin(T * 6); return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D) * 0.8, r: a * 2 }; },
-      // headspin: the crew stacks up and the top card spins on its corner
-      (k, T) => { if (k === N - 1) { const a = T * 900; return { x: Math.sin(a * D) * 3, y: -10 + Math.cos(a * D) * 2, r: a }; } const bob = Math.floor(T / BEAT) % 2 ? -2 : 0; return { x: (k - N / 2) * 1.2, y: -k * 1.1 + bob, r: (k - N / 2) * 3 }; },
-      // flares: two arcs swinging out wide, left then right
-      (k, T) => { const side = k % 2 ? 1 : -1, sw = Math.sin(T * 5.2 + (side > 0 ? Math.PI : 0)), a = side * (25 + (k >> 1) * 14) * (0.5 + 0.5 * sw); return { x: Math.sin(a * D) * 36, y: 24 - Math.cos(a * D) * 36 - 6, r: a }; },
-      // arm wave: a hit pops down the line card by card, like popping and locking
-      (k, T) => { const beat = Math.floor(T / (BEAT / 2)) % (N + 2), hit = beat === k ? 1 : 0; return { x: u(k) * 42, y: -hit * 10, r: hit * (k % 2 ? 18 : -18) }; },
-      // freeze: a sharp held pose, cards thrown out at angles
-      (k, T) => { const P = [[-40, 6, -50], [-24, -10, -20], [-8, 8, 35], [8, -14, -10], [24, 4, 60], [38, -8, 15], [0, -24, 90]][k % 7]; return { x: P[0], y: P[1], r: P[2] }; },
+      // a fan that breathes open and closed
+      (k, T) => { const a = u(k) * (38 + 14 * Math.sin(T * 2.4)), R = 34; return { x: R * Math.sin(a * D), y: R - R * Math.cos(a * D) - 6, r: a }; },
+      // a full wheel that turns
+      (k, T) => { const a = (k / N) * 360 + T * 70, R = 22; return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a }; },
+      // butterfly: two mirrored fans flapping together
+      (k, T) => { const side = k < N / 2 ? -1 : 1, j = side < 0 ? k : N - 1 - k, flap = 0.6 + 0.4 * Math.sin(T * 3.4); const a = side * (24 + j * 20) * flap; return { x: side * 8 + Math.sin(a * D) * 34, y: 30 - Math.cos(a * D) * 34, r: a }; },
+      // flower: petals around the centre that bloom open and closed as the whole thing turns
+      (k, T) => { const a = (k / N) * 360 + T * 40, bloom = 10 + 12 * (0.5 + 0.5 * Math.sin(T * 2.2)); return { x: bloom * Math.sin(a * D), y: -bloom * Math.cos(a * D), r: a }; },
+      // a wide spread where a spin ripples down the line, one card after another
+      (k, T) => { const a = u(k) * 62, R = 26, ph = ((T * 0.9 - k * 0.11) % 1 + 1) % 1, spin = ph < 0.3 ? (ph / 0.3) * 360 : 0; return { x: R * Math.sin(a * D) * 1.4, y: R - R * Math.cos(a * D) - 4 - (ph < 0.3 ? Math.sin((ph / 0.3) * Math.PI) * 6 : 0), r: a * 0.9 + spin }; },
+      // pinwheel: cards around a ring, each turned sideways, the whole thing spinning
+      (k, T) => { const a = (k / N) * 360 - T * 90, R = 26; return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + 90 }; },
+      // synchronized line: side by side, tipping in a travelling wave like swimmers
+      (k, T) => { const w = swim(T, k); return { x: u(k) * 42, y: -w * 6, r: w * 28 }; },
+      // gathered stack, the top card twirling on it
+      (k, T) => (k === N - 1 ? { x: 0, y: -4, r: (T * 220) % 360 } : { x: (k - N / 2) * 0.6, y: -k * 0.6, r: (k - N / 2) * 1.5 }),
     ];
-    const HOLD = 1450;
-    const MOVE = 520;
+    const HOLD = 1500;
+    const MOVE = 750;
     const STEP = HOLD + MOVE;
     const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
     const angleTo = (a, b) => { let d = (b - a) % 360; if (d > 180) d -= 360; if (d < -180) d += 360; return d; };
