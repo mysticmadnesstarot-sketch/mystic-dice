@@ -1,0 +1,4 @@
+# Printed QR tags: one short address that forwards wherever we choose, so tags never need reprinting.
+# Change the destination here any time. utm_source shows the scan in Squarespace analytics.
+/tag      https://mysticmadnesstarot.com/?utm_source=qr-tag  302
+/tag/*    https://mysticmadnesstarot.com/?utm_source=qr-tag-:splat  302
