@@ -1441,28 +1441,56 @@ async function initTarotCards() {
     // Launch mode: a box out of the drawer goes straight to casting, no table step in between.
     // (openBox/closeBox with the camera glide stay for when several tools share the table.)
     const BOX_DIRECT = ONE_TOOL;
+    // Switching tools: the open box lifts away and fades out first, then the next tool comes in.
+    let swapToken = 0;
+    function fadeOutBox(then) {
+      const token = ++swapToken;
+      boxView.classList.remove('is-open');
+      boxView.classList.add('is-leaving');
+      setTimeout(() => {
+        if (token !== swapToken) return;
+        boxView.classList.remove('is-leaving');
+        if (then) then(token);
+      }, 280);
+    }
     afterSync = () => {
       if (!BOX_DIRECT) return;
       const box = !deckOnTable && tableTools.find((t) => getToolById(t.id).kind === 'dice-box');
+      const isOpen = boxView && boxView.classList.contains('is-open');
       if (box) {
         renderer.setProps([]); // the cast view is the box; keep the cloth behind it bare
-        showBoxDirect(box.id);
-      }
-      else if (boxView && boxView.classList.contains('is-open')) {
-        boxView.classList.remove('is-open');
-        document.body.classList.remove('box-open');
+        if (isOpen && boxViewId === box.id) return;
+        if (isOpen) fadeOutBox(() => showBoxDirect(box.id));
+        else showBoxDirect(box.id);
+      } else if (isOpen) {
+        fadeOutBox(() => document.body.classList.remove('box-open'));
       }
     };
     setTimeout(() => afterSync(), 0);
     function showBoxDirect(id) {
       ensureBoxView();
       boxView.classList.add('is-direct');
-      if (boxViewId !== id) {
-        boxViewId = id;
-        boxFrame.src = '/?set=' + encodeURIComponent(id) + '&embed=1';
-      }
-      boxView.classList.add('is-open');
       document.body.classList.add('box-open');
+      const token = ++swapToken;
+      if (boxViewId !== id) {
+        // Stay hidden until the new page has replaced the old one; it then fades its own box in
+        boxViewId = id;
+        const oldDoc = boxFrame.contentDocument;
+        boxFrame.src = '/?set=' + encodeURIComponent(id) + '&embed=1';
+        const t0 = performance.now();
+        const wait = () => {
+          if (token !== swapToken) return;
+          const d = boxFrame.contentDocument;
+          if ((d && d !== oldDoc && d.readyState !== 'uninitialized' && d.body) || performance.now() - t0 > 4000) {
+            boxView.classList.add('is-open');
+            return;
+          }
+          requestAnimationFrame(wait);
+        };
+        requestAnimationFrame(wait);
+      } else {
+        boxView.classList.add('is-open');
+      }
     }
     function openBox(t) {
       if (BOX_DIRECT) return showBoxDirect(t.id);

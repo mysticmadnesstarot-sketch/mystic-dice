@@ -597,3 +597,5 @@
 /* An open box is see-through: the velvet table shows behind it, the card controls don't */
 #box-view iframe { color-scheme: dark; }
 body.box-open main.stage > *:not(canvas) { visibility: hidden !important; }
+#box-view.is-direct { transition: opacity 0.26s ease, transform 0.28s ease; }
+#box-view.is-leaving { opacity: 0; transform: translateY(-10px); pointer-events: none; }
