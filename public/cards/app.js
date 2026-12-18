@@ -471,21 +471,26 @@ async function initTarotCards() {
     });
     const D = Math.PI / 180;
     const u = (k) => (k / (N - 1)) * 2 - 1; // -1..1 across the cards
+    const swim = (T, k, n = N) => Math.sin(T * 2.6 - k * (Math.PI * 2 / n)); // a beat that travels through the cards
     const shapes = [
-      // fan that breathes open and closed
+      // a fan that breathes open and closed
       (k, T) => { const a = u(k) * (38 + 14 * Math.sin(T * 2.4)), R = 34; return { x: R * Math.sin(a * D), y: R - R * Math.cos(a * D) - 6, r: a }; },
       // a full wheel that turns
       (k, T) => { const a = (k / N) * 360 + T * 70, R = 22; return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a }; },
-      // a chain of cards looping a figure eight
-      (k, T) => { const s0 = T * 1.6 - k * 0.32, x = 40 * Math.sin(s0), y = 16 * Math.sin(2 * s0); const dx = 40 * Math.cos(s0), dy = 32 * Math.cos(2 * s0); return { x, y, r: Math.atan2(dy, dx) / D - 90 }; },
-      // a rolling wave across a line
-      (k, T) => { const x = u(k) * 44, y = Math.sin(T * 4 - k * 0.9) * 9; return { x, y, r: Math.cos(T * 4 - k * 0.9) * 22 }; },
-      // a wide spread that ripples like it's being dealt
-      (k, T) => { const a = u(k) * 70, R = 26; return { x: R * Math.sin(a * D) * 1.4, y: R - R * Math.cos(a * D) - 4 + Math.sin(T * 3 + k) * 2, r: a * 0.9 + Math.sin(T * 3 + k) * 6 }; },
+      // butterfly: two mirrored fans flapping together
+      (k, T) => { const side = k < N / 2 ? -1 : 1, j = side < 0 ? k : N - 1 - k, flap = 0.6 + 0.4 * Math.sin(T * 3.4); const a = side * (24 + j * 20) * flap; return { x: side * 8 + Math.sin(a * D) * 34, y: 30 - Math.cos(a * D) * 34, r: a }; },
+      // flower: petals around the centre that bloom open and closed as the whole thing turns
+      (k, T) => { const a = (k / N) * 360 + T * 40, bloom = 10 + 12 * (0.5 + 0.5 * Math.sin(T * 2.2)); return { x: bloom * Math.sin(a * D), y: -bloom * Math.cos(a * D), r: a }; },
+      // a wide spread where a spin ripples down the line, one card after another
+      (k, T) => { const a = u(k) * 62, R = 26, ph = ((T * 0.9 - k * 0.11) % 1 + 1) % 1, spin = ph < 0.3 ? (ph / 0.3) * 360 : 0; return { x: R * Math.sin(a * D) * 1.4, y: R - R * Math.cos(a * D) - 4 - (ph < 0.3 ? Math.sin((ph / 0.3) * Math.PI) * 6 : 0), r: a * 0.9 + spin }; },
+      // pinwheel: cards around a ring, each turned sideways, the whole thing spinning
+      (k, T) => { const a = (k / N) * 360 - T * 90, R = 26; return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + 90 }; },
+      // synchronized line: side by side, tipping in a travelling wave like swimmers
+      (k, T) => { const w = swim(T, k); return { x: u(k) * 42, y: -w * 6, r: w * 28 }; },
       // gathered stack, the top card twirling on it
       (k, T) => (k === N - 1 ? { x: 0, y: -4, r: (T * 220) % 360 } : { x: (k - N / 2) * 0.6, y: -k * 0.6, r: (k - N / 2) * 1.5 }),
     ];
-    const HOLD = 1700;
+    const HOLD = 1500;
     const MOVE = 750;
     const STEP = HOLD + MOVE;
     const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
