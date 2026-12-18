@@ -661,9 +661,9 @@ async function initTarotCards() {
       scene = null;
       anchor = 'deck';
     } else if (guideStep === 'turn') {
-      line1 = 'Swipe the card to flip it over.';
+      line1 = 'Swipe the card sideways to flip it over.';
       line2 = '';
-      scene = 'turn-card';
+      scene = 'swipe-card';
       anchor = 'tableCard';
     } else if (guideStep === 'meaning') {
       line1 = 'Tap the card to see its meaning.';
@@ -1123,6 +1123,7 @@ async function initTarotCards() {
       }
       if (res.jumperIds.length > 0) {
         explainJumperOnce();
+        shapeGuideJumper(res.jumperIds);
         sim.launchJumpers(res.jumperIds, res.intensity);
         sim.pulseJumperAurora();
         audio.playCardThrow();
@@ -1136,6 +1137,7 @@ async function initTarotCards() {
       const jumperIds = model.popOrganicJumpers(count);
       if (jumperIds.length > 0) {
         explainJumperOnce();
+        shapeGuideJumper(jumperIds);
         sim.launchJumpers(jumperIds, intensity);
         sim.pulseJumperAurora();
         audio.playCardThrow();
@@ -1328,6 +1330,51 @@ async function initTarotCards() {
 
     nudgeHint() {},
   };
+
+  // While the card guide runs, only the move being taught works; anything else just nudges the hint
+  const GUIDE_GATED = ['beginDeckMove', 'moveDeck', 'endDeckMove', 'onDeckDrawerDragMove', 'onDeckDrawerDragEnd', 'selectSpread',
+    'setViewMode', 'enterInHandFromRub', 'inspectCard', 'flipInspectedCard', 'gentleShuffle', 'bridgeShuffle', 'aggressiveShuffle',
+    'organicJumper', 'throwTopCard', 'cutAtIndex', 'cutOrRejoin', 'toggleFan', 'drawTopCard', 'pickCardFromFan', 'flipCard',
+    'rotateCard', 'returnCardToDeck', 'gatherCards', 'resetDeck'];
+  const SHUFFLES = ['gentleShuffle', 'bridgeShuffle', 'aggressiveShuffle', 'organicJumper'];
+  function guideAllows(name, args) {
+    const a0 = args[0];
+    switch (guideStep) {
+      case 'pickup': return (name === 'setViewMode' && a0 === 'in-hand') || name === 'enterInHandFromRub';
+      case 'shuffle': return SHUFFLES.includes(name) || name === 'setViewMode';
+      case 'setdown': return name === 'setViewMode' && a0 !== 'in-hand';
+      case 'turn': return name === 'flipCard' && a0 === guideJumperId;
+      case 'meaning': return name === 'inspectCard' && a0 === guideJumperId;
+      case 'setcard': return name === 'inspectCard' && (!a0 || a0 === guideJumperId);
+      default: return true;
+    }
+  }
+  function nudgeGuide() {
+    gestureCoach.classList.remove('is-nudged');
+    void gestureCoach.offsetWidth;
+    gestureCoach.classList.add('is-nudged');
+  }
+  for (const name of GUIDE_GATED) {
+    const fn = actions[name];
+    if (typeof fn !== 'function') continue;
+    actions[name] = function (...args) {
+      if (stageEl.classList.contains('guide-lock') && !guideAllows(name, args)) {
+        nudgeGuide();
+        return;
+      }
+      return fn.apply(this, args);
+    };
+  }
+
+  // The guide's first jumper always lands face down and reversed, so every step has something to teach
+  function shapeGuideJumper(ids) {
+    if (guideStep !== 'shuffle' || guideJumperId || !ids.length) return;
+    const c = model.getCard(ids[0]);
+    if (!c) return;
+    c.faceUp = false;
+    c.reversed = true;
+    c.tableRotation = Math.PI;
+  }
 
   gestures = new DeckGestureController({ canvas, model, sim, renderer, actions });
 

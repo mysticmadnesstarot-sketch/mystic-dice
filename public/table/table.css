@@ -776,3 +776,15 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   cursor: pointer;
 }
 @media (prefers-reduced-motion: reduce) { #guide-tour .tour-hand.tap { animation: none; } }
+
+/* Guide: sideways swipe hand for flipping a card, and a nudge when someone tries something else */
+.coach-anim-swipe-x { animation: coachSwipeX 1.4s cubic-bezier(0.45, 0, 0.25, 1) infinite; transform-box: fill-box; }
+@keyframes coachSwipeX {
+  0% { transform: translateX(-34px); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translateX(34px); opacity: 1; }
+  100% { transform: translateX(34px); opacity: 0; }
+}
+.gesture-coach.is-nudged .onboarding-pill { animation: guideNudge 0.45s ease; }
+@keyframes guideNudge { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .coach-anim-swipe-x, .gesture-coach.is-nudged .onboarding-pill { animation: none; } }
