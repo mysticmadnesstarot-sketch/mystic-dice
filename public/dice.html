@@ -958,30 +958,56 @@ function paintAI(){if(!lastAI)return;emojiText(mOut,lastAI.summary||'');mBox.hid
 const loader=document.getElementById('loader'),ldTxt=document.getElementById('ldTxt'),storyBody=document.getElementById('storyBody');
 // Three tiny dice from this set hop along in a line while the reading is written (like the cards' loader)
 (function(){const set=document.documentElement.classList.contains('tarot')?'tarot':document.documentElement.classList.contains('zodiac')?'zodiac':'arcane';
- // Dice dance: six real dice from this set flow from formation to formation like synchronized swimmers,
- // turning up new faces as they move: a tipping line, a turning ring, a pyramid, the six-pip pattern, twin orbits, a hop wave.
+ // Dice dance: six real dice from this set flow from formation to formation like a troupe. Nothing pops:
+ // a die only shows a new face when it tumbles over, and it changes at the moment it's edge-on.
+ // Formations: the cast, juggling, a solar system, tower and topple, a turning ring, a pyramid, the six-pip pattern, twin orbits.
  const S=16,dice=[...document.querySelectorAll('#ldDice i')],N=dice.length,rows=[0,1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);let n=0;
  const face=el=>{const row=rows[n++%10],col=Math.floor(Math.random()*4);el.style.backgroundPosition=(-col*S)+'px '+(-row*S)+'px';};
  dice.forEach(el=>{el.style.backgroundImage='url(/table/dice/'+set+'.webp)';el.style.backgroundSize=(S*6)+'px '+(S*10)+'px';face(el);});
+ document.getElementById('ldDice').style.perspective='220px';
  const loader=document.getElementById('loader'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,D=Math.PI/180,G=21;
- const swim=(T,k)=>Math.sin(T*2.8-k*(Math.PI*2/N));
+ const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=p=>p*p*(3-2*p);
+ const CL=[[-9,22],[9,22],[-18,30],[0,30],[18,30],[0,14]],LAND=[[-44,22],[-24,36],[2,16],[24,34],[44,18],[-8,38]];
  const shapes=[
-  (k,T)=>{const w=swim(T,k);return{x:(k-(N-1)/2)*G,y:-w*5,r:w*30};}, // a line tipping in a travelling wave
-  (k,T)=>{const a=k/N*360+T*80,R=24;return{x:R*Math.sin(a*D),y:-R*Math.cos(a*D),r:a};}, // a ring that turns
-  (k,T)=>{const P=[[0,-1],[-.5,0],[.5,0],[-1,1],[0,1],[1,1]][k],b=Math.sin(T*3+k)*1.5;return{x:P[0]*G,y:P[1]*G-2+b,r:Math.sin(T*2+k)*8};}, // a pyramid
-  (k,T)=>{const P=[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]][k],sp=T*60;const x=P[0]*13,y=P[1]*19,c=Math.cos(sp*D),s=Math.sin(sp*D);return{x:x*c-y*s,y:x*s+y*c,r:sp};}, // the six-pip pattern, turning
-  (k,T)=>{const pair=k<3?-1:1,j=k%3,a=j/3*360+T*150*pair;return{x:pair*26+Math.sin(a*D)*11,y:Math.cos(a*D)*11,r:a};}, // twin orbits spinning opposite ways
-  (k,T)=>{const ph=((T*1.1-k*.12)%1+1)%1,hop=ph<.35?Math.sin(ph/.35*Math.PI):0;return{x:(k-(N-1)/2)*G,y:-hop*14,r:hop?ph/.35*360:0};}, // a hop that ripples down the line
+  // the cast: gathered in a hand, tossed up tumbling, they land spread across the cloth, then slide back together
+  (k,T)=>{const ph=((T/2.6+k*.015)%1+1)%1,cy0=Math.floor(T/2.6+k*.015)*720,[cx,cy]=CL[k],[lx,ly]=LAND[k];
+   if(ph<.5){const q=ph/.5;return{x:cx+(lx-cx)*q,y:cy+(ly-cy)*q-Math.sin(Math.PI*q)*(44+k*3),r:q*(k%2?200:-200),tb:cy0+q*720};}
+   if(ph<.75)return{x:lx,y:ly,r:k%2?200:-200,tb:cy0+720};
+   const q=sm((ph-.75)/.25);return{x:lx+(cx-lx)*q,y:ly+(cy-ly)*q,r:(k%2?200:-200)*(1-q),tb:cy0+720};},
+  // juggling: a cascade, each die arcing hand to hand and turning over at the top
+  (k,T)=>{const s=((T*.75+k/3)%2+2)%2,arc=Math.abs(Math.sin(Math.PI*s));return{x:24*Math.cos(Math.PI*s),y:22-arc*(s<1?52:34),r:s*180,tb:(T*.75+k/3)*180};},
+  // solar system: one die at the centre turning, five orbiting at their own speeds on a tilted plane
+  (k,T)=>{if(!k)return{x:0,y:0,r:T*40};const R=[0,14,21,29,37,46][k],a=k*72+T*(260/Math.pow(R/14,1.5));return{x:R*Math.cos(a*D),y:R*.58*Math.sin(a*D),r:a*.5};},
+  // tower and topple: stacked into a column, it wobbles, tips over in one piece, and each die hops back up onto the stack
+  (k,T)=>{const ph=((T/3.2)%1+1)%1,c0=Math.floor(T/3.2)*180,bx=-8,by=34,st=14;
+   const stack=w=>{const a=w*D,h=k*st;return{x:bx+Math.sin(a)*h,y:by-Math.cos(a)*h,r:w};};
+   if(ph<.45)return {...stack(Math.sin(ph/.45*Math.PI*3)*4*(ph/.45)),tb:c0};
+   if(ph<.62){const q=(ph-.45)/.17;return {...stack(q*q*90),tb:c0};}
+   const flat=stack(90),hs=.62+k*.054,q=cl((ph-hs)/.1,0,1);if(q<=0)return {...flat,tb:c0};
+   const up=stack(0);return{x:flat.x+(up.x-flat.x)*q,y:flat.y+(up.y-flat.y)*q-Math.sin(Math.PI*q)*16,r:90-90*q,tb:c0+180*q};},
+  // a ring that turns
+  (k,T)=>{const a=k/N*360+T*80,R=24;return{x:R*Math.sin(a*D),y:-R*Math.cos(a*D),r:a};},
+  // a pyramid
+  (k,T)=>{const P=[[0,-1],[-.5,0],[.5,0],[-1,1],[0,1],[1,1]][k],b=Math.sin(T*3+k)*1.5;return{x:P[0]*G,y:P[1]*G-2+b,r:Math.sin(T*2+k)*8};},
+  // the six-pip pattern, turning
+  (k,T)=>{const P=[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]][k],sp=T*60;const x=P[0]*13,y=P[1]*19,c=Math.cos(sp*D),s=Math.sin(sp*D);return{x:x*c-y*s,y:x*s+y*c,r:sp};},
+  // twin orbits spinning opposite ways
+  (k,T)=>{const pair=k<3?-1:1,j=k%3,a=j/3*360+T*150*pair;return{x:pair*26+Math.sin(a*D)*11,y:Math.cos(a*D)*11,r:a};},
  ];
- const HOLD=1500,MOVE=750,STEP=HOLD+MOVE,ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+ const HOLD=2600,MOVE=800,STEP=HOLD+MOVE,ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
  const turn=(a,b)=>{let d=(b-a)%360;if(d>180)d-=360;if(d<-180)d+=360;return d;};
- const swapped=new Array(N).fill(-1);let t0=null,order=[];const shuf=()=>{order=shapes.map((_,j)=>j);for(let j=order.length-1;j>0;j--){const q=Math.floor(Math.random()*(j+1));[order[j],order[q]]=[order[q],order[j]];}};
- const tick=t=>{requestAnimationFrame(tick);if(loader.hidden||!loader.offsetParent){t0=null;return;}if(t0===null){t0=t;shuf();}
+ const flips=new Array(N).fill(null);let t0=null,order=[];const shuf=()=>{order=shapes.map((_,j)=>j);for(let j=order.length-1;j>0;j--){const q=Math.floor(Math.random()*(j+1));[order[j],order[q]]=[order[q],order[j]];}};
+ // tumble bookkeeping: tb is a running flip angle; it only ever counts forward, so the face swaps exactly when a die is edge-on
+ const dFix=dice.map(()=>({s:-1,d:0})),tbBase=new Array(N).fill(0),tbLast=new Array(N).fill(null);
+ const tick=t=>{requestAnimationFrame(tick);if(loader.hidden||!loader.offsetParent){t0=null;return;}if(t0===null){t0=t;shuf();tbBase.fill(0);tbLast.fill(null);flips.fill(null);}
   const el=still?0:t-t0,T=el/1000,stp=Math.floor(el/STEP),i=order[stp%order.length],nx=order[(stp+1)%order.length],into=el%STEP;
-  dice.forEach((d,k)=>{const A=shapes[i](k,T);let P=A;const p=Math.min(1,Math.max(0,(into-HOLD-k*50)/(MOVE-(N-1)*50)));
-   if(p>0){const B=shapes[nx](k,T),e=ease(p);P={x:A.x+(B.x-A.x)*e,y:A.y+(B.y-A.y)*e-Math.sin(Math.PI*e)*10,r:A.r+(turn(A.r,B.r)+360)*e};
-    const key=Math.floor(el/STEP);if(p>.5&&swapped[k]!==key){swapped[k]=key;face(d);}}
-   d.style.transform='translate('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px) rotate('+P.r.toFixed(1)+'deg)';d.style.opacity='1';d.style.zIndex=k+1;d.style.boxShadow='';});};
+  dice.forEach((d,k)=>{const A=shapes[i](k,T);let P={...A,tb:A.tb||0};const p=Math.min(1,Math.max(0,(into-HOLD-k*50)/(MOVE-(N-1)*50)));
+   if(p>0){const B=shapes[nx](k,T),e=ease(p);P={x:A.x+(B.x-A.x)*e,y:A.y+(B.y-A.y)*e-Math.sin(Math.PI*e)*12,r:A.r+turn(A.r,B.r)*e,tb:(()=>{const a=A.tb||0,b=B.tb||0;if(dFix[k].s!==stp){const g=b-a;dFix[k]={s:stp,d:((g%180+270)%180-90)-g};}return a+(b-a+dFix[k].d)*e+180*e;})()};}
+   // keep the tumble continuous across scenes: whenever the raw value jumps (a loop restarts or a scene hands over), absorb the jump into the base
+   let raw=P.tb;if(tbLast[k]!==null){const dj=raw-tbLast[k];if(Math.abs(dj)>60){const snap=Math.round(dj/180)*180;tbBase[k]-=snap;}}tbLast[k]=raw;
+   const tb=raw+tbBase[k],fi=Math.floor((tb+90)/180);if(flips[k]!==null&&fi!==flips[k])face(d);flips[k]=fi;
+   const eff=((tb+90)%180+180)%180-90;
+   d.style.transform='translate('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px) rotate('+P.r.toFixed(1)+'deg) rotateY('+eff.toFixed(1)+'deg)';d.style.opacity='1';d.style.zIndex=k+1;d.style.boxShadow='';});};
  requestAnimationFrame(tick);})();
 const LD=['Reading the field…','Listening to the pattern…','Gathering the threads…','Letting the energies settle…','The cast is speaking…'];let ldI=0,ldTimer=null;
 function loading(on){document.body.classList.toggle('reading-loading',on);document.getElementById('lensSel').disabled=on;loader.hidden=!on;{const vb=document.querySelector('.voicebar');if(vb)vb.hidden=on;}clearInterval(ldTimer);if(on){ldI=0;ldTxt.textContent=LD[0];ldTimer=setInterval(()=>{ldI=(ldI+1)%LD.length;ldTxt.textContent=LD[ldI];},2200);}}
