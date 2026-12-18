@@ -1081,7 +1081,7 @@ export class WebGLDeckRenderer {
       this.sim.setHeroPoses({ inHand: inHandPose, inspect: inspectPose });
     }
 
-    const proj = mat4Perspective(this.fovRad, this.aspect, 0.5, 95);
+    const proj = mat4Perspective(this.fovRad, this.aspect, 1.0, 60);
     const view = mat4LookAt(this.eyePos, this.lookTarget, [0, 1, 0]);
     this.viewProj = mat4Multiply(proj, view);
     this.invViewProj = mat4Invert(this.viewProj);
@@ -1513,13 +1513,21 @@ export class WebGLDeckRenderer {
         ? fanIds[this.sim.hoveredFanIndex]
         : null;
 
-    // Overlapping cards sit only a hair apart, so their depths can tie and the lower card's
-    // art shows through in jagged slivers. Rank cards by height and nudge each higher card
-    // a little further forward in the depth buffer so the upper card always wins.
+    // Overlapping cards sit closely stacked, so rank cards by height with a deterministic
+    // tableOrder tie-breaker and nudge each higher card slightly forward in the depth buffer
+    // so the top card always wins cleanly and never flickers or swaps.
     const zRank = this._zRank || (this._zRank = new Map());
     zRank.clear();
     Array.from(this.sim.bodies.values())
-      .sort((a, b) => (a.z || 0) - (b.z || 0))
+      .sort((a, b) => {
+        const dz = (a.z || 0) - (b.z || 0);
+        if (Math.abs(dz) > 0.004) return dz;
+        const ca = this.model.getCard(a.id);
+        const cb = this.model.getCard(b.id);
+        const dOrd = (ca ? ca.tableOrder || 0 : 0) - (cb ? cb.tableOrder || 0 : 0);
+        if (dOrd !== 0) return dOrd;
+        return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+      })
       .forEach((b, i) => zRank.set(b.id, i));
     gl.enable(gl.POLYGON_OFFSET_FILL);
 
@@ -1631,6 +1639,7 @@ export class WebGLDeckRenderer {
       gl.uniform1f(this.cardLocs.uSpecStrength, this.foilConfig ? 0.56 : 0.34);
       gl.drawArrays(gl.TRIANGLES, this.edgeVertOffset, this.edgeVertCount);
     }
+    gl.disable(gl.POLYGON_OFFSET_FILL);
     gl.polygonOffset(0, 0);
     gl.disable(gl.POLYGON_OFFSET_FILL);
     gl.uniform1f(this.cardLocs.uLinen, 0);

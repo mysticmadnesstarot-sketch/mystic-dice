@@ -17,6 +17,38 @@ function clamp(v, lo, hi) {
   return Math.max(lo, Math.min(hi, v));
 }
 
+/**
+ * Exact 2D Separating Axis Theorem (SAT) overlap test between two rotated cards on the table.
+ * Catches even grazing corner-to-corner overlaps (which a center-distance circle check misses!)
+ * so the higher-tableOrder card always claims being cleanly on top with zero z-fighting.
+ */
+function cardsOverlap2D(ax, ay, aRot, bx, by, bRot, pad = 0.08) {
+  const hw = CARD_W * 0.5 + pad;
+  const hh = CARD_H * 0.5 + pad;
+  const dx = bx - ax;
+  const dy = by - ay;
+  const maxR = Math.hypot(hw, hh) * 2;
+  if (dx * dx + dy * dy > maxR * maxR) return false;
+
+  const ca = Math.cos(aRot), sa = Math.sin(aRot);
+  const cb = Math.cos(bRot), sb = Math.sin(bRot);
+  const axes = [
+    [ca, sa],
+    [-sa, ca],
+    [cb, sb],
+    [-sb, cb],
+  ];
+  for (let k = 0; k < 4; k++) {
+    const ux = axes[k][0];
+    const uy = axes[k][1];
+    const dist = Math.abs(dx * ux + dy * uy);
+    const projA = hw * Math.abs(ca * ux + sa * uy) + hh * Math.abs(-sa * ux + ca * uy);
+    const projB = hw * Math.abs(cb * ux + sb * uy) + hh * Math.abs(-sb * ux + cb * uy);
+    if (dist > projA + projB) return false;
+  }
+  return true;
+}
+
 function lerp(a, b, t) {
   return a + (b - a) * t;
 }
@@ -1929,21 +1961,21 @@ export class DeckPhysicsSim {
       const card = this.model.getCard(id);
       if (!b || !card) continue;
 
-      // Compute physical stack level when overlapping lower table cards (e.g. Celtic Cross 90° cross!)
-      let supportZ = 0.008;
+      // Compute exact physical stack level whenever ANY edge or corner overlaps a lower table card
+      // (catches rotated corner overlaps, Celtic Cross 90° crossings, and dense free-table layouts!)
+      let supportZ = 0.008 + i * 0.0028;
       let overlapsLower = false;
+      const rot = card.tableRotation || 0;
       for (const lower of placedStacks) {
         if (lower.id === this.inspectedCardId) continue;
-        const dx = b.tableX - lower.x;
-        const dy = b.tableY - lower.y;
-        if (Math.hypot(dx, dy) < CARD_H * 0.78) {
-          supportZ = Math.max(supportZ, lower.topZ + CARD_T * 0.65);
+        if (cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot)) {
+          supportZ = Math.max(supportZ, lower.topZ + Math.max(CARD_T * 1.45, 0.022));
           overlapsLower = true;
         }
       }
       const restingZ = supportZ + CARD_T * 0.5;
       b.stackSupportZ = overlapsLower ? supportZ - 0.004 : 0;
-      placedStacks.push({ id, x: b.tableX, y: b.tableY, topZ: restingZ + CARD_T * 0.5 });
+      placedStacks.push({ id, x: b.tableX, y: b.tableY, rot, topZ: restingZ + CARD_T * 0.5 });
 
       // Grounded invisible-hand table flip: one side stays hinged against the velvet cloth
       // while the opposite edge & corner peel upward with realistic cardstock flex before laying down!
