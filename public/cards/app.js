@@ -1487,7 +1487,7 @@ async function initTarotCards() {
         // Stay hidden until the new page has replaced the old one; it then fades its own box in
         boxViewId = id;
         const oldDoc = boxFrame.contentDocument;
-        boxFrame.src = '/?set=' + encodeURIComponent(id) + '&embed=1';
+        boxFrame.src = '/dice?set=' + encodeURIComponent(id) + '&embed=1';
         const t0 = performance.now();
         const wait = () => {
           if (token !== swapToken) return;
@@ -1514,7 +1514,7 @@ async function initTarotCards() {
       t.lift = 0.18;
       syncProps();
       audio.playDrawer(true);
-      const src = '/?set=' + encodeURIComponent(t.id) + '&embed=1';
+      const src = '/dice?set=' + encodeURIComponent(t.id) + '&embed=1';
       if (boxViewId !== t.id) {
         boxViewId = t.id;
         boxFrame.src = src;
@@ -2904,9 +2904,22 @@ async function initTarotCards() {
   let lastTs = performance.now();
   let lastJumperAirCount = 0;
 
+  let boxOpenSince = 0;
   function frame(now) {
     const dt = (now - lastTs) / 1000;
     lastTs = now;
+
+    // A dice box covers the table: once the bare cloth has been drawn, stop rendering the
+    // card table (the canvas keeps its last frame) so the phone isn't running two 3D scenes.
+    if (document.body.classList.contains('box-open')) {
+      if (!boxOpenSince) boxOpenSince = now;
+      if (now - boxOpenSince > 800) {
+        requestAnimationFrame(frame);
+        return;
+      }
+    } else {
+      boxOpenSince = 0;
+    }
 
     sim.step(dt);
     renderer.stepCamera(dt);

@@ -57,13 +57,14 @@ function render() {
   const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
   const newV = tot(sumBy(days, 'new')), back = sumBy(days, 'back'), mins = tot(sumBy(days, 'mins'));
   const BL = { sameday: 'Same day again', day1: 'Next day', week: 'Within a week', month: 'Within a month', later: 'After a month' };
-  let h = '<div class="tiles">' + tile(newV, 'New visitors') + tile(tot(back), 'Returning visits') + tile((sDice + sCards) ? (mins / (sDice + sCards)).toFixed(1) : '0', 'Avg minutes per visit') + tile(sDice, 'Dice visits') + tile(sCards, 'Card visits') + tile(tot(casts), 'Dice casts') + tile(tot(reads), 'Dice readings') + tile(tot(photos), 'Photo readings') + tile(tot(draws), 'Cards drawn') + tile(tot(creads), 'Card readings') + tile(tot(shop), 'Shop clicks') + '</div>';
+  let h = '<div class="tiles">' + tile(newV, 'New visitors') + tile(tot(back), 'Returning visits') + tile(sCards ? (mins / sCards).toFixed(1) : '0', 'Avg minutes per visit') + tile(sCards, 'Table visits') + tile(sDice, 'Visits that opened a dice box') + tile(tot(casts), 'Dice casts') + tile(tot(reads), 'Dice readings') + tile(tot(photos), 'Photo readings') + tile(tot(draws), 'Cards drawn') + tile(tot(creads), 'Card readings') + tile(tot(shop), 'Shop clicks') + '</div>';
   h += '<h2>Returning visitors (time since their first visit)</h2><div class="wrap"><table>' + rows(back, (k) => BL[k] || k) + '</table></div>';
   h += '<h2>Shop clicks by product</h2><div class="wrap"><table>' + rows(shop, nice) + '</table></div>';
+  h += '<h2>Tools picked from the drawer</h2><div class="wrap"><table>' + rows(sumBy(days, 'drawer')) + '</table></div>';
   h += '<h2>Where visits came from (utm_source)</h2><div class="wrap"><table>' + rows(src, (k) => k === 'qr' ? 'qr (insert card)' : k) + '</table></div>';
   h += '<h2>Dice casts by set</h2><div class="wrap"><table>' + rows(casts) + '</table></div>';
   h += '<h2>Cards drawn by deck</h2><div class="wrap"><table>' + rows(draws) + '</table></div>';
-  h += '<h2>By day</h2><div class="wrap"><table><tr><th>Day</th><th>Dice visits</th><th>Card visits</th><th>Casts</th><th>Readings</th><th>Draws</th><th>Card readings</th><th>Shop</th></tr>' +
+  h += '<h2>By day</h2><div class="wrap"><table><tr><th>Day</th><th>Box opens</th><th>Table visits</th><th>Casts</th><th>Readings</th><th>Draws</th><th>Card readings</th><th>Shop</th></tr>' +
     keys.map((k, i) => { const d = days[i], c = (p) => tot(sumBy([d], p)); return `<tr><td>${k}</td><td>${d.sessions.dice || 0}</td><td>${d.sessions.cards || 0}</td><td>${c('cast')}</td><td>${c('reading') + c('photo')}</td><td>${c('draw')}</td><td>${c('cardReading')}</td><td>${c('shop')}</td></tr>`; }).join('') + '</table></div>';
   if (!keys.length) h = '<p>No data yet. Counts start appearing as people use the app.</p>';
   document.getElementById('out').innerHTML = h;

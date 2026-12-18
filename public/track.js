@@ -1,7 +1,11 @@
 // Anonymous usage counts: no cookies, no personal data. One record per browser tab session per page,
 // sent when the page is hidden or every 30s. View totals at /stats.html (owner only).
 (() => {
-  const page = location.pathname.startsWith('/cards') || location.pathname.startsWith('/table') ? 'cards' : 'dice';
+  // The reading table (home page) counts as 'cards'; the dice page opened inside a box counts as 'dice'.
+  // Inside the table the dice page only counts what happens in the box (casts, readings, shop clicks),
+  // never a second visit, new/returning or minutes: the table already counts those.
+  const embed = /[?&]embed=1\b/.test(location.search);
+  const page = embed || /^\/dice/.test(location.pathname) ? 'dice' : 'cards';
   const ss = (() => { try { return window.sessionStorage; } catch { return null; } })();
   const get = (k) => { try { return ss && ss.getItem(k); } catch { return null; } };
   const put = (k, v) => { try { ss && ss.setItem(k, v); } catch {} };
@@ -29,9 +33,9 @@
       else fetch('/api/track', { method: 'POST', body, keepalive: true, headers: { 'content-type': 'application/json' } });
     } catch {}
   }
-  if (!get('mm-v-' + page)) { put('mm-v-' + page, '1'); track('visit', page); }
+  if (!embed && !get('mm-v-' + page)) { put('mm-v-' + page, '1'); track('visit', page); }
   // New vs returning, once per browser session (first-seen date kept on this device).
-  if (!get('mm-rv')) {
+  if (!embed && !get('mm-rv')) {
     put('mm-rv', '1');
     let first = null;
     try { first = localStorage.getItem('mm-first'); } catch {}
@@ -44,7 +48,7 @@
   }
   // Time spent: one tick per full minute the page is on screen.
   let shown = document.visibilityState === 'visible' ? Date.now() : 0, acc = 0;
-  const tick = () => { if (shown) { acc += Date.now() - shown; shown = Date.now(); } while (acc >= 60000) { acc -= 60000; track('mins'); } };
+  const tick = () => { if (embed) return; if (shown) { acc += Date.now() - shown; shown = Date.now(); } while (acc >= 60000) { acc -= 60000; track('mins'); } };
   addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') shown = Date.now(); else { tick(); shown = 0; } });
   setInterval(tick, 15000);
   if (window.matchMedia && matchMedia('(display-mode: standalone)').matches && !get('mm-app')) { put('mm-app', '1'); track('homescreen'); }

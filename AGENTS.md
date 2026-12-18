@@ -18,8 +18,11 @@ A free web app that sells MMTC's physical products: 3D divination dice boxes (Ar
 7. Copy voice: plain, warm, no salesy lines. State MMTC's spiritual beliefs plainly. Never the word "manifestation". Always "maple wood", never just "maple". Marketing opt-in checkbox stays unticked by default.
 
 ## Map
-- `public/index.html` — dice app (three.js r128 + cannon.js). Edit directly.
-- `public/cards/` — card table (own WebGL engine, ES modules). Tests: `/cards/tests/test-runner.html`.
+- `public/index.html` — the HOME PAGE is now the unified reading table (loads `/cards/app.js` + `/table/*`). `/table/` and `/cards/` just redirect to `/`.
+- `public/dice.html` (served at `/dice`) — dice app (three.js r128 + cannon.js). The table opens it inside a box as `/dice?set=<id>&embed=1` (`.embed` class hides its header, tabs, footer; transparent background). Edit directly.
+- `public/cards/` — card engine (own WebGL engine, ES modules). Tests: `/cards/tests/test-runner.html`.
+- `public/table/` — drawer, tools catalog, procedural wood, box art, `dice/<box>.webp` (real dice faces captured from the dice page, one row per die).
+- Launch mode: `const ONE_TOOL = true` in cards/app.js (one tool at a time; a box goes straight to its casting view). Flip to false for mixed decks.
 - `public/track.js` + `/api/track` + `public/stats.html` — anonymous usage counts (owner-only stats page).
 - `netlify/functions/reading.mjs`, `voice.mjs`, `tools/*.src.mjs` — server source. **Run `python3 tools/cf.py` after editing**; it generates `functions/api/*.js` (Cloudflare Pages Functions). Never edit `functions/api/*.js` by hand. If you can't run it (no checkout, e.g. a GitHub-connector session), say so in `HANDOFF.md` and add a TASKS line "run tools/cf.py" so the next AI with a checkout does it before anything goes live.
 - Secrets/vars (names only): `ANTHROPIC_API_KEY`, `GOOGLE_TTS_KEY`, `OWNER_RESET_KEY`, `EXPORT_KEY`, `AI_READINGS_PER_DAY`, `PHOTO_READINGS_PER_DAY`, `READING_MODEL`, `PHOTO_MODEL`, `TTS_VOICE`, `TTS_MONTHLY_CHARS`. KV binding: `STORE`.
