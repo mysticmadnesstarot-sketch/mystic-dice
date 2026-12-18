@@ -1427,8 +1427,14 @@ async function initTarotCards() {
     afterSync = () => {
       if (!BOX_DIRECT) return;
       const box = !deckOnTable && tableTools.find((t) => getToolById(t.id).kind === 'dice-box');
-      if (box) showBoxDirect(box.id);
-      else if (boxView && boxView.classList.contains('is-open')) boxView.classList.remove('is-open');
+      if (box) {
+        renderer.setProps([]); // the cast view is the box; keep the cloth behind it bare
+        showBoxDirect(box.id);
+      }
+      else if (boxView && boxView.classList.contains('is-open')) {
+        boxView.classList.remove('is-open');
+        document.body.classList.remove('box-open');
+      }
     };
     setTimeout(() => afterSync(), 0);
     function showBoxDirect(id) {
@@ -1439,6 +1445,7 @@ async function initTarotCards() {
         boxFrame.src = '/?set=' + encodeURIComponent(id) + '&embed=1';
       }
       boxView.classList.add('is-open');
+      document.body.classList.add('box-open');
     }
     function openBox(t) {
       if (BOX_DIRECT) return showBoxDirect(t.id);

@@ -594,3 +594,6 @@
 #box-view.is-direct .box-view-close { display: none; }
 #box-view.is-direct { transition: opacity 0.3s ease; transform: none; }
 .drawer-handle-row #drawer-handle-label { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* An open box is see-through: the velvet table shows behind it, the card controls don't */
+#box-view iframe { color-scheme: dark; }
+body.box-open main.stage > *:not(canvas) { visibility: hidden !important; }
