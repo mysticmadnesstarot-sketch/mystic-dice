@@ -10,7 +10,8 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=59';
 import { DeckGestureController } from './input/gesture-controller.js?v=59';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=59';
+import { TableDrawerController } from '../table/drawer.js?v=61';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=61';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -681,7 +682,7 @@ async function initTarotCards() {
   let gestures;
   let tableDrawer = null;
 
-  async function switchDeck(deckId, { dropPoint = null, trackDrawer = false } = {}) {
+  async function switchDeck(deckId, { dropPoint = null, tablePoint = null, trackDrawer = false } = {}) {
     const wasHidden = !deckOnTable;
     if (deckId === activeDeckId && deckOnTable) {
       if (dropPoint) {
@@ -714,9 +715,10 @@ async function initTarotCards() {
       renderer.frameSpread(getSpreadById(activeSpreadId));
       gestures.setDeck(model, sim);
 
-      if (dropPoint) {
-        const pt = renderer.screenToTable(dropPoint.clientX, dropPoint.clientY, 0.2);
-        sim.triggerDeckDropIn(pt.x, pt.y);
+      const landAt = tablePoint || (dropPoint ? renderer.screenToTable(dropPoint.clientX, dropPoint.clientY, 0.2) : null);
+      if (landAt && tableDrawer && sim.setDeckHome) sim.setDeckHome(landAt.x, landAt.y, false);
+      if (landAt) {
+        sim.triggerDeckDropIn(landAt.x, landAt.y);
       } else {
         sim.triggerDeckDropIn();
       }
@@ -726,7 +728,7 @@ async function initTarotCards() {
       window.__CARD_ENGINE__.model = model;
       window.__CARD_ENGINE__.sim = sim;
 
-      if (tableDrawer) tableDrawer.setActiveDeck(activeDeckId);
+      if (tableDrawer) syncProps();
       if (trackDrawer && window.mmTrack) {
         window.mmTrack('drawer', deckId);
       }
@@ -758,7 +760,7 @@ async function initTarotCards() {
     audio.playDeckPickOrSet(true);
     if (tableDrawer) {
       tableDrawer.updatePutAwayDropZone(false);
-      tableDrawer.setActiveDeck(null);
+      syncProps();
     }
     updateHud();
   }
@@ -766,6 +768,28 @@ async function initTarotCards() {
   const actions = {
     switchDeck,
     putAwayDeck,
+
+    // Unified table: press & hold the live deck to carry it somewhere else on the cloth
+    beginDeckMove() {
+      audio.playDeckPickOrSet(false);
+    },
+    moveDeck(clientX, clientY) {
+      const pt = renderer.screenToTable(clientX, clientY, 0);
+      if (pt && sim.setDeckHome) sim.setDeckHome(pt.x, pt.y, true);
+      if (tableDrawer) tableDrawer.updatePutAwayDropZone(true, clientY);
+    },
+    endDeckMove(_clientX, clientY) {
+      if (tableDrawer) {
+        const away = tableDrawer.isInPutAwayZone(clientY);
+        tableDrawer.updatePutAwayDropZone(false);
+        if (away) {
+          putAwayTool(activeDeckId);
+          return;
+        }
+      }
+      audio.playCardLand(false);
+      saveTools();
+    },
 
     onDeckDrawerDragMove(_clientX, clientY) {
       if (!tableDrawer) return;
@@ -1155,8 +1179,120 @@ async function initTarotCards() {
     deckSelect.addEventListener('change', () => switchDeck(deckSelect.value));
   }
 
-  // Initialize Unified Table pull-down drawer if present on the page
+  // ===== Unified table: wooden drawer + any number of tools resting on the cloth =====
+  // The live deck (shuffle/draw) is `sim`; other decks rest as closed stacks and dice boxes sit
+  // closed, both drawn as props. Tap a resting deck to make it the live one.
   const drawerEl = document.getElementById('tool-drawer');
+  const TOOLS_KEY = 'mm_table_tools_v1';
+  let tableTools = []; // [{ id, x, y, lift }]
+  const canvasEl = renderer.canvas;
+
+  function liveDeckIds() {
+    return deckOnTable ? [activeDeckId] : [];
+  }
+  function propFor(t) {
+    const tool = getToolById(t.id);
+    const sz = getToolWorldSize(tool);
+    const isDeck = tool.kind === 'deck';
+    return {
+      id: t.id,
+      kind: isDeck ? 'deck-stack' : 'dice-box',
+      x: t.x,
+      y: t.y,
+      rot: t.rot || 0,
+      lift: t.lift || 0,
+      w: sz.w,
+      h: sz.h,
+      d: isDeck ? Math.max(0.36, (tool.dimensionsMm.depth || 26) * 0.02) : sz.d,
+      lidUrl: isDeck ? tool.thumbUrl : null,
+      edgeHex: tool.edgeColor,
+      highlight: t.lift ? 0.25 : 0,
+    };
+  }
+  function syncProps() {
+    renderer.setProps(tableTools.map(propFor));
+    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds()]);
+  }
+  function saveTools() {
+    try {
+      const home = deckOnTable && sim.getDeckHome ? sim.getDeckHome() : null;
+      window.localStorage.setItem(TOOLS_KEY, JSON.stringify({ live: deckOnTable ? activeDeckId : null, livePos: home, tools: tableTools.map(({ id, x, y }) => ({ id, x, y })) }));
+    } catch (_) {}
+  }
+  function occupied() {
+    const out = tableTools.map((t) => ({ id: t.id, x: t.x, y: t.y }));
+    if (deckOnTable && sim.getDeckHome) {
+      const h = sim.getDeckHome();
+      out.push({ id: activeDeckId, x: h.x, y: h.y });
+    }
+    return out;
+  }
+  // Keep a tool fully on the visible cloth
+  function clampToCloth(id, x, y) {
+    const ts = sim.tableSurface || sim.bounds;
+    const sz = getToolWorldSize(getToolById(id));
+    if (!ts) return { x, y };
+    const minX = ts.minX + sz.w * 0.5 + 0.05, maxX = ts.maxX - sz.w * 0.5 - 0.05;
+    const minY = ts.minY + sz.h * 0.5 + 0.05, maxY = ts.maxY - sz.h * 0.5 - 0.05;
+    return {
+      x: minX > maxX ? (ts.minX + ts.maxX) / 2 : Math.min(maxX, Math.max(minX, x)),
+      y: minY > maxY ? (ts.minY + ts.maxY) / 2 : Math.min(maxY, Math.max(minY, y)),
+    };
+  }
+  function tablePointFor(id, opts) {
+    if (opts && typeof opts.clientX === 'number') {
+      const p = renderer.screenToTable(opts.clientX, opts.clientY, 0);
+      if (p) return clampToCloth(id, p.x, p.y);
+    }
+    const spot = findOpenTableSpot(id, occupied());
+    return clampToCloth(id, spot.x, spot.y);
+  }
+  function isOut(id) {
+    return tableTools.some((t) => t.id === id) || (deckOnTable && activeDeckId === id);
+  }
+
+  async function makeDeckLive(id, at) {
+    // The current live deck goes back to resting as a closed stack where it sat.
+    if (deckOnTable && activeDeckId !== id && sim.getDeckHome) {
+      const h = sim.getDeckHome();
+      tableTools.push({ id: activeDeckId, x: h.x, y: h.y });
+    }
+    tableTools = tableTools.filter((t) => t.id !== id);
+    await switchDeck(id, { tablePoint: at, trackDrawer: false });
+    syncProps();
+    saveTools();
+  }
+
+  function placeTool(id, opts) {
+    if (isOut(id)) {
+      putAwayTool(id);
+      return;
+    }
+    const tool = getToolById(id);
+    if (!tool) return;
+    const at = tablePointFor(id, opts);
+    if (window.mmTrack) window.mmTrack('drawer', id);
+    if (tool.kind === 'deck' && !deckOnTable) {
+      makeDeckLive(id, at);
+      return;
+    }
+    tableTools.push({ id, x: at.x, y: at.y });
+    audio.playWoodSet(tool.kind !== 'deck');
+    syncProps();
+    saveTools();
+  }
+
+  function putAwayTool(id) {
+    if (deckOnTable && activeDeckId === id) {
+      putAwayDeck();
+    } else {
+      tableTools = tableTools.filter((t) => t.id !== id);
+      audio.playWoodSet(false);
+    }
+    syncProps();
+    saveTools();
+  }
+
   if (drawerEl) {
     tableDrawer = new TableDrawerController({
       headerEl: document.querySelector('.sitebar'),
@@ -1167,13 +1303,133 @@ async function initTarotCards() {
       ghostEl: document.getElementById('drawer-drag-ghost'),
       dropZoneEl: document.getElementById('drawer-drop-zone'),
       emptyPromptEl: document.getElementById('empty-table-prompt'),
-      onPlaceDeck: (deckId, opts) => {
-        const dropPoint = opts && opts.via === 'drag' ? opts : null;
-        switchDeck(deckId, { dropPoint, trackDrawer: true });
-      },
-      onPutAwayDeck: () => putAwayDeck(),
+      onPlaceTool: (id, opts) => placeTool(id, opts && opts.via === 'drag' ? opts : null),
+      onPutAwayDeck: () => putAwayTool(activeDeckId),
     });
-    tableDrawer.setActiveDeck(deckOnTable ? activeDeckId : null);
+
+    // Drawer sounds + the handle's "pull me" glow until it's been opened once
+    const handleEl = document.getElementById('drawer-handle');
+    const origOpen = tableDrawer.open.bind(tableDrawer);
+    const origClose = tableDrawer.close.bind(tableDrawer);
+    tableDrawer.open = () => {
+      if (!tableDrawer.isOpen) audio.playDrawer(true);
+      try { window.localStorage.setItem('mm_drawer_opened', '1'); } catch (_) {}
+      if (handleEl) handleEl.classList.remove('is-inviting');
+      origOpen();
+    };
+    tableDrawer.close = () => {
+      if (tableDrawer.isOpen) audio.playDrawer(false);
+      origClose();
+    };
+    try {
+      if (handleEl && !window.localStorage.getItem('mm_drawer_opened')) handleEl.classList.add('is-inviting');
+    } catch (_) {}
+
+    // Restore the table (or first visit: Pocket deck live + Tarot Dice box beside it)
+    let saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem(TOOLS_KEY) || 'null'); } catch (_) {}
+    const qp = new URLSearchParams(window.location.search);
+    if (saved && Array.isArray(saved.tools)) {
+      tableTools = saved.tools.filter((t) => getToolById(t.id) && t.id !== activeDeckId).map((t) => ({ ...t, ...clampToCloth(t.id, t.x, t.y) }));
+      if (saved.livePos && deckOnTable && sim.setDeckHome) sim.setDeckHome(saved.livePos.x, saved.livePos.y, true);
+    } else {
+      const defaults = getDefaultTableTools();
+      tableTools = defaults.filter((d) => getToolById(d.id) && getToolById(d.id).kind !== 'deck').map((t) => ({ ...t, ...clampToCloth(t.id, t.x, t.y) }));
+      const deckSpot = defaults.find((d) => d.id === activeDeckId);
+      if (deckSpot && deckOnTable && sim.setDeckHome) sim.setDeckHome(deckSpot.x, deckSpot.y, true);
+    }
+    // A link about a dice box (?set=, the QR insert, ?box) makes sure that box is out.
+    const setParam = qp.get('set');
+    if (setParam && getToolById(setParam) && !isOut(setParam)) {
+      const at = findOpenTableSpot(setParam, occupied());
+      tableTools.push({ id: setParam, x: at.x, y: at.y });
+    }
+    syncProps();
+    saveTools();
+
+    // Press & hold (or drag) a resting tool to move it; tap a resting deck to bring it to life;
+    // knock twice on a box lid.
+    let press = null;
+    let lastBoxTap = { id: null, t: 0 };
+    const hitProp = (cx, cy) => {
+      for (let i = tableTools.length - 1; i >= 0; i--) {
+        const t = tableTools[i];
+        const p = propFor(t);
+        const pt = renderer.screenToTable(cx, cy, p.d);
+        if (pt && Math.abs(pt.x - t.x) <= p.w * 0.5 && Math.abs(pt.y - t.y) <= p.h * 0.5) return { t, pt };
+      }
+      return null;
+    };
+    const beginMove = () => {
+      if (!press || press.moving) return;
+      press.moving = true;
+      press.t.lift = 0.42;
+      audio.playWoodSet(false);
+      try { if (navigator.vibrate) navigator.vibrate(14); } catch (_) {}
+      // Move it to the top of the pile while carried
+      tableTools = tableTools.filter((x) => x !== press.t).concat(press.t);
+      syncProps();
+    };
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target !== canvasEl || !e.isPrimary) return;
+      const hit = hitProp(e.clientX, e.clientY);
+      if (!hit) return;
+      e.stopPropagation();
+      press = { t: hit.t, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: hit.pt.x - hit.t.x, oy: hit.pt.y - hit.t.y, moving: false, timer: setTimeout(beginMove, 300) };
+    }, true);
+    window.addEventListener('pointermove', (e) => {
+      if (!press || e.pointerId !== press.pid) return;
+      e.stopPropagation();
+      if (!press.moving && Math.hypot(e.clientX - press.sx, e.clientY - press.sy) > 10) {
+        clearTimeout(press.timer);
+        beginMove();
+      }
+      if (press.moving) {
+        const pt = renderer.screenToTable(e.clientX, e.clientY, 0);
+        if (pt) {
+          const c = clampToCloth(press.t.id, pt.x - press.ox, pt.y - press.oy);
+          press.t.x = c.x;
+          press.t.y = c.y;
+          syncProps();
+        }
+        if (tableDrawer) tableDrawer.updatePutAwayDropZone(true, e.clientY);
+      }
+    }, true);
+    const endPress = (e) => {
+      if (!press || e.pointerId !== press.pid) return;
+      e.stopPropagation();
+      clearTimeout(press.timer);
+      const st = press;
+      press = null;
+      if (st.moving) {
+        st.t.lift = 0;
+        if (tableDrawer && tableDrawer.isInPutAwayZone(e.clientY)) {
+          tableDrawer.updatePutAwayDropZone(false);
+          putAwayTool(st.t.id);
+          return;
+        }
+        if (tableDrawer) tableDrawer.updatePutAwayDropZone(false);
+        audio.playWoodSet(getToolById(st.t.id).kind !== 'deck');
+        syncProps();
+        saveTools();
+        return;
+      }
+      const tool = getToolById(st.t.id);
+      if (tool.kind === 'deck') {
+        makeDeckLive(tool.id, { x: st.t.x, y: st.t.y });
+        return;
+      }
+      const now = performance.now();
+      if (lastBoxTap.id === tool.id && now - lastBoxTap.t < 420) {
+        audio.playKnock();
+        lastBoxTap = { id: null, t: 0 };
+        return;
+      }
+      lastBoxTap = { id: tool.id, t: now };
+      showToast(`${tool.label}: opening the box comes next. Hold to move it.`, 2200);
+    };
+    window.addEventListener('pointerup', endPress, true);
+    window.addEventListener('pointercancel', endPress, true);
   }
 
   function bindHoldTrayFab({ buttonEl, trayName, trayEl, holdMs = 190, allowHold = () => true, onQuickTap }) {

@@ -1,4 +1,5 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=59';
+import { TABLE_TOOLS } from './tools.js?v=61';
+import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=61';
 
 /**
  * Top pull-down tool drawer for the unified table.
@@ -24,6 +25,8 @@ export class TableDrawerController {
     emptyPromptEl,
     onPlaceDeck,
     onPutAwayDeck,
+    onPlaceTool,
+    onPutAwayTool,
   }) {
     this.headerEl = headerEl;
     this.handleEl = handleEl;
@@ -33,12 +36,15 @@ export class TableDrawerController {
     this.ghostEl = ghostEl;
     this.dropZoneEl = dropZoneEl;
     this.emptyPromptEl = emptyPromptEl;
-    this.onPlaceDeck = onPlaceDeck;
+    this.onPlaceDeck = onPlaceTool || onPlaceDeck;
     this.onPutAwayDeck = onPutAwayDeck;
+    this.onPutAwayTool = onPutAwayTool;
+    this.onTable = new Set();
 
     this.isOpen = false;
     this.activeDeckId = null;
-    this.items = DECK_CATALOG.filter((d) => !d.hiddenInDrawer);
+    this.items = TABLE_TOOLS;
+    this._applyWood();
 
     this._renderShelf();
     this._bindEvents();
@@ -46,6 +52,26 @@ export class TableDrawerController {
 
   getHeaderBottom() {
     return this.headerEl ? this.headerEl.getBoundingClientRect().bottom : 56;
+  }
+
+  /** Which tools are out on the table: their cubbies show empty. */
+  setOnTable(ids) {
+    this.onTable = new Set(ids || []);
+    for (const tile of this.shelfEl.querySelectorAll('.drawer-item')) {
+      const out = this.onTable.has(tile.dataset.deckId);
+      tile.classList.toggle('is-out', out);
+      tile.setAttribute('aria-label', `${tile.dataset.label}${out ? ', on the table' : ''}`);
+    }
+    if (this.emptyPromptEl) this.emptyPromptEl.hidden = this.onTable.size > 0;
+  }
+
+  _applyWood() {
+    try {
+      const w = getDrawerWoodUrls();
+      this.drawerEl.style.setProperty('--wood-tray', `url(${w.tray})`);
+      this.drawerEl.style.setProperty('--wood-front', `url(${w.front})`);
+      this.drawerEl.style.setProperty('--wood-well', `url(${w.well})`);
+    } catch (_) {}
   }
 
   setActiveDeck(deckId) {
@@ -106,29 +132,70 @@ export class TableDrawerController {
   }
 
   _renderShelf() {
+    // A fitted wooden tray: every tool sits in a cubby cut to its real size (mm).
     this.shelfEl.innerHTML = '';
-    for (const item of this.items) {
-      const tile = document.createElement('div');
-      tile.className = 'drawer-item';
-      tile.dataset.deckId = item.id;
-      tile.setAttribute('role', 'button');
-      tile.setAttribute('tabindex', '0');
-      tile.setAttribute('aria-label', `${item.label}, ${item.subtitle || 'tarot deck'}`);
-
-      tile.innerHTML = `
-        <div class="drawer-deck-wrap">
-          <div class="drawer-deck-stack" style="--deck-ar:${(item.aspect || 70 / 120).toFixed(4)};--deck-edge:${item.edgeColor || '#d5c1a0'}">
-            <img src="${item.thumbUrl}" alt="" loading="lazy" decoding="async" draggable="false" />
+    const rows = [
+      { key: 'decks', label: 'Decks' },
+      { key: 'boxes', label: 'Dice boxes' },
+    ];
+    const avail = Math.min(560, Math.max(280, (window.innerWidth || 375) - 40));
+    const boxRowMm = 3 * 160 + 2 * 10;
+    const pxPerMm = Math.min(0.9, (avail - 24) / boxRowMm);
+    this.shelfEl.style.setProperty('--px-mm', pxPerMm.toFixed(4));
+    for (const row of rows) {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'drawer-row';
+      rowEl.dataset.row = row.key;
+      for (const item of this.items.filter((t) => t.row === row.key)) {
+        const dm = item.dimensionsMm;
+        const w = Math.round(dm.width * pxPerMm);
+        const h = Math.round(dm.height * pxPerMm);
+        const tile = document.createElement('div');
+        tile.className = 'drawer-item cubby';
+        tile.dataset.deckId = item.id;
+        tile.dataset.kind = item.kind;
+        tile.dataset.label = item.label;
+        tile.setAttribute('role', 'button');
+        tile.setAttribute('tabindex', '0');
+        tile.setAttribute('aria-label', item.label);
+        tile.innerHTML = `
+          <div class="cubby-well" style="width:${w + 8}px;height:${h + 8}px">
+            <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}" style="width:${w}px;height:${h}px;--deck-edge:${item.edgeColor || '#6b4524'}"></div>
           </div>
-        </div>
-        <div class="drawer-item-title">${item.shortLabel || item.label}</div>
-        <div class="drawer-item-sub">${item.subtitle || ''}</div>
-        <button type="button" class="drawer-item-status" data-action="put-away" hidden aria-label="Put ${item.label} away">On table · Put away</button>
-      `;
-
-      this._bindItemInteractions(tile, item);
-      this.shelfEl.appendChild(tile);
+          <div class="drawer-item-title">${item.shortLabel || item.label}</div>`;
+        const tool = tile.querySelector('.cubby-tool');
+        tool.appendChild(this._toolFace(item, w, h));
+        this._bindItemInteractions(tile, item);
+        rowEl.appendChild(tile);
+      }
+      this.shelfEl.appendChild(rowEl);
     }
+    this.setOnTable([...this.onTable]);
+  }
+
+  /** The face you see in the cubby: deck back, or the box lid art. */
+  _toolFace(item, w, h) {
+    if (item.kind === 'deck') {
+      const img = document.createElement('img');
+      img.src = item.thumbUrl;
+      img.alt = '';
+      img.draggable = false;
+      img.decoding = 'async';
+      return img;
+    }
+    const c = document.createElement('canvas');
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const paint = () => {
+      try {
+        const art = getDiceBoxCanvases(item.id);
+        c.getContext('2d').drawImage(art.lidCanvas, 0, 0, c.width, c.height);
+      } catch (_) {}
+    };
+    paint();
+    try { getDiceBoxCanvases(item.id).onUpdate(paint); } catch (_) {}
+    return c;
   }
 
   _bindItemInteractions(tile, item) {
@@ -170,11 +237,12 @@ export class TableDrawerController {
           dragState.draggingOut = true;
           this.drawerEl.classList.add('is-dragging-out');
           if (this.ghostEl) {
-            this.ghostEl.innerHTML = `
-              <div class="drawer-deck-stack" style="--deck-ar:${(item.aspect || 70 / 120).toFixed(4)};--deck-edge:${item.edgeColor || '#d5c1a0'}">
-                <img src="${item.thumbUrl}" alt="" draggable="false" />
-              </div>
-            `;
+            const gw0 = item.kind === 'deck' ? 66 : 150;
+            const gh0 = Math.round(gw0 * (item.dimensionsMm.height / item.dimensionsMm.width));
+            this.ghostEl.innerHTML = `<div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'} is-ghost" style="width:${gw0}px;height:${gh0}px;--deck-edge:${item.edgeColor || '#6b4524'}"></div>`;
+            this.ghostEl.firstChild.appendChild(this._toolFace(item, gw0, gh0));
+            this.ghostEl.dataset.w = gw0;
+            this.ghostEl.dataset.h = gh0;
             this.ghostEl.hidden = false;
           }
           try {
@@ -185,8 +253,8 @@ export class TableDrawerController {
 
       if (dragState.draggingOut && this.ghostEl) {
         e.preventDefault();
-        const gw = 112 * (item.aspect || 70 / 120);
-        const gh = 112;
+        const gw = Number(this.ghostEl.dataset.w) || 66;
+        const gh = Number(this.ghostEl.dataset.h) || 92;
         this.ghostEl.style.transform = `translate3d(${Math.round(e.clientX - gw * 0.5)}px, ${Math.round(e.clientY - gh * 0.5)}px, 0)`;
       }
     };

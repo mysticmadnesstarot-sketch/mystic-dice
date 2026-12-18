@@ -363,6 +363,14 @@ export class DeckGestureController {
       if (canLiveCut) {
         this._clearHoldCutTimer();
         this.holdCutTimer = setTimeout(() => {
+          if (this.gesture && this.gesture.kind === 'table-deck-pending' && typeof this.actions.beginDeckMove === 'function') {
+            // Unified table: press & hold picks up the whole deck to move it (Matthew's call).
+            this.gesture.kind = 'deck-move';
+            this.actions.beginDeckMove(this.gesture.lastX, this.gesture.lastY);
+            try { if (navigator.vibrate) navigator.vibrate(14); } catch {}
+            this.canvas.style.cursor = 'grabbing';
+            return;
+          }
           if (this.gesture && this.gesture.kind === 'table-deck-pending') {
             this.gesture.kind = 'live-depth-cut';
             this.gesture.cutStartX = this.gesture.lastX;
@@ -571,6 +579,12 @@ export class DeckGestureController {
         this.actions.onDeckDrawerDragMove(e.clientX, e.clientY);
       }
       this.canvas.style.cursor = 'grabbing';
+      return;
+    }
+
+    if (g.kind === 'deck-move') {
+      e.preventDefault && e.preventDefault();
+      this.actions.moveDeck(e.clientX, e.clientY);
       return;
     }
 
@@ -1238,6 +1252,13 @@ export class DeckGestureController {
       if (typeof this.actions.onDeckDrawerDragEnd === 'function') {
         this.actions.onDeckDrawerDragEnd(e.clientX, e.clientY);
       }
+      return;
+    }
+
+    if (g.kind === 'deck-move') {
+      this.actions.endDeckMove(e.clientX, e.clientY);
+      this.canvas.style.cursor = '';
+      this.gesture = null;
       return;
     }
 

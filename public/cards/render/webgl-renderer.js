@@ -565,6 +565,64 @@ export class WebGLDeckRenderer {
   }
 
   /**
+   * Table props: closed dice boxes and resting (not live) deck stacks.
+   * Each: { id, kind: 'dice-box'|'deck-stack', x, y, rot, lift, w, h, d, lidUrl?, edgeHex? }
+   */
+  setProps(props) {
+    this.props = Array.isArray(props) ? props : [];
+  }
+
+  _propTextures(p) {
+    if (!this.propTex) this.propTex = new Map();
+    if (p.kind === 'dice-box') return this._ensureDiceBoxTextures(p.id);
+    let e = this.propTex.get(p.id);
+    if (e) return e;
+    const hex = String(p.edgeHex || '#d9c9a8').replace('#', '');
+    const n = parseInt(hex.length === 3 ? hex.split('').map((c) => c + c).join('') : hex, 16) || 0xd9c9a8;
+    e = { lidTex: this._createSolid1x1Texture(40, 34, 48, 255), wallTex: this._createSolid1x1Texture((n >> 16) & 255, (n >> 8) & 255, n & 255, 255) };
+    if (p.lidUrl) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => this._uploadImageToTexture(e.lidTex, img);
+      img.src = p.lidUrl;
+    }
+    this.propTex.set(p.id, e);
+    return e;
+  }
+
+  _drawProps() {
+    const props = this.props || [];
+    if (!props.length || !this.boxVbo) return;
+    const gl = this.gl;
+    gl.useProgram(this.cardProg);
+    this._bindCardAttributes(this.boxVbo);
+    gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
+    gl.uniform1f(this.cardLocs.uBend, 0);
+    gl.uniform1f(this.cardLocs.uBendX, 0);
+    gl.uniform1f(this.cardLocs.uTwist, 0);
+    gl.uniform1f(this.cardLocs.uLinen, 0);
+    gl.uniform1f(this.cardLocs.uUseTex, 1);
+    gl.uniform1f(this.cardLocs.uHasFoil, 0);
+    gl.uniform1f(this.cardLocs.uHasSpotUv, 0);
+    gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1i(this.cardLocs.uTex, 0);
+    const m = this.propModelMat || (this.propModelMat = new Float32Array(16));
+    for (const p of props) {
+      const tex = this._propTextures(p);
+      const lift = p.lift || 0;
+      buildBoxModelMatrix(p.x, p.y, p.d * 0.5 + lift, 0, 0, p.rot || 0, p.w, p.h, p.d, m);
+      gl.uniformMatrix4fv(this.cardLocs.uModel, false, m);
+      gl.uniform1f(this.cardLocs.uHighlight, p.highlight || 0);
+      gl.uniform1f(this.cardLocs.uSpecStrength, p.kind === 'dice-box' ? 0.12 : 0.05);
+      gl.bindTexture(gl.TEXTURE_2D, tex.wallTex);
+      gl.drawArrays(gl.TRIANGLES, this.boxWallOffset, this.boxWallCount);
+      gl.bindTexture(gl.TEXTURE_2D, tex.lidTex);
+      gl.drawArrays(gl.TRIANGLES, this.boxLidOffset, this.boxLidCount);
+    }
+  }
+
+  /**
    * Registers all decks currently out on the unified table (0, 1, 2, or 3+ simultaneously).
    * Each deck lazily allocates its own VBO (matching its physical stock size) and texture bundle
    * the first time it is placed on the cloth.
@@ -1643,8 +1701,20 @@ export class WebGLDeckRenderer {
     gl.uniform1i(this.cardLocs.uTex, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-    // Empty candlelit table when no deck is currently placed out
+    // No live deck out: still draw the table props (boxes, resting decks) with their shadows
     if (!this.deckVisible) {
+      gl.depthMask(false);
+      gl.useProgram(this.shadowProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
+      gl.enableVertexAttribArray(this.shadowLocs.aPos);
+      gl.vertexAttribPointer(this.shadowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniformMatrix4fv(this.shadowLocs.uViewProj, false, this.viewProj);
+      for (const p of this.props || []) {
+        const lift = p.lift || 0;
+        this._drawShadowQuad(p.x, p.y, p.d * 0.6 + lift, p.rot || 0, p.w * 1.04, p.h * 1.04, lift > 0.05 ? 0.38 : 0.55);
+      }
+      gl.depthMask(true);
+      this._drawProps();
       return;
     }
 
@@ -1684,8 +1754,14 @@ export class WebGLDeckRenderer {
     gl.vertexAttribPointer(this.shadowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
     gl.uniformMatrix4fv(this.shadowLocs.uViewProj, false, this.viewProj);
 
+    // Grounded shadows for table props (dice boxes, resting decks)
+    for (const p of this.props || []) {
+      const lift = p.lift || 0;
+      this._drawShadowQuad(p.x, p.y, p.d * 0.6 + lift, p.rot || 0, p.w * 1.04, p.h * 1.04, lift > 0.05 ? 0.38 : 0.55);
+    }
+
     // Grounded stack shadows for main deck & cut pile
-    if (this.model.deckIds.length > 0) {
+    if (this.deckVisible && this.model.deckIds.length > 0) {
       const topDeckBody = this.sim.bodies.get(this.model.deckIds[this.model.deckIds.length - 1]);
       const botDeckBody = this.sim.bodies.get(this.model.deckIds[0]);
       if (botDeckBody && topDeckBody) {
@@ -1888,6 +1964,8 @@ export class WebGLDeckRenderer {
     gl.polygonOffset(0, 0);
     gl.disable(gl.POLYGON_OFFSET_FILL);
     gl.uniform1f(this.cardLocs.uLinen, 0);
+
+    this._drawProps();
 
     // 4. Cast crisp soft contact shadows ON TOP of lower stacked cards (Celtic Cross / clarifiers!)
     let hasStackedShadow = false;

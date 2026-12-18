@@ -118,8 +118,8 @@ export function getToolWorldSize(tool) {
  */
 export function getDefaultTableTools() {
   return [
-    { id: 'jtow-pocket', x: -1.65, y: 2.05 },
-    { id: 'tarot', x: 1.32, y: 2.05 },
+    { id: 'jtow-pocket', x: -1.75, y: 2.15 },
+    { id: 'tarot', x: 0.75, y: 2.15 },
   ];
 }
 

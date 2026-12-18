@@ -112,6 +112,25 @@ export class CardAudioEngine {
     osc.stop(t0 + duration + 0.01);
   }
 
+  // Wooden drawer sliding open/shut, ending in a soft thunk
+  playDrawer(open = true) {
+    this._playFilteredNoise({ duration: 0.42, freqStart: open ? 520 : 700, freqEnd: open ? 260 : 380, q: 0.9, gain: 0.07, filterType: 'lowpass' });
+    this._playSoftThud({ when: 0.4, freq: 120, gain: 0.11, duration: 0.11 });
+    this._playFilteredNoise({ when: 0.4, duration: 0.05, freqStart: 900, freqEnd: 600, q: 1.2, gain: 0.05 });
+  }
+
+  // A wooden box (or deck) set down on the cloth / picked up
+  playWoodSet(heavy = true) {
+    this._playSoftThud({ freq: heavy ? 95 : 150, gain: heavy ? 0.13 : 0.07, duration: heavy ? 0.13 : 0.07 });
+    this._playFilteredNoise({ duration: 0.06, freqStart: 1100, freqEnd: 700, q: 1.4, gain: heavy ? 0.06 : 0.04 });
+  }
+
+  // Two quick knocks on a box lid
+  playKnock() {
+    this._playSoftThud({ freq: 210, gain: 0.12, duration: 0.07 });
+    this._playSoftThud({ when: 0.16, freq: 200, gain: 0.11, duration: 0.07 });
+  }
+
   playCardSlide(intensity = 0.6) {
     if (!this.unlock()) return;
     const g = 0.05 + intensity * 0.05;
