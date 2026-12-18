@@ -62,6 +62,7 @@ export const TABLE_TOOLS = [
   },
   {
     id: 'tarot',
+    addedOn: '2026-12-17', // drawer shows a "New" tag for 45 days
     kind: 'dice-box',
     row: 'boxes',
     label: 'Tarot Dice',
