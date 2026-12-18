@@ -450,54 +450,56 @@ async function initTarotCards() {
   }
 
 
-  // Reading loader: three face-down cards circle slowly; every so often two trade places,
-  // sailing up and over the middle with a full turn and a flare of light (cosmic, never squashed)
+  // Reading loader: three face-down cards build a little card tower, hold it, open into a fan that sways,
+  // then gather back into a stack as the top card turns over the others, and begin again. Smooth, never squashed.
   (() => {
     const ld = document.getElementById('ldCards');
     if (!ld) return;
     const cards = [...ld.querySelectorAll('i')];
-    const N = cards.length;
-    const st = cards.map((el, k) => ({ el, ph: (k / N) * Math.PI * 2 }));
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const W = 34, H = W / 0.583;
+    const peak = -(H / 2) * Math.cos((16 * Math.PI) / 180);
+    const fan = (deg) => { const a = (deg * Math.PI) / 180, R = H / 2 + 12; return { x: R * Math.sin(a), y: R - R * Math.cos(a), r: deg }; };
+    const STACK = [{ x: -1, y: 1, r: -2 }, { x: 1, y: 0, r: 1 }, { x: 0, y: -1, r: 0 }];
+    const TOWER = [{ x: -10, y: 0, r: 16 }, { x: 10, y: 0, r: -16 }, { x: 0, y: peak - W / 2, r: 90 }];
+    const FAN = [fan(-24), fan(24), fan(0)];
+    const FANSWAY = [fan(-30), fan(18), fan(-6)];
+    // [time ms, pose per card]; each card moves on its own time so the tower builds one card at a time
+    const TL = [
+      [0, [STACK[0], STACK[1], STACK[2]]],
+      [650, [TOWER[0], STACK[1], STACK[2]]],
+      [1300, [TOWER[0], TOWER[1], STACK[2]]],
+      [2050, [TOWER[0], TOWER[1], TOWER[2]]],
+      [3100, [TOWER[0], TOWER[1], TOWER[2]]],
+      [3800, [FAN[0], FAN[1], FAN[2]]],
+      [4500, [FANSWAY[0], FANSWAY[1], FANSWAY[2]]],
+      [5200, [FAN[0], FAN[1], FAN[2]]],
+      [5900, [STACK[0], STACK[1], { x: 0, y: -1, r: 360 }]],
+      [6400, [STACK[0], STACK[1], { x: 0, y: -1, r: 360 }]],
+    ];
+    const LOOP = 6400;
     const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
-    const at = (ph, T) => { const a = ph + T * ((Math.PI * 2) / 8); return { x: Math.cos(a) * 36, d: Math.sin(a) }; };
-    let swap = null;
-    let nextSwap = 1000;
+    cards.forEach((el) => { el.style.width = W + 'px'; el.style.marginLeft = -W / 2 + 'px'; el.style.transformOrigin = '50% 50%'; el.style.bottom = '14px'; });
+    let t0 = null;
     const tick = (t) => {
       requestAnimationFrame(tick);
-      if (!ld.offsetParent) return;
-      const T = still ? 0 : t / 1000;
-      if (!still && !swap && t > nextSwap) {
-        const i = Math.floor(Math.random() * N);
-        swap = { i, j: (i + 1 + Math.floor(Math.random() * (N - 1))) % N, t0: t, dur: 1300 };
-      }
-      const p = swap ? Math.min(1, (t - swap.t0) / swap.dur) : 0;
-      st.forEach((c, k) => {
-        const A = at(c.ph, T);
-        let x = A.x, depth = A.d, lift = 0, extra = 0, glow = 0;
-        if (swap && (k === swap.i || k === swap.j)) {
-          const o = st[k === swap.i ? swap.j : swap.i];
-          const B = at(o.ph, T);
-          const e = ease(p);
-          x = A.x + (B.x - A.x) * e;
-          depth = A.d + (B.d - A.d) * e;
-          lift = Math.sin(Math.PI * p) * (k === swap.i ? 30 : 16);
-          extra = (k === swap.i ? 360 : -360) * e;
-          glow = Math.sin(Math.PI * p);
-        }
-        const y = depth * 8 + Math.sin(T * 1.1 + k * 2) * 3 - 6 - lift;
-        const sc = 0.8 + (depth + 1) * 0.13 + glow * 0.18;
-        const r = Math.cos((c.ph + T * ((Math.PI * 2) / 8))) * 12 + extra;
-        c.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-        c.el.style.opacity = Math.min(1, 0.62 + (depth + 1) * 0.19 + glow).toFixed(2);
-        c.el.style.zIndex = glow > 0 ? 3 : depth > 0 ? 2 : 1;
-        c.el.style.filter = glow > 0 ? `drop-shadow(0 0 ${(6 + glow * 14).toFixed(0)}px rgba(255,236,190,${(0.25 + glow * 0.45).toFixed(2)}))` : '';
+      if (!ld.offsetParent) { t0 = null; return; }
+      if (t0 === null) t0 = t;
+      const ms = still ? 2500 : (t - t0) % LOOP;
+      let i = 0;
+      while (i < TL.length - 2 && TL[i + 1][0] <= ms) i++;
+      const [ta, A] = TL[i], [tb, B] = TL[i + 1];
+      const e = ease(Math.min(1, (ms - ta) / (tb - ta)));
+      cards.forEach((el, k) => {
+        const a = A[k], b = B[k];
+        let r = a.r + (b.r - a.r) * e;
+        if (b.r === 360 && a.r !== 360) r = a.r + (360 - a.r) * e;
+        const lift = b.r === 360 && a.r !== 360 ? Math.sin(Math.PI * e) * 26 : 0;
+        const x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e - lift;
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(r % 360).toFixed(1)}deg)`;
+        el.style.zIndex = k + 1;
+        el.style.filter = lift > 2 ? `drop-shadow(0 0 ${(6 + lift / 2).toFixed(0)}px rgba(255,236,190,.55))` : '';
       });
-      if (swap && p >= 1) {
-        const a = st[swap.i].ph; st[swap.i].ph = st[swap.j].ph; st[swap.j].ph = a;
-        swap = null;
-        nextSwap = t + 900 + Math.random() * 1000;
-      }
     };
     requestAnimationFrame(tick);
   })();
