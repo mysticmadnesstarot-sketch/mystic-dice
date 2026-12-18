@@ -10,8 +10,8 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=74';
 import { DeckGestureController } from './input/gesture-controller.js?v=80';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=87';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=87';
+import { TableDrawerController } from '../table/drawer.js?v=88';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=88';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
