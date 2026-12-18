@@ -1,10 +1,11 @@
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=55';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=60';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
 import { CARD_ZONES } from '../engine/deck-model.js';
+import { getDiceBoxCanvases } from '../../table/wood.js?v=60';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
 function mat4Identity() {
@@ -156,6 +157,14 @@ function buildCardModelMatrix(x, y, z, rx, ry, rz, out = new Float32Array(16)) {
   out[1] = r10; out[5] = r11; out[9] = r12; out[13] = y;
   out[2] = r20; out[6] = r21; out[10] = r22; out[14] = z;
   out[3] = 0;   out[7] = 0;   out[11] = 0;   out[15] = 1;
+  return out;
+}
+
+function buildBoxModelMatrix(x, y, z, rx, ry, rz, sx, sy, sz, out = new Float32Array(16)) {
+  buildCardModelMatrix(x, y, z, rx, ry, rz, out);
+  out[0] *= sx; out[1] *= sx; out[2] *= sx;
+  out[4] *= sy; out[5] *= sy; out[6] *= sy;
+  out[8] *= sz; out[9] *= sz; out[10] *= sz;
   return out;
 }
 
@@ -526,6 +535,10 @@ export class WebGLDeckRenderer {
     this.edgeRgb = (deckModel.manifest && deckModel.manifest.edgeRgb) || [0.87, 0.79, 0.61];
     this.foilConfig = (deckModel.manifest && deckModel.manifest.foilConfig) || null;
     this.deckVisible = true;
+    this.deckBundles = new Map();
+    this.deckEntries = null; // null -> single-deck mode; array -> multi-deck unified table
+    this.diceBoxes = [];
+    this.diceBoxTextures = new Map();
     this.tiltLight = [0, 0];
     this.targetTiltLight = [0, 0];
     this._initShaders();
@@ -542,6 +555,166 @@ export class WebGLDeckRenderer {
 
   setDeckVisible(visible) {
     this.deckVisible = Boolean(visible);
+  }
+
+  /**
+   * Registers the live array of closed 3D maple wood dice boxes resting on the table.
+   */
+  setDiceBoxes(boxes) {
+    this.diceBoxes = Array.isArray(boxes) ? boxes : [];
+  }
+
+  /**
+   * Registers all decks currently out on the unified table (0, 1, 2, or 3+ simultaneously).
+   * Each deck lazily allocates its own VBO (matching its physical stock size) and texture bundle
+   * the first time it is placed on the cloth.
+   */
+  setDeckEntries(entries, primaryDeckId = null) {
+    this.deckEntries = Array.isArray(entries) ? entries : [];
+    this.deckVisible = this.deckEntries.length > 0;
+    if (this.deckEntries.length > 0) {
+      const primary =
+        (primaryDeckId && this.deckEntries.find((e) => e.deckId === primaryDeckId)) ||
+        this.deckEntries[0];
+      this.model = primary.model;
+      this.sim = primary.sim;
+      for (const entry of this.deckEntries) {
+        this._ensureDeckBundle(entry);
+      }
+      this.resize();
+    }
+  }
+
+  _getActiveDeckEntries() {
+    if (this.deckEntries !== null) return this.deckEntries;
+    if (!this.deckVisible || !this.model || !this.sim) return [];
+    const deckId = (this.model.manifest && this.model.manifest.id) || 'default';
+    return [{ deckId, model: this.model, sim: this.sim, legacy: true }];
+  }
+
+  _ensureDeckBundle(entry) {
+    const { deckId, model, sim } = entry;
+    let bundle = this.deckBundles.get(deckId);
+    const cardW = (sim && sim.cardW) || CARD_W;
+    const cardH = (sim && sim.cardH) || CARD_H;
+    if (bundle) return bundle;
+
+    const m = (model && model.manifest) || {};
+    const geom = this._buildCardMesh(cardW, cardH);
+    bundle = {
+      deckId,
+      cardW,
+      cardH,
+      cardVbo: geom.vbo,
+      backVertOffset: geom.backVertOffset,
+      backVertCount: geom.backVertCount,
+      frontVertOffset: geom.frontVertOffset,
+      frontVertCount: geom.frontVertCount,
+      edgeVertOffset: geom.edgeVertOffset,
+      edgeVertCount: geom.edgeVertCount,
+      backTex: this._createTextureFromCanvas(this.proceduralBackCanvas),
+      backFoilTex: this._createSolid1x1Texture(0, 0, 0, 255),
+      backSpotUvTex: this._createSolid1x1Texture(0, 0, 0, 255),
+      backFoilReady: false,
+      backSpotUvReady: false,
+      frontTextures: new Map(),
+      frontLoading: new Set(),
+      frontFoilTextures: new Map(),
+      frontFoilLoading: new Set(),
+      frontFoilReady: new Set(),
+      edgeRgb: m.edgeRgb || [0.87, 0.79, 0.61],
+      foilConfig: m.foilConfig || null,
+      linenOn: m.cardStock === 'linen',
+      dimensionsMm: m.dimensionsMm || { width: 70, height: 120 },
+    };
+    this.deckBundles.set(deckId, bundle);
+
+    // Load back + optional foil/Spot UV textures for this deck bundle
+    if (m.__backImg && m.__backImg.complete && m.__backImg.naturalWidth) {
+      this._uploadImageToTexture(bundle.backTex, m.__backImg);
+    } else if (m.backImageUrl) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => this._uploadImageToTexture(bundle.backTex, img);
+      img.src = m.backImageUrl;
+    }
+    if (m.backFoilUrl) {
+      const foilImg = new Image();
+      foilImg.decoding = 'async';
+      foilImg.onload = () => {
+        this._uploadImageToTexture(bundle.backFoilTex, foilImg);
+        bundle.backFoilReady = true;
+      };
+      foilImg.src = m.backFoilUrl;
+    }
+    if (m.backSpotUvUrl) {
+      const spotImg = new Image();
+      spotImg.decoding = 'async';
+      spotImg.onload = () => {
+        this._uploadImageToTexture(bundle.backSpotUvTex, spotImg);
+        bundle.backSpotUvReady = true;
+      };
+      spotImg.src = m.backSpotUvUrl;
+    }
+    return bundle;
+  }
+
+  _getBundleFrontTexture(bundle, card) {
+    let tex = bundle.frontTextures.get(card.id);
+    if (!tex) {
+      tex = this._createTextureFromCanvas(createCardFrontCanvas(card));
+      bundle.frontTextures.set(card.id, tex);
+    }
+    if (card.imageUrl && !bundle.frontLoading.has(card.id)) {
+      bundle.frontLoading.add(card.id);
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        const targetTex = bundle.frontTextures.get(card.id);
+        if (targetTex) this._uploadImageToTexture(targetTex, img);
+      };
+      img.src = card.imageUrl;
+    }
+    return tex;
+  }
+
+  _getBundleFrontFoilTexture(bundle, card) {
+    if (!card || !card.foilUrl) return null;
+    if (bundle.frontFoilReady.has(card.id)) {
+      return bundle.frontFoilTextures.get(card.id) || null;
+    }
+    if (!bundle.frontFoilLoading.has(card.id)) {
+      bundle.frontFoilLoading.add(card.id);
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        let tex = bundle.frontFoilTextures.get(card.id);
+        if (!tex) {
+          tex = this.gl.createTexture();
+          bundle.frontFoilTextures.set(card.id, tex);
+        }
+        this._uploadImageToTexture(tex, img);
+        bundle.frontFoilReady.add(card.id);
+      };
+      img.src = card.foilUrl;
+    }
+    return null;
+  }
+
+  _ensureDiceBoxTextures(boxId) {
+    let entry = this.diceBoxTextures.get(boxId);
+    if (entry) return entry;
+
+    const art = getDiceBoxCanvases(boxId);
+    const lidTex = this._createTextureFromCanvas(art.lidCanvas);
+    const wallTex = this._createTextureFromCanvas(art.wallCanvas);
+    entry = { lidTex, wallTex };
+    this.diceBoxTextures.set(boxId, entry);
+
+    art.onUpdate(() => {
+      this._uploadImageToTexture(entry.lidTex, art.lidCanvas);
+    });
+    return entry;
   }
 
   /**
@@ -786,27 +959,23 @@ export class WebGLDeckRenderer {
     return null;
   }
 
-  _initGeometry() {
+  _buildCardMesh(cardW, cardH) {
     const gl = this.gl;
-    this._geomW = CARD_W;
-    this._geomH = CARD_H;
-    const hw = CARD_W * 0.5;
-    const hh = CARD_H * 0.5;
+    const hw = cardW * 0.5;
+    const hh = cardH * 0.5;
     const ht = CARD_T * 0.5;
-    const cornerR = 0.095; // ~4.75mm corner radius on 70x120mm tarot stock
+    const cornerR = 0.095;
 
-    // Build flexible horizontal strips along Y (6 steps per rounded corner + 8 body strips)
-    // so every card has smooth rounded corners AND bends seamlessly in 3D via uBend!
     const ys = [];
     const cornerSteps = 6;
     for (let i = 0; i <= cornerSteps; i++) {
-      const a = Math.PI * 0.5 * (i / cornerSteps); // 0 (bottom tip) -> PI/2 (corner tangency)
+      const a = Math.PI * 0.5 * (i / cornerSteps);
       ys.push(-hh + cornerR * (1 - Math.cos(a)));
     }
     const bodySteps = 8;
     for (let i = 1; i < bodySteps; i++) {
       const t = i / bodySteps;
-      ys.push((-hh + cornerR) + t * (CARD_H - 2 * cornerR));
+      ys.push((-hh + cornerR) + t * (cardH - 2 * cornerR));
     }
     for (let i = 0; i <= cornerSteps; i++) {
       const a = Math.PI * 0.5 * (i / cornerSteps);
@@ -835,23 +1004,22 @@ export class WebGLDeckRenderer {
     };
 
     const strips = ys.length - 1;
-    const xCols = 6; // horizontal subdivisions so cards physically bow & corner-peel across X too!
+    const xCols = 6;
 
-    // 1. Back face (+Z, CCW when viewed from +Z)
-    this.backVertOffset = 0;
+    const backVertOffset = 0;
     for (let i = 0; i < strips; i++) {
       const y0 = ys[i], y1 = ys[i + 1];
       const w0 = halfWidthAtY(y0), w1 = halfWidthAtY(y1);
-      const v0 = 0.5 - y0 / CARD_H;
-      const v1 = 0.5 - y1 / CARD_H;
+      const v0 = 0.5 - y0 / cardH;
+      const v1 = 0.5 - y1 / cardH;
 
       for (let c = 0; c < xCols; c++) {
         const f0 = -1 + (2 * c) / xCols;
         const f1 = -1 + (2 * (c + 1)) / xCols;
         const x00 = f0 * w0, x10 = f1 * w0;
         const x01 = f0 * w1, x11 = f1 * w1;
-        const u00 = x00 / CARD_W + 0.5, u10 = x10 / CARD_W + 0.5;
-        const u01 = x01 / CARD_W + 0.5, u11 = x11 / CARD_W + 0.5;
+        const u00 = x00 / cardW + 0.5, u10 = x10 / cardW + 0.5;
+        const u01 = x01 / cardW + 0.5, u11 = x11 / cardW + 0.5;
 
         pushVert(x01, y1, ht, 0, 0, 1, u01, v1);
         pushVert(x00, y0, ht, 0, 0, 1, u00, v0);
@@ -862,23 +1030,22 @@ export class WebGLDeckRenderer {
         pushVert(x11, y1, ht, 0, 0, 1, u11, v1);
       }
     }
-    this.backVertCount = vertList.length / 8 - this.backVertOffset;
+    const backVertCount = vertList.length / 8 - backVertOffset;
 
-    // 2. Front face (-Z, mirrored X UV so flipping ry=PI reads right-side-up & unmirrored)
-    this.frontVertOffset = vertList.length / 8;
+    const frontVertOffset = vertList.length / 8;
     for (let i = 0; i < strips; i++) {
       const y0 = ys[i], y1 = ys[i + 1];
       const w0 = halfWidthAtY(y0), w1 = halfWidthAtY(y1);
-      const v0 = 0.5 - y0 / CARD_H;
-      const v1 = 0.5 - y1 / CARD_H;
+      const v0 = 0.5 - y0 / cardH;
+      const v1 = 0.5 - y1 / cardH;
 
       for (let c = 0; c < xCols; c++) {
         const f0 = -1 + (2 * c) / xCols;
         const f1 = -1 + (2 * (c + 1)) / xCols;
         const x00 = f0 * w0, x10 = f1 * w0;
         const x01 = f0 * w1, x11 = f1 * w1;
-        const u00 = 0.5 - x00 / CARD_W, u10 = 0.5 - x10 / CARD_W;
-        const u01 = 0.5 - x01 / CARD_W, u11 = 0.5 - x11 / CARD_W;
+        const u00 = 0.5 - x00 / cardW, u10 = 0.5 - x10 / cardW;
+        const u01 = 0.5 - x01 / cardW, u11 = 0.5 - x11 / cardW;
 
         pushVert(x11, y1, -ht, 0, 0, -1, u11, v1);
         pushVert(x10, y0, -ht, 0, 0, -1, u10, v0);
@@ -889,15 +1056,13 @@ export class WebGLDeckRenderer {
         pushVert(x01, y1, -ht, 0, 0, -1, u01, v1);
       }
     }
-    this.frontVertCount = vertList.length / 8 - this.frontVertOffset;
+    const frontVertCount = vertList.length / 8 - frontVertOffset;
 
-    // 3. Smooth flexible rounded cardstock edge skirt (left, right, bottom cap, top cap)
-    this.edgeVertOffset = vertList.length / 8;
+    const edgeVertOffset = vertList.length / 8;
     for (let i = 0; i < strips; i++) {
       const y0 = ys[i], y1 = ys[i + 1];
       const w0 = halfWidthAtY(y0), w1 = halfWidthAtY(y1);
 
-      // Right edge (+X)
       const [rnx0, rny0] = edgeNormalAt(1, y0);
       const [rnx1, rny1] = edgeNormalAt(1, y1);
       pushVert(w0, y0,  ht, rnx0, rny0, 0, 0, 0);
@@ -907,7 +1072,6 @@ export class WebGLDeckRenderer {
       pushVert(w1, y1, -ht, rnx1, rny1, 0, 1, 1);
       pushVert(w1, y1,  ht, rnx1, rny1, 0, 1, 0);
 
-      // Left edge (-X)
       const [lnx0, lny0] = edgeNormalAt(-1, y0);
       const [lnx1, lny1] = edgeNormalAt(-1, y1);
       pushVert(-w1, y1,  ht, lnx1, lny1, 0, 0, 0);
@@ -918,12 +1082,10 @@ export class WebGLDeckRenderer {
       pushVert(-w0, y0,  ht, lnx0, lny0, 0, 1, 0);
     }
 
-    // Bottom & Top flat straight edges subdivided along X so edges stay stitched during uBendX!
     const capW = hw - cornerR;
     for (let c = 0; c < xCols; c++) {
       const xa = -capW + (2 * capW * c) / xCols;
       const xb = -capW + (2 * capW * (c + 1)) / xCols;
-      // Bottom edge (-Y)
       pushVert(xa, -hh,  ht, 0, -1, 0, 0, 0);
       pushVert(xa, -hh, -ht, 0, -1, 0, 0, 1);
       pushVert(xb, -hh, -ht, 0, -1, 0, 1, 1);
@@ -931,7 +1093,6 @@ export class WebGLDeckRenderer {
       pushVert(xb, -hh, -ht, 0, -1, 0, 1, 1);
       pushVert(xb, -hh,  ht, 0, -1, 0, 1, 0);
 
-      // Top edge (+Y)
       pushVert(xb,  hh,  ht, 0, 1, 0, 0, 0);
       pushVert(xb,  hh, -ht, 0, 1, 0, 0, 1);
       pushVert(xa,  hh, -ht, 0, 1, 0, 1, 1);
@@ -940,13 +1101,86 @@ export class WebGLDeckRenderer {
       pushVert(xa,  hh,  ht, 0, 1, 0, 1, 0);
     }
 
-    this.edgeVertCount = vertList.length / 8 - this.edgeVertOffset;
+    const edgeVertCount = vertList.length / 8 - edgeVertOffset;
+    const vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertList), gl.STATIC_DRAW);
+    return { vbo, backVertOffset, backVertCount, frontVertOffset, frontVertCount, edgeVertOffset, edgeVertCount };
+  }
 
-    const verts = new Float32Array(vertList);
+  _buildBoxVbo() {
+    const gl = this.gl;
+    const v = [];
+    const p = (x, y, z, nx, ny, nz, uu, vv) => v.push(x, y, z, nx, ny, nz, uu, vv);
+    const h = 0.5;
 
-    this.cardVbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.cardVbo);
-    gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+    // 1. Top lid face (+Z, 6 verts): UV (0,0) top-left -> (1,1) bottom-right
+    this.boxLidOffset = 0;
+    p(-h,  h,  h,  0, 0, 1,  0, 0);
+    p(-h, -h,  h,  0, 0, 1,  0, 1);
+    p( h, -h,  h,  0, 0, 1,  1, 1);
+    p(-h,  h,  h,  0, 0, 1,  0, 0);
+    p( h, -h,  h,  0, 0, 1,  1, 1);
+    p( h,  h,  h,  0, 0, 1,  1, 0);
+    this.boxLidCount = 6;
+
+    // 2. Four wooden walls + bottom cap (30 verts)
+    this.boxWallOffset = 6;
+    // Front wall (-Y, facing viewer — shows full wall texture incl. centered brass clasp)
+    p(-h, -h,  h,  0, -1, 0,  0, 0);
+    p(-h, -h, -h,  0, -1, 0,  0, 1);
+    p( h, -h, -h,  0, -1, 0,  1, 1);
+    p(-h, -h,  h,  0, -1, 0,  0, 0);
+    p( h, -h, -h,  0, -1, 0,  1, 1);
+    p( h, -h,  h,  0, -1, 0,  1, 0);
+    // Back wall (+Y, plain wood u=0..0.42 so clasp only appears on front)
+    p( h,  h,  h,  0, 1, 0,  0, 0);
+    p( h,  h, -h,  0, 1, 0,  0, 1);
+    p(-h,  h, -h,  0, 1, 0,  0.42, 1);
+    p( h,  h,  h,  0, 1, 0,  0, 0);
+    p(-h,  h, -h,  0, 1, 0,  0.42, 1);
+    p(-h,  h,  h,  0, 1, 0,  0.42, 0);
+    // Right wall (+X)
+    p( h, -h,  h,  1, 0, 0,  0.58, 0);
+    p( h, -h, -h,  1, 0, 0,  0.58, 1);
+    p( h,  h, -h,  1, 0, 0,  1, 1);
+    p( h, -h,  h,  1, 0, 0,  0.58, 0);
+    p( h,  h, -h,  1, 0, 0,  1, 1);
+    p( h,  h,  h,  1, 0, 0,  1, 0);
+    // Left wall (-X)
+    p(-h,  h,  h, -1, 0, 0,  0, 0);
+    p(-h,  h, -h, -1, 0, 0,  0, 1);
+    p(-h, -h, -h, -1, 0, 0,  0.42, 1);
+    p(-h,  h,  h, -1, 0, 0,  0, 0);
+    p(-h, -h, -h, -1, 0, 0,  0.42, 1);
+    p(-h, -h,  h, -1, 0, 0,  0.42, 0);
+    // Bottom cap (-Z)
+    p(-h, -h, -h,  0, 0, -1,  0, 0);
+    p(-h,  h, -h,  0, 0, -1,  0, 1);
+    p( h,  h, -h,  0, 0, -1,  0.4, 1);
+    p(-h, -h, -h,  0, 0, -1,  0, 0);
+    p( h,  h, -h,  0, 0, -1,  0.4, 1);
+    p( h, -h, -h,  0, 0, -1,  0.4, 0);
+    this.boxWallCount = 30;
+
+    this.boxVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.boxVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  }
+
+  _initGeometry() {
+    const gl = this.gl;
+    this._geomW = CARD_W;
+    this._geomH = CARD_H;
+    const geom = this._buildCardMesh(CARD_W, CARD_H);
+    this.cardVbo = geom.vbo;
+    this.backVertOffset = geom.backVertOffset;
+    this.backVertCount = geom.backVertCount;
+    this.frontVertOffset = geom.frontVertOffset;
+    this.frontVertCount = geom.frontVertCount;
+    this.edgeVertOffset = geom.edgeVertOffset;
+    this.edgeVertCount = geom.edgeVertCount;
+    if (!this.boxVbo) this._buildBoxVbo();
 
     // Expanded velvet reading table surface quad so zooming way out never shows edges
     const tw = 38;

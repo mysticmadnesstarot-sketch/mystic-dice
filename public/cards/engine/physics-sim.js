@@ -157,6 +157,16 @@ export class DeckPhysicsSim {
     this.bodies = new Map();
     this.reducedMotion = false;
 
+    const dm = deckModel && deckModel.manifest && deckModel.manifest.dimensionsMm;
+    if (dm && Number(dm.width) && Number(dm.height)) {
+      this.cardH = Math.max(2.2, Number(dm.height) * 0.02);
+      this.cardW = this.cardH * (Number(dm.width) / Number(dm.height));
+    } else {
+      this.cardW = CARD_W;
+      this.cardH = CARD_H;
+    }
+    this.customDeckHome = null;
+
     // Spatial interaction mode: 'table' (deck resting on cloth) | 'in-hand' (deck lifted to foreground)
     this.viewMode = 'table';
     this.handLift = 0; // 0 = on table, 1 = held in foreground hands
@@ -610,6 +620,30 @@ export class DeckPhysicsSim {
     this.cutPreview.pullX = 0;
   }
 
+  setDeckHome(x, y, snapBodies = false) {
+    const padX = (this.cardW || CARD_W) * 0.55;
+    const padY = (this.cardH || CARD_H) * 0.52;
+    const cx = clamp(x, this.tableSurface.minX + padX, this.tableSurface.maxX - padX);
+    const cy = clamp(y, this.tableSurface.minY + padY, this.tableSurface.maxY - padY);
+    this.customDeckHome = { x: cx, y: cy };
+    this.bounds.deckHomeX = cx;
+    this.bounds.deckHomeY = cy;
+    if (snapBodies) {
+      const deckIds = this.model.deckIds;
+      for (let i = 0; i < deckIds.length; i++) {
+        const b = this.bodies.get(deckIds[i]);
+        if (!b) continue;
+        b.x = cx + b.jitterX;
+        b.y = cy + b.jitterY;
+        b.z = CARD_T * 0.5 + i * CARD_T;
+      }
+    }
+  }
+
+  getDeckHome() {
+    return { x: this.bounds.deckHomeX, y: this.bounds.deckHomeY };
+  }
+
   setDeckDrawerDrag(active, worldX = 0, worldY = 0) {
     this.deckDrawerDrag.active = Boolean(active);
     if (active) {
@@ -659,8 +693,13 @@ export class DeckPhysicsSim {
     this.bounds.minY = typeof minY === 'number' ? minY : -halfH;
     this.bounds.maxY = typeof maxY === 'number' ? maxY : halfH;
     this.bounds.isPortrait = isPortrait;
-    this.bounds.deckHomeX = 0;
-    this.bounds.deckHomeY = isPortrait ? this.bounds.maxY * 0.48 : this.bounds.maxY * 0.54;
+    if (this.customDeckHome) {
+      this.bounds.deckHomeX = this.customDeckHome.x;
+      this.bounds.deckHomeY = this.customDeckHome.y;
+    } else {
+      this.bounds.deckHomeX = 0;
+      this.bounds.deckHomeY = isPortrait ? this.bounds.maxY * 0.48 : this.bounds.maxY * 0.54;
+    }
 
     // Keep already-placed table cards within the unlocked full tabletop surface
     const padX = CARD_W * 0.55;
