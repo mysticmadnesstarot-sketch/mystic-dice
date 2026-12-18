@@ -67,9 +67,9 @@
 }
 
 .drawer-handle[aria-expanded='true'] {
-  background: rgba(236, 200, 101, 0.14);
-  border-color: rgba(236, 200, 101, 0.42);
-  box-shadow: 0 0 18px rgba(236, 200, 101, 0.16);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
 }
 
 .drawer-handle-grip {
