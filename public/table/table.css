@@ -121,7 +121,7 @@
   z-index: 54;
   padding-top: calc(56px + env(safe-area-inset-top));
   background: linear-gradient(180deg, rgba(16, 13, 11, 0.97) 0%, rgba(22, 18, 15, 0.94) 100%);
-  border-bottom: 1px solid rgba(236, 200, 101, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
@@ -217,9 +217,9 @@
 }
 
 .drawer-item.is-active {
-  border-color: rgba(236, 200, 101, 0.56);
-  background: linear-gradient(160deg, rgba(236, 200, 101, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-  box-shadow: 0 0 20px rgba(236, 200, 101, 0.14);
+  border-color: rgba(255, 255, 255, 0.56);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.14);
 }
 
 /* Realistic miniature stacked deck preview */
@@ -275,14 +275,14 @@
   border-radius: 999px;
   font: 600 10.5px/1 Figtree, system-ui, sans-serif;
   letter-spacing: 0.02em;
-  background: rgba(236, 200, 101, 0.16);
+  background: rgba(255, 255, 255, 0.16);
   color: #ecc865;
-  border: 1px solid rgba(236, 200, 101, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   cursor: pointer;
 }
 
 .drawer-item-status:hover {
-  background: rgba(236, 200, 101, 0.26);
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .drawer-item-status[hidden],
@@ -357,10 +357,10 @@
 }
 
 .drawer-drop-zone.is-armed {
-  border-color: rgba(236, 200, 101, 0.75);
-  background: rgba(236, 200, 101, 0.18);
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.18);
   color: #fff6e0;
-  box-shadow: 0 0 24px rgba(236, 200, 101, 0.28);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.28);
   transform: translate3d(-50%, 6px, 0) scale(1.04);
 }
 
@@ -390,7 +390,7 @@
 
 .empty-table-prompt:hover {
   background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(236, 200, 101, 0.35);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .empty-table-prompt:active {
