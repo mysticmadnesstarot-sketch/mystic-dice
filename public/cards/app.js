@@ -138,10 +138,14 @@ async function initTarotCards() {
   const ownerNoticeEl = document.getElementById('ownerNotice');
 
   // ---------- Part 1: Short Ritual Guide & One-Time Tips State ----------
-  const GUIDE_KEY = 'mm_tarot_guide_v6';
+  const GUIDE_KEY = 'mm_tarot_guide_v7';
   const TIPS_KEY = 'mm_tarot_tips_v1';
 
-  let guideStep = 'start'; // 'start' | 'shuffle' | 'draw' | 'turn' | 'meaning' | 'done'
+  // Guide: start -> pickup -> shuffle (deck locked in hand until jumpers fly) -> setdown -> turn -> meaning -> setcard -> tour -> done
+  let guideStep = 'start';
+  let guideStrokes = 0;
+  let guideJumperId = null;
+  let guideNudge = false;
   try {
     if (window.localStorage.getItem(GUIDE_KEY) === 'done') {
       guideStep = 'done';
@@ -185,7 +189,7 @@ async function initTarotCards() {
 
   // The first time a card flies out of a shuffle, say what it is
   function explainJumperOnce() {
-    if (tipsSeen.jumper) return;
+    if (tipsSeen.jumper || guideStep !== 'done') return;
     tipsSeen.jumper = true;
     saveTips();
     setTimeout(() => showToast('A card jumped out: that\u2019s a jumper. It\u2019s asking to be read, so turn it over.', 5200), 700);
@@ -224,30 +228,126 @@ async function initTarotCards() {
         scheduleAdvanceAfterShuffle(600);
         return;
       }
-      guideStep = 'draw';
+      if (!guideJumperId) return;
+      guideStep = 'setdown';
       updateOnboardingUi();
     }, delayMs);
   }
 
   function notifyCardDrawnForGuide(card) {
     if (window.mmTrack) window.mmTrack('draw', activeDeckId);
-    if (guideStep === 'start') {
-      guideStep = 'turn';
-    } else if (guideStep === 'shuffle' || guideStep === 'draw') {
-      clearGuideTimers();
-      guideStep = card && card.faceUp ? 'done' : 'turn';
-      if (guideStep === 'done') {
-        saveGuideDone();
+    // During the shuffle step, the first card to fly out is the jumper the guide works with
+    if ((guideStep === 'shuffle' || guideStep === 'pickup') && card && !guideJumperId) {
+      guideJumperId = card.id;
+      guideNudge = false;
+      updateOnboardingUi();
+    }
+  }
+
+  // Steps that move on when the table changes (picked up, set down, card set back down)
+  function guideWatch() {
+    let changed = false;
+    if (guideStep === 'pickup' && sim.isInHand) {
+      guideStep = 'shuffle';
+      guideStrokes = 0;
+      changed = true;
+    } else if (guideStep === 'setdown' && !sim.isInHand) {
+      const c = guideJumperId ? model.getCard(guideJumperId) : null;
+      guideStep = c && c.faceUp ? 'meaning' : 'turn';
+      changed = true;
+    } else if (guideStep === 'setcard' && !sim.isInspectingCard) {
+      changed = true;
+      startGuideTour();
+    }
+    if (changed) updateOnboardingUi();
+  }
+
+  function finishGuide() {
+    clearGuideTimers();
+    guideStep = 'done';
+    saveGuideDone();
+    stopGuideTour();
+    updateOnboardingUi();
+    updateHud();
+  }
+
+  // Quick tour of everything else: a hand taps each control with a short label
+  let tourTimer = null;
+  let tourEl = null;
+  function stopGuideTour() {
+    clearTimeout(tourTimer);
+    tourTimer = null;
+    if (tourEl) tourEl.hidden = true;
+  }
+  function startGuideTour() {
+    guideStep = 'tour';
+    stageEl.classList.remove('guide-lock');
+    const stops = [
+      ['#btn-draw', 'Draw. Tap for a card, hold for spreads.'],
+      ['#btn-fab-actions', 'Shuffle. Hold for bridge, cut, fan and more.'],
+      ['#btn-gather', 'Gather brings every card back.'],
+      ['#btn-read', 'Get a reading of the cards on your table.'],
+      ['#btn-settings', 'Settings and the full gesture guide.'],
+      ['#drawer-handle', 'Switch decks and dice boxes up here.'],
+    ].filter(([sel]) => {
+      const el = document.querySelector(sel);
+      if (!el) return false;
+      const rc = el.getBoundingClientRect();
+      return rc.width > 0 && rc.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+    });
+    if (!tourEl) {
+      tourEl = document.createElement('div');
+      tourEl.id = 'guide-tour';
+      tourEl.innerHTML =
+        '<div class="tour-ring"></div>' +
+        '<svg class="tour-hand" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 8v24c0 2-3 3-4 1l-4-5c-2-2-6 0-4 3l9 13c2 3 5 5 9 5h8c5 0 8-4 8-9V30c0-3-3-4-5-3v-1c0-3-4-4-6-2v-1c0-3-4-4-6-2V8c0-4-5-4-5 0z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>' +
+        '<div class="tour-label" role="status"></div>' +
+        '<button type="button" class="tour-skip">Skip</button>';
+      document.body.appendChild(tourEl);
+      tourEl.querySelector('.tour-skip').addEventListener('click', finishGuide);
+    }
+    tourEl.hidden = false;
+    const ring = tourEl.querySelector('.tour-ring');
+    const hand = tourEl.querySelector('.tour-hand');
+    const label = tourEl.querySelector('.tour-label');
+    let i = 0;
+    const show = () => {
+      if (guideStep !== 'tour') return;
+      if (i >= stops.length) {
+        label.textContent = 'That\u2019s everything. Enjoy your reading.';
+        ring.style.opacity = '0';
+        hand.style.opacity = '0';
+        label.style.left = '50%';
+        label.style.top = '45%';
+        label.style.transform = 'translate(-50%, -50%)';
+        tourTimer = setTimeout(finishGuide, 2200);
+        return;
       }
-    }
-    if (guideStep === 'turn' && sim.isInHand) {
-      // Gently set the deck down so the drawn card is clearly visible for Step 4
-      setTimeout(() => {
-        if (guideStep === 'turn' && sim.isInHand && !pointerDownOnCanvas) {
-          actions.setViewMode('table');
-        }
-      }, 360);
-    }
+      const [sel, text] = stops[i];
+      const rc = document.querySelector(sel).getBoundingClientRect();
+      const cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
+      ring.style.opacity = '1';
+      hand.style.opacity = '1';
+      ring.style.width = rc.width + 14 + 'px';
+      ring.style.height = rc.height + 14 + 'px';
+      ring.style.left = cx + 'px';
+      ring.style.top = cy + 'px';
+      hand.style.left = cx + 'px';
+      hand.style.top = cy + 'px';
+      hand.classList.remove('tap');
+      void hand.offsetWidth;
+      hand.classList.add('tap');
+      label.textContent = text;
+      const below = cy < window.innerHeight * 0.4;
+      label.style.left = Math.min(window.innerWidth - 150, Math.max(150, cx)) + 'px';
+      // Labels sit clear of the control: below it near the top of the screen, above it lower down
+      label.style.top = (below ? rc.bottom + 60 : rc.top - 16) + 'px';
+      label.style.transform = below ? 'translateX(-50%)' : 'translate(-50%, -100%)';
+      i += 1;
+      tourTimer = setTimeout(show, 2100);
+    };
+    updateOnboardingUi();
+    show();
   }
 
   function notifyCardTurnedFaceUpForGuide(card) {
@@ -479,7 +579,7 @@ async function initTarotCards() {
       x = pt.x - stageRect.left;
       y = pt.y - stageRect.top;
     } else if (anchor === 'tableCard') {
-      const lastId = model.tableIds[model.tableIds.length - 1];
+      const lastId = guideJumperId && guideStep !== 'done' ? guideJumperId : model.tableIds[model.tableIds.length - 1];
       const b = lastId ? sim.bodies.get(lastId) : null;
       if (b) {
         const pt = renderer.projectWorldToScreen(b.tableX, b.tableY, 0.25);
@@ -520,7 +620,20 @@ async function initTarotCards() {
 
     startOverlay.hidden = true;
 
-    if (guideStep === 'done') {
+    // Everything but the deck stays out of the way until the cards have been handled once
+    stageEl.classList.toggle('guide-lock', ['pickup', 'shuffle', 'setdown', 'turn', 'meaning', 'setcard'].includes(guideStep));
+    let skipBtn = document.getElementById('guide-skip');
+    if (!skipBtn) {
+      skipBtn = document.createElement('button');
+      skipBtn.type = 'button';
+      skipBtn.id = 'guide-skip';
+      skipBtn.textContent = 'Skip guide';
+      skipBtn.addEventListener('click', () => finishGuide());
+      stageEl.appendChild(skipBtn);
+    }
+    skipBtn.hidden = !stageEl.classList.contains('guide-lock');
+
+    if (guideStep === 'done' || guideStep === 'tour') {
       gestureCoach.hidden = true;
       return;
     }
@@ -530,18 +643,25 @@ async function initTarotCards() {
     let scene = null;
     let anchor = 'deck';
 
-    if (guideStep === 'shuffle') {
-      line1 = 'Hold your question in mind and shuffle.';
-      line2 = 'Swipe up and down on the deck. Shuffle hard and a card may jump out.';
+    if (guideStep === 'pickup') {
+      line1 = 'Tap the deck to pick it up.';
+      line2 = '';
+      scene = 'turn-card';
+      anchor = 'deck';
+    } else if (guideStep === 'shuffle') {
+      line1 = guideJumperId ? 'A card jumped out!' : guideNudge ? 'Faster! Really mix it up.' : 'Hold your question in mind and shuffle.';
+      line2 = guideJumperId
+        ? 'That\u2019s a jumper. Stop when you feel ready.'
+        : 'Swipe up and down on the deck, fast. Shuffle hard and cards jump out.';
       scene = 'shuffle';
       anchor = 'deck';
-    } else if (guideStep === 'draw') {
-      line1 = 'Draw a card.';
-      line2 = '';
-      scene = 'draw-card';
+    } else if (guideStep === 'setdown') {
+      line1 = 'Jumpers are asking to be read.';
+      line2 = 'Tap the table to set the deck down.';
+      scene = null;
       anchor = 'deck';
     } else if (guideStep === 'turn') {
-      line1 = 'Turn it over.';
+      line1 = 'Swipe the card to flip it over.';
       line2 = '';
       scene = 'turn-card';
       anchor = 'tableCard';
@@ -550,6 +670,11 @@ async function initTarotCards() {
       line2 = 'Pull the panel up to read more.';
       scene = 'turn-card';
       anchor = 'tableCard';
+    } else if (guideStep === 'setcard') {
+      line1 = 'Tap the card again to set it down.';
+      line2 = '';
+      scene = null;
+      anchor = 'deck';
     }
 
     onboardLine1.textContent = line1;
@@ -578,7 +703,10 @@ async function initTarotCards() {
   function dismissStartOverlay() {
     if (guideStep !== 'start') return;
     audio.unlock();
-    guideStep = 'shuffle';
+    guideStep = 'pickup';
+    guideJumperId = null;
+    guideStrokes = 0;
+    guideNudge = false;
     updateOnboardingUi();
   }
 
@@ -595,6 +723,7 @@ async function initTarotCards() {
   });
 
   function updateHud() {
+    if (guideStep !== 'done') guideWatch();
     const s = model.getSummary();
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
     stageEl.classList.toggle('mode-inspect-card', sim.isInspectingCard);
@@ -856,6 +985,15 @@ async function initTarotCards() {
     },
 
     onShuffleGestureEnd() {
+      if (guideStep === 'shuffle' && !guideJumperId) {
+        guideStrokes += 1;
+        if (guideStrokes >= 3 && !guideNudge) {
+          guideNudge = true;
+          updateOnboardingUi();
+        }
+        // Nobody gets stuck: after enough honest shuffling, the deck gives one up
+        if (guideStrokes >= 6) actions.organicJumper(1, 0.7);
+      }
       scheduleAdvanceAfterShuffle(1000);
     },
 
@@ -871,6 +1009,11 @@ async function initTarotCards() {
     },
 
     setViewMode(mode) {
+      if (mode !== 'in-hand' && guideStep === 'shuffle') {
+        guideNudge = !guideJumperId;
+        updateOnboardingUi();
+        return;
+      }
       if (mode === 'in-hand') {
         if (model.getRemainingDeckCount() === 0) {
           showToast('No cards left in deck.', 2200);
@@ -908,8 +1051,7 @@ async function initTarotCards() {
         if (guideStep === 'meaning') {
           const c = model.getCard(cardId);
           if (c && c.faceUp) {
-            guideStep = 'done';
-            saveGuideDone();
+            guideStep = 'setcard';
             updateOnboardingUi();
           }
         }

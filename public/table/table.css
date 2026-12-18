@@ -705,3 +705,74 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 /* Longer guide lines and tips wrap instead of running off the screen */
 .onboard-line.onboard-line-sub { white-space: normal; font-size: 0.92rem; font-weight: 500; max-width: 300px; margin: 2px auto 0; text-align: center; }
 .toast-hint { white-space: normal; max-width: min(340px, calc(100vw - 32px)); border-radius: 16px; }
+
+/* Card guide: while the cards are being learned, only the deck is in play */
+.guide-lock .fab-cluster,
+.guide-lock .top-bar { visibility: hidden !important; }
+#guide-skip {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 25;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.8);
+  font: 600 13px Figtree, system-ui, sans-serif;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+}
+#guide-skip[hidden] { display: none; }
+
+/* Quick tour: a ring and a tapping hand on each control, with a short label */
+#guide-tour { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
+#guide-tour[hidden] { display: none; }
+#guide-tour .tour-ring {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 0 9999px rgba(6, 4, 10, 0.55), 0 0 24px rgba(255, 255, 255, 0.35);
+  transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.45s, height 0.45s, opacity 0.3s;
+}
+#guide-tour .tour-hand {
+  position: fixed;
+  width: 46px;
+  height: 46px;
+  margin: 6px 0 0 -10px;
+  transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.6));
+}
+#guide-tour .tour-hand.tap { animation: tourTap 0.9s ease 0.45s 2; }
+@keyframes tourTap { 40% { transform: translateY(-8px) scale(0.92); } 60% { transform: translateY(0) scale(0.86); } }
+#guide-tour .tour-label {
+  position: fixed;
+  transform: translateX(-50%);
+  max-width: min(300px, calc(100vw - 32px));
+  padding: 10px 16px;
+  border-radius: 16px;
+  text-align: center;
+  color: #fff;
+  font: 600 15px/1.3 Figtree, system-ui, sans-serif;
+  background: rgba(20, 16, 28, 0.82);
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.5);
+  transition: left 0.45s, top 0.45s;
+}
+#guide-tour .tour-skip {
+  position: fixed;
+  left: 14px;
+  top: calc(64px + env(safe-area-inset-top));
+  pointer-events: auto;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85);
+  font: 600 13px Figtree, system-ui, sans-serif;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) { #guide-tour .tour-hand.tap { animation: none; } }
