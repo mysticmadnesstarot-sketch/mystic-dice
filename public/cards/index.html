@@ -6,7 +6,7 @@
     <title>Reading Table · Mystic Madness</title>
     <meta http-equiv="refresh" content="0; url=/table/" />
     <script>
-      location.replace('/table/' + (location.search || '') + (location.hash || ''));
+      var q=new URLSearchParams(location.search);if(!q.get('deck')&&!q.get('set'))q.set('deck','jtow-pocket');location.replace('/table/?' + q.toString() + (location.hash || ''));
     </script>
   </head>
   <body style="background:#0c0a14;color:#f1e6d3;font:15px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0">
