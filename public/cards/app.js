@@ -473,6 +473,8 @@ async function initTarotCards() {
     const u = (k) => (k / (N - 1)) * 2 - 1; // -1..1 across the cards
     const swim = (T, k, n = N) => Math.sin(T * 2.6 - k * (Math.PI * 2 / n)); // a beat that travels through the cards
     const shapes = [
+      // the cast walks on: a line of cards strolling in step, each with a little lean
+      (k, T) => { const st = Math.sin(T * 6 + k * 0.6); return { x: u(k) * 44, y: -Math.abs(st) * 4, r: st * 10 }; },
       // a fan that breathes open and closed
       (k, T) => { const a = u(k) * (38 + 14 * Math.sin(T * 2.4)), R = 34; return { x: R * Math.sin(a * D), y: R - R * Math.cos(a * D) - 6, r: a }; },
       // a full wheel that turns
@@ -481,16 +483,8 @@ async function initTarotCards() {
       (k, T) => { const a = (k / N) * 360 + T * 55, R = 14 + 6 * Math.sin(T * 2.6); return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + 180 + 30 * Math.sin(T * 2.6) }; },
       // butterfly: two mirrored fans flapping together
       (k, T) => { const side = k < N / 2 ? -1 : 1, j = side < 0 ? k : N - 1 - k, flap = 0.6 + 0.4 * Math.sin(T * 3.4); const a = side * (24 + j * 20) * flap; return { x: side * 8 + Math.sin(a * D) * 34, y: 30 - Math.cos(a * D) * 34, r: a }; },
-      // flower: petals around the centre that bloom open and closed as the whole thing turns
-      (k, T) => { const a = (k / N) * 360 + T * 40, bloom = 10 + 12 * (0.5 + 0.5 * Math.sin(T * 2.2)); return { x: bloom * Math.sin(a * D), y: -bloom * Math.cos(a * D), r: a }; },
       // ballet leg: one card at a time rises straight up out of the line and sinks back, down the row
       (k, T) => { const ph = ((T * 0.75 - k / N) % 1 + 1) % 1, up = ph < 0.22 ? Math.sin((ph / 0.22) * Math.PI) : 0; return { x: u(k) * 42, y: -up * 22, r: 0 }; },
-      // a wide spread where a spin ripples down the line, one card after another
-      (k, T) => { const a = u(k) * 62, R = 26, ph = ((T * 0.9 - k * 0.11) % 1 + 1) % 1, spin = ph < 0.3 ? (ph / 0.3) * 360 : 0; return { x: R * Math.sin(a * D) * 1.4, y: R - R * Math.cos(a * D) - 4 - (ph < 0.3 ? Math.sin((ph / 0.3) * Math.PI) * 6 : 0), r: a * 0.9 + spin }; },
-      // pinwheel: cards around a ring, each turned sideways, the whole thing spinning
-      (k, T) => { const a = (k / N) * 360 - T * 90, R = 26; return { x: R * Math.sin(a * D), y: -R * Math.cos(a * D), r: a + 90 }; },
-      // synchronized line: side by side, tipping in a travelling wave like swimmers
-      (k, T) => { const w = swim(T, k); return { x: u(k) * 42, y: -w * 6, r: w * 28 }; },
       // house of cards: two leaning pairs, a card laid across them, and one more pair on top
       (k, T) => {
         const lean = 16, hgt = CH * Math.cos(lean * D), base = 28, sway = Math.sin(T * 1.8) * 1.2;
@@ -501,8 +495,14 @@ async function initTarotCards() {
         ][k % 7];
         return { x: P[0] + sway * (P[1] < base ? 1 : 0.3), y: P[1], r: P[2] };
       },
+      // a wide spread where a spin ripples down the line, one card after another
+      (k, T) => { const a = u(k) * 62, R = 26, ph = ((T * 0.9 - k * 0.11) % 1 + 1) % 1, spin = ph < 0.3 ? (ph / 0.3) * 360 : 0; return { x: R * Math.sin(a * D) * 1.4, y: R - R * Math.cos(a * D) - 4 - (ph < 0.3 ? Math.sin((ph / 0.3) * Math.PI) * 6 : 0), r: a * 0.9 + spin }; },
+      // synchronized line: side by side, tipping in a travelling wave like swimmers
+      (k, T) => { const w = swim(T, k); return { x: u(k) * 42, y: -w * 6, r: w * 28 }; },
       // the lift: the group gathers in a tight fan and one card rises high above them, turns, and settles
       (k, T) => { if (k === N - 1) { const ph = (T % 2.2) / 2.2, h = Math.sin(Math.min(1, ph / 0.8) * Math.PI); return { x: 0, y: -h * 30 - 4, r: h > 0 ? Math.min(1, ph / 0.8) * 360 : 0 }; } const a = u(k) * 16, R = 30; return { x: R * Math.sin(a * D), y: R - R * Math.cos(a * D) + 6, r: a }; },
+      // the bow: the line takes a bow together, dipping and tipping forward, then rising
+      (k, T) => { const b = Math.max(0, Math.sin(T * 2.2)), d = Math.pow(b, 2); return { x: u(k) * 44, y: d * 8, r: -d * 24 }; },
     ];
     const HOLD = 1500;
     const MOVE = 750;
