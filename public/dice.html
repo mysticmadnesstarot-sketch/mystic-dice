@@ -975,11 +975,11 @@ const loader=document.getElementById('loader'),ldTxt=document.getElementById('ld
  ];
  const HOLD=1500,MOVE=750,STEP=HOLD+MOVE,ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
  const turn=(a,b)=>{let d=(b-a)%360;if(d>180)d-=360;if(d<-180)d+=360;return d;};
- const swapped=new Array(N).fill(-1);let t0=null;
- const tick=t=>{requestAnimationFrame(tick);if(loader.hidden||!loader.offsetParent){t0=null;return;}if(t0===null)t0=t;
-  const el=still?0:t-t0,T=el/1000,i=Math.floor(el/STEP)%shapes.length,into=el%STEP;
+ const swapped=new Array(N).fill(-1);let t0=null,order=[];const shuf=()=>{order=shapes.map((_,j)=>j);for(let j=order.length-1;j>0;j--){const q=Math.floor(Math.random()*(j+1));[order[j],order[q]]=[order[q],order[j]];}};
+ const tick=t=>{requestAnimationFrame(tick);if(loader.hidden||!loader.offsetParent){t0=null;return;}if(t0===null){t0=t;shuf();}
+  const el=still?0:t-t0,T=el/1000,stp=Math.floor(el/STEP),i=order[stp%order.length],nx=order[(stp+1)%order.length],into=el%STEP;
   dice.forEach((d,k)=>{const A=shapes[i](k,T);let P=A;const p=Math.min(1,Math.max(0,(into-HOLD-k*50)/(MOVE-(N-1)*50)));
-   if(p>0){const B=shapes[(i+1)%shapes.length](k,T),e=ease(p);P={x:A.x+(B.x-A.x)*e,y:A.y+(B.y-A.y)*e-Math.sin(Math.PI*e)*10,r:A.r+(turn(A.r,B.r)+360)*e};
+   if(p>0){const B=shapes[nx](k,T),e=ease(p);P={x:A.x+(B.x-A.x)*e,y:A.y+(B.y-A.y)*e-Math.sin(Math.PI*e)*10,r:A.r+(turn(A.r,B.r)+360)*e};
     const key=Math.floor(el/STEP);if(p>.5&&swapped[k]!==key){swapped[k]=key;face(d);}}
    d.style.transform='translate('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px) rotate('+P.r.toFixed(1)+'deg)';d.style.opacity='1';d.style.zIndex=k+1;d.style.boxShadow='';});};
  requestAnimationFrame(tick);})();

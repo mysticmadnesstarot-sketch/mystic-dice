@@ -504,19 +504,22 @@ async function initTarotCards() {
       // the bow: the line takes a bow together, dipping and tipping forward, then rising
       (k, T) => { const b = Math.max(0, Math.sin(T * 2.2)), d = Math.pow(b, 2); return { x: u(k) * 44, y: d * 8, r: -d * 24 }; },
     ];
-    const HOLD = 1500;
-    const MOVE = 750;
+    const HOLD = 1250;
+    const MOVE = 650;
     const STEP = HOLD + MOVE;
     const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
     const angleTo = (a, b) => { let d = (b - a) % 360; if (d > 180) d -= 360; if (d < -180) d += 360; return d; };
+    // A different show every time: the scenes come in a fresh random order each time the loader appears
     let t0 = null;
+    let order = [];
+    const shuffleOrder = () => { order = shapes.map((_, j) => j); for (let j = order.length - 1; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [order[j], order[r]] = [order[r], order[j]]; } };
     const tick = (t) => {
       requestAnimationFrame(tick);
       if (!ld.offsetParent) { t0 = null; return; }
-      if (t0 === null) t0 = t;
+      if (t0 === null) { t0 = t; shuffleOrder(); }
       const el0 = still ? 0 : t - t0;
       const T = el0 / 1000;
-      const i = Math.floor(el0 / STEP) % shapes.length;
+      const step = Math.floor(el0 / STEP), i = order[step % order.length], next = order[(step + 1) % order.length];
       const into = el0 % STEP;
       cards.forEach((el, k) => {
         const A = shapes[i](k, T);
@@ -524,7 +527,7 @@ async function initTarotCards() {
         // each card follows a beat behind the one before it, so shapes ripple into the next one
         const p = Math.min(1, Math.max(0, (into - HOLD - k * 45) / (MOVE - (N - 1) * 45)));
         if (p > 0) {
-          const B = shapes[(i + 1) % shapes.length](k, T);
+          const B = shapes[next](k, T);
           const e = ease(p);
           pose = { x: A.x + (B.x - A.x) * e, y: A.y + (B.y - A.y) * e - Math.sin(Math.PI * e) * 8, r: A.r + angleTo(A.r, B.r) * e };
         }
