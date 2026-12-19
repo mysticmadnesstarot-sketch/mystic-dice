@@ -168,7 +168,7 @@ export const DECK_CATALOG = [
     fullName: 'The Game of Hope (Hechtel, c. 1799)',
     manifestUrl: `${DECKS_ROOT}game-of-hope-1799/manifest.json`,
     baseUrl: `${DECKS_ROOT}game-of-hope-1799/`,
-    thumbUrl: `${DECKS_ROOT}game-of-hope-1799/back.webp`,
+    thumbUrl: `${DECKS_ROOT}game-of-hope-1799/back-v2.webp`,
     aspect: 58 / 80,
     edgeColor: '#d9caa6',
   },
