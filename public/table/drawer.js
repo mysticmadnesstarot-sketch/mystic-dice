@@ -1,4 +1,5 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=105';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=107';
+import { DrawerPreview, HOLD_MS, HOLD_SLOP } from './drawer-preview.js?v=1';
 import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
 
 /**
@@ -44,6 +45,8 @@ export class TableDrawerController {
     this.isOpen = false;
     this.activeDeckId = null;
     this.items = TABLE_TOOLS;
+    this.facePreview = new DrawerPreview();
+    this.cancelPreviewGesture = null;
     this._applyWood();
 
     this._renderShelf();
@@ -102,6 +105,8 @@ export class TableDrawerController {
   }
 
   close() {
+    this.cancelPreviewGesture?.();
+    this.facePreview.hide();
     this.isOpen = false;
     this.drawerEl.classList.remove('is-dragging', 'is-dragging-out', 'is-open');
     this.drawerEl.style.transform = '';
@@ -202,6 +207,25 @@ export class TableDrawerController {
 
   _bindItemInteractions(tile, item) {
     let dragState = null;
+    let keyboardPreview = false;
+
+    const cancelHold = (state) => {
+      clearTimeout(state.holdTimer);
+      state.holdTimer = null;
+    };
+    const cancelPreview = () => {
+      if (dragState) {
+        cancelHold(dragState);
+        // Once the drawer closes or scrolls, a release cannot select a tool.
+        dragState.canceledForScroll = true;
+      }
+      keyboardPreview = false;
+      this.facePreview.hide();
+    };
+    if (item.kind === 'deck') {
+      tile.addEventListener('contextmenu', (e) => e.preventDefault());
+      tile.setAttribute('aria-keyshortcuts', 'Shift+Space');
+    }
 
     const cleanupGhost = () => {
       if (this.ghostEl) {
@@ -214,20 +238,43 @@ export class TableDrawerController {
 
     tile.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.isPrimary === false || !this.isOpen) return;
       if (e.target.closest('[data-action="put-away"]')) return;
+      this.cancelPreviewGesture?.();
+      this.cancelPreviewGesture = cancelPreview;
       dragState = {
         pointerId: e.pointerId,
         startX: e.clientX,
         startY: e.clientY,
         draggingOut: false,
         canceledForScroll: false,
+        previewOpened: false,
+        holdTimer: null,
       };
+      const st = dragState;
+      // Only occupied card/tile cubbies have a face preview. Dice boxes keep
+      // their original tap and drag interactions.
+      if (item.kind === 'deck' && !this.onTable.has(item.id) && this.facePreview.prepare(item.id)) {
+        st.holdTimer = setTimeout(() => {
+          st.holdTimer = null;
+          if (dragState !== st || st.draggingOut || st.canceledForScroll || !this.isOpen) return;
+          st.previewOpened = this.facePreview.show(item.id, tile);
+        }, HOLD_MS);
+      }
     });
 
     const onMove = (e) => {
       if (!dragState || e.pointerId !== dragState.pointerId) return;
       const dx = e.clientX - dragState.startX;
       const dy = e.clientY - dragState.startY;
+      const moved = Math.hypot(dx, dy) > HOLD_SLOP;
+      if (moved) cancelHold(dragState);
+      if (dragState.previewOpened) {
+        // Holding is a peek, not a draw. Moving after it opens dismisses the
+        // preview and consumes the release instead of selecting/dragging.
+        if (moved) this.facePreview.hide();
+        return;
+      }
 
       if (!dragState.draggingOut && !dragState.canceledForScroll) {
         if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.05) {
@@ -265,6 +312,12 @@ export class TableDrawerController {
       if (!dragState || e.pointerId !== dragState.pointerId) return;
       const st = dragState;
       dragState = null;
+      cancelHold(st);
+      if (this.cancelPreviewGesture === cancelPreview) this.cancelPreviewGesture = null;
+      if (st.previewOpened) {
+        this.facePreview.hide();
+        return;
+      }
 
       if (st.draggingOut) {
         cleanupGhost();
@@ -289,19 +342,43 @@ export class TableDrawerController {
 
     window.addEventListener('pointermove', onMove, { passive: false });
     window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', () => {
-      if (dragState) {
+    window.addEventListener('pointercancel', (e) => {
+      if (dragState && e.pointerId === dragState.pointerId) {
+        cancelPreview();
         dragState = null;
+        if (this.cancelPreviewGesture === cancelPreview) this.cancelPreviewGesture = null;
         cleanupGhost();
       }
     });
 
     tile.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (e.key === ' ' && e.shiftKey && item.kind === 'deck' && !this.onTable.has(item.id)) {
+        e.preventDefault();
+        if (!e.repeat && this.isOpen) {
+          this.cancelPreviewGesture?.();
+          this.cancelPreviewGesture = cancelPreview;
+          keyboardPreview = this.facePreview.show(item.id, tile);
+        }
+        return;
+      }
+      if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !keyboardPreview) {
         e.preventDefault();
         if (typeof this.onPlaceDeck === 'function') {
           this.onPlaceDeck(item.id, { via: 'tap' });
         }
+      }
+    });
+    tile.addEventListener('keyup', (e) => {
+      if (e.key === ' ' && keyboardPreview) {
+        e.preventDefault();
+        cancelPreview();
+        if (this.cancelPreviewGesture === cancelPreview) this.cancelPreviewGesture = null;
+      }
+    });
+    tile.addEventListener('blur', () => {
+      if (keyboardPreview) {
+        cancelPreview();
+        if (this.cancelPreviewGesture === cancelPreview) this.cancelPreviewGesture = null;
       }
     });
 
@@ -404,6 +481,16 @@ export class TableDrawerController {
         if (dy < -36) this.close();
         else this.open();
       }
+    });
+
+    // Native scroll, viewport changes and app interruption dismiss a pending
+    // hold or visible fan. Capture catches scrolls from any drawer ancestor.
+    const interruptPreview = () => this.cancelPreviewGesture?.();
+    window.addEventListener('scroll', interruptPreview, { capture: true, passive: true });
+    window.addEventListener('resize', interruptPreview);
+    window.addEventListener('blur', interruptPreview);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) interruptPreview();
     });
 
     this.scrimEl.addEventListener('click', () => this.close());
