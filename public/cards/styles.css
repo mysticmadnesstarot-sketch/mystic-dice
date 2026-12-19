@@ -3047,3 +3047,7 @@ body {
 .ds-shot{flex:0 0 min(86%,320px);scroll-snap-align:start;display:block;border-radius:12px;overflow:hidden;background:#1b1622}
 .ds-shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .ds-more-label{flex:0 0 auto;align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;letter-spacing:.08em;opacity:.6;padding:0 2px 0 8px;border-left:1px solid rgba(255,255,255,.14)}
+
+.meaning-copy.is-deck-history { white-space: pre-line; }
+/* Deck info card peeking while the deck is held: lift the deck controls above it */
+.stage.deck-info-peek .fab-cluster { bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--deck-peek-h, 92px)); transition: bottom .25s ease; }

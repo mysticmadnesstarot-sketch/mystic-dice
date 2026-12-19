@@ -918,6 +918,12 @@ async function initTarotCards() {
       } else {
         applyMeaningState(meaningState);
       }
+    } else if (sim.isInHand && !meaningStandalone && !stageEl.classList.contains('guide-lock') && deckManifest && deckManifest.about) {
+      const fresh = sheetMode !== 'deck' || meaningState === 'hidden';
+      activeMeaningCardId = null;
+      meaningGuideNoteEl.hidden = true;
+      renderDeckInfoView();
+      applyMeaningState(fresh ? 'peek' : meaningState);
     } else if (!meaningStandalone && meaningState !== 'hidden') {
       applyMeaningState('hidden');
       activeMeaningCardId = null;
@@ -2205,6 +2211,7 @@ async function initTarotCards() {
   });
 
   // ---------- Tactile Peeking Meaning Card (free, no AI, no limit) ----------
+  let sheetMode = 'card'; // 'card' meaning, or 'deck' info while the deck is held
   function measureMeaningOffsets() {
     const sheetH = meaningSheetEl.offsetHeight || 320;
     const peekH = meaningHandleEl.offsetHeight || 88;
@@ -2215,6 +2222,9 @@ async function initTarotCards() {
 
   function applyMeaningState(nextState) {
     meaningState = nextState;
+    const deckPeek = sheetMode === 'deck' && nextState !== 'hidden';
+    stageEl.classList.toggle('deck-info-peek', deckPeek);
+    if (deckPeek) stageEl.style.setProperty('--deck-peek-h', (meaningHandleEl.offsetHeight || 88) + 'px');
     meaningSheetEl.dataset.state = nextState;
     meaningSheetEl.classList.remove('is-dragging');
     meaningHandleEl.setAttribute('aria-expanded', String(nextState === 'expanded'));
@@ -2241,7 +2251,32 @@ async function initTarotCards() {
     }
   }
 
+  // The same bottom sheet doubles as the deck's own info card while the deck is held.
+  function renderDeckInfoView() {
+    const about = deckManifest && deckManifest.about;
+    if (!about) return false;
+    sheetMode = 'deck';
+    meaningTitleEl.textContent = deckManifest.name || 'This deck';
+    meaningOrientTagEl.hidden = true;
+    meaningPosTagEl.hidden = true;
+    meaningKeywordsEl.textContent = ['About this deck', about.byline].filter(Boolean).join(' · ');
+    const srcEl = document.getElementById('meaning-source');
+    const quoteEl = document.getElementById('meaning-quote');
+    srcEl.hidden = true;
+    quoteEl.hidden = true;
+    meaningTextEl.textContent = (about.history || []).join('\n\n');
+    meaningTextEl.classList.add('is-deck-history');
+    meaningAdviceEl.textContent = '';
+    meaningAdviceEl.hidden = true;
+    const n = (deckManifest.cards || []).length;
+    meaningSubtitleEl.textContent = [n ? `${n} cards` : '', deckManifest.artworkLicense || ''].filter(Boolean).join(' · ');
+    renderDeckShop(document.getElementById('meaning-shop'), activeDeckId, './decks/' + activeDeckId + '/');
+    return true;
+  }
+
   function renderCardMeaningView() {
+    sheetMode = 'card';
+    meaningTextEl.classList.remove('is-deck-history');
     const card = activeMeaningCardId ? model.getCard(activeMeaningCardId) : null;
     const meaning = getCardMeaning(card);
     if (!card || !meaning) return;
@@ -2420,7 +2455,7 @@ async function initTarotCards() {
       const wantExpand = d.vy < -0.32 || (d.vy <= 0.32 && d.currentY < d.peekY * 0.62);
       if (wantExpand) {
         applyMeaningState('expanded');
-      } else if (d.startState === 'peek' && !meaningStandalone && (d.vy > 0.55 || d.currentY > d.peekY + 46)) {
+      } else if (d.startState === 'peek' && !meaningStandalone && sheetMode !== 'deck' && (d.vy > 0.55 || d.currentY > d.peekY + 46)) {
         actions.inspectCard(null);
       } else if (meaningStandalone) {
         closeCardMeaning();

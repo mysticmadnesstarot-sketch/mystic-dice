@@ -955,5 +955,13 @@
    "rights": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E14.jpg"
   }
- ]
+ ],
+ "about": {
+  "byline": "Jean Dodal · Lyon, early 1700s",
+  "history": [
+   "The Tarot de Marseille is the pattern French card makers printed through the 1600s and 1700s, and it shaped nearly every tarot after it. Jean Dodal was a card maker in Lyon, and his deck from the early 1700s is one of the oldest of its kind to survive.",
+   "The cards were cut into woodblocks, printed in black, then colored by hand through stencils, which is why the colors sit a little loose of the lines. Many cards carry the letters F.P. LE TRANGE, usually read as \"made for abroad\": Dodal printed for export.",
+   "Back then tarot was mostly a card game. Reading the cards for meaning grew popular later in the 1700s. Note the numbering: here Justice is VIII and Strength is XI, the reverse of the 1909 deck."
+  ]
+ }
 }
