@@ -901,7 +901,7 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   .drawer-face-preview.is-open .drawer-face-preview-label { transition-delay: 0ms; }
 }
 
-/* Whole-drawer carousel. Every page is at most three fitted rows, with
+/* Whole-drawer carousel. Every page is at most two fitted rows, with
    neighboring cubbies peeking from the edges instead of a vertical overflow. */
 .tool-drawer { touch-action: none; }
 .drawer-shelf {
@@ -938,29 +938,20 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 }
 .drawer-carousel-page.is-current { opacity: 1; }
 .drawer-carousel-page .drawer-row {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: repeat(var(--drawer-cols, 4), minmax(0, 1fr));
+  align-items: end;
   gap: 4px;
   padding: 0;
   max-width: none;
   min-width: 0;
 }
-.drawer-carousel-page .drawer-row[data-count="1"],
-.drawer-carousel-page .drawer-row[data-count="2"] {
-  justify-content: center;
-  gap: 18px;
-}
 .drawer-carousel-page .drawer-item.cubby {
   min-width: 0;
-  max-width: calc((100% - 12px) / 4);
+  max-width: none;
+  width: 100%;
   align-items: center;
-  flex: 0 1 auto;
   gap: 4px;
-}
-.drawer-carousel-page .drawer-row[data-row="boxes"] .drawer-item.cubby {
-  max-width: calc((100% - 8px) / 3);
 }
 .drawer-carousel-page .cubby-well {
   width: calc(var(--tool-w) * var(--px-mm) * 1px + 8px);
@@ -974,11 +965,15 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 .drawer-carousel-page .drawer-item-title {
   overflow-wrap: anywhere;
   max-width: 100%;
-  width: max-content;
-  min-height: 2.3em;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  width: 100%;
+  height: 2.3em;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  .drawer-carousel-page .drawer-item-title {
+    font-size: 10px;
+    height: 3.45em;
+  }
 }
 .drawer-carousel-pips {
   display: flex;
@@ -1013,7 +1008,7 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 }
 @media (max-height: 480px) {
   .drawer-carousel-page { gap: 3px; }
-  .drawer-carousel-page .drawer-item-title { min-height: 1.2em; font-size: 10px; }
+  .drawer-carousel-page .drawer-item-title { height: 2.3em; font-size: 10px; }
   .drawer-carousel-page .drawer-item.cubby { gap: 2px; }
   .drawer-carousel-pip { height: 18px; }
   .drawer-home { min-height: 28px; margin: 0 auto 3px; }

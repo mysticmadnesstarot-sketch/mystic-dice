@@ -3,12 +3,12 @@ import { TableDrawerController, planDrawerPages, drawerMetrics } from '../../pub
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planDrawerPages(TABLE_TOOLS);
-assert(pages.length===3,'current catalog fits three two-row pages');
+assert(pages.length===2,'current catalog fits two two-row pages');
 assert(pages.every(p=>p.length<=2),'two rows maximum');
 assert(new Set(pages.flat(2).map(t=>t.id)).size===TABLE_TOOLS.length,'every tool appears once');
 assert(pages[0].flat().filter(t=>t.row==='boxes').length===3,'boxes stay on first page');
 assert(pages[0].flat().filter(t=>t.row==='decks').length===4,'MMTC decks stay on first page');
-assert(pages.slice(1).every(p=>p.flat().length===5 && p.length===2),'balanced historical pages, no orphan row');
+assert(pages[1].length===2 && pages[1].every(row=>row.length===5),'historical page is a five-by-two grid');
 assert(pages[0].flat().every(t=>t.row!=='vintage'),'first page stays MMTC only');
 const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,row:'vintage'}))];
 assert(planDrawerPages(expanded).flat(2).length===expanded.length,'library growth preserves all items');
@@ -17,10 +17,11 @@ for(const [w,h] of [[320,568],[375,667],[390,844],[430,860],[680,900],[680,390]]
   const {peek,pageWidth,scale}=drawerMetrics(w,h);
   assert(peek>0 && pageWidth+2*peek===w,'both adjacent pages peek');
   assert(480*scale+24+8+10<=pageWidth+0.01,'dice boxes fit within page '+w);
+  assert(70*scale+8 <= (pageWidth-26)/5 + .01,'five historical wells fit '+w);
   assert(scale>0 && scale<=.9,'valid scale');
   const lastOffset=peek-(pages.length-1)*pageWidth;
   assert(lastOffset+(pages.length-1)*pageWidth===peek,'last page aligns at same offset');
-  const estimatedDropSpace=h-56-(2*125*scale+(h<=480?140:206));
+  const estimatedDropSpace=h-56-(2*125*scale+(h<=480?140:206+(w<=360?24:0)));
   assert(estimatedDropSpace>=64,'tabletop drop space remains at '+w+'x'+h);
 }
 class Target {
@@ -60,10 +61,8 @@ assert(!drawer.drawerEl.classes.has('is-carousel-swiping'),'wood easing restored
 assert(drawer.pageEls[0].inert && !drawer.pageEls[1].inert,'off-page cubbies inert');
 assert(drawer.pipEls[1].attrs['aria-current']==='true','active pip updates');
 pointer('pointerdown',380,130,drawer.drawerEl);pointer('pointerup',380,130);
-assert(drawer.pageIndex===2,'middle page right peek advances to third');
-assert(drawer.drawerEl.style['--drawer-wood-x']===(-2*drawer.carouselMetrics.pageWidth)+'px','grain tracks third page');
-pointer('pointerdown',5,130,drawer.drawerEl);pointer('pointerup',5,130);
-assert(drawer.pageIndex===1,'third page left peek returns to middle');
+assert(drawer.pageIndex===1,'right edge of last page does not advance');
+assert(drawer.drawerEl.style['--drawer-wood-x']===(-drawer.carouselMetrics.pageWidth)+'px','grain stays aligned');
 pointer('pointerdown',140,130,drawer.drawerEl);
 pointer('pointermove',270,131);pointer('pointerup',270,131);
 assert(drawer.pageIndex===0,'right swipe returns');
@@ -82,4 +81,4 @@ pointer('pointerdown',100,130,tile,true);pointer('pointermove',101,175);pointer(
 assert(placements===2&&drawer.pageIndex===0,'downward drag still places');
 drawer._goToPage(99);assert(drawer.pageIndex===pages.length-1,'clamps at last page');
 drawer._goToPage(-5);assert(drawer.pageIndex===0,'clamps at first page');
-console.log('PASS: three pages, max two rows, future growth, tabletop drop space, six viewport sizes, swipe/peek, pips, cancel, tap and drag compatibility.');
+console.log('PASS: two pages, historical five-column grid, max two rows, future growth, tabletop drop space, six viewport sizes, swipe/peek, pips, cancel, tap and drag compatibility.');
