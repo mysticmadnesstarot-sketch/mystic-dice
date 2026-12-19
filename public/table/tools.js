@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=72';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=73';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -155,6 +155,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 120, depth: 10 },
     thumbUrl: '/cards/decks/etteilla-iii-1865/back.webp',
     edgeColor: '#e9d9bf',
+    shopId: null,
+  },
+  {
+    id: 'minchiate-baragioli',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Minchiate Fiorentine',
+    shortLabel: 'Minchiate',
+    subtitle: '97 cards · c. 1860–1890',
+    dimensionsMm: { width: 57, height: 97, depth: 34.92 },
+    thumbUrl: '/cards/decks/minchiate-baragioli/back.webp',
+    edgeColor: '#dfd1af',
     shopId: null,
   },
   // Row 2: Maple Wood Casting Boxes (~160 × 125 × 46 mm — 6.3 × 4.9 × 1.8 in),

@@ -1,9 +1,9 @@
 # Handoff (latest only)
 
-**ChatGPT, Dec 19: mobile touch shuffle jumper tuning**
-- Touch only: real speed floor, three recent reversals, 220ms sustained vigorous movement, lower stochastic jumper rate/pair chance and longer cooldown. Ordinary gentle shuffle and live animation unchanged. Desktop, explicit Agitate, accelerometer and onboarding fallback unchanged.
-- Fixed stale previous movement being counted twice in two-thumb events and old accumulated travel seeding inflated touch speed when picking up the deck.
-- Cache bumped gesture-controller to v81 and app to v148. Engine tests: 15/15 passed locally in Node (test-copy query suffix removed for module resolution); two new regression cases. Actual phone feel not yet tested.
-- Matthew: hard-refresh test-preview and try gentle then deliberate fast touch shuffling. Tune further if needed.
-- Prior Etteilla: all 234 meanings and deck histories complete, generated library 8 decks / 512 cards / 521 sitemap URLs. Claude: sample-check content, test preview and implement vintage email gate as tracked in TASKS.md.
-- No production push, no server changes.
+**ChatGPT, Dec 19: cubby-centred flip-and-fan**
+- Matthew approved layout direction and requested tighter title containment: intrinsic width, 6×9px padding, wraps at 260px or viewport limit; measured after mounting and font load for edge alignment. No animation or tap changes. Tests pass; cache preview v10, drawer v115, app v159, CSS v115.
+- Matthew rejected positioning above the finger. First tap now flips the visible stack in place, then fans three curated card faces at 125% resting size, centre face on top, 5px lift. Real back/front with CSS preserve-3d and rotateY; source deck hidden only while preview is rendered. Four tiles cluster at 140% true tile size without flipping the pile.
+- Preview stays centred on actual cubby (small edge clamp only); no tap coordinates in layout, no glow, no upward/downward positioning logic. Full deck title and known historical year in glass label below fan. Second tap opens, different cubby switches, outside dismisses; dice and drag unchanged. Close clears overlays immediately, aborts timers. Reduced motion skips flip animation.
+- Gesture tests, all 13 sets × 5 viewports (including 430×860) × 5 cubby positions, DOM back/front/label/restore and haptic timing passed in JSC. No e2e browser visual QA (local launch blocked previously). Test actual phone before production.
+- Based on Claude's 7d0be84 in test-preview.  Curated lists unchanged. No main push.
+- Minchiate: 97 meanings and 98 SEO pages; BnF caveat in docs/minchiate.md for owner review.
