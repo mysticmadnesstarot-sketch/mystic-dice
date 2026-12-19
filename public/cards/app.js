@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=69';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=70';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -10,9 +10,9 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=81';
 import { DeckGestureController } from './input/gesture-controller.js?v=80';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=99';
+import { TableDrawerController } from '../table/drawer.js?v=100';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=99';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=100';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)

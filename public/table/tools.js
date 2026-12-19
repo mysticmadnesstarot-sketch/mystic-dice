@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=69';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=70';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -80,7 +80,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Animal Arcana',
     subtitle: 'Maple wood tiles',
     dimensionsMm: { width: 62, height: 62, depth: 30 },
-    thumbUrl: '/cards/decks/animal-arcana/pile2.webp',
+    thumbUrl: '/cards/decks/animal-arcana/pile3.webp',
     pile: true, // shown as a small heap of face-down tiles in the drawer
     edgeColor: '#c98f52',
     shopId: 'animal',
