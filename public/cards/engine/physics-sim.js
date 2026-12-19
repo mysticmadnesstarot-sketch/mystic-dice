@@ -10,8 +10,11 @@ export function setCardSize(dimensionsMm) {
   const h = Number(dimensionsMm && dimensionsMm.height) || 120;
   CARD_H = Math.max(2.2, h * 0.02);
   CARD_W = CARD_H * (w / h);
+  // Card stock stays a thin 0.0115; thick pieces (wood tiles, >= 1.5 mm) get their real thickness at the same scale.
+  const t = Number(dimensionsMm && dimensionsMm.thickness) || 0;
+  CARD_T = t >= 1.5 ? t * 0.02 * (CARD_H / (h * 0.02)) : 0.0115;
 }
-export const CARD_T = 0.0115;
+export let CARD_T = 0.0115;
 
 function clamp(v, lo, hi) {
   return Math.max(lo, Math.min(hi, v));

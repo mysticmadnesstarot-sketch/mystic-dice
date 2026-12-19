@@ -61,7 +61,7 @@ export const DECK_CATALOG = [
     baseUrl: `${DECKS_ROOT}celestial-tiles/`,
     thumbUrl: `${DECKS_ROOT}celestial-tiles/back.webp`,
     aspect: 36 / 50,
-    edgeColor: '#6a3f24',
+    edgeColor: '#c9925a',
   },
   {
     id: 'animal-arcana',

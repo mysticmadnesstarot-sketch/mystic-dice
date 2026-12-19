@@ -1,4 +1,4 @@
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=71';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=72';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
@@ -821,7 +821,8 @@ export class WebGLDeckRenderer {
    */
   setDeck(deckModel, physicsSim) {
     const gl = this.gl;
-    if (this._geomW !== CARD_W || this._geomH !== CARD_H) this._initGeometry();
+    this.rigid = !!(deckModel.manifest && deckModel.manifest.rigid); // wood tiles never bend
+    if (this._geomW !== CARD_W || this._geomH !== CARD_H || this._geomT !== CARD_T) this._initGeometry();
     this.deckEpoch += 1;
     this.model = deckModel;
     this.sim = physicsSim;
@@ -1326,6 +1327,7 @@ export class WebGLDeckRenderer {
     const gl = this.gl;
     this._geomW = CARD_W;
     this._geomH = CARD_H;
+    this._geomT = CARD_T;
     const geom = this._buildCardMesh(CARD_W, CARD_H);
     this.cardVbo = geom.vbo;
     this.backVertOffset = geom.backVertOffset;
@@ -1975,9 +1977,10 @@ export class WebGLDeckRenderer {
 
       const modelMat = buildCardModelMatrixFromBody(body, this.tempModelMat);
       gl.uniformMatrix4fv(this.cardLocs.uModel, false, modelMat);
-      gl.uniform1f(this.cardLocs.uBend, body.bend || 0);
-      gl.uniform1f(this.cardLocs.uBendX, body.bendX || 0);
-      gl.uniform1f(this.cardLocs.uTwist, body.twist || 0);
+      const flex = this.rigid ? 0 : 1;
+      gl.uniform1f(this.cardLocs.uBend, flex * (body.bend || 0));
+      gl.uniform1f(this.cardLocs.uBendX, flex * (body.bendX || 0));
+      gl.uniform1f(this.cardLocs.uTwist, flex * (body.twist || 0));
 
       const isSelected =
         (card.zone === CARD_ZONES.ON_TABLE && body.id === selectedId) ||

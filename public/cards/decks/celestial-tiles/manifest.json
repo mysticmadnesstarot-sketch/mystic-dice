@@ -9,9 +9,9 @@
  "dimensionsMm": {
   "width": 36,
   "height": 50,
-  "thickness": 3
+  "thickness": 4
  },
- "edgeColor": "#6a3f24",
+ "edgeColor": "#c9925a",
  "artworkLicense": "Original artwork © Mystic Madness Tarot Co.",
  "back": {
   "image": "back.webp",
@@ -930,5 +930,6 @@
     "reversed": "Turned away, Pluto's pull toward transformation is quieter, working in the background."
    }
   }
- ]
+ ],
+ "rigid": true
 }

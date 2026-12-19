@@ -68,7 +68,7 @@ export const TABLE_TOOLS = [
     subtitle: 'Maple wood tiles',
     dimensionsMm: { width: 36, height: 50, depth: 30 },
     thumbUrl: '/cards/decks/celestial-tiles/back.webp',
-    edgeColor: '#6a3f24',
+    edgeColor: '#c9925a',
     shopId: 'celestial',
   },
   {

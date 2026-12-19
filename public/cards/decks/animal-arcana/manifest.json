@@ -9,7 +9,7 @@
  "dimensionsMm": {
   "width": 36,
   "height": 50,
-  "thickness": 3
+  "thickness": 4
  },
  "edgeColor": "#c98f52",
  "artworkLicense": "Original artwork © Mystic Madness Tarot Co.",
@@ -643,5 +643,6 @@
     ]
    }
   }
- ]
+ ],
+ "rigid": true
 }
