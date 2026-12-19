@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT, 12-19) — Capture the tabletop-to-sky signature transition in shared vision.
 - done 12-19 (ChatGPT) — Documented private-save-first intentions, post-save optional anonymous sharing, communal lantern/seasonal scenes and trust safeguards in PRODUCT-VISION.md; no implementation.
 - done 12-19 (ChatGPT) — Community through practice, shareable spreads, opt-in blind/asynchronous peer readings, reflective resonance feedback and future professional readers added to PRODUCT-VISION.md. Documentation only.
 - done 12-19 (ChatGPT) — Documented virtual/physical/hybrid ritual participation, optional background candle and celestial countdowns in PRODUCT-VISION.md; no app implementation.
