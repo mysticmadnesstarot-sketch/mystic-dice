@@ -1,5 +1,10 @@
 # Handoff (latest only)
 
+**ChatGPT, Dec 19: three Etteilla traditions**
+- Matthew approved I (1789 Basan), II (Blocquel, Pussey 1890), III (Oracle des Dames c. 1865-1870); total 234 fronts. Direct ZIPs confirmed; source, rights limits and workflow in `docs/etteilla-three.md`.
+- Claude: run `python3 tools/decks/stage_etteilla.py --out /tmp/etteilla` (Pillow, Python 3.11+); reuse existing Grand Etteilla work. Script creates provisional source-ID sheets and hashes, not app IDs. Verify 78 numbered fronts per edition, source rights and mapping. Then make final ID sheets and hand meanings to ChatGPT. Provider permits commercial use; verify institution terms. No runtime/library changes, binary downloads or actual image test here (Pillow absent); Python syntax checked.
+- Papus licensing inquiry sent to CGR agency Dec 19; hold new Papus assets pending answer. Existing tile work and other tasks remain in TASKS.md.
+
 **ChatGPT, Dec 18: Papus minor arcana source research**
 - All 56 1912 Russian-edition minor plates identified with exact Commons titles and candidate app IDs in `tools/decks/papus-1912-minor-sources.json`. See `docs/papus-minors.md` for acquisition/verification.
 - Original 1909 French book had 78, but no full French digital scan located. The 1912 plates are monochrome reproductions of Goulinat's drawings. Keep source editions explicit. Wirth 1889 was genuinely majors-only.
