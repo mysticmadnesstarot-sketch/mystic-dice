@@ -1,7 +1,7 @@
 // Run with Node from repository root: node tools/tests/drawer-preview.test.mjs
 // Deterministic event/timer harness: the real drawer controller, no browser needed.
 import { TableDrawerController } from '../../public/table/drawer.js';
-import { HOLD_MS, previewLayout } from '../../public/table/drawer-preview.js';
+import { previewLayout } from '../../public/table/drawer-preview.js';
 import { DRAWER_PREVIEWS } from '../../public/table/drawer-preview-data.js';
 
 function assert(condition, label) { if (!condition) throw new Error(label); }
@@ -28,6 +28,7 @@ const advance = duration => {
 };
 function fixture(kind = 'deck', out = false) {
   globalThis.window = new Target();
+  globalThis.document = new Target();
   const tile = new Target(), drawer = Object.create(TableDrawerController.prototype), placements = [];
   drawer.drawerEl = new Target(); drawer.scrimEl = new Target(); drawer.handleEl = new Target();
   drawer.isOpen=true; drawer.onTable=new Set(out ? ['rws-1909'] : []);
@@ -38,62 +39,82 @@ function fixture(kind = 'deck', out = false) {
     hide(){this.open=false;}
   };
   drawer.facePreview=preview;
+  const other = new Target();
   drawer._bindItemInteractions(tile,{id:'rws-1909',kind,dimensionsMm:{width:70,height:120}});
+  drawer._bindItemInteractions(other,{id:'wirth-1889',kind:'deck',dimensionsMm:{width:70,height:120}});
+  drawer._bindEvents();
   function pointer(type,x=100,y=100,target=window) {
     target.fire(type,{pointerId:1,pointerType:'touch',isPrimary:true,clientX:x,clientY:y,button:0,
       target:{closest(){return null;}},preventDefault(){}});
   }
   return {drawer,preview,placements,down:()=>pointer('pointerdown',100,100,tile),
     move:(x,y)=>pointer('pointermove',x,y),up:(x=100,y=100)=>pointer('pointerup',x,y),
-    cancel:()=>pointer('pointercancel'),tile};
+    cancel:()=>pointer('pointercancel'),tile,other,
+    otherTap:()=>{pointer('pointerdown',100,100,other);pointer('pointerup');},
+    outside:()=>pointer('pointerdown',100,100,drawer.drawerEl),
+    scrim:()=>drawer.scrimEl.fire('click')};
 }
 {
-  const f=fixture(); f.down(); assert(f.preview.prepared===1,'preload on pointerdown');
-  advance(HOLD_MS-1);assert(!f.preview.open,'no premature fan');
-  advance(1);assert(f.preview.open,'hold opens fan'); f.up();
-  assert(!f.preview.open && f.placements.length===0,'release after hold only dismisses');
+  const f=fixture();f.down();assert(f.preview.prepared===1,'preload on down');
+  advance(500);assert(!f.preview.open,'stationary hold does not open');
+  f.up();assert(f.preview.open && f.placements.length===0,'first tap previews only');
+  advance(5000);assert(f.preview.open,'persists after release');
+  f.down();f.up();assert(!f.preview.open && f.placements.length===1,'second same tap opens');
 }
 {
-  const f=fixture();f.down();advance(80);f.up();advance(HOLD_MS);
-  assert(f.placements.length===1 && !f.preview.shown,'quick tap unchanged');
+  const f=fixture();f.down();f.up();f.otherTap();
+  assert(f.preview.open && f.drawer.previewTile===f.other && f.placements.length===0,'different cubby switches');
+  f.otherTap();assert(f.placements[0][0]==='wirth-1889','second new cubby opens correct deck');
 }
 {
-  const f=fixture();f.down();f.move(140,100);advance(HOLD_MS);f.up(140,100);
-  assert(f.preview.shown===0 && f.placements.length===0,'horizontal motion cancels hold and tap');
+  const f=fixture();f.down();f.up();f.outside();
+  assert(!f.preview.open && f.drawer.isOpen && !f.placements.length,'empty drawer tap dismisses only');
 }
 {
-  const f=fixture();f.down();f.move(100,140);advance(HOLD_MS);f.up(100,140);
-  assert(f.preview.shown===0 && f.placements[0][1].via==='drag','downward drag unchanged');
+  const f=fixture();f.down();f.up();f.scrim();
+  assert(!f.preview.open && f.drawer.isOpen,'scrim dismisses preview first');
+  f.scrim();assert(!f.drawer.isOpen,'second outside tap closes drawer');
 }
 {
-  const f=fixture();f.down();advance(HOLD_MS);f.move(100,140);assert(!f.preview.open,'moving after fan dismisses');
-  f.up(100,140);assert(f.placements.length===0,'moving after preview cannot drop a deck');
+  const f=fixture();f.down();f.move(140,100);f.up(140,100);
+  assert(!f.preview.shown && !f.placements.length,'horizontal scroll stays scroll');
 }
 {
-  const f=fixture();f.down();advance(100);f.cancel();advance(HOLD_MS);f.up();
-  assert(!f.preview.shown && f.placements.length===0,'pointer cancellation clears hold');
+  const f=fixture();f.down();f.up();f.down();f.move(110,100);f.move(100,100);f.up();
+  assert(!f.preview.open && !f.placements.length,'movement cancels second tap even when finger returns');
 }
 {
-  const f=fixture();f.down();advance(100);f.drawer.close();advance(HOLD_MS);f.up();
-  assert(!f.preview.shown && f.placements.length===0,'closing drawer cancels pending hold');
+  const f=fixture();f.down();f.move(100,140);f.up(100,140);
+  assert(!f.preview.shown && f.placements[0][1].via==='drag','downward drag unchanged');
 }
 {
-  const f=fixture();f.down();advance(HOLD_MS);f.drawer.cancelPreviewGesture();f.up();
-  assert(!f.preview.open && f.placements.length===0,'scroll/interruption cancels open hold');
+  const f=fixture();f.down();f.up();f.down();f.cancel();f.up();
+  assert(!f.preview.open && !f.placements.length,'pointer cancellation cannot open');
 }
 {
-  const f=fixture('dice-box');f.down();advance(HOLD_MS);f.up();
-  assert(!f.preview.prepared && f.placements.length===1,'dice box unchanged');
+  const f=fixture();f.down();f.up();window.fire('scroll');
+  assert(!f.preview.open && !f.placements.length,'native scroll dismisses preview');
 }
 {
-  const f=fixture('deck',true);f.down();advance(HOLD_MS);f.up();
+  const f=fixture();f.down();f.up();f.drawer.close();
+  assert(!f.preview.open && !f.drawer.isOpen,'drawer close dismisses preview');
+}
+{
+  const f=fixture('dice-box');f.down();f.up();
+  assert(!f.preview.prepared && f.placements.length===1,'dice box direct tap unchanged');
+}
+{
+  const f=fixture('deck',true);f.down();f.up();
   assert(!f.preview.prepared && f.placements.length===1,'empty cubby unchanged');
 }
 {
-  const f=fixture();f.tile.fire('keydown',{key:' ',shiftKey:true,repeat:false,preventDefault(){}});
-  assert(f.preview.open,'keyboard shows preview');
-  f.tile.fire('keyup',{key:' ',preventDefault(){}});
-  assert(!f.preview.open && f.placements.length===0,'keyboard release dismisses');
+  const f=fixture();const key={key:' ',repeat:false,preventDefault(){}};
+  f.tile.fire('keydown',key);assert(f.preview.open && !f.placements.length,'keyboard previews');
+  f.tile.fire('keydown',key);assert(!f.preview.open && f.placements.length===1,'keyboard second activation opens');
+}
+{
+  const f=fixture();f.down();f.up();window.fire('keydown',{key:'Escape'});
+  assert(!f.preview.open && f.drawer.isOpen,'Escape dismisses preview first');
 }
 for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
   assert(data.faces.length===5 && new Set(data.faces).size===5,id+' five different faces');
@@ -110,4 +131,4 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
     }
   }
 }
-console.log('PASS: 11 gesture scenarios; all 13 preview sets, 4 viewports, 5 cubby positions.');
+console.log('PASS: 14 gesture scenarios; all 13 preview sets, 4 viewports, 5 cubby positions.');

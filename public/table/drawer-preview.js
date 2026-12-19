@@ -1,7 +1,6 @@
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=1';
 
-export const HOLD_MS = 340;
-export const HOLD_SLOP = 8;
+export const TAP_SLOP = 8;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 // Keep the fan entirely in the viewport. Top-row previews open below the cubby
@@ -39,8 +38,7 @@ export class DrawerPreview {
     this.hideTimer = null;
   }
 
-  // The pointerdown starts requests, not the timeout. Retain the Image objects
-  // so release/re-hold doesn't trigger the same downloads again.
+  // Pointerdown starts requests. Retain images so repeated previews reuse them.
   prepare(id) {
     const data = DRAWER_PREVIEWS[id];
     if (!data) return null;
@@ -73,6 +71,11 @@ export class DrawerPreview {
     label.style.left = l.cx + 'px';
     label.style.top = l.labelY + 'px';
     label.textContent = data.label;
+    const hint = document.createElement('span');
+    hint.className = 'drawer-face-preview-hint';
+    hint.textContent = 'Tap deck again to open';
+    if (data.tiles) hint.textContent = 'Tap tiles again to open';
+    label.appendChild(hint);
     label.setAttribute('role', 'status');
     el.appendChild(label);
     l.poses.forEach((pose, i) => {
@@ -95,7 +98,7 @@ export class DrawerPreview {
     // Force the initial stacked pose before opening; no reflow of drawer/cubbies.
     void el.offsetWidth;
     el.classList.add('is-open');
-    try { navigator.vibrate?.(12); } catch (_) {}
+    try { navigator.vibrate?.(8); } catch (_) {}
     return true;
   }
 
