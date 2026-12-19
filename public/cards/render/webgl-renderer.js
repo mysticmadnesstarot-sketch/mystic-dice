@@ -1088,7 +1088,8 @@ export class WebGLDeckRenderer {
     const hw = cardW * 0.5;
     const hh = cardH * 0.5;
     const ht = CARD_T * 0.5;
-    const cornerR = 0.095;
+    // Small wood tiles get proportionally round corners (about 12% of the width); cards keep 0.095
+    const cornerR = Math.min(0.095, cardW * 0.12);
 
     const ys = [];
     const cornerSteps = 6;
