@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-18) — **Papus 56 Minor Arcana**: find authentic plates, map sources, document rights and staging path; no production changes.
 - done 12-18 (ChatGPT) — **RWS 1909 history notes**: all 78 context-only drafts in tools/decks/meanings/rws-1909-*.json; manifest includes exact existing shared meanings + context, no changes to shared JS. Claude sample-check and add RWS to tools/library/build.py DECKS, regenerate public library/sitemap (278 card pages + 5 deck pages + index = 284 URLs). Production only on approval.
 - done 12-18 (ChatGPT) — **Library SEO specification**: `docs/SPEC-library-seo.md`; Claude to review content/rights then implement and test generated library pages; Matthew approves production push.
 - done 12-18 (ChatGPT) — **Historical deck meanings**: all 200 drafts merged (Dodal 78, Sola Busca 78, Wirth 22, Papus 22), zero missing fields or unknown IDs; Claude sample-check historical accuracy/imagery before public library release; source notes in `docs/historical-meanings-sources.md`.
