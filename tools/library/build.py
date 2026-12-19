@@ -3,7 +3,7 @@
     python3 tools/library/build.py
 
 Reads public/cards/decks/<id>/manifest.json and writes:
-  public/library/index.html                         library home
+  public/library/tarot/index.html                   library home (/library itself is the astrology chart explorer, library.html)
   public/library/tarot/<deck>/index.html            deck page: history, provenance, card gallery
   public/library/tarot/<deck>/<card-slug>/index.html  card page: art, history, meanings
   public/sitemap.xml                                library URLs between the LIBRARY markers
@@ -51,9 +51,9 @@ def page(title, desc, path, body, og_image=None, crumbs=None):
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(img)}">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icon-192.png">
 <link rel="stylesheet" href="/seo.css"><link rel="stylesheet" href="/library/library.css"></head><body>
-<header><a href="/">Divinary · Mystic Madness Tarot Co.</a><nav aria-label="Site"><a href="/library/">Tarot library</a><a href="/">Reading table</a><a href="{e(SHOP)}">Shop</a></nav></header>
+<header><a href="/">Divinary · Mystic Madness Tarot Co.</a><nav aria-label="Site"><a href="/library/tarot/">Tarot library</a><a href="/">Reading table</a><a href="{e(SHOP)}">Shop</a></nav></header>
 <main>{bc}{body}</main>
-<footer><nav aria-label="Explore more"><a href="/library/">Tarot library</a><a href="/">Free reading table</a><a href="/tarot-dice">Tarot dice</a><a href="/divination-dice">Divination dice</a><a href="{e(SHOP)}">Mystic Madness shop</a></nav>
+<footer><nav aria-label="Explore more"><a href="/library/tarot/">Tarot library</a><a href="/">Free reading table</a><a href="/tarot-dice">Tarot dice</a><a href="/divination-dice">Divination dice</a><a href="{e(SHOP)}">Mystic Madness shop</a></nav>
 <p class="fine">Meanings are modern reflective readings written for Divinary. They are not claims about how these cards were read in their own time.</p></footer>
 </body></html>
 '''
@@ -76,9 +76,9 @@ def build():
     if os.path.isdir(OUT):
         for name in os.listdir(OUT):
             p = os.path.join(OUT, name)
-            if name != 'library.css':
+            if name not in ('library.css',):
                 shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
-    urls, decks = ['/library/'], []
+    urls, decks = ['/library/tarot/'], []
     for did in DECKS:
         m = json.load(open(os.path.join(PUB, 'cards', 'decks', did, 'manifest.json')))
         cards = [c for c in m['cards'] if c.get('meaning') and all(c['meaning'].get(k) for k in NEED)]
@@ -122,7 +122,7 @@ def build():
     <nav class="prevnext" aria-label="More cards"><a rel="prev" href="{dpath}{slugs[prev_c['id']]}/">← {e(prev_c['name'])}</a><a href="{dpath}">All {len(cards)} cards</a><a rel="next" href="{dpath}{slugs[next_c['id']]}/">{e(next_c['name'])} →</a></nav>
   </div>
 </article>'''
-            write(path, page(title, desc, path, body, BASE + img(c), [('Library', '/library/'), (m['name'], dpath), (c['name'], None)]))
+            write(path, page(title, desc, path, body, BASE + img(c), [('Tarot library', '/library/tarot/'), (m['name'], dpath), (c['name'], None)]))
             urls.append(path)
 
         # deck page
@@ -146,7 +146,7 @@ def build():
 {gallery}'''
         title = f"{m['name']}: history and card meanings"
         desc = clip(' '.join(about.get('history', [])[:1]) or m.get('description', ''))
-        write(dpath, page(title, desc, dpath, body, BASE + img(cards[0]), [('Library', '/library/'), (m['name'], None)]))
+        write(dpath, page(title, desc, dpath, body, BASE + img(cards[0]), [('Tarot library', '/library/tarot/'), (m['name'], None)]))
         urls.append(dpath)
 
     # library home
@@ -159,9 +159,9 @@ def build():
 <p>Some of the oldest surviving tarot decks, card by card: what each image showed in its own time, and how you might read it now. Every deck here is also playable: shuffle it, draw from it and read it on the free table.</p></section>
 <ul class="decks">{tiles}</ul>
 <p class="fine">{n} cards across {len(decks)} decks, with more added over time.</p>'''
-    write('/library/', page('Historical tarot library: decks, history and card meanings | Divinary',
+    write('/library/tarot/', page('Historical tarot library: decks, history and card meanings | Divinary',
                             'Explore historical tarot decks card by card: Sola Busca, Jean Dodal Marseille, Oswald Wirth and Papus. History, imagery and meanings, plus a free table to read them.',
-                            '/library/', body, crumbs=None))
+                            '/library/tarot/', body, crumbs=None))
     # sitemap
     sm_path = os.path.join(PUB, 'sitemap.xml')
     sm = open(sm_path).read()
