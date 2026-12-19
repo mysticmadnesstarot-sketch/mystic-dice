@@ -442,7 +442,10 @@ export class DeckGestureController {
       } else if (this.multi.mode === 'two-hand-shuffle') {
         // Two-handed / two-thumb vertical shuffling in In-Hand mode (rolling-window speed)
         const now = performance.now();
-        const stepY = Math.abs(pts[0].y - pts[0].lastY) + Math.abs(pts[1].y - pts[1].lastY);
+        // Pointer events update just one finger at a time. Never count the other
+        // finger's previous movement again (inflates two-thumb shuffle speed).
+        const stepY = prevPtr ? Math.abs(prevPtr.y - prevPtr.lastY) : 0;
+        this.multi.touchShuffle = e.pointerType === 'touch';
         this.multi.lastTs = now;
         this.multi.travelPx += stepY;
 
@@ -614,6 +617,7 @@ export class DeckGestureController {
     //      and swipe length) controls calm -> moderate -> fast jumper rate.
     //    - Deliberate crisp horizontal flick (or double-tap / Throw button) throws top card.
     if (g.kind === 'inhand-deck') {
+      g.touchShuffle = e.pointerType === 'touch';
       const now = performance.now();
       const stepDx = e.clientX - g.lastX;
       const stepDy = e.clientY - g.lastY;
@@ -789,7 +793,7 @@ export class DeckGestureController {
             axisX: ax,
             axisY: ay,
             reversals: Math.max(1, g.reversals),
-            recentSamples: [{ ts: now, dist: g.travelPx }],
+            recentSamples: [{ ts: now, dist: e.pointerType === 'touch' ? stepDist : g.travelPx }],
             recentReversals: [now],
             travelPx: g.travelPx,
             smoothedSpeed: 400,
@@ -1080,7 +1084,15 @@ export class DeckGestureController {
   }
 
   _computeJumperLooseness(tracker, speedNorm, recentRevCount, messiness) {
-    if (tracker.suppressJumpers || recentRevCount < 2) return 0;
+    if (tracker.suppressJumpers || recentRevCount < (tracker.touchShuffle ? 3 : 2)) return 0;
+    if (tracker.touchShuffle) {
+      // Small thumb swipes naturally wobble. Require real speed as well as
+      // reversals; wobble alone should not shed cards on a phone.
+      if (speedNorm < 0.40) return 0;
+      const speed = Math.max(0, Math.min(1, (speedNorm - 0.42) / 0.58));
+      const mess = Math.max(0, Math.min(1, (messiness - 0.24) / 0.76));
+      return Math.min(1, speed * 0.78 + mess * 0.48);
+    }
     const speedFactor = Math.max(0, Math.min(1, (speedNorm - 0.32) / 0.68));
     const messFactor = Math.max(0, Math.min(1, (messiness - 0.14) / 0.62));
     return Math.max(0, Math.min(1, speedFactor * 0.74 + messFactor * 0.78));
@@ -1094,7 +1106,9 @@ export class DeckGestureController {
    *   when fast & messy, with occasional clinging pairs of 2).
    */
   _maybeTriggerSpeedScaledShuffle(tracker, speedNorm, recentRevCount, messiness, now) {
-    const dtSec = Math.min(0.12, Math.max(0.004, (now - (tracker.lastCheckTs || now)) / 1000));
+    const elapsedMs = now - (tracker.lastCheckTs || now);
+    const dtSec = Math.min(0.12, Math.max(0.004, elapsedMs / 1000));
+    if (tracker.touchShuffle && elapsedMs > 200) tracker.jumperReadySince = null;
     tracker.lastCheckTs = now;
 
     // Periodic quiet logical shuffle to keep deck order fresh while handling
@@ -1106,7 +1120,13 @@ export class DeckGestureController {
 
     const looseness = this._computeJumperLooseness(tracker, speedNorm, recentRevCount, messiness);
     if (looseness < 0.08) {
+      tracker.jumperReadySince = null;
       return;
+    }
+    if (tracker.touchShuffle) {
+      // Let the deck loosen visually first; brief bursts never launch cards.
+      tracker.jumperReadySince ??= now;
+      if (now - tracker.jumperReadySince < 220) return;
     }
 
     // Subtle "near-slip" peeks rise noticeably when shuffling gets messy/loose
@@ -1121,16 +1141,18 @@ export class DeckGestureController {
 
     // Livelier organic Poisson rate: moderate/slightly loose (~0.34/s, ~3s avg)
     // up to brisk & messy (~1.26/s, ~0.8s avg) while staying genuinely unpredictable!
-    const jumperRatePerSec = 0.34 + Math.pow(looseness, 1.05) * 0.92;
+    const jumperRatePerSec = tracker.touchShuffle
+      ? 0.20 + Math.pow(looseness, 1.05) * 0.55
+      : 0.34 + Math.pow(looseness, 1.05) * 0.92;
     const pJump = 1 - Math.exp(-jumperRatePerSec * dtSec);
 
     if (Math.random() < pJump) {
-      const pairChance = 0.18 + looseness * 0.16;
+      const pairChance = tracker.touchShuffle ? 0.04 + looseness * 0.08 : 0.18 + looseness * 0.16;
       const count = Math.random() < pairChance ? 2 : 1;
       const intensity = 0.54 + looseness * 0.44;
       tracker.shuffledDuringDrag = true;
-      const minBreather = 760 - looseness * 400; // 760ms moderate -> 360ms fast & messy
-      const jitterBreather = 660 - looseness * 280;
+      const minBreather = tracker.touchShuffle ? 1250 - looseness * 350 : 760 - looseness * 400;
+      const jitterBreather = tracker.touchShuffle ? 680 - looseness * 230 : 660 - looseness * 280;
       tracker.nextJumperAllowedTs = now + minBreather + Math.random() * jitterBreather;
       this.actions.organicJumper(count, intensity);
     }

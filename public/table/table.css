@@ -809,3 +809,82 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 .cubby-tool.is-pile { box-shadow: none; overflow: visible; border-radius: 0; }
 .cubby-tool.is-pile img { object-fit: contain; }
 .drawer-item.cubby .cubby-well:has(.is-pile) { border-radius: 50%; }
+
+/* Face previews emerge from the real deck footprint, not a floating popup. */
+.drawer-item.cubby, .drawer-item.cubby img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.drawer-face-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.drawer-face-preview-reveal {
+  position: absolute;
+  inset: 0;
+  /* Each card has its own fixed reveal edge; delayed cards stay hidden. */
+  clip-path: inset(0 0 calc(100% - var(--preview-lip)) 0);
+  transition: clip-path 125ms cubic-bezier(.65,0,.3,1) var(--preview-return-delay);
+}
+.drawer-face-preview.is-open .drawer-face-preview-reveal {
+  clip-path: inset(0 0 calc(100% - var(--preview-ceiling)) 0);
+  transition: clip-path 185ms cubic-bezier(.55,0,.24,1) calc(var(--preview-delay) + 65ms);
+}
+.drawer-face-preview-art {
+  position: absolute;
+  left: var(--preview-x);
+  top: var(--preview-y);
+  display: block;
+  object-fit: contain;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: 0 1px 0 rgba(0,0,0,.38);
+  transform: translate(-50%, -50%) scale(var(--preview-start-scale));
+  transition: transform 260ms cubic-bezier(.22,.85,.32,1.035), box-shadow 260ms ease;
+}
+.drawer-face-preview.is-open .drawer-face-preview-art {
+  transform: translate(calc(-50% + var(--preview-dx)), calc(-50% + var(--preview-dy))) rotate(var(--preview-rotation)) perspective(700px) rotateX(5deg);
+  box-shadow: 0 2px 1px rgba(0,0,0,.35), 0 9px 18px rgba(0,0,0,.47);
+  transition-delay: var(--preview-delay);
+}
+.drawer-face-preview.is-closing .drawer-face-preview-art {
+  transition: transform 140ms cubic-bezier(.5,.03,.6,1), box-shadow 140ms ease;
+  transition-delay: var(--preview-return-delay);
+}
+.drawer-face-preview.is-tiles .drawer-face-preview-art {
+  border-radius: 5px;
+}
+.drawer-face-preview.is-tiles.is-open .drawer-face-preview-art {
+  box-shadow: 0 3px 0 #8a5631, 0 6px 12px rgba(0,0,0,.52);
+}
+/* Keep the name and activation hint available to screen readers only. */
+.drawer-face-preview-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer-face-preview-reveal, .drawer-face-preview.is-open .drawer-face-preview-reveal {
+    clip-path: inset(0 0 calc(100% - var(--preview-ceiling)) 0);
+    transition: none;
+  }
+  .drawer-face-preview-art, .drawer-face-preview.is-closing .drawer-face-preview-art {
+    transform: translate(calc(-50% + var(--preview-dx)), calc(-50% + var(--preview-dy))) rotate(var(--preview-rotation)) scale(.96);
+    opacity: 0;
+    transition: opacity 120ms ease, transform 120ms ease;
+    transition-delay: 0s;
+  }
+  .drawer-face-preview.is-open .drawer-face-preview-art {
+    transform: translate(calc(-50% + var(--preview-dx)), calc(-50% + var(--preview-dy))) rotate(var(--preview-rotation));
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}

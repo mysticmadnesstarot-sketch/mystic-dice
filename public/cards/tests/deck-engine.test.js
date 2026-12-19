@@ -1,3 +1,4 @@
+import { DeckGestureController } from '../input/gesture-controller.js';
 import { createPlaceholderTarotDeck } from '../data/deck-tarot-78.js';
 import { getCardMeaning } from '../data/rws-meanings.js';
 import { getSpreadById } from '../data/spreads.js';
@@ -277,6 +278,48 @@ export function runDeckEngineTests() {
       assert(mapped >= prevIdx, `Expected monotonic left-to-right tracking, went from ${prevIdx} to ${mapped}`);
       prevIdx = mapped;
     }
+  });
+
+  test('Touch shuffle resists ordinary wobble and requires sustained vigorous reversals', () => {
+    const ctrl = Object.create(DeckGestureController.prototype);
+    const touch = { touchShuffle: true, reversals: 3, lastBurstTs: 1, lastCheckTs: 1000 };
+    assert(ctrl._computeJumperLooseness(touch, 0.32, 4, 0.9) === 0, 'Slow wobble must stay calm');
+    assert(ctrl._computeJumperLooseness(touch, 1, 2, 0.9) === 0, 'Two reversals must not launch a touch jumper');
+    const strong = ctrl._computeJumperLooseness(touch, 1, 4, 0.8);
+    assert(strong > 0.7, 'Deliberate vigorous touch shuffle must still loosen');
+    assert(ctrl._computeJumperLooseness({}, 0.65, 2, 0.35) > 0.08, 'Desktop response unchanged');
+    let jumps = 0;
+    ctrl.actions = { gentleShuffle() {}, organicJumper(count) { jumps += count; } };
+    ctrl.sim = { triggerNearSlipPeek() {} };
+    const saved = Math.random;
+    try {
+      Math.random = () => 0; // force any eligible event
+      ctrl._maybeTriggerSpeedScaledShuffle(touch, 1, 4, 0.8, 1010);
+      ctrl._maybeTriggerSpeedScaledShuffle(touch, 1, 4, 0.8, 1120);
+      assert(jumps === 0, 'Brief vigorous motion must not launch');
+      ctrl._maybeTriggerSpeedScaledShuffle(touch, 1, 4, 0.8, 1235);
+      assert(jumps > 0, 'Sustained vigorous motion must remain eligible');
+      const first = jumps;
+      ctrl._maybeTriggerSpeedScaledShuffle(touch, 1, 4, 0.8, 1350);
+      assert(jumps === first, 'Touch cooldown prevents a rapid second jumper');
+      ctrl._maybeTriggerSpeedScaledShuffle(touch, 0.15, 4, 0.9, 1470);
+      assert(touch.jumperReadySince == null, 'Calm shuffle resets the sustained gate');
+    } finally { Math.random = saved; }
+  });
+
+  test('Two-thumb shuffle counts only the finger moved by each pointer event', () => {
+    const ctrl = Object.create(DeckGestureController.prototype);
+    ctrl.activePointers = new Map([[1, { x: 0, y: 10, lastY: 10 }], [2, { x: 20, y: 20, lastY: 5 }]]);
+    ctrl.multi = { mode: 'two-hand-shuffle', lastDist: 23, lastAngle: 0,
+      lastMidX: 10, lastMidY: 15, travelPx: 0, lastDirY: 0, reversals: 0, recentReversals: [] };
+    ctrl.twoFingerMovedPx = 0;
+    let sample = -1;
+    ctrl._recordRollingMotion = (_tracker, dist) => {
+      sample = dist;
+      return {windowSpeed: 0, revCount: 0, messiness: 0};
+    };
+    ctrl._onPointerMove({ pointerId: 1, pointerType: 'touch', clientX: 0, clientY: 14, preventDefault() {} });
+    assert(Math.abs(sample - 4 * 0.65) < 0.001, 'Stationary second finger must not contribute old movement');
   });
 
   const passed = results.filter((r) => r.passed).length;
