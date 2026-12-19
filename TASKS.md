@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — Fit drawer preview label to title text, wrap only when needed and keep inside viewport.
 - done 12-19 (ChatGPT) — Cubby-centred flip-and-fan replaces above-finger bloom: true two-sided flip, three card faces at 125% size and 5px lift, title/year label, four tile cluster. Same two taps. Gesture, 430×860 geometry and flip DOM/timing tests pass; visual phone QA pending.
 - done 12-19 (ChatGPT) — Two-tap fan: individual deck-edge reveal masks, no fade, 45ms stagger, 260ms spring, subtle perspective, 200ms reverse return/stack settle, four tile faces; 14 gesture scenarios, 430×860 bounds plus real reveal timing pass. Physical-phone QA pending.
 - done 12-19 (ChatGPT) — Tactile drawer preview: actual cubby origin, upward-only fan, 1.66× scale where space allows, staggered slide/reverse return, no visual label. 14 gesture scenarios and viewport/scale checks pass; phone visual QA pending.
