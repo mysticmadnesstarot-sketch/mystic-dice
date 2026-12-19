@@ -4,7 +4,7 @@ import { getDiceBoxCanvases } from './wood.js?v=74';
 
 /**
  * Top pull-down tool drawer for the unified table.
- * Three-row pages keep the growing catalog readable; swipe to the next
+ * Two-row pages keep the growing catalog readable; swipe to the next
  * or previous page, or choose a pip.
  *
  * Interactions:
@@ -15,25 +15,37 @@ import { getDiceBoxCanvases } from './wood.js?v=74';
  * - Drag downward off any deck tile -> drag a floating deck ghost straight onto the cloth
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
-// Keep the MMTC tools and casting boxes on the first page; historic decks
-// fill the spare row, then flow into further pages of at most three rows.
+// Keep MMTC decks/tiles and casting boxes together. The historical library
+// has its own pages, at most two rows each, balanced to avoid an orphan row.
 export function planDrawerPages(items) {
   const chunks = (list, n) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i*n, i*n+n));
   const decks = chunks(items.filter(t => t.row === 'decks'), 4);
-  const vintage = chunks(items.filter(t => t.row === 'vintage'), 4);
   const boxes = chunks(items.filter(t => t.row === 'boxes'), 3);
-  const first = [...decks.slice(0, 1), ...vintage.slice(0, 1), ...boxes.slice(0, 1)];
-  const rest = [...decks.slice(1), ...boxes.slice(1), ...vintage.slice(1)];
-  return [first, ...chunks(rest, 3)].filter(page => page.length);
+  const first = [...decks.slice(0, 1), ...boxes.slice(0, 1)];
+  const rest = chunks([...decks.slice(1), ...boxes.slice(1)], 2);
+  const vintage = items.filter(t => t.row === 'vintage');
+  const count = Math.ceil(vintage.length / 8);
+  const historical = [];
+  for (let i = 0; i < count; i++) {
+    const start = Math.floor(i * vintage.length / count);
+    const end = Math.floor((i+1) * vintage.length / count);
+    const group = vintage.slice(start, end);
+    const split = Math.ceil(group.length / 2);
+    historical.push([group.slice(0, split), group.slice(split)].filter(row => row.length));
+  }
+  return [first, ...rest, ...historical].filter(page => page.length);
 }
 
 export function drawerMetrics(width, height, headerHeight = 56) {
   const peek = width < 360 ? 20 : 26;
   const pageWidth = width - 2 * peek;
-  // Reserve pips, the floating home-screen button (below the drawer), grip and labels. Keep all
-  // three rows on screen, even when the browser chrome reduces the height.
+  // Keep two rows, labels, grip, pips and the floating install button above
+  // a usable landing area. Short landscape viewports use compact CSS too.
+  const compact = height <= 480;
+  const reserve = Math.min(150, Math.max(64, (height - headerHeight)*.26));
+  const overhead = compact ? 140 : 206;
   const scale = Math.max(.19, Math.min(.9, (pageWidth - 42) / 480,
-    (height - headerHeight - 192) / 365));
+    (height - headerHeight - overhead - reserve) / 250));
   return { peek, pageWidth, scale };
 }
 
