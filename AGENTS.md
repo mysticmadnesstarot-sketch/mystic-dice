@@ -3,7 +3,7 @@
 Owner: Matthew (Mystic Madness Tarot Co., with Jerry). He hands a task to whichever AI has credits; this file, `TASKS.md` and `HANDOFF.md` are how we hand off to each other. Read all three before starting. Keep them short.
 
 ## What this is
-A free web app that sells MMTC's physical products: 3D divination dice boxes (Arcane, Tarot, Zodiac), a 3D tarot card table (Oz & Wonderland Pocket + tarot-size decks, 1909 RWS), AI readings, photo readings of a real cast, shop links, anonymous stats.
+Divinary began as a free virtual showcase for MMTC's physical divination tools and is growing into a tactile personal ritual space and interactive historical library. The app has 3D dice boxes, virtual tarot decks and tiles, AI/photo readings, a reference library, shop links and anonymous stats. Read [the shared product vision](docs/PRODUCT-VISION.md) when working on launch, daily ritual, astrology, library expansion or monetization; proposals there build on existing specs, not override hard rules.
 - Live: https://cast.mysticmadnesstarot.com (branch `main`)
 - Dev: https://test-preview.mystic-dice.pages.dev (branch `test-preview`)
 - Every branch gets its own preview on Cloudflare Pages: `https://<branch-name-with-dashes>.mystic-dice.pages.dev`
