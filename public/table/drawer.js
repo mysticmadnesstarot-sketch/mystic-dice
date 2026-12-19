@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=97';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=98';
 import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
 
 /**
@@ -160,7 +160,7 @@ export class TableDrawerController {
         tile.setAttribute('aria-label', item.label);
         tile.innerHTML = `
           <div class="cubby-well" style="width:${w + 8}px;height:${h + 8}px">
-            <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}" style="width:${w}px;height:${h}px;--deck-edge:${item.edgeColor || '#6b4524'}"></div>
+            <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}" style="width:${w}px;height:${h}px;--deck-edge:${item.edgeColor || '#6b4524'}"></div>
           </div>
           <div class="drawer-item-title">${item.shortLabel || item.label}</div>
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
