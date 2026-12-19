@@ -1,7 +1,7 @@
 # Handoff · ChatGPT · 2026-12-19
-- Curated first drawer page: Pocket, Celestial, Animal Arcana, RWS 1909, Sola Busca 1491; Tarot and Arcane Dice. Second: 2e, eight other historical decks and Zodiac Dice. Two rows/page; future decks paginate.
-- Static featured ID Sola Busca is easy to replace with future daily selection. Mixed row gives Zodiac its correct physical width. Scale accommodates it without losing tabletop space.
-- Both drawer test suites pass (JSC), six viewport geometry estimates incl. mixed row. Physical-phone QA pending.
-- Matthew brainstorming daily featured deck, 20-card free trial and paid historical unlock (pricing TBD); no access/payment change made. See TASKS.md.
-- Future mixed-deck reading: independent stacks on table, draw from any into same spread; ONE_TOOL remains true pending implementation.
+- **Next major milestone: mixed-deck tabletop, queued for Antigravity when Matthew's credits refresh (or another AI if assigned sooner).** Read docs/SPEC-mixed-decks.md and TASKS.md. Review proposal independently before implementation; don't just flip ONE_TOOL.
+- AGENTS.md now explicitly encourages peer critique and better alternatives while preserving Matthew's intent, explicit decisions and hard rules.
+- Drawer page 1: Pocket, RWS, Sola Busca, Marseille, Wirth; Papus then Tarot and Arcane Dice. Page 2: 2e, both tiles (rectangular wells), five remaining historical decks, Zodiac leading bottom row for adjacent peek. Two rows and future pagination preserved.
+- Both drawer suites pass, six viewport geometry/peek estimates; physical-phone visual QA pending.
+- Daily featured deck, 20-card trial, paid historical unlock ideas recorded; no access/payment changes.
 - Main untouched.

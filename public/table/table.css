@@ -808,7 +808,7 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 #ldCards i { animation: none !important; box-shadow: 0 0 14px rgba(255, 236, 190, 0.22), 0 6px 12px rgba(0, 0, 0, 0.45) !important; }
 .cubby-tool.is-pile { box-shadow: none; overflow: visible; border-radius: 0; }
 .cubby-tool.is-pile img { object-fit: contain; }
-.drawer-item.cubby .cubby-well:has(.is-pile) { border-radius: 50%; }
+.drawer-item.cubby .cubby-well:has(.is-pile) { border-radius: 6px; }
 
 /* Face previews emerge from the real deck footprint, not a floating popup. */
 .drawer-item.cubby, .drawer-item.cubby img {

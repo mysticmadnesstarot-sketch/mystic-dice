@@ -18,21 +18,22 @@ import { getDiceBoxCanvases } from './wood.js?v=74';
 // Curate the entry page rather than grouping exclusively by brand. The
 // featured slot is static for now; a daily selection can replace it later.
 const FEATURED_DECK_ID = 'sola-busca';
-const FRONT_CARD_IDS = ['jtow-pocket', 'celestial-tiles', 'animal-arcana', 'rws-1909', FEATURED_DECK_ID];
-const FRONT_BOX_IDS = ['tarot', 'arcane'];
+const FRONT_CARD_IDS = ['jtow-pocket', 'rws-1909', FEATURED_DECK_ID, 'marseille-dodal', 'wirth-1889'];
+const FRONT_LOWER_IDS = ['papus-1909', 'tarot', 'arcane'];
 export function planDrawerPages(items) {
   const byId = new Map(items.map(item => [item.id, item]));
   const pick = ids => ids.map(id => byId.get(id)).filter(Boolean);
-  const first = [pick(FRONT_CARD_IDS), pick(FRONT_BOX_IDS)].filter(row => row.length);
+  const first = [pick(FRONT_CARD_IDS), pick(FRONT_LOWER_IDS)].filter(row => row.length);
   const placed = new Set(first.flat().map(item => item.id));
   const cards = items.filter(item => !placed.has(item.id) && item.row !== 'boxes');
   const boxes = items.filter(item => !placed.has(item.id) && item.row === 'boxes');
   const pages = first.length ? [first] : [];
-  // One box can share a page with nine decks: five above, four alongside.
+  // One box can share a page with nine decks: five above, four alongside. Start the lower row with the box so it
+  // peeks immediately after the boxes on the previous page.
   while (boxes.length && cards.length) {
     const group = cards.splice(0, 9);
     const split = Math.ceil((group.length + 1) / 2);
-    pages.push([group.slice(0, split), [...group.slice(split), boxes.shift()]].filter(row => row.length));
+    pages.push([group.slice(0, split), [boxes.shift(), ...group.slice(split)]].filter(row => row.length));
   }
   const count = Math.ceil(cards.length / 10);
   for (let i = 0; i < count; i++) {
