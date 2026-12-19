@@ -1,7 +1,7 @@
 // Run with Node from repository root: node tools/tests/drawer-preview.test.mjs
 // Deterministic event/timer harness: the real drawer controller, no browser needed.
 import { TableDrawerController } from '../../public/table/drawer.js';
-import { DrawerPreview, previewLayout } from '../../public/table/drawer-preview.js';
+import { DrawerPreview, previewLayout, boxPreviewLayout } from '../../public/table/drawer-preview.js';
 import { DRAWER_PREVIEWS } from '../../public/table/drawer-preview-data.js';
 
 function assert(condition, label) { if (!condition) throw new Error(label); }
@@ -29,9 +29,10 @@ const advance = duration => {
 function fixture(kind = 'deck', out = false) {
   globalThis.window = new Target();
   globalThis.document = new Target();
+  const id = kind === 'dice-box' ? 'tarot' : 'rws-1909';
   const tile = new Target(), drawer = Object.create(TableDrawerController.prototype), placements = [];
   drawer.drawerEl = new Target(); drawer.scrimEl = new Target(); drawer.handleEl = new Target();
-  drawer.isOpen=true; drawer.onTable=new Set(out ? ['rws-1909'] : []);
+  drawer.isOpen=true; drawer.onTable=new Set(out ? [id] : []);
   drawer.getHeaderBottom=()=>56; drawer.onPlaceDeck=(...x)=>placements.push(x);
   const preview = { prepared:0, shown:0, open:false,
     prepare(){this.prepared++; return true;},
@@ -40,7 +41,7 @@ function fixture(kind = 'deck', out = false) {
   };
   drawer.facePreview=preview;
   const other = new Target();
-  drawer._bindItemInteractions(tile,{id:'rws-1909',kind,dimensionsMm:{width:70,height:120}});
+  drawer._bindItemInteractions(tile,{id,kind,dimensionsMm:kind === 'dice-box' ? {width:160,height:125} : {width:70,height:120}});
   drawer._bindItemInteractions(other,{id:'wirth-1889',kind:'deck',dimensionsMm:{width:70,height:120}});
   drawer._bindEvents();
   function pointer(type,x=100,y=100,target=window) {
@@ -101,7 +102,25 @@ function fixture(kind = 'deck', out = false) {
 }
 {
   const f=fixture('dice-box');f.down();f.up();
-  assert(!f.preview.prepared && f.placements.length===1,'dice box direct tap unchanged');
+  assert(f.preview.prepared===1 && f.preview.open && f.placements.length===0,'first dice tap previews only');
+  f.down();f.up();
+  assert(!f.preview.open && f.placements.length===1 && f.placements[0][0]==='tarot','second dice tap opens casting');
+}
+{
+  const f=fixture('dice-box');f.down();f.up();f.otherTap();
+  assert(f.preview.open && f.drawer.previewTile===f.other && !f.placements.length,'box to card preview switches');
+}
+{
+  const f=fixture('dice-box');f.down();f.move(100,140);f.up(100,140);
+  assert(!f.preview.shown && f.placements[0][1].via==='drag','dice drag unchanged');
+}
+{
+  const f=fixture('dice-box');f.down();f.move(140,100);f.up(140,100);
+  assert(!f.preview.shown && !f.placements.length,'dice horizontal swipe stays swipe');
+}
+{
+  const f=fixture('dice-box',true);f.down();f.up();
+  assert(!f.preview.prepared && f.placements.length===1,'empty box cubby unchanged');
 }
 {
   const f=fixture('deck',true);f.down();f.up();
@@ -149,6 +168,15 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
   assert(l.cx===l2.cx&&l.cy===l2.cy,'tap position cannot move fan');
   assert(l.poses[0].angle<0&&l.poses[1].angle>0&&l.poses[2].angle===0,'centre face prominent');
 }
+// Box previews grow from the cubby and stay inside the phone/desktop viewport.
+for (const [width,height] of [[320,568],[390,844],[430,860],[844,390],[1024,768]]) {
+  for (const [left,top] of [[8,70],[width-108,70],[8,height-100],[width/2-50,height/2-40],[width-108,height-100]]) {
+    const l=boxPreviewLayout({left,top,width:100,height:78.125},{width,height});
+    assert(Math.abs(l.initialScale*l.h-78.125)<1e-6,'box starts at physical cubby size');
+    assert(l.cx-l.w/2>=7.99 && l.cx+l.w/2<=width-7.99,'box fits horizontally');
+    assert(l.cy-l.h/2>=7.99 && l.labelY<=height-51.99,'box and label fit vertically');
+  }
+}
 // Exercise the real DOM-building/timing logic without a browser.
 {
   class Element {
@@ -160,6 +188,7 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
     setAttribute(){}
     appendChild(el){this.children.push(el);}
     cloneNode(){return new Element();}
+    getContext(){return {clearRect(){},drawImage(){}};}
     remove(){this.removed=true;}
     getBoundingClientRect(){return {left:180,top:300,width:50,height:70,right:230,bottom:370};}
     closest(){return null;}
@@ -191,5 +220,15 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
   assert(preview.el.children.length===5,'four tiles plus label');
   preview.hide();advance(310);
   assert(ticks===1,'dismissed preview cancels pending haptic');
+  const boxPreview=new DrawerPreview({getBoxArt:id=>({openCanvas:new Element(),glassCanvas:new Element()})});
+  for (const id of ['arcane','tarot','zodiac']) {
+    assert(boxPreview.show(id,tile),'actual box preview opens '+id);
+    const el=boxPreview.el;
+    assert(el.children[0].children.length===2,'open tray and acrylic lid are separate layers');
+    assert(el.children[1].textContent.toLowerCase().includes(id),'correct box label');
+    assert(tool.classes.has('is-preview-source'),'source box hidden');
+    boxPreview.hide();advance(310);
+    assert(el.removed&&!tool.classes.has('is-preview-source'),'box closes and source restored');
+  }
 }
 console.log('PASS: gesture scenarios; every preview set, 5 viewports, 5 cubby positions; cubby-centered 125% scale, 3D sides, label/year, restored back; flip timing.');

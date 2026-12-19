@@ -472,6 +472,13 @@ export function getDiceBoxCanvases(boxId) {
   drawerCanvas.height = H;
   const dg = drawerCanvas.getContext('2d');
   entry.drawerCanvas = drawerCanvas;
+  // Untinted open tray for the drawer preview. Same artwork, dice positions
+  // and rim as the closed thumbnail, just without acrylic over the top.
+  const openCanvas = document.createElement('canvas');
+  openCanvas.width = W;
+  openCanvas.height = H;
+  const og = openCanvas.getContext('2d');
+  entry.openCanvas = openCanvas;
   const diceLayout = layoutDrawerDice(boxId, W, H);
   let diceSheet = null; // real face art from this set's dice, one row per die
 
@@ -479,10 +486,12 @@ export function getDiceBoxCanvases(boxId) {
     // Drawer picture: same box, with a loose handful of dice resting under the glass
     G = dg;
     composeLid(lidArt, pad, rimBurn, rimBrass, true);
+    G = og;
+    composeLid(lidArt, pad, rimBurn, rimBrass, true, false);
     G = lg;
     composeLid(lidArt, pad, rimBurn, rimBrass, false);
   };
-  const composeLid = (lidArt, pad, rimBurn, rimBrass, withDice) => {
+  const composeLid = (lidArt, pad, rimBurn, rimBrass, withDice, withGlass = true) => {
     composeGlass(lidArt, pad);
     composeRim(rimBurn, rimBrass);
     G.clearRect(0, 0, W, H);
@@ -490,9 +499,11 @@ export function getDiceBoxCanvases(boxId) {
     if (rimBurn) { G.save(); G.globalAlpha = 0.65; G.drawImage(rimBurn, 0, 0, W, H); G.restore(); }
     if (rimBrass) { G.save(); G.globalAlpha = 0.82; G.drawImage(rimBrass, 0, 0, W, H); G.restore(); }
     if (withDice && diceSheet) drawDrawerDice(G, diceLayout, diceSheet);
-    paintGlass();
-    engrave(lidArt, pad);
-    paintSheen();
+    if (withGlass) {
+      paintGlass();
+      engrave(lidArt, pad);
+      paintSheen();
+    }
   };
 
   drawFloorArt(null, null, null);
@@ -534,7 +545,8 @@ export function getDiceBoxCanvases(boxId) {
         compose(frameImg, 32);
       }
     } catch (_) {
-      // Fallback: clear lid without art already painted
+      // Fallback: preserve any loaded dice even if decorative art fails.
+      compose(null, 0);
     }
     notify();
     return entry;

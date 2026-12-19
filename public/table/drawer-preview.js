@@ -1,4 +1,5 @@
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=2';
+import { getDiceBoxCanvases } from './wood.js?v=75';
 
 export const TAP_SLOP = 8;
 export const PREVIEW_GROW = 1.25;
@@ -43,8 +44,28 @@ export function previewLayout(rect, viewport, aspect, tiles = false) {
   };
 }
 
+const BOX_LABELS = {
+  arcane: 'Visions of the Arcane · Dice',
+  tarot: 'Tarot Dice · As Above, So Below',
+  zodiac: 'Zodiac Dice',
+};
+
+export function boxPreviewLayout(rect, viewport) {
+  const margin = 8;
+  const ax = rect.left + rect.width / 2, ay = rect.top + rect.height / 2;
+  const aspect = rect.width / Math.max(1, rect.height);
+  const h = Math.max(1, Math.min(rect.height * 1.5,
+    (viewport.width - margin * 2) / aspect, (viewport.height - 65) / 1.2));
+  const w = h * aspect;
+  const cx = clamp(ax, margin + w / 2, viewport.width - margin - w / 2);
+  const cy = clamp(ay - 5, margin + h * .5, viewport.height - 57 - h * .5);
+  return { ax, ay, cx, cy, w, h, initialScale: rect.height / h,
+    labelY: cy + h / 2 + 5 };
+}
+
 export class DrawerPreview {
-  constructor() {
+  constructor({ getBoxArt = getDiceBoxCanvases } = {}) {
+    this.getBoxArt = getBoxArt;
     this.cache = new Map();
     this.el = null;
     this.sourceTool = null;
@@ -53,6 +74,7 @@ export class DrawerPreview {
   }
 
   prepare(id) {
+    if (BOX_LABELS[id]) return { box: true, label: BOX_LABELS[id], art: this.getBoxArt(id) };
     const data = DRAWER_PREVIEWS[id];
     if (!data) return null;
     if (!this.cache.has(id)) {
@@ -82,6 +104,7 @@ export class DrawerPreview {
       }
     }
     const rect = tool.getBoundingClientRect();
+    if (data.box) return this.showBox(data, tool, rect);
     const l = previewLayout(rect, { width: window.innerWidth, height: window.innerHeight }, data.aspect, data.tiles);
     const el = document.createElement('div');
     el.className = 'drawer-face-preview' + (data.tiles ? ' is-tiles' : '');
@@ -115,16 +138,53 @@ export class DrawerPreview {
       card.appendChild(flip);
       el.appendChild(card);
     });
+    return this.mountPreview(el, tool, l, data.label, !data.tiles && back);
+  }
+
+  showBox(data, tool, rect) {
+    const l = boxPreviewLayout(rect, { width: window.innerWidth, height: window.innerHeight });
+    const el = document.createElement('div');
+    el.className = 'drawer-face-preview is-dice-box';
+    el.style.setProperty('--preview-x', l.ax + 'px');
+    el.style.setProperty('--preview-y', l.ay + 'px');
+    el.style.setProperty('--preview-dx', (l.cx - l.ax) + 'px');
+    el.style.setProperty('--preview-dy', (l.cy - l.ay) + 'px');
+    el.style.setProperty('--preview-start-scale', String(l.initialScale));
+    const box = document.createElement('div');
+    box.className = 'drawer-box-preview';
+    box.style.width = l.w + 'px';
+    box.style.height = l.h + 'px';
+    const tray = document.createElement('canvas');
+    tray.className = 'drawer-box-preview-tray';
+    const lid = document.createElement('canvas');
+    lid.className = 'drawer-box-preview-lid';
+    for (const canvas of [tray, lid]) {
+      canvas.width = 512;
+      canvas.height = 400;
+      box.appendChild(canvas);
+    }
+    const paint = () => {
+      for (const [canvas, source] of [[tray, data.art.openCanvas], [lid, data.art.glassCanvas]]) {
+        if (!source) continue;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+      }
+    };
+    paint();
+    data.art.ready?.then(paint);
+    el.appendChild(box);
+    return this.mountPreview(el, tool, l, data.label, true);
+  }
+
+  mountPreview(el, tool, l, text, hideSource) {
     const label = document.createElement('div');
     label.className = 'drawer-face-preview-label';
     label.setAttribute('role', 'status');
-    label.textContent = data.label;
+    label.textContent = text;
     label.style.top = l.labelY + 'px';
-    // Let the title determine its own width; measure after mounting, so the
-    // short labels hug their text and long labels wrap without clipping.
     label.style.left = l.cx + 'px';
     el.appendChild(label);
-
     document.body.appendChild(el);
     const alignLabel = () => {
       const width = label.getBoundingClientRect().width;
@@ -134,8 +194,7 @@ export class DrawerPreview {
     this.el = el;
     document.fonts?.ready.then(() => { if (this.el === el) alignLabel(); });
     this.sourceTool = tool;
-    // The overlay becomes the visual deck. The actual cubby stays hit-testable.
-    if (!data.tiles && back) tool.classList.add('is-preview-source');
+    if (hideSource) tool.classList.add('is-preview-source');
     void el.offsetWidth;
     el.classList.add('is-open');
     this.hapticTimer = setTimeout(() => {
