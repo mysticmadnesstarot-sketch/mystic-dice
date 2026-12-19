@@ -71,7 +71,7 @@ export const DECK_CATALOG = [
     fullName: 'Papus Tarot, 1909 (Public Domain)',
     manifestUrl: `${DECKS_ROOT}papus-1909/manifest.json`,
     baseUrl: `${DECKS_ROOT}papus-1909/`,
-    thumbUrl: `${DECKS_ROOT}papus-1909/back-v2.webp`,
+    thumbUrl: `${DECKS_ROOT}papus-1909/back-v3.webp`,
     aspect: 70 / 110,
     edgeColor: '#efe6cf',
   },

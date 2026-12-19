@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=64';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=65';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -79,7 +79,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Papus 1909',
     subtitle: 'Majors · 1909',
     dimensionsMm: { width: 70, height: 110, depth: 10 },
-    thumbUrl: '/cards/decks/papus-1909/back-v2.webp',
+    thumbUrl: '/cards/decks/papus-1909/back-v3.webp',
     edgeColor: '#efe6cf',
     shopId: null,
   },
