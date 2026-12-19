@@ -19,7 +19,7 @@ BASE = 'https://cast.mysticmadnesstarot.com'  # canonical production host; switc
 SHOP = 'https://www.mysticmadnesstarot.com/shop?utm_source=library&utm_medium=web'
 
 # Published decks, in library order. Remove an id here to unpublish it (pages and sitemap entries go away).
-DECKS = ['sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909']
+DECKS = ['rws-1909', 'sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909']
 NEED = ('context', 'upright', 'reversed', 'keywordsUp', 'keywordsRev')
 
 e = lambda s: html.escape(str(s or ''), quote=True)
