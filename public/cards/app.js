@@ -11,7 +11,7 @@ import { DeckGestureController } from './input/gesture-controller.js?v=80';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=88';
-import { initHomeScreenAsk } from '../table/home-screen.js?v=93';
+import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=88';
 
 function escapeHtml(str) {

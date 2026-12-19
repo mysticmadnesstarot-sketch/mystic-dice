@@ -36,9 +36,9 @@ const CSS = `
 `;
 
 const HTML = `
-<div id="hsPill" hidden><button type="button" id="hsOpen"><img src="/icon-192.png" alt="" width="28" height="28" onerror="this.remove()"><span><b>Add Divinery to Home Screen</b><small>One tap away next time</small></span></button><button type="button" id="hsX" aria-label="Not now">&times;</button></div>
+<div id="hsPill" hidden><button type="button" id="hsOpen"><img src="/icon-192.png" alt="" width="28" height="28" onerror="this.remove()"><span><b>Add Divinary to Home Screen</b><small>One tap away next time</small></span></button><button type="button" id="hsX" aria-label="Not now">&times;</button></div>
 <div id="hsArrow" hidden aria-hidden="true"><svg viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v48M6 38l14 14 14-14"/></svg></div>
-<div id="hsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="hsT"><div class="hs-box"><h2 id="hsT">Add to Home Screen</h2><p>It shows up as <b>Divinery</b>, one tap away.</p>
+<div id="hsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="hsT"><div class="hs-box"><h2 id="hsT">Add to Home Screen</h2><p>It shows up as <b>Divinary</b>, one tap away.</p>
 <ol id="hsIOS"><li><span class="hs-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><span>Open your browser&rsquo;s menu</span></li><li><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></span><span>Tap <b>Share</b></span></li><li><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><span>Scroll down and tap <b>Add to Home Screen</b></span></li></ol>
 <button type="button" class="hs-go" id="hsGo">Add to Home Screen</button><button type="button" class="hs-no" id="hsDone">Not now</button></div></div>`;
 
