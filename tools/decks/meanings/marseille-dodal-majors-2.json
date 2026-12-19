@@ -1,0 +1,189 @@
+{
+  "major-08-strength": {
+    "context": "Strength was originally associated with Fortitude, one of the four cardinal virtues of classical philosophy and Christian moral teaching. Dodal's woman handling a lion contrasts with earlier Italian tarot imagery, such as the Visconti-Sforza Fortitude card, which depicts a man raising a club above a lion.",
+    "keywordsUp": [
+      "Courage",
+      "Patience",
+      "Compassion",
+      "Self-mastery"
+    ],
+    "keywordsRev": [
+      "Insecurity",
+      "Forcefulness",
+      "Exhaustion",
+      "Frustration"
+    ],
+    "upright": "The woman meets the lion without a weapon, suggesting that strength doesn't always require force. Consider how you might work with your instincts rather than treating them as something to defeat. You can be gentle and powerful at the same time.",
+    "reversed": "Trying to overpower every difficult feeling can leave you exhausted. Consider whether patience and understanding might accomplish more than another show of force."
+  },
+  "major-12-hanged-man": {
+    "context": "In Renaissance Italy, hanging someone upside down by one foot was used in public images of disgrace known as pitture infamanti, particularly to condemn betrayal. The modern interpretation of the Hanged Man as spiritual surrender represents a remarkable departure from these associations with dishonor.",
+    "keywordsUp": [
+      "Perspective",
+      "Surrender",
+      "Patience",
+      "Reconsideration"
+    ],
+    "keywordsRev": [
+      "Resistance",
+      "Stagnation",
+      "Self-sacrifice",
+      "Martyrdom"
+    ],
+    "upright": "Suspended by one foot, the Hanged Man experiences the world from an entirely different angle. Consider what becomes clearer when you stop struggling to maintain your usual perspective. Sometimes the wisest move is to make no move at all.",
+    "reversed": "There's a difference between allowing something to unfold and remaining stuck indefinitely. Ask yourself whether your waiting serves a purpose or has become an excuse to avoid making a decision."
+  },
+  "major-13-death": {
+    "context": "Dodal follows the Marseille tradition of leaving the thirteenth trump unnamed, even though its skeletal figure unmistakably personifies Death. The scythe draws on centuries of European imagery comparing mortality to a harvest, a reminder that earthly life eventually comes to an end.",
+    "keywordsUp": [
+      "Transformation",
+      "Release",
+      "Endings",
+      "Renewal"
+    ],
+    "keywordsRev": [
+      "Resistance",
+      "Attachment",
+      "Stagnation",
+      "Fear"
+    ],
+    "upright": "The skeletal figure works through the landscape with a scythe, clearing what stands before it. Consider which parts of your life have reached their natural conclusion and what becomes possible when you release them. This card need not predict physical death; it can speak to the many endings we experience while living.",
+    "reversed": "Holding onto something after its purpose has passed can prevent new energy from entering your life. Give yourself permission to grieve, release and begin again in your own time."
+  },
+  "major-14-temperance": {
+    "context": "Temperance was traditionally represented in European art by a figure mixing water with wine, an everyday illustration of moderation and restraint. Dodal preserves this ancient visual language through the exchange of liquid between two vessels.",
+    "keywordsUp": [
+      "Balance",
+      "Integration",
+      "Moderation",
+      "Harmony"
+    ],
+    "keywordsRev": [
+      "Excess",
+      "Imbalance",
+      "Impatience",
+      "Discord"
+    ],
+    "upright": "The exchange between the vessels reminds us that balance is something we continually create rather than permanently achieve. Consider how different energies in your life might complement one another with a little adjustment. You don't necessarily need less of everything; you may simply need a better mixture.",
+    "reversed": "Something may be receiving more of your energy than it needs while something else goes neglected. Experiment with small adjustments rather than demanding perfect balance overnight."
+  },
+  "major-15-devil": {
+    "context": "The face on Dodal's Devil's belly is a distinctive feature of the older Type I Marseille tarot, identified by the International Playing-Card Society as a way to distinguish it from later patterns. Such misplaced faces also belong to the grotesque imagery of medieval European demons, whose distorted bodies challenged the natural order.",
+    "keywordsUp": [
+      "Desire",
+      "Shadow",
+      "Attachment",
+      "Awareness"
+    ],
+    "keywordsRev": [
+      "Liberation",
+      "Reclamation",
+      "Detachment",
+      "Autonomy"
+    ],
+    "upright": "The Devil's unusual body and the two tethered figures invite you to examine the parts of yourself you might prefer not to acknowledge. Desire isn't inherently bad, but unconscious attachments can quietly direct your energy. Consider what holds power over you and whether you're willing to continue giving it that power.",
+    "reversed": "Recognizing an attachment can be the beginning of loosening it. You don't have to reject every desire to reclaim authority over your own choices."
+  },
+  "major-16-tower": {
+    "context": "Early Italian names for this trump included references to fire and lightning, while French cardmakers eventually adopted La Maison Dieu, meaning the House of God. Dodal's older Marseille pattern is particularly interesting because the fiery form appears to travel from the tower toward the sky, rather than clearly striking downward.",
+    "keywordsUp": [
+      "Disruption",
+      "Revelation",
+      "Liberation",
+      "Rebuilding"
+    ],
+    "keywordsRev": [
+      "Resistance",
+      "Instability",
+      "Avoidance",
+      "Suppression"
+    ],
+    "upright": "The tower's crown has been dislodged, and the figures below are experiencing a sudden change in their circumstances. Consider whether something that once provided security has become too restrictive to contain your energy. You may not control every disruption, but you can choose what you build afterward.",
+    "reversed": "Sometimes we sense that a structure needs changing long before it gives way. Consider which necessary adjustments you can make consciously instead of continuing to reinforce something that no longer serves you."
+  },
+  "major-17-star": {
+    "context": "The Star has undergone considerable artistic change throughout tarot history, with surviving Renaissance cards sometimes depicting people studying or holding a star. Dodal's water-pouring figure belongs to the later Marseille visual tradition, and no single historical explanation for her identity has been conclusively established.",
+    "keywordsUp": [
+      "Hope",
+      "Replenishment",
+      "Inspiration",
+      "Trust"
+    ],
+    "keywordsRev": [
+      "Discouragement",
+      "Disconnection",
+      "Doubt",
+      "Depletion"
+    ],
+    "upright": "Beneath the stars, the kneeling figure pours from two vessels, returning their contents to the surrounding world. This is an invitation to reconnect with what nourishes your spirit and allows your energy to flow naturally. Hope doesn't require certainty; it only needs enough space for possibility.",
+    "reversed": "When inspiration feels distant, forcing yourself to feel hopeful may make the distance seem greater. Begin with something small that restores your energy and reminds you that renewal is possible."
+  },
+  "major-18-moon": {
+    "context": "The Moon's full, forward-facing expression is a distinguishing feature of the older Type I Marseille pattern, whereas many later Marseille decks depict its face in profile. The design of even this familiar celestial symbol changed as cardmaking traditions traveled between regions and generations.",
+    "keywordsUp": [
+      "Intuition",
+      "Mystery",
+      "Dreams",
+      "Uncertainty"
+    ],
+    "keywordsRev": [
+      "Clarity",
+      "Confusion",
+      "Anxiety",
+      "Discernment"
+    ],
+    "upright": "Two animals respond to the Moon while a crustacean emerges from the water below. Different levels of awareness seem to meet here, inviting you to explore what your dreams, instincts and deeper feelings bring to the surface. You don't have to make sense of every impression immediately.",
+    "reversed": "Not everything that feels mysterious carries a hidden message. Give yourself time to distinguish intuitive insight from fear, assumptions and the stories your mind creates."
+  },
+  "major-19-sun": {
+    "context": "The Sun did not always depict two children, as it does in Dodal's deck. A surviving fifteenth-century Visconti-Sforza Sun card shows a winged youth holding a radiant head, illustrating how differently Renaissance and later French artists expressed the same celestial theme.",
+    "keywordsUp": [
+      "Joy",
+      "Clarity",
+      "Vitality",
+      "Connection"
+    ],
+    "keywordsRev": [
+      "Dimmed joy",
+      "Exhaustion",
+      "Self-doubt",
+      "Expectations"
+    ],
+    "upright": "Two youthful figures share the warmth of an enormous radiant sun. Consider what makes you feel alive, comfortable in your own skin and connected to the people around you. Joy doesn't need to be earned through suffering, and you're allowed to enjoy it simply because it feels good.",
+    "reversed": "You don't owe anyone constant sunshine. Allow yourself to experience quieter days without mistaking them for the permanent disappearance of happiness."
+  },
+  "major-20-judgement": {
+    "context": "The trumpet-blowing angel and figures rising below belong to the Christian imagery of the Last Judgment and the resurrection of the dead. Such imagery would have been familiar to Dodal's contemporaries through church art and religious teachings long before tarot acquired its modern psychological interpretations.",
+    "keywordsUp": [
+      "Awakening",
+      "Recognition",
+      "Accountability",
+      "Renewal"
+    ],
+    "keywordsRev": [
+      "Self-judgment",
+      "Avoidance",
+      "Guilt",
+      "Resistance"
+    ],
+    "upright": "The angel sounds a trumpet above figures emerging from below, suggesting a moment when something previously dormant can no longer be ignored. Consider what you're ready to recognize about yourself and what you might do differently with that understanding. Awakening is an opportunity, not a sentence.",
+    "reversed": "Constantly putting yourself on trial can keep you from moving forward. Acknowledge your past without allowing it to become the sole authority over your future."
+  },
+  "major-21-world": {
+    "context": "The four creatures surrounding the central figure belong to an ancient Christian symbolic tradition associating the human or angel with Matthew, the lion with Mark, the ox with Luke and the eagle with John. As the highest numbered trump in early French tarot, the World also held special scoring value, making its position significant both visually and practically.",
+    "keywordsUp": [
+      "Completion",
+      "Integration",
+      "Wholeness",
+      "Accomplishment"
+    ],
+    "keywordsRev": [
+      "Incompletion",
+      "Disconnection",
+      "Delays",
+      "Unfinished business"
+    ],
+    "upright": "The central figure stands within an enclosure surrounded by four different beings, suggesting distinct energies brought together into a greater whole. Recognize how your experiences, including the challenging ones, have contributed to who you are today. Take a moment to celebrate what you've completed before deciding where your next journey begins.",
+    "reversed": "Something may still need your attention before you feel ready to close this chapter. Completion doesn't require perfection, only an honest understanding of what remains meaningful."
+  }
+}
