@@ -3051,3 +3051,4 @@ body {
 .meaning-copy.is-deck-history { white-space: pre-line; }
 /* Deck info card peeking while the deck is held: lift the deck controls above it */
 .stage.deck-info-peek .fab-cluster { bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--deck-peek-h, 92px)); transition: bottom .25s ease; }
+.meaning-context{margin:0 0 12px;line-height:1.5;font-size:.92em;color:rgba(255,255,255,.72);padding-left:10px;border-left:2px solid rgba(255,255,255,.22)}

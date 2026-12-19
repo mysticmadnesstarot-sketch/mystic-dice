@@ -2264,6 +2264,8 @@ async function initTarotCards() {
     const quoteEl = document.getElementById('meaning-quote');
     srcEl.hidden = true;
     quoteEl.hidden = true;
+    const ctxEl = document.getElementById('meaning-context');
+    if (ctxEl) ctxEl.hidden = true;
     meaningTextEl.textContent = (about.history || []).join('\n\n');
     meaningTextEl.classList.add('is-deck-history');
     meaningAdviceEl.textContent = '';
@@ -2303,6 +2305,8 @@ async function initTarotCards() {
     srcEl.hidden = !fromGuide;
     quoteEl.textContent = fromGuide && meaning.quote ? meaning.quote : '';
     quoteEl.hidden = !quoteEl.textContent;
+    const ctxEl = document.getElementById('meaning-context');
+    if (ctxEl) { ctxEl.textContent = meaning.context || ''; ctxEl.hidden = !meaning.context; }
     renderDeckShop(document.getElementById('meaning-shop'), activeDeckId, './decks/' + activeDeckId + '/');
     meaningTextEl.textContent = isRev ? meaning.reversed : meaning.upright;
     if (meaning.advice) {
