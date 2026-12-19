@@ -179,6 +179,8 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
   assert(faces.length===3,'three face-up preview cards');
   assert(faces.every(card=>card.children[0].children.length===2),'each card has back and front');
   assert(first.children.at(-1).textContent.includes('1909'),'deck title and year restored');
+  assert(first.children.at(-1).style.width===undefined,'preview title has no fixed inline width');
+  assert(first.children.at(-1).style.left==='205px','title centered on deck using measured width');
   assert(tool.classes.has('is-preview-source'),'original back hidden during flip');
   advance(134);assert(ticks===0,'haptic waits for flip');
   advance(1);assert(ticks===1,'haptic as faces turn');

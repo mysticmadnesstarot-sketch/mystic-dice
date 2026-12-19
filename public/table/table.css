@@ -875,6 +875,9 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 .drawer-face-preview-label {
   position: absolute;
   box-sizing: border-box;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 16px));
+  white-space: normal;
   transform: translateX(-50%);
   border-radius: 8px;
   padding: 6px 9px;

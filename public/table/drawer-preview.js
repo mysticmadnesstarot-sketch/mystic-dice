@@ -120,14 +120,19 @@ export class DrawerPreview {
     label.setAttribute('role', 'status');
     label.textContent = data.label;
     label.style.top = l.labelY + 'px';
-    // A narrow label remains within screen bounds without relocating the deck.
-    const labelWidth = Math.min(206, window.innerWidth - 16);
-    label.style.width = labelWidth + 'px';
-    label.style.left = clamp(l.cx, 8 + labelWidth / 2, window.innerWidth - 8 - labelWidth / 2) + 'px';
+    // Let the title determine its own width; measure after mounting, so the
+    // short labels hug their text and long labels wrap without clipping.
+    label.style.left = l.cx + 'px';
     el.appendChild(label);
 
     document.body.appendChild(el);
+    const alignLabel = () => {
+      const width = label.getBoundingClientRect().width;
+      label.style.left = clamp(l.cx, 8 + width / 2, window.innerWidth - 8 - width / 2) + 'px';
+    };
+    alignLabel();
     this.el = el;
+    document.fonts?.ready.then(() => { if (this.el === el) alignLabel(); });
     this.sourceTool = tool;
     // The overlay becomes the visual deck. The actual cubby stays hit-testable.
     if (!data.tiles && back) tool.classList.add('is-preview-source');
