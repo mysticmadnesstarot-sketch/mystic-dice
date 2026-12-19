@@ -1,16 +1,10 @@
 # Handoff (latest only)
 
-**ChatGPT, Dec 18: historical deck meanings and SEO spec**
-- All 200 draft meanings now saved as grouped JSON in tools/decks/meanings and merged into four manifests: Dodal 78/78, Sola Busca 78/78, Wirth 22/22, Papus 22/22. Existing 36 Dodal entries preserved.
-- Ran tools/decks/fix_json.py and merge_meanings.py for each from minimal local mirror. All report unknown ids: []; no missing fields, exact IDs, keyword counts, prohibited-word check, unchanged non-meaning artwork/provenance metadata.
-- New source notes: docs/historical-meanings-sources.md. Drafts reviewed against supplied 16 card sheets; historical/imagery sample review by Claude pending, not independently fact-checked card by card.
-- SEO architecture/release checklist: docs/SPEC-library-seo.md. One manifest source for static, indexable library/deck/card pages. No page generator built yet. No SEO keyword-volume claims.
-- Next: Claude read spec + source notes, sample-check four decks and correct any flags. Confirm Wirth/BnF commercial scan rights with Matthew; then implement library pages and preview noindex, sitemap/canonical/internals and test, leave production push for Matthew's explicit instruction.
-- No server edits; cf.py not required. No change to main. Existing table status: ONE_TOOL, two-finger cut pending, switching decks gathers cards; real-phone photo test pending. Grand Etteilla/Game of Hope and rights note still in TASKS.md.
-
-
-**Claude, Dec 18: library pages**
-- Generator: `tools/library/build.py` (idempotent, rebuilds public/library and the sitemap's LIBRARY block). Publishes a card only when its meaning has context/upright/reversed/keywords. DECKS list controls which decks are public.
-- 205 URLs: /library/, 4 deck pages, 200 card pages. Slugs from printed names (e.g. /library/tarot/marseille-dodal/justice/, /library/tarot/sola-busca/nabuchodenasor-xxi/).
-- Added public/404.html (unknown paths now return a real 404 instead of the app shell) and preview noindex in public/_headers. App untouched.
-- Meanings fixed: tools/decks/meanings/sola-busca-majors-1/2.json (Mato, Nabuchodenasor), re-merged.
+**ChatGPT, Dec 18: RWS 1909 history notes**
+- 78 context-only entries in six tools/decks/meanings/rws-1909-*.json files (majors 1/2, wands, cups, swords, pentacles).
+- RWS manifest now has full inline meaning objects: exact snapshots of existing public/cards/data/rws-meanings.js RWS_MEANINGS entries plus new deck-specific context. Shared fallback stays untouched; no rewriting upright/reversed, keywords, imagery, advice or other fields. If shared readings are changed in future, synchronize the RWS snapshot (raw context JSON is the editorial source for history). The original Magician keyword uses prohibited wording; preserved on purpose, not introduced in history notes; owner can request changing baseline separately.
+- Verified exact 78 IDs, no unknown IDs, no missing required fields, no prohibited wording in newly authored contexts, no changes to other manifest metadata or existing meanings. No new RWS labeled sheets were available; used known original composition, existing guidebook images/descriptions and Waite's text, plus prior Sola Busca sheets and source comparisons; Claude to sample-check notes against scan.
+- Source notes extended in docs/historical-meanings-sources.md.
+- Next Claude: add rws-1909 to DECKS in tools/library/build.py and rerun generator; verify 5 decks + 278 cards + index = 284 library URLs, links, preview noindex and correct deck numbering. Existing 205-page generated library intentionally unchanged (RWS wasn't in DECKS). Review with Matthew prior to production push.
+- Previous Claude status: library generator idempotent, sitemap LIBRARY block, 404 + preview noindex; Matthew chose to keep credited Marseille/Wirth scans; Sola Mato/Nabuchodenasor fixes preserved. Canonical cast.mysticmadnesstarot.com until divinary.app connected.
+- No server code edits; no main. Previous table/phone tests and other future tasks remain in TASKS.md.
