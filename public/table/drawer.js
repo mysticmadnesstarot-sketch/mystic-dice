@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=88';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=89';
 import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
 
 /**

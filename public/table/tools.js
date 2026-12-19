@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=60';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=61';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -45,6 +45,45 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 120, depth: 28 },
     thumbUrl: DECKS_BY_ID['rws-1909'] ? DECKS_BY_ID['rws-1909'].thumbUrl : '/cards/decks/rws-1909/back.webp',
     edgeColor: '#e4d5b7',
+    shopId: null,
+  },
+  {
+    id: 'marseille-dodal',
+    addedOn: '2026-12-18',
+    kind: 'deck',
+    row: 'decks',
+    label: 'Marseille Tarot',
+    shortLabel: 'Marseille',
+    subtitle: 'Tarot · c. 1701',
+    dimensionsMm: { width: 62, height: 113, depth: 26 },
+    thumbUrl: '/cards/decks/marseille-dodal/back.webp',
+    edgeColor: '#e8dcc0',
+    shopId: null,
+  },
+  {
+    id: 'wirth-1889',
+    addedOn: '2026-12-18',
+    kind: 'deck',
+    row: 'decks',
+    label: 'Wirth Tarot',
+    shortLabel: 'Wirth 1889',
+    subtitle: 'Majors · 1889',
+    dimensionsMm: { width: 70, height: 120, depth: 10 },
+    thumbUrl: '/cards/decks/wirth-1889/back.webp',
+    edgeColor: '#e9dfc6',
+    shopId: null,
+  },
+  {
+    id: 'papus-1909',
+    addedOn: '2026-12-18',
+    kind: 'deck',
+    row: 'decks',
+    label: 'Papus Tarot',
+    shortLabel: 'Papus 1909',
+    subtitle: 'Majors · 1909',
+    dimensionsMm: { width: 70, height: 110, depth: 10 },
+    thumbUrl: '/cards/decks/papus-1909/back.webp',
+    edgeColor: '#efe6cf',
     shopId: null,
   },
   // Row 2: Maple Wood Casting Boxes (~160 × 125 × 46 mm — 6.3 × 4.9 × 1.8 in)

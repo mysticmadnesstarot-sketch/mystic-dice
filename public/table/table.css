@@ -483,6 +483,8 @@
   padding: 6px 0 10px;
 }
 .drawer-row { display: flex; justify-content: center; align-items: flex-end; gap: 10px; }
+.drawer-row[data-row="decks"] { flex-wrap: wrap; row-gap: 12px; max-width: 100%; padding: 0 8px; }
+.drawer-row[data-row="decks"] .cubby-label, .drawer-row[data-row="decks"] .drawer-item span:not(.cubby-new) { max-width: 84px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .drawer-item.cubby {
   flex: none;
   padding: 0;

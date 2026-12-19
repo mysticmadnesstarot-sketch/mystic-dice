@@ -1,4 +1,4 @@
-import { loadDeckManifest } from './data/deck-registry.js?v=59';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=61';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -10,9 +10,9 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=74';
 import { DeckGestureController } from './input/gesture-controller.js?v=80';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=88';
+import { TableDrawerController } from '../table/drawer.js?v=89';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=88';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=89';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -396,7 +396,7 @@ async function initTarotCards() {
   const ONE_TOOL = true;
   const TABLE_STATE_KEY = 'mm_table_state_v1';
   const DECK_STORAGE_KEY = 'mm_tarot_deck_v1';
-  const ALLOWED_DECK_IDS = new Set(['jtow-pocket', 'jtow-2e', 'rws-1909']);
+  const ALLOWED_DECK_IDS = new Set(DECK_CATALOG.filter((d) => !d.hiddenInDrawer).map((d) => d.id));
   let requestedDeckId = 'jtow-pocket';
   let deckOnTable = true;
   try {
