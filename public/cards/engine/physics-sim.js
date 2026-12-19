@@ -8,7 +8,9 @@ export let CARD_H = 2.4;
 export function setCardSize(dimensionsMm) {
   const w = Number(dimensionsMm && dimensionsMm.width) || 70;
   const h = Number(dimensionsMm && dimensionsMm.height) || 120;
-  CARD_H = Math.max(2.2, h * 0.02);
+  const tAt = Number(dimensionsMm && dimensionsMm.thickness) || 0;
+  // Wood tiles are small pieces: half a tarot card tall on the table (cards keep the 2.2 minimum)
+  CARD_H = tAt >= 1.5 ? Math.max(1.15, h * 0.033) : Math.max(2.2, h * 0.02);
   CARD_W = CARD_H * (w / h);
   // Card stock stays a thin 0.0115; thick pieces (wood tiles, >= 1.5 mm) get their real thickness at the same scale.
   const t = Number(dimensionsMm && dimensionsMm.thickness) || 0;
@@ -1528,6 +1530,26 @@ export class DeckPhysicsSim {
       let tryAng = baseDeckRy;
       let trz = baseDeckRz + b.jitterRz;
       let tbend = 0;
+
+      // Wood tiles resting on the table sit as a loose face-down pile, not a tall tower:
+      // a few shallow layers of 11, each a loose 4x3 scatter; neighbours alternate height so nothing clips.
+      if (this.model.manifest && this.model.manifest.rigid) {
+        const restW = (1 - effDeckLift) * (1 - dragW);
+        if (restW > 0.001) {
+          const h = Math.abs((Math.sin((i + 1) * 12.9898 + 78.233) * 43758.5453) % 1);
+          const h2 = Math.abs((Math.sin((i + 1) * 39.3468 + 11.135) * 24634.6345) % 1);
+          const L = Math.floor(i / 11), k = i % 11, col = k % 4, row = Math.floor(k / 4);
+          const parity = (col + row) % 2;
+          const hx = deckAnchor.x + (col - 1.5 + (L % 2) * 0.5) * CARD_W * 0.8 + (h - 0.5) * CARD_W * 0.25;
+          const hy = deckAnchor.y + (row - 1 + (L % 2) * 0.35) * CARD_H * 0.72 + (h2 - 0.5) * CARD_H * 0.2;
+          const hz = CARD_T * (0.5 + (L * 2 + parity) * 1.03);
+          tx = lerp(tx, hx, restW);
+          ty = lerp(ty, hy, restW);
+          tz = lerp(tz, hz, restW);
+          trz = lerp(trz, trz + (h - 0.5) * 0.7, restW);
+          trx = lerp(trx, 0, restW);
+        }
+      }
 
       // Live-depth Cut Seam visualization on resting deck
       if (this.cutPreview.active && this.handLift < 0.25 && i >= this.cutPreview.splitIndex) {
