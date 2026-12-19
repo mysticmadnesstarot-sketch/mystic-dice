@@ -9,8 +9,8 @@ export function setCardSize(dimensionsMm) {
   const w = Number(dimensionsMm && dimensionsMm.width) || 70;
   const h = Number(dimensionsMm && dimensionsMm.height) || 120;
   const tAt = Number(dimensionsMm && dimensionsMm.thickness) || 0;
-  // Wood tiles are small pieces: half a tarot card tall on the table (cards keep the 2.2 minimum)
-  CARD_H = tAt >= 1.5 ? Math.max(1.15, h * 0.033) : Math.max(2.2, h * 0.02);
+  // Wood tiles keep true scale next to the cards (tarot 120 mm = 2.4); cards keep the 2.2 minimum.
+  CARD_H = tAt >= 1.5 ? h * 0.02 : Math.max(2.2, h * 0.02);
   CARD_W = CARD_H * (w / h);
   // Card stock stays a thin 0.0115; thick pieces (wood tiles, >= 1.5 mm) get their real thickness at the same scale.
   const t = Number(dimensionsMm && dimensionsMm.thickness) || 0;

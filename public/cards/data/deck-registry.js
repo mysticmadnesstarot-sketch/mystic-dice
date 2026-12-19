@@ -71,7 +71,7 @@ export const DECK_CATALOG = [
     fullName: 'Animal Arcana Tiles · Mystic Madness Tarot Co.',
     manifestUrl: `${DECKS_ROOT}animal-arcana/manifest.json`,
     baseUrl: `${DECKS_ROOT}animal-arcana/`,
-    thumbUrl: `${DECKS_ROOT}animal-arcana/back.webp`,
+    thumbUrl: `${DECKS_ROOT}animal-arcana/back-v2.webp`,
     aspect: 25.4 / 34.9,
     edgeColor: '#c98f52',
   },
