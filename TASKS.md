@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — Tactile drawer preview: actual cubby origin, upward-only fan, 1.66× scale, staggered slide/return, no preview label.
 - done 12-19 (ChatGPT) — Drawer two-tap replaces hold: persistent face preview on first tap, same cubby opens, different cubby switches, outside dismisses; direct drag and dice taps preserved. 14 gesture tests + viewport bounds pass; physical phone QA pending.
 - done 12-19 (ChatGPT) — Drawer hold-to-preview: 340ms hold, five face-up cards/tiles per occupied cubby, 65 verified assets, viewport-aware fan/scatter, haptic where supported, no accidental tap/drag. 11 mocked gesture scenarios and viewport checks pass; phone/browser QA remains.
 - done 12-19 (ChatGPT) — Minchiate Fiorentine, Baragioli edition: 97 cards + original back, per-file Commons PD metadata, 97 original meanings, library 9 decks/609 cards/619 URLs; 15 engine tests + full 97-card draw cycle passed. BnF digitization terms noted in docs/minchiate.md; Matthew to review before main.
