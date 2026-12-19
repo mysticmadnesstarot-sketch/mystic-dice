@@ -52,6 +52,18 @@ export const DECK_CATALOG = [
     edgeColor: '#e8dcc0',
   },
   {
+    id: 'sola-busca',
+    label: 'Sola Busca Tarot',
+    shortLabel: 'Sola Busca',
+    subtitle: 'c. 1491 · Public Domain',
+    fullName: 'Sola Busca Tarot (Public Domain)',
+    manifestUrl: `${DECKS_ROOT}sola-busca/manifest.json`,
+    baseUrl: `${DECKS_ROOT}sola-busca/`,
+    thumbUrl: `${DECKS_ROOT}sola-busca/back.webp`,
+    aspect: 55 / 97,
+    edgeColor: '#e9dcc0',
+  },
+  {
     id: 'wirth-1889',
     label: 'Wirth Tarot',
     shortLabel: 'Wirth 1889',

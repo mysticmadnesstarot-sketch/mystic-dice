@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=65';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=66';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -57,6 +57,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 62, height: 113, depth: 26 },
     thumbUrl: '/cards/decks/marseille-dodal/back.webp',
     edgeColor: '#e8dcc0',
+    shopId: null,
+  },
+  {
+    id: 'sola-busca',
+    kind: 'deck',
+    row: 'decks',
+    label: 'Sola Busca Tarot',
+    shortLabel: 'Sola Busca',
+    subtitle: 'Tarot · c. 1491',
+    dimensionsMm: { width: 55, height: 97, depth: 26 },
+    thumbUrl: '/cards/decks/sola-busca/back.webp',
+    edgeColor: '#e9dcc0',
     shopId: null,
   },
   {
