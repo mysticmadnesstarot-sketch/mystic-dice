@@ -20,7 +20,7 @@ for(const [w,h] of [[320,568],[375,667],[390,844],[430,860],[680,900],[680,390]]
   assert(lastOffset+pageWidth===peek,'last page aligns at same offset');
 }
 class Target {
-  constructor(){this.events={};this.attrs={};this.style={};this.classes=new Set();this.classList={add:k=>this.classes.add(k),remove:k=>this.classes.delete(k),toggle:(k,v)=>v?this.classes.add(k):this.classes.delete(k)};}
+  constructor(){this.events={};this.attrs={};this.style={setProperty:(k,v)=>this.style[k]=v};this.classes=new Set();this.classList={add:k=>this.classes.add(k),remove:k=>this.classes.delete(k),toggle:(k,v)=>v?this.classes.add(k):this.classes.delete(k)};}
   addEventListener(k,fn){(this.events[k]??=[]).push(fn);}
   fire(k,e={}){for(const fn of this.events[k]||[])fn(e);}
   setAttribute(k,v){this.attrs[k]=v;}
@@ -47,13 +47,18 @@ function pointer(type,x,y,target=window,fromTile=false){
 pointer('pointerdown',270,130,tile,true);
 pointer('pointermove',190,132);assert(drawer.trackEl.classes.has('is-swiping'),'follows finger');
 assert(drawer.trackEl.style.transform.includes('-54px'),'drag translates from peek');
+assert(drawer.drawerEl.style['--drawer-wood-x']==='-80px','wood follows finger one to one');
+assert(drawer.drawerEl.classes.has('is-carousel-swiping'),'wood moves without easing during drag');
 pointer('pointerup',140,132);assert(drawer.pageIndex===1,'swipe on cubby advances');
 assert(!placements && !drawer.previewTile,'swipe neither previews nor places');
+assert(drawer.drawerEl.style['--drawer-wood-x']===(-drawer.carouselMetrics.pageWidth)+'px','wood settles with next page');
+assert(!drawer.drawerEl.classes.has('is-carousel-swiping'),'wood easing restored after drag');
 assert(drawer.pageEls[0].inert && !drawer.pageEls[1].inert,'off-page cubbies inert');
 assert(drawer.pipEls[1].attrs['aria-current']==='true','active pip updates');
 pointer('pointerdown',140,130,drawer.drawerEl);
 pointer('pointermove',270,131);pointer('pointerup',270,131);
 assert(drawer.pageIndex===0,'right swipe returns');
+assert(drawer.drawerEl.style['--drawer-wood-x']==='0px','wood returns to original alignment');
 pointer('pointerdown',380,130,drawer.drawerEl);pointer('pointerup',380,130);
 assert(drawer.pageIndex===1,'tap next peek advances');
 pointer('pointerdown',5,130,drawer.drawerEl);pointer('pointerup',5,130);

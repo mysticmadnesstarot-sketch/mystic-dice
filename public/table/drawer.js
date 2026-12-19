@@ -1,6 +1,6 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=109';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=11';
-import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
+import { getDiceBoxCanvases } from './wood.js?v=74';
 
 /**
  * Top pull-down tool drawer for the unified table.
@@ -30,7 +30,7 @@ export function planDrawerPages(items) {
 export function drawerMetrics(width, height, headerHeight = 56) {
   const peek = width < 360 ? 20 : 26;
   const pageWidth = width - 2 * peek;
-  // Reserve pips, the home-screen button, front grip and labels. Keep all
+  // Reserve pips, the floating home-screen button (below the drawer), grip and labels. Keep all
   // three rows on screen, even when the browser chrome reduces the height.
   const scale = Math.max(.19, Math.min(.9, (pageWidth - 42) / 480,
     (height - headerHeight - 192) / 365));
@@ -72,7 +72,6 @@ export class TableDrawerController {
     this.cancelPreviewGesture = null;
     this.previewTile = null;
     this.pageIndex = 0;
-    this._applyWood();
 
     this._renderShelf();
     this._bindCarousel();
@@ -93,15 +92,6 @@ export class TableDrawerController {
       tile.setAttribute('aria-label', `${tile.dataset.label}${out ? ', on the table' : ''}`);
     }
     if (this.emptyPromptEl) this.emptyPromptEl.hidden = this.onTable.size > 0;
-  }
-
-  _applyWood() {
-    try {
-      const w = getDrawerWoodUrls();
-      this.drawerEl.style.setProperty('--wood-tray', `url(${w.tray})`);
-      this.drawerEl.style.setProperty('--wood-front', `url(${w.front})`);
-      this.drawerEl.style.setProperty('--wood-well', `url(${w.well})`);
-    } catch (_) {}
   }
 
   setActiveDeck(deckId) {
@@ -244,6 +234,7 @@ export class TableDrawerController {
     this.carouselMetrics = metrics;
     this.shelfEl.style.setProperty('--drawer-peek', metrics.peek + 'px');
     this.shelfEl.style.setProperty('--px-mm', metrics.scale.toFixed(4));
+    this.drawerEl.style.setProperty('--drawer-wood-extra', ((this.pages.length - 1) * metrics.pageWidth + 180) + 'px');
     this._positionCarousel();
     return metrics;
   }
@@ -251,7 +242,10 @@ export class TableDrawerController {
   _positionCarousel(dx = 0) {
     if (!this.trackEl || !this.carouselMetrics) return;
     const { peek, pageWidth } = this.carouselMetrics;
-    this.trackEl.style.transform = `translate3d(${peek - this.pageIndex * pageWidth + dx}px,0,0)`;
+    const travel = -this.pageIndex * pageWidth + dx;
+    this.trackEl.style.transform = `translate3d(${peek + travel}px,0,0)`;
+    // Same travel as the tools, but on a separately clipped compositor layer.
+    this.drawerEl.style.setProperty('--drawer-wood-x', travel + 'px');
   }
 
   _goToPage(index) {
@@ -261,6 +255,7 @@ export class TableDrawerController {
     this.facePreview.remove?.();
     this.pageIndex = Math.max(0, Math.min(this.pages.length - 1, index));
     this.trackEl.classList.remove('is-swiping');
+    this.drawerEl.classList.remove('is-carousel-swiping');
     this._positionCarousel();
     this.pageEls.forEach((page, i) => {
       const active = i === this.pageIndex;
@@ -276,6 +271,7 @@ export class TableDrawerController {
     this._finishCarousel = () => {
       swipe = null;
       this.trackEl.classList.remove('is-swiping');
+      this.drawerEl.classList.remove('is-carousel-swiping');
       this._positionCarousel();
     };
     this.drawerEl.addEventListener('pointerdown', e => {
@@ -293,6 +289,7 @@ export class TableDrawerController {
           this._dismissPreview();
           this.facePreview.remove?.();
           this.trackEl.classList.add('is-swiping');
+          this.drawerEl.classList.add('is-carousel-swiping');
         } else if (Math.abs(dy) > Math.abs(dx)*1.05) swipe.axis = 'y';
       }
       if (swipe.axis !== 'x') return;
@@ -300,7 +297,7 @@ export class TableDrawerController {
       // Elastic resistance at the beginning and end, no wraparound.
       const edge = (this.pageIndex === 0 && dx > 0) || (this.pageIndex === this.pages.length-1 && dx < 0);
       const limit = this.carouselMetrics.pageWidth;
-      this._positionCarousel(edge ? dx*.24 : Math.max(-limit, Math.min(limit, dx)));
+      this._positionCarousel(edge ? Math.max(-80,Math.min(80,dx*.24)) : Math.max(-limit, Math.min(limit, dx)));
     }, { passive:false });
     window.addEventListener('pointerup', e => {
       if (!swipe || swipe.id !== e.pointerId) return;
