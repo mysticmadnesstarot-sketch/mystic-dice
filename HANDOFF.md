@@ -1,8 +1,9 @@
 # Handoff (latest only)
 
-**ChatGPT, Dec 18: Papus minor arcana source research**
-- All 56 1912 Russian-edition minor plates identified with exact Commons titles and candidate app IDs in `tools/decks/papus-1912-minor-sources.json`. See `docs/papus-minors.md` for acquisition/verification.
-- Original 1909 French book had 78, but no full French digital scan located. The 1912 plates are monochrome reproductions of Goulinat's drawings. Keep source editions explicit. Wirth 1889 was genuinely majors-only.
-- Rights gate: Goulinat died in 1972; US historical publication PD is not worldwide clearance. Review both existing Papus majors and candidate minors before global production release. No artwork downloaded, no per-face visual/license verification, no new readings, no runtime or SEO changes. Claude can stage locally outside public/ and generate four labeled suit sheets for ChatGPT after verifying each. Preserve existing 22 meanings when extending manifest. 
-- Previous RWS notes: 78 context-only entries in six tools/decks/meanings/rws-1909-*.json files; manifest full inline exact original shared meanings + context. No shared JS changes. Sample-check context against scans and add rws-1909 to tools/library/build.py DECKS, regenerate and check 284 library URLs (5 decks + 278 cards + index prior to Papus expansion); original Magician keyword preserved from baseline. No new RWS sheets were available. Sources in docs/historical-meanings-sources.md.
-- Prior library generator: sitemap LIBRARY block, 404 + preview noindex, canonical cast.mysticmadnesstarot.com until divinary.app connected. Matthew chose to keep credited Marseille/Wirth scans; Sola Mato/Nabuchodenasor corrections preserved. Production only on approval. Other table/phone tasks in TASKS.md.
+**ChatGPT, Dec 19: mobile touch shuffle jumper tuning**
+- Touch only: real speed floor, three recent reversals, 220ms sustained vigorous movement, lower stochastic jumper rate/pair chance and longer cooldown. Ordinary gentle shuffle and live animation unchanged. Desktop, explicit Agitate, accelerometer and onboarding fallback unchanged.
+- Fixed stale previous movement being counted twice in two-thumb events and old accumulated travel seeding inflated touch speed when picking up the deck.
+- Cache bumped gesture-controller to v81 and app to v148. Engine tests: 15/15 passed locally in Node (test-copy query suffix removed for module resolution); two new regression cases. Actual phone feel not yet tested.
+- Matthew: hard-refresh test-preview and try gentle then deliberate fast touch shuffling. Tune further if needed.
+- Prior Etteilla: all 234 meanings and deck histories complete, generated library 8 decks / 512 cards / 521 sitemap URLs. Claude: sample-check content, test preview and implement vintage email gate as tracked in TASKS.md.
+- No production push, no server changes.

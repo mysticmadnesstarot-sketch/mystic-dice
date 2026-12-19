@@ -1,0 +1,2139 @@
+{
+ "schemaVersion": 1,
+ "id": "etteilla-iii-1865",
+ "name": "Etteilla III: Grand Jeu de l'Oracle des Dames",
+ "subtitle": "Paris, c. 1865–1870 (Public Domain)",
+ "creator": "Designed by G. Regamey Delarue; printed by Haugard-Mauge; chromolithograph",
+ "description": "Etteilla III: Grand Jeu de l'Oracle des Dames, all 78 cards in Etteilla's own numbering (1–78). Benebell Wen, Etteilla downloads (benebellwen.com/etteilla/downloads/): historical scans released as public domain, personal and commercial use permitted.",
+ "cardCount": 78,
+ "dimensionsMm": {
+  "width": 64,
+  "height": 128,
+  "thickness": 0.36
+ },
+ "edgeColor": "#e9d9bf",
+ "artworkLicense": "Public domain (chromolithograph, c. 1865–1870). Scans: Benebell Wen; the provider notes this full set is lower resolution.",
+ "credit": "Benebell Wen, Etteilla downloads (benebellwen.com/etteilla/downloads/): historical scans released as public domain, personal and commercial use permitted.",
+ "numbering": "etteilla",
+ "back": {
+  "image": "back.webp",
+  "rights": "Original back by Mystic Madness Tarot Co. from the deck's own art: the colored rings of 1, Le Chaos, on its sea green, the same upside down so reversals stay hidden. No original back is included in the scans.",
+  "source": null
+ },
+ "about": {
+  "byline": "Regamey Delarue design · c. 1865–1870",
+  "history": [
+   "The Grand Jeu de l'Oracle des Dames belongs to the third major Etteilla tradition, a nineteenth-century French redesign associated with Regamey and Delarue and dated around 1865–1870. It retains Etteilla's numbering and divinatory words but gives the deck a very different visual treatment, with medieval-inspired figures, ornate foliage and bold colors.",
+   "Compare the rings of Chaos or the human-faced sun of Light to the early Basan engraving: this is a new visual interpretation of the same historical sequence. The number cards feature repeating suit emblems in decorative fields, with meanings printed on opposite ends of the card.",
+   "Our interpretations preserve the historical upright and reversed terms while leaving the reader free to decide how they apply."
+  ]
+ },
+ "cards": [
+  {
+   "id": "e01-le-chaos",
+   "name": "Le Chaos (1)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/e01-le-chaos.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:01.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "self",
+     "question",
+     "uncertainty"
+    ],
+    "keywordsRev": [
+     "inquiry",
+     "perspective",
+     "intention"
+    ],
+    "upright": "Before you look for answers, decide what you're really asking. The card puts the person reading at the center, not fate.",
+    "reversed": "Let the question change if it no longer fits. You don't need perfect clarity to begin.",
+    "context": "Etteilla gives the opening card to the questioner, before the days of creation. Concentric rings replace the clouds."
+   }
+  },
+  {
+   "id": "e02-la-lumiere",
+   "name": "La Lumière (2)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/e02-la-lumiere.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:02.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "clarity",
+     "illumination",
+     "understanding"
+    ],
+    "keywordsRev": [
+     "fire",
+     "passion",
+     "intensity"
+    ],
+    "upright": "Something is becoming easier to see. Use that light to make a choice rather than waiting for another sign.",
+    "reversed": "Fire can warm or overwhelm; give your intentions a direction before acting.",
+    "context": "This first day of creation is labeled enlightenment and fire, not simply the Marseille Sun. The light becomes a radiant human-faced sun."
+   }
+  },
+  {
+   "id": "e03-les-plantes",
+   "name": "Les Plantes (3)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/e03-les-plantes.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:03.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "conversation",
+     "opinion",
+     "expression"
+    ],
+    "keywordsRev": [
+     "water",
+     "emotion",
+     "adaptability"
+    ],
+    "upright": "What needs saying? Exchange ideas without treating everybody else's opinions as instructions.",
+    "reversed": "Let feelings move before deciding which ones deserve action.",
+    "context": "Etteilla associates his third card with water, land and vegetation; its upright keyword concerns speech. Plants beneath a luminous moon take center stage."
+   }
+  },
+  {
+   "id": "e04-le-ciel",
+   "name": "Le Ciel (4)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/e04-le-ciel.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:04.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "release",
+     "simplicity",
+     "letting go"
+    ],
+    "keywordsRev": [
+     "air",
+     "thought",
+     "perspective"
+    ],
+    "upright": "Consider what you can put down to make room for something more useful. Loss doesn't have to define the space it leaves.",
+    "reversed": "Step back and give your thoughts room to breathe.",
+    "context": "The sky card belongs to the creation series; later printings pair deprivation with air. Celestial rings replace the pouring figure."
+   }
+  },
+  {
+   "id": "e05-l-homme-et-les-quadrupedes",
+   "name": "L'Homme et les Quadrupèdes (5)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/e05-l-homme-et-les-quadrupedes.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:05.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "journey",
+     "exploration",
+     "movement"
+    ],
+    "keywordsRev": [
+     "earth",
+     "grounding",
+     "belonging"
+    ],
+    "upright": "There is energy in moving beyond your familiar territory. Decide what you want to discover, not just what you want to escape.",
+    "reversed": "Check your foundations. Sometimes the most useful journey begins where your feet already are.",
+    "context": "Etteilla reworks the World into a creation card pairing travel with earth and animal life. A figure within a circle is framed by animal heads."
+   }
+  },
+  {
+   "id": "e06-les-astres",
+   "name": "Les Astres (6)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/e06-les-astres.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:06.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "night",
+     "rest",
+     "intuition"
+    ],
+    "keywordsRev": [
+     "day",
+     "visibility",
+     "activity"
+    ],
+    "upright": "Not everything needs to be solved in daylight. Give quieter instincts a chance to speak before deciding.",
+    "reversed": "Bring something into the open when you're ready to act.",
+    "context": "The creation of the heavenly lights becomes a literal night/day pairing in Etteilla's system. The luminaries are arranged inside celestial rings."
+   }
+  },
+  {
+   "id": "e07-les-oiseaux-et-les-poissons",
+   "name": "Les Oiseaux et les Poissons (7)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/e07-les-oiseaux-et-les-poissons.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:07.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "support",
+     "assistance",
+     "alliance"
+    ],
+    "keywordsRev": [
+     "protection",
+     "shelter",
+     "boundaries"
+    ],
+    "upright": "Look around for the structures and people that help you stay afloat. You can ask for help without giving up your independence.",
+    "reversed": "Protect what matters without shutting everyone out.",
+    "context": "Etteilla assigns birds and sea creatures to a creation-day card associated with practical support. Birds perch in a tree beside water."
+   }
+  },
+  {
+   "id": "e08-repos",
+   "name": "Repos (8)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/e08-repos.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:08.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "rest",
+     "self",
+     "presence"
+    ],
+    "keywordsRev": [
+     "question",
+     "reflection",
+     "receptivity"
+    ],
+    "upright": "Take a breath and come back to yourself. Rest is part of the reading, not a prize to earn after it.",
+    "reversed": "Ask what your own intuition has been trying to tell you.",
+    "context": "The seventh day's rest doubles as a second questioner card in Etteilla's historically gendered system. The figure stands beside a fruit-bearing tree instead."
+   }
+  },
+  {
+   "id": "e09-la-justice",
+   "name": "La Justice (9)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/e09-la-justice.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:09.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "justice",
+     "fairness",
+     "accountability"
+    ],
+    "keywordsRev": [
+     "law",
+     "rules",
+     "judgment"
+    ],
+    "upright": "Weigh the consequences with an honest heart. What would a fair choice look like for everybody involved?",
+    "reversed": "Question whether the rule being applied is actually fair.",
+    "context": "Justice begins Etteilla's block of four cardinal virtues, rather than taking the Marseille number VIII. The seated figure keeps the traditional sword and scales."
+   }
+  },
+  {
+   "id": "e10-la-temperance",
+   "name": "La Tempérance (10)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/e10-la-temperance.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:10.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "moderation",
+     "balance",
+     "patience"
+    ],
+    "keywordsRev": [
+     "guidance",
+     "counsel",
+     "ritual"
+    ],
+    "upright": "Find a pace that lets the different parts of your life work together. More isn't necessarily better.",
+    "reversed": "Consider whose guidance you trust and why, then choose your own balance.",
+    "context": "Temperance follows Justice in the four-virtue sequence; later Etteilla cards connect its reversal with clergy. A standing figure holds a vessel and reins or straps."
+   }
+  },
+  {
+   "id": "e11-la-force",
+   "name": "La Force (11)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/e11-la-force.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:11.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "strength",
+     "courage",
+     "restraint"
+    ],
+    "keywordsRev": [
+     "authority",
+     "leadership",
+     "power"
+    ],
+    "upright": "Strength can be gentle. Use your energy deliberately rather than proving you can overpower something.",
+    "reversed": "Notice who holds authority and how they use it, including you.",
+    "context": "Etteilla retains Fortitude among the cardinal virtues, but the traditional lion is already at ease beside the figure. A seated woman accompanies a resting lion."
+   }
+  },
+  {
+   "id": "e12-la-prudence",
+   "name": "La Prudence (12)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/e12-la-prudence.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:12.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "prudence",
+     "foresight",
+     "discretion"
+    ],
+    "keywordsRev": [
+     "community",
+     "public",
+     "responsibility"
+    ],
+    "upright": "Look before you leap. A little care now can save you from a very awkward conversation later.",
+    "reversed": "Consider the people affected by your decisions rather than treating caution as a solitary exercise.",
+    "context": "Prudence completes Etteilla's group of four virtues, unlike decks which place the Hanged Man in this slot. A crowned woman holds a mirror and book."
+   }
+  },
+  {
+   "id": "e13-le-grand-pretre",
+   "name": "Le Grand Prêtre (13)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/e13-le-grand-pretre.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:13.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "marriage",
+     "commitment",
+     "agreement"
+    ],
+    "keywordsRev": [
+     "union",
+     "partnership",
+     "cooperation"
+    ],
+    "upright": "A commitment deserves intention, whether romantic or otherwise. Choose what you are actually willing to promise.",
+    "reversed": "Find out whether everyone wants the same kind of togetherness.",
+    "context": "Etteilla makes the old Lovers image an explicit wedding ceremony; the later cards name marriage and union. An officiant joins two figures beneath vaulted architecture."
+   }
+  },
+  {
+   "id": "e14-le-diable",
+   "name": "Le Diable (14)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/e14-le-diable.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:14.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "pressure",
+     "constraint",
+     "compulsion"
+    ],
+    "keywordsRev": [
+     "resistance",
+     "leverage",
+     "agency"
+    ],
+    "upright": "Some forces are bigger than your immediate control. Focus your energy on what you can influence without blaming yourself.",
+    "reversed": "Look for the smaller pressure points where you can still make a choice.",
+    "context": "The Devil is read through major and minor forces, not a simple good-versus-evil story. A winged creature stands alone on a rocky outcrop."
+   }
+  },
+  {
+   "id": "e15-le-magicien-ou-le-bateleur",
+   "name": "Le Magicien ou le Bateleur (15)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/e15-le-magicien-ou-le-bateleur.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:15.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "vulnerability",
+     "care",
+     "recovery"
+    ],
+    "keywordsRev": [
+     "rest",
+     "support",
+     "limits"
+    ],
+    "upright": "Notice where your energy needs tending rather than demanding another performance from yourself. This card doesn't diagnose anything.",
+    "reversed": "Give yourself permission to seek support and change your pace.",
+    "context": "The Marseille Juggler becomes an occult practitioner; Etteilla's illness keyword appears in both directions. A practitioner stands behind a cloth marked with characters."
+   }
+  },
+  {
+   "id": "e16-le-jugement-dernier",
+   "name": "Le Jugement dernier (16)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/e16-le-jugement-dernier.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:16.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "judgment",
+     "assessment",
+     "awakening"
+    ],
+    "keywordsRev": [
+     "reassessment",
+     "decision",
+     "reflection"
+    ],
+    "upright": "A decision is asking for your attention. Hear the call, then decide what deserves a response.",
+    "reversed": "Revisit your verdict instead of assuming the first one was final.",
+    "context": "The Last Judgment retains the Christian resurrection imagery familiar from earlier tarot; both directions share its name. An angel appears above a gathered crowd."
+   }
+  },
+  {
+   "id": "e17-la-mort",
+   "name": "La Mort (17)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/e17-la-mort.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:17.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "mortality",
+     "endings",
+     "impermanence"
+    ],
+    "keywordsRev": [
+     "emptiness",
+     "closure",
+     "release"
+    ],
+    "upright": "Something has a limit, and recognizing it can change your priorities. This is a prompt to reflect on endings, not a prediction of death.",
+    "reversed": "Let an empty space exist without rushing to replace what has ended.",
+    "context": "Etteilla explicitly names mortality, unlike the often-unnamed Death trump in older Marseille patterns. A draped skeleton gestures without the scythe."
+   }
+  },
+  {
+   "id": "e18-le-capucin",
+   "name": "Le Capucin (18)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/e18-le-capucin.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:18.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "betrayal",
+     "deception",
+     "discernment"
+    ],
+    "keywordsRev": [
+     "hypocrisy",
+     "pretense",
+     "integrity"
+    ],
+    "upright": "Pay attention when words and behavior don't match. Check the evidence before deciding what the mismatch means.",
+    "reversed": "Ask whether a display of virtue is covering up a lack of accountability.",
+    "context": "The Hermit becomes a friar and a warning against betrayal and false piety. A robed friar stands near a church."
+   }
+  },
+  {
+   "id": "e19-le-temple-foudroye",
+   "name": "Le Temple foudroyé (19)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/e19-le-temple-foudroye.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:19.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "hardship",
+     "disruption",
+     "scarcity"
+    ],
+    "keywordsRev": [
+     "restriction",
+     "confinement",
+     "options"
+    ],
+    "upright": "When a structure fails, decide what actually needs rebuilding. You don't have to face hardship alone.",
+    "reversed": "Identify which restrictions are real and which can be negotiated.",
+    "context": "Etteilla calls the Tower a struck temple; the later cards connect hardship with imprisonment. Flames and lightning overtake buildings."
+   }
+  },
+  {
+   "id": "e20-la-roue-de-fortune",
+   "name": "La Roue de Fortune (20)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/e20-la-roue-de-fortune.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:20.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "fortune",
+     "change",
+     "opportunity"
+    ],
+    "keywordsRev": [
+     "increase",
+     "growth",
+     "expansion"
+    ],
+    "upright": "Circumstances can turn in unexpected ways. Use an opening when it serves your intentions rather than chasing every lucky break.",
+    "reversed": "Ask what deserves to grow and what would simply become more demanding.",
+    "context": "The older Wheel of Fortune survives, with the explicitly positive reversal of increase in later Etteilla printings. A blindfolded figure stands on a wheel."
+   }
+  },
+  {
+   "id": "e21-le-despote-africain",
+   "name": "Le Despote africain (21)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/e21-le-despote-africain.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:21.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "dissension",
+     "disagreement",
+     "conflict"
+    ],
+    "keywordsRev": [
+     "arrogance",
+     "pride",
+     "dominance"
+    ],
+    "upright": "A difference of direction needs addressing. You can stand your ground without making everybody else surrender.",
+    "reversed": "Notice whether pride is turning a disagreement into a power contest.",
+    "context": "The Chariot is recast as a warning about conflict; its historical racialized title reflects European stereotypes, not a reading about ethnicity. An elaborately dressed ruler sits on horseback."
+   }
+  },
+  {
+   "id": "e22-wands-king",
+   "name": "King of Wands (22)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 14,
+   "shortLabel": "22",
+   "image": "cards/e22-wands-king.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:22.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "practical leadership",
+     "reliability",
+     "experience"
+    ],
+    "keywordsRev": [
+     "honesty",
+     "discipline",
+     "severity"
+    ],
+    "upright": "Look to someone with grounded experience, or become that person yourself. Value consistent action over an impressive speech.",
+    "reversed": "A firm boundary can be kind, but check whether firmness has turned into unnecessary harshness.",
+    "context": "The historical country gentleman is a social type rather than a prediction about gender or residence. The standing king carries an ornamental staff."
+   }
+  },
+  {
+   "id": "e23-wands-queen",
+   "name": "Queen of Wands (23)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 13,
+   "shortLabel": "23",
+   "image": "cards/e23-wands-queen.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:23.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "practical care",
+     "resourcefulness",
+     "stability"
+    ],
+    "keywordsRev": [
+     "goodwill",
+     "kindness",
+     "trust"
+    ],
+    "upright": "Offer care that actually helps. A grounded person may know what needs doing without creating a whole production around it.",
+    "reversed": "Trust kind actions more than flattering promises.",
+    "context": "The country woman and good woman labels reflect eighteenth-century social categories; they need not determine anyone's gender. The standing queen holds an ornate staff."
+   }
+  },
+  {
+   "id": "e24-wands-knight",
+   "name": "Knight of Wands (24)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 12,
+   "shortLabel": "24",
+   "image": "cards/e24-wands-knight.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:24.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "departure",
+     "movement",
+     "leaving"
+    ],
+    "keywordsRev": [
+     "separation",
+     "disagreement",
+     "distance"
+    ],
+    "upright": "Something is ready to move on. Choose a direction before momentum chooses one for you.",
+    "reversed": "Address a separation honestly rather than forcing everyone to travel together.",
+    "context": "The mounted court card represents departure and disunion in the Etteilla tradition. An ornate staff accompanies a mounted figure."
+   }
+  },
+  {
+   "id": "e25-wands-valet",
+   "name": "Valet of Wands (25)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 11,
+   "shortLabel": "25",
+   "image": "cards/e25-wands-valet.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:25.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "new acquaintance",
+     "openness",
+     "welcome"
+    ],
+    "keywordsRev": [
+     "news",
+     "message",
+     "information"
+    ],
+    "upright": "Someone unfamiliar may have something useful to offer. Stay curious without handing over your trust immediately.",
+    "reversed": "Listen for new information and decide what deserves a response.",
+    "context": "Etteilla's valet is a stranger or bearer of news, not the modern Page's youthful fire archetype. A standing valet holds a decorated staff."
+   }
+  },
+  {
+   "id": "e26-wands-ten",
+   "name": "Ten of Wands (26)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 10,
+   "shortLabel": "26",
+   "image": "cards/e26-wands-ten.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:26.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "betrayal",
+     "broken trust",
+     "caution"
+    ],
+    "keywordsRev": [
+     "obstacle",
+     "barrier",
+     "adjustment"
+    ],
+    "upright": "Check whether an agreement has actually been honored. Protect your interests without inventing a villain.",
+    "reversed": "Work out what's blocking progress and whether another route makes sense.",
+    "context": "The ten of batons signifies treachery, not the burden familiar from RWS. Ten decorative staffs fill the central panel."
+   }
+  },
+  {
+   "id": "e27-wands-nine",
+   "name": "Nine of Wands (27)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 9,
+   "shortLabel": "27",
+   "image": "cards/e27-wands-nine.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:27.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "delay",
+     "patience",
+     "timing"
+    ],
+    "keywordsRev": [
+     "setbacks",
+     "interference",
+     "flexibility"
+    ],
+    "upright": "The timetable may need room to breathe. Decide which parts you can advance while waiting.",
+    "reversed": "When interruptions pile up, adjust the route rather than blaming yourself for the delay.",
+    "context": "Delay and impediments distinguish this nine from the later wounded-guard scene. Nine ornate staffs are arranged in two rows."
+   }
+  },
+  {
+   "id": "e28-wands-eight",
+   "name": "Eight of Wands (28)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 8,
+   "shortLabel": "28",
+   "image": "cards/e28-wands-eight.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:28.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "outing",
+     "leisure",
+     "fresh air"
+    ],
+    "keywordsRev": [
+     "disagreement",
+     "tension",
+     "friction"
+    ],
+    "upright": "Make room for a change of scene. A little time outside the routine may shift your perspective.",
+    "reversed": "Attend to disagreements within your circle before planning another shared adventure.",
+    "context": "Etteilla's countryside outing contrasts with the modern association of eight wands with rapid movement. Eight ornate staffs appear in two rows."
+   }
+  },
+  {
+   "id": "e29-wands-seven",
+   "name": "Seven of Wands (29)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 7,
+   "shortLabel": "29",
+   "image": "cards/e29-wands-seven.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:29.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "negotiation",
+     "discussion",
+     "agreement"
+    ],
+    "keywordsRev": [
+     "indecision",
+     "uncertainty",
+     "hesitation"
+    ],
+    "upright": "Talk things through before committing. What could you agree on without giving up what matters?",
+    "reversed": "Notice when collecting more opinions is keeping you from deciding.",
+    "context": "The seven of batons concerns talks and indecision rather than the later defensive stance. Seven ornate staffs fill two unequal rows."
+   }
+  },
+  {
+   "id": "e30-wands-six",
+   "name": "Six of Wands (30)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 6,
+   "shortLabel": "30",
+   "image": "cards/e30-wands-six.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:30.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "service",
+     "help",
+     "responsibility"
+    ],
+    "keywordsRev": [
+     "waiting",
+     "expectation",
+     "patience"
+    ],
+    "upright": "Recognize the work that makes daily life possible. Ask for help when you need it and value the people offering it.",
+    "reversed": "Decide how long you're willing to wait before following up.",
+    "context": "The servant label reflects historic household labor; the reversal concerns waiting. Six ornamented staffs form two rows."
+   }
+  },
+  {
+   "id": "e31-wands-five",
+   "name": "Five of Wands (31)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 5,
+   "shortLabel": "31",
+   "image": "cards/e31-wands-five.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:31.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "gold",
+     "value",
+     "resources"
+    ],
+    "keywordsRev": [
+     "dispute",
+     "litigation",
+     "terms"
+    ],
+    "upright": "Consider what an opportunity is actually worth. Your time and energy count as resources too.",
+    "reversed": "Get the terms straight before a disagreement becomes more costly than the issue.",
+    "context": "The five of batons is linked to gold and disputes in Etteilla, not sparring figures. Five ornate staffs alternate direction."
+   }
+  },
+  {
+   "id": "e32-wands-four",
+   "name": "Four of Wands (32)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 4,
+   "shortLabel": "32",
+   "image": "cards/e32-wands-four.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:32.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "society",
+     "gathering",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "prosperity",
+     "well-being",
+     "growth"
+    ],
+    "upright": "Spend time with people who share something meaningful with you. Community doesn't require everyone to be identical.",
+    "reversed": "Look for forms of prosperity that can be shared and sustained.",
+    "context": "Society and prosperity make the four a social card in the French tradition. Four decorated staffs alternate direction."
+   }
+  },
+  {
+   "id": "e33-wands-three",
+   "name": "Three of Wands (33)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 3,
+   "shortLabel": "33",
+   "image": "cards/e33-wands-three.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:33.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "enterprise",
+     "initiative",
+     "undertaking"
+    ],
+    "keywordsRev": [
+     "relief",
+     "completion",
+     "resolution"
+    ],
+    "upright": "An undertaking needs your participation, not just your enthusiasm. Choose a first useful step.",
+    "reversed": "Notice which difficulties are finally ending and make room to move forward.",
+    "context": "Etteilla's three of batons names a project or enterprise; reversal anticipates the end of troubles. Three ornate staffs alternate orientation."
+   }
+  },
+  {
+   "id": "e34-wands-two",
+   "name": "Two of Wands (34)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 2,
+   "shortLabel": "34",
+   "image": "cards/e34-wands-two.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:34.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "grief",
+     "sadness",
+     "disappointment"
+    ],
+    "keywordsRev": [
+     "surprise",
+     "unexpected news",
+     "change"
+    ],
+    "upright": "Disappointment deserves some attention. Let yourself feel it before deciding what to do next.",
+    "reversed": "Stay open to a surprise without demanding that it fix everything.",
+    "context": "The two of batons is paired with sadness and surprise, quite different from the modern planning card. Two upright ornate staffs replace the crossed landscape."
+   }
+  },
+  {
+   "id": "e35-wands-ace",
+   "name": "Ace of Wands (35)",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Wands",
+   "rank": 1,
+   "shortLabel": "35",
+   "image": "cards/e35-wands-ace.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:35.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "fall",
+     "setback",
+     "decline"
+    ],
+    "keywordsRev": [
+     "birth",
+     "beginning",
+     "renewal"
+    ],
+    "upright": "Something may have lost momentum. Separate a temporary setback from a verdict about your abilities.",
+    "reversed": "A beginning can follow a fall. Choose what deserves fresh energy.",
+    "context": "The ace reverses from fall to birth in Etteilla's distinctive system. One decorated staff stands amid scrollwork."
+   }
+  },
+  {
+   "id": "e36-cups-king",
+   "name": "King of Cups (36)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 14,
+   "shortLabel": "36",
+   "image": "cards/e36-cups-king.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:36.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "supportive presence",
+     "maturity",
+     "trust"
+    ],
+    "keywordsRev": [
+     "position",
+     "influence",
+     "authority"
+    ],
+    "upright": "Look for someone whose support is steady rather than theatrical. You can also embody that steadiness.",
+    "reversed": "Ask how someone's position affects your choices and what they do with their influence.",
+    "context": "The old fair-haired man label is a convention of French fortune-telling, not a requirement for appearance. A standing king holds a chalice and scepter."
+   }
+  },
+  {
+   "id": "e37-cups-queen",
+   "name": "Queen of Cups (37)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 13,
+   "shortLabel": "37",
+   "image": "cards/e37-cups-queen.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:37.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "kindness",
+     "care",
+     "companionship"
+    ],
+    "keywordsRev": [
+     "social standing",
+     "connection",
+     "influence"
+    ],
+    "upright": "Notice who brings warmth and care into your life. Offer that kindness to yourself as well.",
+    "reversed": "Consider how social connections affect your choices without reducing anyone to a partner's status.",
+    "context": "The original fair-haired woman and wife of an officeholder labels reflect period social conventions. A standing queen lifts a chalice."
+   }
+  },
+  {
+   "id": "e38-cups-knight",
+   "name": "Knight of Cups (38)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 12,
+   "shortLabel": "38",
+   "image": "cards/e38-cups-knight.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:38.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "arrival",
+     "approach",
+     "encounter"
+    ],
+    "keywordsRev": [
+     "dishonesty",
+     "mischief",
+     "trust"
+    ],
+    "upright": "Something or someone is coming into your awareness. Meet it with curiosity and decide what to welcome.",
+    "reversed": "Check whether an approaching offer is as sincere as it seems.",
+    "context": "Etteilla pairs the mounted cup-bearer with arrival and roguery. A rider raises a chalice."
+   }
+  },
+  {
+   "id": "e39-cups-valet",
+   "name": "Valet of Cups (39)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 11,
+   "shortLabel": "39",
+   "image": "cards/e39-cups-valet.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:39.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "youthful energy",
+     "openness",
+     "acquaintance"
+    ],
+    "keywordsRev": [
+     "inclination",
+     "attraction",
+     "preference"
+    ],
+    "upright": "Meet a new connection with curiosity. You don't need to decide its significance before getting to know it.",
+    "reversed": "Notice what you're drawn toward and decide whether that pull serves you.",
+    "context": "The fair-haired youth is a traditional person-card, while its reversal concerns an inclination. A standing valet carries a cup."
+   }
+  },
+  {
+   "id": "e40-cups-ten",
+   "name": "Ten of Cups (40)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 10,
+   "shortLabel": "40",
+   "image": "cards/e40-cups-ten.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:40.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "city",
+     "community",
+     "public life"
+    ],
+    "keywordsRev": [
+     "anger",
+     "frustration",
+     "friction"
+    ],
+    "upright": "Look beyond your immediate circle and notice what your community has to offer. Choose where you want to participate.",
+    "reversed": "Give frustration a constructive outlet before carrying it into every interaction.",
+    "context": "Etteilla's ten cups names the city, rather than the family scene of RWS. Ten ornate chalices fill a decorative panel."
+   }
+  },
+  {
+   "id": "e41-cups-nine",
+   "name": "Nine of Cups (41)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 9,
+   "shortLabel": "41",
+   "image": "cards/e41-cups-nine.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:41.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "victory",
+     "achievement",
+     "success"
+    ],
+    "keywordsRev": [
+     "sincerity",
+     "honesty",
+     "authenticity"
+    ],
+    "upright": "Recognize a win without rushing to the next challenge. What made this success meaningful to you?",
+    "reversed": "Be honest about what you actually want, not just what looks like success.",
+    "context": "Victory and sincerity are the later printed Etteilla keywords. Nine chalices form a three-by-three grid."
+   }
+  },
+  {
+   "id": "e42-cups-eight",
+   "name": "Eight of Cups (42)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 8,
+   "shortLabel": "42",
+   "image": "cards/e42-cups-eight.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:42.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "new connection",
+     "curiosity",
+     "receptivity"
+    ],
+    "keywordsRev": [
+     "satisfaction",
+     "contentment",
+     "pleasure"
+    ],
+    "upright": "Notice a fresh presence or possibility without rushing to label it. Let your curiosity develop naturally.",
+    "reversed": "Enjoy what satisfies you instead of assuming the next thing will be better.",
+    "context": "The fair-haired girl designation reflects a historical person-reading convention, with satisfaction reversed. Eight ornate chalices appear in staggered rows."
+   }
+  },
+  {
+   "id": "e43-cups-seven",
+   "name": "Seven of Cups (43)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 7,
+   "shortLabel": "43",
+   "image": "cards/e43-cups-seven.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:43.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "thought",
+     "reflection",
+     "ideas"
+    ],
+    "keywordsRev": [
+     "plans",
+     "projects",
+     "preparation"
+    ],
+    "upright": "Give a thought enough time to become clear. Decide whether it's an idea worth pursuing or just passing mental weather.",
+    "reversed": "Turn a worthwhile idea into a plan with a real next step.",
+    "context": "Etteilla reads seven cups as thought and projects, not the later vision of tempting choices. Seven ornate cups fill a central panel."
+   }
+  },
+  {
+   "id": "e44-cups-six",
+   "name": "Six of Cups (44)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 6,
+   "shortLabel": "44",
+   "image": "cards/e44-cups-six.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:44.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "past",
+     "memory",
+     "experience"
+    ],
+    "keywordsRev": [
+     "future",
+     "possibility",
+     "anticipation"
+    ],
+    "upright": "What has your past taught you that could actually be useful now? You can remember something without recreating it.",
+    "reversed": "Consider the future as a possibility you help shape, not a fixed outcome.",
+    "context": "The traditional upright/reversed pairing is literally past and future. Six chalices form three pairs."
+   }
+  },
+  {
+   "id": "e45-cups-five",
+   "name": "Five of Cups (45)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 5,
+   "shortLabel": "45",
+   "image": "cards/e45-cups-five.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:45.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "inheritance",
+     "legacy",
+     "continuity"
+    ],
+    "keywordsRev": [
+     "relatives",
+     "family",
+     "connection"
+    ],
+    "upright": "Consider what you've inherited, whether resources, habits or stories. Keep what serves you and question what doesn't.",
+    "reversed": "Family bonds may deserve attention; you get to decide how to honor them.",
+    "context": "Etteilla links five cups with inheritance and kinship instead of the modern spilled-cups imagery. Five golden chalices surround a central cup."
+   }
+  },
+  {
+   "id": "e46-cups-four",
+   "name": "Four of Cups (46)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 4,
+   "shortLabel": "46",
+   "image": "cards/e46-cups-four.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:46.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "boredom",
+     "restlessness",
+     "stagnation"
+    ],
+    "keywordsRev": [
+     "new acquaintances",
+     "novelty",
+     "curiosity"
+    ],
+    "upright": "Notice whether you're bored because you need rest or because your routine needs a little change. Either answer is useful.",
+    "reversed": "Make room for meeting unfamiliar people or ideas.",
+    "context": "Boredom and new acquaintances are paired in the Etteilla tradition. Four ornate chalices fill a square arrangement."
+   }
+  },
+  {
+   "id": "e47-cups-three",
+   "name": "Three of Cups (47)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 3,
+   "shortLabel": "47",
+   "image": "cards/e47-cups-three.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:47.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "success",
+     "progress",
+     "accomplishment"
+    ],
+    "keywordsRev": [
+     "resolution",
+     "completion",
+     "business"
+    ],
+    "upright": "Something is working. Take stock of what helped you get here and decide how to build on it.",
+    "reversed": "Finish the practical business still open instead of letting a success become unfinished work.",
+    "context": "The three cups names successful outcomes and the dispatch of affairs in Etteilla. Three ornate chalices form a triangle."
+   }
+  },
+  {
+   "id": "e48-cups-two",
+   "name": "Two of Cups (48)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 2,
+   "shortLabel": "48",
+   "image": "cards/e48-cups-two.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:48.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "love",
+     "affection",
+     "connection"
+    ],
+    "keywordsRev": [
+     "desire",
+     "attraction",
+     "longing"
+    ],
+    "upright": "Let affection be something you participate in, not something you wait to receive. What kind of connection feels mutual?",
+    "reversed": "Notice your desire without assuming the other person shares it.",
+    "context": "Love and desire are Etteilla's two cup keywords; the early design already uses a paired-serpent emblem. Two chalices stand alone in the decorative panel."
+   }
+  },
+  {
+   "id": "e49-cups-ace",
+   "name": "Ace of Cups (49)",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 1,
+   "shortLabel": "49",
+   "image": "cards/e49-cups-ace.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:49.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "table",
+     "hospitality",
+     "nourishment"
+    ],
+    "keywordsRev": [
+     "change",
+     "transition",
+     "adjustment"
+    ],
+    "upright": "Make space for nourishment and companionship. A shared meal or a conversation may be just what you need.",
+    "reversed": "Change how you tend to your needs if the old routine no longer feels supportive.",
+    "context": "The ace of cups refers to the table in Etteilla, rooted in everyday life rather than the later spiritual chalice. One ornate chalice stands in a field of scrollwork."
+   }
+  },
+  {
+   "id": "e50-swords-king",
+   "name": "King of Swords (50)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 14,
+   "shortLabel": "50",
+   "image": "cards/e50-swords-king.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:50.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "legal authority",
+     "judgment",
+     "expertise"
+    ],
+    "keywordsRev": [
+     "malice",
+     "misuse of power",
+     "caution"
+    ],
+    "upright": "Seek informed advice when a decision has serious consequences. You still get to ask questions and weigh the options.",
+    "reversed": "Pay attention when authority is used to intimidate rather than inform.",
+    "context": "The historical man of the robe denotes a legal or official profession, not gender as destiny. An armored standing king holds a sword."
+   }
+  },
+  {
+   "id": "e51-swords-queen",
+   "name": "Queen of Swords (51)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 13,
+   "shortLabel": "51",
+   "image": "cards/e51-swords-queen.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:51.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "widowhood",
+     "independence",
+     "loss"
+    ],
+    "keywordsRev": [
+     "unkindness",
+     "resentment",
+     "boundaries"
+    ],
+    "upright": "Recognize how a significant absence can change your relationship with yourself. Make room for independence and support alike.",
+    "reversed": "Protect yourself without letting old hurt decide how you treat everyone else.",
+    "context": "Etteilla assigns widowhood to this queen; its harsh reversal reflects historical gender stereotypes, not an inevitable character judgment. A standing queen holds her sword upright."
+   }
+  },
+  {
+   "id": "e52-swords-knight",
+   "name": "Knight of Swords (52)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 12,
+   "shortLabel": "52",
+   "image": "cards/e52-swords-knight.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:52.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "discipline",
+     "duty",
+     "purposeful action"
+    ],
+    "keywordsRev": [
+     "ignorance",
+     "inexperience",
+     "learning"
+    ],
+    "upright": "Approach the task with preparation and discipline. Being decisive doesn't require ignoring other perspectives.",
+    "reversed": "Admit what you don't know before acting on incomplete information.",
+    "context": "The knight signifies a military person in the older occupational reading system. A mounted figure holds a sword upright."
+   }
+  },
+  {
+   "id": "e53-swords-valet",
+   "name": "Valet of Swords (53)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 11,
+   "shortLabel": "53",
+   "image": "cards/e53-swords-valet.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:53.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "observation",
+     "watchfulness",
+     "information"
+    ],
+    "keywordsRev": [
+     "imprudence",
+     "recklessness",
+     "oversight"
+    ],
+    "upright": "Pay attention to what is happening around you without assuming every detail is suspicious. Check facts before acting.",
+    "reversed": "Slow down before revealing information or making a hasty choice.",
+    "context": "Etteilla's valet is a spy or observer; its reversal warns of lack of foresight. A standing valet rests a sword upright."
+   }
+  },
+  {
+   "id": "e54-swords-ten",
+   "name": "Ten of Swords (54)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 10,
+   "shortLabel": "54",
+   "image": "cards/e54-swords-ten.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:54.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "tears",
+     "sorrow",
+     "release"
+    ],
+    "keywordsRev": [
+     "advantage",
+     "benefit",
+     "opportunity"
+    ],
+    "upright": "Let yourself acknowledge what hurts. Tears aren't evidence that you've failed at handling a situation.",
+    "reversed": "Look for a helpful opening without pretending hardship was necessary or deserved.",
+    "context": "The ten swords pairs tears with advantage, not the later image of a defeated body. Ten swords fill two rows."
+   }
+  },
+  {
+   "id": "e55-swords-nine",
+   "name": "Nine of Swords (55)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 9,
+   "shortLabel": "55",
+   "image": "cards/e55-swords-nine.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:55.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "spiritual counsel",
+     "tradition",
+     "reflection"
+    ],
+    "keywordsRev": [
+     "justified caution",
+     "discernment",
+     "skepticism"
+    ],
+    "upright": "Ask whether a spiritual or ethical tradition offers a perspective that feels useful. You decide what resonates.",
+    "reversed": "Reasonable doubt can protect your energy; seek evidence before accepting a claim.",
+    "context": "The ecclesiastical label identifies clergy in historical French cartomancy. Nine swords form two rows."
+   }
+  },
+  {
+   "id": "e56-swords-eight",
+   "name": "Eight of Swords (56)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 8,
+   "shortLabel": "56",
+   "image": "cards/e56-swords-eight.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:56.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "criticism",
+     "evaluation",
+     "feedback"
+    ],
+    "keywordsRev": [
+     "incident",
+     "interruption",
+     "surprise"
+    ],
+    "upright": "Separate criticism that helps you grow from criticism that merely hurts. Keep what is useful.",
+    "reversed": "An unexpected event may change the conversation; respond to what happened rather than your first assumption.",
+    "context": "The later cards print criticism and incident rather than depicting imprisonment. Eight swords form a regular panel."
+   }
+  },
+  {
+   "id": "e57-swords-seven",
+   "name": "Seven of Swords (57)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 7,
+   "shortLabel": "57",
+   "image": "cards/e57-swords-seven.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:57.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "hope",
+     "optimism",
+     "possibility"
+    ],
+    "keywordsRev": [
+     "wise advice",
+     "perspective",
+     "counsel"
+    ],
+    "upright": "Give hope a practical place in your plans. Optimism can support action without guaranteeing an outcome.",
+    "reversed": "Consider sound advice, then choose the parts that fit your situation.",
+    "context": "Etteilla's seven swords means hope and wise counsel, not theft. Seven swords are arranged in two rows."
+   }
+  },
+  {
+   "id": "e58-swords-six",
+   "name": "Six of Swords (58)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 6,
+   "shortLabel": "58",
+   "image": "cards/e58-swords-six.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:58.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "road",
+     "travel",
+     "direction"
+    ],
+    "keywordsRev": [
+     "declaration",
+     "statement",
+     "disclosure"
+    ],
+    "upright": "Choose a direction and take a practical step. The road matters as much as the destination.",
+    "reversed": "Say clearly what you intend rather than expecting others to read your mind.",
+    "context": "The legacy road and declaration pair offers a notably direct travel interpretation. Six swords form two even rows."
+   }
+  },
+  {
+   "id": "e59-swords-five",
+   "name": "Five of Swords (59)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 5,
+   "shortLabel": "59",
+   "image": "cards/e59-swords-five.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:59.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "loss",
+     "setback",
+     "grief"
+    ],
+    "keywordsRev": [
+     "mourning",
+     "remembrance",
+     "release"
+    ],
+    "upright": "Acknowledge what you've lost without making that loss your whole identity. Decide what support would help.",
+    "reversed": "Give grief space and time without requiring yourself to meet somebody else's timetable.",
+    "context": "Loss and mourning were explicit divinatory topics in the older system. Five swords alternate direction."
+   }
+  },
+  {
+   "id": "e60-swords-four",
+   "name": "Four of Swords (60)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 4,
+   "shortLabel": "60",
+   "image": "cards/e60-swords-four.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:60.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "solitude",
+     "privacy",
+     "retreat"
+    ],
+    "keywordsRev": [
+     "economy",
+     "simplicity",
+     "conservation"
+    ],
+    "upright": "Time alone can help you hear your own thoughts. Choose solitude that nourishes you rather than isolation that drains you.",
+    "reversed": "Conserve time, effort or resources where doing so will make life easier.",
+    "context": "Solitude and economy are distinct Etteilla labels, rather than a scene of a resting knight. Four swords alternate direction."
+   }
+  },
+  {
+   "id": "e61-swords-three",
+   "name": "Three of Swords (61)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 3,
+   "shortLabel": "61",
+   "image": "cards/e61-swords-three.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:61.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "distance",
+     "separation",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "wandering",
+     "confusion",
+     "disorientation"
+    ],
+    "upright": "A little distance may help you see what closeness has obscured. Decide which connections you still want to maintain.",
+    "reversed": "If you feel lost, pause and choose a new reference point.",
+    "context": "Etteilla names distance rather than the pierced heart made famous by RWS. Three swords alternate direction."
+   }
+  },
+  {
+   "id": "e62-swords-two",
+   "name": "Two of Swords (62)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 2,
+   "shortLabel": "62",
+   "image": "cards/e62-swords-two.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:62.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "friendship",
+     "trust",
+     "alliance"
+    ],
+    "keywordsRev": [
+     "falsehood",
+     "duplicity",
+     "verification"
+    ],
+    "upright": "Value friendship built on mutual respect. Ask what you can do to sustain a connection you cherish.",
+    "reversed": "Check a story before accepting it, especially where trust is involved.",
+    "context": "Friendship and falseness are the printed Etteilla pair, unlike modern indecision readings. Two parallel swords flank a small emblem."
+   }
+  },
+  {
+   "id": "e63-swords-ace",
+   "name": "Ace of Swords (63)",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 1,
+   "shortLabel": "63",
+   "image": "cards/e63-swords-ace.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:63.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "extremes",
+     "intensity",
+     "culmination"
+    ],
+    "keywordsRev": [
+     "gestation",
+     "development",
+     "potential"
+    ],
+    "upright": "Notice where intensity is affecting your judgment. Choose how far you're willing to go before crossing your own limits.",
+    "reversed": "Something may be developing; give it time and care. A card cannot determine pregnancy.",
+    "context": "The reversal literally refers to pregnancy, an old fortune-telling convention that need not be read as a medical claim. A single sword stands against delicate ornament."
+   }
+  },
+  {
+   "id": "e64-coins-king",
+   "name": "King of Coins (64)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 14,
+   "shortLabel": "64",
+   "image": "cards/e64-coins-king.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:64.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "material stewardship",
+     "maturity",
+     "stability"
+    ],
+    "keywordsRev": [
+     "vice",
+     "misuse",
+     "integrity"
+    ],
+    "upright": "Consider how resources are managed and who benefits. Lead with practical integrity instead of assuming wealth equals wisdom.",
+    "reversed": "Notice where appetites or habits are undermining your values.",
+    "context": "The dark-haired man label is a traditional person-category, not a statement about appearance or character. A standing ruler displays a portrait coin."
+   }
+  },
+  {
+   "id": "e65-coins-queen",
+   "name": "Queen of Coins (65)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 13,
+   "shortLabel": "65",
+   "image": "cards/e65-coins-queen.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:65.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "resourcefulness",
+     "practical care",
+     "security"
+    ],
+    "keywordsRev": [
+     "uncertainty",
+     "insecurity",
+     "caution"
+    ],
+    "upright": "Pay attention to the practical care that keeps you steady. You deserve resources and support too.",
+    "reversed": "Consider what feels precarious and take a realistic step toward stability.",
+    "context": "The dark-haired woman label is a historical convention, while the reversal points toward uncertain trouble. A standing queen displays a portrait coin."
+   }
+  },
+  {
+   "id": "e66-coins-knight",
+   "name": "Knight of Coins (66)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 12,
+   "shortLabel": "66",
+   "image": "cards/e66-coins-knight.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:66.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "usefulness",
+     "effort",
+     "service"
+    ],
+    "keywordsRev": [
+     "inaction",
+     "stagnation",
+     "delay"
+    ],
+    "upright": "Ask what will actually help rather than what will simply keep you busy. Put your skills to work where they're needed.",
+    "reversed": "If you're stuck, choose one small useful action rather than waiting for ideal conditions.",
+    "context": "The mounted coin-bearer signifies usefulness and inaction in Etteilla. A mounted figure displays a portrait coin."
+   }
+  },
+  {
+   "id": "e67-coins-valet",
+   "name": "Valet of Coins (67)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 11,
+   "shortLabel": "67",
+   "image": "cards/e67-coins-valet.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:67.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "learning",
+     "opportunity",
+     "stewardship"
+    ],
+    "keywordsRev": [
+     "extravagance",
+     "waste",
+     "overextension"
+    ],
+    "upright": "Practice making thoughtful use of what you have. Small opportunities can teach you a lot.",
+    "reversed": "Notice where generosity or spending has exceeded what you intended to give.",
+    "context": "The dark-haired youth is another period person-card; reversed prodigality concerns spending, not identity. A standing valet displays a large portrait coin."
+   }
+  },
+  {
+   "id": "e68-coins-ten",
+   "name": "Ten of Coins (68)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 10,
+   "shortLabel": "68",
+   "image": "cards/e68-coins-ten.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:68.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "home",
+     "household",
+     "foundations"
+    ],
+    "keywordsRev": [
+     "gambling",
+     "chance",
+     "risk"
+    ],
+    "upright": "Consider what makes a home feel steady and welcoming. Invest your attention in the foundations you actually value.",
+    "reversed": "Distinguish a calculated risk from a roll of the dice before committing resources.",
+    "context": "Home and games of chance are the later Etteilla keywords, linking the suit to everyday material life. Ten portrait coins fill the decorative field."
+   }
+  },
+  {
+   "id": "e69-coins-nine",
+   "name": "Nine of Coins (69)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 9,
+   "shortLabel": "69",
+   "image": "cards/e69-coins-nine.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:69.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "result",
+     "consequence",
+     "outcome"
+    ],
+    "keywordsRev": [
+     "deception",
+     "fraud",
+     "scrutiny"
+    ],
+    "upright": "Look at the result of an action and what it teaches you. You can adjust your next step based on what happened.",
+    "reversed": "Check the terms and evidence before trusting an appealing outcome.",
+    "context": "Etteilla pairs effect with deceit rather than the modern independent pleasure garden. Nine portrait coins form a grid."
+   }
+  },
+  {
+   "id": "e70-coins-eight",
+   "name": "Eight of Coins (70)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 8,
+   "shortLabel": "70",
+   "image": "cards/e70-coins-eight.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:70.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "new acquaintance",
+     "curiosity",
+     "practical potential"
+    ],
+    "keywordsRev": [
+     "usury",
+     "unfair terms",
+     "exploitation"
+    ],
+    "upright": "A new person or practical possibility deserves a thoughtful look. Let character matter more than appearances.",
+    "reversed": "Question an arrangement that demands too much in return.",
+    "context": "The original dark-haired girl label is a period person-card, and usury is its explicitly financial reversal. Eight portrait coins frame an empty center area."
+   }
+  },
+  {
+   "id": "e71-coins-seven",
+   "name": "Seven of Coins (71)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 7,
+   "shortLabel": "71",
+   "image": "cards/e71-coins-seven.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:71.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "money",
+     "resources",
+     "value"
+    ],
+    "keywordsRev": [
+     "anxiety",
+     "worry",
+     "uncertainty"
+    ],
+    "upright": "Look honestly at the resources available to you. Decide what is worth your time without equating your worth with money.",
+    "reversed": "Give financial worries a concrete next step instead of letting them occupy every thought.",
+    "context": "The seven coins means money itself rather than the later harvest scene. Seven portrait coins fill two rows and a center."
+   }
+  },
+  {
+   "id": "e72-coins-six",
+   "name": "Six of Coins (72)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 6,
+   "shortLabel": "72",
+   "image": "cards/e72-coins-six.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:72.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "present",
+     "immediacy",
+     "attention"
+    ],
+    "keywordsRev": [
+     "ambition",
+     "aspiration",
+     "drive"
+    ],
+    "upright": "Come back to what's happening now. Notice the practical choice you can make today.",
+    "reversed": "Give your ambition a purpose and check whose expectations are driving it.",
+    "context": "The six coins names the present, paired with ambition rather than the later charity scene. Six portrait coins form three pairs."
+   }
+  },
+  {
+   "id": "e73-coins-five",
+   "name": "Five of Coins (73)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 5,
+   "shortLabel": "73",
+   "image": "cards/e73-coins-five.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:73.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "lover",
+     "affection",
+     "attachment"
+    ],
+    "keywordsRev": [
+     "disorder",
+     "imbalance",
+     "confusion"
+    ],
+    "upright": "Consider what you value in a romantic or affectionate connection. Make room for reciprocity rather than proving your devotion.",
+    "reversed": "If a relationship feels disordered, ask what boundaries or agreements might restore clarity.",
+    "context": "Etteilla links five coins to a lover and disorder, not the later poverty scene. Five portrait coins form a quincunx."
+   }
+  },
+  {
+   "id": "e74-coins-four",
+   "name": "Four of Coins (74)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 4,
+   "shortLabel": "74",
+   "image": "cards/e74-coins-four.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:74.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "gift",
+     "generosity",
+     "receiving"
+    ],
+    "keywordsRev": [
+     "closure",
+     "enclosure",
+     "boundaries"
+    ],
+    "upright": "A gift can be an invitation to connection without creating a debt. Decide what you're comfortable giving or receiving.",
+    "reversed": "Consider where an ending or a firm boundary would protect your resources.",
+    "context": "The four coins names a present and enclosure, distinctive older meanings. Four portrait coins form a square."
+   }
+  },
+  {
+   "id": "e75-coins-three",
+   "name": "Three of Coins (75)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 3,
+   "shortLabel": "75",
+   "image": "cards/e75-coins-three.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:75.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "dignity",
+     "status",
+     "honor"
+    ],
+    "keywordsRev": [
+     "child",
+     "beginnings",
+     "care"
+    ],
+    "upright": "Act in a way that reflects the qualities you respect. Status need not define your worth.",
+    "reversed": "Give a new responsibility or vulnerable beginning the care it needs.",
+    "context": "The noble and child labels reflect a period interest in status and household relationships. Three portrait coins form a triangle."
+   }
+  },
+  {
+   "id": "e76-coins-two",
+   "name": "Two of Coins (76)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 2,
+   "shortLabel": "76",
+   "image": "cards/e76-coins-two.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:76.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "difficulty",
+     "embarrassment",
+     "entanglement"
+    ],
+    "keywordsRev": [
+     "letter",
+     "communication",
+     "news"
+    ],
+    "upright": "When something gets complicated, name the actual difficulty rather than trying to hide it. What's one piece you can untangle?",
+    "reversed": "A message or written agreement may help clarify what's going on.",
+    "context": "The two coins is paired with embarrassment and a letter, rather than the later juggling scene. Two portrait coins stand one above the other."
+   }
+  },
+  {
+   "id": "e77-coins-ace",
+   "name": "Ace of Coins (77)",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 1,
+   "shortLabel": "77",
+   "image": "cards/e77-coins-ace.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:77.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "contentment",
+     "gratitude",
+     "satisfaction"
+    ],
+    "keywordsRev": [
+     "purse",
+     "resources",
+     "finances"
+    ],
+    "upright": "Recognize what is already enough. Contentment doesn't prevent you from wanting to build something new.",
+    "reversed": "Give your resources a purpose that reflects what matters to you.",
+    "context": "Perfect contentment and a purse of money are the historic ace of coins keywords. One large figure-bearing coin fills the ornate field."
+   }
+  },
+  {
+   "id": "e78-la-folie-ou-l-alchimiste",
+   "name": "La Folie ou l'Alchimiste (78)",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 78,
+   "shortLabel": "78",
+   "image": "cards/e78-la-folie-ou-l-alchimiste.webp",
+   "rights": "Public domain",
+   "source": "https://benebellwen.com/etteilla/downloads/#etteilla-iii-jeu-de-1870.zip:78.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "folly",
+     "impulse",
+     "experimentation"
+    ],
+    "keywordsRev": [
+     "folly",
+     "carelessness",
+     "reflection"
+    ],
+    "upright": "Experimentation can be freeing when you recognize the risks. Decide what adventure is worth the leap.",
+    "reversed": "Pause and ask whether curiosity has turned into carelessness. You're allowed to change direction.",
+    "context": "Etteilla places the Fool at 78 and reads folly in both orientations, not as a numbered first step. A brightly dressed jester shields the face."
+   }
+  }
+ ]
+}
