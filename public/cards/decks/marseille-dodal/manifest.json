@@ -29,7 +29,24 @@
    "shortLabel": "0",
    "image": "cards/major-00-fool.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M00.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M00.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Freedom",
+     "Curiosity",
+     "Adventure",
+     "Beginnings"
+    ],
+    "keywordsRev": [
+     "Recklessness",
+     "Hesitation",
+     "Distraction",
+     "Impulsiveness"
+    ],
+    "upright": "With a bundle over his shoulder and an animal tugging at his clothing, the Fool carries on walking. Not every journey requires a detailed plan, and sometimes the best way to understand where you're going is to get moving. Follow your curiosity without forgetting that you're choosing the direction.",
+    "reversed": "There's a difference between trusting the journey and ignoring what's nipping at your backside. Pay attention to your surroundings without letting fear keep you from taking the next step.",
+    "context": "In early French tarot, the unnumbered Fool served as L'Excuse, allowing its holder to disregard the usual obligation to follow suit or play a trump without ordinarily losing the card. Long before the Fool became a symbol of personal freedom, he was already playing by his own rules."
+   }
   },
   {
    "id": "major-01-magician",
@@ -41,7 +58,24 @@
    "shortLabel": "I",
    "image": "cards/major-01-magician.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M01.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M01.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Resourcefulness",
+     "Intention",
+     "Skill",
+     "Creation"
+    ],
+    "keywordsRev": [
+     "Manipulation",
+     "Distrust",
+     "Inaction",
+     "Scattered energy"
+    ],
+    "upright": "The Magician has a handful of objects, a table and the skill to put them to use. Look at what you already have available and consider how you might direct your energy toward creating something with it. You don't need an impressive collection of tools to begin working your magic.",
+    "reversed": "A clever performance isn't always the same as meaningful action. Consider whether your intentions and actions are working together or whether you're getting distracted by appearances.",
+    "context": "Dodal's Le Bateleur represents a performer or juggler rather than the ceremonial magician familiar to modern tarot readers. As the lowest numbered trump, this seemingly modest figure also carried special scoring value in early French tarot, including a bonus for winning the final trick with it."
+   }
   },
   {
    "id": "major-02-high-priestess",
@@ -53,7 +87,24 @@
    "shortLabel": "II",
    "image": "cards/major-02-high-priestess.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M02.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M02.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Intuition",
+     "Mystery",
+     "Reflection",
+     "Inner wisdom"
+    ],
+    "keywordsRev": [
+     "Self-doubt",
+     "Secrecy",
+     "Distraction",
+     "Disconnection"
+    ],
+    "upright": "The High Priestess occupies a position of spiritual authority with an open book resting in her lap. Some knowledge comes through study, while other understanding arrives when you give your intuition room to speak. You don't need someone else's permission to explore your own spiritual understanding.",
+    "reversed": "Searching for more answers can become a distraction from listening to yourself. Give your intuition some breathing room without treating every passing feeling as an unquestionable truth.",
+    "context": "Originally called La Papesse, this card depicts a woman occupying an office historically reserved for men within the Catholic Church. Later tarot traditions sometimes replaced the controversial religious figure with Juno or reinterpreted her as the High Priestess, although the original inspiration remains debated."
+   }
   },
   {
    "id": "major-03-empress",
@@ -65,7 +116,24 @@
    "shortLabel": "III",
    "image": "cards/major-03-empress.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M03.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M03.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Creation",
+     "Nurturing",
+     "Abundance",
+     "Confidence"
+    ],
+    "keywordsRev": [
+     "Neglect",
+     "Overgiving",
+     "Creative block",
+     "Dependency"
+    ],
+    "upright": "The Empress holds the symbols of her authority with confidence, occupying her seat without apology. Her energy invites you to nurture what you're creating while remembering that you deserve care, too. You have every right to take ownership of what you bring into the world.",
+    "reversed": "Have you been tending to everything except yourself? Creativity and generosity need nourishment, and you're allowed to receive as much care as you give.",
+    "context": "The eagle on the Empress's shield belongs to the heraldic language of imperial European power, rather than originally representing motherhood or fertility. During the French Revolution, some cardmakers even replaced the Empress with a grandmother to remove imagery associated with monarchy."
+   }
   },
   {
    "id": "major-04-emperor",
@@ -77,7 +145,24 @@
    "shortLabel": "IV",
    "image": "cards/major-04-emperor.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M04.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M04.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Structure",
+     "Authority",
+     "Boundaries",
+     "Stability"
+    ],
+    "keywordsRev": [
+     "Rigidity",
+     "Control",
+     "Insecurity",
+     "Restriction"
+    ],
+    "upright": "The Emperor sits comfortably with his scepter held upright, surrounded by symbols of established authority. Consider where a little structure would help you direct your energy more effectively. Being in charge of your own life doesn't mean controlling everything around you.",
+    "reversed": "Rules are useful until they start getting in the way of the very thing they were meant to protect. Consider where flexibility might serve you better than another firm boundary.",
+    "context": "Look closely and you'll find an Arabic numeral 4 alongside the Roman numeral IIII. Playing-card historians recognize this unusual double numbering as one of the distinguishing features of the older Type I Marseille pattern to which Dodal's deck belongs."
+   }
   },
   {
    "id": "major-05-hierophant",
@@ -89,7 +174,24 @@
    "shortLabel": "V",
    "image": "cards/major-05-hierophant.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M05.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M05.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Tradition",
+     "Guidance",
+     "Learning",
+     "Belonging"
+    ],
+    "keywordsRev": [
+     "Dogma",
+     "Conformity",
+     "Questioning",
+     "Independence"
+    ],
+    "upright": "The Hierophant raises his hand before two figures, suggesting an exchange of spiritual knowledge. Consider what traditions, teachers or communities help deepen your understanding. You can learn from established wisdom while deciding for yourself which beliefs belong in your life.",
+    "reversed": "Just because something has been done a certain way for generations doesn't mean you have to do it that way, too. Question the teachings that no longer resonate with your own understanding.",
+    "context": "Originally Le Pape, this card reflects a period when the Pope represented an enormously influential religious authority in Europe. Some regional tarot traditions eventually substituted the Roman god Jupiter for the Pope, demonstrating how card imagery adapted to different cultural and religious audiences."
+   }
   },
   {
    "id": "major-06-lovers",
@@ -101,7 +203,24 @@
    "shortLabel": "VI",
    "image": "cards/major-06-lovers.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M06.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M06.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Choice",
+     "Attraction",
+     "Alignment",
+     "Connection"
+    ],
+    "keywordsRev": [
+     "Conflict",
+     "Indecision",
+     "Misalignment",
+     "Temptation"
+    ],
+    "upright": "Cupid may have his eyes covered, but you don't have to approach your choices blindly. Attraction, affection and competing influences may all be involved, but none of them gets to make your decisions for you. Consider which choice aligns with your values and the energy you genuinely wish to share.",
+    "reversed": "Other people's desires can make it difficult to hear your own. Step back from the pressure and consider what you would choose if nobody else needed convincing.",
+    "context": "Cupid's blindfold is a distinguishing feature of the older Type I Marseille design, and it draws on a long European tradition of portraying love as something that can overrule ordinary judgment. Dodal's title, L'Amoureux, refers to the lover rather than explicitly identifying a romantic couple."
+   }
   },
   {
    "id": "major-07-chariot",
@@ -113,7 +232,24 @@
    "shortLabel": "VII",
    "image": "cards/major-07-chariot.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M07.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M07.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Direction",
+     "Determination",
+     "Momentum",
+     "Focus"
+    ],
+    "keywordsRev": [
+     "Conflict",
+     "Aimlessness",
+     "Impatience",
+     "Loss of control"
+    ],
+    "upright": "The Chariot carries a crowned figure above two horses whose heads turn in different directions. Progress doesn't require every part of your life to agree, but it does help to have a clear intention. Decide where you want to go and bring your competing energies into cooperation.",
+    "reversed": "Moving faster won't help much if your energy is pulling in opposing directions. Pause long enough to establish where you're actually trying to go.",
+    "context": "The ceremonial chariot recalls the ancient Roman triumph, a public celebration of victory whose imagery was revived in Renaissance art and festivities. The triumphal tradition helps explain why a royal procession became part of the earliest tarot trump imagery."
+   }
   },
   {
    "id": "major-11-justice",
@@ -125,7 +261,24 @@
    "shortLabel": "VIII",
    "image": "cards/major-11-justice.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M08.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M08.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Accountability",
+     "Fairness",
+     "Discernment",
+     "Truth"
+    ],
+    "keywordsRev": [
+     "Bias",
+     "Avoidance",
+     "Imbalance",
+     "Dishonesty"
+    ],
+    "upright": "Justice pairs the scales of consideration with the sword of decisive action. Look honestly at the situation, including the part you've played in it. You have the power to choose your next action, even when you cannot change what has already happened.",
+    "reversed": "Are you weighing every side fairly, or giving extra weight to the answer you want? Accountability isn't punishment; it's an opportunity to make a more conscious choice.",
+    "context": "Justice was one of the four cardinal virtues inherited from classical philosophy and Christian moral teaching, with her scales representing judgment and her sword the authority to enforce it. Dodal places her at VIII, an older numbering retained in Marseille tarot before some later occult traditions exchanged her position with Strength."
+   }
   },
   {
    "id": "major-09-hermit",
@@ -137,7 +290,24 @@
    "shortLabel": "IX",
    "image": "cards/major-09-hermit.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M09.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M09.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Solitude",
+     "Wisdom",
+     "Reflection",
+     "Clarity"
+    ],
+    "keywordsRev": [
+     "Isolation",
+     "Withdrawal",
+     "Avoidance",
+     "Loneliness"
+    ],
+    "upright": "The Hermit's lantern offers a small light, while his staff supports the journey. You don't need to illuminate the entire road to understand your next step. Give yourself some quiet away from outside influences and see what becomes clearer.",
+    "reversed": "Solitude can restore your energy, but isolation can leave you circling the same thoughts. Consider whether it's time to bring someone else's perspective into the conversation.",
+    "context": "Some of the earliest surviving Italian tarot decks depict this figure as an allegory of Time, carrying an hourglass rather than the lantern familiar today. The development of the Hermit imagery shifted the emphasis toward solitude and the search for understanding."
+   }
   },
   {
    "id": "major-10-wheel-of-fortune",
@@ -149,7 +319,24 @@
    "shortLabel": "X",
    "image": "cards/major-10-wheel-of-fortune.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M10.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M10.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Cycles",
+     "Change",
+     "Opportunity",
+     "Adaptability"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Setbacks",
+     "Repetition",
+     "Uncertainty"
+    ],
+    "upright": "One figure sits above the wheel while the others occupy different positions along its circumference. Today’s circumstances are not necessarily tomorrow’s, whether you're enjoying success or struggling to find your footing. Pay attention to the energy of the present cycle and decide how you want to respond.",
+    "reversed": "You can't always stop the wheel from turning, but you can examine the patterns that keep bringing you back to the same place. Consider which parts of this cycle are within your power to change.",
+    "context": "Medieval depictions of Fortune's wheel often described four successive states: I shall reign, I reign, I have reigned and I have no kingdom. This visual tradition, popularized through the writings of Boethius, warned that worldly power and good fortune were never permanently guaranteed."
+   }
   },
   {
    "id": "major-08-strength",
@@ -161,7 +348,24 @@
    "shortLabel": "XI",
    "image": "cards/major-08-strength.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M11.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M11.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Courage",
+     "Patience",
+     "Compassion",
+     "Self-mastery"
+    ],
+    "keywordsRev": [
+     "Insecurity",
+     "Forcefulness",
+     "Exhaustion",
+     "Frustration"
+    ],
+    "upright": "The woman meets the lion without a weapon, suggesting that strength doesn't always require force. Consider how you might work with your instincts rather than treating them as something to defeat. You can be gentle and powerful at the same time.",
+    "reversed": "Trying to overpower every difficult feeling can leave you exhausted. Consider whether patience and understanding might accomplish more than another show of force.",
+    "context": "Strength was originally associated with Fortitude, one of the four cardinal virtues of classical philosophy and Christian moral teaching. Dodal's woman handling a lion contrasts with earlier Italian tarot imagery, such as the Visconti-Sforza Fortitude card, which depicts a man raising a club above a lion."
+   }
   },
   {
    "id": "major-12-hanged-man",
@@ -173,7 +377,24 @@
    "shortLabel": "XII",
    "image": "cards/major-12-hanged-man.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M12.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M12.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Perspective",
+     "Surrender",
+     "Patience",
+     "Reconsideration"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Stagnation",
+     "Self-sacrifice",
+     "Martyrdom"
+    ],
+    "upright": "Suspended by one foot, the Hanged Man experiences the world from an entirely different angle. Consider what becomes clearer when you stop struggling to maintain your usual perspective. Sometimes the wisest move is to make no move at all.",
+    "reversed": "There's a difference between allowing something to unfold and remaining stuck indefinitely. Ask yourself whether your waiting serves a purpose or has become an excuse to avoid making a decision.",
+    "context": "In Renaissance Italy, hanging someone upside down by one foot was used in public images of disgrace known as pitture infamanti, particularly to condemn betrayal. The modern interpretation of the Hanged Man as spiritual surrender represents a remarkable departure from these associations with dishonor."
+   }
   },
   {
    "id": "major-13-death",
@@ -185,7 +406,24 @@
    "shortLabel": "XIII",
    "image": "cards/major-13-death.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M13.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M13.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Transformation",
+     "Release",
+     "Endings",
+     "Renewal"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Attachment",
+     "Stagnation",
+     "Fear"
+    ],
+    "upright": "The skeletal figure works through the landscape with a scythe, clearing what stands before it. Consider which parts of your life have reached their natural conclusion and what becomes possible when you release them. This card need not predict physical death; it can speak to the many endings we experience while living.",
+    "reversed": "Holding onto something after its purpose has passed can prevent new energy from entering your life. Give yourself permission to grieve, release and begin again in your own time.",
+    "context": "Dodal follows the Marseille tradition of leaving the thirteenth trump unnamed, even though its skeletal figure unmistakably personifies Death. The scythe draws on centuries of European imagery comparing mortality to a harvest, a reminder that earthly life eventually comes to an end."
+   }
   },
   {
    "id": "major-14-temperance",
@@ -197,7 +435,24 @@
    "shortLabel": "XIV",
    "image": "cards/major-14-temperance.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M14.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M14.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Balance",
+     "Integration",
+     "Moderation",
+     "Harmony"
+    ],
+    "keywordsRev": [
+     "Excess",
+     "Imbalance",
+     "Impatience",
+     "Discord"
+    ],
+    "upright": "The exchange between the vessels reminds us that balance is something we continually create rather than permanently achieve. Consider how different energies in your life might complement one another with a little adjustment. You don't necessarily need less of everything; you may simply need a better mixture.",
+    "reversed": "Something may be receiving more of your energy than it needs while something else goes neglected. Experiment with small adjustments rather than demanding perfect balance overnight.",
+    "context": "Temperance was traditionally represented in European art by a figure mixing water with wine, an everyday illustration of moderation and restraint. Dodal preserves this ancient visual language through the exchange of liquid between two vessels."
+   }
   },
   {
    "id": "major-15-devil",
@@ -209,7 +464,24 @@
    "shortLabel": "XV",
    "image": "cards/major-15-devil.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M15.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M15.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Desire",
+     "Shadow",
+     "Attachment",
+     "Awareness"
+    ],
+    "keywordsRev": [
+     "Liberation",
+     "Reclamation",
+     "Detachment",
+     "Autonomy"
+    ],
+    "upright": "The Devil's unusual body and the two tethered figures invite you to examine the parts of yourself you might prefer not to acknowledge. Desire isn't inherently bad, but unconscious attachments can quietly direct your energy. Consider what holds power over you and whether you're willing to continue giving it that power.",
+    "reversed": "Recognizing an attachment can be the beginning of loosening it. You don't have to reject every desire to reclaim authority over your own choices.",
+    "context": "The face on Dodal's Devil's belly is a distinctive feature of the older Type I Marseille tarot, identified by the International Playing-Card Society as a way to distinguish it from later patterns. Such misplaced faces also belong to the grotesque imagery of medieval European demons, whose distorted bodies challenged the natural order."
+   }
   },
   {
    "id": "major-16-tower",
@@ -221,7 +493,24 @@
    "shortLabel": "XVI",
    "image": "cards/major-16-tower.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M16.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M16.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Disruption",
+     "Revelation",
+     "Liberation",
+     "Rebuilding"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Instability",
+     "Avoidance",
+     "Suppression"
+    ],
+    "upright": "The tower's crown has been dislodged, and the figures below are experiencing a sudden change in their circumstances. Consider whether something that once provided security has become too restrictive to contain your energy. You may not control every disruption, but you can choose what you build afterward.",
+    "reversed": "Sometimes we sense that a structure needs changing long before it gives way. Consider which necessary adjustments you can make consciously instead of continuing to reinforce something that no longer serves you.",
+    "context": "Early Italian names for this trump included references to fire and lightning, while French cardmakers eventually adopted La Maison Dieu, meaning the House of God. Dodal's older Marseille pattern is particularly interesting because the fiery form appears to travel from the tower toward the sky, rather than clearly striking downward."
+   }
   },
   {
    "id": "major-17-star",
@@ -233,7 +522,24 @@
    "shortLabel": "XVII",
    "image": "cards/major-17-star.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M17.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M17.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Hope",
+     "Replenishment",
+     "Inspiration",
+     "Trust"
+    ],
+    "keywordsRev": [
+     "Discouragement",
+     "Disconnection",
+     "Doubt",
+     "Depletion"
+    ],
+    "upright": "Beneath the stars, the kneeling figure pours from two vessels, returning their contents to the surrounding world. This is an invitation to reconnect with what nourishes your spirit and allows your energy to flow naturally. Hope doesn't require certainty; it only needs enough space for possibility.",
+    "reversed": "When inspiration feels distant, forcing yourself to feel hopeful may make the distance seem greater. Begin with something small that restores your energy and reminds you that renewal is possible.",
+    "context": "The Star has undergone considerable artistic change throughout tarot history, with surviving Renaissance cards sometimes depicting people studying or holding a star. Dodal's water-pouring figure belongs to the later Marseille visual tradition, and no single historical explanation for her identity has been conclusively established."
+   }
   },
   {
    "id": "major-18-moon",
@@ -245,7 +551,24 @@
    "shortLabel": "XVIII",
    "image": "cards/major-18-moon.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M18.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M18.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Intuition",
+     "Mystery",
+     "Dreams",
+     "Uncertainty"
+    ],
+    "keywordsRev": [
+     "Clarity",
+     "Confusion",
+     "Anxiety",
+     "Discernment"
+    ],
+    "upright": "Two animals respond to the Moon while a crustacean emerges from the water below. Different levels of awareness seem to meet here, inviting you to explore what your dreams, instincts and deeper feelings bring to the surface. You don't have to make sense of every impression immediately.",
+    "reversed": "Not everything that feels mysterious carries a hidden message. Give yourself time to distinguish intuitive insight from fear, assumptions and the stories your mind creates.",
+    "context": "The Moon's full, forward-facing expression is a distinguishing feature of the older Type I Marseille pattern, whereas many later Marseille decks depict its face in profile. The design of even this familiar celestial symbol changed as cardmaking traditions traveled between regions and generations."
+   }
   },
   {
    "id": "major-19-sun",
@@ -257,7 +580,24 @@
    "shortLabel": "XIX",
    "image": "cards/major-19-sun.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M19.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M19.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Joy",
+     "Clarity",
+     "Vitality",
+     "Connection"
+    ],
+    "keywordsRev": [
+     "Dimmed joy",
+     "Exhaustion",
+     "Self-doubt",
+     "Expectations"
+    ],
+    "upright": "Two youthful figures share the warmth of an enormous radiant sun. Consider what makes you feel alive, comfortable in your own skin and connected to the people around you. Joy doesn't need to be earned through suffering, and you're allowed to enjoy it simply because it feels good.",
+    "reversed": "You don't owe anyone constant sunshine. Allow yourself to experience quieter days without mistaking them for the permanent disappearance of happiness.",
+    "context": "The Sun did not always depict two children, as it does in Dodal's deck. A surviving fifteenth-century Visconti-Sforza Sun card shows a winged youth holding a radiant head, illustrating how differently Renaissance and later French artists expressed the same celestial theme."
+   }
   },
   {
    "id": "major-20-judgement",
@@ -269,7 +609,24 @@
    "shortLabel": "XX",
    "image": "cards/major-20-judgement.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M20.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M20.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Awakening",
+     "Recognition",
+     "Accountability",
+     "Renewal"
+    ],
+    "keywordsRev": [
+     "Self-judgment",
+     "Avoidance",
+     "Guilt",
+     "Resistance"
+    ],
+    "upright": "The angel sounds a trumpet above figures emerging from below, suggesting a moment when something previously dormant can no longer be ignored. Consider what you're ready to recognize about yourself and what you might do differently with that understanding. Awakening is an opportunity, not a sentence.",
+    "reversed": "Constantly putting yourself on trial can keep you from moving forward. Acknowledge your past without allowing it to become the sole authority over your future.",
+    "context": "The trumpet-blowing angel and figures rising below belong to the Christian imagery of the Last Judgment and the resurrection of the dead. Such imagery would have been familiar to Dodal's contemporaries through church art and religious teachings long before tarot acquired its modern psychological interpretations."
+   }
   },
   {
    "id": "major-21-world",
@@ -281,7 +638,24 @@
    "shortLabel": "XXI",
    "image": "cards/major-21-world.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M21.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_M21.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Completion",
+     "Integration",
+     "Wholeness",
+     "Accomplishment"
+    ],
+    "keywordsRev": [
+     "Incompletion",
+     "Disconnection",
+     "Delays",
+     "Unfinished business"
+    ],
+    "upright": "The central figure stands within an enclosure surrounded by four different beings, suggesting distinct energies brought together into a greater whole. Recognize how your experiences, including the challenging ones, have contributed to who you are today. Take a moment to celebrate what you've completed before deciding where your next journey begins.",
+    "reversed": "Something may still need your attention before you feel ready to close this chapter. Completion doesn't require perfection, only an honest understanding of what remains meaningful.",
+    "context": "The four creatures surrounding the central figure belong to an ancient Christian symbolic tradition associating the human or angel with Matthew, the lion with Mark, the ox with Luke and the eagle with John. As the highest numbered trump in early French tarot, the World also held special scoring value, making its position significant both visually and practically."
+   }
   },
   {
    "id": "wands-01-ace",
@@ -475,9 +849,9 @@
      "Depletion",
      "Guardedness"
     ],
-    "upright": "This cup looks grand enough to hold an entire world of feeling. Consider what you have the emotional space to welcome right now, whether that’s affection, creative energy or a deeper connection with yourself. You decide what deserves a place in your cup.",
-    "reversed": "Before pouring your energy into something else, check how much you have left for yourself. An empty cup isn’t a failure; it’s an invitation to replenish.",
-    "context": "Dodal’s Ace of Cups resembles an elaborate ceremonial vessel, with architectural forms rising above its bowl. In early eighteenth-century Marseille-pattern tarot, the aces often received especially elaborate decorative treatment."
+    "upright": "This cup looks grand enough to hold an entire world of feeling. Consider what you have the emotional space to welcome, whether that's affection, creative energy or a deeper connection with yourself. You decide what deserves a place in your cup.",
+    "reversed": "Before pouring your energy into something else, check how much you have left for yourself. An empty cup isn't a failure; it's an invitation to replenish.",
+    "context": "In the French tarot rules recorded by Michel de Marolles in 1637, the Ace of Cups outranked every other numbered card in its suit, reversing the order used for Swords and Batons. Its elaborate vessel also belongs to a tradition in which the Marseille Ace of Cups resembles a ceremonial font."
    }
   },
   {
@@ -504,9 +878,9 @@
      "Tension",
      "Dependency"
     ],
-    "upright": "Two cups stand independently while sharing the same decorative center. This is an invitation to explore what happens when two energies meet without either losing its individuality. Connection doesn’t require you to become someone else’s reflection.",
+    "upright": "Two cups stand independently while sharing the same decorative center. Consider what happens when two energies meet without either losing its individuality. Connection doesn't require you to become someone else's reflection.",
     "reversed": "Are both cups being tended to, or is one doing all the pouring? Consider where mutual understanding needs to be restored.",
-    "context": "Two matching cups sit beneath an elaborate ornament incorporating animal heads and foliage. Dodal’s name appears across the bottom, making this playing card part of the historical record of its maker."
+    "context": "The inscription IEAN DODAL identifies the Lyon cardmaker, while other markings on this deck establish that it was produced for export. The Two of Cups therefore served as more than a playing card: it also carried the identity of the person responsible for bringing these cards into the world."
    }
   },
   {
@@ -533,9 +907,9 @@
      "Disagreement",
      "Excess"
     ],
-    "upright": "Three cups share a lively arrangement of leaves and curling stems. The energy here is about what can grow when feelings, ideas and people come together. Find something worth celebrating, even if it seems wonderfully ordinary.",
-    "reversed": "Not every gathering nourishes your spirit. Notice which connections leave you feeling energized and which leave you wishing you’d stayed home.",
-    "context": "The three cups form a triangular arrangement surrounded by curling foliage. Unlike later illustrated tarot decks, Dodal’s numbered cups communicate through suit symbols, quantity and decorative composition rather than narrative scenes."
+    "upright": "The foliage surrounding these three cups feels like something growing through connection. Consider what becomes possible when feelings, ideas and people come together. Find something worth celebrating, even if it's wonderfully ordinary.",
+    "reversed": "Not every gathering nourishes your spirit. Notice which connections leave you energized and which leave you wishing you'd stayed home.",
+    "context": "The cup was already an established suit symbol in Italian playing cards by the fifteenth century, centuries before Dodal printed this deck. In early French tarot, the Three of Cups was stronger than the higher-numbered cups, an unusual reversal for anyone accustomed to modern playing cards."
    }
   },
   {
@@ -562,9 +936,9 @@
      "Apathy",
      "Avoidance"
     ],
-    "upright": "Four cups sit comfortably around a central stem, each with its own space. There is something reassuring about emotional stability, and you don’t need to manufacture excitement just because things are quiet. Take a moment to appreciate what already supports you.",
-    "reversed": "Comfort can become a hiding place when nothing is allowed to change. Ask yourself whether you’re genuinely content or simply accustomed to where you are.",
-    "context": "Four identical cups occupy the corners of a balanced composition around a central flowering stem. This orderly arrangement made the suit and value recognizable during play."
+    "upright": "Four cups occupy separate corners around a shared center, suggesting emotional stability without crowding. You don't need to manufacture excitement just because things are quiet. Take a moment to appreciate what already supports you.",
+    "reversed": "Comfort can become a hiding place when nothing is allowed to change. Ask yourself whether you're genuinely content or simply accustomed to where you are.",
+    "context": "The Four of Cups predates the familiar image of a dissatisfied person found in the 1909 Rider-Waite-Smith deck. Dodal inherited a playing-card tradition in which numbered cards carried suit symbols rather than prescribed emotional narratives, leaving modern readers free to interpret their arrangements differently."
    }
   },
   {
@@ -591,9 +965,9 @@
      "Release",
      "Perspective"
     ],
-    "upright": "The central cup interrupts the neat arrangement of the four surrounding vessels. Something may be asking for your emotional attention, even if acknowledging it disrupts your usual sense of balance. Give yourself permission to feel it without letting it define everything else.",
-    "reversed": "The cup at the center isn’t the only one present. You can acknowledge what has hurt you while making room for the energy and possibilities that remain.",
-    "context": "A fifth cup occupies the center of the composition, surrounded by four others and brightly colored floral ornament. The Roman numeral V identifies its value in Dodal’s playing-card system."
+    "upright": "The fifth cup interrupts the balance established by the four surrounding vessels. Something may be asking for your emotional attention, even if acknowledging it disrupts your usual sense of stability. Give yourself permission to feel it without letting it define everything else.",
+    "reversed": "The cup at the center isn't the only one present. You can acknowledge what has hurt you while making room for the energy and possibilities that remain.",
+    "context": "The Five of Cups was not always associated with sorrow and regret. Even in his 1910 Pictorial Key to the Tarot, Arthur Edward Waite recorded alternative readings involving marriage, gifts and inheritance, demonstrating that tarot meanings have never been entirely uniform."
    }
   },
   {
@@ -620,9 +994,9 @@
      "Obligation",
      "Idealization"
     ],
-    "upright": "Three pairs of cups surround a shared center, creating a feeling of familiarity and balance. Consider the people, places and memories that remind you what it feels like to belong. Let those connections nourish the person you’re becoming, not just the person you once were.",
-    "reversed": "Familiar doesn’t always mean fulfilling. You can appreciate the past without allowing it to decide what your future looks like.",
-    "context": "Dodal arranges six cups in three pairs around a decorative central axis. The repetition and symmetry are characteristic of the ornamental numbered cards in Marseille-pattern tarot."
+    "upright": "Three pairs of cups surround a shared center, suggesting the comfort of familiar connections. Consider the people, places and memories that remind you what it feels like to belong. Let those connections nourish the person you're becoming, not just the person you once were.",
+    "reversed": "Familiar doesn't always mean fulfilling. You can appreciate the past without allowing it to decide what your future looks like.",
+    "context": "The familiar association between the Six of Cups and childhood memories belongs to tarot's later divinatory traditions. Waite recorded associations with pleasant memories in 1910, but Dodal's much earlier card leaves that nostalgic narrative entirely to the reader."
    }
   },
   {
@@ -649,9 +1023,9 @@
      "Confusion",
      "Escapism"
     ],
-    "upright": "Among all these cups, one occupies a space of its own. Consider which possibility deserves to become the focus of your intention rather than scattering your energy across everything that catches your interest. You don’t have to fill every cup.",
+    "upright": "Among these seven cups, one occupies a space of its own. Consider which possibility deserves to become the focus of your intention rather than scattering your energy across everything that catches your interest. You don't have to fill every cup.",
     "reversed": "Too many possibilities can make even an enjoyable decision exhausting. Narrow your attention to what feels meaningful and give yourself permission to leave the rest alone.",
-    "context": "Six cups form two groups of three, with a smaller seventh cup standing between them. Decorative stems and leaves frame the central vessel rather than depicting a separate narrative scene."
+    "context": "In the version of French tarot recorded at Nevers in 1637, the Seven of Cups was the weakest numbered card remaining in its suit after three lower-ranking cups were removed to make the game more enjoyable. The association with imagination and competing possibilities developed through later divinatory interpretations."
    }
   },
   {
@@ -678,9 +1052,9 @@
      "Inertia",
      "Uncertainty"
     ],
-    "upright": "The curling decoration winds through eight orderly cups, connecting separate parts of the composition. Look at how your experiences are connected and whether they’re still leading somewhere meaningful. You can value what you’ve built while choosing to direct your energy elsewhere.",
-    "reversed": "You may be holding onto a familiar emotional pattern because leaving it feels uncomfortable. There’s no need to rush, but be honest about what’s keeping you there.",
-    "context": "Eight cups surround a branching ornament with leaves and flowers. The Roman numerals on either side identify the card’s value without relying on a person or illustrated story."
+    "upright": "The curling decoration winds through eight cups, connecting separate parts of the composition. Consider which experiences remain meaningful and which have already served their purpose. You can appreciate what you've built while choosing to direct your energy elsewhere.",
+    "reversed": "You may be holding onto a familiar emotional pattern because leaving it feels uncomfortable. There's no need to rush, but be honest about what's keeping you there.",
+    "context": "Princess Louise-Marie de Gonzague-Nevers introduced a shortened version of tarot documented in 1637 that removed twelve low-ranking suit cards, including the Eight of Cups. Although some players preferred a faster game, Dodal preserved the complete seventy-eight-card structure."
    }
   },
   {
@@ -707,9 +1081,9 @@
      "Comparison",
      "Expectations"
     ],
-    "upright": "Nine cups share this flourishing space, leaving little room for anything else. Take stock of what already brings you pleasure, comfort and emotional fulfillment. You’re allowed to enjoy the good stuff without immediately asking what comes next.",
-    "reversed": "Having plenty doesn’t guarantee feeling fulfilled. Consider whether you’re pursuing something you genuinely want or something you think is supposed to make you happy.",
-    "context": "Nine cups fill the card in three rows, interwoven with decorative leaves and flowers. Its densely ornamented composition reflects the visual tradition of early Marseille-pattern suit cards."
+    "upright": "Nine cups share this flourishing space, leaving little room for anything else. Take stock of what already brings you pleasure, comfort and emotional fulfillment. You're allowed to enjoy the good stuff without immediately asking what comes next.",
+    "reversed": "Having plenty doesn't guarantee feeling fulfilled. Consider whether you're pursuing something you genuinely want or something you think is supposed to make you happy.",
+    "context": "The Nine of Cups is widely associated with satisfaction today, but that meaning was not established by the time Dodal made his deck. Waite's later account linked it to personal contentment and success, giving emotional significance to a number that originally served a practical gaming purpose."
    }
   },
   {
@@ -736,9 +1110,9 @@
      "Disconnection",
      "Overextension"
     ],
-    "upright": "The tenth cup stretches across the others, bringing the arrangement to a close. Consider what emotional abundance looks like when it includes the people and relationships you care about. Your version of happiness doesn’t have to resemble anybody else’s.",
-    "reversed": "Trying to keep every cup full can drain your own energy. Shared happiness is something people build together, not something you’re solely responsible for maintaining.",
-    "context": "Nine upright cups appear beneath a larger cup positioned horizontally across the top. This distinctive arrangement completes the numbered sequence of the Cups suit."
+    "upright": "The tenth cup stretches across the others, but having more cups doesn't necessarily mean having more happiness. Consider what emotional abundance looks like when it includes the people and relationships you care about. Your version of fulfillment doesn't have to resemble anybody else's.",
+    "reversed": "Trying to keep every cup full can drain your own energy. Shared happiness is something people build together, not something you're solely responsible for maintaining.",
+    "context": "Despite displaying the greatest number of cups, the Ten was traditionally the weakest numbered card of its suit in early French tarot. Its modern association with emotional completion offers an interesting contrast to a card whose numerical abundance once carried relatively little power."
    }
   },
   {
@@ -766,8 +1140,8 @@
      "Oversensitivity"
     ],
     "upright": "The Page directs their attention toward the cup, holding their hat in the other hand. Approach your feelings with that same curiosity rather than assuming you already know what they mean. Follow the little spark of inspiration and see where it takes you.",
-    "reversed": "Being sensitive doesn’t mean every feeling needs an immediate response. Give yourself a little space to explore what you’re experiencing before acting on it.",
-    "context": "The Valet de Coupes belongs to the four court ranks of traditional tarot, below the knight, queen and king. Dodal depicts the figure standing with an ornate cup and a lowered hat."
+    "reversed": "Being sensitive doesn't mean every feeling needs an immediate response. Give yourself some space to explore what you're experiencing before acting on it.",
+    "context": "Dodal calls this figure a valet, a term associated with service and subordinate social rank. Tarot retained four court cards per suit, including both the valet and mounted knight, rather than the three court cards familiar from standard French-suited playing cards."
    }
   },
   {
@@ -794,9 +1168,9 @@
      "Impulsiveness",
      "Disappointment"
     ],
-    "upright": "The Knight carries their cup forward without setting it aside. There is movement here, but also an intention to preserve something emotionally meaningful along the way. Consider how you can turn a sincere feeling into a thoughtful action.",
-    "reversed": "Before galloping off after an exciting feeling, consider where it’s actually taking you. Let your actions reflect your intentions rather than the intensity of the moment.",
-    "context": "The Chevalier de Coupe represents the mounted court rank inherited from earlier European tarot traditions. The rider carries a cup upright while seated on horseback."
+    "upright": "The Knight carries their cup forward without setting it aside. Like the card itself, which was made to travel beyond France, this energy encourages movement toward new connections and experiences. Consider how you can turn a sincere feeling into a thoughtful action.",
+    "reversed": "Before galloping off after an exciting feeling, consider where it's actually taking you. Let your actions reflect your intentions rather than the intensity of the moment.",
+    "context": "The inscription F. P. LE TRENGE on this card is an abbreviated and irregularly spelled version of the French expression meaning made for foreign markets. This little inscription preserves evidence of the international trade in tarot cards between France and neighboring countries."
    }
   },
   {
@@ -823,9 +1197,9 @@
      "Exhaustion",
      "Enmeshment"
     ],
-    "upright": "The Queen holds her cup close, and its lid suggests a vessel whose contents aren’t available for everyone to see. Consider your own emotional boundaries and the wisdom of deciding when to share your energy. Compassion and privacy can coexist quite beautifully.",
-    "reversed": "You don’t have to absorb everyone else’s emotions to demonstrate that you care. Check whether your cup needs protection, replenishment or simply a moment of peace.",
-    "context": "The Reine de Coupes reflects the royal court imagery found throughout European playing cards. Dodal’s crowned queen sits holding an elaborate covered vessel."
+    "upright": "The Queen holds a covered vessel, suggesting that its contents aren't available for everyone to see. Consider your emotional boundaries and the wisdom of deciding when to share your energy. Compassion and privacy can coexist quite beautifully.",
+    "reversed": "You don't have to absorb everyone else's emotions to demonstrate that you care. Check whether your cup needs protection, replenishment or simply a moment of peace.",
+    "context": "Queens held an important scoring position in early French tarot, and the rules recorded in 1637 rewarded players for holding all four Queens. The queen was therefore not merely a decorative counterpart to the king but a strategically valuable card in her own right."
    }
   },
   {
@@ -852,9 +1226,9 @@
      "Repression",
      "Volatility"
     ],
-    "upright": "The crowned King holds his cup upright while seated firmly in place. This is an invitation to recognize your feelings without surrendering your ability to choose how you respond. Emotional strength doesn’t require you to feel less; it asks you to work with what you feel.",
-    "reversed": "Keeping a steady appearance isn’t the same as being emotionally balanced. Make room for honest feelings rather than trying to control or conceal every one of them.",
-    "context": "The Roy de Coupes is the highest court rank of its suit in traditional tarot play. His crown, elaborate clothing and seated posture draw on European imagery of royal authority."
+    "upright": "The crowned King holds his cup upright while seated firmly in place. Recognize your feelings without surrendering your ability to choose how you respond. Emotional strength doesn't require you to feel less; it asks you to work with what you feel.",
+    "reversed": "Keeping a steady appearance isn't the same as being emotionally balanced. Make room for honest feelings rather than trying to control or conceal every one of them.",
+    "context": "In the French tarot game documented by Marolles in 1637, the four Kings shared a special scoring status with the Fool and the highest and lowest trumps. Winning the final trick with a King earned a particularly valuable bonus, making royalty worth protecting until the right moment."
    }
   },
   {

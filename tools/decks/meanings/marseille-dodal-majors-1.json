@@ -1,0 +1,189 @@
+{
+  "major-00-fool": {
+    "context": "In early French tarot, the unnumbered Fool served as L'Excuse, allowing its holder to disregard the usual obligation to follow suit or play a trump without ordinarily losing the card. Long before the Fool became a symbol of personal freedom, he was already playing by his own rules.",
+    "keywordsUp": [
+      "Freedom",
+      "Curiosity",
+      "Adventure",
+      "Beginnings"
+    ],
+    "keywordsRev": [
+      "Recklessness",
+      "Hesitation",
+      "Distraction",
+      "Impulsiveness"
+    ],
+    "upright": "With a bundle over his shoulder and an animal tugging at his clothing, the Fool carries on walking. Not every journey requires a detailed plan, and sometimes the best way to understand where you're going is to get moving. Follow your curiosity without forgetting that you're choosing the direction.",
+    "reversed": "There's a difference between trusting the journey and ignoring what's nipping at your backside. Pay attention to your surroundings without letting fear keep you from taking the next step."
+  },
+  "major-01-magician": {
+    "context": "Dodal's Le Bateleur represents a performer or juggler rather than the ceremonial magician familiar to modern tarot readers. As the lowest numbered trump, this seemingly modest figure also carried special scoring value in early French tarot, including a bonus for winning the final trick with it.",
+    "keywordsUp": [
+      "Resourcefulness",
+      "Intention",
+      "Skill",
+      "Creation"
+    ],
+    "keywordsRev": [
+      "Manipulation",
+      "Distrust",
+      "Inaction",
+      "Scattered energy"
+    ],
+    "upright": "The Magician has a handful of objects, a table and the skill to put them to use. Look at what you already have available and consider how you might direct your energy toward creating something with it. You don't need an impressive collection of tools to begin working your magic.",
+    "reversed": "A clever performance isn't always the same as meaningful action. Consider whether your intentions and actions are working together or whether you're getting distracted by appearances."
+  },
+  "major-02-high-priestess": {
+    "context": "Originally called La Papesse, this card depicts a woman occupying an office historically reserved for men within the Catholic Church. Later tarot traditions sometimes replaced the controversial religious figure with Juno or reinterpreted her as the High Priestess, although the original inspiration remains debated.",
+    "keywordsUp": [
+      "Intuition",
+      "Mystery",
+      "Reflection",
+      "Inner wisdom"
+    ],
+    "keywordsRev": [
+      "Self-doubt",
+      "Secrecy",
+      "Distraction",
+      "Disconnection"
+    ],
+    "upright": "The High Priestess occupies a position of spiritual authority with an open book resting in her lap. Some knowledge comes through study, while other understanding arrives when you give your intuition room to speak. You don't need someone else's permission to explore your own spiritual understanding.",
+    "reversed": "Searching for more answers can become a distraction from listening to yourself. Give your intuition some breathing room without treating every passing feeling as an unquestionable truth."
+  },
+  "major-03-empress": {
+    "context": "The eagle on the Empress's shield belongs to the heraldic language of imperial European power, rather than originally representing motherhood or fertility. During the French Revolution, some cardmakers even replaced the Empress with a grandmother to remove imagery associated with monarchy.",
+    "keywordsUp": [
+      "Creation",
+      "Nurturing",
+      "Abundance",
+      "Confidence"
+    ],
+    "keywordsRev": [
+      "Neglect",
+      "Overgiving",
+      "Creative block",
+      "Dependency"
+    ],
+    "upright": "The Empress holds the symbols of her authority with confidence, occupying her seat without apology. Her energy invites you to nurture what you're creating while remembering that you deserve care, too. You have every right to take ownership of what you bring into the world.",
+    "reversed": "Have you been tending to everything except yourself? Creativity and generosity need nourishment, and you're allowed to receive as much care as you give."
+  },
+  "major-04-emperor": {
+    "context": "Look closely and you'll find an Arabic numeral 4 alongside the Roman numeral IIII. Playing-card historians recognize this unusual double numbering as one of the distinguishing features of the older Type I Marseille pattern to which Dodal's deck belongs.",
+    "keywordsUp": [
+      "Structure",
+      "Authority",
+      "Boundaries",
+      "Stability"
+    ],
+    "keywordsRev": [
+      "Rigidity",
+      "Control",
+      "Insecurity",
+      "Restriction"
+    ],
+    "upright": "The Emperor sits comfortably with his scepter held upright, surrounded by symbols of established authority. Consider where a little structure would help you direct your energy more effectively. Being in charge of your own life doesn't mean controlling everything around you.",
+    "reversed": "Rules are useful until they start getting in the way of the very thing they were meant to protect. Consider where flexibility might serve you better than another firm boundary."
+  },
+  "major-05-hierophant": {
+    "context": "Originally Le Pape, this card reflects a period when the Pope represented an enormously influential religious authority in Europe. Some regional tarot traditions eventually substituted the Roman god Jupiter for the Pope, demonstrating how card imagery adapted to different cultural and religious audiences.",
+    "keywordsUp": [
+      "Tradition",
+      "Guidance",
+      "Learning",
+      "Belonging"
+    ],
+    "keywordsRev": [
+      "Dogma",
+      "Conformity",
+      "Questioning",
+      "Independence"
+    ],
+    "upright": "The Hierophant raises his hand before two figures, suggesting an exchange of spiritual knowledge. Consider what traditions, teachers or communities help deepen your understanding. You can learn from established wisdom while deciding for yourself which beliefs belong in your life.",
+    "reversed": "Just because something has been done a certain way for generations doesn't mean you have to do it that way, too. Question the teachings that no longer resonate with your own understanding."
+  },
+  "major-06-lovers": {
+    "context": "Cupid's blindfold is a distinguishing feature of the older Type I Marseille design, and it draws on a long European tradition of portraying love as something that can overrule ordinary judgment. Dodal's title, L'Amoureux, refers to the lover rather than explicitly identifying a romantic couple.",
+    "keywordsUp": [
+      "Choice",
+      "Attraction",
+      "Alignment",
+      "Connection"
+    ],
+    "keywordsRev": [
+      "Conflict",
+      "Indecision",
+      "Misalignment",
+      "Temptation"
+    ],
+    "upright": "Cupid may have his eyes covered, but you don't have to approach your choices blindly. Attraction, affection and competing influences may all be involved, but none of them gets to make your decisions for you. Consider which choice aligns with your values and the energy you genuinely wish to share.",
+    "reversed": "Other people's desires can make it difficult to hear your own. Step back from the pressure and consider what you would choose if nobody else needed convincing."
+  },
+  "major-07-chariot": {
+    "context": "The ceremonial chariot recalls the ancient Roman triumph, a public celebration of victory whose imagery was revived in Renaissance art and festivities. The triumphal tradition helps explain why a royal procession became part of the earliest tarot trump imagery.",
+    "keywordsUp": [
+      "Direction",
+      "Determination",
+      "Momentum",
+      "Focus"
+    ],
+    "keywordsRev": [
+      "Conflict",
+      "Aimlessness",
+      "Impatience",
+      "Loss of control"
+    ],
+    "upright": "The Chariot carries a crowned figure above two horses whose heads turn in different directions. Progress doesn't require every part of your life to agree, but it does help to have a clear intention. Decide where you want to go and bring your competing energies into cooperation.",
+    "reversed": "Moving faster won't help much if your energy is pulling in opposing directions. Pause long enough to establish where you're actually trying to go."
+  },
+  "major-11-justice": {
+    "context": "Justice was one of the four cardinal virtues inherited from classical philosophy and Christian moral teaching, with her scales representing judgment and her sword the authority to enforce it. Dodal places her at VIII, an older numbering retained in Marseille tarot before some later occult traditions exchanged her position with Strength.",
+    "keywordsUp": [
+      "Accountability",
+      "Fairness",
+      "Discernment",
+      "Truth"
+    ],
+    "keywordsRev": [
+      "Bias",
+      "Avoidance",
+      "Imbalance",
+      "Dishonesty"
+    ],
+    "upright": "Justice pairs the scales of consideration with the sword of decisive action. Look honestly at the situation, including the part you've played in it. You have the power to choose your next action, even when you cannot change what has already happened.",
+    "reversed": "Are you weighing every side fairly, or giving extra weight to the answer you want? Accountability isn't punishment; it's an opportunity to make a more conscious choice."
+  },
+  "major-09-hermit": {
+    "context": "Some of the earliest surviving Italian tarot decks depict this figure as an allegory of Time, carrying an hourglass rather than the lantern familiar today. The development of the Hermit imagery shifted the emphasis toward solitude and the search for understanding.",
+    "keywordsUp": [
+      "Solitude",
+      "Wisdom",
+      "Reflection",
+      "Clarity"
+    ],
+    "keywordsRev": [
+      "Isolation",
+      "Withdrawal",
+      "Avoidance",
+      "Loneliness"
+    ],
+    "upright": "The Hermit's lantern offers a small light, while his staff supports the journey. You don't need to illuminate the entire road to understand your next step. Give yourself some quiet away from outside influences and see what becomes clearer.",
+    "reversed": "Solitude can restore your energy, but isolation can leave you circling the same thoughts. Consider whether it's time to bring someone else's perspective into the conversation."
+  },
+  "major-10-wheel-of-fortune": {
+    "context": "Medieval depictions of Fortune's wheel often described four successive states: I shall reign, I reign, I have reigned and I have no kingdom. This visual tradition, popularized through the writings of Boethius, warned that worldly power and good fortune were never permanently guaranteed.",
+    "keywordsUp": [
+      "Cycles",
+      "Change",
+      "Opportunity",
+      "Adaptability"
+    ],
+    "keywordsRev": [
+      "Resistance",
+      "Setbacks",
+      "Repetition",
+      "Uncertainty"
+    ],
+    "upright": "One figure sits above the wheel while the others occupy different positions along its circumference. Today’s circumstances are not necessarily tomorrow’s, whether you're enjoying success or struggling to find your footing. Pay attention to the energy of the present cycle and decide how you want to respond.",
+    "reversed": "You can't always stop the wheel from turning, but you can examine the patterns that keep bringing you back to the same place. Consider which parts of this cycle are within your power to change."
+  }
+}
