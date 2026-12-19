@@ -127,7 +127,7 @@ def build():
 
         # deck page
         groups = []
-        for key, label in (('major', 'Trumps'), ('wands', None), ('cups', None), ('swords', None), ('pentacles', None)):
+        for key, label in (('major', 'Trumps'), ('wands', None), ('cups', None), ('swords', None), ('pentacles', None), ('coins', None)):
             cs = [c for c in cards if (c['arcana'] == 'major') == (key == 'major') and (key == 'major' or c.get('suit') == key)]
             if cs:
                 groups.append((label or cs[0].get('suitName') or key.title(), cs))
@@ -160,7 +160,7 @@ def build():
 <ul class="decks">{tiles}</ul>
 <p class="fine">{n} cards across {len(decks)} decks, with more added over time.</p>'''
     write('/library/tarot/', page('Historical tarot library: decks, history and card meanings | Divinary',
-                            'Explore historical tarot decks card by card: Sola Busca, Jean Dodal Marseille, Oswald Wirth and Papus. History, imagery and meanings, plus a free table to read them.',
+                            'Explore Rider-Waite-Smith, Sola Busca, Marseille, Wirth, Papus and three Etteilla decks: artwork, history, card meanings and a free reading table.',
                             '/library/tarot/', body, crumbs=None))
     # sitemap
     sm_path = os.path.join(PUB, 'sitemap.xml')
