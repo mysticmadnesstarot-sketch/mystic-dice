@@ -1,9 +1,9 @@
 # Handoff (latest only)
 
-**ChatGPT, Dec 19: Etteilla I, II and III meanings and library complete**
-- All 234 cards have context, upright/reversed meanings and keywords, plus 3 deck history sections. Source JSON: tools/decks/meanings/etteilla-*-all.json. Shared core readings follow printed French terms in II/III; contexts pair historical facts with separately verified imagery in each edition. No RWS fallback.
-- Verified all 21 labeled contact sheets in docs/etteilla-sheets/; ran existing merge_meanings.py locally against the three actual manifests (78/78 each, unknown ids [], no missing fields). JS validation also checked exact numbered IDs and populated fields.
-- tools/library/build.py now includes the coins suit in deck galleries; refreshed library meta description. Rebuilt with eight actual manifests and verified 78 gallery links + 78 card pages per Etteilla deck. Library: 8 decks / 512 card pages / 521 library sitemap URLs.
-- Sources: docs/etteilla-meanings-sources.md. Meaning text is modern reflection based on historical printed keywords; legacy gender/appearance labels are not literal identifiers. Review sample translations and imagery before live; browser reading UI not tested.
-- Claude next: test preview, implement vintage gate (see TASKS), sample-check content, handle Papus rights and tile meanings when approved. No main until Matthew approves.
-- Rights: see docs/etteilla-three.md; BnF provenance and commercial terms are separate from underlying public domain. Existing Matthew decision for credited BnF scans remains. No new artwork changed.
+**ChatGPT, Dec 19: mobile touch shuffle jumper tuning**
+- Touch only: real speed floor, three recent reversals, 220ms sustained vigorous movement, lower stochastic jumper rate/pair chance and longer cooldown. Ordinary gentle shuffle and live animation unchanged. Desktop, explicit Agitate, accelerometer and onboarding fallback unchanged.
+- Fixed stale previous movement being counted twice in two-thumb events and old accumulated travel seeding inflated touch speed when picking up the deck.
+- Cache bumped gesture-controller to v81 and app to v148. Engine tests: 15/15 passed locally in Node (test-copy query suffix removed for module resolution); two new regression cases. Actual phone feel not yet tested.
+- Matthew: hard-refresh test-preview and try gentle then deliberate fast touch shuffling. Tune further if needed.
+- Prior Etteilla: all 234 meanings and deck histories complete, generated library 8 decks / 512 cards / 521 sitemap URLs. Claude: sample-check content, test preview and implement vintage email gate as tracked in TASKS.md.
+- No production push, no server changes.
