@@ -1,197 +1,173 @@
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=1';
 
 export const TAP_SLOP = 8;
+export const PREVIEW_GROW = 1.25;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-// The fan blooms from the tap: every card pivots on its bottom-centre at the
-// finger, so the whole hand opens upward and never covers the touch point.
-// Cards end 66% bigger than the deck in the cubby, then rise a few pixels.
-export const PREVIEW_GROW = 1.66;
-export const PREVIEW_LIFT = 10;
-export function previewLayout(rect, viewport, aspect, tiles = false, tapY = null, tapX = null) {
+// The cubby is the anchor, not the finger. A small fan fills the area
+// previously occupied by the back, with a little lift and room for art.
+export function previewLayout(rect, viewport, aspect, tiles = false) {
   const margin = 8;
   const ax = rect.left + rect.width / 2;
   const ay = rect.top + rect.height / 2;
-  // A tile in the pile is drawn at true scale in a tarot-sized cubby (34.9 of 120 mm tall).
   const restingH = tiles ? rect.height * (34.9 / 120) : Math.min(rect.height, rect.width / aspect);
-  const h = restingH * PREVIEW_GROW;
-  const w = h * aspect;
-  const count = tiles ? 4 : 5;
-  const spread = tiles ? 0 : 19; // degrees between neighbours
-  const poses = Array.from({ length: count }, (_, i) => {
-    const k = i - (count - 1) / 2;
-    return tiles
-      ? { angle: [-16, 9, -4, 14][i], x: [-.62, .55, -.08, .2][i] * w, y: [.08, .04, -.12, -.3][i] * h }
-      : { angle: k * spread, x: 0, y: Math.abs(k) * h * .015 };
+  const units = tiles ? [
+    { x: -.66 * aspect, y: -.32, angle: -13 },
+    { x: .63 * aspect, y: -.28, angle: 11 },
+    { x: -.35 * aspect, y: .35, angle: 7 },
+    { x: .4 * aspect, y: .35, angle: -8 },
+  ] : [
+    { x: -.54 * aspect, y: .035, angle: -12 },
+    { x: .54 * aspect, y: .035, angle: 12 },
+    { x: 0, y: -.025, angle: 0 },
+  ];
+  const bounds = units.map(p => {
+    const a = Math.abs(p.angle * Math.PI / 180);
+    const hw = (aspect * Math.cos(a) + Math.sin(a)) / 2;
+    const hh = (Math.cos(a) + aspect * Math.sin(a)) / 2;
+    return { left: p.x - hw, right: p.x + hw, top: p.y - hh, bottom: p.y + hh };
   });
-  // The pivot stays on the finger. Near a screen edge the fan leans toward
-  // the open side instead of sliding away from the touch.
-  let px = clamp(tapX ?? ax, rect.left, rect.right);
-  if (!tiles) {
-    const base = poses.map(p => p.angle);
-    const corners = (a) => {
-      const t = a * Math.PI / 180, c = Math.cos(t), sn = Math.sin(t);
-      return [[-w / 2, 0], [w / 2, 0], [-w / 2, -h], [w / 2, -h]].map(([x, y]) => x * c - y * sn);
-    };
-    const span = (l, q) => {
-      const xs = base.flatMap(a => corners(a * q + l));
-      return [Math.min(...xs), Math.max(...xs)];
-    };
-    const fitsAt = (l, q) => { const [lo, hi] = span(l, q); return px + lo >= margin && px + hi <= viewport.width - margin; };
-    // Lean toward the open side first, then fold the fan tighter; as a last
-    // resort (deck hard against a narrow screen edge) slide the pivot over.
-    let lean = 0, squeeze = 1, found = false;
-    search: for (const q of [1, .8, .65, .5]) {
-      for (let d = 0; d <= 32; d += 2) {
-        for (const l of [d, -d]) if (fitsAt(l, q)) { lean = l; squeeze = q; found = true; break search; }
-      }
-    }
-    if (!found) {
-      squeeze = .5; lean = px < viewport.width / 2 ? 20 : -20;
-      const [lo, hi] = span(lean, squeeze);
-      px = clamp(px, margin - lo, viewport.width - margin - hi);
-    }
-    // Lift each card by its own tilt so no corner ever dips below the finger.
-    poses.forEach((p, i) => { p.angle = base[i] * squeeze + lean; p.y = -(w / 2) * Math.abs(Math.sin(p.angle * Math.PI / 180)); });
-  } else {
-    const shift = clamp(px, margin + w * 1.1, viewport.width - margin - w * 1.1) - px;
-    poses.forEach(p => { p.x += shift; });
-  }
-  // Keep the finger below the fan; near the top of the screen push the pivot
-  // down just enough for the cards to stay fully on screen.
-  let py = clamp(tapY ?? ay, rect.top, rect.bottom);
-  const rise = Math.max(...poses.map(p => {
-    const t = Math.abs(p.angle * Math.PI / 180);
-    return -p.y + h * Math.cos(t) + (w / 2) * Math.sin(t) + (tiles ? h * .5 : 0);
-  }));
-  py = Math.max(py, margin + PREVIEW_LIFT + rise);
-  return { ax, ay, w, h, px, py, initialScale: restingH / h, poses, lip: rect.top, ceiling: py, cx: px };
+  const left = Math.min(...bounds.map(p => p.left));
+  const right = Math.max(...bounds.map(p => p.right));
+  const top = Math.min(...bounds.map(p => p.top));
+  const bottom = Math.max(...bounds.map(p => p.bottom));
+  const h = Math.max(1, Math.min(restingH * (tiles ? 1.4 : PREVIEW_GROW),
+    (viewport.width - margin * 2) / (right - left),
+    (viewport.height - margin * 2) / (bottom - top)));
+  const w = h * aspect;
+  const cx = clamp(ax, margin - left * h, viewport.width - margin - right * h);
+  const cy = clamp(ay - 5, margin - top * h, viewport.height - margin - bottom * h);
+  return { ax, ay, cx, cy, w, h, initialScale: restingH / h,
+    labelY: clamp(cy + bottom * h + 5, margin, viewport.height - 57),
+    poses: units.map(p => ({ x: cx - ax + p.x * h, y: cy - ay + p.y * h, angle: p.angle })),
+  };
 }
 
-/** One non-interactive, viewport-fixed preview. Nothing is placed on the table. */
 export class DrawerPreview {
   constructor() {
     this.cache = new Map();
     this.el = null;
+    this.sourceTool = null;
     this.closing = new Map();
     this.hapticTimer = null;
-    this.sourceTool = null;
   }
 
-  // Pointerdown starts requests. Retain images so repeated previews reuse them.
   prepare(id) {
     const data = DRAWER_PREVIEWS[id];
     if (!data) return null;
     if (!this.cache.has(id)) {
-      const images = data.faces.map(src => {
+      this.cache.set(id, data.faces.map(src => {
         const img = new Image();
         img.decoding = 'async';
         img.draggable = false;
         img.alt = '';
         img.src = src;
         return img;
-      });
-      this.cache.set(id, images);
+      }));
     }
     return data;
   }
 
-  show(id, tile, tapY = null, tapX = null) {
+  show(id, tile) {
     const data = this.prepare(id);
     if (!data) return false;
     this.hide();
     const tool = tile.querySelector('.cubby-tool') || tile;
+    // A quick re-tap while closing replaces that same fan without flashing.
+    for (const [el, c] of this.closing) {
+      if (c.tool === tool) {
+        clearTimeout(c.timer);
+        el.remove();
+        this.closing.delete(el);
+      }
+    }
     const rect = tool.getBoundingClientRect();
-    const l = previewLayout(rect, { width: window.innerWidth, height: window.innerHeight }, data.aspect, data.tiles, tapY, tapX);
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const l = previewLayout(rect, { width: window.innerWidth, height: window.innerHeight }, data.aspect, data.tiles);
     const el = document.createElement('div');
     el.className = 'drawer-face-preview' + (data.tiles ? ' is-tiles' : '');
-    const status = document.createElement('span');
-    status.className = 'drawer-face-preview-status';
-    status.setAttribute('role', 'status');
-    status.textContent = data.label + '. Preview open. Activate the deck again to place it.';
-    el.appendChild(status);
-    // A soft white bloom where the finger is.
-    const glow = document.createElement('div');
-    glow.className = 'drawer-face-preview-glow';
-    glow.style.left = l.px + 'px';
-    glow.style.top = (l.py - l.h * .45) + 'px';
-    el.appendChild(glow);
-    const cards = [];
-    l.poses.forEach((pose, i) => {
-      const img = this.cache.get(id)[i].cloneNode(false);
-      img.className = 'drawer-face-preview-art';
-      Object.assign(img.style, { width: l.w + 'px', height: l.h + 'px', left: (l.px - l.w / 2) + 'px', top: (l.py - l.h) + 'px' });
-      el.appendChild(img);
-      // From the deck in the cubby (resting size, stacked) to the open fan.
-      const s0 = l.initialScale;
-      const dx0 = l.ax - l.px, dy0 = l.ay - (l.py - s0 * l.h / 2);
-      const start = `translate(${dx0}px, ${dy0}px) rotate(0deg) scale(${s0})`;
-      const mid = `translate(${pose.x * .7}px, ${pose.y * .7}px) rotate(${pose.angle * .8}deg) scale(.88)`;
-      const end = `translate(${pose.x}px, ${pose.y - PREVIEW_LIFT}px) rotate(${pose.angle}deg) scale(1)`;
-      img._frames = [
-        { transform: start, opacity: 0, filter: 'brightness(1.9) drop-shadow(0 0 0 rgba(255,255,255,0))' },
-        { transform: mid, opacity: 1, filter: 'brightness(1.3) drop-shadow(0 0 12px rgba(255,255,255,.8))', offset: .5 },
-        { transform: end, opacity: 1, filter: 'brightness(1) drop-shadow(0 8px 12px rgba(0,0,0,.45))' },
-      ];
-      img._delay = (data.tiles ? i * 35 : Math.abs(i - (l.poses.length - 1) / 2) * 30);
-      cards.push(img);
+    el.style.setProperty('--preview-x', l.ax + 'px');
+    el.style.setProperty('--preview-y', l.ay + 'px');
+    el.style.setProperty('--preview-start-scale', String(l.initialScale));
+
+    const back = tool.querySelector?.('img');
+    const images = this.cache.get(id);
+    // Put the signature card on top in the centre; the two other faces
+    // sample different parts of the existing curated list.
+    const indices = data.tiles ? [0, 1, 2, 3] : [2, 4, 0];
+    l.poses.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'drawer-face-preview-card';
+      card.style.width = l.w + 'px';
+      card.style.height = l.h + 'px';
+      card.style.setProperty('--preview-dx', p.x + 'px');
+      card.style.setProperty('--preview-dy', p.y + 'px');
+      card.style.setProperty('--preview-angle', p.angle + 'deg');
+      const flip = document.createElement('div');
+      flip.className = 'drawer-face-preview-flip';
+      if (back && !data.tiles) {
+        const rear = back.cloneNode(false);
+        rear.className = 'drawer-face-preview-side is-back';
+        flip.appendChild(rear);
+      }
+      const face = images[indices[i]].cloneNode(false);
+      face.className = 'drawer-face-preview-side is-front';
+      flip.appendChild(face);
+      card.appendChild(flip);
+      el.appendChild(card);
     });
+    const label = document.createElement('div');
+    label.className = 'drawer-face-preview-label';
+    label.setAttribute('role', 'status');
+    label.textContent = data.label;
+    label.style.top = l.labelY + 'px';
+    // A narrow label remains within screen bounds without relocating the deck.
+    const labelWidth = Math.min(206, window.innerWidth - 16);
+    label.style.width = labelWidth + 'px';
+    label.style.left = clamp(l.cx, 8 + labelWidth / 2, window.innerWidth - 8 - labelWidth / 2) + 'px';
+    el.appendChild(label);
+
     document.body.appendChild(el);
     this.el = el;
     this.sourceTool = tool;
-    for (const img of cards) {
-      img.animate?.(reduce ? [{ opacity: 0, transform: img._frames[2].transform }, { opacity: 1, transform: img._frames[2].transform }] : img._frames,
-        { duration: reduce ? 120 : 540, delay: reduce ? 0 : img._delay, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'both' });
-    }
-    if (!reduce) glow.animate?.([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: .9, offset: .35 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.6)' }],
-      { duration: 650, easing: 'ease-out', fill: 'both' });
+    // The overlay becomes the visual deck. The actual cubby stays hit-testable.
+    if (!data.tiles && back) tool.classList.add('is-preview-source');
+    void el.offsetWidth;
+    el.classList.add('is-open');
     this.hapticTimer = setTimeout(() => {
       this.hapticTimer = null;
       if (this.el === el) { try { navigator.vibrate?.(8); } catch (_) {} }
-    }, 60);
+    }, 135);
     return true;
   }
 
   hide() {
     if (!this.el) return;
-    const closing = this.el;
-    const tool = this.sourceTool;
+    const closing = this.el, tool = this.sourceTool;
     clearTimeout(this.hapticTimer);
     this.hapticTimer = null;
     this.el = null;
     this.sourceTool = null;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    for (const img of closing.querySelectorAll?.('.drawer-face-preview-art') || []) {
-      if (!img._frames || !img.animate) continue;
-      img.getAnimations?.().forEach(a => a.cancel());
-      const f = img._frames;
-      img.animate?.(reduce ? [{ opacity: 1, transform: f[2].transform }, { opacity: 0, transform: f[2].transform }]
-        : [f[2], { ...f[1], filter: 'brightness(1.4) drop-shadow(0 0 8px rgba(255,255,255,.6))', offset: .45 }, f[0]],
-        { duration: reduce ? 100 : 210, easing: 'cubic-bezier(.5,0,.75,.4)', fill: 'both' });
-    }
+    closing.classList.remove('is-open');
+    closing.classList.add('is-closing');
     const timer = setTimeout(() => {
       closing.remove();
       this.closing.delete(closing);
-      // The stack settles only if it is still in the open drawer and is not
-      // already being previewed again. No motion in reduced-motion mode.
-      if (tool && this.sourceTool !== tool && tool.closest?.('.tool-drawer.is-open')
-          && !tool.closest?.('.is-out') && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-        tool.animate?.([{ transform: 'translateY(-1px)' }, { transform: 'translateY(1px)' }, { transform: 'translateY(0)' }], { duration: 120, easing: 'ease-out' });
-      }
-    }, 215);
-    this.closing.set(closing, timer);
+      if (this.sourceTool !== tool) tool?.classList.remove('is-preview-source');
+    }, 310);
+    this.closing.set(closing, { timer, tool });
   }
 
   remove() {
     clearTimeout(this.hapticTimer);
     this.hapticTimer = null;
     this.el?.remove();
+    this.sourceTool?.classList.remove('is-preview-source');
     this.el = null;
     this.sourceTool = null;
-    for (const [el, timer] of this.closing) {
-      clearTimeout(timer);
+    for (const [el, c] of this.closing) {
+      clearTimeout(c.timer);
       el.remove();
+      c.tool?.classList.remove('is-preview-source');
     }
     this.closing.clear();
   }
