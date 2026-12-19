@@ -1,6 +1,6 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=109';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=11';
-import { getDiceBoxCanvases } from './wood.js?v=74';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=12';
+import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
  * Top pull-down tool drawer for the unified table.
@@ -10,7 +10,7 @@ import { getDiceBoxCanvases } from './wood.js?v=74';
  * Interactions:
  * - Tap the header drawer handle or pull down from the top header -> open drawer
  * - Tap scrim, tap handle, or swipe up on drawer -> close drawer
- * - Tap an occupied deck/tile cubby -> preview; tap again -> place on table
+ * - Tap an occupied tool cubby -> preview; tap again -> place on table
  * - Tap another cubby to preview it instead; tap outside the cubby to dismiss
  * - Drag downward off any deck tile -> drag a floating deck ghost straight onto the cloth
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
@@ -396,7 +396,7 @@ export class TableDrawerController {
     if (!this.isOpen) return;
     if (this.previewTile === tile) {
       this._dismissPreview();
-    } else if (item.kind === 'deck' && !this.onTable.has(item.id)) {
+    } else if (!this.onTable.has(item.id)) {
       this._dismissPreview();
       if (this.facePreview.show(item.id, tile, tapY, tapX)) {
         this.previewTile = tile;
@@ -416,10 +416,8 @@ export class TableDrawerController {
       if (dragState) dragState.canceledForScroll = true;
       this._dismissPreview();
     };
-    if (item.kind === 'deck') {
-      tile.addEventListener('contextmenu', (e) => e.preventDefault());
-      tile.setAttribute('aria-expanded', 'false');
-    }
+    tile.addEventListener('contextmenu', (e) => e.preventDefault());
+    tile.setAttribute('aria-expanded', 'false');
 
     const cleanupGhost = () => {
       if (this.ghostEl) {
@@ -445,7 +443,7 @@ export class TableDrawerController {
         moved: false,
       };
       // Start loading before the tap is released. The second tap reuses the images.
-      if (item.kind === 'deck' && !this.onTable.has(item.id)) this.facePreview.prepare(item.id);
+      if (!this.onTable.has(item.id)) this.facePreview.prepare(item.id);
     });
 
     const onMove = (e) => {

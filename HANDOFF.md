@@ -1,7 +1,5 @@
 # Handoff · ChatGPT · 2026-12-19
-- **Next major milestone: mixed-deck tabletop, queued for Antigravity when Matthew's credits refresh (or another AI if assigned sooner).** Read docs/SPEC-mixed-decks.md and TASKS.md. Review proposal independently before implementation; don't just flip ONE_TOOL.
-- AGENTS.md now explicitly encourages peer critique and better alternatives while preserving Matthew's intent, explicit decisions and hard rules.
-- Drawer page 1: Pocket, RWS, Sola Busca, Marseille, Wirth; Papus then Tarot and Arcane Dice. Page 2: 2e, both tiles (rectangular wells), five remaining historical decks, Zodiac leading bottom row for adjacent peek. Two rows and future pagination preserved.
-- Both drawer suites pass, six viewport geometry/peek estimates; physical-phone visual QA pending.
-- Daily featured deck, 20-card trial, paid historical unlock ideas recorded; no access/payment changes.
+- Dice boxes now preview on first tap (1.5× lift, acrylic lid slides away, open tray with existing dice/engraving), second tap opens casting. First tap other tool switches; drag and swipe unchanged. Actual open tray generated from existing cached wood artwork. Both drawer suites pass (JSC); physical-phone visual QA pending.
+- Matthew identifies daily ritual as launch priority: daily featured deck (free for the day once gated), daily card, first-visit prompt and reason to return tomorrow; no AI credit for daily card, no existing free access taken away. Task added; not implemented.
+- Next major engine milestone: mixed-deck tabletop queued for Antigravity when credits refresh (or another AI when assigned); docs/SPEC-mixed-decks.md. AGENTS.md encourages constructive peer review.
 - Main untouched.
