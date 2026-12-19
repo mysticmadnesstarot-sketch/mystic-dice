@@ -149,6 +149,18 @@ export const DECK_CATALOG = [
     edgeColor: '#e8dcb5',
   },
   {
+    id: 'minchiate-baragioli',
+    label: 'Minchiate Fiorentine',
+    shortLabel: 'Minchiate',
+    subtitle: '97 cards · c. 1860–1890',
+    fullName: 'Minchiate Fiorentine (Baragioli, c. 1860–1890)',
+    manifestUrl: `${DECKS_ROOT}minchiate-baragioli/manifest.json`,
+    baseUrl: `${DECKS_ROOT}minchiate-baragioli/`,
+    thumbUrl: `${DECKS_ROOT}minchiate-baragioli/back.webp`,
+    aspect: 57 / 97,
+    edgeColor: '#dfd1af',
+  },
+  {
     id: 'etteilla-iii-1865',
     label: "Etteilla III: Oracle des Dames",
     shortLabel: 'Etteilla 1865',

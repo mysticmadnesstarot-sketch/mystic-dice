@@ -1,9 +1,10 @@
 # Handoff (latest only)
 
-**ChatGPT, Dec 19: mobile touch shuffle jumper tuning**
-- Touch only: real speed floor, three recent reversals, 220ms sustained vigorous movement, lower stochastic jumper rate/pair chance and longer cooldown. Ordinary gentle shuffle and live animation unchanged. Desktop, explicit Agitate, accelerometer and onboarding fallback unchanged.
-- Fixed stale previous movement being counted twice in two-thumb events and old accumulated travel seeding inflated touch speed when picking up the deck.
-- Cache bumped gesture-controller to v81 and app to v148. Engine tests: 15/15 passed locally in Node (test-copy query suffix removed for module resolution); two new regression cases. Actual phone feel not yet tested.
-- Matthew: hard-refresh test-preview and try gentle then deliberate fast touch shuffling. Tune further if needed.
-- Prior Etteilla: all 234 meanings and deck histories complete, generated library 8 decks / 512 cards / 521 sitemap URLs. Claude: sample-check content, test preview and implement vintage email gate as tracked in TASKS.md.
-- No production push, no server changes.
+**ChatGPT, Dec 19: Minchiate Fiorentine**
+- New vintage deck `minchiate-baragioli`, A. Baragioli edition c. 1860–1890: 97 fronts + original back, Commons PD metadata verified individually, per-file sources in manifest.
+- Independent trump sequence, 12 zodiac signs, 4 elements, additional virtues, Maids in round suits. Added 97 modern meanings with historical contexts; merge script 97/97, no missing/unknown IDs.
+- Catalog/drawer/cache bumped; library rebuilt (9 decks, 609 card pages, 619 library URLs). All 98 art files decoded, links and sitemap checked.
+- 15/15 existing engine tests passed in JavaScriptCore using temporary module path adjustments; actual 97-card manifest shuffled, cut, fanned, fully drawn without duplicates and gathered. Real browser rendering/mobile experience not yet tested.
+- Source and BnF commercial digitization caveat in docs/minchiate.md; Matthew to review before main. No production push for Minchiate.
+- Prior mobile touch shuffle tuning is live from previous main merge; physical phone tuning still needs Matthew's feedback.
+- Vintage email gate remains TODO. No server changes.
