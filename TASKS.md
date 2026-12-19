@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — Minchiate Florentine 97-card deck: verify edition and scans, write meanings, integrate library and test.
 - done 12-19 (ChatGPT) — Mobile touch shuffle jumpers: reject slow wobble, require three reversals and 220 ms sustained energy, lower rate/pairs, longer cooldown, fix double-counted two-thumb motion. All 15 engine tests pass; Matthew to test physical phone.
 - done 12-19 (ChatGPT) — **Etteilla I + II + III (234 cards)**: all 78 per deck have original meanings and history; three source JSONs and manifests validated with merge_meanings.py, zero missing/unknown IDs. Library rebuilt (8 decks, 512 card pages, 521 library URLs). Claude: review sample, test reading UI and vintage gate before production.
 - todo (with Etteilla release) — **Vintage gate**: each vintage deck gives one free reading up to 20 cards, then one email unlocks all vintage decks (web and app). Library pages stay open. Apple: no forced login at launch.
