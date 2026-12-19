@@ -1,0 +1,1004 @@
+{
+ "schemaVersion": 1,
+ "id": "game-of-hope-1799",
+ "name": "The Game of Hope",
+ "subtitle": "Hechtel · c. 1799 · 36 cards",
+ "creator": "Johann Kaspar Hechtel",
+ "description": "All 36 cards of the early ancestor of Petit Lenormand.",
+ "cardCount": 36,
+ "dimensionsMm": {
+  "width": 58,
+  "height": 80,
+  "thickness": 0.35
+ },
+ "edgeColor": "#d9caa6",
+ "artworkLicense": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons. British Museum digitization credit; confirm any separate source-site reuse conditions before production.",
+ "credit": "Johann Kaspar Hechtel, The Game of Hope, design c. 1799; British Museum, 1896,0501.495, via Wikimedia Commons.",
+ "numbering": "lenormand",
+ "back": {
+  "image": "back.webp",
+  "rights": "MMTC plain-paper reconstruction, not original scan"
+ },
+ "about": {
+  "byline": "Johann Kaspar Hechtel · design c. 1799",
+  "history": [
+   "The Game of Hope (Das Spiel der Hoffnung) was a 36-card race game devised by Johann Kaspar Hechtel around 1799. Its numbered cards, arranged in a six-by-six grid, are the ancestors of the familiar Petit Lenormand deck. The original cards show two playing-card suit systems above each emblem.",
+   "The anchor was the winning square in the board game. The deck also came with instructions for fortune-telling. This edition preserves the historic faces; the plain paper back is a digital reconstruction.",
+   "Lenormand is usually read through combinations of cards, with their positions and neighbors making a difference. Reversals are not conventional; our optional reversed meanings are contemporary reflection prompts."
+  ]
+ },
+ "cards": [
+  {
+   "id": "hope-01-rider",
+   "name": "Rider",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/hope-01-rider.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The first card shows a mounted messenger, a familiar way for news to travel before telegraphs and telephones.",
+    "keywordsUp": [
+     "news",
+     "arrival",
+     "momentum"
+    ],
+    "keywordsRev": [
+     "delay",
+     "rumor",
+     "impatience"
+    ],
+    "upright": "Something is on the move. What news or opportunity deserves your attention, and what can you do to meet it halfway?",
+    "reversed": "Don't confuse a delay with a dead end. Check the message before acting."
+   }
+  },
+  {
+   "id": "hope-02-clover",
+   "name": "Clover",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/hope-02-clover.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The three-leaved plant follows the Rider in Hechtel's numbered sequence; it is not the modern four-leaf-clover emblem of luck.",
+    "keywordsUp": [
+     "luck",
+     "opportunity",
+     "lightness"
+    ],
+    "keywordsRev": [
+     "missed chance",
+     "hesitation",
+     "overconfidence"
+    ],
+    "upright": "A small opening can be all you need. Enjoy the good stuff without expecting it to do all the work for you.",
+    "reversed": "Look for an opening you may have overlooked. Luck isn't a substitute for a plan."
+   }
+  },
+  {
+   "id": "hope-03-ship",
+   "name": "Ship",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/hope-03-ship.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The sailing ship belongs to an era when overseas journeys and commerce depended on wind and weather.",
+    "keywordsUp": [
+     "travel",
+     "distance",
+     "exploration"
+    ],
+    "keywordsRev": [
+     "delay",
+     "homesickness",
+     "drift"
+    ],
+    "upright": "Your horizon may be wider than your usual routine suggests. Choose what you want to explore, even if the first step is small.",
+    "reversed": "Check your direction before setting off. You can change course."
+   }
+  },
+  {
+   "id": "hope-04-house",
+   "name": "House",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/hope-04-house.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The substantial red-roofed house stands alone, rather than depicting a particular inhabitant, making the building itself the emblem.",
+    "keywordsUp": [
+     "home",
+     "security",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "instability",
+     "confinement",
+     "disconnection"
+    ],
+    "upright": "What makes you feel at home? Give some energy to the people, places or routines that make your foundation solid.",
+    "reversed": "Notice whether familiar surroundings nourish you or merely keep you comfortable."
+   }
+  },
+  {
+   "id": "hope-05-tree",
+   "name": "Tree",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/hope-05-tree.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The image shows several trees, not the single tree often used in later Lenormand editions. Growth here is a whole little grove.",
+    "keywordsUp": [
+     "growth",
+     "roots",
+     "patience"
+    ],
+    "keywordsRev": [
+     "stagnation",
+     "neglect",
+     "uprooting"
+    ],
+    "upright": "Things that grow slowly still grow. Tend your roots and let progress take the time it needs.",
+    "reversed": "Check what you've been neglecting. Growth needs care, not just time."
+   }
+  },
+  {
+   "id": "hope-06-clouds",
+   "name": "Clouds",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/hope-06-clouds.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The engraved clouds have no human or supernatural figures, leaving shifting weather itself to carry the image.",
+    "keywordsUp": [
+     "uncertainty",
+     "confusion",
+     "transition"
+    ],
+    "keywordsRev": [
+     "clarity",
+     "avoidance",
+     "misjudgment"
+    ],
+    "upright": "You don't have to make every decision while visibility is poor. Give yourself room to observe before choosing a direction.",
+    "reversed": "The fog may be lifting. Look at what you know rather than what you fear."
+   }
+  },
+  {
+   "id": "hope-07-snake",
+   "name": "Snake",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/hope-07-snake.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "A snake curls around a tree stump; the image predates the familiar standardized artwork of later Lenormand decks.",
+    "keywordsUp": [
+     "complexity",
+     "strategy",
+     "caution"
+    ],
+    "keywordsRev": [
+     "entanglement",
+     "distrust",
+     "avoidance"
+    ],
+    "upright": "The direct route might not be the best one. Pay attention to motives, including your own, and untangle the situation one thread at a time.",
+    "reversed": "Step back from a complicated situation. You needn't assume everyone is an enemy."
+   }
+  },
+  {
+   "id": "hope-08-coffin",
+   "name": "Coffin",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/hope-08-coffin.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "This is an ordinary closed coffin, a stark everyday emblem of an ending rather than tarot's personified Death.",
+    "keywordsUp": [
+     "closure",
+     "rest",
+     "release"
+    ],
+    "keywordsRev": [
+     "resistance",
+     "unfinished business",
+     "exhaustion"
+    ],
+    "upright": "Some things have run their course. Honor what mattered and decide what you can stop carrying.",
+    "reversed": "An ending may need more time or care. Let yourself finish it without rushing."
+   }
+  },
+  {
+   "id": "hope-09-bouquet",
+   "name": "Bouquet",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/hope-09-bouquet.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The flowers are arranged as a gathered bunch, a recognizable gesture of courtesy or affection in the period.",
+    "keywordsUp": [
+     "appreciation",
+     "gift",
+     "delight"
+    ],
+    "keywordsRev": [
+     "obligation",
+     "insincerity",
+     "neglect"
+    ],
+    "upright": "Small gestures can change the energy in a room. Notice what you appreciate and consider sharing that feeling.",
+    "reversed": "Give because you want to, not because you expect something back."
+   }
+  },
+  {
+   "id": "hope-10-scythe",
+   "name": "Scythe",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/hope-10-scythe.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "A curved harvesting blade and cut crop tie this image to the labor of bringing in a harvest.",
+    "keywordsUp": [
+     "decision",
+     "cutting",
+     "urgency"
+    ],
+    "keywordsRev": [
+     "rashness",
+     "delay",
+     "regret"
+    ],
+    "upright": "What is ready to be cut away? A clear decision can save energy, but take care where that blade lands.",
+    "reversed": "Pause before a sharp decision. Distinguish urgency from impulse."
+   }
+  },
+  {
+   "id": "hope-11-whip",
+   "name": "Whip",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/hope-11-whip.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The bundle of rods rests on a block, rather than appearing as a person wielding a whip.",
+    "keywordsUp": [
+     "repetition",
+     "tension",
+     "discipline"
+    ],
+    "keywordsRev": [
+     "conflict",
+     "compulsion",
+     "release"
+    ],
+    "upright": "Notice what keeps repeating. You can use discipline to build something, or decide it's time to stop rehearsing the same argument.",
+    "reversed": "Break the cycle gently. Doing it harder isn't always doing it better."
+   }
+  },
+  {
+   "id": "hope-12-birds",
+   "name": "Birds",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/hope-12-birds.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "This early card shows one visible bird on a branch, unlike the pair commonly seen in later Lenormand decks.",
+    "keywordsUp": [
+     "conversation",
+     "chatter",
+     "alertness"
+    ],
+    "keywordsRev": [
+     "gossip",
+     "anxiety",
+     "silence"
+    ],
+    "upright": "What's being said, and what's just noise? Make space for a conversation that brings useful information rather than more flapping.",
+    "reversed": "Quiet the chatter long enough to hear yourself. Check facts before passing them on."
+   }
+  },
+  {
+   "id": "hope-13-child",
+   "name": "Child",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/hope-13-child.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The small standing child reaches upward; the simple figure is distinct from the elaborate court figures above it.",
+    "keywordsUp": [
+     "beginnings",
+     "curiosity",
+     "innocence"
+    ],
+    "keywordsRev": [
+     "naivety",
+     "hesitation",
+     "immaturity"
+    ],
+    "upright": "Give yourself permission to be new at something. You don't need to be an expert before you start exploring.",
+    "reversed": "Being new is fine; ignoring what you can learn isn't. Ask for help."
+   }
+  },
+  {
+   "id": "hope-14-fox",
+   "name": "Fox",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/hope-14-fox.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The fox approaches a bird near a tree, a little encounter familiar from European animal fables.",
+    "keywordsUp": [
+     "resourcefulness",
+     "caution",
+     "work"
+    ],
+    "keywordsRev": [
+     "deception",
+     "overthinking",
+     "distrust"
+    ],
+    "upright": "Be clever without losing sight of your values. Notice where you can adapt instead of pushing straight through.",
+    "reversed": "Check whether your strategy is protecting you or keeping you suspicious of everything."
+   }
+  },
+  {
+   "id": "hope-15-bear",
+   "name": "Bear",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/hope-15-bear.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The bear is shown close to the ground beside vegetation, emphasizing the animal rather than a human authority figure.",
+    "keywordsUp": [
+     "strength",
+     "resources",
+     "protection"
+    ],
+    "keywordsRev": [
+     "control",
+     "overreach",
+     "dependence"
+    ],
+    "upright": "You have resources worth protecting. Decide where your strength helps, and where you can loosen your grip.",
+    "reversed": "Support isn't the same as control. Let others carry what belongs to them."
+   }
+  },
+  {
+   "id": "hope-16-stars",
+   "name": "Stars",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/hope-16-stars.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "A single geometric star appears on this card, unlike the multiple stars of many later editions.",
+    "keywordsUp": [
+     "direction",
+     "hope",
+     "inspiration"
+    ],
+    "keywordsRev": [
+     "disorientation",
+     "idealization",
+     "doubt"
+    ],
+    "upright": "What point on the horizon helps you find your bearings? Choose an intention that can guide your next practical step.",
+    "reversed": "Reconnect with what matters when your direction feels fuzzy. Adjust the goal if needed."
+   }
+  },
+  {
+   "id": "hope-17-stork",
+   "name": "Stork",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/hope-17-stork.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The long-legged bird stands amid reeds; storks were familiar seasonal visitors across much of Europe.",
+    "keywordsUp": [
+     "change",
+     "movement",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "resistance",
+     "restlessness",
+     "delay"
+    ],
+    "upright": "Change can be a natural part of your rhythm. Decide what you're ready to move or renew.",
+    "reversed": "Not every change needs to happen today. Explore what makes you reluctant."
+   }
+  },
+  {
+   "id": "hope-18-dog",
+   "name": "Dog",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/hope-18-dog.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The dog is pictured running, rather than seated in a formal portrait. Dogs had roles as companions and working animals.",
+    "keywordsUp": [
+     "loyalty",
+     "friendship",
+     "support"
+    ],
+    "keywordsRev": [
+     "dependence",
+     "disloyalty",
+     "imbalance"
+    ],
+    "upright": "Who shows up for you, and who can you show up for? Loyalty works best when it goes both ways.",
+    "reversed": "Check whether you're giving more than you're comfortable with. Boundaries can protect a friendship."
+   }
+  },
+  {
+   "id": "hope-19-tower",
+   "name": "Tower",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/hope-19-tower.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "A tall solitary tower rises from a low hill, an architectural landmark rather than tarot's struck and falling tower.",
+    "keywordsUp": [
+     "structure",
+     "distance",
+     "boundaries"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "rigidity",
+     "detachment"
+    ],
+    "upright": "A little distance might give you a better view. Decide whether a boundary or a clearer structure would help.",
+    "reversed": "If your walls are too high, consider opening a door. You can be independent without being alone."
+   }
+  },
+  {
+   "id": "hope-20-garden",
+   "name": "Garden",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/hope-20-garden.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The orderly grounds and pavilion evoke a formal garden, the kind of designed landscape fashionable in eighteenth-century Europe.",
+    "keywordsUp": [
+     "community",
+     "gathering",
+     "visibility"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "pressure",
+     "exclusion"
+    ],
+    "upright": "Your social world matters. Think about where you feel welcome and what you want to contribute.",
+    "reversed": "You don't need to attend every gathering. Choose company that feels right for you."
+   }
+  },
+  {
+   "id": "hope-21-mountain",
+   "name": "Mountain",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/hope-21-mountain.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The rugged peaks and trees offer a recognizable landscape obstacle rather than an abstract symbol of difficulty.",
+    "keywordsUp": [
+     "obstacle",
+     "patience",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "frustration",
+     "avoidance",
+     "breakthrough"
+    ],
+    "upright": "The mountain isn't going to move just because you stare at it. Choose whether to climb, go around or rest for now.",
+    "reversed": "Try a different route if force isn't working. An obstacle can also teach you what to change."
+   }
+  },
+  {
+   "id": "hope-22-crossroads",
+   "name": "Crossroads",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/hope-22-crossroads.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The card depicts branching routes in an open landscape, a practical choice before modern transport maps and navigation.",
+    "keywordsUp": [
+     "choice",
+     "options",
+     "independence"
+    ],
+    "keywordsRev": [
+     "indecision",
+     "regret",
+     "limitation"
+    ],
+    "upright": "More than one way forward is possible. Decide which route matches your intention rather than someone else's expectations.",
+    "reversed": "If you're stuck comparing every option, choose a small reversible step."
+   }
+  },
+  {
+   "id": "hope-23-mice",
+   "name": "Mice",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/hope-23-mice.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "A mouse appears among household objects, recalling the everyday problem rodents posed to stored goods.",
+    "keywordsUp": [
+     "erosion",
+     "stress",
+     "loss"
+    ],
+    "keywordsRev": [
+     "recovery",
+     "repair",
+     "overworry"
+    ],
+    "upright": "Little drains add up. Notice what's nibbling away at your energy and address it before it becomes a bigger problem.",
+    "reversed": "Repair what you can and stop feeding the worry. Small improvements count."
+   }
+  },
+  {
+   "id": "hope-24-heart",
+   "name": "Heart",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/hope-24-heart.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The simple red heart is an emblem of affection, distinct from the anatomical organ; it appears alongside the numbered playing-card insets.",
+    "keywordsUp": [
+     "love",
+     "warmth",
+     "connection"
+    ],
+    "keywordsRev": [
+     "hurt",
+     "guardedness",
+     "attachment"
+    ],
+    "upright": "What do you genuinely care about? Let that answer inform your actions, without surrendering your own needs.",
+    "reversed": "Give hurt feelings some room. Love can coexist with healthy boundaries."
+   }
+  },
+  {
+   "id": "hope-25-ring",
+   "name": "Ring",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/hope-25-ring.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "A small ornamented ring serves as an emblem of commitment, a familiar role for rings in European customs long before Hechtel.",
+    "keywordsUp": [
+     "commitment",
+     "agreement",
+     "cycle"
+    ],
+    "keywordsRev": [
+     "entrapment",
+     "broken promise",
+     "revision"
+    ],
+    "upright": "Look at the agreements you make, with yourself as much as others. Which ones do you want to keep choosing?",
+    "reversed": "An agreement can be reconsidered. Notice which promises need an honest conversation."
+   }
+  },
+  {
+   "id": "hope-26-book",
+   "name": "Book",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 26,
+   "shortLabel": "26",
+   "image": "cards/hope-26-book.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The closed bound volume depicts a tangible object of learning at a time when printed books were central to sharing knowledge.",
+    "keywordsUp": [
+     "learning",
+     "secrets",
+     "knowledge"
+    ],
+    "keywordsRev": [
+     "ignorance",
+     "disclosure",
+     "withholding"
+    ],
+    "upright": "There may be more to learn than you see right now. Stay curious and decide what deserves a closer look.",
+    "reversed": "Don't fill gaps in your knowledge with assumptions. You can ask or investigate."
+   }
+  },
+  {
+   "id": "hope-27-letter",
+   "name": "Letter",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 27,
+   "shortLabel": "27",
+   "image": "cards/hope-27-letter.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "A folded envelope with a red seal recalls the handwritten correspondence carried by messengers and postal networks.",
+    "keywordsUp": [
+     "message",
+     "documentation",
+     "communication"
+    ],
+    "keywordsRev": [
+     "miscommunication",
+     "delay",
+     "ambiguity"
+    ],
+    "upright": "Put what matters into words. Clarity can help an intention become a practical conversation or agreement.",
+    "reversed": "Read the fine print and double-check what you meant to say."
+   }
+  },
+  {
+   "id": "hope-28-gentleman",
+   "name": "Gentleman",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 28,
+   "shortLabel": "28",
+   "image": "cards/hope-28-gentleman.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The standing man in period costume is one of two human identity cards, numbered 28 and 29 in this early set.",
+    "keywordsUp": [
+     "person",
+     "identity",
+     "presence"
+    ],
+    "keywordsRev": [
+     "projection",
+     "assumption",
+     "detachment"
+    ],
+    "upright": "This figure can stand for you or someone relevant to the reading, regardless of gender. Notice how that person participates in the situation.",
+    "reversed": "Don't let the card assign a role you haven't chosen. Consider the person beyond your assumptions."
+   }
+  },
+  {
+   "id": "hope-29-lady",
+   "name": "Lady",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 29,
+   "shortLabel": "29",
+   "image": "cards/hope-29-lady.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The standing woman in period dress accompanies the Gentleman as the other identity figure in the numbered deck.",
+    "keywordsUp": [
+     "person",
+     "identity",
+     "presence"
+    ],
+    "keywordsRev": [
+     "projection",
+     "assumption",
+     "detachment"
+    ],
+    "upright": "You can choose this figure to represent yourself or another person, regardless of gender. Consider whose perspective deserves attention.",
+    "reversed": "Look beyond expectations about who someone should be. Ask whose voice is missing."
+   }
+  },
+  {
+   "id": "hope-30-lilies",
+   "name": "Lilies",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 30,
+   "shortLabel": "30",
+   "image": "cards/hope-30-lilies.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The flowering stems belong to a long European tradition of using flowers as symbolic emblems, rather than depicting a person or event.",
+    "keywordsUp": [
+     "peace",
+     "maturity",
+     "harmony"
+    ],
+    "keywordsRev": [
+     "tension",
+     "impatience",
+     "restraint"
+    ],
+    "upright": "Let calm be a choice, not a requirement. What would make the situation feel more balanced and considerate?",
+    "reversed": "Peace doesn't mean pretending there is no conflict. Address what needs attention."
+   }
+  },
+  {
+   "id": "hope-31-sun",
+   "name": "Sun",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 31,
+   "shortLabel": "31",
+   "image": "cards/hope-31-sun.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The radiating sun is presented without a human face, unlike many earlier tarot Sun cards.",
+    "keywordsUp": [
+     "vitality",
+     "clarity",
+     "success"
+    ],
+    "keywordsRev": [
+     "burnout",
+     "overconfidence",
+     "dimness"
+    ],
+    "upright": "Let what feels alive and clear guide your attention. Celebrate progress without needing to outshine anyone.",
+    "reversed": "Rest if your energy is low. A bright idea still needs sustainable effort."
+   }
+  },
+  {
+   "id": "hope-32-moon",
+   "name": "Moon",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 32,
+   "shortLabel": "32",
+   "image": "cards/hope-32-moon.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The slender crescent stands alone, with none of the animals or towers typical of the Marseille Moon trump.",
+    "keywordsUp": [
+     "rhythm",
+     "intuition",
+     "recognition"
+    ],
+    "keywordsRev": [
+     "moodiness",
+     "uncertainty",
+     "projection"
+    ],
+    "upright": "Notice the rhythms in your feelings and creative energy. Intuition can offer a useful question, not necessarily a final answer.",
+    "reversed": "Take feelings seriously without treating every feeling as a fact."
+   }
+  },
+  {
+   "id": "hope-33-key",
+   "name": "Key",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 33,
+   "shortLabel": "33",
+   "image": "cards/hope-33-key.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "A simple metal key with a bow and bit evokes the locks used to secure everyday property and belongings.",
+    "keywordsUp": [
+     "access",
+     "solution",
+     "insight"
+    ],
+    "keywordsRev": [
+     "blocked access",
+     "overcertainty",
+     "delay"
+    ],
+    "upright": "A useful answer might be simpler than you think. What unlocks the next step, and is it within your reach?",
+    "reversed": "If a key doesn't fit, stop forcing it. Consider another approach."
+   }
+  },
+  {
+   "id": "hope-34-fish",
+   "name": "Fish",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 34,
+   "shortLabel": "34",
+   "image": "cards/hope-34-fish.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The fish are depicted together in water, as creatures that could offer food and a livelihood in European commerce.",
+    "keywordsUp": [
+     "resources",
+     "flow",
+     "abundance"
+    ],
+    "keywordsRev": [
+     "scarcity",
+     "leakage",
+     "imbalance"
+    ],
+    "upright": "Notice where your time, money and creative energy flow. Choose what you want to nourish and what you can redirect.",
+    "reversed": "Look for leaks in your resources. You can value abundance without spending everything."
+   }
+  },
+  {
+   "id": "hope-35-anchor",
+   "name": "Anchor",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 35,
+   "shortLabel": "35",
+   "image": "cards/hope-35-anchor.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "In the original Game of Hope, landing on the anchor, card 35, was the goal of the race. It quite literally represented hope fulfilled in the game.",
+    "keywordsUp": [
+     "stability",
+     "hope",
+     "steadiness"
+    ],
+    "keywordsRev": [
+     "stuckness",
+     "dependence",
+     "instability"
+    ],
+    "upright": "Find something solid to hold onto while the waters shift. What supports you without stopping you from moving when you need to?",
+    "reversed": "An anchor can hold you in place too long. Decide which commitments still steady you."
+   }
+  },
+  {
+   "id": "hope-36-cross",
+   "name": "Cross",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Lenormand",
+   "rank": 36,
+   "shortLabel": "36",
+   "image": "cards/hope-36-cross.webp",
+   "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
+   "meaning": {
+    "context": "The last card is a plain Christian cross, card 36, immediately beyond the winning anchor in the game's numbered track.",
+    "keywordsUp": [
+     "burden",
+     "faith",
+     "responsibility"
+    ],
+    "keywordsRev": [
+     "guilt",
+     "release",
+     "overload"
+    ],
+    "upright": "Consider what you carry because it matters and what you carry out of habit or guilt. You get to decide where devotion ends and depletion begins.",
+    "reversed": "You don't need to prove your worth through suffering. Set down a burden that isn't yours."
+   }
+  }
+ ]
+}
