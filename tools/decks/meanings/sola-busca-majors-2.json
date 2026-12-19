@@ -1,0 +1,167 @@
+{
+  "major-08-strength": {
+    "context": "Tulio recalls the Roman name Tullius; his elaborate armor and flaming torch reflect Renaissance fascination with antique heroes.",
+    "keywordsUp": [
+      "Courage",
+      "Resolve",
+      "Energy"
+    ],
+    "keywordsRev": [
+      "Suppression",
+      "Force",
+      "Exhaustion"
+    ],
+    "upright": "Tulio carries a flame while looking upward, rather than using his shield as a barrier. You can direct your intensity toward something meaningful without treating it as an enemy.",
+    "reversed": "Strength also means knowing when the fire needs tending instead of feeding."
+  },
+  "major-12-hanged-man": {
+    "context": "Carbone's shield, bearing the abbreviation S.P.Q.R., evokes the Roman state; the crescent and serpents add to the unusual imagery of this numbered trump.",
+    "keywordsUp": [
+      "Perspective",
+      "Pause",
+      "Discernment"
+    ],
+    "keywordsRev": [
+      "Stalling",
+      "Confusion",
+      "Rigidity"
+    ],
+    "upright": "He's turned toward a cup and has serpents near his staff, surrounded by several different signs. Give yourself time to consider these competing impressions before deciding what comes next.",
+    "reversed": "When your attention is pulled in several directions, stepping back may be more useful than trying to interpret everything."
+  },
+  "major-13-death": {
+    "context": "Catone evokes Cato, a Roman name associated with writers and statesmen known to Renaissance readers; the warrior stands over discarded armor and a fallen figure.",
+    "keywordsUp": [
+      "Ending",
+      "Resolution",
+      "Release"
+    ],
+    "keywordsRev": [
+      "Attachment",
+      "Resistance",
+      "Regret"
+    ],
+    "upright": "Catone has finished one encounter but directs his attention to an object in his hands. Consider what has already ended and what deserves your energy now.",
+    "reversed": "A past conflict needn't remain the center of your everyday life."
+  },
+  "major-14-temperance": {
+    "context": "Bacho's name resembles Bacchus, the classical deity familiar from Renaissance art, though the armored figure is unlike a conventional depiction of the god.",
+    "keywordsUp": [
+      "Integration",
+      "Rhythm",
+      "Moderation"
+    ],
+    "keywordsRev": [
+      "Excess",
+      "Imbalance",
+      "Strain"
+    ],
+    "upright": "He looks upward while holding both flag and shield. Balance your enthusiasm with the support and stability you need to keep going.",
+    "reversed": "If everything feels intense, give yourself permission to change the pace."
+  },
+  "major-15-devil": {
+    "context": "Metelo recalls the Roman Metelli; the kneeling soldier before a figure atop a column resembles the antique-inspired devotional imagery found throughout the deck.",
+    "keywordsUp": [
+      "Attachment",
+      "Devotion",
+      "Choice"
+    ],
+    "keywordsRev": [
+      "Dependence",
+      "Obsession",
+      "Denial"
+    ],
+    "upright": "Metelo puts down his shield and directs his attention toward the column. Ask what you've given that much energy to and whether it's a commitment you still choose.",
+    "reversed": "Devotion doesn't need to become a demand that consumes your choices."
+  },
+  "major-16-tower": {
+    "context": "Olivo's crown, celestial glow and small animal distinguish XVI from the collapsing tower common to other decks; its personal name comes from the deck's Renaissance sequence.",
+    "keywordsUp": [
+      "Reassessment",
+      "Change",
+      "Revelation"
+    ],
+    "keywordsRev": [
+      "Denial",
+      "Rigidity",
+      "Disruption"
+    ],
+    "upright": "The figure looks one way but extends an object in another direction under a brilliant light. Let new information interrupt your routine and consider whether your current approach needs changing.",
+    "reversed": "Ignoring what you've noticed won't make it any easier to adjust later."
+  },
+  "major-17-star": {
+    "context": "Ipeo has large wings and faces a branch bearing a human-like head, illustrating the fantastic combinations that distinguish this engraved Renaissance deck.",
+    "keywordsUp": [
+      "Hope",
+      "Imagination",
+      "Renewal"
+    ],
+    "keywordsRev": [
+      "Discouragement",
+      "Disconnection",
+      "Fantasy"
+    ],
+    "upright": "This robed figure approaches something strange with open hands. Give yourself permission to explore what inspires you, without needing to explain every part of it first.",
+    "reversed": "Hope needs space for practical choices as well as daydreams."
+  },
+  "major-18-moon": {
+    "context": "Lentulo stands at a pedestal with a flaming light, recalling ritual imagery; his name evokes the Roman Lentuli, though no specific historical episode is certain.",
+    "keywordsUp": [
+      "Intuition",
+      "Inquiry",
+      "Reflection"
+    ],
+    "keywordsRev": [
+      "Projection",
+      "Unease",
+      "Confusion"
+    ],
+    "upright": "The light stands close enough for Lentulo to examine it carefully. Give your intuitions the same attention, then decide what you know and what remains a possibility.",
+    "reversed": "A flicker of uncertainty doesn't have to become a certainty about what's hidden."
+  },
+  "major-19-sun": {
+    "context": "Sabino combines a crowned, armored portrait with finely engraved decorative motifs, reflecting the Renaissance interest in antique-looking rulers.",
+    "keywordsUp": [
+      "Clarity",
+      "Confidence",
+      "Joy"
+    ],
+    "keywordsRev": [
+      "Vanity",
+      "Comparison",
+      "Overexertion"
+    ],
+    "upright": "The crowned figure looks upward with a staff across his body. Let what brings you clarity or joy guide your choices instead of waiting for other people's approval.",
+    "reversed": "Confidence doesn't need to become a performance."
+  },
+  "major-20-judgement": {
+    "context": "Nenbroto invokes Nimrod, the Biblical mighty hunter traditionally associated with Babel, and this trump shows a figure near collapsing architecture.",
+    "keywordsUp": [
+      "Reckoning",
+      "Reflection",
+      "Change"
+    ],
+    "keywordsRev": [
+      "Regret",
+      "Denial",
+      "Resistance"
+    ],
+    "upright": "The figure recoils near a displaced architectural ornament. Notice when consequences ask you to reconsider a choice rather than repeat it.",
+    "reversed": "You can acknowledge a mistake without letting it define you."
+  },
+  "major-21-world": {
+    "context": "Nabuchodenasor names the Biblical Babylonian king Nebuchadnezzar; the armored figure sits before a blue orb with a winged creature.",
+    "keywordsUp": [
+      "Completion",
+      "Integration",
+      "Perspective"
+    ],
+    "keywordsRev": [
+      "Incompletion",
+      "Control",
+      "Disconnection"
+    ],
+    "upright": "The large orb behind him is a much wider space than the figure himself occupies. Consider how your experiences fit into a bigger picture and what cycle you're ready to complete.",
+    "reversed": "Having a complete picture doesn't require possessing or controlling every piece."
+  }
+}

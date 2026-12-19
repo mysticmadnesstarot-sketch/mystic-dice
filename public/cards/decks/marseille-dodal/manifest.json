@@ -667,7 +667,22 @@
    "shortLabel": "A",
    "image": "cards/wands-01-ace.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B01.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B01.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Spark",
+     "Initiative",
+     "Energy"
+    ],
+    "keywordsRev": [
+     "Hesitation",
+     "Restlessness",
+     "Delay"
+    ],
+    "upright": "That branch still has life in it, even though it's been cut. You have a little energy to work with, so put it somewhere you actually want to see grow.",
+    "reversed": "Are you waiting for a perfect moment or spending all your energy on getting ready?",
+    "context": "Unlike the regimented red batons on Dodal's numbered cards, this ace resembles a living branch, a striking example of the elaborate single suit signs in early playing cards."
+   }
   },
   {
    "id": "wands-02-two",
@@ -679,7 +694,22 @@
    "shortLabel": "II",
    "image": "cards/wands-02-two.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B02.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B02.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Choice",
+     "Partnership",
+     "Direction"
+    ],
+    "keywordsRev": [
+     "Indecision",
+     "Misalignment",
+     "Stagnation"
+    ],
+    "upright": "Two impulses meet in the middle without losing their own direction. What happens when your plans share energy rather than competing for it?",
+    "reversed": "If two desires keep pulling you apart, pick the one that's truly yours.",
+    "context": "The crossed batons distinguish this two from Dodal's uncrossed coins and cups, while mirrored plant ornaments fill the remaining space."
+   }
   },
   {
    "id": "wands-03-three",
@@ -691,7 +721,22 @@
    "shortLabel": "III",
    "image": "cards/wands-03-three.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B03.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B03.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Momentum",
+     "Experiment",
+     "Commitment"
+    ],
+    "keywordsRev": [
+     "Impatience",
+     "Diffusion",
+     "Uncertainty"
+    ],
+    "upright": "The third baton cuts right through the middle of the others. Give your idea a clear direction and see what changes when you actually act on it.",
+    "reversed": "Maybe you're adding more plans when what you need is one next step.",
+    "context": "Dodal's odd-numbered batons introduce a straight central stick among the crossed pairs, an economical way to keep closely related game cards recognizable."
+   }
   },
   {
    "id": "wands-04-four",
@@ -703,7 +748,22 @@
    "shortLabel": "IV",
    "image": "cards/wands-04-four.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B04.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B04.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Foundation",
+     "Cooperation",
+     "Stability"
+    ],
+    "keywordsRev": [
+     "Instability",
+     "Isolation",
+     "Tension"
+    ],
+    "upright": "The sticks lean together, forming a little structure around something that can grow. Give your efforts a place to land, and make room to enjoy what you've built.",
+    "reversed": "A foundation that only works when you're exhausted is worth rebuilding.",
+    "context": "The open ends of the four batons leave room for colorful plant ornament; this is decoration on a game card rather than a depicted celebration."
+   }
   },
   {
    "id": "wands-05-five",
@@ -715,7 +775,22 @@
    "shortLabel": "V",
    "image": "cards/wands-05-five.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B05.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B05.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Challenge",
+     "Friction",
+     "Practice"
+    ],
+    "keywordsRev": [
+     "Avoidance",
+     "Conflict",
+     "Overexertion"
+    ],
+    "upright": "There's more going on in this crossing, and the plants squeeze around it. A little friction can sharpen your skills, but you get to decide which challenges deserve your energy.",
+    "reversed": "Not every disagreement needs a winner, and not every obstacle is a challenge to take on.",
+    "context": "As on the three, the fifth baton runs through crossed pairs; the added rank tightens the center of the woodcut design."
+   }
   },
   {
    "id": "wands-06-six",
@@ -727,7 +802,22 @@
    "shortLabel": "VI",
    "image": "cards/wands-06-six.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B06.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B06.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Progress",
+     "Support",
+     "Coordination"
+    ],
+    "keywordsRev": [
+     "Dependence",
+     "Insecurity",
+     "Disconnection"
+    ],
+    "upright": "Six batons support a wider weave while the flowers retain a space of their own. Notice what works because people, habits, or ideas are working together.",
+    "reversed": "If your sense of progress depends on applause, revisit what success means to you.",
+    "context": "Dodal's six uses paired bundles and ornamental flowers rather than the famous mounted victor familiar from much later illustrated tarot decks."
+   }
   },
   {
    "id": "wands-07-seven",
@@ -739,7 +829,22 @@
    "shortLabel": "VII",
    "image": "cards/wands-07-seven.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B07.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B07.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Conviction",
+     "Boundaries",
+     "Persistence"
+    ],
+    "keywordsRev": [
+     "Defensiveness",
+     "Exhaustion",
+     "Retreat"
+    ],
+    "upright": "That one baton holds its line through a busy crossing. Your own direction doesn't have to disappear just because other energy surrounds it.",
+    "reversed": "Holding your ground isn't the same as refusing to move; check whether this stance still serves you.",
+    "context": "The seven retains the central baton of Dodal's other odd batons, framed by increasingly crowded crossed bundles."
+   }
   },
   {
    "id": "wands-08-eight",
@@ -751,7 +856,22 @@
    "shortLabel": "VIII",
    "image": "cards/wands-08-eight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B08.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B08.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Speed",
+     "Alignment",
+     "Movement"
+    ],
+    "keywordsRev": [
+     "Overload",
+     "Interruption",
+     "Scattered"
+    ],
+    "upright": "There's a lot of energy here moving along the same diagonal paths. Once your actions line up, progress may feel surprisingly natural.",
+    "reversed": "If everything is happening at once, slow down enough to notice where you're going.",
+    "context": "In the eight, the dense blue and white weave dominates the center while small blossoms occupy the exposed ends, typical of the increasingly packed Marseille batons."
+   }
   },
   {
    "id": "wands-09-nine",
@@ -763,7 +883,22 @@
    "shortLabel": "IX",
    "image": "cards/wands-09-nine.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B09.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B09.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Resilience",
+     "Focus",
+     "Discernment"
+    ],
+    "keywordsRev": [
+     "Weariness",
+     "Rigidity",
+     "Hypervigilance"
+    ],
+    "upright": "Even in this busy weave, one line remains distinct. Keep what matters in view without assuming that maintaining it means fighting every day.",
+    "reversed": "You can protect your energy by resting, too.",
+    "context": "Dodal keeps the central vertical baton visible even among the thick crossing of eight others, making the odd rank recognizable."
+   }
   },
   {
    "id": "wands-10-ten",
@@ -775,7 +910,22 @@
    "shortLabel": "X",
    "image": "cards/wands-10-ten.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B10.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B10.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Responsibility",
+     "Completion",
+     "Capacity"
+    ],
+    "keywordsRev": [
+     "Burden",
+     "Overcommitment",
+     "Release"
+    ],
+    "upright": "All those sticks have become one crowded structure, and little space remains between them. Consider which responsibilities support the life you're creating and which are simply taking up room.",
+    "reversed": "You don't have to carry everything just because you've managed it so far.",
+    "context": "The ten is the highest numeral card in this suit of the historical game, its tight interlacing filling much of the printed surface."
+   }
   },
   {
    "id": "wands-11-page",
@@ -787,7 +937,22 @@
    "shortLabel": "P",
    "image": "cards/wands-11-page.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B11.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B11.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Learning",
+     "Possibility"
+    ],
+    "keywordsRev": [
+     "Inexperience",
+     "Distraction",
+     "Hesitation"
+    ],
+    "upright": "The Page has a large living club in hand but hasn't gone anywhere yet. Explore that new interest without demanding mastery before you've even begun.",
+    "reversed": "Curiosity is useful, but collecting possibilities isn't quite the same as exploring one.",
+    "context": "The standing Page is the lowest of the four court ranks; the inscription down the side identifies this as one of Dodal's cards made for export."
+   }
   },
   {
    "id": "wands-12-knight",
@@ -799,7 +964,22 @@
    "shortLabel": "Kn",
    "image": "cards/wands-12-knight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B12.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B12.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Adventure",
+     "Drive",
+     "Courage"
+    ],
+    "keywordsRev": [
+     "Impulsiveness",
+     "Scattering",
+     "Impatience"
+    ],
+    "upright": "A horse and a hefty branch make quite the pair: the means to move and the energy to do something. Where would you take them if you weren't in a rush to prove yourself?",
+    "reversed": "An exciting direction isn't automatically a good one; give your enthusiasm a little guidance.",
+    "context": "The mounted Knight ranks between the Page and Queen, a court rank that distinguishes tarot from the familiar three court ranks of many modern playing cards."
+   }
   },
   {
    "id": "wands-13-queen",
@@ -811,7 +991,22 @@
    "shortLabel": "Q",
    "image": "cards/wands-13-queen.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B13.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B13.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Confidence",
+     "Warmth",
+     "Creativity"
+    ],
+    "keywordsRev": [
+     "Comparison",
+     "Insecurity",
+     "Depletion"
+    ],
+    "upright": "She can sit comfortably with that big, living source of energy in her hand. Take your creative power seriously without performing it for everyone else.",
+    "reversed": "If your fire is going out, ask what feeds it rather than trying to burn brighter for others.",
+    "context": "The crowned Queen holds a branching club like a staff of office, presenting the same suit sign as the lower courts in a different social rank."
+   }
   },
   {
    "id": "wands-14-king",
@@ -823,7 +1018,22 @@
    "shortLabel": "K",
    "image": "cards/wands-14-king.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B14.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_B14.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Leadership",
+     "Vision",
+     "Intention"
+    ],
+    "keywordsRev": [
+     "Domination",
+     "Stubbornness",
+     "Pressure"
+    ],
+    "upright": "He has both a place to sit and a tool for action. Give your energy a purpose, make your choices deliberately, and leave other people room to make theirs.",
+    "reversed": "Being in charge doesn't require controlling every little thing.",
+    "context": "Dodal's King carries a simple green club alongside extravagant royal dress, one of four seated kings at the top of the ordinary court ranks."
+   }
   },
   {
    "id": "cups-01-ace",
@@ -1241,7 +1451,22 @@
    "shortLabel": "A",
    "image": "cards/pentacles-01-ace.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D01.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D01.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Opportunity",
+     "Resources",
+     "Grounding"
+    ],
+    "keywordsRev": [
+     "Scarcity",
+     "Neglect",
+     "Delay"
+    ],
+    "upright": "One large coin has its own space among the leaves. Start with the resource in front of you, whether that's time, money, skill, or a little energy.",
+    "reversed": "An opportunity needs some care and action before it becomes something tangible.",
+    "context": "The decorated disc belongs to the Italian-derived suit of coins, or deniers in French, not to a suit originally named for the five-pointed star."
+   }
   },
   {
    "id": "pentacles-02-two",
@@ -1253,7 +1478,22 @@
    "shortLabel": "II",
    "image": "cards/pentacles-02-two.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D02.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D02.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Adaptability",
+     "Balance",
+     "Rhythm"
+    ],
+    "keywordsRev": [
+     "Overload",
+     "Disorganization",
+     "Imbalance"
+    ],
+    "upright": "The band loops between two coins without dropping either one. What rhythm would help you tend your different commitments without exhausting yourself?",
+    "reversed": "You can rearrange your priorities instead of trying to juggle a little faster.",
+    "context": "The winding band carries Dodal's name and identifies Lyon as the place of manufacture, a maker's signature tucked into the suit design."
+   }
   },
   {
    "id": "pentacles-03-three",
@@ -1265,7 +1505,22 @@
    "shortLabel": "III",
    "image": "cards/pentacles-03-three.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D03.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D03.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Skill",
+     "Collaboration",
+     "Growth"
+    ],
+    "keywordsRev": [
+     "Isolation",
+     "Disorganization",
+     "Inexperience"
+    ],
+    "upright": "Three coins grow out of different spaces in one connected design. Bring your skills together with the right resources or people and see what you can build.",
+    "reversed": "Working alone isn't always the only way to keep control of your creation.",
+    "context": "Dodal's three arranges coins within intertwined plant ornament; its imagery precedes the workshop and craftspeople of the better-known twentieth-century illustrated deck."
+   }
   },
   {
    "id": "pentacles-04-four",
@@ -1277,7 +1532,22 @@
    "shortLabel": "IV",
    "image": "cards/pentacles-04-four.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D04.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D04.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Security",
+     "Stability",
+     "Stewardship"
+    ],
+    "keywordsRev": [
+     "Possessiveness",
+     "Scarcity",
+     "Stagnation"
+    ],
+    "upright": "Four coins make a sturdy arrangement around a shield. Protect your resources and decide what enough looks like, without locking away everything you might enjoy.",
+    "reversed": "Security can become a cage when fear determines what you keep.",
+    "context": "A small shield sits among the four coins, adding heraldic ornament to this early French playing card."
+   }
   },
   {
    "id": "pentacles-05-five",
@@ -1289,7 +1559,22 @@
    "shortLabel": "V",
    "image": "cards/pentacles-05-five.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D05.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D05.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Support",
+     "Adjustment",
+     "Resourcefulness"
+    ],
+    "keywordsRev": [
+     "Isolation",
+     "Neglect",
+     "Insecurity"
+    ],
+    "upright": "There's something in the middle that both sides can gather around. If you feel stretched, look for the resource or connection that helps bring things back together.",
+    "reversed": "You don't have to pretend everything is fine before accepting help.",
+    "context": "The five's central coin interrupts the symmetry of the paired coins, while colored foliage connects the spaces between them."
+   }
   },
   {
    "id": "pentacles-06-six",
@@ -1301,7 +1586,22 @@
    "shortLabel": "VI",
    "image": "cards/pentacles-06-six.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D06.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D06.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Reciprocity",
+     "Sharing",
+     "Support"
+    ],
+    "keywordsRev": [
+     "Obligation",
+     "Unevenness",
+     "Dependence"
+    ],
+    "upright": "The coins have separate places inside a connected pattern. Consider how giving and receiving energy could feel fair rather than keeping a tally of every favor.",
+    "reversed": "Help given with strings attached may need a conversation about boundaries.",
+    "context": "This six arranges its discs in alternating positions, a decorative contrast to the parallel rows of many suited playing cards."
+   }
   },
   {
    "id": "pentacles-07-seven",
@@ -1313,7 +1613,22 @@
    "shortLabel": "VII",
    "image": "cards/pentacles-07-seven.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D07.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D07.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Patience",
+     "Investment",
+     "Evaluation"
+    ],
+    "keywordsRev": [
+     "Impatience",
+     "Neglect",
+     "Reassessment"
+    ],
+    "upright": "The coins occupy different stages of a little growing structure. Pause to see what your efforts are producing before deciding how much more energy to invest.",
+    "reversed": "Not every investment needs more time; sometimes changing course is the kindest thing you can do.",
+    "context": "The seven uses a small central branch to link upper and lower groupings of coins, a counting design rather than a picture of a farmer waiting for harvest."
+   }
   },
   {
    "id": "pentacles-08-eight",
@@ -1325,7 +1640,22 @@
    "shortLabel": "VIII",
    "image": "cards/pentacles-08-eight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D08.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D08.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Practice",
+     "Consistency",
+     "Craft"
+    ],
+    "keywordsRev": [
+     "Perfectionism",
+     "Repetition",
+     "Stagnation"
+    ],
+    "upright": "Each coin is a little variation on a repeated pattern. Let doing something consistently be part of the pleasure instead of judging every attempt by the finished result.",
+    "reversed": "Check whether repetition is sharpening your skills or simply keeping you busy.",
+    "context": "The repeated paired rows of discs clearly signal the eight, with patterned foliage filling the spaces instead of a portrayed artisan."
+   }
   },
   {
    "id": "pentacles-09-nine",
@@ -1337,7 +1667,22 @@
    "shortLabel": "IX",
    "image": "cards/pentacles-09-nine.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D09.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D09.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Independence",
+     "Enjoyment",
+     "Achievement"
+    ],
+    "keywordsRev": [
+     "Overwork",
+     "Dependence",
+     "Comparison"
+    ],
+    "upright": "One coin holds its own place within an abundant arrangement. Take a moment to enjoy what you've cultivated and consider which choices helped you get here.",
+    "reversed": "If accomplishment never feels like enough, perhaps it's time to define what enough means for you.",
+    "context": "The nine retains an elaborate central plant design and a single disc among the pairs, despite the increasingly crowded surface."
+   }
   },
   {
    "id": "pentacles-10-ten",
@@ -1349,7 +1694,22 @@
    "shortLabel": "X",
    "image": "cards/pentacles-10-ten.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D10.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D10.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Legacy",
+     "Continuity",
+     "Abundance"
+    ],
+    "keywordsRev": [
+     "Instability",
+     "Obligation",
+     "Disconnection"
+    ],
+    "upright": "The coins are spread through a whole connected design rather than gathered into one pile. What are you building that can nourish your future and the people you choose to share it with?",
+    "reversed": "Look at whether an inherited expectation supports the life you actually want.",
+    "context": "As the final numeral rank of the suit, the ten fills its woodcut with repeated coins linked by a cross-shaped plant ornament."
+   }
   },
   {
    "id": "pentacles-11-page",
@@ -1361,7 +1721,22 @@
    "shortLabel": "P",
    "image": "cards/pentacles-11-page.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D11.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D11.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Learning",
+     "Opportunity",
+     "Attention"
+    ],
+    "keywordsRev": [
+     "Distraction",
+     "Inexperience",
+     "Neglect"
+    ],
+    "upright": "The Page examines one coin while another waits below. Notice the opportunity you already have as well as the one that's catching your eye.",
+    "reversed": "You may be looking for the next resource before you've explored what is already available.",
+    "context": "Dodal's Page holds up a coin while another sits near his feet, a notable departure from the single visible suit disc on many other coin courts."
+   }
   },
   {
    "id": "pentacles-12-knight",
@@ -1373,7 +1748,22 @@
    "shortLabel": "Kn",
    "image": "cards/pentacles-12-knight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D12.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D12.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Steadiness",
+     "Effort",
+     "Commitment"
+    ],
+    "keywordsRev": [
+     "Stubbornness",
+     "Delay",
+     "Routine"
+    ],
+    "upright": "This rider doesn't need to race the other Knights; the coin is the focus of his journey. Make a practical plan and move at a pace you can actually sustain.",
+    "reversed": "Consistency is useful until a routine starts preventing you from trying anything different.",
+    "context": "A mounted court figure bears the coin suit sign above the horse, and the maker's export marking is printed below the scene."
+   }
   },
   {
    "id": "pentacles-13-queen",
@@ -1385,7 +1775,22 @@
    "shortLabel": "Q",
    "image": "cards/pentacles-13-queen.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D13.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D13.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Nurture",
+     "Resources",
+     "Comfort"
+    ],
+    "keywordsRev": [
+     "Self-neglect",
+     "Overgiving",
+     "Insecurity"
+    ],
+    "upright": "She gives her attention to the coin in her hand while sitting on a substantial seat. Care for the resources that support your everyday well-being, not just those you give to others.",
+    "reversed": "Your energy is a resource too, and you get to reserve some of it for yourself.",
+    "context": "The seated Queen displays a coin and holds a scepter, combining the suit's emblem with conventional signs of royal status."
+   }
   },
   {
    "id": "pentacles-14-king",
@@ -1397,7 +1802,22 @@
    "shortLabel": "K",
    "image": "cards/pentacles-14-king.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D14.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_D14.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Stewardship",
+     "Practicality",
+     "Security"
+    ],
+    "keywordsRev": [
+     "Control",
+     "Materialism",
+     "Inflexibility"
+    ],
+    "upright": "The King has his coin close to him and a place to sit with it. Consider how you can use what's available to support a satisfying life rather than collecting it for its own sake.",
+    "reversed": "Don't confuse the amount you possess with the amount of value you bring.",
+    "context": "The seated King holds the disc near his lap rather than raising it high; his elaborate clothing and title identify his court status."
+   }
   },
   {
    "id": "swords-01-ace",
@@ -1409,7 +1829,22 @@
    "shortLabel": "A",
    "image": "cards/swords-01-ace.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E01.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E01.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Clarity",
+     "Truth",
+     "Decision"
+    ],
+    "keywordsRev": [
+     "Confusion",
+     "Harshness",
+     "Uncertainty"
+    ],
+    "upright": "That sword reaches right through the crown, putting power and clear direction in the same image. Decide what deserves your attention, and use your words carefully once you've found it.",
+    "reversed": "A sharp insight can still hurt when it's delivered without care.",
+    "context": "The crown on the tip of the single sword evokes royal authority, familiar imagery in European cards long before modern occult readings of the suits."
+   }
   },
   {
    "id": "swords-02-two",
@@ -1421,7 +1856,22 @@
    "shortLabel": "II",
    "image": "cards/swords-02-two.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E02.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E02.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Pause",
+     "Balance",
+     "Reflection"
+    ],
+    "keywordsRev": [
+     "Indecision",
+     "Avoidance",
+     "Polarization"
+    ],
+    "upright": "The two blades leave a protected little space for a flower between them. You can hold two ideas in mind without immediately cutting one away.",
+    "reversed": "If thinking has become a way to avoid choosing, make one small decision and see how it feels.",
+    "context": "Dodal's curved swords frame ornament inside their oval rather than depicting a person poised between two choices, as later illustrated decks might."
+   }
   },
   {
    "id": "swords-03-three",
@@ -1433,7 +1883,22 @@
    "shortLabel": "III",
    "image": "cards/swords-03-three.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E03.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E03.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Truth",
+     "Separation",
+     "Insight"
+    ],
+    "keywordsRev": [
+     "Denial",
+     "Rumination",
+     "Resentment"
+    ],
+    "upright": "The central sword occupies a space that the two others left open. Sometimes an honest realization changes the balance of things, and you get to choose what to do with that truth.",
+    "reversed": "Give yourself time to process what you've learned instead of reopening the wound with the same thought.",
+    "context": "Like other odd Marseille swords, this card features a straight sword through a pair of curved blades; there is no pierced heart in this historical image."
+   }
   },
   {
    "id": "swords-04-four",
@@ -1445,7 +1910,22 @@
    "shortLabel": "IV",
    "image": "cards/swords-04-four.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E04.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E04.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Rest",
+     "Protection",
+     "Stillness"
+    ],
+    "keywordsRev": [
+     "Restlessness",
+     "Withdrawal",
+     "Overthinking"
+    ],
+    "upright": "The blades make a boundary around a living thing. Give your mind some protected space without feeling obligated to fill it with another problem.",
+    "reversed": "Rest can become avoidance if you never return to the things that matter.",
+    "context": "The four encloses a colorful plant within its curved paired blades, an ornamental design made to distinguish its rank during play."
+   }
   },
   {
    "id": "swords-05-five",
@@ -1457,7 +1937,22 @@
    "shortLabel": "V",
    "image": "cards/swords-05-five.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E05.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E05.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Conflict",
+     "Discernment",
+     "Resolve"
+    ],
+    "keywordsRev": [
+     "Hostility",
+     "Regret",
+     "Compromise"
+    ],
+    "upright": "One blade occupies the middle while the others surround it. Before defending your position, consider what is actually at stake and what a fair outcome might look like.",
+    "reversed": "Is it worth being right if everyone leaves feeling diminished?",
+    "context": "The fifth sword stands straight within four curved ones, using the same visual counting principle that guides the rest of Dodal's odd swords."
+   }
   },
   {
    "id": "swords-06-six",
@@ -1469,7 +1964,22 @@
    "shortLabel": "VI",
    "image": "cards/swords-06-six.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E06.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E06.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Transition",
+     "Peace",
+     "Adjustment"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Stagnation",
+     "Unease"
+    ],
+    "upright": "The flower has a little space to grow despite the blades curving around it. Find an opening that lets you move toward something more peaceful without expecting every issue to vanish first.",
+    "reversed": "You may be carrying an old argument into a place where it no longer belongs.",
+    "context": "The six leaves space for a small flowering stem within a growing enclosure of swords, a holdover from the suit's ornamental rather than narrative pip designs."
+   }
   },
   {
    "id": "swords-07-seven",
@@ -1481,7 +1991,22 @@
    "shortLabel": "VII",
    "image": "cards/swords-07-seven.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E07.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E07.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Strategy",
+     "Discretion",
+     "Independence"
+    ],
+    "keywordsRev": [
+     "Deception",
+     "Secrecy",
+     "Self-doubt"
+    ],
+    "upright": "There is a direct line through a complicated arrangement. Think about whether you need to share your entire plan or simply take a thoughtful next step.",
+    "reversed": "Privacy and dishonesty aren't the same thing; be clear with yourself about which you're practicing.",
+    "context": "In Dodal's seven, the straight red sword occupies the enclosed center, an odd-rank motif rather than a figure stealing weapons."
+   }
   },
   {
    "id": "swords-08-eight",
@@ -1493,7 +2018,22 @@
    "shortLabel": "VIII",
    "image": "cards/swords-08-eight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E08.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E08.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Boundaries",
+     "Awareness",
+     "Perspective"
+    ],
+    "keywordsRev": [
+     "Restriction",
+     "Release",
+     "Fear"
+    ],
+    "upright": "That little flower is surrounded, but it still has its own space. Look at which limits are real and which ones you might be able to rethink.",
+    "reversed": "You don't have to solve every problem at once to start giving yourself a little more room.",
+    "context": "A tiny flower remains visible within eight closely packed curved blades, illustrating how the Marseille design contracts its central ornament at higher ranks."
+   }
   },
   {
    "id": "swords-09-nine",
@@ -1505,7 +2045,22 @@
    "shortLabel": "IX",
    "image": "cards/swords-09-nine.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E09.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E09.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Anxiety",
+     "Reflection",
+     "Honesty"
+    ],
+    "keywordsRev": [
+     "Rumination",
+     "Relief",
+     "Perspective"
+    ],
+    "upright": "The central blade sits amid a whole crowd of others, much like one thought surrounded by a dozen worries. Give that thought a name and decide which parts deserve your attention.",
+    "reversed": "You can acknowledge a worry without letting it plan your whole day.",
+    "context": "The central sword in the nine remains distinct through the closely spaced curved blades; there is no human scene or bedroom in Dodal's nine."
+   }
   },
   {
    "id": "swords-10-ten",
@@ -1517,7 +2072,22 @@
    "shortLabel": "X",
    "image": "cards/swords-10-ten.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E10.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E10.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Ending",
+     "Release",
+     "Resolution"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Exhaustion",
+     "Repetition"
+    ],
+    "upright": "The center is crowded even by this suit's standards. Sometimes trying harder to think your way through a situation just produces another crossing; what can you put down now?",
+    "reversed": "An ending doesn't need to be relived until you find a perfect explanation for it.",
+    "context": "Unlike the earlier even swords with plant ornaments, this ten brings two straight swords across the interior of the curved blades."
+   }
   },
   {
    "id": "swords-11-page",
@@ -1529,7 +2099,22 @@
    "shortLabel": "P",
    "image": "cards/swords-11-page.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E11.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E11.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Inquiry",
+     "Communication",
+     "Alertness"
+    ],
+    "keywordsRev": [
+     "Gossip",
+     "Reactivity",
+     "Uncertainty"
+    ],
+    "upright": "The Page has a sword but also a stance that leaves room to look around. Ask a thoughtful question before drawing your conclusions.",
+    "reversed": "Being quick with words isn't quite the same as understanding what happened.",
+    "context": "Dodal's standing Page wears elaborate clothing appropriate to a court attendant and holds the sword as the badge of this suit."
+   }
   },
   {
    "id": "swords-12-knight",
@@ -1541,7 +2126,22 @@
    "shortLabel": "Kn",
    "image": "cards/swords-12-knight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E12.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E12.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Action",
+     "Directness",
+     "Focus"
+    ],
+    "keywordsRev": [
+     "Haste",
+     "Aggression",
+     "Bluntness"
+    ],
+    "upright": "This Knight has both movement and a blade already raised. If you have something important to say or do, bring intention to your approach instead of charging on instinct.",
+    "reversed": "A rushed conversation can create more work than a brief pause would have.",
+    "context": "The elevated status of the mounted Knight is made visible in armor, horse and sword; its export inscription survives beneath the figure."
+   }
   },
   {
    "id": "swords-13-queen",
@@ -1553,7 +2153,22 @@
    "shortLabel": "Q",
    "image": "cards/swords-13-queen.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E13.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E13.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Discernment",
+     "Boundaries",
+     "Honesty"
+    ],
+    "keywordsRev": [
+     "Judgment",
+     "Coldness",
+     "Bitterness"
+    ],
+    "upright": "She holds the sword close, not at a gallop. You can be direct and discerning while maintaining warmth and respect for yourself and others.",
+    "reversed": "Don't let a necessary boundary harden into a rule that nobody can get close to you.",
+    "context": "The Queen's upright sword serves as her recognizable suit sign, while her crown distinguishes her from the other female or male figures of the deck."
+   }
   },
   {
    "id": "swords-14-king",
@@ -1565,7 +2180,22 @@
    "shortLabel": "K",
    "image": "cards/swords-14-king.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E14.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_E14.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Judgment",
+     "Integrity",
+     "Authority"
+    ],
+    "keywordsRev": [
+     "Dogmatism",
+     "Manipulation",
+     "Rigidity"
+    ],
+    "upright": "His sword is ready, but he has the capacity to deliberate before using it. Make the best decision you can with the facts you have, while staying willing to learn more.",
+    "reversed": "Check whether your certainty comes from evidence or simply from wanting the last word.",
+    "context": "The seated King, identified by crown and title, presents the sword as an object of rank rather than a weapon in combat."
+   }
   }
  ],
  "about": {
