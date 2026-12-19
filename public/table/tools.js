@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=71';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=72';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -78,7 +78,7 @@ export const TABLE_TOOLS = [
     kind: 'deck',
     row: 'vintage',
     label: 'Sola Busca Tarot',
-    shortLabel: 'Sola Busca',
+    shortLabel: 'Sola Busca 1491',
     subtitle: 'Tarot · c. 1491',
     dimensionsMm: { width: 55, height: 97, depth: 26 },
     thumbUrl: '/cards/decks/sola-busca/back.webp',
@@ -90,7 +90,7 @@ export const TABLE_TOOLS = [
     kind: 'deck',
     row: 'vintage',
     label: 'Marseille Tarot',
-    shortLabel: 'Marseille',
+    shortLabel: 'Marseille 1701',
     subtitle: 'Tarot · c. 1701',
     dimensionsMm: { width: 62, height: 113, depth: 26 },
     thumbUrl: '/cards/decks/marseille-dodal/back.webp',
@@ -126,7 +126,7 @@ export const TABLE_TOOLS = [
     kind: 'deck',
     row: 'vintage',
     label: "Etteilla I: Livre de Thot",
-    shortLabel: 'Etteilla I',
+    shortLabel: 'Etteilla 1789',
     subtitle: 'Livre de Thot, c. 1789',
     dimensionsMm: { width: 70, height: 120, depth: 10 },
     thumbUrl: '/cards/decks/etteilla-i-1789/back.webp',
@@ -138,7 +138,7 @@ export const TABLE_TOOLS = [
     kind: 'deck',
     row: 'vintage',
     label: "Etteilla II: Livre de Thot",
-    shortLabel: 'Etteilla II',
+    shortLabel: 'Etteilla 1890',
     subtitle: 'Livre de Thot · 1890',
     dimensionsMm: { width: 70, height: 120, depth: 10 },
     thumbUrl: '/cards/decks/etteilla-ii-1890/back.webp',
@@ -150,7 +150,7 @@ export const TABLE_TOOLS = [
     kind: 'deck',
     row: 'vintage',
     label: "Etteilla III: Oracle des Dames",
-    shortLabel: 'Etteilla III',
+    shortLabel: 'Etteilla 1865',
     subtitle: 'Oracle des Dames · c. 1865',
     dimensionsMm: { width: 70, height: 120, depth: 10 },
     thumbUrl: '/cards/decks/etteilla-iii-1865/back.webp',

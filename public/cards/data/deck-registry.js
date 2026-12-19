@@ -42,7 +42,7 @@ export const DECK_CATALOG = [
   {
     id: 'marseille-dodal',
     label: 'Marseille Tarot',
-    shortLabel: 'Marseille',
+    shortLabel: 'Marseille 1701',
     subtitle: 'Jean Dodal · c. 1701 · Public Domain',
     fullName: 'Tarot de Marseille · Jean Dodal (Public Domain)',
     manifestUrl: `${DECKS_ROOT}marseille-dodal/manifest.json`,
@@ -78,7 +78,7 @@ export const DECK_CATALOG = [
   {
     id: 'sola-busca',
     label: 'Sola Busca Tarot',
-    shortLabel: 'Sola Busca',
+    shortLabel: 'Sola Busca 1491',
     subtitle: 'c. 1491 · Public Domain',
     fullName: 'Sola Busca Tarot (Public Domain)',
     manifestUrl: `${DECKS_ROOT}sola-busca/manifest.json`,
@@ -127,7 +127,7 @@ export const DECK_CATALOG = [
   {
     id: 'etteilla-i-1789',
     label: "Etteilla I: Livre de Thot",
-    shortLabel: 'Etteilla I',
+    shortLabel: 'Etteilla 1789',
     subtitle: 'c. 1789 · Public Domain',
     fullName: "Etteilla I: Livre de Thot (Public Domain)",
     manifestUrl: `${DECKS_ROOT}etteilla-i-1789/manifest.json`,
@@ -139,7 +139,7 @@ export const DECK_CATALOG = [
   {
     id: 'etteilla-ii-1890',
     label: "Etteilla II: Livre de Thot",
-    shortLabel: 'Etteilla II',
+    shortLabel: 'Etteilla 1890',
     subtitle: '1890 · Public Domain',
     fullName: "Etteilla II: Livre de Thot (Public Domain)",
     manifestUrl: `${DECKS_ROOT}etteilla-ii-1890/manifest.json`,
@@ -151,7 +151,7 @@ export const DECK_CATALOG = [
   {
     id: 'etteilla-iii-1865',
     label: "Etteilla III: Oracle des Dames",
-    shortLabel: 'Etteilla III',
+    shortLabel: 'Etteilla 1865',
     subtitle: 'c. 1865 · Public Domain',
     fullName: "Etteilla III: Oracle des Dames (Public Domain)",
     manifestUrl: `${DECKS_ROOT}etteilla-iii-1865/manifest.json`,
