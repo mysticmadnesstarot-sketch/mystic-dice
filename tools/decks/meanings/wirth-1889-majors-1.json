@@ -1,0 +1,167 @@
+{
+  "major-00-fool": {
+    "context": "Wirth follows Lévi's alphabetic order by marking this unnumbered wanderer with Shin, the next-to-last Hebrew letter, rather than beginning with Aleph.",
+    "keywordsUp": [
+      "Freedom",
+      "Exploration",
+      "Trust"
+    ],
+    "keywordsRev": [
+      "Distraction",
+      "Recklessness",
+      "Drift"
+    ],
+    "upright": "The Fool has his little bundle and walking staff, but the animal at his leg is pulling his attention elsewhere. Explore your own path without overlooking what is happening right beside you.",
+    "reversed": "Freedom feels different when you're running from something instead of moving toward something."
+  },
+  "major-01-magician": {
+    "context": "Wirth starts Lévi's sequence with Aleph and the traditional street performer, turning a familiar Marseille trump into an image for occult study.",
+    "keywordsUp": [
+      "Skill",
+      "Intention",
+      "Agency"
+    ],
+    "keywordsRev": [
+      "Manipulation",
+      "Distraction",
+      "Doubt"
+    ],
+    "upright": "The performer has his tools on the table and a wand ready in hand. Decide what you'd like to create with the energy and skills you already possess.",
+    "reversed": "You've got tools at your disposal; check whether you're using them or just talking about what they could do."
+  },
+  "major-02-high-priestess": {
+    "context": "The Papess keeps her book and priestly headdress, but Wirth's Hebrew letter Bet places this inherited figure within his nineteenth-century esoteric alphabet.",
+    "keywordsUp": [
+      "Intuition",
+      "Reflection",
+      "Knowledge"
+    ],
+    "keywordsRev": [
+      "Secrecy",
+      "Assumption",
+      "Disconnection"
+    ],
+    "upright": "A veil separates the seated figure from what's behind her, while the book gives her something concrete to consider. Take time to listen to your intuition, and balance it with what you know.",
+    "reversed": "Not everything hidden is meaningful, so allow yourself to ask questions rather than invent an answer."
+  },
+  "major-03-empress": {
+    "context": "Wirth adds wings and a crown of stars to the Empress, recalling the celestial woman of Christian visionary imagery rather than a purely earthly ruler.",
+    "keywordsUp": [
+      "Creativity",
+      "Care",
+      "Growth"
+    ],
+    "keywordsRev": [
+      "Depletion",
+      "Overgiving",
+      "Neglect"
+    ],
+    "upright": "The Empress holds both a shield and a scepter beneath her crown of stars. Give your creative energy the support and protection it needs, and don't forget to include yourself in that care.",
+    "reversed": "Being nurturing doesn't mean being available every minute of the day."
+  },
+  "major-04-emperor": {
+    "context": "The Emperor's orb, scepter and eagle shield are established signs of earthly sovereignty in European art; Wirth retains them alongside Dalet.",
+    "keywordsUp": [
+      "Structure",
+      "Leadership",
+      "Stability"
+    ],
+    "keywordsRev": [
+      "Control",
+      "Rigidity",
+      "Oppression"
+    ],
+    "upright": "The Emperor sits with the symbols of authority, but his posture is not rigid. Decide what structure supports your life without trying to dictate everyone else's choices.",
+    "reversed": "Rules are helpful when they're serving a purpose, not when they become a substitute for listening."
+  },
+  "major-05-hierophant": {
+    "context": "Wirth preserves the medieval Pope with a triple-barred cross and two attendants; his placement in Lévi's alphabet links inherited religious imagery with esoteric instruction.",
+    "keywordsUp": [
+      "Teaching",
+      "Tradition",
+      "Community"
+    ],
+    "keywordsRev": [
+      "Dogma",
+      "Conformity",
+      "Rebellion"
+    ],
+    "upright": "Two people receive a blessing from a figure in authority. Consider which teachers, rituals, and communities nourish your practice, and remember that you decide what to keep.",
+    "reversed": "A tradition doesn't become right for you simply because someone important told you to follow it."
+  },
+  "major-06-lovers": {
+    "context": "The third figure and winged archer preserve the older European motif of a person between competing attractions, rather than the later image of a solitary couple beneath an angel.",
+    "keywordsUp": [
+      "Choice",
+      "Desire",
+      "Alignment"
+    ],
+    "keywordsRev": [
+      "Indecision",
+      "Pressure",
+      "Misalignment"
+    ],
+    "upright": "The person stands between two figures while an arrow waits overhead. What would you choose if you could set aside the pressure to please everyone else?",
+    "reversed": "Don't mistake someone else's preference for your own heart's intention."
+  },
+  "major-07-chariot": {
+    "context": "The contrasting sphinxes exemplify Wirth's esoteric reworking of the old horse-drawn chariot; the starry canopy gives the scene a celestial dimension.",
+    "keywordsUp": [
+      "Direction",
+      "Will",
+      "Integration"
+    ],
+    "keywordsRev": [
+      "Division",
+      "Control",
+      "Haste"
+    ],
+    "upright": "Two creatures share one vehicle beneath the stars. Instead of trying to erase your competing impulses, give them a direction you can move toward together.",
+    "reversed": "You can change direction without losing the progress you've already made."
+  },
+  "major-11-justice": {
+    "context": "Wirth retains Justice at VIII, the Marseille ordering; the sword and scales are inherited attributes of the European personification of Justice.",
+    "keywordsUp": [
+      "Fairness",
+      "Accountability",
+      "Balance"
+    ],
+    "keywordsRev": [
+      "Bias",
+      "Avoidance",
+      "Rigidity"
+    ],
+    "upright": "The sword and scales offer two different tasks: weigh what's happening, then decide. Consider consequences fairly, including the impact your choices have on yourself.",
+    "reversed": "If the scales seem off, look for an assumption you've been treating as a fact."
+  },
+  "major-09-hermit": {
+    "context": "The lantern and staff are familiar attributes of the wandering Hermit, while Wirth adds the small serpent near his feet to the composition.",
+    "keywordsUp": [
+      "Wisdom",
+      "Solitude",
+      "Discernment"
+    ],
+    "keywordsRev": [
+      "Isolation",
+      "Withdrawal",
+      "Confusion"
+    ],
+    "upright": "The lantern lights a small space rather than the whole world, and the staff helps the Hermit continue. Give yourself enough quiet to discover the next step without demanding a complete map.",
+    "reversed": "Time alone should bring you closer to yourself, not make you afraid to reach out."
+  },
+  "major-10-wheel-of-fortune": {
+    "context": "Wirth replaces traditional Marseille wheel creatures with the sphinx and ascending and descending beings drawn from Lévi's interpretation of Egyptian-styled occult symbolism.",
+    "keywordsUp": [
+      "Cycles",
+      "Change",
+      "Adaptability"
+    ],
+    "keywordsRev": [
+      "Resistance",
+      "Disruption",
+      "Repetition"
+    ],
+    "upright": "The beings rise and fall around a shared wheel, with a sphinx at the top. Notice the pattern you're in and decide where your choices can influence what happens next.",
+    "reversed": "Not everything changes on your schedule, but you can still change how you respond."
+  }
+}

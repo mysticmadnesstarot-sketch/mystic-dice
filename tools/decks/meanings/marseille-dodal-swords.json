@@ -1,0 +1,212 @@
+{
+  "swords-01-ace": {
+    "context": "The crown on the tip of the single sword evokes royal authority, familiar imagery in European cards long before modern occult readings of the suits.",
+    "keywordsUp": [
+      "Clarity",
+      "Truth",
+      "Decision"
+    ],
+    "keywordsRev": [
+      "Confusion",
+      "Harshness",
+      "Uncertainty"
+    ],
+    "upright": "That sword reaches right through the crown, putting power and clear direction in the same image. Decide what deserves your attention, and use your words carefully once you've found it.",
+    "reversed": "A sharp insight can still hurt when it's delivered without care."
+  },
+  "swords-02-two": {
+    "context": "Dodal's curved swords frame ornament inside their oval rather than depicting a person poised between two choices, as later illustrated decks might.",
+    "keywordsUp": [
+      "Pause",
+      "Balance",
+      "Reflection"
+    ],
+    "keywordsRev": [
+      "Indecision",
+      "Avoidance",
+      "Polarization"
+    ],
+    "upright": "The two blades leave a protected little space for a flower between them. You can hold two ideas in mind without immediately cutting one away.",
+    "reversed": "If thinking has become a way to avoid choosing, make one small decision and see how it feels."
+  },
+  "swords-03-three": {
+    "context": "Like other odd Marseille swords, this card features a straight sword through a pair of curved blades; there is no pierced heart in this historical image.",
+    "keywordsUp": [
+      "Truth",
+      "Separation",
+      "Insight"
+    ],
+    "keywordsRev": [
+      "Denial",
+      "Rumination",
+      "Resentment"
+    ],
+    "upright": "The central sword occupies a space that the two others left open. Sometimes an honest realization changes the balance of things, and you get to choose what to do with that truth.",
+    "reversed": "Give yourself time to process what you've learned instead of reopening the wound with the same thought."
+  },
+  "swords-04-four": {
+    "context": "The four encloses a colorful plant within its curved paired blades, an ornamental design made to distinguish its rank during play.",
+    "keywordsUp": [
+      "Rest",
+      "Protection",
+      "Stillness"
+    ],
+    "keywordsRev": [
+      "Restlessness",
+      "Withdrawal",
+      "Overthinking"
+    ],
+    "upright": "The blades make a boundary around a living thing. Give your mind some protected space without feeling obligated to fill it with another problem.",
+    "reversed": "Rest can become avoidance if you never return to the things that matter."
+  },
+  "swords-05-five": {
+    "context": "The fifth sword stands straight within four curved ones, using the same visual counting principle that guides the rest of Dodal's odd swords.",
+    "keywordsUp": [
+      "Conflict",
+      "Discernment",
+      "Resolve"
+    ],
+    "keywordsRev": [
+      "Hostility",
+      "Regret",
+      "Compromise"
+    ],
+    "upright": "One blade occupies the middle while the others surround it. Before defending your position, consider what is actually at stake and what a fair outcome might look like.",
+    "reversed": "Is it worth being right if everyone leaves feeling diminished?"
+  },
+  "swords-06-six": {
+    "context": "The six leaves space for a small flowering stem within a growing enclosure of swords, a holdover from the suit's ornamental rather than narrative pip designs.",
+    "keywordsUp": [
+      "Transition",
+      "Peace",
+      "Adjustment"
+    ],
+    "keywordsRev": [
+      "Resistance",
+      "Stagnation",
+      "Unease"
+    ],
+    "upright": "The flower has a little space to grow despite the blades curving around it. Find an opening that lets you move toward something more peaceful without expecting every issue to vanish first.",
+    "reversed": "You may be carrying an old argument into a place where it no longer belongs."
+  },
+  "swords-07-seven": {
+    "context": "In Dodal's seven, the straight red sword occupies the enclosed center, an odd-rank motif rather than a figure stealing weapons.",
+    "keywordsUp": [
+      "Strategy",
+      "Discretion",
+      "Independence"
+    ],
+    "keywordsRev": [
+      "Deception",
+      "Secrecy",
+      "Self-doubt"
+    ],
+    "upright": "There is a direct line through a complicated arrangement. Think about whether you need to share your entire plan or simply take a thoughtful next step.",
+    "reversed": "Privacy and dishonesty aren't the same thing; be clear with yourself about which you're practicing."
+  },
+  "swords-08-eight": {
+    "context": "A tiny flower remains visible within eight closely packed curved blades, illustrating how the Marseille design contracts its central ornament at higher ranks.",
+    "keywordsUp": [
+      "Boundaries",
+      "Awareness",
+      "Perspective"
+    ],
+    "keywordsRev": [
+      "Restriction",
+      "Release",
+      "Fear"
+    ],
+    "upright": "That little flower is surrounded, but it still has its own space. Look at which limits are real and which ones you might be able to rethink.",
+    "reversed": "You don't have to solve every problem at once to start giving yourself a little more room."
+  },
+  "swords-09-nine": {
+    "context": "The central sword in the nine remains distinct through the closely spaced curved blades; there is no human scene or bedroom in Dodal's nine.",
+    "keywordsUp": [
+      "Anxiety",
+      "Reflection",
+      "Honesty"
+    ],
+    "keywordsRev": [
+      "Rumination",
+      "Relief",
+      "Perspective"
+    ],
+    "upright": "The central blade sits amid a whole crowd of others, much like one thought surrounded by a dozen worries. Give that thought a name and decide which parts deserve your attention.",
+    "reversed": "You can acknowledge a worry without letting it plan your whole day."
+  },
+  "swords-10-ten": {
+    "context": "Unlike the earlier even swords with plant ornaments, this ten brings two straight swords across the interior of the curved blades.",
+    "keywordsUp": [
+      "Ending",
+      "Release",
+      "Resolution"
+    ],
+    "keywordsRev": [
+      "Resistance",
+      "Exhaustion",
+      "Repetition"
+    ],
+    "upright": "The center is crowded even by this suit's standards. Sometimes trying harder to think your way through a situation just produces another crossing; what can you put down now?",
+    "reversed": "An ending doesn't need to be relived until you find a perfect explanation for it."
+  },
+  "swords-11-page": {
+    "context": "Dodal's standing Page wears elaborate clothing appropriate to a court attendant and holds the sword as the badge of this suit.",
+    "keywordsUp": [
+      "Inquiry",
+      "Communication",
+      "Alertness"
+    ],
+    "keywordsRev": [
+      "Gossip",
+      "Reactivity",
+      "Uncertainty"
+    ],
+    "upright": "The Page has a sword but also a stance that leaves room to look around. Ask a thoughtful question before drawing your conclusions.",
+    "reversed": "Being quick with words isn't quite the same as understanding what happened."
+  },
+  "swords-12-knight": {
+    "context": "The elevated status of the mounted Knight is made visible in armor, horse and sword; its export inscription survives beneath the figure.",
+    "keywordsUp": [
+      "Action",
+      "Directness",
+      "Focus"
+    ],
+    "keywordsRev": [
+      "Haste",
+      "Aggression",
+      "Bluntness"
+    ],
+    "upright": "This Knight has both movement and a blade already raised. If you have something important to say or do, bring intention to your approach instead of charging on instinct.",
+    "reversed": "A rushed conversation can create more work than a brief pause would have."
+  },
+  "swords-13-queen": {
+    "context": "The Queen's upright sword serves as her recognizable suit sign, while her crown distinguishes her from the other female or male figures of the deck.",
+    "keywordsUp": [
+      "Discernment",
+      "Boundaries",
+      "Honesty"
+    ],
+    "keywordsRev": [
+      "Judgment",
+      "Coldness",
+      "Bitterness"
+    ],
+    "upright": "She holds the sword close, not at a gallop. You can be direct and discerning while maintaining warmth and respect for yourself and others.",
+    "reversed": "Don't let a necessary boundary harden into a rule that nobody can get close to you."
+  },
+  "swords-14-king": {
+    "context": "The seated King, identified by crown and title, presents the sword as an object of rank rather than a weapon in combat.",
+    "keywordsUp": [
+      "Judgment",
+      "Integrity",
+      "Authority"
+    ],
+    "keywordsRev": [
+      "Dogmatism",
+      "Manipulation",
+      "Rigidity"
+    ],
+    "upright": "His sword is ready, but he has the capacity to deliberate before using it. Make the best decision you can with the facts you have, while staying willing to learn more.",
+    "reversed": "Check whether your certainty comes from evidence or simply from wanting the last word."
+  }
+}

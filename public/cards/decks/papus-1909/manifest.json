@@ -29,7 +29,22 @@
    "shortLabel": "I",
    "image": "cards/major-01-magician.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_01-bateleur-magician.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_01-bateleur-magician.png",
+   "meaning": {
+    "keywordsUp": [
+     "Intention",
+     "Potential",
+     "Skill"
+    ],
+    "keywordsRev": [
+     "Distraction",
+     "Doubt",
+     "Manipulation"
+    ],
+    "upright": "The figure stands at a table with tools, and the loop above suggests energy without a simple ending. Choose what you'll do with the resources you've got, then give your intention a practical direction.",
+    "reversed": "A lot of potential can remain untapped if you never choose where to put it.",
+    "context": "Papus's 1909 Magician pairs Aleph with the idea of a first principle and includes an infinity sign above the Egyptian-styled figure, presenting tarot as a system of correspondences."
+   }
   },
   {
    "id": "major-02-high-priestess",
@@ -41,7 +56,22 @@
    "shortLabel": "II",
    "image": "cards/major-02-high-priestess.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_02-papesse-high-priestess.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_02-papesse-high-priestess.png",
+   "meaning": {
+    "keywordsUp": [
+     "Intuition",
+     "Receptivity",
+     "Learning"
+    ],
+    "keywordsRev": [
+     "Assumption",
+     "Secrecy",
+     "Disconnection"
+    ],
+    "upright": "The seated figure rests with a book beneath a lunar headdress. Give yourself time to reflect and listen before deciding what the information in front of you means.",
+    "reversed": "A feeling can be a useful starting point without having to be the final answer.",
+    "context": "Papus prints the Moon beside the Papess and relates her to divine substance, air and motherhood in his own early twentieth-century esoteric system."
+   }
   },
   {
    "id": "major-03-empress",
@@ -53,7 +83,22 @@
    "shortLabel": "III",
    "image": "cards/major-03-empress.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_03-imperatrice-empress.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_03-imperatrice-empress.png",
+   "meaning": {
+    "keywordsUp": [
+     "Creation",
+     "Nurture",
+     "Growth"
+    ],
+    "keywordsRev": [
+     "Depletion",
+     "Neglect",
+     "Overgiving"
+    ],
+    "upright": "The Empress carries a shield and wand beneath her crown of stars. Give your creative energy protection and a place to grow, whether that's a relationship, a project or your own practice.",
+    "reversed": "You may need to care for yourself as deliberately as you care for the things you're creating.",
+    "context": "Venus and a triangle accompany the winged Empress; Papus explicitly associates the image with generation and natural divine power."
+   }
   },
   {
    "id": "major-04-emperor",
@@ -65,7 +110,22 @@
    "shortLabel": "IV",
    "image": "cards/major-04-emperor.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_04-empereur-emperor.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_04-empereur-emperor.png",
+   "meaning": {
+    "keywordsUp": [
+     "Structure",
+     "Authority",
+     "Protection"
+    ],
+    "keywordsRev": [
+     "Rigidity",
+     "Control",
+     "Pressure"
+    ],
+    "upright": "The ruler stands with a staff beside a throne-like seat, suggesting both action and a foundation. Make choices that help you feel supported without needing to control every outcome.",
+    "reversed": "If a rule exists only because it's always been there, you can question it.",
+    "context": "The square and Jupiter glyph appear beside the Egyptian-styled ruler; Papus links his fourth trump to form, authority and protection."
+   }
   },
   {
    "id": "major-05-hierophant",
@@ -77,7 +137,22 @@
    "shortLabel": "V",
    "image": "cards/major-05-hierophant.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_05-pape-pope.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_05-pape-pope.png",
+   "meaning": {
+    "keywordsUp": [
+     "Guidance",
+     "Tradition",
+     "Connection"
+    ],
+    "keywordsRev": [
+     "Dogma",
+     "Conformity",
+     "Disillusionment"
+    ],
+    "upright": "The kneeling figure approaches a seated teacher, an invitation to consider where you look for spiritual guidance. Decide which teachings support your own understanding rather than treating authority as an answer in itself.",
+    "reversed": "You can respect a teacher without adopting every belief they hold.",
+    "context": "Papus pairs the Pope with Aries and a five-pointed star, and groups the image with religion and the occult concept of universal magnetism."
+   }
   },
   {
    "id": "major-06-lovers",
@@ -89,7 +164,22 @@
    "shortLabel": "VI",
    "image": "cards/major-06-lovers.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_06-amoureux-lover.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_06-amoureux-lover.png",
+   "meaning": {
+    "keywordsUp": [
+     "Choice",
+     "Desire",
+     "Freedom"
+    ],
+    "keywordsRev": [
+     "Indecision",
+     "Pressure",
+     "Conflict"
+    ],
+    "upright": "A central person stands between two others beneath a winged archer. Give yourself permission to choose what feels aligned with your values, not simply what others expect of you.",
+    "reversed": "Check whether a choice is really yours before saying yes.",
+    "context": "The six-pointed star and Taurus glyph accompany the choosing figure; the text includes both creation and liberty, making freedom part of Papus's interpretation."
+   }
   },
   {
    "id": "major-07-chariot",
@@ -101,7 +191,22 @@
    "shortLabel": "VII",
    "image": "cards/major-07-chariot.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_07-chariot.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_07-chariot.png",
+   "meaning": {
+    "keywordsUp": [
+     "Direction",
+     "Integration",
+     "Will"
+    ],
+    "keywordsRev": [
+     "Division",
+     "Haste",
+     "Control"
+    ],
+    "upright": "Different creatures stand before one chariot, while the crowned figure holds a staff above them. Your competing impulses can have different voices and still work toward a shared goal.",
+    "reversed": "Trying to force everything into alignment may be creating the very resistance you're feeling.",
+    "context": "Papus assigns Gemini to the seventh trump and uses two contrasting sphinxes under a canopy, continuing a French occult tradition of Egyptian-styled chariots."
+   }
   },
   {
    "id": "major-11-justice",
@@ -113,7 +218,22 @@
    "shortLabel": "VIII",
    "image": "cards/major-11-justice.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_08-justice.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_08-justice.png",
+   "meaning": {
+    "keywordsUp": [
+     "Balance",
+     "Fairness",
+     "Accountability"
+    ],
+    "keywordsRev": [
+     "Bias",
+     "Avoidance",
+     "Unfairness"
+    ],
+    "upright": "The seated figure holds scales and a blade in separate hands. Weigh the situation honestly and then choose a response that takes both your needs and others' into account.",
+    "reversed": "A fair decision may require looking again at what you've left out of the calculation.",
+    "context": "Justice is VIII in Papus, with Cancer beside the image and captions about equilibrium and distribution rather than the widely used later Libra association."
+   }
   },
   {
    "id": "major-09-hermit",
@@ -125,7 +245,22 @@
    "shortLabel": "IX",
    "image": "cards/major-09-hermit.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_09-hermite-hermit.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_09-hermite-hermit.png",
+   "meaning": {
+    "keywordsUp": [
+     "Reflection",
+     "Guidance",
+     "Prudence"
+    ],
+    "keywordsRev": [
+     "Isolation",
+     "Hesitation",
+     "Withdrawal"
+    ],
+    "upright": "The cloaked traveler keeps the light close rather than illuminating the whole landscape. You can trust yourself to move thoughtfully with the understanding available to you now.",
+    "reversed": "Quiet is useful, but hiding from a decision can leave you circling the same question.",
+    "context": "Papus places Leo beside his Hermit and labels the ninth trump with initiation, prudence and protective spirits, an unusual combination for readers accustomed to later correspondences."
+   }
   },
   {
    "id": "major-10-wheel-of-fortune",
@@ -137,7 +272,22 @@
    "shortLabel": "X",
    "image": "cards/major-10-wheel-of-fortune.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_10-roue-de-fortune-wheel-of-fortune.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_10-roue-de-fortune-wheel-of-fortune.png",
+   "meaning": {
+    "keywordsUp": [
+     "Cycles",
+     "Adjustment",
+     "Opportunity"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Repetition",
+     "Instability"
+    ],
+    "upright": "The figures travel around a wheel supported by its central axis. Pay attention to which parts of a changing situation you can influence and which parts need room to turn.",
+    "reversed": "You can't keep a wheel steady by hanging onto the same spoke forever.",
+    "context": "The Virgo glyph stands beside an Egyptian-styled wheel with two entwined forms beneath; Papus links the card to order and fortune."
+   }
   },
   {
    "id": "major-08-strength",
@@ -149,7 +299,22 @@
    "shortLabel": "XI",
    "image": "cards/major-08-strength.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_11-force-strength.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_11-force-strength.png",
+   "meaning": {
+    "keywordsUp": [
+     "Courage",
+     "Compassion",
+     "Resolve"
+    ],
+    "keywordsRev": [
+     "Force",
+     "Suppression",
+     "Self-doubt"
+    ],
+    "upright": "The woman engages directly with the lion beneath the infinity sign. Work with your intense energy rather than treating every strong feeling as something to overpower.",
+    "reversed": "Pushing harder isn't the only way to demonstrate strength.",
+    "context": "Papus numbers Strength XI and pairs it with Mars, explicitly distinguishing spiritual, moral and human strength in his printed captions."
+   }
   },
   {
    "id": "major-12-hanged-man",
@@ -161,7 +326,22 @@
    "shortLabel": "XII",
    "image": "cards/major-12-hanged-man.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_12-pendu-hanged-man.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_12-pendu-hanged-man.png",
+   "meaning": {
+    "keywordsUp": [
+     "Perspective",
+     "Pause",
+     "Sacrifice"
+    ],
+    "keywordsRev": [
+     "Martyrdom",
+     "Stagnation",
+     "Resistance"
+    ],
+    "upright": "The figure's whole view has been inverted and his hands are out of the way. Take time to consider what you're willing to give up and what fresh perspective it might create.",
+    "reversed": "A sacrifice that serves no chosen purpose deserves to be reconsidered.",
+    "context": "The image retains the traditional suspended figure, but Libra and captions distinguishing moral and physical sacrifice frame it in Papus's own system."
+   }
   },
   {
    "id": "major-13-death",
@@ -173,7 +353,22 @@
    "shortLabel": "XIII",
    "image": "cards/major-13-death.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_13-sans-nom-without-a-name.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_13-sans-nom-without-a-name.png",
+   "meaning": {
+    "keywordsUp": [
+     "Release",
+     "Transformation",
+     "Renewal"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Attachment",
+     "Stalling"
+    ],
+    "upright": "The skeleton works with a scythe, clearing material rather than simply standing still. Consider what you're ready to release and what new life that change might make room for.",
+    "reversed": "Not every ending demands that you hold onto the pieces.",
+    "context": "Papus marks Death as one of the mother letters of the Hebrew alphabet and describes death alongside renewal and the transformation of forces."
+   }
   },
   {
    "id": "major-14-temperance",
@@ -185,7 +380,22 @@
    "shortLabel": "XIV",
    "image": "cards/major-14-temperance.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_14-temperance.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_14-temperance.png",
+   "meaning": {
+    "keywordsUp": [
+     "Harmony",
+     "Integration",
+     "Moderation"
+    ],
+    "keywordsRev": [
+     "Imbalance",
+     "Excess",
+     "Impatience"
+    ],
+    "upright": "One vessel empties into the other as the figure carefully directs the flow. Find a rhythm that lets different needs share your energy rather than fighting over it.",
+    "reversed": "If you are perpetually pouring more into one area, consider redistributing some of that care.",
+    "context": "Scorpio accompanies this Egyptian-styled water-pourer, and Papus associates the card with bringing different natures into harmony."
+   }
   },
   {
    "id": "major-15-devil",
@@ -197,7 +407,22 @@
    "shortLabel": "XV",
    "image": "cards/major-15-devil.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_15-diable-devil.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_15-diable-devil.png",
+   "meaning": {
+    "keywordsUp": [
+     "Attachment",
+     "Desire",
+     "Awareness"
+    ],
+    "keywordsRev": [
+     "Compulsion",
+     "Release",
+     "Denial"
+    ],
+    "upright": "Two figures stand tethered beneath a winged being perched above them. Take a closer look at what holds you in place and decide which connections still feel freely chosen.",
+    "reversed": "Loosening a bond can begin with noticing it instead of condemning yourself for it.",
+    "context": "Sagittarius appears beside the Devil, and Papus explicitly includes destiny and psychic life among the captions around the image."
+   }
   },
   {
    "id": "major-16-tower",
@@ -209,7 +434,22 @@
    "shortLabel": "XVI",
    "image": "cards/major-16-tower.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_16-maison-dieu-tower.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_16-maison-dieu-tower.png",
+   "meaning": {
+    "keywordsUp": [
+     "Disruption",
+     "Revelation",
+     "Reconstruction"
+    ],
+    "keywordsRev": [
+     "Denial",
+     "Instability",
+     "Resistance"
+    ],
+    "upright": "Lightning strikes the tower and debris collects at its base. When something you relied on shifts, think about what foundation would better support you next time.",
+    "reversed": "Keeping a broken structure standing isn't necessarily the safest or most satisfying use of your energy.",
+    "context": "Papus pairs the House of God with Capricorn and prints a series of concepts about disrupted balance and destruction beneath the lightning-struck tower."
+   }
   },
   {
    "id": "major-17-star",
@@ -221,7 +461,22 @@
    "shortLabel": "XVII",
    "image": "cards/major-17-star.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_17-etoile-star.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_17-etoile-star.png",
+   "meaning": {
+    "keywordsUp": [
+     "Renewal",
+     "Hope",
+     "Nourishment"
+    ],
+    "keywordsRev": [
+     "Depletion",
+     "Discouragement",
+     "Neglect"
+    ],
+    "upright": "The figure pours from two vessels beneath the stars, directing energy toward the surrounding landscape. Tend whatever brings you a little hope and allow its effects to grow at their own pace.",
+    "reversed": "If you're constantly giving energy away, save some for rebuilding your own.",
+    "context": "Mercury stands beside the kneeling figure; Papus's printed meanings emphasize nature and fecundity, a distinctive historical association of this card with fertility and natural forces."
+   }
   },
   {
    "id": "major-18-moon",
@@ -233,7 +488,22 @@
    "shortLabel": "XVIII",
    "image": "cards/major-18-moon.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_18-lune-moon.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_18-lune-moon.png",
+   "meaning": {
+    "keywordsUp": [
+     "Intuition",
+     "Uncertainty",
+     "Reflection"
+    ],
+    "keywordsRev": [
+     "Projection",
+     "Anxiety",
+     "Confusion"
+    ],
+    "upright": "Two animals face the strange light between the towers. Notice what's stirring beneath your surface awareness, but don't assume an uneasy feeling tells you another person's motives.",
+    "reversed": "Check your fears against what you actually know before deciding how to act.",
+    "context": "Papus assigns Aquarius to the Moon and prints occult forces and concealed opponents in the captions, reflecting his era's esoteric emphasis on unseen influences."
+   }
   },
   {
    "id": "major-19-sun",
@@ -245,7 +515,22 @@
    "shortLabel": "XIX",
    "image": "cards/major-19-sun.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_19-soleil-sun.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_19-soleil-sun.png",
+   "meaning": {
+    "keywordsUp": [
+     "Joy",
+     "Illumination",
+     "Connection"
+    ],
+    "keywordsRev": [
+     "Discouragement",
+     "Comparison",
+     "Overexposure"
+    ],
+    "upright": "The two figures meet beneath the radiant sun against a low wall. Let yourself enjoy an honest connection and notice what feels clear and nourishing now.",
+    "reversed": "You aren't obligated to be cheerful for other people when you need a little shade.",
+    "context": "The Sun is paired with Pisces in Papus's scheme and described with the ideas of light, philosophical gold and fruitful truth."
+   }
   },
   {
    "id": "major-20-judgement",
@@ -257,7 +542,22 @@
    "shortLabel": "XX",
    "image": "cards/major-20-judgement.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_20-jugement-judgement.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_20-jugement-judgement.png",
+   "meaning": {
+    "keywordsUp": [
+     "Awakening",
+     "Renewal",
+     "Reflection"
+    ],
+    "keywordsRev": [
+     "Regret",
+     "Self-judgment",
+     "Avoidance"
+    ],
+    "upright": "A figure rises while the sky bursts with light above the scene. Pay attention to what is calling for a different response from you, and let yourself grow without needing to condemn your past.",
+    "reversed": "You can start again without first proving that you deserve another chance.",
+    "context": "Saturn accompanies the resurrection scene in this deck; the captions interpret it through spiritual awakening, renewal and a change of situation."
+   }
   },
   {
    "id": "major-21-world",
@@ -269,7 +569,22 @@
    "shortLabel": "XXI",
    "image": "cards/major-21-world.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_21-monde-world.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_21-monde-world.png",
+   "meaning": {
+    "keywordsUp": [
+     "Completion",
+     "Integration",
+     "Fulfillment"
+    ],
+    "keywordsRev": [
+     "Perfectionism",
+     "Incompletion",
+     "Disconnection"
+    ],
+    "upright": "The central figure stands inside an oval framed by four beings. Recognize the different parts of yourself that have come together, and give the cycle its moment of completion.",
+    "reversed": "You needn't take every unfinished detail into the next chapter.",
+    "context": "Papus labels the World either XXI or XXII, gives it Tav and the solar sign, and connects it to the alchemical idea of the completed Great Work."
+   }
   },
   {
    "id": "major-00-fool",
@@ -281,7 +596,22 @@
    "shortLabel": "0",
    "image": "cards/major-00-fool.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_22-mat-fool.png"
+   "source": "https://commons.wikimedia.org/wiki/File:Papus_Atout_22-mat-fool.png",
+   "meaning": {
+    "keywordsUp": [
+     "Freedom",
+     "Exploration",
+     "Openness"
+    ],
+    "keywordsRev": [
+     "Recklessness",
+     "Disconnection",
+     "Avoidance"
+    ],
+    "upright": "The traveler carries a small bundle while an animal tugs at his clothing. Follow your curiosity while keeping enough awareness to respond to what is happening around you.",
+    "reversed": "If the urge to leave is strong, ask whether you're beginning something or escaping a conversation with yourself.",
+    "context": "Papus prints zero or XXI on this figure and marks Shin as a mother letter; the alternative numbering reflects the Fool's flexible place in the French occult sequence."
+   }
   }
  ],
  "about": {

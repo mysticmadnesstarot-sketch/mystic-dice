@@ -1,0 +1,212 @@
+{
+  "pentacles-01-ace": {
+    "context": "The ace's large shield-like centerpiece is surrounded by an inscription and winged children; its motto is part of the deck's unusual emblematic design.",
+    "keywordsUp": [
+      "Opportunity",
+      "Value",
+      "Intention"
+    ],
+    "keywordsRev": [
+      "Scarcity",
+      "Neglect",
+      "Delay"
+    ],
+    "upright": "The little figures give their attention to one substantial centerpiece. Recognize what you have to work with and choose where to invest your time and energy.",
+    "reversed": "An opportunity can sit untouched if you're waiting for something bigger to arrive."
+  },
+  "pentacles-02-two": {
+    "context": "The two coin signs are treated as portrait medallions framed by wreaths, recalling the ancient coins that Renaissance collectors prized.",
+    "keywordsUp": [
+      "Balance",
+      "Exchange",
+      "Adaptability"
+    ],
+    "keywordsRev": [
+      "Imbalance",
+      "Overcommitment",
+      "Division"
+    ],
+    "upright": "The portraits remain distinct within a connected arrangement. Give different areas of your life their own importance without making them compete for the same attention every moment.",
+    "reversed": "You can change your priorities without abandoning either part of your life."
+  },
+  "pentacles-03-three": {
+    "context": "A small winged figure supports three ornamental discs above its head, mixing the numeral suit sign with the classical putto motif.",
+    "keywordsUp": [
+      "Cooperation",
+      "Skill",
+      "Building"
+    ],
+    "keywordsRev": [
+      "Strain",
+      "Isolation",
+      "Disorganization"
+    ],
+    "upright": "The little figure is supporting a substantial object made of several pieces. Work with your skills and other people's contributions instead of making yourself responsible for everything.",
+    "reversed": "A project can become stronger when you ask for another pair of hands."
+  },
+  "pentacles-04-four": {
+    "context": "A youthful figure bears three coins in a vessel and holds another, anticipating the possession-oriented imagery Smith would use in the Waite-Smith Four of Pentacles.",
+    "keywordsUp": [
+      "Security",
+      "Stewardship",
+      "Boundaries"
+    ],
+    "keywordsRev": [
+      "Clinging",
+      "Scarcity",
+      "Control"
+    ],
+    "upright": "The figure has gathered the discs into several places and holds one close. Decide what you're keeping for a reason and what you're keeping because you fear letting it go.",
+    "reversed": "Protecting resources is useful; protecting them at the expense of living is something else."
+  },
+  "pentacles-05-five": {
+    "context": "The winged figure and suspended discs combine coins with the fantastic imagery of Renaissance engravings, rather than a conventional scene of poverty.",
+    "keywordsUp": [
+      "Resourcefulness",
+      "Adjustment",
+      "Support"
+    ],
+    "keywordsRev": [
+      "Isolation",
+      "Insecurity",
+      "Neglect"
+    ],
+    "upright": "The figure is bent toward the ground with resources around them at different levels. Look beyond the obvious place for what might support you right now.",
+    "reversed": "If you feel unsupported, try asking for assistance rather than assuming it isn't available."
+  },
+  "pentacles-06-six": {
+    "context": "Coins are stacked above a kneeling figure at a work surface, a picture of practical activity rare among early tarot numeral cards.",
+    "keywordsUp": [
+      "Effort",
+      "Exchange",
+      "Support"
+    ],
+    "keywordsRev": [
+      "Overgiving",
+      "Unevenness",
+      "Dependence"
+    ],
+    "upright": "The person attends to a task beneath a substantial stack of discs. Think about how your work and resources can support a fair exchange without wearing you out.",
+    "reversed": "Consider whether the effort you're putting in is being reciprocated or taken for granted."
+  },
+  "pentacles-07-seven": {
+    "context": "The seven coins are arranged within a large ornamented vessel while a figure works at its base; the bird echoes the deck's recurring fantastic accents.",
+    "keywordsUp": [
+      "Patience",
+      "Investment",
+      "Cultivation"
+    ],
+    "keywordsRev": [
+      "Impatience",
+      "Neglect",
+      "Reassessment"
+    ],
+    "upright": "Someone is tending the structure rather than just admiring the coins it holds. Take time to assess how your investment is developing and whether it still deserves your care.",
+    "reversed": "There's no need to keep investing in something merely because you've spent time on it already."
+  },
+  "pentacles-08-eight": {
+    "context": "The tightly woven basket of discs is set beside a skull, recalling the Renaissance juxtaposition of material goods and reminders of mortality.",
+    "keywordsUp": [
+      "Craft",
+      "Consistency",
+      "Perspective"
+    ],
+    "keywordsRev": [
+      "Perfectionism",
+      "Overwork",
+      "Stagnation"
+    ],
+    "upright": "The basket holds the product of repeated efforts, but the skull nearby offers a different measure of value. Enjoy the process of making something while remembering your time is valuable too.",
+    "reversed": "Don't let the pursuit of doing more take away the pleasure of doing it well."
+  },
+  "pentacles-09-nine": {
+    "context": "A vessel of coins appears surrounded by flames, an evocative composition often considered alongside the deck's possible alchemical themes, whose exact program remains debated.",
+    "keywordsUp": [
+      "Achievement",
+      "Independence",
+      "Transformation"
+    ],
+    "keywordsRev": [
+      "Overwork",
+      "Insecurity",
+      "Attachment"
+    ],
+    "upright": "The coins are gathered inside a sturdy vessel amid powerful energy. Consider what your efforts have created and how you can protect the time and freedom they bring.",
+    "reversed": "If maintaining an achievement consumes all your energy, it may be worth changing your expectations."
+  },
+  "pentacles-10-ten": {
+    "context": "The open chest of coins and winged child recall Renaissance imagery of treasure and abundance, here organized as the highest numeral card of the suit.",
+    "keywordsUp": [
+      "Legacy",
+      "Abundance",
+      "Continuity"
+    ],
+    "keywordsRev": [
+      "Hoarding",
+      "Obligation",
+      "Instability"
+    ],
+    "upright": "The chest is open, and one coin is being examined above the others. Think about what you want to make available to yourself and future generations rather than simply accumulating more.",
+    "reversed": "A legacy can include knowledge, care and time, not only material belongings."
+  },
+  "pentacles-11-page": {
+    "context": "The Page holds a bird and points toward a coin; a larger tethered bird above appears in the uncolored British Museum impression as well, recalling the courtly pursuit of falconry.",
+    "keywordsUp": [
+      "Learning",
+      "Opportunity",
+      "Attention"
+    ],
+    "keywordsRev": [
+      "Distraction",
+      "Neglect",
+      "Hesitation"
+    ],
+    "upright": "The youth has something living in hand and a coin at their feet. Pay attention to both what fascinates you and the practical opportunities close by.",
+    "reversed": "You don't need to pursue every possibility at once to make something of the one you have."
+  },
+  "pentacles-12-knight": {
+    "context": "Sarafino is depicted on horseback with a shield and a disc resting below, a composition also known from an uncolored surviving engraving.",
+    "keywordsUp": [
+      "Commitment",
+      "Steadiness",
+      "Practicality"
+    ],
+    "keywordsRev": [
+      "Delay",
+      "Inflexibility",
+      "Stagnation"
+    ],
+    "upright": "The horse and rider have the ability to move, but the coin remains close to the ground. Take practical steps toward what matters instead of measuring progress only by speed.",
+    "reversed": "Before changing your pace, check whether you're still heading toward the right goal."
+  },
+  "pentacles-13-queen": {
+    "context": "Elena evokes Helen of classical myth; her crown and decorated seat present her as a Renaissance courtly interpretation of an ancient woman.",
+    "keywordsUp": [
+      "Care",
+      "Resources",
+      "Attention"
+    ],
+    "keywordsRev": [
+      "Overgiving",
+      "Neglect",
+      "Possessiveness"
+    ],
+    "upright": "The Queen gives her attention to the disc she holds near her seat. Look after the things that nourish your everyday life and reserve some attention for your own needs.",
+    "reversed": "You can share your resources without giving away everything that makes you feel supported."
+  },
+  "pentacles-14-king": {
+    "context": "The inscription names King Filipo, evoking Philip, a name associated with Macedonian royalty; the ornate shield and disc echo antique medal designs.",
+    "keywordsUp": [
+      "Stewardship",
+      "Security",
+      "Responsibility"
+    ],
+    "keywordsRev": [
+      "Control",
+      "Materialism",
+      "Rigidity"
+    ],
+    "upright": "The crowned figure holds a large shield with another disc close by. Consider what you can do with your resources to create stability rather than simply protect what you possess.",
+    "reversed": "Having enough doesn't obligate you to keep accumulating more."
+  }
+}

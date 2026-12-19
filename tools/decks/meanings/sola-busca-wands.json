@@ -1,0 +1,212 @@
+{
+  "wands-01-ace": {
+    "context": "The club above armor and winged children looks like a heraldic trophy, combining the suit sign with Renaissance decorative military motifs.",
+    "keywordsUp": [
+      "Spark",
+      "Energy",
+      "Initiative"
+    ],
+    "keywordsRev": [
+      "Hesitation",
+      "Restlessness",
+      "Blockage"
+    ],
+    "upright": "Two little figures give attention to a single tall club. Take one idea seriously enough to begin working with it, even if it's not fully formed yet.",
+    "reversed": "You don't need to surround a simple idea with elaborate preparation before trying it."
+  },
+  "wands-02-two": {
+    "context": "The two substantial clubs fill the scene of a figure walking, quite different from the regular crossed pip designs found in many Italian-suited packs.",
+    "keywordsUp": [
+      "Direction",
+      "Choice",
+      "Effort"
+    ],
+    "keywordsRev": [
+      "Indecision",
+      "Strain",
+      "Misalignment"
+    ],
+    "upright": "The person grips both clubs while looking upward. Decide whether your different goals are working together or making it harder to move.",
+    "reversed": "Carrying two ambitions doesn't mean you must give them equal energy right now."
+  },
+  "wands-03-three": {
+    "context": "The winged face combined with three clubs resembles the fantastic masks and symmetrical grotesques that Renaissance artists adapted from antique ornament.",
+    "keywordsUp": [
+      "Focus",
+      "Experiment",
+      "Expansion"
+    ],
+    "keywordsRev": [
+      "Confusion",
+      "Distraction",
+      "Overthinking"
+    ],
+    "upright": "The three clubs radiate around a single centered face. Let one clear intention guide your experiments in several directions.",
+    "reversed": "If everything is equally interesting, set aside a little time to decide what matters most."
+  },
+  "wands-04-four": {
+    "context": "The four batons are incorporated into a portrait of an elaborately helmeted figure, emphasizing the engraver's freedom to treat suit symbols as attributes.",
+    "keywordsUp": [
+      "Foundation",
+      "Identity",
+      "Stability"
+    ],
+    "keywordsRev": [
+      "Rigidity",
+      "Insecurity",
+      "Conformity"
+    ],
+    "upright": "The bundled batons form part of the figure's extraordinary headgear. Build a stable identity around what supports you instead of what simply looks impressive.",
+    "reversed": "A foundation should help you move and grow, not make you feel trapped in a role."
+  },
+  "wands-05-five": {
+    "context": "The burdened figure incorporates the five batons into bodily action, an early example of the dramatic illustrated pips later readers would find so influential.",
+    "keywordsUp": [
+      "Friction",
+      "Challenge",
+      "Effort"
+    ],
+    "keywordsRev": [
+      "Overload",
+      "Avoidance",
+      "Conflict"
+    ],
+    "upright": "The traveler carries crossed batons and a bag while looking back. Decide which challenges are developing your abilities and which are just weighing you down.",
+    "reversed": "You can put something down without admitting defeat."
+  },
+  "wands-06-six": {
+    "context": "The bundled rods tied with ribbon and the little lantern-like object illustrate Sola Busca's tendency to combine familiar objects with otherwise abstract suit counts.",
+    "keywordsUp": [
+      "Coordination",
+      "Progress",
+      "Guidance"
+    ],
+    "keywordsRev": [
+      "Dependence",
+      "Distraction",
+      "Exhaustion"
+    ],
+    "upright": "The figure has grouped the rods together and holds a separate light. Bring your efforts into alignment and give yourself a clear way to see the next step.",
+    "reversed": "Even a well-organized plan becomes exhausting if you're carrying everything by yourself."
+  },
+  "wands-07-seven": {
+    "context": "The seven's tied batons surround a crouching figure, a dramatic compositional use of the numeral suit signs that predates later narrative tarots.",
+    "keywordsUp": [
+      "Persistence",
+      "Boundaries",
+      "Resilience"
+    ],
+    "keywordsRev": [
+      "Pressure",
+      "Defensiveness",
+      "Overload"
+    ],
+    "upright": "The figure is low to the ground with the bundle arched above. Consider whether you can adjust the weight you're carrying instead of meeting it with more effort.",
+    "reversed": "Protecting your boundaries shouldn't require holding yourself in a painful position forever."
+  },
+  "wands-08-eight": {
+    "context": "The eight batons fan out of a vessel framed by laurel-like decoration, borrowing the visual language of ceremonial trophies.",
+    "keywordsUp": [
+      "Momentum",
+      "Alignment",
+      "Organization"
+    ],
+    "keywordsRev": [
+      "Delay",
+      "Scattering",
+      "Overload"
+    ],
+    "upright": "All the batons share a container but spread in different directions. Organize your energy around a common purpose and allow individual ideas room to develop.",
+    "reversed": "Too many simultaneous directions can make an otherwise solid plan harder to follow."
+  },
+  "wands-09-nine": {
+    "context": "The figure embracing a mass of crossed clubs is among the Sola Busca pips that anticipate the burden imagery associated with later illustrated tarot.",
+    "keywordsUp": [
+      "Resilience",
+      "Commitment",
+      "Discernment"
+    ],
+    "keywordsRev": [
+      "Weariness",
+      "Stubbornness",
+      "Overcommitment"
+    ],
+    "upright": "The person gathers the rods tightly against their body. Check whether your commitment still feels meaningful or has become something you're holding purely out of habit.",
+    "reversed": "You can set something down and return to it later if it still matters."
+  },
+  "wands-10-ten": {
+    "context": "The ten clubs become a formal display on an ornate red base, where a classical-style portrait medallion evokes Renaissance trophies and memorial decoration.",
+    "keywordsUp": [
+      "Completion",
+      "Achievement",
+      "Responsibility"
+    ],
+    "keywordsRev": [
+      "Burden",
+      "Pressure",
+      "Excess"
+    ],
+    "upright": "The rods are displayed together rather than carried by one person. Bring your many efforts into a form you can appreciate, share, or leave behind.",
+    "reversed": "Remember that an achievement doesn't need to become another permanent obligation."
+  },
+  "wands-11-page": {
+    "context": "The unnamed standing Page wears Renaissance clothing and carries a club almost as tall as the figure, as well as a small bag-like object.",
+    "keywordsUp": [
+      "Curiosity",
+      "Learning",
+      "Initiative"
+    ],
+    "keywordsRev": [
+      "Hesitation",
+      "Distraction",
+      "Inexperience"
+    ],
+    "upright": "The traveler has a large tool and very little else. Follow something you're curious about, giving yourself permission to learn as you go.",
+    "reversed": "Waiting until you feel completely capable might mean never giving yourself a chance to practice."
+  },
+  "wands-12-knight": {
+    "context": "The Knight is named Apolino, evoking Apollo of classical mythology, and appears on a horse with the club of his court rank.",
+    "keywordsUp": [
+      "Drive",
+      "Adventure",
+      "Enthusiasm"
+    ],
+    "keywordsRev": [
+      "Haste",
+      "Impulsiveness",
+      "Scattering"
+    ],
+    "upright": "The rider leans forward with staff ready, and the horse is already moving. Let your enthusiasm carry you toward something you've consciously chosen.",
+    "reversed": "Speed is useful only when you've decided where you're headed."
+  },
+  "wands-13-queen": {
+    "context": "The queen's title Palas evokes Pallas Athena, the classical goddess of wisdom; an uncolored impression also survives in the British Museum.",
+    "keywordsUp": [
+      "Creativity",
+      "Confidence",
+      "Discernment"
+    ],
+    "keywordsRev": [
+      "Insecurity",
+      "Comparison",
+      "Control"
+    ],
+    "upright": "She holds the club as she gestures outward from her seat. Trust the creative authority you have earned while staying curious about what others bring.",
+    "reversed": "You don't need to defend your abilities against every outside opinion."
+  },
+  "wands-14-king": {
+    "context": "The seated armored king's antique name and crown connect courtly imagery with Renaissance fascination for rulers of the ancient world.",
+    "keywordsUp": [
+      "Vision",
+      "Leadership",
+      "Intention"
+    ],
+    "keywordsRev": [
+      "Domination",
+      "Stagnation",
+      "Pressure"
+    ],
+    "upright": "He holds the baton upright while turning his attention elsewhere. Give your vision a firm foundation, but be willing to notice what is outside your original plan.",
+    "reversed": "Being the leader doesn't make every impulse a command."
+  }
+}
