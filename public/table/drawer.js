@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=100';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=101';
 import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
 
 /**
@@ -136,6 +136,7 @@ export class TableDrawerController {
     this.shelfEl.innerHTML = '';
     const rows = [
       { key: 'decks', label: 'Decks' },
+      { key: 'vintage', label: 'Vintage decks' },
       { key: 'boxes', label: 'Dice boxes' },
     ];
     const avail = Math.min(560, Math.max(280, (window.innerWidth || 375) - 40));
