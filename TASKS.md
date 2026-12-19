@@ -16,6 +16,8 @@ One line each. Claim with your name + date before starting. Status: todo / doing
 
 - doing (Claude 12-18) — **Public domain decks**: Marseille (Jean Dodal, 78), Sola Busca (78, trumps read by number), Wirth 1889 (22 majors), Papus 1909 (22 majors) are IN, each with history in manifest.about (shown in the deck info card while held) (run on Matthew's Mac via `tools/decks/run.py`; Wikimedia throttles cloud IPs). All files verified public domain, per-card source in each manifest. Still to do: Grand Etteilla (BnF btv1b105111415 odd pages = fronts; needs 78 own meanings, different card order), Game of Hope (Lenormand ancestor, one sheet to slice, 36 own meanings; needs per-card `meaning` support in getCardMeaning). Note: Wirth + Etteilla scans come from BnF/Gallica: Commons tags them PD, but BnF asks for a license for commercial reuse; Matthew to decide. Deck ids allowed via DECK_CATALOG now (no hardcoded list). Drawer decks row wraps to a second line.
 
+- done 12-18 (Claude) — **Library pages built** (`python3 tools/library/build.py`, rerun after any meaning change): /library/ + 4 deck pages + 200 card pages from the manifests, sitemap block between LIBRARY markers, site-wide 404.html, preview hosts noindexed via `_headers`. Sample check: 2 Sola Busca fixes (Nabuchodenasor now matches the card and Daniel 4; Mato plays bagpipes). Canonical host is cast.mysticmadnesstarot.com until divinary.app is connected (change BASE in the script). Marseille + Wirth scans are BnF-sourced, credited; Matthew chose to keep them. Waiting on Matthew's "push".
+
 ## Later
 - todo — Daily reminder (web push for Home Screen users; needs a scheduled Cloudflare job).
 - todo — Free sample-pull page for an indie creator's deck (Matt Hughes first).

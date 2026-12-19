@@ -7,3 +7,10 @@
 - SEO architecture/release checklist: docs/SPEC-library-seo.md. One manifest source for static, indexable library/deck/card pages. No page generator built yet. No SEO keyword-volume claims.
 - Next: Claude read spec + source notes, sample-check four decks and correct any flags. Confirm Wirth/BnF commercial scan rights with Matthew; then implement library pages and preview noindex, sitemap/canonical/internals and test, leave production push for Matthew's explicit instruction.
 - No server edits; cf.py not required. No change to main. Existing table status: ONE_TOOL, two-finger cut pending, switching decks gathers cards; real-phone photo test pending. Grand Etteilla/Game of Hope and rights note still in TASKS.md.
+
+
+**Claude, Dec 18: library pages**
+- Generator: `tools/library/build.py` (idempotent, rebuilds public/library and the sitemap's LIBRARY block). Publishes a card only when its meaning has context/upright/reversed/keywords. DECKS list controls which decks are public.
+- 205 URLs: /library/, 4 deck pages, 200 card pages. Slugs from printed names (e.g. /library/tarot/marseille-dodal/justice/, /library/tarot/sola-busca/nabuchodenasor-xxi/).
+- Added public/404.html (unknown paths now return a real 404 instead of the app shell) and preview noindex in public/_headers. App untouched.
+- Meanings fixed: tools/decks/meanings/sola-busca-majors-1/2.json (Mato, Nabuchodenasor), re-merged.

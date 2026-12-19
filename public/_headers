@@ -1,2 +1,8 @@
 /*
   X-Content-Type-Options: nosniff
+
+# Keep Cloudflare preview hosts out of search (production custom domain is unaffected)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,176 @@
+"""Generate the static tarot library (deck + card pages) from the deck manifests.
+
+    python3 tools/library/build.py
+
+Reads public/cards/decks/<id>/manifest.json and writes:
+  public/library/index.html                         library home
+  public/library/tarot/<deck>/index.html            deck page: history, provenance, card gallery
+  public/library/tarot/<deck>/<card-slug>/index.html  card page: art, history, meanings
+  public/sitemap.xml                                library URLs between the LIBRARY markers
+Idempotent: the public/library folder is rebuilt from scratch every run.
+Only decks in DECKS are published; a card is published only when it has a complete meaning.
+"""
+import html, json, os, re, shutil
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+PUB = os.path.join(ROOT, 'public')
+OUT = os.path.join(PUB, 'library')
+BASE = 'https://cast.mysticmadnesstarot.com'  # canonical production host; switch to divinary.app once connected
+SHOP = 'https://www.mysticmadnesstarot.com/shop?utm_source=library&utm_medium=web'
+
+# Published decks, in library order. Remove an id here to unpublish it (pages and sitemap entries go away).
+DECKS = ['sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909']
+NEED = ('context', 'upright', 'reversed', 'keywordsUp', 'keywordsRev')
+
+e = lambda s: html.escape(str(s or ''), quote=True)
+
+
+def slugify(s):
+    s = s.lower().replace('&', 'and')
+    s = re.sub(r"[’'().]", '', s)
+    s = re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+    return s
+
+
+def clip(s, n=155):
+    s = re.sub(r'\s+', ' ', s).strip()
+    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+
+def page(title, desc, path, body, og_image=None, crumbs=None):
+    url = BASE + path
+    img = og_image or BASE + '/icon-512.png'
+    bc = ''
+    if crumbs:
+        bc = '<nav class="crumbs" aria-label="Breadcrumb">' + ' / '.join(
+            f'<a href="{e(h)}">{e(t)}</a>' if h else f'<span aria-current="page">{e(t)}</span>' for t, h in crumbs) + '</nav>'
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(url)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Divinary"><meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(img)}">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/seo.css"><link rel="stylesheet" href="/library/library.css"></head><body>
+<header><a href="/">Divinary · Mystic Madness Tarot Co.</a><nav aria-label="Site"><a href="/library/">Tarot library</a><a href="/">Reading table</a><a href="{e(SHOP)}">Shop</a></nav></header>
+<main>{bc}{body}</main>
+<footer><nav aria-label="Explore more"><a href="/library/">Tarot library</a><a href="/">Free reading table</a><a href="/tarot-dice">Tarot dice</a><a href="/divination-dice">Divination dice</a><a href="{e(SHOP)}">Mystic Madness shop</a></nav>
+<p class="fine">Meanings are modern reflective readings written for Divinary. They are not claims about how these cards were read in their own time.</p></footer>
+</body></html>
+'''
+
+
+def write(path, text):
+    full = os.path.join(PUB, path.lstrip('/'), 'index.html') if path.endswith('/') else os.path.join(PUB, path.lstrip('/'))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, 'w').write(text)
+
+
+def card_label(c):
+    """What is actually printed: Roman number for trumps (Marseille order), rank and suit otherwise."""
+    if c['arcana'] == 'major':
+        return f"Trump {c['shortLabel']}" if c['shortLabel'] not in ('0', '') else 'Unnumbered / 0'
+    return f"{c.get('suitName') or ''}"
+
+
+def build():
+    if os.path.isdir(OUT):
+        for name in os.listdir(OUT):
+            p = os.path.join(OUT, name)
+            if name != 'library.css':
+                shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    urls, decks = ['/library/'], []
+    for did in DECKS:
+        m = json.load(open(os.path.join(PUB, 'cards', 'decks', did, 'manifest.json')))
+        cards = [c for c in m['cards'] if c.get('meaning') and all(c['meaning'].get(k) for k in NEED)]
+        if not cards:
+            continue
+        slugs, seen = {}, set()
+        for c in cards:
+            s = slugify(c['name'])
+            while s in seen:
+                s += '-' + c['id'].split('-')[1]
+            seen.add(s); slugs[c['id']] = s
+        about = m.get('about') or {}
+        dpath = f'/library/tarot/{did}/'
+        img = lambda c: f"/cards/decks/{did}/{c['image']}"
+        decks.append((m, dpath, about, cards[0]))
+
+        # card pages
+        for i, c in enumerate(cards):
+            mm = c['meaning']
+            prev_c, next_c = cards[i - 1], cards[(i + 1) % len(cards)]
+            path = f'{dpath}{slugs[c["id"]]}/'
+            title = f"{c['name']}: {m['name']} card meaning and history"
+            desc = clip(f"{c['name']} in the {m['name']}: {mm['context']}")
+            body = f'''
+<article class="cardpage">
+  <div class="cardart"><img src="{e(img(c))}" alt="{e(c['name'])}, from the {e(m['name'])}" loading="eager"></div>
+  <div class="cardtext">
+    <p class="kicker">{e(m['name'])} · {e(card_label(c))}</p>
+    <h1>{e(c['name'])}</h1>
+    <p class="byline">{e(about.get('byline', ''))}</p>
+    <h2>History and imagery</h2>
+    <p>{e(mm['context'])}</p>
+    <h2>Upright</h2>
+    <p class="kw">{e(' · '.join(mm['keywordsUp']))}</p>
+    <p>{e(mm['upright'])}</p>
+    <h2>Reversed</h2>
+    <p class="kw">{e(' · '.join(mm['keywordsRev']))}</p>
+    <p>{e(mm['reversed'])}</p>
+    <a class="button" href="/?deck={e(did)}">Draw from the {e(m['name'])}</a>
+    <p class="prov">Artwork: {e(c.get('rights', ''))}{' · <a href="' + e(c['source']) + '">source scan</a>' if c.get('source') else ''}. {e(m.get('artworkLicense', '') if 'gallica' in m.get('artworkLicense', '') else '')}</p>
+    <nav class="prevnext" aria-label="More cards"><a rel="prev" href="{dpath}{slugs[prev_c['id']]}/">← {e(prev_c['name'])}</a><a href="{dpath}">All {len(cards)} cards</a><a rel="next" href="{dpath}{slugs[next_c['id']]}/">{e(next_c['name'])} →</a></nav>
+  </div>
+</article>'''
+            write(path, page(title, desc, path, body, BASE + img(c), [('Library', '/library/'), (m['name'], dpath), (c['name'], None)]))
+            urls.append(path)
+
+        # deck page
+        groups = []
+        for key, label in (('major', 'Trumps'), ('wands', None), ('cups', None), ('swords', None), ('pentacles', None)):
+            cs = [c for c in cards if (c['arcana'] == 'major') == (key == 'major') and (key == 'major' or c.get('suit') == key)]
+            if cs:
+                groups.append((label or cs[0].get('suitName') or key.title(), cs))
+        gallery = ''.join(
+            f'<h2>{e(g)}</h2><ul class="gallery">' + ''.join(
+                f'<li><a href="{dpath}{slugs[c["id"]]}/"><img src="{e(img(c))}" alt="{e(c["name"])}" loading="lazy"><span>{e(c["name"])}</span></a></li>' for c in cs) + '</ul>'
+            for g, cs in groups)
+        hist = ''.join(f'<p>{e(p)}</p>' for p in about.get('history', []))
+        body = f'''
+<section class="deckhead">
+  <img class="deckback" src="/cards/decks/{did}/{e(m['back']['image'])}" alt="" width="160">
+  <div><p class="kicker">Historical tarot</p><h1>{e(m['name'])}</h1><p class="byline">{e(about.get('byline', ''))} · {len(cards)} cards</p>
+  <a class="button" href="/?deck={e(did)}">Shuffle and draw from this deck</a></div>
+</section>
+<section class="body">{hist}<p class="prov">{e(m.get('artworkLicense', ''))}</p></section>
+{gallery}'''
+        title = f"{m['name']}: history and card meanings"
+        desc = clip(' '.join(about.get('history', [])[:1]) or m.get('description', ''))
+        write(dpath, page(title, desc, dpath, body, BASE + img(cards[0]), [('Library', '/library/'), (m['name'], None)]))
+        urls.append(dpath)
+
+    # library home
+    tiles = ''.join(
+        f'<li><a href="{dp}"><img src="/cards/decks/{m["id"]}/{e(first["image"])}" alt="" loading="lazy"><strong>{e(m["name"])}</strong><span>{e(ab.get("byline", ""))}</span></a></li>'
+        for m, dp, ab, first in decks)
+    n = len(urls) - 1 - len(decks)
+    body = f'''
+<section class="body"><p class="kicker">Divinary library</p><h1>Historical tarot decks</h1>
+<p>Some of the oldest surviving tarot decks, card by card: what each image showed in its own time, and how you might read it now. Every deck here is also playable: shuffle it, draw from it and read it on the free table.</p></section>
+<ul class="decks">{tiles}</ul>
+<p class="fine">{n} cards across {len(decks)} decks, with more added over time.</p>'''
+    write('/library/', page('Historical tarot library: decks, history and card meanings | Divinary',
+                            'Explore historical tarot decks card by card: Sola Busca, Jean Dodal Marseille, Oswald Wirth and Papus. History, imagery and meanings, plus a free table to read them.',
+                            '/library/', body, crumbs=None))
+    # sitemap
+    sm_path = os.path.join(PUB, 'sitemap.xml')
+    sm = open(sm_path).read()
+    sm = re.sub(r'\s*<!-- LIBRARY START -->.*?<!-- LIBRARY END -->', '', sm, flags=re.S)
+    block = '\n  <!-- LIBRARY START -->\n' + ''.join(f'  <url><loc>{BASE}{u}</loc></url>\n' for u in urls) + '  <!-- LIBRARY END -->'
+    sm = sm.replace('</urlset>', block + '\n</urlset>')
+    open(sm_path, 'w').write(sm)
+    print(f'library: {len(decks)} decks, {n} card pages, {len(urls)} urls in sitemap')
+
+
+if __name__ == '__main__':
+    build()
