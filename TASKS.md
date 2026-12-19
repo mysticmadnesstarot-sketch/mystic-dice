@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — Two-row drawer carousel to reserve tabletop drop space for eventual mixed-deck readings.
 - done 12-19 (ChatGPT) — Install button floats below drawer without increasing containment height; real ambientCG CC0 wood texture on a clipped moving layer tracks carousel 1:1, apron and wells use matching wood. Both drawer suites pass; physical-phone visual QA pending.
 - done 12-19 (ChatGPT) — Three-row drawer carousel: first page MMTC tools + vintage row + dice, second remaining vintage; live horizontal drag, neighboring peeks, clickable pips, no accidental placements. Future growth and six viewport geometry checks + existing gesture tests pass; physical-phone visual QA pending.
 - done 12-19 (ChatGPT) — Game of Hope: original period-inspired two-way patterned back, muted red/olive on aged paper; drawer, manifest and library updated, new cache-safe asset. Visual asset QA and paths verified.
