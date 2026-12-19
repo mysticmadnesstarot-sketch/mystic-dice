@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=70';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=71';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -119,6 +119,42 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 110, depth: 10 },
     thumbUrl: '/cards/decks/papus-1909/back-v3.webp',
     edgeColor: '#efe6cf',
+    shopId: null,
+  },
+  {
+    id: 'etteilla-i-1789',
+    kind: 'deck',
+    row: 'vintage',
+    label: "Etteilla I: Livre de Thot",
+    shortLabel: 'Etteilla I',
+    subtitle: 'Livre de Thot, c. 1789',
+    dimensionsMm: { width: 70, height: 120, depth: 10 },
+    thumbUrl: '/cards/decks/etteilla-i-1789/back.webp',
+    edgeColor: '#e6dcc4',
+    shopId: null,
+  },
+  {
+    id: 'etteilla-ii-1890',
+    kind: 'deck',
+    row: 'vintage',
+    label: "Etteilla II: Livre de Thot",
+    shortLabel: 'Etteilla II',
+    subtitle: 'Livre de Thot · 1890',
+    dimensionsMm: { width: 70, height: 120, depth: 10 },
+    thumbUrl: '/cards/decks/etteilla-ii-1890/back.webp',
+    edgeColor: '#e8dcb5',
+    shopId: null,
+  },
+  {
+    id: 'etteilla-iii-1865',
+    kind: 'deck',
+    row: 'vintage',
+    label: "Etteilla III: Oracle des Dames",
+    shortLabel: 'Etteilla III',
+    subtitle: 'Oracle des Dames · c. 1865',
+    dimensionsMm: { width: 70, height: 120, depth: 10 },
+    thumbUrl: '/cards/decks/etteilla-iii-1865/back.webp',
+    edgeColor: '#e9d9bf',
     shopId: null,
   },
   // Row 2: Maple Wood Casting Boxes (~160 × 125 × 46 mm — 6.3 × 4.9 × 1.8 in),
