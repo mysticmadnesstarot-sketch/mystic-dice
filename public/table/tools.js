@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=67';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=68';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -58,6 +58,18 @@ export const TABLE_TOOLS = [
     thumbUrl: '/cards/decks/marseille-dodal/back.webp',
     edgeColor: '#e8dcc0',
     shopId: null,
+  },
+  {
+    id: 'celestial-tiles',
+    kind: 'deck',
+    row: 'decks',
+    label: 'Celestial Tiles',
+    shortLabel: 'Celestial',
+    subtitle: 'Maple wood tiles',
+    dimensionsMm: { width: 36, height: 50, depth: 30 },
+    thumbUrl: '/cards/decks/celestial-tiles/back.webp',
+    edgeColor: '#6a3f24',
+    shopId: 'celestial',
   },
   {
     id: 'animal-arcana',

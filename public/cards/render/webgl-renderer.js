@@ -525,6 +525,8 @@ export class WebGLDeckRenderer {
     };
 
     this.frontTextures = new Map();
+    this.cardBackTextures = new Map(); // per-card backs (e.g. tile sets whose backs form a picture)
+    this.cardBackLoading = new Set();
     this.frontLoading = new Set();
     this.frontFoilTextures = new Map();
     this.frontFoilLoading = new Set();
@@ -827,6 +829,9 @@ export class WebGLDeckRenderer {
     this.foilConfig = (deckModel.manifest && deckModel.manifest.foilConfig) || null;
 
     // Release previous deck's card front & foil GPU textures cleanly
+    for (const tex of this.cardBackTextures.values()) gl.deleteTexture(tex);
+    this.cardBackTextures.clear();
+    this.cardBackLoading.clear();
     for (const tex of this.frontTextures.values()) {
       gl.deleteTexture(tex);
     }
@@ -1002,6 +1007,28 @@ export class WebGLDeckRenderer {
       };
       spotImg.src = manifest.backSpotUvUrl;
     }
+  }
+
+  _getBackTexture(card) {
+    if (!card || !card.backUrl) return this.backTex;
+    let tex = this.cardBackTextures.get(card.id);
+    if (!tex) {
+      tex = this._createTextureFromCanvas(this.proceduralBackCanvas);
+      this.cardBackTextures.set(card.id, tex);
+    }
+    if (!this.cardBackLoading.has(card.id)) {
+      this.cardBackLoading.add(card.id);
+      const epoch = this.deckEpoch;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        if (epoch !== this.deckEpoch) return;
+        const t = this.cardBackTextures.get(card.id);
+        if (t) this._uploadImageToTexture(t, img);
+      };
+      img.src = card.backUrl;
+    }
+    return tex;
   }
 
   _getFrontTexture(card) {
@@ -1961,7 +1988,7 @@ export class WebGLDeckRenderer {
 
       // Draw rounded card back (+Z face) with optional metallic foil & glossy Spot UV
       gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, this.backTex);
+      gl.bindTexture(gl.TEXTURE_2D, this._getBackTexture(card));
       if (this.backFoilReady) {
         gl.activeTexture(gl.TEXTURE1);
         gl.bindTexture(gl.TEXTURE_2D, this.backFoilTex);

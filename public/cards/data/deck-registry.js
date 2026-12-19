@@ -52,6 +52,18 @@ export const DECK_CATALOG = [
     edgeColor: '#e8dcc0',
   },
   {
+    id: 'celestial-tiles',
+    label: 'Celestial Tiles',
+    shortLabel: 'Celestial',
+    subtitle: 'Engraved maple wood tiles',
+    fullName: 'Celestial Tiles · Mystic Madness Tarot Co.',
+    manifestUrl: `${DECKS_ROOT}celestial-tiles/manifest.json`,
+    baseUrl: `${DECKS_ROOT}celestial-tiles/`,
+    thumbUrl: `${DECKS_ROOT}celestial-tiles/back.webp`,
+    aspect: 36 / 50,
+    edgeColor: '#6a3f24',
+  },
+  {
     id: 'animal-arcana',
     label: 'Animal Arcana Tiles',
     shortLabel: 'Animal Arcana',
@@ -174,6 +186,7 @@ export async function loadDeckManifest(deckId = 'jtow-pocket') {
     cards: (raw.cards || []).map((c) => ({
       ...c,
       imageUrl: c.image ? resolveRelative(baseUrl, c.image) : null,
+      backUrl: c.back ? resolveRelative(baseUrl, c.back) : null,
       foilUrl: c.foil ? resolveRelative(baseUrl, c.foil) : null,
     })),
   };

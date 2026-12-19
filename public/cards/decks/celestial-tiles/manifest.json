@@ -1,0 +1,934 @@
+{
+ "schemaVersion": 1,
+ "id": "celestial-tiles",
+ "name": "Celestial Tiles",
+ "subtitle": "Mystic Madness Tarot Co. · 33 engraved maple wood tiles",
+ "creator": "Mystic Madness Tarot Co.",
+ "description": "A 33-tile divination system of zodiac archetypes, lunar cycles, planetary forces and karmic direction.",
+ "cardCount": 33,
+ "dimensionsMm": {
+  "width": 36,
+  "height": 50,
+  "thickness": 3
+ },
+ "edgeColor": "#6a3f24",
+ "artworkLicense": "Original artwork © Mystic Madness Tarot Co.",
+ "back": {
+  "image": "back.webp",
+  "rights": "Original artwork © Mystic Madness Tarot Co.",
+  "source": null
+ },
+ "about": {
+  "byline": "Mystic Madness Tarot Co. · engraved maple wood",
+  "history": [
+   "Celestial is a 33-tile divination system of zodiac archetypes, lunar cycles, planetary forces and karmic direction, laser-engraved into maple wood by Matthew and Jerry in their home studio in Washington State. Draw a tile. Let the cosmos speak.",
+   "Each tile holds a layer of meaning. The zodiac shows how the energy moves, the moon phase where it is in its cycle, and a planet or node what influences it. Together they describe the nature, timing and direction of your situation. Pair a zodiac tile with the New or Full Moon for a Zodiac Lunar Moment.",
+   "Turn the tiles over: their backs fit together into one star map. Try Past, Present, Path, The Orbit, or The Drop: release a handful and read where they cluster and how they land."
+  ]
+ },
+ "cards": [
+  {
+   "id": "aries",
+   "name": "Aries",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 0,
+   "shortLabel": "Ari",
+   "image": "cards/aries.webp",
+   "back": "backs/aries.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Initiative",
+     "Courage",
+     "Action"
+    ],
+    "keywordsRev": [
+     "Initiative",
+     "Courage",
+     "Action"
+    ],
+    "upright": "Aries is an archetype of self and expression: how energy moves through you. Here it brings initiative, courage, action.",
+    "reversed": "Face down or turned away, Aries's energy of initiative, courage, action is there, just held inward for now.",
+    "advice": "With a New Moon: initiate boldly. With a Full Moon: act on truth."
+   }
+  },
+  {
+   "id": "taurus",
+   "name": "Taurus",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 1,
+   "shortLabel": "Tau",
+   "image": "cards/taurus.webp",
+   "back": "backs/taurus.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Grounding",
+     "Pleasure",
+     "Stability"
+    ],
+    "keywordsRev": [
+     "Grounding",
+     "Pleasure",
+     "Stability"
+    ],
+    "upright": "Taurus is an archetype of self and expression: how energy moves through you. Here it brings grounding, pleasure, stability.",
+    "reversed": "Face down or turned away, Taurus's energy of grounding, pleasure, stability is there, just held inward for now.",
+    "advice": "With a New Moon: plant stability. With a Full Moon: see tangible results."
+   }
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 2,
+   "shortLabel": "Gem",
+   "image": "cards/gemini.webp",
+   "back": "backs/gemini.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Exchange",
+     "Duality"
+    ],
+    "keywordsRev": [
+     "Curiosity",
+     "Exchange",
+     "Duality"
+    ],
+    "upright": "Gemini is an archetype of self and expression: how energy moves through you. Here it brings curiosity, exchange, duality.",
+    "reversed": "Face down or turned away, Gemini's energy of curiosity, exchange, duality is there, just held inward for now.",
+    "advice": "With a New Moon: begin dialogue. With a Full Moon: clarity through words."
+   }
+  },
+  {
+   "id": "cancer",
+   "name": "Cancer",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 3,
+   "shortLabel": "Can",
+   "image": "cards/cancer.webp",
+   "back": "backs/cancer.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Emotion",
+     "Care",
+     "Protection"
+    ],
+    "keywordsRev": [
+     "Emotion",
+     "Care",
+     "Protection"
+    ],
+    "upright": "Cancer is an archetype of self and expression: how energy moves through you. Here it brings emotion, care, protection.",
+    "reversed": "Face down or turned away, Cancer's energy of emotion, care, protection is there, just held inward for now.",
+    "advice": "With a New Moon: nurture what's new. With a Full Moon: emotions come to light."
+   }
+  },
+  {
+   "id": "leo",
+   "name": "Leo",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 4,
+   "shortLabel": "Leo",
+   "image": "cards/leo.webp",
+   "back": "backs/leo.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Expression",
+     "Confidence",
+     "Radiance"
+    ],
+    "keywordsRev": [
+     "Expression",
+     "Confidence",
+     "Radiance"
+    ],
+    "upright": "Leo is an archetype of self and expression: how energy moves through you. Here it brings expression, confidence, radiance.",
+    "reversed": "Face down or turned away, Leo's energy of expression, confidence, radiance is there, just held inward for now.",
+    "advice": "With a New Moon: create and express. With a Full Moon: be seen and recognized."
+   }
+  },
+  {
+   "id": "virgo",
+   "name": "Virgo",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 5,
+   "shortLabel": "Vir",
+   "image": "cards/virgo.webp",
+   "back": "backs/virgo.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Refinement",
+     "Service",
+     "Precision"
+    ],
+    "keywordsRev": [
+     "Refinement",
+     "Service",
+     "Precision"
+    ],
+    "upright": "Virgo is an archetype of self and expression: how energy moves through you. Here it brings refinement, service, precision.",
+    "reversed": "Face down or turned away, Virgo's energy of refinement, service, precision is there, just held inward for now.",
+    "advice": "With a New Moon: begin refining. With a Full Moon: clarity in details."
+   }
+  },
+  {
+   "id": "libra",
+   "name": "Libra",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 6,
+   "shortLabel": "Lib",
+   "image": "cards/libra.webp",
+   "back": "backs/libra.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Balance",
+     "Harmony",
+     "Justice"
+    ],
+    "keywordsRev": [
+     "Balance",
+     "Harmony",
+     "Justice"
+    ],
+    "upright": "Libra is an archetype of self and expression: how energy moves through you. Here it brings balance, harmony, justice.",
+    "reversed": "Face down or turned away, Libra's energy of balance, harmony, justice is there, just held inward for now.",
+    "advice": "With a New Moon: set balance and align. With a Full Moon: truth in relationships."
+   }
+  },
+  {
+   "id": "scorpio",
+   "name": "Scorpio",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 7,
+   "shortLabel": "Sco",
+   "image": "cards/scorpio.webp",
+   "back": "backs/scorpio.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Intensity",
+     "Transformation",
+     "Depth"
+    ],
+    "keywordsRev": [
+     "Intensity",
+     "Transformation",
+     "Depth"
+    ],
+    "upright": "Scorpio is an archetype of self and expression: how energy moves through you. Here it brings intensity, transformation, depth.",
+    "reversed": "Face down or turned away, Scorpio's energy of intensity, transformation, depth is there, just held inward for now.",
+    "advice": "With a New Moon: commit to transform. With a Full Moon: hidden truth revealed."
+   }
+  },
+  {
+   "id": "sagittarius",
+   "name": "Sagittarius",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 8,
+   "shortLabel": "Sag",
+   "image": "cards/sagittarius.webp",
+   "back": "backs/sagittarius.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Exploration",
+     "Wisdom",
+     "Freedom"
+    ],
+    "keywordsRev": [
+     "Exploration",
+     "Wisdom",
+     "Freedom"
+    ],
+    "upright": "Sagittarius is an archetype of self and expression: how energy moves through you. Here it brings exploration, wisdom, freedom.",
+    "reversed": "Face down or turned away, Sagittarius's energy of exploration, wisdom, freedom is there, just held inward for now.",
+    "advice": "With a New Moon: explore new direction. With a Full Moon: meaning becomes clear."
+   }
+  },
+  {
+   "id": "capricorn",
+   "name": "Capricorn",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 9,
+   "shortLabel": "Cap",
+   "image": "cards/capricorn.webp",
+   "back": "backs/capricorn.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Ambition",
+     "Discipline",
+     "Mastery"
+    ],
+    "keywordsRev": [
+     "Ambition",
+     "Discipline",
+     "Mastery"
+    ],
+    "upright": "Capricorn is an archetype of self and expression: how energy moves through you. Here it brings ambition, discipline, mastery.",
+    "reversed": "Face down or turned away, Capricorn's energy of ambition, discipline, mastery is there, just held inward for now.",
+    "advice": "With a New Moon: commit and structure. With a Full Moon: results of effort."
+   }
+  },
+  {
+   "id": "aquarius",
+   "name": "Aquarius",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 10,
+   "shortLabel": "Aqu",
+   "image": "cards/aquarius.webp",
+   "back": "backs/aquarius.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Innovation",
+     "Independence",
+     "Vision"
+    ],
+    "keywordsRev": [
+     "Innovation",
+     "Independence",
+     "Vision"
+    ],
+    "upright": "Aquarius is an archetype of self and expression: how energy moves through you. Here it brings innovation, independence, vision.",
+    "reversed": "Face down or turned away, Aquarius's energy of innovation, independence, vision is there, just held inward for now.",
+    "advice": "With a New Moon: think differently. With a Full Moon: breakthrough insight."
+   }
+  },
+  {
+   "id": "pisces",
+   "name": "Pisces",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 11,
+   "shortLabel": "Pis",
+   "image": "cards/pisces.webp",
+   "back": "backs/pisces.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Intuition",
+     "Compassion",
+     "Dissolution"
+    ],
+    "keywordsRev": [
+     "Intuition",
+     "Compassion",
+     "Dissolution"
+    ],
+    "upright": "Pisces is an archetype of self and expression: how energy moves through you. Here it brings intuition, compassion, dissolution.",
+    "reversed": "Face down or turned away, Pisces's energy of intuition, compassion, dissolution is there, just held inward for now.",
+    "advice": "With a New Moon: trust intuition. With a Full Moon: deeper understanding."
+   }
+  },
+  {
+   "id": "new-moon",
+   "name": "New Moon",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 12,
+   "shortLabel": "New Moon",
+   "image": "cards/new-moon.webp",
+   "back": "backs/new-moon.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Beginning",
+     "Potential",
+     "Void"
+    ],
+    "keywordsRev": [
+     "Beginning",
+     "Potential",
+     "Void"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. New Moon speaks of beginning, potential, void.",
+    "reversed": "Turned away, New Moon asks you to wait a beat before acting on beginning."
+   }
+  },
+  {
+   "id": "waxing-crescent",
+   "name": "Waxing Crescent",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 13,
+   "shortLabel": "Waxing Crescent",
+   "image": "cards/waxing-crescent.webp",
+   "back": "backs/waxing-crescent.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Intention",
+     "Growth",
+     "Momentum"
+    ],
+    "keywordsRev": [
+     "Intention",
+     "Growth",
+     "Momentum"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. Waxing Crescent speaks of intention, growth, momentum.",
+    "reversed": "Turned away, Waxing Crescent asks you to wait a beat before acting on intention."
+   }
+  },
+  {
+   "id": "first-quarter",
+   "name": "First Quarter",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 14,
+   "shortLabel": "First Quarter",
+   "image": "cards/first-quarter.webp",
+   "back": "backs/first-quarter.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Decision",
+     "Action",
+     "Commitment"
+    ],
+    "keywordsRev": [
+     "Decision",
+     "Action",
+     "Commitment"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. First Quarter speaks of decision, action, commitment.",
+    "reversed": "Turned away, First Quarter asks you to wait a beat before acting on decision."
+   }
+  },
+  {
+   "id": "waxing-gibbous",
+   "name": "Waxing Gibbous",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 15,
+   "shortLabel": "Waxing Gibbous",
+   "image": "cards/waxing-gibbous.webp",
+   "back": "backs/waxing-gibbous.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Refinement",
+     "Adjustment",
+     "Patience"
+    ],
+    "keywordsRev": [
+     "Refinement",
+     "Adjustment",
+     "Patience"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. Waxing Gibbous speaks of refinement, adjustment, patience.",
+    "reversed": "Turned away, Waxing Gibbous asks you to wait a beat before acting on refinement."
+   }
+  },
+  {
+   "id": "full-moon",
+   "name": "Full Moon",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 16,
+   "shortLabel": "Full Moon",
+   "image": "cards/full-moon.webp",
+   "back": "backs/full-moon.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Illumination",
+     "Completion",
+     "Revelation"
+    ],
+    "keywordsRev": [
+     "Illumination",
+     "Completion",
+     "Revelation"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. Full Moon speaks of illumination, completion, revelation.",
+    "reversed": "Turned away, Full Moon asks you to wait a beat before acting on illumination."
+   }
+  },
+  {
+   "id": "waning-gibbous",
+   "name": "Waning Gibbous",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 17,
+   "shortLabel": "Waning Gibbous",
+   "image": "cards/waning-gibbous.webp",
+   "back": "backs/waning-gibbous.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Gratitude",
+     "Harvest",
+     "Integration"
+    ],
+    "keywordsRev": [
+     "Gratitude",
+     "Harvest",
+     "Integration"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. Waning Gibbous speaks of gratitude, harvest, integration.",
+    "reversed": "Turned away, Waning Gibbous asks you to wait a beat before acting on gratitude."
+   }
+  },
+  {
+   "id": "last-quarter",
+   "name": "Last Quarter",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 18,
+   "shortLabel": "Last Quarter",
+   "image": "cards/last-quarter.webp",
+   "back": "backs/last-quarter.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Reflection",
+     "Release",
+     "Closure"
+    ],
+    "keywordsRev": [
+     "Reflection",
+     "Release",
+     "Closure"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. Last Quarter speaks of reflection, release, closure.",
+    "reversed": "Turned away, Last Quarter asks you to wait a beat before acting on reflection."
+   }
+  },
+  {
+   "id": "waning-crescent",
+   "name": "Waning Crescent",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 19,
+   "shortLabel": "Waning Crescent",
+   "image": "cards/waning-crescent.webp",
+   "back": "backs/waning-crescent.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Rest",
+     "Surrender",
+     "Renewal"
+    ],
+    "keywordsRev": [
+     "Rest",
+     "Surrender",
+     "Renewal"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. Waning Crescent speaks of rest, surrender, renewal.",
+    "reversed": "Turned away, Waning Crescent asks you to wait a beat before acting on rest."
+   }
+  },
+  {
+   "id": "lunar-eclipse",
+   "name": "Lunar Eclipse",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 20,
+   "shortLabel": "Lunar Eclipse",
+   "image": "cards/lunar-eclipse.webp",
+   "back": "backs/lunar-eclipse.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Shadow",
+     "Transformation",
+     "Revelation"
+    ],
+    "keywordsRev": [
+     "Shadow",
+     "Transformation",
+     "Revelation"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. Lunar Eclipse speaks of shadow, transformation, revelation.",
+    "reversed": "Turned away, Lunar Eclipse asks you to wait a beat before acting on shadow."
+   }
+  },
+  {
+   "id": "solar-eclipse",
+   "name": "Solar Eclipse",
+   "arcana": "oracle",
+   "suit": "moon phase",
+   "suitName": "Moon phase",
+   "rank": 21,
+   "shortLabel": "Solar Eclipse",
+   "image": "cards/solar-eclipse.webp",
+   "back": "backs/solar-eclipse.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Reset",
+     "Breakthrough",
+     "New path"
+    ],
+    "keywordsRev": [
+     "Reset",
+     "Breakthrough",
+     "New path"
+    ],
+    "upright": "The rhythm of timing: when to begin, build or release. Solar Eclipse speaks of reset, breakthrough, new path.",
+    "reversed": "Turned away, Solar Eclipse asks you to wait a beat before acting on reset."
+   }
+  },
+  {
+   "id": "nodes",
+   "name": "North Node / South Node",
+   "arcana": "oracle",
+   "suit": "node",
+   "suitName": "Node",
+   "rank": 32,
+   "shortLabel": "☊ ☋",
+   "image": "cards/nodes.webp",
+   "back": "backs/nodes.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Growth",
+     "Destiny",
+     "Expansion"
+    ],
+    "keywordsRev": [
+     "Patterns",
+     "Memory",
+     "Release"
+    ],
+    "upright": "North Node, the way the tile reads upright: growth, destiny, expansion. The direction your path is pulling you toward.",
+    "reversed": "South Node, the way the tile reads upside down: patterns, memory, release. What you already know by heart, and may be ready to let go."
+   }
+  },
+  {
+   "id": "sun",
+   "name": "Sun",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 22,
+   "shortLabel": "Sun",
+   "image": "cards/sun.webp",
+   "back": "backs/sun.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Vitality",
+     "Identity",
+     "Core self"
+    ],
+    "keywordsRev": [
+     "Vitality",
+     "Identity",
+     "Core self"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Sun brings vitality, identity, core self.",
+    "reversed": "Turned away, Sun's pull toward vitality is quieter, working in the background."
+   }
+  },
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 23,
+   "shortLabel": "Mercury",
+   "image": "cards/mercury.webp",
+   "back": "backs/mercury.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Thought",
+     "Communication",
+     "Exchange"
+    ],
+    "keywordsRev": [
+     "Thought",
+     "Communication",
+     "Exchange"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Mercury brings thought, communication, exchange.",
+    "reversed": "Turned away, Mercury's pull toward thought is quieter, working in the background."
+   }
+  },
+  {
+   "id": "venus",
+   "name": "Venus",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 24,
+   "shortLabel": "Venus",
+   "image": "cards/venus.webp",
+   "back": "backs/venus.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Love",
+     "Beauty",
+     "Values"
+    ],
+    "keywordsRev": [
+     "Love",
+     "Beauty",
+     "Values"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Venus brings love, beauty, values.",
+    "reversed": "Turned away, Venus's pull toward love is quieter, working in the background."
+   }
+  },
+  {
+   "id": "gaia",
+   "name": "Gaia",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 25,
+   "shortLabel": "Gaia",
+   "image": "cards/gaia.webp",
+   "back": "backs/gaia.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Grounding",
+     "Embodiment",
+     "Physical world"
+    ],
+    "keywordsRev": [
+     "Grounding",
+     "Embodiment",
+     "Physical world"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Gaia brings grounding, embodiment, physical world.",
+    "reversed": "Turned away, Gaia's pull toward grounding is quieter, working in the background."
+   }
+  },
+  {
+   "id": "mars",
+   "name": "Mars",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 26,
+   "shortLabel": "Mars",
+   "image": "cards/mars.webp",
+   "back": "backs/mars.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Will",
+     "Drive",
+     "Conflict"
+    ],
+    "keywordsRev": [
+     "Will",
+     "Drive",
+     "Conflict"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Mars brings will, drive, conflict.",
+    "reversed": "Turned away, Mars's pull toward will is quieter, working in the background."
+   }
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 27,
+   "shortLabel": "Jupiter",
+   "image": "cards/jupiter.webp",
+   "back": "backs/jupiter.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Expansion",
+     "Luck",
+     "Abundance"
+    ],
+    "keywordsRev": [
+     "Expansion",
+     "Luck",
+     "Abundance"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Jupiter brings expansion, luck, abundance.",
+    "reversed": "Turned away, Jupiter's pull toward expansion is quieter, working in the background."
+   }
+  },
+  {
+   "id": "saturn",
+   "name": "Saturn",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 28,
+   "shortLabel": "Saturn",
+   "image": "cards/saturn.webp",
+   "back": "backs/saturn.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Structure",
+     "Limits",
+     "Responsibility"
+    ],
+    "keywordsRev": [
+     "Structure",
+     "Limits",
+     "Responsibility"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Saturn brings structure, limits, responsibility.",
+    "reversed": "Turned away, Saturn's pull toward structure is quieter, working in the background."
+   }
+  },
+  {
+   "id": "uranus",
+   "name": "Uranus",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 29,
+   "shortLabel": "Uranus",
+   "image": "cards/uranus.webp",
+   "back": "backs/uranus.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Change",
+     "Rebellion",
+     "Awakening"
+    ],
+    "keywordsRev": [
+     "Change",
+     "Rebellion",
+     "Awakening"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Uranus brings change, rebellion, awakening.",
+    "reversed": "Turned away, Uranus's pull toward change is quieter, working in the background."
+   }
+  },
+  {
+   "id": "neptune",
+   "name": "Neptune",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 30,
+   "shortLabel": "Neptune",
+   "image": "cards/neptune.webp",
+   "back": "backs/neptune.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Dreams",
+     "Mystery",
+     "Transcendence"
+    ],
+    "keywordsRev": [
+     "Dreams",
+     "Mystery",
+     "Transcendence"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Neptune brings dreams, mystery, transcendence.",
+    "reversed": "Turned away, Neptune's pull toward dreams is quieter, working in the background."
+   }
+  },
+  {
+   "id": "pluto",
+   "name": "Pluto",
+   "arcana": "oracle",
+   "suit": "planet",
+   "suitName": "Planet",
+   "rank": 31,
+   "shortLabel": "Pluto",
+   "image": "cards/pluto.webp",
+   "back": "backs/pluto.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsUp": [
+     "Transformation",
+     "Power",
+     "Rebirth"
+    ],
+    "keywordsRev": [
+     "Transformation",
+     "Power",
+     "Rebirth"
+    ],
+    "upright": "A force that shapes behavior, desire and change. Pluto brings transformation, power, rebirth.",
+    "reversed": "Turned away, Pluto's pull toward transformation is quieter, working in the background."
+   }
+  }
+ ]
+}
