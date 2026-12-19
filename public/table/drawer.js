@@ -4,8 +4,8 @@ import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
 
 /**
  * Top pull-down tool drawer for the unified table.
- * Step 1: displays the three real tarot decks; designed to scroll cleanly for ~12 items
- * once dice boxes and future decks/tiles are added.
+ * Three-row pages keep the growing catalog readable; swipe to the next
+ * or previous page, or choose a pip.
  *
  * Interactions:
  * - Tap the header drawer handle or pull down from the top header -> open drawer
@@ -15,6 +15,28 @@ import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
  * - Drag downward off any deck tile -> drag a floating deck ghost straight onto the cloth
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
+// Keep the MMTC tools and casting boxes on the first page; historic decks
+// fill the spare row, then flow into further pages of at most three rows.
+export function planDrawerPages(items) {
+  const chunks = (list, n) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i*n, i*n+n));
+  const decks = chunks(items.filter(t => t.row === 'decks'), 4);
+  const vintage = chunks(items.filter(t => t.row === 'vintage'), 4);
+  const boxes = chunks(items.filter(t => t.row === 'boxes'), 3);
+  const first = [...decks.slice(0, 1), ...vintage.slice(0, 1), ...boxes.slice(0, 1)];
+  const rest = [...decks.slice(1), ...boxes.slice(1), ...vintage.slice(1)];
+  return [first, ...chunks(rest, 3)].filter(page => page.length);
+}
+
+export function drawerMetrics(width, height, headerHeight = 56) {
+  const peek = width < 360 ? 20 : 26;
+  const pageWidth = width - 2 * peek;
+  // Reserve pips, the home-screen button, front grip and labels. Keep all
+  // three rows on screen, even when the browser chrome reduces the height.
+  const scale = Math.max(.19, Math.min(.9, (pageWidth - 42) / 480,
+    (height - headerHeight - 192) / 365));
+  return { peek, pageWidth, scale };
+}
+
 export class TableDrawerController {
   constructor({
     headerEl,
@@ -49,9 +71,11 @@ export class TableDrawerController {
     this.facePreview = new DrawerPreview();
     this.cancelPreviewGesture = null;
     this.previewTile = null;
+    this.pageIndex = 0;
     this._applyWood();
 
     this._renderShelf();
+    this._bindCarousel();
     this._bindEvents();
   }
 
@@ -99,6 +123,7 @@ export class TableDrawerController {
 
   open() {
     this.isOpen = true;
+    this._sizeCarousel?.();
     this.drawerEl.classList.remove('is-dragging', 'is-dragging-out');
     this.drawerEl.style.transform = '';
     this.drawerEl.classList.add('is-open');
@@ -108,6 +133,7 @@ export class TableDrawerController {
   }
 
   close() {
+    this._finishCarousel?.();
     this.cancelPreviewGesture?.();
     this._dismissPreview();
     this.facePreview.remove?.();
@@ -143,45 +169,166 @@ export class TableDrawerController {
   _renderShelf() {
     // A fitted wooden tray: every tool sits in a cubby cut to its real size (mm).
     this.shelfEl.innerHTML = '';
-    const rows = [
-      { key: 'decks', label: 'Decks' },
-      { key: 'vintage', label: 'Vintage decks' },
-      { key: 'boxes', label: 'Dice boxes' },
-    ];
-    const avail = Math.min(560, Math.max(280, (window.innerWidth || 375) - 40));
-    const boxRowMm = 3 * 160 + 2 * 10;
-    const pxPerMm = Math.min(0.9, (avail - 24) / boxRowMm);
-    this.shelfEl.style.setProperty('--px-mm', pxPerMm.toFixed(4));
-    for (const row of rows) {
-      const rowEl = document.createElement('div');
-      rowEl.className = 'drawer-row';
-      rowEl.dataset.row = row.key;
-      for (const item of this.items.filter((t) => t.row === row.key)) {
-        const dm = item.dimensionsMm;
-        const w = Math.round(dm.width * pxPerMm);
-        const h = Math.round(dm.height * pxPerMm);
-        const tile = document.createElement('div');
-        tile.className = 'drawer-item cubby';
-        tile.dataset.deckId = item.id;
-        tile.dataset.kind = item.kind;
-        tile.dataset.label = item.label;
-        tile.setAttribute('role', 'button');
-        tile.setAttribute('tabindex', '0');
-        tile.setAttribute('aria-label', item.label);
-        tile.innerHTML = `
-          <div class="cubby-well" style="width:${w + 8}px;height:${h + 8}px">
-            <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}" style="width:${w}px;height:${h}px;--deck-edge:${item.edgeColor || '#6b4524'}"></div>
-          </div>
-          <div class="drawer-item-title">${item.shortLabel || item.label}</div>
-          ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
-        const tool = tile.querySelector('.cubby-tool');
-        tool.appendChild(this._toolFace(item, w, h));
-        this._bindItemInteractions(tile, item);
-        rowEl.appendChild(tile);
+    this.pages = planDrawerPages(this.items);
+    this.pageEls = [];
+    this.pipEls = [];
+    this.trackEl = document.createElement('div');
+    this.trackEl.className = 'drawer-carousel-track';
+    this.shelfEl.appendChild(this.trackEl);
+    this.shelfEl.setAttribute('role', 'region');
+    this.shelfEl.setAttribute('aria-label', 'Tool drawer pages');
+    const metrics = this._sizeCarousel();
+    const pxPerMm = metrics.scale;
+    for (const [pageIndex, rows] of this.pages.entries()) {
+      const pageEl = document.createElement('div');
+      pageEl.className = 'drawer-carousel-page';
+      pageEl.setAttribute('role', 'group');
+      pageEl.setAttribute('aria-label', `Page ${pageIndex + 1} of ${this.pages.length}`);
+      this.pageEls.push(pageEl);
+      for (const row of rows) {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'drawer-row';
+        rowEl.dataset.row = row[0].row;
+        rowEl.dataset.count = row.length;
+        for (const item of row) {
+          const dm = item.dimensionsMm;
+          const w = Math.round(dm.width * pxPerMm);
+          const h = Math.round(dm.height * pxPerMm);
+          const tile = document.createElement('div');
+          tile.className = 'drawer-item cubby';
+          tile.dataset.deckId = item.id;
+          tile.dataset.kind = item.kind;
+          tile.dataset.label = item.label;
+          tile.setAttribute('role', 'button');
+          tile.setAttribute('tabindex', '0');
+          tile.setAttribute('aria-label', item.label);
+          tile.innerHTML = `
+            <div class="cubby-well" style="--tool-w:${dm.width};--tool-h:${dm.height}">
+              <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
+            </div>
+            <div class="drawer-item-title">${item.shortLabel || item.label}</div>
+            ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
+          const tool = tile.querySelector('.cubby-tool');
+          tool.appendChild(this._toolFace(item, w, h));
+          this._bindItemInteractions(tile, item);
+          rowEl.appendChild(tile);
+        }
+        pageEl.appendChild(rowEl);
       }
-      this.shelfEl.appendChild(rowEl);
+      this.trackEl.appendChild(pageEl);
     }
+    this.pipsEl = document.createElement('div');
+    this.pipsEl.className = 'drawer-carousel-pips';
+    this.pipsEl.setAttribute('role', 'group');
+    this.pipsEl.setAttribute('aria-label', 'Choose drawer page');
+    for (let i = 0; i < this.pages.length; i++) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'drawer-carousel-pip';
+      button.setAttribute('aria-label', `Drawer page ${i+1} of ${this.pages.length}`);
+      button.addEventListener('click', () => this._goToPage(i));
+      this.pipEls.push(button);
+      this.pipsEl.appendChild(button);
+    }
+    this.pipsEl.hidden = this.pages.length < 2;
+    this.shelfEl.after(this.pipsEl);
+    this._goToPage(0);
     this.setOnTable([...this.onTable]);
+  }
+
+  _sizeCarousel() {
+    if (!this.trackEl) return;
+    const width = this.shelfEl.clientWidth || Math.min(680, window.innerWidth || 375);
+    const height = window.visualViewport?.height || window.innerHeight || 860;
+    const metrics = drawerMetrics(width, height, this.getHeaderBottom());
+    this.carouselMetrics = metrics;
+    this.shelfEl.style.setProperty('--drawer-peek', metrics.peek + 'px');
+    this.shelfEl.style.setProperty('--px-mm', metrics.scale.toFixed(4));
+    this._positionCarousel();
+    return metrics;
+  }
+
+  _positionCarousel(dx = 0) {
+    if (!this.trackEl || !this.carouselMetrics) return;
+    const { peek, pageWidth } = this.carouselMetrics;
+    this.trackEl.style.transform = `translate3d(${peek - this.pageIndex * pageWidth + dx}px,0,0)`;
+  }
+
+  _goToPage(index) {
+    if (!this.pages?.length) return;
+    this.cancelPreviewGesture?.();
+    this._dismissPreview();
+    this.facePreview.remove?.();
+    this.pageIndex = Math.max(0, Math.min(this.pages.length - 1, index));
+    this.trackEl.classList.remove('is-swiping');
+    this._positionCarousel();
+    this.pageEls.forEach((page, i) => {
+      const active = i === this.pageIndex;
+      page.inert = !active;
+      page.setAttribute('aria-hidden', String(!active));
+      page.classList.toggle('is-current', active);
+    });
+    this.pipEls.forEach((pip, i) => pip.setAttribute('aria-current', i === this.pageIndex ? 'true' : 'false'));
+  }
+
+  _bindCarousel() {
+    let swipe = null;
+    this._finishCarousel = () => {
+      swipe = null;
+      this.trackEl.classList.remove('is-swiping');
+      this._positionCarousel();
+    };
+    this.drawerEl.addEventListener('pointerdown', e => {
+      if (!this.isOpen || e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)
+          || e.target.closest('button, .drawer-bottom-grip')) return;
+      swipe = { id:e.pointerId, x:e.clientX, y:e.clientY, axis:null, time:performance.now() };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!swipe || swipe.id !== e.pointerId) return;
+      const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+      if (!swipe.axis && Math.hypot(dx,dy) > 12) {
+        if (Math.abs(dx) > Math.abs(dy)*1.05) {
+          swipe.axis = 'x';
+          this.cancelPreviewGesture?.();
+          this._dismissPreview();
+          this.facePreview.remove?.();
+          this.trackEl.classList.add('is-swiping');
+        } else if (Math.abs(dy) > Math.abs(dx)*1.05) swipe.axis = 'y';
+      }
+      if (swipe.axis !== 'x') return;
+      e.preventDefault();
+      // Elastic resistance at the beginning and end, no wraparound.
+      const edge = (this.pageIndex === 0 && dx > 0) || (this.pageIndex === this.pages.length-1 && dx < 0);
+      const limit = this.carouselMetrics.pageWidth;
+      this._positionCarousel(edge ? dx*.24 : Math.max(-limit, Math.min(limit, dx)));
+    }, { passive:false });
+    window.addEventListener('pointerup', e => {
+      if (!swipe || swipe.id !== e.pointerId) return;
+      const st = swipe, dx = e.clientX - st.x;
+      this._finishCarousel();
+      if (st.axis === 'x') {
+        const threshold = Math.min(65, this.carouselMetrics.pageWidth*.18);
+        const flick = Math.abs(dx) > 24 && Math.abs(dx) / Math.max(1,performance.now()-st.time) > .45;
+        if (Math.abs(dx) >= threshold || flick) this._goToPage(this.pageIndex + (dx<0 ? 1 : -1));
+      } else if (!st.axis && Math.hypot(dx,e.clientY-st.y) <= TAP_SLOP) {
+        // Tap the visible neighbor instead of swiping.
+        const rect = this.shelfEl.getBoundingClientRect();
+        if (st.y>=rect.top && st.y<=rect.bottom) {
+          if (st.x<rect.left+this.carouselMetrics.peek && this.pageIndex>0) this._goToPage(this.pageIndex-1);
+          else if (st.x>rect.right-this.carouselMetrics.peek && this.pageIndex<this.pages.length-1) this._goToPage(this.pageIndex+1);
+        }
+      }
+    });
+    window.addEventListener('pointercancel', e => { if (swipe?.id === e.pointerId) this._finishCarousel(); });
+    window.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
+    window.visualViewport?.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
+    this.drawerEl.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        this._goToPage(this.pageIndex + (e.key === 'ArrowRight' ? 1 : -1));
+        this.pipEls[this.pageIndex]?.focus();
+      }
+    });
   }
 
   /** The face you see in the cubby: deck back, or the box lid art. */
@@ -284,7 +431,7 @@ export class TableDrawerController {
 
       if (!dragState.draggingOut && !dragState.canceledForScroll) {
         if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.05) {
-          // Horizontal scroll across the shelf — leave native scroll untouched
+          // Horizontal swipes belong to the whole drawer carousel
           dragState.canceledForScroll = true;
           return;
         }
@@ -425,18 +572,22 @@ export class TableDrawerController {
     // Swipe up on bottom grip or empty area of drawer to close
     let drawerSwipe = null;
     this.drawerEl.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.drawer-item')) return;
+      if (e.target.closest('.drawer-item, button')) return;
       drawerSwipe = {
         pointerId: e.pointerId,
         startY: e.clientY,
+        startX: e.clientX,
         height: this.drawerEl.offsetHeight || 220,
         moved: false,
+        horizontal: false,
       };
     });
     window.addEventListener('pointermove', (e) => {
       if (!drawerSwipe || e.pointerId !== drawerSwipe.pointerId) return;
       const dy = e.clientY - drawerSwipe.startY;
-      if (dy < -8) {
+      const dx = e.clientX - drawerSwipe.startX;
+      if (!drawerSwipe.moved && Math.abs(dx)>12 && Math.abs(dx)>Math.abs(dy)*1.05) drawerSwipe.horizontal=true;
+      if (!drawerSwipe.horizontal && dy < -8 && Math.abs(dy)>Math.abs(dx)*1.05) {
         drawerSwipe.moved = true;
         this.drawerEl.classList.add('is-dragging');
         const nextY = Math.max(-drawerSwipe.height, Math.min(0, dy));
@@ -453,6 +604,11 @@ export class TableDrawerController {
         if (dy < -36) this.close();
         else this.open();
       }
+    });
+
+    window.addEventListener('pointercancel', () => {
+      if (drawerSwipe?.moved) this.open();
+      drawerSwipe = null;
     });
 
     // Outside taps dismiss the fan without closing the drawer. Another cubby

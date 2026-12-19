@@ -900,3 +900,124 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   }
   .drawer-face-preview.is-open .drawer-face-preview-label { transition-delay: 0ms; }
 }
+
+/* Whole-drawer carousel. Every page is at most three fitted rows, with
+   neighboring cubbies peeking from the edges instead of a vertical overflow. */
+.tool-drawer { touch-action: none; }
+.drawer-shelf {
+  --drawer-peek: 26px;
+  --px-mm: .55;
+  display: block;
+  overflow: hidden;
+  width: min(680px, calc(100% + 28px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 0 8px;
+  scroll-snap-type: none;
+  touch-action: none;
+  box-sizing: border-box;
+}
+.drawer-carousel-track {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  transition: transform 280ms cubic-bezier(.22,.72,.24,1);
+  will-change: transform;
+}
+.drawer-carousel-track.is-swiping { transition: none; }
+.drawer-carousel-page {
+  flex: 0 0 calc(100% - 2 * var(--drawer-peek));
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 3px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: .58;
+  transition: opacity 180ms ease;
+}
+.drawer-carousel-page.is-current { opacity: 1; }
+.drawer-carousel-page .drawer-row {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 0;
+  max-width: none;
+  min-width: 0;
+}
+.drawer-carousel-page .drawer-row[data-count="1"],
+.drawer-carousel-page .drawer-row[data-count="2"] {
+  justify-content: center;
+  gap: 18px;
+}
+.drawer-carousel-page .drawer-item.cubby {
+  min-width: 0;
+  max-width: calc((100% - 12px) / 4);
+  align-items: center;
+  flex: 0 1 auto;
+  gap: 4px;
+}
+.drawer-carousel-page .drawer-row[data-row="boxes"] .drawer-item.cubby {
+  max-width: calc((100% - 8px) / 3);
+}
+.drawer-carousel-page .cubby-well {
+  width: calc(var(--tool-w) * var(--px-mm) * 1px + 8px);
+  height: calc(var(--tool-h) * var(--px-mm) * 1px + 8px);
+  flex-shrink: 0;
+}
+.drawer-carousel-page .cubby-tool {
+  width: calc(var(--tool-w) * var(--px-mm) * 1px);
+  height: calc(var(--tool-h) * var(--px-mm) * 1px);
+}
+.drawer-carousel-page .drawer-item-title {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  width: max-content;
+  min-height: 2.3em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.drawer-carousel-pips {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  margin: 0 auto 3px;
+}
+.drawer-carousel-pips[hidden] { display: none; }
+.drawer-carousel-pip {
+  border: none;
+  padding: 0;
+  width: 30px;
+  height: 25px;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.drawer-carousel-pip::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.44);
+  box-shadow: 0 1px 2px rgba(0,0,0,.38);
+  transition: width 180ms ease, background 180ms ease;
+}
+.drawer-carousel-pip[aria-current="true"]::after {
+  width: 15px;
+  background: rgba(255,255,255,.95);
+}
+@media (max-height: 480px) {
+  .drawer-carousel-page { gap: 3px; }
+  .drawer-carousel-page .drawer-item-title { min-height: 1.2em; font-size: 10px; }
+  .drawer-carousel-page .drawer-item.cubby { gap: 2px; }
+  .drawer-carousel-pip { height: 18px; }
+  .drawer-home { min-height: 28px; margin: 0 auto 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer-carousel-track, .drawer-carousel-page, .drawer-carousel-pip::after { transition: none; }
+}
