@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT, 12-19) — Document physical ritual participation and optional out-of-app timers.
 - done 12-19 (ChatGPT) — Daily tabletop surprise, cultural seasonal experiences and swipe-to-light candle ritual captured in `docs/PRODUCT-VISION.md`; phased launch, no implementation or new gating.
 - done 12-19 (ChatGPT) — Shared product vision in `docs/PRODUCT-VISION.md`: tactile historical discovery and practice-based teaching (I Ching/tea leaves/future traditions), daily ritual/launch, physical/digital astrology, optional collect-or-subscribe model; proposed pricing only. AGENTS.md links it.
 - done 12-19 (ChatGPT) — Dice box two-tap preview: 1.5× lift, acrylic lid slides away to reveal existing tray artwork and dice; second tap enters casting. Both drawer suites pass incl. box preview, drag/swipe, geometry and close. Physical-phone QA pending.
