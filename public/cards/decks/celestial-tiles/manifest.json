@@ -7,9 +7,9 @@
  "description": "A 33-tile divination system of zodiac archetypes, lunar cycles, planetary forces and karmic direction.",
  "cardCount": 33,
  "dimensionsMm": {
-  "width": 36,
-  "height": 50,
-  "thickness": 4
+  "width": 25.4,
+  "height": 34.9,
+  "thickness": 4.8
  },
  "edgeColor": "#c9925a",
  "artworkLicense": "Original artwork © Mystic Madness Tarot Co.",

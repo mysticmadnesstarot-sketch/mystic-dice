@@ -7,9 +7,9 @@
  "description": "The 22 Major Arcana as laser-engraved maple wood tiles, each card drawn as an animal.",
  "cardCount": 22,
  "dimensionsMm": {
-  "width": 36,
-  "height": 50,
-  "thickness": 4
+  "width": 25.4,
+  "height": 34.9,
+  "thickness": 4.8
  },
  "edgeColor": "#c98f52",
  "artworkLicense": "Original artwork © Mystic Madness Tarot Co.",

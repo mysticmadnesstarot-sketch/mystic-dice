@@ -60,7 +60,7 @@ export const DECK_CATALOG = [
     manifestUrl: `${DECKS_ROOT}celestial-tiles/manifest.json`,
     baseUrl: `${DECKS_ROOT}celestial-tiles/`,
     thumbUrl: `${DECKS_ROOT}celestial-tiles/back.webp`,
-    aspect: 36 / 50,
+    aspect: 25.4 / 34.9,
     edgeColor: '#c9925a',
   },
   {
@@ -72,7 +72,7 @@ export const DECK_CATALOG = [
     manifestUrl: `${DECKS_ROOT}animal-arcana/manifest.json`,
     baseUrl: `${DECKS_ROOT}animal-arcana/`,
     thumbUrl: `${DECKS_ROOT}animal-arcana/back.webp`,
-    aspect: 36 / 50,
+    aspect: 25.4 / 34.9,
     edgeColor: '#c98f52',
   },
   {
