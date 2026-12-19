@@ -1,0 +1,235 @@
+{
+  "deckId": "papus-1909",
+  "status": "candidate sources only; not yet imported; confirm every face and rights before public use",
+  "sourceEdition": "1912 Russian translation edited by A. V. Troyanovsky; reproduces 1909 Goulinat drawings in monochrome",
+  "category": "https://commons.wikimedia.org/wiki/Category:Papus_Tarot,_translate_by_Troyanovsky,_1912",
+  "originalEditionRecord": "https://catalogue.bnf.fr/ark:/12148/cb32993369k",
+  "visualCrossReference": "https://www.universalfreemasonry.org/en/gallery/papus-tarot",
+  "artistRecord": "https://dellarte.fr/en/artwork/tarot-divinatoire-de-papus--04110025283",
+  "cards": [
+    {
+      "id": "cups-01-ace",
+      "title": "File:Papus, Troyanovsky, minor arcane 1-chervey.gif"
+    },
+    {
+      "id": "cups-02-two",
+      "title": "File:Papus, Troyanovsky, minor arcane 2-chervey.gif"
+    },
+    {
+      "id": "cups-03-three",
+      "title": "File:Papus, Troyanovsky, minor arcane 3-chervey.jpg"
+    },
+    {
+      "id": "cups-04-four",
+      "title": "File:Papus, Troyanovsky, minor arcane 4-chervey.jpg"
+    },
+    {
+      "id": "cups-05-five",
+      "title": "File:Papus, Troyanovsky, minor arcane 5-chervey.jpg"
+    },
+    {
+      "id": "cups-06-six",
+      "title": "File:Papus, Troyanovsky, minor arcane 6-chervey.jpg"
+    },
+    {
+      "id": "cups-07-seven",
+      "title": "File:Papus, Troyanovsky, minor arcane 7-chervey.jpg"
+    },
+    {
+      "id": "cups-08-eight",
+      "title": "File:Papus, Troyanovsky, minor arcane 8-chervey.jpg"
+    },
+    {
+      "id": "cups-09-nine",
+      "title": "File:Papus, Troyanovsky, minor arcane 9-chervey.jpg"
+    },
+    {
+      "id": "cups-10-ten",
+      "title": "File:Papus, Troyanovsky, minor arcane 10-chervey.jpg"
+    },
+    {
+      "id": "cups-11-page",
+      "title": "File:Papus, Troyanovsky, minor arcane p-chervey.jpg"
+    },
+    {
+      "id": "cups-12-knight",
+      "title": "File:Papus, Troyanovsky, minor arcane r-chervey.jpg"
+    },
+    {
+      "id": "cups-13-queen",
+      "title": "File:Papus, Troyanovsky, minor arcane q-chervey.jpg"
+    },
+    {
+      "id": "cups-14-king",
+      "title": "File:Papus, Troyanovsky, minor arcane k-chervey.jpg"
+    },
+    {
+      "id": "pentacles-01-ace",
+      "title": "File:Papus, Troyanovsky, minor arcane 1-buben.jpg"
+    },
+    {
+      "id": "pentacles-02-two",
+      "title": "File:Papus, Troyanovsky, minor arcane 2-buben.jpg"
+    },
+    {
+      "id": "pentacles-03-three",
+      "title": "File:Papus, Troyanovsky, minor arcane 3-buben.jpg"
+    },
+    {
+      "id": "pentacles-04-four",
+      "title": "File:Papus, Troyanovsky, minor arcane 4-buben.jpg"
+    },
+    {
+      "id": "pentacles-05-five",
+      "title": "File:Papus, Troyanovsky, minor arcane 5-buben.jpg"
+    },
+    {
+      "id": "pentacles-06-six",
+      "title": "File:Papus, Troyanovsky, minor arcane 6-buben.jpg"
+    },
+    {
+      "id": "pentacles-07-seven",
+      "title": "File:Papus, Troyanovsky, minor arcane 7-buben.jpg"
+    },
+    {
+      "id": "pentacles-08-eight",
+      "title": "File:Papus, Troyanovsky, minor arcane 8-buben.jpg"
+    },
+    {
+      "id": "pentacles-09-nine",
+      "title": "File:Papus, Troyanovsky, minor arcane 9-buben.jpg"
+    },
+    {
+      "id": "pentacles-10-ten",
+      "title": "File:Papus, Troyanovsky, minor arcane 10-buben.jpg"
+    },
+    {
+      "id": "pentacles-11-page",
+      "title": "File:Papus, Troyanovsky, minor arcane p-buben.jpg"
+    },
+    {
+      "id": "pentacles-12-knight",
+      "title": "File:Papus, Troyanovsky, minor arcane r-buben.jpg"
+    },
+    {
+      "id": "pentacles-13-queen",
+      "title": "File:Papus, Troyanovsky, minor arcane q-buben.jpg"
+    },
+    {
+      "id": "pentacles-14-king",
+      "title": "File:Papus, Troyanovsky, minor arcane k-buben.jpg"
+    },
+    {
+      "id": "swords-01-ace",
+      "title": "File:Papus, Troyanovsky, minor arcane 1-pik.jpg"
+    },
+    {
+      "id": "swords-02-two",
+      "title": "File:Papus, Troyanovsky, minor arcane 2-pik.jpg"
+    },
+    {
+      "id": "swords-03-three",
+      "title": "File:Papus, Troyanovsky, minor arcane 3-pik.jpg"
+    },
+    {
+      "id": "swords-04-four",
+      "title": "File:Papus, Troyanovsky, minor arcane 4-pik.jpg"
+    },
+    {
+      "id": "swords-05-five",
+      "title": "File:Papus, Troyanovsky, minor arcane 5-pik.jpg"
+    },
+    {
+      "id": "swords-06-six",
+      "title": "File:Papus, Troyanovsky, minor arcane 6-pik.jpg"
+    },
+    {
+      "id": "swords-07-seven",
+      "title": "File:Papus, Troyanovsky, minor arcane 7-pik.jpg"
+    },
+    {
+      "id": "swords-08-eight",
+      "title": "File:Papus, Troyanovsky, minor arcane 8-pik.jpg"
+    },
+    {
+      "id": "swords-09-nine",
+      "title": "File:Papus, Troyanovsky, minor arcane 9-pik.jpg"
+    },
+    {
+      "id": "swords-10-ten",
+      "title": "File:Papus, Troyanovsky, minor arcane 10-pik.jpg"
+    },
+    {
+      "id": "swords-11-page",
+      "title": "File:Papus, Troyanovsky, minor arcane p-pik.jpg"
+    },
+    {
+      "id": "swords-12-knight",
+      "title": "File:Papus, Troyanovsky, minor arcane r-pik.jpg"
+    },
+    {
+      "id": "swords-13-queen",
+      "title": "File:Papus, Troyanovsky, minor arcane q-pik.gif"
+    },
+    {
+      "id": "swords-14-king",
+      "title": "File:Papus, Troyanovsky, minor arcane k-pik.gif"
+    },
+    {
+      "id": "wands-01-ace",
+      "title": "File:Papus, Troyanovsky, minor arcane 1-tref.gif"
+    },
+    {
+      "id": "wands-02-two",
+      "title": "File:Papus, Troyanovsky, minor arcane 2-tref.gif"
+    },
+    {
+      "id": "wands-03-three",
+      "title": "File:Papus, Troyanovsky, minor arcane 3-tref.gif"
+    },
+    {
+      "id": "wands-04-four",
+      "title": "File:Papus, Troyanovsky, minor arcane 4-tref.gif"
+    },
+    {
+      "id": "wands-05-five",
+      "title": "File:Papus, Troyanovsky, minor arcane 5-tref.jpg"
+    },
+    {
+      "id": "wands-06-six",
+      "title": "File:Papus, Troyanovsky, minor arcane 6-tref.jpg"
+    },
+    {
+      "id": "wands-07-seven",
+      "title": "File:Papus, Troyanovsky, minor arcane 7-tref.jpg"
+    },
+    {
+      "id": "wands-08-eight",
+      "title": "File:Papus, Troyanovsky, minor arcane 8-tref.jpg"
+    },
+    {
+      "id": "wands-09-nine",
+      "title": "File:Papus, Troyanovsky, minor arcane 9-tref.jpg"
+    },
+    {
+      "id": "wands-10-ten",
+      "title": "File:Papus, Troyanovsky, minor arcane 10-tref.jpg"
+    },
+    {
+      "id": "wands-11-page",
+      "title": "File:Papus, Troyanovsky, minor arcane p-tref.jpg"
+    },
+    {
+      "id": "wands-12-knight",
+      "title": "File:Papus, Troyanovsky, minor arcane r-tref.jpg"
+    },
+    {
+      "id": "wands-13-queen",
+      "title": "File:Papus, Troyanovsky, minor arcane q-tref.jpg"
+    },
+    {
+      "id": "wands-14-king",
+      "title": "File:Papus, Troyanovsky, minor arcane k-tref.jpg"
+    }
+  ]
+}
