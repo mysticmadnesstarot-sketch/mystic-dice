@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=92" />
-    <link rel="stylesheet" href="/table/table.css?v=116" />
+    <link rel="stylesheet" href="/table/table.css?v=117" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -123,18 +123,19 @@
       </span>
     </header>
 
-    <!-- Pull-down top drawer (Step 1: three tarot decks; designed to scroll cleanly for ~12 items) -->
+    <!-- Pull-down tool drawer: three-row pages and floating install entry -->
     <div class="drawer-scrim" id="drawer-scrim" aria-hidden="true"></div>
     <aside class="tool-drawer" id="tool-drawer" aria-label="Table drawer" aria-hidden="true">
+      <div class="drawer-wood-clip" aria-hidden="true"><div class="drawer-wood-shift"></div></div>
       <div class="drawer-inner">
         <div class="drawer-meta-row">
           <span class="drawer-section-label">Decks</span>
           <span class="drawer-hint">Tap or drag onto the cloth</span>
         </div>
         <div class="drawer-shelf" id="drawer-shelf" role="list"></div>
-        <button type="button" class="drawer-home" data-home-add hidden><img src="/icon-192.png" alt="" width="20" height="20" />Add Divinary to Home Screen</button>
         <div class="drawer-bottom-grip" aria-hidden="true"><span></span></div>
       </div>
+      <button type="button" class="drawer-home" data-home-add hidden><img src="/icon-192.png" alt="" width="20" height="20" />Add Divinary to Home Screen</button>
     </aside>
 
     <!-- Floating ghost while dragging an item out of the drawer onto the cloth -->
@@ -632,7 +633,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=162"></script>
+    <script type="module" src="/cards/app.js?v=163"></script>
     <script src="/track.js" defer></script>
   </body>
 </html>
