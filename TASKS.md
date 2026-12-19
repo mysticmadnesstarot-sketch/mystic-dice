@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — Game of Hope (36-card Lenormand precursor), original imagery, meanings, drawer and library.
 - done 12-19 (ChatGPT) — Drawer preview title uses intrinsic content width with padding, wraps at 260px/viewport limit and clamps based on measured width. Gesture/DOM tests pass.
 - done 12-19 (ChatGPT) — Cubby-centred flip-and-fan replaces above-finger bloom: true two-sided flip, three card faces at 125% size and 5px lift, title/year label, four tile cluster. Same two taps. Gesture, 430×860 geometry and flip DOM/timing tests pass; visual phone QA pending.
 - done 12-19 (ChatGPT) — Two-tap fan: individual deck-edge reveal masks, no fade, 45ms stagger, 260ms spring, subtle perspective, 200ms reverse return/stack settle, four tile faces; 14 gesture scenarios, 430×860 bounds plus real reveal timing pass. Physical-phone QA pending.
