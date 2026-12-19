@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=73';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=74';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -167,6 +167,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 57, height: 97, depth: 34.92 },
     thumbUrl: '/cards/decks/minchiate-baragioli/back.webp',
     edgeColor: '#dfd1af',
+    shopId: null,
+  },
+  {
+    id: 'game-of-hope-1799',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Game of Hope',
+    shortLabel: 'Game of Hope',
+    subtitle: 'Lenormand · c. 1799',
+    dimensionsMm: { width: 58, height: 80, depth: 12.6 },
+    thumbUrl: '/cards/decks/game-of-hope-1799/back.webp',
+    edgeColor: '#d9caa6',
     shopId: null,
   },
   // Row 2: Maple Wood Casting Boxes (~160 × 125 × 46 mm — 6.3 × 4.9 × 1.8 in),

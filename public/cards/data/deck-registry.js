@@ -161,6 +161,18 @@ export const DECK_CATALOG = [
     edgeColor: '#dfd1af',
   },
   {
+    id: 'game-of-hope-1799',
+    label: 'The Game of Hope',
+    shortLabel: 'Game of Hope',
+    subtitle: 'c. 1799 · 36 cards · Lenormand',
+    fullName: 'The Game of Hope (Hechtel, c. 1799)',
+    manifestUrl: `${DECKS_ROOT}game-of-hope-1799/manifest.json`,
+    baseUrl: `${DECKS_ROOT}game-of-hope-1799/`,
+    thumbUrl: `${DECKS_ROOT}game-of-hope-1799/back.webp`,
+    aspect: 58 / 80,
+    edgeColor: '#d9caa6',
+  },
+  {
     id: 'etteilla-iii-1865',
     label: "Etteilla III: Oracle des Dames",
     shortLabel: 'Etteilla 1865',

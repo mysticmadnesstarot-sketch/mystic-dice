@@ -19,7 +19,7 @@ BASE = 'https://cast.mysticmadnesstarot.com'  # canonical production host; switc
 SHOP = 'https://www.mysticmadnesstarot.com/shop?utm_source=library&utm_medium=web'
 
 # Published decks, in library order. Remove an id here to unpublish it (pages and sitemap entries go away).
-DECKS = ['rws-1909', 'sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909', 'etteilla-i-1789', 'etteilla-ii-1890', 'etteilla-iii-1865', 'minchiate-baragioli']
+DECKS = ['rws-1909', 'sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909', 'etteilla-i-1789', 'etteilla-ii-1890', 'etteilla-iii-1865', 'minchiate-baragioli', 'game-of-hope-1799']
 NEED = ('context', 'upright', 'reversed', 'keywordsUp', 'keywordsRev')
 
 e = lambda s: html.escape(str(s or ''), quote=True)
@@ -69,6 +69,8 @@ def card_label(c):
     """What is actually printed: Roman number for trumps (Marseille order), rank and suit otherwise."""
     if c['arcana'] == 'major':
         return f"Trump {c['shortLabel']}" if c['shortLabel'] not in ('0', '') else 'Unnumbered / 0'
+    if c['arcana'] == 'oracle':
+        return f"Lenormand · No. {c['rank']}"
     return f"{c.get('suitName') or ''}"
 
 
@@ -114,7 +116,7 @@ def build():
     <h2>Upright</h2>
     <p class="kw">{e(' · '.join(mm['keywordsUp']))}</p>
     <p>{e(mm['upright'])}</p>
-    <h2>Reversed</h2>
+    <h2>{ "Optional reversed reflection" if c["arcana"] == "oracle" else "Reversed" }</h2>
     <p class="kw">{e(' · '.join(mm['keywordsRev']))}</p>
     <p>{e(mm['reversed'])}</p>
     <a class="button" href="/?deck={e(did)}">Draw from the {e(m['name'])}</a>
@@ -131,6 +133,8 @@ def build():
             cs = [c for c in cards if (c['arcana'] == 'major') == (key == 'major') and (key == 'major' or c.get('suit') == key)]
             if cs:
                 groups.append((label or cs[0].get('suitName') or key.title(), cs))
+        if cards[0]['arcana'] == 'oracle':
+            groups = [('All 36 cards', cards)]
         gallery = ''.join(
             f'<h2>{e(g)}</h2><ul class="gallery">' + ''.join(
                 f'<li><a href="{dpath}{slugs[c["id"]]}/"><img src="{e(img(c))}" alt="{e(c["name"])}" loading="lazy"><span>{e(c["name"])}</span></a></li>' for c in cs) + '</ul>'
@@ -139,7 +143,7 @@ def build():
         body = f'''
 <section class="deckhead">
   <img class="deckback" src="/cards/decks/{did}/{e(m['back']['image'])}" alt="" width="160">
-  <div><p class="kicker">Historical tarot</p><h1>{e(m['name'])}</h1><p class="byline">{e(about.get('byline', ''))} · {len(cards)} cards</p>
+  <div><p class="kicker">{ "Historical Lenormand" if cards[0]["arcana"] == "oracle" else "Historical tarot" }</p><h1>{e(m['name'])}</h1><p class="byline">{e(about.get('byline', ''))} · {len(cards)} cards</p>
   <a class="button" href="/?deck={e(did)}">Shuffle and draw from this deck</a></div>
 </section>
 <section class="body">{hist}<p class="prov">{e(m.get('artworkLicense', ''))}</p></section>
@@ -155,12 +159,12 @@ def build():
         for m, dp, ab, first in decks)
     n = len(urls) - 1 - len(decks)
     body = f'''
-<section class="body"><p class="kicker">Divinary library</p><h1>Historical tarot decks</h1>
-<p>Some of the oldest surviving tarot decks, card by card: what each image showed in its own time, and how you might read it now. Every deck here is also playable: shuffle it, draw from it and read it on the free table.</p></section>
+<section class="body"><p class="kicker">Divinary library</p><h1>Historical tarot and divination decks</h1>
+<p>Some of the oldest surviving tarot and divination decks, card by card: what each image showed in its own time, and how you might read it now. Every deck here is also playable: shuffle it, draw from it and read it on the free table.</p></section>
 <ul class="decks">{tiles}</ul>
 <p class="fine">{n} cards across {len(decks)} decks, with more added over time.</p>'''
-    write('/library/tarot/', page('Historical tarot library: decks, history and card meanings | Divinary',
-                            'Explore Rider-Waite-Smith, Sola Busca, Marseille, Wirth, Papus, three Etteilla decks and Minchiate: artwork, history, card meanings and a free reading table.',
+    write('/library/tarot/', page('Historical tarot and divination library: decks, history and card meanings | Divinary',
+                            'Explore Rider-Waite-Smith, Sola Busca, Marseille, Wirth, Papus, three Etteilla decks, Minchiate and the Game of Hope: artwork, history, card meanings and a free reading table.',
                             '/library/tarot/', body, crumbs=None))
     # sitemap
     sm_path = os.path.join(PUB, 'sitemap.xml')

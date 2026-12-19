@@ -132,6 +132,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/minchiate-baragioli/cards/minchiate-cups-12-knight.webp"
     ]
   },
+  "game-of-hope-1799": {
+    "label": "The Game of Hope \u00b7 c. 1799",
+    "aspect": 0.725,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/game-of-hope-1799/cards/hope-35-anchor.webp",
+      "/cards/decks/game-of-hope-1799/cards/hope-09-bouquet.webp",
+      "/cards/decks/game-of-hope-1799/cards/hope-01-rider.webp",
+      "/cards/decks/game-of-hope-1799/cards/hope-32-moon.webp",
+      "/cards/decks/game-of-hope-1799/cards/hope-03-ship.webp"
+    ]
+  },
   "animal-arcana": {
     "label": "Animal Arcana Tiles",
     "aspect": 0.7278,

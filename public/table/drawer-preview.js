@@ -1,4 +1,4 @@
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=1';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=2';
 
 export const TAP_SLOP = 8;
 export const PREVIEW_GROW = 1.25;
