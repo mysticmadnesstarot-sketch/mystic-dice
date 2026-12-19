@@ -1,7 +1,7 @@
 // Run with Node from repository root: node tools/tests/drawer-preview.test.mjs
 // Deterministic event/timer harness: the real drawer controller, no browser needed.
 import { TableDrawerController } from '../../public/table/drawer.js';
-import { previewLayout } from '../../public/table/drawer-preview.js';
+import { DrawerPreview, previewLayout } from '../../public/table/drawer-preview.js';
 import { DRAWER_PREVIEWS } from '../../public/table/drawer-preview-data.js';
 
 function assert(condition, label) { if (!condition) throw new Error(label); }
@@ -118,10 +118,12 @@ function fixture(kind = 'deck', out = false) {
 }
 for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
   assert(data.faces.length===5 && new Set(data.faces).size===5,id+' five different faces');
-  for (const [width,height] of [[320,568],[390,844],[844,390],[1024,768]]) {
+  for (const [width,height] of [[320,568],[390,844],[430,860],[844,390],[1024,768]]) {
     for (const [left,top] of [[8,64],[width-58,64],[8,height-110],[width/2-25,height/2-35],[width-58,height-110]]) {
       const rect={left,top,width:50,height:70,bottom:top+70};
       const l=previewLayout(rect,{width,height},data.aspect,data.tiles);
+      assert(l.poses.length===(data.tiles?4:5),id+' correct preview count');
+      assert(l.lip<=top && l.lip<=l.ceiling,id+' reveal starts behind deck');
       assert(l.ax===left+25 && l.ay===top+35,id+' originates at actual deck');
       assert(l.h<=Math.min(70,50/data.aspect)*1.66+1e-6,id+' respects 166% cap');
       assert(Math.abs(l.initialScale*l.h-Math.min(70,50/data.aspect))<1e-6,id+' starts at resting size');
@@ -147,4 +149,46 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
     assert(bottom<=307+1e-6,'fan stays above actual tap, not just deck centre');
   }
 }
-console.log('PASS: 14 gesture scenarios; 13 preview sets, 4 viewports, 5 cubby positions; exact 166% scale and above-tap bounds.');
+// Exercise the real DOM-building/timing logic without a browser.
+{
+  class Element {
+    constructor() {
+      this.children=[];this.props={};this.classes=new Set();this.removed=false;
+      this.classList={add:(s)=>this.classes.add(s),remove:(s)=>this.classes.delete(s)};
+      this.style={setProperty:(k,v)=>this.props[k]=v};
+    }
+    setAttribute(){}
+    appendChild(el){this.children.push(el);}
+    cloneNode(){return new Element();}
+    remove(){this.removed=true;}
+    getBoundingClientRect(){return {left:180,top:300,width:50,height:70};}
+    closest(){return null;}
+  }
+  globalThis.document={createElement:()=>new Element(),body:new Element()};
+  globalThis.Image=Element;
+  globalThis.window={innerWidth:430,innerHeight:860};
+  let ticks=0;
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{vibrate(){ticks++;}}});
+  const tool=new Element(),tile={querySelector:()=>tool};
+  const preview=new DrawerPreview();
+  preview.prepare('rws-1909');
+  assert(preview.show('rws-1909',tile,330),'real preview opens');
+  const first=preview.el;
+  const wrappers=first.children.slice(1);
+  assert(wrappers.length===5,'five card reveal layers');
+  wrappers.forEach((wrapper,i)=>{
+    assert(wrapper.props['--preview-delay']===i*45+'ms','individual stagger');
+    assert(wrapper.props['--preview-return-delay']===(4-i)*15+'ms','reverse order');
+    assert(wrapper.children.length===1,'one face per reveal layer');
+  });
+  advance(44);assert(ticks===0,'haptic waits for first reveal');
+  advance(1);assert(ticks===1,'haptic on emergence');
+  preview.hide();assert(!preview.el && first.classes.has('is-closing'),'return animation begins');
+  advance(214);assert(!first.removed,'return completes before removing');
+  advance(1);assert(first.removed,'return cleans up');
+  preview.show('celestial-tiles',tile,330);
+  assert(preview.el.children.length===5,'four tile layers plus status');
+  preview.hide();advance(215);
+  assert(ticks===1,'dismissed preview cancels pending haptic');
+}
+console.log('PASS: 14 gesture scenarios; 13 preview sets, 5 viewports, 5 cubby positions; exact 166% scale, above-tap bounds, real reveal layers and timing.');

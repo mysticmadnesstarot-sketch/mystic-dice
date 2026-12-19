@@ -824,6 +824,17 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   -webkit-user-select: none;
   user-select: none;
 }
+.drawer-face-preview-reveal {
+  position: absolute;
+  inset: 0;
+  /* Each card has its own fixed reveal edge; delayed cards stay hidden. */
+  clip-path: inset(0 0 calc(100% - var(--preview-lip)) 0);
+  transition: clip-path 125ms cubic-bezier(.65,0,.3,1) var(--preview-return-delay);
+}
+.drawer-face-preview.is-open .drawer-face-preview-reveal {
+  clip-path: inset(0 0 calc(100% - var(--preview-ceiling)) 0);
+  transition: clip-path 185ms cubic-bezier(.55,0,.24,1) calc(var(--preview-delay) + 65ms);
+}
 .drawer-face-preview-art {
   position: absolute;
   left: var(--preview-x);
@@ -834,18 +845,16 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   background: transparent;
   box-shadow: 0 1px 0 rgba(0,0,0,.38);
   transform: translate(-50%, -50%) scale(var(--preview-start-scale));
-  opacity: 0;
-  transition: transform 236ms cubic-bezier(.24,.68,.26,1), opacity 100ms ease, box-shadow 230ms ease;
+  transition: transform 260ms cubic-bezier(.22,.85,.32,1.035), box-shadow 260ms ease;
 }
 .drawer-face-preview.is-open .drawer-face-preview-art {
-  transform: translate(calc(-50% + var(--preview-dx)), calc(-50% + var(--preview-dy))) rotate(var(--preview-rotation));
-  opacity: 1;
-  box-shadow: 0 2px 1px rgba(0,0,0,.35), 0 6px 12px rgba(0,0,0,.52);
+  transform: translate(calc(-50% + var(--preview-dx)), calc(-50% + var(--preview-dy))) rotate(var(--preview-rotation)) perspective(700px) rotateX(5deg);
+  box-shadow: 0 2px 1px rgba(0,0,0,.35), 0 9px 18px rgba(0,0,0,.47);
   transition-delay: var(--preview-delay);
 }
 .drawer-face-preview.is-closing .drawer-face-preview-art {
-  transition: transform 220ms cubic-bezier(.5,.03,.6,1), opacity 90ms linear, box-shadow 200ms ease;
-  transition-delay: var(--preview-return-delay), calc(var(--preview-return-delay) + 115ms), var(--preview-return-delay);
+  transition: transform 140ms cubic-bezier(.5,.03,.6,1), box-shadow 140ms ease;
+  transition-delay: var(--preview-return-delay);
 }
 .drawer-face-preview.is-tiles .drawer-face-preview-art {
   border-radius: 5px;
@@ -863,9 +872,19 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) {
+  .drawer-face-preview-reveal, .drawer-face-preview.is-open .drawer-face-preview-reveal {
+    clip-path: inset(0 0 calc(100% - var(--preview-ceiling)) 0);
+    transition: none;
+  }
   .drawer-face-preview-art, .drawer-face-preview.is-closing .drawer-face-preview-art {
+    transform: translate(calc(-50% + var(--preview-dx)), calc(-50% + var(--preview-dy))) rotate(var(--preview-rotation)) scale(.96);
+    opacity: 0;
+    transition: opacity 120ms ease, transform 120ms ease;
+    transition-delay: 0s;
+  }
+  .drawer-face-preview.is-open .drawer-face-preview-art {
     transform: translate(calc(-50% + var(--preview-dx)), calc(-50% + var(--preview-dy))) rotate(var(--preview-rotation));
-    transition: opacity 100ms ease;
+    opacity: 1;
     transition-delay: 0s;
   }
 }
