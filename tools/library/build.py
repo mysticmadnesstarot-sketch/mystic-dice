@@ -15,7 +15,7 @@ import html, json, os, re, shutil
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PUB = os.path.join(ROOT, 'public')
 OUT = os.path.join(PUB, 'library')
-BASE = 'https://cast.mysticmadnesstarot.com'  # canonical production host; switch to divinary.app once connected
+BASE = 'https://divinary.app'  # canonical host; cast.mysticmadnesstarot.com still serves the same site (printed QR codes)
 SHOP = 'https://www.mysticmadnesstarot.com/shop?utm_source=library&utm_medium=web'
 
 # Published decks, in library order. Remove an id here to unpublish it (pages and sitemap entries go away).

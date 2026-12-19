@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casting box | Divinary</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://cast.mysticmadnesstarot.com/">
+<link rel="canonical" href="https://divinary.app/">
 <meta name="theme-color" content="#16130f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1233,7 +1233,7 @@ arrange();
  window.addEventListener('focus',()=>{if(picking)setTimeout(()=>{if(picking&&!document.body.classList.contains('photo-loading'))unpick();},1500);});
  try{const t=+sessionStorage.getItem('mmtc-pick');if(t&&Date.now()-t<600000&&(ok(email)||!freeUsed())){sessionStorage.removeItem('mmtc-pick');setTimeout(()=>say('Your phone reloaded the page while you picked the photo (it does this when it runs low on memory). Close a few other apps or tabs, then try again. Choosing it from your photo library uses less memory than the camera.'),600);}}catch(e){}
  file.addEventListener('change',async()=>{unpick();const f=file.files&&file.files[0];T('picked: '+(f?(f.type||'?')+' '+Math.round(f.size/1024)+'KB':'nothing'));file.value='';if(!f||!(ok(email)||!freeUsed())||!canPhoto())return;const wasFree=!ok(email);
-  if(window.claude){say('Photo readings work on the live site, cast.mysticmadnesstarot.com.');return;}
+  if(window.claude){say('Photo readings work on the live site, divinary.app.');return;}
   let img;try{img=await shrink(f);T('shrunk '+Math.round(img.length/1024)+'KB');}catch(e){T('photo would not open');say('That photo would not open. Try another one.');return;}
   const ctl=new AbortController();let cancelled=false;const t0=performance.now();window.cancelPhoto=()=>{if(performance.now()-t0<1200){T('cancel tap ignored (too soon)');return;}T('cancelled');cancelled=true;ctl.abort();orbit=0;document.body.classList.remove('photo-loading');showHow(false);arrange();say('');};
   pick.classList.add('busy');say('');window.clearPhotoEdit();document.body.classList.add('photo-loading');clearAll();orbit=performance.now();howto.classList.remove('rc');howto.classList.add('ld');showHow(true);howto.classList.add('ld');try{fig.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
