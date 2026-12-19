@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT, 12-19) — Extend shared daily ritual vision with surprising tabletop objects, seasonal cultural learning and tactile candle ritual. Documentation only.
 - done 12-19 (ChatGPT) — Shared product vision in `docs/PRODUCT-VISION.md`: tactile historical discovery and practice-based teaching (I Ching/tea leaves/future traditions), daily ritual/launch, physical/digital astrology, optional collect-or-subscribe model; proposed pricing only. AGENTS.md links it.
 - done 12-19 (ChatGPT) — Dice box two-tap preview: 1.5× lift, acrylic lid slides away to reveal existing tray artwork and dice; second tap enters casting. Both drawer suites pass incl. box preview, drag/swipe, geometry and close. Physical-phone QA pending.
 - **NEXT — queued for Antigravity when weekly credits refresh (Matthew 12-19)**: mixed-deck tabletop milestone 1, minimum two independent live tarot decks plus resting dice boxes. Read `docs/SPEC-mixed-decks.md`; preserve existing gestures and cards when switching, keep drawer open while adding, no combined shuffle or dice rolled directly on table. Matthew may assign another AI sooner; do not begin until assigned.
