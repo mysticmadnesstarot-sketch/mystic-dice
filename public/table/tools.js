@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=74';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=75';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -177,7 +177,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Game of Hope',
     subtitle: 'Lenormand · c. 1799',
     dimensionsMm: { width: 58, height: 80, depth: 12.6 },
-    thumbUrl: '/cards/decks/game-of-hope-1799/back.webp',
+    thumbUrl: '/cards/decks/game-of-hope-1799/back-v2.webp',
     edgeColor: '#d9caa6',
     shopId: null,
   },

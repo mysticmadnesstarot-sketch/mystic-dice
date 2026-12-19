@@ -3,7 +3,8 @@ Usage: python3 tools/decks/build_game_of_hope.py /path/to/original.png
 Requires Pillow. Meanings are maintained separately in tools/decks/meanings.
 """
 import json, sys, pathlib
-from PIL import Image, ImageChops, ImageOps, ImageDraw
+from PIL import Image, ImageOps
+from game_of_hope_back import render as render_back
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 DID='game-of-hope-1799'
 OUT=ROOT/'public/cards/decks'/DID
@@ -37,9 +38,9 @@ def main():
         if name=='Stars': name='Stars'
         cards.append(dict(id=id,name=name,arcana='oracle',suit=None,suitName='Lenormand',rank=i+1,shortLabel=str(i+1),image=f'cards/{id}.webp',rights=RIGHTS,source=SOURCE,meaning=data))
     assert len(cards)==36
-    # Plain paper back is our reconstruction, not a photograph.
-    Image.new('RGB',(510,700),'#d9caa6').save(OUT/'back.webp','WEBP',quality=90)
-    manifest=dict(schemaVersion=1,id=DID,name='The Game of Hope',subtitle='Hechtel · c. 1799 · 36 cards',creator='Johann Kaspar Hechtel',description='All 36 cards of the early ancestor of Petit Lenormand.',cardCount=36,dimensionsMm=dict(width=58,height=80,thickness=.35),edgeColor='#d9caa6',artworkLicense=RIGHTS+' British Museum digitization credit; confirm any separate source-site reuse conditions before production.',credit=CREDIT,numbering='lenormand',back=dict(image='back.webp',rights='MMTC plain-paper reconstruction, not original scan'),about=dict(byline='Johann Kaspar Hechtel · design c. 1799',history=['The Game of Hope (Das Spiel der Hoffnung) was a 36-card race game devised by Johann Kaspar Hechtel around 1799. Its numbered cards, arranged in a six-by-six grid, are the ancestors of the familiar Petit Lenormand deck. The original cards show two playing-card suit systems above each emblem.', 'The anchor was the winning square in the board game. The deck also came with instructions for fortune-telling. This edition preserves the historic faces; the plain paper back is a digital reconstruction.', 'Lenormand is usually read through combinations of cards, with their positions and neighbors making a difference. Reversals are not conventional; our optional reversed meanings are contemporary reflection prompts.']),cards=cards)
+    # Original period-inspired design, not an archival scan.
+    render_back()
+    manifest=dict(schemaVersion=1,id=DID,name='The Game of Hope',subtitle='Hechtel · c. 1799 · 36 cards',creator='Johann Kaspar Hechtel',description='All 36 cards of the early ancestor of Petit Lenormand.',cardCount=36,dimensionsMm=dict(width=58,height=80,thickness=.35),edgeColor='#d9caa6',artworkLicense=RIGHTS+' British Museum digitization credit; confirm any separate source-site reuse conditions before production.',credit=CREDIT,numbering='lenormand',back=dict(image='back-v2.webp',rights='Original MMTC period-inspired patterned back, not an archival scan'),about=dict(byline='Johann Kaspar Hechtel · design c. 1799',history=['The Game of Hope (Das Spiel der Hoffnung) was a 36-card race game devised by Johann Kaspar Hechtel around 1799. Its numbered cards, arranged in a six-by-six grid, are the ancestors of the familiar Petit Lenormand deck. The original cards show two playing-card suit systems above each emblem.', 'The anchor was the winning square in the board game. The deck also came with instructions for fortune-telling. This edition preserves the historic faces; the patterned back is an original MMTC design inspired by the period, not a historical scan.', 'Lenormand is usually read through combinations of cards, with their positions and neighbors making a difference. Reversals are not conventional; our optional reversed meanings are contemporary reflection prompts.']),cards=cards)
     (OUT/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=1)+'\n')
     print(f'{DID}: {len(cards)} cards')
 if __name__=='__main__':main()
