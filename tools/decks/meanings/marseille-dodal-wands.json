@@ -1,0 +1,212 @@
+{
+  "wands-01-ace": {
+    "context": "Unlike the regimented red batons on Dodal's numbered cards, this ace resembles a living branch, a striking example of the elaborate single suit signs in early playing cards.",
+    "keywordsUp": [
+      "Spark",
+      "Initiative",
+      "Energy"
+    ],
+    "keywordsRev": [
+      "Hesitation",
+      "Restlessness",
+      "Delay"
+    ],
+    "upright": "That branch still has life in it, even though it's been cut. You have a little energy to work with, so put it somewhere you actually want to see grow.",
+    "reversed": "Are you waiting for a perfect moment or spending all your energy on getting ready?"
+  },
+  "wands-02-two": {
+    "context": "The crossed batons distinguish this two from Dodal's uncrossed coins and cups, while mirrored plant ornaments fill the remaining space.",
+    "keywordsUp": [
+      "Choice",
+      "Partnership",
+      "Direction"
+    ],
+    "keywordsRev": [
+      "Indecision",
+      "Misalignment",
+      "Stagnation"
+    ],
+    "upright": "Two impulses meet in the middle without losing their own direction. What happens when your plans share energy rather than competing for it?",
+    "reversed": "If two desires keep pulling you apart, pick the one that's truly yours."
+  },
+  "wands-03-three": {
+    "context": "Dodal's odd-numbered batons introduce a straight central stick among the crossed pairs, an economical way to keep closely related game cards recognizable.",
+    "keywordsUp": [
+      "Momentum",
+      "Experiment",
+      "Commitment"
+    ],
+    "keywordsRev": [
+      "Impatience",
+      "Diffusion",
+      "Uncertainty"
+    ],
+    "upright": "The third baton cuts right through the middle of the others. Give your idea a clear direction and see what changes when you actually act on it.",
+    "reversed": "Maybe you're adding more plans when what you need is one next step."
+  },
+  "wands-04-four": {
+    "context": "The open ends of the four batons leave room for colorful plant ornament; this is decoration on a game card rather than a depicted celebration.",
+    "keywordsUp": [
+      "Foundation",
+      "Cooperation",
+      "Stability"
+    ],
+    "keywordsRev": [
+      "Instability",
+      "Isolation",
+      "Tension"
+    ],
+    "upright": "The sticks lean together, forming a little structure around something that can grow. Give your efforts a place to land, and make room to enjoy what you've built.",
+    "reversed": "A foundation that only works when you're exhausted is worth rebuilding."
+  },
+  "wands-05-five": {
+    "context": "As on the three, the fifth baton runs through crossed pairs; the added rank tightens the center of the woodcut design.",
+    "keywordsUp": [
+      "Challenge",
+      "Friction",
+      "Practice"
+    ],
+    "keywordsRev": [
+      "Avoidance",
+      "Conflict",
+      "Overexertion"
+    ],
+    "upright": "There's more going on in this crossing, and the plants squeeze around it. A little friction can sharpen your skills, but you get to decide which challenges deserve your energy.",
+    "reversed": "Not every disagreement needs a winner, and not every obstacle is a challenge to take on."
+  },
+  "wands-06-six": {
+    "context": "Dodal's six uses paired bundles and ornamental flowers rather than the famous mounted victor familiar from much later illustrated tarot decks.",
+    "keywordsUp": [
+      "Progress",
+      "Support",
+      "Coordination"
+    ],
+    "keywordsRev": [
+      "Dependence",
+      "Insecurity",
+      "Disconnection"
+    ],
+    "upright": "Six batons support a wider weave while the flowers retain a space of their own. Notice what works because people, habits, or ideas are working together.",
+    "reversed": "If your sense of progress depends on applause, revisit what success means to you."
+  },
+  "wands-07-seven": {
+    "context": "The seven retains the central baton of Dodal's other odd batons, framed by increasingly crowded crossed bundles.",
+    "keywordsUp": [
+      "Conviction",
+      "Boundaries",
+      "Persistence"
+    ],
+    "keywordsRev": [
+      "Defensiveness",
+      "Exhaustion",
+      "Retreat"
+    ],
+    "upright": "That one baton holds its line through a busy crossing. Your own direction doesn't have to disappear just because other energy surrounds it.",
+    "reversed": "Holding your ground isn't the same as refusing to move; check whether this stance still serves you."
+  },
+  "wands-08-eight": {
+    "context": "In the eight, the dense blue and white weave dominates the center while small blossoms occupy the exposed ends, typical of the increasingly packed Marseille batons.",
+    "keywordsUp": [
+      "Speed",
+      "Alignment",
+      "Movement"
+    ],
+    "keywordsRev": [
+      "Overload",
+      "Interruption",
+      "Scattered"
+    ],
+    "upright": "There's a lot of energy here moving along the same diagonal paths. Once your actions line up, progress may feel surprisingly natural.",
+    "reversed": "If everything is happening at once, slow down enough to notice where you're going."
+  },
+  "wands-09-nine": {
+    "context": "Dodal keeps the central vertical baton visible even among the thick crossing of eight others, making the odd rank recognizable.",
+    "keywordsUp": [
+      "Resilience",
+      "Focus",
+      "Discernment"
+    ],
+    "keywordsRev": [
+      "Weariness",
+      "Rigidity",
+      "Hypervigilance"
+    ],
+    "upright": "Even in this busy weave, one line remains distinct. Keep what matters in view without assuming that maintaining it means fighting every day.",
+    "reversed": "You can protect your energy by resting, too."
+  },
+  "wands-10-ten": {
+    "context": "The ten is the highest numeral card in this suit of the historical game, its tight interlacing filling much of the printed surface.",
+    "keywordsUp": [
+      "Responsibility",
+      "Completion",
+      "Capacity"
+    ],
+    "keywordsRev": [
+      "Burden",
+      "Overcommitment",
+      "Release"
+    ],
+    "upright": "All those sticks have become one crowded structure, and little space remains between them. Consider which responsibilities support the life you're creating and which are simply taking up room.",
+    "reversed": "You don't have to carry everything just because you've managed it so far."
+  },
+  "wands-11-page": {
+    "context": "The standing Page is the lowest of the four court ranks; the inscription down the side identifies this as one of Dodal's cards made for export.",
+    "keywordsUp": [
+      "Curiosity",
+      "Learning",
+      "Possibility"
+    ],
+    "keywordsRev": [
+      "Inexperience",
+      "Distraction",
+      "Hesitation"
+    ],
+    "upright": "The Page has a large living club in hand but hasn't gone anywhere yet. Explore that new interest without demanding mastery before you've even begun.",
+    "reversed": "Curiosity is useful, but collecting possibilities isn't quite the same as exploring one."
+  },
+  "wands-12-knight": {
+    "context": "The mounted Knight ranks between the Page and Queen, a court rank that distinguishes tarot from the familiar three court ranks of many modern playing cards.",
+    "keywordsUp": [
+      "Adventure",
+      "Drive",
+      "Courage"
+    ],
+    "keywordsRev": [
+      "Impulsiveness",
+      "Scattering",
+      "Impatience"
+    ],
+    "upright": "A horse and a hefty branch make quite the pair: the means to move and the energy to do something. Where would you take them if you weren't in a rush to prove yourself?",
+    "reversed": "An exciting direction isn't automatically a good one; give your enthusiasm a little guidance."
+  },
+  "wands-13-queen": {
+    "context": "The crowned Queen holds a branching club like a staff of office, presenting the same suit sign as the lower courts in a different social rank.",
+    "keywordsUp": [
+      "Confidence",
+      "Warmth",
+      "Creativity"
+    ],
+    "keywordsRev": [
+      "Comparison",
+      "Insecurity",
+      "Depletion"
+    ],
+    "upright": "She can sit comfortably with that big, living source of energy in her hand. Take your creative power seriously without performing it for everyone else.",
+    "reversed": "If your fire is going out, ask what feeds it rather than trying to burn brighter for others."
+  },
+  "wands-14-king": {
+    "context": "Dodal's King carries a simple green club alongside extravagant royal dress, one of four seated kings at the top of the ordinary court ranks.",
+    "keywordsUp": [
+      "Leadership",
+      "Vision",
+      "Intention"
+    ],
+    "keywordsRev": [
+      "Domination",
+      "Stubbornness",
+      "Pressure"
+    ],
+    "upright": "He has both a place to sit and a tool for action. Give your energy a purpose, make your choices deliberately, and leave other people room to make theirs.",
+    "reversed": "Being in charge doesn't require controlling every little thing."
+  }
+}

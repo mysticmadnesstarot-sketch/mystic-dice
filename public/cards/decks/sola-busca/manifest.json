@@ -37,7 +37,22 @@
    "shortLabel": "0",
    "image": "cards/major-00-fool.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_00.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_00.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Freedom",
+     "Surprise"
+    ],
+    "keywordsRev": [
+     "Distraction",
+     "Recklessness",
+     "Drift"
+    ],
+    "upright": "A bird sits close to the Fool while he moves over rocky ground. Stay curious about what turns up alongside your plans, but keep an eye on where you're going.",
+    "reversed": "A new direction is exciting, but you don't need to ignore everything behind you.",
+    "context": "Mato, numbered zero, is an early example of the numbered Fool; the unusual bird and jester-like costume belong to the Renaissance deck's distinctive imagery."
+   }
   },
   {
    "id": "major-01-magician",
@@ -49,7 +64,22 @@
    "shortLabel": "I",
    "image": "cards/major-01-magician.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_01.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_01.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Initiative",
+     "Readiness",
+     "Agency"
+    ],
+    "keywordsRev": [
+     "Hesitation",
+     "Defensiveness",
+     "Doubt"
+    ],
+    "upright": "The figure looks away with shield ready and sword at his side. Decide what you want to do with your resources before you spend all your energy preparing for it.",
+    "reversed": "Preparation is useful, but it can become another way of putting off a choice.",
+    "context": "Panfilio is the first named trump in a sequence of armored figures drawn in the antique-inspired style fashionable in fifteenth-century Italy, rather than a traditional magician."
+   }
   },
   {
    "id": "major-02-high-priestess",
@@ -61,7 +91,22 @@
    "shortLabel": "II",
    "image": "cards/major-02-high-priestess.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_02.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_02.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Reflection",
+     "Discernment",
+     "Privacy"
+    ],
+    "keywordsRev": [
+     "Withdrawal",
+     "Assumption",
+     "Secrecy"
+    ],
+    "upright": "He's turned away, holding both sword and shield while looking toward the distance. You can protect your private thoughts while taking time to gather more understanding.",
+    "reversed": "Keeping something to yourself needn't mean shutting out every other perspective.",
+    "context": "Postumio bears a name written around his shield, possibly evoking the prominent Roman family of the Postumii; the exact individual is uncertain."
+   }
   },
   {
    "id": "major-03-empress",
@@ -73,7 +118,22 @@
    "shortLabel": "III",
    "image": "cards/major-03-empress.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_03.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_03.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Care",
+     "Creation",
+     "Attention"
+    ],
+    "keywordsRev": [
+     "Depletion",
+     "Neglect",
+     "Overgiving"
+    ],
+    "upright": "He tends something small near a basin rather than showing off his armor. Give your creative work this kind of attention: what needs tending right now instead of defending?",
+    "reversed": "If caring for something is consuming your energy, look for a gentler way to support it.",
+    "context": "Lenpio carries a highly detailed helmet and armor typical of the deck's Renaissance reinvention of antiquity, rather than the seated Empress of other tarot traditions."
+   }
   },
   {
    "id": "major-04-emperor",
@@ -85,7 +145,22 @@
    "shortLabel": "IV",
    "image": "cards/major-04-emperor.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_04.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_04.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Authority",
+     "Protection",
+     "Responsibility"
+    ],
+    "keywordsRev": [
+     "Control",
+     "Rigidity",
+     "Defensiveness"
+    ],
+    "upright": "The figure has protection at hand and looks over his shoulder. Build the structure you need, but leave enough room to respond to new information.",
+    "reversed": "Leadership doesn't have to mean keeping your guard up at all times.",
+    "context": "Mario's name recalls the Roman name Marius, familiar through Renaissance study of ancient history; the heraldic shield and military dress emphasize authority."
+   }
   },
   {
    "id": "major-05-hierophant",
@@ -97,7 +172,22 @@
    "shortLabel": "V",
    "image": "cards/major-05-hierophant.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_05.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_05.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Teaching",
+     "Tradition",
+     "Attention"
+    ],
+    "keywordsRev": [
+     "Dogma",
+     "Conformity",
+     "Disconnection"
+    ],
+    "upright": "He seems more concerned with the object before him than the standard he carries. Take an active interest in the beliefs you've inherited and decide what they mean to you.",
+    "reversed": "Carrying a tradition isn't the same as understanding it.",
+    "context": "Catulo is one of the deck's Roman-named trumps; the prominent standard and shield suggest the military world of Renaissance portrayals of antiquity."
+   }
   },
   {
    "id": "major-06-lovers",
@@ -109,7 +199,22 @@
    "shortLabel": "VI",
    "image": "cards/major-06-lovers.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_06.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_06.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Choice",
+     "Commitment",
+     "Alignment"
+    ],
+    "keywordsRev": [
+     "Indecision",
+     "Pressure",
+     "Division"
+    ],
+    "upright": "Sesto holds a tall red bundle and a shield while he looks off to the side. Consider which direction you want to commit your energy to, rather than merely carrying what you've been handed.",
+    "reversed": "A commitment needs to belong to you, not just to the people who expect it of you.",
+    "context": "Sesto is the Italian form of Sextus, a Roman personal name, replacing the usual lover choosing between two figures."
+   }
   },
   {
    "id": "major-07-chariot",
@@ -121,7 +226,22 @@
    "shortLabel": "VII",
    "image": "cards/major-07-chariot.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_07.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_07.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Direction",
+     "Momentum",
+     "Will"
+    ],
+    "keywordsRev": [
+     "Haste",
+     "Distraction",
+     "Stagnation"
+    ],
+    "upright": "The rider has a beautifully made vehicle and holds a staff as he looks ahead. Choose your direction before asking how fast you can get there.",
+    "reversed": "A vehicle is only useful if you actually know where you intend to go.",
+    "context": "Deo Tauro's elaborate crescent-shaped vehicle makes this one of the few Sola Busca trumps with a clear visual parallel to traditional tarot's Chariot."
+   }
   },
   {
    "id": "major-11-justice",
@@ -133,7 +253,22 @@
    "shortLabel": "VIII",
    "image": "cards/major-11-justice.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_08.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_08.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Accountability",
+     "Discernment",
+     "Consequences"
+    ],
+    "keywordsRev": [
+     "Cruelty",
+     "Bias",
+     "Avoidance"
+    ],
+    "upright": "The figure has enormous power over a much smaller person. Notice where power is unevenly distributed and decide how you can act with fairness rather than simply doing what you're able to do.",
+    "reversed": "Look honestly at the impact of your actions, even when you have the authority to excuse them.",
+    "context": "Nerone names the Roman emperor Nero, notorious in historical and Renaissance accounts; the disturbing image is a very different presentation from traditional Justice."
+   }
   },
   {
    "id": "major-09-hermit",
@@ -145,7 +280,22 @@
    "shortLabel": "IX",
    "image": "cards/major-09-hermit.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_09.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_09.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Reflection",
+     "Patience",
+     "Devotion"
+    ],
+    "keywordsRev": [
+     "Isolation",
+     "Stalling",
+     "Distraction"
+    ],
+    "upright": "He kneels and directs his attention upward. Give a question your full attention before rushing to stand up and act on it.",
+    "reversed": "Waiting for an answer doesn't have to mean surrendering your own judgment.",
+    "context": "Falco appears as an armored kneeling figure with a staff, not the later familiar lantern-bearing Hermit; the name itself is a Latin word for falcon as well as a Roman name."
+   }
   },
   {
    "id": "major-10-wheel-of-fortune",
@@ -157,7 +307,22 @@
    "shortLabel": "X",
    "image": "cards/major-10-wheel-of-fortune.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_10.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_10.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Change",
+     "Adaptation",
+     "Openness"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Stagnation",
+     "Uncertainty"
+    ],
+    "upright": "The figure holds his staff while something small moves near his feet. Pay attention to changes around the edges of your plans and decide how you want to adapt.",
+    "reversed": "Beware of clinging to your original approach simply because change feels uncomfortable.",
+    "context": "Venturio bears a name rather than a wheel, showing why the deck's numbered trumps should not simply be treated as illustrations of Marseille titles."
+   }
   },
   {
    "id": "major-08-strength",
@@ -169,7 +334,22 @@
    "shortLabel": "XI",
    "image": "cards/major-08-strength.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_11.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_11.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Courage",
+     "Resolve",
+     "Energy"
+    ],
+    "keywordsRev": [
+     "Suppression",
+     "Force",
+     "Exhaustion"
+    ],
+    "upright": "Tulio carries a flame while looking upward, rather than using his shield as a barrier. You can direct your intensity toward something meaningful without treating it as an enemy.",
+    "reversed": "Strength also means knowing when the fire needs tending instead of feeding.",
+    "context": "Tulio recalls the Roman name Tullius; his elaborate armor and flaming torch reflect Renaissance fascination with antique heroes."
+   }
   },
   {
    "id": "major-12-hanged-man",
@@ -181,7 +361,22 @@
    "shortLabel": "XII",
    "image": "cards/major-12-hanged-man.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_12.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_12.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Perspective",
+     "Pause",
+     "Discernment"
+    ],
+    "keywordsRev": [
+     "Stalling",
+     "Confusion",
+     "Rigidity"
+    ],
+    "upright": "He's turned toward a cup and has serpents near his staff, surrounded by several different signs. Give yourself time to consider these competing impressions before deciding what comes next.",
+    "reversed": "When your attention is pulled in several directions, stepping back may be more useful than trying to interpret everything.",
+    "context": "Carbone's shield, bearing the abbreviation S.P.Q.R., evokes the Roman state; the crescent and serpents add to the unusual imagery of this numbered trump."
+   }
   },
   {
    "id": "major-13-death",
@@ -193,7 +388,22 @@
    "shortLabel": "XIII",
    "image": "cards/major-13-death.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_13.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_13.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Ending",
+     "Resolution",
+     "Release"
+    ],
+    "keywordsRev": [
+     "Attachment",
+     "Resistance",
+     "Regret"
+    ],
+    "upright": "Catone has finished one encounter but directs his attention to an object in his hands. Consider what has already ended and what deserves your energy now.",
+    "reversed": "A past conflict needn't remain the center of your everyday life.",
+    "context": "Catone evokes Cato, a Roman name associated with writers and statesmen known to Renaissance readers; the warrior stands over discarded armor and a fallen figure."
+   }
   },
   {
    "id": "major-14-temperance",
@@ -205,7 +415,22 @@
    "shortLabel": "XIV",
    "image": "cards/major-14-temperance.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_14.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_14.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Integration",
+     "Rhythm",
+     "Moderation"
+    ],
+    "keywordsRev": [
+     "Excess",
+     "Imbalance",
+     "Strain"
+    ],
+    "upright": "He looks upward while holding both flag and shield. Balance your enthusiasm with the support and stability you need to keep going.",
+    "reversed": "If everything feels intense, give yourself permission to change the pace.",
+    "context": "Bacho's name resembles Bacchus, the classical deity familiar from Renaissance art, though the armored figure is unlike a conventional depiction of the god."
+   }
   },
   {
    "id": "major-15-devil",
@@ -217,7 +442,22 @@
    "shortLabel": "XV",
    "image": "cards/major-15-devil.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_15.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_15.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Attachment",
+     "Devotion",
+     "Choice"
+    ],
+    "keywordsRev": [
+     "Dependence",
+     "Obsession",
+     "Denial"
+    ],
+    "upright": "Metelo puts down his shield and directs his attention toward the column. Ask what you've given that much energy to and whether it's a commitment you still choose.",
+    "reversed": "Devotion doesn't need to become a demand that consumes your choices.",
+    "context": "Metelo recalls the Roman Metelli; the kneeling soldier before a figure atop a column resembles the antique-inspired devotional imagery found throughout the deck."
+   }
   },
   {
    "id": "major-16-tower",
@@ -229,7 +469,22 @@
    "shortLabel": "XVI",
    "image": "cards/major-16-tower.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_16.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_16.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Reassessment",
+     "Change",
+     "Revelation"
+    ],
+    "keywordsRev": [
+     "Denial",
+     "Rigidity",
+     "Disruption"
+    ],
+    "upright": "The figure looks one way but extends an object in another direction under a brilliant light. Let new information interrupt your routine and consider whether your current approach needs changing.",
+    "reversed": "Ignoring what you've noticed won't make it any easier to adjust later.",
+    "context": "Olivo's crown, celestial glow and small animal distinguish XVI from the collapsing tower common to other decks; its personal name comes from the deck's Renaissance sequence."
+   }
   },
   {
    "id": "major-17-star",
@@ -241,7 +496,22 @@
    "shortLabel": "XVII",
    "image": "cards/major-17-star.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_17.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_17.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Hope",
+     "Imagination",
+     "Renewal"
+    ],
+    "keywordsRev": [
+     "Discouragement",
+     "Disconnection",
+     "Fantasy"
+    ],
+    "upright": "This robed figure approaches something strange with open hands. Give yourself permission to explore what inspires you, without needing to explain every part of it first.",
+    "reversed": "Hope needs space for practical choices as well as daydreams.",
+    "context": "Ipeo has large wings and faces a branch bearing a human-like head, illustrating the fantastic combinations that distinguish this engraved Renaissance deck."
+   }
   },
   {
    "id": "major-18-moon",
@@ -253,7 +523,22 @@
    "shortLabel": "XVIII",
    "image": "cards/major-18-moon.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_18.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_18.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Intuition",
+     "Inquiry",
+     "Reflection"
+    ],
+    "keywordsRev": [
+     "Projection",
+     "Unease",
+     "Confusion"
+    ],
+    "upright": "The light stands close enough for Lentulo to examine it carefully. Give your intuitions the same attention, then decide what you know and what remains a possibility.",
+    "reversed": "A flicker of uncertainty doesn't have to become a certainty about what's hidden.",
+    "context": "Lentulo stands at a pedestal with a flaming light, recalling ritual imagery; his name evokes the Roman Lentuli, though no specific historical episode is certain."
+   }
   },
   {
    "id": "major-19-sun",
@@ -265,7 +550,22 @@
    "shortLabel": "XIX",
    "image": "cards/major-19-sun.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_19.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_19.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Clarity",
+     "Confidence",
+     "Joy"
+    ],
+    "keywordsRev": [
+     "Vanity",
+     "Comparison",
+     "Overexertion"
+    ],
+    "upright": "The crowned figure looks upward with a staff across his body. Let what brings you clarity or joy guide your choices instead of waiting for other people's approval.",
+    "reversed": "Confidence doesn't need to become a performance.",
+    "context": "Sabino combines a crowned, armored portrait with finely engraved decorative motifs, reflecting the Renaissance interest in antique-looking rulers."
+   }
   },
   {
    "id": "major-20-judgement",
@@ -277,7 +577,22 @@
    "shortLabel": "XX",
    "image": "cards/major-20-judgement.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_20.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_20.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Reckoning",
+     "Reflection",
+     "Change"
+    ],
+    "keywordsRev": [
+     "Regret",
+     "Denial",
+     "Resistance"
+    ],
+    "upright": "The figure recoils near a displaced architectural ornament. Notice when consequences ask you to reconsider a choice rather than repeat it.",
+    "reversed": "You can acknowledge a mistake without letting it define you.",
+    "context": "Nenbroto invokes Nimrod, the Biblical mighty hunter traditionally associated with Babel, and this trump shows a figure near collapsing architecture."
+   }
   },
   {
    "id": "major-21-world",
@@ -289,7 +604,22 @@
    "shortLabel": "XXI",
    "image": "cards/major-21-world.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_21.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_21.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Completion",
+     "Integration",
+     "Perspective"
+    ],
+    "keywordsRev": [
+     "Incompletion",
+     "Control",
+     "Disconnection"
+    ],
+    "upright": "The large orb behind him is a much wider space than the figure himself occupies. Consider how your experiences fit into a bigger picture and what cycle you're ready to complete.",
+    "reversed": "Having a complete picture doesn't require possessing or controlling every piece.",
+    "context": "Nabuchodenasor names the Biblical Babylonian king Nebuchadnezzar; the armored figure sits before a blue orb with a winged creature."
+   }
   },
   {
    "id": "cups-01-ace",
@@ -301,7 +631,22 @@
    "shortLabel": "A",
    "image": "cards/cups-01-ace.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_22.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_22.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Openness",
+     "Feeling",
+     "Generosity"
+    ],
+    "keywordsRev": [
+     "Withdrawal",
+     "Depletion",
+     "Guardedness"
+    ],
+    "upright": "The vessel is lavishly decorated and the little figures gather around it. Give yourself a welcoming place to hold your feelings rather than demanding that they take a particular shape.",
+    "reversed": "Consider whether you're keeping your heart closed to something you actually want to experience.",
+    "context": "The elaborate vessel with winged children draws on the Renaissance revival of antique ornamental art, not the simple chalice typical of many later playing-card patterns."
+   }
   },
   {
    "id": "cups-02-two",
@@ -313,7 +658,22 @@
    "shortLabel": "II",
    "image": "cards/cups-02-two.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_23.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_23.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Connection",
+     "Reciprocity",
+     "Trust"
+    ],
+    "keywordsRev": [
+     "Imbalance",
+     "Distance",
+     "Dependence"
+    ],
+    "upright": "Two beautifully different forms sit in a shared design. A connection doesn't require you to become identical; choose what you want to offer each other.",
+    "reversed": "If one person's needs always sit on top, reconsider what sharing means.",
+    "context": "The paired vessels, winged head and elaborate curved handles show the engraver's interest in imagined classical metalwork."
+   }
   },
   {
    "id": "cups-03-three",
@@ -325,7 +685,22 @@
    "shortLabel": "III",
    "image": "cards/cups-03-three.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_24.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_24.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Joy",
+     "Connection",
+     "Celebration"
+    ],
+    "keywordsRev": [
+     "Isolation",
+     "Comparison",
+     "Overgiving"
+    ],
+    "upright": "The central vessel supports stems that branch toward the other two. Make room for people and experiences that help your joy grow rather than trying to manufacture a perfect occasion.",
+    "reversed": "You don't have to fit into a group that leaves you feeling smaller.",
+    "context": "The three vessels are used as the basis of an ornamental plant, a playful departure from the regular rows of suit signs found in other early tarot decks."
+   }
   },
   {
    "id": "cups-04-four",
@@ -337,7 +712,22 @@
    "shortLabel": "IV",
    "image": "cards/cups-04-four.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_25.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_25.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Pause",
+     "Attention",
+     "Contemplation"
+    ],
+    "keywordsRev": [
+     "Apathy",
+     "Disregard",
+     "Restlessness"
+    ],
+    "upright": "Three cups are above the figure, but their attention is directed to the one in hand. Pause and consider what you're already feeling before reaching for another experience.",
+    "reversed": "You might miss a useful opportunity if your attention is stuck on only one thing.",
+    "context": "A person handling a pot beneath three vessels turns this numeral card into a little scene of work, unusual among fifteenth-century tarot suits."
+   }
   },
   {
    "id": "cups-05-five",
@@ -349,7 +739,22 @@
    "shortLabel": "V",
    "image": "cards/cups-05-five.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_26.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_26.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Adjustment",
+     "Grief",
+     "Resourcefulness"
+    ],
+    "keywordsRev": [
+     "Fixation",
+     "Overload",
+     "Release"
+    ],
+    "upright": "The traveler has more than a few things to manage while moving onward. Allow yourself to acknowledge what's weighing on you and decide what is still worth carrying.",
+    "reversed": "Leaving something behind may free your attention for what you can actually tend now.",
+    "context": "The five vessels are carried alongside a bundle by a clothed traveler, illustrating the deck's innovative integration of suit signs into human activity."
+   }
   },
   {
    "id": "cups-06-six",
@@ -361,7 +766,22 @@
    "shortLabel": "VI",
    "image": "cards/cups-06-six.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_27.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_27.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Nostalgia",
+     "Play",
+     "Affection"
+    ],
+    "keywordsRev": [
+     "Idealization",
+     "Clinging",
+     "Withdrawal"
+    ],
+    "upright": "The figures curl around the vessel as if they belong to its decoration. Reconnect with the things that make you feel playful and cared for without needing to recreate the past exactly.",
+    "reversed": "A fond memory can nourish you without becoming a reason to avoid the present.",
+    "context": "Winged and youthful figures mingle with vessels on an ornate vase, a Renaissance decorative motif drawn from classical art."
+   }
   },
   {
    "id": "cups-07-seven",
@@ -373,7 +793,22 @@
    "shortLabel": "VII",
    "image": "cards/cups-07-seven.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_28.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_28.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Imagination",
+     "Options",
+     "Discernment"
+    ],
+    "keywordsRev": [
+     "Confusion",
+     "Fantasy",
+     "Indecision"
+    ],
+    "upright": "The cups occupy many different positions around the figure. Explore the possibilities that catch your interest, then choose which ones deserve actual time and energy.",
+    "reversed": "A beautiful possibility doesn't necessarily need to become a commitment.",
+    "context": "The seven turns the suit signs into a fanciful fountain-like structure with a youthful figure, a feature of this deck's highly pictorial pips."
+   }
   },
   {
    "id": "cups-08-eight",
@@ -385,7 +820,22 @@
    "shortLabel": "VIII",
    "image": "cards/cups-08-eight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_29.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_29.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Exploration",
+     "Transition",
+     "Curiosity"
+    ],
+    "keywordsRev": [
+     "Restlessness",
+     "Attachment",
+     "Stagnation"
+    ],
+    "upright": "The little figure stands above a collection of cups while holding another close. Consider what you'd like to explore beyond the things you've already gathered.",
+    "reversed": "Check whether seeking something new is helping you grow or simply avoiding what you have.",
+    "context": "The playful figure among vessels combines cherub-like Renaissance decoration with the numeral rank, centuries before another complete pictorial tarot tradition became familiar."
+   }
   },
   {
    "id": "cups-09-nine",
@@ -397,7 +847,22 @@
    "shortLabel": "IX",
    "image": "cards/cups-09-nine.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_30.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_30.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Satisfaction",
+     "Desire",
+     "Abundance"
+    ],
+    "keywordsRev": [
+     "Excess",
+     "Discontent",
+     "Clinging"
+    ],
+    "upright": "The figure has cups all around, including one clasped close. Notice what brings genuine satisfaction and what you're collecting out of habit.",
+    "reversed": "More of something isn't always the same as more joy.",
+    "context": "A figure with wings gathers vessels into a crowded composition, mingling human and ornamental forms in a manner characteristic of Sola Busca."
+   }
   },
   {
    "id": "cups-10-ten",
@@ -409,7 +874,22 @@
    "shortLabel": "X",
    "image": "cards/cups-10-ten.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_31.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_31.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Belonging",
+     "Integration",
+     "Fullness"
+    ],
+    "keywordsRev": [
+     "Overload",
+     "Disconnection",
+     "Expectation"
+    ],
+    "upright": "All the vessels frame a single face, as though different experiences contribute to one expression. What connections and feelings help make your life feel whole?",
+    "reversed": "Let each feeling have its own place instead of insisting that everything look harmonious.",
+    "context": "The bearded face surrounded by vessels resembles the grotesque decorative masks popular in Renaissance art, where human faces often merge with ornamental designs."
+   }
   },
   {
    "id": "cups-11-page",
@@ -421,7 +901,22 @@
    "shortLabel": "P",
    "image": "cards/cups-11-page.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_32.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_32.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Receptivity",
+     "Feeling"
+    ],
+    "keywordsRev": [
+     "Shyness",
+     "Distraction",
+     "Overreaction"
+    ],
+    "upright": "The figure raises a hand toward the vessel, giving it close attention. Explore the feelings that arise without needing to label every one right away.",
+    "reversed": "Being sensitive to an impression doesn't mean you have to act on it immediately.",
+    "context": "The Page stands before an elaborate vessel as a youth in contemporary Renaissance dress, rather than adopting the ancient names of the higher courts."
+   }
   },
   {
    "id": "cups-12-knight",
@@ -433,7 +928,22 @@
    "shortLabel": "Kn",
    "image": "cards/cups-12-knight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_33.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_33.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Devotion",
+     "Expression",
+     "Movement"
+    ],
+    "keywordsRev": [
+     "Idealization",
+     "Impulsiveness",
+     "Inconsistency"
+    ],
+    "upright": "The rider leans forward with a hand near the chest while the cup rests below. Put your feelings into actions that are as considerate as your intentions.",
+    "reversed": "An exciting feeling deserves a little reflection before it becomes a promise.",
+    "context": "The named Knight combines an equestrian court card with fantastic wings and an ornate cup, reflecting the deck's blending of classical and imaginative motifs."
+   }
   },
   {
    "id": "cups-13-queen",
@@ -445,7 +955,22 @@
    "shortLabel": "Q",
    "image": "cards/cups-13-queen.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_34.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_34.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Compassion",
+     "Attention",
+     "Intuition"
+    ],
+    "keywordsRev": [
+     "Overgiving",
+     "Withdrawal",
+     "Enmeshment"
+    ],
+    "upright": "The crowned woman studies the vessel near her throne instead of turning her attention outward. Give your own feelings patient attention and choose how much of that care you want to share.",
+    "reversed": "Supporting other people doesn't require overlooking what your own heart needs.",
+    "context": "Polisena's name evokes Polyxena, a Trojan princess of classical legend; choosing women from classical stories fits the Renaissance interest in notable ancient figures."
+   }
   },
   {
    "id": "cups-14-king",
@@ -457,7 +982,22 @@
    "shortLabel": "K",
    "image": "cards/cups-14-king.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_35.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_35.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Emotional wisdom",
+     "Steadiness",
+     "Responsibility"
+    ],
+    "keywordsRev": [
+     "Suppression",
+     "Control",
+     "Detachment"
+    ],
+    "upright": "He sits beside a large vessel while looking outward. You can hold your own feelings with steadiness and remain attentive to the needs around you.",
+    "reversed": "Composure doesn't have to mean keeping every feeling hidden.",
+    "context": "The inscription names the king Lucio Cecilio, a classical-sounding Roman name; the elaborate seat and armor turn a conventional court rank into a named portrait."
+   }
   },
   {
    "id": "pentacles-01-ace",
@@ -469,7 +1009,22 @@
    "shortLabel": "A",
    "image": "cards/pentacles-01-ace.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_36.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_36.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Opportunity",
+     "Value",
+     "Intention"
+    ],
+    "keywordsRev": [
+     "Scarcity",
+     "Neglect",
+     "Delay"
+    ],
+    "upright": "The little figures give their attention to one substantial centerpiece. Recognize what you have to work with and choose where to invest your time and energy.",
+    "reversed": "An opportunity can sit untouched if you're waiting for something bigger to arrive.",
+    "context": "The ace's large shield-like centerpiece is surrounded by an inscription and winged children; its motto is part of the deck's unusual emblematic design."
+   }
   },
   {
    "id": "pentacles-02-two",
@@ -481,7 +1036,22 @@
    "shortLabel": "II",
    "image": "cards/pentacles-02-two.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_37.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_37.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Balance",
+     "Exchange",
+     "Adaptability"
+    ],
+    "keywordsRev": [
+     "Imbalance",
+     "Overcommitment",
+     "Division"
+    ],
+    "upright": "The portraits remain distinct within a connected arrangement. Give different areas of your life their own importance without making them compete for the same attention every moment.",
+    "reversed": "You can change your priorities without abandoning either part of your life.",
+    "context": "The two coin signs are treated as portrait medallions framed by wreaths, recalling the ancient coins that Renaissance collectors prized."
+   }
   },
   {
    "id": "pentacles-03-three",
@@ -493,7 +1063,22 @@
    "shortLabel": "III",
    "image": "cards/pentacles-03-three.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_38.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_38.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Cooperation",
+     "Skill",
+     "Building"
+    ],
+    "keywordsRev": [
+     "Strain",
+     "Isolation",
+     "Disorganization"
+    ],
+    "upright": "The little figure is supporting a substantial object made of several pieces. Work with your skills and other people's contributions instead of making yourself responsible for everything.",
+    "reversed": "A project can become stronger when you ask for another pair of hands.",
+    "context": "A small winged figure supports three ornamental discs above its head, mixing the numeral suit sign with the classical putto motif."
+   }
   },
   {
    "id": "pentacles-04-four",
@@ -505,7 +1090,22 @@
    "shortLabel": "IV",
    "image": "cards/pentacles-04-four.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_39.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_39.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Security",
+     "Stewardship",
+     "Boundaries"
+    ],
+    "keywordsRev": [
+     "Clinging",
+     "Scarcity",
+     "Control"
+    ],
+    "upright": "The figure has gathered the discs into several places and holds one close. Decide what you're keeping for a reason and what you're keeping because you fear letting it go.",
+    "reversed": "Protecting resources is useful; protecting them at the expense of living is something else.",
+    "context": "A youthful figure bears three coins in a vessel and holds another, anticipating the possession-oriented imagery Smith would use in the Waite-Smith Four of Pentacles."
+   }
   },
   {
    "id": "pentacles-05-five",
@@ -517,7 +1117,22 @@
    "shortLabel": "V",
    "image": "cards/pentacles-05-five.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_40.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_40.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Resourcefulness",
+     "Adjustment",
+     "Support"
+    ],
+    "keywordsRev": [
+     "Isolation",
+     "Insecurity",
+     "Neglect"
+    ],
+    "upright": "The figure is bent toward the ground with resources around them at different levels. Look beyond the obvious place for what might support you right now.",
+    "reversed": "If you feel unsupported, try asking for assistance rather than assuming it isn't available.",
+    "context": "The winged figure and suspended discs combine coins with the fantastic imagery of Renaissance engravings, rather than a conventional scene of poverty."
+   }
   },
   {
    "id": "pentacles-06-six",
@@ -529,7 +1144,22 @@
    "shortLabel": "VI",
    "image": "cards/pentacles-06-six.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_41.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_41.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Effort",
+     "Exchange",
+     "Support"
+    ],
+    "keywordsRev": [
+     "Overgiving",
+     "Unevenness",
+     "Dependence"
+    ],
+    "upright": "The person attends to a task beneath a substantial stack of discs. Think about how your work and resources can support a fair exchange without wearing you out.",
+    "reversed": "Consider whether the effort you're putting in is being reciprocated or taken for granted.",
+    "context": "Coins are stacked above a kneeling figure at a work surface, a picture of practical activity rare among early tarot numeral cards."
+   }
   },
   {
    "id": "pentacles-07-seven",
@@ -541,7 +1171,22 @@
    "shortLabel": "VII",
    "image": "cards/pentacles-07-seven.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_42.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_42.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Patience",
+     "Investment",
+     "Cultivation"
+    ],
+    "keywordsRev": [
+     "Impatience",
+     "Neglect",
+     "Reassessment"
+    ],
+    "upright": "Someone is tending the structure rather than just admiring the coins it holds. Take time to assess how your investment is developing and whether it still deserves your care.",
+    "reversed": "There's no need to keep investing in something merely because you've spent time on it already.",
+    "context": "The seven coins are arranged within a large ornamented vessel while a figure works at its base; the bird echoes the deck's recurring fantastic accents."
+   }
   },
   {
    "id": "pentacles-08-eight",
@@ -553,7 +1198,22 @@
    "shortLabel": "VIII",
    "image": "cards/pentacles-08-eight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_43.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_43.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Craft",
+     "Consistency",
+     "Perspective"
+    ],
+    "keywordsRev": [
+     "Perfectionism",
+     "Overwork",
+     "Stagnation"
+    ],
+    "upright": "The basket holds the product of repeated efforts, but the skull nearby offers a different measure of value. Enjoy the process of making something while remembering your time is valuable too.",
+    "reversed": "Don't let the pursuit of doing more take away the pleasure of doing it well.",
+    "context": "The tightly woven basket of discs is set beside a skull, recalling the Renaissance juxtaposition of material goods and reminders of mortality."
+   }
   },
   {
    "id": "pentacles-09-nine",
@@ -565,7 +1225,22 @@
    "shortLabel": "IX",
    "image": "cards/pentacles-09-nine.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_44.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_44.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Achievement",
+     "Independence",
+     "Transformation"
+    ],
+    "keywordsRev": [
+     "Overwork",
+     "Insecurity",
+     "Attachment"
+    ],
+    "upright": "The coins are gathered inside a sturdy vessel amid powerful energy. Consider what your efforts have created and how you can protect the time and freedom they bring.",
+    "reversed": "If maintaining an achievement consumes all your energy, it may be worth changing your expectations.",
+    "context": "A vessel of coins appears surrounded by flames, an evocative composition often considered alongside the deck's possible alchemical themes, whose exact program remains debated."
+   }
   },
   {
    "id": "pentacles-10-ten",
@@ -577,7 +1252,22 @@
    "shortLabel": "X",
    "image": "cards/pentacles-10-ten.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_45.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_45.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Legacy",
+     "Abundance",
+     "Continuity"
+    ],
+    "keywordsRev": [
+     "Hoarding",
+     "Obligation",
+     "Instability"
+    ],
+    "upright": "The chest is open, and one coin is being examined above the others. Think about what you want to make available to yourself and future generations rather than simply accumulating more.",
+    "reversed": "A legacy can include knowledge, care and time, not only material belongings.",
+    "context": "The open chest of coins and winged child recall Renaissance imagery of treasure and abundance, here organized as the highest numeral card of the suit."
+   }
   },
   {
    "id": "pentacles-11-page",
@@ -589,7 +1279,22 @@
    "shortLabel": "P",
    "image": "cards/pentacles-11-page.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_46.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_46.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Learning",
+     "Opportunity",
+     "Attention"
+    ],
+    "keywordsRev": [
+     "Distraction",
+     "Neglect",
+     "Hesitation"
+    ],
+    "upright": "The youth has something living in hand and a coin at their feet. Pay attention to both what fascinates you and the practical opportunities close by.",
+    "reversed": "You don't need to pursue every possibility at once to make something of the one you have.",
+    "context": "The Page holds a bird and points toward a coin; a larger tethered bird above appears in the uncolored British Museum impression as well, recalling the courtly pursuit of falconry."
+   }
   },
   {
    "id": "pentacles-12-knight",
@@ -601,7 +1306,22 @@
    "shortLabel": "Kn",
    "image": "cards/pentacles-12-knight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_47.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_47.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Commitment",
+     "Steadiness",
+     "Practicality"
+    ],
+    "keywordsRev": [
+     "Delay",
+     "Inflexibility",
+     "Stagnation"
+    ],
+    "upright": "The horse and rider have the ability to move, but the coin remains close to the ground. Take practical steps toward what matters instead of measuring progress only by speed.",
+    "reversed": "Before changing your pace, check whether you're still heading toward the right goal.",
+    "context": "Sarafino is depicted on horseback with a shield and a disc resting below, a composition also known from an uncolored surviving engraving."
+   }
   },
   {
    "id": "pentacles-13-queen",
@@ -613,7 +1333,22 @@
    "shortLabel": "Q",
    "image": "cards/pentacles-13-queen.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_48.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_48.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Care",
+     "Resources",
+     "Attention"
+    ],
+    "keywordsRev": [
+     "Overgiving",
+     "Neglect",
+     "Possessiveness"
+    ],
+    "upright": "The Queen gives her attention to the disc she holds near her seat. Look after the things that nourish your everyday life and reserve some attention for your own needs.",
+    "reversed": "You can share your resources without giving away everything that makes you feel supported.",
+    "context": "Elena evokes Helen of classical myth; her crown and decorated seat present her as a Renaissance courtly interpretation of an ancient woman."
+   }
   },
   {
    "id": "pentacles-14-king",
@@ -625,7 +1360,22 @@
    "shortLabel": "K",
    "image": "cards/pentacles-14-king.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_49.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_49.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Stewardship",
+     "Security",
+     "Responsibility"
+    ],
+    "keywordsRev": [
+     "Control",
+     "Materialism",
+     "Rigidity"
+    ],
+    "upright": "The crowned figure holds a large shield with another disc close by. Consider what you can do with your resources to create stability rather than simply protect what you possess.",
+    "reversed": "Having enough doesn't obligate you to keep accumulating more.",
+    "context": "The inscription names King Filipo, evoking Philip, a name associated with Macedonian royalty; the ornate shield and disc echo antique medal designs."
+   }
   },
   {
    "id": "wands-01-ace",
@@ -637,7 +1387,22 @@
    "shortLabel": "A",
    "image": "cards/wands-01-ace.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_50.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_50.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Spark",
+     "Energy",
+     "Initiative"
+    ],
+    "keywordsRev": [
+     "Hesitation",
+     "Restlessness",
+     "Blockage"
+    ],
+    "upright": "Two little figures give attention to a single tall club. Take one idea seriously enough to begin working with it, even if it's not fully formed yet.",
+    "reversed": "You don't need to surround a simple idea with elaborate preparation before trying it.",
+    "context": "The club above armor and winged children looks like a heraldic trophy, combining the suit sign with Renaissance decorative military motifs."
+   }
   },
   {
    "id": "wands-02-two",
@@ -649,7 +1414,22 @@
    "shortLabel": "II",
    "image": "cards/wands-02-two.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_51.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_51.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Direction",
+     "Choice",
+     "Effort"
+    ],
+    "keywordsRev": [
+     "Indecision",
+     "Strain",
+     "Misalignment"
+    ],
+    "upright": "The person grips both clubs while looking upward. Decide whether your different goals are working together or making it harder to move.",
+    "reversed": "Carrying two ambitions doesn't mean you must give them equal energy right now.",
+    "context": "The two substantial clubs fill the scene of a figure walking, quite different from the regular crossed pip designs found in many Italian-suited packs."
+   }
   },
   {
    "id": "wands-03-three",
@@ -661,7 +1441,22 @@
    "shortLabel": "III",
    "image": "cards/wands-03-three.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_52.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_52.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Focus",
+     "Experiment",
+     "Expansion"
+    ],
+    "keywordsRev": [
+     "Confusion",
+     "Distraction",
+     "Overthinking"
+    ],
+    "upright": "The three clubs radiate around a single centered face. Let one clear intention guide your experiments in several directions.",
+    "reversed": "If everything is equally interesting, set aside a little time to decide what matters most.",
+    "context": "The winged face combined with three clubs resembles the fantastic masks and symmetrical grotesques that Renaissance artists adapted from antique ornament."
+   }
   },
   {
    "id": "wands-04-four",
@@ -673,7 +1468,22 @@
    "shortLabel": "IV",
    "image": "cards/wands-04-four.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_53.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_53.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Foundation",
+     "Identity",
+     "Stability"
+    ],
+    "keywordsRev": [
+     "Rigidity",
+     "Insecurity",
+     "Conformity"
+    ],
+    "upright": "The bundled batons form part of the figure's extraordinary headgear. Build a stable identity around what supports you instead of what simply looks impressive.",
+    "reversed": "A foundation should help you move and grow, not make you feel trapped in a role.",
+    "context": "The four batons are incorporated into a portrait of an elaborately helmeted figure, emphasizing the engraver's freedom to treat suit symbols as attributes."
+   }
   },
   {
    "id": "wands-05-five",
@@ -685,7 +1495,22 @@
    "shortLabel": "V",
    "image": "cards/wands-05-five.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_54.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_54.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Friction",
+     "Challenge",
+     "Effort"
+    ],
+    "keywordsRev": [
+     "Overload",
+     "Avoidance",
+     "Conflict"
+    ],
+    "upright": "The traveler carries crossed batons and a bag while looking back. Decide which challenges are developing your abilities and which are just weighing you down.",
+    "reversed": "You can put something down without admitting defeat.",
+    "context": "The burdened figure incorporates the five batons into bodily action, an early example of the dramatic illustrated pips later readers would find so influential."
+   }
   },
   {
    "id": "wands-06-six",
@@ -697,7 +1522,22 @@
    "shortLabel": "VI",
    "image": "cards/wands-06-six.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_55.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_55.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Coordination",
+     "Progress",
+     "Guidance"
+    ],
+    "keywordsRev": [
+     "Dependence",
+     "Distraction",
+     "Exhaustion"
+    ],
+    "upright": "The figure has grouped the rods together and holds a separate light. Bring your efforts into alignment and give yourself a clear way to see the next step.",
+    "reversed": "Even a well-organized plan becomes exhausting if you're carrying everything by yourself.",
+    "context": "The bundled rods tied with ribbon and the little lantern-like object illustrate Sola Busca's tendency to combine familiar objects with otherwise abstract suit counts."
+   }
   },
   {
    "id": "wands-07-seven",
@@ -709,7 +1549,22 @@
    "shortLabel": "VII",
    "image": "cards/wands-07-seven.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_56.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_56.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Persistence",
+     "Boundaries",
+     "Resilience"
+    ],
+    "keywordsRev": [
+     "Pressure",
+     "Defensiveness",
+     "Overload"
+    ],
+    "upright": "The figure is low to the ground with the bundle arched above. Consider whether you can adjust the weight you're carrying instead of meeting it with more effort.",
+    "reversed": "Protecting your boundaries shouldn't require holding yourself in a painful position forever.",
+    "context": "The seven's tied batons surround a crouching figure, a dramatic compositional use of the numeral suit signs that predates later narrative tarots."
+   }
   },
   {
    "id": "wands-08-eight",
@@ -721,7 +1576,22 @@
    "shortLabel": "VIII",
    "image": "cards/wands-08-eight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_57.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_57.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Momentum",
+     "Alignment",
+     "Organization"
+    ],
+    "keywordsRev": [
+     "Delay",
+     "Scattering",
+     "Overload"
+    ],
+    "upright": "All the batons share a container but spread in different directions. Organize your energy around a common purpose and allow individual ideas room to develop.",
+    "reversed": "Too many simultaneous directions can make an otherwise solid plan harder to follow.",
+    "context": "The eight batons fan out of a vessel framed by laurel-like decoration, borrowing the visual language of ceremonial trophies."
+   }
   },
   {
    "id": "wands-09-nine",
@@ -733,7 +1603,22 @@
    "shortLabel": "IX",
    "image": "cards/wands-09-nine.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_58.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_58.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Resilience",
+     "Commitment",
+     "Discernment"
+    ],
+    "keywordsRev": [
+     "Weariness",
+     "Stubbornness",
+     "Overcommitment"
+    ],
+    "upright": "The person gathers the rods tightly against their body. Check whether your commitment still feels meaningful or has become something you're holding purely out of habit.",
+    "reversed": "You can set something down and return to it later if it still matters.",
+    "context": "The figure embracing a mass of crossed clubs is among the Sola Busca pips that anticipate the burden imagery associated with later illustrated tarot."
+   }
   },
   {
    "id": "wands-10-ten",
@@ -745,7 +1630,22 @@
    "shortLabel": "X",
    "image": "cards/wands-10-ten.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_59.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_59.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Completion",
+     "Achievement",
+     "Responsibility"
+    ],
+    "keywordsRev": [
+     "Burden",
+     "Pressure",
+     "Excess"
+    ],
+    "upright": "The rods are displayed together rather than carried by one person. Bring your many efforts into a form you can appreciate, share, or leave behind.",
+    "reversed": "Remember that an achievement doesn't need to become another permanent obligation.",
+    "context": "The ten clubs become a formal display on an ornate red base, where a classical-style portrait medallion evokes Renaissance trophies and memorial decoration."
+   }
   },
   {
    "id": "wands-11-page",
@@ -757,7 +1657,22 @@
    "shortLabel": "P",
    "image": "cards/wands-11-page.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_60.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_60.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Learning",
+     "Initiative"
+    ],
+    "keywordsRev": [
+     "Hesitation",
+     "Distraction",
+     "Inexperience"
+    ],
+    "upright": "The traveler has a large tool and very little else. Follow something you're curious about, giving yourself permission to learn as you go.",
+    "reversed": "Waiting until you feel completely capable might mean never giving yourself a chance to practice.",
+    "context": "The unnamed standing Page wears Renaissance clothing and carries a club almost as tall as the figure, as well as a small bag-like object."
+   }
   },
   {
    "id": "wands-12-knight",
@@ -769,7 +1684,22 @@
    "shortLabel": "Kn",
    "image": "cards/wands-12-knight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_61.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_61.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Drive",
+     "Adventure",
+     "Enthusiasm"
+    ],
+    "keywordsRev": [
+     "Haste",
+     "Impulsiveness",
+     "Scattering"
+    ],
+    "upright": "The rider leans forward with staff ready, and the horse is already moving. Let your enthusiasm carry you toward something you've consciously chosen.",
+    "reversed": "Speed is useful only when you've decided where you're headed.",
+    "context": "The Knight is named Apolino, evoking Apollo of classical mythology, and appears on a horse with the club of his court rank."
+   }
   },
   {
    "id": "wands-13-queen",
@@ -781,7 +1711,22 @@
    "shortLabel": "Q",
    "image": "cards/wands-13-queen.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_62.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_62.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Creativity",
+     "Confidence",
+     "Discernment"
+    ],
+    "keywordsRev": [
+     "Insecurity",
+     "Comparison",
+     "Control"
+    ],
+    "upright": "She holds the club as she gestures outward from her seat. Trust the creative authority you have earned while staying curious about what others bring.",
+    "reversed": "You don't need to defend your abilities against every outside opinion.",
+    "context": "The queen's title Palas evokes Pallas Athena, the classical goddess of wisdom; an uncolored impression also survives in the British Museum."
+   }
   },
   {
    "id": "wands-14-king",
@@ -793,7 +1738,22 @@
    "shortLabel": "K",
    "image": "cards/wands-14-king.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_63.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_63.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Vision",
+     "Leadership",
+     "Intention"
+    ],
+    "keywordsRev": [
+     "Domination",
+     "Stagnation",
+     "Pressure"
+    ],
+    "upright": "He holds the baton upright while turning his attention elsewhere. Give your vision a firm foundation, but be willing to notice what is outside your original plan.",
+    "reversed": "Being the leader doesn't make every impulse a command.",
+    "context": "The seated armored king's antique name and crown connect courtly imagery with Renaissance fascination for rulers of the ancient world."
+   }
   },
   {
    "id": "swords-01-ace",
@@ -805,7 +1765,22 @@
    "shortLabel": "A",
    "image": "cards/swords-01-ace.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_64.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_64.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Clarity",
+     "Decision",
+     "Discernment"
+    ],
+    "keywordsRev": [
+     "Confusion",
+     "Division",
+     "Bluntness"
+    ],
+    "upright": "The figures share a sword but don't share a view. Consider what each perspective reveals before deciding which truth you're ready to act on.",
+    "reversed": "A sharp distinction can become an unnecessary division if you stop listening.",
+    "context": "The upright blade separates two figures facing different directions, an unusually narrative ace in the fifteenth-century engraved deck."
+   }
   },
   {
    "id": "swords-02-two",
@@ -817,7 +1792,22 @@
    "shortLabel": "II",
    "image": "cards/swords-02-two.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_65.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_65.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Dialogue",
+     "Choice",
+     "Negotiation"
+    ],
+    "keywordsRev": [
+     "Indecision",
+     "Conflict",
+     "Avoidance"
+    ],
+    "upright": "The figures have blades but also turn toward each other. Explore whether a conversation can clarify the choice before you decide the matter must be a confrontation.",
+    "reversed": "Silence may protect you for a moment but won't always resolve the underlying difference.",
+    "context": "The two swords are part of a close interaction between two figures rather than an abstract arrangement, a remarkable feature of the deck's pip designs."
+   }
   },
   {
    "id": "swords-03-three",
@@ -829,7 +1819,22 @@
    "shortLabel": "III",
    "image": "cards/swords-03-three.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_66.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_66.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Heartache",
+     "Honesty",
+     "Release"
+    ],
+    "keywordsRev": [
+     "Resentment",
+     "Denial",
+     "Rumination"
+    ],
+    "upright": "The heart is surrounded by ornamental ribbons but its pain remains impossible to miss. Name what hurts and consider how you want to care for yourself through it.",
+    "reversed": "Acknowledging pain is different from continually using it to reopen the same wound.",
+    "context": "Three swords pierce a heart in this fifteenth-century engraving, a striking visual predecessor of Pamela Colman Smith's 1909 Three of Swords."
+   }
   },
   {
    "id": "swords-04-four",
@@ -841,7 +1846,22 @@
    "shortLabel": "IV",
    "image": "cards/swords-04-four.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_67.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_67.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Pause",
+     "Integration",
+     "Reflection"
+    ],
+    "keywordsRev": [
+     "Restlessness",
+     "Withdrawal",
+     "Rigidity"
+    ],
+    "upright": "The swords are tied into place instead of being wielded. Put down the argument or problem for a while and notice what your mind does with the extra space.",
+    "reversed": "A pause needs to leave room for eventual movement, not become a permanent defense.",
+    "context": "The four crossed swords, wreath and animal head form a trophy-like arrangement rather than a picture of a sleeping or resting person."
+   }
   },
   {
    "id": "swords-05-five",
@@ -853,7 +1873,22 @@
    "shortLabel": "V",
    "image": "cards/swords-05-five.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_68.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_68.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Conflict",
+     "Discernment",
+     "Boundaries"
+    ],
+    "keywordsRev": [
+     "Resentment",
+     "Hostility",
+     "Regret"
+    ],
+    "upright": "The swords occupy one crowded container with their points hidden. Look at the thoughts and tensions you're collecting, and decide which ones you want to bring into a conversation.",
+    "reversed": "Not every irritation needs to be stored up for the next argument.",
+    "context": "In this elaborate pip design, five blades emerge from a decorative vessel; the red blades are integrated into an ornamental object."
+   }
   },
   {
    "id": "swords-06-six",
@@ -865,7 +1900,22 @@
    "shortLabel": "VI",
    "image": "cards/swords-06-six.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_69.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_69.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Transition",
+     "Effort",
+     "Release"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Overload",
+     "Stagnation"
+    ],
+    "upright": "The person moves with a heavy burden across their shoulders. You can make progress while still carrying difficult feelings, but consider which burdens you could leave behind.",
+    "reversed": "Moving physically doesn't necessarily mean you've changed what you're carrying mentally.",
+    "context": "The six swords are carried through a scene by a bent figure, illustrating the deck's early use of human actions to organize numbered suit signs."
+   }
   },
   {
    "id": "swords-07-seven",
@@ -877,7 +1927,22 @@
    "shortLabel": "VII",
    "image": "cards/swords-07-seven.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_70.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_70.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Strategy",
+     "Discretion",
+     "Resourcefulness"
+    ],
+    "keywordsRev": [
+     "Secrecy",
+     "Deception",
+     "Self-doubt"
+    ],
+    "upright": "The figure has blades arranged around them and one in hand. Choose how to use your resources thoughtfully rather than trusting the first strategy that comes to mind.",
+    "reversed": "Check whether withholding information is protecting your boundaries or preventing honest cooperation.",
+    "context": "The blue shield bears S.P.Q.R., a traditional abbreviation for the Roman Senate and People, adding an antique reference to an otherwise fantastic scene."
+   }
   },
   {
    "id": "swords-08-eight",
@@ -889,7 +1954,22 @@
    "shortLabel": "VIII",
    "image": "cards/swords-08-eight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_71.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_71.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Limits",
+     "Awareness",
+     "Choice"
+    ],
+    "keywordsRev": [
+     "Fear",
+     "Restriction",
+     "Release"
+    ],
+    "upright": "The blades are concentrated in one place while the figure stands beside them. Consider whether the constraints you're feeling surround you or belong to one particular issue you can address.",
+    "reversed": "Try one small change before deciding that every possibility is closed.",
+    "context": "The swords rise from an elaborate garlanded vessel, held in place by a figure; ornamental masks and foliage belong to Renaissance decorative vocabulary."
+   }
   },
   {
    "id": "swords-09-nine",
@@ -901,7 +1981,22 @@
    "shortLabel": "IX",
    "image": "cards/swords-09-nine.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_72.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_72.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Worry",
+     "Compassion",
+     "Perspective"
+    ],
+    "keywordsRev": [
+     "Rumination",
+     "Exhaustion",
+     "Relief"
+    ],
+    "upright": "One figure works close to the swords while another looks on. You don't have to handle every troubling thought alone; choose which concerns are worth working through now.",
+    "reversed": "Give your mind a break from repeatedly revisiting the same problem.",
+    "context": "A bent figure and winged child attend to a collection of blades and a garland, a decorative scene quite unlike the later image of a person awake in bed."
+   }
   },
   {
    "id": "swords-10-ten",
@@ -913,7 +2008,22 @@
    "shortLabel": "X",
    "image": "cards/swords-10-ten.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_73.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_73.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Closure",
+     "Release",
+     "Exhaustion"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Overthinking",
+     "Repetition"
+    ],
+    "upright": "The many swords overwhelm the space above the figure. Recognize when you've thought something through as far as you can and allow yourself to end the effort for now.",
+    "reversed": "A new start can begin before you have a satisfying explanation for everything.",
+    "context": "The ten blades fill the upper part of the composition, behind a figure turned away and bent over, instead of entering a prone person's body as in the later Waite-Smith illustration."
+   }
   },
   {
    "id": "swords-11-page",
@@ -925,7 +2035,22 @@
    "shortLabel": "P",
    "image": "cards/swords-11-page.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_74.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_74.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Inquiry",
+     "Communication",
+     "Creativity"
+    ],
+    "keywordsRev": [
+     "Gossip",
+     "Distraction",
+     "Reactivity"
+    ],
+    "upright": "The youth gives attention to an instrument rather than immediately reaching for the blade. Let curiosity and communication be your first tools when facing a difficult question.",
+    "reversed": "Words can bring people together or cut them apart, so consider which effect you're aiming for.",
+    "context": "The Page's musical instrument beside a sword suspended from a tree makes this a notably creative treatment of the conventional court rank."
+   }
   },
   {
    "id": "swords-12-knight",
@@ -937,7 +2062,22 @@
    "shortLabel": "Kn",
    "image": "cards/swords-12-knight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_75.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_75.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Directness",
+     "Action",
+     "Courage"
+    ],
+    "keywordsRev": [
+     "Haste",
+     "Bluntness",
+     "Aggression"
+    ],
+    "upright": "The rider raises a blade even as the horse moves. Pause long enough to direct your bravery toward something worth doing rather than reacting to every challenge.",
+    "reversed": "Taking quick action doesn't guarantee that you've taken the right action.",
+    "context": "The named Knight Amone rides with an unusually large sword; the British Museum preserves an uncolored impression of this very composition."
+   }
   },
   {
    "id": "swords-13-queen",
@@ -949,7 +2089,22 @@
    "shortLabel": "Q",
    "image": "cards/swords-13-queen.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_76.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_76.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Discernment",
+     "Integrity",
+     "Boundaries"
+    ],
+    "keywordsRev": [
+     "Judgment",
+     "Coldness",
+     "Defensiveness"
+    ],
+    "upright": "The crowned woman holds the sword away from her body while sitting calmly. Set clear boundaries and give yourself permission to think independently without turning every conversation into a contest.",
+    "reversed": "You can soften your approach without giving up your position.",
+    "context": "Olimpia evokes Olympias, the mother of Alexander the Great, one of the ancient figures whose stories circulated among Renaissance readers."
+   }
   },
   {
    "id": "swords-14-king",
@@ -961,7 +2116,22 @@
    "shortLabel": "K",
    "image": "cards/swords-14-king.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_77.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sola_Busca_tarot_card_77.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Judgment",
+     "Authority",
+     "Responsibility"
+    ],
+    "keywordsRev": [
+     "Dogmatism",
+     "Manipulation",
+     "Rigidity"
+    ],
+    "upright": "The King has both a blade and an orb, suggesting the capacity to make decisions with a broader view. Weigh the consequences before deciding what must be done.",
+    "reversed": "Authority is most useful when it remains open to correction.",
+    "context": "The armored king's orb and sword are traditional signs of rulership; the elaborate animal forms around him create an antique-inspired royal portrait."
+   }
   }
  ]
 }

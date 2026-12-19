@@ -1,0 +1,167 @@
+{
+  "major-00-fool": {
+    "context": "Mato, numbered zero, is an early example of the numbered Fool; the unusual bird and jester-like costume belong to the Renaissance deck's distinctive imagery.",
+    "keywordsUp": [
+      "Curiosity",
+      "Freedom",
+      "Surprise"
+    ],
+    "keywordsRev": [
+      "Distraction",
+      "Recklessness",
+      "Drift"
+    ],
+    "upright": "A bird sits close to the Fool while he moves over rocky ground. Stay curious about what turns up alongside your plans, but keep an eye on where you're going.",
+    "reversed": "A new direction is exciting, but you don't need to ignore everything behind you."
+  },
+  "major-01-magician": {
+    "context": "Panfilio is the first named trump in a sequence of armored figures drawn in the antique-inspired style fashionable in fifteenth-century Italy, rather than a traditional magician.",
+    "keywordsUp": [
+      "Initiative",
+      "Readiness",
+      "Agency"
+    ],
+    "keywordsRev": [
+      "Hesitation",
+      "Defensiveness",
+      "Doubt"
+    ],
+    "upright": "The figure looks away with shield ready and sword at his side. Decide what you want to do with your resources before you spend all your energy preparing for it.",
+    "reversed": "Preparation is useful, but it can become another way of putting off a choice."
+  },
+  "major-02-high-priestess": {
+    "context": "Postumio bears a name written around his shield, possibly evoking the prominent Roman family of the Postumii; the exact individual is uncertain.",
+    "keywordsUp": [
+      "Reflection",
+      "Discernment",
+      "Privacy"
+    ],
+    "keywordsRev": [
+      "Withdrawal",
+      "Assumption",
+      "Secrecy"
+    ],
+    "upright": "He's turned away, holding both sword and shield while looking toward the distance. You can protect your private thoughts while taking time to gather more understanding.",
+    "reversed": "Keeping something to yourself needn't mean shutting out every other perspective."
+  },
+  "major-03-empress": {
+    "context": "Lenpio carries a highly detailed helmet and armor typical of the deck's Renaissance reinvention of antiquity, rather than the seated Empress of other tarot traditions.",
+    "keywordsUp": [
+      "Care",
+      "Creation",
+      "Attention"
+    ],
+    "keywordsRev": [
+      "Depletion",
+      "Neglect",
+      "Overgiving"
+    ],
+    "upright": "He tends something small near a basin rather than showing off his armor. Give your creative work this kind of attention: what needs tending right now instead of defending?",
+    "reversed": "If caring for something is consuming your energy, look for a gentler way to support it."
+  },
+  "major-04-emperor": {
+    "context": "Mario's name recalls the Roman name Marius, familiar through Renaissance study of ancient history; the heraldic shield and military dress emphasize authority.",
+    "keywordsUp": [
+      "Authority",
+      "Protection",
+      "Responsibility"
+    ],
+    "keywordsRev": [
+      "Control",
+      "Rigidity",
+      "Defensiveness"
+    ],
+    "upright": "The figure has protection at hand and looks over his shoulder. Build the structure you need, but leave enough room to respond to new information.",
+    "reversed": "Leadership doesn't have to mean keeping your guard up at all times."
+  },
+  "major-05-hierophant": {
+    "context": "Catulo is one of the deck's Roman-named trumps; the prominent standard and shield suggest the military world of Renaissance portrayals of antiquity.",
+    "keywordsUp": [
+      "Teaching",
+      "Tradition",
+      "Attention"
+    ],
+    "keywordsRev": [
+      "Dogma",
+      "Conformity",
+      "Disconnection"
+    ],
+    "upright": "He seems more concerned with the object before him than the standard he carries. Take an active interest in the beliefs you've inherited and decide what they mean to you.",
+    "reversed": "Carrying a tradition isn't the same as understanding it."
+  },
+  "major-06-lovers": {
+    "context": "Sesto is the Italian form of Sextus, a Roman personal name, replacing the usual lover choosing between two figures.",
+    "keywordsUp": [
+      "Choice",
+      "Commitment",
+      "Alignment"
+    ],
+    "keywordsRev": [
+      "Indecision",
+      "Pressure",
+      "Division"
+    ],
+    "upright": "Sesto holds a tall red bundle and a shield while he looks off to the side. Consider which direction you want to commit your energy to, rather than merely carrying what you've been handed.",
+    "reversed": "A commitment needs to belong to you, not just to the people who expect it of you."
+  },
+  "major-07-chariot": {
+    "context": "Deo Tauro's elaborate crescent-shaped vehicle makes this one of the few Sola Busca trumps with a clear visual parallel to traditional tarot's Chariot.",
+    "keywordsUp": [
+      "Direction",
+      "Momentum",
+      "Will"
+    ],
+    "keywordsRev": [
+      "Haste",
+      "Distraction",
+      "Stagnation"
+    ],
+    "upright": "The rider has a beautifully made vehicle and holds a staff as he looks ahead. Choose your direction before asking how fast you can get there.",
+    "reversed": "A vehicle is only useful if you actually know where you intend to go."
+  },
+  "major-11-justice": {
+    "context": "Nerone names the Roman emperor Nero, notorious in historical and Renaissance accounts; the disturbing image is a very different presentation from traditional Justice.",
+    "keywordsUp": [
+      "Accountability",
+      "Discernment",
+      "Consequences"
+    ],
+    "keywordsRev": [
+      "Cruelty",
+      "Bias",
+      "Avoidance"
+    ],
+    "upright": "The figure has enormous power over a much smaller person. Notice where power is unevenly distributed and decide how you can act with fairness rather than simply doing what you're able to do.",
+    "reversed": "Look honestly at the impact of your actions, even when you have the authority to excuse them."
+  },
+  "major-09-hermit": {
+    "context": "Falco appears as an armored kneeling figure with a staff, not the later familiar lantern-bearing Hermit; the name itself is a Latin word for falcon as well as a Roman name.",
+    "keywordsUp": [
+      "Reflection",
+      "Patience",
+      "Devotion"
+    ],
+    "keywordsRev": [
+      "Isolation",
+      "Stalling",
+      "Distraction"
+    ],
+    "upright": "He kneels and directs his attention upward. Give a question your full attention before rushing to stand up and act on it.",
+    "reversed": "Waiting for an answer doesn't have to mean surrendering your own judgment."
+  },
+  "major-10-wheel-of-fortune": {
+    "context": "Venturio bears a name rather than a wheel, showing why the deck's numbered trumps should not simply be treated as illustrations of Marseille titles.",
+    "keywordsUp": [
+      "Change",
+      "Adaptation",
+      "Openness"
+    ],
+    "keywordsRev": [
+      "Resistance",
+      "Stagnation",
+      "Uncertainty"
+    ],
+    "upright": "The figure holds his staff while something small moves near his feet. Pay attention to changes around the edges of your plans and decide how you want to adapt.",
+    "reversed": "Beware of clinging to your original approach simply because change feels uncomfortable."
+  }
+}

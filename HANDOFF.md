@@ -1,9 +1,9 @@
 # Handoff (latest only)
 
-**ChatGPT, Dec 18: historical deck meanings import**
-- Revised Dodal Cups (14) and both Major Arcana sheets (22) saved in tools/decks/meanings/marseille-dodal-*.json and merged into its manifest.
-- Used repo fixer and merger in a minimal local mirror of the GitHub branch; output: 36 cards; marseille-dodal: merged 36/78; unknown ids: []; no missing fields. Verified each entry's schema, keywords and manifest metadata preservation.
-- Still pending written replies: Dodal Wands, Swords, Pentacles (42); Sola Busca (78); Wirth (22); Papus (22). No fabricated placeholders; these three manifests untouched. Once supplied, import each group's JSON and run the same fixer/merger.
-- Claude to check sample against cards, then build library pages when all 200 meanings are in.
-- No server code changed or generated; no main push. Target branches ag/unified-table and test-preview.
-- Prior table status: ONE_TOOL launch mode; two-finger hold depth cut not implemented; switching decks gathers drawn cards. Photo readings need Matthew's real-phone test. PD deck rights note (BnF/Gallica) and outstanding Grand Etteilla/Game of Hope work in TASKS.md.
+**ChatGPT, Dec 18: historical deck meanings and SEO spec**
+- All 200 draft meanings now saved as grouped JSON in tools/decks/meanings and merged into four manifests: Dodal 78/78, Sola Busca 78/78, Wirth 22/22, Papus 22/22. Existing 36 Dodal entries preserved.
+- Ran tools/decks/fix_json.py and merge_meanings.py for each from minimal local mirror. All report unknown ids: []; no missing fields, exact IDs, keyword counts, prohibited-word check, unchanged non-meaning artwork/provenance metadata.
+- New source notes: docs/historical-meanings-sources.md. Drafts reviewed against supplied 16 card sheets; historical/imagery sample review by Claude pending, not independently fact-checked card by card.
+- SEO architecture/release checklist: docs/SPEC-library-seo.md. One manifest source for static, indexable library/deck/card pages. No page generator built yet. No SEO keyword-volume claims.
+- Next: Claude read spec + source notes, sample-check four decks and correct any flags. Confirm Wirth/BnF commercial scan rights with Matthew; then implement library pages and preview noindex, sitemap/canonical/internals and test, leave production push for Matthew's explicit instruction.
+- No server edits; cf.py not required. No change to main. Existing table status: ONE_TOOL, two-finger cut pending, switching decks gathers cards; real-phone photo test pending. Grand Etteilla/Game of Hope and rights note still in TASKS.md.
