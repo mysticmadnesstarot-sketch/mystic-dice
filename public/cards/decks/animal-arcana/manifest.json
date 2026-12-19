@@ -1,0 +1,647 @@
+{
+ "schemaVersion": 1,
+ "id": "animal-arcana",
+ "name": "Animal Arcana Tiles",
+ "subtitle": "Mystic Madness Tarot Co. · 22 engraved maple wood tiles",
+ "creator": "Mystic Madness Tarot Co.",
+ "description": "The 22 Major Arcana as laser-engraved maple wood tiles, each card drawn as an animal.",
+ "cardCount": 22,
+ "dimensionsMm": {
+  "width": 36,
+  "height": 50,
+  "thickness": 3
+ },
+ "edgeColor": "#c98f52",
+ "artworkLicense": "Original artwork © Mystic Madness Tarot Co.",
+ "back": {
+  "image": "back.webp",
+  "rights": "Original artwork © Mystic Madness Tarot Co.",
+  "source": null
+ },
+ "about": {
+  "byline": "Mystic Madness Tarot Co. · engraved maple wood",
+  "history": [
+   "Animal Arcana is a set of 22 Major Arcana tiles, laser-engraved into maple wood by Matthew and Jerry in their home studio in Washington State. Each card of the arcana is drawn as a creature: the Fool is a dog setting off with his bundle, the High Priestess a crow beneath the moon, the World a turtle carrying the cosmos on its back.",
+   "Draw a single tile for the energy asking for attention, lay three for past, present and path, or try The Drop: release a handful and read how they land, where they cluster and which fall face-up. The way the tiles fall is part of the message.",
+   "The real set comes in a cotton drawstring sack with a fold-out guide."
+  ]
+ },
+ "cards": [
+  {
+   "id": "major-00-fool",
+   "name": "The Fool",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 0,
+   "shortLabel": "0",
+   "image": "cards/major-00-fool.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Recklessness",
+     "Hesitation",
+     "Folly",
+     "Holding back"
+    ],
+    "upright": "A threshold of pure possibility opens before you. Waite describes the Fool as the spirit in search of experience—stepping forward with trust, curiosity, and unburdened wonder before every detail is mapped out.",
+    "reversed": "Impulse without foresight or fear of taking the first step is clouding your momentum. Pause to distinguish genuine intuition from avoidance or careless haste.",
+    "element": "Air",
+    "keywordsUp": [
+     "New beginnings",
+     "Trust",
+     "Leap forward"
+    ]
+   }
+  },
+  {
+   "id": "major-01-magician",
+   "name": "The Magician",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 1,
+   "shortLabel": "I",
+   "image": "cards/major-01-magician.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Scattered energy",
+     "Illusion",
+     "Untapped skill",
+     "Self-doubt"
+    ],
+    "upright": "Every tool required for your aim already lies upon your table. Traditional Waite-Smith lore places the Magician between heaven and earth—drawing inspiration downward and shaping it into tangible reality through focused skill.",
+    "reversed": "Your power is present yet diffused through hesitation, over-complication, or mixed motives. Strip away performance and redirect your craft toward one clear intention.",
+    "element": "Air",
+    "keywordsUp": [
+     "Skill",
+     "Willpower",
+     "Intention"
+    ]
+   }
+  },
+  {
+   "id": "major-02-high-priestess",
+   "name": "The High Priestess",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 2,
+   "shortLabel": "II",
+   "image": "cards/major-02-high-priestess.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Ignored intuition",
+     "Surface noise",
+     "Hidden motives",
+     "Restlessness"
+    ],
+    "upright": "Truth is speaking beneath the surface rather than in loud announcements. The High Priestess counsels patient receptivity, quiet observation, and trust in subtle perception before forcing an answer.",
+    "reversed": "Second-guessing your inner voice or chasing external validation is obscuring what you already sense. Step back from noise and let unspoken facts surface naturally.",
+    "element": "Water",
+    "keywordsUp": [
+     "Intuition",
+     "Mystery",
+     "Inner voice"
+    ]
+   }
+  },
+  {
+   "id": "major-03-empress",
+   "name": "The Empress",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 3,
+   "shortLabel": "III",
+   "image": "cards/major-03-empress.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Creative block",
+     "Over-giving",
+     "Neglecting self",
+     "Stagnation"
+    ],
+    "upright": "Fertile growth, beauty, and material ease surround this moment. In the Rider-Waite-Smith tradition, the Empress embodies nature in full bloom—calling you to nourish what you love and receive generosity without guilt.",
+    "reversed": "Pouring care outward while leaving your own roots dry has dimmed your creative flow. Return to bodily rest, simple pleasures, and patient tending.",
+    "element": "Earth",
+    "keywordsUp": [
+     "Abundance",
+     "Nurturing",
+     "Creation"
+    ]
+   }
+  },
+  {
+   "id": "major-04-emperor",
+   "name": "The Emperor",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 4,
+   "shortLabel": "IV",
+   "image": "cards/major-04-emperor.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Rigidity",
+     "Control struggles",
+     "Lack of structure",
+     "Stubbornness"
+    ],
+    "upright": "Order, clear boundaries, and steady leadership bring lasting security here. Waite links the Emperor with realized mastery over the material realm—building durable foundations through discipline and clear judgment.",
+    "reversed": "Either excessive rigidity is choking flexibility, or missing boundaries are eroding confidence. Replace force with calm, consistent structure.",
+    "element": "Fire",
+    "keywordsUp": [
+     "Stability",
+     "Structure",
+     "Discipline"
+    ]
+   }
+  },
+  {
+   "id": "major-05-hierophant",
+   "name": "The Hierophant",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 5,
+   "shortLabel": "V",
+   "image": "cards/major-05-hierophant.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Unconventional path",
+     "Questioning dogma",
+     "Personal creed",
+     "Friction with norms"
+    ],
+    "upright": "Time-tested wisdom, study, or trusted counsel illuminates the way forward. Traditionally the Hierophant represents sacred lineage, ethical grounding, and learning within an established craft or community.",
+    "reversed": "An inherited rule or expectation no longer fits who you are becoming. Honor the core principle while giving yourself permission to adapt the form.",
+    "element": "Earth",
+    "keywordsUp": [
+     "Tradition",
+     "Guidance",
+     "Teaching"
+    ]
+   }
+  },
+  {
+   "id": "major-06-lovers",
+   "name": "The Lovers",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 6,
+   "shortLabel": "VI",
+   "image": "cards/major-06-lovers.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Misalignment",
+     "Indecision",
+     "Divided heart",
+     "Disharmony"
+    ],
+    "upright": "A meaningful bond or defining choice asks for wholehearted alignment. In the Rider-Waite-Smith deck, the Lovers signifies both deep mutual attraction and the conscious decision to choose what truly honors your values.",
+    "reversed": "Hesitation between competing desires or acting against your own convictions is creating tension. Clarify what you genuinely stand for before committing.",
+    "element": "Air",
+    "keywordsUp": [
+     "Union",
+     "Choice",
+     "Alignment"
+    ]
+   }
+  },
+  {
+   "id": "major-07-chariot",
+   "name": "The Chariot",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 7,
+   "shortLabel": "VII",
+   "image": "cards/major-07-chariot.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Cross-purposes",
+     "Loss of traction",
+     "Forcing pace",
+     "Drift"
+    ],
+    "upright": "Decisive progress comes from harnessing opposing forces toward a single destination. Waite notes that the Charioteer guides his sphinxes not with reins, but through unwavering poise and inner command.",
+    "reversed": "Pulling in two directions at once—or pushing harder without steering—is draining your drive. Re-center your aim before accelerating.",
+    "element": "Water",
+    "keywordsUp": [
+     "Momentum",
+     "Determination",
+     "Victory"
+    ]
+   }
+  },
+  {
+   "id": "major-08-strength",
+   "name": "Strength",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 8,
+   "shortLabel": "VIII",
+   "image": "cards/major-08-strength.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Self-doubt",
+     "Raw nerves",
+     "Impatience",
+     "Depleted stamina"
+    ],
+    "upright": "True power here is soft-spoken, patient, and deeply compassionate. Placing Strength at VIII, Waite emphasizes spiritual courage—taming fierce instinct not through force, but through steady presence and grace.",
+    "reversed": "Fatigue or harsh self-criticism has made your confidence feel fragile. Meet your own fears with the same gentleness you would offer a friend.",
+    "element": "Fire",
+    "keywordsUp": [
+     "Courage",
+     "Compassion",
+     "Resilience"
+    ]
+   }
+  },
+  {
+   "id": "major-09-hermit",
+   "name": "The Hermit",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 9,
+   "shortLabel": "IX",
+   "image": "cards/major-09-hermit.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Isolation",
+     "Avoiding quiet",
+     "Over-withdrawal",
+     "Restless mind"
+    ],
+    "upright": "Stepping back from the crowd reveals clarity you could not hear in motion. The Hermit holds his lantern to light just the next step—reminding you that wisdom matures in unhurried solitude.",
+    "reversed": "Solitude has tipped either into lonely withdrawal or into frantic busyness that avoids quiet reflection. Rebalance inner stillness with warm human connection.",
+    "element": "Earth",
+    "keywordsUp": [
+     "Solitude",
+     "Reflection",
+     "Insight"
+    ]
+   }
+  },
+  {
+   "id": "major-10-wheel-of-fortune",
+   "name": "Wheel of Fortune",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 10,
+   "shortLabel": "X",
+   "image": "cards/major-10-wheel-of-fortune.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Resistance to change",
+     "Delayed turn",
+     "Repeating pattern",
+     "Upheaval"
+    ],
+    "upright": "A pivotal turn in the cycle is underway. Traditional Waite-Smith meaning points to fate, timing, and fortunate shifts—inviting you to stay centered at the hub while circumstances revolve around you.",
+    "reversed": "Clinging to a fading season or repeating an old loop is slowing the turn. Release what has run its course so fresh momentum can catch.",
+    "element": "Fire",
+    "keywordsUp": [
+     "Cycles",
+     "Destiny",
+     "Change"
+    ]
+   }
+  },
+  {
+   "id": "major-11-justice",
+   "name": "Justice",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 11,
+   "shortLabel": "XI",
+   "image": "cards/major-11-justice.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Imbalance",
+     "Avoided truth",
+     "Unfairness",
+     "Unclear terms"
+    ],
+    "upright": "Clarity, honesty, and equitable cause-and-effect govern this matter. Placed at XI in the Rider-Waite-Smith order, Justice asks for clear-eyed integrity—weighing facts impartially and honoring what is genuinely fair.",
+    "reversed": "Something feels out of balance, whether a lopsided agreement or an uncomfortable truth left unexamined. Restore equilibrium through transparent honesty.",
+    "element": "Air",
+    "keywordsUp": [
+     "Truth",
+     "Fairness",
+     "Consequences"
+    ]
+   }
+  },
+  {
+   "id": "major-12-hanged-man",
+   "name": "The Hanged Man",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 12,
+   "shortLabel": "XII",
+   "image": "cards/major-12-hanged-man.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Stalling",
+     "Fruitless waiting",
+     "Resisting insight",
+     "Indecision"
+    ],
+    "upright": "A deliberate pause unlocks an insight that hurried action would miss. Waite stresses that the Hanged Man is serene, not suffering—willingly suspending old assumptions to see the entire picture inverted.",
+    "reversed": "Delay has shifted from fruitful reflection into passive stalling. Notice whether you are genuinely waiting for clarity or simply postponing a necessary move.",
+    "element": "Water",
+    "keywordsUp": [
+     "Surrender",
+     "Perspective",
+     "Release"
+    ]
+   }
+  },
+  {
+   "id": "major-13-death",
+   "name": "Death",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 13,
+   "shortLabel": "XIII",
+   "image": "cards/major-13-death.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Clinging to the past",
+     "Slow transition",
+     "Fear of release",
+     "Lingering chapter"
+    ],
+    "upright": "A chapter has genuinely reached its natural close so new life can emerge. In traditional Waite-Smith tarot, Death rarely means literal loss—it marks profound shedding, clearing dead wood, and sunrise after a long night.",
+    "reversed": "Holding tightly to an outgrown role, habit, or expectation is making a natural transition heavier than it needs to be. Let go with dignity.",
+    "element": "Water",
+    "keywordsUp": [
+     "Transformation",
+     "Endings",
+     "Renewal"
+    ]
+   }
+  },
+  {
+   "id": "major-14-temperance",
+   "name": "Temperance",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 14,
+   "shortLabel": "XIV",
+   "image": "cards/major-14-temperance.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Extremes",
+     "Impatience",
+     "Disharmony",
+     "Overdoing"
+    ],
+    "upright": "Skillful blending and unhurried moderation bring lasting harmony. Temperance shows two distinct elements poured seamlessly together—inviting you to find the middle path and let healing happen at its natural pace.",
+    "reversed": "Swinging between extremes or rushing an organic process is unsettling your equilibrium. Dial back intensity and restore steady daily rhythm.",
+    "element": "Fire",
+    "keywordsUp": [
+     "Harmony",
+     "Balance",
+     "Healing"
+    ]
+   }
+  },
+  {
+   "id": "major-15-devil",
+   "name": "The Devil",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 15,
+   "shortLabel": "XV",
+   "image": "cards/major-15-devil.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Liberation",
+     "Breaking free",
+     "Awareness",
+     "Reclaiming power"
+    ],
+    "upright": "An unhelpful attachment, craving, or limiting belief is claiming more power than it truly holds. Pamela Colman Smith famously drew the chains loose around the figures’ necks—reminding you that awareness opens the exit.",
+    "reversed": "The spell is breaking. Seeing a pattern clearly allows you to slip the loose chain and reclaim your energy with honesty and self-respect.",
+    "element": "Earth",
+    "keywordsUp": [
+     "Shadow",
+     "Attachment",
+     "Temptation"
+    ]
+   }
+  },
+  {
+   "id": "major-16-tower",
+   "name": "The Tower",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 16,
+   "shortLabel": "XVI",
+   "image": "cards/major-16-tower.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Averting collapse",
+     "Delayed truth",
+     "Internal shake-up",
+     "Resisting change"
+    ],
+    "upright": "A sudden flash of truth shatters a structure built on shaky ground. Though jarring in the moment, the Tower clears away false scaffolding so you can rebuild on honest, unshakeable bedrock.",
+    "reversed": "You sense a crack in the foundation yet are trying to brace the walls instead of addressing the core issue. Welcome honest revision before pressure builds.",
+    "element": "Fire",
+    "keywordsUp": [
+     "Revelation",
+     "Upheaval",
+     "Breakthrough"
+    ]
+   }
+  },
+  {
+   "id": "major-17-star",
+   "name": "The Star",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 17,
+   "shortLabel": "XVII",
+   "image": "cards/major-17-star.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Discouragement",
+     "Weariness",
+     "Lost spark",
+     "Disconnection"
+    ],
+    "upright": "Calm, luminous hope returns after effort or storm. In the Rider-Waite-Smith tradition, the Star signifies healing, openhearted sincerity, and quiet guidance shining steadily overhead.",
+    "reversed": "Exhaustion or cynicism has temporarily dimmed your sense of possibility. Tend your spirit gently and reconnect with one small thing that feels genuinely alive.",
+    "element": "Air",
+    "keywordsUp": [
+     "Hope",
+     "Clarity",
+     "Inspiration"
+    ]
+   }
+  },
+  {
+   "id": "major-18-moon",
+   "name": "The Moon",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 18,
+   "shortLabel": "XVIII",
+   "image": "cards/major-18-moon.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Clearing fog",
+     "Revealed illusion",
+     "Calming fear",
+     "Emerging facts"
+    ],
+    "upright": "Things are not fully illuminated yet, and imagination can magnify shadows along the path. The Moon invites you to walk attentively through twilight—honoring dreams and instincts without mistaking fear for fact.",
+    "reversed": "The mist is beginning to lift. Confusion, unspoken anxieties, or mixed signals are clearing enough for you to distinguish reality from projection.",
+    "element": "Water",
+    "keywordsUp": [
+     "Instinct",
+     "Illusion",
+     "Uncertainty"
+    ]
+   }
+  },
+  {
+   "id": "major-19-sun",
+   "name": "The Sun",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 19,
+   "shortLabel": "XIX",
+   "image": "cards/major-19-sun.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Temporary cloud",
+     "Over-optimism",
+     "Muted joy",
+     "Inner warmth"
+    ],
+    "upright": "Warmth, unmistakable clarity, and wholehearted joy shine over this situation. Waite counts the Sun among the deck’s brightest omens—marking honest fulfillment, vitality, and success shared openly.",
+    "reversed": "Goodness is still present, though slightly muted by fatigue, perfectionism, or holding back enthusiasm. Let yourself enjoy progress even before it is spotless.",
+    "element": "Fire",
+    "keywordsUp": [
+     "Joy",
+     "Vitality",
+     "Success"
+    ]
+   }
+  },
+  {
+   "id": "major-20-judgement",
+   "name": "Judgement",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 20,
+   "shortLabel": "XX",
+   "image": "cards/major-20-judgement.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Self-judgment",
+     "Hesitating to answer",
+     "Doubt",
+     "Unfinished past"
+    ],
+    "upright": "A clarifying call invites you to rise into a wider, truer chapter. Judgement marks forgiveness of the past, honest reckoning, and answering a deeper vocation with renewed purpose.",
+    "reversed": "Harsh self-criticism or reluctance to leave an old identity behind is muffling the call. Forgive earlier missteps so you can step forward unburdened.",
+    "element": "Fire",
+    "keywordsUp": [
+     "Awakening",
+     "Truth",
+     "Rebirth"
+    ]
+   }
+  },
+  {
+   "id": "major-21-world",
+   "name": "The World",
+   "arcana": "major",
+   "suit": null,
+   "suitName": null,
+   "rank": 21,
+   "shortLabel": "XXI",
+   "image": "cards/major-21-world.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "keywordsRev": [
+     "Loose ends",
+     "Nearly complete",
+     "Seeking closure",
+     "Delayed finish"
+    ],
+    "upright": "A meaningful cycle arrives at full, harmonious completion. The World celebrates mastery, integration of every lesson learned along the journey, and readiness for an expanded horizon.",
+    "reversed": "You are close to the finish line, yet one lingering detail or skipped step asks for closure. Complete the final stitch cleanly before beginning anew.",
+    "element": "Earth",
+    "keywordsUp": [
+     "Completion",
+     "Integration",
+     "Fulfillment"
+    ]
+   }
+  }
+ ]
+}

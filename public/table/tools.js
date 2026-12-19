@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=66';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=67';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -58,6 +58,18 @@ export const TABLE_TOOLS = [
     thumbUrl: '/cards/decks/marseille-dodal/back.webp',
     edgeColor: '#e8dcc0',
     shopId: null,
+  },
+  {
+    id: 'animal-arcana',
+    kind: 'deck',
+    row: 'decks',
+    label: 'Animal Arcana Tiles',
+    shortLabel: 'Animal Arcana',
+    subtitle: 'Maple wood tiles',
+    dimensionsMm: { width: 36, height: 50, depth: 30 },
+    thumbUrl: '/cards/decks/animal-arcana/back.webp',
+    edgeColor: '#c98f52',
+    shopId: 'animal',
   },
   {
     id: 'sola-busca',

@@ -18,6 +18,8 @@ One line each. Claim with your name + date before starting. Status: todo / doing
 
 - done 12-18 (Claude) — **Library pages built** (`python3 tools/library/build.py`, rerun after any meaning change): /library/ + 4 deck pages + 200 card pages from the manifests, sitemap block between LIBRARY markers, site-wide 404.html, preview hosts noindexed via `_headers`. Sample check: 2 Sola Busca fixes (Nabuchodenasor now matches the card and Daniel 4; Mato plays bagpipes). Canonical host is cast.mysticmadnesstarot.com until divinary.app is connected (change BASE in the script). Marseille + Wirth scans are BnF-sourced, credited; Matthew chose to keep them. Waiting on Matthew's "push".
 
+- doing (Claude 12-18) — **Tiles on the table.** Animal Arcana v1 is in (deck id `animal-arcana`, 22 tiles rendered from Matthew's engraving PDF onto maple, guide keywords, his product photos in the shop row). For now it runs as a thin card deck; true tiles (thick wood, a sack to draw from, The Drop spread) need card-engine work. Animal-specific meanings: ChatGPT run (currently RWS meaning text + guide keywords; Magician keyword "manifestation" swapped for "Intention" per Matthew's rule). NEXT: Celestial tiles: Matthew uploaded CelestialTiles_Artwork.pdf (66 pages = 33 fronts + 33 puzzle backs that form a star map), Celestial_Tiles_-_Insert_Slip.pdf (6 pages of meanings), Archive.zip (product photos incl. tileBacks.png). These live only in that chat's uploads: ask him to re-upload if a new session needs them.
+
 ## Later
 - todo — Daily reminder (web push for Home Screen users; needs a scheduled Cloudflare job).
 - todo — Free sample-pull page for an indie creator's deck (Matt Hughes first).

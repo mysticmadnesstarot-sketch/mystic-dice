@@ -39,7 +39,9 @@ export const PRODUCTS = {
 // Deck id -> the deck's own listing (gallery first) and the other items after it.
 // gallery: listing photos, stored with the deck so they load fast (decks/<id>/shop/...).
 const OZ_GALLERY = ['/cards/decks/jtow-pocket/shop/1.webp', '/cards/decks/jtow-pocket/shop/2.webp', '/cards/decks/jtow-pocket/shop/3.webp', '/cards/decks/jtow-pocket/shop/4.webp', '/cards/decks/jtow-pocket/shop/5.webp', '/cards/decks/jtow-pocket/shop/6.webp'];
+const AA_GALLERY = [1, 2, 3, 4, 5].map((n) => `/cards/decks/animal-arcana/shop/${n}.webp`);
 const DECK_SHOP = {
+  'animal-arcana': { product: 'animal', gallery: AA_GALLERY, more: ['celestial', 'tarotDice', 'arcane', 'ozPocket'] },
   'jtow-pocket': { product: 'ozPocket', gallery: OZ_GALLERY, more: ['tarotDice', 'animal', 'celestial', 'arcane'] },
   'jtow-2e': { product: 'ozPocket', gallery: OZ_GALLERY, more: ['tarotDice', 'animal', 'celestial', 'arcane'] },
 };

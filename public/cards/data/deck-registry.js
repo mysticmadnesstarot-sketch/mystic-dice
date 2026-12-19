@@ -52,6 +52,18 @@ export const DECK_CATALOG = [
     edgeColor: '#e8dcc0',
   },
   {
+    id: 'animal-arcana',
+    label: 'Animal Arcana Tiles',
+    shortLabel: 'Animal Arcana',
+    subtitle: 'Engraved maple wood tiles',
+    fullName: 'Animal Arcana Tiles · Mystic Madness Tarot Co.',
+    manifestUrl: `${DECKS_ROOT}animal-arcana/manifest.json`,
+    baseUrl: `${DECKS_ROOT}animal-arcana/`,
+    thumbUrl: `${DECKS_ROOT}animal-arcana/back.webp`,
+    aspect: 36 / 50,
+    edgeColor: '#c98f52',
+  },
+  {
     id: 'sola-busca',
     label: 'Sola Busca Tarot',
     shortLabel: 'Sola Busca',
