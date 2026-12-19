@@ -3,30 +3,43 @@ import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=1';
 export const TAP_SLOP = 8;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-// Keep the fan entirely in the viewport. Top-row previews open below the cubby
-// when there is not enough room above it; bottom-row previews rise above it.
-export function previewLayout(rect, viewport, aspect, tiles = false) {
-  const margin = 12;
-  const vw = viewport.width;
-  const vh = viewport.height;
+// Build the fan in units of card height, then scale it to the actual drawer
+// deck. All cards travel upward from the deck itself, never below the tap.
+export function previewLayout(rect, viewport, aspect, tiles = false, tapY = null) {
+  const margin = 6;
   const ax = rect.left + rect.width / 2;
   const ay = rect.top + rect.height / 2;
-  const h = Math.min(tiles ? 76 : 160, Math.max(42, vh * 0.24), (vw - 2 * margin) / (aspect * (tiles ? 5.2 : 4.1)));
+  const restingH = Math.min(rect.height, rect.width / aspect);
+  const units = Array.from({ length: 5 }, (_, i) => {
+    const k = i - 2;
+    return {
+      x: k * aspect * (tiles ? .76 : .49),
+      y: tiles ? [.04, -.08, .02, -.07, .05][i] : Math.abs(k) * .052,
+      angle: tiles ? [-19, 13, -5, 17, -12][i] : k * 12,
+    };
+  });
+  const bounds = units.map(p => {
+    const a = Math.abs(p.angle * Math.PI / 180);
+    const halfW = (aspect * Math.cos(a) + Math.sin(a)) / 2;
+    const halfH = (Math.cos(a) + aspect * Math.sin(a)) / 2;
+    return { left: p.x - halfW, right: p.x + halfW, top: p.y - halfH, bottom: p.y + halfH };
+  });
+  const left = Math.min(...bounds.map(p => p.left));
+  const right = Math.max(...bounds.map(p => p.right));
+  const top = Math.min(...bounds.map(p => p.top));
+  const bottom = Math.max(...bounds.map(p => p.bottom));
+  // Keep the bottom of the fan just above the touch, or above the cubby
+  // centre for keyboard use. Reduce scale near a screen edge rather than
+  // flipping below the finger or clipping the artwork.
+  const ceiling = clamp(Math.min(tapY ?? ay, ay) - 3, margin + 1, viewport.height - margin);
+  const h = Math.max(.1, Math.min(restingH * 1.66,
+    (viewport.width - margin * 2) / (right - left),
+    (ceiling - margin) / (bottom - top)));
   const w = h * aspect;
-  const step = w * (tiles ? 0.95 : 0.51);
-  const areaHalf = tiles ? step * 2 + w * 0.65 : step * 2 + w * 0.5 + h * 0.17;
-  const cx = clamp(ax, margin + areaHalf, vw - margin - areaHalf);
-  const fanExtra = tiles ? 14 : 16;
-  const space = h + fanExtra + 50;
-  const above = rect.top >= space + margin || rect.top > vh - rect.bottom;
-  const desired = above ? rect.top - h / 2 - fanExtra - 8 : rect.bottom + h / 2 + fanExtra + 8;
-  const cy = clamp(desired, margin + h / 2 + 60, Math.max(margin + h / 2 + 60, vh - margin - h / 2 - fanExtra));
-  return { ax, ay, w, h, cx, cy, labelY: cy - h / 2 - fanExtra - 7,
-    poses: Array.from({ length: 5 }, (_, i) => {
-      const k = i - 2;
-      return { x: cx - ax + k * step, y: cy - ay + (tiles ? [7, -8, 5, -11, 4][i] : Math.abs(k) * 5),
-        angle: tiles ? [-24, 12, -7, 19, -13][i] : k * 12 };
-    }),
+  const cx = clamp(ax, margin - left * h, viewport.width - margin - right * h);
+  const cy = ceiling - bottom * h;
+  return { ax, ay, w, h, cx, cy, ceiling, initialScale: restingH / h,
+    poses: units.map(p => ({ x: cx - ax + p.x * h, y: cy - ay + p.y * h, angle: p.angle })),
   };
 }
 
@@ -35,7 +48,7 @@ export class DrawerPreview {
   constructor() {
     this.cache = new Map();
     this.el = null;
-    this.hideTimer = null;
+    this.closing = new Map();
   }
 
   // Pointerdown starts requests. Retain images so repeated previews reuse them.
@@ -56,45 +69,37 @@ export class DrawerPreview {
     return data;
   }
 
-  show(id, tile) {
+  show(id, tile, tapY = null) {
     const data = this.prepare(id);
     if (!data) return false;
-    this.remove();
-    const rect = (tile.querySelector('.cubby-well') || tile).getBoundingClientRect();
-    const l = previewLayout(rect, { width: window.innerWidth, height: window.innerHeight }, data.aspect, data.tiles);
+    this.hide();
+    const rect = (tile.querySelector('.cubby-tool') || tile).getBoundingClientRect();
+    const l = previewLayout(rect, { width: window.innerWidth, height: window.innerHeight }, data.aspect, data.tiles, tapY);
     const el = document.createElement('div');
     el.className = 'drawer-face-preview' + (data.tiles ? ' is-tiles' : '');
     el.style.setProperty('--preview-x', l.ax + 'px');
     el.style.setProperty('--preview-y', l.ay + 'px');
-    const label = document.createElement('div');
-    label.className = 'drawer-face-preview-label';
-    label.style.left = l.cx + 'px';
-    label.style.top = l.labelY + 'px';
-    label.textContent = data.label;
-    const hint = document.createElement('span');
-    hint.className = 'drawer-face-preview-hint';
-    hint.textContent = 'Tap deck again to open';
-    if (data.tiles) hint.textContent = 'Tap tiles again to open';
-    label.appendChild(hint);
-    label.setAttribute('role', 'status');
-    el.appendChild(label);
+    el.style.setProperty('--preview-start-scale', String(l.initialScale));
+    const status = document.createElement('span');
+    status.className = 'drawer-face-preview-status';
+    status.setAttribute('role', 'status');
+    status.textContent = data.label + '. Preview open. Activate the deck again to place it.';
+    el.appendChild(status);
     l.poses.forEach((pose, i) => {
-      // Reuse the actual preloading Image node; it can finish decoding in place.
-      const img = this.cache.get(id)[i];
+      // Clone the preloaded image so a rapid re-open can overlap a closing fan.
+      const img = this.cache.get(id)[i].cloneNode(false);
       img.className = 'drawer-face-preview-art';
       img.style.width = l.w + 'px';
       img.style.height = l.h + 'px';
       img.style.setProperty('--preview-dx', pose.x + 'px');
       img.style.setProperty('--preview-dy', pose.y + 'px');
       img.style.setProperty('--preview-rotation', pose.angle + 'deg');
-      img.style.setProperty('--preview-delay', i * 14 + 'ms');
+      img.style.setProperty('--preview-delay', i * 32 + 'ms');
+      img.style.setProperty('--preview-return-delay', (l.poses.length - 1 - i) * 27 + 'ms');
       el.appendChild(img);
     });
     document.body.appendChild(el);
     this.el = el;
-    // The title may be wider than the fan (e.g. the full Etteilla title).
-    const labelRect = label.getBoundingClientRect();
-    label.style.left = clamp(l.cx, 12 + labelRect.width / 2, window.innerWidth - 12 - labelRect.width / 2) + 'px';
     // Force the initial stacked pose before opening; no reflow of drawer/cubbies.
     void el.offsetWidth;
     el.classList.add('is-open');
@@ -104,18 +109,24 @@ export class DrawerPreview {
 
   hide() {
     if (!this.el) return;
-    this.el.classList.remove('is-open');
-    clearTimeout(this.hideTimer);
     const closing = this.el;
-    this.hideTimer = setTimeout(() => {
+    this.el = null;
+    closing.classList.remove('is-open');
+    closing.classList.add('is-closing');
+    const timer = setTimeout(() => {
       closing.remove();
-      if (this.el === closing) this.el = null;
-    }, 240);
+      this.closing.delete(closing);
+    }, 360);
+    this.closing.set(closing, timer);
   }
 
   remove() {
-    clearTimeout(this.hideTimer);
     this.el?.remove();
     this.el = null;
+    for (const [el, timer] of this.closing) {
+      clearTimeout(timer);
+      el.remove();
+    }
+    this.closing.clear();
   }
 }
