@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done 12-19 (ChatGPT) — Two-page drawer: MMTC page (4 decks/tiles + 3 boxes), historical page (5 × 2). Equal-width columns, aligned label heights, responsive peeks and scale. Both drawer suites pass, six viewport estimates; physical-phone visual QA pending.
 - done 12-19 (ChatGPT) — Two-row carousel, first page MMTC tools and dice, two balanced vintage pages. Responsive scale reserves tabletop drop area; both drawer test suites, six viewport calculations, middle/third page and synchronized grain pass. Physical-phone QA pending.
 - done 12-19 (ChatGPT) — Install button floats below drawer without increasing containment height; real ambientCG CC0 wood texture on a clipped moving layer tracks carousel 1:1, apron and wells use matching wood. Both drawer suites pass; physical-phone visual QA pending.
 - done 12-19 (ChatGPT) — Three-row drawer carousel: first page MMTC tools + vintage row + dice, second remaining vintage; live horizontal drag, neighboring peeks, clickable pips, no accidental placements. Future growth and six viewport geometry checks + existing gesture tests pass; physical-phone visual QA pending.

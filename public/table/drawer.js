@@ -24,7 +24,7 @@ export function planDrawerPages(items) {
   const first = [...decks.slice(0, 1), ...boxes.slice(0, 1)];
   const rest = chunks([...decks.slice(1), ...boxes.slice(1)], 2);
   const vintage = items.filter(t => t.row === 'vintage');
-  const count = Math.ceil(vintage.length / 8);
+  const count = Math.ceil(vintage.length / 10);
   const historical = [];
   for (let i = 0; i < count; i++) {
     const start = Math.floor(i * vintage.length / count);
@@ -37,14 +37,15 @@ export function planDrawerPages(items) {
 }
 
 export function drawerMetrics(width, height, headerHeight = 56) {
-  const peek = width < 360 ? 20 : 26;
+  const peek = width < 360 ? 20 : Math.min(60, 26 + Math.round(Math.max(0, width - 430) * .136));
   const pageWidth = width - 2 * peek;
   // Keep two rows, labels, grip, pips and the floating install button above
   // a usable landing area. Short landscape viewports use compact CSS too.
   const compact = height <= 480;
   const reserve = Math.min(150, Math.max(64, (height - headerHeight)*.26));
-  const overhead = compact ? 140 : 206;
-  const scale = Math.max(.19, Math.min(.9, (pageWidth - 42) / 480,
+  const overhead = compact ? 140 : 206 + (width <= 360 ? 24 : 0);
+  const vintageColumn = (pageWidth - 10 - 4 * 4) / 5;
+  const scale = Math.max(.19, Math.min(.9, (pageWidth - 42) / 480, (vintageColumn - 8) / 70,
     (height - headerHeight - overhead - reserve) / 250));
   return { peek, pageWidth, scale };
 }
@@ -192,6 +193,7 @@ export class TableDrawerController {
         rowEl.className = 'drawer-row';
         rowEl.dataset.row = row[0].row;
         rowEl.dataset.count = row.length;
+        rowEl.style.setProperty('--drawer-cols', row.length);
         for (const item of row) {
           const dm = item.dimensionsMm;
           const w = Math.round(dm.width * pxPerMm);
