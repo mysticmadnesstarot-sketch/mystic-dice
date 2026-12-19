@@ -3,7 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
-- doing (ChatGPT 12-19) — Two-tap fan: reveal behind the deck edge without fading; spring, tilt, reverse stack settle and four tile faces.
+- done 12-19 (ChatGPT) — Two-tap fan: individual deck-edge reveal masks, no fade, 45ms stagger, 260ms spring, subtle perspective, 200ms reverse return/stack settle, four tile faces; 14 gesture scenarios, 430×860 bounds plus real reveal timing pass. Physical-phone QA pending.
 - done 12-19 (ChatGPT) — Tactile drawer preview: actual cubby origin, upward-only fan, 1.66× scale where space allows, staggered slide/reverse return, no visual label. 14 gesture scenarios and viewport/scale checks pass; phone visual QA pending.
 - done 12-19 (ChatGPT) — Drawer two-tap replaces hold: persistent face preview on first tap, same cubby opens, different cubby switches, outside dismisses; direct drag and dice taps preserved. 14 gesture tests + viewport bounds pass; physical phone QA pending.
 - done 12-19 (ChatGPT) — Drawer hold-to-preview: 340ms hold, five face-up cards/tiles per occupied cubby, 65 verified assets, viewport-aware fan/scatter, haptic where supported, no accidental tap/drag. 11 mocked gesture scenarios and viewport checks pass; phone/browser QA remains.
