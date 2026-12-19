@@ -120,15 +120,31 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
   assert(data.faces.length===5 && new Set(data.faces).size===5,id+' five different faces');
   for (const [width,height] of [[320,568],[390,844],[844,390],[1024,768]]) {
     for (const [left,top] of [[8,64],[width-58,64],[8,height-110],[width/2-25,height/2-35],[width-58,height-110]]) {
-      const l=previewLayout({left,top,width:50,height:70,bottom:top+70},{width,height},data.aspect,data.tiles);
+      const rect={left,top,width:50,height:70,bottom:top+70};
+      const l=previewLayout(rect,{width,height},data.aspect,data.tiles);
+      assert(l.ax===left+25 && l.ay===top+35,id+' originates at actual deck');
+      assert(l.h<=Math.min(70,50/data.aspect)*1.66+1e-6,id+' respects 166% cap');
+      assert(Math.abs(l.initialScale*l.h-Math.min(70,50/data.aspect))<1e-6,id+' starts at resting size');
       for(const q of l.poses){
         const a=Math.abs(q.angle*Math.PI/180);
         const x=l.ax+q.x,y=l.ay+q.y;
         const halfW=(l.w*Math.cos(a)+l.h*Math.sin(a))/2;
         const halfH=(l.h*Math.cos(a)+l.w*Math.sin(a))/2;
         assert(x-halfW>=0 && x+halfW<=width+1 && y-halfH>=0 && y+halfH<=height+1,id+' viewport '+width+'x'+height);
+        assert(y+halfH<=top+35-3+1e-6,id+' fan entirely above anchor');
       }
     }
   }
 }
-console.log('PASS: 14 gesture scenarios; all 13 preview sets, 4 viewports, 5 cubby positions.');
+{
+  const rect={left:180,top:300,width:50,height:70};
+  const l=previewLayout(rect,{width:390,height:844},.5833,false,310);
+  assert(Math.abs(l.h-70*1.66)<1e-6,'roomy fan grows exactly 66%');
+  assert(l.cx===l.ax,'roomy fan stays centred on deck');
+  for (const q of l.poses) {
+    const angle=Math.abs(q.angle*Math.PI/180);
+    const bottom=l.ay+q.y+(l.h*Math.cos(angle)+l.w*Math.sin(angle))/2;
+    assert(bottom<=307+1e-6,'fan stays above actual tap, not just deck centre');
+  }
+}
+console.log('PASS: 14 gesture scenarios; 13 preview sets, 4 viewports, 5 cubby positions; exact 166% scale and above-tap bounds.');
