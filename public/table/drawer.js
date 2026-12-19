@@ -15,25 +15,35 @@ import { getDiceBoxCanvases } from './wood.js?v=74';
  * - Drag downward off any deck tile -> drag a floating deck ghost straight onto the cloth
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
-// Keep MMTC decks/tiles and casting boxes together. The historical library
-// has its own pages, at most two rows each, balanced to avoid an orphan row.
+// Curate the entry page rather than grouping exclusively by brand. The
+// featured slot is static for now; a daily selection can replace it later.
+const FEATURED_DECK_ID = 'sola-busca';
+const FRONT_CARD_IDS = ['jtow-pocket', 'celestial-tiles', 'animal-arcana', 'rws-1909', FEATURED_DECK_ID];
+const FRONT_BOX_IDS = ['tarot', 'arcane'];
 export function planDrawerPages(items) {
-  const chunks = (list, n) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i*n, i*n+n));
-  const decks = chunks(items.filter(t => t.row === 'decks'), 4);
-  const boxes = chunks(items.filter(t => t.row === 'boxes'), 3);
-  const first = [...decks.slice(0, 1), ...boxes.slice(0, 1)];
-  const rest = chunks([...decks.slice(1), ...boxes.slice(1)], 2);
-  const vintage = items.filter(t => t.row === 'vintage');
-  const count = Math.ceil(vintage.length / 10);
-  const historical = [];
-  for (let i = 0; i < count; i++) {
-    const start = Math.floor(i * vintage.length / count);
-    const end = Math.floor((i+1) * vintage.length / count);
-    const group = vintage.slice(start, end);
-    const split = Math.ceil(group.length / 2);
-    historical.push([group.slice(0, split), group.slice(split)].filter(row => row.length));
+  const byId = new Map(items.map(item => [item.id, item]));
+  const pick = ids => ids.map(id => byId.get(id)).filter(Boolean);
+  const first = [pick(FRONT_CARD_IDS), pick(FRONT_BOX_IDS)].filter(row => row.length);
+  const placed = new Set(first.flat().map(item => item.id));
+  const cards = items.filter(item => !placed.has(item.id) && item.row !== 'boxes');
+  const boxes = items.filter(item => !placed.has(item.id) && item.row === 'boxes');
+  const pages = first.length ? [first] : [];
+  // One box can share a page with nine decks: five above, four alongside.
+  while (boxes.length && cards.length) {
+    const group = cards.splice(0, 9);
+    const split = Math.ceil((group.length + 1) / 2);
+    pages.push([group.slice(0, split), [...group.slice(split), boxes.shift()]].filter(row => row.length));
   }
-  return [first, ...rest, ...historical].filter(page => page.length);
+  const count = Math.ceil(cards.length / 10);
+  for (let i = 0; i < count; i++) {
+    const start = Math.floor(i * cards.length / count);
+    const end = Math.floor((i+1) * cards.length / count);
+    const group = cards.slice(start, end);
+    const split = Math.ceil(group.length / 2);
+    pages.push([group.slice(0, split), group.slice(split)].filter(row => row.length));
+  }
+  while (boxes.length) pages.push([boxes.splice(0, 3), boxes.splice(0, 3)].filter(row => row.length));
+  return pages;
 }
 
 export function drawerMetrics(width, height, headerHeight = 56) {
@@ -45,7 +55,7 @@ export function drawerMetrics(width, height, headerHeight = 56) {
   const reserve = Math.min(150, Math.max(64, (height - headerHeight)*.26));
   const overhead = compact ? 140 : 206 + (width <= 360 ? 24 : 0);
   const vintageColumn = (pageWidth - 10 - 4 * 4) / 5;
-  const scale = Math.max(.19, Math.min(.9, (pageWidth - 42) / 480, (vintageColumn - 8) / 70,
+  const scale = Math.max(.19, Math.min(.9, (pageWidth - 42) / 480, (vintageColumn - 8) / 70, (pageWidth - 66) / 440,
     (height - headerHeight - overhead - reserve) / 250));
   return { peek, pageWidth, scale };
 }
@@ -194,6 +204,12 @@ export class TableDrawerController {
         rowEl.dataset.row = row[0].row;
         rowEl.dataset.count = row.length;
         rowEl.style.setProperty('--drawer-cols', row.length);
+        // Mixed rows retain a full-size box without squeezing card wells.
+        if (row.some(t => t.row === 'boxes') && row.some(t => t.row !== 'boxes')) {
+          rowEl.style.gridTemplateColumns = row.map(t =>
+            `minmax(calc(${t.row === 'boxes' ? 160 : 70} * var(--px-mm) * 1px + 8px), 1fr)`
+          ).join(' ');
+        }
         for (const item of row) {
           const dm = item.dimensionsMm;
           const w = Math.round(dm.width * pxPerMm);
