@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=63';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=64';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -49,7 +49,6 @@ export const TABLE_TOOLS = [
   },
   {
     id: 'marseille-dodal',
-    addedOn: '2026-12-18',
     kind: 'deck',
     row: 'decks',
     label: 'Marseille Tarot',
@@ -62,20 +61,18 @@ export const TABLE_TOOLS = [
   },
   {
     id: 'wirth-1889',
-    addedOn: '2026-12-18',
     kind: 'deck',
     row: 'decks',
     label: 'Wirth Tarot',
     shortLabel: 'Wirth 1889',
     subtitle: 'Majors · 1889',
     dimensionsMm: { width: 70, height: 120, depth: 10 },
-    thumbUrl: '/cards/decks/wirth-1889/back-v3.webp',
+    thumbUrl: '/cards/decks/wirth-1889/back-v4.webp',
     edgeColor: '#e9dfc6',
     shopId: null,
   },
   {
     id: 'papus-1909',
-    addedOn: '2026-12-18',
     kind: 'deck',
     row: 'decks',
     label: 'Papus Tarot',
@@ -101,7 +98,6 @@ export const TABLE_TOOLS = [
   },
   {
     id: 'tarot',
-    addedOn: '2026-12-17', // drawer shows a "New" tag for 45 days
     kind: 'dice-box',
     row: 'boxes',
     label: 'Tarot Dice',

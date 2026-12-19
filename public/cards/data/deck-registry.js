@@ -59,7 +59,7 @@ export const DECK_CATALOG = [
     fullName: 'Oswald Wirth Tarot, 1889 (Public Domain)',
     manifestUrl: `${DECKS_ROOT}wirth-1889/manifest.json`,
     baseUrl: `${DECKS_ROOT}wirth-1889/`,
-    thumbUrl: `${DECKS_ROOT}wirth-1889/back-v3.webp`,
+    thumbUrl: `${DECKS_ROOT}wirth-1889/back-v4.webp`,
     aspect: 70 / 120,
     edgeColor: '#e9dfc6',
   },
