@@ -1,5 +1,9 @@
 # Handoff (latest only)
 
+**Claude, Dec 19: drawer preview reworked (Matthew: Chat's version wasn't right)**
+- Spec from Matthew: the fan blooms out of the stack from the tap, with a magical feel, then rises slightly into view. Kept the two-tap flow (tap = preview, tap again = place).
+- `table/drawer-preview.js`: the pivot is the finger. Cards start at the deck (resting size, stacked, bright, transparent), bloom through a white glow while fanning out, and end 1.66x the cubby card, risen 10 px, with a normal shadow. The centre cards lead. A soft white burst plays at the tap. Every card sits above the finger (outer cards lifted by their tilt). At screen edges the fan leans toward the open side and folds tighter before the pivot slides. Tiles bloom at 1.66x true tile size. Closing reverses it in 210 ms. The old clip/lip reveal CSS is gone. Tests updated and passing (`node tools/tests/drawer-preview.test.mjs`).
+
 **ChatGPT, Dec 19: physical two-tap stack reveal**
 - Tap occupied deck/tile cubby once to fan five curated cards or scatter four tiles; preview persists. Tap same cubby again to place; tap another deck to preview it instead; tap empty drawer/scrim or Escape to dismiss. A second scrim tap closes the drawer. Dice/empty cubby taps and direct drag unchanged.
 - Fan starts at true .cubby-tool dimensions and centre, grows to 1.66× resting size when room permits. Final fan entirely above actual tap (or deck centre), shrinks near top edge, shifts only as necessary at sides. Individual fixed clip/reveal edges start at the deck back’s top edge; no fade in normal motion. 45ms stagger, 260ms spring, 5° perspective tilt and deeper shadow, haptic at first reveal; 140ms reverse slide staggered 15ms (200ms total), then subtle stack settling. Reduced motion fades/scales in place. Screen-reader status/name and Enter/Space retained.

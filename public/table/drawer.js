@@ -1,5 +1,5 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=107';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=4';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=8';
 import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
 
 /**
@@ -216,13 +216,13 @@ export class TableDrawerController {
     this.facePreview.hide();
   }
 
-  _activateItem(tile, item, tapY = null) {
+  _activateItem(tile, item, tapY = null, tapX = null) {
     if (!this.isOpen) return;
     if (this.previewTile === tile) {
       this._dismissPreview();
     } else if (item.kind === 'deck' && !this.onTable.has(item.id)) {
       this._dismissPreview();
-      if (this.facePreview.show(item.id, tile, tapY)) {
+      if (this.facePreview.show(item.id, tile, tapY, tapX)) {
         this.previewTile = tile;
         tile.classList.add('is-previewing');
         tile.setAttribute('aria-expanded', 'true');
@@ -331,7 +331,7 @@ export class TableDrawerController {
 
       if (!st.canceledForScroll && !st.moved && this.isOpen) {
         const dist = Math.hypot(e.clientX - st.startX, e.clientY - st.startY);
-        if (dist <= TAP_SLOP) this._activateItem(tile, item, e.clientY);
+        if (dist <= TAP_SLOP) this._activateItem(tile, item, e.clientY, e.clientX);
       }
     };
 
