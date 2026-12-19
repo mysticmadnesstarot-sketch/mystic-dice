@@ -1714,7 +1714,7 @@ async function initTarotCards() {
       origOpen();
       updateOpenDrawerCta();
     };
-    // Nothing out: a centered Open Drawer button; once the drawer is open it stays open until a tool is picked
+    // Nothing out: a centered Open Drawer button; closing the drawer brings it back
     const tableEmpty = () => !deckOnTable && !deckLoading && tableTools.length === 0;
     let openDrawerCta = null;
     function updateOpenDrawerCta() {
@@ -1733,7 +1733,7 @@ async function initTarotCards() {
     if (ONE_TOOL) document.body.classList.add('one-tool');
     initHomeScreenAsk();
     tableDrawer.close = () => {
-      if (tableEmpty()) return;
+      // Closing on an empty table is allowed: the Open Drawer button comes back (refusing left a half-dragged drawer)
       if (tableDrawer.isOpen) audio.playDrawer(false);
       origClose();
       updateOpenDrawerCta();
