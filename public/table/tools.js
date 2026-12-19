@@ -42,7 +42,7 @@ export const TABLE_TOOLS = [
     label: 'Celestial Tiles',
     shortLabel: 'Celestial',
     subtitle: 'Maple wood tiles',
-    dimensionsMm: { width: 62, height: 62, depth: 30 },
+    dimensionsMm: { width: 92, height: 92, depth: 30 },
     thumbUrl: '/cards/decks/celestial-tiles/pile2.webp',
     pile: true, // shown as a small heap of face-down tiles in the drawer
     edgeColor: '#c9925a',
@@ -55,7 +55,7 @@ export const TABLE_TOOLS = [
     label: 'Animal Arcana Tiles',
     shortLabel: 'Animal Arcana',
     subtitle: 'Maple wood tiles',
-    dimensionsMm: { width: 62, height: 62, depth: 30 },
+    dimensionsMm: { width: 92, height: 92, depth: 30 },
     thumbUrl: '/cards/decks/animal-arcana/pile3.webp',
     pile: true, // shown as a small heap of face-down tiles in the drawer
     edgeColor: '#c98f52',
