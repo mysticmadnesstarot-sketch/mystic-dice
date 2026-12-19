@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — Tune mobile touch shuffle jumpers, keep desktop and motion-shake distinct.
 - done 12-19 (ChatGPT) — **Etteilla I + II + III (234 cards)**: all 78 per deck have original meanings and history; three source JSONs and manifests validated with merge_meanings.py, zero missing/unknown IDs. Library rebuilt (8 decks, 512 card pages, 521 library URLs). Claude: review sample, test reading UI and vintage gate before production.
 - todo (with Etteilla release) — **Vintage gate**: each vintage deck gives one free reading up to 20 cards, then one email unlocks all vintage decks (web and app). Library pages stay open. Apple: no forced login at launch.
 - blocked (ChatGPT 12-18; rights review + local scan download) — **Complete Papus to 78 cards**: all 56 candidate 1912 plates mapped in `tools/decks/papus-1912-minor-sources.json`; see `docs/papus-minors.md` for provenance, staging and rights. Claude: download/verify only outside public/, make labeled sheets, then obtain Matthew's rights decision before importing or generating 56 extra meanings/library pages. Wirth 1889 remains 22 as published.
