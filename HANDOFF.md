@@ -1,5 +1,5 @@
 # Handoff · ChatGPT · 2026-12-19
-- Replaced Game of Hope's plain paper back with original MMTC red/olive floral lozenge pattern on aged paper. Two-way design; not historic artwork.
-- Asset back-v2.webp referenced in registry, drawer, manifest and regenerated library. Source tools/decks/game_of_hope_back.py integrated into rebuild script; cache versions bumped.
-- Visually inspected the WebP, validated all references and retained 36 original fronts/meanings. No changes to mechanics. Phone QA pending.
-- Preview only; main remains untouched. Museum digitization caveat in docs/game-of-hope.md.
+- Drawer now has up to three rows per page: page 1 MMTC decks/tiles, four vintage decks and casting boxes; page 2 remaining vintage. Automatically grows into further pages.
+- Horizontal swipes track the finger, snap one page, and show neighboring page edges. Pips and tapping the peek navigate; keyboard arrows supported. Inactive pages inert. Cancels preview during swipe; two-tap selection and downward drag preserved.
+- Responsive common scale and three-row cap, including narrow/short viewport calculations. Updated cache versions.
+- Tested tools/tests/drawer-carousel.test.mjs and drawer-preview.test.mjs with JSC (all pass). Physical-phone visual/gesture QA pending. No production push.

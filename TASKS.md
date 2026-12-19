@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done 12-19 (ChatGPT) — Three-row drawer carousel: first page MMTC tools + vintage row + dice, second remaining vintage; live horizontal drag, neighboring peeks, clickable pips, no accidental placements. Future growth and six viewport geometry checks + existing gesture tests pass; physical-phone visual QA pending.
 - done 12-19 (ChatGPT) — Game of Hope: original period-inspired two-way patterned back, muted red/olive on aged paper; drawer, manifest and library updated, new cache-safe asset. Visual asset QA and paths verified.
 - done 12-19 (ChatGPT) — Game of Hope: 36 numbered Lenormand cards, verified Commons PD sheet crops, modern meanings, drawer preview + library (10 decks, 645 cards, 656 URLs). 15 engine tests, full 36-card draw/gather and drawer geometry pass. Museum reuse caveat in docs/game-of-hope.md; physical-device QA and production review pending.
 - done 12-19 (ChatGPT) — Drawer preview title uses intrinsic content width with padding, wraps at 260px/viewport limit and clamps based on measured width. Gesture/DOM tests pass.
