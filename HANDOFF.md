@@ -1,5 +1,6 @@
 # Handoff · ChatGPT · 2026-12-19
-- Install button now absolute beneath the wooden drawer, outside its flow (only visible while open and install eligible). Existing install handling unchanged.
-- Replaced repeated procedural drawer grain with ambientCG Wood092 (CC0, source in docs/drawer-texture.md), horizontal grain, warm shading, recessed wells and apron. Dice-box renderer untouched.
-- Grain on clipped transform layer tracks the carousel at exactly the same horizontal offset and snap easing; apron stays fixed as drawer front. Rubberband limited to 80px.
-- Both drawer gesture suites pass, with new assertions for wood drag/snap synchronization. Visual texture checked; physical-device/browser rendering QA pending. Main untouched.
+- Drawer capped at two rows. First page MMTC decks, tiles and dice boxes. Historical decks balanced across subsequent two-row pages (currently 5 + 5). Three pips. Growth automatically paginated.
+- Responsive scale reserves exposed table space for drag-down docking. Existing preview, swipe, grain, install and drag interactions unchanged.
+- Both drawer test suites pass, including six viewport space estimates, multi-page peeks, third-page grain and cancel/tap/drag. Physical-phone QA pending.
+- Matthew clarified future mixed-deck reading: separate stacks on one table, draw cards from any into one spread, no combined shuffle. ONE_TOOL remains true until proper multi-deck engineering.
+- Main untouched.
