@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — Dice box two-tap preview: reveal actual dice and tray, second tap enters casting; preserve drag and swipe.
 - **NEXT — queued for Antigravity when weekly credits refresh (Matthew 12-19)**: mixed-deck tabletop milestone 1, minimum two independent live tarot decks plus resting dice boxes. Read `docs/SPEC-mixed-decks.md`; preserve existing gestures and cards when switching, keep drawer open while adding, no combined shuffle or dice rolled directly on table. Matthew may assign another AI sooner; do not begin until assigned.
 - done 12-19 (ChatGPT) — Deck-first drawer: rectangular tile slots on page two; Papus + Tarot Dice + Arcane Dice, neighboring Zodiac peek. Peer-collaboration rule added to AGENTS.md. Both drawer tests pass, physical-phone QA pending.
 - done 12-19 (ChatGPT) — Diverse first drawer page: Pocket, tiles, RWS, featured Sola Busca, Tarot and Arcane Dice; 2e and Zodiac on page two alongside eight historical decks. Mixed-width row fits six viewport estimates; both drawer suites pass. Physical-phone QA pending.
