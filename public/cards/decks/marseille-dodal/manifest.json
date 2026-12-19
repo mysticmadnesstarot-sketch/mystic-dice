@@ -461,7 +461,24 @@
    "shortLabel": "A",
    "image": "cards/cups-01-ace.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C01.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C01.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Openness",
+     "Renewal",
+     "Connection",
+     "Abundance"
+    ],
+    "keywordsRev": [
+     "Withdrawal",
+     "Overwhelm",
+     "Depletion",
+     "Guardedness"
+    ],
+    "upright": "This cup looks grand enough to hold an entire world of feeling. Consider what you have the emotional space to welcome right now, whether that’s affection, creative energy or a deeper connection with yourself. You decide what deserves a place in your cup.",
+    "reversed": "Before pouring your energy into something else, check how much you have left for yourself. An empty cup isn’t a failure; it’s an invitation to replenish.",
+    "context": "Dodal’s Ace of Cups resembles an elaborate ceremonial vessel, with architectural forms rising above its bowl. In early eighteenth-century Marseille-pattern tarot, the aces often received especially elaborate decorative treatment."
+   }
   },
   {
    "id": "cups-02-two",
@@ -473,7 +490,24 @@
    "shortLabel": "II",
    "image": "cards/cups-02-two.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C02.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C02.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Reciprocity",
+     "Partnership",
+     "Harmony",
+     "Attraction"
+    ],
+    "keywordsRev": [
+     "Imbalance",
+     "Disconnection",
+     "Tension",
+     "Dependency"
+    ],
+    "upright": "Two cups stand independently while sharing the same decorative center. This is an invitation to explore what happens when two energies meet without either losing its individuality. Connection doesn’t require you to become someone else’s reflection.",
+    "reversed": "Are both cups being tended to, or is one doing all the pouring? Consider where mutual understanding needs to be restored.",
+    "context": "Two matching cups sit beneath an elaborate ornament incorporating animal heads and foliage. Dodal’s name appears across the bottom, making this playing card part of the historical record of its maker."
+   }
   },
   {
    "id": "cups-03-three",
@@ -485,7 +519,24 @@
    "shortLabel": "III",
    "image": "cards/cups-03-three.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C03.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C03.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Friendship",
+     "Creativity",
+     "Celebration",
+     "Growth"
+    ],
+    "keywordsRev": [
+     "Exclusion",
+     "Draining company",
+     "Disagreement",
+     "Excess"
+    ],
+    "upright": "Three cups share a lively arrangement of leaves and curling stems. The energy here is about what can grow when feelings, ideas and people come together. Find something worth celebrating, even if it seems wonderfully ordinary.",
+    "reversed": "Not every gathering nourishes your spirit. Notice which connections leave you feeling energized and which leave you wishing you’d stayed home.",
+    "context": "The three cups form a triangular arrangement surrounded by curling foliage. Unlike later illustrated tarot decks, Dodal’s numbered cups communicate through suit symbols, quantity and decorative composition rather than narrative scenes."
+   }
   },
   {
    "id": "cups-04-four",
@@ -497,7 +548,24 @@
    "shortLabel": "IV",
    "image": "cards/cups-04-four.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C04.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C04.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Stability",
+     "Reflection",
+     "Contentment",
+     "Rest"
+    ],
+    "keywordsRev": [
+     "Stagnation",
+     "Restlessness",
+     "Apathy",
+     "Avoidance"
+    ],
+    "upright": "Four cups sit comfortably around a central stem, each with its own space. There is something reassuring about emotional stability, and you don’t need to manufacture excitement just because things are quiet. Take a moment to appreciate what already supports you.",
+    "reversed": "Comfort can become a hiding place when nothing is allowed to change. Ask yourself whether you’re genuinely content or simply accustomed to where you are.",
+    "context": "Four identical cups occupy the corners of a balanced composition around a central flowering stem. This orderly arrangement made the suit and value recognizable during play."
+   }
   },
   {
    "id": "cups-05-five",
@@ -509,7 +577,24 @@
    "shortLabel": "V",
    "image": "cards/cups-05-five.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C05.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C05.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Adjustment",
+     "Sensitivity",
+     "Discomfort",
+     "Reassessment"
+    ],
+    "keywordsRev": [
+     "Acceptance",
+     "Recovery",
+     "Release",
+     "Perspective"
+    ],
+    "upright": "The central cup interrupts the neat arrangement of the four surrounding vessels. Something may be asking for your emotional attention, even if acknowledging it disrupts your usual sense of balance. Give yourself permission to feel it without letting it define everything else.",
+    "reversed": "The cup at the center isn’t the only one present. You can acknowledge what has hurt you while making room for the energy and possibilities that remain.",
+    "context": "A fifth cup occupies the center of the composition, surrounded by four others and brightly colored floral ornament. The Roman numeral V identifies its value in Dodal’s playing-card system."
+   }
   },
   {
    "id": "cups-06-six",
@@ -521,7 +606,24 @@
    "shortLabel": "VI",
    "image": "cards/cups-06-six.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C06.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C06.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Kindness",
+     "Familiarity",
+     "Generosity",
+     "Belonging"
+    ],
+    "keywordsRev": [
+     "Nostalgia",
+     "Attachment",
+     "Obligation",
+     "Idealization"
+    ],
+    "upright": "Three pairs of cups surround a shared center, creating a feeling of familiarity and balance. Consider the people, places and memories that remind you what it feels like to belong. Let those connections nourish the person you’re becoming, not just the person you once were.",
+    "reversed": "Familiar doesn’t always mean fulfilling. You can appreciate the past without allowing it to decide what your future looks like.",
+    "context": "Dodal arranges six cups in three pairs around a decorative central axis. The repetition and symmetry are characteristic of the ornamental numbered cards in Marseille-pattern tarot."
+   }
   },
   {
    "id": "cups-07-seven",
@@ -533,7 +635,24 @@
    "shortLabel": "VII",
    "image": "cards/cups-07-seven.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C07.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C07.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Possibilities",
+     "Discernment",
+     "Imagination",
+     "Intention"
+    ],
+    "keywordsRev": [
+     "Indecision",
+     "Distraction",
+     "Confusion",
+     "Escapism"
+    ],
+    "upright": "Among all these cups, one occupies a space of its own. Consider which possibility deserves to become the focus of your intention rather than scattering your energy across everything that catches your interest. You don’t have to fill every cup.",
+    "reversed": "Too many possibilities can make even an enjoyable decision exhausting. Narrow your attention to what feels meaningful and give yourself permission to leave the rest alone.",
+    "context": "Six cups form two groups of three, with a smaller seventh cup standing between them. Decorative stems and leaves frame the central vessel rather than depicting a separate narrative scene."
+   }
   },
   {
    "id": "cups-08-eight",
@@ -545,7 +664,24 @@
    "shortLabel": "VIII",
    "image": "cards/cups-08-eight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C08.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C08.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Exploration",
+     "Transition",
+     "Discernment",
+     "Growth"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Attachment",
+     "Inertia",
+     "Uncertainty"
+    ],
+    "upright": "The curling decoration winds through eight orderly cups, connecting separate parts of the composition. Look at how your experiences are connected and whether they’re still leading somewhere meaningful. You can value what you’ve built while choosing to direct your energy elsewhere.",
+    "reversed": "You may be holding onto a familiar emotional pattern because leaving it feels uncomfortable. There’s no need to rush, but be honest about what’s keeping you there.",
+    "context": "Eight cups surround a branching ornament with leaves and flowers. The Roman numerals on either side identify the card’s value without relying on a person or illustrated story."
+   }
   },
   {
    "id": "cups-09-nine",
@@ -557,7 +693,24 @@
    "shortLabel": "IX",
    "image": "cards/cups-09-nine.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C09.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C09.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Satisfaction",
+     "Gratitude",
+     "Pleasure",
+     "Fulfillment"
+    ],
+    "keywordsRev": [
+     "Indulgence",
+     "Dissatisfaction",
+     "Comparison",
+     "Expectations"
+    ],
+    "upright": "Nine cups share this flourishing space, leaving little room for anything else. Take stock of what already brings you pleasure, comfort and emotional fulfillment. You’re allowed to enjoy the good stuff without immediately asking what comes next.",
+    "reversed": "Having plenty doesn’t guarantee feeling fulfilled. Consider whether you’re pursuing something you genuinely want or something you think is supposed to make you happy.",
+    "context": "Nine cups fill the card in three rows, interwoven with decorative leaves and flowers. Its densely ornamented composition reflects the visual tradition of early Marseille-pattern suit cards."
+   }
   },
   {
    "id": "cups-10-ten",
@@ -569,7 +722,24 @@
    "shortLabel": "X",
    "image": "cards/cups-10-ten.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C10.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C10.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Completion",
+     "Abundance",
+     "Community",
+     "Harmony"
+    ],
+    "keywordsRev": [
+     "Disharmony",
+     "Pressure",
+     "Disconnection",
+     "Overextension"
+    ],
+    "upright": "The tenth cup stretches across the others, bringing the arrangement to a close. Consider what emotional abundance looks like when it includes the people and relationships you care about. Your version of happiness doesn’t have to resemble anybody else’s.",
+    "reversed": "Trying to keep every cup full can drain your own energy. Shared happiness is something people build together, not something you’re solely responsible for maintaining.",
+    "context": "Nine upright cups appear beneath a larger cup positioned horizontally across the top. This distinctive arrangement completes the numbered sequence of the Cups suit."
+   }
   },
   {
    "id": "cups-11-page",
@@ -581,7 +751,24 @@
    "shortLabel": "P",
    "image": "cards/cups-11-page.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C11.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C11.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Sensitivity",
+     "Playfulness",
+     "Inspiration"
+    ],
+    "keywordsRev": [
+     "Insecurity",
+     "Immaturity",
+     "Hesitation",
+     "Oversensitivity"
+    ],
+    "upright": "The Page directs their attention toward the cup, holding their hat in the other hand. Approach your feelings with that same curiosity rather than assuming you already know what they mean. Follow the little spark of inspiration and see where it takes you.",
+    "reversed": "Being sensitive doesn’t mean every feeling needs an immediate response. Give yourself a little space to explore what you’re experiencing before acting on it.",
+    "context": "The Valet de Coupes belongs to the four court ranks of traditional tarot, below the knight, queen and king. Dodal depicts the figure standing with an ornate cup and a lowered hat."
+   }
   },
   {
    "id": "cups-12-knight",
@@ -593,7 +780,24 @@
    "shortLabel": "Kn",
    "image": "cards/cups-12-knight.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C12.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C12.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Devotion",
+     "Expression",
+     "Romance",
+     "Movement"
+    ],
+    "keywordsRev": [
+     "Idealization",
+     "Inconsistency",
+     "Impulsiveness",
+     "Disappointment"
+    ],
+    "upright": "The Knight carries their cup forward without setting it aside. There is movement here, but also an intention to preserve something emotionally meaningful along the way. Consider how you can turn a sincere feeling into a thoughtful action.",
+    "reversed": "Before galloping off after an exciting feeling, consider where it’s actually taking you. Let your actions reflect your intentions rather than the intensity of the moment.",
+    "context": "The Chevalier de Coupe represents the mounted court rank inherited from earlier European tarot traditions. The rider carries a cup upright while seated on horseback."
+   }
   },
   {
    "id": "cups-13-queen",
@@ -605,7 +809,24 @@
    "shortLabel": "Q",
    "image": "cards/cups-13-queen.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C13.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C13.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Intuition",
+     "Compassion",
+     "Boundaries",
+     "Understanding"
+    ],
+    "keywordsRev": [
+     "Overgiving",
+     "Suppression",
+     "Exhaustion",
+     "Enmeshment"
+    ],
+    "upright": "The Queen holds her cup close, and its lid suggests a vessel whose contents aren’t available for everyone to see. Consider your own emotional boundaries and the wisdom of deciding when to share your energy. Compassion and privacy can coexist quite beautifully.",
+    "reversed": "You don’t have to absorb everyone else’s emotions to demonstrate that you care. Check whether your cup needs protection, replenishment or simply a moment of peace.",
+    "context": "The Reine de Coupes reflects the royal court imagery found throughout European playing cards. Dodal’s crowned queen sits holding an elaborate covered vessel."
+   }
   },
   {
    "id": "cups-14-king",
@@ -617,7 +838,24 @@
    "shortLabel": "K",
    "image": "cards/cups-14-king.webp",
    "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C14.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_C14.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Composure",
+     "Maturity",
+     "Empathy",
+     "Responsibility"
+    ],
+    "keywordsRev": [
+     "Control",
+     "Detachment",
+     "Repression",
+     "Volatility"
+    ],
+    "upright": "The crowned King holds his cup upright while seated firmly in place. This is an invitation to recognize your feelings without surrendering your ability to choose how you respond. Emotional strength doesn’t require you to feel less; it asks you to work with what you feel.",
+    "reversed": "Keeping a steady appearance isn’t the same as being emotionally balanced. Make room for honest feelings rather than trying to control or conceal every one of them.",
+    "context": "The Roy de Coupes is the highest court rank of its suit in traditional tarot play. His crown, elaborate clothing and seated posture draw on European imagery of royal authority."
+   }
   },
   {
    "id": "pentacles-01-ace",
