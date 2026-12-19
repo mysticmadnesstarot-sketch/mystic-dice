@@ -14,8 +14,8 @@
  "artworkLicense": "Public domain (1909; verified per file on Wikimedia Commons).",
  "cardCount": 22,
  "back": {
-  "image": "back.webp",
-  "rights": "Original back by Mystic Madness Tarot Co. (no period back survives in the scans)",
+  "image": "back-v2.webp",
+  "rights": "Original back by Mystic Madness Tarot Co. (no period back survives in the scans); same design upside down so reversals stay hidden",
   "source": null
  },
  "cards": [

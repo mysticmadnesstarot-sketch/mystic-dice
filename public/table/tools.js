@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=61';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=62';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -69,7 +69,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Wirth 1889',
     subtitle: 'Majors · 1889',
     dimensionsMm: { width: 70, height: 120, depth: 10 },
-    thumbUrl: '/cards/decks/wirth-1889/back.webp',
+    thumbUrl: '/cards/decks/wirth-1889/back-v2.webp',
     edgeColor: '#e9dfc6',
     shopId: null,
   },
@@ -82,7 +82,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Papus 1909',
     subtitle: 'Majors · 1909',
     dimensionsMm: { width: 70, height: 110, depth: 10 },
-    thumbUrl: '/cards/decks/papus-1909/back.webp',
+    thumbUrl: '/cards/decks/papus-1909/back-v2.webp',
     edgeColor: '#efe6cf',
     shopId: null,
   },
