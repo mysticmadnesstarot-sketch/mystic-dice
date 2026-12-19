@@ -117,23 +117,24 @@ function fixture(kind = 'deck', out = false) {
   assert(!f.preview.open && f.drawer.isOpen,'Escape dismisses preview first');
 }
 for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
-  assert(data.faces.length===5 && new Set(data.faces).size===5,id+' five different faces');
+  assert(data.faces.length===5 && new Set(data.faces).size===5,id+' five curated faces retained');
   for (const [width,height] of [[320,568],[390,844],[430,860],[844,390],[1024,768]]) {
     for (const [left,top] of [[8,64],[width-58,64],[8,height-110],[width/2-25,height/2-35],[width-58,height-110]]) {
       const rect={left,top,width:50,height:70,right:left+50,bottom:top+70};
       const l=previewLayout(rect,{width,height},data.aspect,data.tiles);
-      assert(l.poses.length===(data.tiles?4:5),id+' correct preview count');
+      assert(l.poses.length===(data.tiles?4:3),id+' correct preview count');
       assert(l.ax===left+25 && l.ay===top+35,id+' originates at actual deck');
       const rest=data.tiles?70*34.9/120:Math.min(70,50/data.aspect);
-      assert(Math.abs(l.h-rest*1.66)<1e-6,id+' grows exactly 66%');
+      assert(Math.abs(l.h-rest*(data.tiles?1.4:1.25))<1e-6,id+' modest growth');
       assert(Math.abs(l.initialScale*l.h-rest)<1e-6,id+' starts at resting size');
-      assert(l.px>=left-l.w && l.px<=left+50+l.w,id+' pivot at the deck');
-      if(!data.tiles) for(const q of l.poses){
-        const t=q.angle*Math.PI/180,bx=l.px+q.x,by=l.py+q.y-10;
-        for(const [cx,cy] of [[-l.w/2,0],[l.w/2,0],[-l.w/2,-l.h],[l.w/2,-l.h]]){
-          const x=bx+cx*Math.cos(t)-cy*Math.sin(t),y=by+cx*Math.sin(t)+cy*Math.cos(t);
-          assert(y>=-1&&y<=l.py+1,id+' fan above the pivot and on screen '+width+'x'+height);
-          if(width>=390) assert(x>=-1&&x<=width+1,id+' fan inside viewport '+width+'x'+height);
+      assert(Math.abs(l.cy-l.ay)<=20,id+' stays at deck height');
+      assert(l.labelY>=8&&l.labelY<=height-57,id+' label inside viewport');
+      for(const q of l.poses){
+        const t=q.angle*Math.PI/180,x0=l.ax+q.x,y0=l.ay+q.y;
+        for(const [cx,cy] of [[-l.w/2,-l.h/2],[l.w/2,-l.h/2],[-l.w/2,l.h/2],[l.w/2,l.h/2]]){
+          const x=x0+cx*Math.cos(t)-cy*Math.sin(t),y=y0+cx*Math.sin(t)+cy*Math.cos(t);
+          assert(y>=-1&&y<=height+1,id+' on screen '+width+'x'+height);
+          assert(x>=-1&&x<=width+1,id+' fan inside viewport '+width+'x'+height);
         }
       }
     }
@@ -141,10 +142,12 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
 }
 {
   const rect={left:180,top:300,width:50,height:70,right:230,bottom:370};
-  const l=previewLayout(rect,{width:390,height:844},.5833,false,330,205);
-  assert(Math.abs(l.h-70*1.66)<1e-6,'roomy fan grows exactly 66%');
-  assert(l.px===205&&l.py===330,'fan pivots on the finger');
-  assert(l.poses[0].angle<0&&l.poses[4].angle>0,'roomy fan opens both ways');
+  const l=previewLayout(rect,{width:430,height:860},.5833,false,330,205);
+  assert(Math.abs(l.h-70*1.25)<1e-6,'roomy fan grows 25%');
+  assert(l.cx===205&&l.cy===330,'fan stays centered at deck with 5px lift');
+  const l2=previewLayout(rect,{width:430,height:860},.5833,false,360,225);
+  assert(l.cx===l2.cx&&l.cy===l2.cy,'tap position cannot move fan');
+  assert(l.poses[0].angle<0&&l.poses[1].angle>0&&l.poses[2].angle===0,'centre face prominent');
 }
 // Exercise the real DOM-building/timing logic without a browser.
 {
@@ -160,6 +163,7 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
     remove(){this.removed=true;}
     getBoundingClientRect(){return {left:180,top:300,width:50,height:70,right:230,bottom:370};}
     closest(){return null;}
+    querySelector(){return new Element();}
   }
   globalThis.document={createElement:()=>new Element(),body:new Element()};
   globalThis.Image=Element;
@@ -171,16 +175,19 @@ for (const [id,data] of Object.entries(DRAWER_PREVIEWS)) {
   preview.prepare('rws-1909');
   assert(preview.show('rws-1909',tile,330),'real preview opens');
   const first=preview.el;
-  const faces=first.children.slice(2);
-  assert(faces.length===5,'five faces bloom');
-  advance(59);assert(ticks===0,'haptic waits for the bloom');
-  advance(1);assert(ticks===1,'haptic as cards open');
+  const faces=first.children.slice(0,-1);
+  assert(faces.length===3,'three face-up preview cards');
+  assert(faces.every(card=>card.children[0].children.length===2),'each card has back and front');
+  assert(first.children.at(-1).textContent.includes('1909'),'deck title and year restored');
+  assert(tool.classes.has('is-preview-source'),'original back hidden during flip');
+  advance(134);assert(ticks===0,'haptic waits for flip');
+  advance(1);assert(ticks===1,'haptic as faces turn');
   preview.hide();assert(!preview.el,'return animation begins');
-  advance(214);assert(!first.removed,'return completes before removing');
-  advance(1);assert(first.removed,'return cleans up');
+  advance(309);assert(!first.removed,'return completes before removing');
+  advance(1);assert(first.removed&&!tool.classes.has('is-preview-source'),'return restores back');
   preview.show('celestial-tiles',tile,330);
-  assert(preview.el.children.length===6,'four tiles plus glow and status');
-  preview.hide();advance(215);
+  assert(preview.el.children.length===5,'four tiles plus label');
+  preview.hide();advance(310);
   assert(ticks===1,'dismissed preview cancels pending haptic');
 }
-console.log('PASS: gesture scenarios; every preview set, 5 viewports, 5 cubby positions; exact 166% scale, pivot on finger, fan above it and on screen; bloom timing.');
+console.log('PASS: gesture scenarios; every preview set, 5 viewports, 5 cubby positions; cubby-centered 125% scale, 3D sides, label/year, restored back; flip timing.');

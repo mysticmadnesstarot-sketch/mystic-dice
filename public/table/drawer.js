@@ -1,5 +1,5 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=107';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=8';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=9';
 import { getDiceBoxCanvases, getDrawerWoodUrls } from './wood.js?v=74';
 
 /**
@@ -110,6 +110,7 @@ export class TableDrawerController {
   close() {
     this.cancelPreviewGesture?.();
     this._dismissPreview();
+    this.facePreview.remove?.();
     this.isOpen = false;
     this.drawerEl.classList.remove('is-dragging', 'is-dragging-out', 'is-open');
     this.drawerEl.style.transform = '';
