@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-20) — Small glass Beta tag on the bottom Read button; accessible label includes beta. Markup checked; visual QA pending.
 - done (ChatGPT 12-20) — Production D1 database initialized and COUNTERS binding saved; release 2861c7d deployed successfully; live single-card General reading returned, allowance 3→2; empty-table hint verified.
 - done (ChatGPT 12-20) — Read always visible outside guide/inspect; empty sheet asks to draw a card; one-card readings and General default without column assumptions; original Draw unchanged. Regression tests pass; live reading confirmed, phone QA pending.
 - done (ChatGPT 12-20) — Next/Finish beneath tips, Skip upper left, circular Read action first in bottom row when reading eligible. Guide and reading control tests pass; phone visual QA pending.

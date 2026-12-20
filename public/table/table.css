@@ -1248,3 +1248,19 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 @media (max-width: 480px) {
   .fab-cluster.has-reading { max-width: 390px; }
 }
+
+/* Beta tag is attached to the reading control, without adding a layout column. */
+.fab-read .fab-beta {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(67,62,76,.98);
+  color: #fff;
+  font: 600 9px/1 Figtree, system-ui, sans-serif;
+  letter-spacing: .015em;
+  pointer-events: none;
+  white-space: nowrap;
+}
