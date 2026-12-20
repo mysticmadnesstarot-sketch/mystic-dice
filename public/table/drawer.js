@@ -296,6 +296,12 @@ export class TableDrawerController {
     this.drawerEl.style.setProperty('--drawer-wood-x', travel + 'px');
   }
 
+  // A programmatic page turn uses the same track, wood, pips and asset warming as a swipe.
+  advancePage() {
+    if (this.pages.length < 2) return;
+    this._goToPage(this.pageIndex < this.pages.length - 1 ? this.pageIndex + 1 : this.pageIndex - 1);
+  }
+
   _goToPage(index) {
     if (!this.pages?.length) return;
     this.cancelPreviewGesture?.();

@@ -10,7 +10,7 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=82';
 import { DeckGestureController } from './input/gesture-controller.js?v=82';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=126';
+import { TableDrawerController } from '../table/drawer.js?v=127';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=110';
 
@@ -374,9 +374,13 @@ async function initTarotCards() {
           label.style.top = Math.min(window.innerHeight - 76, tableDrawer.drawerEl.offsetHeight + 16) + 'px';
           label.style.transform = 'translateX(-50%)';
           tourTimer = setTimeout(() => {
-            closeTourDrawer();
-            show();
-          }, 3400);
+            if (guideStep !== 'tour') return;
+            tableDrawer.advancePage();
+            tourTimer = setTimeout(() => {
+              closeTourDrawer();
+              show();
+            }, 2400);
+          }, 1600);
         }, 950);
       } else {
         tourTimer = setTimeout(show, 2100);
