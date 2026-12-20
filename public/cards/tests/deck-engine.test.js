@@ -374,6 +374,31 @@ export function runDeckEngineTests() {
     }
   });
 
+  test('First touch stroke controls shuffle direction before reversal or release', () => {
+    const ctrl = Object.create(DeckGestureController.prototype);
+    const now = performance.now();
+    const tracker = { kind:'inhand-deck', startX:50, startY:100, lastX:50, lastY:100,
+      startTs:now, lastTs:now, travelPx:0, reversals:0, lastDirX:0, lastDirY:0,
+      axisX:0, axisY:1, recentSamples:[], recentReversals:[], lastBurstTs:now, lastCheckTs:now };
+    ctrl.gesture=tracker;
+    ctrl.primaryId=1;
+    ctrl.activePointers=new Map([[1,{x:50,y:100}]]);
+    ctrl.canvas={style:{}};
+    ctrl.model={setShuffleActive(){}};
+    let live=null;
+    ctrl.sim={setLiveScrub(...args){live=args},triggerNearSlipPeek(){}};
+    ctrl.actions={gentleShuffle(){},organicJumper(){}};
+    const move=(x,y)=>ctrl._onPointerMove({pointerId:1,pointerType:'touch',clientX:x,clientY:y,preventDefault(){}});
+    move(50,104);
+    assert(!live, 'Jitter does not start shuffling');
+    move(50,110);
+    assert(live && live[0]===0 && live[2]<0 && live[3]===0 && live[4]===1,'Vertical swipe drives vertical live motion immediately');
+    move(65,110);
+    assert(live[0]>0 && live[2]===0 && live[3]===1 && live[4]===0,'Direction follows the same finger as it turns sideways');
+    move(65,98);
+    assert(live[0]===0 && live[2]>0 && live[3]===0 && live[4]===1,'Direction returns to vertical without lifting');
+  });
+
   test('Tiny touch jitter does not register real reversals', () => {
     const ctrl = Object.create(DeckGestureController.prototype);
     const tracker = { reversals: 0, recentReversals: [] };

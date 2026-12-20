@@ -30,6 +30,8 @@ const getComputedStyle=()=>({visibility:'visible'}),window={innerWidth:390,inner
 const blocked=(type,target,key)=>{let stopped=false,prevented=false;listeners.get(type)?.({type,target,key,stopImmediatePropagation(){stopped=true},preventDefault(){prevented=true}});return stopped&&prevented};
 const tableDrawer={drawerEl,isOpen:false,open(){this.isOpen=true;opens++},close(){this.isOpen=false;closes++},advancePage(){assert(this.isOpen,"page changes while open");advances++}};
 const guideJumperId='jumper', model={getCard:id=>({id})};
+let currentTray=null, menuEvents=[];
+function setOpenTray(menu){currentTray=menu;menuEvents.push(menu)}
 function updateHud(){} function updateOnboardingUi(){} function finishGuide(){guideStep='done';finished++;stopGuideTour()}
 const tour = source.slice(source.indexOf('  function startArrangeGuide()'), source.indexOf('  function notifyCardTurnedFaceUpForGuide'));
 // Execute the actual closure with a fake clock and DOM, no WebGL required.
@@ -46,9 +48,16 @@ assert(tick()===1600 && tableDrawer.isOpen && advances===1,'carousel advances wh
 assert(tick()===2400 && !tableDrawer.isOpen && tableDrawer.drawerEl.inert,'drawer closes but controls remain locked until completion');
 assert(tick()===550 && guideStep==='arrange-card' && finished===0 && isHidden() && !timers.size,'drawer returns to hands-on card lesson');
 startGuideTour(true);
-assert(label.textContent==='Press and hold these buttons for more options. You’ve got the gist!' && ring.style.opacity==='1' && hand.style.opacity==='0','final bottom-controls spotlight');
-assert(header.inert && blocked('click',header),'closing callout blocks accidental taps');
-assert(tick()===3900 && finished===0 && label.textContent==='That’s everything. Enjoy your reading.' && ring.style.opacity==='0' && label.style.top==='45%','original centered farewell follows controls spotlight');
+assert(label.style.opacity==='0' && ring.style.opacity==='1','first control circled without text');
+assert(header.inert && blocked('click',header),'menu tour blocks accidental taps');
+for (const menu of ['spreads','actions','gather']) {
+  assert(tick()===550 && currentTray===menu,'opens '+menu);
+  assert(tick()===1250 && currentTray===null,'closes '+menu);
+  assert(tick()===240,'next menu or tip');
+}
+assert(menuEvents.join(',')==='spreads,,actions,,gather,','menus shown once in order');
+assert(label.textContent==='Press and hold these buttons for more options.' && label.style.opacity==='1' && ring.style.opacity==='0','tip follows all menus');
+assert(tick()===2400 && finished===0 && label.textContent==='That’s everything. Enjoy your reading.' && label.style.top==='45%','centered farewell');
 assert(header.inert && blocked('click',header),'farewell remains locked until completion');
 assert(tick()===2200 && finished===1 && isHidden() && !timers.size,'guide completes');
 assert(!header.inert && !stageEl.inert && !drawerEl.inert && alreadyInert.inert && !listeners.size,'completion restores original control availability');
@@ -64,6 +73,8 @@ assert(!header.inert && !drawerEl.inert && alreadyInert.inert && !listeners.size
 startGuideTour(true); finishGuide();
 assert(!header.inert && !listeners.size && !timers.size && isHidden(),'skip during final spotlight restores input');
 startGuideTour(true); tick(); finishGuide();
+assert(currentTray===null && !header.inert && !listeners.size && !timers.size && isHidden(),'skip during open menu closes it and restores input');
+startGuideTour(true); for(let i=0;i<10;i++) tick(); finishGuide();
 assert(!header.inert && !listeners.size && !timers.size && isHidden(),'skip during farewell restores input');
 console.log('PASS: first visit, returning state, explicit links, timed reveal, arrangement transition, final spotlight, centered farewell, skip cleanup');
 

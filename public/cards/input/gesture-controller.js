@@ -1,5 +1,5 @@
 import { CARD_ZONES } from '../engine/deck-model.js';
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=76';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=77';
 
 /**
  * Unified pointer (touch + mouse) & keyboard gesture controller supporting:
@@ -479,11 +479,15 @@ export class DeckGestureController {
           const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / (this.multi.touchShuffle ? 1400 : 2400)));
           const visualEnergy = Math.min(1, speedNorm + messiness * 0.34);
           const looseness = this._computeJumperLooseness(this.multi, speedNorm, revCount, messiness);
-          const offsetY = Math.max(-1, Math.min(1, -dyMid / 28));
-          const offsetX = Math.max(-1, Math.min(1, dxMid / 28));
-          const moveLen = Math.hypot(dxMid, -dyMid);
-          const ax = moveLen > 2 ? Math.abs(dxMid) / moveLen : 0;
-          const ay = moveLen > 2 ? Math.abs(dyMid) / moveLen : 1;
+          const dx = this.multi.touchShuffle ? stepDx : dxMid;
+          const dy = this.multi.touchShuffle ? stepDy : dyMid;
+          const offsetY = Math.max(-1, Math.min(1, -dy / 28));
+          const offsetX = Math.max(-1, Math.min(1, dx / 28));
+          const moveLen = Math.hypot(dx, dy);
+          const ax = moveLen > 0.5 ? Math.abs(dx) / moveLen * (dx * -dy < 0 ? -1 : 1) : 0;
+          const ay = moveLen > 0.5 ? Math.abs(dy) / moveLen : 1;
+          this.multi.axisX = ax;
+          this.multi.axisY = ay;
           this.sim.setLiveScrub(offsetX * 0.85, visualEnergy, offsetY * 0.85, ax, ay, {
             jumperZone: looseness >= 0.08 ? looseness : 0,
             calmInHand: looseness < 0.08,
@@ -663,10 +667,9 @@ export class DeckGestureController {
       );
       g.smoothedSpeed = windowSpeed;
 
-      // Enter continuous shuffle on ANY reversal OR once a slow/sustained drag passes 240ms.
-      // Leaving fast single-direction strokes (<240ms, 0 reversals) unlocked lets a crisp flick
-      // in ANY direction throw the top card down on release without ever colliding with shuffling!
-      const isSustainedSlowDrag = now - g.startTs > 240 && g.travelPx > 22;
+      // Touch enters live shuffling as soon as a deliberate stroke moves 8px.
+      // Mouse keeps the existing reversal/sustained-drag threshold.
+      const isSustainedSlowDrag = g.touchShuffle ? g.travelPx > 8 : now - g.startTs > 240 && g.travelPx > 22;
       if (!g.isShuffling && (g.reversals >= 1 || isSustainedSlowDrag)) {
         g.isShuffling = true;
         this.model.setShuffleActive(true);
@@ -676,15 +679,16 @@ export class DeckGestureController {
       if (g.isShuffling) {
         // Track dominant swipe direction in world XY (+X right, +Y up) so the shuffle
         // visibly parts & cascades along the exact direction the user is swiping!
-        if (stepDist > 3) {
+        if (stepDist > (g.touchShuffle ? 0.5 : 3)) {
           const sx = Math.abs(stepDx) / stepDist;
           const sy = Math.abs(stepDy) / stepDist;
           // Preserve diagonal sign when moving diagonally (e.g., NE-SW vs NW-SE)
           const diagSign = stepDx * -stepDy < 0 ? -1 : 1;
           const dirX = sx >= 0.2 ? sx * diagSign : 0;
           const dirY = sy;
-          g.axisX = g.axisX * 0.72 + dirX * 0.28;
-          g.axisY = g.axisY * 0.72 + dirY * 0.28;
+          const blend = g.touchShuffle ? 1 : 0.28;
+          g.axisX = g.axisX * (1 - blend) + dirX * blend;
+          g.axisY = g.axisY * (1 - blend) + dirY * blend;
         }
 
         const speedNorm = Math.max(0.08, Math.min(1, windowSpeed / (g.touchShuffle ? 1400 : 2400)));
@@ -1160,10 +1164,10 @@ export class DeckGestureController {
     tracker.lastCheckTs = now;
 
     // Periodic quiet logical shuffle to keep deck order fresh while handling
-    if (now - tracker.lastBurstTs > 1150 && tracker.reversals >= 1) {
+    if (now - tracker.lastBurstTs > (tracker.touchShuffle ? 500 : 1150) && tracker.reversals >= 1) {
       tracker.lastBurstTs = now;
       tracker.shuffledDuringDrag = true;
-      this.actions.gentleShuffle({ silent: true, axisX: tracker.axisX, axisY: tracker.axisY });
+      this.actions.gentleShuffle({ silent: true, live: true, axisX: tracker.axisX, axisY: tracker.axisY });
     }
 
     const looseness = this._computeJumperLooseness(tracker, speedNorm, recentRevCount, messiness);
@@ -1363,7 +1367,7 @@ export class DeckGestureController {
       if (g.isShuffling) {
         // Never trigger a surprise jumper after the user stops shuffling; finish along swipe direction
         if (!g.shuffledDuringDrag) {
-          this.actions.gentleShuffle({ axisX: g.axisX, axisY: g.axisY });
+          this.actions.gentleShuffle({ live: true, axisX: g.axisX, axisY: g.axisY });
         }
         if (typeof this.actions.onShuffleGestureEnd === 'function') {
           this.actions.onShuffleGestureEnd();

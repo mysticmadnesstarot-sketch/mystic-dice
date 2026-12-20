@@ -3,6 +3,9 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-20) — Final guide circles Draw, Shuffle, Gather individually, opens/closes each real menu, then explains press-and-hold and shows original farewell; skip closes any demo menu. Clock tests pass.
+- done (ChatGPT 12-20) — Mobile live shuffle enters on purposeful touch, tracks swipe axis immediately, keeps quiet reshuffles from interrupting live motion, and preserves gated jumpers; duplicate embedded dice owner reset hidden. 19 engine tests pass, phone QA pending.
+- doing (ChatGPT 12-20) — AI reading failure: upstream account showed available credit; added safe status logging, avoided nonretryable duplicate requests, mock backend tests pass. Actual deployed cause not yet confirmed; inspect Cloudflare reading_failed logs after testing dev.
 - done (ChatGPT 12-20) — Final bottom-controls spotlight teaches press-and-hold for more options; original farewell preserved. Tutorial tests pass.
 - done (ChatGPT 12-20) — Fixed consistent desktop arrow placement, more sensitive trackpad swipe, full-width drawer lip, return drag opens correct drawer page and keeps it open, empty cubby returns without closing, glass Flip/Rotate in inspected card view. Drawer, tutorial, desktop and 18 engine tests pass; physical-device QA pending.
 - done (ChatGPT 12-20) — Desktop compact centered rows with actual tool widths, zero adjacent peeks and independent arrow gutters; circular 38px icon-only card controls with tooltip/accessible labels. Layout arithmetic, tutorial and hover tests pass; headless Chrome blocked, visual QA pending.

@@ -1,4 +1,4 @@
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=76';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=77';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
