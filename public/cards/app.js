@@ -379,9 +379,9 @@ async function initTarotCards() {
             tourTimer = setTimeout(() => {
               closeTourDrawer();
               show();
-            }, 2400);
-          }, 1600);
-        }, 950);
+            }, 280); // carousel slide duration, no dwell
+          }, 550); // drawer opening duration, no dwell
+        }, 450); // hand moves to the drawer handle
       } else {
         tourTimer = setTimeout(show, 2100);
       }
