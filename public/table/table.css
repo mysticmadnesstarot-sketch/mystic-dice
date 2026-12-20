@@ -1134,7 +1134,7 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 }
 
 /* A brief, automatic drawer demonstration keeps the original reading intact. */
-#guide-tour.is-drawer-demo { pointer-events: auto; }
+#guide-tour.is-final-locked { pointer-events: auto; touch-action: none; z-index: 1200; }
 #guide-tour.is-drawer-demo .tour-skip {
   left: auto;
   right: 14px;
