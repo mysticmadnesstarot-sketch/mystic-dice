@@ -1,5 +1,5 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=109';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=12';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=13';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -100,6 +100,22 @@ export class TableDrawerController {
     this._renderShelf();
     this._bindCarousel();
     this._bindEvents();
+    // Avoid competing with startup art; warm the first visible page only after load/idle.
+    const warm = () => {
+      if (this.pageIndex === 0) this._warmCurrentPage();
+    };
+    const schedule = () => {
+      if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 2000 });
+      else setTimeout(warm, 400);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  }
+
+  _warmCurrentPage() {
+    const ids = (this.pages?.[this.pageIndex] || []).flat()
+      .filter(item => !this.onTable.has(item.id)).map(item => item.id);
+    this.facePreview.warm?.(ids);
   }
 
   getHeaderBottom() {
@@ -144,6 +160,7 @@ export class TableDrawerController {
     this.drawerEl.setAttribute('aria-hidden', 'false');
     this.scrimEl.classList.add('is-open');
     this.handleEl.setAttribute('aria-expanded', 'true');
+    this._warmCurrentPage();
   }
 
   close() {
@@ -295,6 +312,7 @@ export class TableDrawerController {
       page.classList.toggle('is-current', active);
     });
     this.pipEls.forEach((pip, i) => pip.setAttribute('aria-current', i === this.pageIndex ? 'true' : 'false'));
+    if (this.isOpen) this._warmCurrentPage();
   }
 
   _bindCarousel() {
