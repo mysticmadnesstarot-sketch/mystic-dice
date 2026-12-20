@@ -1252,7 +1252,7 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 /* Beta tag is attached to the reading control, without adding a layout column. */
 .fab-read .fab-beta {
   position: absolute;
-  top: -5px;
+  bottom: 0;
   right: -7px;
   padding: 3px 5px;
   border-radius: 999px;
