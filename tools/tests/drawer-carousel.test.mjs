@@ -20,11 +20,13 @@ assert(desktopPages.length===2 && desktopPages[0].flat().length>pages[0].flat().
 assert(desktopPages.every(p=>p.length<=2),'desktop remains two rows');
 assert(new Set(desktopPages.flat(2).map(t=>t.id)).size===TABLE_TOOLS.length && desktopPages.flat(2).length===TABLE_TOOLS.length,'desktop includes each tool exactly once');
 assert(planDesktopDrawerPages(expanded).flat(2).length===expanded.length,'desktop growth preserves catalog');
-for(const w of [1000,1240]){
-  const {pageWidth,scale}=drawerMetrics(w,850);
-  for(const row of desktopPages.flat()){
-    const need=row.reduce((sum,t)=>sum+(t.dimensionsMm.width*scale+8),0)+4*(row.length-1)+10;
-    assert(need<=pageWidth,'desktop row fits '+w);
+for(const [w,h,rows] of [[320,568,pages],[390,844,pages],[680,900,pages],[1000,850,desktopPages],[1240,850,desktopPages]]){
+  const {peek,pageWidth,scale,gutter}=drawerMetrics(w,h,56,true);
+  assert(peek===0&&pageWidth===w&&gutter>=20,'desktop slide fills clip with arrow gutter '+w);
+  for(const row of rows.flat()){
+    const gap=Math.max(4,Math.min(12,scale*12));
+    const need=row.reduce((sum,t)=>sum+(Math.max(86,t.dimensionsMm.width)*scale+8),0)+gap*(row.length-1);
+    assert(need<=pageWidth-2*gutter+.01,'compact desktop row fits '+w+': '+need);
   }
 }
 for(const [w,h] of [[320,568],[375,667],[390,844],[430,860],[680,900],[680,390]]){
@@ -106,10 +108,12 @@ assert(placements===1,'second tap still places');
 pointer('pointerdown',100,130,tile,true);pointer('pointermove',101,175);pointer('pointerup',101,175);
 assert(placements===2&&drawer.pageIndex===0,'downward drag still places');
 drawer.navButtons=[{},{}];drawer.desktopMedia={matches:true};
+drawer.carouselMetrics=drawerMetrics(1240,850,56,true);
 drawer._goToPage(0);
 assert(drawer.navButtons[0].disabled && !drawer.navButtons[1].disabled,'desktop arrow boundary at first page');
 drawer.drawerEl.fire('wheel',{deltaX:70,deltaY:0,deltaMode:0,preventDefault(){}});
 assert(drawer.pageIndex===1 && !drawer.navButtons[0].disabled && drawer.navButtons[1].disabled,'desktop horizontal wheel advances and arrow state follows');
+assert(drawer.trackEl.style.transform==='translate3d(-1240px,0,0)','desktop next page aligns without any peek');
 drawer.drawerEl.fire('wheel',{deltaX:-90,deltaY:0,deltaMode:0,preventDefault(){}});
 assert(drawer.pageIndex===1,'one wheel gesture does not turn twice');
 drawer._goToPage(99);assert(drawer.pageIndex===pages.length-1,'clamps at last page');
