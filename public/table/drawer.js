@@ -69,18 +69,21 @@ export function planDesktopDrawerPages(items) {
   return pages;
 }
 
-export function drawerMetrics(width, height, headerHeight = 56) {
-  const peek = width < 360 ? 20 : Math.min(60, 26 + Math.round(Math.max(0, width - 430) * .136));
+export function drawerMetrics(width, height, headerHeight = 56, desktop = false) {
+  const peek = desktop ? 0 : width < 360 ? 20 : Math.min(60, 26 + Math.round(Math.max(0, width - 430) * .136));
   const pageWidth = width - 2 * peek;
+  const gutter = desktop ? Math.min(52, Math.max(20, Math.floor(width * .075))) : 0;
+  const contentWidth = pageWidth - 2 * gutter;
   // Keep two rows, labels, grip, pips and the floating install button above
   // a usable landing area. Short landscape viewports use compact CSS too.
   const compact = height <= 480;
   const reserve = Math.min(150, Math.max(64, (height - headerHeight)*.26));
   const overhead = compact ? 140 : 206 + (width <= 360 ? 24 : 0);
-  const vintageColumn = (pageWidth - 10 - 4 * 4) / 5;
-  const scale = Math.max(.19, Math.min(.9, (pageWidth - 42) / 480, (vintageColumn - 8) / 70, (pageWidth - 66) / 440,
-    (height - headerHeight - overhead - reserve) / 250));
-  return { peek, pageWidth, scale };
+  const vintageColumn = (contentWidth - 10 - 4 * 4) / 5;
+  const desktopFit = desktop ? (contentWidth - (width >= 900 ? 56 : 40)) / (width >= 900 ? 674 : 552) : Infinity;
+  const scale = Math.max(.19, Math.min(.9, (contentWidth - 42) / 480, (vintageColumn - 8) / 70, (contentWidth - 66) / 440,
+    (height - headerHeight - overhead - reserve) / 250, desktopFit));
+  return { peek, pageWidth, scale, gutter };
 }
 
 export class TableDrawerController {
@@ -268,6 +271,7 @@ export class TableDrawerController {
           const h = Math.round(dm.height * pxPerMm);
           const tile = document.createElement('div');
           tile.className = 'drawer-item cubby';
+          tile.style.setProperty('--cubby-mm', dm.width);
           tile.dataset.deckId = item.id;
           tile.dataset.kind = item.kind;
           tile.dataset.label = item.label;
@@ -322,9 +326,10 @@ export class TableDrawerController {
     if (!this.trackEl) return;
     const width = this.shelfEl.clientWidth || Math.min(680, window.innerWidth || 375);
     const height = window.visualViewport?.height || window.innerHeight || 860;
-    const metrics = drawerMetrics(width, height, this.getHeaderBottom());
+    const metrics = drawerMetrics(width, height, this.getHeaderBottom(), Boolean(this.pointerMedia?.matches));
     this.carouselMetrics = metrics;
     this.shelfEl.style.setProperty('--drawer-peek', metrics.peek + 'px');
+    this.shelfEl.style.setProperty('--drawer-gutter', metrics.gutter + 'px');
     this.shelfEl.style.setProperty('--px-mm', metrics.scale.toFixed(4));
     this.drawerEl.style.setProperty('--drawer-wood-extra', ((this.pages.length - 1) * metrics.pageWidth + 180) + 'px');
     this._positionCarousel();
@@ -425,6 +430,7 @@ export class TableDrawerController {
       this._finishCarousel();
       this._renderShelf();
     });
+    this.pointerMedia?.addEventListener?.('change', () => { this._finishCarousel(); this._sizeCarousel(); });
     window.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
     let wheelTotal = 0, wheelTime = 0, wheelTurned = false;
     this.drawerEl.addEventListener('wheel', e => {

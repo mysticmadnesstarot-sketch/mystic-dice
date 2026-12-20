@@ -10,7 +10,7 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=82';
 import { DeckGestureController } from './input/gesture-controller.js?v=84';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=128';
+import { TableDrawerController } from '../table/drawer.js?v=129';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=110';
 
@@ -846,13 +846,13 @@ async function initTarotCards() {
       scene = null;
       anchor = 'deck';
     } else if (guideStep === 'turn') {
-      line1 = desktopInput ? 'Click Flip to turn the card over.' : 'Start on the card, then swipe quickly left or right to flip it.';
+      line1 = desktopInput ? 'Click the flip icon to turn the card over.' : 'Start on the card, then swipe quickly left or right to flip it.';
       line2 = '';
       scene = desktopInput ? null : 'swipe-card';
       anchor = 'tableCard';
     } else if (guideStep === 'unreverse') {
       line1 = 'It\u2019s upside down: a reversed card.';
-      line2 = desktopInput ? 'Click Rotate to turn it upright.' : 'Start on the card, then swipe quickly up or down to turn it upright.';
+      line2 = desktopInput ? 'Click the rotate icon to turn it upright.' : 'Start on the card, then swipe quickly up or down to turn it upright.';
       scene = desktopInput ? null : 'swipe-card-y';
       anchor = 'tableCard';
     } else if (guideStep === 'meaning') {
@@ -1651,7 +1651,7 @@ async function initTarotCards() {
       desktopHoverBounds = null;
       return;
     }
-    const width = 92, height = guideStep === 'done' ? 80 : 38, gap = 10;
+    const width = 38, height = guideStep === 'done' ? 80 : 38, gap = 10;
     const x = Math.round(Math.max(stage.left + 8, Math.min(stage.right - width - 8,
       right + gap + width <= stage.right - 8 ? right + gap : left - width - gap)));
     const y = Math.round(Math.max(stage.top + 8, Math.min(stage.bottom - height - 8, (top + bottom - height) / 2)));
