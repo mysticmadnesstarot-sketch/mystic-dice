@@ -1210,27 +1210,17 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 /* The embedded casting box owns its reset control while open. */
 body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !important; }
 
-
-/* Reader-paced onboarding: glass navigation remains independent of the gesture hint. */
-#guide-navigation,
+/* Explicit navigation for informational onboarding stops only. */
 #guide-tour .tour-navigation {
-  position: absolute;
+  position: fixed;
   right: 14px;
-  top: 14px;
-  z-index: 90;
+  top: calc(64px + env(safe-area-inset-top));
   display: flex;
   align-items: center;
   gap: 8px;
   pointer-events: auto;
 }
-#guide-navigation[hidden] { display: none; }
-#guide-tour .tour-navigation {
-  position: fixed;
-  top: calc(64px + env(safe-area-inset-top));
-}
-#guide-navigation #guide-skip,
 #guide-tour .tour-navigation .tour-skip,
-#guide-next,
 #guide-tour .tour-next {
   position: static;
   min-height: 44px;
@@ -1244,14 +1234,10 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
   -webkit-backdrop-filter: blur(12px);
   cursor: pointer;
 }
-#guide-next, #guide-tour .tour-next {
-  background: rgba(255,255,255,.19);
-  color: white;
-}
-#guide-next.is-ready, #guide-tour .tour-next:not(:disabled) {
+#guide-tour .tour-next {
   background: rgba(255,255,255,.92);
   color: #211b29;
 }
-#guide-next:disabled, #guide-tour .tour-next:disabled { opacity: .42; cursor: default; }
+#guide-tour .tour-next:disabled { visibility: hidden; cursor: default; }
 #guide-tour.is-drawer-demo .tour-navigation { top: calc(10px + env(safe-area-inset-top)); }
 #guide-tour.is-drawer-demo .tour-skip { position: static; }

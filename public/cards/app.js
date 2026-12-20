@@ -146,7 +146,6 @@ async function initTarotCards() {
   let desktopInput = desktopHoverMedia.matches;
   let tableDrawer = null;
   let guideStep = 'start';
-  let guideReady = false; // a practiced lesson waits here until the reader chooses Next
   let guideStrokes = 0;
   let guideJumperId = null;
   let guideDeckMoveStart = null;
@@ -234,7 +233,8 @@ async function initTarotCards() {
         return;
       }
       if (!guideJumperId) return;
-      markGuideReady();
+      guideStep = 'setdown';
+      updateOnboardingUi();
     }, delayMs);
   }
 
@@ -248,88 +248,33 @@ async function initTarotCards() {
     }
   }
 
-  // Practicing a gesture completes the lesson, but only Next moves on.
-  function markGuideReady() {
-    if (guideReady || guideStep === 'done' || guideStep === 'tour') return;
-    guideReady = true;
-    updateOnboardingUi();
-  }
-
+  // Steps that move on when the table changes (picked up, set down, card set back down)
   function guideWatch() {
-    if (guideReady) return;
-    if (guideStep === 'pickup' && sim.isInHand) markGuideReady();
-    else if (guideStep === 'setdown' && !sim.isInHand) markGuideReady();
-    else if (guideStep === 'unreverse' && !model.getCard(guideJumperId)?.reversed) markGuideReady();
-    else if (guideStep === 'setcard' && !sim.isInspectingCard) markGuideReady();
-  }
-
-  // Next is also a safe alternative if someone can't perform a gesture.
-  // Prepare only the state the next lesson requires: never reset their spread.
-  function advanceGuide() {
-    if (pointerDownOnCanvas || guideStep === 'done' || guideStep === 'start' || guideStep === 'tour') return;
-    const step = guideStep;
-    if (step === 'shuffle' && model.jumperAirIds.includes(guideJumperId)) return;
-    clearGuideTimers();
-    guideReady = false;
-    let card = guideJumperId ? model.getCard(guideJumperId) : null;
-    switch (step) {
-      case 'pickup':
-        sim.setViewMode('in-hand');
-        guideStrokes = 0;
-        guideStep = 'shuffle';
-        break;
-      case 'shuffle':
-        if (!card) {
-          model.shuffleDeck({ allowReversals: true });
-          card = model.drawTopCard({ force: true, faceUp: false });
-          if (!card) { finishGuide(); return; }
-          card.faceUp = false;
-          card.reversed = true;
-          card.tableRotation = Math.PI;
-          guideJumperId = card.id;
-          sim.placeDrawnCard(card.id);
-        }
-        guideStep = 'setdown';
-        break;
-      case 'setdown':
-        sim.setViewMode('table');
-        guideStep = card?.faceUp ? (card.reversed ? 'unreverse' : 'meaning') : 'turn';
-        break;
-      case 'turn':
-        if (!card) { finishGuide(); return; }
-        if (!card.faceUp) { model.flipCard(card.id); sim.triggerFlipAnimation(card.id, 1); }
-        guideStep = card.reversed ? 'unreverse' : 'meaning';
-        break;
-      case 'unreverse':
-        if (!card) { finishGuide(); return; }
-        if (card.reversed) { model.rotateCard(card.id, Math.PI); sim.triggerTableSpinAnimation(card.id, Math.PI); }
+    let changed = false;
+    if (guideStep === 'pickup' && sim.isInHand) {
+      guideStep = 'shuffle';
+      guideStrokes = 0;
+      changed = true;
+    } else if (guideStep === 'setdown' && !sim.isInHand) {
+      const c = guideJumperId ? model.getCard(guideJumperId) : null;
+      guideStep = c && c.faceUp ? 'meaning' : 'turn';
+      changed = true;
+    } else if (guideStep === 'unreverse') {
+      const c = guideJumperId ? model.getCard(guideJumperId) : null;
+      if (c && !c.reversed) {
         guideStep = 'meaning';
-        break;
-      case 'meaning':
-        if (!card) { finishGuide(); return; }
-        sim.setInspectedCard(card.id);
-        guideStep = 'setcard';
-        break;
-      case 'setcard':
-        sim.setInspectedCard(null);
-        closeCardMeaning();
-        startGuideTour();
-        return;
-      case 'arrange-card':
-        guideStep = 'arrange-deck';
-        break;
-      case 'arrange-deck':
-        startGuideTour(true);
-        return;
-      default: return;
+        changed = true;
+      }
+    } else if (guideStep === 'setcard' && !sim.isInspectingCard) {
+      changed = true;
+      startGuideTour();
     }
-    updateHud();
+    if (changed) updateOnboardingUi();
   }
 
   function finishGuide() {
     clearGuideTimers();
     guideStep = 'done';
-    guideReady = false;
     saveGuideDone();
     stopGuideTour();
     updateOnboardingUi();
@@ -338,7 +283,6 @@ async function initTarotCards() {
 
   function startArrangeGuide() {
     stopGuideTour();
-    guideReady = false;
     guideStep = guideJumperId && model.getCard(guideJumperId) ? 'arrange-card' : 'arrange-deck';
     updateOnboardingUi();
     updateHud();
@@ -401,7 +345,6 @@ async function initTarotCards() {
   }
   function startGuideTour(final = false) {
     guideStep = 'tour';
-    guideReady = false;
     stageEl.classList.remove('guide-lock');
     const stops = (final ? [
       ['#btn-draw', '', 'spreads'],
@@ -430,8 +373,17 @@ async function initTarotCards() {
     tourEl.hidden = false;
     const next = tourEl.querySelector('.tour-next');
     next.disabled = true;
-    next.textContent = final ? 'Finish' : 'Next';
-    next.onclick = final ? finishGuide : startArrangeGuide;
+    next.textContent = 'Next';
+    next.onclick = null;
+    function waitForNext(action, text = 'Next') {
+      next.textContent = text;
+      next.disabled = false;
+      next.onclick = () => {
+        next.disabled = true;
+        next.onclick = null;
+        if (guideStep === 'tour') action();
+      };
+    }
     const ring = tourEl.querySelector('.tour-ring');
     const hand = tourEl.querySelector('.tour-hand');
     const label = tourEl.querySelector('.tour-label');
@@ -449,19 +401,17 @@ async function initTarotCards() {
           label.style.left = '50%';
           label.style.top = '45%';
           label.style.transform = 'translate(-50%, -50%)';
-          tourTimer = setTimeout(() => {
+          waitForNext(() => {
             label.textContent = 'That’s everything. Enjoy your reading.';
-            next.disabled = false;
-          }, 2400);
+            waitForNext(finishGuide, 'Finish');
+          });
         } else {
           ring.style.opacity = '0';
           hand.style.opacity = '0';
-          label.style.opacity = '1';
-          label.textContent = 'Your drawer is always here when you need it.';
           label.style.left = '50%';
           label.style.top = '45%';
           label.style.transform = 'translate(-50%, -50%)';
-          next.disabled = false;
+          waitForNext(startArrangeGuide);
         }
         return;
       }
@@ -522,7 +472,8 @@ async function initTarotCards() {
           }, 1600);
         }, 950);
       } else {
-        tourTimer = setTimeout(show, 2100);
+        // Informational stops move only when the reader chooses Next.
+        waitForNext(show);
       }
     };
     updateOnboardingUi();
@@ -533,7 +484,8 @@ async function initTarotCards() {
     if (guideStep !== 'turn' || !card || !card.faceUp) return;
     clearGuideTimers();
     // Face up but upside down: turn it upright first, then read it
-    markGuideReady();
+    guideStep = card.reversed ? 'unreverse' : 'meaning';
+    updateOnboardingUi();
   }
 
   let openTray = null; // 'spreads' | 'actions' | 'gather' | null
@@ -879,8 +831,6 @@ async function initTarotCards() {
     if (handle) handle.disabled = drawerLocked;
     if (drawerLocked && tableDrawer?.isOpen && !tourDrawerOpen) tableDrawer.close();
 
-    const nav = document.getElementById('guide-navigation');
-    if (nav) nav.hidden = !deckOnTable || ['start', 'done', 'tour'].includes(guideStep);
     if (!deckOnTable) {
       startOverlay.hidden = true;
       gestureCoach.hidden = true;
@@ -897,19 +847,16 @@ async function initTarotCards() {
 
     // Everything but the deck stays out of the way until the cards have been handled once
     stageEl.classList.toggle('guide-lock', ['pickup', 'shuffle', 'setdown', 'turn', 'unreverse', 'meaning', 'setcard', 'arrange-card', 'arrange-deck'].includes(guideStep));
-    let guideNav = nav;
-    if (!guideNav) {
-      guideNav = document.createElement('div');
-      guideNav.id = 'guide-navigation';
-      guideNav.innerHTML = '<button type="button" id="guide-skip">Skip guide</button><button type="button" id="guide-next">Next</button>';
-      guideNav.querySelector('#guide-skip').addEventListener('click', finishGuide);
-      guideNav.querySelector('#guide-next').addEventListener('click', advanceGuide);
-      stageEl.appendChild(guideNav);
+    let skipBtn = document.getElementById('guide-skip');
+    if (!skipBtn) {
+      skipBtn = document.createElement('button');
+      skipBtn.type = 'button';
+      skipBtn.id = 'guide-skip';
+      skipBtn.textContent = 'Skip guide';
+      skipBtn.addEventListener('click', () => finishGuide());
+      stageEl.appendChild(skipBtn);
     }
-    guideNav.hidden = !stageEl.classList.contains('guide-lock');
-    const next = guideNav.querySelector('#guide-next');
-    next.disabled = pointerDownOnCanvas || (guideStep === 'shuffle' && model.jumperAirIds.includes(guideJumperId));
-    next.classList.toggle('is-ready', guideReady);
+    skipBtn.hidden = !stageEl.classList.contains('guide-lock');
 
     if (guideStep === 'done' || guideStep === 'tour') {
       gestureCoach.hidden = true;
@@ -966,11 +913,6 @@ async function initTarotCards() {
       anchor = card ? 'tableCard' : 'deck';
     }
 
-    if (guideReady) {
-      line1 = guideStep === 'shuffle' ? 'A card jumped out!' : 'Nice! Tap Next when you’re ready.';
-      line2 = guideStep === 'meaning' ? 'Pull the panel up to read more.' : '';
-      scene = null;
-    }
     onboardLine1.textContent = line1;
     onboardLine2.textContent = line2;
     onboardLine2.hidden = !line2;
@@ -998,7 +940,6 @@ async function initTarotCards() {
     if (guideStep !== 'start') return;
     audio.unlock();
     guideStep = 'pickup';
-    guideReady = false;
     guideJumperId = null;
     guideStrokes = 0;
     guideNudge = false;
@@ -1256,7 +1197,7 @@ async function initTarotCards() {
       saveTools();
       if (arranging && before && pt) {
         const after = sim.getDeckHome();
-        if (Math.hypot(after.x - before.x, after.y - before.y) > 0.12) markGuideReady();
+        if (Math.hypot(after.x - before.x, after.y - before.y) > 0.12) startGuideTour(true);
       }
     },
 
@@ -1270,7 +1211,8 @@ async function initTarotCards() {
       if (guideStep !== 'arrange-card' || cardId !== guideJumperId) return;
       const b = sim.bodies.get(cardId);
       if (!b || Math.hypot(b.tableX - origX, b.tableY - origY) <= 0.12) return;
-      markGuideReady();
+      guideStep = 'arrange-deck';
+      updateOnboardingUi();
       updateHud();
     },
 
@@ -1372,7 +1314,8 @@ async function initTarotCards() {
         if (guideStep === 'meaning') {
           const c = model.getCard(cardId);
           if (c && c.faceUp) {
-            markGuideReady();
+            guideStep = 'setcard';
+            updateOnboardingUi();
           }
         }
         showOneTimeTip('firstPickUp', 'Swipe up or down to reverse it.', 4200);
@@ -1658,7 +1601,6 @@ async function initTarotCards() {
     'rotateCard', 'returnCardToDeck', 'gatherCards', 'resetDeck'];
   const SHUFFLES = ['gentleShuffle', 'bridgeShuffle', 'aggressiveShuffle', 'organicJumper'];
   function guideAllows(name, args) {
-    if (guideReady) return false;
     const a0 = args[0];
     switch (guideStep) {
       case 'pickup': return (name === 'setViewMode' && a0 === 'in-hand') || name === 'enterInHandFromRub';
@@ -1713,7 +1655,6 @@ async function initTarotCards() {
         meaningState === 'expanded' || !readingBackdrop.hidden ||
         document.body.classList.contains('box-open')) return null;
     const guideAction = guideStep === 'turn' || guideStep === 'unreverse';
-    if (guideAction && guideReady) return null;
     if (guideStep !== 'done' && !guideAction) return null;
     const id = guideAction ? guideJumperId : sim.isInspectingCard ? sim.inspectedCardId : hoverCardId;
     const card = id && model.getCard(id);
@@ -2541,7 +2482,6 @@ async function initTarotCards() {
     sim.syncSpreadAssignments();
     renderer.resetCamera();
     guideStep = 'start';
-    guideReady = false;
     hideToast();
     updateHud();
   });
