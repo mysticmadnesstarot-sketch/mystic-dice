@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-20) — Read always visible outside guide/inspect; empty sheet asks to draw a card; one-card readings and General default without column assumptions; original Draw unchanged. Regression tests pass; live reading/phone QA pending.
 - done (ChatGPT 12-20) — Next/Finish beneath tips, Skip upper left, circular Read action first in bottom row when reading eligible. Guide and reading control tests pass; phone visual QA pending.
 - done (ChatGPT 12-20) — Final guide circles Draw, Shuffle, Gather individually, opens/closes each real menu, then explains press-and-hold and shows original farewell; skip closes any demo menu. Clock tests pass.
 - done (ChatGPT 12-20) — Mobile live shuffle enters on purposeful touch, tracks swipe axis immediately, keeps quiet reshuffles from interrupting live motion, and preserves gated jumpers; duplicate embedded dice owner reset hidden. 19 engine tests pass, phone QA pending.
