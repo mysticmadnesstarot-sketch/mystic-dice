@@ -48,7 +48,9 @@ assert(tick()===550 && guideStep==='arrange-card' && finished===0 && isHidden() 
 startGuideTour(true);
 assert(label.textContent==='There’s a little more to explore, but you’ve got the gist!' && ring.style.opacity==='1' && hand.style.opacity==='0','final bottom-controls spotlight');
 assert(header.inert && blocked('click',header),'closing callout blocks accidental taps');
-assert(tick()===2900 && finished===1 && isHidden() && !timers.size,'guide completes');
+assert(tick()===2900 && finished===0 && label.textContent==='That’s everything. Enjoy your reading.' && ring.style.opacity==='0' && label.style.top==='45%','original centered farewell follows controls spotlight');
+assert(header.inert && blocked('click',header),'farewell remains locked until completion');
+assert(tick()===2200 && finished===1 && isHidden() && !timers.size,'guide completes');
 assert(!header.inert && !stageEl.inert && !drawerEl.inert && alreadyInert.inert && !listeners.size,'completion restores original control availability');
 startGuideTour(); for(let i=0;i<2;i++) tick(); finishGuide();
 assert(!tableDrawer.isOpen && !tableDrawer.drawerEl.inert && !timers.size,'skip while drawer is open cleans up');
@@ -61,7 +63,9 @@ startGuideTour();  finishGuide();
 assert(!header.inert && !drawerEl.inert && alreadyInert.inert && !listeners.size && !timers.size,'skip during settings restores input and removes listeners');
 startGuideTour(true); finishGuide();
 assert(!header.inert && !listeners.size && !timers.size && isHidden(),'skip during final spotlight restores input');
-console.log('PASS: first visit, returning state, explicit links, timed reveal, arrangement transition, final spotlight, skip cleanup');
+startGuideTour(true); tick(); finishGuide();
+assert(!header.inert && !listeners.size && !timers.size && isHidden(),'skip during farewell restores input');
+console.log('PASS: first visit, returning state, explicit links, timed reveal, arrangement transition, final spotlight, centered farewell, skip cleanup');
 
 // Exercise the real app action callbacks in isolation; no substitute tutorial-only drag.
 {
