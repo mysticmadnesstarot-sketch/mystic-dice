@@ -1144,3 +1144,14 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   .tool-drawer, .drawer-scrim { transition: none; }
   #guide-tour .tour-ring, #guide-tour .tour-hand, #guide-tour .tour-label { transition: none; }
 }
+
+
+/* Hold still first, then carry the object across the table. */
+.coach-anim-hold-move { animation: coachHoldMove 2s ease-in-out infinite; }
+@keyframes coachHoldMove {
+  0%, 10% { opacity: 0; transform: translate(0, 0); }
+  18%, 48% { opacity: 1; transform: translate(0, 0); }
+  78%, 86% { opacity: 1; transform: translate(40px, 0); }
+  95%, 100% { opacity: 0; transform: translate(40px, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .coach-anim-hold-move { animation: none; } }

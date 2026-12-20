@@ -886,7 +886,7 @@ export class DeckGestureController {
       g.lastY = e.clientY;
       const elapsed = performance.now() - g.startTs;
 
-      if (!g.dragging && distTotal > 12 && (elapsed > 140 || distTotal > 90)) {
+      if (!g.dragging && distTotal > 12 && (elapsed > 140 || distTotal > 90) && this.actions.canMoveTableCard?.(g.cardId) !== false) {
         g.dragging = true;
         this.model.beginHoldCard(g.cardId);
         this.canvas.style.cursor = 'grabbing';
@@ -1527,11 +1527,22 @@ export class DeckGestureController {
       if (g.dragging && this.model.heldCardId === g.cardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
         if (this._isOverDeckArea(dropPt) || this._isOverCutPileArea(dropPt)) {
-          this.actions.returnCardToDeck(g.cardId);
+          if (this.actions.canReturnTableCard?.(g.cardId) === false) {
+            const b = this.sim.bodies.get(g.cardId);
+            if (b) {
+              b.tableX = g.origTableX;
+              b.tableY = g.origTableY;
+            }
+            this.model.releaseHeldToTable();
+            this.actions.onStateChange('Placed card on reading surface');
+          } else {
+            this.actions.returnCardToDeck(g.cardId);
+          }
         } else {
           this.sim.commitHeldDropPosition(g.cardId);
           this.model.releaseHeldToTable();
           this.actions.onStateChange('Placed card on reading surface');
+          this.actions.onTableCardMoved?.(g.cardId, g.origTableX, g.origTableY);
         }
       } else if (g.travelPx <= 14) {
         // A tap always requests inspection. The guide gates it until the real sideways flick succeeds.

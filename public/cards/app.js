@@ -7,7 +7,7 @@ import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
 import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=76';
 import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=82';
-import { DeckGestureController } from './input/gesture-controller.js?v=83';
+import { DeckGestureController } from './input/gesture-controller.js?v=84';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=127';
@@ -145,6 +145,7 @@ async function initTarotCards() {
   let guideStep = 'start';
   let guideStrokes = 0;
   let guideJumperId = null;
+  let guideDeckMoveStart = null;
   let guideNudge = false;
   try {
     if (window.localStorage.getItem(GUIDE_KEY) === 'done') {
@@ -277,7 +278,14 @@ async function initTarotCards() {
     updateHud();
   }
 
-  // Quick tour of everything else: a hand taps each control with a short label
+  function startArrangeGuide() {
+    stopGuideTour();
+    guideStep = guideJumperId && model.getCard(guideJumperId) ? 'arrange-card' : 'arrange-deck';
+    updateOnboardingUi();
+    updateHud();
+  }
+
+  // Automated settings/drawer tour and final controls spotlight.
   let tourTimer = null;
   let tourEl = null;
   let tourDrawerOpen = false;
@@ -327,17 +335,15 @@ async function initTarotCards() {
     unlockTourControls();
     if (tourEl) tourEl.hidden = true;
   }
-  function startGuideTour() {
+  function startGuideTour(final = false) {
     guideStep = 'tour';
     stageEl.classList.remove('guide-lock');
-    const stops = [
-      ['#btn-draw', 'Draw. Tap for a card, hold for spreads.'],
-      ['#btn-fab-actions', 'Shuffle. Hold for bridge, cut, fan and more.'],
-      ['#btn-gather', 'Gather brings every card back.'],
-      ['#btn-read', 'Get a reading of the cards on your table.'],
+    const stops = (final ? [
+      ['#fab-cluster', 'There’s a little more to explore, but you’ve got the gist!'],
+    ] : [
       ['#btn-settings', 'Settings and the full gesture guide.'],
       ['#drawer-handle', 'Explore decks, tiles and dice in your drawer.'],
-    ].filter(([sel]) => {
+    ]).filter(([sel]) => {
       const el = document.querySelector(sel);
       if (!el) return false;
       const rc = el.getBoundingClientRect();
@@ -362,21 +368,21 @@ async function initTarotCards() {
     const show = () => {
       if (guideStep !== 'tour') return;
       if (i >= stops.length) {
-        label.textContent = 'That\u2019s everything. Enjoy your reading.';
-        ring.style.opacity = '0';
-        hand.style.opacity = '0';
-        label.style.left = '50%';
-        label.style.top = '45%';
-        label.style.transform = 'translate(-50%, -50%)';
-        tourTimer = setTimeout(finishGuide, 2200);
+        if (final) {
+          finishGuide();
+        } else {
+          ring.style.opacity = '0';
+          hand.style.opacity = '0';
+          tourTimer = setTimeout(startArrangeGuide, 550);
+        }
         return;
       }
       const [sel, text] = stops[i];
-      if (sel === '#btn-settings' || sel === '#drawer-handle') lockTourControls();
+      lockTourControls();
       const rc = document.querySelector(sel).getBoundingClientRect();
       const cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
       ring.style.opacity = '1';
-      hand.style.opacity = '1';
+      hand.style.opacity = final ? '0' : '1';
       ring.style.width = rc.width + 14 + 'px';
       ring.style.height = rc.height + 14 + 'px';
       ring.style.left = cx + 'px';
@@ -416,7 +422,7 @@ async function initTarotCards() {
           }, 1600);
         }, 950);
       } else {
-        tourTimer = setTimeout(show, 2100);
+        tourTimer = setTimeout(show, final ? 2900 : 2100);
       }
     };
     updateOnboardingUi();
@@ -781,7 +787,7 @@ async function initTarotCards() {
     startOverlay.hidden = true;
 
     // Everything but the deck stays out of the way until the cards have been handled once
-    stageEl.classList.toggle('guide-lock', ['pickup', 'shuffle', 'setdown', 'turn', 'unreverse', 'meaning', 'setcard'].includes(guideStep));
+    stageEl.classList.toggle('guide-lock', ['pickup', 'shuffle', 'setdown', 'turn', 'unreverse', 'meaning', 'setcard', 'arrange-card', 'arrange-deck'].includes(guideStep));
     let skipBtn = document.getElementById('guide-skip');
     if (!skipBtn) {
       skipBtn = document.createElement('button');
@@ -840,6 +846,12 @@ async function initTarotCards() {
       line2 = '';
       scene = null;
       anchor = 'deck';
+    } else if (guideStep === 'arrange-card' || guideStep === 'arrange-deck') {
+      const card = guideStep === 'arrange-card';
+      line1 = card ? 'Press and hold the card, then move it.' : 'Press and hold the deck, then move it.';
+      line2 = 'Slide it to another spot on your table.';
+      scene = 'hold-move';
+      anchor = card ? 'tableCard' : 'deck';
     }
 
     onboardLine1.textContent = line1;
@@ -1092,6 +1104,7 @@ async function initTarotCards() {
 
     // Unified table: press & hold the live deck to carry it somewhere else on the cloth
     beginDeckMove(clientX, clientY) {
+      if (guideStep === 'arrange-deck') guideDeckMoveStart = { x: clientX, y: clientY };
       audio.playDeckPickOrSet(false);
       const h = sim.getDeckHome ? sim.getDeckHome() : null;
       if (h) sim.setDeckDrawerDrag(true, h.x, h.y);
@@ -1099,10 +1112,19 @@ async function initTarotCards() {
     moveDeck(clientX, clientY) {
       const pt = renderer.screenToTable(clientX, clientY, 0.36);
       if (pt) sim.setDeckDrawerDrag(true, pt.x, pt.y);
-      if (tableDrawer) tableDrawer.updatePutAwayDropZone(true, clientY);
+      if (tableDrawer && guideStep !== 'arrange-deck') tableDrawer.updatePutAwayDropZone(true, clientY);
     },
     endDeckMove(_clientX, clientY) {
       sim.setDeckDrawerDrag(false);
+      const arranging = guideStep === 'arrange-deck';
+      const start = guideDeckMoveStart;
+      guideDeckMoveStart = null;
+      if (arranging && (!start || Math.hypot(_clientX - start.x, clientY - start.y) < 18 || tableDrawer?.isInPutAwayZone(clientY))) {
+        tableDrawer?.updatePutAwayDropZone(false);
+        updateHud();
+        return;
+      }
+      const before = arranging ? sim.getDeckHome() : null;
       const pt = renderer.screenToTable(_clientX, clientY, 0);
       if (pt && sim.setDeckHome) {
         const c = clampToCloth(activeDeckId, pt.x, pt.y);
@@ -1118,6 +1140,25 @@ async function initTarotCards() {
       }
       audio.playCardLand(false);
       saveTools();
+      if (arranging && before && pt) {
+        const after = sim.getDeckHome();
+        if (Math.hypot(after.x - before.x, after.y - before.y) > 0.12) startGuideTour(true);
+      }
+    },
+
+    canMoveTableCard(cardId) {
+      return !stageEl.classList.contains('guide-lock') || (guideStep === 'arrange-card' && cardId === guideJumperId);
+    },
+    canReturnTableCard() {
+      return !stageEl.classList.contains('guide-lock');
+    },
+    onTableCardMoved(cardId, origX, origY) {
+      if (guideStep !== 'arrange-card' || cardId !== guideJumperId) return;
+      const b = sim.bodies.get(cardId);
+      if (!b || Math.hypot(b.tableX - origX, b.tableY - origY) <= 0.12) return;
+      guideStep = 'arrange-deck';
+      updateOnboardingUi();
+      updateHud();
     },
 
     onDeckDrawerDragMove(_clientX, clientY) {
@@ -1514,6 +1555,8 @@ async function initTarotCards() {
       case 'unreverse': return name === 'rotateCard' && a0 === guideJumperId;
       case 'meaning': return name === 'inspectCard' && a0 === guideJumperId;
       case 'setcard': return name === 'inspectCard' && (!a0 || a0 === guideJumperId);
+      case 'arrange-card': return false;
+      case 'arrange-deck': return ['beginDeckMove', 'moveDeck', 'endDeckMove'].includes(name);
       default: return true;
     }
   }
