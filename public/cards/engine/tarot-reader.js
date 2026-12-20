@@ -498,7 +498,9 @@ export const READING_FRAMES = [
   ['Past', 'Present', 'Future'],
   ['Field', 'Advice', 'Outcome'],
   ['Mind', 'Body', 'Spirit'],
+  ['General'],
 ];
+export const GENERAL_READING_FRAME = 3;
 
 const THIRD_NAMES = ['left third', 'middle third', 'right third'];
 const NEAR_CARD_DIST = 2.55;
@@ -522,7 +524,7 @@ function formatCardLineName(entry) {
 export function buildCardReadingRequest({
   entries = [],
   spread = null,
-  frameIndex = 0,
+  frameIndex = GENERAL_READING_FRAME,
   question = '',
   deckId = 'rws-1909',
   pass = '',
@@ -583,8 +585,22 @@ export function buildCardReadingRequest({
       const jump = e.jumperOrigin ? ', jumper' : '';
       return `- ${formatCardLineName(e)} — position: ${pos}${jump}`;
     });
+  } else if (frameIndex === GENERAL_READING_FRAME || !READING_FRAMES[frameIndex]) {
+    frame = [...READING_FRAMES[GENERAL_READING_FRAME]];
+    const ordered = [...revealed].sort((a, b) => (a.x || 0) - (b.x || 0) || (b.y || 0) - (a.y || 0));
+    sections = ordered.length ? [{
+      id: 'c0',
+      title: 'General',
+      plain: ordered.map(formatCardPlain).join(', '),
+    }] : [];
+    lines = ordered.map(e => {
+      const prox = proximity.get(e.card.id);
+      const note = prox.nearNames.length ? `, near ${prox.nearNames.join(' and ')}` : prox.apart ? ', apart' : '';
+      const jump = e.jumperOrigin ? ', jumper' : '';
+      return `- ${formatCardLineName(e)}${note}${jump}`;
+    });
   } else {
-    frame = READING_FRAMES[frameIndex] ? [...READING_FRAMES[frameIndex]] : [...READING_FRAMES[0]];
+    frame = [...READING_FRAMES[frameIndex]];
     const ordered = [...revealed].sort((a, b) => {
       const dx = (a.x || 0) - (b.x || 0);
       if (Math.abs(dx) > 0.01) return dx;
@@ -633,7 +649,9 @@ export function buildCardReadingRequest({
 
   const header = isSpread
     ? `Cards drawn (${spread.name} spread):`
-    : 'Cards on the table (left to right):';
+    : frame.length === 1
+      ? 'Cards on the table (general reading; no assigned columns or positions):'
+      : 'Cards on the table (left to right):';
   const castText = lines.length ? `${header}\n${lines.join('\n')}` : header;
 
   const payload = {

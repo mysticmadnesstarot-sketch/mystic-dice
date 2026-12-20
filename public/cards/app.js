@@ -5,7 +5,7 @@ import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=78';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
+import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=60';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=84';
 import { DeckGestureController } from './input/gesture-controller.js?v=87';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
@@ -1009,17 +1009,12 @@ async function initTarotCards() {
       btnActiveSpread.hidden = true;
     }
 
-    // Part 2: Show the Read button once 3+ cards are on the table (or an active spread is filled)
-    const canReadTable =
-      deckOnTable &&
-      !sim.isInHand &&
-      !sim.isInspectingCard &&
-      !isGuideActive() &&
-      (model.tableIds.length >= 3 || (activeSpreadId !== 'free' && spreadFull));
-    btnRead.hidden = !canReadTable;
-    btnRead.classList.toggle('is-ready', spreadFull || model.tableIds.length >= 3);
-    fabSlotRead.hidden = !canReadTable;
-    fabCluster.classList.toggle('has-reading', canReadTable);
+    // Keep Read available so an empty table can explain how to begin.
+    const showRead = deckOnTable && !sim.isInspectingCard && !isGuideActive();
+    btnRead.hidden = !showRead;
+    btnRead.classList.toggle('is-ready', showRead && model.tableIds.length > 0);
+    fabSlotRead.hidden = !showRead;
+    fabCluster.classList.toggle('has-reading', showRead);
 
     if (!deckOnTable) {
       fabCluster.hidden = true;
@@ -2789,9 +2784,10 @@ async function initTarotCards() {
   })();
 
   // ---------- Part 2: Shared Reading Flow (matches Mystic Dice /api/reading + Voice) ----------
-  let frameIndex = 0;
+  let frameIndex = GENERAL_READING_FRAME;
   try {
-    const storedFrame = Number(window.localStorage.getItem('mmtc-frame'));
+    const saved = window.localStorage.getItem('mmtc-card-frame');
+    const storedFrame = saved === null ? GENERAL_READING_FRAME : Number(saved);
     if (READING_FRAMES[storedFrame]) frameIndex = storedFrame;
   } catch {
     // ignore
@@ -3135,8 +3131,9 @@ async function initTarotCards() {
 
   function syncReadButton() {
     const out = (readingBudget && readingBudget.left <= 0) || aiOut();
-    readBtn.disabled = Boolean(out);
-    readBtn.textContent = out ? 'Readings return tomorrow' : 'Read my cards';
+    const empty = model.tableIds.length === 0;
+    readBtn.disabled = empty || Boolean(out);
+    readBtn.textContent = empty ? 'Draw a card to begin' : out ? 'Readings return tomorrow' : 'Read my cards';
   }
 
   function paintBudget(j) {
@@ -3474,6 +3471,7 @@ async function initTarotCards() {
       meaningStandalone = false;
       applyMeaningState('hidden');
     }
+    if (model.tableIds.length === 0) resetReadingView();
     readingBackdrop.hidden = false;
     btnRead.setAttribute('aria-expanded', 'true');
     syncReadingSheetControls();
@@ -3494,9 +3492,9 @@ async function initTarotCards() {
 
   lensSel.addEventListener('change', () => {
     const next = Number(lensSel.value);
-    frameIndex = READING_FRAMES[next] ? next : 0;
+    frameIndex = READING_FRAMES[next] ? next : GENERAL_READING_FRAME;
     try {
-      window.localStorage.setItem('mmtc-frame', String(frameIndex));
+      window.localStorage.setItem('mmtc-card-frame', String(frameIndex));
     } catch {
       // ignore
     }
