@@ -43,5 +43,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/celestial-tiles/cards/aries.webp": "/table/previews/celestial-tiles/aries.38f34d5855b614c7.webp",
   "/cards/decks/celestial-tiles/cards/full-moon.webp": "/table/previews/celestial-tiles/full-moon.a97a07a61ba8935d.webp",
   "/cards/decks/celestial-tiles/cards/saturn.webp": "/table/previews/celestial-tiles/saturn.0a442184a7fdee23.webp",
-  "/cards/decks/celestial-tiles/cards/solar-eclipse.webp": "/table/previews/celestial-tiles/solar-eclipse.a2d2e78e7226f627.webp"
+  "/cards/decks/celestial-tiles/cards/solar-eclipse.webp": "/table/previews/celestial-tiles/solar-eclipse.a2d2e78e7226f627.webp",
+  "/cards/decks/mantegna-tarocchi/cards/mantegna-37-justice.webp": "/table/previews/mantegna-tarocchi/mantegna-37-justice.9f00ffdd373d410f.webp",
+  "/cards/decks/mantegna-tarocchi/cards/mantegna-50-the-first-cause.webp": "/table/previews/mantegna-tarocchi/mantegna-50-the-first-cause.99fe25cbd475fc0d.webp",
+  "/cards/decks/mantegna-tarocchi/cards/mantegna-12-urania.webp": "/table/previews/mantegna-tarocchi/mantegna-12-urania.53359e143ddfd5a0.webp"
 };

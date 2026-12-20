@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=75';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=76';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -179,6 +179,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 58, height: 80, depth: 12.6 },
     thumbUrl: '/cards/decks/game-of-hope-1799/back-v2.webp',
     edgeColor: '#d9caa6',
+    shopId: null,
+  },
+  {
+    id: 'mantegna-tarocchi',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Mantegna Tarocchi',
+    shortLabel: 'Mantegna',
+    subtitle: 'Before 1467 · 50 engravings',
+    dimensionsMm: { width: 70, height: 97.2222, depth: 17.5 },
+    thumbUrl: '/cards/decks/mantegna-tarocchi/back.webp',
+    edgeColor: '#d8c9a9',
     shopId: null,
   },
   // Row 2: Maple Wood Casting Boxes (~160 × 125 × 46 mm — 6.3 × 4.9 × 1.8 in),

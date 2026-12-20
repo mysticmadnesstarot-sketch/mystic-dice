@@ -173,6 +173,18 @@ export const DECK_CATALOG = [
     edgeColor: '#d9caa6',
   },
   {
+    id: 'mantegna-tarocchi',
+    label: 'Mantegna Tarocchi',
+    shortLabel: 'Mantegna',
+    subtitle: 'Before 1467 · 50 engravings',
+    fullName: 'Mantegna Tarocchi (E-series, before 1467)',
+    manifestUrl: `${DECKS_ROOT}mantegna-tarocchi/manifest.json`,
+    baseUrl: `${DECKS_ROOT}mantegna-tarocchi/`,
+    thumbUrl: `${DECKS_ROOT}mantegna-tarocchi/back.webp`,
+    aspect: 72 / 100,
+    edgeColor: '#d8c9a9',
+  },
+  {
     id: 'etteilla-iii-1865',
     label: "Etteilla III: Oracle des Dames",
     shortLabel: 'Etteilla 1865',
