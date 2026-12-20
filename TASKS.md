@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — Restore drawer tour pauses and prevent all app interaction during final settings/drawer demonstrations except Skip.
 - done (ChatGPT 12-19) — Drawer tutorial no longer dwells: 450ms hand transition, 550ms opening, 280ms carousel slide, then close; mock-clock/skip tests pass.
 - done (ChatGPT 12-19) — Tutorial drawer opens, holds 1.6s, slides to adjacent page with wood and pips, holds 2.4s, then closes. Skip at every stage and carousel regression tests pass; phone visual QA pending.
 - done (ChatGPT 12-19) — Fresh visitors start with Oz Pocket; final tutorial drawer callout opens automatically for 3.4s and closes without switching tools. Timed reveal, skip cleanup, direct links and saved table state tests pass in JSC. Phone visual QA pending.
