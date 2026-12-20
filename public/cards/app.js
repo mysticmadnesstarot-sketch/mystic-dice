@@ -280,9 +280,18 @@ async function initTarotCards() {
   // Quick tour of everything else: a hand taps each control with a short label
   let tourTimer = null;
   let tourEl = null;
+  let tourDrawerOpen = false;
+  function closeTourDrawer() {
+    if (!tourDrawerOpen) return;
+    tourDrawerOpen = false;
+    tableDrawer.drawerEl.inert = false;
+    if (tableDrawer.isOpen) tableDrawer.close();
+    tourEl?.classList.remove('is-drawer-demo');
+  }
   function stopGuideTour() {
     clearTimeout(tourTimer);
     tourTimer = null;
+    closeTourDrawer();
     if (tourEl) tourEl.hidden = true;
   }
   function startGuideTour() {
@@ -294,7 +303,7 @@ async function initTarotCards() {
       ['#btn-gather', 'Gather brings every card back.'],
       ['#btn-read', 'Get a reading of the cards on your table.'],
       ['#btn-settings', 'Settings and the full gesture guide.'],
-      ['#drawer-handle', 'Switch decks and dice boxes up here.'],
+      ['#drawer-handle', 'Explore decks, tiles and dice in your drawer.'],
     ].filter(([sel]) => {
       const el = document.querySelector(sel);
       if (!el) return false;
@@ -350,7 +359,28 @@ async function initTarotCards() {
       label.style.top = (below ? rc.bottom + 60 : rc.top - 16) + 'px';
       label.style.transform = below ? 'translateX(-50%)' : 'translate(-50%, -100%)';
       i += 1;
-      tourTimer = setTimeout(show, 2100);
+      if (sel === '#drawer-handle' && tableDrawer) {
+        // Demonstrate the real drawer, without selecting a tool or changing the spread.
+        tourTimer = setTimeout(() => {
+          if (guideStep !== 'tour') return;
+          tourDrawerOpen = true;
+          tourEl.classList.add('is-drawer-demo');
+          tableDrawer.drawerEl.inert = true;
+          tableDrawer.open();
+          ring.style.opacity = '0';
+          hand.style.opacity = '0';
+          label.textContent = 'There’s more to explore. Swipe the drawer anytime.';
+          label.style.left = '50%';
+          label.style.top = Math.min(window.innerHeight - 76, tableDrawer.drawerEl.offsetHeight + 16) + 'px';
+          label.style.transform = 'translateX(-50%)';
+          tourTimer = setTimeout(() => {
+            closeTourDrawer();
+            show();
+          }, 3400);
+        }, 950);
+      } else {
+        tourTimer = setTimeout(show, 2100);
+      }
     };
     updateOnboardingUi();
     show();
@@ -418,13 +448,13 @@ async function initTarotCards() {
     } else if (savedDeck && ALLOWED_DECK_IDS.has(savedDeck)) {
       requestedDeckId = savedDeck;
     }
-    // One tool at a time: no deck on the cloth when a box is coming, or on a first visit
-    // (that lands on an empty table with an Open Drawer button)
+    // First-time guide starts on our Pocket deck; preserve explicit links and returning users' empty tables.
     if (ONE_TOOL && !(qpDeck && ALLOWED_DECK_IDS.has(qpDeck))) {
       const qpSet = new URLSearchParams(window.location.search).get('set');
       let tools = null;
       try { tools = JSON.parse(window.localStorage.getItem('mm_table_tools_v1') || 'null'); } catch (_) {}
-      if (['arcane', 'tarot', 'zodiac'].includes(qpSet) || !tools || tools.live === null) deckOnTable = false;
+      const firstGuide = guideStep === 'start' && !rawTableState && !savedDeck && !tools && !qpSet;
+      if (!firstGuide && (['arcane', 'tarot', 'zodiac'].includes(qpSet) || !tools || tools.live === null)) deckOnTable = false;
     }
   } catch (_) {}
 
@@ -1742,7 +1772,7 @@ async function initTarotCards() {
       if (handleEl && !window.localStorage.getItem('mm_drawer_opened')) handleEl.classList.add('is-inviting');
     } catch (_) {}
 
-    // Restore the table (or first visit: Pocket deck live + Tarot Dice box beside it)
+    // Restore the table (or first visit: Pocket deck live for the guide)
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem(TOOLS_KEY) || 'null'); } catch (_) {}
     const qp = new URLSearchParams(window.location.search);
@@ -1750,7 +1780,7 @@ async function initTarotCards() {
       tableTools = saved.tools.filter((t) => getToolById(t.id) && t.id !== activeDeckId).map((t) => ({ ...t, ...clampToCloth(t.id, t.x, t.y) }));
       if (saved.livePos && deckOnTable && sim.setDeckHome) sim.setDeckHome(saved.livePos.x, saved.livePos.y, true);
     } else if (ONE_TOOL && !qp.get('deck')) {
-      // First visit: an empty cloth with an Open Drawer button, so people see everything there is
+      // First visit: no resting tools; only the guide's live deck, if present.
       tableTools = [];
     } else {
       const defaults = getDefaultTableTools();
@@ -2193,6 +2223,7 @@ async function initTarotCards() {
     closeCardMeaning();
     closeTableReading();
     clearGuideTimers();
+    stopGuideTour();
     try {
       window.localStorage.removeItem(GUIDE_KEY);
     } catch {
