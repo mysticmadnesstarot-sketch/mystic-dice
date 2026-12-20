@@ -3,11 +3,12 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-20) — Production D1 database initialized and COUNTERS binding saved; release approved and staged for deployment.
 - done (ChatGPT 12-20) — Read always visible outside guide/inspect; empty sheet asks to draw a card; one-card readings and General default without column assumptions; original Draw unchanged. Regression tests pass; live reading/phone QA pending.
 - done (ChatGPT 12-20) — Next/Finish beneath tips, Skip upper left, circular Read action first in bottom row when reading eligible. Guide and reading control tests pass; phone visual QA pending.
 - done (ChatGPT 12-20) — Final guide circles Draw, Shuffle, Gather individually, opens/closes each real menu, then explains press-and-hold and shows original farewell; skip closes any demo menu. Clock tests pass.
 - done (ChatGPT 12-20) — Mobile live shuffle enters on purposeful touch, tracks swipe axis immediately, keeps quiet reshuffles from interrupting live motion, and preserves gated jumpers; duplicate embedded dice owner reset hidden. 19 engine tests pass, phone QA pending.
-- done (ChatGPT 12-20) — Cloudflare KV daily put quota exhausted; preview D1 COUNTERS binding configured, atomic reading reservation/refund and legacy fallback implemented; actual preview three-card reading returned successfully (3→2). Production needs its own D1 binding and explicit push.
+- done (ChatGPT 12-20) — Cloudflare KV daily put quota exhausted; preview D1 COUNTERS binding configured, atomic reading reservation/refund and legacy fallback implemented; actual preview three-card reading returned successfully (3→2). Production D1 binding configured separately on 12-20; release approved.
 - done (ChatGPT 12-20) — Restore tile dimensions and rigidity; desktop preview verified both tile sets as small thick wooden piles and individual drawn pieces. Physical mobile QA pending.
 - done (ChatGPT 12-20) — Hybrid onboarding: required physical gestures advance naturally; informational settings and automatic drawer/menu demos wait for Next, original farewell waits for Finish. No Back. Mock clock, arrangement and desktop tests pass; phone QA pending.
 - done (ChatGPT 12-20) — Final bottom-controls spotlight teaches press-and-hold for more options; original farewell preserved. Tutorial tests pass.
