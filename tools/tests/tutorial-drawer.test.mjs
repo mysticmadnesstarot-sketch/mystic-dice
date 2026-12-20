@@ -33,9 +33,9 @@ const {startGuideTour, stopGuideTour, isHidden} = eval('(()=>{' + tour + ';retur
 
 startGuideTour(); for(let i=0;i<5;i++) tick();
 assert(!tableDrawer.isOpen,'pointer calls out drawer before opening');
-assert(tick()===950 && tableDrawer.isOpen && tableDrawer.drawerEl.inert,'drawer automatically opens, interaction locked');
-assert(tick()===1600 && tableDrawer.isOpen && advances===1,'carousel advances while open');
-assert(tick()===2400 && !tableDrawer.isOpen && !tableDrawer.drawerEl.inert,'drawer automatically closes and restores interaction');
+assert(tick()===450 && tableDrawer.isOpen && tableDrawer.drawerEl.inert,'drawer automatically opens, interaction locked');
+assert(tick()===550 && tableDrawer.isOpen && advances===1,'carousel advances while open');
+assert(tick()===280 && !tableDrawer.isOpen && !tableDrawer.drawerEl.inert,'drawer automatically closes and restores interaction');
 assert(tick()===2200 && finished===1 && isHidden() && !timers.size,'guide completes');
 startGuideTour(); for(let i=0;i<6;i++) tick(); finishGuide();
 assert(!tableDrawer.isOpen && !tableDrawer.drawerEl.inert && !timers.size,'skip while drawer is open cleans up');
