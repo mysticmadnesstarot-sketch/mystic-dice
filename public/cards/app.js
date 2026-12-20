@@ -7,10 +7,10 @@ import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=76';
 import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=82';
-import { DeckGestureController } from './input/gesture-controller.js?v=84';
+import { DeckGestureController } from './input/gesture-controller.js?v=85';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=129';
+import { TableDrawerController } from '../table/drawer.js?v=130';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=110';
 
@@ -1130,15 +1130,16 @@ async function initTarotCards() {
     moveDeck(clientX, clientY) {
       const pt = renderer.screenToTable(clientX, clientY, 0.36);
       if (pt) sim.setDeckDrawerDrag(true, pt.x, pt.y);
-      if (tableDrawer && guideStep !== 'arrange-deck') tableDrawer.updatePutAwayDropZone(true, clientY);
+      if (tableDrawer && guideStep !== 'arrange-deck') tableDrawer.updatePutAwayDropZone(true, clientY, activeDeckId);
     },
-    endDeckMove(_clientX, clientY) {
+    endDeckMove(_clientX, clientY, cancelled = false) {
       sim.setDeckDrawerDrag(false);
       const arranging = guideStep === 'arrange-deck';
       const start = guideDeckMoveStart;
       guideDeckMoveStart = null;
-      if (arranging && (!start || Math.hypot(_clientX - start.x, clientY - start.y) < 18 || tableDrawer?.isInPutAwayZone(clientY))) {
-        tableDrawer?.updatePutAwayDropZone(false);
+      if (cancelled || (arranging && (!start || Math.hypot(_clientX - start.x, clientY - start.y) < 18 || tableDrawer?.isInPutAwayZone(clientY)))) {
+        if (cancelled && !arranging) tableDrawer?.finishPutAwayDrag(clientY, { cancelled: true });
+        else tableDrawer?.updatePutAwayDropZone(false);
         updateHud();
         return;
       }
@@ -1148,13 +1149,9 @@ async function initTarotCards() {
         const c = clampToCloth(activeDeckId, pt.x, pt.y);
         sim.setDeckHome(c.x, c.y, false);
       }
-      if (tableDrawer) {
-        const away = tableDrawer.isInPutAwayZone(clientY);
-        tableDrawer.updatePutAwayDropZone(false);
-        if (away) {
-          putAwayTool(activeDeckId);
-          return;
-        }
+      if (!arranging && tableDrawer?.finishPutAwayDrag(clientY, { toolId: activeDeckId })) {
+        putAwayTool(activeDeckId);
+        return;
       }
       audio.playCardLand(false);
       saveTools();
@@ -1181,13 +1178,13 @@ async function initTarotCards() {
 
     onDeckDrawerDragMove(_clientX, clientY) {
       if (!tableDrawer) return;
-      tableDrawer.updatePutAwayDropZone(true, clientY);
+      tableDrawer.updatePutAwayDropZone(true, clientY, activeDeckId);
     },
 
-    onDeckDrawerDragEnd(_clientX, clientY) {
+    onDeckDrawerDragEnd(_clientX, clientY, cancelled = false) {
       if (!tableDrawer) return;
-      const shouldPutAway = tableDrawer.isInPutAwayZone(clientY);
-      tableDrawer.updatePutAwayDropZone(false);
+      const shouldPutAway = tableDrawer.finishPutAwayDrag(clientY, { cancelled, toolId: activeDeckId });
+      if (cancelled) return;
       if (shouldPutAway) {
         putAwayDeck();
         return;
@@ -1613,13 +1610,13 @@ async function initTarotCards() {
 
   function desktopCardTarget() {
     if (!desktopInput || !desktopHoverMedia.matches || !deckOnTable || deckLoading ||
-        pointerDownOnCanvas || sim.isInHand || sim.isInspectingCard || model.heldCardId ||
+        pointerDownOnCanvas || sim.isInHand || model.heldCardId ||
         tableDrawer?.isOpen || openTray || !settingsPopover.hidden || !helpPopover.hidden ||
         meaningState === 'expanded' || !readingBackdrop.hidden ||
         document.body.classList.contains('box-open')) return null;
     const guideAction = guideStep === 'turn' || guideStep === 'unreverse';
     if (guideStep !== 'done' && !guideAction) return null;
-    const id = guideAction ? guideJumperId : hoverCardId;
+    const id = guideAction ? guideJumperId : sim.isInspectingCard ? sim.inspectedCardId : hoverCardId;
     const card = id && model.getCard(id);
     return card?.zone === CARD_ZONES.ON_TABLE && sim.bodies.has(id) ? id : null;
   }
@@ -1637,11 +1634,17 @@ async function initTarotCards() {
     desktopRotate.hidden = guideStep === 'turn';
     const b = sim.bodies.get(id);
     const stage = stageEl.getBoundingClientRect();
-    const cs = Math.cos(b.rz || 0), sn = Math.sin(b.rz || 0);
+    // In inspection, anchor to the resting silhouette rather than the animated
+    // flip quaternion so the controls don't chase the moving edges.
+    const inspecting = sim.isInspectingCard && sim.inspectedCardId === id;
+    const rotation = inspecting ? model.getCard(id).tableRotation || 0 : b.rz || 0;
+    const tilt = inspecting ? sim.getInspectCardPose().rx : 0;
+    const cs = Math.cos(rotation), sn = Math.sin(rotation);
     const corners = [];
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
       const x = sx * CARD_W / 2, y = sy * CARD_H / 2;
-      corners.push(renderer.projectWorldToScreen(b.x + x * cs - y * sn, b.y + x * sn + y * cs, b.z));
+      const ry = x * sn + y * cs;
+      corners.push(renderer.projectWorldToScreen(b.x + x * cs - y * sn, b.y + ry * Math.cos(tilt), b.z + ry * Math.sin(tilt)));
     }
     const left = Math.min(...corners.map(p => p.x)), right = Math.max(...corners.map(p => p.x));
     const top = Math.min(...corners.map(p => p.y)), bottom = Math.max(...corners.map(p => p.y));
@@ -1692,12 +1695,18 @@ async function initTarotCards() {
   stageEl.addEventListener('pointerleave', () => { hoverCardId = null; updateDesktopCardControls(); });
   desktopFlip.addEventListener('click', () => {
     const id = desktopCardTarget();
-    if (id && id === desktopTargetId && !desktopFlip.hidden) actions.flipCard(id, 1);
+    if (id && id === desktopTargetId && !desktopFlip.hidden) {
+      if (sim.isInspectingCard) actions.flipInspectedCard(1);
+      else actions.flipCard(id, 1);
+    }
     updateDesktopCardControls();
   });
   desktopRotate.addEventListener('click', () => {
     const id = desktopCardTarget();
-    if (id && id === desktopTargetId && !desktopRotate.hidden) actions.rotateCard(id, Math.PI);
+    if (id && id === desktopTargetId && !desktopRotate.hidden) {
+      if (sim.isInspectingCard) actions.rotateInspectedCard180(1);
+      else actions.rotateCard(id, Math.PI);
+    }
     updateDesktopCardControls();
   });
 
@@ -1918,11 +1927,13 @@ async function initTarotCards() {
       emptyPromptEl: document.getElementById('empty-table-prompt'),
       onPlaceTool: (id, opts) => {
         if (guideLocksDrawer()) return;
+        if (isOut(id)) { putAwayTool(id); return; }
         placeTool(id, opts && opts.via === 'drag' ? opts : null);
         showDrawerTipOnce();
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open.
         if (ONE_TOOL && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
       },
+      onPutAwayTool: id => { if (!guideLocksDrawer()) putAwayTool(id); },
       onPutAwayDeck: () => { if (!guideLocksDrawer()) putAwayTool(activeDeckId); },
     });
 
@@ -2170,7 +2181,7 @@ async function initTarotCards() {
           press.t.y = c.y;
           syncProps();
         }
-        if (tableDrawer) tableDrawer.updatePutAwayDropZone(true, e.clientY);
+        if (tableDrawer) tableDrawer.updatePutAwayDropZone(true, e.clientY, press.t.id);
       }
     }, true);
     const endPress = (e) => {
@@ -2181,8 +2192,7 @@ async function initTarotCards() {
       press = null;
       if (st.moving) {
         st.t.lift = 0;
-        if (tableDrawer && tableDrawer.isInPutAwayZone(e.clientY)) {
-          tableDrawer.updatePutAwayDropZone(false);
+        if (tableDrawer?.finishPutAwayDrag(e.clientY, { cancelled: e.type === 'pointercancel', toolId: st.t.id })) {
           putAwayTool(st.t.id);
           return;
         }
@@ -2192,6 +2202,7 @@ async function initTarotCards() {
         saveTools();
         return;
       }
+      if (e.type === 'pointercancel') return;
       const tool = getToolById(st.t.id);
       if (tool.kind === 'deck') {
         makeDeckLive(tool.id, { x: st.t.x, y: st.t.y });
