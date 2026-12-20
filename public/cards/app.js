@@ -369,7 +369,15 @@ async function initTarotCards() {
       if (guideStep !== 'tour') return;
       if (i >= stops.length) {
         if (final) {
-          finishGuide();
+          // The controls callout is the last lesson, not the farewell.
+          lockTourControls();
+          label.textContent = 'That’s everything. Enjoy your reading.';
+          ring.style.opacity = '0';
+          hand.style.opacity = '0';
+          label.style.left = '50%';
+          label.style.top = '45%';
+          label.style.transform = 'translate(-50%, -50%)';
+          tourTimer = setTimeout(finishGuide, 2200);
         } else {
           ring.style.opacity = '0';
           hand.style.opacity = '0';

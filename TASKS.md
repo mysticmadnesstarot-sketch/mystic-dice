@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-20) — Restore the original centered “That’s everything. Enjoy your reading.” farewell (2.2s) after the bottom-controls spotlight. Clock/skip tests pass; phone QA pending.
 - done (ChatGPT 12-20) — After the timed drawer tour, teach real press-hold-drag of card then deck; end with one spotlight around bottom controls and “There’s a little more to explore, but you’ve got the gist!” Tutorial clock/arrangement and 18 engine tests pass; phone QA pending.
 - done (ChatGPT 12-19) — Removed tutorial-only tap-to-flip; sideways flick required, clear swipe arrows and wording, normal tap-to-inspect preserved. All 18 engine tests pass in JSC; phone QA pending.
 - done (ChatGPT 12-19) — Restored drawer pauses (1.6s/2.4s); final settings/drawer tour locks all app controls and keyboard shortcuts until completion or Skip. Timing, input guard and restoration tests pass in JSC; phone QA pending.
