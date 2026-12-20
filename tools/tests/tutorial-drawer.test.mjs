@@ -46,9 +46,9 @@ assert(tick()===1600 && tableDrawer.isOpen && advances===1,'carousel advances wh
 assert(tick()===2400 && !tableDrawer.isOpen && tableDrawer.drawerEl.inert,'drawer closes but controls remain locked until completion');
 assert(tick()===550 && guideStep==='arrange-card' && finished===0 && isHidden() && !timers.size,'drawer returns to hands-on card lesson');
 startGuideTour(true);
-assert(label.textContent==='There’s a little more to explore, but you’ve got the gist!' && ring.style.opacity==='1' && hand.style.opacity==='0','final bottom-controls spotlight');
+assert(label.textContent==='Press and hold these buttons for more options. You’ve got the gist!' && ring.style.opacity==='1' && hand.style.opacity==='0','final bottom-controls spotlight');
 assert(header.inert && blocked('click',header),'closing callout blocks accidental taps');
-assert(tick()===2900 && finished===0 && label.textContent==='That’s everything. Enjoy your reading.' && ring.style.opacity==='0' && label.style.top==='45%','original centered farewell follows controls spotlight');
+assert(tick()===3900 && finished===0 && label.textContent==='That’s everything. Enjoy your reading.' && ring.style.opacity==='0' && label.style.top==='45%','original centered farewell follows controls spotlight');
 assert(header.inert && blocked('click',header),'farewell remains locked until completion');
 assert(tick()===2200 && finished===1 && isHidden() && !timers.size,'guide completes');
 assert(!header.inert && !stageEl.inert && !drawerEl.inert && alreadyInert.inert && !listeners.size,'completion restores original control availability');
