@@ -101,9 +101,17 @@ async function aiReading(c, key) {
       messages: [{ role: 'user', content: promptFor(c) }],
     }),
   });
-  if (!r.ok) throw new Error('upstream ' + r.status);
+  if (!r.ok) {
+    const err = new Error('reading-upstream');
+    err.status = r.status;
+    throw err;
+  }
   const j = await r.json(), t = (j.content || []).map((x) => x.text || '').join(''), v = readJSON(t);
-  if (!v || !v.summary) throw new Error('bad reading');
+  if (!v || !v.summary) {
+    const err = new Error('reading-format');
+    err.format = true;
+    throw err;
+  }
   return { summary: String(v.summary), sections: v.sections && typeof v.sections == 'object' ? v.sections : {}, marks: Array.isArray(v.marks) ? v.marks.map(String) : [],
     emojis: Array.isArray(v.emojis) ? v.emojis.slice(0, 4).map((e) => ({ emoji: String(e && e.emoji || '').slice(0, 8), dice: (Array.isArray(e && e.dice) ? e.dice : []).slice(0, 3).map((d) => String(d).slice(0, 40)) })) : [] };
 }
@@ -218,11 +226,21 @@ export default async (req, context) => {
   if (key && a.used < a.limit) {
     try {
       let reading;
-      try { reading = await aiReading(c, key); } catch { reading = await aiReading(c, key); }
+      try { reading = await aiReading(c, key); } catch (err) {
+        // Retrying a bad key, invalid model, or exhausted upstream balance won't help.
+        // A rate-limited request should also wait for the reader to retry.
+        if (err.status && err.status < 500) throw err;
+        reading = await aiReading(c, key);
+      }
       await store.set(k, String(a.used + 1));
       const left = Math.max(0, a.limit - a.used - 1);
       return json({ mode: 'ai', limit: a.limit, left, bonusEligible: !a.claimed && left === 0, reading });
-    } catch {}
+    } catch (err) {
+      // Privacy-safe diagnostics: never log questions, cards, credentials, or upstream bodies.
+      console.warn('reading_failed', err.status ? 'upstream_http_' + err.status : err.format ? 'invalid_response' : 'request_or_storage_failure');
+    }
+  } else if (!key) {
+    console.warn('reading_failed', 'missing_provider_key');
   }
   return json({ mode: 'library', reason: key && a.used >= a.limit ? 'limit' : 'unavailable', ...publicAllowance(a), reading: c.set === 'cards' ? null : libraryReading(c) });
 };

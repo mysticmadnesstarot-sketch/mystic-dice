@@ -1206,3 +1206,6 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 
 .drawer-handle:disabled { cursor: default; }
 .drawer-handle:disabled.is-inviting { animation: none; }
+
+/* The embedded casting box owns its reset control while open. */
+body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !important; }

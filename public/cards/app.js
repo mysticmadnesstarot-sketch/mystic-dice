@@ -4,10 +4,10 @@ import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=76';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=77';
 import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=82';
-import { DeckGestureController } from './input/gesture-controller.js?v=85';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=83';
+import { DeckGestureController } from './input/gesture-controller.js?v=86';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=130';
@@ -292,6 +292,7 @@ async function initTarotCards() {
   let tourTimer = null;
   let tourEl = null;
   let tourDrawerOpen = false;
+  let tourMenuOpen = false;
   let tourLockedElements = null;
   let tourPreviousFocus = null;
   const tourBlockedEvents = ['pointerdown', 'click', 'keydown', 'wheel', 'contextmenu'];
@@ -335,6 +336,10 @@ async function initTarotCards() {
     clearTimeout(tourTimer);
     tourTimer = null;
     closeTourDrawer();
+    if (tourMenuOpen) {
+      tourMenuOpen = false;
+      setOpenTray(null);
+    }
     unlockTourControls();
     if (tourEl) tourEl.hidden = true;
   }
@@ -342,7 +347,9 @@ async function initTarotCards() {
     guideStep = 'tour';
     stageEl.classList.remove('guide-lock');
     const stops = (final ? [
-      ['#fab-cluster', 'Press and hold these buttons for more options. You’ve got the gist!'],
+      ['#btn-draw', '', 'spreads'],
+      ['#btn-fab-actions', '', 'actions'],
+      ['#btn-gather', '', 'gather'],
     ] : [
       ['#btn-settings', 'Settings and the full gesture guide.'],
       ['#drawer-handle', 'Explore decks, tiles and dice in your drawer.'],
@@ -374,13 +381,17 @@ async function initTarotCards() {
         if (final) {
           // The controls callout is the last lesson, not the farewell.
           lockTourControls();
-          label.textContent = 'That’s everything. Enjoy your reading.';
+          label.style.opacity = '1';
+          label.textContent = 'Press and hold these buttons for more options.';
           ring.style.opacity = '0';
           hand.style.opacity = '0';
           label.style.left = '50%';
           label.style.top = '45%';
           label.style.transform = 'translate(-50%, -50%)';
-          tourTimer = setTimeout(finishGuide, 2200);
+          tourTimer = setTimeout(() => {
+            label.textContent = 'That’s everything. Enjoy your reading.';
+            tourTimer = setTimeout(finishGuide, 2200);
+          }, 2400);
         } else {
           ring.style.opacity = '0';
           hand.style.opacity = '0';
@@ -388,7 +399,7 @@ async function initTarotCards() {
         }
         return;
       }
-      const [sel, text] = stops[i];
+      const [sel, text, menu] = stops[i];
       lockTourControls();
       const rc = document.querySelector(sel).getBoundingClientRect();
       const cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
@@ -404,13 +415,25 @@ async function initTarotCards() {
       void hand.offsetWidth;
       hand.classList.add('tap');
       label.textContent = text;
+      label.style.opacity = final ? '0' : '1';
       const below = cy < window.innerHeight * 0.4;
       label.style.left = Math.min(window.innerWidth - 150, Math.max(150, cx)) + 'px';
       // Labels sit clear of the control: below it near the top of the screen, above it lower down
       label.style.top = (below ? rc.bottom + 60 : rc.top - 16) + 'px';
       label.style.transform = below ? 'translateX(-50%)' : 'translate(-50%, -100%)';
       i += 1;
-      if (sel === '#drawer-handle' && tableDrawer) {
+      if (menu) {
+        tourTimer = setTimeout(() => {
+          if (guideStep !== 'tour') return;
+          tourMenuOpen = true;
+          setOpenTray(menu);
+          tourTimer = setTimeout(() => {
+            setOpenTray(null);
+            tourMenuOpen = false;
+            tourTimer = setTimeout(show, 240);
+          }, 1250);
+        }, 550);
+      } else if (sel === '#drawer-handle' && tableDrawer) {
         // Demonstrate the real drawer, without selecting a tool or changing the spread.
         tourTimer = setTimeout(() => {
           if (guideStep !== 'tour') return;
@@ -433,7 +456,7 @@ async function initTarotCards() {
           }, 1600);
         }, 950);
       } else {
-        tourTimer = setTimeout(show, final ? 3900 : 2100);
+        tourTimer = setTimeout(show, 2100);
       }
     };
     updateOnboardingUi();
@@ -1317,9 +1340,9 @@ async function initTarotCards() {
       updateHud();
     },
 
-    gentleShuffle({ silent = false, axisX = null, axisY = null } = {}) {
+    gentleShuffle({ silent = false, live = false, axisX = null, axisY = null } = {}) {
       model.shuffleDeck({ allowReversals: true });
-      sim.triggerShuffleAnimation('gentle', 0.44, { axisX, axisY });
+      if (!live) sim.triggerShuffleAnimation('gentle', 0.44, { axisX, axisY });
       if (!silent) {
         audio.playGentleShuffleBurst();
         scheduleAdvanceAfterShuffle(1000);
@@ -3203,7 +3226,7 @@ async function initTarotCards() {
     storyBodyEl.innerHTML =
       code === 'limit'
         ? `<p class="outmsg"><b>That's today's readings.</b> Each one is written fresh for your cards, so they're limited to ${limit} a day across dice and cards. Readings return tomorrow, and you can keep shuffling and exploring card meanings anytime.</p>`
-        : `<p class="outmsg"><b>The reading didn't come through.</b> Give it a moment, then try again.</p>`;
+        : `<p class="outmsg"><b>The reading didn't come through.</b> The reading service may be temporarily unavailable. Give it a moment, then try again.</p>`;
   }
 
   function collectTableEntriesForReading() {
