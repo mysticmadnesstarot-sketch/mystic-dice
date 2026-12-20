@@ -1155,3 +1155,32 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   95%, 100% { opacity: 0; transform: translate(40px, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .coach-anim-hold-move { animation: none; } }
+
+/* Mouse-only card controls, attached to the projected edge of the live card. */
+.desktop-card-controls { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .desktop-card-controls:not([hidden]) { position: absolute; z-index: 14; left: 0; top: 0; display: grid; gap: 4px; width: 92px; }
+  .desktop-card-controls button { display: flex; align-items: center; justify-content: center; gap: 6px; height: 38px; color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 19px; background: rgba(26,22,30,.66); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 4px 12px rgba(0,0,0,.3); font: 600 13px Figtree,system-ui,sans-serif; cursor: pointer; }
+  .desktop-card-controls button[hidden] { display: none; }
+  .desktop-card-controls button:hover, .desktop-card-controls button:focus-visible { background: rgba(105,98,115,.65); }
+  .desktop-card-controls svg { width: 20px; height: 20px; flex: none; }
+}
+
+/* Wide mouse-driven drawer: keep the two rows, expose more tools and page arrows. */
+.drawer-nav-arrow { display: none; }
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+  .drawer-inner { max-width: 1280px; }
+  .drawer-shelf { width: min(1240px, calc(100% + 28px)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .drawer-shelf { position: relative; }
+  .drawer-nav-arrow:not([hidden]) { display: grid; place-items: center; position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: min(38px, calc(var(--drawer-peek) - 4px)); height: 38px; border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 50%; background: rgba(31,23,18,.65); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); box-shadow: 0 3px 9px rgba(0,0,0,.3); cursor: pointer; }
+  .drawer-nav-arrow.is-prev { left: 2px; }
+  .drawer-nav-arrow.is-next { right: 2px; }
+  .drawer-nav-arrow svg { width: 21px; height: 21px; }
+  .drawer-nav-arrow:disabled { opacity: .25; cursor: default; }
+  .drawer-nav-arrow:not(:disabled):hover, .drawer-nav-arrow:focus-visible { background: rgba(72,57,46,.9); }
+}
+
+.drawer-handle:disabled { cursor: default; }
+.drawer-handle:disabled.is-inviting { animation: none; }

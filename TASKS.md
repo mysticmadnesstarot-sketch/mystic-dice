@@ -3,7 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
-- doing (ChatGPT 12-20) — Desktop-only glass hover controls for card flip and rotation, including tutorial.
+- done (ChatGPT 12-20) — Desktop glass Flip/Rotate, wider two-row drawer and arrow/wheel paging; touch flick starts on card; guide locks manual drawer through completion without blocking automatic demo. Desktop, guide, carousel, preview behavior and 18 engine tests pass; device QA pending.
 - done (ChatGPT 12-20) — Shared five-product carousel added to all 707 library pages, including future generated pages; shared listing data, lazy images, swipe/keyboard scroll, library UTM attribution. Sitemap unchanged; real device QA pending.
 - done (ChatGPT 12-20) — Restore the original centered “That’s everything. Enjoy your reading.” farewell (2.2s) after the bottom-controls spotlight. Clock/skip tests pass; phone QA pending.
 - done (ChatGPT 12-20) — After the timed drawer tour, teach real press-hold-drag of card then deck; end with one spotlight around bottom controls and “There’s a little more to explore, but you’ve got the gist!” Tutorial clock/arrangement and 18 engine tests pass; phone QA pending.

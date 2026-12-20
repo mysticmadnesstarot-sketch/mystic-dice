@@ -4,13 +4,13 @@ import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
-import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=76';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=76';
 import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=82';
 import { DeckGestureController } from './input/gesture-controller.js?v=84';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=127';
+import { TableDrawerController } from '../table/drawer.js?v=128';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=110';
 
@@ -142,6 +142,9 @@ async function initTarotCards() {
   const TIPS_KEY = 'mm_tarot_tips_v1';
 
   // Guide: start -> pickup -> shuffle (deck locked in hand until jumpers fly) -> setdown -> turn -> meaning -> setcard -> tour -> done
+  const desktopHoverMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let desktopInput = desktopHoverMedia.matches;
+  let tableDrawer = null;
   let guideStep = 'start';
   let guideStrokes = 0;
   let guideJumperId = null;
@@ -416,7 +419,7 @@ async function initTarotCards() {
           tableDrawer.open();
           ring.style.opacity = '0';
           hand.style.opacity = '0';
-          label.textContent = 'There’s more to explore. Swipe the drawer anytime.';
+          label.textContent = desktopInput ? 'There’s more to explore. Use the arrows or scroll.' : 'There’s more to explore. Swipe the drawer anytime.';
           label.style.left = '50%';
           label.style.top = Math.min(window.innerHeight - 76, tableDrawer.drawerEl.offsetHeight + 16) + 'px';
           label.style.transform = 'translateX(-50%)';
@@ -777,8 +780,16 @@ async function initTarotCards() {
     }
   }
 
+  function guideLocksDrawer() {
+    return deckOnTable && guideStep !== 'done';
+  }
+
   function updateOnboardingUi() {
     sim.setCoachDemo(null);
+    const handle = document.getElementById('drawer-handle');
+    const drawerLocked = guideLocksDrawer();
+    if (handle) handle.disabled = drawerLocked;
+    if (drawerLocked && tableDrawer?.isOpen && !tourDrawerOpen) tableDrawer.close();
 
     if (!deckOnTable) {
       startOverlay.hidden = true;
@@ -835,14 +846,14 @@ async function initTarotCards() {
       scene = null;
       anchor = 'deck';
     } else if (guideStep === 'turn') {
-      line1 = 'Swipe quickly left or right to flip the card.';
+      line1 = desktopInput ? 'Click Flip to turn the card over.' : 'Start on the card, then swipe quickly left or right to flip it.';
       line2 = '';
-      scene = 'swipe-card';
+      scene = desktopInput ? null : 'swipe-card';
       anchor = 'tableCard';
     } else if (guideStep === 'unreverse') {
       line1 = 'It\u2019s upside down: a reversed card.';
-      line2 = 'Swipe it up or down to turn it upright.';
-      scene = 'swipe-card-y';
+      line2 = desktopInput ? 'Click Rotate to turn it upright.' : 'Start on the card, then swipe quickly up or down to turn it upright.';
+      scene = desktopInput ? null : 'swipe-card-y';
       anchor = 'tableCard';
     } else if (guideStep === 'meaning') {
       line1 = 'Tap the card to see its meaning.';
@@ -1021,7 +1032,6 @@ async function initTarotCards() {
   }
 
   let gestures;
-  let tableDrawer = null;
 
   async function switchDeck(deckId, { dropPoint = null, tablePoint = null, trackDrawer = false } = {}) {
     const wasHidden = !deckOnTable;
@@ -1595,10 +1605,108 @@ async function initTarotCards() {
     c.tableRotation = Math.PI;
   }
 
+  // Mouse-only glass card actions: the same normal flip & rotate actions used by gestures.
+  const desktopCardControls = document.getElementById('desktop-card-controls');
+  const desktopFlip = document.getElementById('desktop-card-flip');
+  const desktopRotate = document.getElementById('desktop-card-rotate');
+  let hoverCardId = null, desktopTargetId = null, desktopHoverBounds = null;
+
+  function desktopCardTarget() {
+    if (!desktopInput || !desktopHoverMedia.matches || !deckOnTable || deckLoading ||
+        pointerDownOnCanvas || sim.isInHand || sim.isInspectingCard || model.heldCardId ||
+        tableDrawer?.isOpen || openTray || !settingsPopover.hidden || !helpPopover.hidden ||
+        meaningState === 'expanded' || !readingBackdrop.hidden ||
+        document.body.classList.contains('box-open')) return null;
+    const guideAction = guideStep === 'turn' || guideStep === 'unreverse';
+    if (guideStep !== 'done' && !guideAction) return null;
+    const id = guideAction ? guideJumperId : hoverCardId;
+    const card = id && model.getCard(id);
+    return card?.zone === CARD_ZONES.ON_TABLE && sim.bodies.has(id) ? id : null;
+  }
+
+  function updateDesktopCardControls() {
+    const id = desktopCardTarget();
+    if (!id) {
+      desktopCardControls.hidden = true;
+      desktopTargetId = null;
+      desktopHoverBounds = null;
+      return;
+    }
+    desktopTargetId = id;
+    desktopFlip.hidden = guideStep === 'unreverse';
+    desktopRotate.hidden = guideStep === 'turn';
+    const b = sim.bodies.get(id);
+    const stage = stageEl.getBoundingClientRect();
+    const cs = Math.cos(b.rz || 0), sn = Math.sin(b.rz || 0);
+    const corners = [];
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      const x = sx * CARD_W / 2, y = sy * CARD_H / 2;
+      corners.push(renderer.projectWorldToScreen(b.x + x * cs - y * sn, b.y + x * sn + y * cs, b.z));
+    }
+    const left = Math.min(...corners.map(p => p.x)), right = Math.max(...corners.map(p => p.x));
+    const top = Math.min(...corners.map(p => p.y)), bottom = Math.max(...corners.map(p => p.y));
+    if (right < stage.left || left > stage.right || bottom < stage.top || top > stage.bottom) {
+      desktopCardControls.hidden = true;
+      desktopTargetId = null;
+      desktopHoverBounds = null;
+      return;
+    }
+    const width = 92, height = guideStep === 'done' ? 80 : 38, gap = 10;
+    const x = Math.round(Math.max(stage.left + 8, Math.min(stage.right - width - 8,
+      right + gap + width <= stage.right - 8 ? right + gap : left - width - gap)));
+    const y = Math.round(Math.max(stage.top + 8, Math.min(stage.bottom - height - 8, (top + bottom - height) / 2)));
+    const pos = `translate3d(${x-stage.left}px,${y-stage.top}px,0)`;
+    if (desktopCardControls.style.transform !== pos) desktopCardControls.style.transform = pos;
+    desktopHoverBounds = {left: Math.min(left,x)-8, right: Math.max(right,x+width)+8,
+      top:Math.min(top,y)-8, bottom:Math.max(bottom,y+height)+8};
+    desktopCardControls.hidden = false;
+  }
+
+  function chooseDesktopInput(mouse) {
+    const next = desktopHoverMedia.matches && mouse;
+    if (next === desktopInput) return;
+    desktopInput = next;
+    hoverCardId = null;
+    updateOnboardingUi();
+    updateDesktopCardControls();
+  }
+  desktopHoverMedia.addEventListener?.('change', () => chooseDesktopInput(desktopHoverMedia.matches));
+  window.addEventListener('pointerdown', e => {
+    if (e.pointerType) chooseDesktopInput(e.pointerType === 'mouse');
+  }, true);
+  stageEl.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    chooseDesktopInput(true);
+    if (!desktopInput || e.buttons || guideStep !== 'done') return;
+    if (desktopCardControls.contains(e.target)) return;
+    if (e.target !== canvas) { hoverCardId = null; return; }
+    const hit = renderer.hitTestCard(e.clientX, e.clientY);
+    if (hit?.card.zone === CARD_ZONES.ON_TABLE) {
+      hoverCardId = hit.cardId;
+    } else {
+      const r = desktopHoverBounds;
+      if (!r || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) hoverCardId = null;
+    }
+    updateDesktopCardControls();
+  });
+  stageEl.addEventListener('pointerleave', () => { hoverCardId = null; updateDesktopCardControls(); });
+  desktopFlip.addEventListener('click', () => {
+    const id = desktopCardTarget();
+    if (id && id === desktopTargetId && !desktopFlip.hidden) actions.flipCard(id, 1);
+    updateDesktopCardControls();
+  });
+  desktopRotate.addEventListener('click', () => {
+    const id = desktopCardTarget();
+    if (id && id === desktopTargetId && !desktopRotate.hidden) actions.rotateCard(id, Math.PI);
+    updateDesktopCardControls();
+  });
+
   gestures = new DeckGestureController({ canvas, model, sim, renderer, actions });
 
   canvas.addEventListener('pointerdown', () => {
     pointerDownOnCanvas = true;
+    hoverCardId = null;
+    updateDesktopCardControls();
     updateOnboardingUi();
   });
   const releaseCanvasPointer = () => {
@@ -1632,7 +1740,7 @@ async function initTarotCards() {
   }
 
   if (deckSelect) {
-    deckSelect.addEventListener('change', () => switchDeck(deckSelect.value));
+    deckSelect.addEventListener('change', () => { if (!guideLocksDrawer()) switchDeck(deckSelect.value); });
   }
 
   // ===== Unified table: wooden drawer + any number of tools resting on the cloth =====
@@ -1809,12 +1917,13 @@ async function initTarotCards() {
       dropZoneEl: document.getElementById('drawer-drop-zone'),
       emptyPromptEl: document.getElementById('empty-table-prompt'),
       onPlaceTool: (id, opts) => {
+        if (guideLocksDrawer()) return;
         placeTool(id, opts && opts.via === 'drag' ? opts : null);
         showDrawerTipOnce();
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open.
         if (ONE_TOOL && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
       },
-      onPutAwayDeck: () => putAwayTool(activeDeckId),
+      onPutAwayDeck: () => { if (!guideLocksDrawer()) putAwayTool(activeDeckId); },
     });
 
     // Drawer sounds + the handle's "pull me" glow until it's been opened once
@@ -1822,6 +1931,7 @@ async function initTarotCards() {
     const origOpen = tableDrawer.open.bind(tableDrawer);
     const origClose = tableDrawer.close.bind(tableDrawer);
     tableDrawer.open = () => {
+      if (guideLocksDrawer() && !tourDrawerOpen) return;
       if (!tableDrawer.isOpen) audio.playDrawer(true);
       try { window.localStorage.setItem('mm_drawer_opened', '1'); } catch (_) {}
       if (handleEl) handleEl.classList.remove('is-inviting');
@@ -3442,6 +3552,7 @@ async function initTarotCards() {
     sim.step(dt);
     renderer.stepCamera(dt);
     renderer.render();
+    updateDesktopCardControls();
 
     if (!gestureCoach.hidden && coachAnchor.dataset.anchor) {
       positionCoachAnchor(coachAnchor.dataset.anchor);
