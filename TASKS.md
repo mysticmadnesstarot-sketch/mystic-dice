@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — During the tutorial drawer reveal, animate the existing carousel to the next page before closing.
 - done (ChatGPT 12-19) — Fresh visitors start with Oz Pocket; final tutorial drawer callout opens automatically for 3.4s and closes without switching tools. Timed reveal, skip cleanup, direct links and saved table state tests pass in JSC. Phone visual QA pending.
 - done (ChatGPT 12-19) — Mantegna Tarocchi E-series: all 50 CC0 Cleveland engravings, original meanings, custom reversible celestial back, two-page drawer and 50 individual card pages (695 pages across 11 decks). 17 engine tests, full 50-card draw/gather and both drawer suites pass. Phone QA pending.
 - done 12-19 (ChatGPT) — Drawer previews use 44 content-hashed, display-sized WebPs (0.90 MB vs 4.29 MB original requests), visible-page low-priority warm/decode, immutable caching; gesture and carousel tests pass. Verified on test-preview: both carousel pages load derivatives, exact asset bytes and immutable headers. No production push.
