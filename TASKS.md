@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-20) — Final bottom-controls spotlight teaches press-and-hold for more options; original farewell preserved. Tutorial tests pass.
 - done (ChatGPT 12-20) — Fixed consistent desktop arrow placement, more sensitive trackpad swipe, full-width drawer lip, return drag opens correct drawer page and keeps it open, empty cubby returns without closing, glass Flip/Rotate in inspected card view. Drawer, tutorial, desktop and 18 engine tests pass; physical-device QA pending.
 - done (ChatGPT 12-20) — Desktop compact centered rows with actual tool widths, zero adjacent peeks and independent arrow gutters; circular 38px icon-only card controls with tooltip/accessible labels. Layout arithmetic, tutorial and hover tests pass; headless Chrome blocked, visual QA pending.
 - done (ChatGPT 12-20) — Desktop glass Flip/Rotate, wider two-row drawer and arrow/wheel paging; touch flick starts on card; guide locks manual drawer through completion without blocking automatic demo. Desktop, guide, carousel, preview behavior and 18 engine tests pass; device QA pending.

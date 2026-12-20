@@ -342,7 +342,7 @@ async function initTarotCards() {
     guideStep = 'tour';
     stageEl.classList.remove('guide-lock');
     const stops = (final ? [
-      ['#fab-cluster', 'There’s a little more to explore, but you’ve got the gist!'],
+      ['#fab-cluster', 'Press and hold these buttons for more options. You’ve got the gist!'],
     ] : [
       ['#btn-settings', 'Settings and the full gesture guide.'],
       ['#drawer-handle', 'Explore decks, tiles and dice in your drawer.'],
@@ -433,7 +433,7 @@ async function initTarotCards() {
           }, 1600);
         }, 950);
       } else {
-        tourTimer = setTimeout(show, final ? 2900 : 2100);
+        tourTimer = setTimeout(show, final ? 3900 : 2100);
       }
     };
     updateOnboardingUi();
