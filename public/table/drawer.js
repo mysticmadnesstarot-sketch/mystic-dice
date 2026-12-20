@@ -86,6 +86,16 @@ export function drawerMetrics(width, height, headerHeight = 56, desktop = false)
   return { peek, pageWidth, scale, gutter };
 }
 
+// Anchor navigation to the widest compact row across all pages, not the current slide.
+export function drawerArrowInset(pages, { pageWidth, scale, gutter }) {
+  const gap = Math.max(4, Math.min(12, scale * 12));
+  const widest = Math.max(0, ...pages.flat().map(row =>
+    row.reduce((width, item) => width + Math.max(86, item.dimensionsMm.width) * scale + 8, 0)
+    + Math.max(0, row.length - 1) * gap));
+  const buttonWidth = Math.min(38, gutter - 6);
+  return Math.max(3, Math.floor((pageWidth - widest) / 2 - buttonWidth - 18));
+}
+
 export class TableDrawerController {
   constructor({
     headerEl,
@@ -208,20 +218,46 @@ export class TableDrawerController {
     else this.open();
   }
 
-  updatePutAwayDropZone(active, clientY = 999) {
-    if (!this.dropZoneEl) return;
+  updatePutAwayDropZone(active, clientY = 999, toolId = null) {
     if (!active) {
-      this.dropZoneEl.classList.remove('is-visible', 'is-armed');
+      this.returnOpenedDrawer = false;
+      this.dropZoneEl?.classList.remove('is-visible', 'is-armed');
       return false;
     }
-    const armed = clientY <= this.getHeaderBottom() + 74;
-    this.dropZoneEl.classList.add('is-visible');
-    this.dropZoneEl.classList.toggle('is-armed', armed);
+    const armed = this.isInPutAwayZone(clientY);
+    if (armed && !this.isOpen && !this.handleEl.disabled) {
+      this.open();
+      this.returnOpenedDrawer = this.isOpen;
+      if (this.isOpen) this._showReturnPage(toolId);
+    } else if (!armed && this.returnOpenedDrawer) {
+      this.close();
+      this.returnOpenedDrawer = false;
+    }
+    this.dropZoneEl?.classList.toggle('is-visible', !this.isOpen);
+    this.dropZoneEl?.classList.toggle('is-armed', armed && !this.isOpen);
     return armed;
   }
 
+  _showReturnPage(toolId) {
+    const index = this.pages.findIndex(rows => rows.some(row => row.some(item => item.id === toolId)));
+    if (index >= 0 && index !== this.pageIndex) this._goToPage(index);
+  }
+
   isInPutAwayZone(clientY) {
-    return clientY <= this.getHeaderBottom() + 74;
+    const bottom = this.isOpen ? this.drawerEl.offsetHeight : this.getHeaderBottom() + 74;
+    return Number.isFinite(clientY) && clientY >= 0 && clientY <= bottom;
+  }
+
+  finishPutAwayDrag(clientY, { cancelled = false, toolId = null } = {}) {
+    let away = !cancelled && !this.handleEl.disabled && this.isInPutAwayZone(clientY);
+    if (away && !this.isOpen) {
+      this.open();
+      away = this.isOpen;
+    }
+    if (away) this._showReturnPage(toolId);
+    else if (this.returnOpenedDrawer) this.close();
+    this.updatePutAwayDropZone(false);
+    return away;
   }
 
   _renderShelf() {
@@ -330,6 +366,7 @@ export class TableDrawerController {
     this.carouselMetrics = metrics;
     this.shelfEl.style.setProperty('--drawer-peek', metrics.peek + 'px');
     this.shelfEl.style.setProperty('--drawer-gutter', metrics.gutter + 'px');
+    this.shelfEl.style.setProperty('--drawer-nav-inset', (this.pointerMedia?.matches ? drawerArrowInset(this.pages, metrics) : 3) + 'px');
     this.shelfEl.style.setProperty('--px-mm', metrics.scale.toFixed(4));
     this.drawerEl.style.setProperty('--drawer-wood-extra', ((this.pages.length - 1) * metrics.pageWidth + 180) + 'px');
     this._positionCarousel();
@@ -434,16 +471,18 @@ export class TableDrawerController {
     window.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
     let wheelTotal = 0, wheelTime = 0, wheelTurned = false;
     this.drawerEl.addEventListener('wheel', e => {
-      if (!this.isOpen || !(this.pointerMedia?.matches || this.desktopMedia?.matches) || this.pages.length < 2) return;
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!this.isOpen || this.handleEl.disabled || !(this.pointerMedia?.matches || this.desktopMedia?.matches) || this.pages.length < 2) return;
+      // Small diagonal trackpad gestures are usually intended to page sideways.
+      const horizontal = Math.abs(e.deltaX) > 0 && Math.abs(e.deltaX) >= Math.abs(e.deltaY) * .65;
+      const delta = horizontal ? e.deltaX : e.deltaY;
       if (!delta || e.ctrlKey) return;
       e.preventDefault();
       const now = performance.now();
-      if (now - wheelTime > 160) { wheelTotal = 0; wheelTurned = false; }
+      if (now - wheelTime > 120) { wheelTotal = 0; wheelTurned = false; }
       wheelTime = now;
       if (wheelTurned) return;
       wheelTotal += delta * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1);
-      if (Math.abs(wheelTotal) >= 38) {
+      if (Math.abs(wheelTotal) >= (horizontal ? 14 : 30)) {
         this._goToPage(this.pageIndex + Math.sign(wheelTotal));
         wheelTurned = true;
       }
@@ -505,6 +544,10 @@ export class TableDrawerController {
       }
     } else {
       this._dismissPreview();
+      if (this.onPutAwayTool) {
+        this.onPutAwayTool(item.id);
+        return;
+      }
     }
     this.onPlaceDeck?.(item.id, { via: 'tap' });
   }
@@ -631,8 +674,8 @@ export class TableDrawerController {
     if (putAwayBtn) {
       putAwayBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        this.close();
-        if (typeof this.onPutAwayDeck === 'function') {
+        if (this.onPutAwayTool) this.onPutAwayTool(item.id);
+        else if (typeof this.onPutAwayDeck === 'function') {
           this.onPutAwayDeck();
         }
       });

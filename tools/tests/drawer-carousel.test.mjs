@@ -1,5 +1,5 @@
 // Run from repo root: node tools/tests/drawer-carousel.test.mjs
-import { TableDrawerController, planDrawerPages, planDesktopDrawerPages, drawerMetrics } from '../../public/table/drawer.js';
+import { TableDrawerController, planDrawerPages, planDesktopDrawerPages, drawerMetrics, drawerArrowInset } from '../../public/table/drawer.js';
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planDrawerPages(TABLE_TOOLS);
@@ -27,6 +27,8 @@ for(const [w,h,rows] of [[320,568,pages],[390,844,pages],[680,900,pages],[1000,8
     const gap=Math.max(4,Math.min(12,scale*12));
     const need=row.reduce((sum,t)=>sum+(Math.max(86,t.dimensionsMm.width)*scale+8),0)+gap*(row.length-1);
     assert(need<=pageWidth-2*gutter+.01,'compact desktop row fits '+w+': '+need);
+    const inset=drawerArrowInset(rows,{pageWidth,scale,gutter});
+    assert(inset>=3 && inset+Math.min(38,gutter-6)<=(pageWidth-need)/2,'fixed arrow never overlaps group '+w);
   }
 }
 for(const [w,h] of [[320,568],[375,667],[390,844],[430,860],[680,900],[680,390]]){
@@ -111,7 +113,7 @@ drawer.navButtons=[{},{}];drawer.desktopMedia={matches:true};
 drawer.carouselMetrics=drawerMetrics(1240,850,56,true);
 drawer._goToPage(0);
 assert(drawer.navButtons[0].disabled && !drawer.navButtons[1].disabled,'desktop arrow boundary at first page');
-drawer.drawerEl.fire('wheel',{deltaX:70,deltaY:0,deltaMode:0,preventDefault(){}});
+for(let i=0;i<3;i++)drawer.drawerEl.fire('wheel',{deltaX:5,deltaY:6,deltaMode:0,preventDefault(){}});
 assert(drawer.pageIndex===1 && !drawer.navButtons[0].disabled && drawer.navButtons[1].disabled,'desktop horizontal wheel advances and arrow state follows');
 assert(drawer.trackEl.style.transform==='translate3d(-1240px,0,0)','desktop next page aligns without any peek');
 drawer.drawerEl.fire('wheel',{deltaX:-90,deltaY:0,deltaMode:0,preventDefault(){}});
@@ -124,4 +126,24 @@ pointer('pointerdown',100,20,drawer.handleEl);
 pointer('pointermove',100,95,drawer.handleEl);
 pointer('pointerup',100,95,drawer.handleEl);
 assert(!drawer.isOpen,'locked guide handle cannot open with mouse or touch drag');
+// Dragging into the return strip opens the correct page; drop keeps it open.
+drawer.handleEl.disabled=false;drawer.drawerEl.offsetHeight=400;drawer.dropZoneEl=new Target();
+drawer.open=function(){this.isOpen=true;};drawer.close=function(){this.isOpen=false;};
+assert(!drawer.updatePutAwayDropZone(true,500,'zodiac')&&!drawer.isOpen,'arrow approach does not open from cloth');
+assert(drawer.updatePutAwayDropZone(true,110,'zodiac')&&drawer.isOpen&&drawer.pageIndex===1,'return drag opens correct page');
+assert(drawer.finishPutAwayDrag(300,{toolId:'zodiac'})&&drawer.isOpen,'drop anywhere in open drawer leaves it open');
+drawer.close();drawer.updatePutAwayDropZone(true,100,'rws-1909');
+drawer.updatePutAwayDropZone(true,500,'rws-1909');
+assert(!drawer.isOpen&&!drawer.finishPutAwayDrag(500),'withdraw drag closes automatic drawer without returning');
+drawer.updatePutAwayDropZone(true,100,'rws-1909');
+assert(!drawer.finishPutAwayDrag(100,{cancelled:true})&&!drawer.isOpen,'cancel closes automatically opened drawer without returning');
+drawer.open();drawer.updatePutAwayDropZone(true,200,'rws-1909');
+assert(!drawer.finishPutAwayDrag(500)&&drawer.isOpen,'manually opened drawer survives drag away');
+drawer.onTable.add('rws-1909');let returned=null;
+drawer.onPutAwayTool=id=>{returned=id;};
+drawer._activateItem(tile,{id:'rws-1909'});
+assert(returned==='rws-1909'&&drawer.isOpen&&placements===2,'empty cubby returns through separate callback without placing or closing');
+drawer.close();drawer.handleEl.disabled=true;
+drawer.updatePutAwayDropZone(true,100,'rws-1909');
+assert(!drawer.finishPutAwayDrag(100)&&!drawer.isOpen,'guide lock blocks drag return');
 console.log('PASS: two pages, historical five-column grid, max two rows, future growth, tabletop drop space, six viewport sizes, swipe/peek, pips, cancel, tap and drag compatibility.');

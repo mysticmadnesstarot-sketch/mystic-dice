@@ -1320,13 +1320,13 @@ export class DeckGestureController {
     if (g.kind === 'deck-to-drawer') {
       this.sim.setDeckDrawerDrag(false);
       if (typeof this.actions.onDeckDrawerDragEnd === 'function') {
-        this.actions.onDeckDrawerDragEnd(e.clientX, e.clientY);
+        this.actions.onDeckDrawerDragEnd(e.clientX, e.clientY, e.type === 'pointercancel');
       }
       return;
     }
 
     if (g.kind === 'deck-move') {
-      this.actions.endDeckMove(e.clientX, e.clientY);
+      this.actions.endDeckMove(e.clientX, e.clientY, e.type === 'pointercancel');
       this.canvas.style.cursor = '';
       this.gesture = null;
       return;

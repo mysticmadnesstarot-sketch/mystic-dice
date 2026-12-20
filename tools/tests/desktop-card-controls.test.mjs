@@ -9,11 +9,11 @@ const desktopHoverMedia={matches:true,addEventListener(){}},CARD_ZONES={ON_TABLE
 const document={getElementById:id=>({'desktop-card-controls':overlay,'desktop-card-flip':flip,'desktop-card-rotate':rotate}[id]),body:{classList:{contains:()=>false}}};
 const settingsPopover={hidden:true},helpPopover={hidden:true},readingBackdrop={hidden:true};
 const cards=new Map([['jumper',{zone:'on-table'}],['other',{zone:'on-table'}],['deck',{zone:'deck'}]]);
-const sim={bodies:new Map([['jumper',{x:0,y:0,z:0,rz:0}],['other',{x:2,y:0,z:0,rz:0}]]),isInHand:false,isInspectingCard:false};
+const sim={bodies:new Map([['jumper',{x:0,y:0,z:0,rz:0}],['other',{x:2,y:0,z:0,rz:0}]]),isInHand:false,isInspectingCard:false,getInspectCardPose:()=>({rx:.35})};
 const model={getCard:id=>cards.get(id),heldCardId:null};
 let hit=null;
 const renderer={projectWorldToScreen:(x,y)=>({x:400+x*100,y:350+y*100}),hitTestCard:()=>hit};
-const calls=[],actions={flipCard:id=>calls.push(['flip',id]),rotateCard:(id,d)=>calls.push(['rotate',id,d])};
+const calls=[],actions={flipCard:id=>calls.push(['flip',id]),rotateCard:(id,d)=>calls.push(['rotate',id,d]),flipInspectedCard:d=>calls.push(['inspect-flip',d]),rotateInspectedCard180:d=>calls.push(['inspect-rotate',d])};
 function updateOnboardingUi(){}
 const snippet=source.slice(source.indexOf('  const desktopCardControls ='),source.indexOf('  gestures = new DeckGestureController'));
 const {updateDesktopCardControls}=eval('(()=>{'+snippet+';return {updateDesktopCardControls}})()');
@@ -32,6 +32,13 @@ assert(!overlay.hidden&&!flip.hidden&&!rotate.hidden,'hovered table card exposes
 flip.fire('click');assert(calls[2][1]==='other','correct hovered card');
 hit=null;stageEl.fire('pointermove',{pointerType:'mouse',buttons:0,target:canvas,clientX:662,clientY:350});assert(!overlay.hidden,'cross gap toward buttons');
 stageEl.fire('pointermove',{pointerType:'mouse',buttons:0,target:canvas,clientX:900,clientY:600});assert(overlay.hidden,'leaving hides controls');
+sim.isInspectingCard=true;sim.inspectedCardId='jumper';updateDesktopCardControls();
+assert(!overlay.hidden && !flip.hidden && !rotate.hidden,'lifted inspected card has both glass buttons without hovering');
+flip.fire('click');rotate.fire('click');
+assert(calls.at(-2)[0]==='inspect-flip'&&calls.at(-1)[0]==='inspect-rotate','uses actual inspection animation actions');
+stageEl.fire('pointerleave');assert(!overlay.hidden,'inspection controls stay accessible when pointer leaves card');
+meaningState='expanded';updateDesktopCardControls();assert(overlay.hidden,'expanded meaning hides buttons');
+meaningState='peek';sim.isInspectingCard=false;updateDesktopCardControls();assert(overlay.hidden,'closing inspection clears pinned buttons');
 guideStep='turn';tableDrawer.isOpen=true;updateDesktopCardControls();assert(overlay.hidden,'drawer suppresses controls');
 tableDrawer.isOpen=false;desktopHoverMedia.matches=false;updateDesktopCardControls();assert(overlay.hidden,'touch device never sees controls');
 assert(source.includes('Start on the card, then swipe quickly left or right'),'touch guide starts on card');
