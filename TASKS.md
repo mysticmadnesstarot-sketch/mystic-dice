@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- doing (ChatGPT 12-19) — Remove drawer tutorial dwell between its opening, page slide and closing.
 - done (ChatGPT 12-19) — Tutorial drawer opens, holds 1.6s, slides to adjacent page with wood and pips, holds 2.4s, then closes. Skip at every stage and carousel regression tests pass; phone visual QA pending.
 - done (ChatGPT 12-19) — Fresh visitors start with Oz Pocket; final tutorial drawer callout opens automatically for 3.4s and closes without switching tools. Timed reveal, skip cleanup, direct links and saved table state tests pass in JSC. Phone visual QA pending.
 - done (ChatGPT 12-19) — Mantegna Tarocchi E-series: all 50 CC0 Cleveland engravings, original meanings, custom reversible celestial back, two-page drawer and 50 individual card pages (695 pages across 11 decks). 17 engine tests, full 50-card draw/gather and both drawer suites pass. Phone QA pending.
