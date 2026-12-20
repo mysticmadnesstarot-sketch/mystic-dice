@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-19) — Removed tutorial-only tap-to-flip; sideways flick required, clear swipe arrows and wording, normal tap-to-inspect preserved. All 18 engine tests pass in JSC; phone QA pending.
 - done (ChatGPT 12-19) — Restored drawer pauses (1.6s/2.4s); final settings/drawer tour locks all app controls and keyboard shortcuts until completion or Skip. Timing, input guard and restoration tests pass in JSC; phone QA pending.
 - done (ChatGPT 12-19) — Drawer tutorial no longer dwells: 450ms hand transition, 550ms opening, 280ms carousel slide, then close; mock-clock/skip tests pass.
 - done (ChatGPT 12-19) — Tutorial drawer opens, holds 1.6s, slides to adjacent page with wood and pips, holds 2.4s, then closes. Skip at every stage and carousel regression tests pass; phone visual QA pending.

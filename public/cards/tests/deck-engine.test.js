@@ -384,6 +384,36 @@ export function runDeckEngineTests() {
     assert(tracker.reversals === 0, 'Sub-threshold jitter must be ignored');
   });
 
+  test('Table card taps request inspection even during the tutorial; only sideways flicks flip', () => {
+    function release(dx, dy, elapsed, guideTurn) {
+      const ctrl = Object.create(DeckGestureController.prototype);
+      const calls = [];
+      ctrl._clearHoldCutTimer = () => {};
+      ctrl.activePointers = new Map([[1, {}]]);
+      ctrl.primaryId = 1;
+      ctrl.canvas = { style: {} };
+      ctrl.gesture = { kind: 'table-card', cardId: 'card', startX: 100, startY: 100,
+        startTs: performance.now() - elapsed, travelPx: Math.hypot(dx, dy), dragging: false };
+      ctrl.model = { getCard: () => ({ faceUp: false }) };
+      ctrl.sim = { bodies: new Map() };
+      ctrl.actions = {
+        // If the old shortcut reappears, this would incorrectly turn a tutorial tap into a flip.
+        isForgivingTurnStep: () => guideTurn,
+        inspectCard: id => calls.push(['inspect', id]),
+        flipCard: (id, sign) => calls.push(['flip', id, sign]),
+        rotateCard: id => calls.push(['rotate', id]),
+      };
+      ctrl._onPointerUp({ pointerId: 1, clientX: 100 + dx, clientY: 100 + dy });
+      return calls;
+    }
+    for (const guide of [false, true]) {
+      assert(release(1, 1, 75, guide)[0]?.[0] === 'inspect', 'Tap never flips, including in tutorial');
+      assert(release(80, 2, 100, guide)[0]?.join(',') === 'flip,card,1', 'Right swipe flips');
+      assert(release(-80, 2, 100, guide)[0]?.join(',') === 'flip,card,-1', 'Left swipe flips');
+      assert(release(2, 80, 100, guide)[0]?.[0] === 'rotate', 'Vertical swipe reverses instead of flipping');
+    }
+  });
+
   const passed = results.filter((r) => r.passed).length;
   return { total: results.length, passed, failed: results.length - passed, results };
 }
