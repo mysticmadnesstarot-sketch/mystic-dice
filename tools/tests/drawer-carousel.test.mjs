@@ -1,5 +1,5 @@
 // Run from repo root: node tools/tests/drawer-carousel.test.mjs
-import { TableDrawerController, planDrawerPages, drawerMetrics } from '../../public/table/drawer.js';
+import { TableDrawerController, planDrawerPages, planDesktopDrawerPages, drawerMetrics } from '../../public/table/drawer.js';
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planDrawerPages(TABLE_TOOLS);
@@ -15,6 +15,18 @@ assert(pages[1].flat().filter(t=>t.row==='vintage').length===6,'remaining histor
 const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,row:'vintage'}))];
 assert(planDrawerPages(expanded).flat(2).length===expanded.length,'library growth preserves all items');
 assert(planDrawerPages(expanded).every(p=>p.length<=2),'future pages still capped');
+const desktopPages=planDesktopDrawerPages(TABLE_TOOLS);
+assert(desktopPages.length===2 && desktopPages[0].flat().length>pages[0].flat().length,'desktop reveals more tools on the first page');
+assert(desktopPages.every(p=>p.length<=2),'desktop remains two rows');
+assert(new Set(desktopPages.flat(2).map(t=>t.id)).size===TABLE_TOOLS.length && desktopPages.flat(2).length===TABLE_TOOLS.length,'desktop includes each tool exactly once');
+assert(planDesktopDrawerPages(expanded).flat(2).length===expanded.length,'desktop growth preserves catalog');
+for(const w of [1000,1240]){
+  const {pageWidth,scale}=drawerMetrics(w,850);
+  for(const row of desktopPages.flat()){
+    const need=row.reduce((sum,t)=>sum+(t.dimensionsMm.width*scale+8),0)+4*(row.length-1)+10;
+    assert(need<=pageWidth,'desktop row fits '+w);
+  }
+}
 for(const [w,h] of [[320,568],[375,667],[390,844],[430,860],[680,900],[680,390]]){
   const {peek,pageWidth,scale}=drawerMetrics(w,h);
   assert(peek>0 && pageWidth+2*peek===w,'both adjacent pages peek');
@@ -93,6 +105,19 @@ pointer('pointerdown',100,130,tile,true);pointer('pointerup',100,130);
 assert(placements===1,'second tap still places');
 pointer('pointerdown',100,130,tile,true);pointer('pointermove',101,175);pointer('pointerup',101,175);
 assert(placements===2&&drawer.pageIndex===0,'downward drag still places');
+drawer.navButtons=[{},{}];drawer.desktopMedia={matches:true};
+drawer._goToPage(0);
+assert(drawer.navButtons[0].disabled && !drawer.navButtons[1].disabled,'desktop arrow boundary at first page');
+drawer.drawerEl.fire('wheel',{deltaX:70,deltaY:0,deltaMode:0,preventDefault(){}});
+assert(drawer.pageIndex===1 && !drawer.navButtons[0].disabled && drawer.navButtons[1].disabled,'desktop horizontal wheel advances and arrow state follows');
+drawer.drawerEl.fire('wheel',{deltaX:-90,deltaY:0,deltaMode:0,preventDefault(){}});
+assert(drawer.pageIndex===1,'one wheel gesture does not turn twice');
 drawer._goToPage(99);assert(drawer.pageIndex===pages.length-1,'clamps at last page');
 drawer._goToPage(-5);assert(drawer.pageIndex===0,'clamps at first page');
+drawer.isOpen=false;
+drawer.handleEl.disabled=true;
+pointer('pointerdown',100,20,drawer.handleEl);
+pointer('pointermove',100,95,drawer.handleEl);
+pointer('pointerup',100,95,drawer.handleEl);
+assert(!drawer.isOpen,'locked guide handle cannot open with mouse or touch drag');
 console.log('PASS: two pages, historical five-column grid, max two rows, future growth, tabletop drop space, six viewport sizes, swipe/peek, pips, cancel, tap and drag compatibility.');

@@ -47,6 +47,28 @@ export function planDrawerPages(items) {
   return pages;
 }
 
+// Wider mouse-driven drawer: reveal a larger curated selection on the first page.
+export function planDesktopDrawerPages(items) {
+  const byId = new Map(items.map(item => [item.id, item]));
+  const top = [...FRONT_CARD_IDS, 'papus-1909', 'etteilla-i-1789'].map(id => byId.get(id)).filter(Boolean);
+  const boxes = items.filter(item => item.row === 'boxes');
+  const firstBoxes = boxes.splice(0, 3);
+  const used = new Set([...top, ...firstBoxes].map(item => item.id));
+  const cards = items.filter(item => item.row !== 'boxes' && !used.has(item.id));
+  // Bring more historic artwork onto the first page rather than duplicating our Oz artwork.
+  const extras = cards.filter(item => item.row === 'vintage').slice(0, 2);
+  const moreUsed = new Set(extras.map(item => item.id));
+  const rest = cards.filter(item => !moreUsed.has(item.id));
+  const pages = [[top, [...firstBoxes, ...extras]].filter(row => row.length)].filter(page => page.length);
+  while (rest.length) {
+    const group = rest.splice(0, 14);
+    const split = Math.ceil(group.length / 2);
+    pages.push([group.slice(0, split), group.slice(split)].filter(row => row.length));
+  }
+  while (boxes.length) pages.push([boxes.splice(0,3), boxes.splice(0,3)].filter(row=>row.length));
+  return pages;
+}
+
 export function drawerMetrics(width, height, headerHeight = 56) {
   const peek = width < 360 ? 20 : Math.min(60, 26 + Math.round(Math.max(0, width - 430) * .136));
   const pageWidth = width - 2 * peek;
@@ -96,6 +118,8 @@ export class TableDrawerController {
     this.cancelPreviewGesture = null;
     this.previewTile = null;
     this.pageIndex = 0;
+    this.pointerMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
+    this.desktopMedia = window.matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)');
 
     this._renderShelf();
     this._bindCarousel();
@@ -199,8 +223,18 @@ export class TableDrawerController {
 
   _renderShelf() {
     // A fitted wooden tray: every tool sits in a cubby cut to its real size (mm).
+    this.cancelPreviewGesture?.();
+    this._dismissPreview();
+    this.facePreview.remove?.();
+    this.itemEventController?.abort();
+    this.itemEventController = new AbortController();
+    this.cancelPreviewGesture = null;
+    if (this.ghostEl) { this.ghostEl.hidden = true; this.ghostEl.innerHTML = ''; }
+    this.drawerEl.classList.remove('is-dragging-out');
+    this.pipsEl?.remove();
     this.shelfEl.innerHTML = '';
-    this.pages = planDrawerPages(this.items);
+    this.pageIndex = 0;
+    this.pages = this.desktopMedia?.matches ? planDesktopDrawerPages(this.items) : planDrawerPages(this.items);
     this.pageEls = [];
     this.pipEls = [];
     this.trackEl = document.createElement('div');
@@ -270,6 +304,16 @@ export class TableDrawerController {
     }
     this.pipsEl.hidden = this.pages.length < 2;
     this.shelfEl.after(this.pipsEl);
+    this.navButtons = [-1, 1].map(direction => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'drawer-nav-arrow ' + (direction < 0 ? 'is-prev' : 'is-next');
+      button.setAttribute('aria-label', direction < 0 ? 'Previous tools' : 'Next tools');
+      button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="' + (direction < 0 ? 'M15 5 8 12l7 7' : 'M9 5l7 7-7 7') + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      button.addEventListener('click', () => this._goToPage(this.pageIndex + direction));
+      this.shelfEl.appendChild(button);
+      return button;
+    });
     this._goToPage(0);
     this.setOnTable([...this.onTable]);
   }
@@ -318,6 +362,11 @@ export class TableDrawerController {
       page.classList.toggle('is-current', active);
     });
     this.pipEls.forEach((pip, i) => pip.setAttribute('aria-current', i === this.pageIndex ? 'true' : 'false'));
+    if (this.navButtons) {
+      this.navButtons[0].disabled = this.pageIndex === 0;
+      this.navButtons[1].disabled = this.pageIndex === this.pages.length - 1;
+      this.navButtons.forEach(b => b.hidden = this.pages.length < 2);
+    }
     if (this.isOpen) this._warmCurrentPage();
   }
 
@@ -372,7 +421,27 @@ export class TableDrawerController {
       }
     });
     window.addEventListener('pointercancel', e => { if (swipe?.id === e.pointerId) this._finishCarousel(); });
+    this.desktopMedia?.addEventListener?.('change', () => {
+      this._finishCarousel();
+      this._renderShelf();
+    });
     window.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
+    let wheelTotal = 0, wheelTime = 0, wheelTurned = false;
+    this.drawerEl.addEventListener('wheel', e => {
+      if (!this.isOpen || !(this.pointerMedia?.matches || this.desktopMedia?.matches) || this.pages.length < 2) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!delta || e.ctrlKey) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - wheelTime > 160) { wheelTotal = 0; wheelTurned = false; }
+      wheelTime = now;
+      if (wheelTurned) return;
+      wheelTotal += delta * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1);
+      if (Math.abs(wheelTotal) >= 38) {
+        this._goToPage(this.pageIndex + Math.sign(wheelTotal));
+        wheelTurned = true;
+      }
+    }, {passive:false});
     window.visualViewport?.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
     this.drawerEl.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -533,8 +602,9 @@ export class TableDrawerController {
       }
     };
 
-    window.addEventListener('pointermove', onMove, { passive: false });
-    window.addEventListener('pointerup', onUp);
+    const signal = this.itemEventController?.signal;
+    window.addEventListener('pointermove', onMove, { passive: false, signal });
+    window.addEventListener('pointerup', onUp, { signal });
     window.addEventListener('pointercancel', (e) => {
       if (dragState && e.pointerId === dragState.pointerId) {
         cancelPreview();
@@ -542,7 +612,7 @@ export class TableDrawerController {
         if (this.cancelPreviewGesture === cancelPreview) this.cancelPreviewGesture = null;
         cleanupGhost();
       }
-    });
+    }, { signal });
 
     tile.addEventListener('keydown', (e) => {
       if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
@@ -568,6 +638,7 @@ export class TableDrawerController {
     let handleDrag = null;
 
     this.handleEl.addEventListener('pointerdown', (e) => {
+      if (this.handleEl.disabled) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       handleDrag = {
         pointerId: e.pointerId,
@@ -582,7 +653,7 @@ export class TableDrawerController {
     });
 
     this.handleEl.addEventListener('pointermove', (e) => {
-      if (!handleDrag || e.pointerId !== handleDrag.pointerId) return;
+      if (this.handleEl.disabled || !handleDrag || e.pointerId !== handleDrag.pointerId) return;
       const dy = e.clientY - handleDrag.startY;
       if (!handleDrag.moved && Math.abs(dy) > 8) {
         handleDrag.moved = true;
@@ -599,6 +670,7 @@ export class TableDrawerController {
 
     const finishHandleDrag = (e) => {
       if (!handleDrag || e.pointerId !== handleDrag.pointerId) return;
+      if (this.handleEl.disabled) { handleDrag = null; this.close(); return; }
       const st = handleDrag;
       handleDrag = null;
       this.drawerEl.classList.remove('is-dragging');

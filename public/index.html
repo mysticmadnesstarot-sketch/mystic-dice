@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=92" />
-    <link rel="stylesheet" href="/table/table.css?v=123" />
+    <link rel="stylesheet" href="/table/table.css?v=124" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -155,6 +155,10 @@
         aria-label="Interactive 3D candlelit reading table"
         role="application"
       ></canvas>
+      <div class="desktop-card-controls" id="desktop-card-controls" aria-label="Card actions" hidden>
+        <button id="desktop-card-flip" type="button" aria-label="Flip card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 8 1 11l3 3m16-6 3 3-3 3M1 11h5m12 0h5"/></svg><span>Flip</span></button>
+        <button id="desktop-card-rotate" type="button" aria-label="Rotate card 180 degrees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rotate</span></button>
+      </div>
 
       <button type="button" class="empty-table-prompt" id="empty-table-prompt" hidden>
         <strong>The cloth is clear</strong>
@@ -642,7 +646,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=178"></script>
+    <script type="module" src="/cards/app.js?v=179"></script>
     <script src="/track.js" defer></script>
   </body>
 </html>

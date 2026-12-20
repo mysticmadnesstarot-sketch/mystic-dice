@@ -1,0 +1,44 @@
+import { readFileSync } from 'node:fs';
+const source=readFileSync(new URL('../../public/cards/app.js',import.meta.url),'utf8');
+function assert(c,m){if(!c)throw Error(m)}
+const mk=()=>({hidden:false,style:{},events:{},addEventListener(k,fn){this.events[k]=fn},fire(k,e={}){this.events[k]?.(e)},contains(t){return t===this||t===flip||t===rotate}});
+const overlay=mk(),flip=mk(),rotate=mk(),canvas=mk(),stageEl=mk(),window=mk();
+stageEl.getBoundingClientRect=()=>({left:0,top:0,right:1000,bottom:700});
+let desktopInput=true,guideStep='turn',guideJumperId='jumper',deckOnTable=true,deckLoading=false,pointerDownOnCanvas=false,openTray=null,meaningState='hidden',tableDrawer={isOpen:false};
+const desktopHoverMedia={matches:true,addEventListener(){}},CARD_ZONES={ON_TABLE:'on-table'},CARD_W=1,CARD_H=2;
+const document={getElementById:id=>({'desktop-card-controls':overlay,'desktop-card-flip':flip,'desktop-card-rotate':rotate}[id]),body:{classList:{contains:()=>false}}};
+const settingsPopover={hidden:true},helpPopover={hidden:true},readingBackdrop={hidden:true};
+const cards=new Map([['jumper',{zone:'on-table'}],['other',{zone:'on-table'}],['deck',{zone:'deck'}]]);
+const sim={bodies:new Map([['jumper',{x:0,y:0,z:0,rz:0}],['other',{x:2,y:0,z:0,rz:0}]]),isInHand:false,isInspectingCard:false};
+const model={getCard:id=>cards.get(id),heldCardId:null};
+let hit=null;
+const renderer={projectWorldToScreen:(x,y)=>({x:400+x*100,y:350+y*100}),hitTestCard:()=>hit};
+const calls=[],actions={flipCard:id=>calls.push(['flip',id]),rotateCard:(id,d)=>calls.push(['rotate',id,d])};
+function updateOnboardingUi(){}
+const snippet=source.slice(source.indexOf('  const desktopCardControls ='),source.indexOf('  gestures = new DeckGestureController'));
+const {updateDesktopCardControls}=eval('(()=>{'+snippet+';return {updateDesktopCardControls}})()');
+updateDesktopCardControls();
+assert(!overlay.hidden && !flip.hidden && rotate.hidden,'desktop teaches flip without hover');
+flip.fire('click');rotate.fire('click');
+assert(calls.length===1&&calls[0][1]==='jumper','real flip action only');
+guideStep='unreverse';updateDesktopCardControls();
+assert(flip.hidden&&!rotate.hidden,'desktop teaches rotate');
+rotate.fire('click'); assert(calls[1][0]==='rotate'&&calls[1][2]===Math.PI,'actual 180 degree rotate');
+guideStep='meaning';updateDesktopCardControls();assert(overlay.hidden,'hide during other lessons');
+guideStep='done';updateDesktopCardControls();assert(overlay.hidden,'no hover no controls');
+hit={card:cards.get('other'),cardId:'other'};
+stageEl.fire('pointermove',{pointerType:'mouse',buttons:0,target:canvas,clientX:600,clientY:350});
+assert(!overlay.hidden&&!flip.hidden&&!rotate.hidden,'hovered table card exposes both actions');
+flip.fire('click');assert(calls[2][1]==='other','correct hovered card');
+hit=null;stageEl.fire('pointermove',{pointerType:'mouse',buttons:0,target:canvas,clientX:662,clientY:350});assert(!overlay.hidden,'cross gap toward buttons');
+stageEl.fire('pointermove',{pointerType:'mouse',buttons:0,target:canvas,clientX:900,clientY:600});assert(overlay.hidden,'leaving hides controls');
+guideStep='turn';tableDrawer.isOpen=true;updateDesktopCardControls();assert(overlay.hidden,'drawer suppresses controls');
+tableDrawer.isOpen=false;desktopHoverMedia.matches=false;updateDesktopCardControls();assert(overlay.hidden,'touch device never sees controls');
+assert(source.includes('Start on the card, then swipe quickly left or right'),'touch guide starts on card');
+const lock=source.slice(source.indexOf('  function guideLocksDrawer()'),source.indexOf('  function updateOnboardingUi()'));
+const guideLocksDrawer=eval('('+lock.trim()+')');
+desktopHoverMedia.matches=true;
+for(const step of ['start','turn','unreverse','arrange-card','arrange-deck','tour']){guideStep=step;assert(guideLocksDrawer(),'drawer locked during '+step)}
+guideStep='done';assert(!guideLocksDrawer(),'completion restores drawer');
+guideStep='start';deckOnTable=false;assert(!guideLocksDrawer(),'empty table not blocked');
+console.log('PASS: desktop tutorial actions, hover, mouse/touch isolation, drawer suppression and guide drawer lock.');

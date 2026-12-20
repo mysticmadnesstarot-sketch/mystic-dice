@@ -15,7 +15,7 @@ assert(!initial('?set=tarot').deckOnTable,'dice deep link preserved');
 assert(initial('?deck=rws-1909').requestedDeckId==='rws-1909','deck link preserved');
 assert(!initial('',{state:'{"deckId":null}',mm_table_tools_v1:'{"live":null}'}).deckOnTable,'returning empty table preserved');
 assert(initial('',{state:'{"deckId":"rws-1909"}',mm_table_tools_v1:'{"live":"rws-1909"}'},'done').requestedDeckId==='rws-1909','returning deck unchanged');
-let guideStep='setcard', timerId=0, timers=new Map(), opens=0, closes=0, advances=0, finished=0;
+let desktopInput=false, guideStep='setcard', timerId=0, timers=new Map(), opens=0, closes=0, advances=0, finished=0;
 const setTimeout=(cb,ms)=>{const id=++timerId;timers.set(id,{cb,ms});return id};
 const clearTimeout=id=>timers.delete(id);
 const tick=()=>{const [id,v]=timers.entries().next().value;timers.delete(id);v.cb();return v.ms};
