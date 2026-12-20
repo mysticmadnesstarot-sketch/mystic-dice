@@ -1534,13 +1534,8 @@ export class DeckGestureController {
           this.actions.onStateChange('Placed card on reading surface');
         }
       } else if (g.travelPx <= 14) {
-        const card = this.model.getCard(g.cardId);
-        // During guided Turn step, tapping a face-down card forgivingly flips it face-up
-        if (card && !card.faceUp && this.actions.isForgivingTurnStep && this.actions.isForgivingTurnStep()) {
-          this.actions.flipCard(g.cardId, 1);
-        } else {
-          this.actions.inspectCard(g.cardId);
-        }
+        // A tap always requests inspection. The guide gates it until the real sideways flick succeeds.
+        this.actions.inspectCard(g.cardId);
       }
       return;
     }

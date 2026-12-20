@@ -7,7 +7,7 @@ import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
 import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=76';
 import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=82';
-import { DeckGestureController } from './input/gesture-controller.js?v=82';
+import { DeckGestureController } from './input/gesture-controller.js?v=83';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=127';
@@ -821,7 +821,7 @@ async function initTarotCards() {
       scene = null;
       anchor = 'deck';
     } else if (guideStep === 'turn') {
-      line1 = 'Swipe the card sideways to flip it over.';
+      line1 = 'Swipe quickly left or right to flip the card.';
       line2 = '';
       scene = 'swipe-card';
       anchor = 'tableCard';
@@ -1149,10 +1149,6 @@ async function initTarotCards() {
 
     isForgivingDrawStep() {
       return guideStep === 'draw';
-    },
-
-    isForgivingTurnStep() {
-      return guideStep === 'turn';
     },
 
     onShuffleGestureEnd() {
