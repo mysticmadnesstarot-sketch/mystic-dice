@@ -1,4 +1,5 @@
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=2';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 export const TAP_SLOP = 8;
@@ -73,19 +74,35 @@ export class DrawerPreview {
     this.hapticTimer = null;
   }
 
-  prepare(id) {
+  // Keep the exact same curated fan, but request only the faces it uses.
+  // Background warming is page-scoped and never warms the dice renderer.
+  warm(ids) {
+    if (globalThis.navigator?.connection?.saveData) return;
+    for (const id of ids) {
+      if (DRAWER_PREVIEWS[id]) this.prepare(id, true);
+    }
+  }
+
+  prepare(id, background = false) {
     if (BOX_LABELS[id]) return { box: true, label: BOX_LABELS[id], art: this.getBoxArt(id) };
     const data = DRAWER_PREVIEWS[id];
     if (!data) return null;
     if (!this.cache.has(id)) {
-      this.cache.set(id, data.faces.map(src => {
+      const images = (data.tiles ? [0, 1, 2, 3] : [2, 4, 0]).map(index => {
         const img = new Image();
         img.decoding = 'async';
         img.draggable = false;
         img.alt = '';
-        img.src = src;
+        img.fetchPriority = background ? 'low' : 'high';
+        const src = data.faces[index];
+        img.src = PREVIEW_ASSETS[src] || src;
+        // Warm decoded pixels as well as the HTTP cache. Retain the image for repeat taps.
+        img.decode?.().catch(() => {});
         return img;
-      }));
+      });
+      this.cache.set(id, images);
+    } else if (!background) {
+      for (const img of this.cache.get(id)) img.fetchPriority = 'high';
     }
     return data;
   }
@@ -116,7 +133,6 @@ export class DrawerPreview {
     const images = this.cache.get(id);
     // Put the signature card on top in the centre; the two other faces
     // sample different parts of the existing curated list.
-    const indices = data.tiles ? [0, 1, 2, 3] : [2, 4, 0];
     l.poses.forEach((p, i) => {
       const card = document.createElement('div');
       card.className = 'drawer-face-preview-card';
@@ -132,7 +148,7 @@ export class DrawerPreview {
         rear.className = 'drawer-face-preview-side is-back';
         flip.appendChild(rear);
       }
-      const face = images[indices[i]].cloneNode(false);
+      const face = images[i].cloneNode(false);
       face.className = 'drawer-face-preview-side is-front';
       flip.appendChild(face);
       card.appendChild(flip);

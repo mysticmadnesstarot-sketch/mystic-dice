@@ -3,6 +3,9 @@
 import { TableDrawerController } from '../../public/table/drawer.js';
 import { DrawerPreview, previewLayout, boxPreviewLayout } from '../../public/table/drawer-preview.js';
 import { DRAWER_PREVIEWS } from '../../public/table/drawer-preview-data.js';
+import { PREVIEW_ASSETS } from '../../public/table/drawer-preview-assets.js';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 function assert(condition, label) { if (!condition) throw new Error(label); }
 class Target {
@@ -232,3 +235,34 @@ for (const [width,height] of [[320,568],[390,844],[430,860],[844,390],[1024,768]
   }
 }
 console.log('PASS: gesture scenarios; every preview set, 5 viewports, 5 cubby positions; cubby-centered 125% scale, 3D sides, label/year, restored back; flip timing.');
+
+// Only displayed faces are requested, warm uses low priority, and repeat taps reuse them.
+{
+  const requests = [];
+  globalThis.Image = class {
+    set src(url) { requests.push(url); this.url = url; }
+    decode() { return Promise.resolve(); }
+  };
+  const p = new DrawerPreview();
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { connection: { saveData: true } } });
+  p.warm(['rws-1909']);
+  assert(requests.length === 0, 'no background warming on data saver');
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {} });
+  p.warm(['rws-1909', 'arcane']);
+  assert(requests.length === 3, 'warm only three displayed faces; no dice requests');
+  assert(p.cache.get('rws-1909').every(i => i.fetchPriority === 'low'), 'background low priority');
+  p.prepare('rws-1909');
+  assert(requests.length === 3 && p.cache.get('rws-1909').every(i => i.fetchPriority === 'high'), 'tap reuses and promotes requests');
+  p.prepare('celestial-tiles');
+  assert(requests.length === 7, 'four tile faces, no unseen fifth face');
+  for (const [id, data] of Object.entries(DRAWER_PREVIEWS)) {
+    for (const index of data.tiles ? [0,1,2,3] : [2,4,0]) {
+      const url = PREVIEW_ASSETS[data.faces[index]];
+      assert(url?.startsWith('/table/previews/'), id + ' has a derivative for each displayed face');
+      const bytes = readFileSync(new URL('../../public' + url, import.meta.url));
+      const hash = createHash('sha256').update(bytes).digest('hex').slice(0,16);
+      assert(url.endsWith('.' + hash + '.webp'), id + ' immutable URL matches asset bytes');
+    }
+  }
+}
+console.log('PASS: preview-only requests, priorities, data saver, immutable asset integrity.');
