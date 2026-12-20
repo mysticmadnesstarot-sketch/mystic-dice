@@ -15,14 +15,14 @@ assert(!initial('?set=tarot').deckOnTable,'dice deep link preserved');
 assert(initial('?deck=rws-1909').requestedDeckId==='rws-1909','deck link preserved');
 assert(!initial('',{state:'{"deckId":null}',mm_table_tools_v1:'{"live":null}'}).deckOnTable,'returning empty table preserved');
 assert(initial('',{state:'{"deckId":"rws-1909"}',mm_table_tools_v1:'{"live":"rws-1909"}'},'done').requestedDeckId==='rws-1909','returning deck unchanged');
-let desktopInput=false, guideStep='setcard', timerId=0, timers=new Map(), opens=0, closes=0, advances=0, finished=0;
+let desktopInput=false, guideStep='setcard', guideReady=false, timerId=0, timers=new Map(), opens=0, closes=0, advances=0, finished=0;
 const setTimeout=(cb,ms)=>{const id=++timerId;timers.set(id,{cb,ms});return id};
 const clearTimeout=id=>timers.delete(id);
 const tick=()=>{const [id,v]=timers.entries().next().value;timers.delete(id);v.cb();return v.ms};
 const cls=()=>{const classes=new Set();return {add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k)}};
 const node=()=>({style:{},inert:false,classList:cls(),getBoundingClientRect:()=>({left:20,top:10,width:100,height:25,bottom:35}),addEventListener(){},contains(target){return target===this},focus(){this.focused=true}});
-const label=node(), ring=node(), hand=node(), skip=node();
-const overlay={...node(),querySelector:s=>({'.tour-ring':ring,'.tour-hand':hand,'.tour-label':label,'.tour-skip':skip}[s])};
+const label=node(), ring=node(), hand=node(), skip=node(), next=node(), nav={contains:target=>target===skip||target===next};
+const overlay={...node(),querySelector:s=>({'.tour-ring':ring,'.tour-hand':hand,'.tour-label':label,'.tour-skip':skip,'.tour-next':next,'.tour-navigation':nav}[s])};
 const header=node(),stageEl=node(),drawerEl={...node(),offsetHeight:360},alreadyInert={...node(),inert:true};
 const document={querySelector:()=>node(),createElement:()=>overlay,activeElement:header,body:{children:[header,stageEl,drawerEl,alreadyInert],appendChild(el){this.children.push(el)}}};
 const listeners=new Map();
@@ -40,13 +40,16 @@ const {startGuideTour, stopGuideTour, isHidden} = eval('(()=>{' + tour + ';retur
 startGuideTour();
 assert(header.inert && stageEl.inert && drawerEl.inert && skip.focused && overlay.classList.contains('is-final-locked'),'lock starts at settings callout');
 assert(blocked('pointerdown',header) && blocked('click',header) && blocked('keydown',header,'g'),'settings/table taps and shortcuts blocked');
-assert(!blocked('click',skip) && !blocked('keydown',skip,'Enter'),'Skip remains accessible');
+assert(!blocked('click',skip) && !blocked('keydown',skip,'Enter') && !blocked('click',next),'navigation remains accessible');
+assert(next.disabled,'Next waits for drawer demonstration');
 tick();
 assert(!tableDrawer.isOpen && drawerEl.inert,'pointer calls out drawer before opening, still locked');
 assert(tick()===950 && tableDrawer.isOpen && tableDrawer.drawerEl.inert,'drawer automatically opens, interaction locked');
 assert(tick()===1600 && tableDrawer.isOpen && advances===1,'carousel advances while open');
 assert(tick()===2400 && !tableDrawer.isOpen && tableDrawer.drawerEl.inert,'drawer closes but controls remain locked until completion');
-assert(tick()===550 && guideStep==='arrange-card' && finished===0 && isHidden() && !timers.size,'drawer returns to hands-on card lesson');
+assert(guideStep==='tour' && !next.disabled && finished===0 && !isHidden() && !timers.size,'drawer waits for explicit Next');
+next.onclick();
+assert(guideStep==='arrange-card' && isHidden(),'Next returns to hands-on card lesson');
 startGuideTour(true);
 assert(label.style.opacity==='0' && ring.style.opacity==='1','first control circled without text');
 assert(header.inert && blocked('click',header),'menu tour blocks accidental taps');
@@ -59,7 +62,9 @@ assert(menuEvents.join(',')==='spreads,,actions,,gather,','menus shown once in o
 assert(label.textContent==='Press and hold these buttons for more options.' && label.style.opacity==='1' && ring.style.opacity==='0','tip follows all menus');
 assert(tick()===2400 && finished===0 && label.textContent==='That’s everything. Enjoy your reading.' && label.style.top==='45%','centered farewell');
 assert(header.inert && blocked('click',header),'farewell remains locked until completion');
-assert(tick()===2200 && finished===1 && isHidden() && !timers.size,'guide completes');
+assert(!next.disabled && next.textContent==='Finish' && !timers.size && finished===0,'farewell waits for explicit Finish');
+next.onclick();
+assert(finished===1 && isHidden() && !timers.size,'guide completes on Finish');
 assert(!header.inert && !stageEl.inert && !drawerEl.inert && alreadyInert.inert && !listeners.size,'completion restores original control availability');
 startGuideTour(); for(let i=0;i<2;i++) tick(); finishGuide();
 assert(!tableDrawer.isOpen && !tableDrawer.drawerEl.inert && !timers.size,'skip while drawer is open cleans up');
@@ -80,7 +85,7 @@ console.log('PASS: first visit, returning state, explicit links, timed reveal, a
 
 // Exercise the real app action callbacks in isolation; no substitute tutorial-only drag.
 {
-  let guideStep='arrange-card', guideJumperId='jumper', guideDeckMoveStart=null, finalCalls=0;
+  let guideStep='arrange-card', guideJumperId='jumper', guideDeckMoveStart=null, ready=false;
   let home={x:0,y:0}, carried=false;
   const stageEl={classList:{contains:()=>guideStep!=='done'}};
   const bodies=new Map([['jumper',{tableX:0,tableY:0}]]);
@@ -91,7 +96,7 @@ console.log('PASS: first visit, returning state, explicit links, timed reveal, a
   const activeDeckId='deck',clampToCloth=(_,x,y)=>({x,y});
   const putAwayTool=()=>{throw Error('Must not put away tutorial deck')};
   const updateHud=()=>{},updateOnboardingUi=()=>{},saveTools=()=>{};
-  const startGuideTour=final=>{assert(final,'finish call should spotlight bottom controls');finalCalls++};
+  const markGuideReady=()=>{ready=true};
   const methods=source.slice(source.indexOf('    beginDeckMove(clientX'),source.indexOf('    onDeckDrawerDragMove('));
   const callbacks=eval('({'+methods+'})');
   assert(callbacks.canMoveTableCard('jumper')&&!callbacks.canMoveTableCard('other')&&!callbacks.canReturnTableCard(),'only lesson card draggable, return disabled');
@@ -99,14 +104,49 @@ console.log('PASS: first visit, returning state, explicit links, timed reveal, a
   assert(guideStep==='arrange-card','no movement does not count');
   bodies.get('jumper').tableX=1;
   callbacks.onTableCardMoved('jumper',0,0);
-  assert(guideStep==='arrange-deck'&&!callbacks.canMoveTableCard('jumper'),'real placed card advances to deck');
+  assert(guideStep==='arrange-card'&&ready,'real placed card waits for Next');
+  guideStep='arrange-deck';ready=false;
   callbacks.beginDeckMove(100,100);callbacks.endDeckMove(101,101);
-  assert(!finalCalls&&!carried&&home.x===0,'hold without moving does not count');
+  assert(!ready&&!carried&&home.x===0,'hold without moving does not count');
   callbacks.beginDeckMove(100,100);callbacks.endDeckMove(100,0);
-  assert(!finalCalls&&!carried&&home.x===0,'put-away zone does not count');
+  assert(!ready&&!carried&&home.x===0,'put-away zone does not count');
   callbacks.beginDeckMove(100,100);callbacks.moveDeck(180,180);callbacks.endDeckMove(180,180);
-  assert(finalCalls===1&&!carried&&home.x===1.8,'placed deck opens closing spotlight');
+  assert(ready&&!carried&&home.x===1.8,'placed deck waits for Next before closing spotlight');
   guideStep='done';
   assert(callbacks.canReturnTableCard()&&callbacks.canMoveTableCard('other'),'normal gestures restored');
   console.log('PASS: real arrangement callbacks, movement thresholds, no put-away, normal gestures restored');
+}
+
+// Real Next controller: every step is independently traversable with or without a gesture.
+{
+  let guideStep='pickup',guideReady=false,guideJumperId=null,guideStrokes=0,pointerDownOnCanvas=false;
+  let mode='table',card=null,inspected=null,tour=null,updates=0,draws=0,flips=0,rotates=0;
+  const model={
+    jumperAirIds:[],getCard:()=>card,shuffleDeck(){},
+    drawTopCard(){draws++;return card={id:'jumper',faceUp:false,reversed:false,tableRotation:0}},
+    flipCard(){flips++;card.faceUp=!card.faceUp},
+    rotateCard(){rotates++;card.reversed=false}
+  };
+  const sim={get isInHand(){return mode==='in-hand'},get isInspectingCard(){return inspected!==null},
+    setViewMode(v){mode=v},placeDrawnCard(){},triggerFlipAnimation(){},triggerTableSpinAnimation(){},setInspectedCard(id){inspected=id}};
+  const clearGuideTimers=()=>{},updateOnboardingUi=()=>{},updateHud=()=>updates++,closeCardMeaning=()=>{};
+  const finishGuide=()=>{throw Error('unexpected finish')},startGuideTour=final=>{tour=final?'menus':'drawer';guideStep='tour'};
+  const code=source.slice(source.indexOf('  function markGuideReady()'),source.indexOf('  function finishGuide()'));
+  const {advanceGuide,guideWatch}=eval('(()=>{'+code+';return {advanceGuide,guideWatch}})()');
+  mode='in-hand';guideWatch();
+  assert(guideStep==='pickup'&&guideReady,'gesture completion waits');
+  advanceGuide();assert(guideStep==='shuffle'&&!guideReady,'Next starts shuffle');
+  advanceGuide();assert(guideStep==='setdown'&&draws===1&&card.reversed,'skipping shuffle creates one reversed learning card');
+  advanceGuide();assert(guideStep==='turn'&&mode==='table','Next sets deck down');
+  advanceGuide();assert(guideStep==='unreverse'&&flips===1,'Next reveals card');
+  advanceGuide();assert(guideStep==='meaning'&&rotates===1,'Next turns upright');
+  advanceGuide();assert(guideStep==='setcard'&&inspected==='jumper','Next opens meaning');
+  advanceGuide();assert(tour==='drawer'&&inspected===null,'Next closes meaning and begins drawer');
+  guideStep='arrange-card';advanceGuide();assert(guideStep==='arrange-deck','Next may skip card movement');
+  guideStep='arrange-deck';advanceGuide();assert(tour==='menus','Next demonstrates menus');
+  guideStep='shuffle';model.jumperAirIds=['jumper'];advanceGuide();
+  assert(guideStep==='shuffle'&&draws===1,'cannot advance while jumper is airborne');
+  model.jumperAirIds=[];pointerDownOnCanvas=true;advanceGuide();
+  assert(guideStep==='shuffle','cannot advance during active gesture');
+  console.log('PASS: reader-paced progression, skip-safe table state, airborne and pointer guards');
 }
