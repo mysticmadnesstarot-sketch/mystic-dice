@@ -164,11 +164,13 @@ export class DeckPhysicsSim {
 
     const dm = deckModel && deckModel.manifest && deckModel.manifest.dimensionsMm;
     if (dm && Number(dm.width) && Number(dm.height)) {
-      this.cardH = Math.max(2.2, Number(dm.height) * 0.02);
+      this.cardH = Number(dm.thickness) >= 1.5 ? Number(dm.height) * 0.02 : Math.max(2.2, Number(dm.height) * 0.02);
       this.cardW = this.cardH * (Number(dm.width) / Number(dm.height));
+      this.cardT = Number(dm.thickness) >= 1.5 ? Number(dm.thickness) * 0.02 : 0.0115;
     } else {
       this.cardW = CARD_W;
       this.cardH = CARD_H;
+      this.cardT = CARD_T;
     }
     this.customDeckHome = null;
 

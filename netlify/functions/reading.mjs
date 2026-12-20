@@ -224,7 +224,17 @@ export default async (req, context) => {
   if (!c.sections.length) return new Response('', { status: 400 });
   const key = Netlify.env.get('ANTHROPIC_API_KEY');
   if (key && a.used < a.limit) {
+    let reserved = false, count = a.used + 1;
     try {
+      // D1 reserves atomically before calling the paid provider; no lost result on a counter write.
+      if (store.reserve) {
+        count = await store.reserve(k, a.used, a.limit);
+        if (count === null) {
+          a = await allowance(store, k);
+          return json({ mode: 'library', reason: 'limit', ...publicAllowance(a), reading: c.set === 'cards' ? null : libraryReading(c) });
+        }
+        reserved = true;
+      }
       let reading;
       try { reading = await aiReading(c, key); } catch (err) {
         // Retrying a bad key, invalid model, or exhausted upstream balance won't help.
@@ -232,10 +242,14 @@ export default async (req, context) => {
         if (err.status && err.status < 500) throw err;
         reading = await aiReading(c, key);
       }
-      await store.set(k, String(a.used + 1));
-      const left = Math.max(0, a.limit - a.used - 1);
+      if (!reserved) await store.set(k, String(count));
+      const left = Math.max(0, a.limit - count);
       return json({ mode: 'ai', limit: a.limit, left, bonusEligible: !a.claimed && left === 0, reading });
     } catch (err) {
+      if (reserved) {
+        try { await store.refund(k); a = await allowance(store, k); }
+        catch { console.warn('reading_failed', 'counter_refund_failed'); }
+      }
       // Privacy-safe diagnostics: never log questions, cards, credentials, or upstream bodies.
       console.warn('reading_failed', err.status ? 'upstream_http_' + err.status : err.format ? 'invalid_response' : 'request_or_storage_failure');
     }
