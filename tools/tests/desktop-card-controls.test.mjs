@@ -4,7 +4,7 @@ function assert(c,m){if(!c)throw Error(m)}
 const mk=()=>({hidden:false,style:{},events:{},addEventListener(k,fn){this.events[k]=fn},fire(k,e={}){this.events[k]?.(e)},contains(t){return t===this||t===flip||t===rotate}});
 const overlay=mk(),flip=mk(),rotate=mk(),canvas=mk(),stageEl=mk(),window=mk();
 stageEl.getBoundingClientRect=()=>({left:0,top:0,right:1000,bottom:700});
-let desktopInput=true,guideReady=false,guideStep='turn',guideJumperId='jumper',deckOnTable=true,deckLoading=false,pointerDownOnCanvas=false,openTray=null,meaningState='hidden',tableDrawer={isOpen:false};
+let desktopInput=true,guideStep='turn',guideJumperId='jumper',deckOnTable=true,deckLoading=false,pointerDownOnCanvas=false,openTray=null,meaningState='hidden',tableDrawer={isOpen:false};
 const desktopHoverMedia={matches:true,addEventListener(){}},CARD_ZONES={ON_TABLE:'on-table'},CARD_W=1,CARD_H=2;
 const document={getElementById:id=>({'desktop-card-controls':overlay,'desktop-card-flip':flip,'desktop-card-rotate':rotate}[id]),body:{classList:{contains:()=>false}}};
 const settingsPopover={hidden:true},helpPopover={hidden:true},readingBackdrop={hidden:true};
