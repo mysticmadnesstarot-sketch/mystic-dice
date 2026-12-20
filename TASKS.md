@@ -3,7 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
-- done 12-19 (ChatGPT) — Drawer previews use 44 content-hashed, display-sized WebPs (0.90 MB vs 4.29 MB original requests), visible-page low-priority warm/decode, immutable caching; gesture and carousel tests pass. Dev verification in progress.
+- done 12-19 (ChatGPT) — Drawer previews use 44 content-hashed, display-sized WebPs (0.90 MB vs 4.29 MB original requests), visible-page low-priority warm/decode, immutable caching; gesture and carousel tests pass. Verified on test-preview: both carousel pages load derivatives, exact asset bytes and immutable headers. No production push.
 - done 12-19 (ChatGPT) — Documented signature tabletop-to-sky camera transition for ritual release, lanterns and celestial moments; accessible/skip/private equivalents. Docs only.
 - done 12-19 (ChatGPT) — Documented private-save-first intentions, post-save optional anonymous sharing, communal lantern/seasonal scenes and trust safeguards in PRODUCT-VISION.md; no implementation.
 - done 12-19 (ChatGPT) — Community through practice, shareable spreads, opt-in blind/asynchronous peer readings, reflective resonance feedback and future professional readers added to PRODUCT-VISION.md. Documentation only.
