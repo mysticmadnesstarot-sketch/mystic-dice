@@ -66,3 +66,5 @@ One line each. Claim with your name + date before starting. Status: todo / doing
 - done 12-17 — Pocket deck (poker size, linen glints) is the default; per-deck card size; overlap/bridge/return-to-deck clipping fixes; shop carousel; card loader.
 - done 12-17 — Stats: visits, casts, draws, readings, shop clicks by product, sources (qr), new vs returning, minutes per visit → `/stats.html`.
 - done 12-17 — Photo: first free without email, email asked after; 10/day server cap; locked button with reason + return time.
+
+- doing (Matthew, Dec 19) — **Google Play**: divinary.app live and canonical; Search Console Domain property verified, sitemap submitted. Next: Play developer account as Organization (owner hello@mysticmadnesstarot.com as a Google account), needs MMTC's D-U-N-S (check dnb.com lookup; free request if none) + WA business license as the document. Org accounts skip the 12-tester/14-day test. Then Claude builds the TWA wrapper (PWABuilder) + /.well-known/assetlinks.json, store listing, privacy policy page.
