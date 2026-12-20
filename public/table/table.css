@@ -717,7 +717,7 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 .guide-lock .top-bar { visibility: hidden !important; }
 #guide-skip {
   position: absolute;
-  right: 14px;
+  left: 14px;
   top: 14px;
   z-index: 25;
   min-height: 34px;
@@ -754,10 +754,19 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 }
 #guide-tour .tour-hand.tap { animation: tourTap 0.9s ease 0.45s 2; }
 @keyframes tourTap { 40% { transform: translateY(-8px) scale(0.92); } 60% { transform: translateY(0) scale(0.86); } }
-#guide-tour .tour-label {
+#guide-tour .tour-tip {
   position: fixed;
   transform: translateX(-50%);
+  width: max-content;
   max-width: min(300px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: left 0.45s, top 0.45s, opacity 0.3s;
+}
+#guide-tour .tour-label {
+  max-width: 100%;
   padding: 10px 16px;
   border-radius: 16px;
   text-align: center;
@@ -765,7 +774,6 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   font: 600 15px/1.3 Figtree, system-ui, sans-serif;
   background: rgba(20, 16, 28, 0.82);
   box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.5);
-  transition: left 0.45s, top 0.45s;
 }
 #guide-tour .tour-skip {
   position: fixed;
@@ -1139,14 +1147,9 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 
 /* A brief, automatic drawer demonstration keeps the original reading intact. */
 #guide-tour.is-final-locked { pointer-events: auto; touch-action: none; z-index: 1200; }
-#guide-tour.is-drawer-demo .tour-skip {
-  left: auto;
-  right: 14px;
-  top: calc(10px + env(safe-area-inset-top));
-}
 @media (prefers-reduced-motion: reduce) {
   .tool-drawer, .drawer-scrim { transition: none; }
-  #guide-tour .tour-ring, #guide-tour .tour-hand, #guide-tour .tour-label { transition: none; }
+  #guide-tour .tour-ring, #guide-tour .tour-hand, #guide-tour .tour-tip { transition: none; }
 }
 
 
@@ -1211,18 +1214,9 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !important; }
 
 /* Explicit navigation for informational onboarding stops only. */
-#guide-tour .tour-navigation {
-  position: fixed;
-  right: 14px;
-  top: calc(64px + env(safe-area-inset-top));
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  pointer-events: auto;
-}
-#guide-tour .tour-navigation .tour-skip,
+#guide-tour .tour-skip,
 #guide-tour .tour-next {
-  position: static;
+  pointer-events: auto;
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid rgba(255,255,255,.18);
@@ -1238,6 +1232,19 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
   background: rgba(255,255,255,.92);
   color: #211b29;
 }
-#guide-tour .tour-next:disabled { visibility: hidden; cursor: default; }
-#guide-tour.is-drawer-demo .tour-navigation { top: calc(10px + env(safe-area-inset-top)); }
-#guide-tour.is-drawer-demo .tour-skip { position: static; }
+#guide-tour .tour-next:disabled { display: none; }
+
+/* The reading action joins the existing bottom row when a spread is ready. */
+.fab-slot-read[hidden], .fab-read[hidden] { display: none; }
+.fab-cluster.has-reading {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 440px;
+}
+.fab-read.is-ready {
+  background: var(--glass-bg-active);
+  box-shadow: var(--glass-rim-glow);
+  color: #fff;
+}
+@media (max-width: 480px) {
+  .fab-cluster.has-reading { max-width: 390px; }
+}

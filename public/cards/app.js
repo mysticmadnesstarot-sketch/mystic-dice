@@ -29,7 +29,7 @@ async function initTarotCards() {
   const deckSelect = document.getElementById('deck-select');
   const spreadCounterEl = document.getElementById('spread-counter');
   const btnRead = document.getElementById('btn-read');
-  const btnReadLabel = document.getElementById('btn-read-label');
+  const fabSlotRead = document.getElementById('fab-slot-read');
   const intensityFill = document.getElementById('intensity-fill');
   const shuffleCueEl = document.getElementById('shuffle-cue');
   const auroraFrameEl = document.getElementById('aurora-frame');
@@ -297,13 +297,13 @@ async function initTarotCards() {
   let tourPreviousFocus = null;
   const tourBlockedEvents = ['pointerdown', 'click', 'keydown', 'wheel', 'contextmenu'];
   function guardTourInput(e) {
-    const nav = tourEl.querySelector('.tour-navigation');
+    const isNavigation = ['.tour-skip', '.tour-next'].some(sel => tourEl.querySelector(sel).contains(e.target));
     if (e.type === 'keydown') {
-      if (e.key === 'Tab' || (nav.contains(e.target) && ['Enter', ' '].includes(e.key))) return;
+      if (e.key === 'Tab' || (isNavigation && ['Enter', ' '].includes(e.key))) return;
       // Don't hijack browser shortcuts; just keep them away from app handlers.
       if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault();
     } else {
-      if (nav.contains(e.target) && ['pointerdown', 'click'].includes(e.type)) return;
+      if (isNavigation && ['pointerdown', 'click'].includes(e.type)) return;
       e.preventDefault();
     }
     e.stopImmediatePropagation();
@@ -365,8 +365,8 @@ async function initTarotCards() {
       tourEl.innerHTML =
         '<div class="tour-ring"></div>' +
         '<svg class="tour-hand" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 8v24c0 2-3 3-4 1l-4-5c-2-2-6 0-4 3l9 13c2 3 5 5 9 5h8c5 0 8-4 8-9V30c0-3-3-4-5-3v-1c0-3-4-4-6-2v-1c0-3-4-4-6-2V8c0-4-5-4-5 0z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>' +
-        '<div class="tour-label" role="status"></div>' +
-        '<div class="tour-navigation"><button type="button" class="tour-skip">Skip guide</button><button type="button" class="tour-next">Next</button></div>';
+        '<button type="button" class="tour-skip">Skip guide</button>' +
+        '<div class="tour-tip"><div class="tour-label" role="status"></div><button type="button" class="tour-next">Next</button></div>';
       document.body.appendChild(tourEl);
       tourEl.querySelector('.tour-skip').addEventListener('click', finishGuide);
     }
@@ -387,6 +387,7 @@ async function initTarotCards() {
     const ring = tourEl.querySelector('.tour-ring');
     const hand = tourEl.querySelector('.tour-hand');
     const label = tourEl.querySelector('.tour-label');
+    const tip = tourEl.querySelector('.tour-tip');
     let i = 0;
     const show = () => {
       if (guideStep !== 'tour') return;
@@ -394,13 +395,13 @@ async function initTarotCards() {
         if (final) {
           // The controls callout is the last lesson, not the farewell.
           lockTourControls();
-          label.style.opacity = '1';
+          tip.style.opacity = '1';
           label.textContent = 'Press and hold these buttons for more options.';
           ring.style.opacity = '0';
           hand.style.opacity = '0';
-          label.style.left = '50%';
-          label.style.top = '45%';
-          label.style.transform = 'translate(-50%, -50%)';
+          tip.style.left = '50%';
+          tip.style.top = '45%';
+          tip.style.transform = 'translate(-50%, -50%)';
           waitForNext(() => {
             label.textContent = 'That’s everything. Enjoy your reading.';
             waitForNext(finishGuide, 'Finish');
@@ -408,9 +409,9 @@ async function initTarotCards() {
         } else {
           ring.style.opacity = '0';
           hand.style.opacity = '0';
-          label.style.left = '50%';
-          label.style.top = '45%';
-          label.style.transform = 'translate(-50%, -50%)';
+          tip.style.left = '50%';
+          tip.style.top = '45%';
+          tip.style.transform = 'translate(-50%, -50%)';
           waitForNext(startArrangeGuide);
         }
         return;
@@ -431,12 +432,12 @@ async function initTarotCards() {
       void hand.offsetWidth;
       hand.classList.add('tap');
       label.textContent = text;
-      label.style.opacity = final ? '0' : '1';
+      tip.style.opacity = final ? '0' : '1';
       const below = cy < window.innerHeight * 0.4;
-      label.style.left = Math.min(window.innerWidth - 150, Math.max(150, cx)) + 'px';
+      tip.style.left = Math.min(window.innerWidth - 150, Math.max(150, cx)) + 'px';
       // Labels sit clear of the control: below it near the top of the screen, above it lower down
-      label.style.top = (below ? rc.bottom + 60 : rc.top - 16) + 'px';
-      label.style.transform = below ? 'translateX(-50%)' : 'translate(-50%, -100%)';
+      tip.style.top = (below ? rc.bottom + 60 : rc.top - 16) + 'px';
+      tip.style.transform = below ? 'translateX(-50%)' : 'translate(-50%, -100%)';
       i += 1;
       if (menu) {
         tourTimer = setTimeout(() => {
@@ -459,9 +460,9 @@ async function initTarotCards() {
           ring.style.opacity = '0';
           hand.style.opacity = '0';
           label.textContent = desktopInput ? 'There’s more to explore. Use the arrows or scroll.' : 'There’s more to explore. Swipe the drawer anytime.';
-          label.style.left = '50%';
-          label.style.top = Math.min(window.innerHeight - 76, tableDrawer.drawerEl.offsetHeight + 16) + 'px';
-          label.style.transform = 'translateX(-50%)';
+          tip.style.left = '50%';
+          tip.style.top = Math.min(window.innerHeight - 76, tableDrawer.drawerEl.offsetHeight + 16) + 'px';
+          tip.style.transform = 'translateX(-50%)';
           tourTimer = setTimeout(() => {
             if (guideStep !== 'tour') return;
             tableDrawer.advancePage();
@@ -1017,7 +1018,8 @@ async function initTarotCards() {
       (model.tableIds.length >= 3 || (activeSpreadId !== 'free' && spreadFull));
     btnRead.hidden = !canReadTable;
     btnRead.classList.toggle('is-ready', spreadFull || model.tableIds.length >= 3);
-    btnReadLabel.textContent = 'Read my cards';
+    fabSlotRead.hidden = !canReadTable;
+    fabCluster.classList.toggle('has-reading', canReadTable);
 
     if (!deckOnTable) {
       fabCluster.hidden = true;
