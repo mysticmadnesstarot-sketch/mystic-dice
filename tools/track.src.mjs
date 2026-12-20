@@ -50,10 +50,13 @@ export default async (req) => {
   if (!(await isOwner(req)) && !(want && got === want)) return new Response('Not found', { status: 404 });
   const days = {};
   let cursor;
+  const seen = new Set();
   do {
     const page = await store.list(cursor);
     for (const k of page.keys) {
       if (prefix ? !k.startsWith(prefix) : k.startsWith('preview:')) continue;
+      if (seen.has(k)) continue;
+      seen.add(k);
       const day = k.slice(prefix.length, prefix.length + 10);
       let v; try { v = JSON.parse((await store.get(k)) || 'null'); } catch {}
       if (!v) continue;
