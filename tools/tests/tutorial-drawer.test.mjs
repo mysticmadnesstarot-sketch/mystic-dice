@@ -29,12 +29,13 @@ const listeners=new Map();
 const getComputedStyle=()=>({visibility:'visible'}),window={innerWidth:390,innerHeight:844,addEventListener(type,fn){listeners.set(type,fn)},removeEventListener(type,fn){if(listeners.get(type)===fn)listeners.delete(type)}};
 const blocked=(type,target,key)=>{let stopped=false,prevented=false;listeners.get(type)?.({type,target,key,stopImmediatePropagation(){stopped=true},preventDefault(){prevented=true}});return stopped&&prevented};
 const tableDrawer={drawerEl,isOpen:false,open(){this.isOpen=true;opens++},close(){this.isOpen=false;closes++},advancePage(){assert(this.isOpen,"page changes while open");advances++}};
-function updateOnboardingUi(){} function finishGuide(){guideStep='done';finished++;stopGuideTour()}
-const tour = source.slice(source.indexOf('  let tourTimer = null;'), source.indexOf('  function notifyCardTurnedFaceUpForGuide'));
+const guideJumperId='jumper', model={getCard:id=>({id})};
+function updateHud(){} function updateOnboardingUi(){} function finishGuide(){guideStep='done';finished++;stopGuideTour()}
+const tour = source.slice(source.indexOf('  function startArrangeGuide()'), source.indexOf('  function notifyCardTurnedFaceUpForGuide'));
 // Execute the actual closure with a fake clock and DOM, no WebGL required.
 const {startGuideTour, stopGuideTour, isHidden} = eval('(()=>{' + tour + ';return {startGuideTour, stopGuideTour, isHidden:()=>tourEl.hidden}})()');
 
-startGuideTour(); for(let i=0;i<4;i++) tick();
+startGuideTour();
 assert(header.inert && stageEl.inert && drawerEl.inert && skip.focused && overlay.classList.contains('is-final-locked'),'lock starts at settings callout');
 assert(blocked('pointerdown',header) && blocked('click',header) && blocked('keydown',header,'g'),'settings/table taps and shortcuts blocked');
 assert(!blocked('click',skip) && !blocked('keydown',skip,'Enter'),'Skip remains accessible');
@@ -43,15 +44,54 @@ assert(!tableDrawer.isOpen && drawerEl.inert,'pointer calls out drawer before op
 assert(tick()===950 && tableDrawer.isOpen && tableDrawer.drawerEl.inert,'drawer automatically opens, interaction locked');
 assert(tick()===1600 && tableDrawer.isOpen && advances===1,'carousel advances while open');
 assert(tick()===2400 && !tableDrawer.isOpen && tableDrawer.drawerEl.inert,'drawer closes but controls remain locked until completion');
-assert(tick()===2200 && finished===1 && isHidden() && !timers.size,'guide completes');
+assert(tick()===550 && guideStep==='arrange-card' && finished===0 && isHidden() && !timers.size,'drawer returns to hands-on card lesson');
+startGuideTour(true);
+assert(label.textContent==='There’s a little more to explore, but you’ve got the gist!' && ring.style.opacity==='1' && hand.style.opacity==='0','final bottom-controls spotlight');
+assert(header.inert && blocked('click',header),'closing callout blocks accidental taps');
+assert(tick()===2900 && finished===1 && isHidden() && !timers.size,'guide completes');
 assert(!header.inert && !stageEl.inert && !drawerEl.inert && alreadyInert.inert && !listeners.size,'completion restores original control availability');
-startGuideTour(); for(let i=0;i<6;i++) tick(); finishGuide();
+startGuideTour(); for(let i=0;i<2;i++) tick(); finishGuide();
 assert(!tableDrawer.isOpen && !tableDrawer.drawerEl.inert && !timers.size,'skip while drawer is open cleans up');
 assert(advances===1,'skip before swipe cancels pending page change');
-startGuideTour(); for(let i=0;i<7;i++) tick(); finishGuide();
+startGuideTour(); for(let i=0;i<3;i++) tick(); finishGuide();
 assert(!tableDrawer.isOpen && !tableDrawer.drawerEl.inert && !timers.size && advances===2,'skip after swipe closes cleanly');
-startGuideTour(); for(let i=0;i<5;i++) tick(); finishGuide();
+startGuideTour(); tick(); finishGuide();
 assert(!tableDrawer.isOpen && !timers.size && opens===3 && closes===3,'skip before drawer opens cancels pending reveal');
-startGuideTour(); for(let i=0;i<4;i++) tick(); finishGuide();
+startGuideTour();  finishGuide();
 assert(!header.inert && !drawerEl.inert && alreadyInert.inert && !listeners.size && !timers.size,'skip during settings restores input and removes listeners');
-console.log('PASS: first visit, returning state, explicit links, timed reveal, skip before/during reveal');
+startGuideTour(true); finishGuide();
+assert(!header.inert && !listeners.size && !timers.size && isHidden(),'skip during final spotlight restores input');
+console.log('PASS: first visit, returning state, explicit links, timed reveal, arrangement transition, final spotlight, skip cleanup');
+
+// Exercise the real app action callbacks in isolation; no substitute tutorial-only drag.
+{
+  let guideStep='arrange-card', guideJumperId='jumper', guideDeckMoveStart=null, finalCalls=0;
+  let home={x:0,y:0}, carried=false;
+  const stageEl={classList:{contains:()=>guideStep!=='done'}};
+  const bodies=new Map([['jumper',{tableX:0,tableY:0}]]);
+  const sim={bodies,getDeckHome:()=>({...home}),setDeckHome:(x,y)=>{home={x,y}},setDeckDrawerDrag:active=>{carried=active}};
+  const audio={playDeckPickOrSet(){},playCardLand(){}};
+  const tableDrawer={updatePutAwayDropZone(){},isInPutAwayZone:y=>y<10};
+  const renderer={screenToTable:(x,y)=>({x:x/100,y:y/100})};
+  const activeDeckId='deck',clampToCloth=(_,x,y)=>({x,y});
+  const putAwayTool=()=>{throw Error('Must not put away tutorial deck')};
+  const updateHud=()=>{},updateOnboardingUi=()=>{},saveTools=()=>{};
+  const startGuideTour=final=>{assert(final,'finish call should spotlight bottom controls');finalCalls++};
+  const methods=source.slice(source.indexOf('    beginDeckMove(clientX'),source.indexOf('    onDeckDrawerDragMove('));
+  const callbacks=eval('({'+methods+'})');
+  assert(callbacks.canMoveTableCard('jumper')&&!callbacks.canMoveTableCard('other')&&!callbacks.canReturnTableCard(),'only lesson card draggable, return disabled');
+  callbacks.onTableCardMoved('jumper',0,0);
+  assert(guideStep==='arrange-card','no movement does not count');
+  bodies.get('jumper').tableX=1;
+  callbacks.onTableCardMoved('jumper',0,0);
+  assert(guideStep==='arrange-deck'&&!callbacks.canMoveTableCard('jumper'),'real placed card advances to deck');
+  callbacks.beginDeckMove(100,100);callbacks.endDeckMove(101,101);
+  assert(!finalCalls&&!carried&&home.x===0,'hold without moving does not count');
+  callbacks.beginDeckMove(100,100);callbacks.endDeckMove(100,0);
+  assert(!finalCalls&&!carried&&home.x===0,'put-away zone does not count');
+  callbacks.beginDeckMove(100,100);callbacks.moveDeck(180,180);callbacks.endDeckMove(180,180);
+  assert(finalCalls===1&&!carried&&home.x===1.8,'placed deck opens closing spotlight');
+  guideStep='done';
+  assert(callbacks.canReturnTableCard()&&callbacks.canMoveTableCard('other'),'normal gestures restored');
+  console.log('PASS: real arrangement callbacks, movement thresholds, no put-away, normal gestures restored');
+}
