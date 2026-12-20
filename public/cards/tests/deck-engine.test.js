@@ -322,6 +322,68 @@ export function runDeckEngineTests() {
     assert(Math.abs(sample - 4 * 0.65) < 0.001, 'Stationary second finger must not contribute old movement');
   });
 
+  test('Realistic mobile pointer traces shuffle at 60/120Hz without accidental jumpers', () => {
+    function simulate(hz, amplitude, halfPeriod, twoThumbs = false) {
+      const ctrl = Object.create(DeckGestureController.prototype);
+      let now = 1000, jumps = 0, live = 0, gentle = 0;
+      const tracker = { kind: 'inhand-deck', mode: 'two-hand-shuffle', startX: 40,
+        startY: 100, lastX: 40, lastY: 100, startTs: now, lastTs: now,
+        lastDirX: 0, lastDirY: 0, axisX: 0, axisY: 1,
+        travelPx: 0, reversals: 0, recentReversals: [], recentSamples: [],
+        lastBurstTs: now, lastCheckTs: now, lastDist: 100, lastMidX: 90, lastMidY: 100 };
+      ctrl.activePointers = new Map([[1, { x: 40, y: 100 }]]);
+      if (twoThumbs) ctrl.activePointers.set(2, { x: 140, y: 100 });
+      ctrl.primaryId = 1;
+      ctrl.gesture = twoThumbs ? null : tracker;
+      ctrl.multi = twoThumbs ? tracker : null;
+      ctrl.twoFingerMovedPx = 0;
+      ctrl.canvas = { style: {} };
+      ctrl.model = { setShuffleActive() {} };
+      ctrl.sim = { setLiveScrub() { live++; }, triggerNearSlipPeek() {} };
+      ctrl.actions = { gentleShuffle() { gentle++; }, organicJumper(n) { jumps += n; } };
+      const oldNow = performance.now;
+      const oldRandom = Math.random;
+      try {
+        Object.defineProperty(performance, 'now', { configurable: true, value: () => now });
+        Math.random = () => 0;
+        for (let frame = 1; frame <= hz * 2; frame++) {
+          const t = frame * 1000 / hz;
+          now = 1000 + t;
+          const phase = (t / halfPeriod) % 2;
+          const y = amplitude * (phase <= 1 ? phase : 2 - phase);
+          ctrl._onPointerMove({ pointerId: 1, pointerType: 'touch',
+            clientX: 40, clientY: 100 + y, preventDefault() {} });
+          if (twoThumbs) ctrl._onPointerMove({ pointerId: 2, pointerType: 'touch',
+            clientX: 140, clientY: 100 - y, preventDefault() {} });
+        }
+      } finally {
+        Object.defineProperty(performance, 'now', { configurable: true, value: oldNow });
+        Math.random = oldRandom;
+      }
+      return { jumps, gentle, live, reversals: tracker.reversals };
+    }
+    for (const hz of [60, 120]) {
+      const slow = simulate(hz, 36, 180);
+      assert(slow.live > 0 && slow.gentle > 0 && slow.jumps === 0, 'Slow strokes should mix but never shed cards');
+      const fast = simulate(hz, 80, 100);
+      assert(fast.reversals >= 10 && fast.jumps > 0, 'Vigorous short strokes must trigger jumpers at ' + hz + 'Hz');
+      const two = simulate(hz, 64, 100, true);
+      assert(two.reversals >= 10 && two.jumps > 0, 'Two-thumb shuffling must trigger jumpers at ' + hz + 'Hz');
+      const slowTwo = simulate(hz, 36, 180, true);
+      assert(slowTwo.live > 0 && slowTwo.jumps === 0, 'Slow two-thumb strokes must remain calm');
+    }
+  });
+
+  test('Tiny touch jitter does not register real reversals', () => {
+    const ctrl = Object.create(DeckGestureController.prototype);
+    const tracker = { reversals: 0, recentReversals: [] };
+    ctrl._recordTouchReversal(tracker, tracker, 0, 16, 1000);
+    for (let i = 0; i < 80; i++) {
+      ctrl._recordTouchReversal(tracker, tracker, 0, i % 2 ? 3 : -3, 1010 + i * 10);
+    }
+    assert(tracker.reversals === 0, 'Sub-threshold jitter must be ignored');
+  });
+
   const passed = results.filter((r) => r.passed).length;
   return { total: results.length, passed, failed: results.length - passed, results };
 }
