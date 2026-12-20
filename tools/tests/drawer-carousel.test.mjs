@@ -8,10 +8,10 @@ assert(pages.every(p=>p.length<=2),'two rows maximum');
 assert(new Set(pages.flat(2).map(t=>t.id)).size===TABLE_TOOLS.length,'every tool appears once');
 assert(pages[0][0].map(t=>t.id).join(',')==='jtow-pocket,rws-1909,sola-busca,marseille-dodal,wirth-1889','deck-first row');
 assert(pages[0][1].map(t=>t.id).join(',')==='papus-1909,tarot,arcane','deck and two dice boxes');
-assert(pages[1].length===2 && pages[1][0].length===5 && pages[1][1].length===4,'second page two compact rows');
+assert(pages[1].length===2 && pages[1][0].length===5 && pages[1][1].length===5,'second page two compact rows');
 assert(pages[1][0].map(t=>t.id).join(',')==='jtow-2e,celestial-tiles,animal-arcana,etteilla-i-1789,etteilla-ii-1890','tile sets and 2e on second page');
 assert(pages[1][1][0].id==='zodiac','third box leads the lower row for peek');
-assert(pages[1].flat().filter(t=>t.row==='vintage').length===5,'remaining historical decks stay together');
+assert(pages[1].flat().filter(t=>t.row==='vintage').length===6,'remaining historical decks stay together');
 const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,row:'vintage'}))];
 assert(planDrawerPages(expanded).flat(2).length===expanded.length,'library growth preserves all items');
 assert(planDrawerPages(expanded).every(p=>p.length<=2),'future pages still capped');
@@ -23,10 +23,10 @@ for(const [w,h] of [[320,568],[375,667],[390,844],[430,860],[680,900],[680,390]]
   assert(440*scale+66 <= pageWidth+.01,'mixed row fits '+w);
   assert(390*scale+42 <= pageWidth+.01,'deck and two boxes fit '+w);
   // Grid min tracks keep the first box close enough to the next slide edge.
-  const rowSpace=pageWidth-10-3*4;
+  const rowSpace=pageWidth-10-4*4;
   const boxWidth=160*scale+8;
   const cardWidth=70*scale+8;
-  const firstTrack=Math.max(boxWidth, rowSpace/4);
+  const firstTrack=Math.max(boxWidth, rowSpace/5);
   assert(5+(firstTrack-boxWidth)/2 < peek,'neighboring Zodiac box is visible '+w);
   assert(scale>0 && scale<=.9,'valid scale');
   const lastOffset=peek-(pages.length-1)*pageWidth;

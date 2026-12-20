@@ -19,7 +19,7 @@ BASE = 'https://divinary.app'  # canonical host; cast.mysticmadnesstarot.com sti
 SHOP = 'https://www.mysticmadnesstarot.com/shop?utm_source=library&utm_medium=web'
 
 # Published decks, in library order. Remove an id here to unpublish it (pages and sitemap entries go away).
-DECKS = ['rws-1909', 'sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909', 'etteilla-i-1789', 'etteilla-ii-1890', 'etteilla-iii-1865', 'minchiate-baragioli', 'game-of-hope-1799']
+DECKS = ['rws-1909', 'sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909', 'etteilla-i-1789', 'etteilla-ii-1890', 'etteilla-iii-1865', 'minchiate-baragioli', 'game-of-hope-1799', 'mantegna-tarocchi']
 NEED = ('context', 'upright', 'reversed', 'keywordsUp', 'keywordsRev')
 
 e = lambda s: html.escape(str(s or ''), quote=True)
@@ -70,7 +70,7 @@ def card_label(c):
     if c['arcana'] == 'major':
         return f"Trump {c['shortLabel']}" if c['shortLabel'] not in ('0', '') else 'Unnumbered / 0'
     if c['arcana'] == 'oracle':
-        return f"Lenormand · No. {c['rank']}"
+        return f"{c.get('suitName') or 'Oracle'} · No. {c['rank']}"
     return f"{c.get('suitName') or ''}"
 
 
@@ -134,7 +134,7 @@ def build():
             if cs:
                 groups.append((label or cs[0].get('suitName') or key.title(), cs))
         if cards[0]['arcana'] == 'oracle':
-            groups = [('All 36 cards', cards)]
+            groups = [(name, [c for c in cards if c.get('suitName') == name]) for name in dict.fromkeys(c.get('suitName') for c in cards)] if m.get('numbering') == 'mantegna' else [(f'All {len(cards)} cards', cards)]
         gallery = ''.join(
             f'<h2>{e(g)}</h2><ul class="gallery">' + ''.join(
                 f'<li><a href="{dpath}{slugs[c["id"]]}/"><img src="{e(img(c))}" alt="{e(c["name"])}" loading="lazy"><span>{e(c["name"])}</span></a></li>' for c in cs) + '</ul>'
@@ -143,7 +143,7 @@ def build():
         body = f'''
 <section class="deckhead">
   <img class="deckback" src="/cards/decks/{did}/{e(m['back']['image'])}" alt="" width="160">
-  <div><p class="kicker">{ "Historical Lenormand" if cards[0]["arcana"] == "oracle" else "Historical tarot" }</p><h1>{e(m['name'])}</h1><p class="byline">{e(about.get('byline', ''))} · {len(cards)} cards</p>
+  <div><p class="kicker">{ "Historical engravings · modern oracle" if m.get("numbering") == "mantegna" else "Historical Lenormand" if cards[0]["arcana"] == "oracle" else "Historical tarot" }</p><h1>{e(m['name'])}</h1><p class="byline">{e(about.get('byline', ''))} · {len(cards)} cards</p>
   <a class="button" href="/?deck={e(did)}">Shuffle and draw from this deck</a></div>
 </section>
 <section class="body">{hist}<p class="prov">{e(m.get('artworkLicense', ''))}</p></section>
@@ -164,7 +164,7 @@ def build():
 <ul class="decks">{tiles}</ul>
 <p class="fine">{n} cards across {len(decks)} decks, with more added over time.</p>'''
     write('/library/tarot/', page('Historical tarot and divination library: decks, history and card meanings | Divinary',
-                            'Explore Rider-Waite-Smith, Sola Busca, Marseille, Wirth, Papus, three Etteilla decks, Minchiate and the Game of Hope: artwork, history, card meanings and a free reading table.',
+                            'Explore Rider-Waite-Smith, Sola Busca, Marseille, Wirth, Papus, three Etteilla decks, Minchiate, the Game of Hope and Mantegna Tarocchi: artwork, history, card meanings and a free reading table.',
                             '/library/tarot/', body, crumbs=None))
     # sitemap
     sm_path = os.path.join(PUB, 'sitemap.xml')

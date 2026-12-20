@@ -167,5 +167,17 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/celestial-tiles/cards/solar-eclipse.webp",
       "/cards/decks/celestial-tiles/cards/venus.webp"
     ]
+  },
+  "mantegna-tarocchi": {
+    "label": "Mantegna Tarocchi · before 1467",
+    "aspect": 0.72,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/mantegna-tarocchi/cards/mantegna-12-urania.webp",
+      "/cards/decks/mantegna-tarocchi/cards/mantegna-03-the-artisan.webp",
+      "/cards/decks/mantegna-tarocchi/cards/mantegna-37-justice.webp",
+      "/cards/decks/mantegna-tarocchi/cards/mantegna-29-astrology.webp",
+      "/cards/decks/mantegna-tarocchi/cards/mantegna-50-the-first-cause.webp"
+    ]
   }
 };

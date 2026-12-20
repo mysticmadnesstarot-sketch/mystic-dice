@@ -3,7 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
-- doing (ChatGPT, 12-19) — Add complete Mantegna Tarocchi E-series as a historical reflection oracle with CC0 Cleveland Museum engravings.
+- done (ChatGPT 12-19) — Mantegna Tarocchi E-series: all 50 CC0 Cleveland engravings, original meanings, custom reversible celestial back, two-page drawer and 50 individual card pages (695 pages across 11 decks). 17 engine tests, full 50-card draw/gather and both drawer suites pass. Phone QA pending.
 - done 12-19 (ChatGPT) — Drawer previews use 44 content-hashed, display-sized WebPs (0.90 MB vs 4.29 MB original requests), visible-page low-priority warm/decode, immutable caching; gesture and carousel tests pass. Verified on test-preview: both carousel pages load derivatives, exact asset bytes and immutable headers. No production push.
 - done 12-19 (ChatGPT) — Documented signature tabletop-to-sky camera transition for ritual release, lanterns and celestial moments; accessible/skip/private equivalents. Docs only.
 - done 12-19 (ChatGPT) — Documented private-save-first intentions, post-save optional anonymous sharing, communal lantern/seasonal scenes and trust safeguards in PRODUCT-VISION.md; no implementation.
