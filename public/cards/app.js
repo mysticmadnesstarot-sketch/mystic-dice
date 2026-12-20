@@ -281,10 +281,42 @@ async function initTarotCards() {
   let tourTimer = null;
   let tourEl = null;
   let tourDrawerOpen = false;
+  let tourLockedElements = null;
+  let tourPreviousFocus = null;
+  const tourBlockedEvents = ['pointerdown', 'click', 'keydown', 'wheel', 'contextmenu'];
+  function guardTourInput(e) {
+    const skip = tourEl.querySelector('.tour-skip');
+    if (e.type === 'keydown') {
+      if (e.key === 'Tab' || (skip.contains(e.target) && ['Enter', ' '].includes(e.key))) return;
+      // Don't hijack browser shortcuts; just keep them away from app handlers.
+      if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault();
+    } else {
+      if (skip.contains(e.target) && ['pointerdown', 'click'].includes(e.type)) return;
+      e.preventDefault();
+    }
+    e.stopImmediatePropagation();
+  }
+  function lockTourControls() {
+    if (tourLockedElements) return;
+    tourPreviousFocus = document.activeElement;
+    tourLockedElements = [...document.body.children].filter(el => el !== tourEl && !el.inert);
+    for (const el of tourLockedElements) el.inert = true;
+    tourEl.classList.add('is-final-locked');
+    for (const type of tourBlockedEvents) window.addEventListener(type, guardTourInput, { capture: true, passive: false });
+    tourEl.querySelector('.tour-skip').focus({ preventScroll: true });
+  }
+  function unlockTourControls() {
+    if (!tourLockedElements) return;
+    for (const type of tourBlockedEvents) window.removeEventListener(type, guardTourInput, true);
+    for (const el of tourLockedElements) el.inert = false;
+    tourLockedElements = null;
+    tourEl.classList.remove('is-final-locked');
+    if (tourPreviousFocus?.isConnected) tourPreviousFocus.focus({ preventScroll: true });
+    tourPreviousFocus = null;
+  }
   function closeTourDrawer() {
     if (!tourDrawerOpen) return;
     tourDrawerOpen = false;
-    tableDrawer.drawerEl.inert = false;
     if (tableDrawer.isOpen) tableDrawer.close();
     tourEl?.classList.remove('is-drawer-demo');
   }
@@ -292,6 +324,7 @@ async function initTarotCards() {
     clearTimeout(tourTimer);
     tourTimer = null;
     closeTourDrawer();
+    unlockTourControls();
     if (tourEl) tourEl.hidden = true;
   }
   function startGuideTour() {
@@ -339,6 +372,7 @@ async function initTarotCards() {
         return;
       }
       const [sel, text] = stops[i];
+      if (sel === '#btn-settings' || sel === '#drawer-handle') lockTourControls();
       const rc = document.querySelector(sel).getBoundingClientRect();
       const cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
       ring.style.opacity = '1';
@@ -365,7 +399,6 @@ async function initTarotCards() {
           if (guideStep !== 'tour') return;
           tourDrawerOpen = true;
           tourEl.classList.add('is-drawer-demo');
-          tableDrawer.drawerEl.inert = true;
           tableDrawer.open();
           ring.style.opacity = '0';
           hand.style.opacity = '0';
@@ -379,9 +412,9 @@ async function initTarotCards() {
             tourTimer = setTimeout(() => {
               closeTourDrawer();
               show();
-            }, 280); // carousel slide duration, no dwell
-          }, 550); // drawer opening duration, no dwell
-        }, 450); // hand moves to the drawer handle
+            }, 2400);
+          }, 1600);
+        }, 950);
       } else {
         tourTimer = setTimeout(show, 2100);
       }
