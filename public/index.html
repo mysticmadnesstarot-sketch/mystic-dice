@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=92" />
-    <link rel="stylesheet" href="/table/table.css?v=129" />
+    <link rel="stylesheet" href="/table/table.css?v=130" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -168,22 +168,6 @@
       <div class="top-bar" aria-label="Reading and settings">
         <div class="brand-cluster">
           <span class="counter-pill spread-counter" id="spread-counter" hidden aria-live="off">0 / 3</span>
-          <button
-            type="button"
-            class="util-btn read-trigger-btn"
-            id="btn-read"
-            hidden
-            aria-haspopup="dialog"
-            aria-expanded="false"
-            aria-controls="reading-sheet"
-            aria-label="Read my cards"
-            title="Read my cards"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z" />
-            </svg>
-            <span id="btn-read-label">Read my cards</span>
-          </button>
         </div>
 
         <div class="utility-cluster">
@@ -491,6 +475,25 @@
           <span class="spread-active-x" aria-hidden="true">×</span>
         </button>
 
+        <div class="fab-slot fab-slot-read" id="fab-slot-read" hidden>
+          <button
+            type="button"
+            class="fab-btn fab-read"
+            id="btn-read"
+            hidden
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="reading-sheet"
+            aria-label="Read my cards"
+            title="Read my cards"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z" />
+            </svg>
+          </button>
+          <span class="fab-label" id="btn-read-label">Read</span>
+        </div>
+
         <div class="fab-slot fab-slot-center" id="fab-slot-draw">
           <div class="fab-tray" id="tray-spreads" hidden role="menu" aria-label="Tarot spreads">
             <button type="button" class="tray-item is-active" data-spread="free" role="menuitem">
@@ -646,7 +649,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=186"></script>
+    <script type="module" src="/cards/app.js?v=187"></script>
     <script src="/track.js" defer></script>
   </body>
 </html>

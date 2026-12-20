@@ -21,8 +21,8 @@ const clearTimeout=id=>timers.delete(id);
 const tick=()=>{const [id,v]=timers.entries().next().value;timers.delete(id);v.cb();return v.ms};
 const cls=()=>{const classes=new Set();return {add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k)}};
 const node=()=>({style:{},inert:false,classList:cls(),getBoundingClientRect:()=>({left:20,top:10,width:100,height:25,bottom:35}),addEventListener(){},contains(target){return target===this},focus(){this.focused=true}});
-const label=node(), ring=node(), hand=node(), skip=node(), next=node(), nav={contains:target=>target===skip||target===next};
-const overlay={...node(),querySelector:s=>({'.tour-ring':ring,'.tour-hand':hand,'.tour-label':label,'.tour-skip':skip,'.tour-next':next,'.tour-navigation':nav}[s])};
+const label=node(), tip=node(), ring=node(), hand=node(), skip=node(), next=node();
+const overlay={...node(),querySelector:s=>({'.tour-ring':ring,'.tour-hand':hand,'.tour-label':label,'.tour-tip':tip,'.tour-skip':skip,'.tour-next':next}[s])};
 const header=node(),stageEl=node(),drawerEl={...node(),offsetHeight:360},alreadyInert={...node(),inert:true};
 const document={querySelector:()=>node(),createElement:()=>overlay,activeElement:header,body:{children:[header,stageEl,drawerEl,alreadyInert],appendChild(el){this.children.push(el)}}};
 const listeners=new Map();
@@ -41,6 +41,7 @@ startGuideTour();
 assert(header.inert && stageEl.inert && drawerEl.inert && skip.focused && overlay.classList.contains('is-final-locked'),'lock starts at settings callout');
 assert(blocked('pointerdown',header) && blocked('click',header) && blocked('keydown',header,'g'),'settings/table taps and shortcuts blocked');
 assert(!blocked('click',skip) && !blocked('keydown',skip,'Enter') && !blocked('click',next),'navigation remains accessible');
+assert(overlay.innerHTML.includes('<div class="tour-tip"><div class="tour-label" role="status"></div><button type="button" class="tour-next">Next</button></div>'),'Next belongs to tip wrapper');
 assert(!next.disabled && !timers.size,'settings waits for Next');next.onclick();
 assert(next.disabled,'drawer demo temporarily hides Next');
 assert(!tableDrawer.isOpen && drawerEl.inert,'pointer calls out drawer before opening, still locked');
@@ -51,7 +52,7 @@ assert(guideStep==='tour' && !next.disabled && finished===0 && !isHidden() && !t
 next.onclick();
 assert(guideStep==='arrange-card' && isHidden(),'Next returns to hands-on card lesson');
 startGuideTour(true);
-assert(label.style.opacity==='0' && ring.style.opacity==='1','first control circled without text');
+assert(tip.style.opacity==='0' && ring.style.opacity==='1','first control circled without text');
 assert(header.inert && blocked('click',header),'menu tour blocks accidental taps');
 for (const menu of ['spreads','actions','gather']) {
   assert(tick()===550 && currentTray===menu,'opens '+menu);
@@ -59,9 +60,9 @@ for (const menu of ['spreads','actions','gather']) {
   assert(tick()===240,'next menu or tip');
 }
 assert(menuEvents.join(',')==='spreads,,actions,,gather,','menus shown once in order');
-assert(label.textContent==='Press and hold these buttons for more options.' && label.style.opacity==='1' && ring.style.opacity==='0','tip follows all menus');
+assert(label.textContent==='Press and hold these buttons for more options.' && tip.style.opacity==='1' && ring.style.opacity==='0','tip follows all menus');
 assert(!next.disabled && !timers.size && finished===0,'tip waits for Next');next.onclick();
-assert(label.textContent==='That’s everything. Enjoy your reading.' && label.style.top==='45%','centered farewell');
+assert(label.textContent==='That’s everything. Enjoy your reading.' && tip.style.top==='45%','centered farewell');
 assert(header.inert && blocked('click',header),'farewell remains locked until completion');
 assert(!next.disabled && next.textContent==='Finish' && !timers.size && finished===0,'farewell waits for Finish');next.onclick();
 assert(finished===1 && isHidden() && !timers.size,'guide completes');
