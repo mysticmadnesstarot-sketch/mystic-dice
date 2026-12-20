@@ -1132,3 +1132,15 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 @media (prefers-reduced-motion:reduce) {
   .drawer-wood-shift, .tool-drawer > .drawer-home { transition: none; }
 }
+
+/* A brief, automatic drawer demonstration keeps the original reading intact. */
+#guide-tour.is-drawer-demo { pointer-events: auto; }
+#guide-tour.is-drawer-demo .tour-skip {
+  left: auto;
+  right: 14px;
+  top: calc(10px + env(safe-area-inset-top));
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-drawer, .drawer-scrim { transition: none; }
+  #guide-tour .tour-ring, #guide-tour .tour-hand, #guide-tour .tour-label { transition: none; }
+}
