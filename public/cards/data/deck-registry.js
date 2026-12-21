@@ -224,7 +224,7 @@ export const DECK_CATALOG = [
     id: 'yoshitoshi-moon',
     label: "One Hundred Aspects of the Moon",
     shortLabel: "Moon 1885",
-    subtitle: "1885–1892 · 30 cards",
+    subtitle: "1885–1892 · 41 cards",
     fullName: "One Hundred Aspects of the Moon · 1885–1892",
     manifestUrl: `${DECKS_ROOT}yoshitoshi-moon/manifest.json`,
     baseUrl: `${DECKS_ROOT}yoshitoshi-moon/`,

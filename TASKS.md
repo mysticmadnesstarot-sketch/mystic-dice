@@ -3,6 +3,8 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-21) — Cultural-context writing standard in AGENTS.md/PRODUCT-VISION.md; 11 additional Yoshitoshi illustrations (41 total), sourced cultural notes, original readings and SEO pages; existing cards unchanged, Pinterest unchanged, dev only.
+- todo — Editorial pass on earlier historical and modern oracle contexts using new cultural-specific standard in PRODUCT-VISION.md.
 - done (ChatGPT 12-21) — Added 25 Bauer illustrations/meanings (37 total), five original reversible motif backs, updated drawer/catalog and library (850 cards, 868 URLs); asset/meaning/page and carousel checks pass; Pinterest unchanged; preview only.
 - done (ChatGPT 12-21) — Expanded Aesop from 12 to 38 and Yoshitoshi from 14 to 30: 42 new face images, meanings, source records and card pages. Existing card IDs preserved; Pinterest off, carousel and asset validation pass.
 - todo — Continue oracle expansion: complete Caraglio if rights-cleared Ariadne found; locate additional Egypt scans with clear reuse rights (CC0 Archive upload lacks institutional provenance; do not assume scan rights); catalog remaining Moon/Aesop art and assess natural companion collections above 78. Wikimedia rate-limited remaining downloads.
