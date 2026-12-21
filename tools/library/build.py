@@ -7,10 +7,13 @@ Reads public/cards/decks/<id>/manifest.json and writes:
   public/library/tarot/<deck>/index.html            deck page: history, provenance, card gallery
   public/library/tarot/<deck>/<card-slug>/index.html  card page: art, history, meanings
   public/sitemap.xml                                library URLs between the LIBRARY markers
+  public/pinterest.xml                              opt-in historical card images, one item per card
 Idempotent: the public/library folder is rebuilt from scratch every run.
 Only decks in DECKS are published; a card is published only when it has a complete meaning.
 """
 import html, json, os, re, shutil
+from xml.etree import ElementTree as ET
+from urllib.parse import quote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PUB = os.path.join(ROOT, 'public')
@@ -80,6 +83,36 @@ def card_label(c):
     return f"{c.get('suitName') or ''}"
 
 
+def pinterest_item(channel, manifest, card, path, image_path):
+    """Fail closed: opt-in alone does not override missing or proprietary rights."""
+    rights = card.get('rights', '').lower()
+    license_text = manifest.get('artworkLicense', '').lower()
+    source = card.get('source') or ''
+    if (not re.search(r'public domain|cc0', rights)
+            or not re.search(r'public domain|cc0', license_text)
+            or re.search(r'mystic madness|proprietary|©|gallica|bnf|confirm|authorization', license_text + ' ' + rights + ' ' + source.lower())
+            or not source.startswith('https://')
+            or not re.fullmatch(r'cards/[a-zA-Z0-9_-]+\.webp', card['image'])):
+        raise ValueError(f"Pinterest rights/image check failed: {manifest['id']}/{card['id']}")
+    item = ET.SubElement(channel, 'item')
+    ET.SubElement(item, 'title').text = clip(f"{card['name']} · {manifest['name']} | Card meaning", 99)
+    ET.SubElement(item, 'description').text = clip(f"{card['meaning']['context']} {card['meaning']['upright']}", 465) + " Explore the card on Divinary."
+    ET.SubElement(item, 'link').text = BASE + path + '?utm_source=pinterest&utm_medium=organic&utm_campaign=historical_library'
+    ET.SubElement(item, 'guid', isPermaLink='false').text = f"divinary:historical:{manifest['id']}:{card['id']}"
+    ET.SubElement(item, '{http://search.yahoo.com/mrss/}content', url=BASE + quote(image_path, safe='/'),
+                  type='image/webp', medium='image')
+
+
+def pinterest_feed():
+    ET.register_namespace('media', 'http://search.yahoo.com/mrss/')
+    rss = ET.Element('rss', version='2.0')
+    channel = ET.SubElement(rss, 'channel')
+    ET.SubElement(channel, 'title').text = 'Divinary · Historical Tarot & Divination'
+    ET.SubElement(channel, 'link').text = BASE + '/library/tarot/'
+    ET.SubElement(channel, 'description').text = 'Historical card artwork, history and meanings from Divinary.'
+    return rss, channel
+
+
 def build():
     if os.path.isdir(OUT):
         for name in os.listdir(OUT):
@@ -87,6 +120,7 @@ def build():
             if name not in ('library.css', 'shop-carousel.js'):
                 shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     urls, decks = ['/library/tarot/'], []
+    rss, channel = pinterest_feed()
     for did in DECKS:
         m = json.load(open(os.path.join(PUB, 'cards', 'decks', did, 'manifest.json')))
         cards = [c for c in m['cards'] if c.get('meaning') and all(c['meaning'].get(k) for k in NEED)]
@@ -132,6 +166,8 @@ def build():
 </article>'''
             write(path, page(title, desc, path, body, BASE + img(c), [('Tarot library', '/library/tarot/'), (m['name'], dpath), (c['name'], None)]))
             urls.append(path)
+            if m.get('pinterest') is True:
+                pinterest_item(channel, m, c, path, img(c))
 
         # deck page
         groups = []
@@ -179,6 +215,9 @@ def build():
     block = '\n  <!-- LIBRARY START -->\n' + ''.join(f'  <url><loc>{BASE}{u}</loc></url>\n' for u in urls) + '  <!-- LIBRARY END -->'
     sm = sm.replace('</urlset>', block + '\n</urlset>')
     open(sm_path, 'w').write(sm)
+    ET.indent(rss, space='  ')
+    ET.ElementTree(rss).write(os.path.join(PUB, 'pinterest.xml'), encoding='utf-8', xml_declaration=True)
+    print(f'Pinterest: {len(channel.findall("item"))} opted-in historical card images')
     print(f'library: {len(decks)} decks, {n} card pages, {len(urls)} urls in sitemap')
 
 
