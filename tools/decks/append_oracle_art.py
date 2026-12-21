@@ -38,7 +38,7 @@ if __name__ == '__main__':
         n = len(m['cards'])
         m['cardCount'] = n
         m['subtitle'] = f'{era} · {n} cards'
-        m['about']['history'][1] = f'This edition contains {n} selected illustrations' + (' from the original hundred prints.' if key=='moon' else ' from the 1919 book.')
+        m['about']['history'][1] = f'This edition contains {n} selected illustrations' + ({'moon':' from the original hundred prints.', 'fables':' from the 1919 book.', 'forest':' from Bauer’s fairy-tale illustrations and related artworks.'}[key])
         write(r/'manifest.json',m)
         write(meanings_path,meanings)
         print(did,n)
