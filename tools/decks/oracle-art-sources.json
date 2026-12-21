@@ -1599,6 +1599,225 @@
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i038_th.jpg",
       "textIndex": 39,
       "sourceNumber": 38
+    },
+    {
+      "name": "The Owl and the Grasshopper",
+      "title": "The Owl",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i022.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i022_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i022_th.jpg",
+      "sourceNumber": 22,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.getty.edu/art/collection/object/103Z1P"
+      ],
+      "textIndex": 40
+    },
+    {
+      "name": "The Wolf and His Shadow",
+      "title": "The Wolf And His Shadow",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i024.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i024_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i024_th.jpg",
+      "sourceNumber": 24,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.cambridge.org/core/books/abs/cambridge-guide-to-homer/mycenae/4598AFB5CE874D58C82C8A268414776C"
+      ],
+      "textIndex": 41
+    },
+    {
+      "name": "The Stag and His Reflection",
+      "title": "The Stag And His Reflection",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i041.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i041_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i041_th.jpg",
+      "sourceNumber": 41,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://dcc.dickinson.edu/elegiac-romulus/47-de-cervo-tibiis-et-cornibus"
+      ],
+      "textIndex": 42
+    },
+    {
+      "name": "The Peacock",
+      "title": "The Peacock",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i042.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i042_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i042_th.jpg",
+      "sourceNumber": 42,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://coriniummuseum.org/2019/04/bird-watching-in-the-museum/",
+        "https://pressbooks.bccampus.ca/greekromanmyth/chapter/hera/"
+      ],
+      "textIndex": 43
+    },
+    {
+      "name": "The Vain Jackdaw",
+      "title": "The Vain Jackdaw",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i046.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i046_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i046_th.jpg",
+      "sourceNumber": 46,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.mythfolklore.net/aesopica/phaedrus/13.htm"
+      ],
+      "textIndex": 44
+    },
+    {
+      "name": "The Monkey and the Dolphin",
+      "title": "The Monkey And The Dolphin",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i048.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i048_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i048_th.jpg",
+      "sourceNumber": 48,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://read.gov/aesop/074.html",
+        "https://www.musikwissenschaft.uni-wuerzburg.de/fileadmin/04070000/Instrumentensammlung/DOKU/Animals-and-Instruments/Lyre_Arion_Poster.pdf"
+      ],
+      "textIndex": 45
+    },
+    {
+      "name": "The Peacock and the Crane",
+      "title": "The Peacock And The Crane",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i060.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i060_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i060_th.jpg",
+      "sourceNumber": 60,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www-current.chs.harvard.edu/primary-source/hesiod-works-and-days-sb/"
+      ],
+      "textIndex": 46
+    },
+    {
+      "name": "The Astrologer",
+      "title": "The Astrologer",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i067.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i067_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i067_th.jpg",
+      "sourceNumber": 67,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://iep.utm.edu/thales/"
+      ],
+      "textIndex": 47
+    },
+    {
+      "name": "Mercury and the Woodman",
+      "title": "Mercury And The Woodman",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i069.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i069_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i069_th.jpg",
+      "sourceNumber": 69,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.metmuseum.org/art/collection/search/251800"
+      ],
+      "textIndex": 48
+    },
+    {
+      "name": "The Milkmaid and Her Pail",
+      "title": "The Milkmaid And Her Pail",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i076.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i076_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i076_th.jpg",
+      "sourceNumber": 76,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.museecognacqjay.paris.fr/en/collections/highlights/milkmaid-and-milk-pot"
+      ],
+      "textIndex": 49
+    },
+    {
+      "name": "The Ass and Its Shadow",
+      "title": "The Ass And Its Shadow",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i098.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i098_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i098_th.jpg",
+      "sourceNumber": 98,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.cambridge.org/core/journals/journal-of-hellenic-studies/article/rhetoric-of-desperation-fables-in-classical-greek-oratory/6C097DCE26B6F23F6536EBBFCFCEB291"
+      ],
+      "textIndex": 50
+    },
+    {
+      "name": "The Man and the Satyr",
+      "title": "The Man And The Satyr",
+      "url": "https://www.gutenberg.org/cache/epub/19994/images/i102.jpg",
+      "thumb": "https://www.gutenberg.org/cache/epub/19994/images/i102_th.jpg",
+      "page": "https://www.gutenberg.org/ebooks/19994",
+      "sourcePage": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+      "license": "Public domain in the USA",
+      "artist": "Milo Winter",
+      "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
+      "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i102.jpg",
+      "sourceNumber": 102,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.metmuseum.org/art/collection/search/249068",
+        "https://art.thewalters.org/object/23.22/"
+      ],
+      "textIndex": 51
     }
   ],
   "forest": [

@@ -236,7 +236,7 @@ export const DECK_CATALOG = [
     id: 'aesop-fables',
     label: "Aesop’s Fables",
     shortLabel: "Aesop 1919",
-    subtitle: "1919 · 38 cards",
+    subtitle: "1919 · 50 cards",
     fullName: "Aesop’s Fables · 1919",
     manifestUrl: `${DECKS_ROOT}aesop-fables/manifest.json`,
     baseUrl: `${DECKS_ROOT}aesop-fables/`,
