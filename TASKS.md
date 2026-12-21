@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-20) — Onboarding spotlights the dice boxes, opens/closes real Tarot Dice lid preview, then pages to more tools; original spread and guide locks preserved. Timing, skip and preview controller tests pass; phone visual QA pending.
 - done (ChatGPT 12-20) — Beta tag bottom-aligned to Read circle (label space preserved); production push approved.
 - done (ChatGPT 12-20) — Small glass Beta tag on the bottom Read button; accessible label includes beta. Markup checked; visual QA pending.
 - done (ChatGPT 12-20) — Production D1 database initialized and COUNTERS binding saved; release 2861c7d deployed successfully; live single-card General reading returned, allowance 3→2; empty-table hint verified.

@@ -382,6 +382,34 @@ export class TableDrawerController {
     this.drawerEl.style.setProperty('--drawer-wood-x', travel + 'px');
   }
 
+  // Onboarding previews the real lid and tray, but can never place a tool.
+  showDicePage() { this._showReturnPage('tarot'); }
+
+  showDiceDemo() {
+    if (!this.isOpen) return false;
+    const tile = this.pageEls[this.pageIndex]?.querySelector('[data-deck-id="tarot"]');
+    if (!tile || this.onTable.has('tarot')) return false;
+    this._dismissPreview();
+    if (!this.facePreview.show('tarot', tile)) return false;
+    this.previewTile = tile;
+    tile.classList.add('is-previewing');
+    tile.setAttribute('aria-expanded', 'true');
+    return true;
+  }
+
+  dismissDiceDemo() { this._dismissPreview(); }
+
+  visibleDiceBounds() {
+    const tiles = this.pageEls[this.pageIndex]?.querySelectorAll('[data-kind="dice-box"]') || [];
+    const rects = [...tiles].map(tile => tile.getBoundingClientRect()).filter(r => r.width && r.height);
+    if (!rects.length) return null;
+    const left = Math.max(0, Math.min(...rects.map(r => r.left)));
+    const right = Math.min(window.innerWidth, Math.max(...rects.map(r => r.right)));
+    const top = Math.min(...rects.map(r => r.top));
+    const bottom = Math.max(...rects.map(r => r.bottom));
+    return { left, right, top, bottom, width: right - left, height: bottom - top };
+  }
+
   // A programmatic page turn uses the same track, wood, pips and asset warming as a swipe.
   advancePage() {
     if (this.pages.length < 2) return;

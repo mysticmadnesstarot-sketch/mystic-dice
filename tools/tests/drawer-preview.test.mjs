@@ -110,6 +110,20 @@ function fixture(kind = 'deck', out = false) {
   assert(!f.preview.open && f.placements.length===1 && f.placements[0][0]==='tarot','second dice tap opens casting');
 }
 {
+  const f=fixture('dice-box');
+  f.drawer.pageIndex=0;
+  f.drawer.pageEls=[{querySelector:()=>f.tile}];
+  assert(f.drawer.showDiceDemo() && f.preview.open && !f.placements.length,'onboarding opens the existing preview without placing a tool');
+  assert(f.drawer.previewTile===f.tile,'demo uses existing preview state');
+  f.drawer.dismissDiceDemo();
+  assert(!f.preview.open && !f.drawer.previewTile && f.drawer.isOpen,'demo dismisses without closing the drawer');
+  f.drawer.onTable.add('tarot');
+  assert(!f.drawer.showDiceDemo() && !f.placements.length,'demo does not put away an active tool');
+  f.drawer.onTable.clear();
+  f.drawer.isOpen=false;
+  assert(!f.drawer.showDiceDemo(),'closed drawer cannot preview');
+}
+{
   const f=fixture('dice-box');f.down();f.up();f.otherTap();
   assert(f.preview.open && f.drawer.previewTile===f.other && !f.placements.length,'box to card preview switches');
 }
