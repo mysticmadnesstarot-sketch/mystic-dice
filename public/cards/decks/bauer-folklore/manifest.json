@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "id": "bauer-folklore",
+  "pinterest": false,
+  "name": "Among Gnomes & Trolls",
+  "subtitle": "1907–1915 · 12 cards",
+  "creator": "John Bauer",
+  "description": "John Bauer illustrated the Swedish fairy-tale annual Bland tomtar och troll, bringing shadowy forests, trolls and tiny human figures to life.",
+  "cardCount": 12,
+  "dimensionsMm": {
+    "width": 82,
+    "height": 100,
+    "thickness": 0.35
+  },
+  "edgeColor": "#d8c9a9",
+  "artworkLicense": "Public-domain illustrations · Wikimedia Commons",
+  "credit": "John Bauer · 1907–1915. Individual source links and rights labels on each card.",
+  "numbering": "modern-oracle",
+  "back": {
+    "image": "back.webp",
+    "rights": "Original MMTC card back, not a historical artifact."
+  },
+  "about": {
+    "byline": "John Bauer · 1907–1915",
+    "history": [
+      "John Bauer illustrated the Swedish fairy-tale annual Bland tomtar och troll, bringing shadowy forests, trolls and tiny human figures to life.",
+      "Twelve illustrations have been selected for this edition.",
+      "This is a modern Divinary oracle, not a historical divination deck. The interpretations and optional reversals are original reflective prompts, and the card frames and backs are new."
+    ]
+  },
+  "cards": [
+    {
+      "id": "01-tuvstarr-at-the-forest-pool",
+      "name": "Tuvstarr at the Forest Pool",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 1,
+      "shortLabel": "1",
+      "image": "cards/01-tuvstarr-at-the-forest-pool.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Bauer_-_Princess_Tuvstarr_gazing_down_into_the_dark_waters_of_the_forest_tarn._-_Google_Art_Project.jpg",
+      "meaning": {
+        "context": "Bauer illustrated Helge Kjellin's story of the little princess Tuvstarr and the elk Skutt in 1913. This image of her looking into the dark pool became one of his best-known works.",
+        "keywordsUp": [
+          "reflection",
+          "longing",
+          "stillness"
+        ],
+        "keywordsRev": [
+          "fixation",
+          "loss",
+          "withdrawal"
+        ],
+        "upright": "Pause at the edge of what you feel. What are you looking for, and is it something you can find in your own way rather than by staring backward?",
+        "reversed": "Let yourself grieve what is lost without giving up the possibility of finding something new."
+      }
+    },
+    {
+      "id": "02-the-princess-and-the-trolls",
+      "name": "The Princess and the Trolls",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 2,
+      "shortLabel": "2",
+      "image": "cards/02-the-princess-and-the-trolls.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Bauer_-_The_Princess_and_the_Trolls_-_Google_Art_Project.jpg",
+      "meaning": {
+        "context": "Bauer's fairy-tale art brought princesses and trolls together in the forests of Swedish folklore. This image contrasts a light, delicate figure with the dark shapes around her.",
+        "keywordsUp": [
+          "difference",
+          "belonging",
+          "courage"
+        ],
+        "keywordsRev": [
+          "judgment",
+          "isolation",
+          "fear"
+        ],
+        "upright": "You do not have to look like everyone around you to belong. Notice who treats you with care rather than deciding from appearances.",
+        "reversed": "Question a first impression before letting it define an entire relationship."
+      }
+    },
+    {
+      "id": "03-skutt-and-tuvstarr",
+      "name": "Skutt and Tuvstarr",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 3,
+      "shortLabel": "3",
+      "image": "cards/03-skutt-and-tuvstarr.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Skutt_by_Tuvstarr_by_John_Bauer_1913.jpg",
+      "meaning": {
+        "context": "Bauer illustrated the elk Skutt and the little princess Tuvstarr for Kjellin's 1913 story in Among Gnomes and Trolls.",
+        "keywordsUp": [
+          "companionship",
+          "guidance",
+          "trust"
+        ],
+        "keywordsRev": [
+          "dependence",
+          "doubt",
+          "isolation"
+        ],
+        "upright": "A companion can help you explore what lies beyond your familiar world. Take encouragement from others while choosing your own direction.",
+        "reversed": "Check whether you are waiting for someone else to decide where you go."
+      }
+    },
+    {
+      "id": "04-tuvstarr-in-the-meadow",
+      "name": "Tuvstarr in the Meadow",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 4,
+      "shortLabel": "4",
+      "image": "cards/04-tuvstarr-in-the-meadow.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tuvstarr_on_field_by_John_Bauer_1913.jpg",
+      "meaning": {
+        "context": "This illustration is part of Bauer's 1913 sequence about the princess and the elk Skutt, which places fairy-tale characters within the Swedish landscape.",
+        "keywordsUp": [
+          "openness",
+          "discovery",
+          "freedom"
+        ],
+        "keywordsRev": [
+          "disorientation",
+          "haste",
+          "distraction"
+        ],
+        "upright": "Give yourself permission to explore without having every step planned. Notice the small things that make a familiar world feel new.",
+        "reversed": "Curiosity is helpful, but you may need a moment to find your bearings."
+      }
+    },
+    {
+      "id": "05-the-golden-keys",
+      "name": "The Golden Keys",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 5,
+      "shortLabel": "5",
+      "image": "cards/05-the-golden-keys.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Guldnyckeln_by_John_Bauer_1915.jpg",
+      "meaning": {
+        "context": "The Golden Keys by W. E. Björk appeared in Among Gnomes and Trolls in 1915 with illustrations by Bauer. Keys have long served fairy tales as symbols of access and secrets.",
+        "keywordsUp": [
+          "possibility",
+          "choice",
+          "discovery"
+        ],
+        "keywordsRev": [
+          "hesitation",
+          "secrecy",
+          "fixation"
+        ],
+        "upright": "There may be more than one way into the next chapter of your life. Which door would you choose to open if the decision were yours alone?",
+        "reversed": "You need not open every door simply because you have the key."
+      }
+    },
+    {
+      "id": "06-princess-daga-and-the-troll",
+      "name": "Princess Daga and the Troll",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 6,
+      "shortLabel": "6",
+      "image": "cards/06-princess-daga-and-the-troll.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Princess_Daga_and_the_troll_by_John_Bauer_1907.jpg",
+      "meaning": {
+        "context": "Bauer illustrated Harald Östenson's 1907 tale about Dag and Daga and the flying troll of Skyberget. The troll's immense form is characteristic of his fairy-tale imagery.",
+        "keywordsUp": [
+          "courage",
+          "mystery",
+          "perspective"
+        ],
+        "keywordsRev": [
+          "intimidation",
+          "avoidance",
+          "doubt"
+        ],
+        "upright": "The unfamiliar can seem enormous when you encounter it for the first time. Give yourself room to observe before deciding how to respond.",
+        "reversed": "You can acknowledge feeling intimidated without letting the feeling make every decision."
+      }
+    },
+    {
+      "id": "07-the-boy-and-the-gnome-s-cap",
+      "name": "The Boy and the Gnome's Cap",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 7,
+      "shortLabel": "7",
+      "image": "cards/07-the-boy-and-the-gnome-s-cap.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pojken_och_Tomtem%C3%B6ssan_by_John_Bauer_1910.jpg",
+      "meaning": {
+        "context": "This painting illustrates Vilhälm Nordin's tale in the 1910 Among Gnomes and Trolls. The tomte belongs to a Nordic folklore tradition of household and farm spirits.",
+        "keywordsUp": [
+          "curiosity",
+          "resourcefulness",
+          "wonder"
+        ],
+        "keywordsRev": [
+          "carelessness",
+          "presumption",
+          "haste"
+        ],
+        "upright": "Something ordinary may invite you to look twice. Respect the things you encounter, even when you do not entirely understand them.",
+        "reversed": "Try not to let excitement get ahead of your judgment."
+      }
+    },
+    {
+      "id": "08-the-prince-without-a-shadow",
+      "name": "The Prince Without a Shadow",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 8,
+      "shortLabel": "8",
+      "image": "cards/08-the-prince-without-a-shadow.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Prince_without_shadow_by_John_Bauer_1910.jpg",
+      "meaning": {
+        "context": "Jeanna Oterdahl's The Prince Without a Shadow appeared in the 1910 anthology with Bauer's illustrations. Shadows are especially evocative in tales about identity and belonging.",
+        "keywordsUp": [
+          "identity",
+          "wholeness",
+          "self-knowledge"
+        ],
+        "keywordsRev": [
+          "avoidance",
+          "insecurity",
+          "self-denial"
+        ],
+        "upright": "Notice the parts of yourself that you rarely acknowledge. You can make room for them without letting them rule your life.",
+        "reversed": "You need not hide something merely because it feels difficult to explain."
+      }
+    },
+    {
+      "id": "09-the-troll-at-the-door",
+      "name": "The Troll at the Door",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 9,
+      "shortLabel": "9",
+      "image": "cards/09-the-troll-at-the-door.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Troll_at_the_door_by_John_Bauer_1914.jpg",
+      "meaning": {
+        "context": "Bauer illustrated Elsa Beskow's tale about a troll mother tending the king's great wash in 1914. The story brings the ordinary domestic world into contact with folklore.",
+        "keywordsUp": [
+          "thresholds",
+          "care",
+          "welcome"
+        ],
+        "keywordsRev": [
+          "intrusion",
+          "resentment",
+          "avoidance"
+        ],
+        "upright": "Decide what you are comfortable welcoming into your space. Care and boundaries can exist at the same time.",
+        "reversed": "A closed door may protect you, or it may keep out support; consider which it is."
+      }
+    },
+    {
+      "id": "10-the-witch-and-the-troll",
+      "name": "The Witch and the Troll",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 10,
+      "shortLabel": "10",
+      "image": "cards/10-the-witch-and-the-troll.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Witch_and_troll_by_John_Bauer_1909.jpg",
+      "meaning": {
+        "context": "This painting belongs to Cyrus Granér's 1909 story of four great trolls and little Vill-Vallareman. Bauer's creatures helped shape a recognizable visual language for Swedish fairy tales.",
+        "keywordsUp": [
+          "intuition",
+          "mystery",
+          "discernment"
+        ],
+        "keywordsRev": [
+          "suspicion",
+          "projection",
+          "fear"
+        ],
+        "upright": "Not everything mysterious needs to be explained immediately. Pay attention to how a situation feels while keeping an open mind.",
+        "reversed": "Check whether old assumptions are making an unfamiliar encounter seem threatening."
+      }
+    },
+    {
+      "id": "11-lena-and-the-knight",
+      "name": "Lena and the Knight",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 11,
+      "shortLabel": "11",
+      "image": "cards/11-lena-and-the-knight.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Lena_och_riddaren_dansa_(Lena_dances_with_the_knight)_by_John_Bauer_1915.jpg",
+      "meaning": {
+        "context": "This dancing scene illustrates W. E. Björk's The Golden Keys in the 1915 anthology. Bauer brought lyrical movement to the same collection that features his imposing trolls.",
+        "keywordsUp": [
+          "joy",
+          "harmony",
+          "partnership"
+        ],
+        "keywordsRev": [
+          "disconnection",
+          "pressure",
+          "imbalance"
+        ],
+        "upright": "Let a connection be enjoyable without deciding what it must become. Find the rhythm that allows you and others to move freely.",
+        "reversed": "Consider whether you are moving in step with someone out of joy or obligation."
+      }
+    },
+    {
+      "id": "12-the-sleeping-giant",
+      "name": "The Sleeping Giant",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 12,
+      "shortLabel": "12",
+      "image": "cards/12-the-sleeping-giant.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:J%C3%A4tten_som_sov_i_femtusen_%C3%A5r.jpg",
+      "meaning": {
+        "context": "Bauer's watercolor The Giant Who Slept for Five Thousand Years draws on the immense scale of giants in Nordic folklore. His creatures frequently merge with the shapes of the natural world.",
+        "keywordsUp": [
+          "rest",
+          "patience",
+          "latent strength"
+        ],
+        "keywordsRev": [
+          "stagnation",
+          "impatience",
+          "avoidance"
+        ],
+        "upright": "Some energy needs time to gather before it is ready to move. Give rest a place in your practice without treating it as wasted time.",
+        "reversed": "Notice whether rest has become avoidance, and choose a gentle next step."
+      }
+    }
+  ]
+}
