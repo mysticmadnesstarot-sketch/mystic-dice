@@ -2,7 +2,9 @@
 import { TableDrawerController, planDrawerPages, planDesktopDrawerPages, drawerMetrics, drawerArrowInset } from '../../public/table/drawer.js';
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
-const baseline=TABLE_TOOLS.filter(t=>t.id!=="besancon-renault");
+const newOracles=new Set(["caraglio-gods","egyptian-pantheon","yoshitoshi-moon","aesop-fables","bauer-folklore"]);
+const beforeOracles=TABLE_TOOLS.filter(t=>!newOracles.has(t.id));
+const baseline=beforeOracles.filter(t=>t.id!=="besancon-renault");
 const pages=planDrawerPages(baseline);
 assert(pages.length===2,'current catalog fits two two-row pages');
 assert(pages.every(p=>p.length<=2),'two rows maximum');

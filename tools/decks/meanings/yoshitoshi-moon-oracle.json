@@ -1,0 +1,619 @@
+{
+  "01-moon-of-pure-snow": {
+    "context": "Yoshitoshi depicted the story of a woman at the Asano River in his lunar woodblock series. Its snow and water set a stark emotional tone.",
+    "keywordsUp": [
+      "reflection",
+      "grief",
+      "stillness"
+    ],
+    "keywordsRev": [
+      "despair",
+      "isolation",
+      "urgency"
+    ],
+    "upright": "Give yourself a moment to notice difficult feelings without rushing to resolve them. Seek warmth and companionship when the cold feels too deep.",
+    "reversed": "You do not need to face a difficult moment alone."
+  },
+  "02-moon-at-high-tide": {
+    "context": "The moonlit shore is one of Yoshitoshi's explorations of place and atmosphere in his 1885–1892 series.",
+    "keywordsUp": [
+      "ebb",
+      "flow",
+      "timing"
+    ],
+    "keywordsRev": [
+      "resistance",
+      "impatience",
+      "tension"
+    ],
+    "upright": "Observe what is moving toward you and what is moving away. Choose an action that works with the moment rather than fighting every current.",
+    "reversed": "When the tide changes, let your response change with it."
+  },
+  "03-iron-cauldron-in-moonlight": {
+    "context": "This print depicts the comic supernatural story of a cauldron in Yoshitoshi's series. Japanese tales often gave everyday objects unexpected lives.",
+    "keywordsUp": [
+      "surprise",
+      "curiosity",
+      "humor"
+    ],
+    "keywordsRev": [
+      "assumptions",
+      "alarm",
+      "rigidity"
+    ],
+    "upright": "The ordinary may hold something you have never noticed. Approach the unexpected with curiosity before deciding what it means.",
+    "reversed": "Check whether fear has made a mystery feel bigger than it is."
+  },
+  "04-cassia-tree-moon": {
+    "context": "The cassia tree is part of Chinese lunar mythology, which Yoshitoshi drew into his Japanese woodblock series. The enormous moon dominates this scene.",
+    "keywordsUp": [
+      "wonder",
+      "aspiration",
+      "mystery"
+    ],
+    "keywordsRev": [
+      "fixation",
+      "impatience",
+      "distance"
+    ],
+    "upright": "There is room to be curious about something larger than your usual world. Let wonder inspire a grounded next step.",
+    "reversed": "You need not reach the extraordinary before appreciating what is already here."
+  },
+  "05-a-glimpse-of-the-moon": {
+    "context": "Yoshitoshi used changing viewpoints and partial glimpses of the moon to vary the atmosphere of his prints. This scene frames the moon within a domestic setting.",
+    "keywordsUp": [
+      "attention",
+      "insight",
+      "intimacy"
+    ],
+    "keywordsRev": [
+      "distraction",
+      "projection",
+      "concealment"
+    ],
+    "upright": "A little glimpse can be enough to start exploring a question. Notice what is visible before filling in the rest yourself.",
+    "reversed": "Leave room for what you do not yet know."
+  },
+  "06-moon-over-the-pine-forest-of-mio": {
+    "context": "Mio's pine forest appears in Japanese legend and literature, notably the Noh play Hagoromo. Yoshitoshi's moon series draws on those theatrical traditions.",
+    "keywordsUp": [
+      "wonder",
+      "belonging",
+      "return"
+    ],
+    "keywordsRev": [
+      "attachment",
+      "distraction",
+      "longing"
+    ],
+    "upright": "Let a beautiful encounter remind you that not everything has to become yours. Make room for appreciation without possession.",
+    "reversed": "Consider what you are trying to hold on to when you could simply enjoy it."
+  },
+  "07-akazome-emon": {
+    "context": "Akazome Emon was a poet of Japan's Heian period. Yoshitoshi brings literary memory into the Moon series by depicting her viewing it from her chambers.",
+    "keywordsUp": [
+      "patience",
+      "poetry",
+      "presence"
+    ],
+    "keywordsRev": [
+      "restlessness",
+      "expectation",
+      "delay"
+    ],
+    "upright": "Take time to put words to a feeling before it passes. Even an ordinary moment can become meaningful when you pay attention.",
+    "reversed": "Try listening to what you feel without demanding that it become a perfect explanation."
+  },
+  "08-sumiyoshi-full-moon": {
+    "context": "Sumiyoshi is a place associated with classical Japanese poetry and devotion. Yoshitoshi brings its literary associations into a supernatural moonlit scene.",
+    "keywordsUp": [
+      "memory",
+      "creativity",
+      "connection"
+    ],
+    "keywordsRev": [
+      "nostalgia",
+      "confusion",
+      "distance"
+    ],
+    "upright": "An old story or thought may help you see your present situation differently. Keep what resonates and let the rest remain a mystery.",
+    "reversed": "You can respect the past without treating it as a command."
+  },
+  "09-moon-of-the-southern-sea": {
+    "context": "The Southern Sea moon depicts the bodhisattva of compassion amid the waves, with a luminous halo. Yoshitoshi incorporated Buddhist subjects alongside literary and historical scenes in his series.",
+    "keywordsUp": [
+      "compassion",
+      "calm",
+      "perspective"
+    ],
+    "keywordsRev": [
+      "overwhelm",
+      "detachment",
+      "exhaustion"
+    ],
+    "upright": "Give yourself a moment of calm before engaging with what others need. Compassion can be steady without becoming self-sacrifice.",
+    "reversed": "Consider whether you need to show yourself the same patience you offer others."
+  },
+  "10-lady-chiyo-and-the-broken-water-bucket": {
+    "context": "The 1889 print pairs a broken bucket and spilled water with a poem about the moon losing its reflection. The identity of the poet associated with the image has been interpreted in different ways.",
+    "keywordsUp": [
+      "small wonders",
+      "kindness",
+      "patience"
+    ],
+    "keywordsRev": [
+      "haste",
+      "irritation",
+      "waste"
+    ],
+    "upright": "A minor inconvenience might invite you to see the day differently. Choose what you are willing to accommodate without forgetting your own needs.",
+    "reversed": "Slow down enough to notice the small things your hurry is overlooking."
+  },
+  "11-kenshin-watching-geese": {
+    "context": "Uesugi Kenshin was a sixteenth-century Japanese warlord; the print's moonlit geese offer a quieter way to remember a figure known for warfare.",
+    "keywordsUp": [
+      "observation",
+      "contemplation",
+      "restraint"
+    ],
+    "keywordsRev": [
+      "distraction",
+      "vigilance",
+      "conflict"
+    ],
+    "upright": "You don't need to be in battle mode all the time. Step back and let a quiet moment reveal what matters next.",
+    "reversed": "Notice when constant readiness has stopped serving you."
+  },
+  "12-a-buddhist-monk-receives-cassia-seeds": {
+    "context": "Yoshitoshi combines the East Asian lunar cassia legend with a Buddhist monk in this print. The image brings mythology and religious storytelling into conversation.",
+    "keywordsUp": [
+      "receptivity",
+      "learning",
+      "wonder"
+    ],
+    "keywordsRev": [
+      "certainty",
+      "impatience",
+      "dismissal"
+    ],
+    "upright": "Be open to learning something that does not fit your usual expectations. You can receive an idea without automatically agreeing with it.",
+    "reversed": "Allow curiosity even when a question has no immediate answer."
+  },
+  "13-moon-on-the-sumida-river": {
+    "context": "The Sumida River was a familiar setting in Japanese prints of urban life. Yoshitoshi's late nineteenth-century series incorporates real places alongside older legends.",
+    "keywordsUp": [
+      "transition",
+      "presence",
+      "movement"
+    ],
+    "keywordsRev": [
+      "drift",
+      "distraction",
+      "resistance"
+    ],
+    "upright": "Notice how the places and people around you shape your sense of direction. Choose one small way to be present today.",
+    "reversed": "When you feel carried along, pause and choose your own direction."
+  },
+  "14-the-moon-s-invention": {
+    "context": "In this 1891 print, a man bends to examine the crescent reflected in water while holding a crescent-topped pole. The print's title also names Hōzō temple.",
+    "keywordsUp": [
+      "invention",
+      "curiosity",
+      "play"
+    ],
+    "keywordsRev": [
+      "overthinking",
+      "imitation",
+      "stagnation"
+    ],
+    "upright": "Try approaching a familiar problem in an unfamiliar way. An experiment needn't work perfectly to be worth doing.",
+    "reversed": "Let go of the need to get it right on the first attempt."
+  },
+  "15-the-courtesan-takao": {
+    "context": "Yoshitoshi's portrait of Takao places the moon beside a solitary figure in an elaborately patterned kimono. Poetry and portrayed figures from the past are recurring subjects of the series.",
+    "keywordsUp": [
+      "longing",
+      "presence",
+      "dignity"
+    ],
+    "keywordsRev": [
+      "idealization",
+      "isolation",
+      "waiting"
+    ],
+    "upright": "Let yourself feel what you long for without making it your only destination. Your own life deserves attention in the meantime.",
+    "reversed": "Notice whether an imagined future is keeping you from the present."
+  },
+  "16-the-gion-district": {
+    "context": "Yoshitoshi's title locates this moonlit figure in Kyoto's Gion district, a setting tied to the city's historic entertainment culture. His series combines everyday urban life with older tales.",
+    "keywordsUp": [
+      "presence",
+      "poise",
+      "transition"
+    ],
+    "keywordsRev": [
+      "performance",
+      "restlessness",
+      "concealment"
+    ],
+    "upright": "Not every moment needs a dramatic revelation. Notice how you move through the spaces between your responsibilities.",
+    "reversed": "Give yourself permission to set down the face you wear for others."
+  },
+  "17-cooling-off-at-shijo": {
+    "context": "The seated figure watches the moon from a bench, recalling the Japanese tradition of appreciating cool summer evenings by the water.",
+    "keywordsUp": [
+      "rest",
+      "ease",
+      "sensation"
+    ],
+    "keywordsRev": [
+      "overwork",
+      "impatience",
+      "tension"
+    ],
+    "upright": "Take a moment to cool down before you ask anything more of yourself. Let your intention settle with your breathing.",
+    "reversed": "Rest doesn't have to be earned by exhausting yourself first."
+  },
+  "18-the-moon-of-ogurusu": {
+    "context": "The title names a place in Yamashiro, the historic province around Kyoto. In the nighttime scene, Yoshitoshi sets the figure's restless movement against a still moon.",
+    "keywordsUp": [
+      "alertness",
+      "movement",
+      "uncertainty"
+    ],
+    "keywordsRev": [
+      "anxiety",
+      "haste",
+      "misdirection"
+    ],
+    "upright": "Move attentively when the path is unclear. You don't need to know the whole destination to choose your next step.",
+    "reversed": "Fear of what might be ahead can make it difficult to see what is actually in front of you."
+  },
+  "19-moon-at-the-yamaki-mansion": {
+    "context": "The print portrays Kagekado using a helmet as a decoy in a story from Japan's medieval warrior tradition. The shadow behind the screen becomes part of the visual drama.",
+    "keywordsUp": [
+      "strategy",
+      "perception",
+      "timing"
+    ],
+    "keywordsRev": [
+      "deception",
+      "suspicion",
+      "misreading"
+    ],
+    "upright": "What looks obvious may not be the whole story. Take another look before committing your energy to a response.",
+    "reversed": "Be mindful of treating every ambiguous situation as a trick."
+  },
+  "20-chikubushima-moon": {
+    "context": "The print identifies the warrior and musician Tsunemasa at Chikubushima, an island with a long history of sacred associations. Yoshitoshi shows him seated near a shrine gate.",
+    "keywordsUp": [
+      "devotion",
+      "art",
+      "sacredness"
+    ],
+    "keywordsRev": [
+      "disconnection",
+      "distraction",
+      "routine"
+    ],
+    "upright": "Make space for a practice you can offer without expecting applause. Music, stillness or a small intention can be enough.",
+    "reversed": "Ask whether a familiar ritual still feels meaningful or needs a fresh approach."
+  },
+  "21-mount-ji-ming-moon": {
+    "context": "The mountain's name refers to a Chinese setting, one of several that Yoshitoshi brought into this Japanese woodblock series. The lone figure and wind-swept clothing carry the scene's sense of movement.",
+    "keywordsUp": [
+      "resolve",
+      "perspective",
+      "passage"
+    ],
+    "keywordsRev": [
+      "exposure",
+      "hesitation",
+      "strain"
+    ],
+    "upright": "Even when the wind changes, you can choose where to put your feet. Let your direction be steadier than the conditions.",
+    "reversed": "Check whether perseverance has become unnecessary strain."
+  },
+  "22-mount-otowa-moon": {
+    "context": "This scene draws on the Noh play Tamura, in which a man sweeping cherry blossoms is revealed as the spirit of a renowned warrior. The priestly setting connects service, memory and the sacred.",
+    "keywordsUp": [
+      "service",
+      "transformation",
+      "remembrance"
+    ],
+    "keywordsRev": [
+      "neglect",
+      "pride",
+      "detachment"
+    ],
+    "upright": "The ordinary work you do may hold a deeper significance than you recognize. Approach one small action today with intention.",
+    "reversed": "Notice what you dismiss as mundane when you are searching for something more profound."
+  },
+  "23-takakura-moon": {
+    "context": "Two figures occupy different positions beneath a flowering branch and a full moon. Yoshitoshi repeatedly used moonlit encounters to evoke the emotional atmosphere of historic and literary stories.",
+    "keywordsUp": [
+      "encounter",
+      "possibility",
+      "awareness"
+    ],
+    "keywordsRev": [
+      "distance",
+      "assumptions",
+      "distraction"
+    ],
+    "upright": "Be present to an encounter before deciding what story it belongs to. You may discover more by observing than by rushing to interpret.",
+    "reversed": "A preconceived story can keep you from noticing the person in front of you."
+  },
+  "24-theater-district-dawn-moon": {
+    "context": "Yoshitoshi depicts a figure in a patterned robe with the theater district behind her and a pale moon overhead. Scenes of theater and its surroundings also belong to this wide-ranging print series.",
+    "keywordsUp": [
+      "transition",
+      "expression",
+      "renewal"
+    ],
+    "keywordsRev": [
+      "performance",
+      "exhaustion",
+      "avoidance"
+    ],
+    "upright": "The show may be ending, but you are still here. Consider what remains meaningful when the audience is gone.",
+    "reversed": "You don't have to keep performing a role when the moment has passed."
+  },
+  "25-lady-gosechi": {
+    "context": "The named courtly figure appears among richly patterned robes and winter branches. Yoshitoshi's series often revisited stories of Japan's historical court culture.",
+    "keywordsUp": [
+      "companionship",
+      "grace",
+      "memory"
+    ],
+    "keywordsRev": [
+      "distance",
+      "formality",
+      "withdrawal"
+    ],
+    "upright": "Make room for a conversation that doesn't need to accomplish anything. Presence itself may be the gift.",
+    "reversed": "Consider whether unspoken expectations are keeping a connection formal or distant."
+  },
+  "26-mount-ashigara-moon": {
+    "context": "The dramatic diagonal tree trunk and mountain silhouette dominate this scene, part of a series that takes its settings from places in Japanese and Chinese stories.",
+    "keywordsUp": [
+      "scale",
+      "grounding",
+      "wildness"
+    ],
+    "keywordsRev": [
+      "overwhelm",
+      "imbalance",
+      "isolation"
+    ],
+    "upright": "Let the larger landscape put today's challenge into perspective. You can be small without being insignificant.",
+    "reversed": "Feeling dwarfed by a situation doesn't mean you have no choices."
+  },
+  "27-clothes-beating-moon": {
+    "context": "This scene of cloth work recalls the importance of everyday labor as a subject of moon poetry. Yoshitoshi places the figures beside an opening onto the night.",
+    "keywordsUp": [
+      "rhythm",
+      "tending",
+      "patience"
+    ],
+    "keywordsRev": [
+      "drudgery",
+      "resentment",
+      "repetition"
+    ],
+    "upright": "Let a familiar task become a little ritual. A rhythm of care can bring your attention back to what matters.",
+    "reversed": "If a routine feels empty, find out whether it needs meaning, rest or a change."
+  },
+  "28-rendezvous-by-moonlight": {
+    "context": "The title frames the figure's moonlit meeting as a private encounter, with the architecture and garden creating a sense of separation from the world outside.",
+    "keywordsUp": [
+      "intimacy",
+      "anticipation",
+      "intention"
+    ],
+    "keywordsRev": [
+      "secrecy",
+      "uncertainty",
+      "projection"
+    ],
+    "upright": "Notice what you hope to bring to a private connection, not just what you want to receive. Let the encounter reveal its own meaning.",
+    "reversed": "Distinguish what you know about another person's intention from what you merely imagine."
+  },
+  "29-monkey-music-moon": {
+    "context": "The title refers to sarugaku, a performance tradition that helped shape Noh theater. Yoshitoshi's theatrical subject reflects the role of historic performance in his wider series.",
+    "keywordsUp": [
+      "play",
+      "craft",
+      "expression"
+    ],
+    "keywordsRev": [
+      "pretense",
+      "stiffness",
+      "self-doubt"
+    ],
+    "upright": "Give yourself room to experiment without demanding a perfect performance. Play can be a serious way of learning.",
+    "reversed": "You may be judging your first attempts as if they were finished work."
+  },
+  "30-chofu-village-moon": {
+    "context": "Yoshitoshi shows two rural figures working cloth near the water and a thatched building. The quiet moonlit scene makes everyday labor part of the same series as famous legends.",
+    "keywordsUp": [
+      "cooperation",
+      "simplicity",
+      "rhythm"
+    ],
+    "keywordsRev": [
+      "weariness",
+      "isolation",
+      "neglect"
+    ],
+    "upright": "Care for the small repeated actions that sustain your life. Shared effort can make ordinary work feel less heavy.",
+    "reversed": "Check whether you have been carrying a task that could be shared."
+  },
+  "31-moonlight-patrol": {
+    "context": "Saitō Toshimitsu, a samurai general, served a lord who rebelled against Oda Nobunaga, one of Japan's great unifiers. Contemporary viewers could recognize a dilemma in the armored rider: the obligations of a warrior to his lord could collide with his own judgment.",
+    "keywordsUp": [
+      "discernment",
+      "loyalty",
+      "conscience",
+      "pause"
+    ],
+    "keywordsRev": [
+      "obedience",
+      "pressure",
+      "conflict"
+    ],
+    "upright": "Before you move with the crowd, check where your own compass points. You can be loyal to someone without surrendering your judgment.",
+    "reversed": "Don't mistake someone else's orders for your own intentions."
+  },
+  "32-streetwalker-by-moonlight": {
+    "context": "A tsujigimi, a street-based sex worker in Edo-period Japan, carried a straw mat like the one Yoshitoshi shows; her white face makeup also appears in the poem on this print by the woman poet Oshun Hitotose. The autumn moon exposes what the city usually leaves in darkness, giving a person outside polite society a place in Japanese moon-viewing poetry.",
+    "keywordsUp": [
+      "visibility",
+      "dignity",
+      "compassion"
+    ],
+    "keywordsRev": [
+      "judgment",
+      "shame",
+      "concealment"
+    ],
+    "upright": "Let yourself see the whole person, including yourself, beyond the roles society assigns. What becomes clearer when you look without judgment?",
+    "reversed": "Notice whose standards are making you feel you have to hide."
+  },
+  "33-moon-and-the-helm-of-a-boat": {
+    "context": "Taira no Kiyotsune, a warrior in Japan's medieval Tale of the Heike, plays his flute amid the troubles of his clan. In that epic, the fall of powerful families embodies the Buddhist idea of impermanence; the music and the moon offer a moment of beauty amid upheaval.",
+    "keywordsUp": [
+      "impermanence",
+      "solace",
+      "transition"
+    ],
+    "keywordsRev": [
+      "despair",
+      "resistance",
+      "isolation"
+    ],
+    "upright": "When something you cannot control is changing, give yourself a way to stay connected to life. A little beauty, a trusted person or an old creative practice may help you find your footing.",
+    "reversed": "Don't carry uncertainty alone; let others help you through the transition."
+  },
+  "34-gen-i-viewing-the-moon": {
+    "context": "Maeda Gen'i, a Buddhist priest and political administrator, wrote a poem about clouds making him appreciate the moon's light. Moon-viewing and poetry were closely linked in Japan, and his reclining figure turns the customary contemplation of the night sky into an appreciation of contrast.",
+    "keywordsUp": [
+      "gratitude",
+      "perspective",
+      "contrast"
+    ],
+    "keywordsRev": [
+      "resentment",
+      "fixation",
+      "impatience"
+    ],
+    "upright": "What if an inconvenience is showing you something worth appreciating? Give yourself permission to change your perspective without pretending everything is perfect.",
+    "reversed": "You don't have to call a difficult experience a blessing to notice what it has taught you."
+  },
+  "35-katada-bay-moon": {
+    "context": "Saitō Kuranosuke, a samurai retainer, sought refuge with his nurse after his lord's defeat in the struggle to unify Japan. Yoshitoshi's scene belongs to a tradition of warrior tales in which obligations to a lord and ties to one's household could have very different consequences.",
+    "keywordsUp": [
+      "refuge",
+      "allegiance",
+      "consequences"
+    ],
+    "keywordsRev": [
+      "isolation",
+      "misplaced loyalty",
+      "avoidance"
+    ],
+    "upright": "Look at which commitments are shaping your next step, and where you can find genuine support. You may need to choose your own direction rather than inherit somebody else's conflict.",
+    "reversed": "A refuge is not a failure, but be honest about what you need to address."
+  },
+  "36-seson-temple-moon": {
+    "context": "Fujiwara no Yoshitaka, a poet and junior officer in Japan's imperial guard, is shown in his elaborate court clothing at a Buddhist temple. Poetry was an important accomplishment in Heian court culture, where contemplation of nature and the seasons gave people a shared language for private feelings.",
+    "keywordsUp": [
+      "contemplation",
+      "expression",
+      "solitude"
+    ],
+    "keywordsRev": [
+      "withdrawal",
+      "comparison",
+      "suppression"
+    ],
+    "upright": "Find somewhere you can hear your thoughts without performing for anyone. You might be surprised how much a small creative act helps you put a feeling into words.",
+    "reversed": "Give your feelings room to move rather than trying to look perfectly composed."
+  },
+  "37-mount-miyaji-moon": {
+    "context": "Fujiwara no Moronaga, a Japanese court noble and musician, was exiled to Shikoku, where this scene places him with his biwa, a pear-shaped Japanese lute. Biwa music was part of court culture as well as the performance of traditional stories, so the instrument connects him to a world beyond his immediate surroundings.",
+    "keywordsUp": [
+      "continuity",
+      "creativity",
+      "belonging"
+    ],
+    "keywordsRev": [
+      "disconnection",
+      "neglect",
+      "displacement"
+    ],
+    "upright": "What familiar practice brings you back to yourself when life takes you somewhere new? Your talents and your traditions can travel with you.",
+    "reversed": "Reconnect with something meaningful rather than waiting for the surroundings to feel right."
+  },
+  "38-hidetsugu-in-exile": {
+    "context": "Toyotomi Hidetsugu, the adopted heir of Japan's powerful ruler Toyotomi Hideyoshi, lost his position and was confined at Mount Kōya, a center of Japanese Buddhist practice. The poem on the print contrasts the autumn moon with the bamboo lattice through which he sees it, giving personal loss a form in a culture rich in seasonal verse.",
+    "keywordsUp": [
+      "reflection",
+      "perspective",
+      "uncertainty"
+    ],
+    "keywordsRev": [
+      "isolation",
+      "grief",
+      "fixation"
+    ],
+    "upright": "Even when circumstances narrow your choices, look for the space you still have to respond. Share what you're carrying with someone you trust; you need not find all your answers alone.",
+    "reversed": "Don't let a confined moment convince you that your entire future is confined."
+  },
+  "39-dawn-moon-and-tumbling-snow": {
+    "context": "The elaborate costume comes from Chūshingura, a famous play in kabuki, Japan’s theatrical tradition of dramatic gestures and stylized dress. Yoshitoshi depicts Kobayashi Heihachirō, a character defending his lord in the tale of the forty-seven masterless samurai, showing how theater explored the competing claims of duty and loyalty.",
+    "keywordsUp": [
+      "courage",
+      "conviction",
+      "commitment"
+    ],
+    "keywordsRev": [
+      "rigidity",
+      "self-sacrifice",
+      "obligation"
+    ],
+    "upright": "Stand by what matters to you, but ask whether the role you're playing is one you have freely chosen. Courage can mean stepping away from an expectation, too.",
+    "reversed": "You don't have to prove your loyalty at the expense of your wellbeing."
+  },
+  "40-moon-of-kintoki-s-mountain": {
+    "context": "Kintoki, better known in childhood as Kintarō, the legendary Japanese boy of extraordinary strength, judges a wrestling match between a monkey and a rabbit. His likeness is traditionally displayed for Children's Day as a wish for health and strength, so this playful scene carries a cultural hope for children to thrive.",
+    "keywordsUp": [
+      "play",
+      "vitality",
+      "fairness",
+      "growth"
+    ],
+    "keywordsRev": [
+      "domination",
+      "rivalry",
+      "frustration"
+    ],
+    "upright": "Use your strength to make room for play and fair participation. You don't always have to be the one who wins; sometimes the best role is cheering others on.",
+    "reversed": "Let go of comparing strengths and enjoy what each person brings."
+  },
+  "41-kazan-temple-moon": {
+    "context": "Emperor Kazan, a young ruler of Japan's Heian period, was drawn into court intrigue and abdicated to enter Buddhist religious life. The journey toward the temple in Yoshitoshi's print recalls how becoming a monk could mean leaving the responsibilities and status of the imperial court behind.",
+    "keywordsUp": [
+      "transition",
+      "release",
+      "discernment"
+    ],
+    "keywordsRev": [
+      "pressure",
+      "uncertainty",
+      "regret"
+    ],
+    "upright": "Consider which part of your identity you would keep even if your title or role changed. Make space for a new chapter, but take care that the choice is truly yours.",
+    "reversed": "Slow down before surrendering something important under another person's pressure."
+  }
+}

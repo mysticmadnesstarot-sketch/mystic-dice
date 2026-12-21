@@ -22,7 +22,7 @@ BASE = 'https://divinary.app'  # canonical host; cast.mysticmadnesstarot.com sti
 SHOP = 'https://www.mysticmadnesstarot.com/shop?utm_source=library&utm_medium=web'
 
 # Published decks, in library order. Remove an id here to unpublish it (pages and sitemap entries go away).
-DECKS = ['rws-1909', 'sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909', 'etteilla-i-1789', 'etteilla-ii-1890', 'etteilla-iii-1865', 'minchiate-baragioli', 'game-of-hope-1799', 'mantegna-tarocchi', 'besancon-renault']
+DECKS = ['rws-1909', 'sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909', 'etteilla-i-1789', 'etteilla-ii-1890', 'etteilla-iii-1865', 'minchiate-baragioli', 'game-of-hope-1799', 'mantegna-tarocchi', 'besancon-renault', 'caraglio-gods', 'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']
 NEED = ('context', 'upright', 'reversed', 'keywordsUp', 'keywordsRev')
 
 e = lambda s: html.escape(str(s or ''), quote=True)
@@ -185,7 +185,7 @@ def build():
         body = f'''
 <section class="deckhead">
   <img class="deckback" src="/cards/decks/{did}/{e(m['back']['image'])}" alt="" width="160">
-  <div><p class="kicker">{ "Historical engravings · modern oracle" if m.get("numbering") == "mantegna" else "Historical Lenormand" if cards[0]["arcana"] == "oracle" else "Historical tarot" }</p><h1>{e(m['name'])}</h1><p class="byline">{e(about.get('byline', ''))} · {len(cards)} cards</p>
+  <div><p class="kicker">{ "Historical artwork · modern oracle" if m.get("numbering") == "modern-oracle" else "Historical engravings · modern oracle" if m.get("numbering") == "mantegna" else "Historical Lenormand" if cards[0]["arcana"] == "oracle" else "Historical tarot" }</p><h1>{e(m['name'])}</h1><p class="byline">{e(about.get('byline', ''))} · {len(cards)} cards</p>
   <a class="button" href="/?deck={e(did)}">Shuffle and draw from this deck</a></div>
 </section>
 <section class="body">{hist}<p class="prov">{e(m.get('artworkLicense', ''))}</p></section>
@@ -202,11 +202,11 @@ def build():
     n = len(urls) - 1 - len(decks)
     body = f'''
 <section class="body"><p class="kicker">Divinary library</p><h1>Historical tarot and divination decks</h1>
-<p>Some of the oldest surviving tarot and divination decks, card by card: what each image showed in its own time, and how you might read it now. Every deck here is also playable: shuffle it, draw from it and read it on the free table.</p></section>
+<p>Some of the oldest surviving tarot and divination decks, alongside modern oracles made from historical artwork, card by card: what each image showed in its own time, and how you might read it now. Every deck here is also playable: shuffle it, draw from it and read it on the free table.</p></section>
 <ul class="decks">{tiles}</ul>
 <p class="fine">{n} cards across {len(decks)} decks, with more added over time.</p>'''
     write('/library/tarot/', page('Historical tarot and divination library: decks, history and card meanings | Divinary',
-                            'Explore Rider-Waite-Smith, Sola Busca, Marseille, Wirth, Papus, three Etteilla decks, Minchiate, the Game of Hope and Mantegna Tarocchi: artwork, history, card meanings and a free reading table.',
+                            'Explore Rider-Waite-Smith, Sola Busca, Marseille, Wirth, Papus, three Etteilla decks, Minchiate, the Game of Hope, Mantegna Tarocchi and modern oracles from historical mythology, fables and folklore: artwork, history, card meanings and a free reading table.',
                             '/library/tarot/', body, crumbs=None))
     # sitemap
     sm_path = os.path.join(PUB, 'sitemap.xml')

@@ -1,0 +1,45 @@
+# Divinary deck status ledger
+
+Updated 2026-12-21 (ChatGPT). Internal coordination only. Every playable deck/tile manifest has one row, keyed by its exact ID; counts are from test-preview, not proof of the size of the original collection. Keep this file current in the same commit as artwork or guide changes. Read it before choosing a new deck task. For unreleased candidates and rights leads see [historical-deck-batch-20261220.md](historical-deck-batch-20261220.md).
+
+**Terminology:** Complete = intended historical edition/owned tool is represented, not that every related historical printing is included. Expandable = additional artwork is known to exist, not that it is downloaded, suitable or cleared for reuse. Blocked = do not import until the specified source problem is resolved. Review = editorial work, not a claim that the existing content is incorrect. Guide means the deck-level `about` history/byline; context means the individual card's opening cultural note. Every current manifest has a guide and upright meanings for all cards. This ledger records editorial status separately from actual coverage.
+
+## Modern oracles drawn from historical art (expansion priority)
+
+| Deck ID | Cards | Artwork/coverage and next sourcing step | Deck guide | Card context | Back | Pinterest |
+|---|---:|---|---|---|---|---|
+| `aesop-fables` | 50 | Expandable: 111 illustrated image slots in 1919 book, including duplicate scenes/stories, not 111 unique remaining cards. Catalog unused distinct fables, evaluate thematic companion only if exceeding 78; Gutenberg US PD, confirm other print jurisdictions. | Updated edition and cultural transmission overview; count current. | All 50 have cultural-context notes and source URLs; editorial pass complete for current selection. | Motif done | Off |
+| `yoshitoshi-moon` | 41 | Expandable: 59 of original 100 remain unrepresented; source rights/duplicates individually, assess coherent independent themes before exceeding 78. | Count current; deeper overview of moon-viewing and prints pending. | 11 newest sourced to new standard; first 30 review. | Motif done | Off |
+| `bauer-folklore` | 37 | Expandable: more related fairy-tale illustrations exist; eligible distinct set/count not established. Catalog originals and sources before committing. | Count current; review Swedish fairy-tale tradition. | 37 earlier notes present; review. | Motif done | Off |
+| `caraglio-gods` | 19 | Blocked for final original plate: 19 of 20; Ariadne missing rights-cleared image. Alternate period copy would require explicit attribution and a rights check. | Count current; update on completion; cultural review. | 19 earlier notes present; review. | Motif done | Off |
+| `egyptian-pantheon` | 9 | Expandable but blocked on source: more historical plates exist; verify specific edition/scan provenance and commercial reuse rights. Brooklyn 9 in app; unidentified CC0 Archive upload not sufficient on its own. | Count current; review Egyptian religious context and the European publication's framing. | 9 earlier notes present; review. | Motif done | Off |
+
+## Historical decks and card systems
+
+| Deck ID | Cards | Artwork/coverage and next sourcing step | Deck guide | Card context | Back | Pinterest |
+|---|---:|---|---|---|---|---|
+| `rws-1909` | 78 | Complete 78-card edition; no additional faces needed. | Present; cultural editorial review. | 78 earlier notes present; review. | Present | On |
+| `marseille-dodal` | 78 | Complete 78-card edition; BnF scan terms remain a redistribution consideration. | Present; cultural editorial review. | 78 earlier notes present; review. | Present | Off |
+| `sola-busca` | 78 | Complete 78-card edition. | Present; cultural editorial review. | 78 earlier notes present; review. | Present | On |
+| `wirth-1889` | 22 | Complete original 22-trump publication; no minor arcana for this edition. BnF scan source. | Present; cultural editorial review. | 22 earlier notes present; review. | Present | Off |
+| `papus-1909` | 22 | 22 trumps; 56 candidate minors from 1912 mapped, not cleared for import; exact edition/rights decision pending ([notes](papus-minors.md)). | Present; update explicitly if separate 1912 material joins. | 22 earlier notes present; review; minors unwritten. | Present | On (existing trumps only) |
+| `etteilla-i-1789` | 78 | Complete 78-card set; scans carry BnF stamps. | Present; cultural editorial review. | 78 earlier notes present; review. | Present | Off |
+| `etteilla-ii-1890` | 78 | Complete 78-card set. | Present; cultural editorial review. | 78 earlier notes present; review. | Present | On |
+| `etteilla-iii-1865` | 78 | Complete 78-card set; lower-resolution scans, potential future quality upgrade not yet sourced. | Present; cultural editorial review. | 78 earlier notes present; review. | Present | On |
+| `minchiate-baragioli` | 97 | Complete 97-card edition; BnF source terms. | Present; cultural editorial review. | 97 earlier notes present; review. | Present | Off |
+| `game-of-hope-1799` | 36 | Complete 36-card system; British Museum scan conditions need review before redistribution. | Present; cultural editorial review. | 36 earlier notes present; review. | Present | Off |
+| `mantegna-tarocchi` | 50 | Complete 50-print CC0 set; other historical engraving series not part of this edition. | Present; cultural editorial review. | 50 earlier notes present; review. | Present | On |
+| `besancon-renault` | 22 | Trumps-only historical selection; further exact-edition suit scans not verified, not presumed available. Low-resolution faces. | Present; update if scope changes; cultural review. | 22 earlier notes present; review. | Present | On |
+
+## MMTC originals (not historical expansion candidates)
+
+| Deck ID | Cards | Artwork/coverage | Deck guide | Card context | Back | Pinterest |
+|---|---:|---|---|---|---|---|
+| `jtow-pocket` | 83 | Complete current proprietary pocket edition. | Present; review on owner's request. | Original meanings present; historical context not required. | Present | Off |
+| `jtow-2e` | 83 | Complete current virtual proprietary edition. | Present; review on owner's request. | Original meanings present; historical context not required. | Present | Off |
+| `celestial-tiles` | 33 | Complete current MMTC tile set. | Present; review on owner's request. | Original meanings present; optional source-based symbol context later. | Present | Off |
+| `animal-arcana` | 22 | Complete current MMTC tile set. | Present; review on owner's request. | Original meanings present; optional source-based symbol context later. | Present | Off |
+
+## Update checklist
+
+When changing a deck: update the manifest count, art/meaning source records, catalog, guide coverage/count, this ledger, preview assets/back as needed and generated library/sitemap. Review rights before changing Pinterest opt-in; original decks never opt in. All five modern art oracles have new motif backs; earlier backs present with no current redesign requested. Automated asset/content checks passed for recent additions; physical-device QA pending on the new content. Do not interpret a present context field as an editorial approval under the new standard. Keep previously written cards accessible while improving them in later passes.

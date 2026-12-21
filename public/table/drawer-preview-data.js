@@ -133,7 +133,7 @@ export const DRAWER_PREVIEWS = {
     ]
   },
   "game-of-hope-1799": {
-    "label": "The Game of Hope \u00b7 c. 1799",
+    "label": "The Game of Hope · c. 1799",
     "aspect": 0.725,
     "tiles": false,
     "faces": [
@@ -190,6 +190,66 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/besancon-renault/cards/major-05-jupiter.webp",
       "/cards/decks/besancon-renault/cards/major-17-star.webp",
       "/cards/decks/besancon-renault/cards/major-01-magician.webp"
+    ]
+  },
+  "caraglio-gods": {
+    "label": "Gods & Goddesses · 1526",
+    "aspect": 0.57,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/caraglio-gods/cards/03-jupiter.webp",
+      "/cards/decks/caraglio-gods/cards/01-saturn.webp",
+      "/cards/decks/caraglio-gods/cards/10-venus.webp",
+      "/cards/decks/caraglio-gods/cards/04-juno.webp",
+      "/cards/decks/caraglio-gods/cards/19-pallas-athena.webp"
+    ]
+  },
+  "egyptian-pantheon": {
+    "label": "Egyptian Pantheon · 1820s",
+    "aspect": 0.73,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/egyptian-pantheon/cards/01-amun-ra.webp",
+      "/cards/decks/egyptian-pantheon/cards/02-apis.webp",
+      "/cards/decks/egyptian-pantheon/cards/04-hathor.webp",
+      "/cards/decks/egyptian-pantheon/cards/07-iah.webp",
+      "/cards/decks/egyptian-pantheon/cards/09-thoth.webp"
+    ]
+  },
+  "yoshitoshi-moon": {
+    "label": "One Hundred Aspects of the Moon · 1885–1892",
+    "aspect": 0.7,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/yoshitoshi-moon/cards/01-moon-of-pure-snow.webp",
+      "/cards/decks/yoshitoshi-moon/cards/05-a-glimpse-of-the-moon.webp",
+      "/cards/decks/yoshitoshi-moon/cards/04-cassia-tree-moon.webp",
+      "/cards/decks/yoshitoshi-moon/cards/09-moon-of-the-southern-sea.webp",
+      "/cards/decks/yoshitoshi-moon/cards/10-lady-chiyo-and-the-broken-water-bucket.webp"
+    ]
+  },
+  "aesop-fables": {
+    "label": "Aesop’s Fables · 1919",
+    "aspect": 0.72,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/aesop-fables/cards/02-the-crow-and-the-pitcher.webp",
+      "/cards/decks/aesop-fables/cards/01-the-boy-who-cried-wolf.webp",
+      "/cards/decks/aesop-fables/cards/05-the-fox-and-the-grapes.webp",
+      "/cards/decks/aesop-fables/cards/08-the-lion-and-the-mouse.webp",
+      "/cards/decks/aesop-fables/cards/11-the-tortoise-and-the-hare.webp"
+    ]
+  },
+  "bauer-folklore": {
+    "label": "Among Gnomes & Trolls · 1907–1915",
+    "aspect": 0.82,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/bauer-folklore/cards/01-tuvstarr-at-the-forest-pool.webp",
+      "/cards/decks/bauer-folklore/cards/02-the-princess-and-the-trolls.webp",
+      "/cards/decks/bauer-folklore/cards/03-skutt-and-tuvstarr.webp",
+      "/cards/decks/bauer-folklore/cards/05-the-golden-keys.webp",
+      "/cards/decks/bauer-folklore/cards/11-lena-and-the-knight.webp"
     ]
   }
 };

@@ -1,5 +1,5 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=111';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=15';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=116';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=16';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**

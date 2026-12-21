@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "id": "egyptian-pantheon",
+  "pinterest": false,
+  "name": "Egyptian Pantheon",
+  "subtitle": "1820s · 9 cards",
+  "creator": "Jean-François Champollion and Léon-Jean-Joseph Dubois",
+  "description": "Champollion’s Panthéon égyptien introduced European readers to Egyptian religious imagery through colored plates by Dubois.",
+  "cardCount": 9,
+  "dimensionsMm": {
+    "width": 73,
+    "height": 100,
+    "thickness": 0.35
+  },
+  "edgeColor": "#d8c9a9",
+  "artworkLicense": "Brooklyn Museum · no known copyright restrictions (historical plates)",
+  "credit": "Jean-François Champollion and Léon-Jean-Joseph Dubois · 1820s. Individual source links and rights labels on each card.",
+  "numbering": "modern-oracle",
+  "back": {
+    "image": "back-motif.webp",
+    "rights": "Original MMTC card back inspired by motifs in this collection, not a historical artifact."
+  },
+  "about": {
+    "byline": "Jean-François Champollion and Léon-Jean-Joseph Dubois · 1820s",
+    "history": [
+      "Champollion’s Panthéon égyptien introduced European readers to Egyptian religious imagery through colored plates by Dubois.",
+      "Nine selected plates are included, not a complete survey of Egyptian religion.",
+      "This is a modern Divinary oracle, not a historical divination deck. The interpretations and optional reversals are original reflective prompts, and the card frames and backs are new."
+    ]
+  },
+  "cards": [
+    {
+      "id": "01-amun-ra",
+      "name": "Amun-Ra",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 1,
+      "shortLabel": "1",
+      "image": "cards/01-amun-ra.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Amon-Ra_(l%27esprit_des_quatre_elements,_lame_du_monde_mat%C3%A9rial),N372.2.jpg",
+      "meaning": {
+        "context": "This 1820s plate documents a ram-headed solar deity under Champollion's name Amon-Ra. Amun and Ra were joined in Egyptian theology, especially in the New Kingdom.",
+        "keywordsUp": [
+          "vitality",
+          "presence",
+          "mystery"
+        ],
+        "keywordsRev": [
+          "exhaustion",
+          "concealment",
+          "control"
+        ],
+        "upright": "Let your energy be steady rather than loud. What part of yourself can you honor without needing to explain it to everyone?",
+        "reversed": "You do not need to make every private part of yourself visible."
+      }
+    },
+    {
+      "id": "02-apis",
+      "name": "Apis",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 2,
+      "shortLabel": "2",
+      "image": "cards/02-apis.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Api_or_Hapi_(Apis,_Taureau_Consacr%C3%A9_a_la_Lune),_N372.2.jpg",
+      "meaning": {
+        "context": "Apis was a sacred bull associated with Memphis and the god Ptah. The decorated bull in Dubois's illustration records ancient religious imagery, not a historical oracle card.",
+        "keywordsUp": [
+          "strength",
+          "grounding",
+          "devotion"
+        ],
+        "keywordsRev": [
+          "stubbornness",
+          "inertia",
+          "excess"
+        ],
+        "upright": "Pay attention to what makes you feel rooted in your body and your practice. Choose a small act that honors what you value.",
+        "reversed": "Check whether being grounded has become a refusal to move."
+      }
+    },
+    {
+      "id": "03-khnum-and-the-nile",
+      "name": "Khnum and the Nile",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 3,
+      "shortLabel": "3",
+      "image": "cards/03-khnum-and-the-nile.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cnouphis-Nilus_(Jupiter-Nilus,_Dieu_Nil),_N372.2.jpg",
+      "meaning": {
+        "context": "Champollion identified this ram-headed representation as Cnouphis-Nilus. Khnum was associated with the Nile's sources and creative power; nineteenth-century identifications warrant caution.",
+        "keywordsUp": [
+          "flow",
+          "creation",
+          "resources"
+        ],
+        "keywordsRev": [
+          "stagnation",
+          "scarcity",
+          "resistance"
+        ],
+        "upright": "Give your intention a practical channel through which to flow. What resources can you work with rather than waiting for more?",
+        "reversed": "Look for the place where your own resistance is obstructing movement."
+      }
+    },
+    {
+      "id": "04-hathor",
+      "name": "Hathor",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 4,
+      "shortLabel": "4",
+      "image": "cards/04-hathor.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Hath%C3%B4r_ou_Aht%C3%B4r_(Atar,_Athyr,_Aphrodite,_V%C3%A9nus),_N372.2.jpg",
+      "meaning": {
+        "context": "Hathor's solar disk between cow horns is a familiar attribute of the Egyptian goddess associated with music, joy and motherhood. The plate preserves her carefully drawn jewelry and regalia.",
+        "keywordsUp": [
+          "joy",
+          "love",
+          "care"
+        ],
+        "keywordsRev": [
+          "depletion",
+          "longing",
+          "neglect"
+        ],
+        "upright": "Make room for something that brings genuine warmth to your day. Let care include yourself as well as the people around you.",
+        "reversed": "Consider where an unmet need is making it harder to receive or offer affection."
+      }
+    },
+    {
+      "id": "05-anuket",
+      "name": "Anuket",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 5,
+      "shortLabel": "5",
+      "image": "cards/05-anuket.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:N372.2d.jpg",
+      "meaning": {
+        "context": "Dubois depicts a ceremonial boat in a plate that Champollion identifies with Anouké, now commonly called Anuket. Her worship was associated with the Nile at the First Cataract.",
+        "keywordsUp": [
+          "passage",
+          "nourishment",
+          "connection"
+        ],
+        "keywordsRev": [
+          "resistance",
+          "separation",
+          "uncertainty"
+        ],
+        "upright": "Consider what carries you from one part of life into another. You can accept support during a transition without giving away your agency.",
+        "reversed": "Give yourself room to adjust rather than demanding that a transition feel effortless."
+      }
+    },
+    {
+      "id": "06-neith",
+      "name": "Neith",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 6,
+      "shortLabel": "6",
+      "image": "cards/06-neith.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Neith_G%C3%A9n%C3%A9ratrice_(Ath%C3%A9n%C3%A8,_Physis,_Minerve),_N372.2_C35.jpg",
+      "meaning": {
+        "context": "Neith was an important goddess of Sais with associations including creation and protection. Champollion's nineteenth-century plate records a winged image that he identifies with Neith.",
+        "keywordsUp": [
+          "creation",
+          "protection",
+          "weaving"
+        ],
+        "keywordsRev": [
+          "overprotection",
+          "doubt",
+          "tangle"
+        ],
+        "upright": "Look at the threads that make up your present situation. Which can you work with, and which need to be gently untangled?",
+        "reversed": "Trying to control every thread may keep you from seeing the pattern."
+      }
+    },
+    {
+      "id": "07-iah",
+      "name": "Iah",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 7,
+      "shortLabel": "7",
+      "image": "cards/07-iah.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pooh,_Phoh,_Loh_(Lunus,_le_dieu-Lune,_S%C3%A9l%C3%A8ne),_N372.2.jpg",
+      "meaning": {
+        "context": "This moon-deity plate is labeled Pooh, Phoh or Loh in Champollion's historical transliteration. Iah is a name of the Egyptian moon god, distinct from other lunar deities such as Khonsu.",
+        "keywordsUp": [
+          "cycles",
+          "reflection",
+          "rhythm"
+        ],
+        "keywordsRev": [
+          "impatience",
+          "fluctuation",
+          "confusion"
+        ],
+        "upright": "Your energy need not be the same every day. Let today's pace reflect what you actually need.",
+        "reversed": "Notice if you are judging a temporary phase as though it were permanent."
+      }
+    },
+    {
+      "id": "08-sobek",
+      "name": "Sobek",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 8,
+      "shortLabel": "8",
+      "image": "cards/08-sobek.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Sovk_(Suchus,_Cronos,_Satrune),_N372.2.jpg",
+      "meaning": {
+        "context": "The crocodile-headed god is Sobek, named Sovk in Champollion's publication. Ancient Egyptian associations included the Nile, its dangers and protective strength.",
+        "keywordsUp": [
+          "instinct",
+          "power",
+          "protection"
+        ],
+        "keywordsRev": [
+          "reactivity",
+          "fear",
+          "rigidity"
+        ],
+        "upright": "Give your instincts a little room to speak, then choose how to respond. What is genuinely worth protecting?",
+        "reversed": "A protective reaction can be useful without being the final word."
+      }
+    },
+    {
+      "id": "09-thoth",
+      "name": "Thoth",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 9,
+      "shortLabel": "9",
+      "image": "cards/09-thoth.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Thoout,_Thoth_Deux_fois_Grand,_le_Second_Herm%C3%A9s,_N372.2A.jpg",
+      "meaning": {
+        "context": "Dubois depicts Thoth with an ibis head, a familiar representation of the Egyptian god associated with writing, knowledge and reckoning. Champollion called him Thoout.",
+        "keywordsUp": [
+          "knowledge",
+          "reflection",
+          "words"
+        ],
+        "keywordsRev": [
+          "confusion",
+          "evasion",
+          "assumption"
+        ],
+        "upright": "Write down what you know, what you feel and what you still want to understand. Give your intuition a place alongside careful observation.",
+        "reversed": "Separate your assumptions from what you can actually verify."
+      }
+    }
+  ]
+}
