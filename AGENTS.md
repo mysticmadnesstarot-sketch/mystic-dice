@@ -1,6 +1,6 @@
 # Mystic Dice — rules for every AI working here (Claude, ChatGPT, Antigravity)
 
-Owner: Matthew (Mystic Madness Tarot Co., with Jerry). He hands a task to whichever AI has credits; this file, `TASKS.md` and `HANDOFF.md` are how we hand off to each other. Read all three before starting. Keep them short.
+Owner: Matthew (Mystic Madness Tarot Co., with Jerry). He hands a task to whichever AI has credits; this file, `TASKS.md` and `HANDOFF.md` are how we hand off to each other. Read all three before starting. Keep them short. Before deck work, consult [the deck status ledger](docs/DECK-STATUS.md) and update its exact-ID row in the same commit as any artwork, guide, context, rights or QA status change.
 
 ## What this is
 Divinary began as a free virtual showcase for MMTC's physical divination tools and is growing into a tactile personal ritual space and interactive historical library. The app has 3D dice boxes, virtual tarot decks and tiles, AI/photo readings, a reference library, shop links and anonymous stats. Read [the shared product vision](docs/PRODUCT-VISION.md) when working on launch, daily ritual, astrology, library expansion or monetization; proposals there build on existing specs, not override hard rules.
