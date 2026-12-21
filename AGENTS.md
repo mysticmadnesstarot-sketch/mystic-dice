@@ -14,7 +14,7 @@ Divinary began as a free virtual showcase for MMTC's physical divination tools a
 3. **Never put keys or passwords in files, logs or chat.** Secrets live only in Cloudflare.
 4. **Sign every commit** with which AI made it (e.g. `Co-Authored-By: Claude …`, `Co-Authored-By: ChatGPT`, `Co-Authored-By: Antigravity`).
 5. **Never take away something users already get for free.** Limits are shown as a locked state with why and when it returns, never hidden.
-6. Art needs documented rights (MMTC originals or verified public-domain scans). Record provenance.
+6. Art needs documented rights (MMTC originals or verified public-domain scans). Record provenance. Pinterest RSS is opt-in only: set top-level `"pinterest": true` in a historical deck manifest only after verifying commercial redistribution rights for every card scan. Never opt in MMTC originals, backs, product photos or scans with unresolved source restrictions. Absent/false means excluded. Rebuild using `python3 tools/library/build.py`; see `docs/pinterest-feed.md`.
 7. Copy voice: plain, warm, no salesy lines. State MMTC's spiritual beliefs plainly. Never the word "manifestation". Always "maple wood", never just "maple". Marketing opt-in checkbox stays unticked by default.
 
 ## Map

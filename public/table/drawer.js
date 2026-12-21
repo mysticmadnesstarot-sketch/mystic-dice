@@ -1,5 +1,5 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=109';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=12';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=111';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=15';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -31,7 +31,10 @@ export function planDrawerPages(items) {
   // One box can share a page with nine decks: five above, four alongside. Start the lower row with the box so it
   // peeks immediately after the boxes on the previous page.
   while (boxes.length && cards.length) {
-    const group = cards.splice(0, 9);
+    // Avoid leaving a lone tool on the final slide as the library grows.
+    const remainingPageCount = Math.ceil((cards.length + boxes.length) / 10);
+    const take = Math.min(9, Math.max(1, Math.ceil((cards.length + boxes.length) / remainingPageCount) - 1));
+    const group = cards.splice(0, take);
     const split = Math.ceil((group.length + 1) / 2);
     pages.push([group.slice(0, split), [boxes.shift(), ...group.slice(split)]].filter(row => row.length));
   }
@@ -47,18 +50,53 @@ export function planDrawerPages(items) {
   return pages;
 }
 
-export function drawerMetrics(width, height, headerHeight = 56) {
-  const peek = width < 360 ? 20 : Math.min(60, 26 + Math.round(Math.max(0, width - 430) * .136));
+// Wider mouse-driven drawer: reveal a larger curated selection on the first page.
+export function planDesktopDrawerPages(items) {
+  const byId = new Map(items.map(item => [item.id, item]));
+  const top = [...FRONT_CARD_IDS, 'papus-1909', 'etteilla-i-1789'].map(id => byId.get(id)).filter(Boolean);
+  const boxes = items.filter(item => item.row === 'boxes');
+  const firstBoxes = boxes.splice(0, 3);
+  const used = new Set([...top, ...firstBoxes].map(item => item.id));
+  const cards = items.filter(item => item.row !== 'boxes' && !used.has(item.id));
+  // Bring more historic artwork onto the first page rather than duplicating our Oz artwork.
+  const extras = cards.filter(item => item.row === 'vintage').slice(0, 2);
+  const moreUsed = new Set(extras.map(item => item.id));
+  const rest = cards.filter(item => !moreUsed.has(item.id));
+  const pages = [[top, [...firstBoxes, ...extras]].filter(row => row.length)].filter(page => page.length);
+  while (rest.length) {
+    const group = rest.splice(0, 14);
+    const split = Math.ceil(group.length / 2);
+    pages.push([group.slice(0, split), group.slice(split)].filter(row => row.length));
+  }
+  while (boxes.length) pages.push([boxes.splice(0,3), boxes.splice(0,3)].filter(row=>row.length));
+  return pages;
+}
+
+export function drawerMetrics(width, height, headerHeight = 56, desktop = false) {
+  const peek = desktop ? 0 : width < 360 ? 20 : Math.min(60, 26 + Math.round(Math.max(0, width - 430) * .136));
   const pageWidth = width - 2 * peek;
+  const gutter = desktop ? Math.min(52, Math.max(20, Math.floor(width * .075))) : 0;
+  const contentWidth = pageWidth - 2 * gutter;
   // Keep two rows, labels, grip, pips and the floating install button above
   // a usable landing area. Short landscape viewports use compact CSS too.
   const compact = height <= 480;
   const reserve = Math.min(150, Math.max(64, (height - headerHeight)*.26));
   const overhead = compact ? 140 : 206 + (width <= 360 ? 24 : 0);
-  const vintageColumn = (pageWidth - 10 - 4 * 4) / 5;
-  const scale = Math.max(.19, Math.min(.9, (pageWidth - 42) / 480, (vintageColumn - 8) / 70, (pageWidth - 66) / 440,
-    (height - headerHeight - overhead - reserve) / 250));
-  return { peek, pageWidth, scale };
+  const vintageColumn = (contentWidth - 10 - 4 * 4) / 5;
+  const desktopFit = desktop ? (contentWidth - (width >= 900 ? 56 : 40)) / (width >= 900 ? 674 : 552) : Infinity;
+  const scale = Math.max(.19, Math.min(.9, (contentWidth - 42) / 480, (vintageColumn - 8) / 70, (contentWidth - 66) / 440,
+    (height - headerHeight - overhead - reserve) / 250, desktopFit));
+  return { peek, pageWidth, scale, gutter };
+}
+
+// Anchor navigation to the widest compact row across all pages, not the current slide.
+export function drawerArrowInset(pages, { pageWidth, scale, gutter }) {
+  const gap = Math.max(4, Math.min(12, scale * 12));
+  const widest = Math.max(0, ...pages.flat().map(row =>
+    row.reduce((width, item) => width + Math.max(86, item.dimensionsMm.width) * scale + 8, 0)
+    + Math.max(0, row.length - 1) * gap));
+  const buttonWidth = Math.min(38, gutter - 6);
+  return Math.max(3, Math.floor((pageWidth - widest) / 2 - buttonWidth - 18));
 }
 
 export class TableDrawerController {
@@ -96,10 +134,28 @@ export class TableDrawerController {
     this.cancelPreviewGesture = null;
     this.previewTile = null;
     this.pageIndex = 0;
+    this.pointerMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
+    this.desktopMedia = window.matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)');
 
     this._renderShelf();
     this._bindCarousel();
     this._bindEvents();
+    // Avoid competing with startup art; warm the first visible page only after load/idle.
+    const warm = () => {
+      if (this.pageIndex === 0) this._warmCurrentPage();
+    };
+    const schedule = () => {
+      if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 2000 });
+      else setTimeout(warm, 400);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  }
+
+  _warmCurrentPage() {
+    const ids = (this.pages?.[this.pageIndex] || []).flat()
+      .filter(item => !this.onTable.has(item.id)).map(item => item.id);
+    this.facePreview.warm?.(ids);
   }
 
   getHeaderBottom() {
@@ -144,6 +200,7 @@ export class TableDrawerController {
     this.drawerEl.setAttribute('aria-hidden', 'false');
     this.scrimEl.classList.add('is-open');
     this.handleEl.setAttribute('aria-expanded', 'true');
+    this._warmCurrentPage();
   }
 
   close() {
@@ -164,26 +221,62 @@ export class TableDrawerController {
     else this.open();
   }
 
-  updatePutAwayDropZone(active, clientY = 999) {
-    if (!this.dropZoneEl) return;
+  updatePutAwayDropZone(active, clientY = 999, toolId = null) {
     if (!active) {
-      this.dropZoneEl.classList.remove('is-visible', 'is-armed');
+      this.returnOpenedDrawer = false;
+      this.dropZoneEl?.classList.remove('is-visible', 'is-armed');
       return false;
     }
-    const armed = clientY <= this.getHeaderBottom() + 74;
-    this.dropZoneEl.classList.add('is-visible');
-    this.dropZoneEl.classList.toggle('is-armed', armed);
+    const armed = this.isInPutAwayZone(clientY);
+    if (armed && !this.isOpen && !this.handleEl.disabled) {
+      this.open();
+      this.returnOpenedDrawer = this.isOpen;
+      if (this.isOpen) this._showReturnPage(toolId);
+    } else if (!armed && this.returnOpenedDrawer) {
+      this.close();
+      this.returnOpenedDrawer = false;
+    }
+    this.dropZoneEl?.classList.toggle('is-visible', !this.isOpen);
+    this.dropZoneEl?.classList.toggle('is-armed', armed && !this.isOpen);
     return armed;
   }
 
+  _showReturnPage(toolId) {
+    const index = this.pages.findIndex(rows => rows.some(row => row.some(item => item.id === toolId)));
+    if (index >= 0 && index !== this.pageIndex) this._goToPage(index);
+  }
+
   isInPutAwayZone(clientY) {
-    return clientY <= this.getHeaderBottom() + 74;
+    const bottom = this.isOpen ? this.drawerEl.offsetHeight : this.getHeaderBottom() + 74;
+    return Number.isFinite(clientY) && clientY >= 0 && clientY <= bottom;
+  }
+
+  finishPutAwayDrag(clientY, { cancelled = false, toolId = null } = {}) {
+    let away = !cancelled && !this.handleEl.disabled && this.isInPutAwayZone(clientY);
+    if (away && !this.isOpen) {
+      this.open();
+      away = this.isOpen;
+    }
+    if (away) this._showReturnPage(toolId);
+    else if (this.returnOpenedDrawer) this.close();
+    this.updatePutAwayDropZone(false);
+    return away;
   }
 
   _renderShelf() {
     // A fitted wooden tray: every tool sits in a cubby cut to its real size (mm).
+    this.cancelPreviewGesture?.();
+    this._dismissPreview();
+    this.facePreview.remove?.();
+    this.itemEventController?.abort();
+    this.itemEventController = new AbortController();
+    this.cancelPreviewGesture = null;
+    if (this.ghostEl) { this.ghostEl.hidden = true; this.ghostEl.innerHTML = ''; }
+    this.drawerEl.classList.remove('is-dragging-out');
+    this.pipsEl?.remove();
     this.shelfEl.innerHTML = '';
-    this.pages = planDrawerPages(this.items);
+    this.pageIndex = 0;
+    this.pages = this.desktopMedia?.matches ? planDesktopDrawerPages(this.items) : planDrawerPages(this.items);
     this.pageEls = [];
     this.pipEls = [];
     this.trackEl = document.createElement('div');
@@ -217,6 +310,7 @@ export class TableDrawerController {
           const h = Math.round(dm.height * pxPerMm);
           const tile = document.createElement('div');
           tile.className = 'drawer-item cubby';
+          tile.style.setProperty('--cubby-mm', dm.width);
           tile.dataset.deckId = item.id;
           tile.dataset.kind = item.kind;
           tile.dataset.label = item.label;
@@ -253,6 +347,16 @@ export class TableDrawerController {
     }
     this.pipsEl.hidden = this.pages.length < 2;
     this.shelfEl.after(this.pipsEl);
+    this.navButtons = [-1, 1].map(direction => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'drawer-nav-arrow ' + (direction < 0 ? 'is-prev' : 'is-next');
+      button.setAttribute('aria-label', direction < 0 ? 'Previous tools' : 'Next tools');
+      button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="' + (direction < 0 ? 'M15 5 8 12l7 7' : 'M9 5l7 7-7 7') + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      button.addEventListener('click', () => this._goToPage(this.pageIndex + direction));
+      this.shelfEl.appendChild(button);
+      return button;
+    });
     this._goToPage(0);
     this.setOnTable([...this.onTable]);
   }
@@ -261,9 +365,11 @@ export class TableDrawerController {
     if (!this.trackEl) return;
     const width = this.shelfEl.clientWidth || Math.min(680, window.innerWidth || 375);
     const height = window.visualViewport?.height || window.innerHeight || 860;
-    const metrics = drawerMetrics(width, height, this.getHeaderBottom());
+    const metrics = drawerMetrics(width, height, this.getHeaderBottom(), Boolean(this.pointerMedia?.matches));
     this.carouselMetrics = metrics;
     this.shelfEl.style.setProperty('--drawer-peek', metrics.peek + 'px');
+    this.shelfEl.style.setProperty('--drawer-gutter', metrics.gutter + 'px');
+    this.shelfEl.style.setProperty('--drawer-nav-inset', (this.pointerMedia?.matches ? drawerArrowInset(this.pages, metrics) : 3) + 'px');
     this.shelfEl.style.setProperty('--px-mm', metrics.scale.toFixed(4));
     this.drawerEl.style.setProperty('--drawer-wood-extra', ((this.pages.length - 1) * metrics.pageWidth + 180) + 'px');
     this._positionCarousel();
@@ -277,6 +383,40 @@ export class TableDrawerController {
     this.trackEl.style.transform = `translate3d(${peek + travel}px,0,0)`;
     // Same travel as the tools, but on a separately clipped compositor layer.
     this.drawerEl.style.setProperty('--drawer-wood-x', travel + 'px');
+  }
+
+  // Onboarding previews the real lid and tray, but can never place a tool.
+  showDicePage() { this._showReturnPage('tarot'); }
+
+  showDiceDemo() {
+    if (!this.isOpen) return false;
+    const tile = this.pageEls[this.pageIndex]?.querySelector('[data-deck-id="tarot"]');
+    if (!tile || this.onTable.has('tarot')) return false;
+    this._dismissPreview();
+    if (!this.facePreview.show('tarot', tile)) return false;
+    this.previewTile = tile;
+    tile.classList.add('is-previewing');
+    tile.setAttribute('aria-expanded', 'true');
+    return true;
+  }
+
+  dismissDiceDemo() { this._dismissPreview(); }
+
+  visibleDiceBounds() {
+    const tiles = this.pageEls[this.pageIndex]?.querySelectorAll('[data-kind="dice-box"]') || [];
+    const rects = [...tiles].map(tile => tile.getBoundingClientRect()).filter(r => r.width && r.height);
+    if (!rects.length) return null;
+    const left = Math.max(0, Math.min(...rects.map(r => r.left)));
+    const right = Math.min(window.innerWidth, Math.max(...rects.map(r => r.right)));
+    const top = Math.min(...rects.map(r => r.top));
+    const bottom = Math.max(...rects.map(r => r.bottom));
+    return { left, right, top, bottom, width: right - left, height: bottom - top };
+  }
+
+  // A programmatic page turn uses the same track, wood, pips and asset warming as a swipe.
+  advancePage() {
+    if (this.pages.length < 2) return;
+    this._goToPage(this.pageIndex < this.pages.length - 1 ? this.pageIndex + 1 : this.pageIndex - 1);
   }
 
   _goToPage(index) {
@@ -295,6 +435,12 @@ export class TableDrawerController {
       page.classList.toggle('is-current', active);
     });
     this.pipEls.forEach((pip, i) => pip.setAttribute('aria-current', i === this.pageIndex ? 'true' : 'false'));
+    if (this.navButtons) {
+      this.navButtons[0].disabled = this.pageIndex === 0;
+      this.navButtons[1].disabled = this.pageIndex === this.pages.length - 1;
+      this.navButtons.forEach(b => b.hidden = this.pages.length < 2);
+    }
+    if (this.isOpen) this._warmCurrentPage();
   }
 
   _bindCarousel() {
@@ -348,7 +494,30 @@ export class TableDrawerController {
       }
     });
     window.addEventListener('pointercancel', e => { if (swipe?.id === e.pointerId) this._finishCarousel(); });
+    this.desktopMedia?.addEventListener?.('change', () => {
+      this._finishCarousel();
+      this._renderShelf();
+    });
+    this.pointerMedia?.addEventListener?.('change', () => { this._finishCarousel(); this._sizeCarousel(); });
     window.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
+    let wheelTotal = 0, wheelTime = 0, wheelTurned = false;
+    this.drawerEl.addEventListener('wheel', e => {
+      if (!this.isOpen || this.handleEl.disabled || !(this.pointerMedia?.matches || this.desktopMedia?.matches) || this.pages.length < 2) return;
+      // Small diagonal trackpad gestures are usually intended to page sideways.
+      const horizontal = Math.abs(e.deltaX) > 0 && Math.abs(e.deltaX) >= Math.abs(e.deltaY) * .65;
+      const delta = horizontal ? e.deltaX : e.deltaY;
+      if (!delta || e.ctrlKey) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - wheelTime > 120) { wheelTotal = 0; wheelTurned = false; }
+      wheelTime = now;
+      if (wheelTurned) return;
+      wheelTotal += delta * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1);
+      if (Math.abs(wheelTotal) >= (horizontal ? 14 : 30)) {
+        this._goToPage(this.pageIndex + Math.sign(wheelTotal));
+        wheelTurned = true;
+      }
+    }, {passive:false});
     window.visualViewport?.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
     this.drawerEl.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -406,6 +575,10 @@ export class TableDrawerController {
       }
     } else {
       this._dismissPreview();
+      if (this.onPutAwayTool) {
+        this.onPutAwayTool(item.id);
+        return;
+      }
     }
     this.onPlaceDeck?.(item.id, { via: 'tap' });
   }
@@ -509,8 +682,9 @@ export class TableDrawerController {
       }
     };
 
-    window.addEventListener('pointermove', onMove, { passive: false });
-    window.addEventListener('pointerup', onUp);
+    const signal = this.itemEventController?.signal;
+    window.addEventListener('pointermove', onMove, { passive: false, signal });
+    window.addEventListener('pointerup', onUp, { signal });
     window.addEventListener('pointercancel', (e) => {
       if (dragState && e.pointerId === dragState.pointerId) {
         cancelPreview();
@@ -518,7 +692,7 @@ export class TableDrawerController {
         if (this.cancelPreviewGesture === cancelPreview) this.cancelPreviewGesture = null;
         cleanupGhost();
       }
-    });
+    }, { signal });
 
     tile.addEventListener('keydown', (e) => {
       if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
@@ -531,8 +705,8 @@ export class TableDrawerController {
     if (putAwayBtn) {
       putAwayBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        this.close();
-        if (typeof this.onPutAwayDeck === 'function') {
+        if (this.onPutAwayTool) this.onPutAwayTool(item.id);
+        else if (typeof this.onPutAwayDeck === 'function') {
           this.onPutAwayDeck();
         }
       });
@@ -544,6 +718,7 @@ export class TableDrawerController {
     let handleDrag = null;
 
     this.handleEl.addEventListener('pointerdown', (e) => {
+      if (this.handleEl.disabled) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       handleDrag = {
         pointerId: e.pointerId,
@@ -558,7 +733,7 @@ export class TableDrawerController {
     });
 
     this.handleEl.addEventListener('pointermove', (e) => {
-      if (!handleDrag || e.pointerId !== handleDrag.pointerId) return;
+      if (this.handleEl.disabled || !handleDrag || e.pointerId !== handleDrag.pointerId) return;
       const dy = e.clientY - handleDrag.startY;
       if (!handleDrag.moved && Math.abs(dy) > 8) {
         handleDrag.moved = true;
@@ -575,6 +750,7 @@ export class TableDrawerController {
 
     const finishHandleDrag = (e) => {
       if (!handleDrag || e.pointerId !== handleDrag.pointerId) return;
+      if (this.handleEl.disabled) { handleDrag = null; this.close(); return; }
       const st = handleDrag;
       handleDrag = null;
       this.drawerEl.classList.remove('is-dragging');

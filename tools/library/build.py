@@ -7,10 +7,13 @@ Reads public/cards/decks/<id>/manifest.json and writes:
   public/library/tarot/<deck>/index.html            deck page: history, provenance, card gallery
   public/library/tarot/<deck>/<card-slug>/index.html  card page: art, history, meanings
   public/sitemap.xml                                library URLs between the LIBRARY markers
+  public/pinterest.xml                              opt-in historical card images, one item per card
 Idempotent: the public/library folder is rebuilt from scratch every run.
 Only decks in DECKS are published; a card is published only when it has a complete meaning.
 """
 import html, json, os, re, shutil
+from xml.etree import ElementTree as ET
+from urllib.parse import quote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PUB = os.path.join(ROOT, 'public')
@@ -19,7 +22,7 @@ BASE = 'https://divinary.app'  # canonical host; cast.mysticmadnesstarot.com sti
 SHOP = 'https://www.mysticmadnesstarot.com/shop?utm_source=library&utm_medium=web'
 
 # Published decks, in library order. Remove an id here to unpublish it (pages and sitemap entries go away).
-DECKS = ['rws-1909', 'sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909', 'etteilla-i-1789', 'etteilla-ii-1890', 'etteilla-iii-1865', 'minchiate-baragioli', 'game-of-hope-1799']
+DECKS = ['rws-1909', 'sola-busca', 'marseille-dodal', 'wirth-1889', 'papus-1909', 'etteilla-i-1789', 'etteilla-ii-1890', 'etteilla-iii-1865', 'minchiate-baragioli', 'game-of-hope-1799', 'mantegna-tarocchi', 'besancon-renault']
 NEED = ('context', 'upright', 'reversed', 'keywordsUp', 'keywordsRev')
 
 e = lambda s: html.escape(str(s or ''), quote=True)
@@ -50,11 +53,17 @@ def page(title, desc, path, body, og_image=None, crumbs=None):
 <meta property="og:type" content="article"><meta property="og:site_name" content="Divinary"><meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(img)}">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icon-192.png">
-<link rel="stylesheet" href="/seo.css"><link rel="stylesheet" href="/library/library.css"></head><body>
+<link rel="stylesheet" href="/seo.css"><link rel="stylesheet" href="/library/library.css?v=2"></head><body>
 <header><a href="/">Divinary · Mystic Madness Tarot Co.</a><nav aria-label="Site"><a href="/library/tarot/">Tarot library</a><a href="/">Reading table</a><a href="{e(SHOP)}">Shop</a></nav></header>
-<main>{bc}{body}</main>
+<main>{bc}{body}
+<section class="library-shop" aria-label="From our studio">
+  <div id="library-shop-carousel" hidden></div>
+  <a class="library-shop-link" href="{e(SHOP)}">Explore our shop →</a>
+</section>
+</main>
 <footer><nav aria-label="Explore more"><a href="/library/tarot/">Tarot library</a><a href="/">Free reading table</a><a href="/tarot-dice">Tarot dice</a><a href="/divination-dice">Divination dice</a><a href="{e(SHOP)}">Mystic Madness shop</a></nav>
 <p class="fine">Meanings are modern reflective readings written for Divinary. They are not claims about how these cards were read in their own time.</p></footer>
+<script type="module" src="/library/shop-carousel.js?v=1"></script>
 </body></html>
 '''
 
@@ -70,17 +79,48 @@ def card_label(c):
     if c['arcana'] == 'major':
         return f"Trump {c['shortLabel']}" if c['shortLabel'] not in ('0', '') else 'Unnumbered / 0'
     if c['arcana'] == 'oracle':
-        return f"Lenormand · No. {c['rank']}"
+        return f"{c.get('suitName') or 'Oracle'} · No. {c['rank']}"
     return f"{c.get('suitName') or ''}"
+
+
+def pinterest_item(channel, manifest, card, path, image_path):
+    """Fail closed: opt-in alone does not override missing or proprietary rights."""
+    rights = card.get('rights', '').lower()
+    license_text = manifest.get('artworkLicense', '').lower()
+    source = card.get('source') or ''
+    if (not re.search(r'public domain|cc0', rights)
+            or not re.search(r'public domain|cc0', license_text)
+            or re.search(r'mystic madness|proprietary|©|gallica|bnf|confirm|authorization', license_text + ' ' + rights + ' ' + source.lower())
+            or not source.startswith('https://')
+            or not re.fullmatch(r'cards/[a-zA-Z0-9_-]+\.webp', card['image'])):
+        raise ValueError(f"Pinterest rights/image check failed: {manifest['id']}/{card['id']}")
+    item = ET.SubElement(channel, 'item')
+    ET.SubElement(item, 'title').text = clip(f"{card['name']} · {manifest['name']} | Card meaning", 99)
+    ET.SubElement(item, 'description').text = clip(f"{card['meaning']['context']} {card['meaning']['upright']}", 465) + " Explore the card on Divinary."
+    ET.SubElement(item, 'link').text = BASE + path + '?utm_source=pinterest&utm_medium=organic&utm_campaign=historical_library'
+    ET.SubElement(item, 'guid', isPermaLink='false').text = f"divinary:historical:{manifest['id']}:{card['id']}"
+    ET.SubElement(item, '{http://search.yahoo.com/mrss/}content', url=BASE + quote(image_path, safe='/'),
+                  type='image/webp', medium='image')
+
+
+def pinterest_feed():
+    ET.register_namespace('media', 'http://search.yahoo.com/mrss/')
+    rss = ET.Element('rss', version='2.0')
+    channel = ET.SubElement(rss, 'channel')
+    ET.SubElement(channel, 'title').text = 'Divinary · Historical Tarot & Divination'
+    ET.SubElement(channel, 'link').text = BASE + '/library/tarot/'
+    ET.SubElement(channel, 'description').text = 'Historical card artwork, history and meanings from Divinary.'
+    return rss, channel
 
 
 def build():
     if os.path.isdir(OUT):
         for name in os.listdir(OUT):
             p = os.path.join(OUT, name)
-            if name not in ('library.css',):
+            if name not in ('library.css', 'shop-carousel.js'):
                 shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     urls, decks = ['/library/tarot/'], []
+    rss, channel = pinterest_feed()
     for did in DECKS:
         m = json.load(open(os.path.join(PUB, 'cards', 'decks', did, 'manifest.json')))
         cards = [c for c in m['cards'] if c.get('meaning') and all(c['meaning'].get(k) for k in NEED)]
@@ -126,6 +166,8 @@ def build():
 </article>'''
             write(path, page(title, desc, path, body, BASE + img(c), [('Tarot library', '/library/tarot/'), (m['name'], dpath), (c['name'], None)]))
             urls.append(path)
+            if m.get('pinterest') is True:
+                pinterest_item(channel, m, c, path, img(c))
 
         # deck page
         groups = []
@@ -134,7 +176,7 @@ def build():
             if cs:
                 groups.append((label or cs[0].get('suitName') or key.title(), cs))
         if cards[0]['arcana'] == 'oracle':
-            groups = [('All 36 cards', cards)]
+            groups = [(name, [c for c in cards if c.get('suitName') == name]) for name in dict.fromkeys(c.get('suitName') for c in cards)] if m.get('numbering') == 'mantegna' else [(f'All {len(cards)} cards', cards)]
         gallery = ''.join(
             f'<h2>{e(g)}</h2><ul class="gallery">' + ''.join(
                 f'<li><a href="{dpath}{slugs[c["id"]]}/"><img src="{e(img(c))}" alt="{e(c["name"])}" loading="lazy"><span>{e(c["name"])}</span></a></li>' for c in cs) + '</ul>'
@@ -143,7 +185,7 @@ def build():
         body = f'''
 <section class="deckhead">
   <img class="deckback" src="/cards/decks/{did}/{e(m['back']['image'])}" alt="" width="160">
-  <div><p class="kicker">{ "Historical Lenormand" if cards[0]["arcana"] == "oracle" else "Historical tarot" }</p><h1>{e(m['name'])}</h1><p class="byline">{e(about.get('byline', ''))} · {len(cards)} cards</p>
+  <div><p class="kicker">{ "Historical engravings · modern oracle" if m.get("numbering") == "mantegna" else "Historical Lenormand" if cards[0]["arcana"] == "oracle" else "Historical tarot" }</p><h1>{e(m['name'])}</h1><p class="byline">{e(about.get('byline', ''))} · {len(cards)} cards</p>
   <a class="button" href="/?deck={e(did)}">Shuffle and draw from this deck</a></div>
 </section>
 <section class="body">{hist}<p class="prov">{e(m.get('artworkLicense', ''))}</p></section>
@@ -164,7 +206,7 @@ def build():
 <ul class="decks">{tiles}</ul>
 <p class="fine">{n} cards across {len(decks)} decks, with more added over time.</p>'''
     write('/library/tarot/', page('Historical tarot and divination library: decks, history and card meanings | Divinary',
-                            'Explore Rider-Waite-Smith, Sola Busca, Marseille, Wirth, Papus, three Etteilla decks, Minchiate and the Game of Hope: artwork, history, card meanings and a free reading table.',
+                            'Explore Rider-Waite-Smith, Sola Busca, Marseille, Wirth, Papus, three Etteilla decks, Minchiate, the Game of Hope and Mantegna Tarocchi: artwork, history, card meanings and a free reading table.',
                             '/library/tarot/', body, crumbs=None))
     # sitemap
     sm_path = os.path.join(PUB, 'sitemap.xml')
@@ -173,6 +215,9 @@ def build():
     block = '\n  <!-- LIBRARY START -->\n' + ''.join(f'  <url><loc>{BASE}{u}</loc></url>\n' for u in urls) + '  <!-- LIBRARY END -->'
     sm = sm.replace('</urlset>', block + '\n</urlset>')
     open(sm_path, 'w').write(sm)
+    ET.indent(rss, space='  ')
+    ET.ElementTree(rss).write(os.path.join(PUB, 'pinterest.xml'), encoding='utf-8', xml_declaration=True)
+    print(f'Pinterest: {len(channel.findall("item"))} opted-in historical card images')
     print(f'library: {len(decks)} decks, {n} card pages, {len(urls)} urls in sitemap')
 
 

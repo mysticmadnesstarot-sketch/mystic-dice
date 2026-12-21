@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=92" />
-    <link rel="stylesheet" href="/table/table.css?v=120" />
+    <link rel="stylesheet" href="/table/table.css?v=133" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -155,6 +155,10 @@
         aria-label="Interactive 3D candlelit reading table"
         role="application"
       ></canvas>
+      <div class="desktop-card-controls" id="desktop-card-controls" aria-label="Card actions" hidden>
+        <button id="desktop-card-flip" type="button" aria-label="Flip card" title="Flip card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 8 1 11l3 3m16-6 3 3-3 3M1 11h5m12 0h5"/></svg></button>
+        <button id="desktop-card-rotate" type="button" aria-label="Rotate card 180 degrees" title="Rotate card 180°"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
 
       <button type="button" class="empty-table-prompt" id="empty-table-prompt" hidden>
         <strong>The cloth is clear</strong>
@@ -164,22 +168,6 @@
       <div class="top-bar" aria-label="Reading and settings">
         <div class="brand-cluster">
           <span class="counter-pill spread-counter" id="spread-counter" hidden aria-live="off">0 / 3</span>
-          <button
-            type="button"
-            class="util-btn read-trigger-btn"
-            id="btn-read"
-            hidden
-            aria-haspopup="dialog"
-            aria-expanded="false"
-            aria-controls="reading-sheet"
-            aria-label="Read my cards"
-            title="Read my cards"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z" />
-            </svg>
-            <span id="btn-read-label">Read my cards</span>
-          </button>
         </div>
 
         <div class="utility-cluster">
@@ -294,8 +282,17 @@
             </div>
             <div class="coach-scene" data-scene="swipe-card" hidden>
               <svg class="coach-svg" viewBox="0 0 180 154" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="coach-swipe-trail" d="M52 70 H128" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7" />
+                <path class="coach-swipe-trail" d="M40 70 H140 M50 60 L40 70 L50 80 M130 60 L140 70 L130 80" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                 <g class="coach-hand coach-anim-swipe-x">
+                  <path d="M88 50 V79 C88 82 84 83 82 81 L76 74 C73 71 68 75 71 79 L83 98 C86 103 91 106 97 106 H108 C115 106 120 100 120 93 V77 C120 73 116 70 113 72 V70 C113 66 108 64 105 67 V66 C105 62 100 60 97 63 V50 C97 45 88 45 88 50 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+            <div class="coach-scene" data-scene="hold-move" hidden>
+              <svg class="coach-svg" viewBox="0 0 180 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="coach-swipe-trail" d="M90 50 H145 M135 40 L145 50 L135 60" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="coach-hand coach-anim-hold-move">
+                  <circle cx="92" cy="49" r="13" stroke="currentColor" stroke-width="2" opacity=".65" />
                   <path d="M88 50 V79 C88 82 84 83 82 81 L76 74 C73 71 68 75 71 79 L83 98 C86 103 91 106 97 106 H108 C115 106 120 100 120 93 V77 C120 73 116 70 113 72 V70 C113 66 108 64 105 67 V66 C105 62 100 60 97 63 V50 C97 45 88 45 88 50 Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
                 </g>
               </svg>
@@ -433,6 +430,7 @@
               <label for="lensSel" class="lens-picker">Read as</label>
               <div class="lsel lens-picker">
                 <select id="lensSel">
+                  <option value="3" selected>General</option>
                   <option value="0">Past · Present · Future</option>
                   <option value="1">Field · Advice · Outcome</option>
                   <option value="2">Mind · Body · Spirit</option>
@@ -477,6 +475,26 @@
           <span class="spread-active-name" id="active-spread-name">Three-Card</span>
           <span class="spread-active-x" aria-hidden="true">×</span>
         </button>
+
+        <div class="fab-slot fab-slot-read" id="fab-slot-read" hidden>
+          <button
+            type="button"
+            class="fab-btn fab-read"
+            id="btn-read"
+            hidden
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="reading-sheet"
+            aria-label="Read my cards (beta)"
+            title="Read my cards (beta)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z" />
+            </svg>
+            <span class="fab-beta" aria-hidden="true">Beta</span>
+          </button>
+          <span class="fab-label" id="btn-read-label">Read</span>
+        </div>
 
         <div class="fab-slot fab-slot-center" id="fab-slot-draw">
           <div class="fab-tray" id="tray-spreads" hidden role="menu" aria-label="Tarot spreads">
@@ -633,7 +651,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=168"></script>
+    <script type="module" src="/cards/app.js?v=190"></script>
     <script src="/track.js" defer></script>
   </body>
 </html>

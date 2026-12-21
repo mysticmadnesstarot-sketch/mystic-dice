@@ -1,18 +1,18 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=75';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=77';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
-import { DeckPhysicsSim, setCardSize } from './engine/physics-sim.js?v=76';
-import { READING_FRAMES, buildCardReadingRequest } from './engine/tarot-reader.js?v=59';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=82';
-import { DeckGestureController } from './input/gesture-controller.js?v=81';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=78';
+import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=60';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=84';
+import { DeckGestureController } from './input/gesture-controller.js?v=87';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=124';
+import { TableDrawerController } from '../table/drawer.js?v=132';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=109';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=111';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -29,7 +29,7 @@ async function initTarotCards() {
   const deckSelect = document.getElementById('deck-select');
   const spreadCounterEl = document.getElementById('spread-counter');
   const btnRead = document.getElementById('btn-read');
-  const btnReadLabel = document.getElementById('btn-read-label');
+  const fabSlotRead = document.getElementById('fab-slot-read');
   const intensityFill = document.getElementById('intensity-fill');
   const shuffleCueEl = document.getElementById('shuffle-cue');
   const auroraFrameEl = document.getElementById('aurora-frame');
@@ -142,9 +142,13 @@ async function initTarotCards() {
   const TIPS_KEY = 'mm_tarot_tips_v1';
 
   // Guide: start -> pickup -> shuffle (deck locked in hand until jumpers fly) -> setdown -> turn -> meaning -> setcard -> tour -> done
+  const desktopHoverMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let desktopInput = desktopHoverMedia.matches;
+  let tableDrawer = null;
   let guideStep = 'start';
   let guideStrokes = 0;
   let guideJumperId = null;
+  let guideDeckMoveStart = null;
   let guideNudge = false;
   try {
     if (window.localStorage.getItem(GUIDE_KEY) === 'done') {
@@ -277,25 +281,81 @@ async function initTarotCards() {
     updateHud();
   }
 
-  // Quick tour of everything else: a hand taps each control with a short label
+  function startArrangeGuide() {
+    stopGuideTour();
+    guideStep = guideJumperId && model.getCard(guideJumperId) ? 'arrange-card' : 'arrange-deck';
+    updateOnboardingUi();
+    updateHud();
+  }
+
+  // Automated settings/drawer tour and final controls spotlight.
   let tourTimer = null;
   let tourEl = null;
+  let tourDrawerOpen = false;
+  let tourMenuOpen = false;
+  let tourLockedElements = null;
+  let tourPreviousFocus = null;
+  const tourBlockedEvents = ['pointerdown', 'click', 'keydown', 'wheel', 'contextmenu'];
+  function guardTourInput(e) {
+    const isNavigation = ['.tour-skip', '.tour-next'].some(sel => tourEl.querySelector(sel).contains(e.target));
+    if (e.type === 'keydown') {
+      if (e.key === 'Tab' || (isNavigation && ['Enter', ' '].includes(e.key))) return;
+      // Don't hijack browser shortcuts; just keep them away from app handlers.
+      if (!e.metaKey && !e.ctrlKey && !e.altKey) e.preventDefault();
+    } else {
+      if (isNavigation && ['pointerdown', 'click'].includes(e.type)) return;
+      e.preventDefault();
+    }
+    e.stopImmediatePropagation();
+  }
+  function lockTourControls() {
+    if (tourLockedElements) return;
+    tourPreviousFocus = document.activeElement;
+    tourLockedElements = [...document.body.children].filter(el => el !== tourEl && !el.inert);
+    for (const el of tourLockedElements) el.inert = true;
+    tourEl.classList.add('is-final-locked');
+    for (const type of tourBlockedEvents) window.addEventListener(type, guardTourInput, { capture: true, passive: false });
+    tourEl.querySelector('.tour-skip').focus({ preventScroll: true });
+  }
+  function unlockTourControls() {
+    if (!tourLockedElements) return;
+    for (const type of tourBlockedEvents) window.removeEventListener(type, guardTourInput, true);
+    for (const el of tourLockedElements) el.inert = false;
+    tourLockedElements = null;
+    tourEl.classList.remove('is-final-locked');
+    if (tourPreviousFocus?.isConnected) tourPreviousFocus.focus({ preventScroll: true });
+    tourPreviousFocus = null;
+  }
+  function closeTourDrawer() {
+    if (!tourDrawerOpen) return;
+    tourDrawerOpen = false;
+    if (tableDrawer.isOpen) tableDrawer.close();
+    tourEl?.classList.remove('is-drawer-demo');
+    tourEl?.querySelector('.tour-ring').classList.remove('is-box-spotlight');
+    if (tourEl) tourEl.querySelector('.tour-ring').style.opacity = '0';
+  }
   function stopGuideTour() {
     clearTimeout(tourTimer);
     tourTimer = null;
+    closeTourDrawer();
+    if (tourMenuOpen) {
+      tourMenuOpen = false;
+      setOpenTray(null);
+    }
+    unlockTourControls();
     if (tourEl) tourEl.hidden = true;
   }
-  function startGuideTour() {
+  function startGuideTour(final = false) {
     guideStep = 'tour';
     stageEl.classList.remove('guide-lock');
-    const stops = [
-      ['#btn-draw', 'Draw. Tap for a card, hold for spreads.'],
-      ['#btn-fab-actions', 'Shuffle. Hold for bridge, cut, fan and more.'],
-      ['#btn-gather', 'Gather brings every card back.'],
-      ['#btn-read', 'Get a reading of the cards on your table.'],
+    const stops = (final ? [
+      ['#btn-draw', '', 'spreads'],
+      ['#btn-fab-actions', '', 'actions'],
+      ['#btn-gather', '', 'gather'],
+    ] : [
       ['#btn-settings', 'Settings and the full gesture guide.'],
-      ['#drawer-handle', 'Switch decks and dice boxes up here.'],
-    ].filter(([sel]) => {
+      ['#drawer-handle', 'Explore decks, tiles and dice in your drawer.'],
+    ]).filter(([sel]) => {
       const el = document.querySelector(sel);
       if (!el) return false;
       const rc = el.getBoundingClientRect();
@@ -307,33 +367,63 @@ async function initTarotCards() {
       tourEl.innerHTML =
         '<div class="tour-ring"></div>' +
         '<svg class="tour-hand" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 8v24c0 2-3 3-4 1l-4-5c-2-2-6 0-4 3l9 13c2 3 5 5 9 5h8c5 0 8-4 8-9V30c0-3-3-4-5-3v-1c0-3-4-4-6-2v-1c0-3-4-4-6-2V8c0-4-5-4-5 0z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>' +
-        '<div class="tour-label" role="status"></div>' +
-        '<button type="button" class="tour-skip">Skip</button>';
+        '<button type="button" class="tour-skip">Skip guide</button>' +
+        '<div class="tour-tip"><div class="tour-label" role="status"></div><button type="button" class="tour-next">Next</button></div>';
       document.body.appendChild(tourEl);
       tourEl.querySelector('.tour-skip').addEventListener('click', finishGuide);
     }
     tourEl.hidden = false;
+    const next = tourEl.querySelector('.tour-next');
+    next.disabled = true;
+    next.textContent = 'Next';
+    next.onclick = null;
+    function waitForNext(action, text = 'Next') {
+      next.textContent = text;
+      next.disabled = false;
+      next.onclick = () => {
+        next.disabled = true;
+        next.onclick = null;
+        if (guideStep === 'tour') action();
+      };
+    }
     const ring = tourEl.querySelector('.tour-ring');
     const hand = tourEl.querySelector('.tour-hand');
     const label = tourEl.querySelector('.tour-label');
+    const tip = tourEl.querySelector('.tour-tip');
     let i = 0;
     const show = () => {
       if (guideStep !== 'tour') return;
       if (i >= stops.length) {
-        label.textContent = 'That\u2019s everything. Enjoy your reading.';
-        ring.style.opacity = '0';
-        hand.style.opacity = '0';
-        label.style.left = '50%';
-        label.style.top = '45%';
-        label.style.transform = 'translate(-50%, -50%)';
-        tourTimer = setTimeout(finishGuide, 2200);
+        if (final) {
+          // The controls callout is the last lesson, not the farewell.
+          lockTourControls();
+          tip.style.opacity = '1';
+          label.textContent = 'Press and hold these buttons for more options.';
+          ring.style.opacity = '0';
+          hand.style.opacity = '0';
+          tip.style.left = '50%';
+          tip.style.top = '45%';
+          tip.style.transform = 'translate(-50%, -50%)';
+          waitForNext(() => {
+            label.textContent = 'That’s everything. Enjoy your reading.';
+            waitForNext(finishGuide, 'Finish');
+          });
+        } else {
+          ring.style.opacity = '0';
+          hand.style.opacity = '0';
+          tip.style.left = '50%';
+          tip.style.top = '45%';
+          tip.style.transform = 'translate(-50%, -50%)';
+          waitForNext(startArrangeGuide);
+        }
         return;
       }
-      const [sel, text] = stops[i];
+      const [sel, text, menu] = stops[i];
+      lockTourControls();
       const rc = document.querySelector(sel).getBoundingClientRect();
       const cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
       ring.style.opacity = '1';
-      hand.style.opacity = '1';
+      hand.style.opacity = final ? '0' : '1';
       ring.style.width = rc.width + 14 + 'px';
       ring.style.height = rc.height + 14 + 'px';
       ring.style.left = cx + 'px';
@@ -344,13 +434,76 @@ async function initTarotCards() {
       void hand.offsetWidth;
       hand.classList.add('tap');
       label.textContent = text;
+      tip.style.opacity = final ? '0' : '1';
       const below = cy < window.innerHeight * 0.4;
-      label.style.left = Math.min(window.innerWidth - 150, Math.max(150, cx)) + 'px';
+      tip.style.left = Math.min(window.innerWidth - 150, Math.max(150, cx)) + 'px';
       // Labels sit clear of the control: below it near the top of the screen, above it lower down
-      label.style.top = (below ? rc.bottom + 60 : rc.top - 16) + 'px';
-      label.style.transform = below ? 'translateX(-50%)' : 'translate(-50%, -100%)';
+      tip.style.top = (below ? rc.bottom + 60 : rc.top - 16) + 'px';
+      tip.style.transform = below ? 'translateX(-50%)' : 'translate(-50%, -100%)';
       i += 1;
-      tourTimer = setTimeout(show, 2100);
+      if (menu) {
+        tourTimer = setTimeout(() => {
+          if (guideStep !== 'tour') return;
+          tourMenuOpen = true;
+          setOpenTray(menu);
+          tourTimer = setTimeout(() => {
+            setOpenTray(null);
+            tourMenuOpen = false;
+            tourTimer = setTimeout(show, 240);
+          }, 1250);
+        }, 550);
+      } else if (sel === '#drawer-handle' && tableDrawer) {
+        // Demonstrate the real drawer, without selecting a tool or changing the spread.
+        tourTimer = setTimeout(() => {
+          if (guideStep !== 'tour') return;
+          tourDrawerOpen = true;
+          tourEl.classList.add('is-drawer-demo');
+          tableDrawer.open();
+          tableDrawer.showDicePage();
+          ring.style.opacity = '0';
+          hand.style.opacity = '0';
+          label.textContent = 'Tarot is just the beginning. Explore our divination dice.';
+          tip.style.left = '50%';
+          tip.style.top = Math.min(window.innerHeight - 92, tableDrawer.drawerEl.offsetHeight + 16) + 'px';
+          tip.style.transform = 'translateX(-50%)';
+          // Wait for the actual drawer to settle before measuring the boxes.
+          tourTimer = setTimeout(() => {
+            if (guideStep !== 'tour') return;
+            const bounds = tableDrawer.visibleDiceBounds();
+            if (bounds) {
+              ring.classList.add('is-box-spotlight');
+              ring.style.width = bounds.width + 12 + 'px';
+              ring.style.height = bounds.height + 12 + 'px';
+              ring.style.left = bounds.left + bounds.width / 2 + 'px';
+              ring.style.top = bounds.top + bounds.height / 2 + 'px';
+              ring.style.opacity = '1';
+            }
+            tourTimer = setTimeout(() => {
+              if (guideStep !== 'tour') return;
+              ring.style.opacity = '0';
+              // Preview only: never enter the casting screen or discard the spread.
+              const opened = tableDrawer.showDiceDemo();
+              if (opened) tip.style.opacity = '0';
+              tourTimer = setTimeout(() => {
+                tableDrawer.dismissDiceDemo();
+                tourTimer = setTimeout(() => {
+                  ring.classList.remove('is-box-spotlight');
+                  label.textContent = desktopInput ? 'Explore historical decks, tiles and dice with the arrows or by scrolling.' : 'Swipe to find more decks, tiles and Zodiac Dice.';
+                  tip.style.opacity = '1';
+                  tableDrawer.advancePage();
+                  tourTimer = setTimeout(() => {
+                    closeTourDrawer();
+                    show();
+                  }, 2400);
+                }, 350);
+              }, opened ? 2100 : 0);
+            }, 1350);
+          }, 550);
+        }, 950);
+      } else {
+        // Informational stops move only when the reader chooses Next.
+        waitForNext(show);
+      }
     };
     updateOnboardingUi();
     show();
@@ -418,13 +571,13 @@ async function initTarotCards() {
     } else if (savedDeck && ALLOWED_DECK_IDS.has(savedDeck)) {
       requestedDeckId = savedDeck;
     }
-    // One tool at a time: no deck on the cloth when a box is coming, or on a first visit
-    // (that lands on an empty table with an Open Drawer button)
+    // First-time guide starts on our Pocket deck; preserve explicit links and returning users' empty tables.
     if (ONE_TOOL && !(qpDeck && ALLOWED_DECK_IDS.has(qpDeck))) {
       const qpSet = new URLSearchParams(window.location.search).get('set');
       let tools = null;
       try { tools = JSON.parse(window.localStorage.getItem('mm_table_tools_v1') || 'null'); } catch (_) {}
-      if (['arcane', 'tarot', 'zodiac'].includes(qpSet) || !tools || tools.live === null) deckOnTable = false;
+      const firstGuide = guideStep === 'start' && !rawTableState && !savedDeck && !tools && !qpSet;
+      if (!firstGuide && (['arcane', 'tarot', 'zodiac'].includes(qpSet) || !tools || tools.live === null)) deckOnTable = false;
     }
   } catch (_) {}
 
@@ -696,8 +849,16 @@ async function initTarotCards() {
     }
   }
 
+  function guideLocksDrawer() {
+    return deckOnTable && guideStep !== 'done';
+  }
+
   function updateOnboardingUi() {
     sim.setCoachDemo(null);
+    const handle = document.getElementById('drawer-handle');
+    const drawerLocked = guideLocksDrawer();
+    if (handle) handle.disabled = drawerLocked;
+    if (drawerLocked && tableDrawer?.isOpen && !tourDrawerOpen) tableDrawer.close();
 
     if (!deckOnTable) {
       startOverlay.hidden = true;
@@ -714,7 +875,7 @@ async function initTarotCards() {
     startOverlay.hidden = true;
 
     // Everything but the deck stays out of the way until the cards have been handled once
-    stageEl.classList.toggle('guide-lock', ['pickup', 'shuffle', 'setdown', 'turn', 'unreverse', 'meaning', 'setcard'].includes(guideStep));
+    stageEl.classList.toggle('guide-lock', ['pickup', 'shuffle', 'setdown', 'turn', 'unreverse', 'meaning', 'setcard', 'arrange-card', 'arrange-deck'].includes(guideStep));
     let skipBtn = document.getElementById('guide-skip');
     if (!skipBtn) {
       skipBtn = document.createElement('button');
@@ -754,14 +915,14 @@ async function initTarotCards() {
       scene = null;
       anchor = 'deck';
     } else if (guideStep === 'turn') {
-      line1 = 'Swipe the card sideways to flip it over.';
+      line1 = desktopInput ? 'Click the flip icon to turn the card over.' : 'Start on the card, then swipe quickly left or right to flip it.';
       line2 = '';
-      scene = 'swipe-card';
+      scene = desktopInput ? null : 'swipe-card';
       anchor = 'tableCard';
     } else if (guideStep === 'unreverse') {
       line1 = 'It\u2019s upside down: a reversed card.';
-      line2 = 'Swipe it up or down to turn it upright.';
-      scene = 'swipe-card-y';
+      line2 = desktopInput ? 'Click the rotate icon to turn it upright.' : 'Start on the card, then swipe quickly up or down to turn it upright.';
+      scene = desktopInput ? null : 'swipe-card-y';
       anchor = 'tableCard';
     } else if (guideStep === 'meaning') {
       line1 = 'Tap the card to see its meaning.';
@@ -773,6 +934,12 @@ async function initTarotCards() {
       line2 = '';
       scene = null;
       anchor = 'deck';
+    } else if (guideStep === 'arrange-card' || guideStep === 'arrange-deck') {
+      const card = guideStep === 'arrange-card';
+      line1 = card ? 'Press and hold the card, then move it.' : 'Press and hold the deck, then move it.';
+      line2 = 'Slide it to another spot on your table.';
+      scene = 'hold-move';
+      anchor = card ? 'tableCard' : 'deck';
     }
 
     onboardLine1.textContent = line1;
@@ -870,16 +1037,12 @@ async function initTarotCards() {
       btnActiveSpread.hidden = true;
     }
 
-    // Part 2: Show the Read button once 3+ cards are on the table (or an active spread is filled)
-    const canReadTable =
-      deckOnTable &&
-      !sim.isInHand &&
-      !sim.isInspectingCard &&
-      !isGuideActive() &&
-      (model.tableIds.length >= 3 || (activeSpreadId !== 'free' && spreadFull));
-    btnRead.hidden = !canReadTable;
-    btnRead.classList.toggle('is-ready', spreadFull || model.tableIds.length >= 3);
-    btnReadLabel.textContent = 'Read my cards';
+    // Keep Read available so an empty table can explain how to begin.
+    const showRead = deckOnTable && !sim.isInspectingCard && !isGuideActive();
+    btnRead.hidden = !showRead;
+    btnRead.classList.toggle('is-ready', showRead && model.tableIds.length > 0);
+    fabSlotRead.hidden = !showRead;
+    fabCluster.classList.toggle('has-reading', showRead);
 
     if (!deckOnTable) {
       fabCluster.hidden = true;
@@ -934,7 +1097,6 @@ async function initTarotCards() {
   }
 
   let gestures;
-  let tableDrawer = null;
 
   async function switchDeck(deckId, { dropPoint = null, tablePoint = null, trackDrawer = false } = {}) {
     const wasHidden = !deckOnTable;
@@ -1025,6 +1187,7 @@ async function initTarotCards() {
 
     // Unified table: press & hold the live deck to carry it somewhere else on the cloth
     beginDeckMove(clientX, clientY) {
+      if (guideStep === 'arrange-deck') guideDeckMoveStart = { x: clientX, y: clientY };
       audio.playDeckPickOrSet(false);
       const h = sim.getDeckHome ? sim.getDeckHome() : null;
       if (h) sim.setDeckDrawerDrag(true, h.x, h.y);
@@ -1032,36 +1195,61 @@ async function initTarotCards() {
     moveDeck(clientX, clientY) {
       const pt = renderer.screenToTable(clientX, clientY, 0.36);
       if (pt) sim.setDeckDrawerDrag(true, pt.x, pt.y);
-      if (tableDrawer) tableDrawer.updatePutAwayDropZone(true, clientY);
+      if (tableDrawer && guideStep !== 'arrange-deck') tableDrawer.updatePutAwayDropZone(true, clientY, activeDeckId);
     },
-    endDeckMove(_clientX, clientY) {
+    endDeckMove(_clientX, clientY, cancelled = false) {
       sim.setDeckDrawerDrag(false);
+      const arranging = guideStep === 'arrange-deck';
+      const start = guideDeckMoveStart;
+      guideDeckMoveStart = null;
+      if (cancelled || (arranging && (!start || Math.hypot(_clientX - start.x, clientY - start.y) < 18 || tableDrawer?.isInPutAwayZone(clientY)))) {
+        if (cancelled && !arranging) tableDrawer?.finishPutAwayDrag(clientY, { cancelled: true });
+        else tableDrawer?.updatePutAwayDropZone(false);
+        updateHud();
+        return;
+      }
+      const before = arranging ? sim.getDeckHome() : null;
       const pt = renderer.screenToTable(_clientX, clientY, 0);
       if (pt && sim.setDeckHome) {
         const c = clampToCloth(activeDeckId, pt.x, pt.y);
         sim.setDeckHome(c.x, c.y, false);
       }
-      if (tableDrawer) {
-        const away = tableDrawer.isInPutAwayZone(clientY);
-        tableDrawer.updatePutAwayDropZone(false);
-        if (away) {
-          putAwayTool(activeDeckId);
-          return;
-        }
+      if (!arranging && tableDrawer?.finishPutAwayDrag(clientY, { toolId: activeDeckId })) {
+        putAwayTool(activeDeckId);
+        return;
       }
       audio.playCardLand(false);
       saveTools();
+      if (arranging && before && pt) {
+        const after = sim.getDeckHome();
+        if (Math.hypot(after.x - before.x, after.y - before.y) > 0.12) startGuideTour(true);
+      }
+    },
+
+    canMoveTableCard(cardId) {
+      return !stageEl.classList.contains('guide-lock') || (guideStep === 'arrange-card' && cardId === guideJumperId);
+    },
+    canReturnTableCard() {
+      return !stageEl.classList.contains('guide-lock');
+    },
+    onTableCardMoved(cardId, origX, origY) {
+      if (guideStep !== 'arrange-card' || cardId !== guideJumperId) return;
+      const b = sim.bodies.get(cardId);
+      if (!b || Math.hypot(b.tableX - origX, b.tableY - origY) <= 0.12) return;
+      guideStep = 'arrange-deck';
+      updateOnboardingUi();
+      updateHud();
     },
 
     onDeckDrawerDragMove(_clientX, clientY) {
       if (!tableDrawer) return;
-      tableDrawer.updatePutAwayDropZone(true, clientY);
+      tableDrawer.updatePutAwayDropZone(true, clientY, activeDeckId);
     },
 
-    onDeckDrawerDragEnd(_clientX, clientY) {
+    onDeckDrawerDragEnd(_clientX, clientY, cancelled = false) {
       if (!tableDrawer) return;
-      const shouldPutAway = tableDrawer.isInPutAwayZone(clientY);
-      tableDrawer.updatePutAwayDropZone(false);
+      const shouldPutAway = tableDrawer.finishPutAwayDrag(clientY, { cancelled, toolId: activeDeckId });
+      if (cancelled) return;
       if (shouldPutAway) {
         putAwayDeck();
         return;
@@ -1082,10 +1270,6 @@ async function initTarotCards() {
 
     isForgivingDrawStep() {
       return guideStep === 'draw';
-    },
-
-    isForgivingTurnStep() {
-      return guideStep === 'turn';
     },
 
     onShuffleGestureEnd() {
@@ -1198,9 +1382,9 @@ async function initTarotCards() {
       updateHud();
     },
 
-    gentleShuffle({ silent = false, axisX = null, axisY = null } = {}) {
+    gentleShuffle({ silent = false, live = false, axisX = null, axisY = null } = {}) {
       model.shuffleDeck({ allowReversals: true });
-      sim.triggerShuffleAnimation('gentle', 0.44, { axisX, axisY });
+      if (!live) sim.triggerShuffleAnimation('gentle', 0.44, { axisX, axisY });
       if (!silent) {
         audio.playGentleShuffleBurst();
         scheduleAdvanceAfterShuffle(1000);
@@ -1451,6 +1635,8 @@ async function initTarotCards() {
       case 'unreverse': return name === 'rotateCard' && a0 === guideJumperId;
       case 'meaning': return name === 'inspectCard' && a0 === guideJumperId;
       case 'setcard': return name === 'inspectCard' && (!a0 || a0 === guideJumperId);
+      case 'arrange-card': return false;
+      case 'arrange-deck': return ['beginDeckMove', 'moveDeck', 'endDeckMove'].includes(name);
       default: return true;
     }
   }
@@ -1481,10 +1667,120 @@ async function initTarotCards() {
     c.tableRotation = Math.PI;
   }
 
+  // Mouse-only glass card actions: the same normal flip & rotate actions used by gestures.
+  const desktopCardControls = document.getElementById('desktop-card-controls');
+  const desktopFlip = document.getElementById('desktop-card-flip');
+  const desktopRotate = document.getElementById('desktop-card-rotate');
+  let hoverCardId = null, desktopTargetId = null, desktopHoverBounds = null;
+
+  function desktopCardTarget() {
+    if (!desktopInput || !desktopHoverMedia.matches || !deckOnTable || deckLoading ||
+        pointerDownOnCanvas || sim.isInHand || model.heldCardId ||
+        tableDrawer?.isOpen || openTray || !settingsPopover.hidden || !helpPopover.hidden ||
+        meaningState === 'expanded' || !readingBackdrop.hidden ||
+        document.body.classList.contains('box-open')) return null;
+    const guideAction = guideStep === 'turn' || guideStep === 'unreverse';
+    if (guideStep !== 'done' && !guideAction) return null;
+    const id = guideAction ? guideJumperId : sim.isInspectingCard ? sim.inspectedCardId : hoverCardId;
+    const card = id && model.getCard(id);
+    return card?.zone === CARD_ZONES.ON_TABLE && sim.bodies.has(id) ? id : null;
+  }
+
+  function updateDesktopCardControls() {
+    const id = desktopCardTarget();
+    if (!id) {
+      desktopCardControls.hidden = true;
+      desktopTargetId = null;
+      desktopHoverBounds = null;
+      return;
+    }
+    desktopTargetId = id;
+    desktopFlip.hidden = guideStep === 'unreverse';
+    desktopRotate.hidden = guideStep === 'turn';
+    const b = sim.bodies.get(id);
+    const stage = stageEl.getBoundingClientRect();
+    // In inspection, anchor to the resting silhouette rather than the animated
+    // flip quaternion so the controls don't chase the moving edges.
+    const inspecting = sim.isInspectingCard && sim.inspectedCardId === id;
+    const rotation = inspecting ? model.getCard(id).tableRotation || 0 : b.rz || 0;
+    const tilt = inspecting ? sim.getInspectCardPose().rx : 0;
+    const cs = Math.cos(rotation), sn = Math.sin(rotation);
+    const corners = [];
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      const x = sx * CARD_W / 2, y = sy * CARD_H / 2;
+      const ry = x * sn + y * cs;
+      corners.push(renderer.projectWorldToScreen(b.x + x * cs - y * sn, b.y + ry * Math.cos(tilt), b.z + ry * Math.sin(tilt)));
+    }
+    const left = Math.min(...corners.map(p => p.x)), right = Math.max(...corners.map(p => p.x));
+    const top = Math.min(...corners.map(p => p.y)), bottom = Math.max(...corners.map(p => p.y));
+    if (right < stage.left || left > stage.right || bottom < stage.top || top > stage.bottom) {
+      desktopCardControls.hidden = true;
+      desktopTargetId = null;
+      desktopHoverBounds = null;
+      return;
+    }
+    const width = 38, height = guideStep === 'done' ? 80 : 38, gap = 10;
+    const x = Math.round(Math.max(stage.left + 8, Math.min(stage.right - width - 8,
+      right + gap + width <= stage.right - 8 ? right + gap : left - width - gap)));
+    const y = Math.round(Math.max(stage.top + 8, Math.min(stage.bottom - height - 8, (top + bottom - height) / 2)));
+    const pos = `translate3d(${x-stage.left}px,${y-stage.top}px,0)`;
+    if (desktopCardControls.style.transform !== pos) desktopCardControls.style.transform = pos;
+    desktopHoverBounds = {left: Math.min(left,x)-8, right: Math.max(right,x+width)+8,
+      top:Math.min(top,y)-8, bottom:Math.max(bottom,y+height)+8};
+    desktopCardControls.hidden = false;
+  }
+
+  function chooseDesktopInput(mouse) {
+    const next = desktopHoverMedia.matches && mouse;
+    if (next === desktopInput) return;
+    desktopInput = next;
+    hoverCardId = null;
+    updateOnboardingUi();
+    updateDesktopCardControls();
+  }
+  desktopHoverMedia.addEventListener?.('change', () => chooseDesktopInput(desktopHoverMedia.matches));
+  window.addEventListener('pointerdown', e => {
+    if (e.pointerType) chooseDesktopInput(e.pointerType === 'mouse');
+  }, true);
+  stageEl.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    chooseDesktopInput(true);
+    if (!desktopInput || e.buttons || guideStep !== 'done') return;
+    if (desktopCardControls.contains(e.target)) return;
+    if (e.target !== canvas) { hoverCardId = null; return; }
+    const hit = renderer.hitTestCard(e.clientX, e.clientY);
+    if (hit?.card.zone === CARD_ZONES.ON_TABLE) {
+      hoverCardId = hit.cardId;
+    } else {
+      const r = desktopHoverBounds;
+      if (!r || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) hoverCardId = null;
+    }
+    updateDesktopCardControls();
+  });
+  stageEl.addEventListener('pointerleave', () => { hoverCardId = null; updateDesktopCardControls(); });
+  desktopFlip.addEventListener('click', () => {
+    const id = desktopCardTarget();
+    if (id && id === desktopTargetId && !desktopFlip.hidden) {
+      if (sim.isInspectingCard) actions.flipInspectedCard(1);
+      else actions.flipCard(id, 1);
+    }
+    updateDesktopCardControls();
+  });
+  desktopRotate.addEventListener('click', () => {
+    const id = desktopCardTarget();
+    if (id && id === desktopTargetId && !desktopRotate.hidden) {
+      if (sim.isInspectingCard) actions.rotateInspectedCard180(1);
+      else actions.rotateCard(id, Math.PI);
+    }
+    updateDesktopCardControls();
+  });
+
   gestures = new DeckGestureController({ canvas, model, sim, renderer, actions });
 
   canvas.addEventListener('pointerdown', () => {
     pointerDownOnCanvas = true;
+    hoverCardId = null;
+    updateDesktopCardControls();
     updateOnboardingUi();
   });
   const releaseCanvasPointer = () => {
@@ -1518,7 +1814,7 @@ async function initTarotCards() {
   }
 
   if (deckSelect) {
-    deckSelect.addEventListener('change', () => switchDeck(deckSelect.value));
+    deckSelect.addEventListener('change', () => { if (!guideLocksDrawer()) switchDeck(deckSelect.value); });
   }
 
   // ===== Unified table: wooden drawer + any number of tools resting on the cloth =====
@@ -1695,12 +1991,15 @@ async function initTarotCards() {
       dropZoneEl: document.getElementById('drawer-drop-zone'),
       emptyPromptEl: document.getElementById('empty-table-prompt'),
       onPlaceTool: (id, opts) => {
+        if (guideLocksDrawer()) return;
+        if (isOut(id)) { putAwayTool(id); return; }
         placeTool(id, opts && opts.via === 'drag' ? opts : null);
         showDrawerTipOnce();
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open.
         if (ONE_TOOL && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
       },
-      onPutAwayDeck: () => putAwayTool(activeDeckId),
+      onPutAwayTool: id => { if (!guideLocksDrawer()) putAwayTool(id); },
+      onPutAwayDeck: () => { if (!guideLocksDrawer()) putAwayTool(activeDeckId); },
     });
 
     // Drawer sounds + the handle's "pull me" glow until it's been opened once
@@ -1708,6 +2007,7 @@ async function initTarotCards() {
     const origOpen = tableDrawer.open.bind(tableDrawer);
     const origClose = tableDrawer.close.bind(tableDrawer);
     tableDrawer.open = () => {
+      if (guideLocksDrawer() && !tourDrawerOpen) return;
       if (!tableDrawer.isOpen) audio.playDrawer(true);
       try { window.localStorage.setItem('mm_drawer_opened', '1'); } catch (_) {}
       if (handleEl) handleEl.classList.remove('is-inviting');
@@ -1742,7 +2042,7 @@ async function initTarotCards() {
       if (handleEl && !window.localStorage.getItem('mm_drawer_opened')) handleEl.classList.add('is-inviting');
     } catch (_) {}
 
-    // Restore the table (or first visit: Pocket deck live + Tarot Dice box beside it)
+    // Restore the table (or first visit: Pocket deck live for the guide)
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem(TOOLS_KEY) || 'null'); } catch (_) {}
     const qp = new URLSearchParams(window.location.search);
@@ -1750,7 +2050,7 @@ async function initTarotCards() {
       tableTools = saved.tools.filter((t) => getToolById(t.id) && t.id !== activeDeckId).map((t) => ({ ...t, ...clampToCloth(t.id, t.x, t.y) }));
       if (saved.livePos && deckOnTable && sim.setDeckHome) sim.setDeckHome(saved.livePos.x, saved.livePos.y, true);
     } else if (ONE_TOOL && !qp.get('deck')) {
-      // First visit: an empty cloth with an Open Drawer button, so people see everything there is
+      // First visit: no resting tools; only the guide's live deck, if present.
       tableTools = [];
     } else {
       const defaults = getDefaultTableTools();
@@ -1946,7 +2246,7 @@ async function initTarotCards() {
           press.t.y = c.y;
           syncProps();
         }
-        if (tableDrawer) tableDrawer.updatePutAwayDropZone(true, e.clientY);
+        if (tableDrawer) tableDrawer.updatePutAwayDropZone(true, e.clientY, press.t.id);
       }
     }, true);
     const endPress = (e) => {
@@ -1957,8 +2257,7 @@ async function initTarotCards() {
       press = null;
       if (st.moving) {
         st.t.lift = 0;
-        if (tableDrawer && tableDrawer.isInPutAwayZone(e.clientY)) {
-          tableDrawer.updatePutAwayDropZone(false);
+        if (tableDrawer?.finishPutAwayDrag(e.clientY, { cancelled: e.type === 'pointercancel', toolId: st.t.id })) {
           putAwayTool(st.t.id);
           return;
         }
@@ -1968,6 +2267,7 @@ async function initTarotCards() {
         saveTools();
         return;
       }
+      if (e.type === 'pointercancel') return;
       const tool = getToolById(st.t.id);
       if (tool.kind === 'deck') {
         makeDeckLive(tool.id, { x: st.t.x, y: st.t.y });
@@ -2193,6 +2493,7 @@ async function initTarotCards() {
     closeCardMeaning();
     closeTableReading();
     clearGuideTimers();
+    stopGuideTour();
     try {
       window.localStorage.removeItem(GUIDE_KEY);
     } catch {
@@ -2323,7 +2624,7 @@ async function initTarotCards() {
         : card.arcana === 'minor'
           ? `Minor Arcana · ${card.suitName || ''}`
           : card.arcana === 'oracle'
-            ? `Lenormand · No. ${card.shortLabel}`
+            ? `${card.suitName || "Oracle"} · No. ${card.shortLabel}`
             : card.suitName || '';
     const deckLabel =
       (deckManifest && deckManifest.name) || 'Rider-Waite-Smith';
@@ -2511,9 +2812,10 @@ async function initTarotCards() {
   })();
 
   // ---------- Part 2: Shared Reading Flow (matches Mystic Dice /api/reading + Voice) ----------
-  let frameIndex = 0;
+  let frameIndex = GENERAL_READING_FRAME;
   try {
-    const storedFrame = Number(window.localStorage.getItem('mmtc-frame'));
+    const saved = window.localStorage.getItem('mmtc-card-frame');
+    const storedFrame = saved === null ? GENERAL_READING_FRAME : Number(saved);
     if (READING_FRAMES[storedFrame]) frameIndex = storedFrame;
   } catch {
     // ignore
@@ -2857,8 +3159,9 @@ async function initTarotCards() {
 
   function syncReadButton() {
     const out = (readingBudget && readingBudget.left <= 0) || aiOut();
-    readBtn.disabled = Boolean(out);
-    readBtn.textContent = out ? 'Readings return tomorrow' : 'Read my cards';
+    const empty = model.tableIds.length === 0;
+    readBtn.disabled = empty || Boolean(out);
+    readBtn.textContent = empty ? 'Draw a card to begin' : out ? 'Readings return tomorrow' : 'Read my cards';
   }
 
   function paintBudget(j) {
@@ -2967,7 +3270,7 @@ async function initTarotCards() {
     storyBodyEl.innerHTML =
       code === 'limit'
         ? `<p class="outmsg"><b>That's today's readings.</b> Each one is written fresh for your cards, so they're limited to ${limit} a day across dice and cards. Readings return tomorrow, and you can keep shuffling and exploring card meanings anytime.</p>`
-        : `<p class="outmsg"><b>The reading didn't come through.</b> Give it a moment, then try again.</p>`;
+        : `<p class="outmsg"><b>The reading didn't come through.</b> The reading service may be temporarily unavailable. Give it a moment, then try again.</p>`;
   }
 
   function collectTableEntriesForReading() {
@@ -3196,6 +3499,7 @@ async function initTarotCards() {
       meaningStandalone = false;
       applyMeaningState('hidden');
     }
+    if (model.tableIds.length === 0) resetReadingView();
     readingBackdrop.hidden = false;
     btnRead.setAttribute('aria-expanded', 'true');
     syncReadingSheetControls();
@@ -3216,9 +3520,9 @@ async function initTarotCards() {
 
   lensSel.addEventListener('change', () => {
     const next = Number(lensSel.value);
-    frameIndex = READING_FRAMES[next] ? next : 0;
+    frameIndex = READING_FRAMES[next] ? next : GENERAL_READING_FRAME;
     try {
-      window.localStorage.setItem('mmtc-frame', String(frameIndex));
+      window.localStorage.setItem('mmtc-card-frame', String(frameIndex));
     } catch {
       // ignore
     }
@@ -3327,6 +3631,7 @@ async function initTarotCards() {
     sim.step(dt);
     renderer.stepCamera(dt);
     renderer.render();
+    updateDesktopCardControls();
 
     if (!gestureCoach.hidden && coachAnchor.dataset.anchor) {
       positionCoachAnchor(coachAnchor.dataset.anchor);

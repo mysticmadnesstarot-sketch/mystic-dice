@@ -16,7 +16,7 @@ const TAROT_HEAD = `You are reading a cast of Mystic Madness Tarot Co. Tarot Dic
 How the dice are read (the maker's own guide): the dice can speak as cards or as forces; let intuition guide how the symbols connect. The Major Arcana reveal the larger forces at work; the Minor Arcana show how those forces unfold in everyday life. Read together: a pip or court beside a suit may form a traditional tarot card (a Six beside Cups is the Six of Cups, a Knight beside Swords is the Knight of Swords), and one die can connect with several others, revealing more than one card or influence. Read apart: each die also carries its own meaning (pips are the phase of the cycle, courts are the role or expression of the energy, suits are the element or area of life), and neither needs another die to speak. When the cast lists cards formed, name them as tarot cards and read their traditional meaning in the light of the cast; when a pip or court sits alone, read it as a force. Begin with the groupings: dice that land near one another form a connected message; dice that land apart are separate influences. Dice nearest the center may reveal the primary energy, the central theme, the heart of the reading. Left, center and right show where energy begins, what is active now, and where it may be heading. Upper means energy emerging, becoming visible, coming into existence. Lower means energy fading, falling away, hidden, or rooted. Stacked dice are two forces acting as one with an underlying or hidden purpose. Dice not lying flat mean multiple faces are in play. A die outside the box is an influence leaving, beyond your control, or not yet connected. The layout is a guide, not a rule: let the cast reveal how the message wants to unfold.
 `;
 const CARDS_HEAD = `You are reading tarot cards drawn on the Mystic Madness Tarot Co. virtual card table, from the Rider-Waite-Smith deck: 78 cards, the 22 Major Arcana (the Fool through the World) and the 56 Minor Arcana in four suits: Wands (Fire: passion, creativity, will), Cups (Water: emotion, love, relationships), Swords (Air: thought, decisions, communication) and Pentacles (Earth: material, physical, money). Use each card's traditional Rider-Waite-Smith meaning accurately, so an experienced reader would recognize it, then read it in the light of the whole pull. The Major Arcana reveal the larger forces at work; the Minor Arcana show how those forces unfold in everyday life. Several Majors means big forces are moving; mostly Minors means the matter lives in daily life. A run of one suit tells you which element rules the reading.
-How the table is read (the same way Mystic Madness reads its divination dice): cards are read left to right, so the left shows where the energy begins, the middle what is active now, and the right where it may be heading, mapped onto the reader's chosen lens. Cards placed near one another speak together as one connected message; a card set apart is a separate influence. A reversed card is that energy turned inward, blocked, delayed or still forming, never simply its opposite or a bad omen. A card marked as a jumper flew out of the deck while shuffling: give it extra weight, it wanted to be seen. When a traditional spread is named, read each card in its spread position instead.
+How the table is read (the same way Mystic Madness reads its divination dice): cards are read left to right, so the left shows where the energy begins, the middle what is active now, and the right where it may be heading, mapped onto the reader's chosen lens. Cards placed near one another speak together as one connected message; a card set apart is a separate influence. A reversed card is that energy turned inward, blocked, delayed or still forming, never simply its opposite or a bad omen. A card marked as a jumper flew out of the deck while shuffling: give it extra weight, it wanted to be seen. When a traditional spread is named, read each card in its spread position instead. For a General reading, interpret the revealed card or cards together without assigning time, subject, or column roles. A single card is a complete reading.
 Everything said below about dice applies to these cards: the Tower, Death, the Devil, the Ten of Swords, the Three of Swords and the Five of Pentacles are doorways and turns, never warnings.
 `;
 const GUIDE_TAIL = `Their worldview: everyone has the intuitive gift. Unseen energies are real and move through our lives and the collective. A reading reads the field, not the future: it shows the energies at play and how to move with them, not fixed outcomes. Speak about energy and the unseen plainly and with conviction, never from a distance or as a clinical observer.
@@ -101,9 +101,17 @@ async function aiReading(c, key) {
       messages: [{ role: 'user', content: promptFor(c) }],
     }),
   });
-  if (!r.ok) throw new Error('upstream ' + r.status);
+  if (!r.ok) {
+    const err = new Error('reading-upstream');
+    err.status = r.status;
+    throw err;
+  }
   const j = await r.json(), t = (j.content || []).map((x) => x.text || '').join(''), v = readJSON(t);
-  if (!v || !v.summary) throw new Error('bad reading');
+  if (!v || !v.summary) {
+    const err = new Error('reading-format');
+    err.format = true;
+    throw err;
+  }
   return { summary: String(v.summary), sections: v.sections && typeof v.sections == 'object' ? v.sections : {}, marks: Array.isArray(v.marks) ? v.marks.map(String) : [],
     emojis: Array.isArray(v.emojis) ? v.emojis.slice(0, 4).map((e) => ({ emoji: String(e && e.emoji || '').slice(0, 8), dice: (Array.isArray(e && e.dice) ? e.dice : []).slice(0, 3).map((d) => String(d).slice(0, 40)) })) : [] };
 }
@@ -216,13 +224,37 @@ export default async (req, context) => {
   if (!c.sections.length) return new Response('', { status: 400 });
   const key = Netlify.env.get('ANTHROPIC_API_KEY');
   if (key && a.used < a.limit) {
+    let reserved = false, count = a.used + 1;
     try {
+      // D1 reserves atomically before calling the paid provider; no lost result on a counter write.
+      if (store.reserve) {
+        count = await store.reserve(k, a.used, a.limit);
+        if (count === null) {
+          a = await allowance(store, k);
+          return json({ mode: 'library', reason: 'limit', ...publicAllowance(a), reading: c.set === 'cards' ? null : libraryReading(c) });
+        }
+        reserved = true;
+      }
       let reading;
-      try { reading = await aiReading(c, key); } catch { reading = await aiReading(c, key); }
-      await store.set(k, String(a.used + 1));
-      const left = Math.max(0, a.limit - a.used - 1);
+      try { reading = await aiReading(c, key); } catch (err) {
+        // Retrying a bad key, invalid model, or exhausted upstream balance won't help.
+        // A rate-limited request should also wait for the reader to retry.
+        if (err.status && err.status < 500) throw err;
+        reading = await aiReading(c, key);
+      }
+      if (!reserved) await store.set(k, String(count));
+      const left = Math.max(0, a.limit - count);
       return json({ mode: 'ai', limit: a.limit, left, bonusEligible: !a.claimed && left === 0, reading });
-    } catch {}
+    } catch (err) {
+      if (reserved) {
+        try { await store.refund(k); a = await allowance(store, k); }
+        catch { console.warn('reading_failed', 'counter_refund_failed'); }
+      }
+      // Privacy-safe diagnostics: never log questions, cards, credentials, or upstream bodies.
+      console.warn('reading_failed', err.status ? 'upstream_http_' + err.status : err.format ? 'invalid_response' : 'request_or_storage_failure');
+    }
+  } else if (!key) {
+    console.warn('reading_failed', 'missing_provider_key');
   }
   return json({ mode: 'library', reason: key && a.used >= a.limit ? 'limit' : 'unavailable', ...publicAllowance(a), reading: c.set === 'cards' ? null : libraryReading(c) });
 };

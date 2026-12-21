@@ -322,6 +322,123 @@ export function runDeckEngineTests() {
     assert(Math.abs(sample - 4 * 0.65) < 0.001, 'Stationary second finger must not contribute old movement');
   });
 
+  test('Realistic mobile pointer traces shuffle at 60/120Hz without accidental jumpers', () => {
+    function simulate(hz, amplitude, halfPeriod, twoThumbs = false) {
+      const ctrl = Object.create(DeckGestureController.prototype);
+      let now = 1000, jumps = 0, live = 0, gentle = 0;
+      const tracker = { kind: 'inhand-deck', mode: 'two-hand-shuffle', startX: 40,
+        startY: 100, lastX: 40, lastY: 100, startTs: now, lastTs: now,
+        lastDirX: 0, lastDirY: 0, axisX: 0, axisY: 1,
+        travelPx: 0, reversals: 0, recentReversals: [], recentSamples: [],
+        lastBurstTs: now, lastCheckTs: now, lastDist: 100, lastMidX: 90, lastMidY: 100 };
+      ctrl.activePointers = new Map([[1, { x: 40, y: 100 }]]);
+      if (twoThumbs) ctrl.activePointers.set(2, { x: 140, y: 100 });
+      ctrl.primaryId = 1;
+      ctrl.gesture = twoThumbs ? null : tracker;
+      ctrl.multi = twoThumbs ? tracker : null;
+      ctrl.twoFingerMovedPx = 0;
+      ctrl.canvas = { style: {} };
+      ctrl.model = { setShuffleActive() {} };
+      ctrl.sim = { setLiveScrub() { live++; }, triggerNearSlipPeek() {} };
+      ctrl.actions = { gentleShuffle() { gentle++; }, organicJumper(n) { jumps += n; } };
+      const oldNow = performance.now;
+      const oldRandom = Math.random;
+      try {
+        Object.defineProperty(performance, 'now', { configurable: true, value: () => now });
+        Math.random = () => 0;
+        for (let frame = 1; frame <= hz * 2; frame++) {
+          const t = frame * 1000 / hz;
+          now = 1000 + t;
+          const phase = (t / halfPeriod) % 2;
+          const y = amplitude * (phase <= 1 ? phase : 2 - phase);
+          ctrl._onPointerMove({ pointerId: 1, pointerType: 'touch',
+            clientX: 40, clientY: 100 + y, preventDefault() {} });
+          if (twoThumbs) ctrl._onPointerMove({ pointerId: 2, pointerType: 'touch',
+            clientX: 140, clientY: 100 - y, preventDefault() {} });
+        }
+      } finally {
+        Object.defineProperty(performance, 'now', { configurable: true, value: oldNow });
+        Math.random = oldRandom;
+      }
+      return { jumps, gentle, live, reversals: tracker.reversals };
+    }
+    for (const hz of [60, 120]) {
+      const slow = simulate(hz, 36, 180);
+      assert(slow.live > 0 && slow.gentle > 0 && slow.jumps === 0, 'Slow strokes should mix but never shed cards');
+      const fast = simulate(hz, 80, 100);
+      assert(fast.reversals >= 10 && fast.jumps > 0, 'Vigorous short strokes must trigger jumpers at ' + hz + 'Hz');
+      const two = simulate(hz, 64, 100, true);
+      assert(two.reversals >= 10 && two.jumps > 0, 'Two-thumb shuffling must trigger jumpers at ' + hz + 'Hz');
+      const slowTwo = simulate(hz, 36, 180, true);
+      assert(slowTwo.live > 0 && slowTwo.jumps === 0, 'Slow two-thumb strokes must remain calm');
+    }
+  });
+
+  test('First touch stroke controls shuffle direction before reversal or release', () => {
+    const ctrl = Object.create(DeckGestureController.prototype);
+    const now = performance.now();
+    const tracker = { kind:'inhand-deck', startX:50, startY:100, lastX:50, lastY:100,
+      startTs:now, lastTs:now, travelPx:0, reversals:0, lastDirX:0, lastDirY:0,
+      axisX:0, axisY:1, recentSamples:[], recentReversals:[], lastBurstTs:now, lastCheckTs:now };
+    ctrl.gesture=tracker;
+    ctrl.primaryId=1;
+    ctrl.activePointers=new Map([[1,{x:50,y:100}]]);
+    ctrl.canvas={style:{}};
+    ctrl.model={setShuffleActive(){}};
+    let live=null;
+    ctrl.sim={setLiveScrub(...args){live=args},triggerNearSlipPeek(){}};
+    ctrl.actions={gentleShuffle(){},organicJumper(){}};
+    const move=(x,y)=>ctrl._onPointerMove({pointerId:1,pointerType:'touch',clientX:x,clientY:y,preventDefault(){}});
+    move(50,104);
+    assert(!live, 'Jitter does not start shuffling');
+    move(50,110);
+    assert(live && live[0]===0 && live[2]<0 && live[3]===0 && live[4]===1,'Vertical swipe drives vertical live motion immediately');
+    move(65,110);
+    assert(live[0]>0 && live[2]===0 && live[3]===1 && live[4]===0,'Direction follows the same finger as it turns sideways');
+    move(65,98);
+    assert(live[0]===0 && live[2]>0 && live[3]===0 && live[4]===1,'Direction returns to vertical without lifting');
+  });
+
+  test('Tiny touch jitter does not register real reversals', () => {
+    const ctrl = Object.create(DeckGestureController.prototype);
+    const tracker = { reversals: 0, recentReversals: [] };
+    ctrl._recordTouchReversal(tracker, tracker, 0, 16, 1000);
+    for (let i = 0; i < 80; i++) {
+      ctrl._recordTouchReversal(tracker, tracker, 0, i % 2 ? 3 : -3, 1010 + i * 10);
+    }
+    assert(tracker.reversals === 0, 'Sub-threshold jitter must be ignored');
+  });
+
+  test('Table card taps request inspection even during the tutorial; only sideways flicks flip', () => {
+    function release(dx, dy, elapsed, guideTurn) {
+      const ctrl = Object.create(DeckGestureController.prototype);
+      const calls = [];
+      ctrl._clearHoldCutTimer = () => {};
+      ctrl.activePointers = new Map([[1, {}]]);
+      ctrl.primaryId = 1;
+      ctrl.canvas = { style: {} };
+      ctrl.gesture = { kind: 'table-card', cardId: 'card', startX: 100, startY: 100,
+        startTs: performance.now() - elapsed, travelPx: Math.hypot(dx, dy), dragging: false };
+      ctrl.model = { getCard: () => ({ faceUp: false }) };
+      ctrl.sim = { bodies: new Map() };
+      ctrl.actions = {
+        // If the old shortcut reappears, this would incorrectly turn a tutorial tap into a flip.
+        isForgivingTurnStep: () => guideTurn,
+        inspectCard: id => calls.push(['inspect', id]),
+        flipCard: (id, sign) => calls.push(['flip', id, sign]),
+        rotateCard: id => calls.push(['rotate', id]),
+      };
+      ctrl._onPointerUp({ pointerId: 1, clientX: 100 + dx, clientY: 100 + dy });
+      return calls;
+    }
+    for (const guide of [false, true]) {
+      assert(release(1, 1, 75, guide)[0]?.[0] === 'inspect', 'Tap never flips, including in tutorial');
+      assert(release(80, 2, 100, guide)[0]?.join(',') === 'flip,card,1', 'Right swipe flips');
+      assert(release(-80, 2, 100, guide)[0]?.join(',') === 'flip,card,-1', 'Left swipe flips');
+      assert(release(2, 80, 100, guide)[0]?.[0] === 'rotate', 'Vertical swipe reverses instead of flipping');
+    }
+  });
+
   const passed = results.filter((r) => r.passed).length;
   return { total: results.length, passed, failed: results.length - passed, results };
 }

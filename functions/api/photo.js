@@ -1,7 +1,36 @@
 // Generated from tools/photo.src.mjs by tools/cf.py. Edit that file, then rerun the script.
 function make(ENV) {
 const Netlify = { env: { get: (k) => ENV[k] } };
-const getStore = ({ name }) => { if (!ENV.STORE) throw new Error('no store'); const P = name + ':'; return {
+const getStore = ({ name }) => {
+  const P = name + ':', db = ENV.COUNTERS;
+  const now = () => Math.floor(Date.now() / 1000);
+  // Only temporary counters move to D1. Email records remain in their existing store.
+  if (db && ['reading-limits', 'voice-usage', 'events'].includes(name)) {
+    const legacy = ENV.STORE;
+    return {
+      get: async k => {
+        const v = await db.prepare('SELECT value FROM counters WHERE key = ? AND expires > ?').bind(P+k, now()).first('value');
+        return v ?? (legacy ? await legacy.get(P+k) : null);
+      },
+      set: async (k,v) => db.prepare('INSERT INTO counters (key,value,expires) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, expires=excluded.expires').bind(P+k,v,now()+3456000).run(),
+      reserve: async (k,used,limit) => {
+        const t = now();
+        const row = await db.prepare('INSERT INTO counters (key,value,expires) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=CASE WHEN expires <= ? THEN excluded.value ELSE CAST(CAST(value AS INTEGER)+1 AS TEXT) END, expires=excluded.expires WHERE expires <= ? OR CAST(value AS INTEGER) < ? RETURNING value').bind(P+k,String(used+1),t+3456000,t,t,limit).first();
+        return row ? Number(row.value) : null;
+      },
+      refund: async k => db.prepare('UPDATE counters SET value=CAST(MAX(0,CAST(value AS INTEGER)-1) AS TEXT) WHERE key=? AND expires>?').bind(P+k,now()).run(),
+      list: async cursor => {
+        if (cursor?.phase === 'kv') {
+          const r = await legacy.list({prefix:P,cursor:cursor.after});
+          return {keys:r.keys.map(x=>x.name.slice(P.length)),cursor:r.list_complete?null:{phase:'kv',after:r.cursor}};
+        }
+        const r = await db.prepare('SELECT key FROM counters WHERE key >= ? AND key < ? AND key > ? AND expires > ? ORDER BY key LIMIT 500').bind(P,P+'￿',cursor?.after||P,now()).all();
+        const keys = r.results.map(x=>x.key.slice(P.length));
+        return {keys,cursor:keys.length===500?{phase:'d1',after:r.results[499].key}:legacy?{phase:'kv'}:null};
+      }
+    };
+  }
+  if (!ENV.STORE) throw new Error('no store'); return {
   get: (k) => ENV.STORE.get(P + k),
   set: (k, v) => ENV.STORE.put(P + k, v, name === 'emails' ? {} : { expirationTtl: 3456000 }),
   list: async (cursor) => { const r = await ENV.STORE.list({ prefix: P, cursor }); return { keys: r.keys.map((x) => x.name.slice(P.length)), cursor: r.list_complete ? null : r.cursor }; } }; };

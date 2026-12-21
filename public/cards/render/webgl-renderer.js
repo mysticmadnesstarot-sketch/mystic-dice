@@ -1,4 +1,4 @@
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=76';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=78';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
@@ -487,6 +487,7 @@ export class WebGLDeckRenderer {
     this.canvas = canvas;
     this.model = deckModel;
     this.sim = physicsSim;
+    this.rigid = !!deckModel.manifest?.rigid;
 
     const gl =
       canvas.getContext('webgl', { antialias: true, alpha: false }) ||
@@ -692,7 +693,7 @@ export class WebGLDeckRenderer {
     if (bundle) return bundle;
 
     const m = (model && model.manifest) || {};
-    const geom = this._buildCardMesh(cardW, cardH);
+    const geom = this._buildCardMesh(cardW, cardH, sim?.cardT || CARD_T);
     bundle = {
       deckId,
       cardW,
@@ -1083,11 +1084,11 @@ export class WebGLDeckRenderer {
     return null;
   }
 
-  _buildCardMesh(cardW, cardH) {
+  _buildCardMesh(cardW, cardH, cardT = CARD_T) {
     const gl = this.gl;
     const hw = cardW * 0.5;
     const hh = cardH * 0.5;
-    const ht = CARD_T * 0.5;
+    const ht = cardT * 0.5;
     // Small wood tiles get proportionally round corners (about 12% of the width); cards keep 0.095
     const cornerR = Math.min(0.095, cardW * 0.12);
 

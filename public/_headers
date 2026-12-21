@@ -6,3 +6,7 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# Content-addressed drawer thumbnails; changed artwork gets a new URL.
+/table/previews/*
+  Cache-Control: public, max-age=31536000, immutable

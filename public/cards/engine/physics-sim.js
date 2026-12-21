@@ -164,11 +164,13 @@ export class DeckPhysicsSim {
 
     const dm = deckModel && deckModel.manifest && deckModel.manifest.dimensionsMm;
     if (dm && Number(dm.width) && Number(dm.height)) {
-      this.cardH = Math.max(2.2, Number(dm.height) * 0.02);
+      this.cardH = Number(dm.thickness) >= 1.5 ? Number(dm.height) * 0.02 : Math.max(2.2, Number(dm.height) * 0.02);
       this.cardW = this.cardH * (Number(dm.width) / Number(dm.height));
+      this.cardT = Number(dm.thickness) >= 1.5 ? Number(dm.thickness) * 0.02 : 0.0115;
     } else {
       this.cardW = CARD_W;
       this.cardH = CARD_H;
+      this.cardT = CARD_T;
     }
     this.customDeckHome = null;
 
@@ -756,8 +758,9 @@ export class DeckPhysicsSim {
       if (len > 0.05) {
         const nx = axisX / len;
         const ny = axisY / len;
-        this.shuffleAnim.axisX = lerp(this.shuffleAnim.axisX, nx, 0.32);
-        this.shuffleAnim.axisY = lerp(this.shuffleAnim.axisY, ny, 0.32);
+        // Live touch owns the direction; do not blend from the last timed shuffle's axis.
+        this.shuffleAnim.axisX = nx;
+        this.shuffleAnim.axisY = ny;
         const sl = Math.hypot(this.shuffleAnim.axisX, this.shuffleAnim.axisY) || 1;
         this.shuffleAnim.axisX /= sl;
         this.shuffleAnim.axisY /= sl;
@@ -1645,7 +1648,7 @@ export class DeckPhysicsSim {
             trx += side * Math.atan(2 * A * d);
             tbend = -A * 1.46;
           }
-        } else if (this.shuffleAnim.active) {
+        } else if (this.shuffleAnim.active && scrubEnergy <= 0.03) {
           // True overhand chunk-peeling along the user's exact swipe axis (ax, ay)!
           // Irregular mini-packets of 5..12 cards peel cleanly off one side and cascade
           // sequentially across the stack with subtle cardstock flex.
