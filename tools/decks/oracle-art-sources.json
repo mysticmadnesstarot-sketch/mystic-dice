@@ -1078,7 +1078,11 @@
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i015_th.jpg",
       "sourcePage": "https://www.gutenberg.org/ebooks/19994",
       "textIndex": 2,
-      "name": "The Boy Who Cried Wolf"
+      "name": "The Boy Who Cried Wolf",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://etc.usf.edu/lit2go/35/aesops-fables/375/the-boy-who-cried-wolf/"
+      ]
     },
     {
       "title": "File:The Crow and the Pitcher - Project Gutenberg etext 19994.jpg",
@@ -1092,7 +1096,11 @@
       "credit": "From <i>The Æsop for Children</i>, by <a href=\"https://en.wikipedia.org/wiki/Aesop\" class=\"extiw\" title=\"w:Aesop\">Æsop</a>, illustrated by <a href=\"https://en.wikipedia.org/wiki/Milo_Winter\" class=\"extiw\" title=\"w:Milo Winter\">Milo Winter</a>",
       "artist": "Project Gutenberg etext 19994, <a rel=\"nofollow\" class=\"external free\" href=\"http://www.gutenberg.org/etext/19994\">http://www.gutenberg.org/etext/19994</a>",
       "textIndex": 3,
-      "name": "The Crow and the Pitcher"
+      "name": "The Crow and the Pitcher",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://doi.org/10.2979/jfolkrese.56.2-3.03"
+      ]
     },
     {
       "title": "File:The Dog in the Manger - Project Gutenberg etext 19994.jpg",
@@ -1108,7 +1116,12 @@
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i055_th.jpg",
       "sourcePage": "https://www.gutenberg.org/ebooks/19994",
       "textIndex": 4,
-      "name": "The Dog in the Manger"
+      "name": "The Dog in the Manger",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.mythfolklore.net/aesopica/oxford/163.htm",
+        "https://www.cs.uky.edu/~raphael/sol/sol-entries/eta/187"
+      ]
     },
     {
       "title": "File:The Farmer and the Stork - Project Gutenberg etext 19994.jpg",
@@ -1122,7 +1135,11 @@
       "credit": "Project Gutenberg etext 19994 <a rel=\"nofollow\" class=\"external free\" href=\"http://www.gutenberg.org/etext/19994\">http://www.gutenberg.org/etext/19994</a>",
       "artist": null,
       "textIndex": 5,
-      "name": "The Farmer and the Stork"
+      "name": "The Farmer and the Stork",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://elfinspell.com/ClassicalTexts/Babrius/Part1-Fables1-39.html"
+      ]
     },
     {
       "title": "File:The Fox and the Grapes - Project Gutenberg etext 19994.jpg",
@@ -1136,7 +1153,11 @@
       "credit": "Illustration from <i>The Æsop for Children</i>, by <a href=\"https://en.wikipedia.org/wiki/Aesop\" class=\"extiw\" title=\"w:Aesop\">Æsop</a>. <a rel=\"nofollow\" class=\"external text\" href=\"http://www.gutenberg.org/etext/19994\">Project Gutenberg etext 19994</a>",
       "artist": "Illustration  by <a href=\"https://en.wikipedia.org/wiki/Milo_Winter\" class=\"extiw\" title=\"w:Milo Winter\">Milo Winter</a>.",
       "textIndex": 6,
-      "name": "The Fox and the Grapes"
+      "name": "The Fox and the Grapes",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://utpress.utexas.edu/9780292724730/"
+      ]
     },
     {
       "title": "File:The Frogs Who Desired a King - Project Gutenberg etext 19994.jpg",
@@ -1150,7 +1171,11 @@
       "credit": null,
       "artist": null,
       "textIndex": 7,
-      "name": "The Frogs Who Desired a King"
+      "name": "The Frogs Who Desired a King",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.gutenberg.org/files/25512/25512-h/25512-h.htm"
+      ]
     },
     {
       "title": "File:The Goose That Laid the Golden Eggs - Project Gutenberg etext 19994.jpg",
@@ -1164,7 +1189,11 @@
       "credit": null,
       "artist": null,
       "textIndex": 8,
-      "name": "The Goose That Laid the Golden Eggs"
+      "name": "The Goose That Laid the Golden Eggs",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "title": "File:The Lion and the Mouse - Project Gutenberg etext 19994.jpg",
@@ -1178,7 +1207,11 @@
       "credit": null,
       "artist": null,
       "textIndex": 9,
-      "name": "The Lion and the Mouse"
+      "name": "The Lion and the Mouse",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://cdr.creighton.edu/bitstreams/92e3ce73-003a-4495-a293-15d28db41ab1/download"
+      ]
     },
     {
       "title": "File:The Mischievous Dog - Project Gutenberg etext 19994.jpg",
@@ -1192,7 +1225,11 @@
       "credit": null,
       "artist": null,
       "textIndex": 10,
-      "name": "The Mischievous Dog"
+      "name": "The Mischievous Dog",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.gutenberg.org/cache/epub/21/pg21-images.html"
+      ]
     },
     {
       "title": "File:The North Wind and the Sun - Sun - Project Gutenberg etext 19994.jpg",
@@ -1206,7 +1243,11 @@
       "credit": "Project Gutenberg etext 19994 <a rel=\"nofollow\" class=\"external free\" href=\"http://www.gutenberg.org/etext/19994\">http://www.gutenberg.org/etext/19994</a>",
       "artist": null,
       "textIndex": 11,
-      "name": "The North Wind and the Sun"
+      "name": "The North Wind and the Sun",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "title": "File:The Tortoise and the Hare - Project Gutenberg etext 19994.jpg",
@@ -1220,7 +1261,11 @@
       "credit": null,
       "artist": null,
       "textIndex": 12,
-      "name": "The Tortoise and the Hare"
+      "name": "The Tortoise and the Hare",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.cambridge.org/core/books/abs/cambridge-introduction-to-french-literature/la-fontaine-the-power-of-fablesfables-of-power/80FADDBF6520D72B7EB460DF76917400"
+      ]
     },
     {
       "title": "File:The Town Mouse and the Country Mouse - country mice - Project Gutenberg etext 19994.jpg",
@@ -1234,7 +1279,11 @@
       "credit": null,
       "artist": null,
       "textIndex": 13,
-      "name": "The Town Mouse and the Country Mouse"
+      "name": "The Town Mouse and the Country Mouse",
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.usu.edu/markdamen/Latin1000/Readings/38Horace1.pdf"
+      ]
     },
     {
       "name": "The Wolf and the Kid",
@@ -1248,7 +1297,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i001.jpg",
       "textIndex": 14,
-      "sourceNumber": 1
+      "sourceNumber": 1,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "name": "The Tortoise and the Ducks",
@@ -1262,7 +1315,12 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i002_th.jpg",
       "textIndex": 15,
-      "sourceNumber": 2
+      "sourceNumber": 2,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://en.wikisource.org/wiki/Fables_(La_Fontaine",
+        "_tr._Wright)"
+      ]
     },
     {
       "name": "The Young Crab and His Mother",
@@ -1276,7 +1334,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i003_th.jpg",
       "textIndex": 16,
-      "sourceNumber": 3
+      "sourceNumber": 3,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "name": "The Frogs and the Ox",
@@ -1290,7 +1352,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i004_th.jpg",
       "textIndex": 17,
-      "sourceNumber": 4
+      "sourceNumber": 4,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://utpress.utexas.edu/9780292724730/"
+      ]
     },
     {
       "name": "The Dog, the Cock, and the Fox",
@@ -1304,7 +1370,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i005_th.jpg",
       "textIndex": 18,
-      "sourceNumber": 5
+      "sourceNumber": 5,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "name": "Belling the Cat",
@@ -1318,7 +1388,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i006_th.jpg",
       "textIndex": 19,
-      "sourceNumber": 6
+      "sourceNumber": 6,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://piersplowman.org/bibliography_post/but-who-will-bell-the-cat-deschamps-brinton-brinton-langland-and-the-hundred-years-war/"
+      ]
     },
     {
       "name": "The Eagle and the Jackdaw",
@@ -1332,7 +1406,12 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i007_th.jpg",
       "textIndex": 20,
-      "sourceNumber": 7
+      "sourceNumber": 7,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp",
+        "https://www.clevelandart.org/art/1988.40"
+      ]
     },
     {
       "name": "The Wolf and the Crane",
@@ -1346,7 +1425,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i012_th.jpg",
       "textIndex": 21,
-      "sourceNumber": 12
+      "sourceNumber": 12,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://dcc.dickinson.edu/elegiac-romulus/intro/full-latin-text"
+      ]
     },
     {
       "name": "The Ass and His Driver",
@@ -1360,7 +1443,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i013_th.jpg",
       "textIndex": 22,
-      "sourceNumber": 13
+      "sourceNumber": 13,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "name": "The Gnat and the Bull",
@@ -1374,7 +1461,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i016_th.jpg",
       "textIndex": 23,
-      "sourceNumber": 16
+      "sourceNumber": 16,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "name": "The Plane Tree",
@@ -1388,7 +1479,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i017_th.jpg",
       "textIndex": 24,
-      "sourceNumber": 17
+      "sourceNumber": 17,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "name": "The Sheep and the Pig",
@@ -1402,7 +1497,10 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i019.jpg",
       "textIndex": 25,
-      "sourceNumber": 19
+      "sourceNumber": 19,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html"
+      ]
     },
     {
       "name": "The Travelers and the Purse",
@@ -1416,7 +1514,10 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i020_th.jpg",
       "textIndex": 26,
-      "sourceNumber": 20
+      "sourceNumber": 20,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html"
+      ]
     },
     {
       "name": "The Oak and the Reeds",
@@ -1430,7 +1531,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i025_th.jpg",
       "textIndex": 27,
-      "sourceNumber": 25
+      "sourceNumber": 25,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://cdr.creighton.edu/bitstreams/92e3ce73-003a-4495-a293-15d28db41ab1/download"
+      ]
     },
     {
       "name": "The Boys and the Frogs",
@@ -1444,7 +1549,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i026_th.jpg",
       "textIndex": 28,
-      "sourceNumber": 26
+      "sourceNumber": 26,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.gutenberg.org/files/21189/21189-h/21189-h.htm"
+      ]
     },
     {
       "name": "The Ants and the Grasshopper",
@@ -1458,7 +1567,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i028_th.jpg",
       "textIndex": 29,
-      "sourceNumber": 28
+      "sourceNumber": 28,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.cambridge.org/core/books/abs/cambridge-introduction-to-french-literature/la-fontaine-the-power-of-fablesfables-of-power/80FADDBF6520D72B7EB460DF76917400"
+      ]
     },
     {
       "name": "A Raven and a Swan",
@@ -1472,7 +1585,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i029_th.jpg",
       "textIndex": 30,
-      "sourceNumber": 29
+      "sourceNumber": 29,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "name": "The Two Goats",
@@ -1486,7 +1603,12 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i030_th.jpg",
       "textIndex": 31,
-      "sourceNumber": 30
+      "sourceNumber": 30,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.museejeandelafontaine.fr/fables/deux-les-chevres",
+        "https://www.gutenberg.org/files/7241/7241-h/7241-h.htm"
+      ]
     },
     {
       "name": "The Ass and the Load of Salt",
@@ -1500,7 +1622,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i031.jpg",
       "textIndex": 32,
-      "sourceNumber": 31
+      "sourceNumber": 31,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://cdr.creighton.edu/bitstreams/92e3ce73-003a-4495-a293-15d28db41ab1/download"
+      ]
     },
     {
       "name": "The Lion and the Gnat",
@@ -1514,7 +1640,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i032_th.jpg",
       "textIndex": 33,
-      "sourceNumber": 32
+      "sourceNumber": 32,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://www.cambridge.org/core/books/abs/cambridge-introduction-to-french-literature/la-fontaine-the-power-of-fablesfables-of-power/80FADDBF6520D72B7EB460DF76917400"
+      ]
     },
     {
       "name": "The Monkey and the Camel",
@@ -1528,7 +1658,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i033_th.jpg",
       "textIndex": 34,
-      "sourceNumber": 33
+      "sourceNumber": 33,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "name": "The Wild Boar and the Fox",
@@ -1542,7 +1676,12 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i034_th.jpg",
       "textIndex": 35,
-      "sourceNumber": 34
+      "sourceNumber": 34,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp",
+        "https://camu.gr/en/item/erythromorfos-kalykotos-kratiras/?from=period&id=98"
+      ]
     },
     {
       "name": "The Lion, the Bear, and the Fox",
@@ -1556,7 +1695,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i035_th.jpg",
       "textIndex": 36,
-      "sourceNumber": 35
+      "sourceNumber": 35,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://sourcebooks.fordham.edu/ancient/aesop-fables.asp"
+      ]
     },
     {
       "name": "The Wolf and the Lamb",
@@ -1570,7 +1713,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i036_th.jpg",
       "textIndex": 37,
-      "sourceNumber": 36
+      "sourceNumber": 36,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://dcc.dickinson.edu/elegiac-romulus/intro/full-latin-text"
+      ]
     },
     {
       "name": "The Hares and the Frogs",
@@ -1584,7 +1731,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i037_th.jpg",
       "textIndex": 38,
-      "sourceNumber": 37
+      "sourceNumber": 37,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://cdr.creighton.edu/bitstreams/92e3ce73-003a-4495-a293-15d28db41ab1/download"
+      ]
     },
     {
       "name": "The Fox and the Stork",
@@ -1598,7 +1749,11 @@
       "credit": "Rand McNally & Company, 1919; Project Gutenberg ebook 19994",
       "downloadSource": "https://www.gutenberg.org/cache/epub/19994/images/i038_th.jpg",
       "textIndex": 39,
-      "sourceNumber": 38
+      "sourceNumber": 38,
+      "contextSources": [
+        "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
+        "https://utpress.utexas.edu/9780292724730/"
+      ]
     },
     {
       "name": "The Owl and the Grasshopper",

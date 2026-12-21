@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-21) — Aesop deck-wide cultural-context pass: revised first 38 notes and guide; all 50 now have source-linked contexts. Artwork expansion remains open, next deck Yoshitoshi; reading meanings, IDs, backs and Pinterest unchanged.
 - done (ChatGPT 12-21) — Per-deck status ledger docs/DECK-STATUS.md covers all 21 playable deck/tile manifests; count check passed; mandatory update rule in AGENTS.md. Docs only.
 - done (ChatGPT 12-21) — Added 12 Milo Winter 1919 fables (50 total), culturally grounded contexts with reference URLs, original readings and SEO pages. Earlier art/IDs/back unchanged; dev only; Pinterest unchanged.
 - done (ChatGPT 12-21) — Cultural-context writing standard in AGENTS.md/PRODUCT-VISION.md; 11 additional Yoshitoshi illustrations (41 total), sourced cultural notes, original readings and SEO pages; existing cards unchanged, Pinterest unchanged, dev only.

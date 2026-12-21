@@ -1,6 +1,6 @@
 {
   "01-the-boy-who-cried-wolf": {
-    "context": "The familiar fable of the shepherd boy teaches that repeatedly raising false alarms can undermine trust. Winter's 1919 illustrations brought ancient stories into modern children's book art.",
+    "context": "In earlier English tellings, such as the 1867 collection of Aesop, the boy's lonely work guarding sheep explains why he wants to summon the village for company. His joke depends on the mutual responsibility of a rural community: a wolf threatens another person's livelihood, not just one boy's afternoon.",
     "keywordsUp": [
       "honesty",
       "trust",
@@ -15,7 +15,7 @@
     "reversed": "Rebuilding trust takes consistent actions, not louder promises."
   },
   "02-the-crow-and-the-pitcher": {
-    "context": "This traditional fable tells of a thirsty crow using stones to raise the water level in a pitcher. Winter pictures the bird beside its problem.",
+    "context": "Ancient writers originally told the story of the clever crow as an example of animal intelligence, rather than a moral tale. Only later in antiquity did it become a fable about ingenuity, so the pitcher and stones connect a very old observation about nature to a lesson in resourcefulness.",
     "keywordsUp": [
       "resourcefulness",
       "persistence",
@@ -30,7 +30,7 @@
     "reversed": "Look for another approach before deciding a problem is impossible."
   },
   "03-the-dog-in-the-manger": {
-    "context": "The fable describes a dog preventing others from eating hay it has no use for. Its title became a familiar expression for obstructive possessiveness.",
+    "context": "The dog in the manger was a Greek metaphor before it became a familiar English proverb; the manger is a feeding trough for farm animals. The dog's position is absurd because hay feeds cattle, not dogs: it is guarding something it cannot use while denying another creature its livelihood.",
     "keywordsUp": [
       "generosity",
       "boundaries",
@@ -45,7 +45,7 @@
     "reversed": "Check whether resentment, rather than genuine need, is guiding a decision."
   },
   "04-the-farmer-and-the-stork": {
-    "context": "Aesop's tale places a stork among cranes caught in a farmer's trap. The old moral concerns the consequences of the company one keeps.",
+    "context": "Babrius, a Greek-language poet of the Roman imperial era, described the stork as a bird devoted to caring for its father, a detail that makes its appeal for mercy especially pointed. Yet the farmer judges it by the cranes in his net rather than by its own reputation or conduct.",
     "keywordsUp": [
       "association",
       "discernment",
@@ -60,7 +60,7 @@
     "reversed": "Avoid accepting blame for someone else's actions, or handing your own responsibility to the group."
   },
   "05-the-fox-and-the-grapes": {
-    "context": "The fox dismisses grapes it cannot reach, giving us the expression sour grapes. This fable is about how people rationalize disappointment.",
+    "context": "Phaedrus, a Roman poet who retold Greek fables in Latin, gave this story a life long before 'sour grapes' entered English speech. Grapes were a familiar Mediterranean crop, and the fox's supposedly discriminating taste is a joke about pride, not a genuine judgment of the fruit.",
     "keywordsUp": [
       "honesty",
       "perspective",
@@ -75,7 +75,7 @@
     "reversed": "Notice if calling something worthless is easier than acknowledging disappointment."
   },
   "06-the-frogs-who-desired-a-king": {
-    "context": "In the fable, frogs who ask for a ruler are unhappy with what they receive. The story warns against seeking a change without considering its consequences.",
+    "context": "Phaedrus, a Roman poet, introduces this fable with a story about Athens losing its liberty under Pisistratus, an Athenian ruler. The frogs petition Jupiter, king of the Roman gods, for a stricter ruler: their little pond becomes a political warning about the cost of giving up freedom.",
     "keywordsUp": [
       "choice",
       "freedom",
@@ -90,7 +90,7 @@
     "reversed": "Be careful not to exchange an inconvenient freedom for an appealing promise."
   },
   "07-the-goose-that-laid-the-golden-eggs": {
-    "context": "The familiar tale of the golden-egg-laying goose warns against destroying an ongoing source of abundance for an immediate reward.",
+    "context": "An older Aesopic version uses a hen rather than a goose to produce golden eggs, showing how storytellers could change the animal without changing the lesson. In a household where poultry provided a regular supply of food, destroying the bird for a single windfall made the folly especially clear.",
     "keywordsUp": [
       "patience",
       "sustainability",
@@ -105,7 +105,7 @@
     "reversed": "Notice when urgency is tempting you to sacrifice something valuable."
   },
   "08-the-lion-and-the-mouse": {
-    "context": "This fable turns the usual hierarchy of animal strength upside down: a mouse helps free a lion. It has long been retold as a lesson in kindness.",
+    "context": "In seventeenth-century France, Jean de La Fontaine, a poet whose animal fables became schoolroom staples, retold this story as the Lion and the Rat. The smallest animal freeing the largest gives a lesson in mutual obligation that crosses the boundaries of rank and strength.",
     "keywordsUp": [
       "kindness",
       "reciprocity",
@@ -120,7 +120,7 @@
     "reversed": "Don't dismiss a small contribution just because it isn't dramatic."
   },
   "09-the-mischievous-dog": {
-    "context": "In Aesop's tale, a dog wears a bell because of its bad behavior, then mistakes the warning for a mark of distinction.",
+    "context": "George Fyler Townsend's nineteenth-century English collection makes the dog's bell a public warning to everyone in the marketplace. The joke hinges on the difference between a sign of honor and a sign of disgrace: the noisy dog has mistaken public attention for social standing.",
     "keywordsUp": [
       "awareness",
       "humility",
@@ -135,7 +135,7 @@
     "reversed": "Give yourself permission to learn without needing to defend every past choice."
   },
   "10-the-north-wind-and-the-sun": {
-    "context": "The wind and sun compete to make a traveler remove his cloak. The sun succeeds through warmth rather than force, a familiar lesson about persuasion.",
+    "context": "In the older Aesopic tradition the challenge concerns a traveler’s cloak, an everyday garment that protected its wearer from the elements. The stronger the wind, the more useful the cloak becomes; a familiar piece of clothing turns into a neat argument for persuasion rather than coercion.",
     "keywordsUp": [
       "warmth",
       "patience",
@@ -150,7 +150,7 @@
     "reversed": "Notice whether an attempt to persuade is becoming an attempt to control."
   },
   "11-the-tortoise-and-the-hare": {
-    "context": "The fable pits a steady tortoise against a faster but overconfident hare. Winter's illustration belongs to his 1919 collection of Aesop's stories.",
+    "context": "Jean de La Fontaine, the seventeenth-century French poet, turned the race into a verse fable that generations of French schoolchildren learned by heart. The unlikely victory makes a useful teaching image: the slow animal wins through steady progress rather than the prestigious natural gifts of its opponent.",
     "keywordsUp": [
       "steadiness",
       "focus",
@@ -165,7 +165,7 @@
     "reversed": "Stop measuring your progress against someone else's speed."
   },
   "12-the-town-mouse-and-the-country-mouse": {
-    "context": "The mice discover the tradeoff between rich food in town and safety in the country. The story contrasts luxury with peace of mind.",
+    "context": "The Roman poet Horace used a country and city mouse in his Satire 2.6 to explore the appeal of a modest rural life over the pressures of wealth and city society. The feast becomes a choice between two ways of living, not simply a lesson about food.",
     "keywordsUp": [
       "simplicity",
       "values",
@@ -180,7 +180,7 @@
     "reversed": "Check whether someone else's version of success is distracting you from your own."
   },
   "13-the-wolf-and-the-kid": {
-    "context": "Winter's wolf pauses to play a tune for the young goat; in the fable the music alerts the shepherd's dogs. A small creature gets a chance to escape by thinking on its feet.",
+    "context": "In older versions of this pastoral fable, the young goat asks the wolf to play music, attracting the dogs that protect the flock. The shepherd's pipe was an ordinary rural instrument as well as an emblem of pastoral life, and the hungry predator turns out to be a spectacularly poor herdsman.",
     "keywordsUp": [
       "resourcefulness",
       "timing",
@@ -195,7 +195,7 @@
     "reversed": "A clever distraction only helps if you use the moment it gives you."
   },
   "14-the-tortoise-and-the-ducks": {
-    "context": "In this fable the ducks carry a tortoise through the air by a stick it grips in its mouth. The little traveler cannot speak without losing its grip.",
+    "context": "Jean de La Fontaine, the French poet, retold the flying tortoise in Book X of his Fables; the story also has parallels beyond Europe. The trick of carrying an animal by a stick makes the traveler’s own speech the danger, a particularly memorable lesson in restraint.",
     "keywordsUp": [
       "adventure",
       "restraint",
@@ -210,7 +210,7 @@
     "reversed": "Check whether a need for attention is costing you something you wanted."
   },
   "15-the-young-crab-and-his-mother": {
-    "context": "Winter makes the crabs look like a human family, turning the old fable about walking sideways into a familiar lesson about example.",
+    "context": "In older Aesopic tellings, a mother crab criticizes its child for the same sideways movement that it cannot correct in itself. The fable turns an ordinary observation of seashore life into a lesson about moral instruction: the teacher has to demonstrate the conduct being demanded.",
     "keywordsUp": [
       "example",
       "humility",
@@ -225,7 +225,7 @@
     "reversed": "Advice lands poorly when your actions tell a different story."
   },
   "16-the-frogs-and-the-ox": {
-    "context": "A frog attempts to puff itself up to the size of an ox in this ancient fable. Winter shows the small frogs watching the spectacle.",
+    "context": "Phaedrus, the Roman fable poet, included the inflated frog and the ox in his first book of Latin verse fables. The contrast between the two animals makes a bodily joke out of social ambition: trying to match a creature with very different resources is no way to acquire its standing.",
     "keywordsUp": [
       "self-worth",
       "proportion",
@@ -240,7 +240,7 @@
     "reversed": "Trying to match someone else's scale may stretch you past what feels right."
   },
   "17-the-dog-the-cock-and-the-fox": {
-    "context": "The cock roosts above a fox in this fable; the dog and cock travel together, and the fox's flattery is not what it seems.",
+    "context": "In the old Aesopic tale, a farmyard cock roosts safely in a tree while its traveling companion, the dog, sleeps below. Dogs guarded domestic animals against predators, so the fox's invitation to come down from the tree exploits a recognizable difference between the safety of a roost and the danger of the ground.",
     "keywordsUp": [
       "discernment",
       "allies",
@@ -255,7 +255,7 @@
     "reversed": "Don't let compliments talk you out of your boundaries."
   },
   "18-belling-the-cat": {
-    "context": "Winter dresses the debating mice like people. The old fable distinguishes proposing a brilliant solution from being willing or able to carry it out.",
+    "context": "In medieval England, William Langland, author of the allegorical poem Piers Plowman, used the mice's plan to put a bell on the cat as political satire. A little animal council became a way to discuss the risks of restraining powerful rulers without saying everything outright.",
     "keywordsUp": [
       "planning",
       "responsibility",
@@ -270,7 +270,7 @@
     "reversed": "Make sure the plan isn't just a way to pass the difficult part to someone else."
   },
   "19-the-eagle-and-the-jackdaw": {
-    "context": "The jackdaw imitates the eagle's hunt and becomes caught in a sheep's fleece. Winter's contrasting birds make the danger of imitation visible.",
+    "context": "The eagle was associated with Jupiter, king of the Roman gods, and was an emblem of Roman military power. In the fable, the much smaller jackdaw's attempt to hunt like an eagle makes such grandeur ridiculous when it gets tangled in a sheep's fleece.",
     "keywordsUp": [
       "self-knowledge",
       "ambition",
@@ -285,7 +285,7 @@
     "reversed": "Ambition needs a little grounding before it takes flight."
   },
   "20-the-wolf-and-the-crane": {
-    "context": "The long-necked crane helps remove a bone from the wolf's throat. The fable questions promises of reward from an unreliable benefactor.",
+    "context": "The medieval Latin collection known as the Elegiac Romulus retold the wolf and the crane in verse, keeping an older story alive for readers studying Latin. The crane expects payment for a service, but the wolf treats mere survival as payment, a pointed lesson about unequal bargaining power.",
     "keywordsUp": [
       "discernment",
       "service",
@@ -300,7 +300,7 @@
     "reversed": "Someone's gratitude may not be the certainty you hoped for."
   },
   "21-the-ass-and-his-driver": {
-    "context": "The donkey approaches a steep edge while its driver tries to restrain it. The tale illustrates the limits of forcing someone to accept good advice.",
+    "context": "In societies that relied on donkeys as beasts of burden, an animal refusing its driver's direction was a familiar practical problem. The older Aesopic tale makes the driver's failure to pull the donkey away from danger a lesson in the limits of authority over another's choices.",
     "keywordsUp": [
       "caution",
       "autonomy",
@@ -315,7 +315,7 @@
     "reversed": "Notice whether you are resisting advice just because it came from someone else."
   },
   "22-the-gnat-and-the-bull": {
-    "context": "The gnat imagines its presence matters to a bull, which barely notices it. Winter emphasizes the enormous contrast between their sizes.",
+    "context": "Earlier tellings have the tiny gnat ask a bull whether it is relieved that the insect is leaving its horn. The bull, a valuable working animal in an agricultural world, barely notices: the fable uses wildly unequal scale to tease a creature that assumes itself to be important.",
     "keywordsUp": [
       "perspective",
       "modesty",
@@ -330,7 +330,7 @@
     "reversed": "You may be assuming an impact that nobody else is feeling."
   },
   "23-the-plane-tree": {
-    "context": "Travelers rest in the shade of a tree they then dismiss as useless. Winter shows the comfort they overlook.",
+    "context": "In the older Greek fable tradition, travelers criticize the plane tree specifically because it produces no useful fruit. Its spreading shade, particularly welcome in Mediterranean summer heat, exposes the narrow agricultural definition of usefulness that the travelers have adopted.",
     "keywordsUp": [
       "gratitude",
       "shelter",
@@ -345,7 +345,7 @@
     "reversed": "Don't overlook a gift because it arrived in an ordinary form."
   },
   "24-the-sheep-and-the-pig": {
-    "context": "The fable contrasts the sheep's experience of being handled with the pig's very different prospects. Winter shows the shepherd carrying a protesting pig.",
+    "context": "The story distinguishes two animals' roles in a farming household: sheep could be shorn for wool, while a pig raised for meat faced a very different fate. This difference in the value people assigned to animals explains why the pig cannot share the sheep's calm, making an everyday rural scene a lesson in perspective.",
     "keywordsUp": [
       "empathy",
       "perspective",
@@ -360,7 +360,7 @@
     "reversed": "Comparing your experience with theirs may be obscuring what they actually need."
   },
   "25-the-travelers-and-the-purse": {
-    "context": "Two travelers encounter a purse; the fable tests whether someone who claims a good fortune alone will share its consequences.",
+    "context": "In Winter's 1919 book the travelers judge the worth of their find by the weight of gold they imagine is inside, rather than by a modern bank balance. The purse, a portable container for coins, makes wealth and risk something the travelers can literally pass between themselves.",
     "keywordsUp": [
       "fairness",
       "partnership",
@@ -375,7 +375,7 @@
     "reversed": "Notice one-sided agreements before they become a source of resentment."
   },
   "26-the-oak-and-the-reeds": {
-    "context": "Winter sets a fallen tree against bending reeds. The ancient fable values flexibility over a rigid resistance to the wind.",
+    "context": "Jean de La Fontaine, the seventeenth-century French poet, ended the first book of his Fables with the oak and the reed. The contrast between the imposing tree and the slender plant lets two different kinds of strength speak as if they were rivals, a useful image of resilience in a society conscious of rank.",
     "keywordsUp": [
       "adaptability",
       "resilience",
@@ -390,7 +390,7 @@
     "reversed": "Holding your position at any cost may be harder on you than changing direction."
   },
   "27-the-boys-and-the-frogs": {
-    "context": "Children throw stones at frogs in the old tale. Winter places the frogs in the foreground, giving the creatures a viewpoint rather than treating them as toys.",
+    "context": "An illustrated nineteenth-century verse collection, Aesop in Rhyme, presented the boys' stone throwing as a children's game with a deadly cost to the frogs. Winter continues that tradition of moral teaching through the perspective of a creature that adults and children might otherwise overlook.",
     "keywordsUp": [
       "empathy",
       "impact",
@@ -405,7 +405,7 @@
     "reversed": "A joke or habit may deserve reconsideration when someone else bears its cost."
   },
   "28-the-ants-and-the-grasshopper": {
-    "context": "The musician and working ants in Winter's picture embody the contrast between present enjoyment and preparation in the fable.",
+    "context": "La Fontaine, the French poet, told his celebrated version with a cicada rather than a grasshopper; the noisy summer insect contrasts with the ant's store of food. Seasonal food storage was an everyday necessity long before the tale became a classroom lesson about work and play.",
     "keywordsUp": [
       "preparation",
       "creativity",
@@ -420,7 +420,7 @@
     "reversed": "Check whether you are postponing a task or denying yourself a needed break."
   },
   "29-a-raven-and-a-swan": {
-    "context": "The raven envies the swan's white feathers; the fable shows that copying its habits cannot change the raven's nature.",
+    "context": "In an older telling the raven leaves the altars where it has been finding food, a reminder of the offerings made at ancient places of worship. Moving away to imitate the white swan's bathing habits costs the raven its own source of sustenance, not merely its sense of identity.",
     "keywordsUp": [
       "authenticity",
       "acceptance",
@@ -435,7 +435,7 @@
     "reversed": "Look for a desire to change that comes from comparison rather than care."
   },
   "30-the-two-goats": {
-    "context": "Winter places two goats face to face on a narrow crossing. Their refusal to yield leaves neither room to pass.",
+    "context": "Jean de La Fontaine, the French poet, included two stubborn goats in the twelfth book of his verse fables and jokingly made them descendants of noble families. The narrow crossing becomes a little satire about rank: neither animal wants to be the one that gives way.",
     "keywordsUp": [
       "compromise",
       "cooperation",
@@ -450,7 +450,7 @@
     "reversed": "Being right is little comfort when both sides remain stuck."
   },
   "31-the-ass-and-the-load-of-salt": {
-    "context": "A donkey discovers that salt dissolves when its load gets wet, but the fable turns on a later load that absorbs water instead.",
+    "context": "In La Fontaine's French version, two donkeys carry very different commercial goods, salt and sponges; water makes one load lighter and the other heavier. The pack animals' burdens make the lesson concrete in a world where goods traveled on animal backs: the same shortcut cannot solve every problem.",
     "keywordsUp": [
       "learning",
       "context",
@@ -465,7 +465,7 @@
     "reversed": "Habit can masquerade as wisdom long after the situation has changed."
   },
   "32-the-lion-and-the-gnat": {
-    "context": "The gnat defeats a far larger lion, then meets a different danger in the spider's web. Winter brings that overlooked second threat into view.",
+    "context": "Jean de La Fontaine, the seventeenth-century French poet, made the gnat boast of its victory over the lion before falling into a spider’s web. The fable’s two reversals of power let readers laugh at both the established mighty and the challenger who thinks a single victory has made it invincible.",
     "keywordsUp": [
       "humility",
       "awareness",
@@ -480,7 +480,7 @@
     "reversed": "A victory in one area isn't proof that every risk has passed."
   },
   "33-the-monkey-and-the-camel": {
-    "context": "The camel attempts to imitate the monkey's performance before the other animals. Winter's crowd highlights the pressure of being watched.",
+    "context": "Earlier Aesopic tellings describe the monkey entertaining a public assembly of animals before the camel makes its clumsy attempt at dancing. The animal gathering borrows the human world of public performance and reputation, turning the camel's imitation into a joke about seeking an audience's approval.",
     "keywordsUp": [
       "expression",
       "individuality",
@@ -495,7 +495,7 @@
     "reversed": "Performing for approval may take the fun out of your own gifts."
   },
   "34-the-wild-boar-and-the-fox": {
-    "context": "The boar sharpens its tusks while the fox wonders why, since there is no immediate danger. The fable favors preparing during quiet times.",
+    "context": "Ancient Greek artists painted the famous Calydonian boar hunt, a mythical expedition by heroes, on pottery; the wild boar was a worthy and dangerous opponent. In this fable the boar sharpens its natural weapons before any hunter appears, turning a familiar animal into a lesson in preparation.",
     "keywordsUp": [
       "readiness",
       "patience",
@@ -510,7 +510,7 @@
     "reversed": "Don't wait for a crisis to notice what needs attention."
   },
   "35-the-lion-the-bear-and-the-fox": {
-    "context": "Two powerful animals fight over a prize until they are too exhausted to stop the fox taking it. Winter shows the exhausted rivals and departing opportunist.",
+    "context": "Earlier versions place the lion and bear in a contest over prey and let the fox seize the prize when both are too exhausted to defend it. This is the animal-fable tradition's miniature version of a political rivalry: power spent in conflict opens a way for a third party to benefit.",
     "keywordsUp": [
       "cooperation",
       "priorities",
@@ -525,7 +525,7 @@
     "reversed": "A conflict may be serving someone other than the people in it."
   },
   "36-the-wolf-and-the-lamb": {
-    "context": "A wolf accuses a lamb of wrongdoing despite the lamb's reasonable answers. This fable exposes excuses used to justify unfair treatment.",
+    "context": "In the Elegiac Romulus, a medieval Latin collection used to transmit fables, the wolf's false charges against the lamb are followed by a warning about predatory people who rule in cities. The stream's direction makes the wolf's accusation impossible, exposing the misuse of authority rather than any fault of the lamb.",
     "keywordsUp": [
       "boundaries",
       "clarity",
@@ -540,7 +540,7 @@
     "reversed": "Notice when an argument is about control rather than understanding."
   },
   "37-the-hares-and-the-frogs": {
-    "context": "The fearful hares discover the frogs are even more frightened of them. Winter's animals meet at the edge of a pond.",
+    "context": "La Fontaine, the seventeenth-century French poet, retold the fearful hare and the frightened frogs in verse. The old animal hierarchy becomes a comic reversal: the creature that feels least powerful discovers that it occupies a very different position in the eyes of others.",
     "keywordsUp": [
       "perspective",
       "reassurance",
@@ -555,7 +555,7 @@
     "reversed": "Don't dismiss your feelings just because someone else has a different struggle."
   },
   "38-the-fox-and-the-stork": {
-    "context": "Winter depicts the fox and stork with a shallow dish, part of the fable in which each serves a meal the other cannot eat.",
+    "context": "Phaedrus, a Roman poet writing in Latin, used the fox and stork to turn the custom of hospitality into a lesson in reciprocity. A shallow serving dish and a narrow-necked vessel suit different guests, so the shape of a meal's container exposes whether an invitation is truly welcoming.",
     "keywordsUp": [
       "reciprocity",
       "hospitality",
