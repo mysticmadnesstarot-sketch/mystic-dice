@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=76';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=77';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -10,9 +10,9 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=84';
 import { DeckGestureController } from './input/gesture-controller.js?v=87';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=130';
+import { TableDrawerController } from '../table/drawer.js?v=132';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=110';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=111';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -331,6 +331,8 @@ async function initTarotCards() {
     tourDrawerOpen = false;
     if (tableDrawer.isOpen) tableDrawer.close();
     tourEl?.classList.remove('is-drawer-demo');
+    tourEl?.querySelector('.tour-ring').classList.remove('is-box-spotlight');
+    if (tourEl) tourEl.querySelector('.tour-ring').style.opacity = '0';
   }
   function stopGuideTour() {
     clearTimeout(tourTimer);
@@ -457,20 +459,46 @@ async function initTarotCards() {
           tourDrawerOpen = true;
           tourEl.classList.add('is-drawer-demo');
           tableDrawer.open();
+          tableDrawer.showDicePage();
           ring.style.opacity = '0';
           hand.style.opacity = '0';
-          label.textContent = desktopInput ? 'There’s more to explore. Use the arrows or scroll.' : 'There’s more to explore. Swipe the drawer anytime.';
+          label.textContent = 'Tarot is just the beginning. Explore our divination dice.';
           tip.style.left = '50%';
-          tip.style.top = Math.min(window.innerHeight - 76, tableDrawer.drawerEl.offsetHeight + 16) + 'px';
+          tip.style.top = Math.min(window.innerHeight - 92, tableDrawer.drawerEl.offsetHeight + 16) + 'px';
           tip.style.transform = 'translateX(-50%)';
+          // Wait for the actual drawer to settle before measuring the boxes.
           tourTimer = setTimeout(() => {
             if (guideStep !== 'tour') return;
-            tableDrawer.advancePage();
+            const bounds = tableDrawer.visibleDiceBounds();
+            if (bounds) {
+              ring.classList.add('is-box-spotlight');
+              ring.style.width = bounds.width + 12 + 'px';
+              ring.style.height = bounds.height + 12 + 'px';
+              ring.style.left = bounds.left + bounds.width / 2 + 'px';
+              ring.style.top = bounds.top + bounds.height / 2 + 'px';
+              ring.style.opacity = '1';
+            }
             tourTimer = setTimeout(() => {
-              closeTourDrawer();
-              show();
-            }, 2400);
-          }, 1600);
+              if (guideStep !== 'tour') return;
+              ring.style.opacity = '0';
+              // Preview only: never enter the casting screen or discard the spread.
+              const opened = tableDrawer.showDiceDemo();
+              if (opened) tip.style.opacity = '0';
+              tourTimer = setTimeout(() => {
+                tableDrawer.dismissDiceDemo();
+                tourTimer = setTimeout(() => {
+                  ring.classList.remove('is-box-spotlight');
+                  label.textContent = desktopInput ? 'Explore historical decks, tiles and dice with the arrows or by scrolling.' : 'Swipe to find more decks, tiles and Zodiac Dice.';
+                  tip.style.opacity = '1';
+                  tableDrawer.advancePage();
+                  tourTimer = setTimeout(() => {
+                    closeTourDrawer();
+                    show();
+                  }, 2400);
+                }, 350);
+              }, opened ? 2100 : 0);
+            }, 1350);
+          }, 550);
         }, 950);
       } else {
         // Informational stops move only when the reader chooses Next.

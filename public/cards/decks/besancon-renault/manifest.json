@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "id": "besancon-renault",
+  "pinterest": true,
+  "name": "Besançon Tarot",
+  "subtitle": "Renault · c. 1820–1830 · 22 trumps",
+  "creator": "Renault",
+  "description": "Hand-colored French tarot trumps featuring Juno and Jupiter.",
+  "cardCount": 22,
+  "dimensionsMm": {
+    "width": 62,
+    "height": 116,
+    "thickness": 0.35
+  },
+  "edgeColor": "#d7c8a9",
+  "artworkLicense": "The 22 digitized historical trumps are individually marked public domain on Wikimedia Commons.",
+  "credit": "Renault, Besançon, c. 1820–1830. Source scans via Trionfi / Wikimedia Commons; individual sources listed on each card.",
+  "numbering": "marseille",
+  "back": {
+    "image": "back.webp",
+    "rights": "Original MMTC pattern, not a historical back."
+  },
+  "about": {
+    "byline": "Renault · Besançon · c. 1820–1830",
+    "history": [
+      "The Besançon pattern is a relative of the Tarot de Marseille, recognizable for the Roman gods Juno and Jupiter in place of the Papess and Pope. Renault made this hand-colored woodcut deck in the early nineteenth century.",
+      "Originally a card-playing tradition, this pattern can also be used as a modern divination tool. We present the 22 historical trump faces available in this public-domain scan set, not a reconstruction of all 78 cards. The meaning prompts are modern, and the back is an original design."
+    ]
+  },
+  "cards": [
+    {
+      "id": "major-00-fool",
+      "name": "The Fool",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 0,
+      "shortLabel": "0",
+      "image": "cards/major-00-fool.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_00.jpg",
+      "meaning": {
+        "context": "Early French tarot's unnumbered Fool was a special playing card, often called the Excuse. Renault retains the wandering figure of the older Marseille pattern.",
+        "keywordsUp": [
+          "Freedom",
+          "curiosity",
+          "departure"
+        ],
+        "keywordsRev": [
+          "Haste",
+          "avoidance",
+          "recklessness"
+        ],
+        "upright": "You can travel lightly without forgetting where you're headed. Notice what is tugging at your attention, then choose the next step yourself.",
+        "reversed": "Check whether you are escaping a responsibility or simply giving yourself room to explore."
+      }
+    },
+    {
+      "id": "major-01-magician",
+      "name": "The Magician",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 1,
+      "shortLabel": "I",
+      "image": "cards/major-01-magician.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_01.jpg",
+      "meaning": {
+        "context": "Le Bateleur was a street performer or juggler before later occult readers interpreted the figure as a magician. The little table is his workspace, not a modern ceremonial altar.",
+        "keywordsUp": [
+          "Skill",
+          "resourcefulness",
+          "beginnings"
+        ],
+        "keywordsRev": [
+          "Distraction",
+          "showmanship",
+          "doubt"
+        ],
+        "upright": "The tools are right there in front of you. Try one small action before worrying about whether you have everything you need.",
+        "reversed": "Separate genuine skill from performance; focus your energy on one useful task."
+      }
+    },
+    {
+      "id": "major-02-juno",
+      "name": "Juno",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 2,
+      "shortLabel": "II",
+      "image": "cards/major-02-juno.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_02.jpg",
+      "meaning": {
+        "context": "Besançon-pattern tarots replace Marseille's Papess with Juno, the Roman goddess associated with marriage and civic authority. The peacock beside her is a traditional attribute of the goddess.",
+        "keywordsUp": [
+          "Dignity",
+          "partnership",
+          "boundaries"
+        ],
+        "keywordsRev": [
+          "Jealousy",
+          "imbalance",
+          "insecurity"
+        ],
+        "upright": "Juno asks what loyalty and respect look like in your relationships. Let your own dignity set the terms, rather than making yourself smaller to keep the peace.",
+        "reversed": "Consider where expectation, comparison or possessiveness is crowding out mutual respect."
+      }
+    },
+    {
+      "id": "major-03-empress",
+      "name": "The Empress",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 3,
+      "shortLabel": "III",
+      "image": "cards/major-03-empress.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_03.jpg",
+      "meaning": {
+        "context": "The eagle shield and crowned figure belong to the vocabulary of imperial authority in old European tarot. They long precede the modern card's emphasis on nurture.",
+        "keywordsUp": [
+          "Creation",
+          "expression",
+          "abundance"
+        ],
+        "keywordsRev": [
+          "Overgiving",
+          "neglect",
+          "stagnation"
+        ],
+        "upright": "Give something you care about the attention it needs to grow. The Empress holds her own authority; you needn't wait for permission to create.",
+        "reversed": "Make space for your own needs instead of pouring everything into others."
+      }
+    },
+    {
+      "id": "major-04-emperor",
+      "name": "The Emperor",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 4,
+      "shortLabel": "IIII",
+      "image": "cards/major-04-emperor.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_04.jpg",
+      "meaning": {
+        "context": "The seated ruler with sceptre and eagle shield follows the Marseille imperial image. Such regalia would have made political authority immediately recognizable in a card game.",
+        "keywordsUp": [
+          "Structure",
+          "authority",
+          "responsibility"
+        ],
+        "keywordsRev": [
+          "Rigidity",
+          "control",
+          "disorder"
+        ],
+        "upright": "Choose the rules that support you, not rules simply for their own sake. The Emperor invites you to take responsibility for the structure you are building.",
+        "reversed": "Notice where a need for control has become more important than the goal."
+      }
+    },
+    {
+      "id": "major-05-jupiter",
+      "name": "Jupiter",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 5,
+      "shortLabel": "V",
+      "image": "cards/major-05-jupiter.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_05.jpg",
+      "meaning": {
+        "context": "In the Besançon pattern Jupiter replaces the Pope, as Juno replaces the Papess. The eagle is his traditional Roman emblem, associated with sovereignty and the sky.",
+        "keywordsUp": [
+          "Judgment",
+          "perspective",
+          "leadership"
+        ],
+        "keywordsRev": [
+          "Dogmatism",
+          "arrogance",
+          "pressure"
+        ],
+        "upright": "Jupiter asks you to step back and consider the bigger picture. Which principle would you choose to live by, even if no one were watching?",
+        "reversed": "Question advice that demands obedience without making room for your own judgment."
+      }
+    },
+    {
+      "id": "major-06-lovers",
+      "name": "The Lovers",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 6,
+      "shortLabel": "VI",
+      "image": "cards/major-06-lovers.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_06.jpg",
+      "meaning": {
+        "context": "The French title L'Amoureux and the winged archer connect this image to Cupid and courtship rather than a single destined partner. The scene also leaves room for a choice between people or directions.",
+        "keywordsUp": [
+          "Choice",
+          "connection",
+          "values"
+        ],
+        "keywordsRev": [
+          "Indecision",
+          "divided loyalties",
+          "tension"
+        ],
+        "upright": "The people beneath Cupid share a moment of decision. Take your feelings seriously, then choose in a way that respects your values and everyone involved.",
+        "reversed": "You may need time to sort your own wishes from other people's expectations."
+      }
+    },
+    {
+      "id": "major-07-chariot",
+      "name": "The Chariot",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 7,
+      "shortLabel": "VII",
+      "image": "cards/major-07-chariot.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_07.jpg",
+      "meaning": {
+        "context": "The older French chariot trump shows a triumphant figure above two horses. The image draws on the long-established visual language of victory and procession.",
+        "keywordsUp": [
+          "Direction",
+          "momentum",
+          "resolve"
+        ],
+        "keywordsRev": [
+          "Scatter",
+          "impatience",
+          "conflict"
+        ],
+        "upright": "The horses need a shared direction if you want to arrive anywhere. Decide where your energy is going before trying to go faster.",
+        "reversed": "Slow down long enough to bring competing priorities back together."
+      }
+    },
+    {
+      "id": "major-08-justice",
+      "name": "Justice",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 8,
+      "shortLabel": "VIII",
+      "image": "cards/major-08-justice.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_08.jpg",
+      "meaning": {
+        "context": "Justice sits at VIII in this deck, as in traditional Marseille tarot, rather than XI as in Rider-Waite-Smith. The sword and scales are old European emblems of judgment.",
+        "keywordsUp": [
+          "Fairness",
+          "clarity",
+          "accountability"
+        ],
+        "keywordsRev": [
+          "Bias",
+          "avoidance",
+          "imbalance"
+        ],
+        "upright": "Put the facts on the scales before reaching for the sword. What would a fair choice look like if you were willing to examine your part in it?",
+        "reversed": "Check your assumptions and whether you are being honest about consequences."
+      }
+    },
+    {
+      "id": "major-09-hermit",
+      "name": "The Hermit",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 9,
+      "shortLabel": "IX",
+      "image": "cards/major-09-hermit.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_09.jpg",
+      "meaning": {
+        "context": "The title L'Ermite marks the figure as a solitary wanderer. A lantern and staff suit the journey, rather than the modern image of a teacher on a snowy mountaintop.",
+        "keywordsUp": [
+          "Reflection",
+          "patience",
+          "wisdom"
+        ],
+        "keywordsRev": [
+          "Isolation",
+          "withdrawal",
+          "haste"
+        ],
+        "upright": "Light enough of the road to take the next step. You don't need to explain every part of your journey to other people.",
+        "reversed": "Give yourself solitude without letting it become a wall between you and the world."
+      }
+    },
+    {
+      "id": "major-10-wheel-of-fortune",
+      "name": "Wheel of Fortune",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 10,
+      "shortLabel": "X",
+      "image": "cards/major-10-wheel-of-fortune.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_10.jpg",
+      "meaning": {
+        "context": "The turning wheel with figures rising and falling belongs to medieval European images of Fortune. It portrays the instability of worldly position.",
+        "keywordsUp": [
+          "Change",
+          "cycles",
+          "adaptability"
+        ],
+        "keywordsRev": [
+          "Resistance",
+          "stagnation",
+          "uncertainty"
+        ],
+        "upright": "The wheel moves whether you are at the top or bottom. Consider what is within your control and how you might respond to the rest.",
+        "reversed": "Trying to freeze a changing situation can leave you feeling stuck. Look for a response rather than a guarantee."
+      }
+    },
+    {
+      "id": "major-11-strength",
+      "name": "Strength",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 11,
+      "shortLabel": "XI",
+      "image": "cards/major-11-strength.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_11.jpg",
+      "meaning": {
+        "context": "La Force occupies XI in the Marseille-derived sequence. The woman handling a lion continues an old image of fortitude expressed through restraint as much as force.",
+        "keywordsUp": [
+          "Courage",
+          "patience",
+          "restraint"
+        ],
+        "keywordsRev": [
+          "Frustration",
+          "doubt",
+          "forcefulness"
+        ],
+        "upright": "You needn't overpower every difficult feeling. Like the woman and her lion, try meeting strong energy with steady attention instead of a bigger reaction.",
+        "reversed": "Give yourself time to recover before trying to push through another challenge."
+      }
+    },
+    {
+      "id": "major-12-hanged-man",
+      "name": "The Hanged Man",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 12,
+      "shortLabel": "XII",
+      "image": "cards/major-12-hanged-man.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_12.jpg",
+      "meaning": {
+        "context": "The upside-down suspended figure recalls European images of punishment and dishonor in early tarot. Modern readers often turn that unsettling image into a prompt for changed perspective.",
+        "keywordsUp": [
+          "Perspective",
+          "pause",
+          "surrender"
+        ],
+        "keywordsRev": [
+          "Stalling",
+          "resistance",
+          "sacrifice"
+        ],
+        "upright": "What looks familiar from one angle may look entirely different upside down. Pause and see what you notice when you stop forcing an answer.",
+        "reversed": "Ask whether the pause is useful or whether you are postponing a decision that is yours to make."
+      }
+    },
+    {
+      "id": "major-13-death",
+      "name": "Death",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 13,
+      "shortLabel": "XIII",
+      "image": "cards/major-13-death.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_13.jpg",
+      "meaning": {
+        "context": "The skeletal reaper with a scythe reflects familiar European imagery of mortality. The trump's bare numeral, common in Marseille-related packs, does not supply a written title.",
+        "keywordsUp": [
+          "Endings",
+          "renewal",
+          "release"
+        ],
+        "keywordsRev": [
+          "Clinging",
+          "fear",
+          "unfinished change"
+        ],
+        "upright": "The reaper reminds us that not everything needs to continue forever. Decide what you can put down so that something new has space to grow.",
+        "reversed": "Holding on may be costing you more than letting go. Let change happen at a pace you can bear."
+      }
+    },
+    {
+      "id": "major-14-temperance",
+      "name": "Temperance",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 14,
+      "shortLabel": "XIIII",
+      "image": "cards/major-14-temperance.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_14.jpg",
+      "meaning": {
+        "context": "The vessel-to-vessel pouring figure is an old personification of the virtue Temperance. It appears among the virtues in traditional tarot imagery.",
+        "keywordsUp": [
+          "Balance",
+          "blending",
+          "moderation"
+        ],
+        "keywordsRev": [
+          "Excess",
+          "impatience",
+          "imbalance"
+        ],
+        "upright": "Pour a little at a time and see what changes. A workable balance can be something you create rather than a perfect state you arrive at.",
+        "reversed": "Notice where you are overcorrecting or using too much energy in one direction."
+      }
+    },
+    {
+      "id": "major-15-devil",
+      "name": "The Devil",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 15,
+      "shortLabel": "XV",
+      "image": "cards/major-15-devil.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_15.jpg",
+      "meaning": {
+        "context": "The horned central figure and smaller beings continue familiar Christian-era imagery of temptation and bondage. A modern reading need not inherit those moral judgments.",
+        "keywordsUp": [
+          "Attachment",
+          "awareness",
+          "choice"
+        ],
+        "keywordsRev": [
+          "Compulsion",
+          "shame",
+          "avoidance"
+        ],
+        "upright": "Look at the habits or arrangements that leave you feeling tied down. Naming them is a chance to choose what relationship you want with them.",
+        "reversed": "Question shame and automatic habits without pretending they can all disappear overnight."
+      }
+    },
+    {
+      "id": "major-16-tower",
+      "name": "The Tower",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 16,
+      "shortLabel": "XVI",
+      "image": "cards/major-16-tower.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_16.jpg",
+      "meaning": {
+        "context": "The French Maison Dieu card is a much older version of the tower struck from above. Its falling figures make the fragility of constructed security visible.",
+        "keywordsUp": [
+          "Disruption",
+          "revelation",
+          "rebuilding"
+        ],
+        "keywordsRev": [
+          "Denial",
+          "instability",
+          "fear"
+        ],
+        "upright": "When a structure no longer holds, you are allowed to rebuild differently. Start with what remains solid and work from there.",
+        "reversed": "Consider whether a small repair now could prevent a larger problem later."
+      }
+    },
+    {
+      "id": "major-17-star",
+      "name": "The Star",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 17,
+      "shortLabel": "XVII",
+      "image": "cards/major-17-star.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_17.jpg",
+      "meaning": {
+        "context": "A naked figure pouring from two vessels beneath stars belongs to the classic Marseille family of images. Its later spiritual associations were not the original rules of the card game.",
+        "keywordsUp": [
+          "Hope",
+          "openness",
+          "renewal"
+        ],
+        "keywordsRev": [
+          "Discouragement",
+          "depletion",
+          "doubt"
+        ],
+        "upright": "Make room for a moment that replenishes you. The Star invites openness without demanding that everything be resolved tonight.",
+        "reversed": "Let hope be modest and practical; a small act of care still counts."
+      }
+    },
+    {
+      "id": "major-18-moon",
+      "name": "The Moon",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 18,
+      "shortLabel": "XVIII",
+      "image": "cards/major-18-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_18.jpg",
+      "meaning": {
+        "context": "The moon above water and the two towers repeats the older Marseille celestial sequence. Its imagery predates the psychological readings many tarot users know today.",
+        "keywordsUp": [
+          "Intuition",
+          "ambiguity",
+          "reflection"
+        ],
+        "keywordsRev": [
+          "Confusion",
+          "anxiety",
+          "projection"
+        ],
+        "upright": "Let intuition point you toward a question, not decide the answer for you. Take time to notice what is known and what remains uncertain.",
+        "reversed": "Check your impressions against what you actually know before treating them as facts."
+      }
+    },
+    {
+      "id": "major-19-sun",
+      "name": "The Sun",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 19,
+      "shortLabel": "XVIIII",
+      "image": "cards/major-19-sun.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_19.jpg",
+      "meaning": {
+        "context": "The radiant sun and paired figures belong to the traditional French tarot pattern. The later RWS child on horseback is a different image.",
+        "keywordsUp": [
+          "Clarity",
+          "vitality",
+          "connection"
+        ],
+        "keywordsRev": [
+          "Exhaustion",
+          "overconfidence",
+          "doubt"
+        ],
+        "upright": "Let clarity and warmth be uncomplicated for a moment. What brings you alive, and who helps you feel at ease being yourself?",
+        "reversed": "You do not have to be cheerful all the time. Give yourself permission to rest as needed."
+      }
+    },
+    {
+      "id": "major-20-judgement",
+      "name": "Judgement",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 20,
+      "shortLabel": "XX",
+      "image": "cards/major-20-judgement.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_20.jpg",
+      "meaning": {
+        "context": "The angel with trumpet and figures rising below draw on European Last Judgment imagery. Contemporary readers can treat it as a call to reassess without inheriting a religious verdict.",
+        "keywordsUp": [
+          "Awakening",
+          "reflection",
+          "renewal"
+        ],
+        "keywordsRev": [
+          "Self-criticism",
+          "avoidance",
+          "doubt"
+        ],
+        "upright": "Listen for what is asking for your attention. You can review a past choice and still choose a different direction today.",
+        "reversed": "Replace harsh self-judgment with an honest assessment of what you want to change."
+      }
+    },
+    {
+      "id": "major-21-world",
+      "name": "The World",
+      "arcana": "major",
+      "suit": null,
+      "suitName": null,
+      "rank": 21,
+      "shortLabel": "XXI",
+      "image": "cards/major-21-world.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tarot_de_Besan%C3%A7on_-_Renault_-_Trump_21.jpg",
+      "meaning": {
+        "context": "The central figure within a wreath and the four corner beings belong to a long tradition of European religious and cosmological imagery. It closes the numbered trump sequence.",
+        "keywordsUp": [
+          "Completion",
+          "integration",
+          "belonging"
+        ],
+        "keywordsRev": [
+          "Loose ends",
+          "fragmentation",
+          "delay"
+        ],
+        "upright": "Take stock of what has come together. Completion need not mean perfection; decide what is ready to be carried into your next chapter.",
+        "reversed": "Return to whatever still needs attention, rather than rushing straight to another goal."
+      }
+    }
+  ]
+}

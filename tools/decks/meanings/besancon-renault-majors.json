@@ -1,0 +1,332 @@
+{
+  "major-00-fool": {
+    "context": "Early French tarot's unnumbered Fool was a special playing card, often called the Excuse. Renault retains the wandering figure of the older Marseille pattern.",
+    "keywordsUp": [
+      "Freedom",
+      "curiosity",
+      "departure"
+    ],
+    "keywordsRev": [
+      "Haste",
+      "avoidance",
+      "recklessness"
+    ],
+    "upright": "You can travel lightly without forgetting where you're headed. Notice what is tugging at your attention, then choose the next step yourself.",
+    "reversed": "Check whether you are escaping a responsibility or simply giving yourself room to explore."
+  },
+  "major-01-magician": {
+    "context": "Le Bateleur was a street performer or juggler before later occult readers interpreted the figure as a magician. The little table is his workspace, not a modern ceremonial altar.",
+    "keywordsUp": [
+      "Skill",
+      "resourcefulness",
+      "beginnings"
+    ],
+    "keywordsRev": [
+      "Distraction",
+      "showmanship",
+      "doubt"
+    ],
+    "upright": "The tools are right there in front of you. Try one small action before worrying about whether you have everything you need.",
+    "reversed": "Separate genuine skill from performance; focus your energy on one useful task."
+  },
+  "major-02-juno": {
+    "context": "Besançon-pattern tarots replace Marseille's Papess with Juno, the Roman goddess associated with marriage and civic authority. The peacock beside her is a traditional attribute of the goddess.",
+    "keywordsUp": [
+      "Dignity",
+      "partnership",
+      "boundaries"
+    ],
+    "keywordsRev": [
+      "Jealousy",
+      "imbalance",
+      "insecurity"
+    ],
+    "upright": "Juno asks what loyalty and respect look like in your relationships. Let your own dignity set the terms, rather than making yourself smaller to keep the peace.",
+    "reversed": "Consider where expectation, comparison or possessiveness is crowding out mutual respect."
+  },
+  "major-03-empress": {
+    "context": "The eagle shield and crowned figure belong to the vocabulary of imperial authority in old European tarot. They long precede the modern card's emphasis on nurture.",
+    "keywordsUp": [
+      "Creation",
+      "expression",
+      "abundance"
+    ],
+    "keywordsRev": [
+      "Overgiving",
+      "neglect",
+      "stagnation"
+    ],
+    "upright": "Give something you care about the attention it needs to grow. The Empress holds her own authority; you needn't wait for permission to create.",
+    "reversed": "Make space for your own needs instead of pouring everything into others."
+  },
+  "major-04-emperor": {
+    "context": "The seated ruler with sceptre and eagle shield follows the Marseille imperial image. Such regalia would have made political authority immediately recognizable in a card game.",
+    "keywordsUp": [
+      "Structure",
+      "authority",
+      "responsibility"
+    ],
+    "keywordsRev": [
+      "Rigidity",
+      "control",
+      "disorder"
+    ],
+    "upright": "Choose the rules that support you, not rules simply for their own sake. The Emperor invites you to take responsibility for the structure you are building.",
+    "reversed": "Notice where a need for control has become more important than the goal."
+  },
+  "major-05-jupiter": {
+    "context": "In the Besançon pattern Jupiter replaces the Pope, as Juno replaces the Papess. The eagle is his traditional Roman emblem, associated with sovereignty and the sky.",
+    "keywordsUp": [
+      "Judgment",
+      "perspective",
+      "leadership"
+    ],
+    "keywordsRev": [
+      "Dogmatism",
+      "arrogance",
+      "pressure"
+    ],
+    "upright": "Jupiter asks you to step back and consider the bigger picture. Which principle would you choose to live by, even if no one were watching?",
+    "reversed": "Question advice that demands obedience without making room for your own judgment."
+  },
+  "major-06-lovers": {
+    "context": "The French title L'Amoureux and the winged archer connect this image to Cupid and courtship rather than a single destined partner. The scene also leaves room for a choice between people or directions.",
+    "keywordsUp": [
+      "Choice",
+      "connection",
+      "values"
+    ],
+    "keywordsRev": [
+      "Indecision",
+      "divided loyalties",
+      "tension"
+    ],
+    "upright": "The people beneath Cupid share a moment of decision. Take your feelings seriously, then choose in a way that respects your values and everyone involved.",
+    "reversed": "You may need time to sort your own wishes from other people's expectations."
+  },
+  "major-07-chariot": {
+    "context": "The older French chariot trump shows a triumphant figure above two horses. The image draws on the long-established visual language of victory and procession.",
+    "keywordsUp": [
+      "Direction",
+      "momentum",
+      "resolve"
+    ],
+    "keywordsRev": [
+      "Scatter",
+      "impatience",
+      "conflict"
+    ],
+    "upright": "The horses need a shared direction if you want to arrive anywhere. Decide where your energy is going before trying to go faster.",
+    "reversed": "Slow down long enough to bring competing priorities back together."
+  },
+  "major-08-justice": {
+    "context": "Justice sits at VIII in this deck, as in traditional Marseille tarot, rather than XI as in Rider-Waite-Smith. The sword and scales are old European emblems of judgment.",
+    "keywordsUp": [
+      "Fairness",
+      "clarity",
+      "accountability"
+    ],
+    "keywordsRev": [
+      "Bias",
+      "avoidance",
+      "imbalance"
+    ],
+    "upright": "Put the facts on the scales before reaching for the sword. What would a fair choice look like if you were willing to examine your part in it?",
+    "reversed": "Check your assumptions and whether you are being honest about consequences."
+  },
+  "major-09-hermit": {
+    "context": "The title L'Ermite marks the figure as a solitary wanderer. A lantern and staff suit the journey, rather than the modern image of a teacher on a snowy mountaintop.",
+    "keywordsUp": [
+      "Reflection",
+      "patience",
+      "wisdom"
+    ],
+    "keywordsRev": [
+      "Isolation",
+      "withdrawal",
+      "haste"
+    ],
+    "upright": "Light enough of the road to take the next step. You don't need to explain every part of your journey to other people.",
+    "reversed": "Give yourself solitude without letting it become a wall between you and the world."
+  },
+  "major-10-wheel-of-fortune": {
+    "context": "The turning wheel with figures rising and falling belongs to medieval European images of Fortune. It portrays the instability of worldly position.",
+    "keywordsUp": [
+      "Change",
+      "cycles",
+      "adaptability"
+    ],
+    "keywordsRev": [
+      "Resistance",
+      "stagnation",
+      "uncertainty"
+    ],
+    "upright": "The wheel moves whether you are at the top or bottom. Consider what is within your control and how you might respond to the rest.",
+    "reversed": "Trying to freeze a changing situation can leave you feeling stuck. Look for a response rather than a guarantee."
+  },
+  "major-11-strength": {
+    "context": "La Force occupies XI in the Marseille-derived sequence. The woman handling a lion continues an old image of fortitude expressed through restraint as much as force.",
+    "keywordsUp": [
+      "Courage",
+      "patience",
+      "restraint"
+    ],
+    "keywordsRev": [
+      "Frustration",
+      "doubt",
+      "forcefulness"
+    ],
+    "upright": "You needn't overpower every difficult feeling. Like the woman and her lion, try meeting strong energy with steady attention instead of a bigger reaction.",
+    "reversed": "Give yourself time to recover before trying to push through another challenge."
+  },
+  "major-12-hanged-man": {
+    "context": "The upside-down suspended figure recalls European images of punishment and dishonor in early tarot. Modern readers often turn that unsettling image into a prompt for changed perspective.",
+    "keywordsUp": [
+      "Perspective",
+      "pause",
+      "surrender"
+    ],
+    "keywordsRev": [
+      "Stalling",
+      "resistance",
+      "sacrifice"
+    ],
+    "upright": "What looks familiar from one angle may look entirely different upside down. Pause and see what you notice when you stop forcing an answer.",
+    "reversed": "Ask whether the pause is useful or whether you are postponing a decision that is yours to make."
+  },
+  "major-13-death": {
+    "context": "The skeletal reaper with a scythe reflects familiar European imagery of mortality. The trump's bare numeral, common in Marseille-related packs, does not supply a written title.",
+    "keywordsUp": [
+      "Endings",
+      "renewal",
+      "release"
+    ],
+    "keywordsRev": [
+      "Clinging",
+      "fear",
+      "unfinished change"
+    ],
+    "upright": "The reaper reminds us that not everything needs to continue forever. Decide what you can put down so that something new has space to grow.",
+    "reversed": "Holding on may be costing you more than letting go. Let change happen at a pace you can bear."
+  },
+  "major-14-temperance": {
+    "context": "The vessel-to-vessel pouring figure is an old personification of the virtue Temperance. It appears among the virtues in traditional tarot imagery.",
+    "keywordsUp": [
+      "Balance",
+      "blending",
+      "moderation"
+    ],
+    "keywordsRev": [
+      "Excess",
+      "impatience",
+      "imbalance"
+    ],
+    "upright": "Pour a little at a time and see what changes. A workable balance can be something you create rather than a perfect state you arrive at.",
+    "reversed": "Notice where you are overcorrecting or using too much energy in one direction."
+  },
+  "major-15-devil": {
+    "context": "The horned central figure and smaller beings continue familiar Christian-era imagery of temptation and bondage. A modern reading need not inherit those moral judgments.",
+    "keywordsUp": [
+      "Attachment",
+      "awareness",
+      "choice"
+    ],
+    "keywordsRev": [
+      "Compulsion",
+      "shame",
+      "avoidance"
+    ],
+    "upright": "Look at the habits or arrangements that leave you feeling tied down. Naming them is a chance to choose what relationship you want with them.",
+    "reversed": "Question shame and automatic habits without pretending they can all disappear overnight."
+  },
+  "major-16-tower": {
+    "context": "The French Maison Dieu card is a much older version of the tower struck from above. Its falling figures make the fragility of constructed security visible.",
+    "keywordsUp": [
+      "Disruption",
+      "revelation",
+      "rebuilding"
+    ],
+    "keywordsRev": [
+      "Denial",
+      "instability",
+      "fear"
+    ],
+    "upright": "When a structure no longer holds, you are allowed to rebuild differently. Start with what remains solid and work from there.",
+    "reversed": "Consider whether a small repair now could prevent a larger problem later."
+  },
+  "major-17-star": {
+    "context": "A naked figure pouring from two vessels beneath stars belongs to the classic Marseille family of images. Its later spiritual associations were not the original rules of the card game.",
+    "keywordsUp": [
+      "Hope",
+      "openness",
+      "renewal"
+    ],
+    "keywordsRev": [
+      "Discouragement",
+      "depletion",
+      "doubt"
+    ],
+    "upright": "Make room for a moment that replenishes you. The Star invites openness without demanding that everything be resolved tonight.",
+    "reversed": "Let hope be modest and practical; a small act of care still counts."
+  },
+  "major-18-moon": {
+    "context": "The moon above water and the two towers repeats the older Marseille celestial sequence. Its imagery predates the psychological readings many tarot users know today.",
+    "keywordsUp": [
+      "Intuition",
+      "ambiguity",
+      "reflection"
+    ],
+    "keywordsRev": [
+      "Confusion",
+      "anxiety",
+      "projection"
+    ],
+    "upright": "Let intuition point you toward a question, not decide the answer for you. Take time to notice what is known and what remains uncertain.",
+    "reversed": "Check your impressions against what you actually know before treating them as facts."
+  },
+  "major-19-sun": {
+    "context": "The radiant sun and paired figures belong to the traditional French tarot pattern. The later RWS child on horseback is a different image.",
+    "keywordsUp": [
+      "Clarity",
+      "vitality",
+      "connection"
+    ],
+    "keywordsRev": [
+      "Exhaustion",
+      "overconfidence",
+      "doubt"
+    ],
+    "upright": "Let clarity and warmth be uncomplicated for a moment. What brings you alive, and who helps you feel at ease being yourself?",
+    "reversed": "You do not have to be cheerful all the time. Give yourself permission to rest as needed."
+  },
+  "major-20-judgement": {
+    "context": "The angel with trumpet and figures rising below draw on European Last Judgment imagery. Contemporary readers can treat it as a call to reassess without inheriting a religious verdict.",
+    "keywordsUp": [
+      "Awakening",
+      "reflection",
+      "renewal"
+    ],
+    "keywordsRev": [
+      "Self-criticism",
+      "avoidance",
+      "doubt"
+    ],
+    "upright": "Listen for what is asking for your attention. You can review a past choice and still choose a different direction today.",
+    "reversed": "Replace harsh self-judgment with an honest assessment of what you want to change."
+  },
+  "major-21-world": {
+    "context": "The central figure within a wreath and the four corner beings belong to a long tradition of European religious and cosmological imagery. It closes the numbered trump sequence.",
+    "keywordsUp": [
+      "Completion",
+      "integration",
+      "belonging"
+    ],
+    "keywordsRev": [
+      "Loose ends",
+      "fragmentation",
+      "delay"
+    ],
+    "upright": "Take stock of what has come together. Completion need not mean perfection; decide what is ready to be carried into your next chapter.",
+    "reversed": "Return to whatever still needs attention, rather than rushing straight to another goal."
+  }
+}

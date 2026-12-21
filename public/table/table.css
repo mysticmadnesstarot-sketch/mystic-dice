@@ -1264,3 +1264,6 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
   pointer-events: none;
   white-space: nowrap;
 }
+
+/* Rectangular spotlight follows the row of physical dice boxes during the guide. */
+#guide-tour .tour-ring.is-box-spotlight { border-radius: 16px; }

@@ -1,5 +1,5 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=110';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=14';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=111';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=15';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -31,7 +31,10 @@ export function planDrawerPages(items) {
   // One box can share a page with nine decks: five above, four alongside. Start the lower row with the box so it
   // peeks immediately after the boxes on the previous page.
   while (boxes.length && cards.length) {
-    const group = cards.splice(0, 9);
+    // Avoid leaving a lone tool on the final slide as the library grows.
+    const remainingPageCount = Math.ceil((cards.length + boxes.length) / 10);
+    const take = Math.min(9, Math.max(1, Math.ceil((cards.length + boxes.length) / remainingPageCount) - 1));
+    const group = cards.splice(0, take);
     const split = Math.ceil((group.length + 1) / 2);
     pages.push([group.slice(0, split), [boxes.shift(), ...group.slice(split)]].filter(row => row.length));
   }
@@ -380,6 +383,34 @@ export class TableDrawerController {
     this.trackEl.style.transform = `translate3d(${peek + travel}px,0,0)`;
     // Same travel as the tools, but on a separately clipped compositor layer.
     this.drawerEl.style.setProperty('--drawer-wood-x', travel + 'px');
+  }
+
+  // Onboarding previews the real lid and tray, but can never place a tool.
+  showDicePage() { this._showReturnPage('tarot'); }
+
+  showDiceDemo() {
+    if (!this.isOpen) return false;
+    const tile = this.pageEls[this.pageIndex]?.querySelector('[data-deck-id="tarot"]');
+    if (!tile || this.onTable.has('tarot')) return false;
+    this._dismissPreview();
+    if (!this.facePreview.show('tarot', tile)) return false;
+    this.previewTile = tile;
+    tile.classList.add('is-previewing');
+    tile.setAttribute('aria-expanded', 'true');
+    return true;
+  }
+
+  dismissDiceDemo() { this._dismissPreview(); }
+
+  visibleDiceBounds() {
+    const tiles = this.pageEls[this.pageIndex]?.querySelectorAll('[data-kind="dice-box"]') || [];
+    const rects = [...tiles].map(tile => tile.getBoundingClientRect()).filter(r => r.width && r.height);
+    if (!rects.length) return null;
+    const left = Math.max(0, Math.min(...rects.map(r => r.left)));
+    const right = Math.min(window.innerWidth, Math.max(...rects.map(r => r.right)));
+    const top = Math.min(...rects.map(r => r.top));
+    const bottom = Math.max(...rects.map(r => r.bottom));
+    return { left, right, top, bottom, width: right - left, height: bottom - top };
   }
 
   // A programmatic page turn uses the same track, wood, pips and asset warming as a swipe.

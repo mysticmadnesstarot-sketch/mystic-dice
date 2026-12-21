@@ -179,5 +179,17 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/mantegna-tarocchi/cards/mantegna-29-astrology.webp",
       "/cards/decks/mantegna-tarocchi/cards/mantegna-50-the-first-cause.webp"
     ]
+  },
+  "besancon-renault": {
+    "label": "Besançon Tarot · c. 1820–1830",
+    "aspect": 0.5344827586206896,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/besancon-renault/cards/major-02-juno.webp",
+      "/cards/decks/besancon-renault/cards/major-19-sun.webp",
+      "/cards/decks/besancon-renault/cards/major-05-jupiter.webp",
+      "/cards/decks/besancon-renault/cards/major-17-star.webp",
+      "/cards/decks/besancon-renault/cards/major-01-magician.webp"
+    ]
   }
 };

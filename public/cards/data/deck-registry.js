@@ -173,6 +173,18 @@ export const DECK_CATALOG = [
     edgeColor: '#d9caa6',
   },
   {
+    id: 'besancon-renault',
+    label: 'Besançon Tarot',
+    shortLabel: 'Besançon 1820',
+    subtitle: '22 trumps · c. 1820–1830',
+    fullName: 'Besançon Tarot (Renault, c. 1820–1830)',
+    manifestUrl: `${DECKS_ROOT}besancon-renault/manifest.json`,
+    baseUrl: `${DECKS_ROOT}besancon-renault/`,
+    thumbUrl: `${DECKS_ROOT}besancon-renault/back.webp`,
+    aspect: 62 / 116,
+    edgeColor: '#d7c8a9',
+  },
+  {
     id: 'mantegna-tarocchi',
     label: 'Mantegna Tarocchi',
     shortLabel: 'Mantegna',
