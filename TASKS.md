@@ -3,8 +3,9 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-21) — Added 25 Bauer illustrations/meanings (37 total), five original reversible motif backs, updated drawer/catalog and library (850 cards, 868 URLs); asset/meaning/page and carousel checks pass; Pinterest unchanged; preview only.
 - done (ChatGPT 12-21) — Expanded Aesop from 12 to 38 and Yoshitoshi from 14 to 30: 42 new face images, meanings, source records and card pages. Existing card IDs preserved; Pinterest off, carousel and asset validation pass.
-- todo — Continue oracle expansion: complete Caraglio if rights-cleared Ariadne found; locate additional Egypt/Bauer scans with clear reuse rights; catalog remaining Moon/Aesop art and assess natural companion collections above 78. Wikimedia rate-limited remaining downloads.
+- todo — Continue oracle expansion: complete Caraglio if rights-cleared Ariadne found; locate additional Egypt scans with clear reuse rights (CC0 Archive upload lacks institutional provenance; do not assume scan rights); catalog remaining Moon/Aesop art and assess natural companion collections above 78. Wikimedia rate-limited remaining downloads.
 - done (ChatGPT 12-21) — Added five curated modern oracles from historical art: Caraglio 19, Egyptian Pantheon 9, Yoshitoshi Moon 14, Aesop 12, Bauer 12. 66 illustrated cards and original meanings, source records, unique backs, preview derivatives, SEO pages; Pinterest off, test-preview only. Asset and carousel tests pass; physical-device QA pending.
 - done (ChatGPT 12-20) — Pinterest RSS generated with 406 opted-in historical card faces from 7 decks; five with unresolved scan conditions and MMTC originals excluded. All links/images/GUIDs validated; production deployed and Pinterest RSS connected 12-21. Check first imported Pins. docs/pinterest-feed.md.
 - done (ChatGPT 12-20) — Renault Besançon (22 historical trumps only): PD per-card Commons records, original back and meanings, drawer/preview and 22 card SEO pages; balanced mobile drawer growth, validated.

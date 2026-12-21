@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=79';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=80';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -213,7 +213,7 @@ export const TABLE_TOOLS = [
     shortLabel: "Gods 1526",
     subtitle: "1526 · 19 cards",
     dimensionsMm: { width: 57, height: 100, depth: 6.65 },
-    thumbUrl: '/cards/decks/caraglio-gods/back.webp',
+    thumbUrl: '/cards/decks/caraglio-gods/back-motif.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
   },
@@ -225,7 +225,7 @@ export const TABLE_TOOLS = [
     shortLabel: "Egyptian Gods",
     subtitle: "1820s · 9 cards",
     dimensionsMm: { width: 73, height: 100, depth: 3.15 },
-    thumbUrl: '/cards/decks/egyptian-pantheon/back.webp',
+    thumbUrl: '/cards/decks/egyptian-pantheon/back-motif.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
   },
@@ -237,7 +237,7 @@ export const TABLE_TOOLS = [
     shortLabel: "Moon 1885",
     subtitle: "1885–1892 · 30 cards",
     dimensionsMm: { width: 70, height: 100, depth: 10.5 },
-    thumbUrl: '/cards/decks/yoshitoshi-moon/back.webp',
+    thumbUrl: '/cards/decks/yoshitoshi-moon/back-motif.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
   },
@@ -249,7 +249,7 @@ export const TABLE_TOOLS = [
     shortLabel: "Aesop 1919",
     subtitle: "1919 · 38 cards",
     dimensionsMm: { width: 72, height: 100, depth: 13.3 },
-    thumbUrl: '/cards/decks/aesop-fables/back.webp',
+    thumbUrl: '/cards/decks/aesop-fables/back-motif.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
   },
@@ -259,9 +259,9 @@ export const TABLE_TOOLS = [
     row: 'vintage',
     label: "Among Gnomes & Trolls",
     shortLabel: "Forest Folklore",
-    subtitle: "1907–1915 · 12 cards",
-    dimensionsMm: { width: 82, height: 100, depth: 4.2 },
-    thumbUrl: '/cards/decks/bauer-folklore/back.webp',
+    subtitle: "1907–1915 · 37 cards",
+    dimensionsMm: { width: 82, height: 100, depth: 12.95 },
+    thumbUrl: '/cards/decks/bauer-folklore/back-motif.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
   },
