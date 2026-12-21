@@ -1,0 +1,182 @@
+{
+  "01-the-boy-who-cried-wolf": {
+    "context": "The familiar fable of the shepherd boy teaches that repeatedly raising false alarms can undermine trust. Winter's 1919 illustrations brought ancient stories into modern children's book art.",
+    "keywordsUp": [
+      "honesty",
+      "trust",
+      "accountability"
+    ],
+    "keywordsRev": [
+      "exaggeration",
+      "disbelief",
+      "avoidance"
+    ],
+    "upright": "Your words build a relationship with the people who hear them. What can you communicate more honestly today?",
+    "reversed": "Rebuilding trust takes consistent actions, not louder promises."
+  },
+  "02-the-crow-and-the-pitcher": {
+    "context": "This traditional fable tells of a thirsty crow using stones to raise the water level in a pitcher. Winter pictures the bird beside its problem.",
+    "keywordsUp": [
+      "resourcefulness",
+      "persistence",
+      "invention"
+    ],
+    "keywordsRev": [
+      "frustration",
+      "rigidity",
+      "haste"
+    ],
+    "upright": "A little ingenuity may accomplish more than a great deal of force. Try changing the conditions instead of repeating the same action.",
+    "reversed": "Look for another approach before deciding a problem is impossible."
+  },
+  "03-the-dog-in-the-manger": {
+    "context": "The fable describes a dog preventing others from eating hay it has no use for. Its title became a familiar expression for obstructive possessiveness.",
+    "keywordsUp": [
+      "generosity",
+      "boundaries",
+      "fairness"
+    ],
+    "keywordsRev": [
+      "hoarding",
+      "spite",
+      "resentment"
+    ],
+    "upright": "Ask what you are keeping merely because you can. Sharing something you don't need can open space for both you and others.",
+    "reversed": "Check whether resentment, rather than genuine need, is guiding a decision."
+  },
+  "04-the-farmer-and-the-stork": {
+    "context": "Aesop's tale places a stork among cranes caught in a farmer's trap. The old moral concerns the consequences of the company one keeps.",
+    "keywordsUp": [
+      "association",
+      "discernment",
+      "responsibility"
+    ],
+    "keywordsRev": [
+      "judgment",
+      "peer pressure",
+      "blame"
+    ],
+    "upright": "Notice the influence of the people around you without assuming you must become like them. Choose your associations thoughtfully.",
+    "reversed": "Avoid accepting blame for someone else's actions, or handing your own responsibility to the group."
+  },
+  "05-the-fox-and-the-grapes": {
+    "context": "The fox dismisses grapes it cannot reach, giving us the expression sour grapes. This fable is about how people rationalize disappointment.",
+    "keywordsUp": [
+      "honesty",
+      "perspective",
+      "desire"
+    ],
+    "keywordsRev": [
+      "denial",
+      "envy",
+      "excuses"
+    ],
+    "upright": "You can admit to wanting something even when it is out of reach. What would be an honest next step: try again, or move on?",
+    "reversed": "Notice if calling something worthless is easier than acknowledging disappointment."
+  },
+  "06-the-frogs-who-desired-a-king": {
+    "context": "In the fable, frogs who ask for a ruler are unhappy with what they receive. The story warns against seeking a change without considering its consequences.",
+    "keywordsUp": [
+      "choice",
+      "freedom",
+      "discernment"
+    ],
+    "keywordsRev": [
+      "impatience",
+      "dependency",
+      "regret"
+    ],
+    "upright": "Before asking for someone else to take charge, consider what you really want to change. Your own agency matters.",
+    "reversed": "Be careful not to exchange an inconvenient freedom for an appealing promise."
+  },
+  "07-the-goose-that-laid-the-golden-eggs": {
+    "context": "The familiar tale of the golden-egg-laying goose warns against destroying an ongoing source of abundance for an immediate reward.",
+    "keywordsUp": [
+      "patience",
+      "sustainability",
+      "abundance"
+    ],
+    "keywordsRev": [
+      "greed",
+      "haste",
+      "depletion"
+    ],
+    "upright": "Nurture the thing that keeps giving rather than demanding everything from it today. Small regular benefits are worth honoring.",
+    "reversed": "Notice when urgency is tempting you to sacrifice something valuable."
+  },
+  "08-the-lion-and-the-mouse": {
+    "context": "This fable turns the usual hierarchy of animal strength upside down: a mouse helps free a lion. It has long been retold as a lesson in kindness.",
+    "keywordsUp": [
+      "kindness",
+      "reciprocity",
+      "humility"
+    ],
+    "keywordsRev": [
+      "pride",
+      "dismissal",
+      "obligation"
+    ],
+    "upright": "Small kindnesses can matter in ways you cannot predict. Offer help where you can without measuring someone's worth by their power.",
+    "reversed": "Don't dismiss a small contribution just because it isn't dramatic."
+  },
+  "09-the-mischievous-dog": {
+    "context": "In Aesop's tale, a dog wears a bell because of its bad behavior, then mistakes the warning for a mark of distinction.",
+    "keywordsUp": [
+      "awareness",
+      "humility",
+      "feedback"
+    ],
+    "keywordsRev": [
+      "vanity",
+      "defensiveness",
+      "denial"
+    ],
+    "upright": "Not all attention is a compliment. Consider what feedback is actually telling you and decide what you want to do with it.",
+    "reversed": "Give yourself permission to learn without needing to defend every past choice."
+  },
+  "10-the-north-wind-and-the-sun": {
+    "context": "The wind and sun compete to make a traveler remove his cloak. The sun succeeds through warmth rather than force, a familiar lesson about persuasion.",
+    "keywordsUp": [
+      "warmth",
+      "patience",
+      "influence"
+    ],
+    "keywordsRev": [
+      "pressure",
+      "coercion",
+      "stubbornness"
+    ],
+    "upright": "Try warmth instead of pressure in a situation that feels stuck. You can invite change without trying to force it.",
+    "reversed": "Notice whether an attempt to persuade is becoming an attempt to control."
+  },
+  "11-the-tortoise-and-the-hare": {
+    "context": "The fable pits a steady tortoise against a faster but overconfident hare. Winter's illustration belongs to his 1919 collection of Aesop's stories.",
+    "keywordsUp": [
+      "steadiness",
+      "focus",
+      "persistence"
+    ],
+    "keywordsRev": [
+      "complacency",
+      "comparison",
+      "hurry"
+    ],
+    "upright": "Let your pace be the one you can actually sustain. Small steps still move you closer to your intention.",
+    "reversed": "Stop measuring your progress against someone else's speed."
+  },
+  "12-the-town-mouse-and-the-country-mouse": {
+    "context": "The mice discover the tradeoff between rich food in town and safety in the country. The story contrasts luxury with peace of mind.",
+    "keywordsUp": [
+      "simplicity",
+      "values",
+      "choice"
+    ],
+    "keywordsRev": [
+      "comparison",
+      "restlessness",
+      "discontent"
+    ],
+    "upright": "Decide what makes a life feel rich to you, not what looks impressive from outside. What are you willing to trade for comfort or freedom?",
+    "reversed": "Check whether someone else's version of success is distracting you from your own."
+  }
+}

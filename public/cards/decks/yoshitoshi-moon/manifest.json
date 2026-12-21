@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "id": "yoshitoshi-moon",
+  "pinterest": false,
+  "name": "One Hundred Aspects of the Moon",
+  "subtitle": "1885–1892 · 14 cards",
+  "creator": "Tsukioka Yoshitoshi",
+  "description": "Yoshitoshi’s woodblock series draws together Japanese and Chinese stories, poetry, history and moonlit encounters.",
+  "cardCount": 14,
+  "dimensionsMm": {
+    "width": 70,
+    "height": 100,
+    "thickness": 0.35
+  },
+  "edgeColor": "#d8c9a9",
+  "artworkLicense": "Public-domain historical prints · Wikimedia Commons",
+  "credit": "Tsukioka Yoshitoshi · 1885–1892. Individual source links and rights labels on each card.",
+  "numbering": "modern-oracle",
+  "back": {
+    "image": "back.webp",
+    "rights": "Original MMTC card back, not a historical artifact."
+  },
+  "about": {
+    "byline": "Tsukioka Yoshitoshi · 1885–1892",
+    "history": [
+      "Yoshitoshi’s woodblock series draws together Japanese and Chinese stories, poetry, history and moonlit encounters.",
+      "This first edition contains fourteen selections from the original hundred prints.",
+      "This is a modern Divinary oracle, not a historical divination deck. The interpretations and optional reversals are original reflective prompts, and the card frames and backs are new."
+    ]
+  },
+  "cards": [
+    {
+      "id": "01-moon-of-pure-snow",
+      "name": "Moon of Pure Snow",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 1,
+      "shortLabel": "1",
+      "image": "cards/01-moon-of-pure-snow.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_10.jpg",
+      "meaning": {
+        "context": "Yoshitoshi depicted the story of a woman at the Asano River in his lunar woodblock series. Its snow and water set a stark emotional tone.",
+        "keywordsUp": [
+          "reflection",
+          "grief",
+          "stillness"
+        ],
+        "keywordsRev": [
+          "despair",
+          "isolation",
+          "urgency"
+        ],
+        "upright": "Give yourself a moment to notice difficult feelings without rushing to resolve them. Seek warmth and companionship when the cold feels too deep.",
+        "reversed": "You do not need to face a difficult moment alone."
+      }
+    },
+    {
+      "id": "02-moon-at-high-tide",
+      "name": "Moon at High Tide",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 2,
+      "shortLabel": "2",
+      "image": "cards/02-moon-at-high-tide.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_17.jpg",
+      "meaning": {
+        "context": "The moonlit shore is one of Yoshitoshi's explorations of place and atmosphere in his 1885–1892 series.",
+        "keywordsUp": [
+          "ebb",
+          "flow",
+          "timing"
+        ],
+        "keywordsRev": [
+          "resistance",
+          "impatience",
+          "tension"
+        ],
+        "upright": "Observe what is moving toward you and what is moving away. Choose an action that works with the moment rather than fighting every current.",
+        "reversed": "When the tide changes, let your response change with it."
+      }
+    },
+    {
+      "id": "03-iron-cauldron-in-moonlight",
+      "name": "Iron Cauldron in Moonlight",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 3,
+      "shortLabel": "3",
+      "image": "cards/03-iron-cauldron-in-moonlight.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_18.jpg",
+      "meaning": {
+        "context": "This print depicts the comic supernatural story of a cauldron in Yoshitoshi's series. Japanese tales often gave everyday objects unexpected lives.",
+        "keywordsUp": [
+          "surprise",
+          "curiosity",
+          "humor"
+        ],
+        "keywordsRev": [
+          "assumptions",
+          "alarm",
+          "rigidity"
+        ],
+        "upright": "The ordinary may hold something you have never noticed. Approach the unexpected with curiosity before deciding what it means.",
+        "reversed": "Check whether fear has made a mystery feel bigger than it is."
+      }
+    },
+    {
+      "id": "04-cassia-tree-moon",
+      "name": "Cassia-tree Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 4,
+      "shortLabel": "4",
+      "image": "cards/04-cassia-tree-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_26.jpg",
+      "meaning": {
+        "context": "The cassia tree is part of Chinese lunar mythology, which Yoshitoshi drew into his Japanese woodblock series. The enormous moon dominates this scene.",
+        "keywordsUp": [
+          "wonder",
+          "aspiration",
+          "mystery"
+        ],
+        "keywordsRev": [
+          "fixation",
+          "impatience",
+          "distance"
+        ],
+        "upright": "There is room to be curious about something larger than your usual world. Let wonder inspire a grounded next step.",
+        "reversed": "You need not reach the extraordinary before appreciating what is already here."
+      }
+    },
+    {
+      "id": "05-a-glimpse-of-the-moon",
+      "name": "A Glimpse of the Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 5,
+      "shortLabel": "5",
+      "image": "cards/05-a-glimpse-of-the-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_37.jpg",
+      "meaning": {
+        "context": "Yoshitoshi used changing viewpoints and partial glimpses of the moon to vary the atmosphere of his prints. This scene frames the moon within a domestic setting.",
+        "keywordsUp": [
+          "attention",
+          "insight",
+          "intimacy"
+        ],
+        "keywordsRev": [
+          "distraction",
+          "projection",
+          "concealment"
+        ],
+        "upright": "A little glimpse can be enough to start exploring a question. Notice what is visible before filling in the rest yourself.",
+        "reversed": "Leave room for what you do not yet know."
+      }
+    },
+    {
+      "id": "06-moon-over-the-pine-forest-of-mio",
+      "name": "Moon over the Pine Forest of Mio",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 6,
+      "shortLabel": "6",
+      "image": "cards/06-moon-over-the-pine-forest-of-mio.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_41.jpg",
+      "meaning": {
+        "context": "Mio's pine forest appears in Japanese legend and literature, notably the Noh play Hagoromo. Yoshitoshi's moon series draws on those theatrical traditions.",
+        "keywordsUp": [
+          "wonder",
+          "belonging",
+          "return"
+        ],
+        "keywordsRev": [
+          "attachment",
+          "distraction",
+          "longing"
+        ],
+        "upright": "Let a beautiful encounter remind you that not everything has to become yours. Make room for appreciation without possession.",
+        "reversed": "Consider what you are trying to hold on to when you could simply enjoy it."
+      }
+    },
+    {
+      "id": "07-akazome-emon",
+      "name": "Akazome Emon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 7,
+      "shortLabel": "7",
+      "image": "cards/07-akazome-emon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_44.jpg",
+      "meaning": {
+        "context": "Akazome Emon was a poet of Japan's Heian period. Yoshitoshi brings literary memory into the Moon series by depicting her viewing it from her chambers.",
+        "keywordsUp": [
+          "patience",
+          "poetry",
+          "presence"
+        ],
+        "keywordsRev": [
+          "restlessness",
+          "expectation",
+          "delay"
+        ],
+        "upright": "Take time to put words to a feeling before it passes. Even an ordinary moment can become meaningful when you pay attention.",
+        "reversed": "Try listening to what you feel without demanding that it become a perfect explanation."
+      }
+    },
+    {
+      "id": "08-sumiyoshi-full-moon",
+      "name": "Sumiyoshi Full Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 8,
+      "shortLabel": "8",
+      "image": "cards/08-sumiyoshi-full-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_53.jpg",
+      "meaning": {
+        "context": "Sumiyoshi is a place associated with classical Japanese poetry and devotion. Yoshitoshi brings its literary associations into a supernatural moonlit scene.",
+        "keywordsUp": [
+          "memory",
+          "creativity",
+          "connection"
+        ],
+        "keywordsRev": [
+          "nostalgia",
+          "confusion",
+          "distance"
+        ],
+        "upright": "An old story or thought may help you see your present situation differently. Keep what resonates and let the rest remain a mystery.",
+        "reversed": "You can respect the past without treating it as a command."
+      }
+    },
+    {
+      "id": "09-moon-of-the-southern-sea",
+      "name": "Moon of the Southern Sea",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 9,
+      "shortLabel": "9",
+      "image": "cards/09-moon-of-the-southern-sea.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_68.jpg",
+      "meaning": {
+        "context": "The Southern Sea moon depicts the bodhisattva of compassion amid the waves, with a luminous halo. Yoshitoshi incorporated Buddhist subjects alongside literary and historical scenes in his series.",
+        "keywordsUp": [
+          "compassion",
+          "calm",
+          "perspective"
+        ],
+        "keywordsRev": [
+          "overwhelm",
+          "detachment",
+          "exhaustion"
+        ],
+        "upright": "Give yourself a moment of calm before engaging with what others need. Compassion can be steady without becoming self-sacrifice.",
+        "reversed": "Consider whether you need to show yourself the same patience you offer others."
+      }
+    },
+    {
+      "id": "10-lady-chiyo-and-the-broken-water-bucket",
+      "name": "Lady Chiyo and the Broken Water Bucket",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 10,
+      "shortLabel": "10",
+      "image": "cards/10-lady-chiyo-and-the-broken-water-bucket.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_74.jpg",
+      "meaning": {
+        "context": "The 1889 print pairs a broken bucket and spilled water with a poem about the moon losing its reflection. The identity of the poet associated with the image has been interpreted in different ways.",
+        "keywordsUp": [
+          "small wonders",
+          "kindness",
+          "patience"
+        ],
+        "keywordsRev": [
+          "haste",
+          "irritation",
+          "waste"
+        ],
+        "upright": "A minor inconvenience might invite you to see the day differently. Choose what you are willing to accommodate without forgetting your own needs.",
+        "reversed": "Slow down enough to notice the small things your hurry is overlooking."
+      }
+    },
+    {
+      "id": "11-kenshin-watching-geese",
+      "name": "Kenshin Watching Geese",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 11,
+      "shortLabel": "11",
+      "image": "cards/11-kenshin-watching-geese.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_82.jpg",
+      "meaning": {
+        "context": "Uesugi Kenshin was a sixteenth-century Japanese warlord; the print's moonlit geese offer a quieter way to remember a figure known for warfare.",
+        "keywordsUp": [
+          "observation",
+          "contemplation",
+          "restraint"
+        ],
+        "keywordsRev": [
+          "distraction",
+          "vigilance",
+          "conflict"
+        ],
+        "upright": "You don't need to be in battle mode all the time. Step back and let a quiet moment reveal what matters next.",
+        "reversed": "Notice when constant readiness has stopped serving you."
+      }
+    },
+    {
+      "id": "12-a-buddhist-monk-receives-cassia-seeds",
+      "name": "A Buddhist Monk Receives Cassia Seeds",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 12,
+      "shortLabel": "12",
+      "image": "cards/12-a-buddhist-monk-receives-cassia-seeds.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_93.jpg",
+      "meaning": {
+        "context": "Yoshitoshi combines the East Asian lunar cassia legend with a Buddhist monk in this print. The image brings mythology and religious storytelling into conversation.",
+        "keywordsUp": [
+          "receptivity",
+          "learning",
+          "wonder"
+        ],
+        "keywordsRev": [
+          "certainty",
+          "impatience",
+          "dismissal"
+        ],
+        "upright": "Be open to learning something that does not fit your usual expectations. You can receive an idea without automatically agreeing with it.",
+        "reversed": "Allow curiosity even when a question has no immediate answer."
+      }
+    },
+    {
+      "id": "13-moon-on-the-sumida-river",
+      "name": "Moon on the Sumida River",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 13,
+      "shortLabel": "13",
+      "image": "cards/13-moon-on-the-sumida-river.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_94.jpg",
+      "meaning": {
+        "context": "The Sumida River was a familiar setting in Japanese prints of urban life. Yoshitoshi's late nineteenth-century series incorporates real places alongside older legends.",
+        "keywordsUp": [
+          "transition",
+          "presence",
+          "movement"
+        ],
+        "keywordsRev": [
+          "drift",
+          "distraction",
+          "resistance"
+        ],
+        "upright": "Notice how the places and people around you shape your sense of direction. Choose one small way to be present today.",
+        "reversed": "When you feel carried along, pause and choose your own direction."
+      }
+    },
+    {
+      "id": "14-the-moon-s-invention",
+      "name": "The Moon's Invention",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 14,
+      "shortLabel": "14",
+      "image": "cards/14-the-moon-s-invention.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_95.jpg",
+      "meaning": {
+        "context": "In this 1891 print, a man bends to examine the crescent reflected in water while holding a crescent-topped pole. The print's title also names Hōzō temple.",
+        "keywordsUp": [
+          "invention",
+          "curiosity",
+          "play"
+        ],
+        "keywordsRev": [
+          "overthinking",
+          "imitation",
+          "stagnation"
+        ],
+        "upright": "Try approaching a familiar problem in an unfamiliar way. An experiment needn't work perfectly to be worth doing.",
+        "reversed": "Let go of the need to get it right on the first attempt."
+      }
+    }
+  ]
+}

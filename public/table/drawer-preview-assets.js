@@ -49,5 +49,20 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/mantegna-tarocchi/cards/mantegna-12-urania.webp": "/table/previews/mantegna-tarocchi/mantegna-12-urania.53359e143ddfd5a0.webp",
   "/cards/decks/besancon-renault/cards/major-02-juno.webp": "/table/previews/besancon-renault/major-02-juno.685c94cc1d955bac.webp",
   "/cards/decks/besancon-renault/cards/major-05-jupiter.webp": "/table/previews/besancon-renault/major-05-jupiter.fd89db945e587413.webp",
-  "/cards/decks/besancon-renault/cards/major-01-magician.webp": "/table/previews/besancon-renault/major-01-magician.c0f95b01bb5507c4.webp"
+  "/cards/decks/besancon-renault/cards/major-01-magician.webp": "/table/previews/besancon-renault/major-01-magician.c0f95b01bb5507c4.webp",
+  "/cards/decks/caraglio-gods/cards/10-venus.webp": "/table/previews/caraglio-gods/10-venus.71dcd27656b2e6bb.webp",
+  "/cards/decks/caraglio-gods/cards/19-pallas-athena.webp": "/table/previews/caraglio-gods/19-pallas-athena.f299586bd7ca5cc0.webp",
+  "/cards/decks/caraglio-gods/cards/03-jupiter.webp": "/table/previews/caraglio-gods/03-jupiter.fd5f40c788b14920.webp",
+  "/cards/decks/egyptian-pantheon/cards/04-hathor.webp": "/table/previews/egyptian-pantheon/04-hathor.f304c523d08e7786.webp",
+  "/cards/decks/egyptian-pantheon/cards/09-thoth.webp": "/table/previews/egyptian-pantheon/09-thoth.5a048e5d1a1194a0.webp",
+  "/cards/decks/egyptian-pantheon/cards/01-amun-ra.webp": "/table/previews/egyptian-pantheon/01-amun-ra.fe510c3b3d6453a9.webp",
+  "/cards/decks/yoshitoshi-moon/cards/04-cassia-tree-moon.webp": "/table/previews/yoshitoshi-moon/04-cassia-tree-moon.291d88c5a3db2f4b.webp",
+  "/cards/decks/yoshitoshi-moon/cards/10-lady-chiyo-and-the-broken-water-bucket.webp": "/table/previews/yoshitoshi-moon/10-lady-chiyo-and-the-broken-water-bucket.1a18b94bd47b77dd.webp",
+  "/cards/decks/yoshitoshi-moon/cards/01-moon-of-pure-snow.webp": "/table/previews/yoshitoshi-moon/01-moon-of-pure-snow.694a26067a0fde75.webp",
+  "/cards/decks/aesop-fables/cards/05-the-fox-and-the-grapes.webp": "/table/previews/aesop-fables/05-the-fox-and-the-grapes.9fb3e0bf1b6759b7.webp",
+  "/cards/decks/aesop-fables/cards/11-the-tortoise-and-the-hare.webp": "/table/previews/aesop-fables/11-the-tortoise-and-the-hare.b6d356c013fa43ab.webp",
+  "/cards/decks/aesop-fables/cards/02-the-crow-and-the-pitcher.webp": "/table/previews/aesop-fables/02-the-crow-and-the-pitcher.2ab4b545c15eb5f3.webp",
+  "/cards/decks/bauer-folklore/cards/03-skutt-and-tuvstarr.webp": "/table/previews/bauer-folklore/03-skutt-and-tuvstarr.1e2f38cfc6f6ee89.webp",
+  "/cards/decks/bauer-folklore/cards/11-lena-and-the-knight.webp": "/table/previews/bauer-folklore/11-lena-and-the-knight.6cadd93cad9b4c5c.webp",
+  "/cards/decks/bauer-folklore/cards/01-tuvstarr-at-the-forest-pool.webp": "/table/previews/bauer-folklore/01-tuvstarr-at-the-forest-pool.5f586293221dacb3.webp"
 };
