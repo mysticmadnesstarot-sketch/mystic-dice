@@ -178,5 +178,395 @@
     ],
     "upright": "Decide what makes a life feel rich to you, not what looks impressive from outside. What are you willing to trade for comfort or freedom?",
     "reversed": "Check whether someone else's version of success is distracting you from your own."
+  },
+  "13-the-wolf-and-the-kid": {
+    "context": "Winter's wolf pauses to play a tune for the young goat; in the fable the music alerts the shepherd's dogs. A small creature gets a chance to escape by thinking on its feet.",
+    "keywordsUp": [
+      "resourcefulness",
+      "timing",
+      "survival"
+    ],
+    "keywordsRev": [
+      "panic",
+      "delay",
+      "recklessness"
+    ],
+    "upright": "You may have more room to maneuver than you think. Look for an opening instead of meeting force with force.",
+    "reversed": "A clever distraction only helps if you use the moment it gives you."
+  },
+  "14-the-tortoise-and-the-ducks": {
+    "context": "In this fable the ducks carry a tortoise through the air by a stick it grips in its mouth. The little traveler cannot speak without losing its grip.",
+    "keywordsUp": [
+      "adventure",
+      "restraint",
+      "trust"
+    ],
+    "keywordsRev": [
+      "vanity",
+      "impulsiveness",
+      "distraction"
+    ],
+    "upright": "Is the urge to be heard worth interrupting the journey? Sometimes staying quiet keeps you on course.",
+    "reversed": "Check whether a need for attention is costing you something you wanted."
+  },
+  "15-the-young-crab-and-his-mother": {
+    "context": "Winter makes the crabs look like a human family, turning the old fable about walking sideways into a familiar lesson about example.",
+    "keywordsUp": [
+      "example",
+      "humility",
+      "reflection"
+    ],
+    "keywordsRev": [
+      "hypocrisy",
+      "criticism",
+      "habit"
+    ],
+    "upright": "Before you ask someone to change, practice the change yourself. Your own energy is the example you can control.",
+    "reversed": "Advice lands poorly when your actions tell a different story."
+  },
+  "16-the-frogs-and-the-ox": {
+    "context": "A frog attempts to puff itself up to the size of an ox in this ancient fable. Winter shows the small frogs watching the spectacle.",
+    "keywordsUp": [
+      "self-worth",
+      "proportion",
+      "acceptance"
+    ],
+    "keywordsRev": [
+      "comparison",
+      "inflation",
+      "envy"
+    ],
+    "upright": "You don't have to become the biggest creature in the pond. Choose what fits your own nature.",
+    "reversed": "Trying to match someone else's scale may stretch you past what feels right."
+  },
+  "17-the-dog-the-cock-and-the-fox": {
+    "context": "The cock roosts above a fox in this fable; the dog and cock travel together, and the fox's flattery is not what it seems.",
+    "keywordsUp": [
+      "discernment",
+      "allies",
+      "boundaries"
+    ],
+    "keywordsRev": [
+      "flattery",
+      "isolation",
+      "deception"
+    ],
+    "upright": "Listen to the offer, but pay attention to the intention behind it. A trusted ally can help you see what you missed.",
+    "reversed": "Don't let compliments talk you out of your boundaries."
+  },
+  "18-belling-the-cat": {
+    "context": "Winter dresses the debating mice like people. The old fable distinguishes proposing a brilliant solution from being willing or able to carry it out.",
+    "keywordsUp": [
+      "planning",
+      "responsibility",
+      "courage"
+    ],
+    "keywordsRev": [
+      "avoidance",
+      "impracticality",
+      "talk"
+    ],
+    "upright": "A great idea needs someone willing to do the work. What is the next step you can actually take?",
+    "reversed": "Make sure the plan isn't just a way to pass the difficult part to someone else."
+  },
+  "19-the-eagle-and-the-jackdaw": {
+    "context": "The jackdaw imitates the eagle's hunt and becomes caught in a sheep's fleece. Winter's contrasting birds make the danger of imitation visible.",
+    "keywordsUp": [
+      "self-knowledge",
+      "ambition",
+      "practice"
+    ],
+    "keywordsRev": [
+      "imitation",
+      "overreach",
+      "pride"
+    ],
+    "upright": "Learn from someone else's skill without assuming their path is yours. Choose a challenge that matches your experience.",
+    "reversed": "Ambition needs a little grounding before it takes flight."
+  },
+  "20-the-wolf-and-the-crane": {
+    "context": "The long-necked crane helps remove a bone from the wolf's throat. The fable questions promises of reward from an unreliable benefactor.",
+    "keywordsUp": [
+      "discernment",
+      "service",
+      "agreements"
+    ],
+    "keywordsRev": [
+      "exploitation",
+      "resentment",
+      "entitlement"
+    ],
+    "upright": "Helping others is a choice, not a blank check. Be clear about what you expect and what you are willing to give.",
+    "reversed": "Someone's gratitude may not be the certainty you hoped for."
+  },
+  "21-the-ass-and-his-driver": {
+    "context": "The donkey approaches a steep edge while its driver tries to restrain it. The tale illustrates the limits of forcing someone to accept good advice.",
+    "keywordsUp": [
+      "caution",
+      "autonomy",
+      "advice"
+    ],
+    "keywordsRev": [
+      "stubbornness",
+      "recklessness",
+      "control"
+    ],
+    "upright": "You can choose to accept a warning without handing over your agency. Where might a second look be useful?",
+    "reversed": "Notice whether you are resisting advice just because it came from someone else."
+  },
+  "22-the-gnat-and-the-bull": {
+    "context": "The gnat imagines its presence matters to a bull, which barely notices it. Winter emphasizes the enormous contrast between their sizes.",
+    "keywordsUp": [
+      "perspective",
+      "modesty",
+      "relief"
+    ],
+    "keywordsRev": [
+      "self-importance",
+      "anxiety",
+      "assumption"
+    ],
+    "upright": "Not everything you do is being scrutinized as closely as you imagine. Take a breath and let the moment be smaller.",
+    "reversed": "You may be assuming an impact that nobody else is feeling."
+  },
+  "23-the-plane-tree": {
+    "context": "Travelers rest in the shade of a tree they then dismiss as useless. Winter shows the comfort they overlook.",
+    "keywordsUp": [
+      "gratitude",
+      "shelter",
+      "recognition"
+    ],
+    "keywordsRev": [
+      "ingratitude",
+      "neglect",
+      "entitlement"
+    ],
+    "upright": "Look at what has quietly supported you today. It may be more valuable than the thing you are chasing.",
+    "reversed": "Don't overlook a gift because it arrived in an ordinary form."
+  },
+  "24-the-sheep-and-the-pig": {
+    "context": "The fable contrasts the sheep's experience of being handled with the pig's very different prospects. Winter shows the shepherd carrying a protesting pig.",
+    "keywordsUp": [
+      "empathy",
+      "perspective",
+      "context"
+    ],
+    "keywordsRev": [
+      "dismissal",
+      "judgment",
+      "assumptions"
+    ],
+    "upright": "Someone else may have a very different reason for reacting to the same situation. Listen before you decide what their reaction means.",
+    "reversed": "Comparing your experience with theirs may be obscuring what they actually need."
+  },
+  "25-the-travelers-and-the-purse": {
+    "context": "Two travelers encounter a purse; the fable tests whether someone who claims a good fortune alone will share its consequences.",
+    "keywordsUp": [
+      "fairness",
+      "partnership",
+      "accountability"
+    ],
+    "keywordsRev": [
+      "self-interest",
+      "blame",
+      "inequality"
+    ],
+    "upright": "If you're sharing the risk, consider sharing the reward. Be honest about what partnership means to you.",
+    "reversed": "Notice one-sided agreements before they become a source of resentment."
+  },
+  "26-the-oak-and-the-reeds": {
+    "context": "Winter sets a fallen tree against bending reeds. The ancient fable values flexibility over a rigid resistance to the wind.",
+    "keywordsUp": [
+      "adaptability",
+      "resilience",
+      "surrender"
+    ],
+    "keywordsRev": [
+      "rigidity",
+      "collapse",
+      "resistance"
+    ],
+    "upright": "Bending doesn't mean giving up your roots. Try adjusting your approach instead of forcing your way through.",
+    "reversed": "Holding your position at any cost may be harder on you than changing direction."
+  },
+  "27-the-boys-and-the-frogs": {
+    "context": "Children throw stones at frogs in the old tale. Winter places the frogs in the foreground, giving the creatures a viewpoint rather than treating them as toys.",
+    "keywordsUp": [
+      "empathy",
+      "impact",
+      "care"
+    ],
+    "keywordsRev": [
+      "carelessness",
+      "cruelty",
+      "indifference"
+    ],
+    "upright": "What seems harmless from one perspective can feel very different from another. Consider the effect of your energy, not just your intention.",
+    "reversed": "A joke or habit may deserve reconsideration when someone else bears its cost."
+  },
+  "28-the-ants-and-the-grasshopper": {
+    "context": "The musician and working ants in Winter's picture embody the contrast between present enjoyment and preparation in the fable.",
+    "keywordsUp": [
+      "preparation",
+      "creativity",
+      "balance"
+    ],
+    "keywordsRev": [
+      "procrastination",
+      "overwork",
+      "scarcity"
+    ],
+    "upright": "Make room for pleasure and for the needs of your future self. Neither has to erase the other.",
+    "reversed": "Check whether you are postponing a task or denying yourself a needed break."
+  },
+  "29-a-raven-and-a-swan": {
+    "context": "The raven envies the swan's white feathers; the fable shows that copying its habits cannot change the raven's nature.",
+    "keywordsUp": [
+      "authenticity",
+      "acceptance",
+      "identity"
+    ],
+    "keywordsRev": [
+      "envy",
+      "imitation",
+      "self-rejection"
+    ],
+    "upright": "Let another person's beauty inspire you without turning it into a judgment of your own. Your energy doesn't need their disguise.",
+    "reversed": "Look for a desire to change that comes from comparison rather than care."
+  },
+  "30-the-two-goats": {
+    "context": "Winter places two goats face to face on a narrow crossing. Their refusal to yield leaves neither room to pass.",
+    "keywordsUp": [
+      "compromise",
+      "cooperation",
+      "humility"
+    ],
+    "keywordsRev": [
+      "deadlock",
+      "pride",
+      "conflict"
+    ],
+    "upright": "One step back might give both of you a way forward. Decide whether winning the argument is really the goal.",
+    "reversed": "Being right is little comfort when both sides remain stuck."
+  },
+  "31-the-ass-and-the-load-of-salt": {
+    "context": "A donkey discovers that salt dissolves when its load gets wet, but the fable turns on a later load that absorbs water instead.",
+    "keywordsUp": [
+      "learning",
+      "context",
+      "discernment"
+    ],
+    "keywordsRev": [
+      "shortcuts",
+      "assumption",
+      "repetition"
+    ],
+    "upright": "A trick that worked once may not suit today's circumstances. Check what has changed before repeating it.",
+    "reversed": "Habit can masquerade as wisdom long after the situation has changed."
+  },
+  "32-the-lion-and-the-gnat": {
+    "context": "The gnat defeats a far larger lion, then meets a different danger in the spider's web. Winter brings that overlooked second threat into view.",
+    "keywordsUp": [
+      "humility",
+      "awareness",
+      "small victories"
+    ],
+    "keywordsRev": [
+      "overconfidence",
+      "complacency",
+      "distraction"
+    ],
+    "upright": "Celebrate the win, then notice what comes next. Success doesn't require you to become careless.",
+    "reversed": "A victory in one area isn't proof that every risk has passed."
+  },
+  "33-the-monkey-and-the-camel": {
+    "context": "The camel attempts to imitate the monkey's performance before the other animals. Winter's crowd highlights the pressure of being watched.",
+    "keywordsUp": [
+      "expression",
+      "individuality",
+      "play"
+    ],
+    "keywordsRev": [
+      "comparison",
+      "performance",
+      "embarrassment"
+    ],
+    "upright": "Move in the way that feels natural to you, even if others have a different talent. Enjoyment matters more than applause.",
+    "reversed": "Performing for approval may take the fun out of your own gifts."
+  },
+  "34-the-wild-boar-and-the-fox": {
+    "context": "The boar sharpens its tusks while the fox wonders why, since there is no immediate danger. The fable favors preparing during quiet times.",
+    "keywordsUp": [
+      "readiness",
+      "patience",
+      "foresight"
+    ],
+    "keywordsRev": [
+      "neglect",
+      "anxiety",
+      "delay"
+    ],
+    "upright": "Use the peaceful moments to care for what may need your strength later. Preparation can be gentle rather than fear-driven.",
+    "reversed": "Don't wait for a crisis to notice what needs attention."
+  },
+  "35-the-lion-the-bear-and-the-fox": {
+    "context": "Two powerful animals fight over a prize until they are too exhausted to stop the fox taking it. Winter shows the exhausted rivals and departing opportunist.",
+    "keywordsUp": [
+      "cooperation",
+      "priorities",
+      "strategy"
+    ],
+    "keywordsRev": [
+      "rivalry",
+      "depletion",
+      "distraction"
+    ],
+    "upright": "Ask what you are losing while you fight over what you want. An agreement may preserve more energy than a victory.",
+    "reversed": "A conflict may be serving someone other than the people in it."
+  },
+  "36-the-wolf-and-the-lamb": {
+    "context": "A wolf accuses a lamb of wrongdoing despite the lamb's reasonable answers. This fable exposes excuses used to justify unfair treatment.",
+    "keywordsUp": [
+      "boundaries",
+      "clarity",
+      "justice"
+    ],
+    "keywordsRev": [
+      "manipulation",
+      "blame",
+      "helplessness"
+    ],
+    "upright": "You don't have to prove yourself endlessly to someone who has already decided against you. Choose where your attention belongs.",
+    "reversed": "Notice when an argument is about control rather than understanding."
+  },
+  "37-the-hares-and-the-frogs": {
+    "context": "The fearful hares discover the frogs are even more frightened of them. Winter's animals meet at the edge of a pond.",
+    "keywordsUp": [
+      "perspective",
+      "reassurance",
+      "courage"
+    ],
+    "keywordsRev": [
+      "fear",
+      "despair",
+      "comparison"
+    ],
+    "upright": "Fear is real, but it isn't the whole world. A change of perspective may bring enough courage for one small next step.",
+    "reversed": "Don't dismiss your feelings just because someone else has a different struggle."
+  },
+  "38-the-fox-and-the-stork": {
+    "context": "Winter depicts the fox and stork with a shallow dish, part of the fable in which each serves a meal the other cannot eat.",
+    "keywordsUp": [
+      "reciprocity",
+      "hospitality",
+      "fairness"
+    ],
+    "keywordsRev": [
+      "revenge",
+      "exclusion",
+      "thoughtlessness"
+    ],
+    "upright": "Offering someone what works for you isn't always the same as meeting their needs. Ask what makes an invitation welcoming to them.",
+    "reversed": "Giving someone a taste of their own behavior may not repair the relationship."
   }
 }
