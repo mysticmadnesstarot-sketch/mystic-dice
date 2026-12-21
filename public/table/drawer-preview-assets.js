@@ -46,5 +46,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/celestial-tiles/cards/solar-eclipse.webp": "/table/previews/celestial-tiles/solar-eclipse.a2d2e78e7226f627.webp",
   "/cards/decks/mantegna-tarocchi/cards/mantegna-37-justice.webp": "/table/previews/mantegna-tarocchi/mantegna-37-justice.9f00ffdd373d410f.webp",
   "/cards/decks/mantegna-tarocchi/cards/mantegna-50-the-first-cause.webp": "/table/previews/mantegna-tarocchi/mantegna-50-the-first-cause.99fe25cbd475fc0d.webp",
-  "/cards/decks/mantegna-tarocchi/cards/mantegna-12-urania.webp": "/table/previews/mantegna-tarocchi/mantegna-12-urania.53359e143ddfd5a0.webp"
+  "/cards/decks/mantegna-tarocchi/cards/mantegna-12-urania.webp": "/table/previews/mantegna-tarocchi/mantegna-12-urania.53359e143ddfd5a0.webp",
+  "/cards/decks/besancon-renault/cards/major-02-juno.webp": "/table/previews/besancon-renault/major-02-juno.685c94cc1d955bac.webp",
+  "/cards/decks/besancon-renault/cards/major-05-jupiter.webp": "/table/previews/besancon-renault/major-05-jupiter.fd89db945e587413.webp",
+  "/cards/decks/besancon-renault/cards/major-01-magician.webp": "/table/previews/besancon-renault/major-01-magician.c0f95b01bb5507c4.webp"
 };

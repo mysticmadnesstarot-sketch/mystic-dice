@@ -2,16 +2,21 @@
 import { TableDrawerController, planDrawerPages, planDesktopDrawerPages, drawerMetrics, drawerArrowInset } from '../../public/table/drawer.js';
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
-const pages=planDrawerPages(TABLE_TOOLS);
+const baseline=TABLE_TOOLS.filter(t=>t.id!=="besancon-renault");
+const pages=planDrawerPages(baseline);
 assert(pages.length===2,'current catalog fits two two-row pages');
 assert(pages.every(p=>p.length<=2),'two rows maximum');
-assert(new Set(pages.flat(2).map(t=>t.id)).size===TABLE_TOOLS.length,'every tool appears once');
+assert(new Set(pages.flat(2).map(t=>t.id)).size===baseline.length,'every tool appears once');
 assert(pages[0][0].map(t=>t.id).join(',')==='jtow-pocket,rws-1909,sola-busca,marseille-dodal,wirth-1889','deck-first row');
 assert(pages[0][1].map(t=>t.id).join(',')==='papus-1909,tarot,arcane','deck and two dice boxes');
 assert(pages[1].length===2 && pages[1][0].length===5 && pages[1][1].length===5,'second page two compact rows');
 assert(pages[1][0].map(t=>t.id).join(',')==='jtow-2e,celestial-tiles,animal-arcana,etteilla-i-1789,etteilla-ii-1890','tile sets and 2e on second page');
 assert(pages[1][1][0].id==='zodiac','third box leads the lower row for peek');
 assert(pages[1].flat().filter(t=>t.row==='vintage').length===6,'remaining historical decks stay together');
+const current=planDrawerPages(TABLE_TOOLS);
+assert(current.length===3 && current.every(p=>p.flat().length>=5),'new catalog balances remaining slides');
+assert(current.flat(2).length===TABLE_TOOLS.length && new Set(current.flat(2).map(t=>t.id)).size===TABLE_TOOLS.length,'new catalog contains each tool once');
+assert(current[1][1][0].id==='zodiac','new catalog preserves box peek');
 const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,row:'vintage'}))];
 assert(planDrawerPages(expanded).flat(2).length===expanded.length,'library growth preserves all items');
 assert(planDrawerPages(expanded).every(p=>p.length<=2),'future pages still capped');
@@ -146,4 +151,4 @@ assert(returned==='rws-1909'&&drawer.isOpen&&placements===2,'empty cubby returns
 drawer.close();drawer.handleEl.disabled=true;
 drawer.updatePutAwayDropZone(true,100,'rws-1909');
 assert(!drawer.finishPutAwayDrag(100)&&!drawer.isOpen,'guide lock blocks drag return');
-console.log('PASS: two pages, historical five-column grid, max two rows, future growth, tabletop drop space, six viewport sizes, swipe/peek, pips, cancel, tap and drag compatibility.');
+console.log('PASS: baseline two pages and balanced expanded catalog, historical five-column grid, max two rows, future growth, tabletop drop space, six viewport sizes, swipe/peek, pips, cancel, tap and drag compatibility.');
