@@ -3,10 +3,10 @@
   "id": "yoshitoshi-moon",
   "pinterest": false,
   "name": "One Hundred Aspects of the Moon",
-  "subtitle": "1885–1892 · 14 cards",
+  "subtitle": "1885–1892 · 30 cards",
   "creator": "Tsukioka Yoshitoshi",
   "description": "Yoshitoshi’s woodblock series draws together Japanese and Chinese stories, poetry, history and moonlit encounters.",
-  "cardCount": 14,
+  "cardCount": 30,
   "dimensionsMm": {
     "width": 70,
     "height": 100,
@@ -24,7 +24,7 @@
     "byline": "Tsukioka Yoshitoshi · 1885–1892",
     "history": [
       "Yoshitoshi’s woodblock series draws together Japanese and Chinese stories, poetry, history and moonlit encounters.",
-      "This first edition contains fourteen selections from the original hundred prints.",
+      "This edition contains 30 selected illustrations from the original hundred prints.",
       "This is a modern Divinary oracle, not a historical divination deck. The interpretations and optional reversals are original reflective prompts, and the card frames and backs are new."
     ]
   },
@@ -405,6 +405,438 @@
         ],
         "upright": "Try approaching a familiar problem in an unfamiliar way. An experiment needn't work perfectly to be worth doing.",
         "reversed": "Let go of the need to get it right on the first attempt."
+      }
+    },
+    {
+      "id": "15-the-courtesan-takao",
+      "name": "The Courtesan Takao",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 15,
+      "shortLabel": "15",
+      "image": "cards/15-the-courtesan-takao.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_1.jpg",
+      "meaning": {
+        "context": "Yoshitoshi's portrait of Takao places the moon beside a solitary figure in an elaborately patterned kimono. Poetry and portrayed figures from the past are recurring subjects of the series.",
+        "keywordsUp": [
+          "longing",
+          "presence",
+          "dignity"
+        ],
+        "keywordsRev": [
+          "idealization",
+          "isolation",
+          "waiting"
+        ],
+        "upright": "Let yourself feel what you long for without making it your only destination. Your own life deserves attention in the meantime.",
+        "reversed": "Notice whether an imagined future is keeping you from the present."
+      }
+    },
+    {
+      "id": "16-the-gion-district",
+      "name": "The Gion District",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 16,
+      "shortLabel": "16",
+      "image": "cards/16-the-gion-district.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_4.jpg",
+      "meaning": {
+        "context": "Yoshitoshi's title locates this moonlit figure in Kyoto's Gion district, a setting tied to the city's historic entertainment culture. His series combines everyday urban life with older tales.",
+        "keywordsUp": [
+          "presence",
+          "poise",
+          "transition"
+        ],
+        "keywordsRev": [
+          "performance",
+          "restlessness",
+          "concealment"
+        ],
+        "upright": "Not every moment needs a dramatic revelation. Notice how you move through the spaces between your responsibilities.",
+        "reversed": "Give yourself permission to set down the face you wear for others."
+      }
+    },
+    {
+      "id": "17-cooling-off-at-shijo",
+      "name": "Cooling Off at Shijo",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 17,
+      "shortLabel": "17",
+      "image": "cards/17-cooling-off-at-shijo.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_11.jpg",
+      "meaning": {
+        "context": "The seated figure watches the moon from a bench, recalling the Japanese tradition of appreciating cool summer evenings by the water.",
+        "keywordsUp": [
+          "rest",
+          "ease",
+          "sensation"
+        ],
+        "keywordsRev": [
+          "overwork",
+          "impatience",
+          "tension"
+        ],
+        "upright": "Take a moment to cool down before you ask anything more of yourself. Let your intention settle with your breathing.",
+        "reversed": "Rest doesn't have to be earned by exhausting yourself first."
+      }
+    },
+    {
+      "id": "18-the-moon-of-ogurusu",
+      "name": "The Moon of Ogurusu",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 18,
+      "shortLabel": "18",
+      "image": "cards/18-the-moon-of-ogurusu.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_19.jpg",
+      "meaning": {
+        "context": "The title names a place in Yamashiro, the historic province around Kyoto. In the nighttime scene, Yoshitoshi sets the figure's restless movement against a still moon.",
+        "keywordsUp": [
+          "alertness",
+          "movement",
+          "uncertainty"
+        ],
+        "keywordsRev": [
+          "anxiety",
+          "haste",
+          "misdirection"
+        ],
+        "upright": "Move attentively when the path is unclear. You don't need to know the whole destination to choose your next step.",
+        "reversed": "Fear of what might be ahead can make it difficult to see what is actually in front of you."
+      }
+    },
+    {
+      "id": "19-moon-at-the-yamaki-mansion",
+      "name": "Moon at the Yamaki Mansion",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 19,
+      "shortLabel": "19",
+      "image": "cards/19-moon-at-the-yamaki-mansion.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_27.jpg",
+      "meaning": {
+        "context": "The print portrays Kagekado using a helmet as a decoy in a story from Japan's medieval warrior tradition. The shadow behind the screen becomes part of the visual drama.",
+        "keywordsUp": [
+          "strategy",
+          "perception",
+          "timing"
+        ],
+        "keywordsRev": [
+          "deception",
+          "suspicion",
+          "misreading"
+        ],
+        "upright": "What looks obvious may not be the whole story. Take another look before committing your energy to a response.",
+        "reversed": "Be mindful of treating every ambiguous situation as a trick."
+      }
+    },
+    {
+      "id": "20-chikubushima-moon",
+      "name": "Chikubushima Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 20,
+      "shortLabel": "20",
+      "image": "cards/20-chikubushima-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_28.jpg",
+      "meaning": {
+        "context": "The print identifies the warrior and musician Tsunemasa at Chikubushima, an island with a long history of sacred associations. Yoshitoshi shows him seated near a shrine gate.",
+        "keywordsUp": [
+          "devotion",
+          "art",
+          "sacredness"
+        ],
+        "keywordsRev": [
+          "disconnection",
+          "distraction",
+          "routine"
+        ],
+        "upright": "Make space for a practice you can offer without expecting applause. Music, stillness or a small intention can be enough.",
+        "reversed": "Ask whether a familiar ritual still feels meaningful or needs a fresh approach."
+      }
+    },
+    {
+      "id": "21-mount-ji-ming-moon",
+      "name": "Mount Ji Ming Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 21,
+      "shortLabel": "21",
+      "image": "cards/21-mount-ji-ming-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_31.jpg",
+      "meaning": {
+        "context": "The mountain's name refers to a Chinese setting, one of several that Yoshitoshi brought into this Japanese woodblock series. The lone figure and wind-swept clothing carry the scene's sense of movement.",
+        "keywordsUp": [
+          "resolve",
+          "perspective",
+          "passage"
+        ],
+        "keywordsRev": [
+          "exposure",
+          "hesitation",
+          "strain"
+        ],
+        "upright": "Even when the wind changes, you can choose where to put your feet. Let your direction be steadier than the conditions.",
+        "reversed": "Check whether perseverance has become unnecessary strain."
+      }
+    },
+    {
+      "id": "22-mount-otowa-moon",
+      "name": "Mount Otowa Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 22,
+      "shortLabel": "22",
+      "image": "cards/22-mount-otowa-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_35.jpg",
+      "meaning": {
+        "context": "This scene draws on the Noh play Tamura, in which a man sweeping cherry blossoms is revealed as the spirit of a renowned warrior. The priestly setting connects service, memory and the sacred.",
+        "keywordsUp": [
+          "service",
+          "transformation",
+          "remembrance"
+        ],
+        "keywordsRev": [
+          "neglect",
+          "pride",
+          "detachment"
+        ],
+        "upright": "The ordinary work you do may hold a deeper significance than you recognize. Approach one small action today with intention.",
+        "reversed": "Notice what you dismiss as mundane when you are searching for something more profound."
+      }
+    },
+    {
+      "id": "23-takakura-moon",
+      "name": "Takakura Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 23,
+      "shortLabel": "23",
+      "image": "cards/23-takakura-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_36.jpg",
+      "meaning": {
+        "context": "Two figures occupy different positions beneath a flowering branch and a full moon. Yoshitoshi repeatedly used moonlit encounters to evoke the emotional atmosphere of historic and literary stories.",
+        "keywordsUp": [
+          "encounter",
+          "possibility",
+          "awareness"
+        ],
+        "keywordsRev": [
+          "distance",
+          "assumptions",
+          "distraction"
+        ],
+        "upright": "Be present to an encounter before deciding what story it belongs to. You may discover more by observing than by rushing to interpret.",
+        "reversed": "A preconceived story can keep you from noticing the person in front of you."
+      }
+    },
+    {
+      "id": "24-theater-district-dawn-moon",
+      "name": "Theater-District Dawn Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 24,
+      "shortLabel": "24",
+      "image": "cards/24-theater-district-dawn-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_43.jpg",
+      "meaning": {
+        "context": "Yoshitoshi depicts a figure in a patterned robe with the theater district behind her and a pale moon overhead. Scenes of theater and its surroundings also belong to this wide-ranging print series.",
+        "keywordsUp": [
+          "transition",
+          "expression",
+          "renewal"
+        ],
+        "keywordsRev": [
+          "performance",
+          "exhaustion",
+          "avoidance"
+        ],
+        "upright": "The show may be ending, but you are still here. Consider what remains meaningful when the audience is gone.",
+        "reversed": "You don't have to keep performing a role when the moment has passed."
+      }
+    },
+    {
+      "id": "25-lady-gosechi",
+      "name": "Lady Gosechi",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 25,
+      "shortLabel": "25",
+      "image": "cards/25-lady-gosechi.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_51.jpg",
+      "meaning": {
+        "context": "The named courtly figure appears among richly patterned robes and winter branches. Yoshitoshi's series often revisited stories of Japan's historical court culture.",
+        "keywordsUp": [
+          "companionship",
+          "grace",
+          "memory"
+        ],
+        "keywordsRev": [
+          "distance",
+          "formality",
+          "withdrawal"
+        ],
+        "upright": "Make room for a conversation that doesn't need to accomplish anything. Presence itself may be the gift.",
+        "reversed": "Consider whether unspoken expectations are keeping a connection formal or distant."
+      }
+    },
+    {
+      "id": "26-mount-ashigara-moon",
+      "name": "Mount Ashigara Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 26,
+      "shortLabel": "26",
+      "image": "cards/26-mount-ashigara-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_70.jpg",
+      "meaning": {
+        "context": "The dramatic diagonal tree trunk and mountain silhouette dominate this scene, part of a series that takes its settings from places in Japanese and Chinese stories.",
+        "keywordsUp": [
+          "scale",
+          "grounding",
+          "wildness"
+        ],
+        "keywordsRev": [
+          "overwhelm",
+          "imbalance",
+          "isolation"
+        ],
+        "upright": "Let the larger landscape put today's challenge into perspective. You can be small without being insignificant.",
+        "reversed": "Feeling dwarfed by a situation doesn't mean you have no choices."
+      }
+    },
+    {
+      "id": "27-clothes-beating-moon",
+      "name": "Clothes-Beating Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 27,
+      "shortLabel": "27",
+      "image": "cards/27-clothes-beating-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_84.jpg",
+      "meaning": {
+        "context": "This scene of cloth work recalls the importance of everyday labor as a subject of moon poetry. Yoshitoshi places the figures beside an opening onto the night.",
+        "keywordsUp": [
+          "rhythm",
+          "tending",
+          "patience"
+        ],
+        "keywordsRev": [
+          "drudgery",
+          "resentment",
+          "repetition"
+        ],
+        "upright": "Let a familiar task become a little ritual. A rhythm of care can bring your attention back to what matters.",
+        "reversed": "If a routine feels empty, find out whether it needs meaning, rest or a change."
+      }
+    },
+    {
+      "id": "28-rendezvous-by-moonlight",
+      "name": "Rendezvous by Moonlight",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 28,
+      "shortLabel": "28",
+      "image": "cards/28-rendezvous-by-moonlight.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_86.jpg",
+      "meaning": {
+        "context": "The title frames the figure's moonlit meeting as a private encounter, with the architecture and garden creating a sense of separation from the world outside.",
+        "keywordsUp": [
+          "intimacy",
+          "anticipation",
+          "intention"
+        ],
+        "keywordsRev": [
+          "secrecy",
+          "uncertainty",
+          "projection"
+        ],
+        "upright": "Notice what you hope to bring to a private connection, not just what you want to receive. Let the encounter reveal its own meaning.",
+        "reversed": "Distinguish what you know about another person's intention from what you merely imagine."
+      }
+    },
+    {
+      "id": "29-monkey-music-moon",
+      "name": "Monkey-Music Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 29,
+      "shortLabel": "29",
+      "image": "cards/29-monkey-music-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_92.jpg",
+      "meaning": {
+        "context": "The title refers to sarugaku, a performance tradition that helped shape Noh theater. Yoshitoshi's theatrical subject reflects the role of historic performance in his wider series.",
+        "keywordsUp": [
+          "play",
+          "craft",
+          "expression"
+        ],
+        "keywordsRev": [
+          "pretense",
+          "stiffness",
+          "self-doubt"
+        ],
+        "upright": "Give yourself room to experiment without demanding a perfect performance. Play can be a serious way of learning.",
+        "reversed": "You may be judging your first attempts as if they were finished work."
+      }
+    },
+    {
+      "id": "30-chofu-village-moon",
+      "name": "Chofu Village Moon",
+      "arcana": "oracle",
+      "suit": null,
+      "suitName": "Oracle",
+      "rank": 30,
+      "shortLabel": "30",
+      "image": "cards/30-chofu-village-moon.webp",
+      "rights": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_96.jpg",
+      "meaning": {
+        "context": "Yoshitoshi shows two rural figures working cloth near the water and a thatched building. The quiet moonlit scene makes everyday labor part of the same series as famous legends.",
+        "keywordsUp": [
+          "cooperation",
+          "simplicity",
+          "rhythm"
+        ],
+        "keywordsRev": [
+          "weariness",
+          "isolation",
+          "neglect"
+        ],
+        "upright": "Care for the small repeated actions that sustain your life. Shared effort can make ordinary work feel less heavy.",
+        "reversed": "Check whether you have been carrying a task that could be shared."
       }
     }
   ]

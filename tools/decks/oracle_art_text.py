@@ -71,3 +71,7 @@ The Witch and the Troll|This painting belongs to Cyrus Granér's 1909 story of f
 Lena and the Knight|This dancing scene illustrates W. E. Björk's The Golden Keys in the 1915 anthology. Bauer brought lyrical movement to the same collection that features his imposing trolls.|joy, harmony, partnership|disconnection, pressure, imbalance|Let a connection be enjoyable without deciding what it must become. Find the rhythm that allows you and others to move freely.|Consider whether you are moving in step with someone out of joy or obligation.
 The Sleeping Giant|Bauer's watercolor The Giant Who Slept for Five Thousand Years draws on the immense scale of giants in Nordic folklore. His creatures frequently merge with the shapes of the natural world.|rest, patience, latent strength|stagnation, impatience, avoidance|Some energy needs time to gather before it is ready to move. Give rest a place in your practice without treating it as wasted time.|Notice whether rest has become avoidance, and choose a gentle next step."""
 }
+
+from oracle_expansion_text import EXPANSION
+for _key, _rows in EXPANSION.items():
+    TEXT[_key] += '\n' + '\n'.join(row.split('|',1)[1] for row in _rows.splitlines())

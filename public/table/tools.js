@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=78';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=79';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -235,8 +235,8 @@ export const TABLE_TOOLS = [
     row: 'vintage',
     label: "One Hundred Aspects of the Moon",
     shortLabel: "Moon 1885",
-    subtitle: "1885–1892 · 14 cards",
-    dimensionsMm: { width: 70, height: 100, depth: 4.9 },
+    subtitle: "1885–1892 · 30 cards",
+    dimensionsMm: { width: 70, height: 100, depth: 10.5 },
     thumbUrl: '/cards/decks/yoshitoshi-moon/back.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
@@ -247,8 +247,8 @@ export const TABLE_TOOLS = [
     row: 'vintage',
     label: "Aesop’s Fables",
     shortLabel: "Aesop 1919",
-    subtitle: "1919 · 12 cards",
-    dimensionsMm: { width: 72, height: 100, depth: 4.2 },
+    subtitle: "1919 · 38 cards",
+    dimensionsMm: { width: 72, height: 100, depth: 13.3 },
     thumbUrl: '/cards/decks/aesop-fables/back.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
