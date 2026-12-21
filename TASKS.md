@@ -3,7 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
-- done (ChatGPT 12-20) — Pinterest RSS generated with 406 opted-in historical card faces from 7 decks; five with unresolved scan conditions and MMTC originals excluded. All links/images/GUIDs validated; dev only, connect production feed after release. docs/pinterest-feed.md.
+- done (ChatGPT 12-20) — Pinterest RSS generated with 406 opted-in historical card faces from 7 decks; five with unresolved scan conditions and MMTC originals excluded. All links/images/GUIDs validated; production deployed and Pinterest RSS connected 12-21. Check first imported Pins. docs/pinterest-feed.md.
 - done (ChatGPT 12-20) — Renault Besançon (22 historical trumps only): PD per-card Commons records, original back and meanings, drawer/preview and 22 card SEO pages; balanced mobile drawer growth, validated.
 - todo — Seven remaining historical deck candidates; see docs/historical-deck-batch-20261220.md; exact edition, full available coverage and commercial image rights before import.
 - done (ChatGPT 12-20) — Onboarding spotlights the dice boxes, opens/closes real Tarot Dice lid preview, then pages to more tools; original spread and guide locks preserved. Timing, skip and preview controller tests pass; phone visual QA pending.
