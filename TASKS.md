@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-22) — Original Aesop fox-and-grapes vector emblem, two inks on dark green, independently composed for relief-print look; rendered and inspected, preview only.
 - done (ChatGPT 12-22) — Aesop hand-authored vector relief-print back, flat spot colors and carved lines; SVG source and runtime WebP rendered and inspected; preview only.
 - done (ChatGPT 12-22) — Aesop illustrated distressed Art Nouveau reversible back; drawer and manifest updated; shared design standard recorded. Preview only, phone QA pending.
 - done (ChatGPT 12-21) — Meaning panel card/deck titles wrap instead of ellipsis; preserve badges and chevron, CSS v93. Phone visual QA pending.

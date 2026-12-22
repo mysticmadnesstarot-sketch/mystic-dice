@@ -46,7 +46,7 @@ if __name__=='__main__':
         encode(renders/key/'back.png',target/'back.webp')
         if len(sys.argv)>2:
             encode(Path(sys.argv[2])/f'{key}.png',target/'back-motif.webp')
-        back_name=next(name for name in ('back-vector.webp','back-illustrated.webp','back-motif.webp','back.webp') if (target/name).exists())
+        back_name=next(name for name in ('back-vector-emblem.webp','back-vector.webp','back-illustrated.webp','back-motif.webp','back.webp') if (target/name).exists())
         write(target/'manifest.json',dict(schemaVersion=1,id=did,pinterest=False,name=name,subtitle=f'{era} · {len(cards)} cards',creator=creator,description=history,cardCount=len(cards),dimensionsMm=dict(width=width,height=100,thickness=.35),edgeColor='#d8c9a9',artworkLicense=license,credit=f'{creator} · {era}. Individual source links and rights labels on each card.',numbering='modern-oracle',back=dict(image=back_name,rights='Original MMTC card back inspired by motifs in this collection, not a historical artifact.'),about=dict(byline=f'{creator} · {era}',history=[history,selection,'This is a modern Divinary oracle, not a historical divination deck. The interpretations and optional reversals are original reflective prompts, and the card frames and backs are new.']),cards=cards))
         write(ROOT/'tools/decks/meanings'/f'{did}-oracle.json',meanings)
         print(did,len(cards))

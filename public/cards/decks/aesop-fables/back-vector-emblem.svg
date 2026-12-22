@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 1000" width="720" height="1000">
+<title>The Fox and the Grapes — Aesop's Fables</title>
+<desc>Mystic Madness original reversible vector card back, designed as a two-ink ornamental relief print. A reclining fox with a sweeping tail below a grapevine. No raster imagery or paper texture.</desc>
+<defs>
+<style>
+  .ground{fill:#303c33}.cream{fill:#e6d4aa}.gold{fill:#bca16d}
+  .incise{fill:none;stroke:#303c33;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+  .stem{fill:none;stroke:#bca16d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .fine{fill:none;stroke:#e6d4aa;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<!-- A single sculptural leaf, with the vein and lobes cut out of the ink. -->
+
+<g id="half">
+  <!-- The frame is a continuous whiplash vine, not a rectangular scene. -->
+  <path class="cream" d="M358 32C208 27 72 79 51 205C35 293 70 353 117 403C75 357 46 293 61 207C80 94 211 39 358 37C512 37 642 94 660 205C674 284 649 342 612 384C657 338 687 278 670 202C644 76 513 27 358 32Z"/>
+  <path class="stem" d="M38 466C90 430 121 392 96 351C79 324 42 317 43 279C44 257 70 248 83 263C94 276 83 290 70 285M682 466C630 430 599 392 624 351C641 324 678 317 677 279C676 257 650 248 637 263C626 276 637 290 650 285"/>
+  <path class="stem" d="M104 118C130 88 176 59 233 57C270 55 287 74 275 94C263 115 238 106 243 91C246 82 253 84 257 87M616 118C590 88 544 59 487 57C450 55 433 74 445 94C457 115 482 106 477 91C474 82 467 84 463 87"/>
+  <g transform="translate(96 354) rotate(-73) scale(.72)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g transform="translate(624 354) rotate(73) scale(.72)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g transform="translate(83 212) rotate(-55) scale(.78)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g transform="translate(637 212) rotate(55) scale(.78)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g transform="translate(182 66) rotate(125) scale(.7)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g transform="translate(538 66) rotate(-125) scale(.7)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <!-- Fox's tail: a large continuous curl, tapering into an ornamental point. -->
+  <path class="cream" d="M277 368C201 401 123 381 106 316C92 265 117 225 150 192C190 152 193 115 169 94C221 107 244 152 226 199C213 234 176 261 176 296C175 330 213 352 267 336Z"/>
+  <path class="ground" d="M169 94C191 117 197 147 184 174C195 166 204 157 208 148C199 134 188 115 169 94Z"/>
+  <!-- Tapered cuts follow the form of the sweeping tail. -->
+  <path class="ground" d="M178 190C144 229 108 266 119 310C116 281 146 237 178 190ZM194 184C189 220 146 259 142 296C137 283 142 263 156 243C170 222 189 202 194 184ZM200 200C181 236 161 251 158 281C166 264 184 242 194 221ZM123 319C132 351 160 368 201 373C167 373 135 357 123 319ZM138 315C157 344 182 352 213 355C177 359 152 342 138 315ZM156 309C169 328 188 335 211 336C188 340 168 329 156 309Z"/>
+  <!-- The body is a single posture, crouched, neck raised toward the fruit. -->
+  <path class="cream" d="M209 358C182 335 188 303 218 281C250 258 289 260 329 264C368 267 399 257 418 231C436 205 437 180 432 153C424 138 426 124 434 111C448 122 459 135 465 145C478 142 491 132 503 124C509 139 512 154 506 170C520 179 535 181 558 173C565 171 571 176 566 183C554 201 532 212 510 215C489 219 478 238 476 261C475 281 486 298 503 310C519 322 527 337 523 354L536 358C549 357 562 365 562 371C562 378 552 379 544 379L489 378C475 375 465 358 456 340C443 364 422 381 383 388C319 400 251 389 209 358Z"/>
+  <!-- Forepaw, tucked hind leg and lower silhouette. -->
+  <path class="ground" d="M455 332C450 307 457 287 462 274C456 306 463 329 483 349L497 363C482 359 463 347 455 332ZM270 286C308 280 331 302 325 324C321 342 299 348 289 362C313 356 333 344 340 325C346 304 325 289 309 284C296 281 281 282 270 286Z"/>
+  <path class="ground" d="M493 369C507 368 525 369 540 365C532 369 532 373 536 375C519 375 506 375 493 373ZM545 367Q551 366 554 370Q550 372 545 367Z"/>
+  <path class="ground" d="M239 374C251 383 270 386 290 386C280 380 265 380 250 370Z"/>
+  <!-- Nose, eyes and elongated ear: expressive cuts, not geometric icons. -->
+  <path class="ground" d="M554 175Q568 168 570 177Q567 185 559 186Q556 181 554 175Z"/>
+  <path class="ground" d="M437 124C446 132 451 141 454 150C444 145 439 136 437 124ZM503 135C504 146 500 153 496 157L491 149Z"/>
+  <path class="ground" d="M489 179C500 170 511 171 516 178C508 175 500 180 493 185Z"/>
+  <path class="ground" d="M533 198C545 195 555 189 561 182C554 193 544 201 533 198Z"/>
+  <!-- Fox coat: relief cuts taper to points like carved lines. -->
+  <path class="ground" d="M473 201C454 203 445 213 440 230C456 215 464 216 473 201ZM468 223C450 236 448 250 441 266C458 252 465 237 468 223ZM451 253C438 266 431 277 419 281C430 269 439 262 451 253ZM435 245C430 251 421 257 408 259C419 253 425 247 435 245ZM446 283C427 302 408 309 392 311C413 301 432 293 446 283ZM440 300C427 317 414 322 401 324C415 315 427 307 440 300ZM410 269C384 281 366 282 349 280C369 277 389 273 410 269ZM252 300C236 311 227 328 230 345C224 334 229 310 252 300ZM254 319C243 329 240 341 247 353C236 344 239 329 254 319ZM262 339C255 351 259 359 269 365C255 360 253 350 262 339ZM318 364C350 375 387 365 410 351C389 370 352 382 318 364ZM337 373C361 379 386 375 402 367C391 379 360 384 337 373Z"/>
+  <!-- Grape vine: the fox looks up into its own fable. -->
+  <path class="stem" stroke-width="4" d="M582 79C562 65 531 82 539 107C548 135 585 126 584 107C583 96 568 94 565 103M576 83C597 104 586 139 569 143C549 149 534 127 544 117M571 104C578 108 577 111 575 114"/>
+  <g transform="translate(542 109) rotate(-76) scale(.64)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g transform="translate(580 92) rotate(60) scale(.62)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g class="gold" transform="translate(14 -26)">
+    <circle cx="555" cy="143" r="10"/><circle cx="576" cy="145" r="9"/>
+    <circle cx="545" cy="162" r="9"/><circle cx="565" cy="164" r="10"/><circle cx="585" cy="163" r="8"/>
+    <circle cx="553" cy="181" r="9"/><circle cx="575" cy="181" r="9"/>
+    <circle cx="564" cy="197" r="7"/>
+  </g>
+  <!-- Bottom scrolling bands establish an architectural ornament, not a landscape. -->
+  <path class="gold" d="M72 422C145 445 205 410 270 412C309 413 337 429 360 459C383 429 411 413 450 412C515 410 575 445 648 422C595 451 531 424 482 423C434 422 394 438 360 473C326 438 286 422 238 423C189 424 125 451 72 422Z"/>
+  <path class="stem" d="M154 438C200 455 229 458 259 442C277 431 295 438 299 455C301 468 288 476 280 467M566 438C520 455 491 458 461 442C443 431 425 438 421 455C419 468 432 476 440 467"/>
+  <g transform="translate(166 441) rotate(-120) scale(.58)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g transform="translate(554 441) rotate(120) scale(.58)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g transform="translate(260 443) rotate(165) scale(.48)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+  <g transform="translate(460 443) rotate(-165) scale(.48)">
+  <path class="gold" d="M0 0C-8-7-22-11-32-29C-25-27-20-29-18-34C-25-43-25-52-19-62C-12-52-7-51-4-57L0-78C7-68 10-58 9-50C18-55 23-53 28-51C22-42 23-35 34-33C24-19 7-13 0 0Z"/>
+  <path class="incise" stroke-width="2" d="M0-4C4-19 0-43 0-64M0-17L-23-29M1-22L24-32M0-35L-17-48M1-40L17-47"/>
+</g>
+</g>
+</defs>
+<rect width="720" height="1000" fill="#303c33"/>
+<rect x="11" y="11" width="698" height="978" rx="11" fill="none" stroke="#e6d4aa" stroke-width="5"/>
+<rect x="22" y="22" width="676" height="956" rx="7" fill="none" stroke="#bca16d" stroke-width="1.6"/>
+<use xlink:href="#half"/>
+<use xlink:href="#half" transform="rotate(180 360 500)"/>
+<!-- Center clasp, a stylized flower from the vine. -->
+<path class="cream" d="M360 465C374 477 372 485 368 492C379 483 389 490 393 500C389 510 379 517 368 508C372 515 374 523 360 535C346 523 348 515 352 508C341 517 331 510 327 500C331 490 341 483 352 492C348 485 346 477 360 465Z"/>
+<circle cx="360" cy="500" r="8" fill="#303c33"/>
+<circle cx="360" cy="500" r="4" fill="#bca16d"/>
+</svg>
