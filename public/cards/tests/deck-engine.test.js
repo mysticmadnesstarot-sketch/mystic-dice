@@ -108,6 +108,28 @@ export function runDeckEngineTests() {
     assert(model.tableIds.includes(picked1.id) && model.tableIds.includes(picked2.id), 'Table cards must stay unchanged');
   });
 
+  test('Gentle shuffles change orientation less often; organic jumpers preserve it', () => {
+    const manifest = createPlaceholderTarotDeck();
+    const gentle = new DeckModel(manifest, { rng: () => 0.1 });
+    gentle.shuffleDeck();
+    assert([...gentle.cardsById.values()].every(c => !c.reversed), '0.10 must not reverse on a gentle shuffle');
+    const low = new DeckModel(manifest, { rng: () => 0.07 });
+    low.shuffleDeck();
+    assert([...low.cardsById.values()].every(c => c.reversed), '0.07 must reverse on gentle shuffle');
+    const orderBefore = [...low.deckIds];
+    const before = new Map([...low.cardsById].map(([id, c]) => [id, c.reversed]));
+    // Include both orientations so incorrect resetting or flipping is detected.
+    low.getCard(orderBefore[0]).reversed = false;
+    before.set(orderBefore[0], false);
+    const ids = low.popOrganicJumpers(2);
+    assert(ids.length === 2 && low.jumperAirIds.length === 2, 'Two jumpers still supported');
+    assert([...low.cardsById].every(([id, c]) => c.reversed === before.get(id)), 'Organic ejection must never change a card orientation');
+    assert(low.deckIds.some((id, i) => id !== orderBefore.filter(x => !ids.includes(x))[i]), 'Card identities still shuffled before selection');
+    const aggressive = new DeckModel(manifest, { rng: () => 0.19 });
+    aggressive.aggressiveShuffleBurst(1);
+    assert([...aggressive.cardsById.values()].every(c => c.reversed), 'Peak aggressive shuffle retains stronger orientation mixing');
+  });
+
   test('Aggressive shuffle jumpers are bounded, intensity-gated, non-guaranteed, and never duplicate', () => {
     // Low intensity -> never pops jumpers
     const gentleModel = new DeckModel(createPlaceholderTarotDeck(), { rng: makeSeededRng(555) });
