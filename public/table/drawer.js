@@ -230,7 +230,8 @@ export class TableDrawerController {
       return false;
     }
     const armed = this.isInPutAwayZone(clientY);
-    if (armed && !this.isOpen && !this.handleEl.disabled) {
+    // Stay shut while another deck is still out; only putting away the last one opens the drawer.
+    if (armed && !this.isOpen && !this.handleEl.disabled && !this.stayClosedFor?.(toolId)) {
       this.open();
       this.returnOpenedDrawer = this.isOpen;
       if (this.isOpen) this._showReturnPage(toolId);
@@ -255,7 +256,7 @@ export class TableDrawerController {
 
   finishPutAwayDrag(clientY, { cancelled = false, toolId = null } = {}) {
     let away = !cancelled && !this.handleEl.disabled && this.isInPutAwayZone(clientY);
-    if (away && !this.isOpen) {
+    if (away && !this.isOpen && !this.stayClosedFor?.(toolId)) {
       this.open();
       away = this.isOpen;
     }

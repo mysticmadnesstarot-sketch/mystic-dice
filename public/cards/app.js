@@ -10,7 +10,7 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=87';
 import { DeckGestureController } from './input/gesture-controller.js?v=90';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=143';
+import { TableDrawerController } from '../table/drawer.js?v=144';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=143';
 
@@ -2145,6 +2145,11 @@ async function initTarotCards() {
       onPutAwayTool: id => { if (!guideLocksDrawer()) putAwayTool(id); },
       onPutAwayDeck: () => { if (!guideLocksDrawer()) putAwayTool(activeDeckId); },
     });
+
+    tableDrawer.stayClosedFor = (toolId) => {
+      const out = [...tableTools.map((t) => t.id), ...parked.keys(), ...(deckOnTable ? [activeDeckId] : [])];
+      return out.some((id) => id !== toolId && getToolById(id)?.kind === 'deck');
+    };
 
     // Drawer sounds + the handle's "pull me" glow until it's been opened once
     const handleEl = document.getElementById('drawer-handle');
