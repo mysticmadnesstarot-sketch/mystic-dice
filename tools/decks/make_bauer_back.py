@@ -10,7 +10,7 @@ def trunk(x,w,top_dx,fill,base,flare=1.0,op=1,streak=None):
     d+=(f' C{x-w+b:.0f} {base-40} {x-w*(1+.25*flare)+b:.0f} {base-18} {x-w*(1+1.1*flare)+b:.0f} {base+8}'
         f' L{x+w*(1+1.1*flare)+b:.0f} {base+8}C{x+w*(1+.25*flare)+b:.0f} {base-18} {x+w+b:.0f} {base-40} {x+w+b:.0f} {base-90}')
     d+=' L'+' L'.join(f'{a:.1f} {c}' for a,c in R)+'Z'
-    s=f'<path d="{d}" fill="{fill}" opacity="{op}"/>'
+    s=f'<path d="{d}" fill="{fill}" opacity="{op}" stroke="#1c1710" stroke-width="1.6" stroke-opacity=".6"/>'
     if streak:
         for f,ph in((-.35,0),(.4,90)):
             pts=' L'.join(f'{x+f*w+off(y)+w*.09*math.sin((y+ph)/34):.1f} {y}' for y in ys)
@@ -32,7 +32,9 @@ def tufts(cx,y0,y1,spread,col,seed,n):
 def place(body,x,g,h,fill,line,dirn,op=1,eye=None):
     o=f'<g transform="translate({x} {g}) scale({dirn*h} {h})" opacity="{op}">'
     paths,lines,ey=body
+    o+=f'<path d="{paths}" fill="none" stroke="#1c1710" stroke-width="{4.4/h:.4f}" stroke-opacity=".75" stroke-linejoin="round"/>'
     o+=f'<path d="{paths}" fill="{fill}"/>'
+    if body in (ELDER,MAIDEN):o+=f'<path d="{lines}" fill="none" stroke="{line}" stroke-width="{1.5/h:.4f}" stroke-linecap="round" opacity=".45"/>'
     if body is ELDER:
         o+=f'<path d="M.28 -.82C.34 -.81 .37 -.775 .39 -.755C.47 -.735 .50 -.685 .475 -.655C.45 -.625 .39 -.635 .35 -.675C.32 -.705 .30 -.72 .28 -.72Z" fill="{fill}"/>'
         o+=f'<path d="M.18 -.78C.10 -.84 .00 -.86 -.08 -.93C-.04 -.80 .05 -.72 .17 -.72Z" fill="{fill}"/>'
@@ -42,8 +44,8 @@ def place(body,x,g,h,fill,line,dirn,op=1,eye=None):
         ex,y=((.245,-.782) if body is ELDER else (.15,-.83) if body is MAIDEN else ey)
         pts=[ex]+([ex+.075] if body in (ELDER,MAIDEN) else [])
         for i,px in enumerate(pts):
-            r=.015 if i==0 else .011
-            o+=f'<circle cx="{px}" cy="{y}" r="{r*3.2}" fill="#e6c87a" opacity=".16"/><circle cx="{px}" cy="{y}" r="{r}" fill="#f2d78c"/>'
+            r=.010 if i==0 else .008
+            o+=f'<circle cx="{px}" cy="{y}" r="{r*2.2}" fill="#e6c87a" opacity=".14"/><circle cx="{px}" cy="{y}" r="{r}" fill="#f2d78c"/>'
     return o+'</g>'
 FE=('M.17 -.84C.22 -.90 .30 -.88 .32 -.83C.36 -.81 .37 -.77 .37 -.73C.39 -.66 .39 -.60 .31 -.60C.23 -.58 .16 -.63 .15 -.72C.14 -.77 .15 -.81 .17 -.84Z',
     'M.16 -.815Q.24 -.875 .325 -.815',(.235,-.775),.027,'','M.20 -.665Q.28 -.605 .375 -.645q.014 -.012 .008 -.028',
@@ -92,6 +94,7 @@ for x,w in((232,26),):
 s.append(place(ELDER,250,915,172,'#486459','#8aa291',1,1,'#e6c87a'))
 s.append('<ellipse cx="430" cy="910" rx="330" ry="55" fill="#98ab98" opacity=".62" filter="url(#b)"/>')
 # near
+s.append('<path d="M60 1000V948C130 912 190 952 262 944C330 934 372 966 450 952C540 934 600 968 668 946C720 930 770 944 800 930V1000Z" fill="#8b7b57" stroke="#1c1710" stroke-width="1.6" stroke-opacity=".55"/>')
 s.append(place(BEAR,372,962,96,'#2a4540','#5c7a6c',-1,1,'#e6c87a'))
 s.append(place(ELDER,658,972,300,'#213a37','#587668',-1,1,'#e6c87a'))
 for x,w in((135,45),):
@@ -105,6 +108,8 @@ for x,w in((14,57),):
 s.append('<path d="M-10 1010V930C40 940 60 975 110 968C150 962 170 990 230 992C300 995 330 1004 360 1010ZM830 1010V920C780 935 770 972 720 966C670 960 640 992 580 990C520 988 490 1004 460 1010Z" fill="#0b1a1b"/>')
 for x,y,k in((452,596,.62),(366,652,.32)):
     s.append(f'<path transform="translate({x} {y}) scale({k})" d="M-52 -20C-30 -26 -14 -14 -3 -3C6 -20 24 -30 56 -30C36 -22 24 -12 14 2C20 6 28 8 34 8C24 14 10 14 2 10C-6 12 -12 14 -20 12C-12 6 -10 2 -9 -1C-18 -12 -32 -18 -52 -20Z" fill="#3d5c55"/>')
+for mx,my in((180,948),(250,955),(318,952),(430,962),(520,950),(600,960),(690,950)):
+    s.append(f'<path d="M{mx-22} {my+6}q6 -12 14 -3q6 -14 16 -2q8 -10 14 4" fill="none" stroke="#4f4632" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>')
 half=''.join(s)
 curl=('<path d="M36 190C36 120 30 66 40 46C56 32 110 36 180 36M36 118C50 104 56 90 48 80C40 72 30 84 40 90M108 36C94 50 80 56 70 48C62 40 74 30 80 40" fill="none" stroke="#b8a165" stroke-width="3" stroke-linecap="round"/>'
       '<circle cx="36" cy="200" r="4" fill="#b8a165"/><circle cx="190" cy="36" r="4" fill="#b8a165"/>')
@@ -126,3 +131,12 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 {corners}
 </svg>'''
 open('public/cards/decks/bauer-folklore/back-vector-emblem.svg','w').write(svg)
+
+PAL={'#3d544f':'#4a4636','#6f887c':'#8a7f5e','#aab8a0':'#c9b583','#eeeacb':'#f0dfae','#d3d8b6':'#e0c68a','#c4ccaa':'#d2b97f',
+'#aebda6':'#c2ab7a','#98ab98':'#a8956a','#7e9486':'#8b7b57','#b9c3ae':'#bfa975','#94a896':'#9c8a62','#5f7a6e':'#6b5d43','#8ea393':'#b09c70',
+'#728b7a':'#8a7751','#7d9584':'#978359','#59756a':'#66583f','#647e70':'#8a5f3c','#486459':'#4f4632','#8aa291':'#b39d6e',
+'#1d3635':'#3b2f22','#4c6a60':'#8a7350','#2a4540':'#43301f','#5c7a6c':'#8f7048','#213a37':'#352d20','#587668':'#857250',
+'#27423d':'#3a3224','#5f7d6e':'#857250','#0f2224':'#231b12','#2d4a46':'#5a4a33','#3d5c55':'#4a3d29','#142a29':'#221d15','#0b1a1b':'#1a140d','#93a999':'#b8a477','#a5b7a4':'#c3a06c','#b7c2ad':'#cdb783','#bdc7b2':'#d0bb88','#2b4743':'#4a3d29','#d9d3b4':'#e6d6a8'}
+t=open('public/cards/decks/bauer-folklore/back-vector-emblem.svg').read()
+for a,b in PAL.items():t=t.replace(a,b)
+open('public/cards/decks/bauer-folklore/back-vector-emblem.svg','w').write(t)

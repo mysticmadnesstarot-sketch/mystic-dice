@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=95';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=96';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -261,7 +261,7 @@ export const TABLE_TOOLS = [
     shortLabel: "Forest Folklore",
     subtitle: "1907–1915 · 37 cards",
     dimensionsMm: { width: 82, height: 100, depth: 12.95 },
-    thumbUrl: '/cards/decks/bauer-folklore/back-vector-emblem8.webp',
+    thumbUrl: '/cards/decks/bauer-folklore/back-vector-emblem9.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
   },
