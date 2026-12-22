@@ -21,13 +21,21 @@ def sprig(x,y,r,ang,seed):
         px,py=-math.sin(a)*2.1,math.cos(a)*2.1
         d+=f'M{x+px:.1f} {y+py:.1f}Q{x+L*.55*math.cos(a)+px*.5:.1f} {y+L*.55*math.sin(a)+py*.5+3:.1f} {x+L*math.cos(a):.1f} {y+L*math.sin(a)+6:.1f}L{x-px:.1f} {y-py:.1f}Z'
     return f'<path d="{d}" fill="{BK}"/>'
-M=((20,612),(130,600),(170,692),(372,620))
+M=((20,640),(90,628),(120,668),(232,640))
 def twig(t,c1,c2,end,w): return limb((bz(M,t),c1,c2,end),w)
-pine=(limb(M,34)+twig(.2,(128,580),(170,556),(262,548),15)+twig(.45,(200,690),(250,712),(318,706),13)
-      +twig(.62,(256,614),(294,600),(330,566),12)+twig(.12,(120,580),(130,540),(112,522),10)+twig(.14,(110,680),(96,704),(70,716),11))
-for i,(x,y,r,an) in enumerate(((262,548,46,-12),(206,556,40,-78),(372,620,44,-20),(318,706,44,8),(330,566,38,-55),
-                               (112,522,38,-112),(70,716,40,160),(268,610,30,-95),(240,704,34,75),(150,566,30,-60))):
-    pine+=sprig(x,y,r,an,i+5)
+def fan(x,y,r,tilt):
+    # rounded pine pad: even needles fanned over a half circle
+    d='';c,sn=math.cos(math.radians(tilt)),math.sin(math.radians(tilt))
+    def P(u,v): return f'{x+u*c-v*sn:.1f} {y+u*sn+v*c:.1f}'
+    for i in range(25):
+        a=math.radians(176+188*i/24);u,v=r*math.cos(a),r*.72*math.sin(a)
+        px,py=-math.sin(a)*3,math.cos(a)*3
+        d+=f'M{P(px,py)}L{P(u,v)}L{P(-px,-py)}Z'
+    return f'<path d="{d}M{P(-r*.5,2)}Q{P(0,-r*.5)} {P(r*.5,2)}Q{P(0,r*.2)} {P(-r*.5,2)}Z" fill="{BK}"/>'
+pine=(limb(M,30)+twig(.3,(96,600),(108,574),(140,562),13)+twig(.6,(170,640),(186,616),(204,604),11)
+      +twig(.2,(84,668),(100,694),(132,702),11))
+for x,y,r,t in ((142,562,58,-8),(206,604,50,8),(236,642,44,18),(134,704,48,6),(58,606,42,-16)):
+    pine+=fan(x,y,r,t)
 def goose(x,y,k,rot,fl=1):
     # long neck, long fingered wings, clean silhouette
     far=('M-6 -2C-2 -30 10 -54 34 -74L30 -62L44 -70L36 -54L47 -57L34 -42L42 -41L28 -30C22 -18 18 -8 20 0Z')
