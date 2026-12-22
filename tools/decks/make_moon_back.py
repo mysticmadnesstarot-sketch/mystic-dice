@@ -65,16 +65,16 @@ waves+=curl(560,966,.8,1,'#152a46','#6c8ead')
 waves+=f'<path d="M20 966C140 940 230 990 350 968C470 946 600 1000 800 956V1000H20Z" fill="#101f38"/>'
 geese=goose(222,372,1.02,-13)+goose(330,292,.72,-7)+goose(432,240,.5,-2)
 cloud=('<path d="M96 432H330a10 10 0 0 1 0 20H262a9 9 0 0 0 0 18H384a10 10 0 0 1 0 20H170a10 10 0 0 1 0-20h30a9 9 0 0 0 0-18H96a10 10 0 0 1 0-20Z" fill="#c9cfd0" opacity=".55"/>')
-seal=('<g transform="translate(700 800)"><rect width="42" height="58" rx="6" fill="#a8382c"/><rect x="5" y="5" width="32" height="48" rx="3" fill="none" stroke="#f1e2c6" stroke-width="2"/>'
+seal=('<g transform="translate(646 800)"><rect width="42" height="58" rx="6" fill="#a8382c"/><rect x="5" y="5" width="32" height="48" rx="3" fill="none" stroke="#f1e2c6" stroke-width="2"/>'
       '<circle cx="21" cy="21" r="8" fill="#f1e2c6"/><path d="M11 41q5 -7 10 0t10 0M11 49q5 -7 10 0t10 0" fill="none" stroke="#f1e2c6" stroke-width="2.4"/></g>')
-half=cloud+geese+pine+waves
-svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
+half=cloud+geese+'<g transform="translate(36 0)">'+pine+'</g>'+waves
+svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="60 0 700 {H}" width="700" height="{H}">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14244a"/><stop offset=".3" stop-color="#3d5c80"/><stop offset=".5" stop-color="#8fa6ae"/><stop offset=".7" stop-color="#3d5c80"/><stop offset="1" stop-color="#14244a"/></linearGradient>
 <radialGradient id="moon"><stop offset="0" stop-color="#fbf0cf"/><stop offset=".65" stop-color="#f4d998"/><stop offset="1" stop-color="#dda955"/></radialGradient>
 <radialGradient id="halo"><stop offset=".55" stop-color="#f4dfa8" stop-opacity=".55"/><stop offset="1" stop-color="#f4dfa8" stop-opacity="0"/></radialGradient>
-<clipPath id="win"><rect x="34" y="34" width="752" height="932" rx="14"/></clipPath>
+<clipPath id="win"><rect x="94" y="34" width="632" height="932" rx="14"/></clipPath>
 <g id="half">{half}</g></defs>
-<rect width="{W}" height="{H}" rx="30" fill="#efe4c8"/>
+<rect x="60" width="700" height="{H}" rx="30" fill="#efe4c8"/>
 <g clip-path="url(#win)">
 <rect width="{W}" height="{H}" fill="url(#sky)"/>
 <circle cx="410" cy="500" r="290" fill="url(#halo)"/>
@@ -83,8 +83,8 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 <use xlink:href="#half"/><use xlink:href="#half" transform="rotate(180 410 500)"/>
 {seal}<g transform="rotate(180 410 500)">{seal}</g>
 </g>
-<rect x="34" y="34" width="752" height="932" rx="14" fill="none" stroke="{INK}" stroke-width="5"/>
-<rect x="24" y="24" width="772" height="952" rx="20" fill="none" stroke="{INK}" stroke-width="1.5"/>
+<rect x="94" y="34" width="632" height="932" rx="14" fill="none" stroke="{INK}" stroke-width="5"/>
+<rect x="84" y="24" width="652" height="952" rx="20" fill="none" stroke="{INK}" stroke-width="1.5"/>
 
 </svg>'''
 open('public/cards/decks/yoshitoshi-moon/back-vector-emblem.svg','w').write(svg)
