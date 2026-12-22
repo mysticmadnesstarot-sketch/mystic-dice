@@ -506,12 +506,17 @@ const THIRD_NAMES = ['left third', 'middle third', 'right third'];
 const NEAR_CARD_DIST = 2.55;
 const APART_CARD_DIST = 3.6;
 
+// entry.deckName is set only when cards from more than one deck are on the table
+function cardName(entry) {
+  return entry.deckName ? `${entry.card.name} [${entry.deckName}]` : entry.card.name;
+}
+
 function formatCardPlain(entry) {
-  return `${entry.card.name}${entry.reversed ? ' (reversed)' : ''}`;
+  return `${cardName(entry)}${entry.reversed ? ' (reversed)' : ''}`;
 }
 
 function formatCardLineName(entry) {
-  return `${entry.card.name} (${entry.reversed ? 'reversed' : 'upright'})`;
+  return `${cardName(entry)} (${entry.reversed ? 'reversed' : 'upright'})`;
 }
 
 /**
@@ -552,10 +557,10 @@ export function buildCardReadingRequest({
       const d = Math.hypot(ax - bx, ay - by);
       if (d < minDist) minDist = d;
       if (d < NEAR_CARD_DIST) {
-        nearNames.push(b.card.name);
+        nearNames.push(cardName(b));
       }
     }
-    proximity.set(a.card.id, {
+    proximity.set(a, {
       nearNames,
       apart: revealed.length >= 2 && minDist >= APART_CARD_DIST,
     });
@@ -594,7 +599,7 @@ export function buildCardReadingRequest({
       plain: ordered.map(formatCardPlain).join(', '),
     }] : [];
     lines = ordered.map(e => {
-      const prox = proximity.get(e.card.id);
+      const prox = proximity.get(e);
       const note = prox.nearNames.length ? `, near ${prox.nearNames.join(' and ')}` : prox.apart ? ', apart' : '';
       const jump = e.jumperOrigin ? ', jumper' : '';
       return `- ${formatCardLineName(e)}${note}${jump}`;
@@ -624,7 +629,7 @@ export function buildCardReadingRequest({
       }
       cols[col].push(e);
 
-      const prox = proximity.get(e.card.id) || { nearNames: [], apart: false };
+      const prox = proximity.get(e) || { nearNames: [], apart: false };
       const proxNote = prox.nearNames.length
         ? `, near ${prox.nearNames.join(' and ')}`
         : prox.apart
@@ -652,7 +657,10 @@ export function buildCardReadingRequest({
     : frame.length === 1
       ? 'Cards on the table (general reading; no assigned columns or positions):'
       : 'Cards on the table (left to right):';
-  const castText = lines.length ? `${header}\n${lines.join('\n')}` : header;
+  const mixed = revealed.some((e) => e.deckName)
+    ? 'These cards come from more than one deck; each is tagged with its deck in [brackets]. This replaces the single-deck note above: read each card in its own deck\'s tradition, name the deck when it matters, and weave them into one message.\n'
+    : '';
+  const castText = mixed + (lines.length ? `${header}\n${lines.join('\n')}` : header);
 
   const payload = {
     set: 'cards',

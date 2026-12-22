@@ -5,8 +5,8 @@ import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=60';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=79';
-import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=60';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=85';
+import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=86';
 import { DeckGestureController } from './input/gesture-controller.js?v=89';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
@@ -1044,7 +1044,7 @@ async function initTarotCards() {
     // Keep Read available so an empty table can explain how to begin.
     const showRead = deckOnTable && !sim.isInspectingCard && !isGuideActive();
     btnRead.hidden = !showRead;
-    btnRead.classList.toggle('is-ready', showRead && model.tableIds.length > 0);
+    btnRead.classList.toggle('is-ready', showRead && cardsOnTable() > 0);
     fabSlotRead.hidden = !showRead;
     fabCluster.classList.toggle('has-reading', showRead);
 
@@ -2018,9 +2018,22 @@ async function initTarotCards() {
   var deckLoading = false; // a deck picked from the drawer is still loading: the table isn't empty
   // Shown once, when a second deck first joins the table: the hand double-taps and the view zooms with it.
   const ZOOM_TIP_KEY = 'mm_mix_zoom_tip';
+  let zoomTipWait = null;
   function showZoomTip() {
     try { if (window.localStorage.getItem(ZOOM_TIP_KEY) === '1') return; } catch (_) {}
-    if (document.querySelector('.zoom-tip')) return;
+    if (document.querySelector('.zoom-tip') || zoomTipWait) return;
+    // the drawer stays open while tools are placed: wait until it has been closed
+    const drawer = document.getElementById('tool-drawer');
+    if (drawer?.classList.contains('is-open')) {
+      zoomTipWait = new MutationObserver(() => {
+        if (drawer.classList.contains('is-open')) return;
+        zoomTipWait.disconnect();
+        zoomTipWait = null;
+        setTimeout(() => { if (deckOnTable && parked.size > 0) showZoomTip(); }, 450); // after it slides away
+      });
+      zoomTipWait.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+      return;
+    }
     const hand = 'M88 50 V79 C88 82 84 83 82 81 L76 74 C73 71 68 75 71 79 L83 98 C86 103 91 106 97 106 H108 C115 106 120 100 120 93 V77 C120 73 116 70 113 72 V70 C113 66 108 64 105 67 V66 C105 62 100 60 97 63 V50 C97 45 88 45 88 50 Z';
     const tip = document.createElement('div');
     tip.className = 'zoom-tip';
@@ -3297,7 +3310,7 @@ async function initTarotCards() {
 
   function syncReadButton() {
     const out = (readingBudget && readingBudget.left <= 0) || aiOut();
-    const empty = model.tableIds.length === 0;
+    const empty = cardsOnTable() === 0;
     readBtn.disabled = empty || Boolean(out);
     readBtn.textContent = empty ? 'Draw a card to begin' : out ? 'Readings return tomorrow' : 'Read my cards';
   }
@@ -3411,69 +3424,68 @@ async function initTarotCards() {
         : `<p class="outmsg"><b>The reading didn't come through.</b> The reading service may be temporarily unavailable. Give it a moment, then try again.</p>`;
   }
 
+  // The deck in use plus any resting beside it: a reading covers every card on the table.
+  function cardsOnTable() {
+    return [...parked.values()].reduce((n, d) => n + d.model.tableIds.length, model.tableIds.length);
+  }
+
   function collectTableEntriesForReading() {
     const spreadState = sim.getSpreadRenderState();
     const spread = spreadState ? spreadState.spread : getSpreadById(activeSpreadId);
+    const decks = [{ manifest: deckManifest, model, sim }, ...parked.values()];
+    const mixed = decks.filter((d) => d.model.tableIds.length).length > 1;
     const entries = [];
-    const seen = new Set();
+    const loose = [];
 
-    if (spreadState && spreadState.slots.length > 0) {
-      for (let i = 0; i < spreadState.slots.length; i++) {
-        const cardId = spreadState.occupied.get(i);
-        if (!cardId) continue;
-        const card = model.getCard(cardId);
-        if (!card || card.zone !== CARD_ZONES.ON_TABLE) continue;
-        const body = sim.bodies.get(cardId);
-        seen.add(cardId);
-        entries.push({
+    for (const d of decks) {
+      const slotOf = new Map();
+      if (spreadState && spreadState.slots.length > 0) {
+        if (d.sim === sim) {
+          for (const [i, id] of spreadState.occupied) slotOf.set(id, i);
+        } else if (d.sim.activeSpread?.id === spread.id) {
+          d.sim.syncSpreadAssignments();
+          for (const [i, id] of d.sim.spreadAssignments) slotOf.set(id, i);
+        }
+      }
+      for (const cardId of d.model.tableIds) {
+        const card = d.model.getCard(cardId);
+        if (!card) continue;
+        const body = d.sim.bodies.get(cardId);
+        const slot = slotOf.has(cardId) ? slotOf.get(cardId) : -1;
+        (slot < 0 ? loose : entries).push({
           card,
           x: body ? body.tableX : 0,
           y: body ? body.tableY : 0,
-          slotIndex: i,
-          slotLabel: spreadState.slots[i].label,
+          slotIndex: slot,
+          slotLabel: slot < 0 ? null : spreadState.slots[slot].label,
           faceUp: Boolean(card.faceUp),
           reversed: Boolean(card.reversed),
           jumperOrigin: Boolean(card.jumperOrigin),
+          deckName: mixed ? d.manifest.name : '',
         });
       }
     }
 
-    const remaining = [...model.tableIds]
-      .filter((id) => !seen.has(id))
-      .sort((a, b) => {
-        const ca = model.getCard(a);
-        const cb = model.getCard(b);
-        return (ca ? ca.tableOrder : 0) - (cb ? cb.tableOrder : 0);
-      });
-
-    for (const cardId of remaining) {
-      const card = model.getCard(cardId);
-      if (!card) continue;
-      const body = sim.bodies.get(cardId);
-      entries.push({
-        card,
-        x: body ? body.tableX : 0,
-        y: body ? body.tableY : 0,
-        slotIndex: -1,
-        slotLabel: null,
-        faceUp: Boolean(card.faceUp),
-        reversed: Boolean(card.reversed),
-        jumperOrigin: Boolean(card.jumperOrigin),
-      });
-    }
-
-    return { entries, spread };
+    entries.sort((a, b) => a.slotIndex - b.slotIndex);
+    loose.sort((a, b) => (a.card.tableOrder || 0) - (b.card.tableOrder || 0));
+    return { entries: [...entries, ...loose], spread };
   }
 
   function revealAllTableCards() {
     let flipped = 0;
-    for (const id of model.tableIds) {
-      const card = model.getCard(id);
-      if (card && !card.faceUp) {
-        model.flipCard(id);
-        sim.triggerFlipAnimation(id, 1);
-        flipped += 1;
+    for (const d of [{ model, sim }, ...parked.values()]) {
+      let turned = 0;
+      for (const id of d.model.tableIds) {
+        const card = d.model.getCard(id);
+        if (card && !card.faceUp) {
+          d.model.flipCard(id);
+          d.sim.triggerFlipAnimation(id, 1);
+          turned += 1;
+        }
       }
+      // resting decks are not stepped each frame, so settle their flips now
+      if (turned && d.sim !== sim) for (let i = 0; i < 120; i++) d.sim.step(1 / 60);
+      flipped += turned;
     }
     if (flipped > 0) {
       audio.playCardFlip();
@@ -3637,7 +3649,7 @@ async function initTarotCards() {
       meaningStandalone = false;
       applyMeaningState('hidden');
     }
-    if (model.tableIds.length === 0) resetReadingView();
+    if (cardsOnTable() === 0) resetReadingView();
     readingBackdrop.hidden = false;
     btnRead.setAttribute('aria-expanded', 'true');
     syncReadingSheetControls();
@@ -3753,29 +3765,8 @@ async function initTarotCards() {
 
   let boxOpenSince = 0;
   // With more than one deck out, a glow marks the one the bottom buttons act on.
-  let deckAurora = null;
-  function updateDeckAurora() {
-    if (!MIXED) return;
-    const ids = model.deckIds;
-    const top = ids.length ? sim.bodies.get(ids[ids.length - 1]) : null;
-    const show = Boolean(top) && deckOnTable && parked.size > 0 && !sim.isInHand && !sim.inspectedCardId && !model.isFanned;
-    if (!deckAurora) {
-      deckAurora = document.createElement('div');
-      deckAurora.className = 'deck-aurora';
-      deckAurora.setAttribute('aria-hidden', 'true');
-      renderer.canvas.parentElement.appendChild(deckAurora);
-    }
-    deckAurora.hidden = !show;
-    if (!show) return;
-    const c = Math.cos(top.rz), s = Math.sin(top.rz), hw = sim.cardW / 2, hh = sim.cardH / 2;
-    const p = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => renderer.projectWorldToScreen(top.x + x * c - y * s, top.y + x * s + y * c, top.z));
-    const xs = p.map((q) => q.x ?? q[0]), ys = p.map((q) => q.y ?? q[1]);
-    const left = Math.min(...xs), up = Math.min(...ys);
-    const host = deckAurora.offsetParent?.getBoundingClientRect() || { left: 0, top: 0 }; // projection is in page coordinates
-    Object.assign(deckAurora.style, {
-      left: `${left - host.left - 3}px`, top: `${up - host.top - 3}px`,
-      width: `${Math.max(...xs) - left + 6}px`, height: `${Math.max(...ys) - up + 6}px`,
-    });
+  function updateDeckGlow() {
+    renderer.deckGlow = MIXED && deckOnTable && parked.size > 0 && !sim.isInHand && !sim.inspectedCardId && !model.isFanned;
   }
 
   function frame(now) {
@@ -3796,8 +3787,8 @@ async function initTarotCards() {
 
     sim.step(dt);
     renderer.stepCamera(dt);
+    updateDeckGlow();
     renderer.render();
-    updateDeckAurora();
     updateDesktopCardControls();
 
     if (!gestureCoach.hidden && coachAnchor.dataset.anchor) {

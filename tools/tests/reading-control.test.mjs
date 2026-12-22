@@ -8,6 +8,7 @@ assert(html.indexOf('id="fab-cluster"') < html.indexOf('id="btn-read"') &&
 assert(html.indexOf('value="3" selected>General') < html.indexOf('value="0">Past'),'General is first and selected');
 assert(html.includes('class="fab-btn fab-hero"\n            id="btn-draw"'),'original Draw hero retained');
 let deckOnTable=true, guide=false;
+const cardsOnTable=()=>model.tableIds.length;
 const sim={isInHand:false,isInspectingCard:false}, model={tableIds:[]};
 const isGuideActive=()=>guide;
 let ready=false;

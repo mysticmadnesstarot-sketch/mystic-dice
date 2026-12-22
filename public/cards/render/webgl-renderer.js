@@ -430,6 +430,29 @@ const SHADOW_FRAG_SRC = `
   }
 `;
 
+// Soft aurora light on the cloth under the selected deck (no edge or outline)
+const GLOW_FRAG_SRC = `
+  precision mediump float;
+  uniform vec2 uCard;
+  uniform vec2 uQuad;
+  uniform float uTime;
+  varying vec2 vLocal;
+
+  void main() {
+    vec2 p = vLocal * uQuad;
+    float dist = length(max(abs(p) - uCard * 0.5 + 0.12, 0.0));
+    float fade = 1.0 - smoothstep(0.0, min(uQuad.x - uCard.x, uQuad.y - uCard.y) * 0.5 + 0.12, dist);
+    // colour drifts slowly around the deck
+    float a = atan(p.y, p.x) + uTime * 0.7;
+    vec3 teal = vec3(0.36, 0.91, 0.81), violet = vec3(0.64, 0.47, 1.0), cyan = vec3(0.34, 0.84, 0.93);
+    vec3 col = mix(teal, violet, 0.5 + 0.5 * sin(a));
+    col = mix(col, cyan, 0.5 + 0.5 * sin(a * 2.0 - uTime * 0.9));
+    float alpha = fade * fade * (0.82 + 0.1 * sin(uTime * 1.9));
+    if (alpha < 0.005) discard;
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
 // Crisp achromatic rounded-card ghost outline for active tarot spread slots
 const SLOT_FRAG_SRC = `
   precision mediump float;
@@ -962,6 +985,11 @@ export class WebGLDeckRenderer {
       uSoftness: gl.getUniformLocation(this.shadowProg, 'uSoftness'),
     };
 
+    this.glowProg = linkProgram(gl, SHADOW_VERT_SRC, GLOW_FRAG_SRC);
+    this.glowLocs = { aPos: gl.getAttribLocation(this.glowProg, 'aPos') };
+    for (const n of ['uViewProj', 'uCenter', 'uScale', 'uRotZ', 'uCard', 'uQuad', 'uTime']) {
+      this.glowLocs[n] = gl.getUniformLocation(this.glowProg, n);
+    }
     this.slotProg = linkProgram(gl, SHADOW_VERT_SRC, SLOT_FRAG_SRC);
     this.slotLocs = {
       aPos: gl.getAttribLocation(this.slotProg, 'aPos'),
@@ -1766,6 +1794,26 @@ export class WebGLDeckRenderer {
     gl.vertexAttribPointer(this.cardLocs.aUv, 2, gl.FLOAT, false, stride, 24);
   }
 
+  // Drawn after the shadows and before the cards, so the deck sits on top of its own light.
+  _drawDeckGlow() {
+    const gl = this.gl;
+    const body = this.sim.bodies.get(this.model.deckIds[0]);
+    if (!body) return;
+    const w = CARD_W * 1.75, h = CARD_H * 1.5;
+    gl.useProgram(this.glowProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
+    gl.enableVertexAttribArray(this.glowLocs.aPos);
+    gl.vertexAttribPointer(this.glowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.uniformMatrix4fv(this.glowLocs.uViewProj, false, this.viewProj);
+    gl.uniform3f(this.glowLocs.uCenter, body.x, body.y, 0.003);
+    gl.uniform2f(this.glowLocs.uScale, w, h);
+    gl.uniform1f(this.glowLocs.uRotZ, body.rz);
+    gl.uniform2f(this.glowLocs.uCard, CARD_W, CARD_H);
+    gl.uniform2f(this.glowLocs.uQuad, w, h);
+    gl.uniform1f(this.glowLocs.uTime, this.sim.reducedMotion ? 0 : (this.sim.time || 0));
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+
   _drawShadowQuad(x, y, zHeight, rotZ, scaleX, scaleY, opacity, planeZ = 0.002) {
     const gl = this.gl;
     const hAbovePlane = Math.max(0.01, zHeight - planeZ);
@@ -1968,6 +2016,7 @@ export class WebGLDeckRenderer {
         this._drawShadowQuad(b.x, b.y, b.z, b.rz, CARD_W * 1.03, CARD_H * 1.03, 0.3);
       }
     }
+    if (this.deckGlow) this._drawDeckGlow();
     gl.depthMask(true);
 
     // 3. Draw all 78 3D cards with true depth buffer & gilded cardstock edges
