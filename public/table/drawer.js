@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=120';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=121';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=16';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
