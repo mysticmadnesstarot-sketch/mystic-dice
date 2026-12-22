@@ -1,6 +1,5 @@
 import random,math
 W,H=820,1000
-from trolls import troll
 def trunk(x,w,top_dx,fill,base,flare=1.0,op=1,streak=None):
     amp=(7+w*.22)*(1 if x<410 else -1)
     off=lambda y:amp*(1-math.cos((y-500)/105))*.5
@@ -35,19 +34,36 @@ def place(body,x,g,h,fill,line,dirn,op=1,eye=None):
     paths,lines,ey=body
     o+=f'<path d="{paths}" fill="{fill}"/>'
     o+=f'<path d="{lines}" fill="none" stroke="{line}" stroke-width=".0085" stroke-linecap="round"/>'
-    if eye and ey:o+=f'<path d="M{ey[0]-.022} {ey[1]}q.022 -.02 .044 0q-.022 .012 -.044 0Z" fill="{eye}"/>'
+    if eye and body in (ELDER,MAIDEN):
+        face,brow,(ex,ey_),r,nostril,mouth,tusk,ear=(FE if body is ELDER else FM)
+        o+=f'<path d="{ear}" fill="{line}" stroke="{fill}" stroke-width=".008"/>'
+        o+=f'<path d="{face}" fill="{line}"/>'
+        o+=f'<circle cx="{ex}" cy="{ey_}" r="{r*1.7}" fill="{fill}"/><circle cx="{ex}" cy="{ey_}" r="{r}" fill="#f0d488"/><circle cx="{ex+r*.3}" cy="{ey_}" r="{r*.45}" fill="{fill}"/><circle cx="{ex+r*.1}" cy="{ey_-r*.35}" r="{r*.2}" fill="#fffbe9"/>'
+        o+=f'<path d="{brow}" fill="none" stroke="{fill}" stroke-width=".026" stroke-linecap="round"/>'
+        o+=f'<path d="{nostril}{mouth}" fill="none" stroke="{fill}" stroke-width=".013" stroke-linecap="round"/>'
+        o+=f'<path d="{tusk}" fill="#f4eed5"/>'
+        nose=('M.29 -.805C.33 -.80 .36 -.775 .39 -.755C.47 -.735 .50 -.685 .475 -.655C.45 -.625 .39 -.635 .35 -.675C.32 -.705 .30 -.745 .29 -.775Z' if body is ELDER
+              else 'M.185 -.86C.21 -.855 .235 -.835 .25 -.82C.30 -.805 .318 -.775 .302 -.757C.285 -.74 .247 -.748 .225 -.775C.207 -.795 .19 -.82 .185 -.84Z')
+        o+=f'<path d="{nose}" fill="{line}" stroke="{fill}" stroke-width=".011" stroke-linejoin="round"/>'
+    elif eye and ey:o+=f'<path d="M{ey[0]-.022} {ey[1]}q.022 -.02 .044 0q-.022 .012 -.044 0Z" fill="{eye}"/>'
     return o+'</g>'
+FE=('M.17 -.84C.22 -.90 .30 -.88 .32 -.83C.36 -.81 .37 -.77 .37 -.73C.39 -.66 .39 -.60 .31 -.60C.23 -.58 .16 -.63 .15 -.72C.14 -.77 .15 -.81 .17 -.84Z',
+    'M.16 -.815Q.24 -.875 .325 -.815',(.235,-.775),.027,'','M.20 -.665Q.28 -.605 .375 -.645q.014 -.012 .008 -.028',
+    'M.275 -.632L.287 -.680L.310 -.630Z','M.17 -.77C.08 -.83 -.01 -.85 -.09 -.93C-.05 -.80 .05 -.71 .16 -.71Z')
+FM=('M.07 -.93C.14 -.96 .21 -.91 .22 -.85C.24 -.80 .25 -.76 .24 -.72C.24 -.68 .18 -.68 .12 -.69C.06 -.72 .04 -.84 .07 -.93Z',
+    'M.09 -.875Q.14 -.91 .20 -.875',(.14,-.838),.021,'','M.13 -.735Q.18 -.705 .232 -.728',
+    'M.175 -.720L.182 -.750L.198 -.719Z','M.09 -.82C.02 -.87 -.06 -.89 -.13 -.96C-.10 -.83 -.02 -.77 .09 -.77Z')
 ELDER=(  # hunched old troll, long nose, flowing beard and moss cloak
  'M-.46 0C-.40 -.10 -.47 -.24 -.45 -.40C-.43 -.62 -.30 -.80 -.10 -.86C.00 -.90 .06 -.96 .16 -.95'
- 'C.24 -.94 .29 -.90 .31 -.84C.36 -.82 .40 -.78 .42 -.72C.46 -.62 .56 -.60 .55 -.53C.54 -.47 .46 -.47 .43 -.52'
- 'C.41 -.56 .38 -.60 .31 -.63C.33 -.50 .42 -.42 .36 -.30C.31 -.21 .34 -.13 .42 -.10C.30 -.07 .24 -.14 .23 -.22'
+ 'C.24 -.94 .29 -.90 .31 -.84C.35 -.82 .37 -.78 .37 -.73'
+ 'C.39 -.67 .39 -.61 .31 -.60C.33 -.50 .42 -.42 .36 -.30C.31 -.21 .34 -.13 .42 -.10C.30 -.07 .24 -.14 .23 -.22'
  'C.20 -.14 .24 -.05 .34 0L.14 0C.11 -.05 .10 -.10 .11 -.16C.06 -.09 .02 -.04 .05 0L-.14 0C-.12 -.05 -.14 -.10 -.18 -.13C-.22 -.06 -.32 -.01 -.46 0Z',
  'M.14 -.90C-.02 -.88 -.10 -.76 -.24 -.73C-.36 -.70 -.38 -.60 -.33 -.57M.20 -.87C.08 -.80 .08 -.68 -.06 -.62C-.20 -.55 -.18 -.40 -.30 -.34C-.38 -.29 -.36 -.21 -.31 -.20'
  'M.27 -.66C.18 -.54 .30 -.44 .22 -.33C.17 -.26 .19 -.20 .23 -.22M.22 -.64C.08 -.52 .18 -.40 .06 -.28C-.01 -.20 .00 -.12 .05 -.11M-.40 -.38C-.30 -.46 -.24 -.30 -.30 -.14'
  'M.24 -.82C.27 -.85 .31 -.84 .33 -.81',(.285,-.785))
 MAIDEN=(  # tall slender troll, long whiplash hair, tail
  'M-.20 0C-.14 -.14 -.18 -.30 -.14 -.46C-.34 -.40 -.48 -.52 -.40 -.62C-.36 -.55 -.26 -.56 -.19 -.66C-.24 -.82 -.10 -.99 .06 -.98C.16 -.98 .22 -.92 .22 -.85'
- 'C.25 -.80 .33 -.78 .32 -.73C.31 -.69 .24 -.70 .20 -.74C.18 -.70 .14 -.68 .10 -.68C.12 -.60 .18 -.56 .20 -.46C.22 -.36 .30 -.34 .36 -.36C.34 -.29 .24 -.28 .17 -.36'
+ 'C.24 -.80 .25 -.76 .24 -.72C.24 -.69 .22 -.70 .20 -.71C.18 -.70 .14 -.68 .10 -.68C.12 -.60 .18 -.56 .20 -.46C.22 -.36 .30 -.34 .36 -.36C.34 -.29 .24 -.28 .17 -.36'
  'C.13 -.24 .16 -.12 .26 0L.07 0C.04 -.08 .03 -.14 .02 -.20C.00 -.12 -.02 -.06 .00 0Z',
  'M.08 -.94C-.10 -.92 -.04 -.74 -.18 -.66C-.28 -.60 -.34 -.60 -.37 -.57M.14 -.90C.00 -.82 .10 -.70 -.04 -.58C-.14 -.49 -.04 -.34 -.11 -.20M.04 -.66C.10 -.52 .02 -.40 .10 -.24',(.15,-.82))
 SMALL=(  # round young troll with tousled curls
@@ -67,20 +83,19 @@ for x,w in((372,7),(340,9)):
     s.append(pair(x,w,0,'#b9c3ae',812,.5,.75))
 for x,w in((300,14),(264,9)):
     s.append(pair(x,w,0,'#94a896',838,.7,.9))
-s.append(troll(456,836,72,'#7f9a72',beard='#eee6cc',pose='hold',dirn=-1,fade=.5))
-s.append(troll(352,832,56,'#a9633f',cap='#9c3f35',dirn=1,fade=.55,nose='long'))
+s.append(place(ELDER,452,834,66,'#728b7a','#b7c2ad',-1))
+s.append(place(SMALL,356,830,42,'#7d9584','#bdc7b2',1))
 s.append('<ellipse cx="410" cy="835" rx="300" ry="62" fill="#f1ead2" opacity=".75" filter="url(#b)"/>')
 # middle distance
-s.append(troll(494,886,134,'#6f9b86',hair='#b4573a',dirn=-1,fade=.18,nose='long'))
-s.append(place(FOX,404,892,58,'#b4653a','#f1e8cf',1,1,'#14282a'))
+s.append(place(MAIDEN,486,884,138,'#59756a','#93a999',-1,1,'#e6c87a'))
+s.append(place(FOX,372,890,56,'#647e70','#a5b7a4',1))
 for x,w in((232,26),):
     s.append(pair(x,w,0,'#5f7a6e',890,.9,1,'#8ea393'))
-s.append(troll(322,904,136,'#a9633f',cap='#d9ccaa',pose='hold',dirn=1,fade=.18))
+s.append(place(ELDER,250,915,172,'#486459','#8aa291',1,1,'#e6c87a'))
 s.append('<ellipse cx="430" cy="910" rx="330" ry="55" fill="#ebe5cd" opacity=".62" filter="url(#b)"/>')
 # near
-s.append(troll(272,974,196,'#b0603c',hair='#c8472f',beard=None,pose='wave',dirn=1))
-s.append(place(BEAR,410,976,74,'#6b4a35','#c9a27a',-1,1,'#f6e7ae'))
-s.append(troll(546,974,220,'#8d9a63',beard='#e9e0c4',crown=True,pose='point',dirn=-1,hair='#e9e0c4'))
+s.append(place(BEAR,372,962,96,'#2a4540','#5c7a6c',-1,1,'#e6c87a'))
+s.append(place(ELDER,658,972,300,'#213a37','#587668',-1,1,'#e6c87a'))
 for x,w in((135,45),):
     s.append(pair(x,w,0,'#1d3635',978,1,1,'#4c6a60'))
 s.append('<ellipse cx="410" cy="985" rx="340" ry="48" fill="#dcd9c2" opacity=".55" filter="url(#b)"/>')
