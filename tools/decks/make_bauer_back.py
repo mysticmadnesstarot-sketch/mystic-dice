@@ -10,7 +10,7 @@ def trunk(x,w,top_dx,fill,base,flare=1.0,op=1,streak=None):
     d+=(f' C{x-w+b:.0f} {base-40} {x-w*(1+.25*flare)+b:.0f} {base-18} {x-w*(1+1.1*flare)+b:.0f} {base+8}'
         f' L{x+w*(1+1.1*flare)+b:.0f} {base+8}C{x+w*(1+.25*flare)+b:.0f} {base-18} {x+w+b:.0f} {base-40} {x+w+b:.0f} {base-90}')
     d+=' L'+' L'.join(f'{a:.1f} {c}' for a,c in R)+'Z'
-    s=f'<path d="{d}" fill="{fill}" opacity="{op}" stroke="#1c1710" stroke-width="1.6" stroke-opacity=".6"/>'
+    s=f'<path d="{d}" fill="{fill}" opacity="{op}" stroke="#10201c" stroke-width="1.6" stroke-opacity=".6"/>'
     if streak:
         for f,ph in((-.35,0),(.4,90)):
             pts=' L'.join(f'{x+f*w+off(y)+w*.09*math.sin((y+ph)/34):.1f} {y}' for y in ys)
@@ -32,7 +32,7 @@ def tufts(cx,y0,y1,spread,col,seed,n):
 def place(body,x,g,h,fill,line,dirn,op=1,eye=None):
     o=f'<g transform="translate({x} {g}) scale({dirn*h} {h})" opacity="{op}">'
     paths,lines,ey=body
-    o+=f'<path d="{paths}" fill="none" stroke="#1c1710" stroke-width="{4.4/h:.4f}" stroke-opacity=".75" stroke-linejoin="round"/>'
+    o+=f'<path d="{paths}" fill="none" stroke="#10201c" stroke-width="{4.4/h:.4f}" stroke-opacity=".75" stroke-linejoin="round"/>'
     o+=f'<path d="{paths}" fill="{fill}"/>'
     if body in (ELDER,MAIDEN):o+=f'<path d="{lines}" fill="none" stroke="{line}" stroke-width="{1.5/h:.4f}" stroke-linecap="round" opacity=".45"/>'
     if body is ELDER:
@@ -83,6 +83,14 @@ for x,w in((372,7),(340,9)):
     s.append(pair(x,w,0,'#b9c3ae',812,.5,.75))
 for x,w in((300,14),(264,9)):
     s.append(pair(x,w,0,'#94a896',838,.7,.9))
+def humm(cx,cy,rw,rh,fill,op):
+    d=f'M{cx-rw} {cy+rh*.5}C{cx-rw} {cy-rh*.5} {cx-rw*.45} {cy-rh} {cx+rw*.05} {cy-rh*.95}C{cx+rw*.7} {cy-rh*.85} {cx+rw*1.05} {cy-rh*.2} {cx+rw} {cy+rh*.5}Z'
+    edge=f'M{cx-rw*.66} {cy-rh*.38}q{rw*.12} {rh*.3} {rw*.26} {rh*.08}q{rw*.1} {rh*.34} {rw*.26} {rh*.1}q{rw*.08} {rh*.22} {rw*.2} {-rh*.02}'
+    return f'<g opacity="{op}"><path d="{d}" fill="{fill}" stroke="#10201c" stroke-width="1.6" stroke-opacity=".6"/><path d="{edge}" fill="none" stroke="#10201c" stroke-width="1.3" stroke-opacity=".45" stroke-linecap="round"/></g>'
+for cx,cy,rw,rh in((330,790,62,34),(462,778,70,40),(398,808,58,30),(540,806,66,38),(268,812,70,40)):
+    s.append(humm(cx,cy,rw,rh,'#93a891',.95))
+for cx,cy,rw,rh in((308,845,76,38),(500,842,84,42),(590,862,80,46),(222,866,82,48),(405,862,70,30)):
+    s.append(humm(cx,cy,rw,rh,'#728c79',1))
 s.append(place(ELDER,452,834,66,'#728b7a','#b7c2ad',-1))
 s.append(place(SMALL,356,830,42,'#7d9584','#bdc7b2',1))
 s.append('<ellipse cx="410" cy="835" rx="300" ry="62" fill="#aebda6" opacity=".75" filter="url(#b)"/>')
@@ -94,7 +102,7 @@ for x,w in((232,26),):
 s.append(place(ELDER,250,915,172,'#486459','#8aa291',1,1,'#e6c87a'))
 s.append('<ellipse cx="430" cy="910" rx="330" ry="55" fill="#98ab98" opacity=".62" filter="url(#b)"/>')
 # near
-s.append('<path d="M60 1000V948C130 912 190 952 262 944C330 934 372 966 450 952C540 934 600 968 668 946C720 930 770 944 800 930V1000Z" fill="#8b7b57" stroke="#1c1710" stroke-width="1.6" stroke-opacity=".55"/>')
+s.append('<path d="M60 1000V948C130 912 190 952 262 944C330 934 372 966 450 952C540 934 600 968 668 946C720 930 770 944 800 930V1000Z" fill="#587263" stroke="#10201c" stroke-width="1.6" stroke-opacity=".55"/>')
 s.append(place(BEAR,372,962,96,'#2a4540','#5c7a6c',-1,1,'#e6c87a'))
 s.append(place(ELDER,658,972,300,'#213a37','#587668',-1,1,'#e6c87a'))
 for x,w in((135,45),):
@@ -109,7 +117,11 @@ s.append('<path d="M-10 1010V930C40 940 60 975 110 968C150 962 170 990 230 992C3
 for x,y,k in((452,596,.62),(366,652,.32)):
     s.append(f'<path transform="translate({x} {y}) scale({k})" d="M-52 -20C-30 -26 -14 -14 -3 -3C6 -20 24 -30 56 -30C36 -22 24 -12 14 2C20 6 28 8 34 8C24 14 10 14 2 10C-6 12 -12 14 -20 12C-12 6 -10 2 -9 -1C-18 -12 -32 -18 -52 -20Z" fill="#3d5c55"/>')
 for mx,my in((180,948),(250,955),(318,952),(430,962),(520,950),(600,960),(690,950)):
-    s.append(f'<path d="M{mx-22} {my+6}q6 -12 14 -3q6 -14 16 -2q8 -10 14 4" fill="none" stroke="#4f4632" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>')
+    s.append(f'<path d="M{mx-22} {my+6}q6 -12 14 -3q6 -14 16 -2q8 -10 14 4" fill="none" stroke="#2b4236" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>')
+random.seed(4)
+for i in range(46):
+    x=random.uniform(70,750);y=random.uniform(560,960)
+    s.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{random.choice((1.1,1.4,1.9))}" fill="#eef1dc" opacity="{random.uniform(.35,.8):.2f}"/>')
 half=''.join(s)
 curl=('<path d="M36 190C36 120 30 66 40 46C56 32 110 36 180 36M36 118C50 104 56 90 48 80C40 72 30 84 40 90M108 36C94 50 80 56 70 48C62 40 74 30 80 40" fill="none" stroke="#b8a165" stroke-width="3" stroke-linecap="round"/>'
       '<circle cx="36" cy="200" r="4" fill="#b8a165"/><circle cx="190" cy="36" r="4" fill="#b8a165"/>')
@@ -125,6 +137,7 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 <g clip-path="url(#win)"><g transform="translate(410 500) scale(.89) translate(-410 -500)">
 <rect width="{W}" height="{H}" fill="url(#sky)"/><ellipse cx="410" cy="500" rx="180" ry="460" fill="url(#glow)"/>
 <use xlink:href="#half"/><use xlink:href="#half" transform="rotate(180 410 500)"/></g></g>
+<g fill="none" stroke="#b8a165"><circle cx="410" cy="500" r="40" fill="#e9ecd2" stroke-width="3"/><circle cx="410" cy="500" r="50" stroke-width="1.5"/><path d="M410 468Q414 496 442 500Q414 504 410 532Q406 504 378 500Q406 496 410 468Z" fill="#234039" stroke="none"/></g>
 <rect x="60" y="66" width="700" height="868" rx="30" fill="none" stroke="#d9d3b4" stroke-width="3"/>
 <rect x="50" y="56" width="720" height="888" rx="38" fill="none" stroke="#b8a165" stroke-width="2"/>
 <rect x="16" y="16" width="{W-32}" height="{H-32}" rx="30" fill="none" stroke="#b8a165" stroke-width="3"/>
@@ -132,13 +145,3 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 </svg>'''
 open('public/cards/decks/bauer-folklore/back-vector-emblem.svg','w').write(svg)
 
-PAL={'#3d544f':'#3f525c','#6f887c':'#71868a','#aab8a0':'#b3bcae','#eeeacb':'#f1e8c6','#d3d8b6':'#d5d6c0','#c4ccaa':'#c3c6b4',
-'#aebda6':'#b9ab80','#98ab98':'#b69a5e','#7e9486':'#a2844a','#b9c3ae':'#a9b4ab','#94a896':'#83959a','#5f7a6e':'#566a74','#8ea393':'#93a3a6',
-'#728b7a':'#6c7f82','#7d9584':'#7a8c8b','#59756a':'#4a5c60','#647e70':'#b5683a','#486459':'#384a4c','#8aa291':'#a9b09c',
-'#1d3635':'#3a2e22','#4c6a60':'#8d7652','#2a4540':'#2f2620','#5c7a6c':'#8a7350','#213a37':'#26302f','#587668':'#8f9786',
-'#27423d':'#2b3534','#5f7d6e':'#8f9786','#0f2224':'#1f1a15','#2d4a46':'#57462f','#3d5c55':'#33444c','#142a29':'#1b262a','#0b1a1b':'#14100c','#93a999':'#aab6ad','#a5b7a4':'#e0a064','#b7c2ad':'#c6ccbc','#bdc7b2':'#ccd0be','#2b4743':'#33444c','#d9d3b4':'#e6d6a8','#8b7b57':'#a2844a','#4f4632':'#5c4a28'}
-# moss bank first so the generic map doesn't touch it
-t=open('public/cards/decks/bauer-folklore/back-vector-emblem.svg').read()
-import re
-t=re.sub('#[0-9a-fA-F]{6}',lambda m:PAL.get(m.group(0),m.group(0)),t)
-open('public/cards/decks/bauer-folklore/back-vector-emblem.svg','w').write(t)
