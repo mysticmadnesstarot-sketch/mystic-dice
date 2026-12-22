@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-22) — All 50 Aesop story openings polished into miniature fables; historical sentences and reading meanings unchanged, near-identical length; SEO and source rows synchronized.
 - done (ChatGPT 12-22) — All 50 Aesop contexts revised story-first, cultural history retained; source rows/meaning JSON and card SEO pages synchronized, no art or reading changes, dev only.
 - done (ChatGPT 12-22) — Original Aesop fox-and-grapes vector emblem, two inks on dark green, independently composed for relief-print look; rendered and inspected, preview only.
 - done (ChatGPT 12-22) — Aesop hand-authored vector relief-print back, flat spot colors and carved lines; SVG source and runtime WebP rendered and inspected; preview only.
