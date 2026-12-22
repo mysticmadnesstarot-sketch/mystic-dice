@@ -877,7 +877,8 @@ export class DeckPhysicsSim {
    */
   chooseTableLandingSpot({ isJumper = false, indexOffset = 0, biasX = 0, biasY = 0 } = {}) {
     const { halfW, minY: boundMinY, maxY: boundMaxY, isPortrait, deckHomeY } = this.bounds;
-    const count = this.model.tableIds.length + this.model.jumperAirIds.length + indexOffset;
+    // cards laid by decks resting beside this one count too, so new cards don't land on them
+    const count = this.model.tableIds.length + this.model.jumperAirIds.length + indexOffset + (this.restingCards || 0);
     const padX = CARD_W * 0.68;
     const padY = CARD_H * 0.54;
 

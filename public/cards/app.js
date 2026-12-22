@@ -4,10 +4,10 @@ import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=60';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=79';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=80';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=86';
-import { DeckGestureController } from './input/gesture-controller.js?v=89';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=87';
+import { DeckGestureController } from './input/gesture-controller.js?v=90';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=142';
@@ -58,6 +58,8 @@ async function initTarotCards() {
   const btnGather = document.getElementById('btn-gather');
   const labelFabGather = document.getElementById('label-fab-gather');
   const btnReset = document.getElementById('btn-reset');
+  const btnGatherAll = document.getElementById('btn-gather-all');
+  let restingSettleUntil = 0; // resting decks are only stepped while their cards fly home
   const btnSettings = document.getElementById('btn-settings');
   const btnSettingsClose = document.getElementById('btn-settings-close');
   const settingsPopover = document.getElementById('settings-popover');
@@ -1123,6 +1125,7 @@ async function initTarotCards() {
       for (const i of d.sim.spreadAssignments.keys()) taken.add(i);
     }
     sim.reservedSlots = taken;
+    sim.restingCards = [...parked.values()].reduce((n, d) => n + d.model.tableIds.length, 0);
   }
 
   // Touching a resting deck makes it the one in use at once, so that same touch can pull a card.
@@ -1646,6 +1649,19 @@ async function initTarotCards() {
       updateHud();
     },
 
+    // Every deck takes back its own cards; nothing is mixed between decks or reordered.
+    gatherAll() {
+      actions.gatherCards();
+      for (const d of parked.values()) {
+        d.model.gatherAllToDeck();
+        d.sim.syncSpreadAssignments();
+      }
+      restingSettleUntil = performance.now() + 1400;
+      syncResting();
+      resetReadingView();
+      updateHud();
+    },
+
     resetDeck() {
       model.resetDeck();
       sim.resetBodies();
@@ -1691,7 +1707,7 @@ async function initTarotCards() {
   const GUIDE_GATED = ['beginDeckMove', 'moveDeck', 'endDeckMove', 'onDeckDrawerDragMove', 'onDeckDrawerDragEnd', 'selectSpread',
     'setViewMode', 'enterInHandFromRub', 'inspectCard', 'flipInspectedCard', 'gentleShuffle', 'bridgeShuffle', 'aggressiveShuffle',
     'organicJumper', 'throwTopCard', 'cutAtIndex', 'cutOrRejoin', 'toggleFan', 'drawTopCard', 'pickCardFromFan', 'flipCard',
-    'rotateCard', 'returnCardToDeck', 'gatherCards', 'resetDeck'];
+    'rotateCard', 'returnCardToDeck', 'gatherCards', 'gatherAll', 'resetDeck'];
   const SHUFFLES = ['gentleShuffle', 'bridgeShuffle', 'aggressiveShuffle', 'organicJumper'];
   function guideAllows(name, args) {
     const a0 = args[0];
@@ -2617,6 +2633,7 @@ async function initTarotCards() {
   btnCut.addEventListener('click', runTrayAction(() => actions.cutOrRejoin(0.5)));
   btnFan.addEventListener('click', runTrayAction(() => actions.toggleFan()));
   btnReset.addEventListener('click', runTrayAction(() => actions.resetDeck()));
+  btnGatherAll.addEventListener('click', runTrayAction(() => actions.gatherAll()));
 
   btnSound.addEventListener('click', () => {
     const on = audio.toggle();
@@ -3788,6 +3805,8 @@ async function initTarotCards() {
     sim.step(dt);
     renderer.stepCamera(dt);
     updateDeckGlow();
+    btnGatherAll.hidden = !(MIXED && parked.size > 0);
+    if (now < restingSettleUntil) for (const d of parked.values()) d.sim.step(Math.min(dt, 1 / 30));
     renderer.render();
     updateDesktopCardControls();
 

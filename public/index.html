@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=93" />
-    <link rel="stylesheet" href="/table/table.css?v=136" />
+    <link rel="stylesheet" href="/table/table.css?v=137" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -607,7 +607,13 @@
         </div>
 
         <div class="fab-slot fab-slot-corner" id="fab-slot-gather">
-          <div class="fab-tray" id="tray-gather" hidden role="menu" aria-label="Deck reset option">
+          <div class="fab-tray" id="tray-gather" hidden role="menu" aria-label="Gather and reset options">
+            <button type="button" class="tray-item subtle" id="btn-gather-all" role="menuitem" title="Every deck takes back its own cards" hidden>
+              <span class="tray-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5 12 12l8-4.5L12 3Z" /><path d="m4 12 8 4.5 8-4.5" /><path d="m4 16.5 8 4.5 8-4.5" /></svg>
+              </span>
+              <span class="tray-label">Gather all</span>
+            </button>
             <button type="button" class="tray-item subtle" id="btn-reset" role="menuitem" title="Reassemble full deck (R)">
               <span class="tray-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
@@ -651,7 +657,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=207"></script>
+    <script type="module" src="/cards/app.js?v=209"></script>
     <script src="/track.js" defer></script>
   </body>
 </html>
