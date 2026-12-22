@@ -19,6 +19,19 @@ This extends the existing [unified table](SPEC-unified-table.md), [mixed-deck mi
 - Keep card backs rotationally reversible (180 degrees), recognizable in the small drawer and legible on the tabletop. Preserve historic backs where available; otherwise identify modern artwork as such, never as a surviving historical artifact. Retain old asset URLs; use a new versioned image and update manifest, catalogs and importer cache versions. New backs are not Pinterest content.
 - Work one deck at a time; Aesop is the first illustrated-back pilot. Prefer editable, hand-authored SVG vector ink-block illustration for the shared workflow (including Claude): flat limited spot colors, strong silhouette, tapered carved marks, flowing lines, no paper texture required. Keep vector source beside compact runtime WebP; no image-generation dependency. Design original compositions for that medium rather than attempting to replicate a generated illustration; select fewer subjects and favor elegant positive/negative space over crowded scenes. Apply the direction to future original backs; revisiting others is subject to owner review, rights and credit budget.
 
+### Card back process: interpret the deck, don't template it (Matthew, 12-22)
+
+The Among Gnomes & Trolls back is the worked example. Repeat the process, not its layout.
+
+1. Look through the whole deck for recurring places, creatures, color and linework.
+2. Choose one or two anchor cards and take atmosphere and palette from the real artwork.
+3. Choose one idea for this deck (Bauer: what is hiding in the forest?) and let it decide the layout. Keep the deck's own medium: an engraving should look carved, a woodblock print should look printed.
+4. Tell Matthew the concept in words and wait for his go-ahead before drawing.
+5. The illustration is primary. Any emblem or frame supports it, at a similar level of detail.
+6. Always 180° reversible and legible at small card size. Iterate on a render before wiring it in.
+
+What Matthew steered toward on Bauer: mood and depth over character detail, silhouettes rather than cartoon faces, fine gold linework sitting directly on the art (no solid disc behind it). If the deck needs real figure drawing, hand-coded vector is weak at it; an image tool may draw the art.
+
 ### Card context writing standard (Matthew, 12-21)
 - The opening context is a tiny cultural lesson, not a caption or a generic symbolic association. Explain why this image, motif, gesture or story mattered in its own culture/time and how that understanding naturally leads to the modern oracle reading. Use a concrete, memorable cultural fact specific to the artwork.
 - Assume curiosity, not prior knowledge: introduce unfamiliar people, deities, practices and objects with a short inline appositive (e.g. “Inari, the Japanese deity associated with rice and prosperity, …”). Explain their cultural role, not merely their category. Avoid unexplained terms or encyclopedia-style tangents.
