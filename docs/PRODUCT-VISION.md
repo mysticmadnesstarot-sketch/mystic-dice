@@ -32,6 +32,8 @@ The Among Gnomes & Trolls back is the worked example. Repeat the process, not it
 
 What Matthew steered toward on Bauer: mood and depth over character detail, silhouettes rather than cartoon faces, fine gold linework sitting directly on the art (no solid disc behind it). If the deck needs real figure drawing, hand-coded vector is weak at it; an image tool may draw the art.
 
+**House style for new card backs (Matthew, 12-22):** minimal, icon-style layered silhouettes, like cut paper or a photographed silhouette. Few, big shapes; a small flat palette drawn from the deck (the moon deck keeps red as a key color); depth from overlap. No outlines or interior detail. Branches, needles, wingtips and foam end in sharp points, never rounded ends. A gradient is acceptable only if quiet and tasteful. The approved Bauer back predates this rule and stays.
+
 ### Card context writing standard (Matthew, 12-21)
 - The opening context is a tiny cultural lesson, not a caption or a generic symbolic association. Explain why this image, motif, gesture or story mattered in its own culture/time and how that understanding naturally leads to the modern oracle reading. Use a concrete, memorable cultural fact specific to the artwork.
 - Assume curiosity, not prior knowledge: introduce unfamiliar people, deities, practices and objects with a short inline appositive (e.g. “Inari, the Japanese deity associated with rice and prosperity, …”). Explain their cultural role, not merely their category. Avoid unexplained terms or encyclopedia-style tangents.
