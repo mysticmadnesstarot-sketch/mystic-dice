@@ -1125,6 +1125,42 @@ async function initTarotCards() {
     sim.reservedSlots = taken;
   }
 
+  // Touching a resting deck makes it the one in use at once, so that same touch can pull a card.
+  function activateParked(id) {
+    const back = parked.get(id);
+    if (deckOnTable) {
+      const h = sim.getDeckHome();
+      parkLiveDeck();
+      tableTools.push({ id: activeDeckId, x: h.x, y: h.y });
+    }
+    parked.delete(id);
+    tableTools = tableTools.filter((t) => t.id !== id);
+    deckManifest = back.manifest;
+    activeDeckId = id;
+    deckOnTable = true;
+    if (deckSelect) deckSelect.value = id;
+    saveTableState(id);
+    setCardSize(deckManifest.dimensionsMm);
+    model = back.model;
+    sim = back.sim;
+    adoptSpread();
+    syncResting();
+    renderer.setDeck(model, sim);
+    renderer.setDeckVisible(true);
+    gestures.setDeck(model, sim);
+    Object.assign(window.__CARD_ENGINE__, { manifest: deckManifest, model, sim });
+    syncProps();
+    saveTools();
+    updateHud();
+  }
+  // A deck that rested while the spread changed uses the new one from here on, without moving laid cards.
+  function adoptSpread() {
+    sim.setReducedMotion(reducedMotion);
+    if ((sim.activeSpread?.id || 'free') === activeSpreadId) return;
+    sim.setActiveSpread(null);
+    sim.activeSpread = activeSpreadId === 'free' ? null : getSpreadById(activeSpreadId);
+  }
+
   async function switchDeck(deckId, { dropPoint = null, tablePoint = null, trackDrawer = false } = {}) {
     const wasHidden = !deckOnTable;
     if (deckId === activeDeckId && deckOnTable) {
@@ -1151,13 +1187,8 @@ async function initTarotCards() {
       model = back ? back.model : new DeckModel(deckManifest);
       sim = back ? back.sim : new DeckPhysicsSim(model);
       sim.setReducedMotion(reducedMotion);
-      if (!back && activeSpreadId !== 'free') {
-        sim.setActiveSpread(getSpreadById(activeSpreadId));
-      } else if (back && (sim.activeSpread?.id || 'free') !== activeSpreadId) {
-        // The spread changed while this deck rested: use it from here on without moving laid cards.
-        sim.setActiveSpread(null);
-        sim.activeSpread = activeSpreadId === 'free' ? null : getSpreadById(activeSpreadId);
-      }
+      if (back) adoptSpread();
+      else if (activeSpreadId !== 'free') sim.setActiveSpread(getSpreadById(activeSpreadId));
       syncResting();
       if (wasInHand) sim.setViewMode('in-hand');
 
@@ -2274,7 +2305,7 @@ async function initTarotCards() {
           if (!d || !pt) continue;
           for (const id of d.model.tableIds) {
             const b = d.sim.bodies.get(id);
-            if (b && Math.abs(pt.x - b.x) <= d.sim.cardW * 0.5 && Math.abs(pt.y - b.y) <= d.sim.cardH * 0.5) return { t, pt, card: true };
+            if (b && Math.abs(pt.x - b.x) <= d.sim.cardW * 0.5 && Math.abs(pt.y - b.y) <= d.sim.cardH * 0.5) return { t, pt };
           }
         }
       }
@@ -2287,7 +2318,7 @@ async function initTarotCards() {
       return null;
     };
     const beginMove = () => {
-      if (!press || press.moving || press.card) return;
+      if (!press || press.moving) return;
       press.moving = true;
       press.t.lift = 0.42;
       audio.playWoodSet(false);
@@ -2300,8 +2331,13 @@ async function initTarotCards() {
       if (e.target !== canvasEl || !e.isPrimary) return;
       const hit = hitProp(e.clientX, e.clientY);
       if (!hit) return;
+      if (parked.has(hit.t.id)) {
+        // switch first and let the touch through to the card gestures
+        activateParked(hit.t.id);
+        return;
+      }
       e.stopPropagation();
-      press = { card: hit.card, t: hit.t, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: hit.pt.x - hit.t.x, oy: hit.pt.y - hit.t.y, moving: false, timer: setTimeout(beginMove, 300) };
+      press = { t: hit.t, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: hit.pt.x - hit.t.x, oy: hit.pt.y - hit.t.y, moving: false, timer: setTimeout(beginMove, 300) };
     }, true);
     window.addEventListener('pointermove', (e) => {
       if (!press || e.pointerId !== press.pid) return;
