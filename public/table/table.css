@@ -513,7 +513,7 @@
 .cubby-tool.is-box { border-radius: 5px; box-shadow: 0 3px 0 #3e2612, 0 5px 12px rgba(0, 0, 0, 0.6); }
 .cubby-tool img, .cubby-tool canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
 .drawer-item.cubby:active .cubby-tool { transform: translateY(-2px) scale(1.03); }
-.drawer-item.cubby.is-out .cubby-tool { opacity: 0; transform: scale(0.9); }
+.drawer-item.cubby.is-out .cubby-tool { opacity: 0; transform: scale(0.9); transition: none; }
 .drawer-item.cubby .drawer-item-title {
   font: 600 11px/1.15 Figtree, system-ui, sans-serif;
   color: #f4e7cf;

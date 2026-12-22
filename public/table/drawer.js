@@ -167,7 +167,9 @@ export class TableDrawerController {
     this.onTable = new Set(ids || []);
     if (this.previewTile && this.onTable.has(this.previewTile.dataset.deckId)) this._dismissPreview();
     for (const tile of this.shelfEl.querySelectorAll('.drawer-item')) {
-      const out = this.onTable.has(tile.dataset.deckId);
+      const id = tile.dataset.deckId;
+      if (this.placingId === id && this.onTable.has(id)) this.placingId = null;
+      const out = this.onTable.has(id) || this.placingId === id;
       tile.classList.toggle('is-out', out);
       tile.setAttribute('aria-label', `${tile.dataset.label}${out ? ', on the table' : ''}`);
     }
@@ -561,9 +563,24 @@ export class TableDrawerController {
     this.facePreview.hide();
   }
 
+  // Second tap: the fan vanishes at once (no fold back into the drawer) and the cubby is left empty.
+  _placeFromPreview(tile, item) {
+    tile.classList.remove('is-previewing');
+    tile.setAttribute('aria-expanded', 'false');
+    this.previewTile = null;
+    this.placingId = item.id; // stays empty while the deck loads
+    tile.classList.add('is-out');
+    (this.facePreview.remove || this.facePreview.hide).call(this.facePreview);
+    if (this.onPlaceDeck?.(item.id, { via: 'tap' }) === false) { // table is full
+      this.placingId = null;
+      tile.classList.remove('is-out');
+    }
+  }
+
   _activateItem(tile, item, tapY = null, tapX = null) {
     if (!this.isOpen) return;
     if (this.previewTile === tile) {
+      if (!this.onTable.has(item.id)) return this._placeFromPreview(tile, item);
       this._dismissPreview();
     } else if (!this.onTable.has(item.id)) {
       this._dismissPreview();

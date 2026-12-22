@@ -10,7 +10,7 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=87';
 import { DeckGestureController } from './input/gesture-controller.js?v=90';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=142';
+import { TableDrawerController } from '../table/drawer.js?v=143';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=143';
 
@@ -2098,7 +2098,7 @@ async function initTarotCards() {
       tableTools = [];
     } else if (tool.kind === 'deck' && parked.size + (deckOnTable ? 1 : 0) >= MAX_DECKS) {
       showToast('Three decks is the limit. Put one away first.', 2600);
-      return;
+      return false;
     }
     const at = tablePointFor(id, opts);
     if (window.mmTrack) window.mmTrack('drawer', id);
@@ -2135,9 +2135,9 @@ async function initTarotCards() {
       dropZoneEl: document.getElementById('drawer-drop-zone'),
       emptyPromptEl: document.getElementById('empty-table-prompt'),
       onPlaceTool: (id, opts) => {
-        if (guideLocksDrawer()) return;
+        if (guideLocksDrawer()) return false;
         if (isOut(id)) { putAwayTool(id); return; }
-        placeTool(id, opts && opts.via === 'drag' ? opts : null);
+        if (placeTool(id, opts && opts.via === 'drag' ? opts : null) === false) return false;
         showDrawerTipOnce();
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open.
         if (ONE_TOOL && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
