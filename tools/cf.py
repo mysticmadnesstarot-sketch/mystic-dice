@@ -9,15 +9,17 @@ SHIM = """const Netlify = { env: { get: (k) => ENV[k] } };
 const getStore = ({ name }) => {
   const P = name + ':', db = ENV.COUNTERS;
   const now = () => Math.floor(Date.now() / 1000);
-  // Only temporary counters move to D1. Email records remain in their existing store.
-  if (db && ['reading-limits', 'voice-usage', 'events'].includes(name)) {
+  // Counters and email records live in D1; older KV entries are still read.
+  // Email rows share the counters table, with a far-future expiry so they are never treated as expired.
+  const keep = ['emails', 'preview-emails'].includes(name), until = () => keep ? 253402300799 : now() + 3456000;
+  if (db && ['reading-limits', 'voice-usage', 'events', 'emails', 'preview-emails'].includes(name)) {
     const legacy = ENV.STORE;
     return {
       get: async k => {
         const v = await db.prepare('SELECT value FROM counters WHERE key = ? AND expires > ?').bind(P+k, now()).first('value');
         return v ?? (legacy ? await legacy.get(P+k) : null);
       },
-      set: async (k,v) => db.prepare('INSERT INTO counters (key,value,expires) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, expires=excluded.expires').bind(P+k,v,now()+3456000).run(),
+      set: async (k,v) => db.prepare('INSERT INTO counters (key,value,expires) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, expires=excluded.expires').bind(P+k,v,until()).run(),
       reserve: async (k,used,limit) => {
         const t = now();
         const row = await db.prepare('INSERT INTO counters (key,value,expires) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=CASE WHEN expires <= ? THEN excluded.value ELSE CAST(CAST(value AS INTEGER)+1 AS TEXT) END, expires=excluded.expires WHERE expires <= ? OR CAST(value AS INTEGER) < ? RETURNING value').bind(P+k,String(used+1),t+3456000,t,t,limit).first();

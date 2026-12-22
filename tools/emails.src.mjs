@@ -5,9 +5,12 @@ export default async (req) => {
   if (!want || got !== want) return new Response('Not found', { status: 404 });
   const store = getStore({ name: 'emails' }), rows = [['Email', 'Opted in to updates', 'Opted in at', 'First seen', 'Last seen', 'Photo readings']];
   let cursor;
+  const seen = new Set(); // an address can be in both D1 and the older KV store
   do {
     const page = await store.list(cursor);
     for (const k of page.keys) {
+      if (seen.has(k)) continue;
+      seen.add(k);
       try { const v = JSON.parse((await store.get(k)) || 'null'); if (v) rows.push([v.email, v.optin ? 'yes' : 'no', v.optinAt || '', v.first || '', v.last || '', v.photos || 0]); } catch {}
     }
     cursor = page.cursor;
