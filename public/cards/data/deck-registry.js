@@ -240,7 +240,7 @@ export const DECK_CATALOG = [
     fullName: "Aesop’s Fables · 1919",
     manifestUrl: `${DECKS_ROOT}aesop-fables/manifest.json`,
     baseUrl: `${DECKS_ROOT}aesop-fables/`,
-    thumbUrl: `${DECKS_ROOT}aesop-fables/back-motif.webp`,
+    thumbUrl: `${DECKS_ROOT}aesop-fables/back-illustrated.webp`,
     aspect: 72 / 100,
     edgeColor: '#d8c9a9',
   },
