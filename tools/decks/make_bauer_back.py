@@ -1,5 +1,6 @@
 import random,math
 W,H=820,1000
+from trolls import troll
 def trunk(x,w,top_dx,fill,base,flare=1.0,op=1,streak=None):
     amp=(7+w*.22)*(1 if x<410 else -1)
     off=lambda y:amp*(1-math.cos((y-500)/105))*.5
@@ -66,19 +67,20 @@ for x,w in((372,7),(340,9)):
     s.append(pair(x,w,0,'#b9c3ae',812,.5,.75))
 for x,w in((300,14),(264,9)):
     s.append(pair(x,w,0,'#94a896',838,.7,.9))
-s.append(place(ELDER,452,834,66,'#728b7a','#b7c2ad',-1))
-s.append(place(SMALL,356,830,42,'#7d9584','#bdc7b2',1))
+s.append(troll(456,836,72,'#7f9a72',beard='#eee6cc',pose='hold',dirn=-1,fade=.5))
+s.append(troll(352,832,56,'#a9633f',cap='#9c3f35',dirn=1,fade=.55,nose='long'))
 s.append('<ellipse cx="410" cy="835" rx="300" ry="62" fill="#f1ead2" opacity=".75" filter="url(#b)"/>')
 # middle distance
-s.append(place(MAIDEN,486,884,138,'#59756a','#93a999',-1,1,'#e6c87a'))
-s.append(place(FOX,372,890,56,'#647e70','#a5b7a4',1))
+s.append(troll(494,886,134,'#6f9b86',hair='#b4573a',dirn=-1,fade=.18,nose='long'))
+s.append(place(FOX,404,892,58,'#b4653a','#f1e8cf',1,1,'#14282a'))
 for x,w in((232,26),):
     s.append(pair(x,w,0,'#5f7a6e',890,.9,1,'#8ea393'))
-s.append(place(ELDER,250,915,172,'#486459','#8aa291',1,1,'#e6c87a'))
+s.append(troll(322,904,136,'#a9633f',cap='#d9ccaa',pose='hold',dirn=1,fade=.18))
 s.append('<ellipse cx="430" cy="910" rx="330" ry="55" fill="#ebe5cd" opacity=".62" filter="url(#b)"/>')
 # near
-s.append(place(BEAR,372,962,96,'#2a4540','#5c7a6c',-1,1,'#e6c87a'))
-s.append(place(ELDER,658,972,300,'#213a37','#587668',-1,1,'#e6c87a'))
+s.append(troll(272,974,196,'#b0603c',hair='#c8472f',beard=None,pose='wave',dirn=1))
+s.append(place(BEAR,410,976,74,'#6b4a35','#c9a27a',-1,1,'#f6e7ae'))
+s.append(troll(546,974,220,'#8d9a63',beard='#e9e0c4',crown=True,pose='point',dirn=-1,hair='#e9e0c4'))
 for x,w in((135,45),):
     s.append(pair(x,w,0,'#1d3635',978,1,1,'#4c6a60'))
 s.append('<ellipse cx="410" cy="985" rx="340" ry="48" fill="#dcd9c2" opacity=".55" filter="url(#b)"/>')
