@@ -34,8 +34,8 @@ def goose(x,y,k,rot,fl=1):
     body=('M104 -12L90 -14C86 -19 78 -19 73 -15C56 -10 40 -2 24 0C10 -4 -12 -6 -30 0C-44 2 -56 0 -70 -6L-62 4L-76 6L-60 10C-44 20 -16 22 6 16C24 12 44 4 72 -6C80 -6 86 -8 90 -10Z')
     near=('M-18 2C-24 -28 -40 -60 -74 -88C-72 -78 -70 -74 -66 -70L-88 -82C-80 -70 -74 -62 -68 -58L-90 -62C-78 -50 -66 -44 -58 -42L-76 -40C-62 -30 -48 -26 -40 -24C-34 -14 -22 -2 16 6Z')
     return (f'<g transform="translate({x} {y}) rotate({rot}) scale({fl*k} {k})" fill="{BK}">'
-            f'<path d="{far}" opacity=".72"/><path d="{body}"/><path d="{near}"/>'
-            '<path d="M-40 8C-28 15 -12 17 2 13C-12 9 -28 7 -40 8Z" fill="#f1e8d2"/></g>')
+            f'<path d="{far}"/><path d="{body}"/><path d="{near}"/>'
+            '</g>')
 def curl(x,y,s,fl,body,line):
     # one breaking crest with clawed foam, facing right
     o=f'<g transform="translate({x} {y}) scale({fl*s} {s})">'
@@ -73,6 +73,7 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 <circle cx="410" cy="500" r="178" fill="url(#moon)"/>
 <circle cx="410" cy="500" r="178" fill="none" stroke="#b5813c" stroke-width="2"/>
 <use xlink:href="#half"/><use xlink:href="#half" transform="rotate(180 410 500)"/>
+{seal}<g transform="rotate(180 410 500)">{seal}</g>
 </g>
 <rect x="34" y="34" width="752" height="932" rx="14" fill="none" stroke="{INK}" stroke-width="5"/>
 <rect x="24" y="24" width="772" height="952" rx="20" fill="none" stroke="{INK}" stroke-width="1.5"/>
