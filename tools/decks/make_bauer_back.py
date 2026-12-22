@@ -132,11 +132,13 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 </svg>'''
 open('public/cards/decks/bauer-folklore/back-vector-emblem.svg','w').write(svg)
 
-PAL={'#3d544f':'#4a4636','#6f887c':'#8a7f5e','#aab8a0':'#c9b583','#eeeacb':'#f0dfae','#d3d8b6':'#e0c68a','#c4ccaa':'#d2b97f',
-'#aebda6':'#c2ab7a','#98ab98':'#a8956a','#7e9486':'#8b7b57','#b9c3ae':'#bfa975','#94a896':'#9c8a62','#5f7a6e':'#6b5d43','#8ea393':'#b09c70',
-'#728b7a':'#8a7751','#7d9584':'#978359','#59756a':'#66583f','#647e70':'#8a5f3c','#486459':'#4f4632','#8aa291':'#b39d6e',
-'#1d3635':'#3b2f22','#4c6a60':'#8a7350','#2a4540':'#43301f','#5c7a6c':'#8f7048','#213a37':'#352d20','#587668':'#857250',
-'#27423d':'#3a3224','#5f7d6e':'#857250','#0f2224':'#231b12','#2d4a46':'#5a4a33','#3d5c55':'#4a3d29','#142a29':'#221d15','#0b1a1b':'#1a140d','#93a999':'#b8a477','#a5b7a4':'#c3a06c','#b7c2ad':'#cdb783','#bdc7b2':'#d0bb88','#2b4743':'#4a3d29','#d9d3b4':'#e6d6a8'}
+PAL={'#3d544f':'#3f525c','#6f887c':'#71868a','#aab8a0':'#b3bcae','#eeeacb':'#f1e8c6','#d3d8b6':'#d5d6c0','#c4ccaa':'#c3c6b4',
+'#aebda6':'#b9ab80','#98ab98':'#b69a5e','#7e9486':'#a2844a','#b9c3ae':'#a9b4ab','#94a896':'#83959a','#5f7a6e':'#566a74','#8ea393':'#93a3a6',
+'#728b7a':'#6c7f82','#7d9584':'#7a8c8b','#59756a':'#4a5c60','#647e70':'#b5683a','#486459':'#384a4c','#8aa291':'#a9b09c',
+'#1d3635':'#3a2e22','#4c6a60':'#8d7652','#2a4540':'#2f2620','#5c7a6c':'#8a7350','#213a37':'#26302f','#587668':'#8f9786',
+'#27423d':'#2b3534','#5f7d6e':'#8f9786','#0f2224':'#1f1a15','#2d4a46':'#57462f','#3d5c55':'#33444c','#142a29':'#1b262a','#0b1a1b':'#14100c','#93a999':'#aab6ad','#a5b7a4':'#e0a064','#b7c2ad':'#c6ccbc','#bdc7b2':'#ccd0be','#2b4743':'#33444c','#d9d3b4':'#e6d6a8','#8b7b57':'#a2844a','#4f4632':'#5c4a28'}
+# moss bank first so the generic map doesn't touch it
 t=open('public/cards/decks/bauer-folklore/back-vector-emblem.svg').read()
-for a,b in PAL.items():t=t.replace(a,b)
+import re
+t=re.sub('#[0-9a-fA-F]{6}',lambda m:PAL.get(m.group(0),m.group(0)),t)
 open('public/cards/decks/bauer-folklore/back-vector-emblem.svg','w').write(t)
