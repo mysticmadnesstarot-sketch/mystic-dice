@@ -3,7 +3,7 @@ import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=59';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=60';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=78';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=60';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=84';
@@ -1421,7 +1421,6 @@ async function initTarotCards() {
     },
 
     organicJumper(count = 1, intensity = 0.65) {
-      model.shuffleDeck({ allowReversals: true });
       const jumperIds = model.popOrganicJumpers(count);
       if (jumperIds.length > 0) {
         explainJumperOnce();
