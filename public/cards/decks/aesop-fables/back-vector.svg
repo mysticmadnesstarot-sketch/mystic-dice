@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 1000" width="720" height="1000">
+<title>Aesop's Fables — Fox and Grapes, Crow and Tortoise</title>
+<desc>Original Mystic Madness vector relief-print illustration. Two identical scenes rotated by 180 degrees. Flat spot colors, hand-shaped Bézier contours and carved ink lines, no paper texture.</desc>
+<defs>
+  <style>
+    .ink{fill:#252923}.paper{fill:#e9d8ad}.rust{fill:#b85336}.olive{fill:#767b46}.wine{fill:#85443e}
+    .outline{stroke:#252923;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .cut{fill:none;stroke:#e9d8ad;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .etch{fill:none;stroke:#252923;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+    .vine{fill:none;stroke:#767b46;stroke-width:9;stroke-linecap:round}
+  </style>
+  
+  
+  <g id="half">
+    <!-- Branch forms the arch and a sweeping foreground. -->
+    <path class="ink" d="M37 19H683V485Q651 472 630 451C599 422 590 387 615 344C646 293 661 241 641 180C620 115 569 70 494 45C423 20 354 43 301 47C209 54 147 26 96 77C55 118 78 184 68 235C52 306 29 350 61 408C88 457 161 466 215 444C290 413 325 409 373 432Q315 450 286 483H37Z"/>
+    <!-- Open picture field, not a flat repeated wallpaper. -->
+    <path class="paper" d="M84 223C97 161 79 116 117 82C164 40 222 82 298 68C371 55 426 37 491 61C562 88 609 126 626 190C641 251 624 298 596 344C570 384 571 421 613 460Q560 449 523 451C460 452 423 459 367 434C315 403 278 402 207 430C151 454 105 447 82 404C54 353 73 291 84 223Z"/>
+    <!-- Greek fret, upper corners. -->
+    <path class="cut" stroke-width="5" d="M45 69V30H84V54H61V44H73M675 69V30H636V54H659V44H647"/>
+    <!-- Vine, organically climbing the boundary -->
+    <path class="vine" d="M55 402C101 360 55 311 79 250S131 166 94 116C68 78 128 48 182 61S247 105 288 73S348 32 386 57C410 74 401 96 382 98C359 100 351 77 370 72M658 403C626 362 654 323 661 275S651 143 590 99C555 73 503 75 480 101"/>
+    <path class="cut" stroke-width="2" d="M50 403C102 359 55 313 80 250S129 166 92 115M658 404C623 358 654 319 660 275"/>
+    <g transform="translate(93 127) rotate(-53) scale(.74)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <g transform="translate(126 74) rotate(-100) scale(.78)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <g transform="translate(226 74) rotate(161) scale(.88)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <g transform="translate(605 113) rotate(76) scale(.88)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <g transform="translate(655 222) rotate(-125) scale(.84)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <g transform="translate(78 248) rotate(58) scale(.83)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <g class="wine outline" transform="translate(314 83) scale(1.15)">
+    <path fill="none" stroke="#252923" d="M0 -22Q-6 -10 1 1"/>
+    <circle cx="-21" cy="9" r="13"/><circle cx="5" cy="10" r="13"/><circle cx="25" cy="19" r="12"/>
+    <circle cx="-17" cy="33" r="13"/><circle cx="9" cy="37" r="14"/>
+    <circle cx="-4" cy="58" r="12"/><circle cx="4" cy="76" r="9"/>
+    <path class="cut" stroke-width="2.4" d="M-27 5q2-6 8-6M-1 5q3-6 9-4M19 14q3-4 8-3M-23 26q3-5 8-4M2 31q3-6 9-5M-10 52q2-5 7-5"/>
+  </g>
+    <g class="wine outline" transform="translate(627 235) scale(.7)">
+    <path fill="none" stroke="#252923" d="M0 -22Q-6 -10 1 1"/>
+    <circle cx="-21" cy="9" r="13"/><circle cx="5" cy="10" r="13"/><circle cx="25" cy="19" r="12"/>
+    <circle cx="-17" cy="33" r="13"/><circle cx="9" cy="37" r="14"/>
+    <circle cx="-4" cy="58" r="12"/><circle cx="4" cy="76" r="9"/>
+    <path class="cut" stroke-width="2.4" d="M-27 5q2-6 8-6M-1 5q3-6 9-4M19 14q3-4 8-3M-23 26q3-5 8-4M2 31q3-6 9-5M-10 52q2-5 7-5"/>
+  </g>
+    <path class="vine" stroke-width="4" d="M98 181C126 154 153 154 167 172C180 191 158 208 148 197C140 186 153 181 158 186M609 292C574 276 568 257 585 250C597 245 607 260 597 266"/>
+    <path class="etch" d="M98 182q22-16 36-13M609 293q-18-9-26-19"/>
+    <path class="olive outline" d="M122 164q6-18 25-18q-6 17-25 18ZM155 205q-18 9-31-4q18-8 31 4ZM590 276q-26 3-30-17q18 0 30 17Z"/>
+    <!-- Branch supporting the crow. -->
+    <path class="ink" d="M662 184C611 180 568 169 523 171C482 173 440 197 391 190L386 181C441 184 480 156 523 158C576 160 620 168 662 164Z"/>
+    <path class="cut" stroke-width="2.5" d="M628 175Q549 157 514 167Q460 183 425 187"/>
+    <!-- Crow: arched head, pointed beak, tapered tail and layered wing. -->
+    <g transform="translate(-22 2)">
+      <path class="ink" stroke="#e9d8ad" stroke-width="2.5" d="M476 107C477 79 497 63 523 69C547 74 554 95 557 112C580 123 594 141 600 157L631 207Q606 201 575 170C560 184 538 182 521 170C497 152 491 120 476 107Z"/>
+      <path class="ink" d="M485 84Q462 88 437 105L481 107L468 118Q481 118 498 104Z"/>
+      <path class="cut" d="M500 94Q507 86 515 90M489 102L456 105M539 111C554 115 579 141 580 155C555 162 535 154 525 136Q527 120 539 111ZM539 125Q553 138 569 143M535 133Q550 148 562 152M578 165L610 194 M543 119q13 9 20 21M546 153l13 6M551 157l11 5M586 174l14 14M500 110l6 11M505 120l6 10"/>
+      <circle class="paper" cx="506" cy="92" r="4.6"/><circle class="ink" cx="507" cy="92" r="2"/>
+      <path class="ink" d="M533 163L528 179Q514 176 511 183L539 183 545 167ZM551 174L555 182Q565 179 571 184H549L543 172Z"/>
+    </g>
+    <!-- Fox: tail sweeps upwards, body sits on one haunch with a paw raised to the fruit. -->
+    <path class="rust outline" d="M235 422C152 445 102 418 105 360C109 317 159 292 162 247C193 264 204 301 191 334C184 354 165 366 175 387Q188 406 233 389Z"/>
+    <path class="paper outline" d="M162 247Q191 268 193 293L177 290L164 315L152 299L133 312C151 291 161 274 162 247Z"/>
+    <path class="rust outline" d="M211 426C176 404 182 375 205 353C225 332 226 308 229 280C232 251 250 222 258 198L249 165L275 182L287 154L297 190C316 183 332 179 346 168L351 174Q338 199 311 217C304 236 295 255 292 279C303 269 312 251 319 233Q327 214 334 218C341 222 331 239 328 247Q315 283 296 309L282 318Q279 355 288 382L295 408Q318 408 319 420L270 426Z"/>
+    <!-- Cream cheek and breast shaped as knife cuts; black points on nose and feet. -->
+    <path class="paper" d="M342 180Q322 208 303 211C289 211 277 208 267 201Q281 227 273 252Q256 288 265 313Q273 292 281 276C286 244 293 229 311 217Q331 204 342 180Z"/>
+    <path class="ink" d="M345 168Q355 166 352 177L344 183 337 178Z"/>
+    <path class="ink" d="M270 412Q286 406 298 411Q318 407 319 420L269 426ZM212 425L200 418 220 415 237 422Z"/>
+    <path class="ink" d="M277 185Q287 176 294 188L281 193Z"/>
+    <path class="paper" d="M254 171L274 185 261 189Z"/>
+    <path class="etch" d="M311 195Q302 194 297 200M239 265Q228 290 232 300M235 317Q209 341 220 359M246 338Q270 347 256 371Q248 382 235 386M251 387L259 411M221 409Q234 405 244 414M279 321Q268 338 270 353M322 241Q324 231 332 223M124 356Q122 376 138 392M140 341Q135 355 139 365M147 390Q166 416 201 414"/>
+    <path class="ink" d="M227 316q-8 23-15 27q7-12 9-22ZM211 338q-8 12-9 23l-2-7q0-9 11-16ZM121 357q0-16 12-25l-7 17ZM154 322q9-14 10-23l2 8q-2 10-12 15ZM248 245q-7 15-8 25l-2-6q1-12 10-19Z"/>
+    <path class="paper" d="M232 338q-6 15-3 25q-8-9 3-25ZM150 373q-4 12 8 23q-15-4-8-23ZM269 322q-5 13-3 26q-7-10 3-26Z"/>
+    <!-- Additional gouged strokes along the curved tail and haunch. -->
+    <path class="cut" d="M120 376Q127 403 164 418M168 300Q175 321 165 339M194 383Q198 400 220 410M228 368Q236 372 241 367M238 286Q248 261 254 248 M115 367q6-12 14-19M129 392q8 11 19 14M144 402q8 8 21 11M204 380q-5 12 5 18M209 371q-3 8 3 14M237 255l-5 12M240 272l-4 12"/>
+    <!-- Tortoise, low to the ground, with a rounded dome and engraved scutes. -->
+    <g transform="translate(-15 -5)">
+      <path class="olive outline" d="M424 386Q409 381 403 391L396 404L412 409 430 399M548 391Q570 392 576 404L559 407 542 400"/>
+      <path class="olive outline" d="M439 374C421 357 410 350 392 348C384 343 390 329 403 326C420 322 431 335 438 349L454 364Z"/>
+      <path class="ink" d="M397 336q7-5 12 0q-4 8-10 6Z"/>
+      <path class="olive outline" d="M425 389C428 343 454 311 499 308C539 306 574 333 585 374L582 387Q511 407 425 389Z"/>
+      <path class="paper outline" d="M428 377Q494 390 581 366L585 377Q511 399 426 386Z"/>
+      <path class="etch" d="M438 368Q444 346 467 331L481 350 467 380M467 331Q487 316 505 320L520 338 499 358 481 350M520 338L548 328 561 352 541 374 499 358 489 382M561 352L575 360M505 320L505 309M541 374L551 383M447 347L439 340"/>
+      <path class="cut" d="M450 365Q453 349 465 341M482 332Q490 324 502 326M509 352Q521 343 532 344M554 359Q562 365 570 364"/>
+      <path class="etch" d="M438 399L436 405M447 395L446 403M559 399L557 405"/>
+    </g>
+    <!-- Undulating foreground vines, leaves and carved line accents. -->
+    <path class="ink" d="M80 441C123 467 177 473 234 451C297 428 345 439 389 461C431 482 479 466 527 452C579 438 628 449 663 473L683 485H37Z"/>
+    <path class="vine" d="M55 469C123 441 162 490 236 463C296 441 344 443 387 464C437 487 478 468 528 456C591 441 626 460 664 477"/>
+    <path class="cut" d="M60 479Q132 454 161 469M258 468Q310 451 348 466M452 478Q496 461 535 462"/>
+    <g transform="translate(178 467) rotate(-56) scale(.7)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <g transform="translate(341 452) rotate(-23) scale(.65)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <g transform="translate(548 457) rotate(48) scale(.7)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <g transform="translate(621 465) rotate(34) scale(.65)">
+    <path class="olive outline" d="M0 0 C-6 -9 -31 -12 -34 -28 L-20 -26 -26 -48 -10 -42 0 -68 11 -43 29 -49 20 -27 35 -28 C30 -12 6 -10 0 0Z"/>
+    <path class="etch" d="M0 0L0 -54M0 -15L-20 -27M0 -24L17 -35M0 -35L-11 -45"/>
+  </g>
+    <!-- A few cut marks in the field, not a texture overlay. -->
+    <path class="etch" d="M101 212q11-9 20-6M105 221l15-6M374 281q9-4 17-1M379 290l18-3M594 298q-8-9-20-9M586 306l-11-5M361 399q18-7 31-3M365 407l18-3"/>
+  </g>
+</defs>
+<rect width="720" height="1000" fill="#e9d8ad"/>
+<rect x="11" y="11" width="698" height="978" rx="6" class="ink"/>
+<rect x="19" y="19" width="682" height="962" rx="3" fill="none" stroke="#e9d8ad" stroke-width="3"/>
+<use xlink:href="#half"/>
+<use xlink:href="#half" transform="rotate(180 360 500)"/>
+<!-- Central Art Nouveau clasp: paired leaves/rosette, also exactly rotational. -->
+<g>
+  <path class="olive outline" d="M360 500C313 462 270 483 221 500C274 518 313 538 360 500C407 462 450 482 499 500C446 518 407 538 360 500Z"/>
+  <path class="cut" d="M229 500Q300 500 330 500M391 500Q425 500 491 500"/>
+  <path class="paper outline" d="M360 467C372 467 376 482 374 488C389 479 401 493 393 500C401 507 389 521 374 512C376 518 372 533 360 533C348 533 344 518 346 512C331 521 319 507 327 500C319 493 331 479 346 488C344 482 348 467 360 467Z"/>
+  <circle cx="360" cy="500" r="9" class="rust outline"/>
+</g>
+</svg>

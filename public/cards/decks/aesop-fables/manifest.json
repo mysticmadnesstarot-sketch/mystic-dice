@@ -17,8 +17,8 @@
   "credit": "Milo Winter · 1919. Individual source links and rights labels on each card.",
   "numbering": "modern-oracle",
   "back": {
-    "image": "back-illustrated.webp",
-    "rights": "Original AI-assisted MMTC card back inspired by Aesop’s animal fables and Greek grapevine ornament, not a historical artifact."
+    "image": "back-vector-emblem.webp",
+    "rights": "Original MMTC hand-authored SVG relief-print emblem inspired by The Fox and the Grapes, not a historical artifact. Vector source: back-vector-emblem.svg."
   },
   "about": {
     "byline": "Milo Winter · 1919",
@@ -41,7 +41,7 @@
       "rights": "Public domain",
       "source": "https://www.gutenberg.org/ebooks/19994",
       "meaning": {
-        "context": "In earlier English tellings, such as the 1867 collection of Aesop, the boy's lonely work guarding sheep explains why he wants to summon the village for company. His joke depends on the mutual responsibility of a rural community: a wolf threatens another person's livelihood, not just one boy's afternoon.",
+        "context": "A shepherd boy repeatedly invents wolf attacks to amuse himself, so when a real wolf appears the villagers no longer believe him. In rural communities, watching sheep was serious work: a wolf threatened another family's livelihood, which makes this old story about broken trust hit harder.",
         "keywordsUp": [
           "honesty",
           "trust",
@@ -68,7 +68,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_Crow_and_the_Pitcher_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "Ancient writers originally told the story of the clever crow as an example of animal intelligence, rather than a moral tale. Only later in antiquity did it become a fable about ingenuity, so the pitcher and stones connect a very old observation about nature to a lesson in resourcefulness.",
+        "context": "A thirsty crow drops pebbles into a pitcher until the water rises within reach of its beak. Ancient writers told this story as an example of animal intelligence before it became a moral fable about making clever use of what is available.",
         "keywordsUp": [
           "resourcefulness",
           "persistence",
@@ -95,7 +95,7 @@
       "rights": "Public domain",
       "source": "https://www.gutenberg.org/ebooks/19994",
       "meaning": {
-        "context": "The dog in the manger was a Greek metaphor before it became a familiar English proverb; the manger is a feeding trough for farm animals. The dog's position is absurd because hay feeds cattle, not dogs: it is guarding something it cannot use while denying another creature its livelihood.",
+        "context": "A dog lies in a manger, a feeding trough, and stops the cattle from eating hay that the dog cannot eat himself. The Greek metaphor became a familiar English proverb about hoarding something at someone else's expense.",
         "keywordsUp": [
           "generosity",
           "boundaries",
@@ -122,7 +122,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_Farmer_and_the_Stork_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "Babrius, a Greek-language poet of the Roman imperial era, described the stork as a bird devoted to caring for its father, a detail that makes its appeal for mercy especially pointed. Yet the farmer judges it by the cranes in his net rather than by its own reputation or conduct.",
+        "context": "A farmer catches a stork alongside cranes that have been eating his crops, and refuses to spare her even though she insists she is innocent. Babrius, a Greek-language poet of the Roman imperial era, described storks as devoted to their parents, making her plea about her good character especially pointed.",
         "keywordsUp": [
           "association",
           "discernment",
@@ -149,7 +149,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_Fox_and_the_Grapes_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "Phaedrus, a Roman poet who retold Greek fables in Latin, gave this story a life long before 'sour grapes' entered English speech. Grapes were a familiar Mediterranean crop, and the fox's supposedly discriminating taste is a joke about pride, not a genuine judgment of the fruit.",
+        "context": "A hungry fox cannot reach a tempting bunch of grapes, so he walks away claiming they must be sour. The Roman poet Phaedrus retold this Greek fable long before it gave English speakers the phrase 'sour grapes'; the familiar Mediterranean crop became a joke about pride.",
         "keywordsUp": [
           "honesty",
           "perspective",
@@ -176,7 +176,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_Frogs_Who_Desired_a_King_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "Phaedrus, a Roman poet, introduces this fable with a story about Athens losing its liberty under Pisistratus, an Athenian ruler. The frogs petition Jupiter, king of the Roman gods, for a stricter ruler: their little pond becomes a political warning about the cost of giving up freedom.",
+        "context": "Frogs ask Jupiter, the Roman king of the gods, for a more powerful ruler; after rejecting a harmless log as their king, they get a crane that starts eating them. Phaedrus, a Roman poet, introduced the fable with the story of Athens losing its liberty under Pisistratus, making it a warning about surrendering freedom.",
         "keywordsUp": [
           "choice",
           "freedom",
@@ -203,7 +203,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_Goose_That_Laid_the_Golden_Eggs_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "An older Aesopic version uses a hen rather than a goose to produce golden eggs, showing how storytellers could change the animal without changing the lesson. In a household where poultry provided a regular supply of food, destroying the bird for a single windfall made the folly especially clear.",
+        "context": "A goose produces a golden egg every day, but its impatient owners kill it hoping to collect all the gold at once, only to find none inside. An older version features a hen; in households relying on poultry for a steady supply of food, the folly of destroying a regular source of abundance was especially clear.",
         "keywordsUp": [
           "patience",
           "sustainability",
@@ -230,7 +230,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_Lion_and_the_Mouse_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "In seventeenth-century France, Jean de La Fontaine, a poet whose animal fables became schoolroom staples, retold this story as the Lion and the Rat. The smallest animal freeing the largest gives a lesson in mutual obligation that crosses the boundaries of rank and strength.",
+        "context": "A lion spares a tiny mouse, and later the mouse gnaws through the rope trapping the lion, setting him free. Jean de La Fontaine, a seventeenth-century French poet, retold the story with a rat, making mutual obligation across differences of rank and strength an enduring schoolroom lesson.",
         "keywordsUp": [
           "kindness",
           "reciprocity",
@@ -257,7 +257,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_Mischievous_Dog_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "George Fyler Townsend's nineteenth-century English collection makes the dog's bell a public warning to everyone in the marketplace. The joke hinges on the difference between a sign of honor and a sign of disgrace: the noisy dog has mistaken public attention for social standing.",
+        "context": "A dog that keeps biting people is made to wear a bell, but struts around as though it were an award until another dog explains its purpose. In George Fyler Townsend's nineteenth-century English retelling, the bell is a public warning in the marketplace, not a mark of honor.",
         "keywordsUp": [
           "awareness",
           "humility",
@@ -284,7 +284,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_North_Wind_and_the_Sun_-_Sun_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "In the older Aesopic tradition the challenge concerns a traveler’s cloak, an everyday garment that protected its wearer from the elements. The stronger the wind, the more useful the cloak becomes; a familiar piece of clothing turns into a neat argument for persuasion rather than coercion.",
+        "context": "The north wind and the sun compete to make a traveler remove his cloak; the harder the wind blows, the tighter he holds it, until sunshine makes him take it off himself. A cloak was everyday protection from the elements in the ancient world, making it a natural illustration of persuasion rather than coercion.",
         "keywordsUp": [
           "warmth",
           "patience",
@@ -311,7 +311,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_Tortoise_and_the_Hare_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "Jean de La Fontaine, the seventeenth-century French poet, turned the race into a verse fable that generations of French schoolchildren learned by heart. The unlikely victory makes a useful teaching image: the slow animal wins through steady progress rather than the prestigious natural gifts of its opponent.",
+        "context": "A hare racing a tortoise takes a nap because he is sure of winning, while the tortoise plods on and reaches the finish first. Jean de La Fontaine, the seventeenth-century French poet, popularized the race in verse, an enduring classroom lesson in steady progress rather than natural advantage.",
         "keywordsUp": [
           "steadiness",
           "focus",
@@ -338,7 +338,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_Town_Mouse_and_the_Country_Mouse_-_country_mice_-_Project_Gutenberg_etext_19994.jpg",
       "meaning": {
-        "context": "The Roman poet Horace used a country and city mouse in his Satire 2.6 to explore the appeal of a modest rural life over the pressures of wealth and city society. The feast becomes a choice between two ways of living, not simply a lesson about food.",
+        "context": "A country mouse visits his city cousin hoping to enjoy a fine feast, but constant danger makes him prefer his simple meal back home. The Roman poet Horace used the same mice to contrast the attractions of a modest rural life with the pressures of wealthy city society.",
         "keywordsUp": [
           "simplicity",
           "values",
@@ -365,7 +365,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In older versions of this pastoral fable, the young goat asks the wolf to play music, attracting the dogs that protect the flock. The shepherd's pipe was an ordinary rural instrument as well as an emblem of pastoral life, and the hungry predator turns out to be a spectacularly poor herdsman.",
+        "context": "A young goat asks a hungry wolf to play him a tune before eating him; the music alerts the shepherd's dogs, who chase the wolf away. The shepherd's pipe was a familiar instrument of rural life, making the wolf's attempt to be a musician a particularly funny reversal of roles.",
         "keywordsUp": [
           "resourcefulness",
           "timing",
@@ -392,7 +392,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Jean de La Fontaine, the French poet, retold the flying tortoise in Book X of his Fables; the story also has parallels beyond Europe. The trick of carrying an animal by a stick makes the traveler’s own speech the danger, a particularly memorable lesson in restraint.",
+        "context": "Two ducks carry a tortoise through the air by a stick that he grips with his mouth, but he opens it to boast and falls. The French poet Jean de La Fontaine retold this widely traveled story in verse, turning an unlikely flying machine into a memorable lesson in restraint.",
         "keywordsUp": [
           "adventure",
           "restraint",
@@ -419,7 +419,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In older Aesopic tellings, a mother crab criticizes its child for the same sideways movement that it cannot correct in itself. The fable turns an ordinary observation of seashore life into a lesson about moral instruction: the teacher has to demonstrate the conduct being demanded.",
+        "context": "A mother crab tells her child to walk straight, but when asked to demonstrate, she can only walk sideways herself. The older Greek fable draws its joke from an ordinary observation of seashore life: a teacher needs to show the behavior she demands.",
         "keywordsUp": [
           "example",
           "humility",
@@ -446,7 +446,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Phaedrus, the Roman fable poet, included the inflated frog and the ox in his first book of Latin verse fables. The contrast between the two animals makes a bodily joke out of social ambition: trying to match a creature with very different resources is no way to acquire its standing.",
+        "context": "A frog tries to inflate herself until she is as large as an ox, but swells so much that she bursts. Phaedrus, a Roman poet, used this contrast in his first book of Latin fables to make a bodily joke out of social ambition.",
         "keywordsUp": [
           "self-worth",
           "proportion",
@@ -473,7 +473,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In the old Aesopic tale, a farmyard cock roosts safely in a tree while its traveling companion, the dog, sleeps below. Dogs guarded domestic animals against predators, so the fox's invitation to come down from the tree exploits a recognizable difference between the safety of a roost and the danger of the ground.",
+        "context": "A rooster sleeps in a tree while his traveling companion, a dog, rests below; a fox tries to lure the rooster down but is outwitted when the dog confronts him. Farm dogs guarded animals from predators, so the different sleeping places have a practical purpose as well as a part in the joke.",
         "keywordsUp": [
           "discernment",
           "allies",
@@ -500,7 +500,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In medieval England, William Langland, author of the allegorical poem Piers Plowman, used the mice's plan to put a bell on the cat as political satire. A little animal council became a way to discuss the risks of restraining powerful rulers without saying everything outright.",
+        "context": "Mice propose tying a bell around a cat's neck to warn them when danger approaches, but none volunteers to do it. The medieval English poet William Langland used this little animal council in Piers Plowman as political satire about how difficult it is to restrain powerful rulers.",
         "keywordsUp": [
           "planning",
           "responsibility",
@@ -527,7 +527,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "The eagle was associated with Jupiter, king of the Roman gods, and was an emblem of Roman military power. In the fable, the much smaller jackdaw's attempt to hunt like an eagle makes such grandeur ridiculous when it gets tangled in a sheep's fleece.",
+        "context": "A jackdaw tries to catch a sheep like an eagle, but his claws get caught in its fleece and the shepherd captures him. The eagle was associated with Jupiter, king of the Roman gods, and military power, making the little bird's imitation a particularly pointed joke about borrowed grandeur.",
         "keywordsUp": [
           "self-knowledge",
           "ambition",
@@ -554,7 +554,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "The medieval Latin collection known as the Elegiac Romulus retold the wolf and the crane in verse, keeping an older story alive for readers studying Latin. The crane expects payment for a service, but the wolf treats mere survival as payment, a pointed lesson about unequal bargaining power.",
+        "context": "A wolf gets a bone stuck in his throat and bargains with a crane to remove it, then refuses to pay her because she survived putting her head in his mouth. The Elegiac Romulus, a medieval Latin collection used to teach the language, preserved this pointed lesson about unequal bargaining power.",
         "keywordsUp": [
           "discernment",
           "service",
@@ -581,7 +581,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In societies that relied on donkeys as beasts of burden, an animal refusing its driver's direction was a familiar practical problem. The older Aesopic tale makes the driver's failure to pull the donkey away from danger a lesson in the limits of authority over another's choices.",
+        "context": "A donkey ignores his driver's warnings and heads toward a cliff until the driver can no longer pull him to safety. Donkeys were familiar working animals across the ancient Mediterranean, so the tale turns an everyday problem into a lesson about the limits of authority over another's choices.",
         "keywordsUp": [
           "caution",
           "autonomy",
@@ -608,7 +608,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Earlier tellings have the tiny gnat ask a bull whether it is relieved that the insect is leaving its horn. The bull, a valuable working animal in an agricultural world, barely notices: the fable uses wildly unequal scale to tease a creature that assumes itself to be important.",
+        "context": "A tiny gnat rests on a bull's horn and politely asks whether leaving will delight him, but the bull never noticed him in the first place. In agricultural societies a bull was a valuable working animal, and the enormous contrast in size makes the gnat's self-importance amusing.",
         "keywordsUp": [
           "perspective",
           "modesty",
@@ -635,7 +635,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In the older Greek fable tradition, travelers criticize the plane tree specifically because it produces no useful fruit. Its spreading shade, particularly welcome in Mediterranean summer heat, exposes the narrow agricultural definition of usefulness that the travelers have adopted.",
+        "context": "Travelers take shelter under a plane tree on a hot day, then complain that it produces no useful fruit, prompting the tree to point out the shade it is giving them. The plane tree's broad canopy was especially welcome in Mediterranean heat, exposing the narrow agricultural definition of usefulness.",
         "keywordsUp": [
           "gratitude",
           "shelter",
@@ -662,7 +662,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "The story distinguishes two animals' roles in a farming household: sheep could be shorn for wool, while a pig raised for meat faced a very different fate. This difference in the value people assigned to animals explains why the pig cannot share the sheep's calm, making an everyday rural scene a lesson in perspective.",
+        "context": "A shepherd takes a pig from among his sheep, and the sheep wonder why it squeals so desperately; the pig knows its fate is different from theirs. Sheep could be shorn for wool throughout their lives, while pigs were raised for meat, giving this rural story a thoughtful lesson in perspective.",
         "keywordsUp": [
           "empathy",
           "perspective",
@@ -689,7 +689,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In Winter's 1919 book the travelers judge the worth of their find by the weight of gold they imagine is inside, rather than by a modern bank balance. The purse, a portable container for coins, makes wealth and risk something the travelers can literally pass between themselves.",
+        "context": "A traveler finds a purse full of coins and refuses to share it, then expects his companion to share the blame when people arrive accusing him of theft. In Winter's 1919 story, wealth is something people literally carry with them, and the purse becomes a tangible test of fairness between traveling companions.",
         "keywordsUp": [
           "fairness",
           "partnership",
@@ -716,7 +716,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Jean de La Fontaine, the seventeenth-century French poet, ended the first book of his Fables with the oak and the reed. The contrast between the imposing tree and the slender plant lets two different kinds of strength speak as if they were rivals, a useful image of resilience in a society conscious of rank.",
+        "context": "A proud oak stands against a fierce storm until it is uprooted, while slender reeds bend with the wind and survive. Jean de La Fontaine, the seventeenth-century French poet, ended the first book of his Fables with this contrast between two kinds of strength, a useful image in a society conscious of rank.",
         "keywordsUp": [
           "adaptability",
           "resilience",
@@ -743,7 +743,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "An illustrated nineteenth-century verse collection, Aesop in Rhyme, presented the boys' stone throwing as a children's game with a deadly cost to the frogs. Winter continues that tradition of moral teaching through the perspective of a creature that adults and children might otherwise overlook.",
+        "context": "Boys throw stones at frogs in a pond for fun, until a frog points out that their game is deadly to those on the receiving end. Victorian children's verse collections retold this story, turning a familiar outdoor pastime into a lesson in empathy for overlooked creatures.",
         "keywordsUp": [
           "empathy",
           "impact",
@@ -770,7 +770,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "La Fontaine, the French poet, told his celebrated version with a cicada rather than a grasshopper; the noisy summer insect contrasts with the ant's store of food. Seasonal food storage was an everyday necessity long before the tale became a classroom lesson about work and play.",
+        "context": "Ants prepare food for winter while a grasshopper spends the summer singing; when the cold arrives, the hungry grasshopper has to ask for help. Jean de La Fontaine's famous French version featured a cicada instead, connecting a familiar summer sound to the everyday necessity of storing food for winter.",
         "keywordsUp": [
           "preparation",
           "creativity",
@@ -797,7 +797,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In an older telling the raven leaves the altars where it has been finding food, a reminder of the offerings made at ancient places of worship. Moving away to imitate the white swan's bathing habits costs the raven its own source of sustenance, not merely its sense of identity.",
+        "context": "A raven envies a swan's white feathers, so it copies the swan's bathing and eating habits, but remains black and wastes away. An older version has the raven leave food at ancient altars, where offerings could attract birds, making the cost of sacrificing one's own sustenance especially tangible.",
         "keywordsUp": [
           "authenticity",
           "acceptance",
@@ -824,7 +824,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Jean de La Fontaine, the French poet, included two stubborn goats in the twelfth book of his verse fables and jokingly made them descendants of noble families. The narrow crossing becomes a little satire about rank: neither animal wants to be the one that gives way.",
+        "context": "Two goats meet on a fallen tree spanning a ravine, and neither will back up to let the other pass, so both lose their footing. Jean de La Fontaine, the French poet, jokingly gave the stubborn goats noble ancestry, turning a narrow crossing into a satire about pride and rank.",
         "keywordsUp": [
           "compromise",
           "cooperation",
@@ -851,7 +851,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In La Fontaine's French version, two donkeys carry very different commercial goods, salt and sponges; water makes one load lighter and the other heavier. The pack animals' burdens make the lesson concrete in a world where goods traveled on animal backs: the same shortcut cannot solve every problem.",
+        "context": "A donkey discovers that falling into water dissolves his load of salt, but when given sponges instead, his trick makes the load heavier. Salt and sponges were real commercial goods carried by pack animals, and La Fontaine's French version uses them to show why one clever shortcut does not work in every situation.",
         "keywordsUp": [
           "learning",
           "context",
@@ -878,7 +878,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Jean de La Fontaine, the seventeenth-century French poet, made the gnat boast of its victory over the lion before falling into a spider’s web. The fable’s two reversals of power let readers laugh at both the established mighty and the challenger who thinks a single victory has made it invincible.",
+        "context": "A little gnat torments a lion until the king of beasts cannot defend himself, then boasts of victory and flies into a spider's web. Jean de La Fontaine, the seventeenth-century French poet, used the two reversals to poke fun at both established power and the challenger who thinks one victory makes him invincible.",
         "keywordsUp": [
           "humility",
           "awareness",
@@ -905,7 +905,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Earlier Aesopic tellings describe the monkey entertaining a public assembly of animals before the camel makes its clumsy attempt at dancing. The animal gathering borrows the human world of public performance and reputation, turning the camel's imitation into a joke about seeking an audience's approval.",
+        "context": "A monkey entertains an assembly of animals with his dancing, so a jealous camel tries to do the same and embarrasses himself. The older animal fable borrows the human world of public performance and reputation, making the camel's imitation a joke about chasing an audience's approval.",
         "keywordsUp": [
           "expression",
           "individuality",
@@ -932,7 +932,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Ancient Greek artists painted the famous Calydonian boar hunt, a mythical expedition by heroes, on pottery; the wild boar was a worthy and dangerous opponent. In this fable the boar sharpens its natural weapons before any hunter appears, turning a familiar animal into a lesson in preparation.",
+        "context": "A fox finds a wild boar sharpening its tusks and asks why it bothers when no hunter is in sight; the boar knows there will be no time once danger arrives. Ancient Greek artists depicted the mythical Calydonian boar hunt on pottery, where this formidable animal was a worthy opponent even for heroes.",
         "keywordsUp": [
           "readiness",
           "patience",
@@ -959,7 +959,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Earlier versions place the lion and bear in a contest over prey and let the fox seize the prize when both are too exhausted to defend it. This is the animal-fable tradition's miniature version of a political rivalry: power spent in conflict opens a way for a third party to benefit.",
+        "context": "A lion and a bear fight over prey until both are exhausted, then a fox slips in and takes the prize. In the older animal-fable tradition, this small contest resembles a political rivalry: power wasted on fighting can leave a third party free to benefit.",
         "keywordsUp": [
           "cooperation",
           "priorities",
@@ -986,7 +986,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In the Elegiac Romulus, a medieval Latin collection used to transmit fables, the wolf's false charges against the lamb are followed by a warning about predatory people who rule in cities. The stream's direction makes the wolf's accusation impossible, exposing the misuse of authority rather than any fault of the lamb.",
+        "context": "A wolf accuses a lamb drinking downstream of muddying his water, inventing one excuse after another to attack him. The Elegiac Romulus, a medieval Latin fable collection, connects the wolf's false charges to predatory rulers; the direction of the stream makes his misuse of authority plain.",
         "keywordsUp": [
           "boundaries",
           "clarity",
@@ -1013,7 +1013,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "La Fontaine, the seventeenth-century French poet, retold the fearful hare and the frightened frogs in verse. The old animal hierarchy becomes a comic reversal: the creature that feels least powerful discovers that it occupies a very different position in the eyes of others.",
+        "context": "A group of frightened hares rush toward a pond, only to see frogs flee in terror at the sight of them, showing that even the hares can seem formidable to someone else. The French poet Jean de La Fontaine retold this comic reversal in verse as a lesson about how perspective changes our sense of power.",
         "keywordsUp": [
           "perspective",
           "reassurance",
@@ -1040,7 +1040,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Phaedrus, a Roman poet writing in Latin, used the fox and stork to turn the custom of hospitality into a lesson in reciprocity. A shallow serving dish and a narrow-necked vessel suit different guests, so the shape of a meal's container exposes whether an invitation is truly welcoming.",
+        "context": "A fox serves soup on a shallow plate that a stork cannot eat from, so the stork returns the invitation with a narrow-necked vessel the fox cannot reach into. Phaedrus, a Roman poet, turned familiar dining vessels into a lesson about reciprocity and whether hospitality actually considers the guest.",
         "keywordsUp": [
           "reciprocity",
           "hospitality",
@@ -1067,7 +1067,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "The owl belonged to Athena, the Greek goddess of wisdom and patron of Athens; the city's silver coins even carried her bird. In this fable the owl's apparent wisdom takes a mischievous turn when she flatters the noisy grasshopper by invoking Apollo, the Greek god of music and prophecy.",
+        "context": "An owl who is irritated by a singing grasshopper praises his voice to lure him close enough to eat. The owl was sacred to Athena, Greek goddess of wisdom, and the trick invokes Apollo, Greek god of music and prophecy, giving the flattery an extra mythological twist.",
         "keywordsUp": [
           "discernment",
           "wisdom",
@@ -1094,7 +1094,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "The wolf mistakes his enormous shadow for proof that he deserves to rule instead of the lion. Lions had long been associated with royal power in Greek lands: the great Lion Gate at Mycenae, a Bronze Age palace fortress, carried two monumental lion figures above its entrance.",
+        "context": "A wolf sees his enormous shadow at sunset, decides he is powerful enough to challenge the lion, and is swiftly defeated. Lions had long represented royal power in Greek lands, as seen in the monumental lion figures at the Bronze Age palace fortress of Mycenae.",
         "keywordsUp": [
           "perspective",
           "humility",
@@ -1121,7 +1121,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Medieval readers knew this same tale through Latin verse collections such as the Elegiac Romulus, a medieval collection of Aesopic fables. Winter's stag admires the antlers in his reflection, continuing an old lesson in judging what is useful rather than what is impressive.",
+        "context": "A stag admires his impressive antlers and dislikes his thin legs, but when a predator chases him, those legs nearly save him while his antlers catch in the branches. Medieval readers knew the tale through Latin verse collections including the Elegiac Romulus, preserving a lesson about usefulness over ornament.",
         "keywordsUp": [
           "self-worth",
           "practicality",
@@ -1148,7 +1148,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Juno, the Roman goddess of marriage and queen of the gods, had the peacock as her sacred bird; Roman myth explained its eye-patterned feathers through the story of Argus, a many-eyed watchman. Winter's fable gives Juno's beautiful gift a cost, as the splendid train comes at the expense of the bird's freedom.",
+        "context": "A peacock asks Juno for beautiful feathers, only to discover that the weight of his magnificent tail keeps him from flying freely. Juno, the Roman goddess of marriage and queen of the gods, had the peacock as her sacred bird; Roman myth linked its eye-patterned feathers to Argus, a many-eyed watchman.",
         "keywordsUp": [
           "beauty",
           "freedom",
@@ -1175,7 +1175,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Phaedrus, a Roman poet who retold Aesop's fables in Latin, used the jackdaw wearing a peacock's discarded feathers to warn against putting on someone else's importance. Winter's garden and borrowed plumage carry that ancient satire about status into a children's book.",
+        "context": "A jackdaw adorns himself with discarded peacock feathers and tries to join the peacocks, who expose him; even his former companions reject his pretensions. Phaedrus, the Roman poet who retold Greek fables in Latin, used the borrowed plumage as a memorable satire about status.",
         "keywordsUp": [
           "authenticity",
           "belonging",
@@ -1202,7 +1202,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Piraeus, the harbor of Athens, was both a real Mediterranean port and the punch line in this Greek fable: the monkey pretends to know the place but mistakes its name for a person. Winter's dolphin rescue also recalls Greek stories such as Arion, the poet said to have been carried to safety by a dolphin.",
+        "context": "A dolphin rescues a shipwrecked monkey who pretends to be human, but the monkey exposes his lie by claiming to know Piraeus as if it were a person. Piraeus was actually the harbor of Athens, and the rescue echoes Greek stories of dolphins rescuing people at sea.",
         "keywordsUp": [
           "honesty",
           "humility",
@@ -1229,7 +1229,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "The ancient Greek poet Hesiod advised farmers to listen for the migrating crane, whose call marked the season for plowing. In this fable, the crane's flight contrasts with the peacock's spectacular but less practical feathers, a distinction agricultural readers would have understood well.",
+        "context": "A peacock boasts about his gorgeous feathers, but a crane reminds him that it can fly high while the peacock stays near the ground. The ancient Greek poet Hesiod told farmers to listen for the migrating crane's call as a sign that plowing season had arrived, making its practical gifts culturally familiar.",
         "keywordsUp": [
           "purpose",
           "usefulness",
@@ -1256,7 +1256,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "In Plato's philosophical dialogue Theaetetus, the Greek thinker Thales is teased for watching the heavens so intently that he falls into a well. Winter's star-gazer carries the same old philosophical joke into 1919, distinguishing lofty knowledge from the attention needed to navigate everyday life.",
+        "context": "An astrologer gazes so intently at the night sky that he tumbles into a well, unable to see what is directly in his path. Plato told a similar joke about Thales, an ancient Greek thinker, in his philosophical dialogue Theaetetus, contrasting lofty knowledge with everyday awareness.",
         "keywordsUp": [
           "grounding",
           "observation",
@@ -1283,7 +1283,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Mercury, the Roman messenger god associated with commerce, is the counterpart of Greek Hermes, whose winged sandals and herald's staff identified him in ancient art. In this story a god of exchange tests the woodman's honesty by offering him something much more valuable than the tool he actually lost.",
+        "context": "A woodman loses his axe in the water, and Mercury tests him with gold and silver axes; he refuses both and admits his own is only iron. Mercury, the Roman messenger god associated with trade, was a fitting figure to oversee a test of honesty involving an exchange of valuable goods.",
         "keywordsUp": [
           "integrity",
           "honesty",
@@ -1310,7 +1310,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "The French poet Jean de La Fontaine made this tale famous as Perrette and the Milk Pail in the 1600s, and it became a popular subject for eighteenth-century French painters. Winter's milkmaid carries on that European tradition of using a rural market scene to poke fun at ambitions built before the work is done.",
+        "context": "A milkmaid imagines all the wealth her milk will earn, then tosses her head in excitement and spills it, losing her imagined fortune before she can even sell it. The French poet Jean de La Fontaine made the tale famous in the 1600s, and the rural market scene became a favorite subject for eighteenth-century French painters.",
         "keywordsUp": [
           "planning",
           "potential",
@@ -1337,7 +1337,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Ancient Greek speakers used the expression about a donkey's shadow for a pointless dispute, and a related story was attributed to Demosthenes, a celebrated Athenian public speaker. The two arguing men in Winter's illustration keep alive a political as well as a personal joke about losing sight of the real issue.",
+        "context": "A man rents a donkey for a journey, then argues with its owner about who may rest in the animal's shade until the donkey runs away. Ancient Greek speakers used the expression about a donkey's shadow for pointless disputes, and a related story was attributed to the Athenian public speaker Demosthenes.",
         "keywordsUp": [
           "proportion",
           "compromise",
@@ -1364,7 +1364,7 @@
       "rights": "Public domain in the USA",
       "source": "https://www.gutenberg.org/cache/epub/19994/pg19994-images.html",
       "meaning": {
-        "context": "Satyrs, the part-animal woodland companions of Dionysus, the Greek god of wine and revelry, appeared on Greek drinking vessels and in myth. Here the satyr turns the tables on the supposedly more civilized human by questioning why he blows on cold hands and hot food, a comic illustration of the danger of taking appearances at face value.",
+        "context": "A man blows on his hands to warm them and on hot food to cool it, confusing his satyr friend, who decides the man cannot be trusted and leaves. Satyrs were part-animal woodland companions of Dionysus, the Greek god of wine and revelry; here the supposedly less civilized creature makes a very human mistake about context.",
         "keywordsUp": [
           "curiosity",
           "clarity",
