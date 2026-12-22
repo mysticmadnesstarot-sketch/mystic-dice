@@ -1,12 +1,23 @@
 import random,math
 W,H=820,1000
 def trunk(x,w,top_dx,fill,base,flare=1.0,op=1,streak=None):
-    d=(f'M{x-w:.0f} 498L{x-w:.0f} {base-150}C{x-w:.0f} {base-60} {x-w*(1+.25*flare):.0f} {base-20} {x-w*(1+.9*flare):.0f} {base+8}'
-       f'L{x+w*(1+.9*flare):.0f} {base+8}C{x+w*(1+.25*flare):.0f} {base-20} {x+w:.0f} {base-60} {x+w:.0f} {base-150}L{x+w:.0f} 498Z')
+    amp=(7+w*.22)*(1 if x<410 else -1)
+    off=lambda y:amp*(1-math.cos((y-500)/105))*.5
+    ys=list(range(498,base-90,8))+[base-90]
+    L=[(x-w+off(y),y) for y in ys];R=[(x+w+off(y),y) for y in ys][::-1]
+    b=off(base-90)
+    d='M'+' L'.join(f'{a:.1f} {c}' for a,c in L)
+    d+=(f' C{x-w+b:.0f} {base-40} {x-w*(1+.25*flare)+b:.0f} {base-18} {x-w*(1+1.1*flare)+b:.0f} {base+8}'
+        f' L{x+w*(1+1.1*flare)+b:.0f} {base+8}C{x+w*(1+.25*flare)+b:.0f} {base-18} {x+w+b:.0f} {base-40} {x+w+b:.0f} {base-90}')
+    d+=' L'+' L'.join(f'{a:.1f} {c}' for a,c in R)+'Z'
     s=f'<path d="{d}" fill="{fill}" opacity="{op}"/>'
     if streak:
-        for f,end in((-.45,base-90),(.45,base-90)):
-            s+=f'<path d="M{x+f*w:.0f} 498L{x+f*w:.0f} {end}" stroke="{streak}" stroke-width="{max(1,w*.05):.1f}" opacity=".55"/>'
+        for f,ph in((-.5,0),(.08,40),(.55,90)):
+            pts=' L'.join(f'{x+f*w+off(y)+w*.09*math.sin((y+ph)/34):.1f} {y}' for y in ys)
+            s+=f'<path d="M{pts}" fill="none" stroke="{streak}" stroke-width="{max(1,w*.055):.1f}" stroke-linecap="round" stroke-dasharray="{70+ph} 16 34 22" opacity=".7"/>'
+        for k,y in enumerate((590,720,830)):
+            cx=x+off(y)+(w*.3 if k%2 else -w*.28)
+            s+=f'<path d="M{cx-w*.22:.0f} {y}q{w*.22:.0f} {-w*.5:.0f} {w*.44:.0f} 0q{-w*.22:.0f} {w*.5:.0f} {-w*.44:.0f} 0Z" fill="none" stroke="{streak}" stroke-width="{max(1,w*.05):.1f}" opacity=".7"/>'
     return s
 def pair(x,w,*a):
     return trunk(x,w,*a)+trunk(820-x,w,*a)
@@ -55,41 +66,50 @@ for x,w in((372,7),(340,9)):
     s.append(pair(x,w,0,'#b9c3ae',812,.5,.75))
 for x,w in((300,14),(264,9)):
     s.append(pair(x,w,0,'#94a896',838,.7,.9))
-s.append(place(ELDER,452,834,62,'#8fa392','#b7c2ad',-1))
-s.append(place(SMALL,356,826,34,'#9aac99','#bdc7b2',1))
+s.append(place(ELDER,452,834,66,'#728b7a','#b7c2ad',-1))
+s.append(place(SMALL,356,830,42,'#7d9584','#bdc7b2',1))
 s.append('<ellipse cx="410" cy="835" rx="300" ry="62" fill="#f1ead2" opacity=".75" filter="url(#b)"/>')
 # middle distance
-s.append(place(MAIDEN,520,884,150,'#59756a','#93a999',-1,1,'#e6c87a'))
-s.append(place(FOX,372,884,44,'#647e70','#a5b7a4',1))
+s.append(place(MAIDEN,486,884,138,'#59756a','#93a999',-1,1,'#e6c87a'))
+s.append(place(FOX,372,890,56,'#647e70','#a5b7a4',1))
 for x,w in((232,26),):
     s.append(pair(x,w,0,'#5f7a6e',890,.9,1,'#8ea393'))
-s.append(place(ELDER,276,902,176,'#486459','#8aa291',1,1,'#e6c87a'))
+s.append(place(ELDER,250,915,172,'#486459','#8aa291',1,1,'#e6c87a'))
 s.append('<ellipse cx="430" cy="910" rx="330" ry="55" fill="#ebe5cd" opacity=".62" filter="url(#b)"/>')
 # near
-s.append(place(BEAR,566,962,112,'#2a4540','#5c7a6c',-1,1,'#e6c87a'))
+s.append(place(BEAR,372,962,96,'#2a4540','#5c7a6c',-1,1,'#e6c87a'))
 s.append(place(ELDER,658,972,300,'#213a37','#587668',-1,1,'#e6c87a'))
-s.append(place(SMALL,205,968,120,'#27423d','#5f7d6e',1,1,'#e6c87a'))
 for x,w in((135,45),):
     s.append(pair(x,w,0,'#1d3635',978,1,1,'#4c6a60'))
 s.append('<ellipse cx="410" cy="985" rx="340" ry="48" fill="#dcd9c2" opacity=".55" filter="url(#b)"/>')
 # framing trunks
 for x,w in((14,57),):
     s.append(pair(x,w,0,'#0f2224',1004,1,1,'#2d4a46'))
-s.append(tufts(100,500,720,30,'#17302f',2,60)+tufts(720,500,720,30,'#17302f',2,60)+tufts(30,500,780,55,'#0b1b1d',9,75)+tufts(790,500,780,55,'#0b1b1d',9,75))
+#(tufts(100,500,720,30,'#17302f',2,60)+tufts(720,500,720,30,'#17302f',2,60)+tufts(30,500,780,55,'#0b1b1d',9,75)+tufts(790,500,780,55,'#0b1b1d',9,75))
 # foreground roots and ferns
 s.append('<path d="M-10 1010V930C40 940 60 975 110 968C150 962 170 990 230 992C300 995 330 1004 360 1010ZM830 1010V920C780 935 770 972 720 966C670 960 640 992 580 990C520 988 490 1004 460 1010Z" fill="#0b1a1b"/>')
-for x,y,k in((446,566,.62),(372,628,.32)):
+for x,y,k in((452,596,.62),(366,652,.32)):
     s.append(f'<path transform="translate({x} {y}) scale({k})" d="M-52 -20C-30 -26 -14 -14 -3 -3C6 -20 24 -30 56 -30C36 -22 24 -12 14 2C20 6 28 8 34 8C24 14 10 14 2 10C-6 12 -12 14 -20 12C-12 6 -10 2 -9 -1C-18 -12 -32 -18 -52 -20Z" fill="#3d5c55"/>')
 half=''.join(s)
+curl=('<path d="M36 190C36 120 30 66 40 46C56 32 110 36 180 36M36 118C50 104 56 90 48 80C40 72 30 84 40 90M108 36C94 50 80 56 70 48C62 40 74 30 80 40" fill="none" stroke="#b8a165" stroke-width="3" stroke-linecap="round"/>'
+      '<circle cx="36" cy="200" r="4" fill="#b8a165"/><circle cx="190" cy="36" r="4" fill="#b8a165"/>')
+corners=''.join(f'<g transform="translate({tx} {ty}) scale({sx} {sy})">{curl}</g>' for tx,ty,sx,sy in((0,0,1,1),(W,0,-1,1),(0,H,1,-1),(W,H,-1,-1)))
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9787"/><stop offset=".22" stop-color="#b4c0aa"/><stop offset=".5" stop-color="#d9dcc2"/><stop offset=".78" stop-color="#b4c0aa"/><stop offset="1" stop-color="#7f9787"/></linearGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#fffbe9"/><stop offset=".45" stop-color="#f7f0d6" stop-opacity=".9"/><stop offset="1" stop-color="#f1ead0" stop-opacity="0"/></radialGradient>
 <filter id="b" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="20"/></filter>
 <clipPath id="c"><rect x="0" y="500" width="{W}" height="500"/></clipPath>
 <g id="half"><g clip-path="url(#c)">{half}</g></g></defs>
-<rect width="{W}" height="{H}" fill="url(#sky)"/>
-<ellipse cx="410" cy="500" rx="180" ry="460" fill="url(#glow)"/>
-<use xlink:href="#half"/><use xlink:href="#half" transform="rotate(180 410 500)"/>
-<rect x="16" y="16" width="{W-32}" height="{H-32}" rx="24" fill="none" stroke="#b8a165" stroke-width="2.5"/>
+<rect width="{W}" height="{H}" fill="#142a29"/>
+<clipPath id="win"><rect x="60" y="66" width="700" height="868" rx="30"/></clipPath>
+<g clip-path="url(#win)"><g transform="translate(410 500) scale(.89) translate(-410 -500)">
+<rect width="{W}" height="{H}" fill="url(#sky)"/><ellipse cx="410" cy="500" rx="180" ry="460" fill="url(#glow)"/>
+<use xlink:href="#half"/><use xlink:href="#half" transform="rotate(180 410 500)"/></g></g>
+<rect x="60" y="66" width="700" height="868" rx="30" fill="none" stroke="#d9d3b4" stroke-width="3"/>
+<rect x="50" y="56" width="720" height="888" rx="38" fill="none" stroke="#b8a165" stroke-width="2"/>
+<rect x="16" y="16" width="{W-32}" height="{H-32}" rx="30" fill="none" stroke="#b8a165" stroke-width="3"/>
+{corners}
+<g fill="none" stroke="#b8a165"><circle cx="410" cy="500" r="40" fill="#f4eed5" stroke-width="3"/><circle cx="410" cy="500" r="50" stroke-width="1.5"/>
+<path d="M410 468Q414 496 442 500Q414 504 410 532Q406 504 378 500Q406 496 410 468Z" fill="#2b4743" stroke="none"/></g>
 </svg>'''
 open('public/cards/decks/bauer-folklore/back-vector-emblem.svg','w').write(svg)
