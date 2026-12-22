@@ -1267,3 +1267,11 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 
 /* Rectangular spotlight follows the row of physical dice boxes during the guide. */
 #guide-tour .tour-ring.is-box-spotlight { border-radius: 16px; }
+
+/* Mixed decks: one-time double-tap zoom tip */
+.zoom-tip { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: none; }
+.zoom-tip svg { width: min(180px, 46vw); color: rgba(255,255,255,.94); overflow: visible; filter: drop-shadow(0 4px 12px rgba(0,0,0,.6)); }
+.zoom-tip .coach-anim-doubletap, .zoom-tip .coach-ripple { animation-duration: 2.2s; }
+.zoom-tip-box { pointer-events: auto; max-width: min(300px, 84vw); padding: 14px 18px; border-radius: 18px; text-align: center; color: #fff; background: rgba(20,16,26,.88); border: 1px solid rgba(255,255,255,.2); }
+.zoom-tip-box p { margin: 0 0 12px; font-size: 15px; line-height: 1.35; }
+.zoom-tip-box button { min-width: 110px; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.14); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }

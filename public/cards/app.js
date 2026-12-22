@@ -2012,6 +2012,29 @@ async function initTarotCards() {
     setTimeout(hide, 7400);
   }
   var deckLoading = false; // a deck picked from the drawer is still loading: the table isn't empty
+  // Shown once, when a second deck first joins the table: the hand double-taps and the view zooms with it.
+  const ZOOM_TIP_KEY = 'mm_mix_zoom_tip';
+  function showZoomTip() {
+    try { if (window.localStorage.getItem(ZOOM_TIP_KEY) === '1') return; } catch (_) {}
+    if (document.querySelector('.zoom-tip')) return;
+    const hand = 'M88 50 V79 C88 82 84 83 82 81 L76 74 C73 71 68 75 71 79 L83 98 C86 103 91 106 97 106 H108 C115 106 120 100 120 93 V77 C120 73 116 70 113 72 V70 C113 66 108 64 105 67 V66 C105 62 100 60 97 63 V50 C97 45 88 45 88 50 Z';
+    const tip = document.createElement('div');
+    tip.className = 'zoom-tip';
+    tip.innerHTML = `<svg viewBox="0 0 180 130" aria-hidden="true"><circle class="coach-ripple" cx="92" cy="48" r="15" fill="none" stroke="currentColor" stroke-width="2.3"/><g class="coach-hand coach-anim-doubletap"><path d="${hand}" fill="rgba(255,255,255,.22)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></g></svg><div class="zoom-tip-box" role="dialog" aria-label="Zooming the table"><p>Double-tap the table to zoom out. Double-tap again to zoom back in.</p><button type="button">OK</button></div>`;
+    document.body.appendChild(tip);
+    let loop = null;
+    const zoom = () => renderer.togglePrimaryTableZoom();
+    // the second tap of each 2.2s cycle lands at about 0.9s
+    const first = reducedMotion ? null : setTimeout(() => { zoom(); loop = setInterval(zoom, 2200); }, 930);
+    tip.querySelector('button').addEventListener('click', () => {
+      clearTimeout(first);
+      clearInterval(loop);
+      renderer.resetCamera();
+      tip.remove();
+      try { window.localStorage.setItem(ZOOM_TIP_KEY, '1'); } catch (_) {}
+    });
+  }
+
   async function makeDeckLive(id, at) {
     // The current live deck goes back to resting as a closed stack where it sat.
     if (deckOnTable && activeDeckId !== id && sim.getDeckHome) {
@@ -2027,6 +2050,7 @@ async function initTarotCards() {
     }
     syncProps();
     saveTools();
+    if (MIXED && deckOnTable && parked.size > 0) showZoomTip();
   }
 
   function placeTool(id, opts) {
