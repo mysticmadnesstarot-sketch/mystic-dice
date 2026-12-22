@@ -1,4 +1,4 @@
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=78';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=79';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
@@ -675,6 +675,62 @@ export class WebGLDeckRenderer {
         this._ensureDeckBundle(entry);
       }
       this.resize();
+    }
+  }
+
+  /** Mixed decks: resting decks keep their stack and laid cards on the cloth (frozen, not stepped). */
+  setRestingDecks(entries) {
+    this.restingDecks = entries || [];
+  }
+
+  _drawRestingDecks() {
+    const gl = this.gl;
+    for (const entry of this.restingDecks || []) {
+      const { model, sim } = entry;
+      const bundle = this._ensureDeckBundle(entry);
+      const w = bundle.cardW, h = bundle.cardH;
+
+      gl.depthMask(false);
+      gl.useProgram(this.shadowProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
+      gl.enableVertexAttribArray(this.shadowLocs.aPos);
+      gl.vertexAttribPointer(this.shadowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniformMatrix4fv(this.shadowLocs.uViewProj, false, this.viewProj);
+      const bottom = sim.bodies.get(model.deckIds[0]);
+      const top = sim.bodies.get(model.deckIds[model.deckIds.length - 1]);
+      if (bottom && top) this._drawShadowQuad(bottom.x, bottom.y, Math.max(0.08, top.z) * 0.55, bottom.rz, w * 1.06, h * 1.06, 0.52);
+      for (const id of model.tableIds) {
+        const b = sim.bodies.get(id);
+        if (b) this._drawShadowQuad(b.x, b.y, b.z + 0.04, b.rz, w * 1.02, h * 1.02, 0.36);
+      }
+      gl.depthMask(true);
+
+      gl.useProgram(this.cardProg);
+      this._bindCardAttributes(bundle.cardVbo);
+      gl.uniform2f(this.cardLocs.uHalf, w * 0.5, h * 0.5);
+      gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
+      for (const name of ['uLinen', 'uBend', 'uBendX', 'uTwist', 'uHasFoil', 'uHasSpotUv', 'uHighlight']) gl.uniform1f(this.cardLocs[name], 0);
+      gl.activeTexture(gl.TEXTURE0);
+      for (const body of sim.bodies.values()) {
+        const card = model.getCard(body.id);
+        if (!card) continue;
+        gl.uniformMatrix4fv(this.cardLocs.uModel, false, buildCardModelMatrixFromBody(body, this.tempModelMat));
+        gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
+        gl.uniform1f(this.cardLocs.uUseTex, 1);
+        gl.uniform1f(this.cardLocs.uSpecStrength, 0.12);
+        gl.bindTexture(gl.TEXTURE_2D, bundle.backTex);
+        gl.drawArrays(gl.TRIANGLES, bundle.backVertOffset, bundle.backVertCount);
+        if (card.faceUp) {
+          gl.bindTexture(gl.TEXTURE_2D, this._getBundleFrontTexture(bundle, card));
+        } else {
+          gl.uniform1f(this.cardLocs.uUseTex, 0);
+          gl.uniform4f(this.cardLocs.uColor, 0.92, 0.87, 0.76, 1);
+        }
+        gl.drawArrays(gl.TRIANGLES, bundle.frontVertOffset, bundle.frontVertCount);
+        gl.uniform1f(this.cardLocs.uUseTex, 0);
+        gl.uniform4f(this.cardLocs.uColor, bundle.edgeRgb[0] * 0.92, bundle.edgeRgb[1] * 0.92, bundle.edgeRgb[2] * 0.92, 1);
+        gl.drawArrays(gl.TRIANGLES, bundle.edgeVertOffset, bundle.edgeVertCount);
+      }
     }
   }
 
@@ -1815,6 +1871,7 @@ export class WebGLDeckRenderer {
       }
       gl.depthMask(true);
       this._drawProps();
+      this._drawRestingDecks();
       return;
     }
 
@@ -1831,7 +1888,7 @@ export class WebGLDeckRenderer {
 
       const pulse = 0.5 + 0.5 * Math.sin(this.sim.time * 3.1);
       for (let i = 0; i < spreadState.slots.length; i++) {
-        if (spreadState.occupied.has(i)) continue;
+        if (spreadState.occupied.has(i) || spreadState.reserved?.has(i)) continue;
         const slot = spreadState.slots[i];
         const isNext = i === spreadState.nextSlotIndex;
         // Raise crossed slots slightly so the crossing outline stays crisp even when card 1 is laid
@@ -2067,6 +2124,7 @@ export class WebGLDeckRenderer {
     gl.uniform1f(this.cardLocs.uLinen, 0);
 
     this._drawProps();
+    this._drawRestingDecks();
 
     // 4. Cast crisp soft contact shadows ON TOP of lower stacked cards (Celtic Cross / clarifiers!)
     let hasStackedShadow = false;

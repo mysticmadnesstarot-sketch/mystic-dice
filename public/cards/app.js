@@ -4,10 +4,10 @@ import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=60';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=78';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=79';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=60';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=84';
-import { DeckGestureController } from './input/gesture-controller.js?v=87';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=85';
+import { DeckGestureController } from './input/gesture-controller.js?v=88';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=142';
@@ -546,7 +546,11 @@ async function initTarotCards() {
 
   // Launch mode: one tool on the table at a time. Taking one out puts the current one back.
   // Flip to false when mixed decks are built; all the multi-tool code stays in.
-  const ONE_TOOL = true;
+  // Mixed decks preview: add ?mix=1 to the address. Up to three decks, each keeps its own cards.
+  const MIXED = new URLSearchParams(window.location.search).get('mix') === '1';
+  const ONE_TOOL = !MIXED;
+  const MAX_DECKS = 3;
+  const parked = new Map(); // deckId -> { manifest, model, sim } for decks resting on the cloth
   const TABLE_STATE_KEY = 'mm_table_state_v1';
   const DECK_STORAGE_KEY = 'mm_tarot_deck_v1';
   const ALLOWED_DECK_IDS = new Set(DECK_CATALOG.filter((d) => !d.hiddenInDrawer).map((d) => d.id));
@@ -1018,10 +1022,10 @@ async function initTarotCards() {
 
     const spreadState = sim.getSpreadRenderState();
     const spreadFull = Boolean(
-      spreadState && spreadState.slots.length > 0 && spreadState.occupied.size >= spreadState.slots.length
+      spreadState && spreadState.slots.length > 0 && spreadState.occupied.size + spreadState.reserved.size >= spreadState.slots.length
     );
     if (spreadState && spreadState.slots.length > 0) {
-      const filled = spreadState.occupied.size;
+      const filled = spreadState.occupied.size + spreadState.reserved.size;
       const total = spreadState.slots.length;
       spreadCounterEl.hidden = false;
       spreadCounterEl.textContent = `${filled} / ${total}`;
@@ -1098,6 +1102,29 @@ async function initTarotCards() {
 
   let gestures;
 
+  // Settle whatever is mid-gesture, then freeze this deck where it is.
+  function parkLiveDeck() {
+    sim.setInspectedCard(null);
+    sim.setDeckDrawerDrag(false);
+    sim.clearCutPreview();
+    if (model.heldCardId) model.returnCardToDeck(model.heldCardId);
+    for (const id of [...model.jumperAirIds]) model.returnCardToDeck(id);
+    model.collapseAuxiliaryStacks();
+    sim.setViewMode('table');
+    for (let i = 0; i < 120; i++) sim.step(1 / 60);
+    parked.set(activeDeckId, { manifest: deckManifest, model, sim });
+  }
+  function syncResting() {
+    renderer.setRestingDecks([...parked].map(([deckId, d]) => ({ deckId, model: d.model, sim: d.sim })));
+    const taken = new Set();
+    for (const d of parked.values()) {
+      if (d.sim.activeSpread?.id !== activeSpreadId) continue;
+      d.sim.syncSpreadAssignments();
+      for (const i of d.sim.spreadAssignments.keys()) taken.add(i);
+    }
+    sim.reservedSlots = taken;
+  }
+
   async function switchDeck(deckId, { dropPoint = null, tablePoint = null, trackDrawer = false } = {}) {
     const wasHidden = !deckOnTable;
     if (deckId === activeDeckId && deckOnTable) {
@@ -1109,21 +1136,29 @@ async function initTarotCards() {
       return;
     }
     try {
-      const nextManifest = deckId === activeDeckId ? deckManifest : await loadDeckManifest(deckId);
+      const back = parked.get(deckId); // this deck's cards, if it is already on the cloth
+      const nextManifest = back ? back.manifest : deckId === activeDeckId ? deckManifest : await loadDeckManifest(deckId);
       await preloadDeckBack(nextManifest);
       const wasInHand = !wasHidden && sim.isInHand;
+      if (MIXED && !wasHidden && deckId !== activeDeckId) parkLiveDeck();
+      parked.delete(deckId);
       deckManifest = nextManifest;
       activeDeckId = deckId;
       deckOnTable = true;
       if (deckSelect) deckSelect.value = deckId;
       saveTableState(deckId);
       setCardSize(deckManifest && deckManifest.dimensionsMm);
-      model = new DeckModel(deckManifest);
-      sim = new DeckPhysicsSim(model);
+      model = back ? back.model : new DeckModel(deckManifest);
+      sim = back ? back.sim : new DeckPhysicsSim(model);
       sim.setReducedMotion(reducedMotion);
-      if (activeSpreadId !== 'free') {
+      if (!back && activeSpreadId !== 'free') {
         sim.setActiveSpread(getSpreadById(activeSpreadId));
+      } else if (back && (sim.activeSpread?.id || 'free') !== activeSpreadId) {
+        // The spread changed while this deck rested: use it from here on without moving laid cards.
+        sim.setActiveSpread(null);
+        sim.activeSpread = activeSpreadId === 'free' ? null : getSpreadById(activeSpreadId);
       }
+      syncResting();
       if (wasInHand) sim.setViewMode('in-hand');
 
       renderer.setDeck(model, sim);
@@ -1132,8 +1167,10 @@ async function initTarotCards() {
       gestures.setDeck(model, sim);
 
       const landAt = tablePoint || (dropPoint ? renderer.screenToTable(dropPoint.clientX, dropPoint.clientY, 0.2) : null);
-      if (landAt && tableDrawer && sim.setDeckHome) sim.setDeckHome(landAt.x, landAt.y, false);
-      if (landAt) {
+      if (!back && landAt && tableDrawer && sim.setDeckHome) sim.setDeckHome(landAt.x, landAt.y, false);
+      if (back) {
+        // already in place
+      } else if (landAt) {
         sim.triggerDeckDropIn(landAt.x, landAt.y, tableDrawer ? 0.5 : 2.0);
       } else {
         sim.triggerDeckDropIn();
@@ -1166,7 +1203,7 @@ async function initTarotCards() {
     sim.setInspectedCard(null);
     sim.setViewMode('table');
     sim.setDeckDrawerDrag(false);
-    if (activeSpreadId !== 'free') {
+    if (!MIXED && activeSpreadId !== 'free') {
       activeSpreadId = 'free';
       sim.setActiveSpread(getSpreadById('free'));
     }
@@ -1289,6 +1326,7 @@ async function initTarotCards() {
       const spread = getSpreadById(spreadId);
       activeSpreadId = spread.id;
       sim.setActiveSpread(spread);
+      syncResting();
       if (!sim.isInHand) {
         renderer.frameSpread(spread);
       }
@@ -1848,7 +1886,13 @@ async function initTarotCards() {
   }
   var afterSync = null; // var: syncProps can run before this line during setup
   function syncProps() {
-    renderer.setProps(ONE_TOOL ? [] : tableTools.map(propFor));
+    for (const t of tableTools) {
+      const d = parked.get(t.id);
+      const h = d && d.sim.getDeckHome();
+      if (h && Math.hypot(h.x - t.x, h.y - t.y) > 0.01) d.sim.setDeckHome(t.x, t.y, true);
+    }
+    syncResting();
+    renderer.setProps(ONE_TOOL ? [] : tableTools.filter((t) => !parked.has(t.id)).map(propFor));
     if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds()]);
     // Header button names the tool in use
     const label = document.getElementById('drawer-handle-label');
@@ -1890,7 +1934,16 @@ async function initTarotCards() {
     const y = typeof bd.minY === 'number' ? (bd.minY + bd.maxY) / 2 + 0.35 : 0.5;
     return clampToCloth(id, 0, y);
   }
+  // Mixed decks rest in a row across the top of the cloth, clear of the spread positions.
+  function deckColumn(id) {
+    const w = getToolWorldSize(getToolById(id)).w * 1.12;
+    const top = (sim.bounds?.maxY ?? 2.6) - getToolWorldSize(getToolById(id)).h * 0.75; // visible edge, below the header
+    const spots = [-1, 0, 1].map((i) => clampToCloth(id, i * w, top));
+    const used = occupied().filter((o) => o.id !== id);
+    return spots.find((s) => !used.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < w * 0.8)) || spots[0];
+  }
   function tablePointFor(id, opts) {
+    if (MIXED && getToolById(id)?.kind === 'deck' && !(opts && typeof opts.clientX === 'number')) return deckColumn(id);
     if (ONE_TOOL && !(opts && typeof opts.clientX === 'number')) return centerSpot(id);
     if (opts && typeof opts.clientX === 'number') {
       const p = renderer.screenToTable(opts.clientX, opts.clientY, 0);
@@ -1955,10 +2008,13 @@ async function initTarotCards() {
     if (ONE_TOOL) {
       if (deckOnTable) putAwayDeck();
       tableTools = [];
+    } else if (tool.kind === 'deck' && parked.size + (deckOnTable ? 1 : 0) >= MAX_DECKS) {
+      showToast('Three decks is the limit. Put one away first.', 2600);
+      return;
     }
     const at = tablePointFor(id, opts);
     if (window.mmTrack) window.mmTrack('drawer', id);
-    if (tool.kind === 'deck' && !deckOnTable) {
+    if (tool.kind === 'deck' && (MIXED || !deckOnTable)) {
       makeDeckLive(id, at);
       return;
     }
@@ -1973,6 +2029,7 @@ async function initTarotCards() {
       putAwayDeck();
     } else {
       tableTools = tableTools.filter((t) => t.id !== id);
+      parked.delete(id);
       audio.playWoodSet(false);
     }
     syncProps();
@@ -2048,7 +2105,7 @@ async function initTarotCards() {
     if (saved && Array.isArray(saved.tools)) {
       tableTools = saved.tools.filter((t) => getToolById(t.id) && t.id !== activeDeckId).map((t) => ({ ...t, ...clampToCloth(t.id, t.x, t.y) }));
       if (saved.livePos && deckOnTable && sim.setDeckHome) sim.setDeckHome(saved.livePos.x, saved.livePos.y, true);
-    } else if (ONE_TOOL && !qp.get('deck')) {
+    } else if (MIXED || (ONE_TOOL && !qp.get('deck'))) {
       // First visit: no resting tools; only the guide's live deck, if present.
       tableTools = [];
     } else {
@@ -2077,6 +2134,11 @@ async function initTarotCards() {
       }
       const at = ONE_TOOL ? centerSpot(setParam) : findOpenTableSpot(setParam, occupied());
       tableTools.push({ id: setParam, x: at.x, y: at.y });
+    }
+    if (MIXED && deckOnTable && getToolById(activeDeckId) && sim.setDeckHome) {
+      tableTools = tableTools.filter((t) => getToolById(t.id).kind !== 'deck');
+      const c = deckColumn(activeDeckId);
+      sim.setDeckHome(c.x, c.y, true);
     }
     syncProps();
     saveTools();
@@ -2205,6 +2267,17 @@ async function initTarotCards() {
       if (e.key === 'Escape' && boxView && boxView.classList.contains('is-open')) closeBox();
     });
     const hitProp = (cx, cy) => {
+      if (parked.size && !(deckOnTable && renderer.hitTestCard(cx, cy))) {
+        const pt = renderer.screenToTable(cx, cy, 0);
+        for (const t of tableTools) {
+          const d = parked.get(t.id);
+          if (!d || !pt) continue;
+          for (const id of d.model.tableIds) {
+            const b = d.sim.bodies.get(id);
+            if (b && Math.abs(pt.x - b.x) <= d.sim.cardW * 0.5 && Math.abs(pt.y - b.y) <= d.sim.cardH * 0.5) return { t, pt, card: true };
+          }
+        }
+      }
       for (let i = tableTools.length - 1; i >= 0; i--) {
         const t = tableTools[i];
         const p = propFor(t);
@@ -2214,7 +2287,7 @@ async function initTarotCards() {
       return null;
     };
     const beginMove = () => {
-      if (!press || press.moving) return;
+      if (!press || press.moving || press.card) return;
       press.moving = true;
       press.t.lift = 0.42;
       audio.playWoodSet(false);
@@ -2228,7 +2301,7 @@ async function initTarotCards() {
       const hit = hitProp(e.clientX, e.clientY);
       if (!hit) return;
       e.stopPropagation();
-      press = { t: hit.t, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: hit.pt.x - hit.t.x, oy: hit.pt.y - hit.t.y, moving: false, timer: setTimeout(beginMove, 300) };
+      press = { card: hit.card, t: hit.t, pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: hit.pt.x - hit.t.x, oy: hit.pt.y - hit.t.y, moving: false, timer: setTimeout(beginMove, 300) };
     }, true);
     window.addEventListener('pointermove', (e) => {
       if (!press || e.pointerId !== press.pid) return;
@@ -3597,6 +3670,8 @@ async function initTarotCards() {
     renderer,
     actions,
     get gestures() { return gestures; },
+    placeTool: (id) => placeTool(id), putAwayTool: (id) => putAwayTool(id),
+    get parked() { return parked; }, get live() { return { id: activeDeckId, model, sim }; },
     motion,
     getCardMeaning,
     buildCardReadingRequest,

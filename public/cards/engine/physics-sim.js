@@ -1226,7 +1226,7 @@ export class DeckPhysicsSim {
     this.syncSpreadAssignments();
     if (!this.activeSpread) return null;
     for (let i = 0; i < this.activeSpread.slots.length; i++) {
-      if (!this.spreadAssignments.has(i)) {
+      if (!this.spreadAssignments.has(i) && !this.reservedSlots?.has(i)) {
         const slot = this.activeSpread.slots[i];
         this.spreadAssignments.set(i, cardId);
         this.cardSpreadLabels.set(cardId, slot.label);
@@ -1251,7 +1251,7 @@ export class DeckPhysicsSim {
     if (!this.activeSpread) return null;
     let nextSlotIndex = -1;
     for (let i = 0; i < this.activeSpread.slots.length; i++) {
-      if (!this.spreadAssignments.has(i)) {
+      if (!this.spreadAssignments.has(i) && !this.reservedSlots?.has(i)) {
         nextSlotIndex = i;
         break;
       }
@@ -1259,7 +1259,9 @@ export class DeckPhysicsSim {
     return {
       spread: this.activeSpread,
       slots: this.activeSpread.slots,
+      // mixed decks: positions already filled by a resting deck count as taken
       occupied: this.spreadAssignments,
+      reserved: this.reservedSlots || new Set(),
       nextSlotIndex,
     };
   }
