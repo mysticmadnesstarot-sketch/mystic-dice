@@ -12,10 +12,10 @@ def trunk(x,w,top_dx,fill,base,flare=1.0,op=1,streak=None):
     d+=' L'+' L'.join(f'{a:.1f} {c}' for a,c in R)+'Z'
     s=f'<path d="{d}" fill="{fill}" opacity="{op}"/>'
     if streak:
-        for f,ph in((-.5,0),(.08,40),(.55,90)):
+        for f,ph in((-.35,0),(.4,90)):
             pts=' L'.join(f'{x+f*w+off(y)+w*.09*math.sin((y+ph)/34):.1f} {y}' for y in ys)
-            s+=f'<path d="M{pts}" fill="none" stroke="{streak}" stroke-width="{max(1,w*.055):.1f}" stroke-linecap="round" stroke-dasharray="{70+ph} 16 34 22" opacity=".7"/>'
-        for k,y in enumerate((590,720,830)):
+            s+=f'<path d="M{pts}" fill="none" stroke="{streak}" stroke-width="{max(1,w*.055):.1f}" stroke-linecap="round" stroke-dasharray="{70+ph} 16 34 22" opacity=".3"/>'
+        for k,y in enumerate(()):
             cx=x+off(y)+(w*.3 if k%2 else -w*.28)
             s+=f'<path d="M{cx-w*.22:.0f} {y}q{w*.22:.0f} {-w*.5:.0f} {w*.44:.0f} 0q{-w*.22:.0f} {w*.5:.0f} {-w*.44:.0f} 0Z" fill="none" stroke="{streak}" stroke-width="{max(1,w*.05):.1f}" opacity=".7"/>'
     return s
@@ -33,19 +33,17 @@ def place(body,x,g,h,fill,line,dirn,op=1,eye=None):
     o=f'<g transform="translate({x} {g}) scale({dirn*h} {h})" opacity="{op}">'
     paths,lines,ey=body
     o+=f'<path d="{paths}" fill="{fill}"/>'
-    o+=f'<path d="{lines}" fill="none" stroke="{line}" stroke-width=".0085" stroke-linecap="round"/>'
-    if eye and body in (ELDER,MAIDEN):
-        face,brow,(ex,ey_),r,nostril,mouth,tusk,ear=(FE if body is ELDER else FM)
-        o+=f'<path d="{ear}" fill="{line}" stroke="{fill}" stroke-width=".008"/>'
-        o+=f'<path d="{face}" fill="{line}"/>'
-        o+=f'<circle cx="{ex}" cy="{ey_}" r="{r*1.7}" fill="{fill}"/><circle cx="{ex}" cy="{ey_}" r="{r}" fill="#f0d488"/><circle cx="{ex+r*.3}" cy="{ey_}" r="{r*.45}" fill="{fill}"/><circle cx="{ex+r*.1}" cy="{ey_-r*.35}" r="{r*.2}" fill="#fffbe9"/>'
-        o+=f'<path d="{brow}" fill="none" stroke="{fill}" stroke-width=".026" stroke-linecap="round"/>'
-        o+=f'<path d="{nostril}{mouth}" fill="none" stroke="{fill}" stroke-width=".013" stroke-linecap="round"/>'
-        o+=f'<path d="{tusk}" fill="#f4eed5"/>'
-        nose=('M.29 -.805C.33 -.80 .36 -.775 .39 -.755C.47 -.735 .50 -.685 .475 -.655C.45 -.625 .39 -.635 .35 -.675C.32 -.705 .30 -.745 .29 -.775Z' if body is ELDER
-              else 'M.185 -.86C.21 -.855 .235 -.835 .25 -.82C.30 -.805 .318 -.775 .302 -.757C.285 -.74 .247 -.748 .225 -.775C.207 -.795 .19 -.82 .185 -.84Z')
-        o+=f'<path d="{nose}" fill="{line}" stroke="{fill}" stroke-width=".011" stroke-linejoin="round"/>'
-    elif eye and ey:o+=f'<path d="M{ey[0]-.022} {ey[1]}q.022 -.02 .044 0q-.022 .012 -.044 0Z" fill="{eye}"/>'
+    if body is ELDER:
+        o+=f'<path d="M.28 -.82C.34 -.81 .37 -.775 .39 -.755C.47 -.735 .50 -.685 .475 -.655C.45 -.625 .39 -.635 .35 -.675C.32 -.705 .30 -.72 .28 -.72Z" fill="{fill}"/>'
+        o+=f'<path d="M.18 -.78C.10 -.84 .00 -.86 -.08 -.93C-.04 -.80 .05 -.72 .17 -.72Z" fill="{fill}"/>'
+    if body is MAIDEN:
+        o+=f'<path d="M.18 -.86C.23 -.855 .24 -.83 .25 -.82C.30 -.805 .318 -.775 .302 -.757C.285 -.74 .247 -.748 .22 -.76Z" fill="{fill}"/>'
+    if eye and ey:
+        ex,y=((.245,-.782) if body is ELDER else (.15,-.83) if body is MAIDEN else ey)
+        pts=[ex]+([ex+.075] if body in (ELDER,MAIDEN) else [])
+        for i,px in enumerate(pts):
+            r=.015 if i==0 else .011
+            o+=f'<circle cx="{px}" cy="{y}" r="{r*3.2}" fill="#e6c87a" opacity=".16"/><circle cx="{px}" cy="{y}" r="{r}" fill="#f2d78c"/>'
     return o+'</g>'
 FE=('M.17 -.84C.22 -.90 .30 -.88 .32 -.83C.36 -.81 .37 -.77 .37 -.73C.39 -.66 .39 -.60 .31 -.60C.23 -.58 .16 -.63 .15 -.72C.14 -.77 .15 -.81 .17 -.84Z',
     'M.16 -.815Q.24 -.875 .325 -.815',(.235,-.775),.027,'','M.20 -.665Q.28 -.605 .375 -.645q.014 -.012 .008 -.028',
@@ -85,20 +83,20 @@ for x,w in((300,14),(264,9)):
     s.append(pair(x,w,0,'#94a896',838,.7,.9))
 s.append(place(ELDER,452,834,66,'#728b7a','#b7c2ad',-1))
 s.append(place(SMALL,356,830,42,'#7d9584','#bdc7b2',1))
-s.append('<ellipse cx="410" cy="835" rx="300" ry="62" fill="#f1ead2" opacity=".75" filter="url(#b)"/>')
+s.append('<ellipse cx="410" cy="835" rx="300" ry="62" fill="#aebda6" opacity=".75" filter="url(#b)"/>')
 # middle distance
 s.append(place(MAIDEN,486,884,138,'#59756a','#93a999',-1,1,'#e6c87a'))
 s.append(place(FOX,372,890,56,'#647e70','#a5b7a4',1))
 for x,w in((232,26),):
     s.append(pair(x,w,0,'#5f7a6e',890,.9,1,'#8ea393'))
 s.append(place(ELDER,250,915,172,'#486459','#8aa291',1,1,'#e6c87a'))
-s.append('<ellipse cx="430" cy="910" rx="330" ry="55" fill="#ebe5cd" opacity=".62" filter="url(#b)"/>')
+s.append('<ellipse cx="430" cy="910" rx="330" ry="55" fill="#98ab98" opacity=".62" filter="url(#b)"/>')
 # near
 s.append(place(BEAR,372,962,96,'#2a4540','#5c7a6c',-1,1,'#e6c87a'))
 s.append(place(ELDER,658,972,300,'#213a37','#587668',-1,1,'#e6c87a'))
 for x,w in((135,45),):
     s.append(pair(x,w,0,'#1d3635',978,1,1,'#4c6a60'))
-s.append('<ellipse cx="410" cy="985" rx="340" ry="48" fill="#dcd9c2" opacity=".55" filter="url(#b)"/>')
+s.append('<ellipse cx="410" cy="985" rx="340" ry="48" fill="#7e9486" opacity=".55" filter="url(#b)"/>')
 # framing trunks
 for x,w in((14,57),):
     s.append(pair(x,w,0,'#0f2224',1004,1,1,'#2d4a46'))
@@ -110,10 +108,10 @@ for x,y,k in((452,596,.62),(366,652,.32)):
 half=''.join(s)
 curl=('<path d="M36 190C36 120 30 66 40 46C56 32 110 36 180 36M36 118C50 104 56 90 48 80C40 72 30 84 40 90M108 36C94 50 80 56 70 48C62 40 74 30 80 40" fill="none" stroke="#b8a165" stroke-width="3" stroke-linecap="round"/>'
       '<circle cx="36" cy="200" r="4" fill="#b8a165"/><circle cx="190" cy="36" r="4" fill="#b8a165"/>')
-corners=''.join(f'<g transform="translate({tx} {ty}) scale({sx} {sy})">{curl}</g>' for tx,ty,sx,sy in((0,0,1,1),(W,0,-1,1),(0,H,1,-1),(W,H,-1,-1)))
+corners=''.join(f'<g transform="translate({tx} {ty}) scale({sx} {sy}) translate(16 16) scale(.55) translate(-16 -16)" opacity=".75">{curl}</g>' for tx,ty,sx,sy in((0,0,1,1),(W,0,-1,1),(0,H,1,-1),(W,H,-1,-1)))
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9787"/><stop offset=".22" stop-color="#b4c0aa"/><stop offset=".5" stop-color="#d9dcc2"/><stop offset=".78" stop-color="#b4c0aa"/><stop offset="1" stop-color="#7f9787"/></linearGradient>
-<radialGradient id="glow"><stop offset="0" stop-color="#fffbe9"/><stop offset=".45" stop-color="#f7f0d6" stop-opacity=".9"/><stop offset="1" stop-color="#f1ead0" stop-opacity="0"/></radialGradient>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d544f"/><stop offset=".22" stop-color="#6f887c"/><stop offset=".5" stop-color="#aab8a0"/><stop offset=".78" stop-color="#6f887c"/><stop offset="1" stop-color="#3d544f"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#eeeacb"/><stop offset=".45" stop-color="#d3d8b6" stop-opacity=".9"/><stop offset="1" stop-color="#c4ccaa" stop-opacity="0"/></radialGradient>
 <filter id="b" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="20"/></filter>
 <clipPath id="c"><rect x="0" y="500" width="{W}" height="500"/></clipPath>
 <g id="half"><g clip-path="url(#c)">{half}</g></g></defs>
@@ -126,7 +124,5 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1
 <rect x="50" y="56" width="720" height="888" rx="38" fill="none" stroke="#b8a165" stroke-width="2"/>
 <rect x="16" y="16" width="{W-32}" height="{H-32}" rx="30" fill="none" stroke="#b8a165" stroke-width="3"/>
 {corners}
-<g fill="none" stroke="#b8a165"><circle cx="410" cy="500" r="40" fill="#f4eed5" stroke-width="3"/><circle cx="410" cy="500" r="50" stroke-width="1.5"/>
-<path d="M410 468Q414 496 442 500Q414 504 410 532Q406 504 378 500Q406 496 410 468Z" fill="#2b4743" stroke="none"/></g>
 </svg>'''
 open('public/cards/decks/bauer-folklore/back-vector-emblem.svg','w').write(svg)
