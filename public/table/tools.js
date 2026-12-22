@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=84';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=85';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -249,7 +249,7 @@ export const TABLE_TOOLS = [
     shortLabel: "Aesop 1919",
     subtitle: "1919 · 50 cards",
     dimensionsMm: { width: 72, height: 100, depth: 17.5 },
-    thumbUrl: '/cards/decks/aesop-fables/back-vector.webp',
+    thumbUrl: '/cards/decks/aesop-fables/back-vector-emblem.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
   },
