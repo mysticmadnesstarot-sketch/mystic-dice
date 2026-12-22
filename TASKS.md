@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (ChatGPT 12-22) — Aesop hand-authored vector relief-print back, flat spot colors and carved lines; SVG source and runtime WebP rendered and inspected; preview only.
 - done (ChatGPT 12-22) — Aesop illustrated distressed Art Nouveau reversible back; drawer and manifest updated; shared design standard recorded. Preview only, phone QA pending.
 - done (ChatGPT 12-21) — Meaning panel card/deck titles wrap instead of ellipsis; preserve badges and chevron, CSS v93. Phone visual QA pending.
 - done (ChatGPT 12-21) — Normal reversal chance 22%→8% per logical shuffle; aggressive burst scales to 22%, organic jumper order-only shuffle preserves orientations. 20 engine tests pass; 10k trials per scenario match draw/jumper rates. Production push approved; physical phone QA pending.
