@@ -1361,9 +1361,9 @@ body {
   font-weight: 600;
   line-height: 1.2;
   color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .meaning-tag {
