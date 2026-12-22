@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=103';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=104';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -237,7 +237,7 @@ export const TABLE_TOOLS = [
     shortLabel: "Moon 1885",
     subtitle: "1885–1892 · 41 cards",
     dimensionsMm: { width: 70, height: 100, depth: 14.35 },
-    thumbUrl: '/cards/decks/yoshitoshi-moon/back-vector-emblem.webp',
+    thumbUrl: '/cards/decks/yoshitoshi-moon/back-vector-emblem2.webp',
     edgeColor: '#d8c9a9',
     shopId: null,
   },
