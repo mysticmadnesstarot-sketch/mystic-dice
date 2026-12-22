@@ -1,90 +1,79 @@
 import math,random
-random.seed(7)
 W,H=820,1000
-G='#22302a';C='#bcae88';GO='#b8a165';M='#587050';D='#2c4034';T='#16212a';MD='#46604d';AM='#a9843f';RED='#c5683d';MO='#8f7f4a';ROCK='#51665a'
-exec(open('tools/decks/make_bauer_back_parts.py').read().split("h=[]")[0].split("def troll")[1].join(["def troll",""]) if False else "")
-src=open('tools/decks/make_bauer_back_parts.py').read()
-a=src.index('def troll');b=src.index('h=[]')
-exec(src[a:b])
-def trunk(x,w,fill,flare=1.0,top=500):
-    # straight column to seam, flares into roots near base (y 880-1000)
+GO='#b8a165';MIST='#9bb2a5'
+def trunk(x,w,fill,ground,flare=.7):
     L=[];R=[]
-    for y in range(top,1001,10):
-        t=max(0,(y-790)/210); f=1+flare*1.1*t*t
-        L.append((x-w*f,y));R.append((x+w*f,y))
+    for y in range(500,ground+12,10):
+        t=max(0,(y-(ground-70))/80);f=1+flare*1.0*t*t
+        sw=3*(1-math.cos((y-500)/70))*math.sin(x)
+        L.append((x-w*f+sw,y));R.append((x+w*f+sw,y))
     pts=L+R[::-1]
-    return f'<path d="M'+' L'.join(f'{px:.1f} {py}' for px,py in pts)+f'Z" fill="{fill}"/>'
-def roots(x,w,fill,dr):
-    return (f'<path d="M{x+dr*w*.6:.1f} 900C{x+dr*w*1.2:.1f} 940 {x+dr*w*2.6:.1f} 930 {x+dr*w*4:.1f} 975C{x+dr*w*2.6:.1f} 960 {x+dr*w*1.4:.1f} 975 {x+dr*w*.2:.1f} 990Z" fill="{fill}"/>')
-def grooves(x,w,col,top=500):
-    s=''
-    for off in(-.45,.1,.55):
-        s+=f'<path d="M{x+off*w:.1f} {top+10}L{x+off*w:.1f} 880" stroke="{col}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="60 26 22 40" fill="none"/>'
-    return s
-def mound(y0,col,amp,seed,cap=None):
-    random.seed(seed);d=f'M-20 1020L-20 {y0}'
-    x=-20
+    return f'<path d="M'+' L'.join(f'{a:.1f} {b}' for a,b in pts)+f'Z" fill="{fill}"/>'
+def mound(y0,col,amp,seed):
+    random.seed(seed);d=f'M-20 1020L-20 {y0}';x=-20
     while x<840:
-        dx=random.randint(110,200);h=y0-random.randint(0,amp)
-        d+=f'C{x+dx*.3:.0f} {y0-amp-random.randint(0,20)} {x+dx*.7:.0f} {h-20} {x+dx:.0f} {h}'
-        x+=dx
-    d+='L840 1020Z'
-    return f'<path d="{d}" fill="{col}"/>'
-def scallop(cx,cy,rw,col,n=7):
-    d=f'M{cx-rw} {cy}'
-    step=2*rw/n
-    for i in range(n):
-        d+=f'q{step/2:.1f} {-step*.9:.1f} {step:.1f} 0'
-    d+=f'q{-rw*.1:.0f} {rw*.35:.0f} {-2*rw:.0f} {rw*.1:.0f}Z'
-    return f'<path d="{d}" fill="{col}"/>'
-def boulder(cx,cy,rw,rh,col):
-    return (f'<path d="M{cx-rw} {cy+rh}C{cx-rw*1.05} {cy-rh*.2} {cx-rw*.5} {cy-rh} {cx} {cy-rh}C{cx+rw*.6} {cy-rh} {cx+rw*1.05} {cy-rh*.1} {cx+rw} {cy+rh}Z" fill="{col}"/>'
-            +scallop(cx-rw*.05,cy-rh*.82,rw*.62,GO,6))
-def mini(cx,cy,s):
-    o=f'<g transform="translate({cx} {cy}) scale({s})"><ellipse cx="0" cy="14" rx="15" ry="13" fill="{D}"/>'
-    for a in range(0,360,40):
-        o+=f'<circle cx="{18*math.cos(math.radians(a)):.1f}" cy="{-8+18*math.sin(math.radians(a)):.1f}" r="8" fill="{RED}"/>'
-    o+=f'<circle cx="0" cy="-8" r="15" fill="#c98a5a"/><circle cx="-5" cy="-9" r="2" fill="{T}"/><circle cx="5" cy="-9" r="2" fill="{T}"/><path d="M-5 -2Q0 3 5 -2" stroke="{T}" stroke-width="1.8" fill="none"/></g>'
+        dx=random.randint(120,220);h=y0-random.randint(0,amp)
+        d+=f'C{x+dx*.3:.0f} {y0-amp-random.randint(0,10)} {x+dx*.7:.0f} {h-8} {x+dx:.0f} {h}';x+=dx
+    return d+f'L840 1020Z" fill="{col}"/>' if False else f'<path d="{d}L840 1020Z" fill="{col}"/>'
+def mist(y,hgt,op):
+    return f'<rect x="0" y="{y-hgt}" width="{W}" height="{hgt+14}" fill="url(#mg)" opacity="{op}"/>'
+def troll(x,g,s,col,dirn=1,eye=False):
+    # silhouette standing, feet at (x,g), height s px, faces dirn
+    k=s
+    def P(d):return d
+    o=f'<g transform="translate({x} {g}) scale({dirn*k} {k})" fill="{col}">'
+    o+='<path d="M-.17 0L-.14 -.32L.03 -.32L.01 0ZM.05 0L.07 -.32L.22 -.32L.18 0Z"/>'
+    o+='<ellipse cx="0" cy="-.5" rx=".27" ry=".25"/><ellipse cx="-.03" cy="-.68" rx=".31" ry=".17"/>'
+    o+='<path d="M.22 -.72C.36 -.52 .34 -.3 .3 -.1L.23 -.1C.26 -.3 .26 -.5 .14 -.64ZM-.24 -.72C-.38 -.5 -.36 -.26 -.33 -.06L-.26 -.06C-.28 -.28 -.28 -.5 -.14 -.64Z"/>'
+    o+='<circle cx=".07" cy="-.87" r=".125"/>'
+    o+='<path d="M.17 -.9L.37 -.78L.18 -.78ZM-.02 -.96L-.04 -1.08L.04 -.99L.1 -1.1L.14 -.98L.22 -1.05L.2 -.94ZM-.05 -.9L-.17 -.96L-.07 -.82Z"/></g>'
+    if eye:
+        o+=f'<circle cx="{x+dirn*.12*k:.1f}" cy="{g-.89*k:.1f}" r="{max(1.2,.018*k):.1f}" fill="{GO}"/>'
     return o
-h=[f'<rect y="500" width="{W}" height="500" fill="{G}"/>']
-# far trunks
-for x in(45,200,355):
-    for xx in(x,820-x):
-        h.append(trunk(xx,16,D,.5)+grooves(xx,16,G))
-# faint hidden eyes between far trunks
-h.append(eyes(255,700,.5)+eyes(560,640,.45))
-# back mound
-h.append(mound(800,'#3b5142',40,3))
-# mid trunks
-for xx in(290,530):
-    h.append(trunk(xx,28,M,.9)+grooves(xx,28,D))
-h.append(troll(410,610,.7,MD,1))           # long-nosed troll face in central gap
-h.append(troll(215,700,.55,MD,2,rot=-6))   # one-eyed troll peeking
-# mid mound
-h.append(mound(880,MO,34,11))
-# creatures behind mid trunks / boulders
-h.append(bear(640,815,.85))               # bear behind right boulder
-# boulders
-h.append(boulder(395,850,125,78,ROCK))
-# cleft face in left-center boulder
-h.append(f'<path d="M355 840Q395 815 440 840L432 878Q395 895 362 878Z" fill="{T}"/>'+eyes(397,852,.65)+f'<path d="M378 876Q397 884 416 876" stroke="{GO}" stroke-width="2" fill="none"/>')
-h.append(boulder(625,880,100,62,ROCK))
-h.append(fox(205,835,.72))
-
-# front trunks
-for xx in(130,690):
-    h.append(trunk(xx,40,C,1.0)+grooves(xx,40,'#8d8266'))
-    h.append(roots(xx,40,C,1)+roots(xx,40,C,-1))
-h.append(mini(752,925,1.5))                # Humpe-like troll at foot of right front trunk
-# front mound edge
-h.append(mound(950,GO,22,19))
-# knot face high on left front trunk
-h.append(f'<ellipse cx="130" cy="600" rx="17" ry="24" fill="{G}"/>'+eyes(130,596,.45))
+def bear(x,g,s,col,dirn=1,eye=False):
+    o=f'<g transform="translate({x} {g}) scale({dirn*s} {s})" fill="{col}"><ellipse cx="0" cy="-.34" rx=".42" ry=".26"/><ellipse cx="-.18" cy="-.5" rx=".26" ry=".22"/>'
+    o+='<path d="M-.4 0L-.34 -.3L-.2 -.3L-.22 0ZM.1 0L.12 -.3L.3 -.3L.34 0Z"/><circle cx=".4" cy="-.42" r=".15"/><ellipse cx=".53" cy="-.37" rx=".09" ry=".06"/><circle cx=".35" cy="-.55" r=".05"/><circle cx=".46" cy="-.56" r=".05"/></g>'
+    if eye:o+=f'<circle cx="{x+dirn*.43*s:.1f}" cy="{g-.45*s:.1f}" r="1.6" fill="{GO}"/>'
+    return o
+def fox(x,g,s,col,dirn=1,eye=False):
+    o=f'<g transform="translate({x} {g}) scale({dirn*s} {s})" fill="{col}"><ellipse cx="0" cy="-.3" rx=".36" ry=".16"/><path d="M-.3 -.3C-.7 -.4 -.8 -.1 -.55 -.04C-.5 -.2 -.4 -.22 -.3 -.2Z"/>'
+    o+='<path d="M-.22 0L-.2 -.25L-.1 -.25L-.1 0ZM.18 0L.2 -.25L.3 -.25L.28 0Z"/><path d="M.3 -.38L.36 -.58L.42 -.44L.5 -.58L.52 -.4L.7 -.34L.52 -.26L.36 -.28Z"/></g>'
+    if eye:o+=f'<circle cx="{x+dirn*.5*s:.1f}" cy="{g-.38*s:.1f}" r="1.3" fill="{GO}"/>'
+    return o
+def pairs(xs,ws,fill,ground,flare=.7):
+    s=''
+    for x,w in zip(xs,ws):
+        for xx in sorted({x,820-x}):
+            s+=trunk(xx,w,fill,ground,flare)
+    return s
+h=[]
+h.append('<rect y="500" width="820" height="500" fill="url(#bg)"/>')
+# far
+h.append(mound(800,'#4f685b',16,1))
+h.append(pairs([40,120,200,275,345],[7,9,8,10,7],'#5b7467',800,.4))
+h.append(troll(384,800,64,'#47604f',1)+troll(150,800,52,'#47604f',-1)+fox(560,800,44,'#47604f',-1))
+h.append(mist(800,170,.55))
+# mid
+h.append(mound(880,'#3d5648',22,2))
+h.append(pairs([85,235,330,410],[16,20,14,15],'#426052',880,.6))
+h.append(troll(352,880,118,'#2c4439',1,True)+bear(470,880,86,'#2c4439',-1,True)+troll(262,880,100,'#2c4439',-1))
+h.append(pairs([85,235,330],[16,20,14],'#426052',880,.6))
+h.append(mist(880,200,.5))
+# near
+h.append(mound(950,'#26392f',22,3))
+h.append(troll(655,950,200,'#1a2922',-1,True)+troll(170,950,175,'#1a2922',1,True))
+h.append(pairs([150,300],[30,24],'#2b4035',950,.9))
+h.append(mist(950,140,.3))
+# foreground
+h.append(pairs([-6],[40],'#1b2a23',1000,.9))
+h.append(mound(990,'#18241e',12,4))
 half=''.join(h)
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
-<defs><clipPath id="bot"><rect x="0" y="500" width="{W}" height="500"/></clipPath>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e877a"/><stop offset=".55" stop-color="#3a5246"/><stop offset="1" stop-color="#1e2c25"/></linearGradient>
+<linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{MIST}" stop-opacity="0"/><stop offset="1" stop-color="{MIST}" stop-opacity=".75"/></linearGradient>
+<clipPath id="bot"><rect x="0" y="500" width="{W}" height="500"/></clipPath>
 <g id="half"><g clip-path="url(#bot)">{half}</g></g></defs>
-<rect width="{W}" height="{H}" fill="{G}"/>
+<rect width="{W}" height="{H}" fill="#6e877a"/>
 <use xlink:href="#half"/><use xlink:href="#half" transform="rotate(180 410 500)"/>
 <rect x="16" y="16" width="{W-32}" height="{H-32}" rx="24" fill="none" stroke="{GO}" stroke-width="3"/>
 </svg>'''
