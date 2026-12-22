@@ -7,7 +7,7 @@ import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=60';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=79';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=60';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=85';
-import { DeckGestureController } from './input/gesture-controller.js?v=88';
+import { DeckGestureController } from './input/gesture-controller.js?v=89';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=142';
@@ -1967,9 +1967,13 @@ async function initTarotCards() {
   }
   // Mixed decks rest in a row across the top of the cloth, clear of the spread positions.
   function deckColumn(id) {
-    const w = getToolWorldSize(getToolById(id)).w * 1.12;
+    const cw = getToolWorldSize(getToolById(id)).w;
+    // keep all three columns inside what a phone screen shows
+    const edge = renderer.canvas.getBoundingClientRect();
+    const rightEdge = renderer.screenToTable(edge.right - 8, edge.top + edge.height * 0.25, 0)?.x ?? cw * 1.7;
+    const w = Math.min(cw * 1.12, Math.max(cw * 0.9, rightEdge - cw * 0.55));
     const top = (sim.bounds?.maxY ?? 2.6) - getToolWorldSize(getToolById(id)).h * 0.75; // visible edge, below the header
-    const spots = [-1, 0, 1].map((i) => clampToCloth(id, i * w, top));
+    const spots = [-1, 1, 0].map((i) => clampToCloth(id, i * w, top));
     const used = occupied().filter((o) => o.id !== id);
     return spots.find((s) => !used.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < w * 0.8)) || spots[0];
   }
@@ -2353,11 +2357,13 @@ async function initTarotCards() {
     };
     window.addEventListener('pointerdown', (e) => {
       if (e.target !== canvasEl || !e.isPrimary) return;
+      gestures.selectOnly = false;
       const hit = hitProp(e.clientX, e.clientY);
       if (!hit) return;
       if (parked.has(hit.t.id)) {
         // switch first and let the touch through to the card gestures
         activateParked(hit.t.id);
+        gestures.selectOnly = true;
         return;
       }
       e.stopPropagation();
@@ -3746,6 +3752,32 @@ async function initTarotCards() {
   let lastJumperAirCount = 0;
 
   let boxOpenSince = 0;
+  // With more than one deck out, a glow marks the one the bottom buttons act on.
+  let deckAurora = null;
+  function updateDeckAurora() {
+    if (!MIXED) return;
+    const ids = model.deckIds;
+    const top = ids.length ? sim.bodies.get(ids[ids.length - 1]) : null;
+    const show = Boolean(top) && deckOnTable && parked.size > 0 && !sim.isInHand && !sim.inspectedCardId && !model.isFanned;
+    if (!deckAurora) {
+      deckAurora = document.createElement('div');
+      deckAurora.className = 'deck-aurora';
+      deckAurora.setAttribute('aria-hidden', 'true');
+      renderer.canvas.parentElement.appendChild(deckAurora);
+    }
+    deckAurora.hidden = !show;
+    if (!show) return;
+    const c = Math.cos(top.rz), s = Math.sin(top.rz), hw = sim.cardW / 2, hh = sim.cardH / 2;
+    const p = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => renderer.projectWorldToScreen(top.x + x * c - y * s, top.y + x * s + y * c, top.z));
+    const xs = p.map((q) => q.x ?? q[0]), ys = p.map((q) => q.y ?? q[1]);
+    const left = Math.min(...xs), up = Math.min(...ys);
+    const host = deckAurora.offsetParent?.getBoundingClientRect() || { left: 0, top: 0 }; // projection is in page coordinates
+    Object.assign(deckAurora.style, {
+      left: `${left - host.left - 3}px`, top: `${up - host.top - 3}px`,
+      width: `${Math.max(...xs) - left + 6}px`, height: `${Math.max(...ys) - up + 6}px`,
+    });
+  }
+
   function frame(now) {
     const dt = (now - lastTs) / 1000;
     lastTs = now;
@@ -3765,6 +3797,7 @@ async function initTarotCards() {
     sim.step(dt);
     renderer.stepCamera(dt);
     renderer.render();
+    updateDeckAurora();
     updateDesktopCardControls();
 
     if (!gestureCoach.hidden && coachAnchor.dataset.anchor) {

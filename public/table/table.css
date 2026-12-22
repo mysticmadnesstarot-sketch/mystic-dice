@@ -1275,3 +1275,18 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .zoom-tip-box { pointer-events: auto; max-width: min(300px, 84vw); padding: 14px 18px; border-radius: 18px; text-align: center; color: #fff; background: rgba(20,16,26,.88); border: 1px solid rgba(255,255,255,.2); }
 .zoom-tip-box p { margin: 0 0 12px; font-size: 15px; line-height: 1.35; }
 .zoom-tip-box button { min-width: 110px; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.14); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Mixed decks: aurora ring around the selected deck (same hues as the shuffle aurora) */
+.deck-aurora { position: absolute; pointer-events: none; z-index: 5; animation: deck-aurora-hue 5.2s ease-in-out infinite alternate; }
+.deck-aurora[hidden] { display: none; }
+.deck-aurora::before { content: ""; position: absolute; inset: 0; padding: 3px; border-radius: 10px;
+  background: conic-gradient(from var(--aurora-turn, 0deg), rgb(92,232,206), rgb(164,120,255), rgb(86,214,236), rgb(188,126,255), rgb(92,232,206));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: deck-aurora-turn 6s linear infinite; }
+.deck-aurora::after { content: ""; position: absolute; inset: 0; border-radius: 10px;
+  box-shadow: -5px -3px 18px rgba(92,232,206,.65), 6px 2px 20px rgba(164,120,255,.6), 0 7px 22px rgba(86,214,236,.45);
+  animation: aurora-breathe 2.6s ease-in-out infinite alternate; }
+@property --aurora-turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes deck-aurora-turn { to { --aurora-turn: 360deg; } }
+@keyframes deck-aurora-hue { from { filter: hue-rotate(-12deg); } to { filter: hue-rotate(14deg); } }
+@media (prefers-reduced-motion: reduce) { .deck-aurora, .deck-aurora::before, .deck-aurora::after { animation: none; } }

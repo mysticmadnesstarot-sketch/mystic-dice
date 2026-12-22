@@ -1448,6 +1448,13 @@ export class DeckGestureController {
       }
 
       if (distTotal < 14) {
+        // Mixed decks: the tap that selects a deck does nothing else; tap it again to focus.
+        if (this.selectOnly) {
+          this.selectOnly = false;
+          this._clearPendingDeckTap();
+          this.lastDeckTapTs = 0;
+          return;
+        }
         if (this.model.isCutOpen) {
           this.actions.cutOrRejoin();
           return;
