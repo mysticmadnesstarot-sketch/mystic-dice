@@ -158,7 +158,7 @@ export class DeckModel {
    * Unbiased Fisher–Yates shuffle of the remaining deck.
    * Preserves cards currently on the table, held, or mid-air.
    */
-  shuffleDeck({ allowReversals = true } = {}) {
+  shuffleDeck({ allowReversals = true, reversalChance = 0.08 } = {}) {
     this.collapseAuxiliaryStacks();
     if (this.deckIds.length < 2) {
       return { shuffledCount: this.deckIds.length };
@@ -170,7 +170,7 @@ export class DeckModel {
       // mimicking real tarot shuffling where reversals naturally occur.
       for (const id of this.deckIds) {
         const card = this.cardsById.get(id);
-        if (this.rng() < 0.22) {
+        if (this.rng() < reversalChance) {
           card.reversed = !card.reversed;
         }
       }
@@ -191,7 +191,7 @@ export class DeckModel {
    */
   aggressiveShuffleBurst(intensity = 0.85, { maxJumpers = 3 } = {}) {
     const clamped = Math.max(0, Math.min(1, Number(intensity) || 0));
-    this.shuffleDeck({ allowReversals: true });
+    this.shuffleDeck({ allowReversals: true, reversalChance: 0.08 + 0.14 * clamped });
 
     const jumpers = [];
     if (clamped < 0.42 || this.deckIds.length === 0) {
@@ -233,7 +233,9 @@ export class DeckModel {
    * deck during continuous organic shuffling, preserving all invariants.
    */
   popOrganicJumpers(count = 1) {
-    this.collapseAuxiliaryStacks();
+    // Randomize card identities before selecting without another orientation roll.
+    // The continuous shuffle already handles orientation changes.
+    this.shuffleDeck({ allowReversals: false });
     const safeCount = Math.max(0, Math.min(2, count, this.deckIds.length));
     const jumpers = [];
     for (let k = 0; k < safeCount; k++) {
