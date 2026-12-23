@@ -627,17 +627,17 @@ export class TableDrawerController {
       caption.textContent = pulled.name;
       card.setAttribute('aria-label', `Your card of the day: ${pulled.name}`);
     }
-    card.append(face);
+    // The card's name sits under it, like a deck's; a line of the reading sits to the right.
+    const stack = document.createElement('span');
+    stack.className = 'drawer-daycard-stack';
+    stack.append(face, caption);
+    card.append(stack);
     if (pulled) {
-      // Title and a line of the reading sit just to the right of the card.
       card.classList.add('has-card');
-      const words = document.createElement('span');
-      words.className = 'drawer-daycard-words';
       const blurb = document.createElement('span');
       blurb.className = 'drawer-daycard-blurb';
       blurb.textContent = pulled.text || '';
-      words.append(caption, blurb);
-      card.append(words);
+      card.append(blurb);
     }
     card.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
     return card;
