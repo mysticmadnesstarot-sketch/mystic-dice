@@ -460,6 +460,7 @@ export class TableDrawerController {
       page.classList.toggle('is-current', active);
     });
     const category = this.pages[this.pageIndex].category;
+    this.shelfEl.classList.toggle('is-today', category === 'today');
     this.pipEls.forEach(tab => tab.setAttribute('aria-current', tab.tabCategory === category ? 'true' : 'false'));
     if (this.navButtons) {
       this.navButtons[0].disabled = this.pageIndex === 0;

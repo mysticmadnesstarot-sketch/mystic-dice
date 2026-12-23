@@ -1282,8 +1282,11 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .tray-item[hidden] { display: none; }
 
 .drawer-page-label { font-size: 11px; letter-spacing: .08em; text-align: left; padding-left: 6px; color: rgba(255,255,255,.75); margin: 0 0 2px; }
-/* Today: the featured deck has the whole top row, lit from above like a shop display */
-.drawer-featured { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 2px 4px; background: radial-gradient(120% 90% at 28% 45%, rgba(255,246,224,.28), rgba(255,246,224,0) 62%); }
+/* Today: the featured deck has the whole top row. Its glow belongs to the screen, not the page, so it has no edges */
+.drawer-shelf { position: relative; }
+.drawer-shelf::before { content: ''; position: absolute; left: 0; right: 0; top: -24px; height: 190px; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(50% 50% at 50% 50%, rgba(255,246,224,.36), rgba(255,246,224,.2) 40%, rgba(255,246,224,.06) 72%, rgba(255,246,224,0) 100%); }
+.drawer-shelf.is-today::before { opacity: 1; }
+.drawer-featured { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 2px 4px; }
 .drawer-featured-stage { display: flex; align-items: center; flex: none; gap: 4px; }
 .drawer-carousel-page .drawer-featured-stage .drawer-item { flex: 0 0 62px; width: 62px; min-width: 0; margin: 0; }
 .drawer-featured-cards { display: flex; align-items: center; padding: 0 6px; }
