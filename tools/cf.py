@@ -1,5 +1,5 @@
 # Builds the Cloudflare Pages Functions (functions/api/*.js) so there is one source of truth.
-# reading and voice come from netlify/functions/*.mjs; photo and emails are Cloudflare-only and live in tools/*.src.mjs.
+# reading and voice come from netlify/functions/*.mjs; photo, emails, track and account are Cloudflare-only and live in tools/*.src.mjs.
 # Edit those files, then run: python3 tools/cf.py
 import re, os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,7 +45,8 @@ const getStore = ({ name }) => {
 reading = open(os.path.join(root, 'netlify/functions/reading.mjs')).read()
 guide = re.search(r"^const ARCANE_HEAD = (`[\s\S]*?`);", reading, flags=re.M).group(1) + " + " + re.search(r"^const GUIDE_TAIL = (`[\s\S]*?`);", reading, flags=re.M).group(1)
 SOURCES = {'reading': 'netlify/functions/reading.mjs', 'voice': 'netlify/functions/voice.mjs',
-           'photo': 'tools/photo.src.mjs', 'emails': 'tools/emails.src.mjs', 'track': 'tools/track.src.mjs'}
+           'photo': 'tools/photo.src.mjs', 'emails': 'tools/emails.src.mjs', 'track': 'tools/track.src.mjs',
+           'account': 'tools/account.src.mjs'}
 for n, src in SOURCES.items():
     s = open(os.path.join(root, src)).read()
     s = re.sub(r"^import \{ getStore \} from '@netlify/blobs';\n", '', s, flags=re.M)

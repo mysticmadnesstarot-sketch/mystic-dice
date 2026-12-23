@@ -1,6 +1,7 @@
 // Recently used tools, saved on this device. The newest tool of each system
 // (tarot, oracle, dice) is never pushed out by heavy use of another.
 const KEY = 'mm_recent_tools_v1';
+const AT = 'mm_recent_at'; // when this device's list last changed
 export const RECENT_MAX = 10;
 const ORACLE = new Set(['celestial-tiles', 'animal-arcana', 'game-of-hope-1799', 'mantegna-tarocchi',
   'caraglio-gods', 'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
@@ -29,8 +30,27 @@ export function readRecents() {
   } catch { return []; }
 }
 
+export function recentsAt() {
+  try { return Number(localStorage.getItem(AT)) || 0; } catch { return 0; }
+}
+
+export function writeRecents(ids, at = Date.now()) {
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); localStorage.setItem(AT, String(at)); } catch {}
+}
+
 export function recordRecent(id, items) {
-  try { localStorage.setItem(KEY, JSON.stringify(addRecent(readRecents(), id, items))); } catch {}
+  const before = readRecents(), next = addRecent(before, id, items);
+  if (next.join() === before.join()) return;
+  writeRecents(next);
+  globalThis.dispatchEvent?.(new Event('mm:recents'));
+}
+
+/** Combine two devices' lists; the newer one keeps the front. */
+export function mergeRecents(newer, older, items) {
+  let out = [];
+  for (const id of [...older].reverse()) out = addRecent(out, id, items);
+  for (const id of [...newer].reverse()) out = addRecent(out, id, items);
+  return out;
 }
 
 /** The Recent drawer page: up to two rows, newest first. A box is as wide as two cards. */

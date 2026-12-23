@@ -1,6 +1,6 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=143';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { readRecents, recentPage } from './recents.js?v=1';
+import { readRecents, recentPage } from './recents.js?v=2';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
