@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- todo (12-22, Claude) — Android launch: Play account verified; package the app, recruit 12+ testers, verify Resend domain. See HANDOFF.md.
 - todo (waiting on Matthew) — Tool drawer and deck access: docs/SPEC-drawer.md (spec + Claude review 12-22). Do not build gating until he answers.
 - done (ChatGPT 12-22) — All 50 Aesop story openings polished into miniature fables; historical sentences and reading meanings unchanged, near-identical length; SEO and source rows synchronized.
 - done (ChatGPT 12-22) — All 50 Aesop contexts revised story-first, cultural history retained; source rows/meaning JSON and card SEO pages synchronized, no art or reading changes, dev only.
