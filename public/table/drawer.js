@@ -414,7 +414,6 @@ export class TableDrawerController {
         }
         for (const item of row) {
           const tile = makeTile(item);
-          if (rows.recent?.has(item.id) && !rows.recent.has(row[row.indexOf(item) + 1]?.id)) tile.classList.add('is-last-recent');
           rowEl.appendChild(tile);
         }
         bodyEl.appendChild(rowEl);
