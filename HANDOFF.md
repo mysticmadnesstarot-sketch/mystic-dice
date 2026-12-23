@@ -7,6 +7,8 @@
 - Drawer / deck access spec and review: docs/SPEC-drawer.md (review predates Recent and accounts).
 - Google Play developer account fully verified; "Create app" is unlocked. No app created, no Android build yet.
 
+- Daily featured deck (public/table/daily.js): returning visitors find it on the table until the first pull or dismiss. Hand picks go in PICKS. Checked headless; no phone QA.
+
 ## Next
 1. Android: android/ builds an unsigned bundle (app.divinary) via GitHub Actions onto the android-build branch. Next: upload key (repo is PUBLIC, never commit it), sign, then assetlinks.json on the live site. Not yet run on a phone.
 2. Closed test: Matthew collects 15-20 Android testers (need 12+ opted in for 14 straight days).

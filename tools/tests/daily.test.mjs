@@ -1,0 +1,11 @@
+import { featuredDeck, PICKS } from '../../public/table/daily.js';
+import { TABLE_TOOLS } from '../../public/table/tools.js';
+const assert = (ok, msg) => { if (!ok) { console.log('FAIL', msg); process.exitCode = 1; } };
+const decks = TABLE_TOOLS.filter((t) => t.kind === 'deck' && !t.hiddenInDrawer);
+const day = (n) => new Date(2027, 0, 1 + n, 12);
+const run = decks.map((_, i) => featuredDeck(TABLE_TOOLS, day(i)));
+assert(new Set(run).size === decks.length, 'every deck before a repeat');
+assert(featuredDeck(TABLE_TOOLS, new Date(2027, 2, 14, 0, 1)) === featuredDeck(TABLE_TOOLS, new Date(2027, 2, 14, 23, 59)), 'same all day');
+PICKS['06-21'] = 'rws-1909';
+assert(featuredDeck(TABLE_TOOLS, new Date(2027, 5, 21)) === 'rws-1909', 'hand pick');
+console.log('daily ok');

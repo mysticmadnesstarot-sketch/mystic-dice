@@ -13,6 +13,7 @@ import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=2';
 import { TableDrawerController } from '../table/drawer.js?v=147';
 import { recordRecent } from '../table/recents.js?v=2';
+import { featuredDeck, pulledToday, markPulled } from '../table/daily.js?v=1';
 import { TABLE_TOOLS } from '../table/tools.js?v=143';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=143';
@@ -246,6 +247,7 @@ async function initTarotCards() {
   function notifyCardDrawnForGuide(card) {
     if (window.mmTrack) window.mmTrack('draw', activeDeckId);
     recordRecent(activeDeckId, TABLE_TOOLS);
+    if (dailyId && activeDeckId === dailyId) { if (window.mmTrack) window.mmTrack('daily', dailyId); finishDaily(); }
     // During the shuffle step, the first card to fly out is the jumper the guide works with
     if ((guideStep === 'shuffle' || guideStep === 'pickup') && card && !guideJumperId) {
       guideJumperId = card.id;
@@ -590,6 +592,41 @@ async function initTarotCards() {
       if (!firstGuide && (['arcane', 'tarot', 'zodiac'].includes(qpSet) || !tools || tools.live === null)) deckOnTable = false;
     }
   } catch (_) {}
+
+  // Today's deck waits on the table until its first pull. First visits get the guide instead,
+  // and links that ask for a particular tool win.
+  let dailyId = null, dailyEl = null;
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (ONE_TOOL && guideStep === 'done' && !pulledToday() && !['deck', 'set', 'box'].some((k) => q.has(k))) {
+      const id = featuredDeck(TABLE_TOOLS);
+      if (id && ALLOWED_DECK_IDS.has(id)) { dailyId = requestedDeckId = id; deckOnTable = true; }
+    }
+  } catch (_) {}
+  function finishDaily() {
+    if (!dailyId) return;
+    dailyId = null;
+    markPulled();
+    if (dailyEl) dailyEl.remove();
+  }
+  function showDaily() {
+    const tool = dailyId && getToolById(dailyId);
+    if (!tool) return;
+    dailyEl = document.createElement('div');
+    dailyEl.className = 'daily-pill';
+    dailyEl.setAttribute('role', 'status');
+    const text = document.createElement('span');
+    const name = document.createElement('strong');
+    name.textContent = tool.label;
+    text.append('Today’s deck · draw one card', name);
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Dismiss today’s deck');
+    close.textContent = '×';
+    close.addEventListener('click', finishDaily);
+    dailyEl.append(text, close);
+    (document.querySelector('main.stage') || document.body).appendChild(dailyEl);
+  }
 
   function saveTableState(nextDeckId) {
     try {
@@ -2168,6 +2205,7 @@ async function initTarotCards() {
       return false;
     }
     const at = tablePointFor(id, opts);
+    if (id !== dailyId) finishDaily();
     if (window.mmTrack) window.mmTrack('drawer', id);
     recordRecent(id, TABLE_TOOLS);
     if (tool.kind === 'deck' && (MIXED || !deckOnTable)) {
@@ -2181,6 +2219,7 @@ async function initTarotCards() {
   }
 
   function putAwayTool(id) {
+    if (id === dailyId) finishDaily();
     if (deckOnTable && activeDeckId === id) {
       putAwayDeck();
     } else {
@@ -2249,6 +2288,7 @@ async function initTarotCards() {
     }
     if (ONE_TOOL) document.body.classList.add('one-tool');
     initHomeScreenAsk();
+    showDaily();
     tableDrawer.close = () => {
       // Closing on an empty table is allowed: the Open Drawer button comes back (refusing left a half-dragged drawer)
       if (tableDrawer.isOpen) audio.playDrawer(false);
@@ -2277,7 +2317,7 @@ async function initTarotCards() {
     }
     let deferDeckAway = false;
     if (ONE_TOOL) {
-      const boxWasOut = (!saved || saved.live === null) && tableTools.length && !(qp.get('deck') && deckOnTable);
+      const boxWasOut = (!saved || saved.live === null) && tableTools.length && !((qp.get('deck') || dailyId) && deckOnTable);
       if (deckOnTable && !boxWasOut) {
         tableTools = [];
         if (sim.setDeckHome) { const c = centerSpot(activeDeckId); sim.setDeckHome(c.x, c.y, true); }
@@ -2286,6 +2326,8 @@ async function initTarotCards() {
         if (deckOnTable) deferDeckAway = true;
       }
     }
+    // Today's deck stays put after a reload, even if nothing has been drawn yet.
+    if (dailyId) { saveTableState(dailyId); saveTools(); }
     // A link about a dice box (?set=, the QR insert, ?box) makes sure that box is out.
     const setParam = qp.get('set');
     if (setParam && getToolById(setParam) && !isOut(setParam)) {
