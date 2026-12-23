@@ -19,17 +19,17 @@ import { getDiceBoxCanvases } from './wood.js?v=75';
  * - Drag downward off any deck tile -> drag a floating deck ghost straight onto the cloth
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
-// Decks that are not tarot. Everything else that is a deck files under Tarot; boxes are Other Divination.
+// Decks that are not tarot. Everything else that is a deck files under Tarot; boxes are Dice.
 const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'mantegna-tarocchi', 'caraglio-gods',
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
-export const CATEGORIES = [['other', 'Other'], ['today', 'Today'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
+export const CATEGORIES = [['today', 'Today'], ['other', 'Dice'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
 export const categoryOf = item => item.kind !== 'deck' ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
 
 const widthMm = item => (item.kind === 'deck' ? 70 : 160);
 
-/** Pages left to right: Other, Today (featured deck over recents), Tarot, Oracle. Category pages list every tool. */
+/** Pages left to right: Today (featured deck over recents), Dice, Tarot, Oracle. Category pages list every tool. */
 export function planShelf(items, { recentIds = [], todayId = null, desktop = false, pulled = false } = {}) {
   const byId = new Map(items.map(item => [item.id, item]));
   const page = (category, rows) => Object.assign(rows.filter(row => row.length), { category });
@@ -57,7 +57,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const today = page('today', [row]);
   today.featured = featured;
   today.label = known.length ? 'Recent' : 'Start here';
-  return [...library('other'), today, ...library('tarot'), ...library('oracle')];
+  return [today, ...library('other'), ...library('tarot'), ...library('oracle')];
 }
 
 export function drawerMetrics(width, height, headerHeight = 56, desktop = false) {
