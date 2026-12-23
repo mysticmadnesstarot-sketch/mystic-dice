@@ -50,7 +50,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const row = [];
   let used = 0;
   for (const item of list) {
-    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : 440)) continue;
+    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : 300)) continue;
     row.push(item);
     used += widthMm(item);
   }
@@ -331,14 +331,24 @@ export class TableDrawerController {
       };
       if (rows.featured) {
         pageEl.classList.add('is-today');
-        // Both headings share one line; the second sits centred over the day's card.
-        const headings = document.createElement('div');
-        headings.className = 'drawer-featured-headings';
-        headings.append(makeLabel('Today’s featured deck'), makeLabel('Daily pull'));
-        pageEl.appendChild(headings);
+        pageEl.appendChild(makeLabel('Today’s featured deck'));
         pageEl.appendChild(this._featuredShelf(rows.featured, makeTile(rows.featured), makeLabel, pxPerMm));
       }
-      if (rows.label) pageEl.appendChild(makeLabel(rows.label));
+      // Today's second row: the day's card on the left, recents just to its right.
+      let rowHome = pageEl;
+      if (rows.featured) {
+        const lower = document.createElement('div');
+        lower.className = 'drawer-today-lower';
+        const daily = document.createElement('div');
+        daily.className = 'drawer-today-daily';
+        const dayCard = pageEl.querySelector('.drawer-daycard');
+        daily.append(makeLabel('Daily pull'), dayCard);
+        rowHome = document.createElement('div');
+        rowHome.className = 'drawer-today-recent';
+        lower.append(daily, rowHome);
+        pageEl.appendChild(lower);
+      }
+      if (rows.label) rowHome.appendChild(makeLabel(rows.label));
       for (const row of rows) {
         const rowEl = document.createElement('div');
         rowEl.className = 'drawer-row';
@@ -355,7 +365,7 @@ export class TableDrawerController {
           const tile = makeTile(item);
           rowEl.appendChild(tile);
         }
-        pageEl.appendChild(rowEl);
+        rowHome.appendChild(rowEl);
       }
       this.trackEl.appendChild(pageEl);
     }
