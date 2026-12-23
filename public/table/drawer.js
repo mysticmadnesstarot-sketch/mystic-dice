@@ -1,7 +1,7 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=143';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { readRecents, recentBlock } from './recents.js?v=3';
-import { featuredDeck, dayKey } from './daily.js?v=2';
+import { featuredDeck, dayKey, dayCard, BLURBS } from './daily.js?v=3';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -34,8 +34,8 @@ function planFirst(items, recentIds, todayId, { maxCount, maxMm }, planRest) {
   const front = [...FRONT_CARD_IDS, ...FRONT_LOWER_IDS].map(id => byId.get(id)).filter(Boolean);
   const queue = [...new Set([...front, ...others])].filter(item => !recentIdsShown.has(item.id));
   const mm = item => (item.kind === 'deck' ? 70 : 160);
-  // Today's column takes one card's room from each row.
-  const count = today ? maxCount - 1 : maxCount, room = today ? maxMm - 70 : maxMm;
+  // Today's column takes two cards' room from each row.
+  const count = today ? maxCount - 2 : maxCount, room = today ? maxMm - 140 : maxMm;
   const first = rows.map(recent => {
     const row = [...recent];
     let used = row.reduce((sum, item) => sum + mm(item), 0);
@@ -196,7 +196,7 @@ export class TableDrawerController {
   }
 
   // What the first page depends on: the date and the recent tools.
-  _shelfKey() { return `${dayKey()} ${readRecents().join()}`; }
+  _shelfKey() { return `${dayKey()} ${Boolean(dayCard())} ${readRecents().join()}`; }
 
   _warmCurrentPage() {
     const page = this.pages?.[this.pageIndex] || [];
@@ -353,13 +353,13 @@ export class TableDrawerController {
         label.textContent = text;
         return label;
       };
-      const makeTile = item => {
+      const makeTile = (item, grow = 1) => {
         const dm = item.dimensionsMm;
-        const w = Math.round(dm.width * pxPerMm);
-        const h = Math.round(dm.height * pxPerMm);
+        const w = Math.round(dm.width * pxPerMm * grow);
+        const h = Math.round(dm.height * pxPerMm * grow);
         const tile = document.createElement('div');
         tile.className = 'drawer-item cubby';
-        tile.style.setProperty('--cubby-mm', dm.width);
+        tile.style.setProperty('--cubby-mm', dm.width * grow);
         tile.dataset.deckId = item.id;
         tile.dataset.kind = item.kind;
         tile.dataset.label = item.label;
@@ -367,7 +367,7 @@ export class TableDrawerController {
         tile.setAttribute('tabindex', '0');
         tile.setAttribute('aria-label', item.label);
         tile.innerHTML = `
-          <div class="cubby-well" style="--tool-w:${dm.width};--tool-h:${dm.height}">
+          <div class="cubby-well" style="--tool-w:${dm.width * grow};--tool-h:${dm.height * grow}">
             <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
           </div>
           <div class="drawer-item-title">${item.shortLabel || item.label}</div>
@@ -382,8 +382,19 @@ export class TableDrawerController {
         pageEl.classList.add('has-today');
         const todayEl = document.createElement('div');
         todayEl.className = 'drawer-today';
-        todayEl.style.setProperty('--today-mm', rows.today.dimensionsMm.width);
-        todayEl.append(makeLabel('Today'), makeTile(rows.today));
+        const blurb = document.createElement('p');
+        blurb.className = 'drawer-today-blurb';
+        blurb.textContent = BLURBS[rows.today.id] || '';
+        todayEl.append(makeLabel('Today’s featured deck'), makeTile(rows.today, Math.min(155 / rows.today.dimensionsMm.height, 100 / rows.today.dimensionsMm.width)), blurb);
+        if (!dayCard()) {
+          const pull = document.createElement('button');
+          pull.type = 'button';
+          pull.className = 'drawer-today-pull';
+          pull.textContent = 'Pull card';
+          pull.setAttribute('aria-label', 'Pull your card of the day');
+          pull.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
+          todayEl.appendChild(pull);
+        }
         bodyEl = document.createElement('div');
         bodyEl.className = 'drawer-page-body';
         pageEl.append(todayEl, bodyEl);

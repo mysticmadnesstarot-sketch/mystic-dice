@@ -22,5 +22,5 @@ for (const plan of [planDrawerPages, planDesktopDrawerPages]) {
 assert(!planDrawerPages(TABLE_TOOLS)[0].recent, 'new visitors get the curated page');
 const featured = planDrawerPages(TABLE_TOOLS, ids, 'rws-1909');
 assert(featured[0].today.id === 'rws-1909' && !featured.flat(2).some(t => t.id === 'rws-1909'), 'today has its own column only');
-assert(featured[0].every(r => r.length <= 4) && featured.flat(2).length === TABLE_TOOLS.length - 1, 'rows make room for it');
+assert(featured[0].every(r => r.length <= 3) && featured.flat(2).length === TABLE_TOOLS.length - 1, 'rows make room for it');
 console.log('recents ok');

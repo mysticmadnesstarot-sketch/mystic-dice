@@ -1284,9 +1284,11 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-page-label { font-size: 11px; letter-spacing: .08em; text-align: left; padding-left: 6px; color: rgba(255,255,255,.75); margin: 0 0 2px; }
 /* Today's deck has a column of its own at the start of the first page */
 .drawer-carousel-page.has-today { flex-direction: row; align-items: stretch; gap: 6px; }
-.drawer-today { display: flex; flex-direction: column; align-items: center; flex: none; width: max(66px, calc(var(--today-mm) * var(--px-mm) * 1px + 16px)); padding-right: 6px; border-right: 1px solid rgba(255,255,255,.35); }
-.drawer-today .drawer-page-label { padding-left: 0; }
-.drawer-today .drawer-item { margin: auto 0; }
+.drawer-today { display: flex; flex-direction: column; align-items: center; flex: none; width: clamp(96px, 31%, 132px); box-sizing: border-box; padding-right: 8px; border-right: 1px solid rgba(255,255,255,.35); text-align: center; }
+.drawer-today .drawer-page-label { padding-left: 0; text-align: center; line-height: 1.25; margin-bottom: 6px; color: #fff; font-weight: 600; letter-spacing: .02em; }
+.drawer-today-blurb { margin: 4px 0 8px; font-size: 11px; line-height: 1.3; color: rgba(255,255,255,.85); }
+.drawer-today-pull { margin-top: auto; min-height: 32px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: rgba(20,16,24,.55); color: #fff; font: 600 12px/1 inherit; font-family: inherit; cursor: pointer; }
+@media (max-height: 480px) { .drawer-today-blurb { display: none; } }
 .drawer-page-body { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
 @media (max-height: 480px) { .drawer-page-body { gap: 3px; } }
 /* A faint rule closes off the recent columns */

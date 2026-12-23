@@ -38,3 +38,28 @@ export function dayCard() {
 export function saveDayCard(card) {
   try { window.localStorage.setItem(CARD_KEY, JSON.stringify({ day: dayKey(), ...card })); } catch (_) {}
 }
+
+// One line about each deck, shown under it in the drawer's Today column.
+export const BLURBS = {
+  'jtow-pocket': 'Our Oz & Wonderland deck in pocket size.',
+  'jtow-2e': 'Our Oz & Wonderland deck, second edition.',
+  'celestial-tiles': '33 tiles of zodiac, moon and planets.',
+  'animal-arcana': 'The Major Arcana as animals, on maple wood.',
+  'rws-1909': 'Pamela Colman Smith\u2019s art, first printed in 1909.',
+  'sola-busca': 'An Italian Renaissance deck from around 1491.',
+  'marseille-dodal': 'Jean Dodal\u2019s Tarot de Marseille, from Lyon.',
+  'wirth-1889': 'Oswald Wirth\u2019s 22 trumps of 1889.',
+  'papus-1909': '22 trumps from Papus\u2019s 1909 book on divination.',
+  'etteilla-i-1789': 'Etteilla\u2019s Book of Thoth, made for fortune-telling.',
+  'etteilla-ii-1890': 'A later printing of Etteilla\u2019s Book of Thoth.',
+  'etteilla-iii-1865': 'Etteilla\u2019s oracle for ladies, in 78 cards.',
+  'minchiate-baragioli': 'A 97-card deck in the Florentine tradition.',
+  'mantegna-tarocchi': 'Renaissance engravings, from daily life to the heavens.',
+  'caraglio-gods': 'Classical gods, engraved in Renaissance Italy.',
+  'egyptian-pantheon': 'Egyptian gods from Champollion\u2019s color plates.',
+  'game-of-hope-1799': 'A 1799 game, early ancestor of Lenormand cards.',
+  'yoshitoshi-moon': 'Japanese woodblock tales under the moon.',
+  'aesop-fables': 'Old fables, one to a card.',
+  'bauer-folklore': 'John Bauer\u2019s Swedish forests and trolls.',
+  'besancon-renault': 'Hand-colored French trumps with Juno and Jupiter.',
+};

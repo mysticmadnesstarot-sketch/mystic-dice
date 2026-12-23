@@ -11,9 +11,9 @@ import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=3';
-import { TableDrawerController } from '../table/drawer.js?v=149';
+import { TableDrawerController } from '../table/drawer.js?v=151';
 import { recordRecent } from '../table/recents.js?v=3';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=2';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=3';
 import { TABLE_TOOLS } from '../table/tools.js?v=143';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=143';
@@ -2780,6 +2780,12 @@ async function initTarotCards() {
   btnActiveSpread.addEventListener('click', () => {
     setOpenTray(null);
     actions.selectSpread('free');
+  });
+
+  // The drawer's Today column starts the card of the day the same way the spread menu does.
+  window.addEventListener('mm:daycard', () => {
+    tableDrawer?.close();
+    document.querySelector('[data-spread="daily"]')?.click();
   });
 
   for (const btn of spreadButtons) {
