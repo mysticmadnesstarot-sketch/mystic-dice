@@ -604,8 +604,9 @@ export class TableDrawerController {
     const shown = pulled ? this.items.find(tool => tool.id === pulled.deck) || item : item;
     const { width, height } = shown.dimensionsMm;
     const tall = Math.round(item.dimensionsMm.height * pxPerMm);
-    card.style.setProperty('--card-h', tall + 'px');
-    card.style.setProperty('--card-w', Math.round(tall * (DRAWER_PREVIEWS[shown.id]?.aspect || width / height)) + 'px');
+    // Sized to the deck's whole slot (the card plus the well's 8px rim), so the two read as equals.
+    card.style.setProperty('--card-h', tall + 8 + 'px');
+    card.style.setProperty('--card-w', Math.round(tall * (DRAWER_PREVIEWS[shown.id]?.aspect || width / height)) + 8 + 'px');
     const face = document.createElement('span');
     face.className = 'drawer-daycard-face';
     const caption = document.createElement('span');
