@@ -26,3 +26,15 @@ export function pulledToday() {
 export function markPulled() {
   try { window.localStorage.setItem(KEY, dayKey()); } catch (_) {}
 }
+
+// The day's one card, kept so it is still there on return.
+const CARD_KEY = 'mm_daily_card_v1';
+export function dayCard() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(CARD_KEY) || 'null');
+    return saved && saved.day === dayKey() ? saved : null;
+  } catch (_) { return null; }
+}
+export function saveDayCard(card) {
+  try { window.localStorage.setItem(CARD_KEY, JSON.stringify({ day: dayKey(), ...card })); } catch (_) {}
+}

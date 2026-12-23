@@ -13,7 +13,7 @@ import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=2';
 import { TableDrawerController } from '../table/drawer.js?v=147';
 import { recordRecent } from '../table/recents.js?v=2';
-import { featuredDeck, pulledToday, markPulled } from '../table/daily.js?v=1';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=2';
 import { TABLE_TOOLS } from '../table/tools.js?v=143';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=143';
@@ -1038,8 +1038,43 @@ async function initTarotCards() {
     }
   });
 
+  // Remember the card that lands in the day's slot, and name it in the spread menu once turned over.
+  function keepDayCard() {
+    let saved = dayCard();
+    if (activeSpreadId === 'daily' && deckOnTable) {
+      const id = sim.getSpreadRenderState()?.occupied.get(0);
+      const card = id && model.getCard(id);
+      if (card && card.zone === 'on-table' && (!saved || (saved.deck === activeDeckId && saved.id === id))) {
+        const next = { deck: activeDeckId, id, name: card.name, reversed: card.reversed, seen: card.faceUp || Boolean(saved?.seen) };
+        if (!saved) markPulled();
+        saveDayCard(next);
+        saved = next;
+      }
+    }
+    const label = document.querySelector('[data-spread="daily"] .tray-label');
+    if (label) label.textContent = saved?.seen ? `Card of the Day · ${saved.name}` : 'Card of the Day';
+  }
+  // Lay today's saved card back in its slot.
+  function layDayCard() {
+    const saved = dayCard();
+    if (!saved || saved.deck !== activeDeckId) return;
+    const at = model.deckIds.indexOf(saved.id);
+    if (at < 0) return;
+    model.deckIds.push(...model.deckIds.splice(at, 1));
+    model.getCard(saved.id).reversed = saved.reversed;
+    const card = model.drawTopCard({ faceUp: saved.seen, force: true });
+    if (!card) return;
+    sim.placeDrawnCard(card.id);
+    card.faceUp = saved.seen; // placing in a slot turns a card down
+  }
+  // Putting the day's card back ends its spread, so another card can't take its name.
+  function leaveDaySpread() {
+    if (activeSpreadId === 'daily' && dayCard()) actions.selectSpread('free');
+  }
+
   function updateHud() {
     if (guideStep !== 'done') guideWatch();
+    keepDayCard();
     const s = model.getSummary();
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
     stageEl.classList.toggle('mode-inspect-card', sim.isInspectingCard);
@@ -1692,6 +1727,7 @@ async function initTarotCards() {
       }
       resetReadingView();
       updateHud();
+      leaveDaySpread();
     },
 
     // Every deck takes back its own cards; nothing is mixed between decks or reordered.
@@ -1715,6 +1751,7 @@ async function initTarotCards() {
       audio.playFanSweep(false);
       resetReadingView();
       updateHud();
+      leaveDaySpread();
     },
 
     recenterCamera() {
@@ -2329,6 +2366,12 @@ async function initTarotCards() {
         if (deckOnTable) deferDeckAway = true;
       }
     }
+    // Already pulled today and that deck is out: the card is still in its place.
+    if (guideStep === 'done' && deckOnTable && !model.tableIds.length && dayCard()?.deck === activeDeckId) {
+      actions.selectSpread('daily');
+      layDayCard();
+      updateHud();
+    }
     // Today's deck stays put after a reload, even if nothing has been drawn yet.
     if (dailyId) { saveTableState(dailyId); saveTools(); }
     // A link about a dice box (?set=, the QR insert, ?box) makes sure that box is out.
@@ -2747,7 +2790,12 @@ async function initTarotCards() {
         if (isOut(id)) await makeDeckLive(id);
         else await placeTool(id);
       }
-      actions.selectSpread(btn.dataset.spread);
+      if (btn.dataset.spread !== 'daily') { actions.selectSpread(btn.dataset.spread); return; }
+      // Start from a clear cloth, so an older card is never mistaken for today's.
+      if (model.tableIds.length || model.isFanned || model.isCutOpen) actions.gatherCards();
+      actions.selectSpread('daily');
+      layDayCard();
+      updateHud();
     }));
   }
 
