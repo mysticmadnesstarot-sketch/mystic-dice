@@ -1314,7 +1314,7 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-tab[aria-current="true"] { background: rgba(20,16,24,.55); border-color: rgba(255,255,255,.35); color: #fff; }
 .drawer-today-daily.has-card { flex: 0 0 154px; align-items: flex-start; }
 .drawer-today-daily .drawer-daycard.has-card { flex-direction: row; align-items: flex-start; gap: 2px; flex: 0 0 auto; width: 100%; padding: 0 0 0 6px; margin-top: 6px; margin-bottom: 0; text-align: left; }
-.drawer-daycard-stack { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 62px; }
+.drawer-daycard-stack { display: flex; flex-direction: column; align-items: center; gap: 9px; flex: 0 0 62px; }
 .drawer-daycard.has-card .drawer-daycard-face { transform: none; }
 .drawer-daycard-blurb { min-width: 0; }
 .drawer-daycard-blurb { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; font-size: 10.5px; line-height: 1.25; color: rgba(255,255,255,.88); text-shadow: 0 1px 2px rgba(0,0,0,.8); }
