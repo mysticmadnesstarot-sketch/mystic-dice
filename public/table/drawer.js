@@ -30,7 +30,7 @@ export const categoryOf = item => item.kind !== 'deck' ? 'other' : ORACLE_IDS.ha
 const widthMm = item => (item.kind === 'deck' ? 70 : 160);
 
 /** Pages left to right: Other, Today (featured deck over recents), Tarot, Oracle. Category pages list every tool. */
-export function planShelf(items, { recentIds = [], todayId = null, desktop = false } = {}) {
+export function planShelf(items, { recentIds = [], todayId = null, desktop = false, pulled = false } = {}) {
   const byId = new Map(items.map(item => [item.id, item]));
   const page = (category, rows) => Object.assign(rows.filter(row => row.length), { category });
   const library = category => {
@@ -50,7 +50,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const row = [];
   let used = 0;
   for (const item of list) {
-    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : 300)) continue;
+    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : pulled ? 230 : 300)) continue;
     row.push(item);
     used += widthMm(item);
   }
@@ -141,7 +141,7 @@ export class TableDrawerController {
   }
 
   // What the first page depends on: the date and the recent tools.
-  _shelfKey() { return `${dayKey()} ${Boolean(dayCard())} ${Boolean(dayCard()?.seen)} ${readRecents().join()}`; }
+  _shelfKey() { const c = dayCard(); return `${dayKey()} ${c?.deck} ${c?.id} ${c?.reversed} ${readRecents().join()}`; }
 
   _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'today') ?? 0); }
 
@@ -282,6 +282,7 @@ export class TableDrawerController {
     this.pageIndex = 0;
     this.pages = planShelf(this.items, {
       recentIds: readRecents(), todayId: featuredDeck(this.items), desktop: Boolean(this.desktopMedia?.matches),
+      pulled: Boolean(dayCard()),
     });
     this.recentKey = this._shelfKey();
     this.pageEls = [];
@@ -342,6 +343,7 @@ export class TableDrawerController {
         const daily = document.createElement('div');
         daily.className = 'drawer-today-daily';
         const dayCard = pageEl.querySelector('.drawer-daycard');
+        daily.classList.toggle('has-card', dayCard.classList.contains('has-card'));
         daily.append(makeLabel('Daily pull'), dayCard);
         rowHome = document.createElement('div');
         rowHome.className = 'drawer-today-recent';
@@ -625,7 +627,18 @@ export class TableDrawerController {
       caption.textContent = pulled.name;
       card.setAttribute('aria-label', `Your card of the day: ${pulled.name}`);
     }
-    card.append(face, caption);
+    card.append(face);
+    if (pulled) {
+      // Title and a line of the reading sit just to the right of the card.
+      card.classList.add('has-card');
+      const words = document.createElement('span');
+      words.className = 'drawer-daycard-words';
+      const blurb = document.createElement('span');
+      blurb.className = 'drawer-daycard-blurb';
+      blurb.textContent = pulled.text || '';
+      words.append(caption, blurb);
+      card.append(words);
+    }
     card.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
     return card;
   }

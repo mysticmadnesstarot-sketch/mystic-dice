@@ -11,7 +11,7 @@ import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=4';
-import { TableDrawerController } from '../table/drawer.js?v=162';
+import { TableDrawerController } from '../table/drawer.js?v=163';
 import { recordRecent } from '../table/recents.js?v=4';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=4';
 import { TABLE_TOOLS } from '../table/tools.js?v=143';
@@ -1049,7 +1049,11 @@ async function initTarotCards() {
       const card = id && model.getCard(id);
       // A new card drawn into the slot (after a reset) simply becomes the day's card.
       if (card && card.zone === 'on-table') {
-        const next = { deck: activeDeckId, id, name: card.name, image: card.image, reversed: card.reversed, seen: card.faceUp || Boolean(saved?.seen && saved.id === id) };
+        const meaning = getCardMeaning(card);
+        const reading = String(meaning?.[card.reversed ? 'reversed' : 'upright'] || '');
+        // The drawer shows one sentence beside the day's card.
+        const text = (reading.match(/^.*?[.!?](?=\s|$)/) || [reading])[0];
+        const next = { deck: activeDeckId, id, name: card.name, text, image: card.image, reversed: card.reversed, seen: card.faceUp || Boolean(saved?.seen && saved.id === id) };
         if (!saved) markPulled();
         if (!saved || saved.id !== id || saved.deck !== activeDeckId) dayWanted = false;
         saveDayCard(next);
