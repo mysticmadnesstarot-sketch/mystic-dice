@@ -4,10 +4,10 @@ import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=80';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=81';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=88';
-import { DeckGestureController } from './input/gesture-controller.js?v=90';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=89';
+import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { TableDrawerController } from '../table/drawer.js?v=145';
@@ -1125,7 +1125,7 @@ async function initTarotCards() {
       for (const i of d.sim.spreadAssignments.keys()) taken.add(i);
     }
     sim.reservedSlots = taken;
-    sim.restingCards = [...parked.values()].reduce((n, d) => n + d.model.tableIds.length, 0);
+    sim.restingSpots = [...parked.values()].flatMap((d) => d.model.tableIds.map((c) => d.sim.bodies.get(c)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY })));
   }
 
   // Touching a resting deck makes it the one in use at once, so that same touch can pull a card.

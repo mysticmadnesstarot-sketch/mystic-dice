@@ -875,10 +875,9 @@ export class DeckPhysicsSim {
    * Computes a neat open landing spot on the reading cloth for a newly drawn,
    * thrown, or jumped card.
    */
-  chooseTableLandingSpot({ isJumper = false, indexOffset = 0, biasX = 0, biasY = 0 } = {}) {
+  chooseTableLandingSpot({ isJumper = false, indexOffset = 0, biasX = 0, biasY = 0, forId = null } = {}) {
     const { halfW, minY: boundMinY, maxY: boundMaxY, isPortrait, deckHomeY } = this.bounds;
-    // cards laid by decks resting beside this one count too, so new cards don't land on them
-    const count = this.model.tableIds.length + this.model.jumperAirIds.length + indexOffset + (this.restingCards || 0);
+    const count = this.model.tableIds.length + this.model.jumperAirIds.length + indexOffset;
     const padX = CARD_W * 0.68;
     const padY = CARD_H * 0.54;
 
@@ -898,16 +897,38 @@ export class DeckPhysicsSim {
     }
 
     const cols = isPortrait ? 3 : 5;
-    const slot = count % (cols * 2);
-    const row = Math.floor(slot / cols);
-    const col = slot % cols;
     const spacingX = Math.min(CARD_W * 1.18, ((halfW - padX) * 2) / Math.max(1, cols - 0.6));
     const totalRowW = (cols - 1) * spacingX;
-    const baseX = -totalRowW * 0.5 + col * spacingX + biasX * 0.7 + (Math.random() - 0.5) * 0.12;
-    const rowShift = (row - 0.15) * (isPortrait ? -0.75 : -0.45);
-    const baseY = readingCenterY + rowShift + biasY * 0.4 + (Math.random() - 0.5) * 0.12;
+    const spotFor = (slot) => {
+      const row = Math.floor(slot / cols);
+      const x = -totalRowW * 0.5 + (slot % cols) * spacingX;
+      // With the deck up at the top, hang two full rows beneath it so neither covers the other.
+      const anchor = this.getDeckAnchor();
+      const low = boundMinY + CARD_H * 0.45;
+      if (anchor.y - CARD_H * 2.08 >= low - CARD_H * 0.1) {
+        return { x: clamp(x, minX, maxX), y: Math.max(low, anchor.y - CARD_H * (1.08 + row * 1.03)) };
+      }
+      const y = readingCenterY + CARD_H * (row ? -0.52 : 0.52);
+      return this._pushOutsideDeckLandingZone(x, y, minX, maxX, minY, maxY);
+    };
 
-    return this._pushOutsideDeckLandingZone(baseX, baseY, minX, maxX, minY, maxY);
+    // Take the first place with no card on it, counting cards laid by decks resting beside this one.
+    const laid = this.model.tableIds.filter((id) => id !== forId).map((id) => this.bodies.get(id))
+      .filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY })).concat(this.restingSpots || []);
+    const covered = (p) => laid.filter((c) => Math.abs(c.x - p.x) < Math.min(CARD_W * 0.8, spacingX * 0.8) && Math.abs(c.y - p.y) < CARD_H * 0.62).length;
+    let best = null;
+    for (let slot = 0; slot < cols * 2; slot++) {
+      const p = spotFor(slot);
+      const n = covered(p);
+      if (!best || n < best.n) best = { p, n };
+      if (n === 0) break;
+    }
+    // all taken: stack on the emptiest, nudged so the card underneath still shows
+    const nudge = best.n ? (count % 5 - 2) * 0.1 : 0;
+    return {
+      x: clamp(best.p.x + nudge + biasX * 0.3 + (Math.random() - 0.5) * 0.08, minX, maxX),
+      y: best.p.y - Math.abs(nudge) + biasY * 0.2 + (Math.random() - 0.5) * 0.08,
+    };
   }
 
   placeDrawnCard(cardId, spot = null) {
@@ -916,7 +937,7 @@ export class DeckPhysicsSim {
     if (!body || !card) return;
 
     const spreadSlot = !spot ? this.claimNextSpreadSlot(cardId) : null;
-    const landing = spot || spreadSlot || this.chooseTableLandingSpot({ isJumper: false });
+    const landing = spot || spreadSlot || this.chooseTableLandingSpot({ isJumper: false, forId: cardId });
     body.tableX = landing.x;
     body.tableY = landing.y;
     if (spreadSlot) {
