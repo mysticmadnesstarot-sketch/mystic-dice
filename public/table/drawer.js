@@ -555,53 +555,53 @@ export class TableDrawerController {
     });
   }
 
-  // Today's deck across the top: at true size, a few of its cards fanned beside it, then what it is.
+  // Today's deck across the top: the deck floats on the left, the day's card on the right.
   _featuredShelf(item, tile, makeLabel, pxPerMm) {
     const el = document.createElement('div');
     el.className = 'drawer-featured';
-    const stage = document.createElement('div');
-    stage.className = 'drawer-featured-stage';
-    const cards = document.createElement('div');
-    cards.className = 'drawer-featured-cards';
-    const pulled = dayCard();
-    const data = DRAWER_PREVIEWS[item.id];
-    const aspect = data?.aspect || item.dimensionsMm.width / item.dimensionsMm.height;
-    cards.style.setProperty('--card-h', Math.round(item.dimensionsMm.height * pxPerMm * (data?.tiles ? .5 : 1)) + 'px');
-    cards.style.setProperty('--card-aspect', aspect);
-    const shown = pulled?.seen && pulled.image && pulled.deck === item.id
-      ? [{ src: `/cards/decks/${item.id}/${pulled.image}`, reversed: pulled.reversed }]
-      : data ? [2, 4, 0].map(i => data.faces[i]).filter(Boolean).map(src => ({ src: PREVIEW_ASSETS[src] || src })) : [];
-    cards.dataset.count = shown.length;
-    for (const card of shown) {
-      const img = document.createElement('img');
-      img.src = card.src;
-      img.alt = '';
-      img.draggable = false;
-      img.decoding = 'async';
-      if (card.reversed) img.className = 'is-reversed';
-      cards.appendChild(img);
-    }
-    stage.append(tile, cards);
     const about = document.createElement('div');
     about.className = 'drawer-featured-about';
     const blurb = document.createElement('p');
     blurb.textContent = BLURBS[item.id] || '';
     about.append(makeLabel('Today’s featured deck'), blurb);
-    if (!pulled) {
-      const pull = document.createElement('button');
-      pull.type = 'button';
-      pull.className = 'drawer-today-pull';
-      pull.textContent = 'Pull card';
-      pull.setAttribute('aria-label', 'Pull your card of the day');
-      pull.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
-      about.appendChild(pull);
-    } else if (pulled.seen) {
-      const name = document.createElement('strong');
-      name.textContent = `Your card: ${pulled.name}`;
-      about.appendChild(name);
-    }
-    el.append(stage, about);
+    el.append(tile, about, this._dayCardSlot(item, pxPerMm));
     return el;
+  }
+
+  // Before the pull, a card-shaped button. After it, the card itself, from whichever deck it was drawn.
+  _dayCardSlot(item, pxPerMm) {
+    const pulled = dayCard();
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'drawer-daycard';
+    const shown = pulled ? this.items.find(tool => tool.id === pulled.deck) || item : item;
+    const { width, height } = shown.dimensionsMm;
+    const tall = Math.round(item.dimensionsMm.height * pxPerMm);
+    card.style.setProperty('--card-h', tall + 'px');
+    card.style.setProperty('--card-w', Math.round(tall * (DRAWER_PREVIEWS[shown.id]?.aspect || width / height)) + 'px');
+    const face = document.createElement('span');
+    face.className = 'drawer-daycard-face';
+    const caption = document.createElement('span');
+    caption.className = 'drawer-daycard-name';
+    if (!pulled) {
+      face.classList.add('is-empty');
+      face.textContent = 'Pull card';
+      caption.textContent = 'Card of the day';
+      card.setAttribute('aria-label', 'Pull your card of the day');
+    } else {
+      const img = document.createElement('img');
+      // A card still face down shows its back, so the drawer never gives it away.
+      img.src = pulled.seen && pulled.image ? `/cards/decks/${pulled.deck}/${pulled.image}` : shown.thumbUrl;
+      img.alt = '';
+      img.draggable = false;
+      if (pulled.seen && pulled.reversed) img.className = 'is-reversed';
+      face.appendChild(img);
+      caption.textContent = pulled.seen ? pulled.name : 'Turn it over';
+      card.setAttribute('aria-label', `Your card of the day${pulled.seen ? `: ${pulled.name}` : ''}`);
+    }
+    card.append(face, caption);
+    card.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
+    return card;
   }
 
   /** The face you see in the cubby: deck back, or the box lid art. */

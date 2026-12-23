@@ -11,7 +11,7 @@ import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=4';
-import { TableDrawerController } from '../table/drawer.js?v=155';
+import { TableDrawerController } from '../table/drawer.js?v=156';
 import { recordRecent } from '../table/recents.js?v=4';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=3';
 import { TABLE_TOOLS } from '../table/tools.js?v=143';
@@ -603,6 +603,8 @@ async function initTarotCards() {
       if (id && ALLOWED_DECK_IDS.has(id)) { dailyId = requestedDeckId = id; deckOnTable = true; }
     }
   } catch (_) {}
+  // Set while the day's card is still to be pulled, so it follows whichever deck is chosen.
+  let dayWanted = false;
   // The card keeps its slot once drawn; skipping the day takes the spread away with the banner.
   function finishDaily(drawn) {
     if (!dailyId) return;
@@ -626,9 +628,10 @@ async function initTarotCards() {
     close.type = 'button';
     close.setAttribute('aria-label', 'Skip today’s card');
     close.textContent = '×';
-    close.addEventListener('click', () => finishDaily());
+    close.addEventListener('click', () => { dayWanted = false; finishDaily(); });
     dailyEl.append(text, close);
     (document.querySelector('main.stage') || document.body).appendChild(dailyEl);
+    dayWanted = true;
     actions.selectSpread('daily');
   }
 
@@ -1046,7 +1049,7 @@ async function initTarotCards() {
       const card = id && model.getCard(id);
       if (card && card.zone === 'on-table' && (!saved || (saved.deck === activeDeckId && saved.id === id))) {
         const next = { deck: activeDeckId, id, name: card.name, image: card.image, reversed: card.reversed, seen: card.faceUp || Boolean(saved?.seen) };
-        if (!saved) markPulled();
+        if (!saved) { markPulled(); dayWanted = false; }
         saveDayCard(next);
         saved = next;
       }
@@ -2250,7 +2253,11 @@ async function initTarotCards() {
     if (window.mmTrack) window.mmTrack('drawer', id);
     recordRecent(id, TABLE_TOOLS);
     if (tool.kind === 'deck' && (MIXED || !deckOnTable)) {
-      return makeDeckLive(id, at);
+      const live = makeDeckLive(id, at);
+      if (dayWanted) Promise.resolve(live).then(() => {
+        if (dayWanted && !dayCard() && activeDeckId === id) actions.selectSpread('daily');
+      });
+      return live;
     }
     tableTools.push({ id, x: at.x, y: at.y });
     audio.playWoodSet(tool.kind !== 'deck');
@@ -2779,6 +2786,7 @@ async function initTarotCards() {
 
   btnActiveSpread.addEventListener('click', () => {
     setOpenTray(null);
+    dayWanted = false;
     actions.selectSpread('free');
   });
 
@@ -2791,11 +2799,13 @@ async function initTarotCards() {
   for (const btn of spreadButtons) {
     btn.addEventListener('click', runTrayAction(async () => {
       // The day's card always comes from the day's featured deck, so bring that out first.
-      const id = btn.dataset.spread === 'daily' && guideStep === 'done' && featuredDeck(TABLE_TOOLS);
+      // Once pulled, go back to the deck it came from.
+      const id = btn.dataset.spread === 'daily' && guideStep === 'done' && (dayCard()?.deck || featuredDeck(TABLE_TOOLS));
       if (id && ALLOWED_DECK_IDS.has(id) && !(deckOnTable && activeDeckId === id)) {
         if (isOut(id)) await makeDeckLive(id);
         else await placeTool(id);
       }
+      dayWanted = btn.dataset.spread === 'daily' && !dayCard();
       if (btn.dataset.spread !== 'daily') { actions.selectSpread(btn.dataset.spread); return; }
       // Start from a clear cloth, so an older card is never mistaken for today's.
       if (model.tableIds.length || model.isFanned || model.isCutOpen) actions.gatherCards();
