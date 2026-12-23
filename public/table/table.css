@@ -1285,9 +1285,9 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 /* Today: the featured deck has the whole top row. Its glow belongs to the screen, not the page, so it has no edges */
 .drawer-shelf { position: relative; }
 .drawer-shelf { isolation: isolate; }
-/* Lights the featured deck, its cards and blurb; not the daily pull. z-index -1 keeps it under the slots. */
+/* A soft shadow behind the featured deck, its cards and blurb; not the daily pull. z-index -1 keeps it under the slots. */
 .drawer-featured-about { position: relative; }
-.drawer-featured-about::before { content: ''; position: absolute; z-index: -1; left: -104px; right: -6px; top: -40px; bottom: -26px; pointer-events: none; background: radial-gradient(50% 50% at 50% 50%, rgba(255,246,224,.4), rgba(255,246,224,.32) 48%, rgba(255,246,224,.14) 76%, rgba(255,246,224,0) 100%); }
+.drawer-featured-about::before { content: ''; position: absolute; z-index: -1; left: -104px; right: -6px; top: -40px; bottom: -26px; pointer-events: none; background: radial-gradient(50% 50% at 50% 50%, rgba(28,13,4,.34), rgba(28,13,4,.28) 48%, rgba(28,13,4,.12) 76%, rgba(28,13,4,0) 100%); }
 .drawer-featured { display: flex; align-items: flex-start; justify-content: flex-start; gap: 12px; padding: 0 6px 4px; }
 .drawer-featured-about { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; color: #fff; }
 .drawer-featured-about .drawer-page-label { padding: 0; margin: 0; color: #fff; font-weight: 600; letter-spacing: .02em; }
