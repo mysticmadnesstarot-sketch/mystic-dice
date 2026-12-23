@@ -8,7 +8,7 @@
 - Google Play developer account fully verified; "Create app" is unlocked. No app created, no Android build yet.
 
 ## Next
-1. Package Divinary for Android (likely TWA). Keep the signing key safe and out of the repo.
+1. Android: android/ builds an unsigned bundle (app.divinary) via GitHub Actions onto the android-build branch. Next: upload key (repo is PUBLIC, never commit it), sign, then assetlinks.json on the live site. Not yet run on a phone.
 2. Closed test: Matthew collects 15-20 Android testers (need 12+ opted in for 14 straight days).
 3. Google sign-in works on dev (Matthew, 12-22). Email code still not verified end to end.
 4. Verify divinary.app in Resend (show DNS records first; MAIL_FROM sets the sender).
