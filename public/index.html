@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=93" />
-    <link rel="stylesheet" href="/table/table.css?v=141" />
+    <link rel="stylesheet" href="/table/table.css?v=142" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -202,8 +202,10 @@
             <button type="button" class="util-btn" data-account-toggle>Sign in</button>
           </div>
           <div class="account-panel" data-account-panel hidden>
+            <p>Keep your Recent tools on any device. <a href="/privacy/">Privacy</a></p>
+            <div data-account-google></div>
             <form data-account-email>
-              <p>Keep your Recent tools on any device. We’ll email you a code. <a href="/privacy/">Privacy</a></p>
+              <p>Or we’ll email you a code.</p>
               <input type="email" name="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
               <button type="submit" class="util-btn">Send code</button>
             </form>
@@ -679,7 +681,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=216"></script>
+    <script type="module" src="/cards/app.js?v=217"></script>
     <script src="/track.js" defer></script>
   </body>
 </html>

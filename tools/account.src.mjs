@@ -1,6 +1,26 @@
 // Optional sign-in: an emailed 6-digit code, no passwords. Keeps Recent tools across devices.
 // Needs the RESEND_API_KEY secret and the COUNTERS D1 database. MAIL_FROM overrides the sender
 // (Resend's test sender only delivers to the Resend account owner until a domain is verified).
+// Public identifier, not a secret. Google sign-in needs no client secret.
+const GOOGLE_ID = '544246282627-fi400sjfa4qmh6ap37f3njmum9tb4mrc.apps.googleusercontent.com';
+const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+// Returns the claims of a genuine, unexpired Google ID token made for this app, else null.
+const googleClaims = async (jwt) => {
+  try {
+    const [h, p, sig] = String(jwt || '').split('.');
+    const part = (s) => JSON.parse(new TextDecoder().decode(unb64(s)));
+    const head = part(h), c = part(p);
+    if (head.alg !== 'RS256') return null;
+    const { keys } = await (await fetch('https://www.googleapis.com/oauth2/v3/certs')).json();
+    const jwk = keys.find((k) => k.kid === head.kid);
+    if (!jwk) return null;
+    const alg = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };
+    const key = await crypto.subtle.importKey('jwk', jwk, alg, false, ['verify']);
+    if (!(await crypto.subtle.verify(alg, key, unb64(sig), new TextEncoder().encode(h + '.' + p)))) return null;
+    const ok = c.aud === GOOGLE_ID && ['accounts.google.com', 'https://accounts.google.com'].includes(c.iss) && c.exp > Date.now() / 1000;
+    return ok ? c : null;
+  } catch { return null; }
+};
 const COOKIE = 'mm_session', YEAR = 31536000, FOREVER = 253402300799;
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 const sha = async (s) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
@@ -29,9 +49,18 @@ export default async (req, context) => {
   };
   const view = (user) => ({ email: user.email, recents: user.recents || [], at: user.at || 0 });
 
+  // Both sign-in routes land here, so one email address is one account.
+  const signIn = async (address, key) => {
+    let user = await get('u:' + key);
+    if (!user) { user = { id: random(8), email: address, recents: [], at: 0, created: new Date().toISOString() }; await put('u:' + key, user, FOREVER); }
+    const fresh = random(32);
+    await put('s:' + await sha(fresh), { u: key, id: user.id }, now + YEAR);
+    return json(view(user), 200, { 'set-cookie': cookie(fresh, YEAR) });
+  };
+
   if (req.method === 'GET') {
     const s = await session();
-    return json(s ? view(s.user) : { email: null, ready: Boolean(ENV.RESEND_API_KEY) });
+    return json(s ? view(s.user) : { email: null, ready: Boolean(ENV.RESEND_API_KEY), google: GOOGLE_ID });
   }
   if (req.method !== 'POST') return json({ error: 'Not allowed.' }, 405);
   const origin = req.headers.get('origin');
@@ -74,11 +103,17 @@ export default async (req, context) => {
     const row = await db.prepare("UPDATE counters SET value=json_set(value,'$.tries',json_extract(value,'$.tries')+1) WHERE key=? AND expires>? AND json_extract(value,'$.tries')<5 RETURNING value").bind('acct:code:' + key, now).first();
     if (!row || JSON.parse(row.value).h !== await sha(key + ':' + code)) return bad();
     await del('code:' + key);
-    let user = await get('u:' + key);
-    if (!user) { user = { id: random(8), email, recents: [], at: 0, created: new Date().toISOString() }; await put('u:' + key, user, FOREVER); }
-    const fresh = random(32);
-    await put('s:' + await sha(fresh), { u: key, id: user.id }, now + YEAR);
-    return json(view(user), 200, { 'set-cookie': cookie(fresh, YEAR) });
+    return signIn(email, key);
+  }
+
+  if (b.action === 'google') {
+    if (!(await allow('gip:' + await sha('ip:' + (context?.ip || '')), 30, 3600))) return json({ error: 'Too many tries. Wait an hour.' }, 429);
+    const c = await googleClaims(b.credential);
+    if (!c) return json({ error: 'Google sign-in didn’t work. Try again.' }, 400);
+    const address = String(c.email || '').toLowerCase();
+    // Google only vouches for Gmail and Workspace addresses; anyone else proves ownership with a code.
+    if (!c.email_verified || !(address.endsWith('@gmail.com') || c.hd)) return json({ error: 'Use the emailed code for this address.' }, 400);
+    return signIn(address, await sha(address));
   }
 
   const s = await session();

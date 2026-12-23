@@ -34,4 +34,23 @@ assert((await call({ action: 'save', recents: [] })).s === 401, 'needs session')
 assert((await call({ action: 'delete' }, ok.c)).s === 200, 'delete');
 assert((await call(null, ok.c)).j.email === null, 'gone');
 assert(mergeRecents(['rws-1909'], ['arcane', 'rws-1909'], TABLE_TOOLS).join() === 'rws-1909,arcane', 'merge');
+// Google sign-in, with our own key standing in for Google's.
+const pair = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+const jwk = { ...(await crypto.subtle.exportKey('jwk', pair.publicKey)), kid: 'k1' };
+globalThis.fetch = async () => new Response(JSON.stringify({ keys: [jwk] }));
+const enc = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const aud = (await call(null)).j.google;
+const token = async (claims) => {
+  const body = enc({ alg: 'RS256', kid: 'k1' }) + '.' + enc({ aud, iss: 'https://accounts.google.com', exp: Date.now() / 1000 + 600, email: 'g@gmail.com', email_verified: true, ...claims });
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', pair.privateKey, new TextEncoder().encode(body));
+  return body + '.' + Buffer.from(sig).toString('base64url');
+};
+const google = async (claims, spoil = '') => call({ action: 'google', credential: (await token(claims)) + spoil });
+const g = await google({});
+assert(g.s === 200 && g.j.email === 'g@gmail.com' && g.c.length > 40, 'google signs in');
+assert((await google({ aud: 'other' })).s === 400, 'wrong app');
+assert((await google({ exp: 1 })).s === 400, 'expired');
+assert((await google({ email_verified: false })).s === 400, 'unverified');
+assert((await google({ email: 'x@other.com' })).s === 400, 'not vouched for');
+assert((await google({}, 'AAAA')).s === 400, 'bad signature');
 console.log('account ok');

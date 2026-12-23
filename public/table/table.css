@@ -1287,6 +1287,7 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .account-panel[hidden], .account-panel [hidden] { display: none !important; }
 .account-panel p { margin: 0 0 6px; }
 .account-panel p:empty { display: none; }
+.account-panel [data-account-google]:not(:empty) { margin-bottom: 8px; color-scheme: light; }
 .account-panel a { color: inherit; }
 .account-panel form, .account-panel [data-account-in] { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
 .account-panel form p { flex-basis: 100%; }

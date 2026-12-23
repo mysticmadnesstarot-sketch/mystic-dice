@@ -12,12 +12,13 @@ export function initAccount(items) {
   const $ = (name) => document.querySelector(`[data-account-${name}]`);
   const row = $('row'), panel = $('panel'), emailForm = $('email'), codeForm = $('code'), signedIn = $('in'), note = $('note');
   if (!row) return;
-  let email = null, pending = '', timer = 0;
+  let email = null, pending = '', timer = 0, codes = false, googleId = '', drawn = false;
   const say = (text = '') => { note.textContent = text; };
   const show = () => {
     $('label').textContent = email || 'Account';
     $('toggle').textContent = email ? 'Manage' : 'Sign in';
-    emailForm.hidden = Boolean(email) || Boolean(pending);
+    emailForm.hidden = !codes || Boolean(email) || Boolean(pending);
+    $('google').hidden = !googleId || Boolean(email) || Boolean(pending);
     codeForm.hidden = Boolean(email) || !pending;
     signedIn.hidden = !email;
   };
@@ -37,9 +38,32 @@ export function initAccount(items) {
     try { await task(); } catch (e) { say(e instanceof TypeError || e instanceof SyntaxError ? 'No connection. Try again.' : e.message); }
     panel.querySelectorAll('button').forEach((b) => { b.disabled = false; });
   };
+  // Google's script loads only once someone opens this panel.
+  const drawGoogle = () => {
+    if (drawn || !googleId || email) return;
+    drawn = true;
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.onload = () => {
+      window.google.accounts.id.initialize({
+        client_id: googleId,
+        callback: ({ credential }) => run(async () => { sync(await api({ action: 'google', credential })); say('You’re signed in.'); }),
+      });
+      window.google.accounts.id.renderButton($('google'), { theme: 'filled_black', shape: 'pill', text: 'continue_with', width: 240 });
+    };
+    script.onerror = () => { drawn = false; script.remove(); };
+    document.head.append(script);
+  };
+  const refresh = async () => {
+    const account = await api();
+    codes = Boolean(account.ready);
+    googleId = account.google || '';
+    show();
+    drawGoogle();
+  };
   // Typing here must not trigger the table's keyboard shortcuts.
   panel.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
-  $('toggle').addEventListener('click', () => { panel.hidden = !panel.hidden; say(); });
+  $('toggle').addEventListener('click', () => { panel.hidden = !panel.hidden; say(); if (!panel.hidden) drawGoogle(); });
   emailForm.addEventListener('submit', (e) => {
     e.preventDefault();
     run(async () => {
@@ -56,15 +80,17 @@ export function initAccount(items) {
     run(async () => { sync(await api({ action: 'verify', email: pending, code: codeForm.elements.code.value })); say('You’re signed in.'); });
   });
   $('back').addEventListener('click', () => { pending = ''; say(); show(); });
-  $('signout').addEventListener('click', () => run(async () => { await api({ action: 'signout' }); email = null; show(); say('Signed out.'); }));
+  $('signout').addEventListener('click', () => run(async () => { await api({ action: 'signout' }); email = null; await refresh(); say('Signed out.'); }));
   $('delete').addEventListener('click', () => {
     if (!window.confirm('Delete your account? Your Recent tools stay on this device.')) return;
-    run(async () => { await api({ action: 'delete' }); email = null; show(); say('Account deleted.'); });
+    run(async () => { await api({ action: 'delete' }); email = null; await refresh(); say('Account deleted.'); });
   });
   window.addEventListener('mm:recents', () => { clearTimeout(timer); timer = setTimeout(save, 1500); });
   // The row stays hidden wherever the server side isn't set up (or offline).
   api().then((account) => {
-    if (account.email) { row.hidden = false; sync(account); }
-    else if (account.ready) { row.hidden = false; show(); }
+    codes = Boolean(account.ready);
+    googleId = account.google || '';
+    if (account.email) { codes = true; row.hidden = false; sync(account); }
+    else if (codes || googleId) { row.hidden = false; show(); }
   }).catch(() => {});
 }
