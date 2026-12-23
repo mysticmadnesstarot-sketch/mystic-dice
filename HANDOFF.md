@@ -9,7 +9,7 @@
 
 - Daily featured deck (public/table/daily.js) + "Card of the Day" spread (also in the spread menu; picking it brings out today's deck). Hand picks go in PICKS. The day's card is saved and, once turned, named in the spread menu (no meaning there). Still open: the daily deck replaces the last deck on load. Checked headless; no phone QA.
 
-- Drawer (Matthew 12-23): tabs Today | Dice | Tarot | Oracle. Today = featured deck in its slot with 5 thumbnails and a blurb over a soft shadow; below, Daily pull (card centred under the deck slot, name under it, one line of the reading beside it) with recents to the right. Swapping decks keeps the Card of the Day spread; Gather resets it. Blurbs (daily.js) not yet reviewed by Matthew. No vertical scroll, draw limits or buying. First-visit tutorial not rechecked against these pages; do that before live. He may want a design mockup before more layout moves.
+- Drawer (Matthew 12-23): tabs Today | Dice | Tarot | Oracle. Today = below that, featured deck in its slot with 5 thumbnails and a blurb over a soft shadow; Top row is Daily pull (card centred under the deck slot, name under it, one line of the reading beside it) with recents to the right. Swapping decks keeps the Card of the Day spread; Gather resets it. Blurbs (daily.js) not yet reviewed by Matthew. No vertical scroll, draw limits or buying. First-visit tutorial not rechecked against these pages; do that before live. He may want a design mockup before more layout moves.
 
 ## Next
 1. Android: android/ builds an unsigned bundle (app.divinary) via GitHub Actions onto the android-build branch. Next: upload key (repo is PUBLIC, never commit it), sign, then assetlinks.json on the live site. Not yet run on a phone.

@@ -335,7 +335,7 @@ export class TableDrawerController {
         pageEl.appendChild(makeLabel('Today’s featured deck'));
         pageEl.appendChild(this._featuredShelf(rows.featured, makeTile(rows.featured), makeLabel, pxPerMm));
       }
-      // Today's second row: the day's card on the left, recents just to its right.
+      // Today's first row: the day's card on the left, recents just to its right.
       let rowHome = pageEl;
       if (rows.featured) {
         const lower = document.createElement('div');
@@ -348,7 +348,7 @@ export class TableDrawerController {
         rowHome = document.createElement('div');
         rowHome.className = 'drawer-today-recent';
         lower.append(daily, rowHome);
-        pageEl.appendChild(lower);
+        pageEl.prepend(lower); // above the featured deck: the pull is the daily habit
       }
       if (rows.label) rowHome.appendChild(makeLabel(rows.label));
       for (const row of rows) {

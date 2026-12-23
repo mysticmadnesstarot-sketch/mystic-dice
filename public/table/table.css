@@ -1293,7 +1293,7 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-featured-about .drawer-page-label { padding: 0; margin: 0; color: #fff; font-weight: 600; letter-spacing: .02em; }
 .drawer-featured-about p { margin: 0; font-size: 11px; line-height: 1.3; color: rgba(255,255,255,.88); }
 .drawer-carousel-page .drawer-featured .drawer-item.cubby { flex: 0 0 62px; width: 62px; min-width: 0; margin: 0; }
-.drawer-today-lower { display: flex; align-items: stretch; gap: 8px; margin-top: 8px; }
+.drawer-today-lower { display: flex; align-items: stretch; gap: 8px; margin-bottom: 8px; }
 .drawer-today-daily { flex: 0 0 74px; display: flex; flex-direction: column; align-items: flex-start; }
 .drawer-today-daily .drawer-page-label { white-space: nowrap; }
 /* The card sits in a column the width of the featured slot, so the two share a centre line. */
