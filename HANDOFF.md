@@ -10,7 +10,7 @@
 ## Next
 1. Package Divinary for Android (likely TWA). Keep the signing key safe and out of the repo.
 2. Closed test: Matthew collects 15-20 Android testers (need 12+ opted in for 14 straight days).
-3. Matthew to try both sign-ins on dev. Neither verified end to end yet.
+3. Google sign-in works on dev (Matthew, 12-22). Email code still not verified end to end.
 4. Verify divinary.app in Resend (show DNS records first; MAIL_FROM sets the sender).
 5. Live push needs Matthew's OK; the privacy page must be live for the store listing.
 
