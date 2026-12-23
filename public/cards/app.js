@@ -1047,9 +1047,11 @@ async function initTarotCards() {
     if (activeSpreadId === 'daily' && deckOnTable) {
       const id = sim.getSpreadRenderState()?.occupied.get(0);
       const card = id && model.getCard(id);
-      if (card && card.zone === 'on-table' && (!saved || (saved.deck === activeDeckId && saved.id === id))) {
-        const next = { deck: activeDeckId, id, name: card.name, image: card.image, reversed: card.reversed, seen: card.faceUp || Boolean(saved?.seen) };
-        if (!saved) { markPulled(); dayWanted = false; }
+      // A new card drawn into the slot (after a reset) simply becomes the day's card.
+      if (card && card.zone === 'on-table') {
+        const next = { deck: activeDeckId, id, name: card.name, image: card.image, reversed: card.reversed, seen: card.faceUp || Boolean(saved?.seen && saved.id === id) };
+        if (!saved) markPulled();
+        if (!saved || saved.id !== id || saved.deck !== activeDeckId) dayWanted = false;
         saveDayCard(next);
         saved = next;
       }
@@ -1070,9 +1072,9 @@ async function initTarotCards() {
     sim.placeDrawnCard(card.id);
     card.faceUp = saved.seen; // placing in a slot turns a card down
   }
-  // Putting the day's card back ends its spread, so another card can't take its name.
-  function leaveDaySpread() {
-    if (activeSpreadId === 'daily' && dayCard()) actions.selectSpread('free');
+  // Gathering on the day's spread is a reset: the slot is open again, even with another deck.
+  function reopenDaySpread() {
+    if (activeSpreadId === 'daily') dayWanted = true;
   }
 
   function updateHud() {
@@ -1730,7 +1732,7 @@ async function initTarotCards() {
       }
       resetReadingView();
       updateHud();
-      leaveDaySpread();
+      reopenDaySpread();
     },
 
     // Every deck takes back its own cards; nothing is mixed between decks or reordered.
@@ -1754,7 +1756,7 @@ async function initTarotCards() {
       audio.playFanSweep(false);
       resetReadingView();
       updateHud();
-      leaveDaySpread();
+      reopenDaySpread();
     },
 
     recenterCamera() {
@@ -2255,7 +2257,7 @@ async function initTarotCards() {
     if (tool.kind === 'deck' && (MIXED || !deckOnTable)) {
       const live = makeDeckLive(id, at);
       if (dayWanted) Promise.resolve(live).then(() => {
-        if (dayWanted && !dayCard() && activeDeckId === id) actions.selectSpread('daily');
+        if (dayWanted && activeDeckId === id) actions.selectSpread('daily');
       });
       return live;
     }
@@ -2812,6 +2814,7 @@ async function initTarotCards() {
       actions.selectSpread('daily');
       layDayCard();
       updateHud();
+      dayWanted = !dayCard();
     }));
   }
 
