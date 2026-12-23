@@ -1323,3 +1323,8 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .daily-pill span { min-width: 0; }
 .daily-pill strong { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .daily-pill button { flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%; color: #fff; background: rgba(255,255,255,.12); font-size: 16px; }
+
+/* Tools sit from the left with a set gap, rather than spreading across the row */
+.drawer-carousel-page .drawer-row { display: flex; justify-content: flex-start; flex-wrap: nowrap; column-gap: 8px; }
+.drawer-carousel-page .drawer-row .drawer-item.cubby { flex: 0 1 max(62px, calc(var(--cubby-mm) * var(--px-mm) * 1px + 8px)); width: auto; }
+.drawer-featured { justify-content: flex-start; }
