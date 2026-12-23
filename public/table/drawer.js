@@ -1,5 +1,5 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=143';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=16';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -564,14 +564,14 @@ export class TableDrawerController {
     this.facePreview.hide();
   }
 
-  // Second tap: the fan vanishes at once (no fold back into the drawer) and the cubby is left empty.
+  // Second tap: the fan folds closed face-up and is gone; the cubby is left empty.
   _placeFromPreview(tile, item) {
     tile.classList.remove('is-previewing');
     tile.setAttribute('aria-expanded', 'false');
     this.previewTile = null;
     this.placingId = item.id; // stays empty while the deck loads
     tile.classList.add('is-out');
-    (this.facePreview.remove || this.facePreview.hide).call(this.facePreview);
+    (this.facePreview.place || this.facePreview.hide).call(this.facePreview);
     if (this.onPlaceDeck?.(item.id, { via: 'tap' }) === false) { // table is full
       this.placingId = null;
       tile.classList.remove('is-out');

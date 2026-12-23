@@ -884,6 +884,10 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   transition: opacity 150ms ease;
 }
 .drawer-face-preview.is-tiles.is-open .drawer-face-preview-side.is-front { opacity: 1; }
+/* Placing on the table: the fan folds together still face-up (no back), then is gone. */
+.drawer-face-preview.is-placing .drawer-face-preview-flip { transform: rotateY(180deg); transition: none; }
+.drawer-face-preview.is-placing .drawer-face-preview-side.is-back { display: none; }
+.drawer-face-preview.is-placing { opacity: 0; transition: opacity 90ms ease 200ms; }
 /* The box lifts in place whilst the acrylic lid slides up and away. */
 .drawer-box-preview {
   position: absolute;

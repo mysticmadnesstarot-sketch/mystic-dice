@@ -436,6 +436,7 @@ const GLOW_FRAG_SRC = `
   uniform vec2 uCard;
   uniform vec2 uQuad;
   uniform float uTime;
+  uniform float uAmount;
   varying vec2 vLocal;
 
   void main() {
@@ -447,7 +448,7 @@ const GLOW_FRAG_SRC = `
     vec3 teal = vec3(0.36, 0.91, 0.81), violet = vec3(0.64, 0.47, 1.0), cyan = vec3(0.34, 0.84, 0.93);
     vec3 col = mix(teal, violet, 0.5 + 0.5 * sin(a));
     col = mix(col, cyan, 0.5 + 0.5 * sin(a * 2.0 - uTime * 0.9));
-    float alpha = fade * fade * (0.82 + 0.1 * sin(uTime * 1.9));
+    float alpha = uAmount * fade * fade * (0.82 + 0.1 * sin(uTime * 1.9));
     if (alpha < 0.005) discard;
     gl_FragColor = vec4(col, alpha);
   }
@@ -987,7 +988,7 @@ export class WebGLDeckRenderer {
 
     this.glowProg = linkProgram(gl, SHADOW_VERT_SRC, GLOW_FRAG_SRC);
     this.glowLocs = { aPos: gl.getAttribLocation(this.glowProg, 'aPos') };
-    for (const n of ['uViewProj', 'uCenter', 'uScale', 'uRotZ', 'uCard', 'uQuad', 'uTime']) {
+    for (const n of ['uViewProj', 'uCenter', 'uScale', 'uRotZ', 'uCard', 'uQuad', 'uTime', 'uAmount']) {
       this.glowLocs[n] = gl.getUniformLocation(this.glowProg, n);
     }
     this.slotProg = linkProgram(gl, SHADOW_VERT_SRC, SLOT_FRAG_SRC);
@@ -1799,6 +1800,17 @@ export class WebGLDeckRenderer {
     const gl = this.gl;
     const body = this.sim.bodies.get(this.model.deckIds[0]);
     if (!body) return;
+    // wait until the deck has landed, then ease the light in
+    const home = this.sim.getDeckHome?.();
+    const landed = Math.abs(body.z - CARD_T * 0.5) < 0.04 && (!home || Math.hypot(body.x - home.x, body.y - home.y) < 0.12);
+    const now = performance.now();
+    if (!landed || this.glowSim !== this.sim) {
+      this.glowSim = this.sim;
+      this.glowSince = 0;
+      if (!landed) return;
+    }
+    this.glowSince = this.glowSince || now;
+    const amount = this.sim.reducedMotion ? 1 : Math.min(1, (now - this.glowSince) / 450);
     const w = CARD_W * 1.75, h = CARD_H * 1.5;
     gl.useProgram(this.glowProg);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
@@ -1810,6 +1822,7 @@ export class WebGLDeckRenderer {
     gl.uniform1f(this.glowLocs.uRotZ, body.rz);
     gl.uniform2f(this.glowLocs.uCard, CARD_W, CARD_H);
     gl.uniform2f(this.glowLocs.uQuad, w, h);
+    gl.uniform1f(this.glowLocs.uAmount, amount);
     gl.uniform1f(this.glowLocs.uTime, this.sim.reducedMotion ? 0 : (this.sim.time || 0));
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }

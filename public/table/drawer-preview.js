@@ -237,6 +237,12 @@ export class DrawerPreview {
     this.closing.set(closing, { timer, tool });
   }
 
+  // Like hide(), for a tool that is leaving the drawer for the table.
+  place() {
+    this.el?.classList.add('is-placing');
+    this.hide();
+  }
+
   remove() {
     clearTimeout(this.hapticTimer);
     this.hapticTimer = null;
