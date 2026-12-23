@@ -1282,13 +1282,25 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .tray-item[hidden] { display: none; }
 
 .drawer-page-label { font-size: 11px; letter-spacing: .08em; text-align: left; padding-left: 6px; color: rgba(255,255,255,.75); margin: 0 0 2px; }
-/* Today's deck has a column of its own at the start of the first page */
-.drawer-carousel-page.has-today { flex-direction: row; align-items: stretch; gap: 14px; }
-.drawer-today { display: flex; flex-direction: column; align-items: center; flex: none; width: clamp(96px, 31%, 132px); box-sizing: border-box; padding-top: 22px; text-align: center; }
-.drawer-today .drawer-page-label { white-space: pre-line; padding-left: 0; text-align: center; line-height: 1.25; margin-bottom: 6px; color: #fff; font-weight: 600; letter-spacing: .02em; }
-.drawer-today-blurb { margin: 4px 0 8px; font-size: 11px; line-height: 1.3; color: rgba(255,255,255,.85); }
-.drawer-today-pull { margin-top: auto; min-height: 32px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: rgba(20,16,24,.55); color: #fff; font: 600 12px/1 inherit; font-family: inherit; cursor: pointer; }
-@media (max-height: 480px) { .drawer-today-blurb { display: none; } .drawer-today { padding-top: 0; } }
+/* Today: the featured deck has the whole top row, lit from above like a shop display */
+.drawer-featured { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 6px 2px 4px; background: radial-gradient(120% 90% at 28% 45%, rgba(255,246,224,.28), rgba(255,246,224,0) 62%); }
+.drawer-featured-stage { display: flex; align-items: center; flex: none; gap: 4px; }
+.drawer-carousel-page .drawer-featured-stage .drawer-item { flex: 0 0 62px; width: 62px; min-width: 0; margin: 0; }
+.drawer-featured-cards { display: flex; align-items: center; padding: 0 6px; }
+.drawer-featured-cards img { height: var(--card-h); width: calc(var(--card-h) * var(--card-aspect)); object-fit: cover; border-radius: 4px; box-shadow: 0 3px 8px rgba(0,0,0,.45); }
+.drawer-featured-cards img + img { margin-left: calc(var(--card-h) * var(--card-aspect) * -.55); }
+.drawer-featured-cards[data-count="3"] img:nth-child(1) { transform: rotate(-9deg) translateY(3px); }
+.drawer-featured-cards[data-count="3"] img:nth-child(3) { transform: rotate(9deg) translateY(3px); }
+.drawer-featured-cards img.is-reversed { transform: rotate(180deg); }
+.drawer-featured-about { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; max-width: 190px; color: #fff; }
+.drawer-featured-about .drawer-page-label { padding: 0; margin: 0; color: #fff; font-weight: 600; letter-spacing: .02em; }
+.drawer-featured-about p { margin: 0; font-size: 11px; line-height: 1.3; color: rgba(255,255,255,.88); }
+.drawer-featured-about strong { font-size: 12px; }
+.drawer-today-pull { min-height: 32px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); background: rgba(20,16,24,.55); color: #fff; font: 600 12px/1 inherit; font-family: inherit; cursor: pointer; }
+.drawer-tabs { display: flex; justify-content: center; gap: 4px; margin: 0 auto 4px; position: relative; }
+.drawer-tab { border: 1px solid transparent; border-radius: 999px; background: none; color: rgba(255,255,255,.8); font: 600 12px/1 inherit; font-family: inherit; padding: 7px 12px; cursor: pointer; }
+.drawer-tab[aria-current="true"] { background: rgba(20,16,24,.55); border-color: rgba(255,255,255,.35); color: #fff; }
+@media (max-height: 480px) { .drawer-featured-about p { display: none; } .drawer-featured { padding: 0; } }
 .drawer-page-body { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
 @media (max-height: 480px) { .drawer-page-body { gap: 3px; } }
 

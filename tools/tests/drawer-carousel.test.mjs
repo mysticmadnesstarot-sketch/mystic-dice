@@ -1,32 +1,21 @@
 // Run from repo root: node tools/tests/drawer-carousel.test.mjs
-import { TableDrawerController, planDrawerPages, planDesktopDrawerPages, drawerMetrics, drawerArrowInset } from '../../public/table/drawer.js';
+import { TableDrawerController, planShelf, categoryOf, drawerMetrics, drawerArrowInset } from '../../public/table/drawer.js';
 import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
-const newOracles=new Set(["caraglio-gods","egyptian-pantheon","yoshitoshi-moon","aesop-fables","bauer-folklore"]);
-const beforeOracles=TABLE_TOOLS.filter(t=>!newOracles.has(t.id));
-const baseline=beforeOracles.filter(t=>t.id!=="besancon-renault");
-const pages=planDrawerPages(baseline);
-assert(pages.length===2,'current catalog fits two two-row pages');
+const pages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799'});
+const cats=pages.map(p=>p.category);
+assert(cats.join()===[...cats].sort((a,b)=>['other','today','tarot','oracle'].indexOf(a)-['other','today','tarot','oracle'].indexOf(b)).join(),'sections run Other, Today, Tarot, Oracle');
 assert(pages.every(p=>p.length<=2),'two rows maximum');
-assert(new Set(pages.flat(2).map(t=>t.id)).size===baseline.length,'every tool appears once');
-assert(pages[0][0].map(t=>t.id).join(',')==='jtow-pocket,rws-1909,sola-busca,marseille-dodal,wirth-1889','deck-first row');
-assert(pages[0][1].map(t=>t.id).join(',')==='papus-1909,tarot,arcane','deck and two dice boxes');
-assert(pages[1].length===2 && pages[1][0].length===5 && pages[1][1].length===5,'second page two compact rows');
-assert(pages[1][0].map(t=>t.id).join(',')==='jtow-2e,celestial-tiles,animal-arcana,etteilla-i-1789,etteilla-ii-1890','tile sets and 2e on second page');
-assert(pages[1][1][0].id==='zodiac','third box leads the lower row for peek');
-assert(pages[1].flat().filter(t=>t.row==='vintage').length===6,'remaining historical decks stay together');
-const current=planDrawerPages(TABLE_TOOLS);
-assert(current.length===3 && current.every(p=>p.flat().length>=5),'new catalog balances remaining slides');
-assert(current.flat(2).length===TABLE_TOOLS.length && new Set(current.flat(2).map(t=>t.id)).size===TABLE_TOOLS.length,'new catalog contains each tool once');
-assert(current[1][1][0].id==='zodiac','new catalog preserves box peek');
-const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,row:'vintage'}))];
-assert(planDrawerPages(expanded).flat(2).length===expanded.length,'library growth preserves all items');
-assert(planDrawerPages(expanded).every(p=>p.length<=2),'future pages still capped');
-const desktopPages=planDesktopDrawerPages(TABLE_TOOLS);
-assert(desktopPages.length===2 && desktopPages[0].flat().length>pages[0].flat().length,'desktop reveals more tools on the first page');
-assert(desktopPages.every(p=>p.length<=2),'desktop remains two rows');
-assert(new Set(desktopPages.flat(2).map(t=>t.id)).size===TABLE_TOOLS.length && desktopPages.flat(2).length===TABLE_TOOLS.length,'desktop includes each tool exactly once');
-assert(planDesktopDrawerPages(expanded).flat(2).length===expanded.length,'desktop growth preserves catalog');
+const listed=pages.filter(p=>p.category!=='today').flatMap(p=>p.flat());
+assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'the library lists every tool once');
+assert(listed.every(t=>pages.find(p=>p.flat().includes(t)&&p.category!=='today').category===categoryOf(t)),'tools sit in their section');
+const desktopPages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799',desktop:true});
+const home=pages.find(p=>p.category==='today');
+assert(home.featured.id==='game-of-hope-1799' && home.label==='Start here' && home.length===1,'new visitors get starters under the featured deck');
+const used=planShelf(TABLE_TOOLS,{recentIds:['rws-1909','zodiac'],todayId:'rws-1909'}).find(p=>p.category==='today');
+assert(used.label==='Recent' && used[0].map(t=>t.id).join()==='zodiac','recents skip the featured deck');
+const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,kind:'deck'}))];
+assert(planShelf(expanded).filter(p=>p.category!=='today').flatMap(p=>p.flat()).length===expanded.length,'library growth preserves all items');
 for(const [w,h,rows] of [[320,568,pages],[390,844,pages],[680,900,pages],[1000,850,desktopPages],[1240,850,desktopPages]]){
   const {peek,pageWidth,scale,gutter}=drawerMetrics(w,h,56,true);
   assert(peek===0&&pageWidth===w&&gutter>=20,'desktop slide fills clip with arrow gutter '+w);
@@ -52,9 +41,7 @@ for(const [w,h] of [[320,568],[375,667],[390,844],[430,860],[680,900],[680,390]]
   const firstTrack=Math.max(boxWidth, rowSpace/5);
   assert(5+(firstTrack-boxWidth)/2 < peek,'neighboring Zodiac box is visible '+w);
   assert(scale>0 && scale<=.9,'valid scale');
-  const lastOffset=peek-(pages.length-1)*pageWidth;
-  assert(lastOffset+(pages.length-1)*pageWidth===peek,'last page aligns at same offset');
-  const estimatedDropSpace=h-56-(2*125*scale+(h<=480?140:206+(w<=360?24:0)));
+    const estimatedDropSpace=h-56-(2*125*scale+(h<=480?140:206+(w<=360?24:0)));
   assert(estimatedDropSpace>=64,'tabletop drop space remains at '+w+'x'+h);
 }
 class Target {
@@ -70,7 +57,8 @@ if(!globalThis.performance)globalThis.performance={now:()=>Date.now()};
 globalThis.document=new Target();
 const drawer=Object.create(TableDrawerController.prototype);
 drawer.drawerEl=new Target();drawer.shelfEl=new Target();drawer.trackEl=new Target();
-drawer.pages=pages;drawer.pageEls=pages.map(()=>new Target());drawer.pipEls=pages.map(()=>new Target());
+const two=[Object.assign([[{id:'rws-1909'}]],{category:'today'}),Object.assign([[{id:'zodiac'}]],{category:'tarot'})];
+drawer.pages=two;drawer.pageEls=two.map(()=>new Target());drawer.pipEls=two.map(p=>Object.assign(new Target(),{tabCategory:p.category}));
 drawer.pageIndex=0;drawer.isOpen=true;drawer.carouselMetrics=drawerMetrics(390,844);
 drawer.facePreview={remove(){},hide(){},prepare(){},show(){return true;}};
 drawer.onTable=new Set();drawer.scrimEl=new Target();drawer.handleEl=new Target();drawer.getHeaderBottom=()=>56;
@@ -125,7 +113,7 @@ assert(drawer.pageIndex===1 && !drawer.navButtons[0].disabled && drawer.navButto
 assert(drawer.trackEl.style.transform==='translate3d(-1240px,0,0)','desktop next page aligns without any peek');
 drawer.drawerEl.fire('wheel',{deltaX:-90,deltaY:0,deltaMode:0,preventDefault(){}});
 assert(drawer.pageIndex===1,'one wheel gesture does not turn twice');
-drawer._goToPage(99);assert(drawer.pageIndex===pages.length-1,'clamps at last page');
+drawer._goToPage(99);assert(drawer.pageIndex===two.length-1,'clamps at last page');
 drawer._goToPage(-5);assert(drawer.pageIndex===0,'clamps at first page');
 drawer.isOpen=false;
 drawer.handleEl.disabled=true;
@@ -153,4 +141,4 @@ assert(returned==='rws-1909'&&drawer.isOpen&&placements===2,'empty cubby returns
 drawer.close();drawer.handleEl.disabled=true;
 drawer.updatePutAwayDropZone(true,100,'rws-1909');
 assert(!drawer.finishPutAwayDrag(100)&&!drawer.isOpen,'guide lock blocks drag return');
-console.log('PASS: baseline two pages and balanced expanded catalog, historical five-column grid, max two rows, future growth, tabletop drop space, six viewport sizes, swipe/peek, pips, cancel, tap and drag compatibility.');
+console.log('PASS: sections, featured and recents, six viewport sizes, swipe/peek, tabs, tap and drag.');

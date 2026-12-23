@@ -52,17 +52,3 @@ export function mergeRecents(newer, older, items) {
   for (const id of [...newer].reverse()) out = addRecent(out, id, items);
   return out;
 }
-
-/** The drawer's first two columns: newest first across two rows. A box fills a row, a deck half of one. */
-export function recentBlock(ids, items) {
-  const byId = new Map(items.map(t => [t.id, t]));
-  const rows = [[], []], used = [0, 0];
-  for (const item of ids.map(id => byId.get(id)).filter(Boolean)) {
-    const width = item.kind === 'deck' ? 1 : 2;
-    const at = used.findIndex(n => n + width <= 2);
-    if (at < 0) continue;
-    rows[at].push(item);
-    used[at] += width;
-  }
-  return rows;
-}

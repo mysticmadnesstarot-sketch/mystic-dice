@@ -10,9 +10,9 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=89';
 import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { initAccount } from '../table/account.js?v=3';
-import { TableDrawerController } from '../table/drawer.js?v=153';
-import { recordRecent } from '../table/recents.js?v=3';
+import { initAccount } from '../table/account.js?v=4';
+import { TableDrawerController } from '../table/drawer.js?v=154';
+import { recordRecent } from '../table/recents.js?v=4';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=3';
 import { TABLE_TOOLS } from '../table/tools.js?v=143';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
@@ -1045,7 +1045,7 @@ async function initTarotCards() {
       const id = sim.getSpreadRenderState()?.occupied.get(0);
       const card = id && model.getCard(id);
       if (card && card.zone === 'on-table' && (!saved || (saved.deck === activeDeckId && saved.id === id))) {
-        const next = { deck: activeDeckId, id, name: card.name, reversed: card.reversed, seen: card.faceUp || Boolean(saved?.seen) };
+        const next = { deck: activeDeckId, id, name: card.name, image: card.image, reversed: card.reversed, seen: card.faceUp || Boolean(saved?.seen) };
         if (!saved) markPulled();
         saveDayCard(next);
         saved = next;

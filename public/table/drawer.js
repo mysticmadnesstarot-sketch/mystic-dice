@@ -1,6 +1,8 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=143';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { readRecents, recentBlock } from './recents.js?v=3';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=5';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=4';
+import { readRecents } from './recents.js?v=4';
 import { featuredDeck, dayKey, dayCard, BLURBS } from './daily.js?v=3';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
@@ -17,102 +19,45 @@ import { getDiceBoxCanvases } from './wood.js?v=75';
  * - Drag downward off any deck tile -> drag a floating deck ghost straight onto the cloth
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
-// Curate the entry page rather than grouping exclusively by brand. The
-// featured slot is static for now; a daily selection can replace it later.
-const FEATURED_DECK_ID = 'sola-busca';
-const FRONT_CARD_IDS = ['jtow-pocket', 'rws-1909', FEATURED_DECK_ID, 'marseille-dodal', 'wirth-1889'];
-const FRONT_LOWER_IDS = ['papus-1909', 'tarot', 'arcane'];
-// The first page can open on today's deck (its own column) and two columns of recent tools,
-// with the catalog carrying on beside them.
-function planFirst(items, recentIds, todayId, { maxCount, maxMm }, planRest) {
-  const today = items.find(item => item.id === todayId);
-  const others = items.filter(item => item !== today);
-  const rows = recentBlock(recentIds, others);
-  const recentIdsShown = new Set(rows.flat().map(item => item.id));
-  if (!recentIdsShown.size && !today) return null;
-  const byId = new Map(others.map(item => [item.id, item]));
-  const front = [...FRONT_CARD_IDS, ...FRONT_LOWER_IDS].map(id => byId.get(id)).filter(Boolean);
-  const queue = [...new Set([...front, ...others])].filter(item => !recentIdsShown.has(item.id));
-  const mm = item => (item.kind === 'deck' ? 70 : 160);
-  // Today's column takes two cards' room from each row.
-  const count = today ? maxCount - 2 : maxCount, room = today ? maxMm - 140 : maxMm;
-  const first = rows.map(recent => {
-    const row = [...recent];
-    let used = row.reduce((sum, item) => sum + mm(item), 0);
-    for (let i = 0; i < queue.length && row.length < count;) {
-      if (used + mm(queue[i]) > room) { i += 1; continue; }
-      used += mm(queue[i]);
-      row.push(...queue.splice(i, 1));
-    }
-    return row;
-  }).filter(row => row.length);
-  if (recentIdsShown.size) first.recent = recentIdsShown;
-  if (today) first.today = today;
-  return [first, ...planRest(queue)];
-}
-function planTail(cards, boxes) {
-  const pages = [];
-  // One box can share a page with nine decks: five above, four alongside. Start the lower row with the box so it
-  // peeks immediately after the boxes on the previous page.
-  while (boxes.length && cards.length) {
-    // Avoid leaving a lone tool on the final slide as the library grows.
-    const remainingPageCount = Math.ceil((cards.length + boxes.length) / 10);
-    const take = Math.min(9, Math.max(1, Math.ceil((cards.length + boxes.length) / remainingPageCount) - 1));
-    const group = cards.splice(0, take);
-    const split = Math.ceil((group.length + 1) / 2);
-    pages.push([group.slice(0, split), [boxes.shift(), ...group.slice(split)]].filter(row => row.length));
-  }
-  const count = Math.ceil(cards.length / 10);
-  for (let i = 0; i < count; i++) {
-    const start = Math.floor(i * cards.length / count);
-    const end = Math.floor((i+1) * cards.length / count);
-    const group = cards.slice(start, end);
-    const split = Math.ceil(group.length / 2);
-    pages.push([group.slice(0, split), group.slice(split)].filter(row => row.length));
-  }
-  while (boxes.length) pages.push([boxes.splice(0, 3), boxes.splice(0, 3)].filter(row => row.length));
-  return pages;
-}
-function planDesktopTail(cards, boxes) {
-  const pages = [];
-  while (cards.length) {
-    const group = cards.splice(0, 14);
-    const split = Math.ceil(group.length / 2);
-    pages.push([group.slice(0, split), group.slice(split)].filter(row => row.length));
-  }
-  while (boxes.length) pages.push([boxes.splice(0,3), boxes.splice(0,3)].filter(row=>row.length));
-  return pages;
-}
-export function planDrawerPages(items, recentIds = [], todayId = null) {
-  const opening = planFirst(items, recentIds, todayId, { maxCount: 5, maxMm: 440 },
-    rest => planTail(rest.filter(item => item.row !== 'boxes'), rest.filter(item => item.row === 'boxes')));
-  if (opening) return opening;
-  const byId = new Map(items.map(item => [item.id, item]));
-  const pick = ids => ids.map(id => byId.get(id)).filter(Boolean);
-  const first = [pick(FRONT_CARD_IDS), pick(FRONT_LOWER_IDS)].filter(row => row.length);
-  const placed = new Set(first.flat().map(item => item.id));
-  const cards = items.filter(item => !placed.has(item.id) && item.row !== 'boxes');
-  const boxes = items.filter(item => !placed.has(item.id) && item.row === 'boxes');
-  return [...(first.length ? [first] : []), ...planTail(cards, boxes)];
-}
+// Decks that are not tarot. Everything else that is a deck files under Tarot; boxes are Other Divination.
+const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'mantegna-tarocchi', 'caraglio-gods',
+  'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
+// Shown under the featured deck to someone with no history yet.
+const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
+export const CATEGORIES = [['other', 'Other'], ['today', 'Today'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
+export const categoryOf = item => item.kind !== 'deck' ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
 
-// Wider mouse-driven drawer: reveal a larger curated selection on the first page.
-export function planDesktopDrawerPages(items, recentIds = [], todayId = null) {
-  const opening = planFirst(items, recentIds, todayId, { maxCount: 7, maxMm: 620 },
-    rest => planDesktopTail(rest.filter(item => item.row !== 'boxes'), rest.filter(item => item.row === 'boxes')));
-  if (opening) return opening;
+const widthMm = item => (item.kind === 'deck' ? 70 : 160);
+
+/** Pages left to right: Other, Today (featured deck over recents), Tarot, Oracle. Category pages list every tool. */
+export function planShelf(items, { recentIds = [], todayId = null, desktop = false } = {}) {
   const byId = new Map(items.map(item => [item.id, item]));
-  const top = [...FRONT_CARD_IDS, 'papus-1909', 'etteilla-i-1789'].map(id => byId.get(id)).filter(Boolean);
-  const boxes = items.filter(item => item.row === 'boxes');
-  const firstBoxes = boxes.splice(0, 3);
-  const used = new Set([...top, ...firstBoxes].map(item => item.id));
-  const cards = items.filter(item => item.row !== 'boxes' && !used.has(item.id));
-  // Bring more historic artwork onto the first page rather than duplicating our Oz artwork.
-  const extras = cards.filter(item => item.row === 'vintage').slice(0, 2);
-  const moreUsed = new Set(extras.map(item => item.id));
-  const rest = cards.filter(item => !moreUsed.has(item.id));
-  const pages = [[top, [...firstBoxes, ...extras]].filter(row => row.length)].filter(page => page.length);
-  return [...pages, ...planDesktopTail(rest, boxes)];
+  const page = (category, rows) => Object.assign(rows.filter(row => row.length), { category });
+  const library = category => {
+    const list = items.filter(item => categoryOf(item) === category);
+    const per = category === 'other' ? 6 : desktop ? 14 : 10;
+    const pages = [];
+    for (let at = 0; at < list.length; at += per) {
+      const group = list.slice(at, at + per);
+      const split = category === 'other' ? 3 : Math.max(per / 2, Math.ceil(group.length / 2));
+      pages.push(page(category, [group.slice(0, split), group.slice(split)]));
+    }
+    return pages;
+  };
+  const featured = byId.get(todayId) || null;
+  const known = recentIds.map(id => byId.get(id)).filter(item => item && item !== featured);
+  const list = known.length ? known : STARTER_IDS.map(id => byId.get(id)).filter(item => item && item !== featured);
+  const row = [];
+  let used = 0;
+  for (const item of list) {
+    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : 440)) continue;
+    row.push(item);
+    used += widthMm(item);
+  }
+  const today = page('today', [row]);
+  today.featured = featured;
+  today.label = known.length ? 'Recent' : 'Start here';
+  return [...library('other'), today, ...library('tarot'), ...library('oracle')];
 }
 
 export function drawerMetrics(width, height, headerHeight = 56, desktop = false) {
@@ -185,7 +130,7 @@ export class TableDrawerController {
     this._bindEvents();
     // Avoid competing with startup art; warm the first visible page only after load/idle.
     const warm = () => {
-      if (this.pageIndex === 0) this._warmCurrentPage();
+      if (this.pageIndex === this._homeIndex()) this._warmCurrentPage();
     };
     const schedule = () => {
       if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 2000 });
@@ -196,11 +141,13 @@ export class TableDrawerController {
   }
 
   // What the first page depends on: the date and the recent tools.
-  _shelfKey() { return `${dayKey()} ${Boolean(dayCard())} ${readRecents().join()}`; }
+  _shelfKey() { return `${dayKey()} ${Boolean(dayCard())} ${Boolean(dayCard()?.seen)} ${readRecents().join()}`; }
+
+  _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'today') ?? 0); }
 
   _warmCurrentPage() {
     const page = this.pages?.[this.pageIndex] || [];
-    const ids = [page.today, ...page.flat()].filter(Boolean)
+    const ids = [page.featured, ...page.flat()].filter(Boolean)
       .filter(item => !this.onTable.has(item.id)).map(item => item.id);
     this.facePreview.warm?.(ids);
   }
@@ -243,6 +190,8 @@ export class TableDrawerController {
   open() {
     // Rebuild only between openings, so tools never move under a finger.
     if (!this.isOpen && this.recentKey !== undefined && this.recentKey !== this._shelfKey()) this._renderShelf();
+    // Each opening starts at Today.
+    if (!this.isOpen && this.pages?.length) this._goToPage(this._homeIndex());
     this.isOpen = true;
     this._sizeCarousel?.();
     this.drawerEl.classList.remove('is-dragging', 'is-dragging-out');
@@ -294,8 +243,11 @@ export class TableDrawerController {
   }
 
   _showReturnPage(toolId) {
-    const index = this.pages.findIndex(rows => rows.today?.id === toolId || rows.some(row => row.some(item => item.id === toolId)));
-    if (index >= 0 && index !== this.pageIndex) this._goToPage(index);
+    const has = page => page.featured?.id === toolId || page.some(row => row.some(item => item.id === toolId));
+    if (this.pages[this.pageIndex] && has(this.pages[this.pageIndex])) return;
+    const home = this._homeIndex();
+    const index = this.pages[home] && has(this.pages[home]) ? home : this.pages.findIndex(has);
+    if (index >= 0) this._goToPage(index);
   }
 
   isInPutAwayZone(clientY) {
@@ -328,9 +280,9 @@ export class TableDrawerController {
     this.pipsEl?.remove();
     this.shelfEl.innerHTML = '';
     this.pageIndex = 0;
-    const recentIds = readRecents();
-    const plan = this.desktopMedia?.matches ? planDesktopDrawerPages : planDrawerPages;
-    this.pages = plan(this.items, recentIds, featuredDeck(this.items));
+    this.pages = planShelf(this.items, {
+      recentIds: readRecents(), todayId: featuredDeck(this.items), desktop: Boolean(this.desktopMedia?.matches),
+    });
     this.recentKey = this._shelfKey();
     this.pageEls = [];
     this.pipEls = [];
@@ -345,7 +297,7 @@ export class TableDrawerController {
       const pageEl = document.createElement('div');
       pageEl.className = 'drawer-carousel-page';
       pageEl.setAttribute('role', 'group');
-      pageEl.setAttribute('aria-label', `Page ${pageIndex + 1} of ${this.pages.length}`);
+      pageEl.setAttribute('aria-label', `${CATEGORIES.find(c => c[0] === rows.category)[1]}, page ${pageIndex + 1} of ${this.pages.length}`);
       this.pageEls.push(pageEl);
       const makeLabel = text => {
         const label = document.createElement('div');
@@ -377,29 +329,11 @@ export class TableDrawerController {
         this._bindItemInteractions(tile, item);
         return tile;
       };
-      let bodyEl = pageEl;
-      if (rows.today) {
-        pageEl.classList.add('has-today');
-        const todayEl = document.createElement('div');
-        todayEl.className = 'drawer-today';
-        const blurb = document.createElement('p');
-        blurb.className = 'drawer-today-blurb';
-        blurb.textContent = BLURBS[rows.today.id] || '';
-        todayEl.append(makeLabel('Today’s\nfeatured\ndeck'), makeTile(rows.today), blurb);
-        if (!dayCard()) {
-          const pull = document.createElement('button');
-          pull.type = 'button';
-          pull.className = 'drawer-today-pull';
-          pull.textContent = 'Pull card';
-          pull.setAttribute('aria-label', 'Pull your card of the day');
-          pull.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
-          todayEl.appendChild(pull);
-        }
-        bodyEl = document.createElement('div');
-        bodyEl.className = 'drawer-page-body';
-        pageEl.append(todayEl, bodyEl);
+      if (rows.featured) {
+        pageEl.classList.add('is-today');
+        pageEl.appendChild(this._featuredShelf(rows.featured, makeTile(rows.featured), makeLabel, pxPerMm));
       }
-      if (rows.recent) bodyEl.appendChild(makeLabel('Recent'));
+      if (rows.label) pageEl.appendChild(makeLabel(rows.label));
       for (const row of rows) {
         const rowEl = document.createElement('div');
         rowEl.className = 'drawer-row';
@@ -416,24 +350,27 @@ export class TableDrawerController {
           const tile = makeTile(item);
           rowEl.appendChild(tile);
         }
-        bodyEl.appendChild(rowEl);
+        pageEl.appendChild(rowEl);
       }
       this.trackEl.appendChild(pageEl);
     }
+    // Named tabs stand where the page dots were.
     this.pipsEl = document.createElement('div');
-    this.pipsEl.className = 'drawer-carousel-pips';
+    this.pipsEl.className = 'drawer-tabs';
     this.pipsEl.setAttribute('role', 'group');
-    this.pipsEl.setAttribute('aria-label', 'Choose drawer page');
-    for (let i = 0; i < this.pages.length; i++) {
+    this.pipsEl.setAttribute('aria-label', 'Choose a drawer section');
+    for (const [category, name] of CATEGORIES) {
+      const first = this.pages.findIndex(page => page.category === category);
+      if (first < 0) continue;
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'drawer-carousel-pip';
-      button.setAttribute('aria-label', `Drawer page ${i+1} of ${this.pages.length}`);
-      button.addEventListener('click', () => this._goToPage(i));
+      button.className = 'drawer-tab';
+      button.textContent = name;
+      button.tabCategory = category;
+      button.addEventListener('click', () => this._goToPage(first));
       this.pipEls.push(button);
       this.pipsEl.appendChild(button);
     }
-    this.pipsEl.hidden = this.pages.length < 2;
     this.shelfEl.after(this.pipsEl);
     this.navButtons = [-1, 1].map(direction => {
       const button = document.createElement('button');
@@ -445,7 +382,7 @@ export class TableDrawerController {
       this.shelfEl.appendChild(button);
       return button;
     });
-    this._goToPage(0);
+    this._goToPage(this._homeIndex());
     this.setOnTable([...this.onTable]);
   }
 
@@ -522,7 +459,8 @@ export class TableDrawerController {
       page.setAttribute('aria-hidden', String(!active));
       page.classList.toggle('is-current', active);
     });
-    this.pipEls.forEach((pip, i) => pip.setAttribute('aria-current', i === this.pageIndex ? 'true' : 'false'));
+    const category = this.pages[this.pageIndex].category;
+    this.pipEls.forEach(tab => tab.setAttribute('aria-current', tab.tabCategory === category ? 'true' : 'false'));
     if (this.navButtons) {
       this.navButtons[0].disabled = this.pageIndex === 0;
       this.navButtons[1].disabled = this.pageIndex === this.pages.length - 1;
@@ -611,9 +549,58 @@ export class TableDrawerController {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
         this._goToPage(this.pageIndex + (e.key === 'ArrowRight' ? 1 : -1));
-        this.pipEls[this.pageIndex]?.focus();
+        this.pipEls.find(tab => tab.tabCategory === this.pages[this.pageIndex].category)?.focus();
       }
     });
+  }
+
+  // Today's deck across the top: at true size, a few of its cards fanned beside it, then what it is.
+  _featuredShelf(item, tile, makeLabel, pxPerMm) {
+    const el = document.createElement('div');
+    el.className = 'drawer-featured';
+    const stage = document.createElement('div');
+    stage.className = 'drawer-featured-stage';
+    const cards = document.createElement('div');
+    cards.className = 'drawer-featured-cards';
+    const pulled = dayCard();
+    const data = DRAWER_PREVIEWS[item.id];
+    const aspect = data?.aspect || item.dimensionsMm.width / item.dimensionsMm.height;
+    cards.style.setProperty('--card-h', Math.round(item.dimensionsMm.height * pxPerMm * (data?.tiles ? .5 : 1)) + 'px');
+    cards.style.setProperty('--card-aspect', aspect);
+    const shown = pulled?.seen && pulled.image && pulled.deck === item.id
+      ? [{ src: `/cards/decks/${item.id}/${pulled.image}`, reversed: pulled.reversed }]
+      : data ? [2, 4, 0].map(i => data.faces[i]).filter(Boolean).map(src => ({ src: PREVIEW_ASSETS[src] || src })) : [];
+    cards.dataset.count = shown.length;
+    for (const card of shown) {
+      const img = document.createElement('img');
+      img.src = card.src;
+      img.alt = '';
+      img.draggable = false;
+      img.decoding = 'async';
+      if (card.reversed) img.className = 'is-reversed';
+      cards.appendChild(img);
+    }
+    stage.append(tile, cards);
+    const about = document.createElement('div');
+    about.className = 'drawer-featured-about';
+    const blurb = document.createElement('p');
+    blurb.textContent = BLURBS[item.id] || '';
+    about.append(makeLabel('Today’s featured deck'), blurb);
+    if (!pulled) {
+      const pull = document.createElement('button');
+      pull.type = 'button';
+      pull.className = 'drawer-today-pull';
+      pull.textContent = 'Pull card';
+      pull.setAttribute('aria-label', 'Pull your card of the day');
+      pull.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
+      about.appendChild(pull);
+    } else if (pulled.seen) {
+      const name = document.createElement('strong');
+      name.textContent = `Your card: ${pulled.name}`;
+      about.appendChild(name);
+    }
+    el.append(stage, about);
+    return el;
   }
 
   /** The face you see in the cubby: deck back, or the box lid art. */
