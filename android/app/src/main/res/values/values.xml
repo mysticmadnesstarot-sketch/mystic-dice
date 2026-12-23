@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Divinary</string>
+    <color name="background">#16130F</color>
+    <!-- Ties the app to divinary.app. The site answers with /.well-known/assetlinks.json. -->
+    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://divinary.app\"}}]</string>
+</resources>
