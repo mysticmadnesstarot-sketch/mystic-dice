@@ -586,7 +586,6 @@ export class TableDrawerController {
     if (!pulled) {
       face.classList.add('is-empty');
       face.textContent = 'Pull card';
-      caption.textContent = 'Card of the day';
       card.setAttribute('aria-label', 'Pull your card of the day');
     } else {
       const img = document.createElement('img');
@@ -599,7 +598,10 @@ export class TableDrawerController {
       caption.textContent = pulled.seen ? pulled.name : 'Turn it over';
       card.setAttribute('aria-label', `Your card of the day${pulled.seen ? `: ${pulled.name}` : ''}`);
     }
-    card.append(face, caption);
+    const heading = document.createElement('span');
+    heading.className = 'drawer-daycard-heading';
+    heading.textContent = 'Daily pull';
+    card.append(heading, face, caption);
     card.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
     return card;
   }
