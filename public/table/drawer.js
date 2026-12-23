@@ -3,7 +3,7 @@ import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=5';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=4';
 import { readRecents } from './recents.js?v=4';
-import { featuredDeck, dayKey, dayCard, BLURBS } from './daily.js?v=3';
+import { featuredDeck, dayKey, dayCard, BLURBS } from './daily.js?v=4';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
