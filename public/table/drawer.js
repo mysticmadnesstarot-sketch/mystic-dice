@@ -331,6 +331,7 @@ export class TableDrawerController {
       };
       if (rows.featured) {
         pageEl.classList.add('is-today');
+        pageEl.appendChild(makeLabel('Today’s featured deck'));
         pageEl.appendChild(this._featuredShelf(rows.featured, makeTile(rows.featured), makeLabel, pxPerMm));
       }
       if (rows.label) pageEl.appendChild(makeLabel(rows.label));
@@ -563,7 +564,7 @@ export class TableDrawerController {
     about.className = 'drawer-featured-about';
     const blurb = document.createElement('p');
     blurb.textContent = BLURBS[item.id] || '';
-    about.append(makeLabel('Today’s featured deck'), blurb);
+    about.append(blurb);
     el.append(tile, about, this._dayCardSlot(item, pxPerMm));
     return el;
   }
@@ -589,14 +590,13 @@ export class TableDrawerController {
       card.setAttribute('aria-label', 'Pull your card of the day');
     } else {
       const img = document.createElement('img');
-      // A card still face down shows its back, so the drawer never gives it away.
-      img.src = pulled.seen && pulled.image ? `/cards/decks/${pulled.deck}/${pulled.image}` : shown.thumbUrl;
+      img.src = pulled.image ? `/cards/decks/${pulled.deck}/${pulled.image}` : shown.thumbUrl;
       img.alt = '';
       img.draggable = false;
-      if (pulled.seen && pulled.reversed) img.className = 'is-reversed';
+      if (pulled.reversed) img.className = 'is-reversed';
       face.appendChild(img);
-      caption.textContent = pulled.seen ? pulled.name : 'Turn it over';
-      card.setAttribute('aria-label', `Your card of the day${pulled.seen ? `: ${pulled.name}` : ''}`);
+      caption.textContent = pulled.name;
+      card.setAttribute('aria-label', `Your card of the day: ${pulled.name}`);
     }
     const heading = document.createElement('span');
     heading.className = 'drawer-daycard-heading';

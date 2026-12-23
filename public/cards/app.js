@@ -11,7 +11,7 @@ import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=4';
-import { TableDrawerController } from '../table/drawer.js?v=157';
+import { TableDrawerController } from '../table/drawer.js?v=158';
 import { recordRecent } from '../table/recents.js?v=4';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=3';
 import { TABLE_TOOLS } from '../table/tools.js?v=143';
@@ -1041,7 +1041,7 @@ async function initTarotCards() {
     }
   });
 
-  // Remember the card that lands in the day's slot, and name it in the spread menu once turned over.
+  // Remember the card that lands in the day's slot, and name it in the spread menu.
   function keepDayCard() {
     let saved = dayCard();
     if (activeSpreadId === 'daily' && deckOnTable) {
@@ -1055,7 +1055,7 @@ async function initTarotCards() {
       }
     }
     const label = document.querySelector('[data-spread="daily"] .tray-label');
-    if (label) label.textContent = saved?.seen ? `Card of the Day · ${saved.name}` : 'Card of the Day';
+    if (label) label.textContent = saved ? `Card of the Day · ${saved.name}` : 'Card of the Day';
   }
   // Lay today's saved card back in its slot.
   function layDayCard() {
