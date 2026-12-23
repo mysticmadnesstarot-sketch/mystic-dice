@@ -1,0 +1,14 @@
+import { addRecent, recentPage, systemOf } from '../../public/table/recents.js';
+import { TABLE_TOOLS } from '../../public/table/tools.js';
+const assert = (ok, msg) => { if (!ok) { console.log('FAIL', msg); process.exitCode = 1; } };
+let ids = addRecent([], 'arcane', TABLE_TOOLS);
+const decks = TABLE_TOOLS.filter(t => t.kind === 'deck').map(t => t.id);
+for (const id of decks) ids = addRecent(ids, id, TABLE_TOOLS);
+assert(ids.length === 10 && ids.includes('arcane'), 'dice box survives many decks');
+assert(ids[0] === decks.at(-1), 'newest first');
+assert(ids.some(id => systemOf(TABLE_TOOLS.find(t => t.id === id)) === 'tarot'), 'tarot kept');
+assert(addRecent(ids, 'nope', TABLE_TOOLS) === ids, 'unknown ignored');
+const rows = recentPage(['arcane', 'tarot', 'zodiac', ...decks], TABLE_TOOLS);
+assert(rows.length === 2 && rows.every(r => r.length <= 5 && r.reduce((a, t) => a + (t.kind === 'deck' ? 70 : 160), 0) <= 440), 'rows fit');
+assert(recentPage([], TABLE_TOOLS).length === 0, 'new visitors see no Recent page');
+console.log('recents ok');

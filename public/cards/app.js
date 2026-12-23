@@ -10,7 +10,9 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=89';
 import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { TableDrawerController } from '../table/drawer.js?v=145';
+import { TableDrawerController } from '../table/drawer.js?v=146';
+import { recordRecent } from '../table/recents.js?v=1';
+import { TABLE_TOOLS } from '../table/tools.js?v=143';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=143';
 
@@ -242,6 +244,7 @@ async function initTarotCards() {
 
   function notifyCardDrawnForGuide(card) {
     if (window.mmTrack) window.mmTrack('draw', activeDeckId);
+    recordRecent(activeDeckId, TABLE_TOOLS);
     // During the shuffle step, the first card to fly out is the jumper the guide works with
     if ((guideStep === 'shuffle' || guideStep === 'pickup') && card && !guideJumperId) {
       guideJumperId = card.id;
@@ -2165,6 +2168,7 @@ async function initTarotCards() {
     }
     const at = tablePointFor(id, opts);
     if (window.mmTrack) window.mmTrack('drawer', id);
+    recordRecent(id, TABLE_TOOLS);
     if (tool.kind === 'deck' && (MIXED || !deckOnTable)) {
       makeDeckLive(id, at);
       return;

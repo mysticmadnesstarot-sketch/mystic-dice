@@ -1,5 +1,6 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=143';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
+import { readRecents, recentPage } from './recents.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -194,6 +195,8 @@ export class TableDrawerController {
   }
 
   open() {
+    // Rebuild only between openings, so tools never move under a finger.
+    if (!this.isOpen && this.recentKey !== undefined && this.recentKey !== readRecents().join()) this._renderShelf();
     this.isOpen = true;
     this._sizeCarousel?.();
     this.drawerEl.classList.remove('is-dragging', 'is-dragging-out');
@@ -280,6 +283,9 @@ export class TableDrawerController {
     this.shelfEl.innerHTML = '';
     this.pageIndex = 0;
     this.pages = this.desktopMedia?.matches ? planDesktopDrawerPages(this.items) : planDrawerPages(this.items);
+    this.recentKey = readRecents().join();
+    const recent = recentPage(readRecents(), this.items);
+    if (recent.length) this.pages.unshift(recent);
     this.pageEls = [];
     this.pipEls = [];
     this.trackEl = document.createElement('div');
@@ -295,6 +301,13 @@ export class TableDrawerController {
       pageEl.setAttribute('role', 'group');
       pageEl.setAttribute('aria-label', `Page ${pageIndex + 1} of ${this.pages.length}`);
       this.pageEls.push(pageEl);
+      if (recent.length && rows === recent) {
+        pageEl.setAttribute('aria-label', 'Recent tools');
+        const label = document.createElement('div');
+        label.className = 'drawer-page-label';
+        label.textContent = 'Recent';
+        pageEl.appendChild(label);
+      }
       for (const row of rows) {
         const rowEl = document.createElement('div');
         rowEl.className = 'drawer-row';
