@@ -331,7 +331,11 @@ export class TableDrawerController {
       };
       if (rows.featured) {
         pageEl.classList.add('is-today');
-        pageEl.appendChild(makeLabel('Today’s featured deck'));
+        // Both headings share one line; the second sits centred over the day's card.
+        const headings = document.createElement('div');
+        headings.className = 'drawer-featured-headings';
+        headings.append(makeLabel('Today’s featured deck'), makeLabel('Daily pull'));
+        pageEl.appendChild(headings);
         pageEl.appendChild(this._featuredShelf(rows.featured, makeTile(rows.featured), makeLabel, pxPerMm));
       }
       if (rows.label) pageEl.appendChild(makeLabel(rows.label));
@@ -556,15 +560,27 @@ export class TableDrawerController {
     });
   }
 
-  // Today's deck across the top: the deck floats on the left, the day's card on the right.
+  // Today's deck across the top: the deck in its cubby, five of its cards and a blurb, then the day's card.
   _featuredShelf(item, tile, makeLabel, pxPerMm) {
     const el = document.createElement('div');
     el.className = 'drawer-featured';
     const about = document.createElement('div');
     about.className = 'drawer-featured-about';
+    const art = document.createElement('div');
+    art.className = 'drawer-featured-art';
+    const data = DRAWER_PREVIEWS[item.id];
+    art.style.setProperty('--card-aspect', data?.aspect || item.dimensionsMm.width / item.dimensionsMm.height);
+    for (const src of (data?.faces || []).slice(0, 5)) {
+      const img = document.createElement('img');
+      img.src = PREVIEW_ASSETS[src] || src;
+      img.alt = '';
+      img.draggable = false;
+      img.decoding = 'async';
+      art.appendChild(img);
+    }
     const blurb = document.createElement('p');
     blurb.textContent = BLURBS[item.id] || '';
-    about.append(blurb);
+    about.append(art, blurb);
     el.append(tile, about, this._dayCardSlot(item, pxPerMm));
     return el;
   }
@@ -598,10 +614,7 @@ export class TableDrawerController {
       caption.textContent = pulled.name;
       card.setAttribute('aria-label', `Your card of the day: ${pulled.name}`);
     }
-    const heading = document.createElement('span');
-    heading.className = 'drawer-daycard-heading';
-    heading.textContent = 'Daily pull';
-    card.append(heading, face, caption);
+    card.append(face, caption);
     card.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
     return card;
   }
