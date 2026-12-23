@@ -53,20 +53,16 @@ export function mergeRecents(newer, older, items) {
   return out;
 }
 
-/** The Recent drawer page: up to two rows, newest first. A box is as wide as two cards. */
-export function recentPage(ids, items) {
+/** The drawer's first two columns: newest first across two rows. A box fills a row, a deck half of one. */
+export function recentBlock(ids, items) {
   const byId = new Map(items.map(t => [t.id, t]));
-  const rows = [[]];
-  let used = 0;
+  const rows = [[], []], used = [0, 0];
   for (const item of ids.map(id => byId.get(id)).filter(Boolean)) {
-    const mm = item.kind === 'deck' ? 70 : 160;
-    if (rows.at(-1).length === 5 || used + mm > 440) {
-      if (rows.length === 2) break;
-      rows.push([]);
-      used = 0;
-    }
-    rows.at(-1).push(item);
-    used += mm;
+    const width = item.kind === 'deck' ? 1 : 2;
+    const at = used.findIndex(n => n + width <= 2);
+    if (at < 0) continue;
+    rows[at].push(item);
+    used[at] += width;
   }
-  return rows.filter(row => row.length);
+  return rows;
 }

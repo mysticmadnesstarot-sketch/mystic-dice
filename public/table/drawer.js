@@ -1,6 +1,6 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=143';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { readRecents, recentPage } from './recents.js?v=2';
+import { readRecents, recentBlock } from './recents.js?v=3';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -21,14 +21,30 @@ import { getDiceBoxCanvases } from './wood.js?v=75';
 const FEATURED_DECK_ID = 'sola-busca';
 const FRONT_CARD_IDS = ['jtow-pocket', 'rws-1909', FEATURED_DECK_ID, 'marseille-dodal', 'wirth-1889'];
 const FRONT_LOWER_IDS = ['papus-1909', 'tarot', 'arcane'];
-export function planDrawerPages(items) {
+// With history, the first page opens on two columns of recent tools and the catalog carries on beside them.
+function planWithRecents(items, recentIds, { maxCount, maxMm }, planRest) {
+  const rows = recentBlock(recentIds, items);
+  const recentIdsShown = new Set(rows.flat().map(item => item.id));
+  if (!recentIdsShown.size) return null;
   const byId = new Map(items.map(item => [item.id, item]));
-  const pick = ids => ids.map(id => byId.get(id)).filter(Boolean);
-  const first = [pick(FRONT_CARD_IDS), pick(FRONT_LOWER_IDS)].filter(row => row.length);
-  const placed = new Set(first.flat().map(item => item.id));
-  const cards = items.filter(item => !placed.has(item.id) && item.row !== 'boxes');
-  const boxes = items.filter(item => !placed.has(item.id) && item.row === 'boxes');
-  const pages = first.length ? [first] : [];
+  const front = [...FRONT_CARD_IDS, ...FRONT_LOWER_IDS].map(id => byId.get(id)).filter(Boolean);
+  const queue = [...new Set([...front, ...items])].filter(item => !recentIdsShown.has(item.id));
+  const mm = item => (item.kind === 'deck' ? 70 : 160);
+  const first = rows.map(recent => {
+    const row = [...recent];
+    let used = row.reduce((sum, item) => sum + mm(item), 0);
+    for (let i = 0; i < queue.length && row.length < maxCount;) {
+      if (used + mm(queue[i]) > maxMm) { i += 1; continue; }
+      used += mm(queue[i]);
+      row.push(...queue.splice(i, 1));
+    }
+    return row;
+  }).filter(row => row.length);
+  first.recent = recentIdsShown;
+  return [first, ...planRest(queue)];
+}
+function planTail(cards, boxes) {
+  const pages = [];
   // One box can share a page with nine decks: five above, four alongside. Start the lower row with the box so it
   // peeks immediately after the boxes on the previous page.
   while (boxes.length && cards.length) {
@@ -50,9 +66,34 @@ export function planDrawerPages(items) {
   while (boxes.length) pages.push([boxes.splice(0, 3), boxes.splice(0, 3)].filter(row => row.length));
   return pages;
 }
+function planDesktopTail(cards, boxes) {
+  const pages = [];
+  while (cards.length) {
+    const group = cards.splice(0, 14);
+    const split = Math.ceil(group.length / 2);
+    pages.push([group.slice(0, split), group.slice(split)].filter(row => row.length));
+  }
+  while (boxes.length) pages.push([boxes.splice(0,3), boxes.splice(0,3)].filter(row=>row.length));
+  return pages;
+}
+export function planDrawerPages(items, recentIds = []) {
+  const withRecents = planWithRecents(items, recentIds, { maxCount: 5, maxMm: 440 },
+    rest => planTail(rest.filter(item => item.row !== 'boxes'), rest.filter(item => item.row === 'boxes')));
+  if (withRecents) return withRecents;
+  const byId = new Map(items.map(item => [item.id, item]));
+  const pick = ids => ids.map(id => byId.get(id)).filter(Boolean);
+  const first = [pick(FRONT_CARD_IDS), pick(FRONT_LOWER_IDS)].filter(row => row.length);
+  const placed = new Set(first.flat().map(item => item.id));
+  const cards = items.filter(item => !placed.has(item.id) && item.row !== 'boxes');
+  const boxes = items.filter(item => !placed.has(item.id) && item.row === 'boxes');
+  return [...(first.length ? [first] : []), ...planTail(cards, boxes)];
+}
 
 // Wider mouse-driven drawer: reveal a larger curated selection on the first page.
-export function planDesktopDrawerPages(items) {
+export function planDesktopDrawerPages(items, recentIds = []) {
+  const withRecents = planWithRecents(items, recentIds, { maxCount: 7, maxMm: 620 },
+    rest => planDesktopTail(rest.filter(item => item.row !== 'boxes'), rest.filter(item => item.row === 'boxes')));
+  if (withRecents) return withRecents;
   const byId = new Map(items.map(item => [item.id, item]));
   const top = [...FRONT_CARD_IDS, 'papus-1909', 'etteilla-i-1789'].map(id => byId.get(id)).filter(Boolean);
   const boxes = items.filter(item => item.row === 'boxes');
@@ -64,13 +105,7 @@ export function planDesktopDrawerPages(items) {
   const moreUsed = new Set(extras.map(item => item.id));
   const rest = cards.filter(item => !moreUsed.has(item.id));
   const pages = [[top, [...firstBoxes, ...extras]].filter(row => row.length)].filter(page => page.length);
-  while (rest.length) {
-    const group = rest.splice(0, 14);
-    const split = Math.ceil(group.length / 2);
-    pages.push([group.slice(0, split), group.slice(split)].filter(row => row.length));
-  }
-  while (boxes.length) pages.push([boxes.splice(0,3), boxes.splice(0,3)].filter(row=>row.length));
-  return pages;
+  return [...pages, ...planDesktopTail(rest, boxes)];
 }
 
 export function drawerMetrics(width, height, headerHeight = 56, desktop = false) {
@@ -282,10 +317,10 @@ export class TableDrawerController {
     this.pipsEl?.remove();
     this.shelfEl.innerHTML = '';
     this.pageIndex = 0;
-    this.pages = this.desktopMedia?.matches ? planDesktopDrawerPages(this.items) : planDrawerPages(this.items);
-    this.recentKey = readRecents().join();
-    const recent = recentPage(readRecents(), this.items);
-    if (recent.length) this.pages.unshift(recent);
+    const recentIds = readRecents();
+    const plan = this.desktopMedia?.matches ? planDesktopDrawerPages : planDrawerPages;
+    this.pages = plan(this.items, recentIds);
+    this.recentKey = recentIds.join();
     this.pageEls = [];
     this.pipEls = [];
     this.trackEl = document.createElement('div');
@@ -301,8 +336,7 @@ export class TableDrawerController {
       pageEl.setAttribute('role', 'group');
       pageEl.setAttribute('aria-label', `Page ${pageIndex + 1} of ${this.pages.length}`);
       this.pageEls.push(pageEl);
-      if (recent.length && rows === recent) {
-        pageEl.setAttribute('aria-label', 'Recent tools');
+      if (rows.recent) {
         const label = document.createElement('div');
         label.className = 'drawer-page-label';
         label.textContent = 'Recent';
@@ -326,6 +360,7 @@ export class TableDrawerController {
           const h = Math.round(dm.height * pxPerMm);
           const tile = document.createElement('div');
           tile.className = 'drawer-item cubby';
+          if (rows.recent?.has(item.id) && !rows.recent.has(row[row.indexOf(item) + 1]?.id)) tile.classList.add('is-last-recent');
           tile.style.setProperty('--cubby-mm', dm.width);
           tile.dataset.deckId = item.id;
           tile.dataset.kind = item.kind;

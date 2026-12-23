@@ -1281,7 +1281,9 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .zoom-tip-box button { min-width: 110px; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.14); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .tray-item[hidden] { display: none; }
 
-.drawer-page-label { font-size: 11px; letter-spacing: .08em; text-align: center; color: rgba(255,255,255,.75); margin: 0 0 2px; }
+.drawer-page-label { font-size: 11px; letter-spacing: .08em; text-align: left; padding-left: 6px; color: rgba(255,255,255,.75); margin: 0 0 2px; }
+/* A faint rule closes off the recent columns */
+.drawer-item.cubby.is-last-recent::after { content: ''; position: absolute; top: 6%; bottom: 20%; right: -3px; width: 1px; background: rgba(255,255,255,.35); pointer-events: none; }
 
 .account-panel { font-size: 13px; line-height: 1.4; }
 .account-panel[hidden], .account-panel [hidden] { display: none !important; }
