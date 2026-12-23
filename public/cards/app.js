@@ -1,6 +1,6 @@
 import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=109';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
-import { getSpreadById } from './data/spreads.js?v=59';
+import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
@@ -247,7 +247,7 @@ async function initTarotCards() {
   function notifyCardDrawnForGuide(card) {
     if (window.mmTrack) window.mmTrack('draw', activeDeckId);
     recordRecent(activeDeckId, TABLE_TOOLS);
-    if (dailyId && activeDeckId === dailyId) { if (window.mmTrack) window.mmTrack('daily', dailyId); finishDaily(); }
+    if (dailyId && activeDeckId === dailyId) { if (window.mmTrack) window.mmTrack('daily', dailyId); finishDaily(true); }
     // During the shuffle step, the first card to fly out is the jumper the guide works with
     if ((guideStep === 'shuffle' || guideStep === 'pickup') && card && !guideJumperId) {
       guideJumperId = card.id;
@@ -603,8 +603,10 @@ async function initTarotCards() {
       if (id && ALLOWED_DECK_IDS.has(id)) { dailyId = requestedDeckId = id; deckOnTable = true; }
     }
   } catch (_) {}
-  function finishDaily() {
+  // The card keeps its slot once drawn; skipping the day takes the spread away with the banner.
+  function finishDaily(drawn) {
     if (!dailyId) return;
+    if (!drawn && activeSpreadId === 'daily') actions.selectSpread('free');
     dailyId = null;
     markPulled();
     if (dailyEl) dailyEl.remove();
@@ -618,14 +620,16 @@ async function initTarotCards() {
     const text = document.createElement('span');
     const name = document.createElement('strong');
     name.textContent = tool.label;
-    text.append('Today’s deck · draw one card', name);
+    name.textContent = `Today’s featured deck: ${tool.label}`;
+    text.append('Pull your card of the day', name);
     const close = document.createElement('button');
     close.type = 'button';
-    close.setAttribute('aria-label', 'Dismiss today’s deck');
+    close.setAttribute('aria-label', 'Skip today’s card');
     close.textContent = '×';
-    close.addEventListener('click', finishDaily);
+    close.addEventListener('click', () => finishDaily());
     dailyEl.append(text, close);
     (document.querySelector('main.stage') || document.body).appendChild(dailyEl);
+    actions.selectSpread('daily');
   }
 
   function saveTableState(nextDeckId) {
@@ -2209,8 +2213,7 @@ async function initTarotCards() {
     if (window.mmTrack) window.mmTrack('drawer', id);
     recordRecent(id, TABLE_TOOLS);
     if (tool.kind === 'deck' && (MIXED || !deckOnTable)) {
-      makeDeckLive(id, at);
-      return;
+      return makeDeckLive(id, at);
     }
     tableTools.push({ id, x: at.x, y: at.y });
     audio.playWoodSet(tool.kind !== 'deck');
@@ -2737,7 +2740,15 @@ async function initTarotCards() {
   });
 
   for (const btn of spreadButtons) {
-    btn.addEventListener('click', runTrayAction(() => actions.selectSpread(btn.dataset.spread)));
+    btn.addEventListener('click', runTrayAction(async () => {
+      // The day's card always comes from the day's featured deck, so bring that out first.
+      const id = btn.dataset.spread === 'daily' && guideStep === 'done' && featuredDeck(TABLE_TOOLS);
+      if (id && ALLOWED_DECK_IDS.has(id) && !(deckOnTable && activeDeckId === id)) {
+        if (isOut(id)) await makeDeckLive(id);
+        else await placeTool(id);
+      }
+      actions.selectSpread(btn.dataset.spread);
+    }));
   }
 
   btnHand.addEventListener('click', runTrayAction(() =>

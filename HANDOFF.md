@@ -7,7 +7,7 @@
 - Drawer / deck access spec and review: docs/SPEC-drawer.md (review predates Recent and accounts).
 - Google Play developer account fully verified; "Create app" is unlocked. No app created, no Android build yet.
 
-- Daily featured deck (public/table/daily.js): returning visitors find it on the table until the first pull or dismiss. Hand picks go in PICKS. Checked headless; no phone QA.
+- Daily featured deck (public/table/daily.js) + "Card of the Day" spread (also in the spread menu; picking it brings out today's deck). Hand picks go in PICKS. Not yet: keeping the drawn card after reload (PRODUCT-VISION asks for it); the daily deck replaces the last deck on load. Checked headless; no phone QA.
 
 ## Next
 1. Android: android/ builds an unsigned bundle (app.divinary) via GitHub Actions onto the android-build branch. Next: upload key (repo is PUBLIC, never commit it), sign, then assetlinks.json on the live site. Not yet run on a phone.

@@ -22,6 +22,17 @@ export const SPREADS = [
     ],
     camera: { zoomDesktop: 1, zoomPortrait: 1, panX: 0, panY: 0 },
   },
+  // Set out by the app for today's featured deck; it has no button in the spread menu.
+  {
+    id: 'daily',
+    name: 'Card of the Day',
+    shortName: 'Today',
+    description: 'One card from today\u2019s featured deck',
+    slots: [
+      { label: 'Card of the Day', x: 0, y: -1.15, rot: 0 },
+    ],
+    camera: { zoomDesktop: 1, zoomPortrait: 1, panX: 0, panY: 0 },
+  },
   {
     id: 'three-card',
     name: 'Three-Card',
