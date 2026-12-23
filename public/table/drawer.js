@@ -385,7 +385,7 @@ export class TableDrawerController {
         const blurb = document.createElement('p');
         blurb.className = 'drawer-today-blurb';
         blurb.textContent = BLURBS[rows.today.id] || '';
-        todayEl.append(makeLabel('Today’s featured deck'), makeTile(rows.today, Math.min(155 / rows.today.dimensionsMm.height, 100 / rows.today.dimensionsMm.width)), blurb);
+        todayEl.append(makeLabel('Today’s\nfeatured\ndeck'), makeTile(rows.today), blurb);
         if (!dayCard()) {
           const pull = document.createElement('button');
           pull.type = 'button';
