@@ -2243,6 +2243,9 @@ async function initTarotCards() {
     }
     const tool = getToolById(id);
     if (!tool) return;
+    // Swapping decks on the day's spread stays on it, card drawn or not. Read before the old deck
+    // is put away, which resets the spread.
+    const stayOnDay = dayWanted || activeSpreadId === 'daily';
     if (ONE_TOOL) {
       if (deckOnTable) putAwayDeck();
       tableTools = [];
@@ -2256,8 +2259,11 @@ async function initTarotCards() {
     recordRecent(id, TABLE_TOOLS);
     if (tool.kind === 'deck' && (MIXED || !deckOnTable)) {
       const live = makeDeckLive(id, at);
-      if (dayWanted) Promise.resolve(live).then(() => {
-        if (dayWanted && activeDeckId === id) actions.selectSpread('daily');
+      if (stayOnDay) Promise.resolve(live).then(() => {
+        if (activeDeckId !== id) return;
+        actions.selectSpread('daily');
+        layDayCard(); // bringing the card's own deck back lays it down again
+        updateHud();
       });
       return live;
     }
