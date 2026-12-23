@@ -1313,7 +1313,7 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-tab { border: 1px solid transparent; border-radius: 999px; background: none; color: rgba(255,255,255,.8); font: 600 12px/1 inherit; font-family: inherit; padding: 7px 12px; cursor: pointer; }
 .drawer-tab[aria-current="true"] { background: rgba(20,16,24,.55); border-color: rgba(255,255,255,.35); color: #fff; }
 .drawer-today-daily.has-card { flex: 0 0 154px; align-items: flex-start; }
-.drawer-today-daily .drawer-daycard.has-card { flex-direction: row; align-items: flex-start; gap: 12px; flex: 0 0 auto; width: 100%; padding: 0 0 0 6px; margin-top: 6px; margin-bottom: 0; text-align: left; }
+.drawer-today-daily .drawer-daycard.has-card { flex-direction: row; align-items: flex-start; gap: 2px; flex: 0 0 auto; width: 100%; padding: 0 0 0 6px; margin-top: 6px; margin-bottom: 0; text-align: left; }
 .drawer-daycard-stack { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 62px; }
 .drawer-daycard.has-card .drawer-daycard-face { transform: none; }
 .drawer-daycard-blurb { min-width: 0; }
