@@ -1282,6 +1282,13 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .tray-item[hidden] { display: none; }
 
 .drawer-page-label { font-size: 11px; letter-spacing: .08em; text-align: left; padding-left: 6px; color: rgba(255,255,255,.75); margin: 0 0 2px; }
+/* Today's deck has a column of its own at the start of the first page */
+.drawer-carousel-page.has-today { flex-direction: row; align-items: stretch; gap: 6px; }
+.drawer-today { display: flex; flex-direction: column; align-items: center; flex: none; width: max(66px, calc(var(--today-mm) * var(--px-mm) * 1px + 16px)); padding-right: 6px; border-right: 1px solid rgba(255,255,255,.35); }
+.drawer-today .drawer-page-label { padding-left: 0; }
+.drawer-today .drawer-item { margin: auto 0; }
+.drawer-page-body { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
+@media (max-height: 480px) { .drawer-page-body { gap: 3px; } }
 /* A faint rule closes off the recent columns */
 .drawer-item.cubby.is-last-recent::after { content: ''; position: absolute; top: 6%; bottom: 20%; right: -3px; width: 1px; background: rgba(255,255,255,.35); pointer-events: none; }
 

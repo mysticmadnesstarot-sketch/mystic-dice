@@ -1,6 +1,7 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=143';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { readRecents, recentBlock } from './recents.js?v=3';
+import { featuredDeck, dayKey } from './daily.js?v=2';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -21,26 +22,32 @@ import { getDiceBoxCanvases } from './wood.js?v=75';
 const FEATURED_DECK_ID = 'sola-busca';
 const FRONT_CARD_IDS = ['jtow-pocket', 'rws-1909', FEATURED_DECK_ID, 'marseille-dodal', 'wirth-1889'];
 const FRONT_LOWER_IDS = ['papus-1909', 'tarot', 'arcane'];
-// With history, the first page opens on two columns of recent tools and the catalog carries on beside them.
-function planWithRecents(items, recentIds, { maxCount, maxMm }, planRest) {
-  const rows = recentBlock(recentIds, items);
+// The first page can open on today's deck (its own column) and two columns of recent tools,
+// with the catalog carrying on beside them.
+function planFirst(items, recentIds, todayId, { maxCount, maxMm }, planRest) {
+  const today = items.find(item => item.id === todayId);
+  const others = items.filter(item => item !== today);
+  const rows = recentBlock(recentIds, others);
   const recentIdsShown = new Set(rows.flat().map(item => item.id));
-  if (!recentIdsShown.size) return null;
-  const byId = new Map(items.map(item => [item.id, item]));
+  if (!recentIdsShown.size && !today) return null;
+  const byId = new Map(others.map(item => [item.id, item]));
   const front = [...FRONT_CARD_IDS, ...FRONT_LOWER_IDS].map(id => byId.get(id)).filter(Boolean);
-  const queue = [...new Set([...front, ...items])].filter(item => !recentIdsShown.has(item.id));
+  const queue = [...new Set([...front, ...others])].filter(item => !recentIdsShown.has(item.id));
   const mm = item => (item.kind === 'deck' ? 70 : 160);
+  // Today's column takes one card's room from each row.
+  const count = today ? maxCount - 1 : maxCount, room = today ? maxMm - 70 : maxMm;
   const first = rows.map(recent => {
     const row = [...recent];
     let used = row.reduce((sum, item) => sum + mm(item), 0);
-    for (let i = 0; i < queue.length && row.length < maxCount;) {
-      if (used + mm(queue[i]) > maxMm) { i += 1; continue; }
+    for (let i = 0; i < queue.length && row.length < count;) {
+      if (used + mm(queue[i]) > room) { i += 1; continue; }
       used += mm(queue[i]);
       row.push(...queue.splice(i, 1));
     }
     return row;
   }).filter(row => row.length);
-  first.recent = recentIdsShown;
+  if (recentIdsShown.size) first.recent = recentIdsShown;
+  if (today) first.today = today;
   return [first, ...planRest(queue)];
 }
 function planTail(cards, boxes) {
@@ -76,10 +83,10 @@ function planDesktopTail(cards, boxes) {
   while (boxes.length) pages.push([boxes.splice(0,3), boxes.splice(0,3)].filter(row=>row.length));
   return pages;
 }
-export function planDrawerPages(items, recentIds = []) {
-  const withRecents = planWithRecents(items, recentIds, { maxCount: 5, maxMm: 440 },
+export function planDrawerPages(items, recentIds = [], todayId = null) {
+  const opening = planFirst(items, recentIds, todayId, { maxCount: 5, maxMm: 440 },
     rest => planTail(rest.filter(item => item.row !== 'boxes'), rest.filter(item => item.row === 'boxes')));
-  if (withRecents) return withRecents;
+  if (opening) return opening;
   const byId = new Map(items.map(item => [item.id, item]));
   const pick = ids => ids.map(id => byId.get(id)).filter(Boolean);
   const first = [pick(FRONT_CARD_IDS), pick(FRONT_LOWER_IDS)].filter(row => row.length);
@@ -90,10 +97,10 @@ export function planDrawerPages(items, recentIds = []) {
 }
 
 // Wider mouse-driven drawer: reveal a larger curated selection on the first page.
-export function planDesktopDrawerPages(items, recentIds = []) {
-  const withRecents = planWithRecents(items, recentIds, { maxCount: 7, maxMm: 620 },
+export function planDesktopDrawerPages(items, recentIds = [], todayId = null) {
+  const opening = planFirst(items, recentIds, todayId, { maxCount: 7, maxMm: 620 },
     rest => planDesktopTail(rest.filter(item => item.row !== 'boxes'), rest.filter(item => item.row === 'boxes')));
-  if (withRecents) return withRecents;
+  if (opening) return opening;
   const byId = new Map(items.map(item => [item.id, item]));
   const top = [...FRONT_CARD_IDS, 'papus-1909', 'etteilla-i-1789'].map(id => byId.get(id)).filter(Boolean);
   const boxes = items.filter(item => item.row === 'boxes');
@@ -188,8 +195,12 @@ export class TableDrawerController {
     else window.addEventListener('load', schedule, { once: true });
   }
 
+  // What the first page depends on: the date and the recent tools.
+  _shelfKey() { return `${dayKey()} ${readRecents().join()}`; }
+
   _warmCurrentPage() {
-    const ids = (this.pages?.[this.pageIndex] || []).flat()
+    const page = this.pages?.[this.pageIndex] || [];
+    const ids = [page.today, ...page.flat()].filter(Boolean)
       .filter(item => !this.onTable.has(item.id)).map(item => item.id);
     this.facePreview.warm?.(ids);
   }
@@ -231,7 +242,7 @@ export class TableDrawerController {
 
   open() {
     // Rebuild only between openings, so tools never move under a finger.
-    if (!this.isOpen && this.recentKey !== undefined && this.recentKey !== readRecents().join()) this._renderShelf();
+    if (!this.isOpen && this.recentKey !== undefined && this.recentKey !== this._shelfKey()) this._renderShelf();
     this.isOpen = true;
     this._sizeCarousel?.();
     this.drawerEl.classList.remove('is-dragging', 'is-dragging-out');
@@ -283,7 +294,7 @@ export class TableDrawerController {
   }
 
   _showReturnPage(toolId) {
-    const index = this.pages.findIndex(rows => rows.some(row => row.some(item => item.id === toolId)));
+    const index = this.pages.findIndex(rows => rows.today?.id === toolId || rows.some(row => row.some(item => item.id === toolId)));
     if (index >= 0 && index !== this.pageIndex) this._goToPage(index);
   }
 
@@ -319,8 +330,8 @@ export class TableDrawerController {
     this.pageIndex = 0;
     const recentIds = readRecents();
     const plan = this.desktopMedia?.matches ? planDesktopDrawerPages : planDrawerPages;
-    this.pages = plan(this.items, recentIds);
-    this.recentKey = recentIds.join();
+    this.pages = plan(this.items, recentIds, featuredDeck(this.items));
+    this.recentKey = this._shelfKey();
     this.pageEls = [];
     this.pipEls = [];
     this.trackEl = document.createElement('div');
@@ -336,12 +347,48 @@ export class TableDrawerController {
       pageEl.setAttribute('role', 'group');
       pageEl.setAttribute('aria-label', `Page ${pageIndex + 1} of ${this.pages.length}`);
       this.pageEls.push(pageEl);
-      if (rows.recent) {
+      const makeLabel = text => {
         const label = document.createElement('div');
         label.className = 'drawer-page-label';
-        label.textContent = 'Recent';
-        pageEl.appendChild(label);
+        label.textContent = text;
+        return label;
+      };
+      const makeTile = item => {
+        const dm = item.dimensionsMm;
+        const w = Math.round(dm.width * pxPerMm);
+        const h = Math.round(dm.height * pxPerMm);
+        const tile = document.createElement('div');
+        tile.className = 'drawer-item cubby';
+        tile.style.setProperty('--cubby-mm', dm.width);
+        tile.dataset.deckId = item.id;
+        tile.dataset.kind = item.kind;
+        tile.dataset.label = item.label;
+        tile.setAttribute('role', 'button');
+        tile.setAttribute('tabindex', '0');
+        tile.setAttribute('aria-label', item.label);
+        tile.innerHTML = `
+          <div class="cubby-well" style="--tool-w:${dm.width};--tool-h:${dm.height}">
+            <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
+          </div>
+          <div class="drawer-item-title">${item.shortLabel || item.label}</div>
+          ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
+        const tool = tile.querySelector('.cubby-tool');
+        tool.appendChild(this._toolFace(item, w, h));
+        this._bindItemInteractions(tile, item);
+        return tile;
+      };
+      let bodyEl = pageEl;
+      if (rows.today) {
+        pageEl.classList.add('has-today');
+        const todayEl = document.createElement('div');
+        todayEl.className = 'drawer-today';
+        todayEl.style.setProperty('--today-mm', rows.today.dimensionsMm.width);
+        todayEl.append(makeLabel('Today'), makeTile(rows.today));
+        bodyEl = document.createElement('div');
+        bodyEl.className = 'drawer-page-body';
+        pageEl.append(todayEl, bodyEl);
       }
+      if (rows.recent) bodyEl.appendChild(makeLabel('Recent'));
       for (const row of rows) {
         const rowEl = document.createElement('div');
         rowEl.className = 'drawer-row';
@@ -355,31 +402,11 @@ export class TableDrawerController {
           ).join(' ');
         }
         for (const item of row) {
-          const dm = item.dimensionsMm;
-          const w = Math.round(dm.width * pxPerMm);
-          const h = Math.round(dm.height * pxPerMm);
-          const tile = document.createElement('div');
-          tile.className = 'drawer-item cubby';
+          const tile = makeTile(item);
           if (rows.recent?.has(item.id) && !rows.recent.has(row[row.indexOf(item) + 1]?.id)) tile.classList.add('is-last-recent');
-          tile.style.setProperty('--cubby-mm', dm.width);
-          tile.dataset.deckId = item.id;
-          tile.dataset.kind = item.kind;
-          tile.dataset.label = item.label;
-          tile.setAttribute('role', 'button');
-          tile.setAttribute('tabindex', '0');
-          tile.setAttribute('aria-label', item.label);
-          tile.innerHTML = `
-            <div class="cubby-well" style="--tool-w:${dm.width};--tool-h:${dm.height}">
-              <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
-            </div>
-            <div class="drawer-item-title">${item.shortLabel || item.label}</div>
-            ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
-          const tool = tile.querySelector('.cubby-tool');
-          tool.appendChild(this._toolFace(item, w, h));
-          this._bindItemInteractions(tile, item);
           rowEl.appendChild(tile);
         }
-        pageEl.appendChild(rowEl);
+        bodyEl.appendChild(rowEl);
       }
       this.trackEl.appendChild(pageEl);
     }

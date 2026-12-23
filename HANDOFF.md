@@ -9,7 +9,7 @@
 
 - Daily featured deck (public/table/daily.js) + "Card of the Day" spread (also in the spread menu; picking it brings out today's deck). Hand picks go in PICKS. The day's card is saved and, once turned, named in the spread menu (no meaning there). Still open: the daily deck replaces the last deck on load. Checked headless; no phone QA.
 
-- Drawer (Matthew 12-23): no separate Recent page; recents are the first two columns of page one, then the other decks carry on.
+- Drawer (Matthew 12-23): page one is a "Today" column (featured deck), then two columns of recents, then the other decks. No separate Recent page.
 
 ## Next
 1. Android: android/ builds an unsigned bundle (app.divinary) via GitHub Actions onto the android-build branch. Next: upload key (repo is PUBLIC, never commit it), sign, then assetlinks.json on the live site. Not yet run on a phone.
