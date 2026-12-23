@@ -87,6 +87,44 @@ export class DeckModel {
     this.assertInvariants();
   }
 
+  /** Plain data for saving the table. Cards in the hand, fan or cut count as back in the deck. */
+  snapshot() {
+    const deck = [...this.deckIds, ...this.cutPileIds, ...this.fannedIds, ...this.jumperAirIds, ...(this.heldCardId ? [this.heldCardId] : [])];
+    return {
+      deck,
+      turned: deck.filter((id) => this.cardsById.get(id).reversed),
+      table: this.tableIds.map((id) => {
+        const c = this.cardsById.get(id);
+        return [id, c.faceUp ? 1 : 0, c.reversed ? 1 : 0, c.tableRotation, c.tableOrder, c.jumperOrigin ? 1 : 0];
+      }),
+    };
+  }
+
+  /** Returns false, changing nothing, unless the saved cards are exactly this deck's cards. */
+  restore(snap) {
+    if (!snap || !Array.isArray(snap.deck) || !Array.isArray(snap.table)) return false;
+    const ids = [...snap.deck, ...snap.table.map((t) => t[0])];
+    if (ids.length !== this.cardsById.size || new Set(ids).size !== ids.length || !ids.every((id) => this.cardsById.has(id))) return false;
+    const turned = new Set(snap.turned || []);
+    for (const id of snap.deck) {
+      Object.assign(this.cardsById.get(id), { zone: CARD_ZONES.IN_DECK, faceUp: false, reversed: turned.has(id), tableRotation: 0, tableOrder: 0, jumperOrigin: false });
+    }
+    for (const [id, faceUp, reversed, rotation, order, jumper] of snap.table) {
+      Object.assign(this.cardsById.get(id), { zone: CARD_ZONES.ON_TABLE, faceUp: !!faceUp, reversed: !!reversed, tableRotation: Number(rotation) || 0, tableOrder: Number(order) || 0, jumperOrigin: !!jumper });
+    }
+    this.deckIds = [...snap.deck];
+    this.tableIds = snap.table.map((t) => t[0]);
+    this.cutPileIds = [];
+    this.fannedIds = [];
+    this.jumperAirIds = [];
+    this.heldCardId = null;
+    this.heldFromZone = null;
+    this.selectedCardId = null;
+    this.tableZCounter = Math.max(1, ...snap.table.map((t) => Number(t[4]) || 0));
+    this.assertInvariants();
+    return true;
+  }
+
   get totalCards() {
     return this.cardsById.size;
   }

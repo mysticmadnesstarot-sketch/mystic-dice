@@ -3,7 +3,7 @@ import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=59';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=61';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=60';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=80';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=87';
@@ -1950,6 +1950,69 @@ async function initTarotCards() {
     }
     if (afterSync) afterSync();
   }
+  // ---- Keep a multi-deck table through a reload (only while mixed decks are on) ----
+  const MIX_TABLE_KEY = 'mm_mix_table_v1';
+  let mixReady = false; // nothing is written until the saved table has been read back
+  let mixSaved = '';
+
+  function saveMixTable() {
+    if (!MIXED || !mixReady) return;
+    const out = [...parked].map(([id, d]) => ({ id, d }));
+    if (deckOnTable) out.push({ id: activeDeckId, d: { model, sim } }); // live deck last
+    const data = JSON.stringify({
+      spread: activeSpreadId,
+      decks: out.map(({ id, d }) => ({
+        id,
+        home: d.sim.getDeckHome(),
+        cards: d.model.snapshot(),
+        at: d.model.tableIds.map((c) => { const b = d.sim.bodies.get(c); return [c, +b.tableX.toFixed(3), +b.tableY.toFixed(3)]; }),
+        slots: [...d.sim.spreadAssignments],
+      })),
+    });
+    if (data === mixSaved) return;
+    mixSaved = data;
+    try { window.localStorage.setItem(MIX_TABLE_KEY, data); } catch (_) {}
+  }
+
+  async function restoreMixTable(data) {
+    if (data.spread && data.spread !== 'free') {
+      activeSpreadId = getSpreadById(data.spread).id;
+      sim.setActiveSpread(getSpreadById(activeSpreadId));
+      renderer.frameSpread(getSpreadById(activeSpreadId));
+    }
+    for (const saved of data.decks.slice(-MAX_DECKS)) {
+      if (getToolById(saved.id)?.kind !== 'deck') continue;
+      try {
+        tableTools = tableTools.filter((t) => t.id !== saved.id);
+        if (!(deckOnTable && activeDeckId === saved.id)) await makeDeckLive(saved.id, saved.home);
+        if (activeDeckId !== saved.id || !model.restore(saved.cards)) continue;
+        sim.setDeckHome(saved.home.x, saved.home.y, true);
+        for (const [c, x, y] of saved.at || []) Object.assign(sim.bodies.get(c) || {}, { tableX: x, tableY: y });
+        sim.spreadAssignments.clear();
+        sim.cardSpreadLabels.clear();
+        for (const [slot, c] of saved.slots || []) {
+          sim.spreadAssignments.set(slot, c);
+          sim.cardSpreadLabels.set(c, sim.activeSpread?.slots[slot]?.label);
+        }
+        for (let i = 0; i < 180; i++) sim.step(1 / 60); // cards are simply where they were
+      } catch (_) { /* a deck that no longer loads is left off */ }
+    }
+    syncResting();
+    syncProps();
+    updateHud();
+  }
+
+  async function startMixTable() {
+    let data = null;
+    try { data = JSON.parse(window.localStorage.getItem(MIX_TABLE_KEY) || 'null'); } catch (_) {}
+    // the first-visit guide keeps its own table
+    if (data && Array.isArray(data.decks) && data.decks.length && !isGuideActive()) await restoreMixTable(data);
+    mixReady = true;
+    setInterval(saveMixTable, 1500);
+    window.addEventListener('pagehide', saveMixTable);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) saveMixTable(); });
+  }
+
   function saveTools() {
     try {
       const home = deckOnTable && sim.getDeckHome ? sim.getDeckHome() : null;
@@ -2083,7 +2146,7 @@ async function initTarotCards() {
     }
     syncProps();
     saveTools();
-    if (MIXED && deckOnTable && parked.size > 0) showZoomTip();
+    if (MIXED && mixReady && deckOnTable && parked.size > 0) showZoomTip();
   }
 
   function placeTool(id, opts) {
@@ -3781,6 +3844,7 @@ async function initTarotCards() {
   };
 
   updateHud();
+  if (MIXED) setTimeout(startMixTable, 0);
 
   let lastTs = performance.now();
   let lastJumperAirCount = 0;
