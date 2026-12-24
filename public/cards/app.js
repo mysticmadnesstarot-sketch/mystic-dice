@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=117';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=118';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -11,12 +11,12 @@ import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=4';
-import { TableDrawerController } from '../table/drawer.js?v=180';
+import { TableDrawerController } from '../table/drawer.js?v=181';
 import { recordRecent } from '../table/recents.js?v=7';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=7';
-import { TABLE_TOOLS } from '../table/tools.js?v=151';
+import { TABLE_TOOLS } from '../table/tools.js?v=152';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=151';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=152';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
