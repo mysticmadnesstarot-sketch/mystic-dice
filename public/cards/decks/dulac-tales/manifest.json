@@ -1,0 +1,652 @@
+{
+ "schemaVersion": 1,
+ "id": "dulac-tales",
+ "name": "Dulac’s Tales",
+ "subtitle": "Edmund Dulac · 1909 to 1916 · 26 cards",
+ "creator": "Edmund Dulac",
+ "description": "A story oracle from Dulac’s fairy tales and the Rubáiyát.",
+ "cardCount": 26,
+ "dimensionsMm": {
+  "width": 72,
+  "height": 98,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1f2a55",
+ "artworkLicense": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+ "credit": "Edmund Dulac, illustrations published 1909 to 1916. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Edmund Dulac · 1909 to 1916",
+  "history": [
+   "Dulac was born in France and made his name in London illustrating gift books. These plates come from fairy tales of many countries and from the Rubáiyát, verses of the Persian poet Omar Khayyám as Edward FitzGerald rendered them.",
+   "Each picture opens a story. When used for divination, ask which part of the tale you are in and what usually happens next."
+  ]
+ },
+ "cards": [
+  {
+   "id": "du-01",
+   "name": "The Snow Maiden",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/du-01.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_01.jpg",
+   "meaning": {
+    "context": "In the Russian tale a childless couple build a girl of snow and she comes to life. When spring grows warm she melts away.",
+    "keywordsUp": [
+     "wish granted",
+     "tenderness"
+    ],
+    "keywordsRev": [
+     "too delicate to last"
+    ],
+    "upright": "Cherish what has arrived.",
+    "reversed": "Some things cannot be held through every season."
+   }
+  },
+  {
+   "id": "du-02",
+   "name": "The Buried Moon",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/du-02.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_02.png",
+   "meaning": {
+    "context": "An English fenland story: the Moon comes down to see the bogs and is trapped, until villagers dig her out.",
+    "keywordsUp": [
+     "rescue",
+     "light returning"
+    ],
+    "keywordsRev": [
+     "snared"
+    ],
+    "upright": "Go and help recover what went dark.",
+    "reversed": "Curiosity walked you into the mire."
+   }
+  },
+  {
+   "id": "du-03",
+   "name": "The Strong Man",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/du-03.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_04.jpg",
+   "meaning": {
+    "context": "Many tales give a hero companions with one impossible gift each, such as moving hills. Together they win what none could alone.",
+    "keywordsUp": [
+     "great effort",
+     "teamwork"
+    ],
+    "keywordsRev": [
+     "brute force"
+    ],
+    "upright": "Shift the big thing with help.",
+    "reversed": "Strength is being spent in the wrong place."
+   }
+  },
+  {
+   "id": "du-04",
+   "name": "The Serpent Prince",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/du-04.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_05.jpg",
+   "meaning": {
+    "context": "An Italian tale of a prince born in snake form, winning a princess by impossible tasks. The loathly bridegroom is an old folk motif.",
+    "keywordsUp": [
+     "hidden worth",
+     "patience"
+    ],
+    "keywordsRev": [
+     "recoil"
+    ],
+    "upright": "Look past the shape in front of you.",
+    "reversed": "Ask what the price of this match is."
+   }
+  },
+  {
+   "id": "du-05",
+   "name": "The Hind in the Wood",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/du-05.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_06.jpg",
+   "meaning": {
+    "context": "A French fairy tale by Madame d’Aulnoy: a princess cursed by daylight becomes a white deer.",
+    "keywordsUp": [
+     "transformation",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "skittishness"
+    ],
+    "upright": "Be gentle; someone is changed, not gone.",
+    "reversed": "You keep running from those who know you."
+   }
+  },
+  {
+   "id": "du-06",
+   "name": "The Chestnut Horse",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/du-06.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_07.jpg",
+   "meaning": {
+    "context": "In Russian tales the youngest son, often called a fool, calls a magic horse and leaps to the princess’s window.",
+    "keywordsUp": [
+     "leap",
+     "underdog"
+    ],
+    "keywordsRev": [
+     "showing off"
+    ],
+    "upright": "Take the jump others laughed at.",
+    "reversed": "The stunt is replacing the substance."
+   }
+  },
+  {
+   "id": "du-07",
+   "name": "Bashtchelik",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/du-07.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_09.jpg",
+   "meaning": {
+    "context": "A Serbian tale of a being whose name means true steel. He carries off the hero’s wife and can be beaten only by finding where his strength hides.",
+    "keywordsUp": [
+     "finding the weak point"
+    ],
+    "keywordsRev": [
+     "being carried off"
+    ],
+    "upright": "Learn where the power really sits.",
+    "reversed": "Freeing a problem lets it come back."
+   }
+  },
+  {
+   "id": "du-08",
+   "name": "The Enchanted Pipe",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/du-08.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_11.jpg",
+   "meaning": {
+    "context": "In an English rhyme tale a boy is given a pipe that makes everyone dance, including a friar who wished him harm.",
+    "keywordsUp": [
+     "joy",
+     "turning the tables"
+    ],
+    "keywordsRev": [
+     "mischief"
+    ],
+    "upright": "Change the tune of the room.",
+    "reversed": "The joke has gone on past the point."
+   }
+  },
+  {
+   "id": "du-09",
+   "name": "Urashima Tarō",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/du-09.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_13.jpg",
+   "meaning": {
+    "context": "A Japanese fisherman visits the sea palace and is given a box he must not open. Home again, centuries have passed.",
+    "keywordsUp": [
+     "wonder",
+     "keeping faith"
+    ],
+    "keywordsRev": [
+     "lost time"
+    ],
+    "upright": "Honor the one condition.",
+    "reversed": "Looking back too long costs years."
+   }
+  },
+  {
+   "id": "du-10",
+   "name": "The Firebird",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/du-10.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_14.jpg",
+   "meaning": {
+    "context": "In Russian tales one glowing feather sets off a whole quest. The bird is a blessing that brings trouble with it.",
+    "keywordsUp": [
+     "pursuit of brilliance"
+    ],
+    "keywordsRev": [
+     "greed for the feather"
+    ],
+    "upright": "Follow the bright lead.",
+    "reversed": "Count the cost of catching it."
+   }
+  },
+  {
+   "id": "du-11",
+   "name": "The Bird Feng",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/du-11.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_fairy_book_-_color_plate_16.jpg",
+   "meaning": {
+    "context": "The fenghuang of Chinese tradition appears only in times of good rule and harmony, so its visit is a rare sign.",
+    "keywordsUp": [
+     "harmony",
+     "good omen"
+    ],
+    "keywordsRev": [
+     "waiting for signs"
+    ],
+    "upright": "Make the place fit for good fortune.",
+    "reversed": "Do not sit waiting for the bird."
+   }
+  },
+  {
+   "id": "du-12",
+   "name": "The Nightingale",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/du-12.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_picture-book_for_the_French_Red_Cross_-_color_plate_07.jpg",
+   "meaning": {
+    "context": "In Andersen’s story a plain bird’s song outshines a jeweled mechanical one, and later brings the dying emperor back.",
+    "keywordsUp": [
+     "true voice",
+     "healing"
+    ],
+    "keywordsRev": [
+     "preferring the copy"
+    ],
+    "upright": "Choose the living thing over the shiny one.",
+    "reversed": "You are winding up a toy."
+   }
+  },
+  {
+   "id": "du-13",
+   "name": "The Princess and the Pea",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/du-13.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_picture-book_for_the_French_Red_Cross_-_color_plate_11.jpg",
+   "meaning": {
+    "context": "Andersen’s princess feels one pea through a heap of mattresses, and that sensitivity proves who she is.",
+    "keywordsUp": [
+     "sensitivity",
+     "discernment"
+    ],
+    "keywordsRev": [
+     "fussiness"
+    ],
+    "upright": "Trust what you can feel.",
+    "reversed": "Not every lump is a crisis."
+   }
+  },
+  {
+   "id": "du-14",
+   "name": "The Godmother’s Wand",
+   "arcana": "oracle",
+   "suit": "tale",
+   "suitName": "Tales",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/du-14.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac%27s_picture-book_for_the_French_Red_Cross_-_color_plate_13.jpg",
+   "meaning": {
+    "context": "In Perrault’s Cinderella the godmother turns a pumpkin into a coach, with a firm midnight limit.",
+    "keywordsUp": [
+     "help arrives",
+     "makeover"
+    ],
+    "keywordsRev": [
+     "borrowed glory"
+    ],
+    "upright": "Use the gift while it lasts.",
+    "reversed": "Know when the spell ends."
+   }
+  },
+  {
+   "id": "du-15",
+   "name": "The Entomologist’s Dream",
+   "arcana": "oracle",
+   "suit": "dream",
+   "suitName": "Dreams",
+   "rank": 1,
+   "shortLabel": "15",
+   "image": "cards/du-15.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmund-dulac-the-entomologists-dream-1909.jpg",
+   "meaning": {
+    "context": "A collector’s specimens rise from their cases and fly. Dulac painted it for a short story in 1909.",
+    "keywordsUp": [
+     "release",
+     "awe"
+    ],
+    "keywordsRev": [
+     "possessiveness"
+    ],
+    "upright": "Let living ideas fly.",
+    "reversed": "You have pinned down what should move."
+   }
+  },
+  {
+   "id": "du-16",
+   "name": "The Conqueror Worm",
+   "arcana": "oracle",
+   "suit": "dream",
+   "suitName": "Dreams",
+   "rank": 2,
+   "shortLabel": "16",
+   "image": "cards/du-16.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Poe_worm_dulac.jpg",
+   "meaning": {
+    "context": "Poe’s poem imagines angels watching a play in which mortality wins. It is a gothic look at endings.",
+    "keywordsUp": [
+     "facing endings",
+     "honesty"
+    ],
+    "keywordsRev": [
+     "gloom"
+    ],
+    "upright": "Name the fear plainly.",
+    "reversed": "The dark view is not the whole stage."
+   }
+  },
+  {
+   "id": "du-17",
+   "name": "Dawn’s Call",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 1,
+   "shortLabel": "17",
+   "image": "cards/du-17.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_1.jpg",
+   "meaning": {
+    "context": "The Rubáiyát opens by waking sleepers. Omar Khayyám was a Persian astronomer and mathematician as well as a poet.",
+    "keywordsUp": [
+     "wake up",
+     "a new day"
+    ],
+    "keywordsRev": [
+     "oversleeping"
+    ],
+    "upright": "Begin while it is morning.",
+    "reversed": "The chance is slipping past unnoticed."
+   }
+  },
+  {
+   "id": "du-18",
+   "name": "The Passing Season",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 2,
+   "shortLabel": "18",
+   "image": "cards/du-18.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_civ.jpg",
+   "meaning": {
+    "context": "The verses return again and again to how briefly the spring lasts, and urge us not to waste it.",
+    "keywordsUp": [
+     "brevity",
+     "presence"
+    ],
+    "keywordsRev": [
+     "regret"
+    ],
+    "upright": "Do the thing this season.",
+    "reversed": "Mourning time is using more of it."
+   }
+  },
+  {
+   "id": "du-19",
+   "name": "The Garden Cup",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 3,
+   "shortLabel": "19",
+   "image": "cards/du-19.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_cx.jpg",
+   "meaning": {
+    "context": "Khayyám’s famous picture of paradise is simple: bread, wine, verse and a companion in the wild.",
+    "keywordsUp": [
+     "enough",
+     "companionship"
+    ],
+    "keywordsRev": [
+     "escapism"
+    ],
+    "upright": "Notice you have enough.",
+    "reversed": "Do not pour to avoid the question."
+   }
+  },
+  {
+   "id": "du-20",
+   "name": "The Rose Couch",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 4,
+   "shortLabel": "20",
+   "image": "cards/du-20.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_Frontispiece.jpg",
+   "meaning": {
+    "context": "The poem pictures past queens and kings now gone to earth, where flowers rise. Splendor is borrowed.",
+    "keywordsUp": [
+     "rest",
+     "beauty"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Enjoy beauty without owning it.",
+    "reversed": "Comfort has made you forget the clock."
+   }
+  },
+  {
+   "id": "du-21",
+   "name": "Moonlit Walk",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 5,
+   "shortLabel": "21",
+   "image": "cards/du-21.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_lv.jpg",
+   "meaning": {
+    "context": "The moon that looks for us will one day look and miss someone, the poem says. So share this night.",
+    "keywordsUp": [
+     "love",
+     "now"
+    ],
+    "keywordsRev": [
+     "taking for granted"
+    ],
+    "upright": "Walk with them tonight.",
+    "reversed": "Say it before the moon changes."
+   }
+  },
+  {
+   "id": "du-22",
+   "name": "The Feast",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 6,
+   "shortLabel": "22",
+   "image": "cards/du-22.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_lvii.jpg",
+   "meaning": {
+    "context": "The host fills cups while guests talk. Persian poetry uses wine both literally and as a sign of spiritual joy.",
+    "keywordsUp": [
+     "hospitality",
+     "gladness"
+    ],
+    "keywordsRev": [
+     "overindulgence"
+    ],
+    "upright": "Share generously.",
+    "reversed": "Ask what the cup stands for."
+   }
+  },
+  {
+   "id": "du-23",
+   "name": "The Jar at the Door",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 7,
+   "shortLabel": "23",
+   "image": "cards/du-23.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_lx.jpg",
+   "meaning": {
+    "context": "Khayyám imagines clay jars that were once people. Each vessel reminds him we are shaped and reshaped.",
+    "keywordsUp": [
+     "humility",
+     "being shaped"
+    ],
+    "keywordsRev": [
+     "brittleness"
+    ],
+    "upright": "Carry what fills you carefully.",
+    "reversed": "A rigid shape cracks."
+   }
+  },
+  {
+   "id": "du-24",
+   "name": "The Doctors’ Debate",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 8,
+   "shortLabel": "24",
+   "image": "cards/du-24.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_lxviii.jpg",
+   "meaning": {
+    "context": "The speaker says he heard great argument from scholars and saints and left by the same door.",
+    "keywordsUp": [
+     "questioning",
+     "modesty"
+    ],
+    "keywordsRev": [
+     "endless talk"
+    ],
+    "upright": "Test ideas by living them.",
+    "reversed": "The argument is going in circles."
+   }
+  },
+  {
+   "id": "du-25",
+   "name": "The Last Draught",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 9,
+   "shortLabel": "25",
+   "image": "cards/du-25.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_lxx.jpg",
+   "meaning": {
+    "context": "Death comes as a cupbearer offering a darker drink. The poem says to take it without shrinking.",
+    "keywordsUp": [
+     "acceptance",
+     "courage"
+    ],
+    "keywordsRev": [
+     "dread"
+    ],
+    "upright": "Let an ending come with dignity.",
+    "reversed": "You are fighting what is already over."
+   }
+  },
+  {
+   "id": "du-26",
+   "name": "The Night in the Tent",
+   "arcana": "oracle",
+   "suit": "wine",
+   "suitName": "The Rubáiyát",
+   "rank": 10,
+   "shortLabel": "26",
+   "image": "cards/du-26.webp",
+   "rights": "Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rub%C3%A1iy%C3%A1t_of_Omar_Khayy%C3%A1m_-_lxxxviii.jpg",
+   "meaning": {
+    "context": "The poem likens the world to a tent or an inn where travelers stay briefly before moving on.",
+    "keywordsUp": [
+     "rest on the way",
+     "care"
+    ],
+    "keywordsRev": [
+     "settling for good"
+    ],
+    "upright": "Shelter here, then travel on.",
+    "reversed": "Do not mistake the stopover for home."
+   }
+  }
+ ]
+}

@@ -329,6 +329,18 @@ export const DECK_CATALOG = [
     edgeColor: '#7a4a55',
   },
   {
+    id: 'dulac-tales',
+    label: 'Dulac’s Tales',
+    shortLabel: 'Dulac',
+    subtitle: 'Edmund Dulac · 1909 to 1916 · 26 plates · oracle',
+    fullName: 'Dulac’s Tales (Edmund Dulac)',
+    manifestUrl: `${DECKS_ROOT}dulac-tales/manifest.json`,
+    baseUrl: `${DECKS_ROOT}dulac-tales/`,
+    thumbUrl: `${DECKS_ROOT}dulac-tales/back-v1.webp`,
+    aspect: 500 / 680,
+    edgeColor: '#1f2a55',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

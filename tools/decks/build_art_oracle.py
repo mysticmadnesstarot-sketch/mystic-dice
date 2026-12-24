@@ -33,6 +33,15 @@ DECKS = {
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
+    'dulac-tales': dict(
+        name='Dulac’s Tales', subtitle='Edmund Dulac · 1909 to 1916', creator='Edmund Dulac',
+        description='A story oracle from Dulac’s fairy tales and the Rubáiyát.', size=(500, 680), mm=(72, 98), edge='#1f2a55', mat=(30, 32, 56),
+        suits={'tale': 'Tales', 'dream': 'Dreams', 'wine': 'The Rubáiyát'},
+        rights='Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.',
+        credit='Edmund Dulac, illustrations published 1909 to 1916. Public domain, via Wikimedia Commons.',
+        byline='Edmund Dulac · 1909 to 1916',
+        history=['Dulac was born in France and made his name in London illustrating gift books. These plates come from fairy tales of many countries and from the Rubáiyát, verses of the Persian poet Omar Khayyám as Edward FitzGerald rendered them.',
+                 'Each picture opens a story. When used for divination, ask which part of the tale you are in and what usually happens next.']),
     'grandville-flowers': dict(
         name='Flowers Come to Life', subtitle='J. J. Grandville · 1847', creator='J. J. Grandville',
         description='A small oracle of flowers who took human form.', size=(500, 750), mm=(70, 105), edge='#7a4a55', mat=(238, 228, 205),

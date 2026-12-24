@@ -136,5 +136,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/temple-flora/cards/tf-01.webp": "/table/previews/temple-flora/tf-01.34575044146a779f.webp",
   "/cards/decks/grandville-flowers/cards/gv-06.webp": "/table/previews/grandville-flowers/gv-06.f32cf98fee624e4f.webp",
   "/cards/decks/grandville-flowers/cards/gv-12.webp": "/table/previews/grandville-flowers/gv-12.8e91d780576cd825.webp",
-  "/cards/decks/grandville-flowers/cards/gv-01.webp": "/table/previews/grandville-flowers/gv-01.1687304c4cfc44ba.webp"
+  "/cards/decks/grandville-flowers/cards/gv-01.webp": "/table/previews/grandville-flowers/gv-01.1687304c4cfc44ba.webp",
+  "/cards/decks/dulac-tales/cards/du-10.webp": "/table/previews/dulac-tales/du-10.54b64403a587fd42.webp",
+  "/cards/decks/dulac-tales/cards/du-21.webp": "/table/previews/dulac-tales/du-21.d74805e00a6c054f.webp",
+  "/cards/decks/dulac-tales/cards/du-01.webp": "/table/previews/dulac-tales/du-01.6387ee81310ef2a7.webp"
 };

@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=139';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=140';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -335,6 +335,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 105, depth: 17 },
     thumbUrl: '/cards/decks/grandville-flowers/back-v1.webp',
     edgeColor: '#7a4a55',
+    shopId: null,
+  },
+  {
+    id: 'dulac-tales',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Dulac’s Tales',
+    shortLabel: 'Dulac',
+    subtitle: 'Oracle · 1909 to 1916',
+    dimensionsMm: { width: 72, height: 98, depth: 17 },
+    thumbUrl: '/cards/decks/dulac-tales/back-v1.webp',
+    edgeColor: '#1f2a55',
     shopId: null,
   },
   {

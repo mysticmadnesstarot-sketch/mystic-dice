@@ -408,6 +408,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/grandville-flowers/cards/gv-12.webp"
     ]
   },
+  "dulac-tales": {
+    "label": "Dulac’s Tales",
+    "aspect": 0.7353,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/dulac-tales/cards/du-01.webp",
+      "/cards/decks/dulac-tales/cards/du-09.webp",
+      "/cards/decks/dulac-tales/cards/du-10.webp",
+      "/cards/decks/dulac-tales/cards/du-17.webp",
+      "/cards/decks/dulac-tales/cards/du-21.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,
