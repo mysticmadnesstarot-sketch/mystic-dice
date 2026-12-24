@@ -1,0 +1,624 @@
+{
+ "schemaVersion": 1,
+ "id": "splendor-solis",
+ "name": "Splendor Solis",
+ "subtitle": "Alchemical paintings · 16th century · 22 cards",
+ "creator": "Unknown illuminators, after Salomon Trismosin",
+ "description": "An oracle of change, drawn from the painted stages of the alchemists’ Great Work.",
+ "cardCount": 22,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 102,
+  "thickness": 0.5
+ },
+ "edgeColor": "#6d4b12",
+ "artworkLicense": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+ "credit": "Splendor Solis, chiefly British Library Harley MS 3469 (1582). Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Splendor Solis · 16th century",
+  "history": [
+   "Splendor Solis is an illuminated alchemical treatise, traditionally ascribed to the legendary Salomon Trismosin. Its best-known copy, British Library Harley MS 3469, is dated 1582; 19 of these cards come from it and three from other copies.",
+   "The paintings illustrate alchemy, not fortune telling. The card names and readings are contemporary reflection prompts drawn from what each painting shows."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ss-01",
+   "name": "The Arms of the Art",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ss-01.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.2.jpg",
+   "meaning": {
+    "context": "A great blue helm and a sun hang in an archway while two figures look on.",
+    "keywordsUp": [
+     "intention",
+     "threshold",
+     "devotion"
+    ],
+    "keywordsRev": [
+     "pretense",
+     "delay",
+     "display"
+    ],
+    "upright": "You are standing at the door of real work. Name what you are giving yourself to before you step through.",
+    "reversed": "Are you dressed for the work without having started it?"
+   }
+  },
+  {
+   "id": "ss-02",
+   "name": "The Flask Bearer",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ss-02.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.4.jpg",
+   "meaning": {
+    "context": "A man in red and blue carries a clear flask and a winding banner.",
+    "keywordsUp": [
+     "study",
+     "care",
+     "a question"
+    ],
+    "keywordsRev": [
+     "doubt",
+     "overthinking",
+     "secrecy"
+    ],
+    "upright": "Hold your question carefully and keep looking into it. It is not finished showing you.",
+    "reversed": "You may be turning the question over to avoid acting on the answer."
+   }
+  },
+  {
+   "id": "ss-03",
+   "name": "The Armed King",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ss-03.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.7.jpg",
+   "meaning": {
+    "context": "A crowned knight stands astride two fountains with sword and shield.",
+    "keywordsUp": [
+     "balance",
+     "strength",
+     "boundaries"
+    ],
+    "keywordsRev": [
+     "rigidity",
+     "conflict",
+     "divided loyalty"
+    ],
+    "upright": "You can keep a foot in two places if you know which one you are defending.",
+    "reversed": "Straddling both is wearing you out. Choose where your weight goes."
+   }
+  },
+  {
+   "id": "ss-04",
+   "name": "Sun and Moon",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ss-04.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Splendor_Solis_-_Trait%C3%A9_d%27Alchimie_-_Rencontre_du_Roi_Soleil_et_de_la_Reine_Lune.jpg",
+   "meaning": {
+    "context": "A red king and a white queen meet beneath a golden sun and a dark one.",
+    "keywordsUp": [
+     "union",
+     "dialogue",
+     "attraction"
+    ],
+    "keywordsRev": [
+     "mismatch",
+     "distance",
+     "projection"
+    ],
+    "upright": "Two unlike things are ready to talk to each other. Let each say what it is.",
+    "reversed": "You may be meeting your idea of someone instead of the person in front of you."
+   }
+  },
+  {
+   "id": "ss-05",
+   "name": "The Mountain Mine",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ss-05.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.13v.jpg",
+   "meaning": {
+    "context": "Miners dig into a great mountain inside a golden frame.",
+    "keywordsUp": [
+     "effort",
+     "depth",
+     "resources"
+    ],
+    "keywordsRev": [
+     "exhaustion",
+     "greed",
+     "dead ends"
+    ],
+    "upright": "What you need is real and it is under some rock. Keep digging where you have found signs.",
+    "reversed": "Digging harder will not help if it is the wrong mountain."
+   }
+  },
+  {
+   "id": "ss-06",
+   "name": "The Golden Tree",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ss-06.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.15.jpg",
+   "meaning": {
+    "context": "A man on a ladder reaches into a tree full of birds while others stand below.",
+    "keywordsUp": [
+     "growth",
+     "reach",
+     "sharing"
+    ],
+    "keywordsRev": [
+     "overreach",
+     "envy",
+     "haste"
+    ],
+    "upright": "Climb for it, and hand some down when you get there.",
+    "reversed": "Check the ladder before you stretch any farther."
+   }
+  },
+  {
+   "id": "ss-07",
+   "name": "The Calling from the Water",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/ss-07.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.16v.jpg",
+   "meaning": {
+    "context": "A robed figure stands on dry land while a king struggles in the distance.",
+    "keywordsUp": [
+     "rescue",
+     "conscience",
+     "timing"
+    ],
+    "keywordsRev": [
+     "avoidance",
+     "rescuing too much",
+     "neglect"
+    ],
+    "upright": "Someone, possibly you, is asking for help. Answer while it is still easy to.",
+    "reversed": "Not every cry is yours to answer. Know what you can carry."
+   }
+  },
+  {
+   "id": "ss-08",
+   "name": "The Winged Queen",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/ss-08.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.18.jpg",
+   "meaning": {
+    "context": "A queen with white wings offers a red cloak to a dark figure rising from the mire.",
+    "keywordsUp": [
+     "renewal",
+     "dignity",
+     "welcome"
+    ],
+    "keywordsRev": [
+     "shame",
+     "hiding",
+     "refusal of help"
+    ],
+    "upright": "You do not have to be clean to be received. Take the cloak.",
+    "reversed": "Pride or shame is keeping you in the mud a little longer than needed."
+   }
+  },
+  {
+   "id": "ss-09",
+   "name": "The Two-Headed Angel",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/ss-09.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.19v.jpg",
+   "meaning": {
+    "context": "A winged figure with two faces holds a round shield and an egg.",
+    "keywordsUp": [
+     "integration",
+     "wholeness",
+     "protection"
+    ],
+    "keywordsRev": [
+     "inner argument",
+     "mixed signals",
+     "stalemate"
+    ],
+    "upright": "Both sides of you belong. Let them guard the same thing.",
+    "reversed": "Your two minds are pulling apart. Give each a turn to finish its sentence."
+   }
+  },
+  {
+   "id": "ss-10",
+   "name": "The Undoing",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/ss-10.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.20v.jpg",
+   "meaning": {
+    "context": "A swordsman stands over a body taken apart, holding its golden head.",
+    "keywordsUp": [
+     "ending",
+     "analysis",
+     "letting go"
+    ],
+    "keywordsRev": [
+     "harshness",
+     "fragmentation",
+     "self-blame"
+    ],
+    "upright": "Take the thing apart so you can see what is worth keeping.",
+    "reversed": "Cutting has gone past usefulness. Gather the pieces."
+   }
+  },
+  {
+   "id": "ss-11",
+   "name": "The Long Bath",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/ss-11.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.21v.jpg",
+   "meaning": {
+    "context": "A figure sits in a heated vat while a helper tends the fire.",
+    "keywordsUp": [
+     "patience",
+     "cleansing",
+     "gentle heat"
+    ],
+    "keywordsRev": [
+     "burnout",
+     "impatience",
+     "stewing"
+    ],
+    "upright": "Change is happening slowly. Keep the fire low and steady.",
+    "reversed": "Are you soaking, or just stewing? Step out before it scalds."
+   }
+  },
+  {
+   "id": "ss-12",
+   "name": "The Child and the Dragon",
+   "arcana": "oracle",
+   "suit": "vessels",
+   "suitName": "Seven Vessels",
+   "rank": 1,
+   "shortLabel": "12",
+   "image": "cards/ss-12.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.23.jpg",
+   "meaning": {
+    "context": "Inside a crowned flask a child meets a small dragon.",
+    "keywordsUp": [
+     "beginnings",
+     "courage",
+     "play"
+    ],
+    "keywordsRev": [
+     "fear",
+     "immaturity",
+     "avoidance"
+    ],
+    "upright": "Meet the new thing with curiosity. It is smaller than the story about it.",
+    "reversed": "An old fear is being treated as if it were still your size or bigger."
+   }
+  },
+  {
+   "id": "ss-13",
+   "name": "The Three Birds",
+   "arcana": "oracle",
+   "suit": "vessels",
+   "suitName": "Seven Vessels",
+   "rank": 2,
+   "shortLabel": "13",
+   "image": "cards/ss-13.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.24.jpg",
+   "meaning": {
+    "context": "Black, white and red birds tussle inside a flask while officials sit in session.",
+    "keywordsUp": [
+     "debate",
+     "sorting",
+     "change"
+    ],
+    "keywordsRev": [
+     "quarrels",
+     "noise",
+     "indecision"
+    ],
+    "upright": "Let the voices argue. Something clearer comes out of it.",
+    "reversed": "The argument has become the activity. Call the vote."
+   }
+  },
+  {
+   "id": "ss-14",
+   "name": "The Three-Headed Bird",
+   "arcana": "oracle",
+   "suit": "vessels",
+   "suitName": "Seven Vessels",
+   "rank": 3,
+   "shortLabel": "14",
+   "image": "cards/ss-14.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.25.jpg",
+   "meaning": {
+    "context": "A white bird with three heads lifts inside its vessel above a battlefield.",
+    "keywordsUp": [
+     "clarity amid conflict",
+     "rising",
+     "vision"
+    ],
+    "keywordsRev": [
+     "scattered focus",
+     "aggression",
+     "many agendas"
+    ],
+    "upright": "Rise far enough to see the whole field before you pick a side.",
+    "reversed": "Three heads, one body. Decide which way you are flying."
+   }
+  },
+  {
+   "id": "ss-15",
+   "name": "The Three-Headed Dragon",
+   "arcana": "oracle",
+   "suit": "vessels",
+   "suitName": "Seven Vessels",
+   "rank": 4,
+   "shortLabel": "15",
+   "image": "cards/ss-15.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.26.jpg",
+   "meaning": {
+    "context": "Red, white and black heads rear together while nobles gather outside.",
+    "keywordsUp": [
+     "power",
+     "leadership",
+     "fierce energy"
+    ],
+    "keywordsRev": [
+     "dominance",
+     "temper",
+     "ego"
+    ],
+    "upright": "You have a great deal of force available. Give it a job.",
+    "reversed": "Strength without a purpose is looking for something to burn."
+   }
+  },
+  {
+   "id": "ss-16",
+   "name": "The Peacock",
+   "arcana": "oracle",
+   "suit": "vessels",
+   "suitName": "Seven Vessels",
+   "rank": 5,
+   "shortLabel": "16",
+   "image": "cards/ss-16.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.28.jpg",
+   "meaning": {
+    "context": "A peacock spreads inside the glass while people feast and make music.",
+    "keywordsUp": [
+     "beauty",
+     "pleasure",
+     "many colors"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "distraction",
+     "excess"
+    ],
+    "upright": "Enjoy this stage. The colors are part of the work, not a break from it.",
+    "reversed": "The show is lovely. Is anything underneath it moving?"
+   }
+  },
+  {
+   "id": "ss-17",
+   "name": "The Blue Queen",
+   "arcana": "oracle",
+   "suit": "vessels",
+   "suitName": "Seven Vessels",
+   "rank": 6,
+   "shortLabel": "17",
+   "image": "cards/ss-17.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Splendor_Solis_-_Trait%C3%A9_d%27Alchimie_-_Mercure_-_La_reine_bleue_(Les_Sept_Flasques).jpg",
+   "meaning": {
+    "context": "A crowned queen stands in the flask above a room of scholars and craftsmen.",
+    "keywordsUp": [
+     "skill",
+     "reason",
+     "expression"
+    ],
+    "keywordsRev": [
+     "glibness",
+     "cleverness",
+     "restlessness"
+    ],
+    "upright": "Put your mind to work with your hands. Craft what you understand.",
+    "reversed": "Being clever about it is not the same as doing it."
+   }
+  },
+  {
+   "id": "ss-18",
+   "name": "The Red King",
+   "arcana": "oracle",
+   "suit": "vessels",
+   "suitName": "Seven Vessels",
+   "rank": 7,
+   "shortLabel": "18",
+   "image": "cards/ss-18.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Splendor_Solis_18.jpg",
+   "meaning": {
+    "context": "A crowned king in red stands whole inside the glass above a quiet river.",
+    "keywordsUp": [
+     "completion",
+     "self-possession",
+     "calm authority"
+    ],
+    "keywordsRev": [
+     "stagnation",
+     "stubbornness",
+     "isolation"
+    ],
+    "upright": "You have become something. Let yourself act like it.",
+    "reversed": "Sealed in certainty, you cannot be reached. Open a little."
+   }
+  },
+  {
+   "id": "ss-19",
+   "name": "The Dark Sun",
+   "arcana": "oracle",
+   "suit": "suns",
+   "suitName": "Completion",
+   "rank": 1,
+   "shortLabel": "19",
+   "image": "cards/ss-19.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.30v.jpg",
+   "meaning": {
+    "context": "A blackened sun sits low over a marsh and a broken tree.",
+    "keywordsUp": [
+     "grief",
+     "rest",
+     "the low point"
+    ],
+    "keywordsRev": [
+     "despair",
+     "stuckness",
+     "rumination"
+    ],
+    "upright": "This is the part where little grows. Rest, and let the ground do its own work.",
+    "reversed": "You have stayed in the dusk long enough to mistake it for the whole day. Reach for someone."
+   }
+  },
+  {
+   "id": "ss-20",
+   "name": "The Children at Play",
+   "arcana": "oracle",
+   "suit": "suns",
+   "suitName": "Completion",
+   "rank": 2,
+   "shortLabel": "20",
+   "image": "cards/ss-20.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.31v.jpg",
+   "meaning": {
+    "context": "Children tumble together in a room while a woman watches by the stove.",
+    "keywordsUp": [
+     "lightness",
+     "simplicity",
+     "trust"
+    ],
+    "keywordsRev": [
+     "carelessness",
+     "chaos",
+     "needing care"
+    ],
+    "upright": "After the hard part, play. It is how the next thing gets learned.",
+    "reversed": "Someone needs to mind the stove while everyone has fun."
+   }
+  },
+  {
+   "id": "ss-21",
+   "name": "The Washing Women",
+   "arcana": "oracle",
+   "suit": "suns",
+   "suitName": "Completion",
+   "rank": 3,
+   "shortLabel": "21",
+   "image": "cards/ss-21.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.32v.jpg",
+   "meaning": {
+    "context": "Women wash, wring and lay out white cloth along the river.",
+    "keywordsUp": [
+     "routine",
+     "clearing",
+     "community"
+    ],
+    "keywordsRev": [
+     "drudgery",
+     "scrubbing too hard",
+     "unfair loads"
+    ],
+    "upright": "Do the ordinary cleaning up, with company if you can. It finishes the job.",
+    "reversed": "You may be scrubbing at something that is already clean."
+   }
+  },
+  {
+   "id": "ss-22",
+   "name": "The Red Sun",
+   "arcana": "oracle",
+   "suit": "suns",
+   "suitName": "Completion",
+   "rank": 4,
+   "shortLabel": "22",
+   "image": "cards/ss-22.webp",
+   "rights": "Public domain 16th-century manuscript painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.33v.jpg",
+   "meaning": {
+    "context": "A red sun with a face rises over a city and its fields.",
+    "keywordsUp": [
+     "arrival",
+     "warmth",
+     "visibility"
+    ],
+    "keywordsRev": [
+     "burnout",
+     "glare",
+     "false finish"
+    ],
+    "upright": "Something has come through. Stand in the light of it.",
+    "reversed": "Do not call it done just because it is bright. Look once more."
+   }
+  }
+ ]
+}

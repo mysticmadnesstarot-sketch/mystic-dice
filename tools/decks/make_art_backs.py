@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3'}
+BACKS = {'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -208,9 +208,65 @@ def jelly():
     return card(500, 710, ground, s, cream, over)
 
 
+def solis():
+    """The red sun over its crowned flask; turned, the same again."""
+    ground, gold, pale, red = '#24365c', '#d9a93f', '#efe2bd', '#a92f24'
+    s = ''
+    # sun rays, alternately straight and flaming, fanning from the middle of the card
+    for i in range(9):
+        a = math.radians(196 + i * 18.5)
+        x0, y0 = 250 + 78 * math.cos(a), 356 + 78 * math.sin(a)
+        r = 236 if i % 2 == 0 else 196
+        x1, y1 = 250 + r * math.cos(a), 356 + r * math.sin(a)
+        if i % 2:
+            mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+            nx, ny = -math.sin(a) * 22, math.cos(a) * 22
+            s += ribbon([((x0, y0), (mx + nx, my + ny), (mx - nx, my - ny), (x1, y1))], 20, 0, gold)
+        else:
+            s += ribbon([((x0, y0), (x0, y0), (x1, y1), (x1, y1))], 26, 0, gold)
+    # flask, mouth toward the end of the card
+    s += path('M236 96 L264 96 L268 190 C300 214 314 246 314 270 C314 312 286 336 250 336 C214 336 186 312 186 270 C186 246 200 214 232 190 Z', pale)
+    s += path('M222 100 L216 62 L234 78 L250 52 L266 78 L284 62 L278 100 Z', gold)
+    s += C(250, 272, 34, red, 3, gold)
+    for i in range(12):
+        a = math.radians(i * 30)
+        s += L(f'M{250+40*math.cos(a):.1f} {272+40*math.sin(a):.1f} L{250+52*math.cos(a):.1f} {272+52*math.sin(a):.1f}', gold, 4)
+    # blossoms from the manuscript's painted borders
+    for x, y in ((66, 92), (434, 92), (66, 250), (434, 250)):
+        for k in range(5):
+            a = math.radians(k * 72 - 90)
+            s += C(round(x + 14 * math.cos(a), 1), round(y + 14 * math.sin(a), 1), 10, pale if y < 200 else red, 1, gold)
+        s += C(x, y, 7, gold, 1, gold)
+    over = C(250, 356, 62, red, 7, gold) + C(250, 356, 44, 'none', 2.5, gold)
+    return card(500, 730, ground, s, gold, over=over)
+
+
+def job():
+    """Engraved flames and wings around the morning star."""
+    ground, ink = '#efe8d8', '#2a2622'
+    s = ''
+    # a pair of long wings sweeping down from the top, feather by feather
+    for side in (-1, 1):
+        for k in range(7):
+            tx, ty = 250 + side * (60 + k * 24), 46 + k * 30
+            s += ribbon([((250 + side * 10, 250), (250 + side * (40 + k * 14), 170 + k * 8), (250 + side * (30 + k * 22), 90 + k * 20), (tx, ty))], 17 - k, 0, ink)
+    # flames rising along each edge
+    for x, d in ((48, 1), (452, -1)):
+        for k, y in enumerate((318, 262, 206)):
+            s += ribbon([((x, y), (x + d * 30, y - 24), (x - d * 8, y - 48), (x + d * 14, y - 82))], 16 - k * 2, 0, ink)
+    for x, y, r in ((250, 66, 9), (214, 104, 5), (286, 104, 5), (96, 292, 6), (404, 292, 6)):
+        s += path(f'M{x} {y-r*2} Q{x} {y} {x+r*2} {y} Q{x} {y} {x} {y+r*2} Q{x} {y} {x-r*2} {y} Q{x} {y} {x} {y-r*2} Z', ink)
+    over = C(250, 320, 44, ground, 6, ink)
+    for i in range(16):
+        a = math.radians(i * 22.5)
+        r = 38 if i % 2 == 0 else 24
+        over += ribbon([((250, 320), (250, 320), (250 + r * math.cos(a), 320 + r * math.sin(a)), (250 + r * math.cos(a), 320 + r * math.sin(a)))], 8, 0, ink)
+    return card(500, 640, ground, s, ink, over=over)
+
+
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly())]
+    jobs = [('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

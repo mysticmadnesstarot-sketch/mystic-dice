@@ -287,5 +287,29 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/haeckel-forms/cards/hk-05.webp",
       "/cards/decks/haeckel-forms/cards/hk-24.webp"
     ]
+  },
+  "splendor-solis": {
+    "label": "Splendor Solis",
+    "aspect": 0.6849,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/splendor-solis/cards/ss-04.webp",
+      "/cards/decks/splendor-solis/cards/ss-09.webp",
+      "/cards/decks/splendor-solis/cards/ss-22.webp",
+      "/cards/decks/splendor-solis/cards/ss-15.webp",
+      "/cards/decks/splendor-solis/cards/ss-12.webp"
+    ]
+  },
+  "blake-job": {
+    "label": "Book of Job · Blake",
+    "aspect": 0.7812,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/blake-job/cards/bj-17.webp",
+      "/cards/decks/blake-job/cards/bj-16.webp",
+      "/cards/decks/blake-job/cards/bj-01.webp",
+      "/cards/decks/blake-job/cards/bj-02.webp",
+      "/cards/decks/blake-job/cards/bj-15.webp"
+    ]
   }
 };

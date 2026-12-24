@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=121';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=122';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -215,6 +215,30 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 100, depth: 21 },
     thumbUrl: '/cards/decks/haeckel-forms/back-v3.webp',
     edgeColor: '#0f3035',
+    shopId: null,
+  },
+  {
+    id: 'splendor-solis',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Splendor Solis',
+    shortLabel: 'Solis 1582',
+    subtitle: 'Oracle · 16th century',
+    dimensionsMm: { width: 70, height: 102, depth: 11 },
+    thumbUrl: '/cards/decks/splendor-solis/back-v1.webp',
+    edgeColor: '#6d4b12',
+    shopId: null,
+  },
+  {
+    id: 'blake-job',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Book of Job',
+    shortLabel: 'Blake 1826',
+    subtitle: 'Oracle · 1826',
+    dimensionsMm: { width: 80, height: 102, depth: 11 },
+    thumbUrl: '/cards/decks/blake-job/back-v1.webp',
+    edgeColor: '#2a2622',
     shopId: null,
   },
   {

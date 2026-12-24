@@ -73,5 +73,11 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/cloisters-1475/cards/cl-collars-12.webp": "/table/previews/cloisters-1475/cl-collars-12.a7063220ba0caf76.webp",
   "/cards/decks/haeckel-forms/cards/hk-42.webp": "/table/previews/haeckel-forms/hk-42.d0ee2aad3744448f.webp",
   "/cards/decks/haeckel-forms/cards/hk-24.webp": "/table/previews/haeckel-forms/hk-24.54b901fd397ae11b.webp",
-  "/cards/decks/haeckel-forms/cards/hk-03.webp": "/table/previews/haeckel-forms/hk-03.ba2b48c2fd0e2bcf.webp"
+  "/cards/decks/haeckel-forms/cards/hk-03.webp": "/table/previews/haeckel-forms/hk-03.ba2b48c2fd0e2bcf.webp",
+  "/cards/decks/splendor-solis/cards/ss-22.webp": "/table/previews/splendor-solis/ss-22.a22c14f31d17ab59.webp",
+  "/cards/decks/splendor-solis/cards/ss-12.webp": "/table/previews/splendor-solis/ss-12.ef7d1532df262415.webp",
+  "/cards/decks/splendor-solis/cards/ss-04.webp": "/table/previews/splendor-solis/ss-04.c88757ce5c297f36.webp",
+  "/cards/decks/blake-job/cards/bj-01.webp": "/table/previews/blake-job/bj-01.08970627e2b4f4da.webp",
+  "/cards/decks/blake-job/cards/bj-15.webp": "/table/previews/blake-job/bj-15.7670ecfe4af5d233.webp",
+  "/cards/decks/blake-job/cards/bj-17.webp": "/table/previews/blake-job/bj-17.36b8ff969927a94b.webp"
 };

@@ -1,0 +1,615 @@
+{
+ "schemaVersion": 1,
+ "id": "blake-job",
+ "name": "The Book of Job",
+ "subtitle": "William Blake · 1826 · 22 cards",
+ "creator": "William Blake",
+ "description": "An oracle of loss, argument and repair from Blake’s engravings.",
+ "cardCount": 22,
+ "dimensionsMm": {
+  "width": 80,
+  "height": 102,
+  "thickness": 0.5
+ },
+ "edgeColor": "#2a2622",
+ "artworkLicense": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+ "credit": "William Blake, Illustrations of the Book of Job, 1826. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "William Blake · 1826",
+  "history": [
+   "William Blake engraved Illustrations of the Book of Job late in life: a title page and 21 plates, each framed with lines of scripture and drawn ornament. The set was published in 1826.",
+   "Blake made a visual reading of a biblical story, not a divination deck. The card names and readings are contemporary reflection prompts drawn from what each plate shows."
+  ]
+ },
+ "cards": [
+  {
+   "id": "bj-01",
+   "name": "The Book Opens",
+   "arcana": "oracle",
+   "suit": "blessing",
+   "suitName": "Before",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/bj-01.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job,_Title_Page_-_B2005.16.1_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "The lettered title page, with small angels among flames.",
+    "keywordsUp": [
+     "invitation",
+     "story",
+     "preparation"
+    ],
+    "keywordsRev": [
+     "reluctance",
+     "preface without start"
+    ],
+    "upright": "A longer story is starting. Come to it with your whole attention.",
+    "reversed": "Are you still reading the cover of something you already need to open?"
+   }
+  },
+  {
+   "id": "bj-02",
+   "name": "Evening Prayer",
+   "arcana": "oracle",
+   "suit": "blessing",
+   "suitName": "Before",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/bj-02.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.2_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "A family sits under a great tree with their instruments hung up and unplayed.",
+    "keywordsUp": [
+     "stability",
+     "gratitude",
+     "custom"
+    ],
+    "keywordsRev": [
+     "complacency",
+     "rote habit",
+     "silent joy"
+    ],
+    "upright": "Things are good. Give thanks in a way that is alive.",
+    "reversed": "The routine is intact but the music has stopped. Take an instrument down."
+   }
+  },
+  {
+   "id": "bj-03",
+   "name": "The Question in Heaven",
+   "arcana": "oracle",
+   "suit": "blessing",
+   "suitName": "Before",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/bj-03.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.3_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Above, a seated figure hears an accuser while the family below carries on unaware.",
+    "keywordsUp": [
+     "testing",
+     "unseen forces",
+     "integrity"
+    ],
+    "keywordsRev": [
+     "suspicion",
+     "being judged",
+     "self-doubt"
+    ],
+    "upright": "Something is being tried that you cannot see yet. Keep being who you are.",
+    "reversed": "The harshest accuser may be the one in your own head."
+   }
+  },
+  {
+   "id": "bj-04",
+   "name": "The House Falls",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "The Trial",
+   "rank": 1,
+   "shortLabel": "4",
+   "image": "cards/bj-04.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.4_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "A winged tormentor brings down the roof on those gathered below.",
+    "keywordsUp": [
+     "sudden loss",
+     "upheaval",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "panic",
+     "fear of loss",
+     "aftershock"
+    ],
+    "upright": "Some things break without your having broken them. Get to safety first.",
+    "reversed": "You are bracing for a collapse that has already happened or may never come."
+   }
+  },
+  {
+   "id": "bj-05",
+   "name": "The Messengers",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "The Trial",
+   "rank": 2,
+   "shortLabel": "5",
+   "image": "cards/bj-05.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.5_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Runners arrive with bad news as Job and his wife sit together.",
+    "keywordsUp": [
+     "hard news",
+     "facing facts",
+     "partnership"
+    ],
+    "keywordsRev": [
+     "denial",
+     "overwhelm",
+     "shooting the messenger"
+    ],
+    "upright": "Hear it all, and hear it beside someone.",
+    "reversed": "You keep the news at the door. It will wait, but it will not leave."
+   }
+  },
+  {
+   "id": "bj-06",
+   "name": "The Shared Bread",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "The Trial",
+   "rank": 3,
+   "shortLabel": "6",
+   "image": "cards/bj-06.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.6_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "With little left, Job still hands bread to a beggar.",
+    "keywordsUp": [
+     "generosity",
+     "dignity",
+     "compassion"
+    ],
+    "keywordsRev": [
+     "depletion",
+     "giving to be seen"
+    ],
+    "upright": "Give what you honestly can. It reminds you that you still have something.",
+    "reversed": "Do not hand away the last thing you need in order to look unshaken."
+   }
+  },
+  {
+   "id": "bj-07",
+   "name": "The Affliction",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "The Trial",
+   "rank": 4,
+   "shortLabel": "7",
+   "image": "cards/bj-07.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.7_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "A winged figure stands over Job and pours sickness on him.",
+    "keywordsUp": [
+     "suffering",
+     "the body",
+     "limits"
+    ],
+    "keywordsRev": [
+     "self-punishment",
+     "neglect",
+     "drama"
+    ],
+    "upright": "Your body and spirit have a limit and you are at it. Ask for care.",
+    "reversed": "Being hurt is not proof that you deserved it."
+   }
+  },
+  {
+   "id": "bj-08",
+   "name": "The Friends Arrive",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "The Trial",
+   "rank": 5,
+   "shortLabel": "8",
+   "image": "cards/bj-08.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.8_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Three friends come from far off and lift their eyes in shock.",
+    "keywordsUp": [
+     "support",
+     "witness",
+     "presence"
+    ],
+    "keywordsRev": [
+     "pity",
+     "hovering",
+     "unwanted advice"
+    ],
+    "upright": "Let people show up. Their being there matters more than what they say.",
+    "reversed": "Some company is looking at your trouble and not at you."
+   }
+  },
+  {
+   "id": "bj-09",
+   "name": "The Day Cursed",
+   "arcana": "oracle",
+   "suit": "questioning",
+   "suitName": "The Argument",
+   "rank": 1,
+   "shortLabel": "9",
+   "image": "cards/bj-09.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.9_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Job raises his arms and cries out while his friends bow to the ground.",
+    "keywordsUp": [
+     "honest anger",
+     "grief spoken",
+     "release"
+    ],
+    "keywordsRev": [
+     "bitterness",
+     "spiraling",
+     "lashing out"
+    ],
+    "upright": "Say how bad it is. Holding it in has not made it smaller.",
+    "reversed": "The complaint is feeding itself now. Breathe and look around."
+   }
+  },
+  {
+   "id": "bj-10",
+   "name": "The Night Vision",
+   "arcana": "oracle",
+   "suit": "questioning",
+   "suitName": "The Argument",
+   "rank": 2,
+   "shortLabel": "10",
+   "image": "cards/bj-10.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.10_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "A pale spirit passes before a man lying awake.",
+    "keywordsUp": [
+     "dreams",
+     "humility",
+     "a warning"
+    ],
+    "keywordsRev": [
+     "anxiety",
+     "night thoughts",
+     "superstition"
+    ],
+    "upright": "Something from under the surface has a point. Write it down and look at it by day.",
+    "reversed": "Three in the morning is a poor judge. Wait for light."
+   }
+  },
+  {
+   "id": "bj-11",
+   "name": "Pointed At",
+   "arcana": "oracle",
+   "suit": "questioning",
+   "suitName": "The Argument",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/bj-11.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.11_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Job kneels while friends point and laughter gathers.",
+    "keywordsUp": [
+     "criticism",
+     "holding your ground",
+     "patience"
+    ],
+    "keywordsRev": [
+     "defensiveness",
+     "shaming others"
+    ],
+    "upright": "You can listen without agreeing with their verdict on you.",
+    "reversed": "Who are you pointing at so no one looks at you?"
+   }
+  },
+  {
+   "id": "bj-12",
+   "name": "The Evil Dream",
+   "arcana": "oracle",
+   "suit": "questioning",
+   "suitName": "The Argument",
+   "rank": 4,
+   "shortLabel": "12",
+   "image": "cards/bj-12.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.12_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Job lies on his bed as a coiled figure presses down from above.",
+    "keywordsUp": [
+     "fear",
+     "shadow",
+     "confrontation"
+    ],
+    "keywordsRev": [
+     "nightmare thinking",
+     "projection",
+     "isolation"
+    ],
+    "upright": "Look straight at the thing that frightens you and name what it claims.",
+    "reversed": "Fear is wearing the face of authority. It is allowed to be wrong."
+   }
+  },
+  {
+   "id": "bj-13",
+   "name": "The Young Voice",
+   "arcana": "oracle",
+   "suit": "questioning",
+   "suitName": "The Argument",
+   "rank": 5,
+   "shortLabel": "13",
+   "image": "cards/bj-13.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.13_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "A young man stands and speaks, pointing up to a sky full of stars.",
+    "keywordsUp": [
+     "fresh view",
+     "listening",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "arrogance",
+     "lecturing",
+     "dismissal"
+    ],
+    "upright": "A newer voice sees something the elders missed. Hear it out.",
+    "reversed": "Being sure is not the same as being wise, in them or in you."
+   }
+  },
+  {
+   "id": "bj-14",
+   "name": "Out of the Whirlwind",
+   "arcana": "oracle",
+   "suit": "answer",
+   "suitName": "The Answer",
+   "rank": 1,
+   "shortLabel": "14",
+   "image": "cards/bj-14.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.14_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "A great figure arrives in a spiraling wind above the bowed and frightened.",
+    "keywordsUp": [
+     "revelation",
+     "awe",
+     "change of scale"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "shutting down",
+     "control"
+    ],
+    "upright": "The answer may not fit your question. Let it make the question bigger.",
+    "reversed": "You want the storm to explain itself on your terms."
+   }
+  },
+  {
+   "id": "bj-15",
+   "name": "The Morning Stars",
+   "arcana": "oracle",
+   "suit": "answer",
+   "suitName": "The Answer",
+   "rank": 2,
+   "shortLabel": "15",
+   "image": "cards/bj-15.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.15_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Ranks of angels sing together above a kneeling family.",
+    "keywordsUp": [
+     "wonder",
+     "harmony",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "distraction",
+     "disconnection",
+     "grandiosity"
+    ],
+    "upright": "You are part of something far larger and it is not against you.",
+    "reversed": "Look up. You have been studying the floor for a while."
+   }
+  },
+  {
+   "id": "bj-16",
+   "name": "Behemoth and Leviathan",
+   "arcana": "oracle",
+   "suit": "answer",
+   "suitName": "The Answer",
+   "rank": 3,
+   "shortLabel": "16",
+   "image": "cards/bj-16.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.16_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Two vast creatures coil inside a circle below the watchers.",
+    "keywordsUp": [
+     "wild forces",
+     "respect",
+     "acceptance"
+    ],
+    "keywordsRev": [
+     "trying to tame everything",
+     "dread"
+    ],
+    "upright": "Some forces are not yours to master. Learn where they live and give them room.",
+    "reversed": "You are either wrestling the unmanageable or pretending it is not there."
+   }
+  },
+  {
+   "id": "bj-17",
+   "name": "The Accuser Falls",
+   "arcana": "oracle",
+   "suit": "answer",
+   "suitName": "The Answer",
+   "rank": 4,
+   "shortLabel": "17",
+   "image": "cards/bj-17.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.17_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "The tormentor tumbles downward through fire.",
+    "keywordsUp": [
+     "release",
+     "an end to blame",
+     "clearing"
+    ],
+    "keywordsRev": [
+     "scapegoating",
+     "returning guilt"
+    ],
+    "upright": "The old charge against you can be dropped. Let it fall.",
+    "reversed": "You keep catching it on the way down."
+   }
+  },
+  {
+   "id": "bj-18",
+   "name": "The Blessing Returns",
+   "arcana": "oracle",
+   "suit": "answer",
+   "suitName": "The Answer",
+   "rank": 5,
+   "shortLabel": "18",
+   "image": "cards/bj-18.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.18_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Light falls on Job and his wife while the friends turn away.",
+    "keywordsUp": [
+     "grace",
+     "restoration",
+     "seeing clearly"
+    ],
+    "keywordsRev": [
+     "resentment",
+     "divided rewards"
+    ],
+    "upright": "Something comes back to you, changed. Receive it without keeping score.",
+    "reversed": "Being proven right is a smaller gift than being at peace."
+   }
+  },
+  {
+   "id": "bj-19",
+   "name": "The Offering for Friends",
+   "arcana": "oracle",
+   "suit": "answer",
+   "suitName": "The Answer",
+   "rank": 6,
+   "shortLabel": "19",
+   "image": "cards/bj-19.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.19_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Job prays with open arms before a rising flame, on behalf of those who wronged him.",
+    "keywordsUp": [
+     "forgiveness",
+     "repair",
+     "open heart"
+    ],
+    "keywordsRev": [
+     "grudges",
+     "forced forgiveness"
+    ],
+    "upright": "Wishing them well frees your hands.",
+    "reversed": "Forgive when it is true, and keep a sensible distance in the meantime."
+   }
+  },
+  {
+   "id": "bj-20",
+   "name": "The Gifts of Neighbors",
+   "arcana": "oracle",
+   "suit": "answer",
+   "suitName": "The Answer",
+   "rank": 7,
+   "shortLabel": "20",
+   "image": "cards/bj-20.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.20_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "People come bringing coins and tokens to the recovering household.",
+    "keywordsUp": [
+     "receiving help",
+     "community",
+     "recovery"
+    ],
+    "keywordsRev": [
+     "pride",
+     "debt",
+     "refusing kindness"
+    ],
+    "upright": "Let people help you rebuild. They want to.",
+    "reversed": "Turning every gift down leaves you alone with the whole job."
+   }
+  },
+  {
+   "id": "bj-21",
+   "name": "Telling the Daughters",
+   "arcana": "oracle",
+   "suit": "answer",
+   "suitName": "The Answer",
+   "rank": 8,
+   "shortLabel": "21",
+   "image": "cards/bj-21.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.21_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "Job sits among his daughters and tells them what happened.",
+    "keywordsUp": [
+     "legacy",
+     "storytelling",
+     "teaching"
+    ],
+    "keywordsRev": [
+     "dwelling on the past",
+     "silence"
+    ],
+    "upright": "Pass on what you learned, including the hard parts.",
+    "reversed": "A story kept locked up cannot help anyone. One told too often can trap you."
+   }
+  },
+  {
+   "id": "bj-22",
+   "name": "Music Restored",
+   "arcana": "oracle",
+   "suit": "answer",
+   "suitName": "The Answer",
+   "rank": 9,
+   "shortLabel": "22",
+   "image": "cards/bj-22.webp",
+   "rights": "Public domain engraving by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Blake_-_Illustrations_of_the_Book_of_Job_(in_twenty-one_plates)_-_B2005.16.22_-_Yale_Center_for_British_Art.jpg",
+   "meaning": {
+    "context": "The family stands beneath the tree again, now playing every instrument.",
+    "keywordsUp": [
+     "joy",
+     "renewal",
+     "full voice"
+    ],
+    "keywordsRev": [
+     "performing happiness",
+     "forgetting"
+    ],
+    "upright": "Play now. This is not the same music as before, and that is the point.",
+    "reversed": "You may be going through the song before you feel it. That is allowed, for a while."
+   }
+  }
+ ]
+}
