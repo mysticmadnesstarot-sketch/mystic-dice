@@ -1,6 +1,6 @@
 # Handoff · Claude · 2026-12-23 (afternoon)
 
-- 12-24 ~02:40 Matthew: unattended = art, decks and guide text only. UX/features wait for him (candle on dev needs his review). Next: rewrite contexts to standard for redoute-roses, audubon-birds, merian-insects, dore-comedy. Runes draft parked on claude/runes-draft.
+- 12-24 ~02:40 Matthew: unattended = art, decks and guide text only. UX/features wait for him (candle on dev needs his review). Contexts for redoute-roses, audubon-birds, merian-insects, dore-comedy rewritten to standard (dev, needs his read; not all facts re-verified online). Stopped there to save usage. Runes draft parked on claude/runes-draft.
 - 12-24 ~02:40 (Claude): on dev, intention candle (public/ritual/, Objects tab, kind 'ritual') and Beta tag. Not phone-tested.
 ## Done (dev only: test-preview and ag/unified-table; main untouched)
 - 2026-12-24 (Claude, dev only): added audubon-birds, merian-insects, dore-comedy (new backs await approval). Art zips are only in the Claude session; build with tools/decks/build_art_oracle.py.
