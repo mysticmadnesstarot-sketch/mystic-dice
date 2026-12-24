@@ -85,6 +85,28 @@ function grainTile() {
   }
   return (grain = c);
 }
+// Wear on the metal: hairline scratches and specks of dust, laid over the brass like a photo overlay.
+let wear = null;
+function wearTile() {
+  if (wear) return wear;
+  const c = document.createElement('canvas'); c.width = c.height = 384;
+  const x = c.getContext('2d');
+  let seed = 29;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  x.lineCap = 'round';
+  for (let i = 0; i < 260; i++) {
+    const px = rnd() * 384, py = rnd() * 384, a = rnd() * Math.PI, len = 6 + rnd() * rnd() * 90, bend = (rnd() - 0.5) * 8;
+    x.strokeStyle = rnd() < 0.6 ? `rgba(255,248,226,${0.18 + rnd() * 0.5})` : `rgba(30,16,4,${0.2 + rnd() * 0.45})`;
+    x.lineWidth = 0.35 + rnd() * 0.7;
+    x.beginPath(); x.moveTo(px, py);
+    x.quadraticCurveTo(px + Math.cos(a) * len / 2 + bend, py + Math.sin(a) * len / 2 - bend, px + Math.cos(a) * len, py + Math.sin(a) * len); x.stroke();
+  }
+  for (let i = 0; i < 1100; i++) {
+    x.fillStyle = rnd() < 0.5 ? `rgba(255,244,214,${0.15 + rnd() * 0.45})` : `rgba(34,20,6,${0.2 + rnd() * 0.5})`;
+    x.beginPath(); x.arc(rnd() * 384, rnd() * 384, 0.3 + rnd() ** 4 * 2.4, 0, 7); x.fill();
+  }
+  return (wear = c);
+}
 function orrery(g, { cx, cy, S, az, bodies, slant = 0.55, labels = 1 }) {
   const k = slant;
   const brass = (x0, x1) => {
@@ -94,7 +116,9 @@ function orrery(g, { cx, cy, S, az, bodies, slant = 0.55, labels = 1 }) {
   };
   const worked = g.createPattern(grainTile(), 'repeat');
   worked.setTransform(new DOMMatrix().translate(cx, cy).scale(Math.max(0.3, S / 260)));
-  const texture = (draw) => { g.save(); g.globalCompositeOperation = 'overlay'; draw(worked); g.globalCompositeOperation = 'soft-light'; draw(worked); g.restore(); };
+  const worn = g.createPattern(wearTile(), 'repeat');
+  worn.setTransform(new DOMMatrix().translate(cx, cy).scale(Math.max(0.35, S / 300)));
+  const texture = (draw) => { g.save(); g.globalCompositeOperation = 'overlay'; draw(worked); g.globalCompositeOperation = 'soft-light'; draw(worked); g.globalCompositeOperation = 'source-over'; draw(worn); g.restore(); };
   const band = (r, w, dy, fill) => {
     g.beginPath();
     g.ellipse(cx, cy + dy, r + w / 2, (r + w / 2) * k, 0, 0, Math.PI * 2);
@@ -229,6 +253,8 @@ function stand(g, { cx, cy, S, slant }, alpha) {
     g.save(); path(); g.clip(); g.globalCompositeOperation = 'overlay';
     g.fillStyle = g.createPattern(grainTile(), 'repeat');
     g.fillRect(cx - S * 1.2, cy - S * 1.6, S * 2.4, S * 2.4);
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = g.createPattern(wearTile(), 'repeat');
+    g.fillRect(cx - S * 1.2, cy - S * 1.6, S * 2.4, S * 2.4);
     g.restore();
   };
   for (let i = 0; i < 5; i++) disc(S * (0.98 - i * 0.07), S * 0.14, S * 0.14, 'rgba(0,0,0,.15)'); // shadow
@@ -274,6 +300,22 @@ function paintIcon(canvas) {
   }
 }
 const SPOT_KEY = 'mm_orrery_v1';
+// The twelve zodiac constellations, from their catalogue positions turned into places along the Sun's path.
+let figures = null;
+const loadFigures = () => window.MMTCCONSTELLATIONS ? Promise.resolve() : new Promise((done, fail) => {
+  const s = document.createElement('script'); s.src = '/constellation-data.js'; s.onload = done; s.onerror = fail; document.head.appendChild(s);
+});
+function zodiacFigures() {
+  if (figures) return figures;
+  if (!window.MMTCCONSTELLATIONS) return [];
+  const e = 23.4393 * RAD;
+  const place = ([ra, dec]) => {
+    const a = ra * RAD, d = dec * RAD;
+    const lon = Math.atan2(Math.sin(a) * Math.cos(e) + Math.tan(d) * Math.sin(e), Math.cos(a)) / RAD + 0.37; // precessed to today
+    return { lon, lat: Math.asin(Math.sin(d) * Math.cos(e) - Math.cos(d) * Math.sin(e) * Math.sin(a)) / RAD };
+  };
+  return (figures = window.MMTCCONSTELLATIONS.filter((f) => f.id !== 'Oph').map((f) => f.geometry.coordinates.map((line) => line.map(place))));
+}
 
 export function initObservatory() {
   const stage = document.getElementById('stage');
@@ -446,7 +488,7 @@ export function initObservatory() {
         keys: `${data.phase} · Moon in ${sign(moon.lon)[0]} · Sun in ${sign(sun.lon)[0]}`,
         copy: 'This is an orrery, a model of the planets on turning rings. Ours puts Earth in the middle, the way a birth chart sees the sky. Each little globe sits where that planet is in the zodiac today.',
         ask: 'Tap a planet to see its sign. Drag to turn the rings.',
-        note: 'The name honors the 4th Earl of Orrery, who had one of these clockwork models made in the early 1700s.',
+        note: 'The faint star figures are the real constellations. Over about two thousand years they have drifted roughly one place from the signs that share their names. The orrery is named for the 4th Earl of Orrery, who had one made in the early 1700s.',
         meta: `${today} · Tropical zodiac · Ring sizes are not real distances`,
       });
     };
@@ -463,6 +505,7 @@ export function initObservatory() {
     };
     const showSign = (i) => say({ title: SIGNS[i][0], keys: `${SIGNS[i][1]} · ${cap(SIGNS[i][2])}`, copy: `${SIGNS[i][0]} is traditionally tied to ${SIGNS[i][2]}.`, meta: 'Tropical zodiac: Aries begins at the March equinox.' });
 
+    loadFigures().catch(() => {}); // the sky is fine without them
     say({ title: 'The sky today', keys: 'Finding the planets…', copy: '' });
     loadLib().then((A) => {
       data ||= skyNow(A);
@@ -542,6 +585,21 @@ export function initObservatory() {
           pen ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); pen = true;
         }
         g.stroke();
+        g.lineWidth = 1; g.lineJoin = 'round';
+        for (const figure of zodiacFigures()) {
+          for (const line of figure) {
+            const points = line.map((star) => {
+              const [a, elv] = skyAt(star.lon);
+              return Math.abs(a) > 95 ? null : far(a, elv + star.lat);
+            });
+            g.strokeStyle = 'rgba(178,190,255,.34)'; g.beginPath();
+            let down = false;
+            for (const q of points) { if (!q) { down = false; continue; } down ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); down = true; }
+            g.stroke();
+            g.fillStyle = 'rgba(238,240,255,.9)';
+            for (const q of points) if (q) { g.beginPath(); g.arc(q.x, q.y, 1.6, 0, 7); g.fill(); }
+          }
+        }
         g.textAlign = 'center';
         SIGNS.forEach(([name], i) => {
           const [a, elv] = skyAt(i * 30), edge = far(a, elv), mid = skyAt(i * 30 + 15), q = far(mid[0], mid[1] - 4.5);

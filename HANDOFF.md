@@ -42,3 +42,4 @@
 - 12-24 10:05 Sky: same orrery on table and close-up, glide-and-tilt transition (tap or drag), card-meaning style info sheet, dice now visible in table dice boxes. Dev only. Not tried on a real phone.
 - 12-24 10:15 Sky corner sticker button (glides to the orrery, fades when in view). Candle shop photos now come from the live listing (not previewed here; CDN blocked). Dev only.
 - 12-24 10:20 (Claude): candle smaller (candle-prop U=.008), catches only after ~1.5s hold, fades out; matchbox is picked up, strike, drop. Orrery on a brass stand, press-and-hold to move/put away (top zone); brass button upper left; drawer pull coppery. Dev only, not phone-tested.
+- 12-24 10:35 (Claude): orrery brass scratches/dust; real zodiac constellation lines in the sky; fan opens from where the deck sits. Next: I Ching coin toss (Matthew asked). Dev only.

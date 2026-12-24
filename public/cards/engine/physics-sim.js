@@ -1294,16 +1294,18 @@ export class DeckPhysicsSim {
     const usableW = Math.max(3.4, (halfW - CARD_W * 0.36) * 2.24);
     const maxAngle = isPortrait ? 0.80 : 0.90;
     const arcRadius = clamp(usableW / (2 * Math.sin(maxAngle)), 3.2, isPortrait ? 5.3 : 7.9);
-    const centerY = (isPortrait ? halfH * 0.58 : halfH * 0.48) - arcRadius;
-    return { usableW, maxAngle, arcRadius, centerY };
+    // the fan opens from wherever the deck is sitting: its middle card stays over the deck
+    const centerX = this.bounds.deckHomeX;
+    const centerY = this.bounds.deckHomeY - arcRadius;
+    return { usableW, maxAngle, arcRadius, centerX, centerY };
   }
 
   getBaseFanCardPose(i, count) {
-    const { maxAngle, arcRadius, centerY } = this.getFanArcParams();
+    const { maxAngle, arcRadius, centerX, centerY } = this.getFanArcParams();
     const t = count <= 1 ? 0 : (i / (count - 1)) * 2 - 1;
     const angle = t * maxAngle;
     return {
-      x: Math.sin(angle) * arcRadius,
+      x: centerX + Math.sin(angle) * arcRadius,
       y: centerY + Math.cos(angle) * arcRadius,
       z: 0.03 + i * 0.0046,
       rx: -0.06,
@@ -1322,8 +1324,8 @@ export class DeckPhysicsSim {
     if (count === 0) return -1;
     if (count === 1) return 0;
 
-    const { maxAngle, arcRadius, centerY } = this.getFanArcParams();
-    const dx = wx;
+    const { maxAngle, arcRadius, centerX, centerY } = this.getFanArcParams();
+    const dx = wx - centerX;
     const dy = wy - centerY;
     const dist = Math.hypot(dx, dy);
     const angle = Math.atan2(dx, dy);
