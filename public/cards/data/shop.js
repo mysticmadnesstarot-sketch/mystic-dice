@@ -76,7 +76,7 @@ export function renderDeckShop(el, deckId, baseUrl = '') {
   const p = cfg.product && PRODUCTS[cfg.product];
   let html = '';
   if (p) {
-    const shots = cfg.gallery.map((g) => (g.startsWith('/') ? g : baseUrl + g));
+    const shots = cfg.gallery.map((g) => (/^(\/|https:)/.test(g) ? g : baseUrl + g));
     html +=
       `<div class="ds-head"><h3>${cfg.head || 'Hold the real deck'}</h3></div>` +
       `<div class="ds-row ds-gallery">` +
