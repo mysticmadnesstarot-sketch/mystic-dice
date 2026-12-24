@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=119';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=120';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -189,7 +189,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Courts 1455',
     subtitle: 'Oracle · c. 1455',
     dimensionsMm: { width: 70, height: 97, depth: 21.6 },
-    thumbUrl: '/cards/decks/hofamterspiel-1455/back-v6.webp',
+    thumbUrl: '/cards/decks/hofamterspiel-1455/back-v7.webp',
     edgeColor: '#d8c49a',
     shopId: null,
   },

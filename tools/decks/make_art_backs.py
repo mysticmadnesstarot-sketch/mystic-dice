@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'hofamterspiel-1455': 'back-v6', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3'}
+BACKS = {'hofamterspiel-1455': 'back-v7', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -82,6 +82,8 @@ def courts():
     s += path('M70 602 L98 594 L134 678 L104 692 L112 668 L88 674 L94 650 L70 650 L80 628 L58 624 Z', gold)
     s = s[:start] + f'<g transform="translate(8 6)">{s[start:]}</g>'
     over = P('M250 320 L270 346 L250 372 L230 346 Z', gold, 2.6, cream) + C(250, 346, 6, '#9c2f22', 1.6, cream)
+    # a fine gold line along both edges of the cream frame
+    over += ''.join(f'<rect x="{i}" y="{i}" width="{500-2*i}" height="{692-2*i}" rx="{37-i}" fill="none" stroke="{gold}" stroke-width="2.2"/>' for i in (11, 19))
     d = 44
     lattice = ''
     for k in range(-16, 17):
