@@ -197,6 +197,18 @@ export const DECK_CATALOG = [
     edgeColor: '#d9c7a3',
   },
   {
+    id: 'haeckel-forms',
+    label: 'Forms in Nature',
+    shortLabel: 'Haeckel 1904',
+    subtitle: '1899–1904 · 42 plates · nature oracle',
+    fullName: 'Forms in Nature (Ernst Haeckel, Kunstformen der Natur)',
+    manifestUrl: `${DECKS_ROOT}haeckel-forms/manifest.json`,
+    baseUrl: `${DECKS_ROOT}haeckel-forms/`,
+    thumbUrl: `${DECKS_ROOT}haeckel-forms/back-v3.webp`,
+    aspect: 500 / 710,
+    edgeColor: '#0f3035',
+  },
+  {
     id: 'besancon-renault',
     label: 'Besançon Tarot',
     shortLabel: 'Besançon 1820',

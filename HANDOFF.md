@@ -28,3 +28,4 @@
 
 ## Tested
 tools/tests/*.mjs and deck-engine test pass; Recent and sign-in UI checked headless with a mocked API. No phone QA.
+- 12-23 late: Haeckel 'Forms in Nature' (42) added; backs v3 for Courts/Cloisters/Haeckel, waiting on Matthew's look. Next deck: Visconti-Sforza (check scan source).

@@ -275,5 +275,17 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/cloisters-1475/cards/cl-nooses-10.webp",
       "/cards/decks/cloisters-1475/cards/cl-tethers-13.webp"
     ]
+  },
+  "haeckel-forms": {
+    "label": "Forms in Nature · Haeckel",
+    "aspect": 0.7042,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/haeckel-forms/cards/hk-03.webp",
+      "/cards/decks/haeckel-forms/cards/hk-01.webp",
+      "/cards/decks/haeckel-forms/cards/hk-42.webp",
+      "/cards/decks/haeckel-forms/cards/hk-05.webp",
+      "/cards/decks/haeckel-forms/cards/hk-24.webp"
+    ]
   }
 };

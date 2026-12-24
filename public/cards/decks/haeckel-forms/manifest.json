@@ -1,0 +1,1164 @@
+{
+ "schemaVersion": 1,
+ "id": "haeckel-forms",
+ "name": "Forms in Nature",
+ "subtitle": "Ernst Haeckel · 1899–1904 · 42 plates",
+ "creator": "Ernst Haeckel",
+ "description": "An oracle of jellyfish, reefs, tiny glass skeletons and forest floors.",
+ "cardCount": 42,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 100,
+  "thickness": 0.5
+ },
+ "edgeColor": "#0f3035",
+ "artworkLicense": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+ "credit": "Ernst Haeckel, Kunstformen der Natur, 1899-1904. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v3.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Ernst Haeckel · 1899–1904",
+  "history": [
+   "Ernst Haeckel, a German zoologist, published Kunstformen der Natur in parts between 1899 and 1904: 100 plates showing the symmetry of living things, from jellyfish to mosses.",
+   "The plates were made as natural history, not for divination. The card names and readings are contemporary reflection prompts drawn from what each plate shows."
+  ]
+ },
+ "cards": [
+  {
+   "id": "hk-01",
+   "name": "The Drifting Bells",
+   "arcana": "oracle",
+   "suit": "drifters",
+   "suitName": "Drifters",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/hk-01.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Leptomedusae.jpg",
+   "meaning": {
+    "context": "Blue bell jellyfish trail long curling threads.",
+    "keywordsUp": [
+     "flow",
+     "ease",
+     "trust"
+    ],
+    "keywordsRev": [
+     "drifting",
+     "vagueness",
+     "passivity"
+    ],
+    "upright": "Let the current carry part of this. You do not have to steer every inch.",
+    "reversed": "Are you floating because you trust the water, or because you have not chosen?"
+   }
+  },
+  {
+   "id": "hk-02",
+   "name": "The Beaded Lanterns",
+   "arcana": "oracle",
+   "suit": "drifters",
+   "suitName": "Drifters",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/hk-02.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Trachomedusae.jpg",
+   "meaning": {
+    "context": "Small round medusae hang strings of beads around a six-pointed center.",
+    "keywordsUp": [
+     "connection",
+     "patience",
+     "reach"
+    ],
+    "keywordsRev": [
+     "tangles",
+     "overreach",
+     "clutter"
+    ],
+    "upright": "Reach out in several directions and see what answers.",
+    "reversed": "Too many lines are crossing. Gather a few back in."
+   }
+  },
+  {
+   "id": "hk-03",
+   "name": "The Crown Jelly",
+   "arcana": "oracle",
+   "suit": "drifters",
+   "suitName": "Drifters",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/hk-03.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Peromedusae.jpg",
+   "meaning": {
+    "context": "A rose and violet crown opens, ringed by coiling arms.",
+    "keywordsUp": [
+     "self-worth",
+     "radiance",
+     "center"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "overexposure",
+     "strain"
+    ],
+    "upright": "Stand in the middle of your own life without apologizing for it.",
+    "reversed": "Being looked at is not the same as being known."
+   }
+  },
+  {
+   "id": "hk-04",
+   "name": "The Anchored Bell",
+   "arcana": "oracle",
+   "suit": "drifters",
+   "suitName": "Drifters",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/hk-04.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Stauromedusae.jpg",
+   "meaning": {
+    "context": "Green stalked jellyfish hold fast and open their tufted arms.",
+    "keywordsUp": [
+     "rootedness",
+     "receiving",
+     "calm"
+    ],
+    "keywordsRev": [
+     "stuck",
+     "clinging",
+     "stillness"
+    ],
+    "upright": "Stay put and keep your arms open. What feeds you will pass by.",
+    "reversed": "What you are holding onto may be holding you."
+   }
+  },
+  {
+   "id": "hk-05",
+   "name": "The Frilled Mane",
+   "arcana": "oracle",
+   "suit": "drifters",
+   "suitName": "Drifters",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/hk-05.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kunstformen_der_Natur_%28Tafel_28%29_BHL47388103.jpg",
+   "meaning": {
+    "context": "A tawny jellyfish spreads a lavish, branching fringe.",
+    "keywordsUp": [
+     "abundance",
+     "generosity",
+     "fullness"
+    ],
+    "keywordsRev": [
+     "excess",
+     "weight",
+     "showiness"
+    ],
+    "upright": "You have more to give than you have been counting.",
+    "reversed": "Trim what is beautiful but heavy."
+   }
+  },
+  {
+   "id": "hk-06",
+   "name": "The Rose Garlands",
+   "arcana": "oracle",
+   "suit": "drifters",
+   "suitName": "Drifters",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/hk-06.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kunstformen_der_Natur_%28Tafel_46%29_BHL47388199.jpg",
+   "meaning": {
+    "context": "Red beaded garlands swing from a pale bell.",
+    "keywordsUp": [
+     "celebration",
+     "affection",
+     "ornament"
+    ],
+    "keywordsRev": [
+     "performance",
+     "fragility",
+     "fuss"
+    ],
+    "upright": "Mark the good thing. It deserves a garland.",
+    "reversed": "Underneath the decoration, what needs tending?"
+   }
+  },
+  {
+   "id": "hk-07",
+   "name": "The Four Gates",
+   "arcana": "oracle",
+   "suit": "drifters",
+   "suitName": "Drifters",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/hk-07.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kunstformen_der_Natur_%28Tafel_98%29_BHL47388487.jpg",
+   "meaning": {
+    "context": "Disc jellies seen from above show a fourfold heart.",
+    "keywordsUp": [
+     "balance",
+     "wholeness",
+     "structure"
+    ],
+    "keywordsRev": [
+     "imbalance",
+     "rigidity",
+     "repetition"
+    ],
+    "upright": "Give each of the four corners of your life a turn.",
+    "reversed": "One side has been taking the whole day."
+   }
+  },
+  {
+   "id": "hk-08",
+   "name": "The Living Tower",
+   "arcana": "oracle",
+   "suit": "drifters",
+   "suitName": "Drifters",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/hk-08.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kunstformen_der_Natur_%28Tafel_37%29_BHL47388151.jpg",
+   "meaning": {
+    "context": "A siphonophore rises, many small animals working as one body.",
+    "keywordsUp": [
+     "teamwork",
+     "coordination",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "dependence",
+     "confusion",
+     "lost self"
+    ],
+    "upright": "This is bigger than one person. Let each part do its job.",
+    "reversed": "Know which part is yours before you carry everyone's."
+   }
+  },
+  {
+   "id": "hk-09",
+   "name": "The Comb Rows",
+   "arcana": "oracle",
+   "suit": "drifters",
+   "suitName": "Drifters",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/hk-09.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Ctenophorae.jpg",
+   "meaning": {
+    "context": "Blue comb jellies wind their long feathered tails.",
+    "keywordsUp": [
+     "lightness",
+     "motion",
+     "subtlety"
+    ],
+    "keywordsRev": [
+     "slipperiness",
+     "evasion",
+     "haze"
+    ],
+    "upright": "Move gently. A small shimmer is enough to change direction.",
+    "reversed": "If it keeps slipping away, ask what is being avoided."
+   }
+  },
+  {
+   "id": "hk-10",
+   "name": "The Ribbed Shells",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 1,
+   "shortLabel": "10",
+   "image": "cards/hk-10.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Acephala.jpg",
+   "meaning": {
+    "context": "Closed and opened clam shells show deep ridges.",
+    "keywordsUp": [
+     "protection",
+     "boundaries",
+     "patience"
+    ],
+    "keywordsRev": [
+     "shut down",
+     "defensiveness",
+     "secrecy"
+    ],
+    "upright": "Close when you need to. What is inside is allowed to grow in private.",
+    "reversed": "The shell that guarded you may now be keeping good things out."
+   }
+  },
+  {
+   "id": "hk-11",
+   "name": "The Hinged Doors",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 2,
+   "shortLabel": "11",
+   "image": "cards/hk-11.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Spirobranchia.jpg",
+   "meaning": {
+    "context": "Lamp shells open to show coiled inner arms.",
+    "keywordsUp": [
+     "inner life",
+     "discernment",
+     "rest"
+    ],
+    "keywordsRev": [
+     "withdrawal",
+     "stale air",
+     "hiding"
+    ],
+    "upright": "Look at how you are built on the inside before deciding.",
+    "reversed": "Open a little. Nothing fresh gets into a sealed room."
+   }
+  },
+  {
+   "id": "hk-12",
+   "name": "The Maze Stone",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/hk-12.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Hexacoralla.jpg",
+   "meaning": {
+    "context": "Star corals and a brain coral fold into patterns.",
+    "keywordsUp": [
+     "memory",
+     "pattern",
+     "slow work"
+    ],
+    "keywordsRev": [
+     "loops",
+     "overthinking",
+     "hardening"
+    ],
+    "upright": "What you repeat is building something. Choose the pattern.",
+    "reversed": "Your thoughts are walking the same groove. Step out."
+   }
+  },
+  {
+   "id": "hk-13",
+   "name": "The Reef Garden",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 4,
+   "shortLabel": "13",
+   "image": "cards/hk-13.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Hexacoralla_69.jpg",
+   "meaning": {
+    "context": "Crowded coral shapes make one living landscape.",
+    "keywordsUp": [
+     "community",
+     "shelter",
+     "growth"
+    ],
+    "keywordsRev": [
+     "crowding",
+     "competition",
+     "noise"
+    ],
+    "upright": "Grow beside others. A reef is made of neighbors.",
+    "reversed": "Find one quiet ledge of your own."
+   }
+  },
+  {
+   "id": "hk-14",
+   "name": "The Horned Coral",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 5,
+   "shortLabel": "14",
+   "image": "cards/hk-14.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Tetracoralla.jpg",
+   "meaning": {
+    "context": "Ringed coral horns show years of growth, band on band.",
+    "keywordsUp": [
+     "endurance",
+     "seasons",
+     "record"
+    ],
+    "keywordsRev": [
+     "outgrown",
+     "weariness",
+     "past weight"
+    ],
+    "upright": "Count the rings. You have come further than today suggests.",
+    "reversed": "An old season is still shaping you. Is it still true?"
+   }
+  },
+  {
+   "id": "hk-15",
+   "name": "The Sea Lilies",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 6,
+   "shortLabel": "15",
+   "image": "cards/hk-15.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Crinoidea.jpg",
+   "meaning": {
+    "context": "Feathered arms sway on long jointed stems.",
+    "keywordsUp": [
+     "openness",
+     "sensitivity",
+     "grace"
+    ],
+    "keywordsRev": [
+     "fragility",
+     "dispersal",
+     "grasping"
+    ],
+    "upright": "Spread wide and sift what comes. Keep only what nourishes.",
+    "reversed": "Draw your arms in and recover."
+   }
+  },
+  {
+   "id": "hk-16",
+   "name": "The Five-Fold Buds",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 7,
+   "shortLabel": "16",
+   "image": "cards/hk-16.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Blastoidea.jpg",
+   "meaning": {
+    "context": "Fossil buds repeat a neat five-part star.",
+    "keywordsUp": [
+     "order",
+     "craft",
+     "completion"
+    ],
+    "keywordsRev": [
+     "perfectionism",
+     "closure",
+     "stiffness"
+    ],
+    "upright": "Finish the small shape properly. It will hold.",
+    "reversed": "It does not have to be exact to be done."
+   }
+  },
+  {
+   "id": "hk-17",
+   "name": "The Stemmed Urns",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 8,
+   "shortLabel": "17",
+   "image": "cards/hk-17.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Amphoridea.jpg",
+   "meaning": {
+    "context": "Vessel-like sea creatures curl their stems below.",
+    "keywordsUp": [
+     "holding",
+     "capacity",
+     "gestation"
+    ],
+    "keywordsRev": [
+     "spilling",
+     "emptiness",
+     "burden"
+    ],
+    "upright": "Make room. Something needs a vessel before it can arrive.",
+    "reversed": "You are carrying more than you were shaped to hold."
+   }
+  },
+  {
+   "id": "hk-18",
+   "name": "The Spiny Traveler",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 9,
+   "shortLabel": "18",
+   "image": "cards/hk-18.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Thuroidea.jpg",
+   "meaning": {
+    "context": "A studded sea cucumber rests among tiny anchors.",
+    "keywordsUp": [
+     "grounding",
+     "slow progress",
+     "anchors"
+    ],
+    "keywordsRev": [
+     "sluggishness",
+     "prickliness",
+     "drag"
+    ],
+    "upright": "Small anchors keep you moving without being swept off.",
+    "reversed": "Which habit is weighing you down and calling it safety?"
+   }
+  },
+  {
+   "id": "hk-19",
+   "name": "The Sea Dragons",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 10,
+   "shortLabel": "19",
+   "image": "cards/hk-19.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Teleostei.jpg",
+   "meaning": {
+    "context": "Seahorses and strange fish swim among their own scales.",
+    "keywordsUp": [
+     "wonder",
+     "adaptation",
+     "courage"
+    ],
+    "keywordsRev": [
+     "disguise",
+     "oddness",
+     "isolation"
+    ],
+    "upright": "Your odd shape is the thing that fits this water.",
+    "reversed": "Camouflage has gone on long enough."
+   }
+  },
+  {
+   "id": "hk-20",
+   "name": "The Sea Quill",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 11,
+   "shortLabel": "20",
+   "image": "cards/hk-20.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Pennatulida.jpg",
+   "meaning": {
+    "context": "A sea pen loops its long rope around a tufted head.",
+    "keywordsUp": [
+     "writing",
+     "expression",
+     "anchoring"
+    ],
+    "keywordsRev": [
+     "unraveling",
+     "delay",
+     "knots"
+    ],
+    "upright": "Put it into words and send it.",
+    "reversed": "The story is looping. Find the loose end."
+   }
+  },
+  {
+   "id": "hk-21",
+   "name": "The Feather Branches",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 12,
+   "shortLabel": "21",
+   "image": "cards/hk-21.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Sertulariae.jpg",
+   "meaning": {
+    "context": "Fine branching colonies bud cup after cup.",
+    "keywordsUp": [
+     "detail",
+     "steady growth",
+     "family"
+    ],
+    "keywordsRev": [
+     "scattering",
+     "minutiae",
+     "neglect"
+    ],
+    "upright": "Tend the small branches. That is where the growth is.",
+    "reversed": "Step back far enough to see the whole plant."
+   }
+  },
+  {
+   "id": "hk-22",
+   "name": "The Tufted Colony",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 13,
+   "shortLabel": "22",
+   "image": "cards/hk-22.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Bryozoa.jpg",
+   "meaning": {
+    "context": "Soft crowns of tentacles open from shared stems.",
+    "keywordsUp": [
+     "sharing",
+     "curiosity",
+     "welcome"
+    ],
+    "keywordsRev": [
+     "neediness",
+     "chatter",
+     "spread thin"
+    ],
+    "upright": "Open where you are planted and share the table.",
+    "reversed": "Not every invitation needs your yes."
+   }
+  },
+  {
+   "id": "hk-23",
+   "name": "The Lace Cells",
+   "arcana": "oracle",
+   "suit": "reef",
+   "suitName": "Reef",
+   "rank": 14,
+   "shortLabel": "23",
+   "image": "cards/hk-23.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Bryozoa_33.jpg",
+   "meaning": {
+    "context": "Silver chambers interlock like carved lace.",
+    "keywordsUp": [
+     "systems",
+     "organization",
+     "support"
+    ],
+    "keywordsRev": [
+     "boxes",
+     "bureaucracy",
+     "confinement"
+    ],
+    "upright": "Build the small compartments first. The lace follows.",
+    "reversed": "A tidy system can still be a cage."
+   }
+  },
+  {
+   "id": "hk-24",
+   "name": "The Glass Towers",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 1,
+   "shortLabel": "24",
+   "image": "cards/hk-24.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Cyrtoidea.jpg",
+   "meaning": {
+    "context": "Latticed radiolarian skeletons rise like lanterns and spires.",
+    "keywordsUp": [
+     "vision",
+     "design",
+     "aspiration"
+    ],
+    "keywordsRev": [
+     "brittleness",
+     "distance",
+     "coldness"
+    ],
+    "upright": "Draw the structure you want to live in.",
+    "reversed": "A beautiful plan still needs a door for people."
+   }
+  },
+  {
+   "id": "hk-25",
+   "name": "The Open Lattice",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 2,
+   "shortLabel": "25",
+   "image": "cards/hk-25.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Spyroidea.jpg",
+   "meaning": {
+    "context": "Fine skeletons of pores and spines bridge one another.",
+    "keywordsUp": [
+     "clarity",
+     "bridges",
+     "lightness"
+    ],
+    "keywordsRev": [
+     "thinness",
+     "exposure",
+     "gaps"
+    ],
+    "upright": "Keep only the struts that bear weight.",
+    "reversed": "There is a gap in the reasoning. Look straight through it."
+   }
+  },
+  {
+   "id": "hk-26",
+   "name": "The Ringed Seeds",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 3,
+   "shortLabel": "26",
+   "image": "cards/hk-26.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Stephoidea.jpg",
+   "meaning": {
+    "context": "Spiny rings hold a small glowing center.",
+    "keywordsUp": [
+     "core",
+     "protection",
+     "potential"
+    ],
+    "keywordsRev": [
+     "barbs",
+     "guardedness",
+     "confinement"
+    ],
+    "upright": "Protect the seed, not every inch around it.",
+    "reversed": "Your spines are keeping help away too."
+   }
+  },
+  {
+   "id": "hk-27",
+   "name": "The Red Compass",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 4,
+   "shortLabel": "27",
+   "image": "cards/hk-27.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Discoidea.jpg",
+   "meaning": {
+    "context": "Crosses and stars point out in every direction.",
+    "keywordsUp": [
+     "direction",
+     "choice",
+     "crossroads"
+    ],
+    "keywordsRev": [
+     "scatter",
+     "indecision",
+     "strain"
+    ],
+    "upright": "Pick one arm of the cross and walk it.",
+    "reversed": "Pulled every way, you are standing still."
+   }
+  },
+  {
+   "id": "hk-28",
+   "name": "The Golden Cluster",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 5,
+   "shortLabel": "28",
+   "image": "cards/hk-28.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Polycyttaria.jpg",
+   "meaning": {
+    "context": "Glowing colonies gather many bright points around one.",
+    "keywordsUp": [
+     "ideas",
+     "gathering",
+     "warmth"
+    ],
+    "keywordsRev": [
+     "overload",
+     "glare",
+     "noise"
+    ],
+    "upright": "Many small sparks are asking to become one thing.",
+    "reversed": "Turn down the brightness so you can see."
+   }
+  },
+  {
+   "id": "hk-29",
+   "name": "The Horned Spinners",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 6,
+   "shortLabel": "29",
+   "image": "cards/hk-29.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Peridinea.jpg",
+   "meaning": {
+    "context": "Tiny armored swimmers trail whip-like tails.",
+    "keywordsUp": [
+     "momentum",
+     "ingenuity",
+     "steering"
+    ],
+    "keywordsRev": [
+     "spinning",
+     "haste",
+     "defensiveness"
+    ],
+    "upright": "Use what you have to steer. Small motions count.",
+    "reversed": "Motion is not progress. Check the heading."
+   }
+  },
+  {
+   "id": "hk-30",
+   "name": "The Green Wheels",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 7,
+   "shortLabel": "30",
+   "image": "cards/hk-30.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Melethallia.jpg",
+   "meaning": {
+    "context": "Algae cells lock into bright geometric wheels.",
+    "keywordsUp": [
+     "cooperation",
+     "symmetry",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "sameness",
+     "pressure",
+     "closed circle"
+    ],
+    "upright": "Each cell helps the wheel turn. Ask who is in yours.",
+    "reversed": "The circle has stopped letting anything new in."
+   }
+  },
+  {
+   "id": "hk-31",
+   "name": "The Mirrored Leaf",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 8,
+   "shortLabel": "31",
+   "image": "cards/hk-31.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Desmidiea.jpg",
+   "meaning": {
+    "context": "Green one-celled algae split into matching halves.",
+    "keywordsUp": [
+     "reflection",
+     "partnership",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "division",
+     "doubles",
+     "splitting"
+    ],
+    "upright": "Look for the other half of the question before answering it.",
+    "reversed": "Two sides are pulling apart. Name what they share."
+   }
+  },
+  {
+   "id": "hk-32",
+   "name": "The Little Trumpets",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 9,
+   "shortLabel": "32",
+   "image": "cards/hk-32.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Ciliata.jpg",
+   "meaning": {
+    "context": "Bell-shaped protozoa reach up from branching stalks.",
+    "keywordsUp": [
+     "voice",
+     "gathering",
+     "appetite"
+    ],
+    "keywordsRev": [
+     "noise",
+     "demands",
+     "restlessness"
+    ],
+    "upright": "Speak up. A small bell still carries.",
+    "reversed": "Listen before calling again."
+   }
+  },
+  {
+   "id": "hk-33",
+   "name": "The Glass Sponge",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 10,
+   "shortLabel": "33",
+   "image": "cards/hk-33.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Hexactinellae.jpg",
+   "meaning": {
+    "context": "Delicate silica frames and sponges stand side by side.",
+    "keywordsUp": [
+     "filtering",
+     "structure",
+     "quiet strength"
+    ],
+    "keywordsRev": [
+     "porousness",
+     "brittleness",
+     "absorbing"
+    ],
+    "upright": "Let things pass through and keep what is useful.",
+    "reversed": "You are soaking up everyone's mood."
+   }
+  },
+  {
+   "id": "hk-34",
+   "name": "The Coiled Chambers",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 11,
+   "shortLabel": "34",
+   "image": "cards/hk-34.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Thalamophora_12.jpg",
+   "meaning": {
+    "context": "Spiral shells add one room after another.",
+    "keywordsUp": [
+     "growth",
+     "stages",
+     "patience"
+    ],
+    "keywordsRev": [
+     "circling",
+     "old rooms",
+     "delay"
+    ],
+    "upright": "Build the next chamber. You need not leave the others behind.",
+    "reversed": "You keep returning to a room you have outgrown."
+   }
+  },
+  {
+   "id": "hk-35",
+   "name": "The Spiral House",
+   "arcana": "oracle",
+   "suit": "lights",
+   "suitName": "Small Lights",
+   "rank": 12,
+   "shortLabel": "35",
+   "image": "cards/hk-35.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Thalamophora_81.jpg",
+   "meaning": {
+    "context": "Whorled and flask-shaped shells turn on themselves.",
+    "keywordsUp": [
+     "home",
+     "inwardness",
+     "wisdom"
+    ],
+    "keywordsRev": [
+     "retreat",
+     "coiling",
+     "stuckness"
+    ],
+    "upright": "The answer is further in. Follow the curve.",
+    "reversed": "Come out and test it in the open."
+   }
+  },
+  {
+   "id": "hk-36",
+   "name": "The Hidden Fruiting",
+   "arcana": "oracle",
+   "suit": "grove",
+   "suitName": "Grove",
+   "rank": 1,
+   "shortLabel": "36",
+   "image": "cards/hk-36.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Mycetozoa.jpg",
+   "meaning": {
+    "context": "Slime molds lift fragile globes on slender stalks.",
+    "keywordsUp": [
+     "emergence",
+     "transformation",
+     "surprise"
+    ],
+    "keywordsRev": [
+     "fragility",
+     "scattering",
+     "too soon"
+    ],
+    "upright": "What was creeping along unseen is ready to stand up.",
+    "reversed": "Give it time. Not every stalk is ready."
+   }
+  },
+  {
+   "id": "hk-37",
+   "name": "The Veiled Cap",
+   "arcana": "oracle",
+   "suit": "grove",
+   "suitName": "Grove",
+   "rank": 2,
+   "shortLabel": "37",
+   "image": "cards/hk-37.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Basimycetes.jpg",
+   "meaning": {
+    "context": "Fungi raise lace skirts, cages and domes.",
+    "keywordsUp": [
+     "revelation",
+     "strangeness",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "rot",
+     "concealment",
+     "quick fade"
+    ],
+    "upright": "Something surprising grows from what broke down.",
+    "reversed": "Lift the veil and look at what is underneath."
+   }
+  },
+  {
+   "id": "hk-38",
+   "name": "The Patient Crust",
+   "arcana": "oracle",
+   "suit": "grove",
+   "suitName": "Grove",
+   "rank": 3,
+   "shortLabel": "38",
+   "image": "cards/hk-38.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Lichenes.jpg",
+   "meaning": {
+    "context": "Lichens branch and ruffle across the dark.",
+    "keywordsUp": [
+     "partnership",
+     "resilience",
+     "slowness"
+    ],
+    "keywordsRev": [
+     "dryness",
+     "stalling",
+     "dependence"
+    ],
+    "upright": "Two different lives can make one hardy thing.",
+    "reversed": "The arrangement may be feeding only one side."
+   }
+  },
+  {
+   "id": "hk-39",
+   "name": "The Moss Floor",
+   "arcana": "oracle",
+   "suit": "grove",
+   "suitName": "Grove",
+   "rank": 4,
+   "shortLabel": "39",
+   "image": "cards/hk-39.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Muscinae.jpg",
+   "meaning": {
+    "context": "Mosses and tiny capsules make a warm forest floor.",
+    "keywordsUp": [
+     "softness",
+     "small joys",
+     "healing"
+    ],
+    "keywordsRev": [
+     "overgrowth",
+     "damp",
+     "inertia"
+    ],
+    "upright": "Get low and notice what is already thriving.",
+    "reversed": "Clear a path before it grows over."
+   }
+  },
+  {
+   "id": "hk-40",
+   "name": "The Fern Forest",
+   "arcana": "oracle",
+   "suit": "grove",
+   "suitName": "Grove",
+   "rank": 5,
+   "shortLabel": "40",
+   "image": "cards/hk-40.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Filicinae_92.jpg",
+   "meaning": {
+    "context": "Tree ferns arch over a deep green valley.",
+    "keywordsUp": [
+     "lineage",
+     "shelter",
+     "expansion"
+    ],
+    "keywordsRev": [
+     "shade",
+     "overwhelm",
+     "the past"
+    ],
+    "upright": "Stand under what came before you and keep growing.",
+    "reversed": "Someone else's canopy may be blocking your light."
+   }
+  },
+  {
+   "id": "hk-41",
+   "name": "The Staghorn",
+   "arcana": "oracle",
+   "suit": "grove",
+   "suitName": "Grove",
+   "rank": 6,
+   "shortLabel": "41",
+   "image": "cards/hk-41.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Haeckel_Filicinae.jpg",
+   "meaning": {
+    "context": "A staghorn fern spreads broad fronds from one hold.",
+    "keywordsUp": [
+     "resourcefulness",
+     "support",
+     "reach"
+    ],
+    "keywordsRev": [
+     "clutching",
+     "sprawl",
+     "rootlessness"
+    ],
+    "upright": "Hold on lightly to something solid and unfold.",
+    "reversed": "Where are your roots getting their water?"
+   }
+  },
+  {
+   "id": "hk-42",
+   "name": "The Hummingbirds",
+   "arcana": "oracle",
+   "suit": "grove",
+   "suitName": "Grove",
+   "rank": 7,
+   "shortLabel": "42",
+   "image": "cards/hk-42.webp",
+   "rights": "Public domain plate by Ernst Haeckel (died 1919), 1899-1904; scan via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kunstformen_der_Natur_%28Tafel_99%29_BHL47388491.jpg",
+   "meaning": {
+    "context": "A crowd of hummingbirds flashes through the leaves.",
+    "keywordsUp": [
+     "joy",
+     "agility",
+     "sweetness"
+    ],
+    "keywordsRev": [
+     "frenzy",
+     "rivalry",
+     "burnout"
+    ],
+    "upright": "Go toward what is sweet, and go now.",
+    "reversed": "Rest your wings before the next flower."
+   }
+  }
+ ]
+}

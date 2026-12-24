@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=114';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=115';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -203,6 +203,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 132, depth: 26 },
     thumbUrl: '/cards/decks/cloisters-1475/back-v3.webp',
     edgeColor: '#d9c7a3',
+    shopId: null,
+  },
+  {
+    id: 'haeckel-forms',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Forms in Nature',
+    shortLabel: 'Haeckel 1904',
+    subtitle: 'Oracle · 1899–1904',
+    dimensionsMm: { width: 70, height: 100, depth: 21 },
+    thumbUrl: '/cards/decks/haeckel-forms/back-v3.webp',
+    edgeColor: '#0f3035',
     shopId: null,
   },
   {

@@ -70,5 +70,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/hofamterspiel-1455/cards/hof-france-12.webp": "/table/previews/hofamterspiel-1455/hof-france-12.1fa52e0da50e095e.webp",
   "/cards/decks/cloisters-1475/cards/cl-horns-11.webp": "/table/previews/cloisters-1475/cl-horns-11.a6e9c615b3662b0c.webp",
   "/cards/decks/cloisters-1475/cards/cl-tethers-13.webp": "/table/previews/cloisters-1475/cl-tethers-13.b55d2f28b2eb3d83.webp",
-  "/cards/decks/cloisters-1475/cards/cl-collars-12.webp": "/table/previews/cloisters-1475/cl-collars-12.a7063220ba0caf76.webp"
+  "/cards/decks/cloisters-1475/cards/cl-collars-12.webp": "/table/previews/cloisters-1475/cl-collars-12.a7063220ba0caf76.webp",
+  "/cards/decks/haeckel-forms/cards/hk-42.webp": "/table/previews/haeckel-forms/hk-42.d0ee2aad3744448f.webp",
+  "/cards/decks/haeckel-forms/cards/hk-24.webp": "/table/previews/haeckel-forms/hk-24.54b901fd397ae11b.webp",
+  "/cards/decks/haeckel-forms/cards/hk-03.webp": "/table/previews/haeckel-forms/hk-03.ba2b48c2fd0e2bcf.webp"
 };

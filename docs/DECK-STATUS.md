@@ -30,6 +30,7 @@ Updated 2026-12-21 (ChatGPT). Internal coordination only. Every playable deck/ti
 | `game-of-hope-1799` | 36 | Complete 36-card system; British Museum scan conditions need review before redistribution. | Present; cultural editorial review. | 36 earlier notes present; review. | Present | Off |
 | `hofamterspiel-1455` | 48 | Complete 48-card set (four courts of 12). Commons scans marked PD, credited there to cards.old.no; low-resolution source, a better institutional scan would be an upgrade. | Present; editorial review. | 48 written 2026-12-23; review. | Original illustrated: hawk and gauntlet | Off |
 | `cloisters-1475` | 52 | Complete 52-card deck. Met photographs, CC0, via Commons. | Present; editorial review. | 52 written 2026-12-23; review. | Original illustrated: horns and collars | Off |
+| `haeckel-forms` | 42 | Selection of 42 plates from Kunstformen der Natur (1899-1904). Public domain, via Commons. | Present; editorial review. | 42 written 2026-12-23; review. | Original illustrated: two medusae | Off |
 | `mantegna-tarocchi` | 50 | Complete 50-print CC0 set; other historical engraving series not part of this edition. | Present; cultural editorial review. | 50 earlier notes present; review. | Present | On |
 | `besancon-renault` | 22 | Trumps-only historical selection; further exact-edition suit scans not verified, not presumed available. Low-resolution faces. | Present; update if scope changes; cultural review. | 22 earlier notes present; review. | Present | On |
 
