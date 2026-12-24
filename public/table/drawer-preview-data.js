@@ -371,5 +371,17 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/dore-comedy/cards/dc-25.webp",
       "/cards/decks/dore-comedy/cards/dc-33.webp"
     ]
+  },
+  "visconti-sforza": {
+    "label": "Visconti-Sforza",
+    "aspect": 0.5051,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/visconti-sforza/cards/major-00-fool.webp",
+      "/cards/decks/visconti-sforza/cards/major-06-lovers.webp",
+      "/cards/decks/visconti-sforza/cards/major-10-wheel-of-fortune.webp",
+      "/cards/decks/visconti-sforza/cards/major-21-world.webp",
+      "/cards/decks/visconti-sforza/cards/major-13-death.webp"
+    ]
   }
 };

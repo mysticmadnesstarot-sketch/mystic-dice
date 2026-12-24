@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=124';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=125';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -299,6 +299,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 72, height: 98, depth: 17 },
     thumbUrl: '/cards/decks/dore-comedy/back-v1.webp',
     edgeColor: '#222222',
+    shopId: null,
+  },
+  {
+    id: 'visconti-sforza',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Visconti-Sforza',
+    shortLabel: 'Visconti 1450',
+    subtitle: 'Milan · about 1450',
+    dimensionsMm: { width: 87, height: 173, depth: 22 },
+    thumbUrl: '/cards/decks/visconti-sforza/back-v1.webp',
+    edgeColor: '#8a6a22',
     shopId: null,
   },
   {

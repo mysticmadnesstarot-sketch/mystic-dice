@@ -69,6 +69,16 @@ DECKS = {
         byline='Gustave Doré · 1861–1868',
         history=['Gustave Doré’s illustrations to Dante’s Divine Comedy appeared in the 1860s, the Inferno first. His engravings shaped how many readers picture the poem.',
                  'The pictures illustrate a poem, not a divination system. The card names and readings are contemporary reflection prompts drawn from what each scene shows.']),
+    'visconti-sforza': dict(
+        name='Visconti-Sforza Tarot', subtitle='Milan · about 1450', creator='Attributed to Bonifacio Bembo and workshop',
+        description='The surviving painted tarocchi of the dukes of Milan.', size=(500, 990), mm=(87, 173), edge='#8a6a22',
+        suits={'major': 'Major Arcana', 'pentacles': 'Coins', 'cups': 'Cups', 'wands': 'Staves', 'swords': 'Swords'},
+        rights='Public domain 15th-century painting; reproduction via Wikimedia Commons.',
+        credit='Visconti-Sforza tarot, Milan, mid 15th century. Public domain, via Wikimedia Commons.',
+        byline='Bonifacio Bembo and workshop · about 1450',
+        history=['The Visconti-Sforza cards were painted by hand with gold leaf for the ruling family of Milan around the middle of the 1400s. They are among the oldest tarot cards that survive.',
+                 'They were made for a trick-taking game called tarocchi, not for fortune telling. The upright and reversed readings come from later practice.',
+                 'The set here is incomplete: the Devil, the Tower and many suit cards are missing.']),
 }
 
 
@@ -116,7 +126,7 @@ def main(did, src):
         item = found[x['title']]
         face(src / item['file'], *d['size'], x.get('crop'), d.get('mat')).save(out / 'cards' / f"{x['id']}.webp", 'WEBP', quality=82)
         rank[x['suit']] = rank.get(x['suit'], 0) + 1
-        cards.append(dict(id=x['id'], name=x['name'], arcana='oracle', suit=x['suit'], suitName=d['suits'][x['suit']], rank=rank[x['suit']],
+        cards.append(dict(id=x['id'], name=x['name'], arcana=x.get('arcana', 'oracle'), suit=x['suit'], suitName=d['suits'][x['suit']], rank=x.get('rank', rank[x['suit']]),
                           shortLabel=str(n), image=f"cards/{x['id']}.webp", rights=d['rights'], source=item['page'], meaning=x['meaning']))
     manifest = dict(schemaVersion=1, id=did, name=d['name'], subtitle=f"{d['subtitle']} · {len(cards)} cards", creator=d['creator'],
                     description=d['description'], cardCount=len(cards), dimensionsMm=dict(width=d['mm'][0], height=d['mm'][1], thickness=.5),

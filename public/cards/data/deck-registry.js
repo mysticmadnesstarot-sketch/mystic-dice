@@ -293,6 +293,18 @@ export const DECK_CATALOG = [
     edgeColor: '#222222',
   },
   {
+    id: 'visconti-sforza',
+    label: 'Visconti-Sforza',
+    shortLabel: 'Visconti 1450',
+    subtitle: 'Milan · about 1450 · 45 painted cards · tarocchi',
+    fullName: 'Visconti-Sforza Tarot',
+    manifestUrl: `${DECKS_ROOT}visconti-sforza/manifest.json`,
+    baseUrl: `${DECKS_ROOT}visconti-sforza/`,
+    thumbUrl: `${DECKS_ROOT}visconti-sforza/back-v1.webp`,
+    aspect: 500 / 990,
+    edgeColor: '#8a6a22',
+  },
+  {
     id: 'besancon-renault',
     label: 'Besançon Tarot',
     shortLabel: 'Besançon 1820',

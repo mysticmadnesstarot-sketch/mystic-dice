@@ -1,0 +1,1097 @@
+[
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-fool.jpg",
+  "id": "major-00-fool",
+  "name": "The Fool",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 0,
+  "meaning": {
+   "keywordsUp": [
+    "Freedom",
+    "Curiosity",
+    "Adventure",
+    "Beginnings"
+   ],
+   "keywordsRev": [
+    "Recklessness",
+    "Hesitation",
+    "Distraction",
+    "Impulsiveness"
+   ],
+   "upright": "With a bundle over his shoulder and an animal tugging at his clothing, the Fool carries on walking. Not every journey requires a detailed plan, and sometimes the best way to understand where you're going is to get moving. Follow your curiosity without forgetting that you're choosing the direction.",
+   "reversed": "There's a difference between trusting the journey and ignoring what's nipping at your backside. Pay attention to your surroundings without letting fear keep you from taking the next step.",
+   "context": "The Fool stands ragged, feathers in his hair. In the game of tarocchi, for which these cards were painted in fifteenth-century Milan, the Fool was an excuse: play him and you need not follow suit."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-01-magician.jpg",
+  "id": "major-01-magician",
+  "name": "The Magician",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 1,
+  "meaning": {
+   "keywordsUp": [
+    "Resourcefulness",
+    "Intention",
+    "Skill",
+    "Creation"
+   ],
+   "keywordsRev": [
+    "Manipulation",
+    "Distrust",
+    "Inaction",
+    "Scattered energy"
+   ],
+   "upright": "The Magician has a handful of objects, a table and the skill to put them to use. Look at what you already have available and consider how you might direct your energy toward creating something with it. You don't need an impressive collection of tools to begin working your magic.",
+   "reversed": "A clever performance isn't always the same as meaningful action. Consider whether your intentions and actions are working together or whether you're getting distracted by appearances.",
+   "context": "A well dressed man sits at a table with his cup and knife. Italians called him the Bagatella, a trifle or a street conjurer's trick: the lowest trump, small but able to decide a hand."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-02-high priestess.jpg",
+  "id": "major-02-high-priestess",
+  "name": "The High Priestess",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 2,
+  "meaning": {
+   "keywordsUp": [
+    "Intuition",
+    "Mystery",
+    "Reflection",
+    "Inner wisdom"
+   ],
+   "keywordsRev": [
+    "Self-doubt",
+    "Secrecy",
+    "Distraction",
+    "Disconnection"
+   ],
+   "upright": "The High Priestess occupies a position of spiritual authority with an open book resting in her lap. Some knowledge comes through study, while other understanding arrives when you give your intuition room to speak. You don't need someone else's permission to explore your own spiritual understanding.",
+   "reversed": "Searching for more answers can become a distraction from listening to yourself. Give your intuition some breathing room without treating every passing feeling as an unquestionable truth.",
+   "context": "A woman in a nun's habit wears a papal crown. Some historians link her to Manfreda, a Visconti relative whom a religious sect once chose as its popess; the connection is debated."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-03-empress.jpg",
+  "id": "major-03-empress",
+  "name": "The Empress",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 3,
+  "meaning": {
+   "keywordsUp": [
+    "Creation",
+    "Nurturing",
+    "Abundance",
+    "Confidence"
+   ],
+   "keywordsRev": [
+    "Neglect",
+    "Overgiving",
+    "Creative block",
+    "Dependency"
+   ],
+   "upright": "The Empress holds the symbols of her authority with confidence, occupying her seat without apology. Her energy invites you to nurture what you're creating while remembering that you deserve care, too. You have every right to take ownership of what you bring into the world.",
+   "reversed": "Have you been tending to everything except yourself? Creativity and generosity need nourishment, and you're allowed to receive as much care as you give.",
+   "context": "The Empress holds a shield with the black eagle of the Holy Roman Empire, which had granted the Visconti their title of duke. A family's right to rule is painted into the card."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-04-emperor.jpg",
+  "id": "major-04-emperor",
+  "name": "The Emperor",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 4,
+  "meaning": {
+   "keywordsUp": [
+    "Structure",
+    "Authority",
+    "Boundaries",
+    "Stability"
+   ],
+   "keywordsRev": [
+    "Rigidity",
+    "Control",
+    "Insecurity",
+    "Restriction"
+   ],
+   "upright": "The Emperor sits comfortably with his scepter held upright, surrounded by symbols of established authority. Consider where a little structure would help you direct your energy more effectively. Being in charge of your own life doesn't mean controlling everything around you.",
+   "reversed": "Rules are useful until they start getting in the way of the very thing they were meant to protect. Consider where flexibility might serve you better than another firm boundary.",
+   "context": "An old bearded emperor sits with his gloved hands. In Renaissance Italy the four papal and imperial figures stood for the highest earthly powers, which is why they rank as trumps."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-05-hierophant.jpg",
+  "id": "major-05-hierophant",
+  "name": "The Hierophant",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 5,
+  "meaning": {
+   "keywordsUp": [
+    "Tradition",
+    "Guidance",
+    "Learning",
+    "Belonging"
+   ],
+   "keywordsRev": [
+    "Dogma",
+    "Conformity",
+    "Questioning",
+    "Independence"
+   ],
+   "upright": "The Hierophant raises his hand before two figures, suggesting an exchange of spiritual knowledge. Consider what traditions, teachers or communities help deepen your understanding. You can learn from established wisdom while deciding for yourself which beliefs belong in your life.",
+   "reversed": "Just because something has been done a certain way for generations doesn't mean you have to do it that way, too. Question the teachings that no longer resonate with your own understanding.",
+   "context": "The Pope raises his hand in blessing. These trumps read like a procession of ranks and forces, the kind of triumphal parade Italians staged in their streets and painted on furniture."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-06-lovers.jpg",
+  "id": "major-06-lovers",
+  "name": "The Lovers",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 6,
+  "meaning": {
+   "keywordsUp": [
+    "Choice",
+    "Attraction",
+    "Alignment",
+    "Connection"
+   ],
+   "keywordsRev": [
+    "Conflict",
+    "Indecision",
+    "Misalignment",
+    "Temptation"
+   ],
+   "upright": "Cupid may have his eyes covered, but you don't have to approach your choices blindly. Attraction, affection and competing influences may all be involved, but none of them gets to make your decisions for you. Consider which choice aligns with your values and the energy you genuinely wish to share.",
+   "reversed": "Other people's desires can make it difficult to hear your own. Step back from the pressure and consider what you would choose if nobody else needed convincing.",
+   "context": "A blindfolded Cupid stands above a couple joining hands. Many read it as a ducal wedding, such as the 1441 marriage that joined the Visconti to Francesco Sforza."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-07-chariot.jpg",
+  "id": "major-07-chariot",
+  "name": "The Chariot",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 7,
+  "meaning": {
+   "keywordsUp": [
+    "Direction",
+    "Determination",
+    "Momentum",
+    "Focus"
+   ],
+   "keywordsRev": [
+    "Conflict",
+    "Aimlessness",
+    "Impatience",
+    "Loss of control"
+   ],
+   "upright": "The Chariot carries a crowned figure above two horses whose heads turn in different directions. Progress doesn't require every part of your life to agree, but it does help to have a clear intention. Decide where you want to go and bring your competing energies into cooperation.",
+   "reversed": "Moving faster won't help much if your energy is pulling in opposing directions. Pause long enough to establish where you're actually trying to go.",
+   "context": "A lady rides a chariot drawn by white horses. Triumphal cars were a favorite Renaissance spectacle, borrowed from ancient Rome, and the trumps were first called trionfi, triumphs."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-08-justice.jpg",
+  "id": "major-08-strength",
+  "name": "Strength",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 8,
+  "meaning": {
+   "keywordsUp": [
+    "Courage",
+    "Patience",
+    "Compassion",
+    "Self-mastery"
+   ],
+   "keywordsRev": [
+    "Insecurity",
+    "Forcefulness",
+    "Exhaustion",
+    "Frustration"
+   ],
+   "upright": "The woman meets the lion without a weapon, suggesting that strength doesn't always require force. Consider how you might work with your instincts rather than treating them as something to defeat. You can be gentle and powerful at the same time.",
+   "reversed": "Trying to overpower every difficult feeling can leave you exhausted. Consider whether patience and understanding might accomplish more than another show of force.",
+   "context": "Justice sits with sword and scales while an armed rider passes above. The rider may stand for the knightly duty to enforce what the scales decide."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-09-hermit.jpg",
+  "id": "major-09-hermit",
+  "name": "The Hermit",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 9,
+  "meaning": {
+   "keywordsUp": [
+    "Solitude",
+    "Wisdom",
+    "Reflection",
+    "Clarity"
+   ],
+   "keywordsRev": [
+    "Isolation",
+    "Withdrawal",
+    "Avoidance",
+    "Loneliness"
+   ],
+   "upright": "The Hermit's lantern offers a small light, while his staff supports the journey. You don't need to illuminate the entire road to understand your next step. Give yourself some quiet away from outside influences and see what becomes clearer.",
+   "reversed": "Solitude can restore your energy, but isolation can leave you circling the same thoughts. Consider whether it's time to bring someone else's perspective into the conversation.",
+   "context": "The old man carries an hourglass, not the lantern of later decks. He was Time, the force that in poems of the period triumphs over love and fame."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-10-wheel of fortune.jpg",
+  "id": "major-10-wheel-of-fortune",
+  "name": "Wheel of Fortune",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 10,
+  "meaning": {
+   "keywordsUp": [
+    "Cycles",
+    "Change",
+    "Opportunity",
+    "Adaptability"
+   ],
+   "keywordsRev": [
+    "Resistance",
+    "Setbacks",
+    "Repetition",
+    "Uncertainty"
+   ],
+   "upright": "One figure sits above the wheel while the others occupy different positions along its circumference. Today’s circumstances are not necessarily tomorrow’s, whether you're enjoying success or struggling to find your footing. Pay attention to the energy of the present cycle and decide how you want to respond.",
+   "reversed": "You can't always stop the wheel from turning, but you can examine the patterns that keep bringing you back to the same place. Consider which parts of this cycle are within your power to change.",
+   "context": "Figures rise and fall around the wheel while Fortune sits blindfolded at the center. The medieval Wheel of Fortune taught that whoever is on top will not stay there."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-11-strength.jpg",
+  "id": "major-11-justice",
+  "name": "Justice",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 11,
+  "meaning": {
+   "keywordsUp": [
+    "Accountability",
+    "Fairness",
+    "Discernment",
+    "Truth"
+   ],
+   "keywordsRev": [
+    "Bias",
+    "Avoidance",
+    "Imbalance",
+    "Dishonesty"
+   ],
+   "upright": "Justice pairs the scales of consideration with the sword of decisive action. Look honestly at the situation, including the part you've played in it. You have the power to choose your next action, even when you cannot change what has already happened.",
+   "reversed": "Are you weighing every side fairly, or giving extra weight to the answer you want? Accountability isn't punishment; it's an opportunity to make a more conscious choice.",
+   "context": "A man raises a club over a lion: Hercules, the hero who killed the Nemean lion, standing for strength. This card is by a second, later painter than most of the deck."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-12-hanged man.jpg",
+  "id": "major-12-hanged-man",
+  "name": "The Hanged Man",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 12,
+  "meaning": {
+   "keywordsUp": [
+    "Perspective",
+    "Surrender",
+    "Patience",
+    "Reconsideration"
+   ],
+   "keywordsRev": [
+    "Resistance",
+    "Stagnation",
+    "Self-sacrifice",
+    "Martyrdom"
+   ],
+   "upright": "Suspended by one foot, the Hanged Man experiences the world from an entirely different angle. Consider what becomes clearer when you stop struggling to maintain your usual perspective. Sometimes the wisest move is to make no move at all.",
+   "reversed": "There's a difference between allowing something to unfold and remaining stuck indefinitely. Ask yourself whether your waiting serves a purpose or has become an excuse to avoid making a decision.",
+   "context": "A man hangs by one foot. Italian cities punished traitors with shaming pictures of them hung this way, so a viewer of the time would have seen disgrace, not serenity."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-13.jpg",
+  "id": "major-13-death",
+  "name": "Death",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 13,
+  "meaning": {
+   "keywordsUp": [
+    "Transformation",
+    "Release",
+    "Endings",
+    "Renewal"
+   ],
+   "keywordsRev": [
+    "Resistance",
+    "Attachment",
+    "Stagnation",
+    "Fear"
+   ],
+   "upright": "The skeletal figure works through the landscape with a scythe, clearing what stands before it. Consider which parts of your life have reached their natural conclusion and what becomes possible when you release them. This card need not predict physical death; it can speak to the many endings we experience while living.",
+   "reversed": "Holding onto something after its purpose has passed can prevent new energy from entering your life. Give yourself permission to grieve, release and begin again in your own time.",
+   "context": "A skeleton holds a great bow. After the plagues, Death was painted as an archer or reaper who takes every rank alike, and in the game it needed no name."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-14-temperance.jpg",
+  "id": "major-14-temperance",
+  "name": "Temperance",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 14,
+  "meaning": {
+   "keywordsUp": [
+    "Balance",
+    "Integration",
+    "Moderation",
+    "Harmony"
+   ],
+   "keywordsRev": [
+    "Excess",
+    "Imbalance",
+    "Impatience",
+    "Discord"
+   ],
+   "upright": "The exchange between the vessels reminds us that balance is something we continually create rather than permanently achieve. Consider how different energies in your life might complement one another with a little adjustment. You don't necessarily need less of everything; you may simply need a better mixture.",
+   "reversed": "Something may be receiving more of your energy than it needs while something else goes neglected. Experiment with small adjustments rather than demanding perfect balance overnight.",
+   "context": "A woman pours between two jugs. Mixing wine with water was the everyday picture of temperance, one of the classical virtues. A second, later painter made this card."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-17-star.jpg",
+  "id": "major-17-star",
+  "name": "The Star",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 17,
+  "meaning": {
+   "keywordsUp": [
+    "Hope",
+    "Replenishment",
+    "Inspiration",
+    "Trust"
+   ],
+   "keywordsRev": [
+    "Discouragement",
+    "Disconnection",
+    "Doubt",
+    "Depletion"
+   ],
+   "upright": "Beneath the stars, the kneeling figure pours from two vessels, returning their contents to the surrounding world. This is an invitation to reconnect with what nourishes your spirit and allows your energy to flow naturally. Hope doesn't require certainty; it only needs enough space for possibility.",
+   "reversed": "When inspiration feels distant, forcing yourself to feel hopeful may make the distance seem greater. Begin with something small that restores your energy and reminds you that renewal is possible.",
+   "context": "A woman in a starred cloak reaches up to a single star. Like the Moon and Sun of this deck, it was painted by a later hand than most of the cards."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-18-moon.jpg",
+  "id": "major-18-moon",
+  "name": "The Moon",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 18,
+  "meaning": {
+   "keywordsUp": [
+    "Intuition",
+    "Mystery",
+    "Dreams",
+    "Uncertainty"
+   ],
+   "keywordsRev": [
+    "Clarity",
+    "Confusion",
+    "Anxiety",
+    "Discernment"
+   ],
+   "upright": "Two animals respond to the Moon while a crustacean emerges from the water below. Different levels of awareness seem to meet here, inviting you to explore what your dreams, instincts and deeper feelings bring to the surface. You don't have to make sense of every impression immediately.",
+   "reversed": "Not everything that feels mysterious carries a hidden message. Give yourself time to distinguish intuitive insight from fear, assumptions and the stories your mind creates.",
+   "context": "A woman holds the crescent moon and a broken or loose cord. The moon goddess of classical learning was popular in Renaissance courts, where astrology guided real decisions."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-19-sun.jpg",
+  "id": "major-19-sun",
+  "name": "The Sun",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 19,
+  "meaning": {
+   "keywordsUp": [
+    "Joy",
+    "Clarity",
+    "Vitality",
+    "Connection"
+   ],
+   "keywordsRev": [
+    "Dimmed joy",
+    "Exhaustion",
+    "Self-doubt",
+    "Expectations"
+   ],
+   "upright": "Two youthful figures share the warmth of an enormous radiant sun. Consider what makes you feel alive, comfortable in your own skin and connected to the people around you. Joy doesn't need to be earned through suffering, and you're allowed to enjoy it simply because it feels good.",
+   "reversed": "You don't owe anyone constant sunshine. Allow yourself to experience quieter days without mistaking them for the permanent disappearance of happiness.",
+   "context": "A child lifts a radiant face of the sun as he stands on a cloud. Winged and naked children, called putti, carry ideas and emblems all through Renaissance art."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-20-judgement.jpg",
+  "id": "major-20-judgement",
+  "name": "Judgement",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 20,
+  "meaning": {
+   "keywordsUp": [
+    "Awakening",
+    "Recognition",
+    "Accountability",
+    "Renewal"
+   ],
+   "keywordsRev": [
+    "Self-judgment",
+    "Avoidance",
+    "Guilt",
+    "Resistance"
+   ],
+   "upright": "The angel sounds a trumpet above figures emerging from below, suggesting a moment when something previously dormant can no longer be ignored. Consider what you're ready to recognize about yourself and what you might do differently with that understanding. Awakening is an opportunity, not a sentence.",
+   "reversed": "Constantly putting yourself on trial can keep you from moving forward. Acknowledge your past without allowing it to become the sole authority over your future.",
+   "context": "Angels sound trumpets and the dead rise from a tomb. This is the Christian Last Judgment, a scene every viewer knew from church walls."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-arcanum-21-world.jpg",
+  "id": "major-21-world",
+  "name": "The World",
+  "arcana": "major",
+  "suit": "major",
+  "rank": 21,
+  "meaning": {
+   "keywordsUp": [
+    "Completion",
+    "Integration",
+    "Wholeness",
+    "Accomplishment"
+   ],
+   "keywordsRev": [
+    "Incompletion",
+    "Disconnection",
+    "Delays",
+    "Unfinished business"
+   ],
+   "upright": "The central figure stands within an enclosure surrounded by four different beings, suggesting distinct energies brought together into a greater whole. Recognize how your experiences, including the challenging ones, have contributed to who you are today. Take a moment to celebrate what you've completed before deciding where your next journey begins.",
+   "reversed": "Something may still need your attention before you feel ready to close this chapter. Completion doesn't require perfection, only an honest understanding of what remains meaningful.",
+   "context": "Two putti hold up a sphere with a walled city inside: the heavenly city, or an ideal realm. In the game it was among the strongest cards."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-01-ace.jpg",
+  "id": "pentacles-01-ace",
+  "name": "Ace of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 1,
+  "meaning": {
+   "keywordsUp": [
+    "Opportunity",
+    "Resources",
+    "Grounding"
+   ],
+   "keywordsRev": [
+    "Scarcity",
+    "Neglect",
+    "Delay"
+   ],
+   "upright": "One large coin has its own space among the leaves. Start with the resource in front of you, whether that's time, money, skill, or a little energy.",
+   "reversed": "An opportunity needs some care and action before it becomes something tangible.",
+   "context": "A single great coin bears a heraldic device, the family mark at the head of its suit."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-02-deuce.jpg",
+  "id": "pentacles-02-two",
+  "name": "Two of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 2,
+  "meaning": {
+   "keywordsUp": [
+    "Adaptability",
+    "Balance",
+    "Rhythm"
+   ],
+   "keywordsRev": [
+    "Overload",
+    "Disorganization",
+    "Imbalance"
+   ],
+   "upright": "The band loops between two coins without dropping either one. What rhythm would help you tend your different commitments without exhausting yourself?",
+   "reversed": "You can rearrange your priorities instead of trying to juggle a little faster.",
+   "context": "Two coins are joined by a ribbon carrying a motto, a favorite way for a noble house to sign its things."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-03.jpg",
+  "id": "pentacles-03-three",
+  "name": "Three of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 3,
+  "meaning": {
+   "keywordsUp": [
+    "Skill",
+    "Collaboration",
+    "Growth"
+   ],
+   "keywordsRev": [
+    "Isolation",
+    "Disorganization",
+    "Inexperience"
+   ],
+   "upright": "Three coins grow out of different spaces in one connected design. Bring your skills together with the right resources or people and see what you can build.",
+   "reversed": "Working alone isn't always the only way to keep control of your creation.",
+   "context": "Three coins and a ribbon: number cards had no scenes, so the pleasure was in pattern and motto."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-04.jpg",
+  "id": "pentacles-04-four",
+  "name": "Four of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 4,
+  "meaning": {
+   "keywordsUp": [
+    "Security",
+    "Stability",
+    "Stewardship"
+   ],
+   "keywordsRev": [
+    "Possessiveness",
+    "Scarcity",
+    "Stagnation"
+   ],
+   "upright": "Four coins make a sturdy arrangement around a shield. Protect your resources and decide what enough looks like, without locking away everything you might enjoy.",
+   "reversed": "Security can become a cage when fear determines what you keep.",
+   "context": "Four coins frame a winding banner. The motto \"a bon droyt\", meaning with good right, was used by the Visconti."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-05.jpg",
+  "id": "pentacles-05-five",
+  "name": "Five of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 5,
+  "meaning": {
+   "keywordsUp": [
+    "Support",
+    "Adjustment",
+    "Resourcefulness"
+   ],
+   "keywordsRev": [
+    "Isolation",
+    "Neglect",
+    "Insecurity"
+   ],
+   "upright": "There's something in the middle that both sides can gather around. If you feel stretched, look for the resource or connection that helps bring things back together.",
+   "reversed": "You don't have to pretend everything is fine before accepting help.",
+   "context": "Five coins and banners fill the card. In the Italian game the order of the coin cards ran backwards, low beating high."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-06.jpg",
+  "id": "pentacles-06-six",
+  "name": "Six of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 6,
+  "meaning": {
+   "keywordsUp": [
+    "Reciprocity",
+    "Sharing",
+    "Support"
+   ],
+   "keywordsRev": [
+    "Obligation",
+    "Unevenness",
+    "Dependence"
+   ],
+   "upright": "The coins have separate places inside a connected pattern. Consider how giving and receiving energy could feel fair rather than keeping a tally of every favor.",
+   "reversed": "Help given with strings attached may need a conversation about boundaries.",
+   "context": "Six coins stand in two columns, with no fortune meaning attached when they were painted."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-07.jpg",
+  "id": "pentacles-07-seven",
+  "name": "Seven of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 7,
+  "meaning": {
+   "keywordsUp": [
+    "Patience",
+    "Investment",
+    "Evaluation"
+   ],
+   "keywordsRev": [
+    "Impatience",
+    "Neglect",
+    "Reassessment"
+   ],
+   "upright": "The coins occupy different stages of a little growing structure. Pause to see what your efforts are producing before deciding how much more energy to invest.",
+   "reversed": "Not every investment needs more time; sometimes changing course is the kindest thing you can do.",
+   "context": "Seven coins crowd among blossoms, each tooled into the gold leaf by hand."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-08.jpg",
+  "id": "pentacles-08-eight",
+  "name": "Eight of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 8,
+  "meaning": {
+   "keywordsUp": [
+    "Practice",
+    "Consistency",
+    "Craft"
+   ],
+   "keywordsRev": [
+    "Perfectionism",
+    "Repetition",
+    "Stagnation"
+   ],
+   "upright": "Each coin is a little variation on a repeated pattern. Let doing something consistently be part of the pleasure instead of judging every attempt by the finished result.",
+   "reversed": "Check whether repetition is sharpening your skills or simply keeping you busy.",
+   "context": "Eight coins in pairs show the workshop at its most regular, built for counting at a glance."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-09.jpg",
+  "id": "pentacles-09-nine",
+  "name": "Nine of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 9,
+  "meaning": {
+   "keywordsUp": [
+    "Independence",
+    "Enjoyment",
+    "Achievement"
+   ],
+   "keywordsRev": [
+    "Overwork",
+    "Dependence",
+    "Comparison"
+   ],
+   "upright": "One coin holds its own place within an abundant arrangement. Take a moment to enjoy what you've cultivated and consider which choices helped you get here.",
+   "reversed": "If accomplishment never feels like enough, perhaps it's time to define what enough means for you.",
+   "context": "Nine coins form a tight garden of gold. Cards like this were luxury objects, made to be admired as much as played."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-10.jpg",
+  "id": "pentacles-10-ten",
+  "name": "Ten of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 10,
+  "meaning": {
+   "keywordsUp": [
+    "Legacy",
+    "Continuity",
+    "Abundance"
+   ],
+   "keywordsRev": [
+    "Instability",
+    "Obligation",
+    "Disconnection"
+   ],
+   "upright": "The coins are spread through a whole connected design rather than gathered into one pile. What are you building that can nourish your future and the people you choose to share it with?",
+   "reversed": "Look at whether an inherited expectation supports the life you actually want.",
+   "context": "Ten coins fill the field, the fullest of the number cards."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-11-knave.jpg",
+  "id": "pentacles-11-page",
+  "name": "Page of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 11,
+  "meaning": {
+   "keywordsUp": [
+    "Learning",
+    "Opportunity",
+    "Attention"
+   ],
+   "keywordsRev": [
+    "Distraction",
+    "Inexperience",
+    "Neglect"
+   ],
+   "upright": "The Page examines one coin while another waits below. Notice the opportunity you already have as well as the one that's catching your eye.",
+   "reversed": "You may be looking for the next resource before you've explored what is already available.",
+   "context": "The page of coins is a young courtier in a short patterned tunic. Court cards mirrored the household: page, knight, queen and king."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-13-queen.jpg",
+  "id": "pentacles-13-queen",
+  "name": "Queen of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 13,
+  "meaning": {
+   "keywordsUp": [
+    "Nurture",
+    "Resources",
+    "Comfort"
+   ],
+   "keywordsRev": [
+    "Self-neglect",
+    "Overgiving",
+    "Insecurity"
+   ],
+   "upright": "She gives her attention to the coin in her hand while sitting on a substantial seat. Care for the resources that support your everyday well-being, not just those you give to others.",
+   "reversed": "Your energy is a resource too, and you get to reserve some of it for yourself.",
+   "context": "The queen of coins sits in a robe stamped with gold, dressed as a Milanese duchess might wish to be seen."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-coins-14-king.jpg",
+  "id": "pentacles-14-king",
+  "name": "King of Coins",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "rank": 14,
+  "meaning": {
+   "keywordsUp": [
+    "Stewardship",
+    "Practicality",
+    "Security"
+   ],
+   "keywordsRev": [
+    "Control",
+    "Materialism",
+    "Inflexibility"
+   ],
+   "upright": "The King has his coin close to him and a place to sit with it. Consider how you can use what's available to support a satisfying life rather than collecting it for its own sake.",
+   "reversed": "Don't confuse the amount you possess with the amount of value you bring.",
+   "context": "The king of coins holds the suit's emblem from his throne, the head of the household of cards."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-01-ace.jpg",
+  "id": "cups-01-ace",
+  "name": "Ace of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 1,
+  "meaning": {
+   "keywordsUp": [
+    "Openness",
+    "Renewal",
+    "Connection",
+    "Abundance"
+   ],
+   "keywordsRev": [
+    "Withdrawal",
+    "Overwhelm",
+    "Depletion",
+    "Guardedness"
+   ],
+   "upright": "This cup looks grand enough to hold an entire world of feeling. Consider what you have the emotional space to welcome, whether that's affection, creative energy or a deeper connection with yourself. You decide what deserves a place in your cup.",
+   "reversed": "Before pouring your energy into something else, check how much you have left for yourself. An empty cup isn't a failure; it's an invitation to replenish.",
+   "context": "The ace is an elaborate fountain, not a simple cup: a showpiece that opens the suit."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-02-deuce.jpg",
+  "id": "cups-02-two",
+  "name": "Two of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 2,
+  "meaning": {
+   "keywordsUp": [
+    "Reciprocity",
+    "Partnership",
+    "Harmony",
+    "Attraction"
+   ],
+   "keywordsRev": [
+    "Imbalance",
+    "Disconnection",
+    "Tension",
+    "Dependency"
+   ],
+   "upright": "Two cups stand independently while sharing the same decorative center. Consider what happens when two energies meet without either losing its individuality. Connection doesn't require you to become someone else's reflection.",
+   "reversed": "Are both cups being tended to, or is one doing all the pouring? Consider where mutual understanding needs to be restored.",
+   "context": "Two cups stand with a ribbon between them, carrying a motto in gold lettering."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-03.jpg",
+  "id": "cups-03-three",
+  "name": "Three of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 3,
+  "meaning": {
+   "keywordsUp": [
+    "Friendship",
+    "Creativity",
+    "Celebration",
+    "Growth"
+   ],
+   "keywordsRev": [
+    "Exclusion",
+    "Draining company",
+    "Disagreement",
+    "Excess"
+   ],
+   "upright": "The foliage surrounding these three cups feels like something growing through connection. Consider what becomes possible when feelings, ideas and people come together. Find something worth celebrating, even if it's wonderfully ordinary.",
+   "reversed": "Not every gathering nourishes your spirit. Notice which connections leave you energized and which leave you wishing you'd stayed home.",
+   "context": "Three cups sit among leaves. The painting of the flowers changes card to card, each drawn fresh."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-04.jpg",
+  "id": "cups-04-four",
+  "name": "Four of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 4,
+  "meaning": {
+   "keywordsUp": [
+    "Stability",
+    "Reflection",
+    "Contentment",
+    "Rest"
+   ],
+   "keywordsRev": [
+    "Stagnation",
+    "Restlessness",
+    "Apathy",
+    "Avoidance"
+   ],
+   "upright": "Four cups occupy separate corners around a shared center, suggesting emotional stability without crowding. You don't need to manufacture excitement just because things are quiet. Take a moment to appreciate what already supports you.",
+   "reversed": "Comfort can become a hiding place when nothing is allowed to change. Ask yourself whether you're genuinely content or simply accustomed to where you are.",
+   "context": "Four cups and a banner repeat the house motto, reminding every player whose deck this was."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-05.jpg",
+  "id": "cups-05-five",
+  "name": "Five of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 5,
+  "meaning": {
+   "keywordsUp": [
+    "Adjustment",
+    "Sensitivity",
+    "Discomfort",
+    "Reassessment"
+   ],
+   "keywordsRev": [
+    "Acceptance",
+    "Recovery",
+    "Release",
+    "Perspective"
+   ],
+   "upright": "The fifth cup interrupts the balance established by the four surrounding vessels. Something may be asking for your emotional attention, even if acknowledging it disrupts your usual sense of stability. Give yourself permission to feel it without letting it define everything else.",
+   "reversed": "The cup at the center isn't the only one present. You can acknowledge what has hurt you while making room for the energy and possibilities that remain.",
+   "context": "Five cups are set as neatly as a table laid for guests."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-06.jpg",
+  "id": "cups-06-six",
+  "name": "Six of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 6,
+  "meaning": {
+   "keywordsUp": [
+    "Kindness",
+    "Familiarity",
+    "Generosity",
+    "Belonging"
+   ],
+   "keywordsRev": [
+    "Nostalgia",
+    "Attachment",
+    "Obligation",
+    "Idealization"
+   ],
+   "upright": "Three pairs of cups surround a shared center, suggesting the comfort of familiar connections. Consider the people, places and memories that remind you what it feels like to belong. Let those connections nourish the person you're becoming, not just the person you once were.",
+   "reversed": "Familiar doesn't always mean fulfilling. You can appreciate the past without allowing it to decide what your future looks like.",
+   "context": "Six cups rise in two columns among small blue flowers."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-07.jpg",
+  "id": "cups-07-seven",
+  "name": "Seven of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 7,
+  "meaning": {
+   "keywordsUp": [
+    "Possibilities",
+    "Discernment",
+    "Imagination",
+    "Intention"
+   ],
+   "keywordsRev": [
+    "Indecision",
+    "Distraction",
+    "Confusion",
+    "Escapism"
+   ],
+   "upright": "Among these seven cups, one occupies a space of its own. Consider which possibility deserves to become the focus of your intention rather than scattering your energy across everything that catches your interest. You don't have to fill every cup.",
+   "reversed": "Too many possibilities can make even an enjoyable decision exhausting. Narrow your attention to what feels meaningful and give yourself permission to leave the rest alone.",
+   "context": "Seven cups stack up over the painted vines, plain objects made rich with gold."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-08.jpg",
+  "id": "cups-08-eight",
+  "name": "Eight of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 8,
+  "meaning": {
+   "keywordsUp": [
+    "Exploration",
+    "Transition",
+    "Discernment",
+    "Growth"
+   ],
+   "keywordsRev": [
+    "Resistance",
+    "Attachment",
+    "Inertia",
+    "Uncertainty"
+   ],
+   "upright": "The curling decoration winds through eight cups, connecting separate parts of the composition. Consider which experiences remain meaningful and which have already served their purpose. You can appreciate what you've built while choosing to direct your energy elsewhere.",
+   "reversed": "You may be holding onto a familiar emotional pattern because leaving it feels uncomfortable. There's no need to rush, but be honest about what's keeping you there.",
+   "context": "Eight cups fill the card in pairs. No scene tells a story; the reading comes from later custom."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-09.jpg",
+  "id": "cups-09-nine",
+  "name": "Nine of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 9,
+  "meaning": {
+   "keywordsUp": [
+    "Satisfaction",
+    "Gratitude",
+    "Pleasure",
+    "Fulfillment"
+   ],
+   "keywordsRev": [
+    "Indulgence",
+    "Dissatisfaction",
+    "Comparison",
+    "Expectations"
+   ],
+   "upright": "Nine cups share this flourishing space, leaving little room for anything else. Take stock of what already brings you pleasure, comfort and emotional fulfillment. You're allowed to enjoy the good stuff without immediately asking what comes next.",
+   "reversed": "Having plenty doesn't guarantee feeling fulfilled. Consider whether you're pursuing something you genuinely want or something you think is supposed to make you happy.",
+   "context": "Nine cups make a full cupboard, the gold catching light as the card moves in the hand."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-cups-11-knave.jpg",
+  "id": "cups-11-page",
+  "name": "Page of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "rank": 11,
+  "meaning": {
+   "keywordsUp": [
+    "Curiosity",
+    "Sensitivity",
+    "Playfulness",
+    "Inspiration"
+   ],
+   "keywordsRev": [
+    "Insecurity",
+    "Immaturity",
+    "Hesitation",
+    "Oversensitivity"
+   ],
+   "upright": "The Page directs their attention toward the cup, holding their hat in the other hand. Approach your feelings with that same curiosity rather than assuming you already know what they mean. Follow the little spark of inspiration and see where it takes you.",
+   "reversed": "Being sensitive doesn't mean every feeling needs an immediate response. Give yourself some space to explore what you're experiencing before acting on it.",
+   "context": "The page of cups stands in profile, offering attention like a young server at a court feast."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-staves-11-knave.jpg",
+  "id": "wands-11-page",
+  "name": "Page of Batons",
+  "arcana": "minor",
+  "suit": "wands",
+  "rank": 11,
+  "meaning": {
+   "keywordsUp": [
+    "Curiosity",
+    "Learning",
+    "Possibility"
+   ],
+   "keywordsRev": [
+    "Inexperience",
+    "Distraction",
+    "Hesitation"
+   ],
+   "upright": "The Page has a large living club in hand but hasn't gone anywhere yet. Explore that new interest without demanding mastery before you've even begun.",
+   "reversed": "Curiosity is useful, but collecting possibilities isn't quite the same as exploring one.",
+   "context": "The page of staves holds his long rod. Staves, or batons, became the wands of later English and French occult decks."
+  }
+ },
+ {
+  "title": "File:Bembo-Visconti-tarot-swords-11-knave.jpg",
+  "id": "swords-11-page",
+  "name": "Page of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "rank": 11,
+  "meaning": {
+   "keywordsUp": [
+    "Inquiry",
+    "Communication",
+    "Alertness"
+   ],
+   "keywordsRev": [
+    "Gossip",
+    "Reactivity",
+    "Uncertainty"
+   ],
+   "upright": "The Page has a sword but also a stance that leaves room to look around. Ask a thoughtful question before drawing your conclusions.",
+   "reversed": "Being quick with words isn't quite the same as understanding what happened.",
+   "context": "The page of swords stands in dark armor. Swords were the suit of arms in a world where dukes won power as soldiers."
+  }
+ }
+]

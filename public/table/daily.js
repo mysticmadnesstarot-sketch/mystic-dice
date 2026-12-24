@@ -65,6 +65,7 @@ export const BLURBS = {
   'audubon-birds': 'Audubon painted American birds life size, caught mid-quarrel, mid-meal and mid-song.',
   'merian-insects': 'In 1699 Maria Sibylla Merian sailed to Suriname to watch caterpillars become something else.',
   'dore-comedy': 'From the dark wood to the white rose: Doré’s journey through Dante.',
+  'visconti-sforza': 'The painted tarocchi of the dukes of Milan, gold leaf and all, among the oldest tarot cards that survive.',
   'caraglio-gods': 'Classical gods posed in stone niches with their attributes, engraved in 1526 by Caraglio after Rosso Fiorentino.',
   'egyptian-pantheon': 'Nine colored plates of Egyptian deities from Champollion’s 1820s Panthéon, drawn by Dubois for European readers.',
   'yoshitoshi-moon': 'Moonlit scenes from Japanese and Chinese story, poetry and history, from Yoshitoshi’s woodblocks of 1885 to 1892.',

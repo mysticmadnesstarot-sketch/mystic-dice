@@ -94,5 +94,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/merian-insects/cards/mi-02.webp": "/table/previews/merian-insects/mi-02.320b9a5a1fc564e2.webp",
   "/cards/decks/dore-comedy/cards/dc-21.webp": "/table/previews/dore-comedy/dc-21.2278668a261017f3.webp",
   "/cards/decks/dore-comedy/cards/dc-33.webp": "/table/previews/dore-comedy/dc-33.00fbe21fa358dc3e.webp",
-  "/cards/decks/dore-comedy/cards/dc-01.webp": "/table/previews/dore-comedy/dc-01.bd55412f654ccd28.webp"
+  "/cards/decks/dore-comedy/cards/dc-01.webp": "/table/previews/dore-comedy/dc-01.bd55412f654ccd28.webp",
+  "/cards/decks/visconti-sforza/cards/major-10-wheel-of-fortune.webp": "/table/previews/visconti-sforza/major-10-wheel-of-fortune.f9744ad06f3537f8.webp",
+  "/cards/decks/visconti-sforza/cards/major-13-death.webp": "/table/previews/visconti-sforza/major-13-death.cb45223075195c66.webp",
+  "/cards/decks/visconti-sforza/cards/major-00-fool.webp": "/table/previews/visconti-sforza/major-00-fool.69115ca286085035.webp"
 };
