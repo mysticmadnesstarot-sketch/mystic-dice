@@ -4,21 +4,17 @@ import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799'});
 const cats=pages.map(p=>p.category);
-assert(cats.join()===[...cats].sort((a,b)=>['favorites','today','other','tarot','oracle'].indexOf(a)-['favorites','today','other','tarot','oracle'].indexOf(b)).join(),'sections run Favorites, Today, Objects, Tarot, Oracle');
-assert(pages.every(p=>p.length<=2),'two rows maximum');
-assert(pages[0].category==='favorites' && !pages[0].length && pages[1].category==='today','an empty favorites page sits one step before Today');
-const starred=planShelf(TABLE_TOOLS,{favoriteIds:['rws-1909','gone']});
-assert(starred[0].flat().map(t=>t.id).join()==='rws-1909','favorites list only tools that exist');
-const listed=pages.filter(p=>!['today','favorites'].includes(p.category)).flatMap(p=>p.flat());
+assert(cats.join()==='today,other,tarot,oracle','one page per section: Today, Objects, Tarot, Oracle');
+const starred=planShelf(TABLE_TOOLS,{favoriteIds:['rws-1909','zodiac','gone'],recentIds:['zodiac','rws-1909']})[0];
+assert(starred.label==='Favorites' && starred.flat().map(t=>t.id).join()==='zodiac,rws-1909','favorites that exist, most recently used first');
+const listed=pages.filter(p=>p.category!=='today').flatMap(p=>p.flat());
 assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'the library lists every tool once');
-assert(listed.every(t=>pages.find(p=>p.flat().includes(t)&&!['today','favorites'].includes(p.category)).category===categoryOf(t)),'tools sit in their section');
+assert(listed.every(t=>pages.find(p=>p.category!=='today'&&p.flat().includes(t)).category===categoryOf(t)),'tools sit in their section');
 const desktopPages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799',desktop:true});
 const home=pages.find(p=>p.category==='today');
 assert(home.featured.id==='game-of-hope-1799' && home.label==='Start here' && home.length===1,'new visitors get starters under the featured deck');
-const used=planShelf(TABLE_TOOLS,{recentIds:['rws-1909','zodiac'],todayId:'rws-1909'}).find(p=>p.category==='today');
-assert(used.label==='Recent' && used[0].map(t=>t.id).join()==='zodiac','recents skip the featured deck');
 const expanded=[...TABLE_TOOLS,...Array.from({length:28},(_,i)=>({id:'future'+i,kind:'deck'}))];
-assert(planShelf(expanded).filter(p=>!['today','favorites'].includes(p.category)).flatMap(p=>p.flat()).length===expanded.length,'library growth preserves all items');
+assert(planShelf(expanded).filter(p=>p.category!=='today').flatMap(p=>p.flat()).length===expanded.length,'library growth preserves all items');
 for(const [w,h,rows] of [[320,568,pages],[390,844,pages],[680,900,pages],[1000,850,desktopPages],[1240,850,desktopPages]]){
   const {peek,pageWidth,scale,gutter}=drawerMetrics(w,h,56,true);
   assert(peek===0&&pageWidth===w&&gutter>=20,'desktop slide fills clip with arrow gutter '+w);
@@ -144,4 +140,4 @@ assert(returned==='rws-1909'&&drawer.isOpen&&placements===2,'empty cubby returns
 drawer.close();drawer.handleEl.disabled=true;
 drawer.updatePutAwayDropZone(true,100,'rws-1909');
 assert(!drawer.finishPutAwayDrag(100)&&!drawer.isOpen,'guide lock blocks drag return');
-console.log('PASS: sections, featured and recents, six viewport sizes, swipe/peek, tabs, tap and drag.');
+console.log('PASS: sections, featured and favorites, six viewport sizes, swipe/peek, tabs, tap and drag.');

@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=165';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=166';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=16';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=14';
@@ -36,39 +36,32 @@ const widthMm = item => (item.kind === 'deck' ? 70 : 160);
 export function planShelf(items, { recentIds = [], todayId = null, desktop = false, pulled = false, favoriteIds = [] } = {}) {
   const byId = new Map(items.map(item => [item.id, item]));
   const page = (category, rows) => Object.assign(rows.filter(row => row.length), { category });
+  // Rows that fit across the drawer; a section is one page that scrolls, however long it gets.
+  const fit = (list, most = desktop ? 7 : 5, roomMm = desktop ? 620 : 440) => {
+    const rows = [];
+    let row = [], used = 0;
+    for (const item of list) {
+      if (row.length && (row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
+      row.push(item);
+      used += widthMm(item);
+    }
+    if (row.length) rows.push(row);
+    return rows;
+  };
   const library = category => {
     const list = items.filter(item => categoryOf(item) === category)
       .sort((a, b) => Boolean(a.pile) - Boolean(b.pile)); // Objects: boxes first, then the tile piles
-    const per = category === 'other' ? 6 : desktop ? 14 : 10;
-    const pages = [];
-    for (let at = 0; at < list.length; at += per) {
-      const group = list.slice(at, at + per);
-      const split = category === 'other' ? 3 : Math.max(per / 2, Math.ceil(group.length / 2));
-      pages.push(page(category, [group.slice(0, split), group.slice(split)]));
-    }
-    return pages;
+    return list.length ? [page(category, category === 'other' ? fit(list, desktop ? 5 : 3) : fit(list))] : [];
   };
   const featured = byId.get(todayId) || null;
-  const known = recentIds.map(id => byId.get(id)).filter(item => item && item !== featured);
-  const list = known.length ? known : STARTER_IDS.map(id => byId.get(id)).filter(item => item && item !== featured);
-  const row = [];
-  let used = 0;
-  for (const item of list) {
-    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : 440)) continue;
-    row.push(item);
-    used += widthMm(item);
-  }
-  const today = page('today', [row]);
+  // Favorites, most recently used first; ones not used lately keep the order they were starred in.
+  const rank = id => { const at = recentIds.indexOf(id); return at < 0 ? recentIds.length : at; };
+  const starred = [...favoriteIds].sort((a, b) => rank(a) - rank(b)).map(id => byId.get(id)).filter(Boolean);
+  const shown = starred.length ? starred : STARTER_IDS.map(id => byId.get(id)).filter(item => item && item !== featured);
+  const today = page('today', starred.length ? fit(shown) : fit(shown).slice(0, 1));
   today.featured = featured;
-  today.label = known.length ? 'Recent' : 'Start here';
-  const starred = favoriteIds.map(id => byId.get(id)).filter(Boolean);
-  const favorites = [];
-  const per = desktop ? 14 : 10;
-  for (let at = 0; at < Math.max(1, starred.length); at += per) {
-    const group = starred.slice(at, at + per);
-    favorites.push(page('favorites', [group.slice(0, per / 2), group.slice(per / 2)]));
-  }
-  return [...favorites, today, ...library('other'), ...library('tarot'), ...library('oracle')];
+  today.label = starred.length ? 'Favorites' : 'Start here';
+  return [today, ...library('other'), ...library('tarot'), ...library('oracle')];
 }
 
 // The drawer shows no deck taller than a standard tarot card. A few old decks are far
@@ -382,6 +375,12 @@ export class TableDrawerController {
         empty.textContent = 'Pick up a deck and tap its star to keep it here.';
         rowHome.appendChild(empty);
       }
+      if (rows.category === 'today' && rows.label === 'Start here') {
+        const hint = document.createElement('p');
+        hint.className = 'drawer-hint';
+        hint.textContent = 'Tap a deck’s star and your favorites land here.';
+        pageEl.appendChild(hint);
+      }
       for (const row of rows) {
         const rowEl = document.createElement('div');
         rowEl.className = 'drawer-row';
@@ -536,7 +535,7 @@ export class TableDrawerController {
   }
 
   _bindCarousel() {
-    let swipe = null;
+    let swipe = null, coasting = 0;
     this._finishCarousel = () => {
       swipe = null;
       this.trackEl.classList.remove('is-swiping');
@@ -546,7 +545,10 @@ export class TableDrawerController {
     this.drawerEl.addEventListener('pointerdown', e => {
       if (!this.isOpen || e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)
           || e.target.closest('button, .drawer-bottom-grip')) return;
-      swipe = { id:e.pointerId, x:e.clientX, y:e.clientY, axis:null, time:performance.now() };
+      globalThis.cancelAnimationFrame?.(coasting);
+      const page = this.pageEls[this.pageIndex];
+      swipe = { id:e.pointerId, x:e.clientX, y:e.clientY, axis:null, time:performance.now(), page, top: page?.scrollTop || 0,
+        scrolls: Boolean(page && page.scrollHeight > page.clientHeight + 4), trail: [] };
     });
     window.addEventListener('pointermove', e => {
       if (!swipe || swipe.id !== e.pointerId) return;
@@ -561,6 +563,13 @@ export class TableDrawerController {
           this.drawerEl.classList.add('is-carousel-swiping');
         } else if (Math.abs(dy) > Math.abs(dx)*1.05) swipe.axis = 'y';
       }
+      if (swipe.axis === 'y' && swipe.scrolls && !this.drawerEl.classList.contains('is-dragging-out')) {
+        e.preventDefault();
+        swipe.page.scrollTop = swipe.top - dy;
+        swipe.trail.push({ y: e.clientY, t: performance.now() });
+        if (swipe.trail.length > 4) swipe.trail.shift();
+        return;
+      }
       if (swipe.axis !== 'x') return;
       e.preventDefault();
       // Elastic resistance at the beginning and end, no wraparound.
@@ -572,6 +581,15 @@ export class TableDrawerController {
       if (!swipe || swipe.id !== e.pointerId) return;
       const st = swipe, dx = e.clientX - st.x;
       this._finishCarousel();
+      if (st.axis === 'y' && st.scrolls && st.trail.length > 1 && performance.now() - st.trail.at(-1).t < 80) {
+        let speed = (st.trail[0].y - st.trail.at(-1).y) / Math.max(1, st.trail.at(-1).t - st.trail[0].t) * 16; // carry on after a flick
+        const coast = () => {
+          st.page.scrollTop += speed;
+          speed *= 0.93;
+          if (Math.abs(speed) > 0.5) coasting = requestAnimationFrame(coast);
+        };
+        coasting = requestAnimationFrame(coast);
+      }
       if (st.axis === 'x') {
         const threshold = Math.min(65, this.carouselMetrics.pageWidth*.18);
         const flick = Math.abs(dx) > 24 && Math.abs(dx) / Math.max(1,performance.now()-st.time) > .45;
@@ -600,6 +618,8 @@ export class TableDrawerController {
       const delta = horizontal ? e.deltaX : e.deltaY;
       if (!delta || e.ctrlKey) return;
       e.preventDefault();
+      const page = this.pageEls[this.pageIndex];
+      if (!horizontal && page && page.scrollHeight > page.clientHeight + 4) { page.scrollTop += delta; return; }
       const now = performance.now();
       if (now - wheelTime > 120) { wheelTotal = 0; wheelTurned = false; }
       wheelTime = now;
@@ -808,6 +828,8 @@ export class TableDrawerController {
         draggingOut: false,
         canceledForScroll: false,
         moved: false,
+        at: performance.now(),
+        scrolled: (tile.closest?.('.drawer-carousel-page')?.scrollTop || 0) > 2,
       };
       // Start loading before the tap is released. The second tap reuses the images.
       if (!this.onTable.has(item.id)) this.facePreview.prepare(item.id);
@@ -828,6 +850,8 @@ export class TableDrawerController {
           dragState.canceledForScroll = true;
           return;
         }
+        // Partway down a list, a quick downward swipe scrolls back up; hold a moment first to lift the tool.
+        if (dragState.scrolled && dy > 14 && performance.now() - dragState.at < 280) { dragState.canceledForScroll = true; return; }
         if (dy > 14 && Math.abs(dy) > Math.abs(dx) * 1.15) {
           dragState.draggingOut = true;
           this.drawerEl.classList.add('is-dragging-out');
@@ -969,6 +993,8 @@ export class TableDrawerController {
     let drawerSwipe = null;
     this.drawerEl.addEventListener('pointerdown', (e) => {
       if (e.target.closest('.drawer-item, button:not(.drawer-tab)')) return;
+      const page = e.target.closest?.('.drawer-carousel-page');
+      if (page && page.scrollHeight > page.clientHeight + 4) return; // an upward swipe here scrolls the list
       drawerSwipe = {
         pointerId: e.pointerId,
         startY: e.clientY,

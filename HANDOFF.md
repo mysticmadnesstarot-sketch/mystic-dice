@@ -43,3 +43,4 @@
 - 12-24 10:15 Sky corner sticker button (glides to the orrery, fades when in view). Candle shop photos now come from the live listing (not previewed here; CDN blocked). Dev only.
 - 12-24 10:20 (Claude): candle smaller (candle-prop U=.008), catches only after ~1.5s hold, fades out; matchbox is picked up, strike, drop. Orrery on a brass stand, press-and-hold to move/put away (top zone); brass button upper left; drawer pull coppery. Dev only, not phone-tested.
 - 12-24 10:35 (Claude): orrery brass scratches/dust; real zodiac constellation lines in the sky; fan opens from where the deck sits. Next: I Ching coin toss (Matthew asked). Dev only.
+- 12-24 (test only): Draw/Shuffle/Gather act on every deck, deck glow gone, two-finger tap gathers one; big candle back; orrery is a drawer object (not kept after reload) with metal wear that moves with it; drawer sections scroll, Today shows favorites; sky card shows a blurb while closed.

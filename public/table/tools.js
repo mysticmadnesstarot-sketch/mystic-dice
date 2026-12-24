@@ -447,6 +447,18 @@ export const TABLE_TOOLS = [
     shopId: null,
   },
   {
+    id: 'orrery',
+    kind: 'ritual',
+    row: 'boxes',
+    label: 'The Orrery',
+    shortLabel: 'Orrery',
+    subtitle: 'Today’s sky',
+    dimensionsMm: { width: 90, height: 125, depth: 90 },
+    thumbUrl: '/sky/orrery-thumb.svg',
+    edgeColor: '#3a2a18',
+    shopId: null,
+  },
+  {
     id: 'iching-coins',
     kind: 'ritual',
     row: 'boxes',

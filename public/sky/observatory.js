@@ -251,9 +251,13 @@ function stand(g, { cx, cy, S, slant }, alpha) {
   const metal = (path) => {
     path(); g.fill();
     g.save(); path(); g.clip(); g.globalCompositeOperation = 'overlay';
-    g.fillStyle = g.createPattern(grainTile(), 'repeat');
+    const pinned = new DOMMatrix().translate(cx, cy).scale(Math.max(0.3, S / 260)); // the wear rides with the metal
+    const grainFill = g.createPattern(grainTile(), 'repeat'); grainFill.setTransform(pinned);
+    g.fillStyle = grainFill;
     g.fillRect(cx - S * 1.2, cy - S * 1.6, S * 2.4, S * 2.4);
-    g.globalCompositeOperation = 'source-over'; g.fillStyle = g.createPattern(wearTile(), 'repeat');
+    g.globalCompositeOperation = 'source-over';
+    const wearFill = g.createPattern(wearTile(), 'repeat'); wearFill.setTransform(pinned);
+    g.fillStyle = wearFill;
     g.fillRect(cx - S * 1.2, cy - S * 1.6, S * 2.4, S * 2.4);
     g.restore();
   };
@@ -276,30 +280,6 @@ function stand(g, { cx, cy, S, slant }, alpha) {
   g.fillStyle = gold(S * 0.19); metal(stem);
   g.restore();
 }
-// The corner button: a small illustrated brass orrery, simpler than the one on the table so it reads at a glance.
-function paintIcon(canvas) {
-  const g = canvas.getContext('2d');
-  g.clearRect(0, 0, 180, 180);
-  const brass = g.createLinearGradient(30, 30, 150, 150);
-  ['#fbe7ad', '#b88f46', '#f3d58e', '#8a672d', '#d9b56a'].forEach((c, i) => brass.addColorStop(i / 4, c));
-  g.strokeStyle = brass; g.fillStyle = brass; g.lineCap = 'round';
-  const oval = (rx, ry, tilt, w) => { g.lineWidth = w; g.beginPath(); g.ellipse(90, 76, rx, ry, tilt, 0, 7); g.stroke(); };
-  oval(62, 24, -0.28, 9); oval(40, 56, 0.45, 7);
-  g.beginPath(); g.moveTo(82, 140); g.quadraticCurveTo(92, 120, 85, 100); g.lineTo(95, 100); g.quadraticCurveTo(88, 120, 98, 140); g.fill();
-  g.beginPath(); g.ellipse(90, 150, 40, 13, 0, 0, 7); g.fill();
-  const orb = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-  orb(90, 76, 22); orb(32, 93, 11); orb(147, 57, 9); orb(112, 25, 8);
-  g.save(); g.globalCompositeOperation = 'source-atop';
-  g.globalAlpha = 0.75; g.fillStyle = g.createPattern(grainTile(), 'repeat'); g.globalCompositeOperation = 'source-atop'; g.fillRect(0, 0, 180, 180);
-  g.restore();
-  // light catching the globes, and engraved shading beneath them
-  for (const [x, y, r] of [[90, 76, 22], [32, 93, 11], [147, 57, 9], [112, 25, 8]]) {
-    const f = g.createRadialGradient(x - r * 0.35, y - r * 0.4, 1, x, y, r);
-    f.addColorStop(0, 'rgba(255,250,225,.95)'); f.addColorStop(0.35, 'rgba(255,230,160,.15)'); f.addColorStop(1, 'rgba(40,22,4,.75)');
-    g.fillStyle = f; orb(x, y, r);
-  }
-}
-const SPOT_KEY = 'mm_orrery_v1';
 // The twelve zodiac constellations, from their catalogue positions turned into places along the Sun's path.
 let figures = null;
 const loadFigures = () => window.MMTCCONSTELLATIONS ? Promise.resolve() : new Promise((done, fail) => {
@@ -321,59 +301,55 @@ export function initObservatory() {
   const stage = document.getElementById('stage');
   if (!stage) return;
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=6', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=8', import.meta.url);
   document.head.appendChild(css);
 
-  // The orrery stands on the reading table at the top-left corner, drawn with the table's own camera,
-  // so only part of it pokes in. It is redrawn every frame the table moves, so it stays on the cloth.
+  // The orrery lives in the drawer. Taking it out stands it on the cloth, drawn with the table's own camera
+  // and redrawn every frame the table moves, so it stays where it was put.
   const prop = document.createElement('canvas');
   prop.className = 'sky-prop'; prop.setAttribute('aria-hidden', 'true'); document.body.appendChild(prop);
   const peek = document.createElement('button');
   peek.type = 'button'; peek.className = 'sky-peek'; peek.setAttribute('aria-label', 'Look up at today’s sky');
   document.body.appendChild(peek);
-  let view = null, anchor = null, drawn = '', data = null, saved = null, moving = null;
-  try { saved = JSON.parse(localStorage.getItem(SPOT_KEY)); } catch { /* start in the corner */ }
-  const keep = () => { try { localStorage.setItem(SPOT_KEY, JSON.stringify(saved)); } catch { /* stays for this visit */ } };
-  // A brass button in the upper left. It carries you across the table to the orrery, wherever it stands.
-  const sticker = document.createElement('button');
-  sticker.type = 'button'; sticker.className = 'sky-go util-btn icon-only'; sticker.setAttribute('aria-label', 'Go to the orrery');
-  sticker.innerHTML = '<canvas width="180" height="180" aria-hidden="true"></canvas>';
-  document.body.appendChild(sticker);
-  sticker.addEventListener('click', () => {
+  let view = null, anchor = null, drawn = '', data = null, moving = null;
+  const changed = () => dispatchEvent(new Event('mm:tools'));
+  const remove = () => { anchor = null; drawn = ''; prop.hidden = peek.hidden = true; changed(); };
+  // Take it out, or if it is already standing somewhere, carry the reader across the table to it.
+  const bring = () => {
     const table = window.__CARD_ENGINE__?.renderer;
-    if (!table) return;
-    if (saved?.away) { saved.away = false; keep(); drawn = ''; }
-    tableSpot();
-    if (!anchor) return;
-    table.camera.targetZoom = 1.1;
+    if (!table?.viewProj) return;
+    if (!anchor) {
+      anchor = table.screenToTable(innerWidth / 2, innerHeight * 0.66, 0);
+      drawn = '';
+      changed();
+      loadLib().then((A) => { data ||= skyNow(A); drawn = ''; }).catch(() => {});
+      return;
+    }
+    table.camera.targetZoom = 1;
     table.camera.targetPanX = anchor.x;
-    table.camera.targetPanY = anchor.y - table.baseTargetY - 0.6;
-  });
+    table.camera.targetPanY = anchor.y - table.baseTargetY + 1.1;
+  };
+  window.__MM_ORRERY__ = { place: bring, remove, get state() { return Boolean(anchor); } };
 
+  const unit = (table) => { const a = table.projectWorldToScreen(0, 0, 0), b = table.projectWorldToScreen(1, 0, 0); return Math.hypot(b.x - a.x, b.y - a.y); };
   const tableSpot = () => {
     const table = window.__CARD_ENGINE__?.renderer;
-    if (!table?.viewProj) return null;
+    if (!table?.viewProj || !anchor) return null;
     const top = document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 56;
-    anchor ||= Number.isFinite(saved?.x) ? { x: saved.x, y: saved.y } : table.screenToTable(-40, top + 120, 0); // just past the edge, under the button
-    const q = table.projectWorldToScreen(anchor.x, anchor.y, 0), side = table.projectWorldToScreen(anchor.x + 1, anchor.y, 0);
-    return { cx: q.x, cy: q.y, S: Math.hypot(side.x - q.x, side.y - q.y) * 0.78, slant: 0.62, top };
+    const q = table.projectWorldToScreen(anchor.x, anchor.y, 0);
+    return { cx: q.x, cy: q.y, S: unit(table) * 1.6, slant: 0.62, top };
   };
   const az0 = () => data?.bodies[1].lon ?? 105;
+
   const follow = () => {
     requestAnimationFrame(follow);
-    if (view) { prop.hidden = sticker.hidden = true; return; }
+    if (view) { prop.hidden = true; return; }
     const busy = stage.classList.contains('guide-lock') || (!moving && document.getElementById('drawer-scrim')?.classList.contains('is-open'))
       || document.body.classList.contains('dice-box-active') || document.body.classList.contains('box-open')
       || Boolean(window.__CARD_ENGINE__?.sim.inspectedCardId || window.__CARD_ENGINE__?.sim.isInHand); // never over a card in hand
     const spot = busy ? null : tableSpot();
-    sticker.hidden = !spot;
-    peek.hidden = prop.hidden = !spot || Boolean(saved?.away);
+    peek.hidden = prop.hidden = !spot;
     if (!spot) { drawn = ''; return; }
-    const gear = document.getElementById('btn-settings')?.getBoundingClientRect();
-    if (gear?.width) sticker.style.cssText = `left:${innerWidth - gear.right}px;top:${gear.top}px;width:${gear.width}px;height:${gear.height}px`;
-    // once the real one is in view, the sticker steps aside
-    sticker.classList.toggle('is-gone', !saved?.away && spot.cx > innerWidth * 0.12 && spot.cx < innerWidth * 0.88 && spot.cy > spot.top && spot.cy < innerHeight * 0.85);
-    if (saved?.away) return;
     const key = [spot.cx, spot.cy, spot.S].map((v) => v.toFixed(1)).join() + [innerWidth, innerHeight, Boolean(data), Boolean(moving?.lifted)].join();
     if (key === drawn) return;
     drawn = key;
@@ -391,9 +367,7 @@ export function initObservatory() {
     peek.style.cssText = `left:${left}px;top:${up}px;width:${Math.max(44, spot.cx + hit / 2 - left)}px;height:${Math.max(64, mid + hit / 2 - up)}px`;
   };
   follow();
-  paintIcon(sticker.firstChild);
-  addEventListener('resize', () => { anchor = null; drawn = ''; });
-  setTimeout(() => loadLib().then((A) => { data ||= skyNow(A); drawn = ''; }).catch(() => {}), 2500);
+  addEventListener('resize', () => { drawn = ''; });
 
   // A tap looks up. Press and hold (or drag) picks it up: move it, or put it away like a deck.
   let skipTap = false;
@@ -422,8 +396,7 @@ export function initObservatory() {
     clearTimeout(moving.timer); moving = null; skipTap = lifted; drawn = '';
     if (!dragged) return;
     const away = tray()?.finishPutAwayDrag(e.clientY, { cancelled: e.type === 'pointercancel', toolId: 'orrery' });
-    if (away) { saved = { away: true }; anchor = null; } else saved = { x: anchor.x, y: anchor.y };
-    keep();
+    if (away) remove();
   };
   peek.addEventListener('pointerup', letGo);
   peek.addEventListener('pointercancel', letGo);
@@ -448,6 +421,7 @@ export function initObservatory() {
             <span class="meaning-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6" /></svg></span>
           </div>
           <p class="meaning-keywords-line"></p>
+          <p class="sky-blurb"></p>
         </div>
         <div class="meaning-card-body"><p class="meaning-copy"></p><p class="meaning-guidance"></p><p class="meaning-context"></p><p class="meaning-meta"></p></div>
       </section>`;
@@ -474,9 +448,9 @@ export function initObservatory() {
     });
     head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTall(!state.tall); } });
 
-    const say = ({ title, keys, copy, ask = '', note = '', meta = '' }) => {
+    const say = ({ title, keys, blurb = '', copy, ask = '', note = '', meta = '' }) => {
       const put = (sel, text) => { const n = card.querySelector(sel); n.textContent = text; n.hidden = !text; };
-      put('.meaning-card-title', title); put('.meaning-keywords-line', keys); put('.meaning-copy', copy);
+      put('.meaning-card-title', title); put('.meaning-keywords-line', keys); put('.sky-blurb', blurb); put('.meaning-copy', copy);
       put('.meaning-guidance', ask); put('.meaning-context', note); put('.meaning-meta', meta);
       card.querySelector('.meaning-card-body').scrollTop = 0;
     };
@@ -487,6 +461,7 @@ export function initObservatory() {
       say({
         title: 'The sky today',
         keys: `${data.phase} · Moon in ${sign(moon.lon)[0]} · Sun in ${sign(sun.lon)[0]}`,
+        blurb: `The Moon is in ${sign(moon.lon)[0]}, a mood of ${sign(moon.lon)[2]}. The Sun in ${sign(sun.lon)[0]} leans toward ${sign(sun.lon)[2]}.`,
         copy: 'This is an orrery, a model of the planets on turning rings. Ours puts Earth in the middle, the way a birth chart sees the sky. Each little globe sits where that planet is in the zodiac today.',
         ask: 'Tap a planet to see its sign. Drag to turn the rings.',
         note: 'The faint star figures are the real constellations. Over about two thousand years they have drifted roughly one place from the signs that share their names. The orrery is named for the 4th Earl of Orrery, who had one made in the early 1700s.',
@@ -499,7 +474,8 @@ export function initObservatory() {
       say({
         title: `${b.name} in ${name} ${Math.floor(b.lon % 30)}°`,
         keys: `${b.theme} and ${about}`.split(' and ').map(cap).join(' · '),
-        copy: `Astrologers link the ${b.name === 'Sun' || b.name === 'Moon' ? b.name : `planet ${b.name}`} with ${b.theme}. In ${name} (${kind.toLowerCase()}) that leans toward ${about}.${moving}`,
+        blurb: `Astrologers link the ${b.name === 'Sun' || b.name === 'Moon' ? b.name : `planet ${b.name}`} with ${b.theme}. In ${name} that leans toward ${about}.`,
+        copy: `${name} is ${/^[aeiou]/i.test(kind) ? 'an' : 'a'} ${kind.toLowerCase()} sign.${moving}`,
         ask: QUESTIONS[b.name], note: b.fact, meta: `${today} · Tropical zodiac`,
       });
       state.goal = { az: b.lon, up: 0 };

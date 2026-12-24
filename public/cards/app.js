@@ -6,18 +6,18 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=82';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=95';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=96';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=199';
+import { TableDrawerController } from '../table/drawer.js?v=200';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=14';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=14';
-import { TABLE_TOOLS } from '../table/tools.js?v=165';
+import { TABLE_TOOLS } from '../table/tools.js?v=166';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=165';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=166';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -1342,6 +1342,65 @@ async function initTarotCards() {
     updateHud();
   }
 
+  // Draw, Shuffle and Gather work on every deck on the table at once: nothing has to be picked first.
+  const allDecks = () => [...(deckOnTable ? [{ model, sim }] : []), ...parked.values()];
+  function settleResting(ms = 2800) {
+    restingSettleUntil = performance.now() + ms;
+    syncResting();
+  }
+  function takenByOthers(mine) {
+    const taken = new Set();
+    for (const d of allDecks()) {
+      if (d.sim === mine || d.sim.activeSpread?.id !== sim.activeSpread?.id) continue;
+      d.sim.syncSpreadAssignments();
+      for (const i of d.sim.spreadAssignments.keys()) taken.add(i);
+    }
+    return taken;
+  }
+  function drawFromEvery() {
+    if (sim.isInHand || !parked.size) { actions.drawTopCard(); return; }
+    if (guideStep !== 'done') { actions.drawTopCard(); return; }
+    const mine = sim.reservedSlots;
+    for (const d of parked.values()) {
+      d.sim.reservedSlots = takenByOthers(d.sim);
+      const card = d.model.drawTopCard({ fromCutPile: d.model.isCutOpen, faceUp: false });
+      if (card) d.sim.placeDrawnCard(card.id);
+    }
+    sim.reservedSlots = takenByOthers(sim) || mine;
+    if (deckOnTable) actions.drawTopCard();
+    settleResting();
+  }
+  function shuffleEvery(name, ...args) {
+    actions[name](...args);
+    if (sim.isInHand || guideStep !== 'done' || !parked.size) return;
+    for (const d of parked.values()) {
+      if (name === 'bridgeShuffle') {
+        if (d.model.isFanned) d.model.unfanDeck();
+        d.model.shuffleDeck({ allowReversals: true });
+        d.sim.triggerShuffleAnimation('bridge', 0.72);
+      } else if (name === 'aggressiveShuffle') {
+        const res = d.model.aggressiveShuffleBurst(args[0] ?? 0.86, { maxJumpers: 1 });
+        d.sim.triggerShuffleAnimation('aggressive', res.intensity);
+        if (res.jumperIds.length) d.sim.launchJumpers(res.jumperIds, res.intensity);
+      } else {
+        d.model.shuffleDeck({ allowReversals: true });
+        d.sim.triggerShuffleAnimation('gentle', 0.44, {});
+      }
+    }
+    settleResting();
+  }
+  // A two-finger tap on one deck takes just that deck's cards back.
+  function gatherOne(id) {
+    if (guideStep !== 'done') return;
+    if (deckOnTable && id === activeDeckId) { actions.gatherCards(); return; }
+    const d = parked.get(id);
+    if (!d) return;
+    d.model.gatherAllToDeck();
+    d.sim.syncSpreadAssignments();
+    audio.playFanSweep(false);
+    settleResting(1600);
+  }
+
   const actions = {
     switchDeck,
     putAwayDeck,
@@ -2032,7 +2091,7 @@ async function initTarotCards() {
     }
     syncResting();
     renderer.setProps(ONE_TOOL ? [] : tableTools.filter((t) => !parked.has(t.id)).map(propFor));
-    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? ['intention-candle'] : []), ...(coinsApi?.state ? ['iching-coins'] : [])]);
+    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? ['intention-candle'] : []), ...(coinsApi?.state ? ['iching-coins'] : []), ...(window.__MM_ORRERY__?.state ? ['orrery'] : [])]);
     // Header button names the tool in use
     const label = document.getElementById('drawer-handle-label');
     if (label) {
@@ -2163,6 +2222,7 @@ async function initTarotCards() {
   function isOut(id) {
     if (id === 'intention-candle') return Boolean(candleApi?.state);
     if (id === 'iching-coins') return Boolean(coinsApi?.state);
+    if (id === 'orrery') return Boolean(window.__MM_ORRERY__?.state);
     return tableTools.some((t) => t.id === id) || (deckOnTable && activeDeckId === id);
   }
 
@@ -2245,7 +2305,7 @@ async function initTarotCards() {
 
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
-  tableCandle = import('../ritual/candle.js?v=11').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=12').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2258,6 +2318,7 @@ async function initTarotCards() {
     syncProps();
     return coinsApi;
   });
+  window.addEventListener('mm:tools', () => syncProps());
   function placeTool(id, opts) {
     // Rituals open in their own room; nothing is set down on the table.
     if (getToolById(id)?.kind === 'ritual') {
@@ -2265,8 +2326,14 @@ async function initTarotCards() {
       if (tableDrawer?.isOpen) tableDrawer.close();
       // Stand the candle just right of the deck; the coins are cast on the open cloth below it
       const home = sim.getDeckHome?.() || { x: 0, y: 0 };
-      if (id === 'iching-coins') tableCoins?.then((c) => c.place(0, home.y - 2.1));
-      else tableCandle?.then((c) => c.place(home.x + 1.9, home.y - 0.2));
+      if (id === 'orrery') window.__MM_ORRERY__?.place();
+      else if (id === 'iching-coins') tableCoins?.then((c) => c.place(0, home.y - 2.1));
+      else tableCandle?.then((c) => {
+        // Beside the deck, unless that would stand it off the edge of a phone screen.
+        const beside = renderer.projectWorldToScreen(home.x + 1.9, home.y - 0.2, 0);
+        const open = beside.x > innerWidth - 40 && renderer.screenToTable(innerWidth * 0.76, innerHeight * 0.68, 0);
+        c.place(open ? open.x : home.x + 1.9, open ? open.y : home.y - 0.2);
+      });
       return false;
     }
     const focus = Boolean(opts?.focus) && guideStep === 'done';
@@ -2318,6 +2385,9 @@ async function initTarotCards() {
     if (id === 'intention-candle') {
       candleApi?.remove();
       audio.playWoodSet(false);
+    } else if (id === 'orrery') {
+      window.__MM_ORRERY__?.remove();
+      audio.playWoodSet(false);
     } else if (id === 'iching-coins') {
       coinsApi?.remove();
       audio.playWoodSet(false);
@@ -2350,7 +2420,13 @@ async function initTarotCards() {
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open.
         if (ONE_TOOL && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
       },
-      onPutAwayTool: id => { if (!guideLocksDrawer()) putAwayTool(id); },
+      // Tapping the orrery's empty cubby goes to it; it is put away by dragging it off the table.
+      onPutAwayTool: id => {
+        if (guideLocksDrawer()) return;
+        if (id !== 'orrery') { putAwayTool(id); return; }
+        tableDrawer.close();
+        window.__MM_ORRERY__?.place();
+      },
       onPutAwayDeck: () => { if (!guideLocksDrawer()) putAwayTool(activeDeckId); },
     });
 
@@ -2776,6 +2852,43 @@ async function initTarotCards() {
     });
   }
 
+  {
+    const touches = new Map();
+    let pair = null;
+    const deckAt = (cx, cy) => {
+      const pt = renderer.screenToTable(cx, cy, 0.2);
+      if (!pt) return null;
+      const on = (s, b, grow = 0.75) => b && Math.abs(pt.x - b.x) <= s.cardW * grow && Math.abs(pt.y - b.y) <= s.cardH * grow;
+      const decks = [...(deckOnTable ? [[activeDeckId, { model, sim }]] : []), ...parked];
+      for (const [id, d] of decks) {
+        const home = d.sim.getDeckHome?.();
+        if (on(d.sim, home) || d.model.tableIds.some((c) => on(d.sim, d.sim.bodies.get(c), 0.55))) return id;
+      }
+      return null;
+    };
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch' || e.target.closest('button, a, input, dialog, .tool-drawer, .sitebar, .sheet')) return;
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touches.size === 2) pair = { at: e.timeStamp, points: [...touches.values()].map((p) => ({ ...p })), moved: false };
+      else if (touches.size > 2) pair = null;
+    }, true);
+    window.addEventListener('pointermove', (e) => {
+      const start = touches.get(e.pointerId);
+      if (pair && start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 18) pair.moved = true;
+    }, true);
+    const lift = (e) => {
+      if (!touches.delete(e.pointerId) || touches.size) return;
+      const two = pair; pair = null;
+      if (!two || two.moved || e.type !== 'pointerup' || e.timeStamp - two.at > 350) return;
+      const [a, b] = two.points;
+      const id = deckAt((a.x + b.x) / 2, (a.y + b.y) / 2) || deckAt(a.x, a.y) || deckAt(b.x, b.y);
+      if (id) setTimeout(() => gatherOne(id), 0);
+    };
+    window.addEventListener('pointerup', lift, true);
+    window.addEventListener('pointercancel', lift, true);
+  }
+
   bindHoldTrayFab({
     buttonEl: btnDraw,
     trayName: 'spreads',
@@ -2787,7 +2900,7 @@ async function initTarotCards() {
         setOpenTray(null);
       } else {
         setOpenTray(null);
-        actions.drawTopCard();
+        drawFromEvery();
       }
     },
   });
@@ -2803,7 +2916,7 @@ async function initTarotCards() {
         setOpenTray(null);
       } else {
         setOpenTray(null);
-        actions.gentleShuffle();
+        shuffleEvery('gentleShuffle');
       }
     },
   });
@@ -2819,7 +2932,7 @@ async function initTarotCards() {
       if (sim.isInHand) {
         actions.setViewMode('table');
       } else {
-        actions.gatherCards();
+        actions.gatherAll();
       }
     },
   });
@@ -2873,8 +2986,8 @@ async function initTarotCards() {
   btnHand.addEventListener('click', runTrayAction(() =>
     actions.setViewMode(sim.isInHand ? 'table' : 'in-hand')
   ));
-  btnBridge.addEventListener('click', runTrayAction(() => actions.bridgeShuffle()));
-  btnAgitate.addEventListener('click', runTrayAction(() => actions.aggressiveShuffle(0.88)));
+  btnBridge.addEventListener('click', runTrayAction(() => shuffleEvery('bridgeShuffle')));
+  btnAgitate.addEventListener('click', runTrayAction(() => shuffleEvery('aggressiveShuffle', 0.88)));
   btnCut.addEventListener('click', runTrayAction(() => actions.cutOrRejoin(0.5)));
   btnFan.addEventListener('click', runTrayAction(() => actions.toggleFan()));
   btnReset.addEventListener('click', runTrayAction(() => actions.resetDeck()));
@@ -4038,11 +4151,6 @@ async function initTarotCards() {
   let lastJumperAirCount = 0;
 
   let boxOpenSince = 0;
-  // With more than one deck out, a glow marks the one the bottom buttons act on.
-  function updateDeckGlow() {
-    renderer.deckGlow = MIXED && deckOnTable && parked.size > 0 && !sim.isInHand && !sim.inspectedCardId && !model.isFanned;
-  }
-
   function frame(now) {
     const dt = (now - lastTs) / 1000;
     lastTs = now;
@@ -4061,8 +4169,7 @@ async function initTarotCards() {
 
     sim.step(dt);
     renderer.stepCamera(dt);
-    updateDeckGlow();
-    btnGatherAll.hidden = !(MIXED && parked.size > 0);
+    btnGatherAll.hidden = true; // Gather itself takes back every deck now
     if (now < restingSettleUntil) for (const d of parked.values()) d.sim.step(Math.min(dt, 1 / 30));
     renderer.render();
     updateDesktopCardControls();

@@ -1,6 +1,6 @@
 // Intention candle: it stands on the cloth beside the deck. Tap it, strike a match, carry the flame to the wick.
 // MMTC's own practice, not a historical custom. The intention stays on this device.
-import { CANDLE } from '../cards/render/candle-prop.js?v=4';
+import { CANDLE } from '../cards/render/candle-prop.js?v=5';
 import { renderDeckShop } from '../cards/data/shop.js?v=65';
 // The two intentions we pour, described as the shop listing describes them. Our "Balance" set is one of each.
 const KINDS = {

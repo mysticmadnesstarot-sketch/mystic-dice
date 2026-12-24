@@ -1,7 +1,7 @@
 // The intention candle as a real object on the cloth, modelled on MMTC's petal-rolled tapers
 // in a black holder: turned surfaces, so it holds up from whatever angle the table is viewed.
 // 1 drawing unit is about 1mm of the real candle.
-const U = 0.008; // small enough that the cards stay the main thing on the table
+const U = 0.0145;
 export const CANDLE = { r: 42 * U, h: 289 * U };
 // How brightly it burns, 0 to 1: it catches and dies down gradually, so this is not just lit or unlit.
 const glowOf = (c) => c.glow ?? (c.lit ? 1 : 0);
@@ -249,7 +249,7 @@ export function createCandleProp(renderer) {
       const z = (c.lift || 0) + 298 * U;
       const quad = flat(c, time);
       const reach = (0.55 + 0.45 * glow) * breathe;
-      const rise = -0.03 + 0.27 * size; // the foot of the flame stays on the wick as it grows
+      const rise = -0.04 + 0.34 * size; // the foot of the flame stays on the wick as it grows
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
       gl.uniform1f(loc.uAlpha, glow);
       quad(1, [c.x, c.y, 0.006], [2.3 * reach, 0, 0], [0, 2.3 * reach, 0]);
@@ -257,7 +257,7 @@ export function createCandleProp(renderer) {
       quad(2, mid, [0.6 * reach, 0, 0], up.map((v) => v * 0.6 * reach));
       gl.uniform1f(loc.uAlpha, Math.min(1, glow * 2.5));
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      quad(0, mid, [0.1 * size, 0, 0], up.map((v) => v * 0.27 * size * breathe));
+      quad(0, mid, [0.13 * size, 0, 0], up.map((v) => v * 0.34 * size * breathe));
       gl.depthMask(true);
     },
   };
