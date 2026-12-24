@@ -447,6 +447,18 @@ export const TABLE_TOOLS = [
     shopId: null,
   },
   {
+    id: 'iching-coins',
+    kind: 'ritual',
+    row: 'boxes',
+    label: 'I Ching Coins',
+    shortLabel: 'I Ching',
+    subtitle: 'Three coins, six tosses',
+    dimensionsMm: { width: 90, height: 125, depth: 30 },
+    thumbUrl: '/ritual/coins-thumb.svg',
+    edgeColor: '#3a2a20',
+    shopId: null,
+  },
+  {
     id: 'arcane',
     kind: 'dice-box',
     row: 'boxes',

@@ -363,7 +363,8 @@ export function initObservatory() {
     requestAnimationFrame(follow);
     if (view) { prop.hidden = sticker.hidden = true; return; }
     const busy = stage.classList.contains('guide-lock') || (!moving && document.getElementById('drawer-scrim')?.classList.contains('is-open'))
-      || document.body.classList.contains('dice-box-active') || document.body.classList.contains('box-open');
+      || document.body.classList.contains('dice-box-active') || document.body.classList.contains('box-open')
+      || Boolean(window.__CARD_ENGINE__?.sim.inspectedCardId || window.__CARD_ENGINE__?.sim.isInHand); // never over a card in hand
     const spot = busy ? null : tableSpot();
     sticker.hidden = !spot;
     peek.hidden = prop.hidden = !spot || Boolean(saved?.away);

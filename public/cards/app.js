@@ -11,13 +11,13 @@ import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=198';
+import { TableDrawerController } from '../table/drawer.js?v=199';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=14';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=14';
-import { TABLE_TOOLS } from '../table/tools.js?v=164';
+import { TABLE_TOOLS } from '../table/tools.js?v=165';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=164';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=165';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2032,7 +2032,7 @@ async function initTarotCards() {
     }
     syncResting();
     renderer.setProps(ONE_TOOL ? [] : tableTools.filter((t) => !parked.has(t.id)).map(propFor));
-    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? ['intention-candle'] : [])]);
+    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? ['intention-candle'] : []), ...(coinsApi?.state ? ['iching-coins'] : [])]);
     // Header button names the tool in use
     const label = document.getElementById('drawer-handle-label');
     if (label) {
@@ -2162,6 +2162,7 @@ async function initTarotCards() {
   }
   function isOut(id) {
     if (id === 'intention-candle') return Boolean(candleApi?.state);
+    if (id === 'iching-coins') return Boolean(coinsApi?.state);
     return tableTools.some((t) => t.id === id) || (deckOnTable && activeDeckId === id);
   }
 
@@ -2250,14 +2251,22 @@ async function initTarotCards() {
     syncProps();
     return candleApi;
   });
+  var coinsApi = null;
+  var tableCoins = import('../ritual/coins.js?v=1').then((m) => {
+    coinsApi = m.initTableCoins({ renderer, drawer: () => tableDrawer });
+    coinsApi.onChange(syncProps);
+    syncProps();
+    return coinsApi;
+  });
   function placeTool(id, opts) {
     // Rituals open in their own room; nothing is set down on the table.
     if (getToolById(id)?.kind === 'ritual') {
       recordRecent(id, TABLE_TOOLS);
       if (tableDrawer?.isOpen) tableDrawer.close();
-      // Stand it just right of the deck
+      // Stand the candle just right of the deck; the coins are cast on the open cloth below it
       const home = sim.getDeckHome?.() || { x: 0, y: 0 };
-      tableCandle?.then((c) => c.place(home.x + 1.9, home.y - 0.2));
+      if (id === 'iching-coins') tableCoins?.then((c) => c.place(0, home.y - 2.1));
+      else tableCandle?.then((c) => c.place(home.x + 1.9, home.y - 0.2));
       return false;
     }
     const focus = Boolean(opts?.focus) && guideStep === 'done';
@@ -2308,6 +2317,9 @@ async function initTarotCards() {
     if (id === dailyId) finishDaily();
     if (id === 'intention-candle') {
       candleApi?.remove();
+      audio.playWoodSet(false);
+    } else if (id === 'iching-coins') {
+      coinsApi?.remove();
       audio.playWoodSet(false);
     } else if (deckOnTable && activeDeckId === id) {
       putAwayDeck();

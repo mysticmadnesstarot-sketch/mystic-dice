@@ -31,7 +31,7 @@
 
 - 12-24 overnight (dev only): I Ching, Urania's Mirror and Cary-Yale decks; 7 older backs redrawn; stories rewritten for Cloisters, Haeckel, Hofamterspiel, Mantegna, Game of Hope, Caraglio, Egyptian, Wirth, Papus, Besancon. Still old style: Etteillas, Minchiate, Sola Busca, Marseille, RWS. All new text/backs need Matthew's read.
 - Egyptian: ~90 more plates on Commons (rawpixel) are tagged CC BY-SA 4.0; not imported, needs Matthew's call.
-- I Ching coin casting on the table is not built (UX: needs Matthew).
+- 12-24 11:00 (Claude): I Ching coin casting built (drawer > Objects > I Ching). Dev only, not phone-tested. Next: the 24 art zips Matthew uploaded 12-24 (some repeat earlier ones).
 
 - public/deck-fetch.html and deck-fetch-2.html are temporary dev-only art download pages: REMOVE both before any main push.
 
