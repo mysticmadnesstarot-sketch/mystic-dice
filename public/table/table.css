@@ -1286,19 +1286,21 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-shelf { position: relative; }
 .drawer-shelf { isolation: isolate; }
 /* A soft shadow behind the featured deck, its cards and blurb; not the daily pull. z-index -1 keeps it under the slots. */
-.drawer-featured { position: relative; display: flex; padding: 0 0 4px 6px; }
+.drawer-today { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 10px; row-gap: 14px; }
+/* The left compartment: a recess in the wood, like the wells, holding today's two things. */
+.drawer-today::before { content: ''; grid-column: 1; grid-row: 1 / 3; z-index: -1; border-radius: 12px; background: rgba(38,18,5,.34); box-shadow: inset 0 2px 8px rgba(0,0,0,.4), inset 0 -1px 0 rgba(255,220,180,.14); }
+.drawer-today .drawer-page-label { padding: 0; }
+.drawer-today-daily { grid-column: 1 / 3; grid-row: 1; padding-top: 8px; }
+.drawer-today-daily > .drawer-page-label, .drawer-today-featured > .drawer-page-label { width: 92px; text-align: center; white-space: nowrap; }
+.drawer-today-featured > .drawer-page-label { white-space: pre-line; line-height: 1.3; }
+.drawer-today-recent > .drawer-page-label { display: flex; align-items: flex-end; min-height: 2.6em; line-height: 1.3; }
+.drawer-today-featured { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: center; padding-bottom: 6px; }
+.drawer-today-recent { grid-column: 2; grid-row: 2; min-width: 0; }
+.drawer-featured { position: relative; display: flex; justify-content: center; width: 92px; }
 .drawer-carousel-page .drawer-featured .drawer-item.cubby { flex: 0 0 62px; width: 62px; min-width: 0; margin: 0; }
-/* Display-case light: the wood darkens around the slot, then a still, dim cone falls on it. Both sit under the slot. */
-.drawer-featured::before, .drawer-featured::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
-.drawer-featured::before { left: -34px; width: 142px; top: -34px; bottom: -22px; background: radial-gradient(50% 50% at 50% 50%, rgba(22,10,3,.78), rgba(22,10,3,.6) 48%, rgba(22,10,3,.24) 76%, rgba(22,10,3,0) 100%); }
-.drawer-featured::after { left: -6px; width: 86px; top: -20px; bottom: -8px; background: radial-gradient(50% 42% at 50% 56%, rgba(255,232,190,.42), rgba(255,232,190,0) 100%), linear-gradient(rgba(255,238,204,.3), rgba(255,238,204,0)); clip-path: polygon(40% 0, 60% 0, 96% 100%, 4% 100%); filter: blur(8px); }
+/* A still pool of light on the featured deck. */
+.drawer-featured::before { content: ''; position: absolute; z-index: -1; pointer-events: none; left: 4px; right: 4px; top: -8px; height: 92px; background: radial-gradient(50% 50% at 50% 45%, rgba(255,230,188,.5), rgba(255,230,188,.2) 55%, rgba(255,230,188,0) 100%); }
 .drawer-featured .cubby-tool { filter: brightness(1.12); }
-.drawer-today-lower { display: flex; align-items: flex-start; gap: 8px; }
-.drawer-today-featured { flex: 0 0 136px; min-width: 0; }
-.drawer-today-featured > .drawer-page-label { white-space: nowrap; }
-.drawer-today-daily { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 10px; }
-.drawer-today-daily .drawer-page-label { white-space: nowrap; }
-.drawer-today-recent { flex: 1; min-width: 0; }
 .drawer-daycard { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 0 0 66px; padding: 4px 0 0; border: 0; background: none; color: #fff; font-family: inherit; cursor: pointer; }
 .drawer-daycard-face { position: relative; display: grid; place-items: center; width: var(--card-w); height: var(--card-h); border-radius: 5px; box-shadow: 0 10px 16px rgba(0,0,0,.42); transform: translateY(-4px); }
 .drawer-daycard-face img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
@@ -1313,13 +1315,12 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-tabs { display: flex; justify-content: center; gap: 4px; margin: 0 auto 4px; position: relative; }
 .drawer-tab { border: 1px solid transparent; border-radius: 999px; background: none; color: rgba(255,255,255,.8); font: 600 12px/1 inherit; font-family: inherit; padding: 7px 12px; cursor: pointer; }
 .drawer-tab[aria-current="true"] { background: rgba(20,16,24,.55); border-color: rgba(255,255,255,.35); color: #fff; }
-.drawer-today-daily.has-card { width: 154px; }
-.drawer-today-daily .drawer-daycard.has-card { flex-direction: row; align-items: flex-start; gap: 2px; flex: 0 0 auto; width: 100%; padding: 0 0 0 6px; margin-top: 6px; text-align: left; }
-.drawer-daycard-stack { display: flex; flex-direction: column; align-items: center; gap: 9px; flex: 0 0 62px; }
+.drawer-today-daily .drawer-daycard.has-card { flex-direction: row; align-items: flex-start; gap: 12px; flex: 0 0 auto; width: 100%; padding: 0; margin-top: 6px; text-align: left; }
+.drawer-daycard-stack { display: flex; flex-direction: column; align-items: center; gap: 9px; flex: 0 0 92px; }
 .drawer-daycard.has-card .drawer-daycard-face { transform: none; }
-.drawer-daycard-blurb { min-width: 0; }
+.drawer-daycard-blurb { min-width: 0; max-width: 150px; }
 .drawer-daycard-blurb { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; font-size: 10.5px; line-height: 1.25; color: rgba(255,255,255,.88); text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-.drawer-today-daily .drawer-daycard:not(.has-card) { flex-direction: row; align-items: center; gap: 10px; flex: 0 0 auto; padding: 0 0 0 6px; margin-top: 6px; text-align: left; }
+.drawer-today-daily .drawer-daycard:not(.has-card) { flex-direction: row; align-items: center; gap: 12px; flex: 0 0 auto; padding: 0; margin-top: 6px; text-align: left; }
 .drawer-daycard-prompt { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; line-height: 1.25; text-shadow: 0 1px 2px rgba(0,0,0,.85); }
 .drawer-daycard-prompt svg { flex: 0 0 34px; width: 34px; height: 12px; }
 .drawer-daycard-prompt span { max-width: 120px; }
@@ -1347,4 +1348,4 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 /* Tools sit from the left with a set gap, rather than spreading across the row */
 .drawer-carousel-page .drawer-row { display: flex; justify-content: flex-start; flex-wrap: nowrap; column-gap: 8px; }
 .drawer-carousel-page .drawer-row .drawer-item.cubby { flex: 0 1 max(62px, calc(var(--cubby-mm) * var(--px-mm) * 1px + 8px)); width: auto; }
-.drawer-featured { justify-content: flex-start; }
+

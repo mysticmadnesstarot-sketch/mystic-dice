@@ -333,23 +333,22 @@ export class TableDrawerController {
       if (rows.featured) {
         pageEl.classList.add('is-today');
       }
-      // Today: the day's card on top; below it the featured deck, with recents just to its right.
+      // Today: one compartment on the far left (daily pull over the featured deck).
+      // What belongs to each sits to its right: the pull's words, then recents.
       let rowHome = pageEl;
       if (rows.featured) {
+        const grid = document.createElement('div');
+        grid.className = 'drawer-today';
         const daily = document.createElement('div');
         daily.className = 'drawer-today-daily';
-        const dayCard = this._dayCardSlot(rows.featured, pxPerMm);
-        daily.classList.toggle('has-card', dayCard.classList.contains('has-card'));
-        daily.append(makeLabel('Daily pull'), dayCard);
-        const lower = document.createElement('div');
-        lower.className = 'drawer-today-lower';
+        daily.append(makeLabel('Daily pull'), this._dayCardSlot(rows.featured, pxPerMm));
         const spot = document.createElement('div');
         spot.className = 'drawer-today-featured';
-        spot.append(makeLabel('Today’s featured deck'), this._featuredShelf(makeTile(rows.featured)));
+        spot.append(makeLabel('Today’s\nfeatured'), this._featuredShelf(makeTile(rows.featured)));
         rowHome = document.createElement('div');
         rowHome.className = 'drawer-today-recent';
-        lower.append(spot, rowHome);
-        pageEl.append(daily, lower);
+        grid.append(daily, spot, rowHome);
+        pageEl.appendChild(grid);
       }
       if (rows.label) rowHome.appendChild(makeLabel(rows.label));
       for (const row of rows) {
