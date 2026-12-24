@@ -1,167 +1,167 @@
 {
-  "major-08-strength": {
-    "context": "Numbered XI, Strength keeps the woman and lion of the older virtue iconography, with the woman's hat forming a broad looping silhouette.",
-    "keywordsUp": [
-      "Courage",
-      "Compassion",
-      "Self-trust"
-    ],
-    "keywordsRev": [
-      "Suppression",
-      "Insecurity",
-      "Force"
-    ],
-    "upright": "She holds the lion's jaw without appearing to wrestle it into submission. Meet your own intensity with care and work with its energy rather than trying to destroy it.",
-    "reversed": "You don't have to overpower your emotions to show strength."
-  },
-  "major-12-hanged-man": {
-    "context": "The overturned figure is inherited from early tarot, while Wirth explicitly signs and dates the drawing near the base of the two supports.",
-    "keywordsUp": [
-      "Pause",
-      "Perspective",
-      "Surrender"
-    ],
-    "keywordsRev": [
-      "Stalling",
-      "Resistance",
-      "Martyrdom"
-    ],
-    "upright": "He's suspended by one foot, and the familiar ground looks different from where he hangs. Let your usual way of seeing something rest while you explore another perspective.",
-    "reversed": "Sacrifice isn't necessarily meaningful if you're only waiting for someone else to make a decision."
-  },
-  "major-13-death": {
-    "context": "Unlike some older Marseille trumps left unnamed, Wirth's card explicitly names Death, preserving the skeleton's scythe as a traditional memento mori motif.",
-    "keywordsUp": [
-      "Transformation",
-      "Ending",
-      "Release"
-    ],
-    "keywordsRev": [
-      "Resistance",
-      "Attachment",
-      "Stagnation"
-    ],
-    "upright": "The skeleton clears through vegetation and remnants of human life. Consider something that has run its course and what space you would gain by letting it go.",
-    "reversed": "An ending may be uncomfortable without being a mistake."
-  },
-  "major-14-temperance": {
-    "context": "The winged woman transferring liquid comes from the long-standing allegory of the cardinal virtue Temperance, redrawn within Wirth's lettered system.",
-    "keywordsUp": [
-      "Balance",
-      "Integration",
-      "Moderation"
-    ],
-    "keywordsRev": [
-      "Excess",
-      "Imbalance",
-      "Impatience"
-    ],
-    "upright": "The liquid travels between two vessels rather than spilling away. Find a rhythm that allows your different needs and energies to work together.",
-    "reversed": "Balance isn't achieved by continually pouring everything you've got into one part of your life."
-  },
-  "major-15-devil": {
-    "context": "The words on the arms of Wirth's horned figure recall the opposing alchemical operations found in Lévi's Baphomet design, a distinctive nineteenth-century addition to the traditional chained Devil.",
-    "keywordsUp": [
-      "Attachment",
-      "Desire",
-      "Awareness"
-    ],
-    "keywordsRev": [
-      "Release",
-      "Compulsion",
-      "Denial"
-    ],
-    "upright": "Two smaller beings are tethered below the large figure, while the lettering points toward opposing forces. Explore what holds your attention and decide whether that attachment still feels like a choice.",
-    "reversed": "You can begin loosening a habit without shaming yourself for having it."
-  },
-  "major-16-tower": {
-    "context": "Wirth calls this trump Le Feu du Ciel, emphasizing the intervention of heavenly fire in a scene inherited from earlier tower cards.",
-    "keywordsUp": [
-      "Disruption",
-      "Revelation",
-      "Rebuilding"
-    ],
-    "keywordsRev": [
-      "Resistance",
-      "Denial",
-      "Instability"
-    ],
-    "upright": "The top of the tower gives way while its inhabitants tumble, making the limits of even a solid structure plain. Decide what needs rebuilding and what doesn't deserve rebuilding at all.",
-    "reversed": "Holding together a structure that's no longer serving you can cost more energy than letting it change."
-  },
-  "major-17-star": {
-    "context": "The Star retains the kneeling water-pourer of Marseille imagery, surrounded by seven smaller stars and one dominant star as an image for Wirth's occult studies.",
-    "keywordsUp": [
-      "Hope",
-      "Renewal",
-      "Generosity"
-    ],
-    "keywordsRev": [
-      "Discouragement",
-      "Depletion",
-      "Disconnection"
-    ],
-    "upright": "The figure pours into water and onto the land under an open sky. Nourish more than one part of your life, and notice the simple things that restore your energy.",
-    "reversed": "Give yourself permission to receive the care you so readily pour out."
-  },
-  "major-18-moon": {
-    "context": "The Moon preserves the towers, paired animals and crayfish familiar from Marseille and places the scene in Lévi's alphabet with Tsadi.",
-    "keywordsUp": [
-      "Uncertainty",
-      "Intuition",
-      "Imagination"
-    ],
-    "keywordsRev": [
-      "Anxiety",
-      "Projection",
-      "Confusion"
-    ],
-    "upright": "The animals react to the light while the crayfish emerges below them. Sit with the feelings coming to the surface, without assuming they tell you everything about the situation.",
-    "reversed": "When fear fills in the gaps, take time to distinguish what you sense from what you know."
-  },
-  "major-19-sun": {
-    "context": "Wirth keeps two youthful figures before a low wall under a face-bearing Sun, the earlier Marseille composition rather than the solitary child on a horse of the later Waite-Smith deck.",
-    "keywordsUp": [
-      "Joy",
-      "Clarity",
-      "Connection"
-    ],
-    "keywordsRev": [
-      "Comparison",
-      "Overexposure",
-      "Discouragement"
-    ],
-    "upright": "The two figures stand face to face in the sunlight. Make room for honest connection and let yourself enjoy what's going well, even if everything isn't perfect.",
-    "reversed": "You don't have to look happy every moment to be moving toward greater joy."
-  },
-  "major-20-judgement": {
-    "context": "The raised figures and trumpeting angel preserve the Christian Last Judgement image familiar to early European tarot, now framed as an occult trump with the letter Resh.",
-    "keywordsUp": [
-      "Awakening",
-      "Reflection",
-      "Renewal"
-    ],
-    "keywordsRev": [
-      "Self-judgment",
-      "Regret",
-      "Avoidance"
-    ],
-    "upright": "The figures emerge in response to a call from above, as though something has finally caught their full attention. What part of your life calls for a new response rather than another round of self-criticism?",
-    "reversed": "An honest review can lead to change without becoming a trial of your worth."
-  },
-  "major-21-world": {
-    "context": "The four beings around the wreath echo the traditional Christian symbols of the evangelists; Wirth associates the culminating card with Tav, the last Hebrew letter.",
-    "keywordsUp": [
-      "Integration",
-      "Completion",
-      "Belonging"
-    ],
-    "keywordsRev": [
-      "Incompletion",
-      "Disconnection",
-      "Perfectionism"
-    ],
-    "upright": "The central figure moves within a wreath surrounded by four distinct beings. Recognize what your experiences have brought together, and allow yourself to celebrate the completion of a cycle.",
-    "reversed": "A cycle can be complete even when there are things you would do differently next time."
-  }
+ "major-08-strength": {
+  "context": "A woman holds a lion's jaws without strain, her broad hat curving like a sideways figure eight. Fortitude was one of the four classical virtues. Gentle pressure, held long, wins.",
+  "keywordsUp": [
+   "Courage",
+   "Compassion",
+   "Self-trust"
+  ],
+  "keywordsRev": [
+   "Suppression",
+   "Insecurity",
+   "Force"
+  ],
+  "upright": "She holds the lion's jaw without appearing to wrestle it into submission. Meet your own intensity with care and work with its energy rather than trying to destroy it.",
+  "reversed": "You don't have to overpower your emotions to show strength."
+ },
+ "major-12-hanged-man": {
+  "context": "A man hangs by one foot, calm. In Italy traitors were painted this way as public shame, yet here the face is peaceful. Look at the matter upside down before you move.",
+  "keywordsUp": [
+   "Pause",
+   "Perspective",
+   "Surrender"
+  ],
+  "keywordsRev": [
+   "Stalling",
+   "Resistance",
+   "Martyrdom"
+  ],
+  "upright": "He's suspended by one foot, and the familiar ground looks different from where he hangs. Let your usual way of seeing something rest while you explore another perspective.",
+  "reversed": "Sacrifice isn't necessarily meaningful if you're only waiting for someone else to make a decision."
+ },
+ "major-13-death": {
+  "context": "A skeleton mows heads and hands from the ground. Many old French packs left this card without a name; Wirth writes it plainly. Clear the field so something can grow.",
+  "keywordsUp": [
+   "Transformation",
+   "Ending",
+   "Release"
+  ],
+  "keywordsRev": [
+   "Resistance",
+   "Attachment",
+   "Stagnation"
+  ],
+  "upright": "The skeleton clears through vegetation and remnants of human life. Consider something that has run its course and what space you would gain by letting it go.",
+  "reversed": "An ending may be uncomfortable without being a mistake."
+ },
+ "major-14-temperance": {
+  "context": "A winged figure pours from one vessel to another. Mixing water into wine was a long-standing image of moderation. Blend slowly and taste as you go.",
+  "keywordsUp": [
+   "Balance",
+   "Integration",
+   "Moderation"
+  ],
+  "keywordsRev": [
+   "Excess",
+   "Imbalance",
+   "Impatience"
+  ],
+  "upright": "The liquid travels between two vessels rather than spilling away. Find a rhythm that allows your different needs and energies to work together.",
+  "reversed": "Balance isn't achieved by continually pouring everything you've got into one part of your life."
+ },
+ "major-15-devil": {
+  "context": "A horned figure stands over two bound ones, with the words for dissolve and bind on its arms, taken from Lévi's drawing of Baphomet. Notice what you keep tying yourself to.",
+  "keywordsUp": [
+   "Attachment",
+   "Desire",
+   "Awareness"
+  ],
+  "keywordsRev": [
+   "Release",
+   "Compulsion",
+   "Denial"
+  ],
+  "upright": "Two smaller beings are tethered below the large figure, while the lettering points toward opposing forces. Explore what holds your attention and decide whether that attachment still feels like a choice.",
+  "reversed": "You can begin loosening a habit without shaming yourself for having it."
+ },
+ "major-16-tower": {
+  "context": "Fire from heaven knocks the crown off a tower and two figures fall. The old French name, House of God, is a puzzle scholars still discuss. What was built on pride can be rebuilt on ground.",
+  "keywordsUp": [
+   "Disruption",
+   "Revelation",
+   "Rebuilding"
+  ],
+  "keywordsRev": [
+   "Resistance",
+   "Denial",
+   "Instability"
+  ],
+  "upright": "The top of the tower gives way while its inhabitants tumble, making the limits of even a solid structure plain. Decide what needs rebuilding and what doesn't deserve rebuilding at all.",
+  "reversed": "Holding together a structure that's no longer serving you can cost more energy than letting it change."
+ },
+ "major-17-star": {
+  "context": "A kneeling woman pours water onto land and into the pool beneath eight stars. One great star leads seven smaller ones. Give back freely and keep your eyes up.",
+  "keywordsUp": [
+   "Hope",
+   "Renewal",
+   "Generosity"
+  ],
+  "keywordsRev": [
+   "Discouragement",
+   "Depletion",
+   "Disconnection"
+  ],
+  "upright": "The figure pours into water and onto the land under an open sky. Nourish more than one part of your life, and notice the simple things that restore your energy.",
+  "reversed": "Give yourself permission to receive the care you so readily pour out."
+ },
+ "major-18-moon": {
+  "context": "Two towers, a dog and a wolf, and a crayfish crawling from a pool sit under a troubled moon. The tame and wild howl together. Walk carefully while shapes are unclear.",
+  "keywordsUp": [
+   "Uncertainty",
+   "Intuition",
+   "Imagination"
+  ],
+  "keywordsRev": [
+   "Anxiety",
+   "Projection",
+   "Confusion"
+  ],
+  "upright": "The animals react to the light while the crayfish emerges below them. Sit with the feelings coming to the surface, without assuming they tell you everything about the situation.",
+  "reversed": "When fear fills in the gaps, take time to distinguish what you sense from what you know."
+ },
+ "major-19-sun": {
+  "context": "Two young people stand before a low wall under a sun with a face. The wall marks a garden, safe and bounded. Enjoy the warmth with someone.",
+  "keywordsUp": [
+   "Joy",
+   "Clarity",
+   "Connection"
+  ],
+  "keywordsRev": [
+   "Comparison",
+   "Overexposure",
+   "Discouragement"
+  ],
+  "upright": "The two figures stand face to face in the sunlight. Make room for honest connection and let yourself enjoy what's going well, even if everything isn't perfect.",
+  "reversed": "You don't have to look happy every moment to be moving toward greater joy."
+ },
+ "major-20-judgement": {
+  "context": "An angel blows a trumpet and figures rise from a tomb, the Christian scene of the last day painted on many church walls. Answer the call that wakes you.",
+  "keywordsUp": [
+   "Awakening",
+   "Reflection",
+   "Renewal"
+  ],
+  "keywordsRev": [
+   "Self-judgment",
+   "Regret",
+   "Avoidance"
+  ],
+  "upright": "The figures emerge in response to a call from above, as though something has finally caught their full attention. What part of your life calls for a new response rather than another round of self-criticism?",
+  "reversed": "An honest review can lead to change without becoming a trial of your worth."
+ },
+ "major-21-world": {
+  "context": "A dancer stands in a wreath ringed by angel, eagle, lion and bull, the four signs Christian art gave to the gospel writers. The circuit is complete. Take your bow, then start again.",
+  "keywordsUp": [
+   "Integration",
+   "Completion",
+   "Belonging"
+  ],
+  "keywordsRev": [
+   "Incompletion",
+   "Disconnection",
+   "Perfectionism"
+  ],
+  "upright": "The central figure moves within a wreath surrounded by four distinct beings. Recognize what your experiences have brought together, and allow yourself to celebrate the completion of a cycle.",
+  "reversed": "A cycle can be complete even when there are things you would do differently next time."
+ }
 }

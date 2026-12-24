@@ -27,7 +27,7 @@
 ## Open
 - Limit is 10 draws a week per premium deck (Matthew 12-24). Art/vintage decks may leave the free tier; lock nothing until buying + restore work. Hold new decks on dev. Checkout offered, awaiting his yes.
 
-- 12-24 overnight (dev only): I Ching, Urania's Mirror and Cary-Yale decks; 7 older backs redrawn; stories rewritten for Cloisters, Haeckel, Hofamterspiel, Mantegna, Game of Hope, Caraglio, Egyptian. Still old style: Etteillas, Minchiate, Sola Busca, Marseille, RWS, Papus, Wirth, Besancon. All new text/backs need Matthew's read.
+- 12-24 overnight (dev only): I Ching, Urania's Mirror and Cary-Yale decks; 7 older backs redrawn; stories rewritten for Cloisters, Haeckel, Hofamterspiel, Mantegna, Game of Hope, Caraglio, Egyptian, Wirth, Papus, Besancon. Still old style: Etteillas, Minchiate, Sola Busca, Marseille, RWS. All new text/backs need Matthew's read.
 - Egyptian: ~90 more plates on Commons (rawpixel) are tagged CC BY-SA 4.0; not imported, needs Matthew's call.
 - I Ching coin casting on the table is not built (UX: needs Matthew).
 

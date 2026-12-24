@@ -1,167 +1,167 @@
 {
-  "major-01-magician": {
-    "context": "Papus's 1909 Magician pairs Aleph with the idea of a first principle and includes an infinity sign above the Egyptian-styled figure, presenting tarot as a system of correspondences.",
-    "keywordsUp": [
-      "Intention",
-      "Potential",
-      "Skill"
-    ],
-    "keywordsRev": [
-      "Distraction",
-      "Doubt",
-      "Manipulation"
-    ],
-    "upright": "The figure stands at a table with tools, and the loop above suggests energy without a simple ending. Choose what you'll do with the resources you've got, then give your intention a practical direction.",
-    "reversed": "A lot of potential can remain untapped if you never choose where to put it."
-  },
-  "major-02-high-priestess": {
-    "context": "Papus prints the Moon beside the Papess and relates her to divine substance, air and motherhood in his own early twentieth-century esoteric system.",
-    "keywordsUp": [
-      "Intuition",
-      "Receptivity",
-      "Learning"
-    ],
-    "keywordsRev": [
-      "Assumption",
-      "Secrecy",
-      "Disconnection"
-    ],
-    "upright": "The seated figure rests with a book beneath a lunar headdress. Give yourself time to reflect and listen before deciding what the information in front of you means.",
-    "reversed": "A feeling can be a useful starting point without having to be the final answer."
-  },
-  "major-03-empress": {
-    "context": "Venus and a triangle accompany the winged Empress; Papus explicitly associates the image with generation and natural divine power.",
-    "keywordsUp": [
-      "Creation",
-      "Nurture",
-      "Growth"
-    ],
-    "keywordsRev": [
-      "Depletion",
-      "Neglect",
-      "Overgiving"
-    ],
-    "upright": "The Empress carries a shield and wand beneath her crown of stars. Give your creative energy protection and a place to grow, whether that's a relationship, a project or your own practice.",
-    "reversed": "You may need to care for yourself as deliberately as you care for the things you're creating."
-  },
-  "major-04-emperor": {
-    "context": "The square and Jupiter glyph appear beside the Egyptian-styled ruler; Papus links his fourth trump to form, authority and protection.",
-    "keywordsUp": [
-      "Structure",
-      "Authority",
-      "Protection"
-    ],
-    "keywordsRev": [
-      "Rigidity",
-      "Control",
-      "Pressure"
-    ],
-    "upright": "The ruler stands with a staff beside a throne-like seat, suggesting both action and a foundation. Make choices that help you feel supported without needing to control every outcome.",
-    "reversed": "If a rule exists only because it's always been there, you can question it."
-  },
-  "major-05-hierophant": {
-    "context": "Papus pairs the Pope with Aries and a five-pointed star, and groups the image with religion and the occult concept of universal magnetism.",
-    "keywordsUp": [
-      "Guidance",
-      "Tradition",
-      "Connection"
-    ],
-    "keywordsRev": [
-      "Dogma",
-      "Conformity",
-      "Disillusionment"
-    ],
-    "upright": "The kneeling figure approaches a seated teacher, an invitation to consider where you look for spiritual guidance. Decide which teachings support your own understanding rather than treating authority as an answer in itself.",
-    "reversed": "You can respect a teacher without adopting every belief they hold."
-  },
-  "major-06-lovers": {
-    "context": "The six-pointed star and Taurus glyph accompany the choosing figure; the text includes both creation and liberty, making freedom part of Papus's interpretation.",
-    "keywordsUp": [
-      "Choice",
-      "Desire",
-      "Freedom"
-    ],
-    "keywordsRev": [
-      "Indecision",
-      "Pressure",
-      "Conflict"
-    ],
-    "upright": "A central person stands between two others beneath a winged archer. Give yourself permission to choose what feels aligned with your values, not simply what others expect of you.",
-    "reversed": "Check whether a choice is really yours before saying yes."
-  },
-  "major-07-chariot": {
-    "context": "Papus assigns Gemini to the seventh trump and uses two contrasting sphinxes under a canopy, continuing a French occult tradition of Egyptian-styled chariots.",
-    "keywordsUp": [
-      "Direction",
-      "Integration",
-      "Will"
-    ],
-    "keywordsRev": [
-      "Division",
-      "Haste",
-      "Control"
-    ],
-    "upright": "Different creatures stand before one chariot, while the crowned figure holds a staff above them. Your competing impulses can have different voices and still work toward a shared goal.",
-    "reversed": "Trying to force everything into alignment may be creating the very resistance you're feeling."
-  },
-  "major-11-justice": {
-    "context": "Justice is VIII in Papus, with Cancer beside the image and captions about equilibrium and distribution rather than the widely used later Libra association.",
-    "keywordsUp": [
-      "Balance",
-      "Fairness",
-      "Accountability"
-    ],
-    "keywordsRev": [
-      "Bias",
-      "Avoidance",
-      "Unfairness"
-    ],
-    "upright": "The seated figure holds scales and a blade in separate hands. Weigh the situation honestly and then choose a response that takes both your needs and others' into account.",
-    "reversed": "A fair decision may require looking again at what you've left out of the calculation."
-  },
-  "major-09-hermit": {
-    "context": "Papus places Leo beside his Hermit and labels the ninth trump with initiation, prudence and protective spirits, an unusual combination for readers accustomed to later correspondences.",
-    "keywordsUp": [
-      "Reflection",
-      "Guidance",
-      "Prudence"
-    ],
-    "keywordsRev": [
-      "Isolation",
-      "Hesitation",
-      "Withdrawal"
-    ],
-    "upright": "The cloaked traveler keeps the light close rather than illuminating the whole landscape. You can trust yourself to move thoughtfully with the understanding available to you now.",
-    "reversed": "Quiet is useful, but hiding from a decision can leave you circling the same question."
-  },
-  "major-10-wheel-of-fortune": {
-    "context": "The Virgo glyph stands beside an Egyptian-styled wheel with two entwined forms beneath; Papus links the card to order and fortune.",
-    "keywordsUp": [
-      "Cycles",
-      "Adjustment",
-      "Opportunity"
-    ],
-    "keywordsRev": [
-      "Resistance",
-      "Repetition",
-      "Instability"
-    ],
-    "upright": "The figures travel around a wheel supported by its central axis. Pay attention to which parts of a changing situation you can influence and which parts need room to turn.",
-    "reversed": "You can't keep a wheel steady by hanging onto the same spoke forever."
-  },
-  "major-08-strength": {
-    "context": "Papus numbers Strength XI and pairs it with Mars, explicitly distinguishing spiritual, moral and human strength in his printed captions.",
-    "keywordsUp": [
-      "Courage",
-      "Compassion",
-      "Resolve"
-    ],
-    "keywordsRev": [
-      "Force",
-      "Suppression",
-      "Self-doubt"
-    ],
-    "upright": "The woman engages directly with the lion beneath the infinity sign. Work with your intense energy rather than treating every strong feeling as something to overpower.",
-    "reversed": "Pushing harder isn't the only way to demonstrate strength."
-  }
+ "major-01-magician": {
+  "context": "Papus, the pen name of Gérard Encausse, a Paris doctor and occultist, published this tarot for fortune telling in 1909. His Magician stands in Egyptian dress under the sign of endlessness. Start from your first principle.",
+  "keywordsUp": [
+   "Intention",
+   "Potential",
+   "Skill"
+  ],
+  "keywordsRev": [
+   "Distraction",
+   "Doubt",
+   "Manipulation"
+  ],
+  "upright": "The figure stands at a table with tools, and the loop above suggests energy without a simple ending. Choose what you'll do with the resources you've got, then give your intention a practical direction.",
+  "reversed": "A lot of potential can remain untapped if you never choose where to put it."
+ },
+ "major-02-high-priestess": {
+  "context": "A seated priestess appears with a moon beside her. French occultists of the time believed tarot came from Egypt, an idea history does not support, so Papus dressed his figures that way. Listen inward before you speak.",
+  "keywordsUp": [
+   "Intuition",
+   "Receptivity",
+   "Learning"
+  ],
+  "keywordsRev": [
+   "Assumption",
+   "Secrecy",
+   "Disconnection"
+  ],
+  "upright": "The seated figure rests with a book beneath a lunar headdress. Give yourself time to reflect and listen before deciding what the information in front of you means.",
+  "reversed": "A feeling can be a useful starting point without having to be the final answer."
+ },
+ "major-03-empress": {
+  "context": "A winged queen sits with the sign of Venus and a triangle. Three points make the first enclosed shape, which suited a card about bringing forth. Let something be born from two.",
+  "keywordsUp": [
+   "Creation",
+   "Nurture",
+   "Growth"
+  ],
+  "keywordsRev": [
+   "Depletion",
+   "Neglect",
+   "Overgiving"
+  ],
+  "upright": "The Empress carries a shield and wand beneath her crown of stars. Give your creative energy protection and a place to grow, whether that's a relationship, a project or your own practice.",
+  "reversed": "You may need to care for yourself as deliberately as you care for the things you're creating."
+ },
+ "major-04-emperor": {
+  "context": "A ruler sits beside a square and the sign of Jupiter. Four sides and four directions made the square an old emblem of solid ground. Build the base before the tower.",
+  "keywordsUp": [
+   "Structure",
+   "Authority",
+   "Protection"
+  ],
+  "keywordsRev": [
+   "Rigidity",
+   "Control",
+   "Pressure"
+  ],
+  "upright": "The ruler stands with a staff beside a throne-like seat, suggesting both action and a foundation. Make choices that help you feel supported without needing to control every outcome.",
+  "reversed": "If a rule exists only because it's always been there, you can question it."
+ },
+ "major-05-hierophant": {
+  "context": "A teacher sits with a five-pointed star nearby. Occultists read that star as the human being, head and four limbs. Ask what guidance serves the whole person.",
+  "keywordsUp": [
+   "Guidance",
+   "Tradition",
+   "Connection"
+  ],
+  "keywordsRev": [
+   "Dogma",
+   "Conformity",
+   "Disillusionment"
+  ],
+  "upright": "The kneeling figure approaches a seated teacher, an invitation to consider where you look for spiritual guidance. Decide which teachings support your own understanding rather than treating authority as an answer in itself.",
+  "reversed": "You can respect a teacher without adopting every belief they hold."
+ },
+ "major-06-lovers": {
+  "context": "A figure stands at a choice, with a six-pointed star of two interlocked triangles. Papus linked the card with liberty as well as love. You are free to choose, so choose.",
+  "keywordsUp": [
+   "Choice",
+   "Desire",
+   "Freedom"
+  ],
+  "keywordsRev": [
+   "Indecision",
+   "Pressure",
+   "Conflict"
+  ],
+  "upright": "A central person stands between two others beneath a winged archer. Give yourself permission to choose what feels aligned with your values, not simply what others expect of you.",
+  "reversed": "Check whether a choice is really yours before saying yes."
+ },
+ "major-07-chariot": {
+  "context": "Two sphinxes, unlike in color, draw a canopied car. In Greek story the sphinx asked riddles and punished wrong answers. Solve the riddle that splits your team.",
+  "keywordsUp": [
+   "Direction",
+   "Integration",
+   "Will"
+  ],
+  "keywordsRev": [
+   "Division",
+   "Haste",
+   "Control"
+  ],
+  "upright": "Different creatures stand before one chariot, while the crowned figure holds a staff above them. Your competing impulses can have different voices and still work toward a shared goal.",
+  "reversed": "Trying to force everything into alignment may be creating the very resistance you're feeling."
+ },
+ "major-11-justice": {
+  "context": "Justice holds the balance, numbered eight. Egyptians pictured the dead person's heart weighed against the feather of truth. Make sure your scale starts level.",
+  "keywordsUp": [
+   "Balance",
+   "Fairness",
+   "Accountability"
+  ],
+  "keywordsRev": [
+   "Bias",
+   "Avoidance",
+   "Unfairness"
+  ],
+  "upright": "The seated figure holds scales and a blade in separate hands. Weigh the situation honestly and then choose a response that takes both your needs and others' into account.",
+  "reversed": "A fair decision may require looking again at what you've left out of the calculation."
+ },
+ "major-09-hermit": {
+  "context": "An old seeker carries a light. Papus printed prudence and initiation around him, initiation meaning being admitted to deeper teaching. Go patiently into the next room of what you know.",
+  "keywordsUp": [
+   "Reflection",
+   "Guidance",
+   "Prudence"
+  ],
+  "keywordsRev": [
+   "Isolation",
+   "Hesitation",
+   "Withdrawal"
+  ],
+  "upright": "The cloaked traveler keeps the light close rather than illuminating the whole landscape. You can trust yourself to move thoughtfully with the understanding available to you now.",
+  "reversed": "Quiet is useful, but hiding from a decision can leave you circling the same question."
+ },
+ "major-10-wheel-of-fortune": {
+  "context": "A wheel turns with entwined forms beneath and guardians about it. Papus ties it to order as well as fortune. Luck has a pattern if you watch long enough.",
+  "keywordsUp": [
+   "Cycles",
+   "Adjustment",
+   "Opportunity"
+  ],
+  "keywordsRev": [
+   "Resistance",
+   "Repetition",
+   "Instability"
+  ],
+  "upright": "The figures travel around a wheel supported by its central axis. Pay attention to which parts of a changing situation you can influence and which parts need room to turn.",
+  "reversed": "You can't keep a wheel steady by hanging onto the same spoke forever."
+ },
+ "major-08-strength": {
+  "context": "A woman masters a lion, numbered eleven. His captions separate spiritual, moral and physical strength. Ask which of the three this needs.",
+  "keywordsUp": [
+   "Courage",
+   "Compassion",
+   "Resolve"
+  ],
+  "keywordsRev": [
+   "Force",
+   "Suppression",
+   "Self-doubt"
+  ],
+  "upright": "The woman engages directly with the lion beneath the infinity sign. Work with your intense energy rather than treating every strong feeling as something to overpower.",
+  "reversed": "Pushing harder isn't the only way to demonstrate strength."
+ }
 }

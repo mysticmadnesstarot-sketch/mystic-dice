@@ -1,167 +1,167 @@
 {
-  "major-00-fool": {
-    "context": "Wirth follows Lévi's alphabetic order by marking this unnumbered wanderer with Shin, the next-to-last Hebrew letter, rather than beginning with Aleph.",
-    "keywordsUp": [
-      "Freedom",
-      "Exploration",
-      "Trust"
-    ],
-    "keywordsRev": [
-      "Distraction",
-      "Recklessness",
-      "Drift"
-    ],
-    "upright": "The Fool has his little bundle and walking staff, but the animal at his leg is pulling his attention elsewhere. Explore your own path without overlooking what is happening right beside you.",
-    "reversed": "Freedom feels different when you're running from something instead of moving toward something."
-  },
-  "major-01-magician": {
-    "context": "Wirth starts Lévi's sequence with Aleph and the traditional street performer, turning a familiar Marseille trump into an image for occult study.",
-    "keywordsUp": [
-      "Skill",
-      "Intention",
-      "Agency"
-    ],
-    "keywordsRev": [
-      "Manipulation",
-      "Distraction",
-      "Doubt"
-    ],
-    "upright": "The performer has his tools on the table and a wand ready in hand. Decide what you'd like to create with the energy and skills you already possess.",
-    "reversed": "You've got tools at your disposal; check whether you're using them or just talking about what they could do."
-  },
-  "major-02-high-priestess": {
-    "context": "The Papess keeps her book and priestly headdress, but Wirth's Hebrew letter Bet places this inherited figure within his nineteenth-century esoteric alphabet.",
-    "keywordsUp": [
-      "Intuition",
-      "Reflection",
-      "Knowledge"
-    ],
-    "keywordsRev": [
-      "Secrecy",
-      "Assumption",
-      "Disconnection"
-    ],
-    "upright": "A veil separates the seated figure from what's behind her, while the book gives her something concrete to consider. Take time to listen to your intuition, and balance it with what you know.",
-    "reversed": "Not everything hidden is meaningful, so allow yourself to ask questions rather than invent an answer."
-  },
-  "major-03-empress": {
-    "context": "Wirth adds wings and a crown of stars to the Empress, recalling the celestial woman of Christian visionary imagery rather than a purely earthly ruler.",
-    "keywordsUp": [
-      "Creativity",
-      "Care",
-      "Growth"
-    ],
-    "keywordsRev": [
-      "Depletion",
-      "Overgiving",
-      "Neglect"
-    ],
-    "upright": "The Empress holds both a shield and a scepter beneath her crown of stars. Give your creative energy the support and protection it needs, and don't forget to include yourself in that care.",
-    "reversed": "Being nurturing doesn't mean being available every minute of the day."
-  },
-  "major-04-emperor": {
-    "context": "The Emperor's orb, scepter and eagle shield are established signs of earthly sovereignty in European art; Wirth retains them alongside Dalet.",
-    "keywordsUp": [
-      "Structure",
-      "Leadership",
-      "Stability"
-    ],
-    "keywordsRev": [
-      "Control",
-      "Rigidity",
-      "Oppression"
-    ],
-    "upright": "The Emperor sits with the symbols of authority, but his posture is not rigid. Decide what structure supports your life without trying to dictate everyone else's choices.",
-    "reversed": "Rules are helpful when they're serving a purpose, not when they become a substitute for listening."
-  },
-  "major-05-hierophant": {
-    "context": "Wirth preserves the medieval Pope with a triple-barred cross and two attendants; his placement in Lévi's alphabet links inherited religious imagery with esoteric instruction.",
-    "keywordsUp": [
-      "Teaching",
-      "Tradition",
-      "Community"
-    ],
-    "keywordsRev": [
-      "Dogma",
-      "Conformity",
-      "Rebellion"
-    ],
-    "upright": "Two people receive a blessing from a figure in authority. Consider which teachers, rituals, and communities nourish your practice, and remember that you decide what to keep.",
-    "reversed": "A tradition doesn't become right for you simply because someone important told you to follow it."
-  },
-  "major-06-lovers": {
-    "context": "The third figure and winged archer preserve the older European motif of a person between competing attractions, rather than the later image of a solitary couple beneath an angel.",
-    "keywordsUp": [
-      "Choice",
-      "Desire",
-      "Alignment"
-    ],
-    "keywordsRev": [
-      "Indecision",
-      "Pressure",
-      "Misalignment"
-    ],
-    "upright": "The person stands between two figures while an arrow waits overhead. What would you choose if you could set aside the pressure to please everyone else?",
-    "reversed": "Don't mistake someone else's preference for your own heart's intention."
-  },
-  "major-07-chariot": {
-    "context": "The contrasting sphinxes exemplify Wirth's esoteric reworking of the old horse-drawn chariot; the starry canopy gives the scene a celestial dimension.",
-    "keywordsUp": [
-      "Direction",
-      "Will",
-      "Integration"
-    ],
-    "keywordsRev": [
-      "Division",
-      "Control",
-      "Haste"
-    ],
-    "upright": "Two creatures share one vehicle beneath the stars. Instead of trying to erase your competing impulses, give them a direction you can move toward together.",
-    "reversed": "You can change direction without losing the progress you've already made."
-  },
-  "major-11-justice": {
-    "context": "Wirth retains Justice at VIII, the Marseille ordering; the sword and scales are inherited attributes of the European personification of Justice.",
-    "keywordsUp": [
-      "Fairness",
-      "Accountability",
-      "Balance"
-    ],
-    "keywordsRev": [
-      "Bias",
-      "Avoidance",
-      "Rigidity"
-    ],
-    "upright": "The sword and scales offer two different tasks: weigh what's happening, then decide. Consider consequences fairly, including the impact your choices have on yourself.",
-    "reversed": "If the scales seem off, look for an assumption you've been treating as a fact."
-  },
-  "major-09-hermit": {
-    "context": "The lantern and staff are familiar attributes of the wandering Hermit, while Wirth adds the small serpent near his feet to the composition.",
-    "keywordsUp": [
-      "Wisdom",
-      "Solitude",
-      "Discernment"
-    ],
-    "keywordsRev": [
-      "Isolation",
-      "Withdrawal",
-      "Confusion"
-    ],
-    "upright": "The lantern lights a small space rather than the whole world, and the staff helps the Hermit continue. Give yourself enough quiet to discover the next step without demanding a complete map.",
-    "reversed": "Time alone should bring you closer to yourself, not make you afraid to reach out."
-  },
-  "major-10-wheel-of-fortune": {
-    "context": "Wirth replaces traditional Marseille wheel creatures with the sphinx and ascending and descending beings drawn from Lévi's interpretation of Egyptian-styled occult symbolism.",
-    "keywordsUp": [
-      "Cycles",
-      "Change",
-      "Adaptability"
-    ],
-    "keywordsRev": [
-      "Resistance",
-      "Disruption",
-      "Repetition"
-    ],
-    "upright": "The beings rise and fall around a shared wheel, with a sphinx at the top. Notice the pattern you're in and decide where your choices can influence what happens next.",
-    "reversed": "Not everything changes on your schedule, but you can still change how you respond."
-  }
+ "major-00-fool": {
+  "context": "A wanderer goes on while an animal snaps at him. Oswald Wirth, a Swiss artist in Paris, redrew the trumps in 1889 under the occultist Stanislas de Guaita, and gave the Fool the Hebrew letter Shin, near the alphabet's end. Keep walking, and notice what is tugging.",
+  "keywordsUp": [
+   "Freedom",
+   "Exploration",
+   "Trust"
+  ],
+  "keywordsRev": [
+   "Distraction",
+   "Recklessness",
+   "Drift"
+  ],
+  "upright": "The Fool has his little bundle and walking staff, but the animal at his leg is pulling his attention elsewhere. Explore your own path without overlooking what is happening right beside you.",
+  "reversed": "Freedom feels different when you're running from something instead of moving toward something."
+ },
+ "major-01-magician": {
+  "context": "A street performer stands at his table of cups, coins and blade. Wirth gave him Aleph, the first Hebrew letter, following the French writer Éliphas Lévi, who tied the trumps to the alphabet. Lay out your tools and begin.",
+  "keywordsUp": [
+   "Skill",
+   "Intention",
+   "Agency"
+  ],
+  "keywordsRev": [
+   "Manipulation",
+   "Distraction",
+   "Doubt"
+  ],
+  "upright": "The performer has his tools on the table and a wand ready in hand. Decide what you'd like to create with the energy and skills you already possess.",
+  "reversed": "You've got tools at your disposal; check whether you're using them or just talking about what they could do."
+ },
+ "major-02-high-priestess": {
+  "context": "A crowned woman holds an open book and keys. Old packs called her the Papess, a female pope who never officially existed, though legend told of a Pope Joan. Some knowledge is kept quietly until asked for.",
+  "keywordsUp": [
+   "Intuition",
+   "Reflection",
+   "Knowledge"
+  ],
+  "keywordsRev": [
+   "Secrecy",
+   "Assumption",
+   "Disconnection"
+  ],
+  "upright": "A veil separates the seated figure from what's behind her, while the book gives her something concrete to consider. Take time to listen to your intuition, and balance it with what you know.",
+  "reversed": "Not everything hidden is meaningful, so allow yourself to ask questions rather than invent an answer."
+ },
+ "major-03-empress": {
+  "context": "Winged and crowned with stars, the Empress recalls the woman in the Book of Revelation clothed with the sun. Wirth wanted an ideal as much as a queen. Let what you nurture rise above the everyday.",
+  "keywordsUp": [
+   "Creativity",
+   "Care",
+   "Growth"
+  ],
+  "keywordsRev": [
+   "Depletion",
+   "Overgiving",
+   "Neglect"
+  ],
+  "upright": "The Empress holds both a shield and a scepter beneath her crown of stars. Give your creative energy the support and protection it needs, and don't forget to include yourself in that care.",
+  "reversed": "Being nurturing doesn't mean being available every minute of the day."
+ },
+ "major-04-emperor": {
+  "context": "He sits with orb, sceptre and eagle shield. The crossed legs of this figure are an old sign of a judge or ruler at ease in his seat. Set the frame and then let it hold.",
+  "keywordsUp": [
+   "Structure",
+   "Leadership",
+   "Stability"
+  ],
+  "keywordsRev": [
+   "Control",
+   "Rigidity",
+   "Oppression"
+  ],
+  "upright": "The Emperor sits with the symbols of authority, but his posture is not rigid. Decide what structure supports your life without trying to dictate everyone else's choices.",
+  "reversed": "Rules are helpful when they're serving a purpose, not when they become a substitute for listening."
+ },
+ "major-05-hierophant": {
+  "context": "A pope with a triple cross blesses two kneeling figures. Wirth's term for him, like Lévi's, points to the hierophant, the priest who revealed the mysteries in ancient Greece. Teach, or find your teacher.",
+  "keywordsUp": [
+   "Teaching",
+   "Tradition",
+   "Community"
+  ],
+  "keywordsRev": [
+   "Dogma",
+   "Conformity",
+   "Rebellion"
+  ],
+  "upright": "Two people receive a blessing from a figure in authority. Consider which teachers, rituals, and communities nourish your practice, and remember that you decide what to keep.",
+  "reversed": "A tradition doesn't become right for you simply because someone important told you to follow it."
+ },
+ "major-06-lovers": {
+  "context": "A young man stands between two women while an archer takes aim above. It echoes the old story of Hercules choosing between Virtue and Pleasure. Choose the road, not just the face.",
+  "keywordsUp": [
+   "Choice",
+   "Desire",
+   "Alignment"
+  ],
+  "keywordsRev": [
+   "Indecision",
+   "Pressure",
+   "Misalignment"
+  ],
+  "upright": "The person stands between two figures while an arrow waits overhead. What would you choose if you could set aside the pressure to please everyone else?",
+  "reversed": "Don't mistake someone else's preference for your own heart's intention."
+ },
+ "major-07-chariot": {
+  "context": "A crowned driver rides behind two sphinxes that pull in different directions, one dark and one light. The sphinxes are Lévi's idea, replacing horses. Hold both forces to one course.",
+  "keywordsUp": [
+   "Direction",
+   "Will",
+   "Integration"
+  ],
+  "keywordsRev": [
+   "Division",
+   "Control",
+   "Haste"
+  ],
+  "upright": "Two creatures share one vehicle beneath the stars. Instead of trying to erase your competing impulses, give them a direction you can move toward together.",
+  "reversed": "You can change direction without losing the progress you've already made."
+ },
+ "major-11-justice": {
+  "context": "Justice sits with sword and scales, numbered eight as in the French packs. Later English decks swapped her with Strength to suit their astrology. Weigh first, then cut.",
+  "keywordsUp": [
+   "Fairness",
+   "Accountability",
+   "Balance"
+  ],
+  "keywordsRev": [
+   "Bias",
+   "Avoidance",
+   "Rigidity"
+  ],
+  "upright": "The sword and scales offer two different tasks: weigh what's happening, then decide. Consider consequences fairly, including the impact your choices have on yourself.",
+  "reversed": "If the scales seem off, look for an assumption you've been treating as a fact."
+ },
+ "major-09-hermit": {
+  "context": "An old man lifts a lantern, partly shaded by his cloak, with a serpent near his feet. Early packs often showed him with an hourglass, a sign of time. Go slowly and shine only where you step.",
+  "keywordsUp": [
+   "Wisdom",
+   "Solitude",
+   "Discernment"
+  ],
+  "keywordsRev": [
+   "Isolation",
+   "Withdrawal",
+   "Confusion"
+  ],
+  "upright": "The lantern lights a small space rather than the whole world, and the staff helps the Hermit continue. Give yourself enough quiet to discover the next step without demanding a complete map.",
+  "reversed": "Time alone should bring you closer to yourself, not make you afraid to reach out."
+ },
+ "major-10-wheel-of-fortune": {
+  "context": "A sphinx sits atop a turning wheel as one creature rises and another falls. Medieval art showed Fortune spinning kings up and down. Stay near the hub when things turn.",
+  "keywordsUp": [
+   "Cycles",
+   "Change",
+   "Adaptability"
+  ],
+  "keywordsRev": [
+   "Resistance",
+   "Disruption",
+   "Repetition"
+  ],
+  "upright": "The beings rise and fall around a shared wheel, with a sphinx at the top. Notice the pattern you're in and decide where your choices can influence what happens next.",
+  "reversed": "Not everything changes on your schedule, but you can still change how you respond."
+ }
 }
