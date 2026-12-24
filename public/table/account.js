@@ -86,6 +86,9 @@ export function initAccount(items) {
     run(async () => { await api({ action: 'delete' }); email = null; await refresh(); say('Account deleted.'); });
   });
   window.addEventListener('mm:recents', () => { clearTimeout(timer); timer = setTimeout(save, 1500); });
+  // Held back from the live site until Google sign-in is published and emailed codes are tested
+  // (Matthew, 12-24). Dev and local copies still show it. To release: delete this check.
+  if (!/^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(location.hostname)) return;
   // The row stays hidden wherever the server side isn't set up (or offline).
   api().then((account) => {
     codes = Boolean(account.ready);
