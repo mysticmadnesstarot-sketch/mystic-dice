@@ -345,7 +345,7 @@ export class TableDrawerController {
         daily.append(makeLabel('Daily pull'), this._dayCardSlot(rows.featured, pxPerMm));
         const spot = document.createElement('div');
         spot.className = 'drawer-today-featured';
-        spot.append(makeLabel('Today’s featured'), this._featuredShelf(rows.featured, makeTile(rows.featured, SHOWCASE), pxPerMm));
+        spot.append(makeLabel('Today’s featured deck'), this._featuredShelf(rows.featured, makeTile(rows.featured, SHOWCASE), pxPerMm));
         grid.append(daily, spot);
         rowHome = document.createElement('div');
         rowHome.className = 'drawer-today-recent';
