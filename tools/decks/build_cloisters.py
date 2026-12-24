@@ -61,7 +61,7 @@ def main(src):
     manifest = dict(schemaVersion=1, id=DID, name='The Cloisters Playing Cards', subtitle='South Netherlandish · c. 1475 · 52 cards',
                     creator='Unknown, South Netherlandish workshop', description='A 15th-century hunting deck: collars, horns, nooses and tethers.',
                     cardCount=52, dimensionsMm=dict(width=70, height=132, thickness=.5), edgeColor='#d9c7a3', artworkLicense=RIGHTS, credit=CREDIT,
-                    back=dict(image='back-art.webp', rights='Original MMTC design, not an archival back'),
+                    back=dict(image='back-v3.webp', rights='Original MMTC design, not an archival back'),
                     about=dict(byline='South Netherlandish · c. 1475-80', history=[
                         'These 52 oval cards, now at The Met Cloisters, are regarded as the oldest complete deck of ordinary playing cards known. Their four suits are pieces of hunting gear: dog collars, hunting horns, game nooses and dog tethers.',
                         'They were made as playing cards, not for divination. The readings here are contemporary reflection prompts built on each suit and rank. The original versos are blank; the patterned back is an MMTC design.']),
