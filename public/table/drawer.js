@@ -26,7 +26,7 @@ const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'hofamterspi
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
 export const CATEGORIES = [['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
 // How much larger than shelf scale the two showcase pieces stand.
-const SHOWCASE = 1.3;
+const SHOWCASE = 1;
 export const categoryOf = item => item.kind !== 'deck' || item.pile ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
 
 const widthMm = item => (item.kind === 'deck' ? 70 : 160);
