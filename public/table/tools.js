@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=126';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=127';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -323,6 +323,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 90, height: 180, depth: 20 },
     thumbUrl: '/cards/decks/cary-yale/back-v1.webp',
     edgeColor: '#7a5a1c',
+    shopId: null,
+  },
+  {
+    id: 'iching',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'I Ching',
+    shortLabel: 'I Ching',
+    subtitle: 'China · 64 hexagrams',
+    dimensionsMm: { width: 70, height: 112, depth: 32 },
+    thumbUrl: '/cards/decks/iching/back-v1.webp',
+    edgeColor: '#1d2a44',
     shopId: null,
   },
   {

@@ -1,0 +1,1794 @@
+[
+ {
+  "id": "hex-01",
+  "name": "1. The Creative",
+  "title": "1. The Creative",
+  "suit": "major",
+  "n": 1,
+  "char": "乾",
+  "pinyin": "Qián",
+  "english": "The Creative",
+  "lines": "111111",
+  "upper": "Heaven",
+  "lower": "Heaven",
+  "meaning": {
+   "context": "Heaven doubled. Six unbroken lines, all yang, the bright and active side of things. The old line texts follow a dragon from hiding in the deep, to flying, to flying too high. Even great strength has its right moment.",
+   "keywordsUp": [
+    "strength",
+    "beginning",
+    "initiative"
+   ],
+   "keywordsRev": [
+    "overreach",
+    "haste",
+    "pride"
+   ],
+   "upright": "Act with steady strength and keep at it.",
+   "reversed": "Turned over, these lines read the same. Do not push past the point where your strength still helps."
+  }
+ },
+ {
+  "id": "hex-02",
+  "name": "2. The Receptive",
+  "title": "2. The Receptive",
+  "suit": "major",
+  "n": 2,
+  "char": "坤",
+  "pinyin": "Kūn",
+  "english": "The Receptive",
+  "lines": "000000",
+  "upper": "Earth",
+  "lower": "Earth",
+  "meaning": {
+   "context": "Earth doubled. Six broken lines, all yin, the yielding and supporting side. The ancient text praises a mare: she follows, yet covers great distances. Receiving is pictured as real work, the way earth carries everything.",
+   "keywordsUp": [
+    "support",
+    "patience",
+    "devotion"
+   ],
+   "keywordsRev": [
+    "passivity",
+    "doubt",
+    "dependence"
+   ],
+   "upright": "Support what is growing and let it lead for now.",
+   "reversed": "Turned over, these lines read the same. Notice where going along has become disappearing."
+  }
+ },
+ {
+  "id": "hex-03",
+  "name": "3. Difficulty at the Start",
+  "title": "3. Difficulty at the Start",
+  "suit": "major",
+  "n": 3,
+  "char": "屯",
+  "pinyin": "Zhūn",
+  "english": "Difficulty at the Start",
+  "lines": "100010",
+  "upper": "Water",
+  "lower": "Thunder",
+  "meaning": {
+   "context": "Water over Thunder. The character shows a sprout pushing through hard ground. Thunder stirs below while water gathers above, like a storm not yet broken. The counsel is to find helpers before charging ahead.",
+   "keywordsUp": [
+    "birth",
+    "struggle",
+    "helpers"
+   ],
+   "keywordsRev": [
+    "confusion",
+    "rushing",
+    "isolation"
+   ],
+   "upright": "A hard start is still a start. Ask for help.",
+   "reversed": "Turned over, the lines make hexagram 4, Youthful Folly. Stop forcing it alone and sort out one knot first."
+  }
+ },
+ {
+  "id": "hex-04",
+  "name": "4. Youthful Folly",
+  "title": "4. Youthful Folly",
+  "suit": "major",
+  "n": 4,
+  "char": "蒙",
+  "pinyin": "Méng",
+  "english": "Youthful Folly",
+  "lines": "010001",
+  "upper": "Mountain",
+  "lower": "Water",
+  "meaning": {
+   "context": "Mountain over Water. A spring wells up at the foot of a mountain and does not yet know where to run. The text speaks of a student who must come to the teacher, and who should not ask the same thing again and again.",
+   "keywordsUp": [
+    "learning",
+    "humility",
+    "guidance"
+   ],
+   "keywordsRev": [
+    "stubbornness",
+    "carelessness",
+    "pretending"
+   ],
+   "upright": "Admit what you do not know and learn it properly.",
+   "reversed": "Turned over, the lines make hexagram 3, Difficulty at the Start. Asking again until you like the answer teaches nothing."
+  }
+ },
+ {
+  "id": "hex-05",
+  "name": "5. Waiting",
+  "title": "5. Waiting",
+  "suit": "major",
+  "n": 5,
+  "char": "需",
+  "pinyin": "Xū",
+  "english": "Waiting",
+  "lines": "111010",
+  "upper": "Water",
+  "lower": "Heaven",
+  "meaning": {
+   "context": "Water over Heaven. Clouds stand high in the sky and the rain has not fallen yet. Nothing below can hurry it. The old advice is surprisingly homely: eat, drink and be of good cheer while you wait.",
+   "keywordsUp": [
+    "patience",
+    "timing",
+    "trust"
+   ],
+   "keywordsRev": [
+    "restlessness",
+    "worry",
+    "forcing"
+   ],
+   "upright": "Wait well. Feed yourself while conditions ripen.",
+   "reversed": "Turned over, the lines make hexagram 6, Conflict. Anxious pacing will not bring the rain sooner."
+  }
+ },
+ {
+  "id": "hex-06",
+  "name": "6. Conflict",
+  "title": "6. Conflict",
+  "suit": "major",
+  "n": 6,
+  "char": "訟",
+  "pinyin": "Sòng",
+  "english": "Conflict",
+  "lines": "010111",
+  "upper": "Heaven",
+  "lower": "Water",
+  "meaning": {
+   "context": "Heaven over Water. Heaven rises while water sinks, so the two halves pull apart. The text advises stopping halfway and seeking a great person to judge fairly. Winning every point may cost more than the quarrel is worth.",
+   "keywordsUp": [
+    "dispute",
+    "caution",
+    "mediation"
+   ],
+   "keywordsRev": [
+    "escalation",
+    "grudge",
+    "exhaustion"
+   ],
+   "upright": "Settle it early with a fair third voice.",
+   "reversed": "Turned over, the lines make hexagram 5, Waiting. Let go of the need to have the last word."
+  }
+ },
+ {
+  "id": "hex-07",
+  "name": "7. The Army",
+  "title": "7. The Army",
+  "suit": "major",
+  "n": 7,
+  "char": "師",
+  "pinyin": "Shī",
+  "english": "The Army",
+  "lines": "010000",
+  "upper": "Earth",
+  "lower": "Water",
+  "meaning": {
+   "context": "Earth over Water. Water is stored inside the earth, as early farming states kept soldiers among the villagers until needed. The hexagram asks for a seasoned leader and a just cause. Numbers without discipline only make trouble.",
+   "keywordsUp": [
+    "discipline",
+    "leadership",
+    "organization"
+   ],
+   "keywordsRev": [
+    "disorder",
+    "force",
+    "weak command"
+   ],
+   "upright": "Organize your people and be clear who leads.",
+   "reversed": "Turned over, the lines make hexagram 8, Holding Together. Check that the fight is justified and the plan is real."
+  }
+ },
+ {
+  "id": "hex-08",
+  "name": "8. Holding Together",
+  "title": "8. Holding Together",
+  "suit": "major",
+  "n": 8,
+  "char": "比",
+  "pinyin": "Bǐ",
+  "english": "Holding Together",
+  "lines": "000010",
+  "upper": "Water",
+  "lower": "Earth",
+  "meaning": {
+   "context": "Water over Earth. Water lies on the earth and fills every hollow it touches. The image is of people gathering around a center they trust. The text warns that whoever arrives very late may miss the bond.",
+   "keywordsUp": [
+    "union",
+    "loyalty",
+    "belonging"
+   ],
+   "keywordsRev": [
+    "hesitation",
+    "cliques",
+    "distance"
+   ],
+   "upright": "Join sincerely, and make room for others.",
+   "reversed": "Turned over, the lines make hexagram 7, The Army. Ask whether you are holding back out of habit."
+  }
+ },
+ {
+  "id": "hex-09",
+  "name": "9. Small Taming",
+  "title": "9. Small Taming",
+  "suit": "major",
+  "n": 9,
+  "char": "小畜",
+  "pinyin": "Xiǎo Chù",
+  "english": "Small Taming",
+  "lines": "111011",
+  "upper": "Wind",
+  "lower": "Heaven",
+  "meaning": {
+   "context": "Wind over Heaven. A single broken line holds back five strong ones. The picture is wind gathering dense clouds that do not yet rain. Gentle influence can slow great force, but not stop it for long.",
+   "keywordsUp": [
+    "restraint",
+    "small gains",
+    "refinement"
+   ],
+   "keywordsRev": [
+    "frustration",
+    "friction",
+    "delay"
+   ],
+   "upright": "Make small improvements while the big thing waits.",
+   "reversed": "Turned over, the lines make hexagram 10, Treading. Do not strain against a delay that will pass."
+  }
+ },
+ {
+  "id": "hex-10",
+  "name": "10. Treading",
+  "title": "10. Treading",
+  "suit": "major",
+  "n": 10,
+  "char": "履",
+  "pinyin": "Lǚ",
+  "english": "Treading",
+  "lines": "110111",
+  "upper": "Heaven",
+  "lower": "Lake",
+  "meaning": {
+   "context": "Heaven over Lake. The text pictures someone stepping on a tiger's tail and not being bitten. Good manners are the protection here. Among unequal powers, careful conduct keeps the walker safe.",
+   "keywordsUp": [
+    "conduct",
+    "courtesy",
+    "care"
+   ],
+   "keywordsRev": [
+    "recklessness",
+    "rudeness",
+    "misstep"
+   ],
+   "upright": "Walk carefully and stay courteous.",
+   "reversed": "Turned over, the lines make hexagram 9, Small Taming. Look where you are stepping before someone bites."
+  }
+ },
+ {
+  "id": "hex-11",
+  "name": "11. Peace",
+  "title": "11. Peace",
+  "suit": "major",
+  "n": 11,
+  "char": "泰",
+  "pinyin": "Tài",
+  "english": "Peace",
+  "lines": "111000",
+  "upper": "Earth",
+  "lower": "Heaven",
+  "meaning": {
+   "context": "Earth over Heaven. Earth sits above heaven. Since earth sinks and heaven rises, the two meet and mingle. Traditional readers link it to the first month of spring, when the small departs and the great approaches.",
+   "keywordsUp": [
+    "harmony",
+    "flow",
+    "prosperity"
+   ],
+   "keywordsRev": [
+    "complacency",
+    "decline",
+    "imbalance"
+   ],
+   "upright": "Things connect well now. Use the season.",
+   "reversed": "Turned over, the lines make hexagram 12, Standstill. Tend what is good, because seasons turn."
+  }
+ },
+ {
+  "id": "hex-12",
+  "name": "12. Standstill",
+  "title": "12. Standstill",
+  "suit": "major",
+  "n": 12,
+  "char": "否",
+  "pinyin": "Pǐ",
+  "english": "Standstill",
+  "lines": "000111",
+  "upper": "Heaven",
+  "lower": "Earth",
+  "meaning": {
+   "context": "Heaven over Earth. Heaven above keeps rising and earth below keeps sinking, so they never meet. This is the mirror of Peace. The counsel is to keep your integrity quietly rather than chase rewards from a closed system.",
+   "keywordsUp": [
+    "blockage",
+    "withdrawal",
+    "integrity"
+   ],
+   "keywordsRev": [
+    "turning point",
+    "effort",
+    "reopening"
+   ],
+   "upright": "Do not force a closed door. Keep your values.",
+   "reversed": "Turned over, the lines make hexagram 11, Peace. The blockage is loosening, so move with care."
+  }
+ },
+ {
+  "id": "hex-13",
+  "name": "13. Fellowship",
+  "title": "13. Fellowship",
+  "suit": "major",
+  "n": 13,
+  "char": "同人",
+  "pinyin": "Tóng Rén",
+  "english": "Fellowship",
+  "lines": "101111",
+  "upper": "Heaven",
+  "lower": "Fire",
+  "meaning": {
+   "context": "Heaven over Fire. Fire climbs toward heaven, a beacon that people can gather around. The text places the fellowship out in the open field, not inside one family's gate. Shared purpose has to be shared in the open.",
+   "keywordsUp": [
+    "community",
+    "openness",
+    "common cause"
+   ],
+   "keywordsRev": [
+    "factions",
+    "secrecy",
+    "exclusion"
+   ],
+   "upright": "Work with others toward something plainly stated.",
+   "reversed": "Turned over, the lines make hexagram 14, Great Possession. A circle that shuts people out will not hold."
+  }
+ },
+ {
+  "id": "hex-14",
+  "name": "14. Great Possession",
+  "title": "14. Great Possession",
+  "suit": "major",
+  "n": 14,
+  "char": "大有",
+  "pinyin": "Dà Yǒu",
+  "english": "Great Possession",
+  "lines": "111101",
+  "upper": "Fire",
+  "lower": "Heaven",
+  "meaning": {
+   "context": "Fire over Heaven. Fire shines high in heaven and lights everything below. One yielding line, in the place of the ruler, holds five strong ones. Wealth here is kept by modesty, not by grip.",
+   "keywordsUp": [
+    "abundance",
+    "clarity",
+    "generosity"
+   ],
+   "keywordsRev": [
+    "waste",
+    "arrogance",
+    "hoarding"
+   ],
+   "upright": "You have much. Use it openly and well.",
+   "reversed": "Turned over, the lines make hexagram 13, Fellowship. Check whether having it has started to have you."
+  }
+ },
+ {
+  "id": "hex-15",
+  "name": "15. Modesty",
+  "title": "15. Modesty",
+  "suit": "major",
+  "n": 15,
+  "char": "謙",
+  "pinyin": "Qiān",
+  "english": "Modesty",
+  "lines": "001000",
+  "upper": "Earth",
+  "lower": "Mountain",
+  "meaning": {
+   "context": "Earth over Mountain. A mountain hides inside the earth, height that does not show off. It is famous as the one hexagram whose six line texts are all fairly favorable. Leveling is the image: take from the heap and give to the hollow.",
+   "keywordsUp": [
+    "humility",
+    "balance",
+    "fairness"
+   ],
+   "keywordsRev": [
+    "false modesty",
+    "self-erasure",
+    "boasting"
+   ],
+   "upright": "Do the work without announcing yourself.",
+   "reversed": "Turned over, the lines make hexagram 16, Enthusiasm. Humility is not making yourself smaller than true."
+  }
+ },
+ {
+  "id": "hex-16",
+  "name": "16. Enthusiasm",
+  "title": "16. Enthusiasm",
+  "suit": "major",
+  "n": 16,
+  "char": "豫",
+  "pinyin": "Yù",
+  "english": "Enthusiasm",
+  "lines": "000100",
+  "upper": "Thunder",
+  "lower": "Earth",
+  "meaning": {
+   "context": "Thunder over Earth. Thunder bursts out of the earth in spring. The commentary says ancient kings made music then, to honor what is high. Gladness can move a whole people, if it has a direction.",
+   "keywordsUp": [
+    "joy",
+    "momentum",
+    "readiness"
+   ],
+   "keywordsRev": [
+    "overconfidence",
+    "distraction",
+    "letdown"
+   ],
+   "upright": "Let your excitement gather others and begin.",
+   "reversed": "Turned over, the lines make hexagram 15, Modesty. Do not mistake the buzz for the plan."
+  }
+ },
+ {
+  "id": "hex-17",
+  "name": "17. Following",
+  "title": "17. Following",
+  "suit": "major",
+  "n": 17,
+  "char": "隨",
+  "pinyin": "Suí",
+  "english": "Following",
+  "lines": "100110",
+  "upper": "Lake",
+  "lower": "Thunder",
+  "meaning": {
+   "context": "Lake over Thunder. Thunder rests inside the lake. When evening comes, says the commentary, the sensible person goes indoors and rests. To lead well later, learn what the hour is asking now.",
+   "keywordsUp": [
+    "adapting",
+    "rest",
+    "willing service"
+   ],
+   "keywordsRev": [
+    "drifting",
+    "imitation",
+    "stale habit"
+   ],
+   "upright": "Go with the timing and be easy to work with.",
+   "reversed": "Turned over, the lines make hexagram 18, Repairing the Spoiled. Ask whether you chose this path or just drifted in."
+  }
+ },
+ {
+  "id": "hex-18",
+  "name": "18. Repairing the Spoiled",
+  "title": "18. Repairing the Spoiled",
+  "suit": "major",
+  "n": 18,
+  "char": "蠱",
+  "pinyin": "Gǔ",
+  "english": "Repairing the Spoiled",
+  "lines": "011001",
+  "upper": "Mountain",
+  "lower": "Wind",
+  "meaning": {
+   "context": "Mountain over Wind. The old character shows worms in a bowl, something left too long. The line texts speak of setting right what a father or mother let decay. Rot is not fate. It is a job.",
+   "keywordsUp": [
+    "repair",
+    "responsibility",
+    "renewal"
+   ],
+   "keywordsRev": [
+    "neglect",
+    "blame",
+    "avoidance"
+   ],
+   "upright": "Fix the old problem, patiently and in order.",
+   "reversed": "Turned over, the lines make hexagram 17, Following. Blaming who caused it will not clean the bowl."
+  }
+ },
+ {
+  "id": "hex-19",
+  "name": "19. Approach",
+  "title": "19. Approach",
+  "suit": "major",
+  "n": 19,
+  "char": "臨",
+  "pinyin": "Lín",
+  "english": "Approach",
+  "lines": "110000",
+  "upper": "Earth",
+  "lower": "Lake",
+  "meaning": {
+   "context": "Earth over Lake. Two strong lines are rising from below, and the high bank of earth looks down over the lake. It is a season of growing influence. The text also warns that by the eighth month the tide will turn.",
+   "keywordsUp": [
+    "arrival",
+    "opportunity",
+    "care"
+   ],
+   "keywordsRev": [
+    "neglect",
+    "short season",
+    "pressure"
+   ],
+   "upright": "Step closer and help while the door is open.",
+   "reversed": "Turned over, the lines make hexagram 20, Contemplation. This window will not stay open forever."
+  }
+ },
+ {
+  "id": "hex-20",
+  "name": "20. Contemplation",
+  "title": "20. Contemplation",
+  "suit": "major",
+  "n": 20,
+  "char": "觀",
+  "pinyin": "Guān",
+  "english": "Contemplation",
+  "lines": "000011",
+  "upper": "Wind",
+  "lower": "Earth",
+  "meaning": {
+   "context": "Wind over Earth. Wind travels over the earth and touches everything. The name can mean both looking and being looked at, like a tower that sees far and is seen from far. The opening line recalls the hush between washing and offering at a ritual.",
+   "keywordsUp": [
+    "observation",
+    "perspective",
+    "example"
+   ],
+   "keywordsRev": [
+    "shallow view",
+    "performance",
+    "judging"
+   ],
+   "upright": "Stand back and look at the whole before acting.",
+   "reversed": "Turned over, the lines make hexagram 19, Approach. Watch yourself as honestly as you watch others."
+  }
+ },
+ {
+  "id": "hex-21",
+  "name": "21. Biting Through",
+  "title": "21. Biting Through",
+  "suit": "major",
+  "n": 21,
+  "char": "噬嗑",
+  "pinyin": "Shì Kè",
+  "english": "Biting Through",
+  "lines": "100101",
+  "upper": "Fire",
+  "lower": "Thunder",
+  "meaning": {
+   "context": "Fire over Thunder. The shape looks like an open mouth with something stuck between the teeth. Thunder and lightning arrive together. The obstacle must be bitten through, and the texts connect this with fair, clear law.",
+   "keywordsUp": [
+    "decision",
+    "justice",
+    "clearing"
+   ],
+   "keywordsRev": [
+    "harshness",
+    "evasion",
+    "stuck"
+   ],
+   "upright": "Name the obstruction and deal with it firmly.",
+   "reversed": "Turned over, the lines make hexagram 22, Grace. Be fair before you bite, or wait until you can."
+  }
+ },
+ {
+  "id": "hex-22",
+  "name": "22. Grace",
+  "title": "22. Grace",
+  "suit": "major",
+  "n": 22,
+  "char": "賁",
+  "pinyin": "Bì",
+  "english": "Grace",
+  "lines": "101001",
+  "upper": "Mountain",
+  "lower": "Fire",
+  "meaning": {
+   "context": "Mountain over Fire. Fire glows at the foot of a mountain and makes its slopes beautiful for a moment. Ornament is welcomed here, within limits. The top line returns to plain white.",
+   "keywordsUp": [
+    "beauty",
+    "form",
+    "presentation"
+   ],
+   "keywordsRev": [
+    "vanity",
+    "surface",
+    "show"
+   ],
+   "upright": "Polish how it looks, and keep the substance sound.",
+   "reversed": "Turned over, the lines make hexagram 21, Biting Through. Take off the trim and see what is really there."
+  }
+ },
+ {
+  "id": "hex-23",
+  "name": "23. Splitting Apart",
+  "title": "23. Splitting Apart",
+  "suit": "major",
+  "n": 23,
+  "char": "剝",
+  "pinyin": "Bō",
+  "english": "Splitting Apart",
+  "lines": "000001",
+  "upper": "Mountain",
+  "lower": "Earth",
+  "meaning": {
+   "context": "Mountain over Earth. Five broken lines push up under one strong line, like a house whose bed is rotting from the legs. The last line keeps a large fruit uneaten, holding the seed. Not everything is lost in a collapse.",
+   "keywordsUp": [
+    "erosion",
+    "letting go",
+    "waiting"
+   ],
+   "keywordsRev": [
+    "salvage",
+    "recovery",
+    "clinging"
+   ],
+   "upright": "Do not shore up what is falling. Protect the seed.",
+   "reversed": "Turned over, the lines make hexagram 24, Return. Rebuilding can start from what survived."
+  }
+ },
+ {
+  "id": "hex-24",
+  "name": "24. Return",
+  "title": "24. Return",
+  "suit": "major",
+  "n": 24,
+  "char": "復",
+  "pinyin": "Fù",
+  "english": "Return",
+  "lines": "100000",
+  "upper": "Earth",
+  "lower": "Thunder",
+  "meaning": {
+   "context": "Earth over Thunder. One strong line comes back at the bottom after all were broken. Tradition ties it to the winter solstice, when rest was observed and travel stopped. The light returns small, so it is guarded gently.",
+   "keywordsUp": [
+    "return",
+    "renewal",
+    "small start"
+   ],
+   "keywordsRev": [
+    "relapse",
+    "delay",
+    "missed turn"
+   ],
+   "upright": "Something good is coming back. Give it rest.",
+   "reversed": "Turned over, the lines make hexagram 23, Splitting Apart. If you have strayed, turn back early."
+  }
+ },
+ {
+  "id": "hex-25",
+  "name": "25. Innocence",
+  "title": "25. Innocence",
+  "suit": "major",
+  "n": 25,
+  "char": "無妄",
+  "pinyin": "Wú Wàng",
+  "english": "Innocence",
+  "lines": "100111",
+  "upper": "Heaven",
+  "lower": "Thunder",
+  "meaning": {
+   "context": "Heaven over Thunder. Thunder rolls under heaven and living things answer without scheming. The name means being without falseness or wild expectation. A sincere act may still meet bad luck, the text admits, but it need not become regret.",
+   "keywordsUp": [
+    "sincerity",
+    "spontaneity",
+    "honesty"
+   ],
+   "keywordsRev": [
+    "scheming",
+    "naivety",
+    "surprise"
+   ],
+   "upright": "Act simply and honestly, without angling for reward.",
+   "reversed": "Turned over, the lines make hexagram 26, Great Taming. Check your motive before you blame your luck."
+  }
+ },
+ {
+  "id": "hex-26",
+  "name": "26. Great Taming",
+  "title": "26. Great Taming",
+  "suit": "major",
+  "n": 26,
+  "char": "大畜",
+  "pinyin": "Dà Chù",
+  "english": "Great Taming",
+  "lines": "111001",
+  "upper": "Mountain",
+  "lower": "Heaven",
+  "meaning": {
+   "context": "Mountain over Heaven. Heaven's great energy is stored inside a mountain. One commentary suggests studying the words and deeds of the past to build character. Held strength grows useful, as a young ox is fitted with a guard on its horns.",
+   "keywordsUp": [
+    "storage",
+    "study",
+    "restraint"
+   ],
+   "keywordsRev": [
+    "bottling up",
+    "impatience",
+    "unused skill"
+   ],
+   "upright": "Gather knowledge and strength before spending them.",
+   "reversed": "Turned over, the lines make hexagram 25, Innocence. What you have stored is ready to be used."
+  }
+ },
+ {
+  "id": "hex-27",
+  "name": "27. Nourishment",
+  "title": "27. Nourishment",
+  "suit": "major",
+  "n": 27,
+  "char": "頤",
+  "pinyin": "Yí",
+  "english": "Nourishment",
+  "lines": "100001",
+  "upper": "Mountain",
+  "lower": "Thunder",
+  "meaning": {
+   "context": "Mountain over Thunder. Strong lines at top and bottom frame four broken ones, drawing an open mouth. The text says to watch what a person feeds themself and others. Words going out count as much as food going in.",
+   "keywordsUp": [
+    "care",
+    "diet of mind",
+    "providing"
+   ],
+   "keywordsRev": [
+    "greed",
+    "neglect",
+    "careless words"
+   ],
+   "upright": "Choose what you take in and what you say.",
+   "reversed": "Turned over, these lines read the same. Ask what is actually feeding you here."
+  }
+ },
+ {
+  "id": "hex-28",
+  "name": "28. Great Excess",
+  "title": "28. Great Excess",
+  "suit": "major",
+  "n": 28,
+  "char": "大過",
+  "pinyin": "Dà Guò",
+  "english": "Great Excess",
+  "lines": "011110",
+  "upper": "Lake",
+  "lower": "Wind",
+  "meaning": {
+   "context": "Lake over Wind. The lake rises over the trees, and a roof beam sags under too much weight. The strong lines crowd the middle while both ends are weak. The moment calls for an unusual step, taken with care.",
+   "keywordsUp": [
+    "overload",
+    "courage",
+    "crisis"
+   ],
+   "keywordsRev": [
+    "collapse",
+    "extremes",
+    "denial"
+   ],
+   "upright": "Lighten the load or brace the beam now.",
+   "reversed": "Turned over, these lines read the same. Pretending the beam is fine is the real danger."
+  }
+ },
+ {
+  "id": "hex-29",
+  "name": "29. The Abysmal Water",
+  "title": "29. The Abysmal Water",
+  "suit": "major",
+  "n": 29,
+  "char": "坎",
+  "pinyin": "Kǎn",
+  "english": "The Abysmal Water",
+  "lines": "010010",
+  "upper": "Water",
+  "lower": "Water",
+  "meaning": {
+   "context": "Water doubled. Water doubled: one pit after another. Water gets through a gorge by filling each hollow and flowing on, and it never stops being itself. Sincerity of heart is the rope in danger.",
+   "keywordsUp": [
+    "danger",
+    "perseverance",
+    "sincerity"
+   ],
+   "keywordsRev": [
+    "panic",
+    "habit of trouble",
+    "sinking"
+   ],
+   "upright": "Keep moving through it and stay true.",
+   "reversed": "Turned over, these lines read the same. Stop digging. Take the small way out that is offered."
+  }
+ },
+ {
+  "id": "hex-30",
+  "name": "30. The Clinging Fire",
+  "title": "30. The Clinging Fire",
+  "suit": "major",
+  "n": 30,
+  "char": "離",
+  "pinyin": "Lí",
+  "english": "The Clinging Fire",
+  "lines": "101101",
+  "upper": "Fire",
+  "lower": "Fire",
+  "meaning": {
+   "context": "Fire doubled. Fire doubled, brightness that needs something to burn. The name means to cling or depend. The text suggests tending a cow, a patient animal, to keep such brightness from flaring out.",
+   "keywordsUp": [
+    "clarity",
+    "attachment",
+    "warmth"
+   ],
+   "keywordsRev": [
+    "burnout",
+    "glare",
+    "dependence"
+   ],
+   "upright": "Stay close to what keeps your light fed.",
+   "reversed": "Turned over, these lines read the same. A flame with nothing to hold on to burns out."
+  }
+ },
+ {
+  "id": "hex-31",
+  "name": "31. Influence",
+  "title": "31. Influence",
+  "suit": "major",
+  "n": 31,
+  "char": "咸",
+  "pinyin": "Xián",
+  "english": "Influence",
+  "lines": "001110",
+  "upper": "Lake",
+  "lower": "Mountain",
+  "meaning": {
+   "context": "Lake over Mountain. A lake rests on a mountain and each gives to the other. The line texts climb the body, from the toe to the jaw, as a feeling spreads. It is often read as courtship.",
+   "keywordsUp": [
+    "attraction",
+    "openness",
+    "response"
+   ],
+   "keywordsRev": [
+    "manipulation",
+    "shallow talk",
+    "coldness"
+   ],
+   "upright": "Let yourself be moved, and answer honestly.",
+   "reversed": "Turned over, the lines make hexagram 32, Duration. Flattery is not the same as feeling."
+  }
+ },
+ {
+  "id": "hex-32",
+  "name": "32. Duration",
+  "title": "32. Duration",
+  "suit": "major",
+  "n": 32,
+  "char": "恆",
+  "pinyin": "Héng",
+  "english": "Duration",
+  "lines": "011100",
+  "upper": "Thunder",
+  "lower": "Wind",
+  "meaning": {
+   "context": "Thunder over Wind. Thunder and wind travel together and keep renewing each other. The old pairing is often read as a lasting marriage. Lasting does not mean frozen. It means keeping a direction through change.",
+   "keywordsUp": [
+    "endurance",
+    "commitment",
+    "consistency"
+   ],
+   "keywordsRev": [
+    "rut",
+    "restlessness",
+    "rigidity"
+   ],
+   "upright": "Stay with it and let the form adjust.",
+   "reversed": "Turned over, the lines make hexagram 31, Influence. Check whether you are loyal or merely stuck."
+  }
+ },
+ {
+  "id": "hex-33",
+  "name": "33. Retreat",
+  "title": "33. Retreat",
+  "suit": "major",
+  "n": 33,
+  "char": "遯",
+  "pinyin": "Dùn",
+  "english": "Retreat",
+  "lines": "001111",
+  "upper": "Heaven",
+  "lower": "Mountain",
+  "meaning": {
+   "context": "Heaven over Mountain. Heaven draws up and away from the mountain beneath it. This is a retreat in good order, not a rout. Leaving at the right time keeps strength for another day.",
+   "keywordsUp": [
+    "withdrawal",
+    "timing",
+    "dignity"
+   ],
+   "keywordsRev": [
+    "lingering",
+    "resentment",
+    "flight"
+   ],
+   "upright": "Step back while you still can do it well.",
+   "reversed": "Turned over, the lines make hexagram 34, Great Power. Staying to prove a point costs more now."
+  }
+ },
+ {
+  "id": "hex-34",
+  "name": "34. Great Power",
+  "title": "34. Great Power",
+  "suit": "major",
+  "n": 34,
+  "char": "大壯",
+  "pinyin": "Dà Zhuàng",
+  "english": "Great Power",
+  "lines": "111100",
+  "upper": "Thunder",
+  "lower": "Heaven",
+  "meaning": {
+   "context": "Thunder over Heaven. Thunder roars up in the sky with four strong lines behind it. One line text shows a ram butting a hedge and catching its horns. Power works best when it does not need to charge.",
+   "keywordsUp": [
+    "vigor",
+    "momentum",
+    "right use"
+   ],
+   "keywordsRev": [
+    "force",
+    "stubbornness",
+    "entanglement"
+   ],
+   "upright": "You are strong. Be right as well.",
+   "reversed": "Turned over, the lines make hexagram 33, Retreat. Stop butting the hedge and look for the gate."
+  }
+ },
+ {
+  "id": "hex-35",
+  "name": "35. Progress",
+  "title": "35. Progress",
+  "suit": "major",
+  "n": 35,
+  "char": "晉",
+  "pinyin": "Jìn",
+  "english": "Progress",
+  "lines": "000101",
+  "upper": "Fire",
+  "lower": "Earth",
+  "meaning": {
+   "context": "Fire over Earth. The sun rises over the earth. The text tells of a marquis given horses and received three times in a single day. Advancement comes by shining plainly and being noticed.",
+   "keywordsUp": [
+    "advancement",
+    "recognition",
+    "clarity"
+   ],
+   "keywordsRev": [
+    "ambition",
+    "setback",
+    "distrust"
+   ],
+   "upright": "Show your work. The way upward is open.",
+   "reversed": "Turned over, the lines make hexagram 36, Darkened Light. If praise is slow, keep your light clean."
+  }
+ },
+ {
+  "id": "hex-36",
+  "name": "36. Darkened Light",
+  "title": "36. Darkened Light",
+  "suit": "major",
+  "n": 36,
+  "char": "明夷",
+  "pinyin": "Míng Yí",
+  "english": "Darkened Light",
+  "lines": "101000",
+  "upper": "Earth",
+  "lower": "Fire",
+  "meaning": {
+   "context": "Earth over Fire. The sun has gone under the earth. Commentators point to Prince Ji, who feigned madness under a tyrant to keep his integrity alive. Sometimes brightness must be hidden to survive.",
+   "keywordsUp": [
+    "concealment",
+    "endurance",
+    "caution"
+   ],
+   "keywordsRev": [
+    "recovery",
+    "exposure",
+    "self-doubt"
+   ],
+   "upright": "Protect your light and do not provoke.",
+   "reversed": "Turned over, the lines make hexagram 35, Progress. The dark is passing. Show a little more."
+  }
+ },
+ {
+  "id": "hex-37",
+  "name": "37. The Family",
+  "title": "37. The Family",
+  "suit": "major",
+  "n": 37,
+  "char": "家人",
+  "pinyin": "Jiā Rén",
+  "english": "The Family",
+  "lines": "101011",
+  "upper": "Wind",
+  "lower": "Fire",
+  "meaning": {
+   "context": "Wind over Fire. Wind rises out of fire, as warmth spreads from the hearth. The text holds that order outside begins with conduct at home: words should have substance and actions should be steady.",
+   "keywordsUp": [
+    "home",
+    "roles",
+    "warmth"
+   ],
+   "keywordsRev": [
+    "strictness",
+    "quarrels",
+    "blurred roles"
+   ],
+   "upright": "Tend the household and keep your word there.",
+   "reversed": "Turned over, the lines make hexagram 38, Opposition. Look at what is being said at home, and how."
+  }
+ },
+ {
+  "id": "hex-38",
+  "name": "38. Opposition",
+  "title": "38. Opposition",
+  "suit": "major",
+  "n": 38,
+  "char": "睽",
+  "pinyin": "Kuí",
+  "english": "Opposition",
+  "lines": "110101",
+  "upper": "Fire",
+  "lower": "Lake",
+  "meaning": {
+   "context": "Fire over Lake. Fire moves up and the lake moves down. The line texts are full of strange sights, mistaken for enemies and later recognized as friends. Small matters can still go well between people who differ.",
+   "keywordsUp": [
+    "difference",
+    "perspective",
+    "small steps"
+   ],
+   "keywordsRev": [
+    "estrangement",
+    "suspicion",
+    "reunion"
+   ],
+   "upright": "Agree on something small and let the rest differ.",
+   "reversed": "Turned over, the lines make hexagram 37, The Family. Check whether the stranger is really against you."
+  }
+ },
+ {
+  "id": "hex-39",
+  "name": "39. Obstruction",
+  "title": "39. Obstruction",
+  "suit": "major",
+  "n": 39,
+  "char": "蹇",
+  "pinyin": "Jiǎn",
+  "english": "Obstruction",
+  "lines": "001010",
+  "upper": "Water",
+  "lower": "Mountain",
+  "meaning": {
+   "context": "Water over Mountain. Water lies on a mountain: a chasm ahead and a steep slope behind. The text says the southwest, open level country, is favorable. Go around, and find people who can help.",
+   "keywordsUp": [
+    "obstacle",
+    "detour",
+    "help"
+   ],
+   "keywordsRev": [
+    "stubbornness",
+    "self-pity",
+    "breakthrough"
+   ],
+   "upright": "Pause, look for another route, and ask.",
+   "reversed": "Turned over, the lines make hexagram 40, Deliverance. Turn back toward your allies and try again."
+  }
+ },
+ {
+  "id": "hex-40",
+  "name": "40. Deliverance",
+  "title": "40. Deliverance",
+  "suit": "major",
+  "n": 40,
+  "char": "解",
+  "pinyin": "Xiè",
+  "english": "Deliverance",
+  "lines": "010100",
+  "upper": "Thunder",
+  "lower": "Water",
+  "meaning": {
+   "context": "Thunder over Water. Thunder and rain break out and the seed husks split open. The long tension releases. The advice afterward is to forgive mistakes and, if there is nowhere you must go, to return to ordinary life.",
+   "keywordsUp": [
+    "release",
+    "forgiveness",
+    "relief"
+   ],
+   "keywordsRev": [
+    "unfinished business",
+    "grudge",
+    "delay"
+   ],
+   "upright": "The knot is untying. Do not tie it again.",
+   "reversed": "Turned over, the lines make hexagram 39, Obstruction. Something you have not forgiven still holds the rope."
+  }
+ },
+ {
+  "id": "hex-41",
+  "name": "41. Decrease",
+  "title": "41. Decrease",
+  "suit": "major",
+  "n": 41,
+  "char": "損",
+  "pinyin": "Sǔn",
+  "english": "Decrease",
+  "lines": "110001",
+  "upper": "Mountain",
+  "lower": "Lake",
+  "meaning": {
+   "context": "Mountain over Lake. The lake at the foot of a mountain gives up its water to the heights. The text says that two small bowls are enough for an offering when the heart is sincere. Less can be honest.",
+   "keywordsUp": [
+    "simplicity",
+    "sacrifice",
+    "restraint"
+   ],
+   "keywordsRev": [
+    "loss",
+    "resentment",
+    "depletion"
+   ],
+   "upright": "Cut back with good grace.",
+   "reversed": "Turned over, the lines make hexagram 42, Increase. Notice if you are giving away what you need."
+  }
+ },
+ {
+  "id": "hex-42",
+  "name": "42. Increase",
+  "title": "42. Increase",
+  "suit": "major",
+  "n": 42,
+  "char": "益",
+  "pinyin": "Yì",
+  "english": "Increase",
+  "lines": "100011",
+  "upper": "Wind",
+  "lower": "Thunder",
+  "meaning": {
+   "context": "Wind over Thunder. Wind and thunder strengthen each other. Here what is above gives to what is below, and the commentary counts that as true increase. Seeing a good deed, imitate it.",
+   "keywordsUp": [
+    "growth",
+    "generosity",
+    "opportunity"
+   ],
+   "keywordsRev": [
+    "greed",
+    "waste",
+    "missed chance"
+   ],
+   "upright": "Use the good fortune to build and to share.",
+   "reversed": "Turned over, the lines make hexagram 41, Decrease. Gain that helps no one else tends to leak away."
+  }
+ },
+ {
+  "id": "hex-43",
+  "name": "43. Breakthrough",
+  "title": "43. Breakthrough",
+  "suit": "major",
+  "n": 43,
+  "char": "夬",
+  "pinyin": "Guài",
+  "english": "Breakthrough",
+  "lines": "111110",
+  "upper": "Lake",
+  "lower": "Heaven",
+  "meaning": {
+   "context": "Lake over Heaven. Five strong lines press the last broken one out at the top, like a lake about to burst its banks. The matter must be declared openly, even at court. Force alone is warned against.",
+   "keywordsUp": [
+    "resolve",
+    "declaration",
+    "removal"
+   ],
+   "keywordsRev": [
+    "aggression",
+    "haste",
+    "holdout"
+   ],
+   "upright": "Say it plainly and finish it.",
+   "reversed": "Turned over, the lines make hexagram 44, Coming to Meet. Do not fight it with the habits you are ending."
+  }
+ },
+ {
+  "id": "hex-44",
+  "name": "44. Coming to Meet",
+  "title": "44. Coming to Meet",
+  "suit": "major",
+  "n": 44,
+  "char": "姤",
+  "pinyin": "Gòu",
+  "english": "Coming to Meet",
+  "lines": "011111",
+  "upper": "Heaven",
+  "lower": "Wind",
+  "meaning": {
+   "context": "Heaven over Wind. A single broken line slips in under five strong ones. Wind goes everywhere under heaven. The text is wary of a small influence that seems harmless and grows.",
+   "keywordsUp": [
+    "encounter",
+    "temptation",
+    "alertness"
+   ],
+   "keywordsRev": [
+    "intrusion",
+    "spreading",
+    "neglect"
+   ],
+   "upright": "Meet it with open eyes and set a limit early.",
+   "reversed": "Turned over, the lines make hexagram 43, Breakthrough. The small thing you let in has started to grow."
+  }
+ },
+ {
+  "id": "hex-45",
+  "name": "45. Gathering",
+  "title": "45. Gathering",
+  "suit": "major",
+  "n": 45,
+  "char": "萃",
+  "pinyin": "Cuì",
+  "english": "Gathering",
+  "lines": "000110",
+  "upper": "Lake",
+  "lower": "Earth",
+  "meaning": {
+   "context": "Lake over Earth. Water collects into a lake upon the earth. The text imagines a king going to the ancestral temple while the people assemble. A crowd needs a center, and some care against trouble.",
+   "keywordsUp": [
+    "assembly",
+    "devotion",
+    "resources"
+   ],
+   "keywordsRev": [
+    "crowding",
+    "distraction",
+    "scattering"
+   ],
+   "upright": "Bring people together around something worthy.",
+   "reversed": "Turned over, the lines make hexagram 46, Pushing Upward. Ask what is really holding the group."
+  }
+ },
+ {
+  "id": "hex-46",
+  "name": "46. Pushing Upward",
+  "title": "46. Pushing Upward",
+  "suit": "major",
+  "n": 46,
+  "char": "升",
+  "pinyin": "Shēng",
+  "english": "Pushing Upward",
+  "lines": "011000",
+  "upper": "Earth",
+  "lower": "Wind",
+  "meaning": {
+   "context": "Earth over Wind. A tree grows up out of the earth, a little every day. Nothing about it is sudden. The commentary praises heaping up small things to reach what is high.",
+   "keywordsUp": [
+    "growth",
+    "effort",
+    "steadiness"
+   ],
+   "keywordsRev": [
+    "strain",
+    "impatience",
+    "stalling"
+   ],
+   "upright": "Climb steadily and accept help.",
+   "reversed": "Turned over, the lines make hexagram 45, Gathering. Forcing the shoot will not make a tree."
+  }
+ },
+ {
+  "id": "hex-47",
+  "name": "47. Exhaustion",
+  "title": "47. Exhaustion",
+  "suit": "major",
+  "n": 47,
+  "char": "困",
+  "pinyin": "Kùn",
+  "english": "Exhaustion",
+  "lines": "010110",
+  "upper": "Lake",
+  "lower": "Water",
+  "meaning": {
+   "context": "Lake over Water. The water has drained below the lake, leaving it dry. The character shows a tree shut inside a box. The text says words will not be believed now, so let conduct speak.",
+   "keywordsUp": [
+    "hardship",
+    "endurance",
+    "inner resource"
+   ],
+   "keywordsRev": [
+    "despair",
+    "complaint",
+    "relief"
+   ],
+   "upright": "Conserve yourself and keep your word.",
+   "reversed": "Turned over, the lines make hexagram 48, The Well. Relief is near if you stop circling the lack."
+  }
+ },
+ {
+  "id": "hex-48",
+  "name": "48. The Well",
+  "title": "48. The Well",
+  "suit": "major",
+  "n": 48,
+  "char": "井",
+  "pinyin": "Jǐng",
+  "english": "The Well",
+  "lines": "011010",
+  "upper": "Water",
+  "lower": "Wind",
+  "meaning": {
+   "context": "Water over Wind. A wooden pole or bucket goes down into water and brings it up. Towns may move, says the text, but the well stays. A rope too short or a broken jar still leaves people thirsty.",
+   "keywordsUp": [
+    "source",
+    "shared good",
+    "depth"
+   ],
+   "keywordsRev": [
+    "neglect",
+    "shallow effort",
+    "broken rope"
+   ],
+   "upright": "Draw from the deep source and share it.",
+   "reversed": "Turned over, the lines make hexagram 47, Exhaustion. The water is there. Mend what you fetch it with."
+  }
+ },
+ {
+  "id": "hex-49",
+  "name": "49. Revolution",
+  "title": "49. Revolution",
+  "suit": "major",
+  "n": 49,
+  "char": "革",
+  "pinyin": "Gé",
+  "english": "Revolution",
+  "lines": "101110",
+  "upper": "Lake",
+  "lower": "Fire",
+  "meaning": {
+   "context": "Lake over Fire. Fire burns inside the lake, two forces that cannot stay together unchanged. The character once meant an animal hide being made into leather. Change is trusted only after its day has truly come.",
+   "keywordsUp": [
+    "transformation",
+    "timing",
+    "renewal"
+   ],
+   "keywordsRev": [
+    "premature change",
+    "resistance",
+    "upheaval"
+   ],
+   "upright": "Change it openly, when it is ready.",
+   "reversed": "Turned over, the lines make hexagram 50, The Cauldron. Make sure the reason is better than boredom."
+  }
+ },
+ {
+  "id": "hex-50",
+  "name": "50. The Cauldron",
+  "title": "50. The Cauldron",
+  "suit": "major",
+  "n": 50,
+  "char": "鼎",
+  "pinyin": "Dǐng",
+  "english": "The Cauldron",
+  "lines": "011101",
+  "upper": "Fire",
+  "lower": "Wind",
+  "meaning": {
+   "context": "Fire over Wind. The lines sketch a bronze ding: legs, belly, handles and lid. Such vessels cooked offerings and marked a ruler's right to rule. Raw things go in and nourishment comes out.",
+   "keywordsUp": [
+    "transformation",
+    "culture",
+    "service"
+   ],
+   "keywordsRev": [
+    "spoiled pot",
+    "instability",
+    "waste"
+   ],
+   "upright": "Cook something good from what you have.",
+   "reversed": "Turned over, the lines make hexagram 49, Revolution. Clean out the old contents before adding new."
+  }
+ },
+ {
+  "id": "hex-51",
+  "name": "51. The Arousing Thunder",
+  "title": "51. The Arousing Thunder",
+  "suit": "major",
+  "n": 51,
+  "char": "震",
+  "pinyin": "Zhèn",
+  "english": "The Arousing Thunder",
+  "lines": "100100",
+  "upper": "Thunder",
+  "lower": "Thunder",
+  "meaning": {
+   "context": "Thunder doubled. Thunder doubled. The text describes a shock that terrifies for a hundred miles, then laughter afterward, while the one holding the ritual ladle does not spill. Composure is the lesson.",
+   "keywordsUp": [
+    "shock",
+    "awakening",
+    "composure"
+   ],
+   "keywordsRev": [
+    "fright",
+    "numbness",
+    "aftershock"
+   ],
+   "upright": "Let the jolt wake you and keep your hand steady.",
+   "reversed": "Turned over, the lines make hexagram 52, Keeping Still. Settle your breath before deciding anything."
+  }
+ },
+ {
+  "id": "hex-52",
+  "name": "52. Keeping Still",
+  "title": "52. Keeping Still",
+  "suit": "major",
+  "n": 52,
+  "char": "艮",
+  "pinyin": "Gèn",
+  "english": "Keeping Still",
+  "lines": "001001",
+  "upper": "Mountain",
+  "lower": "Mountain",
+  "meaning": {
+   "context": "Mountain doubled. Mountain upon mountain. The text speaks of stilling the back, the part we cannot see, until restless wanting quiets. Stopping at the right time is paired with moving at the right time.",
+   "keywordsUp": [
+    "stillness",
+    "boundaries",
+    "meditation"
+   ],
+   "keywordsRev": [
+    "stagnation",
+    "restlessness",
+    "withdrawal"
+   ],
+   "upright": "Stop, and keep your thoughts to where you are.",
+   "reversed": "Turned over, the lines make hexagram 51, The Arousing Thunder. Stillness has turned stiff. Loosen one thing."
+  }
+ },
+ {
+  "id": "hex-53",
+  "name": "53. Gradual Progress",
+  "title": "53. Gradual Progress",
+  "suit": "major",
+  "n": 53,
+  "char": "漸",
+  "pinyin": "Jiàn",
+  "english": "Gradual Progress",
+  "lines": "001011",
+  "upper": "Wind",
+  "lower": "Mountain",
+  "meaning": {
+   "context": "Wind over Mountain. A tree grows on a mountain. The line texts follow wild geese moving step by step from the shore to the heights. The hexagram is linked to a marriage carried out in proper stages.",
+   "keywordsUp": [
+    "patience",
+    "proper steps",
+    "growth"
+   ],
+   "keywordsRev": [
+    "shortcuts",
+    "impatience",
+    "drifting"
+   ],
+   "upright": "Go in order. Slow is how this lasts.",
+   "reversed": "Turned over, the lines make hexagram 54, The Marrying Maiden. Skipping a step will send you back to it."
+  }
+ },
+ {
+  "id": "hex-54",
+  "name": "54. The Marrying Maiden",
+  "title": "54. The Marrying Maiden",
+  "suit": "major",
+  "n": 54,
+  "char": "歸妹",
+  "pinyin": "Guī Mèi",
+  "english": "The Marrying Maiden",
+  "lines": "110100",
+  "upper": "Thunder",
+  "lower": "Lake",
+  "meaning": {
+   "context": "Thunder over Lake. Thunder stirs above the lake and the water follows. The story is of a younger sister married into a household as a secondary wife, with little say. It warns about joining on unequal terms.",
+   "keywordsUp": [
+    "desire",
+    "junior place",
+    "caution"
+   ],
+   "keywordsRev": [
+    "impulse",
+    "unequal terms",
+    "reassessment"
+   ],
+   "upright": "Know your position before you commit.",
+   "reversed": "Turned over, the lines make hexagram 53, Gradual Progress. Ask what you agreed to in the rush."
+  }
+ },
+ {
+  "id": "hex-55",
+  "name": "55. Abundance",
+  "title": "55. Abundance",
+  "suit": "major",
+  "n": 55,
+  "char": "豐",
+  "pinyin": "Fēng",
+  "english": "Abundance",
+  "lines": "101100",
+  "upper": "Thunder",
+  "lower": "Fire",
+  "meaning": {
+   "context": "Thunder over Fire. Thunder and lightning together: the fullest moment. The text says be as the sun at noon, and do not grieve that noon passes. Even the brightest day has curtains that can hide the stars.",
+   "keywordsUp": [
+    "fullness",
+    "peak",
+    "clarity"
+   ],
+   "keywordsRev": [
+    "excess",
+    "eclipse",
+    "fading"
+   ],
+   "upright": "This is a high point. Use it fully.",
+   "reversed": "Turned over, the lines make hexagram 56, The Wanderer. Too much furnishing can shut out your own light."
+  }
+ },
+ {
+  "id": "hex-56",
+  "name": "56. The Wanderer",
+  "title": "56. The Wanderer",
+  "suit": "major",
+  "n": 56,
+  "char": "旅",
+  "pinyin": "Lǚ",
+  "english": "The Wanderer",
+  "lines": "001101",
+  "upper": "Fire",
+  "lower": "Mountain",
+  "meaning": {
+   "context": "Fire over Mountain. Fire runs across a mountain and does not stay. The traveler depends on the kindness of strangers and on their own manners. An inn that burns down is one of the line texts.",
+   "keywordsUp": [
+    "travel",
+    "modesty",
+    "transience"
+   ],
+   "keywordsRev": [
+    "rootlessness",
+    "arrogance",
+    "losing footing"
+   ],
+   "upright": "Be a good guest and travel light.",
+   "reversed": "Turned over, the lines make hexagram 55, Abundance. Careless conduct away from home closes doors."
+  }
+ },
+ {
+  "id": "hex-57",
+  "name": "57. The Gentle Wind",
+  "title": "57. The Gentle Wind",
+  "suit": "major",
+  "n": 57,
+  "char": "巽",
+  "pinyin": "Xùn",
+  "english": "The Gentle Wind",
+  "lines": "011011",
+  "upper": "Wind",
+  "lower": "Wind",
+  "meaning": {
+   "context": "Wind doubled. Wind following wind. It gets in everywhere by persisting softly, and roots do the same underground. Small repeated influence, with a clear aim, goes far.",
+   "keywordsUp": [
+    "gentle influence",
+    "persistence",
+    "penetration"
+   ],
+   "keywordsRev": [
+    "indecision",
+    "gossip",
+    "wavering"
+   ],
+   "upright": "Make your point softly and keep making it.",
+   "reversed": "Turned over, the lines make hexagram 58, The Joyous Lake. Bending every way is not the same as being gentle."
+  }
+ },
+ {
+  "id": "hex-58",
+  "name": "58. The Joyous Lake",
+  "title": "58. The Joyous Lake",
+  "suit": "major",
+  "n": 58,
+  "char": "兌",
+  "pinyin": "Duì",
+  "english": "The Joyous Lake",
+  "lines": "110110",
+  "upper": "Lake",
+  "lower": "Lake",
+  "meaning": {
+   "context": "Lake doubled. Two lakes joined, each keeping the other from drying up. The commentary applies this to friends who study and talk together. Joy that teaches is the kind praised here.",
+   "keywordsUp": [
+    "joy",
+    "conversation",
+    "friendship"
+   ],
+   "keywordsRev": [
+    "flattery",
+    "empty pleasure",
+    "chatter"
+   ],
+   "upright": "Share it. Talk it over with friends.",
+   "reversed": "Turned over, the lines make hexagram 57, The Gentle Wind. Ask if this pleasure leaves you fuller."
+  }
+ },
+ {
+  "id": "hex-59",
+  "name": "59. Dispersion",
+  "title": "59. Dispersion",
+  "suit": "major",
+  "n": 59,
+  "char": "渙",
+  "pinyin": "Huàn",
+  "english": "Dispersion",
+  "lines": "010011",
+  "upper": "Wind",
+  "lower": "Water",
+  "meaning": {
+   "context": "Wind over Water. Wind blows over water and breaks up ice and foam. What had hardened begins to move. The text has a king visiting the temple, gathering hearts while barriers dissolve.",
+   "keywordsUp": [
+    "dissolving",
+    "reconnection",
+    "release"
+   ],
+   "keywordsRev": [
+    "scattering",
+    "isolation",
+    "refreezing"
+   ],
+   "upright": "Loosen what has frozen between people.",
+   "reversed": "Turned over, the lines make hexagram 60, Limitation. Do not let everything drift apart at once."
+  }
+ },
+ {
+  "id": "hex-60",
+  "name": "60. Limitation",
+  "title": "60. Limitation",
+  "suit": "major",
+  "n": 60,
+  "char": "節",
+  "pinyin": "Jié",
+  "english": "Limitation",
+  "lines": "110010",
+  "upper": "Water",
+  "lower": "Lake",
+  "meaning": {
+   "context": "Water over Lake. A lake holds only so much water before it spills. The word also names the joints of bamboo, which give the stalk its strength. Limits help, but the text warns against bitter ones.",
+   "keywordsUp": [
+    "limits",
+    "measure",
+    "thrift"
+   ],
+   "keywordsRev": [
+    "excess",
+    "harsh rules",
+    "rigidity"
+   ],
+   "upright": "Set a sensible limit and keep it.",
+   "reversed": "Turned over, the lines make hexagram 59, Dispersion. A rule that only hurts needs changing."
+  }
+ },
+ {
+  "id": "hex-61",
+  "name": "61. Inner Truth",
+  "title": "61. Inner Truth",
+  "suit": "major",
+  "n": 61,
+  "char": "中孚",
+  "pinyin": "Zhōng Fú",
+  "english": "Inner Truth",
+  "lines": "110011",
+  "upper": "Wind",
+  "lower": "Lake",
+  "meaning": {
+   "context": "Wind over Lake. Wind over a lake moves the water, and the shape is open at the center. The text speaks of a crane calling from the shade and her young answering. Sincerity reaches even pigs and fishes.",
+   "keywordsUp": [
+    "sincerity",
+    "trust",
+    "understanding"
+   ],
+   "keywordsRev": [
+    "suspicion",
+    "self-deception",
+    "hollow words"
+   ],
+   "upright": "Speak from the middle of yourself.",
+   "reversed": "Turned over, these lines read the same. Trust has a gap in it. Look there."
+  }
+ },
+ {
+  "id": "hex-62",
+  "name": "62. Small Excess",
+  "title": "62. Small Excess",
+  "suit": "major",
+  "n": 62,
+  "char": "小過",
+  "pinyin": "Xiǎo Guò",
+  "english": "Small Excess",
+  "lines": "001100",
+  "upper": "Thunder",
+  "lower": "Mountain",
+  "meaning": {
+   "context": "Thunder over Mountain. The shape resembles a bird with wings spread. Its message is that the bird should not fly high now but come down. Do small things, and be a little extra careful.",
+   "keywordsUp": [
+    "small matters",
+    "care",
+    "modesty"
+   ],
+   "keywordsRev": [
+    "overreaching",
+    "fussiness",
+    "missed limit"
+   ],
+   "upright": "Aim low and do the details well.",
+   "reversed": "Turned over, these lines read the same. This is no moment for the grand gesture."
+  }
+ },
+ {
+  "id": "hex-63",
+  "name": "63. After Completion",
+  "title": "63. After Completion",
+  "suit": "major",
+  "n": 63,
+  "char": "既濟",
+  "pinyin": "Jì Jì",
+  "english": "After Completion",
+  "lines": "101010",
+  "upper": "Water",
+  "lower": "Fire",
+  "meaning": {
+   "context": "Water over Fire. Water sits over fire with every line in its proper place. The pot is cooking, though it could still boil over. The text praises care after success, when people relax.",
+   "keywordsUp": [
+    "completion",
+    "order",
+    "vigilance"
+   ],
+   "keywordsRev": [
+    "slippage",
+    "carelessness",
+    "disorder"
+   ],
+   "upright": "It is done. Keep tending it.",
+   "reversed": "Turned over, the lines make hexagram 64, Before Completion. Do not look away just because you arrived."
+  }
+ },
+ {
+  "id": "hex-64",
+  "name": "64. Before Completion",
+  "title": "64. Before Completion",
+  "suit": "major",
+  "n": 64,
+  "char": "未濟",
+  "pinyin": "Wèi Jì",
+  "english": "Before Completion",
+  "lines": "010101",
+  "upper": "Fire",
+  "lower": "Water",
+  "meaning": {
+   "context": "Fire over Water. A young fox crosses the ice and wets its tail just short of the far bank. Fire and water have not yet worked together. The book ends here, unfinished, with more to come.",
+   "keywordsUp": [
+    "almost there",
+    "caution",
+    "potential"
+   ],
+   "keywordsRev": [
+    "haste",
+    "unfinished",
+    "new cycle"
+   ],
+   "upright": "Finish carefully. You are close, not across.",
+   "reversed": "Turned over, the lines make hexagram 63, After Completion. Test the ice again before the last step."
+  }
+ }
+]

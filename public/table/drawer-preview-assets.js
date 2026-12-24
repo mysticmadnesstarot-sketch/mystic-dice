@@ -100,5 +100,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/visconti-sforza/cards/major-00-fool.webp": "/table/previews/visconti-sforza/major-00-fool.69115ca286085035.webp",
   "/cards/decks/cary-yale/cards/major-13-death.webp": "/table/previews/cary-yale/major-13-death.5d1c3a290c5f1422.webp",
   "/cards/decks/cary-yale/cards/wands-12-horsewoman.webp": "/table/previews/cary-yale/wands-12-horsewoman.93361be18dd03fb7.webp",
-  "/cards/decks/cary-yale/cards/virtue-charity.webp": "/table/previews/cary-yale/virtue-charity.1727f4986fe04893.webp"
+  "/cards/decks/cary-yale/cards/virtue-charity.webp": "/table/previews/cary-yale/virtue-charity.1727f4986fe04893.webp",
+  "/cards/decks/iching/cards/hex-29.webp": "/table/previews/iching/hex-29.1a454eb7c34181f6.webp",
+  "/cards/decks/iching/cards/hex-64.webp": "/table/previews/iching/hex-64.4fb746b7b5dbad75.webp",
+  "/cards/decks/iching/cards/hex-01.webp": "/table/previews/iching/hex-01.151d06d088e0d7ba.webp"
 };

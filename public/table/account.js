@@ -1,5 +1,5 @@
 // Optional sign-in from Settings. The app works the same without it.
-import { readRecents, recentsAt, writeRecents, mergeRecents } from './recents.js?v=12';
+import { readRecents, recentsAt, writeRecents, mergeRecents } from './recents.js?v=13';
 
 const api = async (body) => {
   const res = await fetch('/api/account', body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });

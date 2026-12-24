@@ -317,6 +317,18 @@ export const DECK_CATALOG = [
     edgeColor: '#7a5a1c',
   },
   {
+    id: 'iching',
+    label: 'I Ching',
+    shortLabel: 'I Ching',
+    subtitle: 'China · 64 hexagrams',
+    fullName: 'I Ching · The Book of Changes',
+    manifestUrl: `${DECKS_ROOT}iching/manifest.json`,
+    baseUrl: `${DECKS_ROOT}iching/`,
+    thumbUrl: `${DECKS_ROOT}iching/back-v1.webp`,
+    aspect: 500 / 800,
+    edgeColor: '#1d2a44',
+  },
+  {
     id: 'besancon-renault',
     label: 'Besançon Tarot',
     shortLabel: 'Besançon 1820',

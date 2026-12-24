@@ -395,5 +395,17 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/cary-yale/cards/major-20-judgement.webp",
       "/cards/decks/cary-yale/cards/wands-12-horsewoman.webp"
     ]
+  },
+  "iching": {
+    "label": "I Ching",
+    "aspect": 0.625,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/iching/cards/hex-01.webp",
+      "/cards/decks/iching/cards/hex-11.webp",
+      "/cards/decks/iching/cards/hex-29.webp",
+      "/cards/decks/iching/cards/hex-30.webp",
+      "/cards/decks/iching/cards/hex-64.webp"
+    ]
   }
 };
