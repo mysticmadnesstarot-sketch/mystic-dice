@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=145';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=146';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=7';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=6';
