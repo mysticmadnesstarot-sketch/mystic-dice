@@ -555,8 +555,8 @@ async function initTarotCards() {
 
   // Launch mode: one tool on the table at a time. Taking one out puts the current one back.
   // Flip to false when mixed decks are built; all the multi-tool code stays in.
-  // Mixed decks preview: add ?mix=1 to the address. Up to three decks, each keeps its own cards.
-  const MIXED = new URLSearchParams(window.location.search).get('mix') === '1';
+  // Mixed decks are on: up to three decks, each keeps its own cards. ?mix=0 turns them off.
+  const MIXED = new URLSearchParams(window.location.search).get('mix') !== '0';
   const ONE_TOOL = !MIXED;
   const MAX_DECKS = 3;
   const parked = new Map(); // deckId -> { manifest, model, sim } for decks resting on the cloth
