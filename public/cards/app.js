@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=127';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=128';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -15,9 +15,9 @@ import { TableDrawerController } from '../table/drawer.js?v=194';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=13';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=13';
-import { TABLE_TOOLS } from '../table/tools.js?v=162';
+import { TABLE_TOOLS } from '../table/tools.js?v=163';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=162';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=163';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)

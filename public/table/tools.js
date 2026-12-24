@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=127';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=128';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -81,7 +81,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Sola Busca 1491',
     subtitle: 'Tarot · c. 1491',
     dimensionsMm: { width: 55, height: 97, depth: 26 },
-    thumbUrl: '/cards/decks/sola-busca/back.webp',
+    thumbUrl: '/cards/decks/sola-busca/back-v9.webp',
     edgeColor: '#e9dcc0',
     shopId: null,
   },
@@ -105,7 +105,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Wirth 1889',
     subtitle: 'Majors · 1889',
     dimensionsMm: { width: 70, height: 120, depth: 10 },
-    thumbUrl: '/cards/decks/wirth-1889/back-v4.webp',
+    thumbUrl: '/cards/decks/wirth-1889/back-v9.webp',
     edgeColor: '#e9dfc6',
     shopId: null,
   },
@@ -117,7 +117,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Papus 1909',
     subtitle: 'Majors · 1909',
     dimensionsMm: { width: 70, height: 110, depth: 10 },
-    thumbUrl: '/cards/decks/papus-1909/back-v3.webp',
+    thumbUrl: '/cards/decks/papus-1909/back-v9.webp',
     edgeColor: '#efe6cf',
     shopId: null,
   },
@@ -129,7 +129,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Etteilla 1789',
     subtitle: 'Livre de Thot, c. 1789',
     dimensionsMm: { width: 70, height: 120, depth: 10 },
-    thumbUrl: '/cards/decks/etteilla-i-1789/back.webp',
+    thumbUrl: '/cards/decks/etteilla-i-1789/back-v9.webp',
     edgeColor: '#e6dcc4',
     shopId: null,
   },
@@ -141,7 +141,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Etteilla 1890',
     subtitle: 'Livre de Thot · 1890',
     dimensionsMm: { width: 70, height: 120, depth: 10 },
-    thumbUrl: '/cards/decks/etteilla-ii-1890/back.webp',
+    thumbUrl: '/cards/decks/etteilla-ii-1890/back-v9.webp',
     edgeColor: '#e8dcb5',
     shopId: null,
   },
@@ -153,7 +153,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Etteilla 1865',
     subtitle: 'Oracle des Dames · c. 1865',
     dimensionsMm: { width: 70, height: 120, depth: 10 },
-    thumbUrl: '/cards/decks/etteilla-iii-1865/back.webp',
+    thumbUrl: '/cards/decks/etteilla-iii-1865/back-v9.webp',
     edgeColor: '#e9d9bf',
     shopId: null,
   },
@@ -357,7 +357,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Besançon 1820',
     subtitle: '22 trumps · c. 1820–1830',
     dimensionsMm: { width: 62, height: 116, depth: 7.7 },
-    thumbUrl: '/cards/decks/besancon-renault/back.webp',
+    thumbUrl: '/cards/decks/besancon-renault/back-v9.webp',
     edgeColor: '#d7c8a9',
     shopId: null,
   },

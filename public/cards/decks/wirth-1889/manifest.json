@@ -14,9 +14,8 @@
  "artworkLicense": "Public domain (1889; verified per file on Wikimedia Commons). Source: gallica.bnf.fr / BnF.",
  "cardCount": 22,
  "back": {
-  "image": "back-v4.webp",
-  "rights": "Original back by Mystic Madness Tarot Co.: Wirth's own eight-pointed stars from card XVII (Les Etoiles) on the pale blue of his 1927 edition; no 1889 back survives. Same design upside down so reversals stay hidden.",
-  "source": null
+  "image": "back-v9.webp",
+  "rights": "Original MMTC design drawn from the deck’s own motifs, the same either way up. Not a historical back."
  },
  "cards": [
   {

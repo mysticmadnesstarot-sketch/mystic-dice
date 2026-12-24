@@ -1,6 +1,6 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=162';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=163';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=14';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=15';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=13';
 import { readRecents } from './recents.js?v=13';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=13';

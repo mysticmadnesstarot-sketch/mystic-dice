@@ -1,4 +1,4 @@
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=14';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=15';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=13';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
