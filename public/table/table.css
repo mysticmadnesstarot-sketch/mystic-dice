@@ -1188,6 +1188,8 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   /* Each slide fills the viewport, but its tools form a compact centered group. */
   .drawer-carousel-page { padding-inline: var(--drawer-gutter, 44px); }
   .drawer-carousel-page .drawer-today, .drawer-carousel-page .drawer-today-recent { width: 100%; max-width: var(--drawer-column, none); margin-inline: auto; }
+  /* The featured tray hugs its deck and sample cards. */
+  .drawer-carousel-page .drawer-featured-slot { align-self: center; padding-inline: 28px; }
   .drawer-shelf .drawer-carousel-page .drawer-row { width: 100%; max-width: var(--drawer-column, 100%); margin-inline: auto; padding-inline: 0; }
   .drawer-carousel-page .drawer-row {
     display: flex;
@@ -1206,8 +1208,8 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
     text-overflow: clip;
   }
   .drawer-nav-arrow:not([hidden]) { display: grid; place-items: center; position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: min(38px, calc(var(--drawer-gutter, 44px) - 6px)); height: 38px; border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 50%; background: rgba(31,23,18,.65); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); box-shadow: 0 3px 9px rgba(0,0,0,.3); cursor: pointer; }
-  .drawer-nav-arrow.is-prev { left: var(--drawer-nav-inset, 3px); }
-  .drawer-nav-arrow.is-next { right: var(--drawer-nav-inset, 3px); }
+  .drawer-nav-arrow.is-prev { left: max(18px, var(--drawer-nav-inset, 3px)); }
+  .drawer-nav-arrow.is-next { right: max(18px, var(--drawer-nav-inset, 3px)); }
   .drawer-nav-arrow svg { width: 21px; height: 21px; }
   .drawer-nav-arrow:disabled { opacity: .25; cursor: default; }
   .drawer-nav-arrow:not(:disabled):hover, .drawer-nav-arrow:focus-visible { background: rgba(72,57,46,.9); }
