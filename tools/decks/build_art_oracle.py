@@ -35,7 +35,7 @@ DECKS = {
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
     'dulac-tales': dict(
         name='Dulac’s Tales', subtitle='Edmund Dulac · 1909 to 1916', creator='Edmund Dulac',
-        description='A story oracle from Dulac’s fairy tales and the Rubáiyát.', size=(500, 680), mm=(72, 98), edge='#1f2a55', mat=(30, 32, 56),
+        description='A story oracle from Dulac’s fairy tales and the Rubáiyát.', size=(500, 680), mm=(72, 98), edge='#1f2a55', mat='paper',
         suits={'tale': 'Tales', 'dream': 'Dreams', 'wine': 'The Rubáiyát'},
         rights='Public domain illustration by Edmund Dulac (died 1953), published 1909 to 1916; reproduction via Wikimedia Commons.',
         credit='Edmund Dulac, illustrations published 1909 to 1916. Public domain, via Wikimedia Commons.',
@@ -189,7 +189,7 @@ DECKS = {
                  'She relied on knowledge from enslaved and Indigenous people there, often without naming them. When used for divination, her insects and plants speak to change: feeding, waiting, transforming and emerging. Our readings ask which stage you are in.']),
     'dore-comedy': dict(
         name='The Divine Comedy', subtitle='Gustave Doré · 1860s', creator='Gustave Doré',
-        description='An oracle of descent and ascent from Doré’s engravings for Dante.', size=(500, 680), mm=(72, 98), edge='#222222', mat=(20, 19, 18),
+        description='An oracle of descent and ascent from Doré’s engravings for Dante.', size=(500, 680), mm=(72, 98), edge='#222222', mat='paper',
         suits={'inferno': 'Inferno', 'paradise': 'Paradiso'},
         rights='Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.',
         credit='Gustave Doré, illustrations to Dante’s Divine Comedy, 1861-1868. Public domain, via Wikimedia Commons.',
