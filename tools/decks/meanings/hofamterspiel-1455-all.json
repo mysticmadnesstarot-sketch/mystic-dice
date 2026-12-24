@@ -1,0 +1,770 @@
+{
+ "hof-bohemia-01": {
+  "name": "Fool",
+  "context": "The fool of Bohemia's court plays the bagpipe and says what others will not.",
+  "keywordsUp": [
+   "play",
+   "candor",
+   "fresh eyes"
+  ],
+  "keywordsRev": [
+   "noise",
+   "dodging",
+   "carelessness"
+  ],
+  "upright": "Speak lightly and truthfully. A little play can open what argument can't.",
+  "reversed": "Is the joke helping you say something, or helping you avoid it?"
+ },
+ "hof-bohemia-02": {
+  "name": "Potter",
+  "context": "The potter of Bohemia's court shapes vessels at the wheel.",
+  "keywordsUp": [
+   "craft",
+   "patience",
+   "form"
+  ],
+  "keywordsRev": [
+   "rushing",
+   "wobble",
+   "half-finished"
+  ],
+  "upright": "Put your hands on it. What you're making takes shape one turn at a time.",
+  "reversed": "Center before you press harder. The wobble is telling you something."
+ },
+ "hof-bohemia-03": {
+  "name": "Herald",
+  "context": "The herald of Bohemia's court carries the court's arms and announces its news.",
+  "keywordsUp": [
+   "announcement",
+   "clarity",
+   "standing"
+  ],
+  "keywordsRev": [
+   "mixed message",
+   "bluster",
+   "rumor"
+  ],
+  "upright": "Say it plainly and in the open. People can't answer what they haven't heard.",
+  "reversed": "Check that the message is yours, and true, before you announce it."
+ },
+ "hof-bohemia-04": {
+  "name": "Trumpeter",
+  "context": "The trumpeter of Bohemia's court sounds the call from horseback.",
+  "keywordsUp": [
+   "signal",
+   "summons",
+   "momentum"
+  ],
+  "keywordsRev": [
+   "false alarm",
+   "show",
+   "poor timing"
+  ],
+  "upright": "This is your call to move. Answer it while the note is still clear.",
+  "reversed": "Not every loud thing is urgent. Listen for what's behind it."
+ },
+ "hof-bohemia-05": {
+  "name": "Falconer",
+  "context": "The falconer of Bohemia's court trains a hawk to fly and return.",
+  "keywordsUp": [
+   "trust",
+   "timing",
+   "focus"
+  ],
+  "keywordsRev": [
+   "control",
+   "impatience",
+   "grip too tight"
+  ],
+  "upright": "Let it fly. Good training, yours or someone's, will bring it back.",
+  "reversed": "Holding tighter won't earn trust. Where can you loosen your grip?"
+ },
+ "hof-bohemia-06": {
+  "name": "Lady-in-Waiting",
+  "context": "The lady-in-waiting of Bohemia's court attends the queen and keeps her confidence.",
+  "keywordsUp": [
+   "loyalty",
+   "discretion",
+   "support"
+  ],
+  "keywordsRev": [
+   "gossip",
+   "self-neglect",
+   "servility"
+  ],
+  "upright": "Stand beside someone. Quiet, steady support counts for a great deal.",
+  "reversed": "Notice whose needs you've put ahead of your own, and why."
+ },
+ "hof-bohemia-07": {
+  "name": "Chamberlain",
+  "context": "The chamberlain of Bohemia's court keeps the private rooms and the keys.",
+  "keywordsUp": [
+   "order",
+   "privacy",
+   "stewardship"
+  ],
+  "keywordsRev": [
+   "clutter",
+   "gatekeeping",
+   "exposure"
+  ],
+  "upright": "Tend what's private. Putting your own house in order gives you room to think.",
+  "reversed": "Are you guarding something, or just keeping people out?"
+ },
+ "hof-bohemia-08": {
+  "name": "Physician",
+  "context": "The physician of Bohemia's court reads the signs and treats the household.",
+  "keywordsUp": [
+   "care",
+   "diagnosis",
+   "recovery"
+  ],
+  "keywordsRev": [
+   "neglect",
+   "quick fix",
+   "worry"
+  ],
+  "upright": "Look closely before you treat it. Ask for skilled help where you need it.",
+  "reversed": "Don't patch a problem you haven't understood. Care for yourself too."
+ },
+ "hof-bohemia-09": {
+  "name": "Marshal",
+  "context": "The marshal of Bohemia's court commands the horses and rides out first.",
+  "keywordsUp": [
+   "courage",
+   "leadership",
+   "action"
+  ],
+  "keywordsRev": [
+   "recklessness",
+   "bravado",
+   "scatter"
+  ],
+  "upright": "Take the reins. Decisive movement matters more than a perfect plan.",
+  "reversed": "Slow the horse before it picks the direction for you."
+ },
+ "hof-bohemia-10": {
+  "name": "Steward",
+  "context": "The steward of Bohemia's court oversees the whole household.",
+  "keywordsUp": [
+   "management",
+   "fairness",
+   "follow-through"
+  ],
+  "keywordsRev": [
+   "overload",
+   "micromanaging",
+   "drift"
+  ],
+  "upright": "Organize the pieces and hand out the work. You don't have to do it all.",
+  "reversed": "What keeps slipping? Fix the system before blaming the people."
+ },
+ "hof-bohemia-11": {
+  "name": "Queen",
+  "context": "The queen of Bohemia's court presides with grace from her seat.",
+  "keywordsUp": [
+   "grace",
+   "discernment",
+   "influence"
+  ],
+  "keywordsRev": [
+   "coldness",
+   "withdrawal",
+   "pride"
+  ],
+  "upright": "Lead by attention. Your calm sets the tone for the room.",
+  "reversed": "Reserve can read as distance. Let someone see what you actually think."
+ },
+ "hof-bohemia-12": {
+  "name": "King",
+  "context": "The king of Bohemia's court holds the sword and the final word.",
+  "keywordsUp": [
+   "authority",
+   "decision",
+   "responsibility"
+  ],
+  "keywordsRev": [
+   "rigidity",
+   "domination",
+   "avoidance"
+  ],
+  "upright": "Make the call and own it. Someone needs to, and it may be you.",
+  "reversed": "Strength that can't listen turns brittle. Hear one more voice."
+ },
+ "hof-germany-01": {
+  "name": "Fool",
+  "context": "The fool of Germany's court keeps the court laughing and honest.",
+  "keywordsUp": [
+   "lightness",
+   "honesty",
+   "risk"
+  ],
+  "keywordsRev": [
+   "foolishness",
+   "deflection",
+   "mockery"
+  ],
+  "upright": "Try the unguarded thing. Not knowing yet is a fine place to start.",
+  "reversed": "Check who the laugh is at. Kindness keeps candor useful."
+ },
+ "hof-germany-02": {
+  "name": "Messenger",
+  "context": "The messenger of Germany's court carries letters on foot.",
+  "keywordsUp": [
+   "news",
+   "delivery",
+   "persistence"
+  ],
+  "keywordsRev": [
+   "delay",
+   "crossed wires",
+   "prying"
+  ],
+  "upright": "Send it, or go and get it. News moves when someone carries it.",
+  "reversed": "Something may have been lost on the way. Ask again directly."
+ },
+ "hof-germany-03": {
+  "name": "Runner",
+  "context": "The runner of Germany's court races ahead with urgent errands.",
+  "keywordsUp": [
+   "speed",
+   "initiative",
+   "readiness"
+  ],
+  "keywordsRev": [
+   "burnout",
+   "haste",
+   "running in circles"
+  ],
+  "upright": "Move first. A quick, small step beats a long wait.",
+  "reversed": "Where exactly are you running? Stop long enough to know."
+ },
+ "hof-germany-04": {
+  "name": "Barber",
+  "context": "The barber of Germany's court cuts, shaves and tends small ailments.",
+  "keywordsUp": [
+   "tidying",
+   "maintenance",
+   "relief"
+  ],
+  "keywordsRev": [
+   "cutting too much",
+   "neglect",
+   "small irritations"
+  ],
+  "upright": "Trim what has grown unruly. Small upkeep changes how you feel.",
+  "reversed": "Put the razor down and think before you cut anything off."
+ },
+ "hof-germany-05": {
+  "name": "Cupbearer",
+  "context": "The cupbearer of Germany's court pours the drink and tastes it first.",
+  "keywordsUp": [
+   "hospitality",
+   "trust",
+   "vigilance"
+  ],
+  "keywordsRev": [
+   "excess",
+   "suspicion",
+   "poor boundaries"
+  ],
+  "upright": "Offer welcome, and pay attention to what you're served.",
+  "reversed": "Notice what's being poured for you, and how much."
+ },
+ "hof-germany-06": {
+  "name": "Lady-in-Waiting",
+  "context": "The lady-in-waiting of Germany's court attends the queen with patience.",
+  "keywordsUp": [
+   "companionship",
+   "tact",
+   "readiness"
+  ],
+  "keywordsRev": [
+   "waiting too long",
+   "shrinking",
+   "envy"
+  ],
+  "upright": "Keep good company. Being present is a gift on its own.",
+  "reversed": "Are you waiting to be asked? You're allowed to speak first."
+ },
+ "hof-germany-07": {
+  "name": "Carver",
+  "context": "The carver of Germany's court serves at table and divides the food.",
+  "keywordsUp": [
+   "sharing",
+   "precision",
+   "provision"
+  ],
+  "keywordsRev": [
+   "unfair shares",
+   "scarcity",
+   "fussiness"
+  ],
+  "upright": "Divide it thoughtfully. There may be more to go around than you think.",
+  "reversed": "Look again at who got the smaller portion, including you."
+ },
+ "hof-germany-08": {
+  "name": "Chaplain",
+  "context": "The chaplain of Germany's court keeps the court's prayers and counsel.",
+  "keywordsUp": [
+   "reflection",
+   "guidance",
+   "conscience"
+  ],
+  "keywordsRev": [
+   "preaching",
+   "hollow ritual",
+   "guilt"
+  ],
+  "upright": "Make quiet room to listen. What you already sense deserves a hearing.",
+  "reversed": "Advice without listening doesn't land. Start with a question."
+ },
+ "hof-germany-09": {
+  "name": "Marshal",
+  "context": "The marshal of Germany's court keeps the stables and leads the riders.",
+  "keywordsUp": [
+   "drive",
+   "discipline",
+   "protection"
+  ],
+  "keywordsRev": [
+   "force",
+   "impatience",
+   "overreach"
+  ],
+  "upright": "Get your people and your gear ready, then ride.",
+  "reversed": "Pushing harder may scatter them. Lead, don't drive."
+ },
+ "hof-germany-10": {
+  "name": "Steward",
+  "context": "The steward of Germany's court answers for the household's daily running.",
+  "keywordsUp": [
+   "reliability",
+   "planning",
+   "oversight"
+  ],
+  "keywordsRev": [
+   "bureaucracy",
+   "control",
+   "neglected details"
+  ],
+  "upright": "Do the unglamorous part well. It holds up everything else.",
+  "reversed": "Rules should serve the house. Which one no longer does?"
+ },
+ "hof-germany-11": {
+  "name": "Queen",
+  "context": "The queen of Germany's court balances warmth with judgment.",
+  "keywordsUp": [
+   "wisdom",
+   "generosity",
+   "poise"
+  ],
+  "keywordsRev": [
+   "favoritism",
+   "distance",
+   "self-doubt"
+  ],
+  "upright": "Trust your read of people, and be generous with it.",
+  "reversed": "Don't let one favorite or one fear do your judging."
+ },
+ "hof-germany-12": {
+  "name": "King",
+  "context": "The king of Germany's court answers for the realm and everyone in it.",
+  "keywordsUp": [
+   "duty",
+   "structure",
+   "protection"
+  ],
+  "keywordsRev": [
+   "burden",
+   "stubbornness",
+   "neglect"
+  ],
+  "upright": "Set the terms clearly and keep your own word first.",
+  "reversed": "You may be carrying what could be shared. Delegate one thing."
+ },
+ "hof-france-01": {
+  "name": "Fool",
+  "context": "The fool of France's court wanders in with bells and no filter.",
+  "keywordsUp": [
+   "spontaneity",
+   "wonder",
+   "freedom"
+  ],
+  "keywordsRev": [
+   "distraction",
+   "recklessness",
+   "naivety"
+  ],
+  "upright": "Follow curiosity a little way and see what it shows you.",
+  "reversed": "Look up before the next step. Wonder still needs footing."
+ },
+ "hof-france-02": {
+  "name": "Hunter",
+  "context": "The hunter of France's court tracks game through the woods.",
+  "keywordsUp": [
+   "pursuit",
+   "instinct",
+   "patience"
+  ],
+  "keywordsRev": [
+   "obsession",
+   "wrong trail",
+   "waste"
+  ],
+  "upright": "Pick one trail and read it closely. Patience is part of the chase.",
+  "reversed": "Are you still after something you actually want?"
+ },
+ "hof-france-03": {
+  "name": "Court Tailor",
+  "context": "The court tailor of France's court measures and cuts cloth to fit.",
+  "keywordsUp": [
+   "fit",
+   "skill",
+   "presentation"
+  ],
+  "keywordsRev": [
+   "misfit",
+   "vanity",
+   "cutting corners"
+  ],
+  "upright": "Make it fit you. Adjust the pattern instead of squeezing into it.",
+  "reversed": "Measure again. You may be dressing something up that needs mending."
+ },
+ "hof-france-04": {
+  "name": "Stable Master",
+  "context": "The stable master of France's court cares for the horses that carry everyone.",
+  "keywordsUp": [
+   "foundation",
+   "care",
+   "preparation"
+  ],
+  "keywordsRev": [
+   "neglect",
+   "exhaustion",
+   "stalled travel"
+  ],
+  "upright": "Look after what carries you: body, tools, the people who help.",
+  "reversed": "Something is overworked. Rest it before the next journey."
+ },
+ "hof-france-05": {
+  "name": "Cook",
+  "context": "The cook of France's court feeds the household from the fire.",
+  "keywordsUp": [
+   "nourishment",
+   "transformation",
+   "warmth"
+  ],
+  "keywordsRev": [
+   "too many cooks",
+   "burnout",
+   "impatience"
+  ],
+  "upright": "Combine what you have and give it time. Feed yourself as well.",
+  "reversed": "Turn down the heat. Forcing it will spoil it."
+ },
+ "hof-france-06": {
+  "name": "Lady-in-Waiting",
+  "context": "The lady-in-waiting of France's court keeps the queen company and learns the court.",
+  "keywordsUp": [
+   "learning",
+   "grace",
+   "attention"
+  ],
+  "keywordsRev": [
+   "comparison",
+   "passivity",
+   "secrets"
+  ],
+  "upright": "Watch and learn. There's knowledge in how things are really done.",
+  "reversed": "Comparing yourself will not teach you much. Ask instead."
+ },
+ "hof-france-07": {
+  "name": "Cellar Master",
+  "context": "The cellar master of France's court looks after the wine and pours it.",
+  "keywordsUp": [
+   "ripeness",
+   "enjoyment",
+   "reserves"
+  ],
+  "keywordsRev": [
+   "overindulgence",
+   "hoarding",
+   "spoilage"
+  ],
+  "upright": "Some things are ready now. Open one and share it.",
+  "reversed": "Check your reserves. Keeping it forever wastes it too."
+ },
+ "hof-france-08": {
+  "name": "Household Mistress",
+  "context": "The household mistress of France's court governs the women of the court.",
+  "keywordsUp": [
+   "mentorship",
+   "boundaries",
+   "order"
+  ],
+  "keywordsRev": [
+   "strictness",
+   "meddling",
+   "resentment"
+  ],
+  "upright": "Guide with clear, kind limits. Experience is worth passing on.",
+  "reversed": "Is this yours to manage? Offer help without taking over."
+ },
+ "hof-france-09": {
+  "name": "Marshal",
+  "context": "The marshal of France's court leads the mounted company.",
+  "keywordsUp": [
+   "command",
+   "bravery",
+   "protection"
+  ],
+  "keywordsRev": [
+   "show of force",
+   "hot temper",
+   "haste"
+  ],
+  "upright": "Step to the front. Others may move once you do.",
+  "reversed": "A cooler head wins this one. Wait out the first surge."
+ },
+ "hof-france-10": {
+  "name": "Steward",
+  "context": "The steward of France's court keeps the court's affairs in order.",
+  "keywordsUp": [
+   "organization",
+   "accounts",
+   "trust"
+  ],
+  "keywordsRev": [
+   "confusion",
+   "favors owed",
+   "control"
+  ],
+  "upright": "Count what you have and what's promised. Clarity brings calm.",
+  "reversed": "Untangle one account, one promise, one drawer at a time."
+ },
+ "hof-france-11": {
+  "name": "Queen",
+  "context": "The queen of France's court rules with poise and a long view.",
+  "keywordsUp": [
+   "intuition",
+   "patronage",
+   "elegance"
+  ],
+  "keywordsRev": [
+   "vanity",
+   "aloofness",
+   "indecision"
+  ],
+  "upright": "Back what you believe in. Your support helps it grow.",
+  "reversed": "Appearances aren't the whole story. Ask what you really value."
+ },
+ "hof-france-12": {
+  "name": "King",
+  "context": "The king of France's court sets the direction of the realm.",
+  "keywordsUp": [
+   "vision",
+   "confidence",
+   "legacy"
+  ],
+  "keywordsRev": [
+   "arrogance",
+   "excess",
+   "detachment"
+  ],
+  "upright": "Think past this week. Choose what you want to leave behind.",
+  "reversed": "A grand plan still has to feed people. Come back down to it."
+ },
+ "hof-hungary-01": {
+  "name": "Fool",
+  "context": "The fool of Hungary's court brings mischief and music to the hall.",
+  "keywordsUp": [
+   "joy",
+   "irreverence",
+   "openness"
+  ],
+  "keywordsRev": [
+   "disruption",
+   "sarcasm",
+   "escapism"
+  ],
+  "upright": "Loosen up. Joy is allowed even before everything is solved.",
+  "reversed": "If you're laughing it off, ask what \"it\" is."
+ },
+ "hof-hungary-02": {
+  "name": "Baker",
+  "context": "The baker of Hungary's court makes the daily bread.",
+  "keywordsUp": [
+   "consistency",
+   "sustenance",
+   "rising"
+  ],
+  "keywordsRev": [
+   "staleness",
+   "underbaked",
+   "routine fatigue"
+  ],
+  "upright": "Keep at the daily work. It rises while you aren't watching.",
+  "reversed": "It isn't ready yet, or the recipe needs a change."
+ },
+ "hof-hungary-03": {
+  "name": "Fisher",
+  "context": "The fisher of Hungary's court waits on the water with a net.",
+  "keywordsUp": [
+   "patience",
+   "receptivity",
+   "provision"
+  ],
+  "keywordsRev": [
+   "empty net",
+   "drifting",
+   "forcing"
+  ],
+  "upright": "Cast and wait. What you need may come to you if the net is out.",
+  "reversed": "Try another spot. Waiting isn't the same as hoping."
+ },
+ "hof-hungary-04": {
+  "name": "Trumpeter",
+  "context": "The trumpeter of Hungary's court sounds the hour and the arrival.",
+  "keywordsUp": [
+   "recognition",
+   "timing",
+   "call"
+  ],
+  "keywordsRev": [
+   "boasting",
+   "missed cue",
+   "noise"
+  ],
+  "upright": "Make yourself heard. This deserves a little fanfare.",
+  "reversed": "Save your breath for the note that matters."
+ },
+ "hof-hungary-05": {
+  "name": "Guard Archer",
+  "context": "The guard archer of Hungary's court keeps watch with a bow.",
+  "keywordsUp": [
+   "aim",
+   "defense",
+   "concentration"
+  ],
+  "keywordsRev": [
+   "scattered aim",
+   "defensiveness",
+   "anxiety"
+  ],
+  "upright": "Name the target, breathe, then let go.",
+  "reversed": "Not everyone approaching is a threat. Lower the bow and look."
+ },
+ "hof-hungary-06": {
+  "name": "Lady-in-Waiting",
+  "context": "The lady-in-waiting of Hungary's court serves close by and sees much.",
+  "keywordsUp": [
+   "observation",
+   "devotion",
+   "subtlety"
+  ],
+  "keywordsRev": [
+   "silence",
+   "overlooked",
+   "jealousy"
+  ],
+  "upright": "Notice the small things. You see what others miss.",
+  "reversed": "Being overlooked stings. Say what you've been contributing."
+ },
+ "hof-hungary-07": {
+  "name": "Kitchen Master",
+  "context": "The kitchen master of Hungary's court runs the kitchen and its hands.",
+  "keywordsUp": [
+   "coordination",
+   "abundance",
+   "teamwork"
+  ],
+  "keywordsRev": [
+   "chaos",
+   "waste",
+   "short temper"
+  ],
+  "upright": "Gather your helpers and give each a task. A feast is a group effort.",
+  "reversed": "Sort the kitchen before adding another dish."
+ },
+ "hof-hungary-08": {
+  "name": "Chancellor",
+  "context": "The chancellor of Hungary's court writes and seals the court's documents.",
+  "keywordsUp": [
+   "agreement",
+   "record",
+   "strategy"
+  ],
+  "keywordsRev": [
+   "fine print",
+   "delay",
+   "hidden terms"
+  ],
+  "upright": "Put it in writing. Clear terms protect everyone.",
+  "reversed": "Read it again before you seal it."
+ },
+ "hof-hungary-09": {
+  "name": "Marshal",
+  "context": "The marshal of Hungary's court rides at the head of the host.",
+  "keywordsUp": [
+   "valor",
+   "momentum",
+   "resolve"
+  ],
+  "keywordsRev": [
+   "aggression",
+   "overextension",
+   "stubbornness"
+  ],
+  "upright": "Commit to the charge you've chosen. Half-speed helps no one.",
+  "reversed": "Retreating to regroup is still leadership."
+ },
+ "hof-hungary-10": {
+  "name": "Steward",
+  "context": "The steward of Hungary's court holds the household together.",
+  "keywordsUp": [
+   "stability",
+   "judgment",
+   "service"
+  ],
+  "keywordsRev": [
+   "overwork",
+   "neglect",
+   "power games"
+  ],
+  "upright": "Keep things running and fair. Your steadiness is noticed.",
+  "reversed": "Don't let the job swallow you. What can wait?"
+ },
+ "hof-hungary-11": {
+  "name": "Queen",
+  "context": "The queen of Hungary's court brings composure and care to the throne.",
+  "keywordsUp": [
+   "compassion",
+   "presence",
+   "resilience"
+  ],
+  "keywordsRev": [
+   "guardedness",
+   "fatigue",
+   "self-sacrifice"
+  ],
+  "upright": "Care for your people, yourself among them.",
+  "reversed": "You don't have to look composed to be worthy of help."
+ },
+ "hof-hungary-12": {
+  "name": "King",
+  "context": "The king of Hungary's court keeps the realm through hard seasons.",
+  "keywordsUp": [
+   "endurance",
+   "sovereignty",
+   "judgment"
+  ],
+  "keywordsRev": [
+   "pride",
+   "isolation",
+   "old grudges"
+  ],
+  "upright": "Stand your ground with a fair mind.",
+  "reversed": "An old grievance may be steering. Decide from today."
+ }
+}
