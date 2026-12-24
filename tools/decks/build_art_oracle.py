@@ -107,7 +107,7 @@ DECKS = {
                  'His figures love masks and performance. When used for divination, ask what is being shown and what is being kept back.']),
     'mucha-panels': dict(
         name='Mucha’s Muses', subtitle='Alphonse Mucha · 1894 to 1914', creator='Alphonse Mucha',
-        description='An art nouveau oracle from Mucha’s posters and panels.', size=(500, 900), mm=(70, 126), edge='#6b5530', mat=(38, 32, 26),
+        description='An art nouveau oracle from Mucha’s posters and panels.', size=(500, 900), mm=(70, 126), edge='#6b5530', mat='paper',
         suits={'stage': 'The Stage', 'street': 'The Street', 'panel': 'The Panels'},
         rights='Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.',
         credit='Alphonse Mucha, posters and decorative panels, 1894 to 1914. Public domain, via Wikimedia Commons.',
@@ -247,7 +247,18 @@ def face(path, W, H, how=None, fixed_mat=None):
     if max(mat) < 40:  # a black scanner surround, not part of the print
         im = im.crop(im.convert('L').point(lambda v: 255 if v > 60 else 0).getbbox())
         mat = (239, 230, 208)
-    mat = fixed_mat or mat
+    if fixed_mat == 'paper':  # carry on each print's own paper so nothing looks cut off
+        w, h = im.size
+        ring = Image.new('RGB', (2 * (w + h), 1))
+        x = 0
+        for box in ((0, 1, w, 2), (0, h - 2, w, h - 1), (1, 0, 2, h), (w - 2, 0, w - 1, h)):
+            strip = im.crop(box) if box[3] - box[1] == 1 else im.crop(box).transpose(Image.Transpose.ROTATE_90)
+            ring.paste(strip, (x, 0)); x += strip.width
+        paper = tuple(ImageStat.Stat(ring).median)
+        r, g, b = paper
+        mat = paper if r > 185 and g > 165 and b > 130 else (240, 229, 200)
+    else:
+        mat = fixed_mat or mat
     k = min(W / im.width, H / im.height)
     im = im.resize((round(im.width * k), round(im.height * k)), Image.Resampling.LANCZOS)
     canvas = Image.new('RGB', (W, H), mat)
