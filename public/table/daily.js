@@ -66,6 +66,7 @@ export const BLURBS = {
   'mucha-panels': 'Mucha’s posters and panels, with the stories behind them.',
   'beardsley-line': 'Beardsley’s masks, legends and posters in black ink.',
   'lambspring': 'Fifteen alchemical pictures about soul, spirit and body.',
+  'temple-flora': 'Thornton’s flowers, each posed like a character.',
   'koson-animals': 'Koson’s animals and birds, each with the story Japan tells about it.',
   'hokusai-fuji': 'Hokusai’s views of Mount Fuji, with people working, traveling and resting beneath it.',
   'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',

@@ -384,6 +384,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/lambspring/cards/ls-15.webp"
     ]
   },
+  "temple-flora": {
+    "label": "Temple of Flora · about 1800",
+    "aspect": 0.7353,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/temple-flora/cards/tf-01.webp",
+      "/cards/decks/temple-flora/cards/tf-02.webp",
+      "/cards/decks/temple-flora/cards/tf-07.webp",
+      "/cards/decks/temple-flora/cards/tf-09.webp",
+      "/cards/decks/temple-flora/cards/tf-22.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

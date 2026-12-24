@@ -305,6 +305,18 @@ export const DECK_CATALOG = [
     edgeColor: '#5a4326',
   },
   {
+    id: 'temple-flora',
+    label: 'The Temple of Flora',
+    shortLabel: 'Flora 1807',
+    subtitle: 'Thornton · 1799 to 1807 · 22 plates · oracle',
+    fullName: 'The Temple of Flora (Thornton)',
+    manifestUrl: `${DECKS_ROOT}temple-flora/manifest.json`,
+    baseUrl: `${DECKS_ROOT}temple-flora/`,
+    thumbUrl: `${DECKS_ROOT}temple-flora/back-v1.webp`,
+    aspect: 500 / 680,
+    edgeColor: '#2f4038',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=137';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=138';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -311,6 +311,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 72, height: 99, depth: 17 },
     thumbUrl: '/cards/decks/lambspring/back-v1.webp',
     edgeColor: '#5a4326',
+    shopId: null,
+  },
+  {
+    id: 'temple-flora',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Temple of Flora',
+    shortLabel: 'Flora 1807',
+    subtitle: 'Oracle · about 1800',
+    dimensionsMm: { width: 72, height: 98, depth: 17 },
+    thumbUrl: '/cards/decks/temple-flora/back-v1.webp',
+    edgeColor: '#2f4038',
     shopId: null,
   },
   {

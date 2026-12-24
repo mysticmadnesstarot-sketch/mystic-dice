@@ -130,5 +130,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/beardsley-line/cards/be-01.webp": "/table/previews/beardsley-line/be-01.8d676f14e6f45794.webp",
   "/cards/decks/lambspring/cards/ls-03.webp": "/table/previews/lambspring/ls-03.63e5bcbbee82d0bf.webp",
   "/cards/decks/lambspring/cards/ls-15.webp": "/table/previews/lambspring/ls-15.61b5554c876646e8.webp",
-  "/cards/decks/lambspring/cards/ls-01.webp": "/table/previews/lambspring/ls-01.c2021c95bbe1005f.webp"
+  "/cards/decks/lambspring/cards/ls-01.webp": "/table/previews/lambspring/ls-01.c2021c95bbe1005f.webp",
+  "/cards/decks/temple-flora/cards/tf-07.webp": "/table/previews/temple-flora/tf-07.a4a0060d3aebf792.webp",
+  "/cards/decks/temple-flora/cards/tf-22.webp": "/table/previews/temple-flora/tf-22.861290dd74987f84.webp",
+  "/cards/decks/temple-flora/cards/tf-01.webp": "/table/previews/temple-flora/tf-01.34575044146a779f.webp"
 };
