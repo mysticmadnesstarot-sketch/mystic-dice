@@ -365,6 +365,18 @@ export const DECK_CATALOG = [
     edgeColor: '#19233f',
   },
   {
+    id: 'atalanta-fugiens',
+    label: 'Atalanta Fleeing',
+    shortLabel: 'Atalanta',
+    subtitle: 'Michael Maier · emblems',
+    fullName: 'Atalanta Fugiens of Michael Maier',
+    manifestUrl: `${DECKS_ROOT}atalanta-fugiens/manifest.json`,
+    baseUrl: `${DECKS_ROOT}atalanta-fugiens/`,
+    thumbUrl: `${DECKS_ROOT}atalanta-fugiens/back-v1.webp`,
+    aspect: 500 / 500,
+    edgeColor: '#4a2a1c',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

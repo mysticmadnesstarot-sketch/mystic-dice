@@ -1,0 +1,361 @@
+{
+ "schemaVersion": 1,
+ "id": "atalanta-fugiens",
+ "name": "Atalanta Fleeing",
+ "subtitle": "Michael Maier · alchemical emblems · 14 cards",
+ "creator": "Michael Maier; engravings by Matthäus Merian",
+ "description": "A small oracle of alchemical riddles.",
+ "cardCount": 14,
+ "dimensionsMm": {
+  "width": 90,
+  "height": 90,
+  "thickness": 0.5
+ },
+ "edgeColor": "#4a2a1c",
+ "artworkLicense": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+ "credit": "Michael Maier, Atalanta Fugiens, engravings by Matthäus Merian. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Michael Maier · 1617 to 1618",
+  "history": [
+   "Michael Maier, a German physician and alchemist, made a book that could be looked at, read and sung: each emblem comes with a motto, a poem, an essay and a short fugue. Its title recalls Atalanta, the runner of Greek myth.",
+   "Each picture is a riddle about change. When used for divination, ask which ingredient or step your situation is missing."
+  ]
+ },
+ "cards": [
+  {
+   "id": "at-01",
+   "name": "The Earth Is the Nurse",
+   "arcana": "oracle",
+   "suit": "nature",
+   "suitName": "Nature",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/at-01.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_177).jpg",
+   "meaning": {
+    "context": "A figure with a globe for a belly stands by a she-wolf and a goat that suckle children. Romulus had a wolf and Jupiter a goat.",
+    "keywordsUp": [
+     "nourishment",
+     "grounding"
+    ],
+    "keywordsRev": [
+     "feeding from the wrong source"
+    ],
+    "upright": "Let the earth and your surroundings feed you.",
+    "reversed": "You are running on empty and calling it fine."
+   }
+  },
+  {
+   "id": "at-02",
+   "name": "The Washerwoman",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 1,
+   "shortLabel": "2",
+   "image": "cards/at-02.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_142).jpg",
+   "meaning": {
+    "context": "“Go to the woman washing linen and do likewise.” Alchemists borrowed laundry, with its hot water and patience, to teach purification.",
+    "keywordsUp": [
+     "cleansing",
+     "patient work"
+    ],
+    "keywordsRev": [
+     "scrubbing too hard"
+    ],
+    "upright": "Wash it through, one batch at a time.",
+    "reversed": "You are boiling what only needs a rinse."
+   }
+  },
+  {
+   "id": "at-03",
+   "name": "The Potter",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 2,
+   "shortLabel": "3",
+   "image": "cards/at-03.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_10).jpg",
+   "meaning": {
+    "context": "A potter mixes dry earth with water at the wheel. Maier says the alchemist should learn the balance from this craft.",
+    "keywordsUp": [
+     "balance",
+     "shaping"
+    ],
+    "keywordsRev": [
+     "too wet or too dry"
+    ],
+    "upright": "Add the missing element.",
+    "reversed": "The mix will not hold its shape yet."
+   }
+  },
+  {
+   "id": "at-04",
+   "name": "The Two Lions",
+   "arcana": "oracle",
+   "suit": "beast",
+   "suitName": "Beasts",
+   "rank": 1,
+   "shortLabel": "4",
+   "image": "cards/at-04.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_174).jpg",
+   "meaning": {
+    "context": "A winged lioness and a wingless lion pull at each other. One stands for what flies off, one for what stays put.",
+    "keywordsUp": [
+     "grounding a flight"
+    ],
+    "keywordsRev": [
+     "being dragged away"
+    ],
+    "upright": "Let the steady part hold the restless part.",
+    "reversed": "One side is winning and both will lose."
+   }
+  },
+  {
+   "id": "at-05",
+   "name": "The Four Brothers",
+   "arcana": "oracle",
+   "suit": "beast",
+   "suitName": "Beasts",
+   "rank": 2,
+   "shortLabel": "5",
+   "image": "cards/at-05.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_158).jpg",
+   "meaning": {
+    "context": "Armed men attack one of four, and if one falls all fall. They are read as the four elements, bound together.",
+    "keywordsUp": [
+     "interdependence"
+    ],
+    "keywordsRev": [
+     "one weak link sinking all"
+    ],
+    "upright": "Look after every one of the four.",
+    "reversed": "Striking out at one part hurts the whole."
+   }
+  },
+  {
+   "id": "at-06",
+   "name": "The Golden Rain",
+   "arcana": "oracle",
+   "suit": "myth",
+   "suitName": "Myth",
+   "rank": 1,
+   "shortLabel": "6",
+   "image": "cards/at-06.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_104).jpg",
+   "meaning": {
+    "context": "Gold rains on Rhodes as Athena springs from Zeus’s head. Ancient poets told of that island receiving a shower of gold.",
+    "keywordsUp": [
+     "sudden insight",
+     "windfall"
+    ],
+    "keywordsRev": [
+     "a shower that runs off"
+    ],
+    "upright": "Catch the idea as it lands.",
+    "reversed": "Brilliance without a bowl drains away."
+   }
+  },
+  {
+   "id": "at-07",
+   "name": "The Wolf and the King",
+   "arcana": "oracle",
+   "suit": "beast",
+   "suitName": "Beasts",
+   "rank": 3,
+   "shortLabel": "7",
+   "image": "cards/at-07.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_12).jpg",
+   "meaning": {
+    "context": "A wolf devours a dead king, then burns, and the king walks out alive. It is alchemy’s picture of gold purified with antimony.",
+    "keywordsUp": [
+     "renewal through fire"
+    ],
+    "keywordsRev": [
+     "consumed by appetite"
+    ],
+    "upright": "Let the old version go all the way.",
+    "reversed": "Hunger is running the show."
+   }
+  },
+  {
+   "id": "at-08",
+   "name": "The King’s Steam Bath",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "The Work",
+   "rank": 3,
+   "shortLabel": "8",
+   "image": "cards/at-08.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_14).jpg",
+   "meaning": {
+    "context": "A king heavy with dark bile sits in a sweat bath to be freed of it. Bile was once blamed for gloom.",
+    "keywordsUp": [
+     "release",
+     "self-care"
+    ],
+    "keywordsRev": [
+     "stewing"
+    ],
+    "upright": "Sweat out what has soured.",
+    "reversed": "Sitting in it longer will not help."
+   }
+  },
+  {
+   "id": "at-09",
+   "name": "Coral Under Water",
+   "arcana": "oracle",
+   "suit": "nature",
+   "suitName": "Nature",
+   "rank": 2,
+   "shortLabel": "9",
+   "image": "cards/at-09.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_111).jpg",
+   "meaning": {
+    "context": "Coral was thought to be a soft plant that turned to stone when lifted into air. Maier uses it as a sign of the stone.",
+    "keywordsUp": [
+     "hardening",
+     "maturity"
+    ],
+    "keywordsRev": [
+     "brittleness"
+    ],
+    "upright": "What is soft will firm in the open.",
+    "reversed": "Do not pull it up before it is ready."
+   }
+  },
+  {
+   "id": "at-10",
+   "name": "Born in the Bath, Flying",
+   "arcana": "oracle",
+   "suit": "nature",
+   "suitName": "Nature",
+   "rank": 3,
+   "shortLabel": "10",
+   "image": "cards/at-10.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_17).jpg",
+   "meaning": {
+    "context": "Something is conceived in a bath, born in air and walks on water. The riddle describes the stone changing its element.",
+    "keywordsUp": [
+     "change of state"
+    ],
+    "keywordsRev": [
+     "not yet landed"
+    ],
+    "upright": "You can live in more than one element.",
+    "reversed": "Pick where to set your feet."
+   }
+  },
+  {
+   "id": "at-11",
+   "name": "Ceres and Triptolemus",
+   "arcana": "oracle",
+   "suit": "myth",
+   "suitName": "Myth",
+   "rank": 2,
+   "shortLabel": "11",
+   "image": "cards/at-11.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_20).jpg",
+   "meaning": {
+    "context": "The goddess Ceres nurses a boy and holds him in fire to make him strong, as Thetis hardened Achilles.",
+    "keywordsUp": [
+     "gradual strengthening"
+    ],
+    "keywordsRev": [
+     "shielding too much"
+    ],
+    "upright": "Build tolerance by small degrees.",
+    "reversed": "Someone is being kept from useful heat."
+   }
+  },
+  {
+   "id": "at-12",
+   "name": "Three Things Suffice",
+   "arcana": "oracle",
+   "suit": "beast",
+   "suitName": "Beasts",
+   "rank": 4,
+   "shortLabel": "12",
+   "image": "cards/at-12.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_145).jpg",
+   "meaning": {
+    "context": "A green lion stands for one of three materials the master needs: a white smoke, a green lion and a foul water.",
+    "keywordsUp": [
+     "enough",
+     "essentials"
+    ],
+    "keywordsRev": [
+     "chasing extras"
+    ],
+    "upright": "You already have what the work requires.",
+    "reversed": "Something essential is being looked down on."
+   }
+  },
+  {
+   "id": "at-13",
+   "name": "The King and the Physicians",
+   "arcana": "oracle",
+   "suit": "myth",
+   "suitName": "Myth",
+   "rank": 3,
+   "shortLabel": "13",
+   "image": "cards/at-13.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_112).jpg",
+   "meaning": {
+    "context": "A king made ill by the waters is cured by doctors who make him sweat. The patient comes out stronger.",
+    "keywordsUp": [
+     "healing",
+     "accepting help"
+    ],
+    "keywordsRev": [
+     "resisting treatment"
+    ],
+    "upright": "Let skilled people help.",
+    "reversed": "Toughing it out is making it worse."
+   }
+  },
+  {
+   "id": "at-14",
+   "name": "Sun and Shadow",
+   "arcana": "oracle",
+   "suit": "nature",
+   "suitName": "Nature",
+   "rank": 4,
+   "shortLabel": "14",
+   "image": "cards/at-14.webp",
+   "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_2).jpg",
+   "meaning": {
+    "context": "The Sun lights one side of the Earth and casts night on the other. Maier says the work needs both the Sun and its shadow.",
+    "keywordsUp": [
+     "wholeness",
+     "rest and light"
+    ],
+    "keywordsRev": [
+     "ignoring the dark side"
+    ],
+    "upright": "Give the shaded part its place.",
+    "reversed": "You are only looking at the lit half."
+   }
+  }
+ ]
+}

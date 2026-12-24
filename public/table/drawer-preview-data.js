@@ -444,6 +444,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/cellarius-harmonia/cards/ce-27.webp"
     ]
   },
+  "atalanta-fugiens": {
+    "label": "Atalanta",
+    "aspect": 1.0,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/atalanta-fugiens/cards/at-01.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-02.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-07.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-04.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-14.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

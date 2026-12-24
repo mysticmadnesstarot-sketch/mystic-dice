@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=142';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=143';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -371,6 +371,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 105, height: 88, depth: 17 },
     thumbUrl: '/cards/decks/cellarius-harmonia/back-v1.webp',
     edgeColor: '#19233f',
+    shopId: null,
+  },
+  {
+    id: 'atalanta-fugiens',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Atalanta Fleeing',
+    shortLabel: 'Atalanta',
+    subtitle: 'Alchemy emblems · Oracle',
+    dimensionsMm: { width: 90, height: 90, depth: 17 },
+    thumbUrl: '/cards/decks/atalanta-fugiens/back-v1.webp',
+    edgeColor: '#4a2a1c',
     shopId: null,
   },
   {

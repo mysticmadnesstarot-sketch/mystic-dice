@@ -145,5 +145,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/rackham-tales/cards/rk-20.webp": "/table/previews/rackham-tales/rk-20.e92a67878a45bc6c.webp",
   "/cards/decks/cellarius-harmonia/cards/ce-05.webp": "/table/previews/cellarius-harmonia/ce-05.5430cba00ffa56c1.webp",
   "/cards/decks/cellarius-harmonia/cards/ce-27.webp": "/table/previews/cellarius-harmonia/ce-27.c23593085fe21b19.webp",
-  "/cards/decks/cellarius-harmonia/cards/ce-04.webp": "/table/previews/cellarius-harmonia/ce-04.8588248ec8e111a2.webp"
+  "/cards/decks/cellarius-harmonia/cards/ce-04.webp": "/table/previews/cellarius-harmonia/ce-04.8588248ec8e111a2.webp",
+  "/cards/decks/atalanta-fugiens/cards/at-07.webp": "/table/previews/atalanta-fugiens/at-07.eedd1c50fb5e7e67.webp",
+  "/cards/decks/atalanta-fugiens/cards/at-14.webp": "/table/previews/atalanta-fugiens/at-14.fdab6ba775b53560.webp",
+  "/cards/decks/atalanta-fugiens/cards/at-01.webp": "/table/previews/atalanta-fugiens/at-01.11354da807424d93.webp"
 };

@@ -60,6 +60,15 @@ DECKS = {
         byline='Andreas Cellarius · 1660',
         history=['Andreas Cellarius, a schoolmaster in the Netherlands, compiled this atlas for the Amsterdam publisher Johannes Janssonius. It sets rival plans of the universe side by side, those of Ptolemy, Tycho Brahe and Copernicus, with lavish constellation charts.',
                  'Each plate is one way of arranging the heavens. When used for divination, ask what sits at the center of your question.']),
+    'atalanta-fugiens': dict(
+        name='Atalanta Fleeing', subtitle='Michael Maier · alchemical emblems', creator='Michael Maier; engravings by Matthäus Merian',
+        description='A small oracle of alchemical riddles.', size=(500, 500), mm=(90, 90), edge='#4a2a1c', mat=(226, 208, 166),
+        suits={'nature': 'Nature', 'work': 'The Work', 'beast': 'Beasts', 'myth': 'Myth'},
+        rights='Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.',
+        credit='Michael Maier, Atalanta Fugiens, engravings by Matthäus Merian. Public domain, via Wikimedia Commons.',
+        byline='Michael Maier · 1617 to 1618',
+        history=['Michael Maier, a German physician and alchemist, made a book that could be looked at, read and sung: each emblem comes with a motto, a poem, an essay and a short fugue. Its title recalls Atalanta, the runner of Greek myth.',
+                 'Each picture is a riddle about change. When used for divination, ask which ingredient or step your situation is missing.']),
     'grandville-flowers': dict(
         name='Flowers Come to Life', subtitle='J. J. Grandville · 1847', creator='J. J. Grandville',
         description='A small oracle of flowers who took human form.', size=(500, 750), mm=(70, 105), edge='#7a4a55', mat=(238, 228, 205),
