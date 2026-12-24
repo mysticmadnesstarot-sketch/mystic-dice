@@ -91,11 +91,18 @@ export function drawerMetrics(width, height, headerHeight = 56, desktop = false)
 // Anchor navigation to the widest compact row across all pages, not the current slide.
 export function drawerArrowInset(pages, { pageWidth, scale, gutter }) {
   const gap = Math.max(4, Math.min(12, scale * 12));
-  const widest = Math.max(0, ...pages.flat().map(row =>
+  // Today's showcases need some room, so the column never gets narrower than this.
+  const widest = Math.max(Math.min(600, pageWidth - 2 * gutter), ...pages.flat().map(row =>
     row.reduce((width, item) => width + Math.max(86, item.dimensionsMm.width) * scale + 8, 0)
     + Math.max(0, row.length - 1) * gap));
   const buttonWidth = Math.min(38, gutter - 6);
   return Math.max(3, Math.floor((pageWidth - widest) / 2 - buttonWidth - 18));
+}
+
+// Desktop: every page sits in one centered column, with the arrows just outside it.
+export function drawerColumnWidth(metrics, inset) {
+  const buttonWidth = Math.min(38, metrics.gutter - 6);
+  return Math.min(metrics.pageWidth - 2 * metrics.gutter, metrics.pageWidth - 2 * (inset + buttonWidth + 18));
 }
 
 export class TableDrawerController {
@@ -442,7 +449,9 @@ export class TableDrawerController {
     this.carouselMetrics = metrics;
     this.shelfEl.style.setProperty('--drawer-peek', metrics.peek + 'px');
     this.shelfEl.style.setProperty('--drawer-gutter', metrics.gutter + 'px');
-    this.shelfEl.style.setProperty('--drawer-nav-inset', (this.pointerMedia?.matches ? drawerArrowInset(this.pages, metrics) : 3) + 'px');
+    const inset = this.pointerMedia?.matches ? drawerArrowInset(this.pages, metrics) : 3;
+    this.shelfEl.style.setProperty('--drawer-nav-inset', inset + 'px');
+    this.shelfEl.style.setProperty('--drawer-column', drawerColumnWidth(metrics, inset) + 'px');
     this.shelfEl.style.setProperty('--px-mm', metrics.scale.toFixed(4));
     this.drawerEl.style.setProperty('--drawer-wood-extra', ((this.pages.length - 1) * metrics.pageWidth + 180) + 'px');
     this._positionCarousel();

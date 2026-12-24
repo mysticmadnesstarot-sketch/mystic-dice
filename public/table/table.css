@@ -1187,6 +1187,7 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
   .drawer-shelf { position: relative; }
   /* Each slide fills the viewport, but its tools form a compact centered group. */
   .drawer-carousel-page { padding-inline: var(--drawer-gutter, 44px); }
+  .drawer-carousel-page .drawer-today, .drawer-carousel-page .drawer-today-recent { width: 100%; max-width: var(--drawer-column, none); margin-inline: auto; }
   .drawer-carousel-page .drawer-row {
     display: flex;
     flex-wrap: nowrap;
