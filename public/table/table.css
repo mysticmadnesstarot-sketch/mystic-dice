@@ -1413,3 +1413,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .meaning-fav[hidden] { display: none; }
 .meaning-fav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
 .meaning-fav[aria-pressed="true"] svg { fill: currentColor; }
+
+.sitebar.table-bar .sb-logo { position: relative; }
+.sb-beta { position: absolute; left: 0; bottom: -7px; text-decoration: none; font-size: 8px; letter-spacing: .02em; line-height: 1; padding: 1px 4px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: rgba(255,255,255,.85); white-space: nowrap; }
+.beta-note { margin: 0 0 10px; font-size: 12px; line-height: 1.4; opacity: .75; }

@@ -399,6 +399,18 @@ export const TABLE_TOOLS = [
   },
   // Row 2: Maple Wood Casting Boxes (~160 × 125 × 46 mm — 6.3 × 4.9 × 1.8 in),
   {
+    id: 'intention-candle',
+    kind: 'ritual',
+    row: 'boxes',
+    label: 'Intention Candle',
+    shortLabel: 'Candle',
+    subtitle: 'A quiet few minutes',
+    dimensionsMm: { width: 90, height: 125, depth: 40 },
+    thumbUrl: '/ritual/candle-thumb.svg',
+    edgeColor: '#3a2a20',
+    shopId: null,
+  },
+  {
     id: 'arcane',
     kind: 'dice-box',
     row: 'boxes',

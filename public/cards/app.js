@@ -11,13 +11,13 @@ import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=190';
+import { TableDrawerController } from '../table/drawer.js?v=191';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=11';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=11';
-import { TABLE_TOOLS } from '../table/tools.js?v=159';
+import { TABLE_TOOLS } from '../table/tools.js?v=160';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=159';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=160';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2242,6 +2242,13 @@ async function initTarotCards() {
   }
 
   function placeTool(id, opts) {
+    // Rituals open in their own room; nothing is set down on the table.
+    if (getToolById(id)?.kind === 'ritual') {
+      recordRecent(id, TABLE_TOOLS);
+      if (tableDrawer?.isOpen) tableDrawer.close();
+      import('../ritual/candle.js?v=1').then((m) => m.openCandle());
+      return false;
+    }
     const focus = Boolean(opts?.focus) && guideStep === 'done';
     if (isOut(id)) {
       putAwayTool(id);

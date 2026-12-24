@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=95" />
-    <link rel="stylesheet" href="/table/table.css?v=191" />
+    <link rel="stylesheet" href="/table/table.css?v=192" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -56,6 +56,7 @@
           src="https://images.squarespace-cdn.com/content/v1/64f139ef2b888e1779ff8ee0/a22d3dd7-fc5f-4c7a-a241-1edebff409a0/Layer+1-2%40600x.png?format=300w"
           alt="Mystic Madness Tarot Co."
         />
+        <span class="sb-beta">Beta</span>
       </a>
 
       <button
@@ -190,6 +191,7 @@
       </div>
 
       <section class="settings-popover" id="settings-popover" hidden aria-label="Table settings">
+        <p class="beta-note">Divinary is in beta. What’s free today may change.</p>
         <div class="help-header">
           <h2>Settings</h2>
           <button type="button" class="help-close" id="btn-settings-close" aria-label="Close settings">
@@ -690,7 +692,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=268"></script>
+    <script type="module" src="/cards/app.js?v=269"></script>
     <script src="/track.js" defer></script>
   </body>
 </html>

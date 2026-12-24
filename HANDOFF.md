@@ -1,5 +1,6 @@
 # Handoff · Claude · 2026-12-23 (afternoon)
 
+- 12-24 ~02:40 (Claude): on dev, intention candle (public/ritual/, Objects tab, kind 'ritual') and Beta tag. Not phone-tested.
 ## Done (dev only: test-preview and ag/unified-table; main untouched)
 - 2026-12-24 (Claude, dev only): added audubon-birds, merian-insects, dore-comedy (new backs await approval). Art zips are only in the Claude session; build with tools/decks/build_art_oracle.py.
 - 2026-12-24 (Claude, dev only): Favorites tab left of Today (`public/table/favorites.js`, per device, no account sync; star on the deck info card, so dice/objects can't be starred yet), smaller 'Draw your card', decks Thirty-Six Ghosts + Les Roses. Not tried on a phone. Ghosts/Roses/Solis/Job backs await Matthew's approval.
@@ -23,7 +24,7 @@
 5. Live push needs Matthew's OK; the privacy page must be live for the store listing.
 
 ## Open
-- Daily limit: 10 cards a day (said in chat) or 10 a week per premium deck (spec)? Not answered.
+- Limit is 10 draws a week per premium deck (Matthew 12-24). Art/vintage decks may leave the free tier; lock nothing until buying + restore work. Hold new decks on dev. Checkout offered, awaiting his yes.
 
 ## Watch out
 - Email records are also in D1 (`emails:` / `preview-emails:` keys). Any expired-row cleanup must keep them. Not yet checked on the real dev site.

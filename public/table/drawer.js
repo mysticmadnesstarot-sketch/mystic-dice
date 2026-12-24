@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=159';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=160';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=12';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=11';
@@ -685,7 +685,7 @@ export class TableDrawerController {
 
   /** The face you see in the cubby: deck back, or the box lid art. */
   _toolFace(item, w, h) {
-    if (item.kind === 'deck') {
+    if (item.kind === 'deck' || item.kind === 'ritual') {
       const img = document.createElement('img');
       img.src = item.thumbUrl;
       img.alt = '';
