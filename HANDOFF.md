@@ -38,3 +38,4 @@
 ## Watch out
 - Email records are also in D1 (`emails:` / `preview-emails:` keys). Any expired-row cleanup must keep them. Not yet checked on the real dev site.
 - Mixed decks are ON by default on dev (12-24, `?mix=0` turns off). Matthew is trying it on his phone; confirm with him before any main push (docs/SPEC-mixed-decks.md).
+- 12-24 09:45 Sky: brass orrery close-up (cropped, planets at real longitudes) and the instrument now stands on the table corner. Dev only, not for main without Matthew's ok.
