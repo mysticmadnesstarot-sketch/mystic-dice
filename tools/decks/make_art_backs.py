@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
+BACKS = {'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -284,6 +284,26 @@ def ghosts():
     return card(500, 740, ground, s, paper, over=over)
 
 
+def creatures():
+    """Two carp circling a pale moon, ripples running to each end."""
+    ground, deep, moon, ink, red, pale = '#3d4650', '#2c333c', '#efe6cf', '#1d2228', '#b4462f', '#a9bcc0'
+    s = ''
+    for r in (150, 176, 204, 234):
+        s += L(f'M{180-r} 345 A{r} {r} 0 0 1 {180+r} 345', pale, 1.6, 'opacity=".45"')
+    s += P('M62 330 C64 232 140 164 232 184 C276 196 300 228 298 262 C290 252 276 246 262 248 C232 214 176 210 138 238 C108 260 96 296 100 340 Z', moon, 2.4)
+    s += P('M62 330 C38 348 30 374 38 400 C54 386 66 382 78 388 C76 404 82 418 96 428 C108 402 108 370 100 340 Z', red, 2.2)
+    s += P('M150 226 C160 196 188 186 210 194 C196 204 190 214 192 226 Z', red, 2)
+    s += P('M112 262 C92 250 72 254 60 268 C76 272 88 282 98 294 Z', red, 2)
+    s += C(274, 232, 6, ink, 1.4)
+    s += L('M298 262 q14 6 16 22 M290 270 q6 14 0 24', moon, 2.4)
+    for x, y in ((150, 250), (180, 238), (212, 236), (132, 278), (162, 266), (196, 256), (120, 310), (144, 298)):
+        s += L(f'M{x-9} {y} q9 11 18 0', red, 2)
+    for x, y in ((64, 110), (300, 96), (96, 62), (262, 140)):
+        s += C(x, y, 7, 'none', 2, pale) + C(x, y, 2.5, pale, 0, pale)
+    over = C(180, 345, 40, moon, 3, ink) + C(180, 345, 27, 'none', 1.6, red)
+    return card(360, 690, ground, s, moon, over=over)
+
+
 def fuji():
     """Rows of blue wave scales, the mountain above and, turned, below, with a pale sun between."""
     ground, deep, mid, paper, red = '#1f3a5f', '#152a47', '#4f7ba6', '#efe6d0', '#b4462f'
@@ -403,7 +423,7 @@ def biscia():
 
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
+    jobs = [('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

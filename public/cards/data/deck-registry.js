@@ -233,6 +233,18 @@ export const DECK_CATALOG = [
     edgeColor: '#2a2622',
   },
   {
+    id: 'koson-animals',
+    label: 'Koson’s Creatures',
+    shortLabel: 'Koson 1900s',
+    subtitle: 'Ohara Koson · early 1900s · 44 prints · oracle',
+    fullName: 'Koson’s Creatures (Ohara Koson)',
+    manifestUrl: `${DECKS_ROOT}koson-animals/manifest.json`,
+    baseUrl: `${DECKS_ROOT}koson-animals/`,
+    thumbUrl: `${DECKS_ROOT}koson-animals/back-v1.webp`,
+    aspect: 360 / 690,
+    edgeColor: '#3d4650',
+  },
+  {
     id: 'hokusai-fuji',
     label: 'Views of Mount Fuji',
     shortLabel: 'Fuji 1830',

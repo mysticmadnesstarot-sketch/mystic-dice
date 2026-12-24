@@ -1,0 +1,879 @@
+[
+ {
+  "id": "ko-01",
+  "title": "File:Koson - monkey-on-the-tree.jpg",
+  "suit": "creatures",
+  "name": "The Persimmon Thief",
+  "meaning": {
+   "context": "In the old tale The Monkey and the Crab, a monkey keeps the ripe persimmons for himself and pelts his friend with hard green ones. His greed comes back to him when the crab’s friends team up.",
+   "keywordsUp": [
+    "appetite",
+    "cleverness",
+    "temptation"
+   ],
+   "keywordsRev": [
+    "greed",
+    "shortcuts",
+    "comeuppance"
+   ],
+   "upright": "Something sweet is within reach. Enjoy it, and notice who helped it grow.",
+   "reversed": "Taking more than your share will be remembered."
+  }
+ },
+ {
+  "id": "ko-02",
+  "title": "File:Koson - monkey-swinging-from-a-bamboo-branch-observing-a-fly.jpg",
+  "suit": "creatures",
+  "name": "The Lucky Monkey",
+  "meaning": {
+   "context": "Saru, monkey, sounds like the word for “to leave”, so monkey charms are said to send misfortune away. The monkey is also the ninth animal of the zodiac.",
+   "keywordsUp": [
+    "play",
+    "agility",
+    "warding off"
+   ],
+   "keywordsRev": [
+    "distraction",
+    "restlessness",
+    "showing off"
+   ],
+   "upright": "A light touch gets you past the trouble. Stay quick and curious.",
+   "reversed": "Every buzzing thing has your attention. Pick one branch."
+  }
+ },
+ {
+  "id": "ko-03",
+  "title": "File:Koson - monkey-with-her-child.jpg",
+  "suit": "creatures",
+  "name": "The Moon in the Water",
+  "meaning": {
+   "context": "Buddhist teachers told of monkeys linking arms to lift the moon out of a pool. Painters in China and Japan returned to the image for centuries as a picture of grasping at what only looks real.",
+   "keywordsUp": [
+    "longing",
+    "teamwork",
+    "illusion"
+   ],
+   "keywordsRev": [
+    "chasing reflections",
+    "overreach"
+   ],
+   "upright": "You want something luminous. Check that you are reaching for the thing and not its reflection.",
+   "reversed": "The branch is bending. Let go of the picture and look up."
+  }
+ },
+ {
+  "id": "ko-04",
+  "title": "File:A drawing of 3 mice.jpg",
+  "suit": "creatures",
+  "name": "The White Mice",
+  "meaning": {
+   "context": "White mice are messengers of Daikoku, one of the Seven Lucky Gods, who sits on bales of rice with a sack and a mallet. Seeing one was a sign that a household would prosper.",
+   "keywordsUp": [
+    "small fortune",
+    "resourcefulness",
+    "sharing"
+   ],
+   "keywordsRev": [
+    "hoarding",
+    "nibbling away"
+   ],
+   "upright": "Good luck arrives in small pieces. Gather them with company.",
+   "reversed": "Little drains add up. Look at what is quietly being eaten."
+  }
+ },
+ {
+  "id": "ko-05",
+  "title": "File:Koson - hen-and-two-chicks-in-grass.jpg",
+  "suit": "creatures",
+  "name": "The Mother Hen",
+  "meaning": {
+   "context": "In Japan’s creation myths, the crowing of roosters helps call the sun goddess Amaterasu out of her cave, bringing light back. Chickens still roam the grounds of the great shrine at Ise as sacred birds.",
+   "keywordsUp": [
+    "care",
+    "feeding",
+    "new light"
+   ],
+   "keywordsRev": [
+    "fussing",
+    "sheltering too long"
+   ],
+   "upright": "Tend what has just hatched. Ordinary feeding is the whole job today.",
+   "reversed": "Let the chicks find a grain or two on their own."
+  }
+ },
+ {
+  "id": "ko-06",
+  "title": "File:Koson - crabs.jpg",
+  "suit": "creatures",
+  "name": "The River Crabs",
+  "meaning": {
+   "context": "In The Monkey and the Crab, the crab’s children get justice with help from a chestnut, a bee and a heavy mortar. Small creatures together beat a bigger bully.",
+   "keywordsUp": [
+    "persistence",
+    "allies",
+    "justice"
+   ],
+   "keywordsRev": [
+    "defensiveness",
+    "sidestepping"
+   ],
+   "upright": "You do not have to face it alone. Ask your unlikely friends.",
+   "reversed": "A hard shell keeps out help as well as harm."
+  }
+ },
+ {
+  "id": "ko-07",
+  "title": "File:Koson - grasshoper-and-fool-moon.jpg",
+  "suit": "creatures",
+  "name": "Listening for Insects",
+  "meaning": {
+   "context": "Autumn in old Japan meant going out at dusk just to hear crickets and grasshoppers sing. Moon viewing and insect listening often shared one evening.",
+   "keywordsUp": [
+    "attention",
+    "season",
+    "quiet joy"
+   ],
+   "keywordsRev": [
+    "missing the moment",
+    "noise"
+   ],
+   "upright": "Sit still long enough to hear it. The small song is the point.",
+   "reversed": "You are too loud inside to catch what is around you."
+  }
+ },
+ {
+  "id": "ko-08",
+  "title": "File:Koson - grasshoppers-on-rice-plants.jpg",
+  "suit": "creatures",
+  "name": "The Rice Harvest",
+  "meaning": {
+   "context": "Grasshoppers called inago feed in the rice fields, and country cooks turned the tables by simmering them in soy and sugar. It was a way to save the crop and eat well from it.",
+   "keywordsUp": [
+    "harvest",
+    "ripeness",
+    "turning loss to use"
+   ],
+   "keywordsRev": [
+    "pests",
+    "waste",
+    "late gathering"
+   ],
+   "upright": "What has been nibbling at your work may yet feed you.",
+   "reversed": "Bring it in now, before more of it is lost."
+  }
+ },
+ {
+  "id": "ko-09",
+  "title": "File:Koson - leaping-carp.jpg",
+  "suit": "water",
+  "name": "The Dragon Gate",
+  "meaning": {
+   "context": "A Chinese legend popular in Japan says a carp that climbs the falls at the Dragon Gate becomes a dragon. That is why carp streamers fly for children in early May.",
+   "keywordsUp": [
+    "striving",
+    "courage",
+    "transformation"
+   ],
+   "keywordsRev": [
+    "strain",
+    "leaping too soon"
+   ],
+   "upright": "The hard upstream effort can change you. Jump.",
+   "reversed": "Gather strength in the pool before trying the falls again."
+  }
+ },
+ {
+  "id": "ko-10",
+  "title": "File:Karpers, AK-RAK-2000-6.jpg",
+  "suit": "water",
+  "name": "The Carp Pool",
+  "meaning": {
+   "context": "Koi is Japan’s emblem of pluck. A person calmly facing what they cannot escape is likened to a carp on the cutting board, which is said to lie still.",
+   "keywordsUp": [
+    "resilience",
+    "composure",
+    "company"
+   ],
+   "keywordsRev": [
+    "stagnation",
+    "circling"
+   ],
+   "upright": "Move with steady strength. You can be calm and powerful at once.",
+   "reversed": "Around and around is not forward. Break the circle."
+  }
+ },
+ {
+  "id": "ko-11",
+  "title": "File:Koson - carp-and-bee.jpg",
+  "suit": "water",
+  "name": "The Carp and the Bee",
+  "meaning": {
+   "context": "The word koi for carp sounds like the word for romantic love, and poets have long enjoyed the pun. Here one rises to meet a passing bee.",
+   "keywordsUp": [
+    "curiosity",
+    "desire",
+    "rising"
+   ],
+   "keywordsRev": [
+    "a hasty bite",
+    "stings"
+   ],
+   "upright": "Something new has crossed your surface. Go and look.",
+   "reversed": "Not every bright passing thing should be swallowed."
+  }
+ },
+ {
+  "id": "ko-12",
+  "title": "File:Koson - leaping-salmon.jpg",
+  "suit": "water",
+  "name": "The Salmon Leaps",
+  "meaning": {
+   "context": "The Ainu people of northern Japan call salmon kamuy chep, the god fish, and welcome the first of the run with ceremony. It returns to the river where it was born.",
+   "keywordsUp": [
+    "homecoming",
+    "determination",
+    "gift"
+   ],
+   "keywordsRev": [
+    "exhaustion",
+    "rough water"
+   ],
+   "upright": "Head back to the source. The effort has a purpose.",
+   "reversed": "Fighting every wave wears you out. Find the channel."
+  }
+ },
+ {
+  "id": "ko-13",
+  "title": "File:Koson - cormorant.jpg",
+  "suit": "water",
+  "name": "The Cormorant",
+  "meaning": {
+   "context": "On the Nagara River in Gifu, fishers have worked with trained cormorants by torchlight for well over a thousand years. A cord at the neck keeps the bird from swallowing the larger fish.",
+   "keywordsUp": [
+    "skill",
+    "partnership",
+    "patient work"
+   ],
+   "keywordsRev": [
+    "giving it all away",
+    "restraint"
+   ],
+   "upright": "Your practiced skill brings up the catch.",
+   "reversed": "Check how much of what you catch you are allowed to keep."
+  }
+ },
+ {
+  "id": "ko-14",
+  "title": "File:Koson - crane-in-small-water.jpg",
+  "suit": "water",
+  "name": "The Crane in the Reeds",
+  "meaning": {
+   "context": "The red-crowned crane of Hokkaido is Japan’s great bird of long life. Once nearly gone, it was protected and fed through hard winters, and its numbers came back.",
+   "keywordsUp": [
+    "patience",
+    "longevity",
+    "grace"
+   ],
+   "keywordsRev": [
+    "isolation",
+    "waiting too long"
+   ],
+   "upright": "Stand in your own stillness. Long things are built slowly.",
+   "reversed": "Waiting has turned into hiding. Take a step."
+  }
+ },
+ {
+  "id": "ko-15",
+  "title": "File:Koson - heron-in-downpour.jpg",
+  "suit": "water",
+  "name": "The Fifth-Rank Heron",
+  "meaning": {
+   "context": "The Tale of the Heike says an emperor ordered a night heron caught, and it obeyed so calmly that he gave it court rank. The species is still called goi-sagi, the fifth-rank heron.",
+   "keywordsUp": [
+    "dignity",
+    "composure",
+    "recognition"
+   ],
+   "keywordsRev": [
+    "stubbornness",
+    "gloom"
+   ],
+   "upright": "Quiet bearing gets noticed. Stay where you are, steadily.",
+   "reversed": "The rain will not stop for sulking."
+  }
+ },
+ {
+  "id": "ko-16",
+  "title": "File:Koson - kingfisher.jpg",
+  "suit": "water",
+  "name": "The Jewel Bird",
+  "meaning": {
+   "context": "Japanese uses one word, hisui, for both the kingfisher and jade. The stone and the bird share that flash of blue green.",
+   "keywordsUp": [
+    "focus",
+    "timing",
+    "precious things"
+   ],
+   "keywordsRev": [
+    "impatience",
+    "missing the dive"
+   ],
+   "upright": "Watch, wait, then move all at once.",
+   "reversed": "You dived at a ripple. Perch again."
+  }
+ },
+ {
+  "id": "ko-17",
+  "title": "File:Koson - mandarin-ducks.jpg",
+  "suit": "water",
+  "name": "The Mandarin Ducks",
+  "meaning": {
+   "context": "A devoted couple in Japan is called oshidori fufu, mandarin duck spouses. The pair appear on wedding gifts as a wish to stay together.",
+   "keywordsUp": [
+    "partnership",
+    "loyalty",
+    "harmony"
+   ],
+   "keywordsRev": [
+    "clinging",
+    "keeping up appearances"
+   ],
+   "upright": "Tend the bond in small shared things.",
+   "reversed": "Looking like a pair is not the same as swimming together."
+  }
+ },
+ {
+  "id": "ko-18",
+  "title": "File:Koson - dragonfly-and-lotus.jpg",
+  "suit": "water",
+  "name": "The Victory Insect",
+  "meaning": {
+   "context": "Samurai called the dragonfly kachimushi, the winning insect, because it darts forward and seldom retreats. An old poetic name for Japan is Akitsushima, the dragonfly islands.",
+   "keywordsUp": [
+    "momentum",
+    "confidence",
+    "lightness"
+   ],
+   "keywordsRev": [
+    "flitting",
+    "no landing"
+   ],
+   "upright": "Go forward. You can turn in the air if you need to.",
+   "reversed": "Speed without a place to rest burns out."
+  }
+ },
+ {
+  "id": "ko-19",
+  "title": "File:Brooklyn Museum - Goose Flying in Moonlight - Ohara Koson (Shoson).jpg",
+  "suit": "sky",
+  "name": "The Autumn Goose",
+  "meaning": {
+   "context": "Wild geese arrive from the north in autumn and leave in spring, so Japanese poetry uses them to mark the turning year. Goose, reeds and moon form a classic autumn trio.",
+   "keywordsUp": [
+    "arrival",
+    "season",
+    "direction"
+   ],
+   "keywordsRev": [
+    "unsettledness",
+    "drifting"
+   ],
+   "upright": "A season is changing. Come down where you can feed.",
+   "reversed": "You are circling over good ground. Land."
+  }
+ },
+ {
+  "id": "ko-20",
+  "title": "File:Koson - eight-white-fronted-geese-in-flight-full-moon-behind.jpg",
+  "suit": "sky",
+  "name": "The Descending Geese",
+  "meaning": {
+   "context": "Geese coming down to rest is one of the Eight Views, a set of poetic scenes borrowed from China and remade around Lake Biwa. It stands for evening and coming home.",
+   "keywordsUp": [
+    "return",
+    "fellowship",
+    "rest"
+   ],
+   "keywordsRev": [
+    "falling out of step"
+   ],
+   "upright": "You travel farther in company. It is time to settle for the night.",
+   "reversed": "Find your flock again before pushing on."
+  }
+ },
+ {
+  "id": "ko-21",
+  "title": "File:Koson - flying-white-fronted-goose-seen-from-underneath-in-front-of-the-moon.jpg",
+  "suit": "sky",
+  "name": "The Letter Carrier",
+  "meaning": {
+   "context": "A Chinese story tells of the envoy Su Wu, held captive for years, whose message got home tied to a goose. In Japanese poetry a wild goose can mean news from far away.",
+   "keywordsUp": [
+    "messages",
+    "hope",
+    "long distance"
+   ],
+   "keywordsRev": [
+    "silence",
+    "bad timing"
+   ],
+   "upright": "Word is on the way, or yours is wanted. Send it.",
+   "reversed": "A message has gone astray. Say it again plainly."
+  }
+ },
+ {
+  "id": "ko-22",
+  "title": "File:Koson - moon-and-blue-flowers.jpg",
+  "suit": "sky",
+  "name": "Moon Viewing",
+  "meaning": {
+   "context": "For tsukimi, the autumn moon viewing, people set out rice dumplings and plumes of pampas grass. Bellflowers belong to the seven grasses of autumn praised in an ancient poem.",
+   "keywordsUp": [
+    "reflection",
+    "fullness",
+    "beauty"
+   ],
+   "keywordsRev": [
+    "clouded judgment",
+    "melancholy"
+   ],
+   "upright": "Pause and admire what has ripened.",
+   "reversed": "Clouds pass. Do not decide anything from the dark patch."
+  }
+ },
+ {
+  "id": "ko-23",
+  "title": "File:Drie vogels in volle vlucht, RP-T-1999-221.jpg",
+  "suit": "sky",
+  "name": "The House Swallows",
+  "meaning": {
+   "context": "A swallow nesting under the eaves is welcomed in Japan as a sign that a house or shop will thrive, since swallows choose busy, safe doorways. People set boards below the nest and let them stay.",
+   "keywordsUp": [
+    "welcome",
+    "prosperity",
+    "movement"
+   ],
+   "keywordsRev": [
+    "unsettled home",
+    "flightiness"
+   ],
+   "upright": "Make room for good company. It chooses places with life in them.",
+   "reversed": "Something at home needs shelter before it can flourish."
+  }
+ },
+ {
+  "id": "ko-24",
+  "title": "File:Eagle in descent by Koson.jpg",
+  "suit": "sky",
+  "name": "The Hidden Talons",
+  "meaning": {
+   "context": "A Japanese proverb says the able hawk hides its talons: real skill has no need to boast. Here the talons are out, because the moment has come.",
+   "keywordsUp": [
+    "mastery",
+    "decisive action",
+    "focus"
+   ],
+   "keywordsRev": [
+    "aggression",
+    "showing your hand"
+   ],
+   "upright": "You know how to do this. Strike cleanly.",
+   "reversed": "Sheathe the claws until you are sure of the target."
+  }
+ },
+ {
+  "id": "ko-25",
+  "title": "File:Koson - cherry-blossom-with-birds.jpg",
+  "suit": "sky",
+  "name": "The Weeping Blossoms",
+  "meaning": {
+   "context": "Japan’s school and business year begins in April, so blossoms stand for first days: new classes, new jobs, new neighbors. Weeping cherries are loved for the way they pour toward the ground.",
+   "keywordsUp": [
+    "beginnings",
+    "spring",
+    "delight"
+   ],
+   "keywordsRev": [
+    "nerves",
+    "fleeting chances"
+   ],
+   "upright": "Something is starting. Fly into it.",
+   "reversed": "The window is short. Do not wait to feel ready."
+  }
+ },
+ {
+  "id": "ko-26",
+  "title": "File:Cawing crow by Ohara Koson.jpg",
+  "suit": "snow",
+  "name": "The Guiding Crow",
+  "meaning": {
+   "context": "In Japan’s founding legends a three-legged crow, Yatagarasu, is sent from heaven to lead the first emperor through the mountains. It now appears on the badge of the national football team.",
+   "keywordsUp": [
+    "guidance",
+    "speaking up",
+    "direction"
+   ],
+   "keywordsRev": [
+    "alarm",
+    "harsh words"
+   ],
+   "upright": "Someone is calling you the right way. It may be your own voice.",
+   "reversed": "Shouting will not clear the path."
+  }
+ },
+ {
+  "id": "ko-27",
+  "title": "File:Five Egrets Descending in Snow by Shôson.jpg",
+  "suit": "snow",
+  "name": "The Heron Maiden",
+  "meaning": {
+   "context": "In the kabuki dance Sagi Musume, the spirit of a white heron appears as a young woman dancing in the snow, changing robes as her love story turns. White on white is the point.",
+   "keywordsUp": [
+    "grace",
+    "feeling",
+    "shared descent"
+   ],
+   "keywordsRev": [
+    "performing",
+    "fragility"
+   ],
+   "upright": "Let feeling move you gracefully.",
+   "reversed": "You are dancing for an audience in the cold. Come in."
+  }
+ },
+ {
+  "id": "ko-28",
+  "title": "File:Koson - a-pair-of-pheasants-in-the-snow.jpg",
+  "suit": "snow",
+  "name": "The Green Pheasant",
+  "meaning": {
+   "context": "The green pheasant is Japan’s national bird. A proverb tells of a pheasant in a burning field that stays to shield her young.",
+   "keywordsUp": [
+    "devotion",
+    "color",
+    "foraging"
+   ],
+   "keywordsRev": [
+    "overprotection",
+    "standing out"
+   ],
+   "upright": "Look closely under the snow. There is something to live on.",
+   "reversed": "Guarding everything can leave you with nothing to eat."
+  }
+ },
+ {
+  "id": "ko-29",
+  "title": "File:Koson - copper-pheasant-in-snow.jpg",
+  "suit": "snow",
+  "name": "The Long-Tailed Bird",
+  "meaning": {
+   "context": "A famous poem in the Hundred Poets collection likens a long night alone to the trailing tail of the mountain pheasant. Lore said the male and female slept on opposite sides of a valley.",
+   "keywordsUp": [
+    "solitude",
+    "endurance",
+    "longing"
+   ],
+   "keywordsRev": [
+    "loneliness",
+    "brooding"
+   ],
+   "upright": "A quiet stretch alone can be borne, and even beautiful.",
+   "reversed": "Cross the valley. Someone would welcome you."
+  }
+ },
+ {
+  "id": "ko-30",
+  "title": "File:Koson - goose-on-the-snow.jpg",
+  "suit": "snow",
+  "name": "The Broken Formation",
+  "meaning": {
+   "context": "The warrior Minamoto no Yoshiie is said to have seen a line of geese suddenly scatter and understood that soldiers lay hidden below. He had learned to read signs, and it saved his army.",
+   "keywordsUp": [
+    "alertness",
+    "reading signs",
+    "caution"
+   ],
+   "keywordsRev": [
+    "false alarms",
+    "unease"
+   ],
+   "upright": "Notice what has changed its pattern. It is telling you something.",
+   "reversed": "Not every stir is an ambush."
+  }
+ },
+ {
+  "id": "ko-31",
+  "title": "File:Koson - goshawk-on-snowy-branch.jpg",
+  "suit": "snow",
+  "name": "The Foot Warmer",
+  "meaning": {
+   "context": "Falconers told of nukume-dori, the warming bird: on a freezing night a hawk holds a small bird to warm its feet, then lets it go at dawn and will not hunt that way. It is a winter word in haiku.",
+   "keywordsUp": [
+    "mercy",
+    "restraint",
+    "gratitude"
+   ],
+   "keywordsRev": [
+    "power over others",
+    "a cold grip"
+   ],
+   "upright": "You hold the advantage. Use it kindly.",
+   "reversed": "Keeping someone past morning turns warmth into capture."
+  }
+ },
+ {
+  "id": "ko-32",
+  "title": "File:Koson - mallards.jpg",
+  "suit": "snow",
+  "name": "Duck with a Leek",
+  "meaning": {
+   "context": "When luck drops into someone’s lap, Japanese say a duck has come carrying its own leek, since the two go together in hot pot. Mallards arrive as winter visitors.",
+   "keywordsUp": [
+    "windfall",
+    "timing",
+    "arrival"
+   ],
+   "keywordsRev": [
+    "being an easy mark"
+   ],
+   "upright": "A welcome piece of luck may fly right to you.",
+   "reversed": "If an offer is too tasty, ask who is the dinner."
+  }
+ },
+ {
+  "id": "ko-33",
+  "title": "File:Koson - night-heron-on-a-snowy-branch.jpg",
+  "suit": "snow",
+  "name": "The Snowy Willow",
+  "meaning": {
+   "context": "A proverb says the willow does not break under snow: it bends and lets the weight slide off. The pliant outlast the rigid.",
+   "keywordsUp": [
+    "flexibility",
+    "survival",
+    "voice"
+   ],
+   "keywordsRev": [
+    "snapping",
+    "complaint"
+   ],
+   "upright": "Give a little and you will keep your branch.",
+   "reversed": "Stiffness is making the load heavier."
+  }
+ },
+ {
+  "id": "ko-34",
+  "title": "File:Koson - crow-eating-a-persimmon.jpg",
+  "suit": "branch",
+  "name": "The Last Persimmons",
+  "meaning": {
+   "context": "Many households left a few persimmons on the tree, a custom called kimamori, tree guarding. The gift to the birds was also a prayer for next year’s fruit.",
+   "keywordsUp": [
+    "sharing",
+    "plenty",
+    "looking ahead"
+   ],
+   "keywordsRev": [
+    "taking it all"
+   ],
+   "upright": "Enjoy your harvest and leave some on the branch.",
+   "reversed": "Picking it bare borrows from next year."
+  }
+ },
+ {
+  "id": "ko-35",
+  "title": "File:Crow and blossom by Ohara Koson.jpg",
+  "suit": "branch",
+  "name": "The Grateful Crow",
+  "meaning": {
+   "context": "An old saying, carried from China, holds that young crows feed their parents in return for having been fed. The dark bird became an example of family duty.",
+   "keywordsUp": [
+    "gratitude",
+    "family",
+    "repayment"
+   ],
+   "keywordsRev": [
+    "obligation",
+    "resentment"
+   ],
+   "upright": "Someone who fed you may need feeding.",
+   "reversed": "Duty without rest turns sour. Share the load."
+  }
+ },
+ {
+  "id": "ko-36",
+  "title": "File:Koson - Myna on Magnolia.jpg",
+  "suit": "branch",
+  "name": "The Talking Bird",
+  "meaning": {
+   "context": "Mynas came to Japan from southern Asia as prized cage birds, admired because they could copy human speech. Magnolias open their big blooms before their leaves.",
+   "keywordsUp": [
+    "voice",
+    "imitation",
+    "early bloom"
+   ],
+   "keywordsRev": [
+    "gossip",
+    "borrowed words"
+   ],
+   "upright": "Say the thing. Spring does not wait for leaves.",
+   "reversed": "Make sure the words are your own."
+  }
+ },
+ {
+  "id": "ko-37",
+  "title": "File:Koson - nuthatch.jpg",
+  "suit": "branch",
+  "name": "Shoulder to Shoulder",
+  "meaning": {
+   "context": "White-eyes, mejiro, huddle so tightly along a branch that jostling crowds are called mejiro-oshi, white-eye pushing. Persimmons are the taste of a Japanese autumn.",
+   "keywordsUp": [
+    "company",
+    "sweetness",
+    "abundance"
+   ],
+   "keywordsRev": [
+    "crowding",
+    "competition"
+   ],
+   "upright": "There is enough sweetness to squeeze in together.",
+   "reversed": "You need a branch of your own for a while."
+  }
+ },
+ {
+  "id": "ko-38",
+  "title": "File:Koson - jays-on-berry-tree.jpg",
+  "suit": "branch",
+  "name": "The Linked Sparrows",
+  "meaning": {
+   "context": "Waxwings are called renjaku in Japan, written with characters for linked sparrows, because they travel in flocks. They appear in winter, strip the berries and move on.",
+   "keywordsUp": [
+    "friendship",
+    "travel",
+    "feasting"
+   ],
+   "keywordsRev": [
+    "following the crowd"
+   ],
+   "upright": "Good companions find the good tree.",
+   "reversed": "When the flock moves, ask whether you want to go."
+  }
+ },
+ {
+  "id": "ko-39",
+  "title": "File:Koson - crossbill.jpg",
+  "suit": "branch",
+  "name": "The Crossbill’s Beak",
+  "meaning": {
+   "context": "Japanese call a mismatch isuka no hashi, the crossbill’s beak, because its two halves do not meet. That odd beak is exactly what lets the bird pry seeds from cones.",
+   "keywordsUp": [
+    "odd gifts",
+    "difference",
+    "fit"
+   ],
+   "keywordsRev": [
+    "things not meshing"
+   ],
+   "upright": "What seems crooked in you is a tool.",
+   "reversed": "Plans are crossing. Line them up before you bite."
+  }
+ },
+ {
+  "id": "ko-40",
+  "title": "File:Koson - falcon-on-a-branch.jpg",
+  "suit": "branch",
+  "name": "First Dream of the Year",
+  "meaning": {
+   "context": "Ask a Japanese elder about lucky New Year dreams and you may hear: first Mount Fuji, second a hawk, third an eggplant. The hawk stands for rising high.",
+   "keywordsUp": [
+    "aspiration",
+    "watchfulness",
+    "good omen"
+   ],
+   "keywordsRev": [
+    "pride",
+    "waiting on luck"
+   ],
+   "upright": "Perch high and look around. Your aim is sound.",
+   "reversed": "A lucky sign still needs you to take off."
+  }
+ },
+ {
+  "id": "ko-41",
+  "title": "File:Koson - crane-over-his-nest.jpg",
+  "suit": "branch",
+  "name": "Crane and Pine",
+  "meaning": {
+   "context": "Cranes on pine trees fill New Year art as a double wish for long life. Real cranes nest on the ground; painters joined the two because each means endurance.",
+   "keywordsUp": [
+    "lasting home",
+    "blessing",
+    "care"
+   ],
+   "keywordsRev": [
+    "idealizing",
+    "high expectations"
+   ],
+   "upright": "Build for the long term, and tend what is in the nest.",
+   "reversed": "The perfect picture may not be how things live."
+  }
+ },
+ {
+  "id": "ko-42",
+  "title": "File:Koson - not-detected-297386.jpg",
+  "suit": "branch",
+  "name": "A Thousand Cranes",
+  "meaning": {
+   "context": "Folding a thousand paper cranes is a prayer for healing or a wish. Sasaki Sadako, a child made ill by the Hiroshima bombing, folded them, and her story carried the custom around the world.",
+   "keywordsUp": [
+    "hope",
+    "protection",
+    "patient wishing"
+   ],
+   "keywordsRev": [
+    "worry",
+    "carrying too much"
+   ],
+   "upright": "Keep folding. Small repeated acts are a way of loving.",
+   "reversed": "Let others fold some with you."
+  }
+ },
+ {
+  "id": "ko-43",
+  "title": "File:Koson - bird-and-begonias.jpg",
+  "suit": "branch",
+  "name": "First Call of Summer",
+  "meaning": {
+   "context": "Court poets would sit up all night to catch the first call of the hototogisu, a little cuckoo that arrives with the early summer rains.",
+   "keywordsUp": [
+    "anticipation",
+    "rain",
+    "a long awaited sign"
+   ],
+   "keywordsRev": [
+    "restlessness",
+    "sorrow"
+   ],
+   "upright": "What you are waiting for is nearly audible.",
+   "reversed": "Do not miss today by listening only for tomorrow."
+  }
+ },
+ {
+  "id": "ko-44",
+  "title": "File:Koson - lily-and-butterflies.jpg",
+  "suit": "branch",
+  "name": "Paired Butterflies",
+  "meaning": {
+   "context": "At traditional weddings the sake servers are dressed with paper butterflies, one male and one female. A pair of butterflies wishes a couple a shared life.",
+   "keywordsUp": [
+    "union",
+    "lightness",
+    "blossoming"
+   ],
+   "keywordsRev": [
+    "short-lived charm"
+   ],
+   "upright": "Something is coming into flower, and it is better shared.",
+   "reversed": "Pretty is not the same as lasting. Give it time."
+  }
+ }
+]

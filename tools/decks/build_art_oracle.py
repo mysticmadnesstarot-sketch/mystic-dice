@@ -33,6 +33,15 @@ DECKS = {
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
+    'koson-animals': dict(
+        name='Koson’s Creatures', subtitle='Ohara Koson · early 1900s', creator='Ohara Koson',
+        description='An oracle of animals, birds and seasons from Koson’s woodblock prints.', size=(360, 690), mm=(62, 118), edge='#3d4650',
+        suits={'creatures': 'Creatures', 'water': 'Water', 'sky': 'Moon and Sky', 'snow': 'Snow', 'branch': 'Branch and Bloom'},
+        rights='Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.',
+        credit='Ohara Koson, woodblock prints of the early twentieth century. Public domain, via Wikimedia Commons.',
+        byline='Ohara Koson · early 1900s',
+        history=['Ohara Koson (1877–1945), who also signed as Shoson, was a master of kacho-e, Japan’s pictures of birds and flowers. Many of his prints were sold to collectors abroad, where they are still loved.',
+                 'In Japan an animal often arrives with a story, a pun or a season attached. When used for divination, let the creature’s way of living meet your question: how it waits, moves, gathers or stays warm.']),
     'hokusai-fuji': dict(
         name='Views of Mount Fuji', subtitle='Hokusai · about 1830–1832', creator='Katsushika Hokusai',
         description='An oracle of work, water and roads from Hokusai’s views of Mount Fuji.', size=(740, 500), mm=(104, 70), edge='#1f3a5f',

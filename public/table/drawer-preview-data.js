@@ -312,6 +312,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/blake-job/cards/bj-15.webp"
     ]
   },
+  "koson-animals": {
+    "label": "Koson’s Creatures · Ohara Koson",
+    "aspect": 0.5217,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/koson-animals/cards/ko-01.webp",
+      "/cards/decks/koson-animals/cards/ko-02.webp",
+      "/cards/decks/koson-animals/cards/ko-09.webp",
+      "/cards/decks/koson-animals/cards/ko-26.webp",
+      "/cards/decks/koson-animals/cards/ko-35.webp"
+    ]
+  },
   "hokusai-fuji": {
     "label": "Views of Mount Fuji · Hokusai",
     "aspect": 1.48,

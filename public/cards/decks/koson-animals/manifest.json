@@ -1,0 +1,1171 @@
+{
+ "schemaVersion": 1,
+ "id": "koson-animals",
+ "name": "Koson’s Creatures",
+ "subtitle": "Ohara Koson · early 1900s · 44 cards",
+ "creator": "Ohara Koson",
+ "description": "An oracle of animals, birds and seasons from Koson’s woodblock prints.",
+ "cardCount": 44,
+ "dimensionsMm": {
+  "width": 62,
+  "height": 118,
+  "thickness": 0.5
+ },
+ "edgeColor": "#3d4650",
+ "artworkLicense": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+ "credit": "Ohara Koson, woodblock prints of the early twentieth century. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Ohara Koson · early 1900s",
+  "history": [
+   "Ohara Koson (1877–1945), who also signed as Shoson, was a master of kacho-e, Japan’s pictures of birds and flowers. Many of his prints were sold to collectors abroad, where they are still loved.",
+   "In Japan an animal often arrives with a story, a pun or a season attached. When used for divination, let the creature’s way of living meet your question: how it waits, moves, gathers or stays warm."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ko-01",
+   "name": "The Persimmon Thief",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ko-01.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_monkey-on-the-tree.jpg",
+   "meaning": {
+    "context": "In the old tale The Monkey and the Crab, a monkey keeps the ripe persimmons for himself and pelts his friend with hard green ones. His greed comes back to him when the crab’s friends team up.",
+    "keywordsUp": [
+     "appetite",
+     "cleverness",
+     "temptation"
+    ],
+    "keywordsRev": [
+     "greed",
+     "shortcuts",
+     "comeuppance"
+    ],
+    "upright": "Something sweet is within reach. Enjoy it, and notice who helped it grow.",
+    "reversed": "Taking more than your share will be remembered."
+   }
+  },
+  {
+   "id": "ko-02",
+   "name": "The Lucky Monkey",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ko-02.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_monkey-swinging-from-a-bamboo-branch-observing-a-fly.jpg",
+   "meaning": {
+    "context": "Saru, monkey, sounds like the word for “to leave”, so monkey charms are said to send misfortune away. The monkey is also the ninth animal of the zodiac.",
+    "keywordsUp": [
+     "play",
+     "agility",
+     "warding off"
+    ],
+    "keywordsRev": [
+     "distraction",
+     "restlessness",
+     "showing off"
+    ],
+    "upright": "A light touch gets you past the trouble. Stay quick and curious.",
+    "reversed": "Every buzzing thing has your attention. Pick one branch."
+   }
+  },
+  {
+   "id": "ko-03",
+   "name": "The Moon in the Water",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ko-03.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_monkey-with-her-child.jpg",
+   "meaning": {
+    "context": "Buddhist teachers told of monkeys linking arms to lift the moon out of a pool. Painters in China and Japan returned to the image for centuries as a picture of grasping at what only looks real.",
+    "keywordsUp": [
+     "longing",
+     "teamwork",
+     "illusion"
+    ],
+    "keywordsRev": [
+     "chasing reflections",
+     "overreach"
+    ],
+    "upright": "You want something luminous. Check that you are reaching for the thing and not its reflection.",
+    "reversed": "The branch is bending. Let go of the picture and look up."
+   }
+  },
+  {
+   "id": "ko-04",
+   "name": "The White Mice",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ko-04.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:A_drawing_of_3_mice.jpg",
+   "meaning": {
+    "context": "White mice are messengers of Daikoku, one of the Seven Lucky Gods, who sits on bales of rice with a sack and a mallet. Seeing one was a sign that a household would prosper.",
+    "keywordsUp": [
+     "small fortune",
+     "resourcefulness",
+     "sharing"
+    ],
+    "keywordsRev": [
+     "hoarding",
+     "nibbling away"
+    ],
+    "upright": "Good luck arrives in small pieces. Gather them with company.",
+    "reversed": "Little drains add up. Look at what is quietly being eaten."
+   }
+  },
+  {
+   "id": "ko-05",
+   "name": "The Mother Hen",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ko-05.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_hen-and-two-chicks-in-grass.jpg",
+   "meaning": {
+    "context": "In Japan’s creation myths, the crowing of roosters helps call the sun goddess Amaterasu out of her cave, bringing light back. Chickens still roam the grounds of the great shrine at Ise as sacred birds.",
+    "keywordsUp": [
+     "care",
+     "feeding",
+     "new light"
+    ],
+    "keywordsRev": [
+     "fussing",
+     "sheltering too long"
+    ],
+    "upright": "Tend what has just hatched. Ordinary feeding is the whole job today.",
+    "reversed": "Let the chicks find a grain or two on their own."
+   }
+  },
+  {
+   "id": "ko-06",
+   "name": "The River Crabs",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ko-06.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_crabs.jpg",
+   "meaning": {
+    "context": "In The Monkey and the Crab, the crab’s children get justice with help from a chestnut, a bee and a heavy mortar. Small creatures together beat a bigger bully.",
+    "keywordsUp": [
+     "persistence",
+     "allies",
+     "justice"
+    ],
+    "keywordsRev": [
+     "defensiveness",
+     "sidestepping"
+    ],
+    "upright": "You do not have to face it alone. Ask your unlikely friends.",
+    "reversed": "A hard shell keeps out help as well as harm."
+   }
+  },
+  {
+   "id": "ko-07",
+   "name": "Listening for Insects",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/ko-07.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_grasshoper-and-fool-moon.jpg",
+   "meaning": {
+    "context": "Autumn in old Japan meant going out at dusk just to hear crickets and grasshoppers sing. Moon viewing and insect listening often shared one evening.",
+    "keywordsUp": [
+     "attention",
+     "season",
+     "quiet joy"
+    ],
+    "keywordsRev": [
+     "missing the moment",
+     "noise"
+    ],
+    "upright": "Sit still long enough to hear it. The small song is the point.",
+    "reversed": "You are too loud inside to catch what is around you."
+   }
+  },
+  {
+   "id": "ko-08",
+   "name": "The Rice Harvest",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/ko-08.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_grasshoppers-on-rice-plants.jpg",
+   "meaning": {
+    "context": "Grasshoppers called inago feed in the rice fields, and country cooks turned the tables by simmering them in soy and sugar. It was a way to save the crop and eat well from it.",
+    "keywordsUp": [
+     "harvest",
+     "ripeness",
+     "turning loss to use"
+    ],
+    "keywordsRev": [
+     "pests",
+     "waste",
+     "late gathering"
+    ],
+    "upright": "What has been nibbling at your work may yet feed you.",
+    "reversed": "Bring it in now, before more of it is lost."
+   }
+  },
+  {
+   "id": "ko-09",
+   "name": "The Dragon Gate",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 1,
+   "shortLabel": "9",
+   "image": "cards/ko-09.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_leaping-carp.jpg",
+   "meaning": {
+    "context": "A Chinese legend popular in Japan says a carp that climbs the falls at the Dragon Gate becomes a dragon. That is why carp streamers fly for children in early May.",
+    "keywordsUp": [
+     "striving",
+     "courage",
+     "transformation"
+    ],
+    "keywordsRev": [
+     "strain",
+     "leaping too soon"
+    ],
+    "upright": "The hard upstream effort can change you. Jump.",
+    "reversed": "Gather strength in the pool before trying the falls again."
+   }
+  },
+  {
+   "id": "ko-10",
+   "name": "The Carp Pool",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 2,
+   "shortLabel": "10",
+   "image": "cards/ko-10.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Karpers,_AK-RAK-2000-6.jpg",
+   "meaning": {
+    "context": "Koi is Japan’s emblem of pluck. A person calmly facing what they cannot escape is likened to a carp on the cutting board, which is said to lie still.",
+    "keywordsUp": [
+     "resilience",
+     "composure",
+     "company"
+    ],
+    "keywordsRev": [
+     "stagnation",
+     "circling"
+    ],
+    "upright": "Move with steady strength. You can be calm and powerful at once.",
+    "reversed": "Around and around is not forward. Break the circle."
+   }
+  },
+  {
+   "id": "ko-11",
+   "name": "The Carp and the Bee",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/ko-11.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_carp-and-bee.jpg",
+   "meaning": {
+    "context": "The word koi for carp sounds like the word for romantic love, and poets have long enjoyed the pun. Here one rises to meet a passing bee.",
+    "keywordsUp": [
+     "curiosity",
+     "desire",
+     "rising"
+    ],
+    "keywordsRev": [
+     "a hasty bite",
+     "stings"
+    ],
+    "upright": "Something new has crossed your surface. Go and look.",
+    "reversed": "Not every bright passing thing should be swallowed."
+   }
+  },
+  {
+   "id": "ko-12",
+   "name": "The Salmon Leaps",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 4,
+   "shortLabel": "12",
+   "image": "cards/ko-12.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_leaping-salmon.jpg",
+   "meaning": {
+    "context": "The Ainu people of northern Japan call salmon kamuy chep, the god fish, and welcome the first of the run with ceremony. It returns to the river where it was born.",
+    "keywordsUp": [
+     "homecoming",
+     "determination",
+     "gift"
+    ],
+    "keywordsRev": [
+     "exhaustion",
+     "rough water"
+    ],
+    "upright": "Head back to the source. The effort has a purpose.",
+    "reversed": "Fighting every wave wears you out. Find the channel."
+   }
+  },
+  {
+   "id": "ko-13",
+   "name": "The Cormorant",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 5,
+   "shortLabel": "13",
+   "image": "cards/ko-13.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_cormorant.jpg",
+   "meaning": {
+    "context": "On the Nagara River in Gifu, fishers have worked with trained cormorants by torchlight for well over a thousand years. A cord at the neck keeps the bird from swallowing the larger fish.",
+    "keywordsUp": [
+     "skill",
+     "partnership",
+     "patient work"
+    ],
+    "keywordsRev": [
+     "giving it all away",
+     "restraint"
+    ],
+    "upright": "Your practiced skill brings up the catch.",
+    "reversed": "Check how much of what you catch you are allowed to keep."
+   }
+  },
+  {
+   "id": "ko-14",
+   "name": "The Crane in the Reeds",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 6,
+   "shortLabel": "14",
+   "image": "cards/ko-14.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_crane-in-small-water.jpg",
+   "meaning": {
+    "context": "The red-crowned crane of Hokkaido is Japan’s great bird of long life. Once nearly gone, it was protected and fed through hard winters, and its numbers came back.",
+    "keywordsUp": [
+     "patience",
+     "longevity",
+     "grace"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "waiting too long"
+    ],
+    "upright": "Stand in your own stillness. Long things are built slowly.",
+    "reversed": "Waiting has turned into hiding. Take a step."
+   }
+  },
+  {
+   "id": "ko-15",
+   "name": "The Fifth-Rank Heron",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 7,
+   "shortLabel": "15",
+   "image": "cards/ko-15.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_heron-in-downpour.jpg",
+   "meaning": {
+    "context": "The Tale of the Heike says an emperor ordered a night heron caught, and it obeyed so calmly that he gave it court rank. The species is still called goi-sagi, the fifth-rank heron.",
+    "keywordsUp": [
+     "dignity",
+     "composure",
+     "recognition"
+    ],
+    "keywordsRev": [
+     "stubbornness",
+     "gloom"
+    ],
+    "upright": "Quiet bearing gets noticed. Stay where you are, steadily.",
+    "reversed": "The rain will not stop for sulking."
+   }
+  },
+  {
+   "id": "ko-16",
+   "name": "The Jewel Bird",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 8,
+   "shortLabel": "16",
+   "image": "cards/ko-16.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_kingfisher.jpg",
+   "meaning": {
+    "context": "Japanese uses one word, hisui, for both the kingfisher and jade. The stone and the bird share that flash of blue green.",
+    "keywordsUp": [
+     "focus",
+     "timing",
+     "precious things"
+    ],
+    "keywordsRev": [
+     "impatience",
+     "missing the dive"
+    ],
+    "upright": "Watch, wait, then move all at once.",
+    "reversed": "You dived at a ripple. Perch again."
+   }
+  },
+  {
+   "id": "ko-17",
+   "name": "The Mandarin Ducks",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 9,
+   "shortLabel": "17",
+   "image": "cards/ko-17.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_mandarin-ducks.jpg",
+   "meaning": {
+    "context": "A devoted couple in Japan is called oshidori fufu, mandarin duck spouses. The pair appear on wedding gifts as a wish to stay together.",
+    "keywordsUp": [
+     "partnership",
+     "loyalty",
+     "harmony"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "keeping up appearances"
+    ],
+    "upright": "Tend the bond in small shared things.",
+    "reversed": "Looking like a pair is not the same as swimming together."
+   }
+  },
+  {
+   "id": "ko-18",
+   "name": "The Victory Insect",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 10,
+   "shortLabel": "18",
+   "image": "cards/ko-18.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_dragonfly-and-lotus.jpg",
+   "meaning": {
+    "context": "Samurai called the dragonfly kachimushi, the winning insect, because it darts forward and seldom retreats. An old poetic name for Japan is Akitsushima, the dragonfly islands.",
+    "keywordsUp": [
+     "momentum",
+     "confidence",
+     "lightness"
+    ],
+    "keywordsRev": [
+     "flitting",
+     "no landing"
+    ],
+    "upright": "Go forward. You can turn in the air if you need to.",
+    "reversed": "Speed without a place to rest burns out."
+   }
+  },
+  {
+   "id": "ko-19",
+   "name": "The Autumn Goose",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Moon and Sky",
+   "rank": 1,
+   "shortLabel": "19",
+   "image": "cards/ko-19.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Goose_Flying_in_Moonlight_-_Ohara_Koson_(Shoson).jpg",
+   "meaning": {
+    "context": "Wild geese arrive from the north in autumn and leave in spring, so Japanese poetry uses them to mark the turning year. Goose, reeds and moon form a classic autumn trio.",
+    "keywordsUp": [
+     "arrival",
+     "season",
+     "direction"
+    ],
+    "keywordsRev": [
+     "unsettledness",
+     "drifting"
+    ],
+    "upright": "A season is changing. Come down where you can feed.",
+    "reversed": "You are circling over good ground. Land."
+   }
+  },
+  {
+   "id": "ko-20",
+   "name": "The Descending Geese",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Moon and Sky",
+   "rank": 2,
+   "shortLabel": "20",
+   "image": "cards/ko-20.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_eight-white-fronted-geese-in-flight-full-moon-behind.jpg",
+   "meaning": {
+    "context": "Geese coming down to rest is one of the Eight Views, a set of poetic scenes borrowed from China and remade around Lake Biwa. It stands for evening and coming home.",
+    "keywordsUp": [
+     "return",
+     "fellowship",
+     "rest"
+    ],
+    "keywordsRev": [
+     "falling out of step"
+    ],
+    "upright": "You travel farther in company. It is time to settle for the night.",
+    "reversed": "Find your flock again before pushing on."
+   }
+  },
+  {
+   "id": "ko-21",
+   "name": "The Letter Carrier",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Moon and Sky",
+   "rank": 3,
+   "shortLabel": "21",
+   "image": "cards/ko-21.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_flying-white-fronted-goose-seen-from-underneath-in-front-of-the-moon.jpg",
+   "meaning": {
+    "context": "A Chinese story tells of the envoy Su Wu, held captive for years, whose message got home tied to a goose. In Japanese poetry a wild goose can mean news from far away.",
+    "keywordsUp": [
+     "messages",
+     "hope",
+     "long distance"
+    ],
+    "keywordsRev": [
+     "silence",
+     "bad timing"
+    ],
+    "upright": "Word is on the way, or yours is wanted. Send it.",
+    "reversed": "A message has gone astray. Say it again plainly."
+   }
+  },
+  {
+   "id": "ko-22",
+   "name": "Moon Viewing",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Moon and Sky",
+   "rank": 4,
+   "shortLabel": "22",
+   "image": "cards/ko-22.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_moon-and-blue-flowers.jpg",
+   "meaning": {
+    "context": "For tsukimi, the autumn moon viewing, people set out rice dumplings and plumes of pampas grass. Bellflowers belong to the seven grasses of autumn praised in an ancient poem.",
+    "keywordsUp": [
+     "reflection",
+     "fullness",
+     "beauty"
+    ],
+    "keywordsRev": [
+     "clouded judgment",
+     "melancholy"
+    ],
+    "upright": "Pause and admire what has ripened.",
+    "reversed": "Clouds pass. Do not decide anything from the dark patch."
+   }
+  },
+  {
+   "id": "ko-23",
+   "name": "The House Swallows",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Moon and Sky",
+   "rank": 5,
+   "shortLabel": "23",
+   "image": "cards/ko-23.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Drie_vogels_in_volle_vlucht,_RP-T-1999-221.jpg",
+   "meaning": {
+    "context": "A swallow nesting under the eaves is welcomed in Japan as a sign that a house or shop will thrive, since swallows choose busy, safe doorways. People set boards below the nest and let them stay.",
+    "keywordsUp": [
+     "welcome",
+     "prosperity",
+     "movement"
+    ],
+    "keywordsRev": [
+     "unsettled home",
+     "flightiness"
+    ],
+    "upright": "Make room for good company. It chooses places with life in them.",
+    "reversed": "Something at home needs shelter before it can flourish."
+   }
+  },
+  {
+   "id": "ko-24",
+   "name": "The Hidden Talons",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Moon and Sky",
+   "rank": 6,
+   "shortLabel": "24",
+   "image": "cards/ko-24.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Eagle_in_descent_by_Koson.jpg",
+   "meaning": {
+    "context": "A Japanese proverb says the able hawk hides its talons: real skill has no need to boast. Here the talons are out, because the moment has come.",
+    "keywordsUp": [
+     "mastery",
+     "decisive action",
+     "focus"
+    ],
+    "keywordsRev": [
+     "aggression",
+     "showing your hand"
+    ],
+    "upright": "You know how to do this. Strike cleanly.",
+    "reversed": "Sheathe the claws until you are sure of the target."
+   }
+  },
+  {
+   "id": "ko-25",
+   "name": "The Weeping Blossoms",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Moon and Sky",
+   "rank": 7,
+   "shortLabel": "25",
+   "image": "cards/ko-25.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_cherry-blossom-with-birds.jpg",
+   "meaning": {
+    "context": "Japan’s school and business year begins in April, so blossoms stand for first days: new classes, new jobs, new neighbors. Weeping cherries are loved for the way they pour toward the ground.",
+    "keywordsUp": [
+     "beginnings",
+     "spring",
+     "delight"
+    ],
+    "keywordsRev": [
+     "nerves",
+     "fleeting chances"
+    ],
+    "upright": "Something is starting. Fly into it.",
+    "reversed": "The window is short. Do not wait to feel ready."
+   }
+  },
+  {
+   "id": "ko-26",
+   "name": "The Guiding Crow",
+   "arcana": "oracle",
+   "suit": "snow",
+   "suitName": "Snow",
+   "rank": 1,
+   "shortLabel": "26",
+   "image": "cards/ko-26.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cawing_crow_by_Ohara_Koson.jpg",
+   "meaning": {
+    "context": "In Japan’s founding legends a three-legged crow, Yatagarasu, is sent from heaven to lead the first emperor through the mountains. It now appears on the badge of the national football team.",
+    "keywordsUp": [
+     "guidance",
+     "speaking up",
+     "direction"
+    ],
+    "keywordsRev": [
+     "alarm",
+     "harsh words"
+    ],
+    "upright": "Someone is calling you the right way. It may be your own voice.",
+    "reversed": "Shouting will not clear the path."
+   }
+  },
+  {
+   "id": "ko-27",
+   "name": "The Heron Maiden",
+   "arcana": "oracle",
+   "suit": "snow",
+   "suitName": "Snow",
+   "rank": 2,
+   "shortLabel": "27",
+   "image": "cards/ko-27.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Five_Egrets_Descending_in_Snow_by_Sh%C3%B4son.jpg",
+   "meaning": {
+    "context": "In the kabuki dance Sagi Musume, the spirit of a white heron appears as a young woman dancing in the snow, changing robes as her love story turns. White on white is the point.",
+    "keywordsUp": [
+     "grace",
+     "feeling",
+     "shared descent"
+    ],
+    "keywordsRev": [
+     "performing",
+     "fragility"
+    ],
+    "upright": "Let feeling move you gracefully.",
+    "reversed": "You are dancing for an audience in the cold. Come in."
+   }
+  },
+  {
+   "id": "ko-28",
+   "name": "The Green Pheasant",
+   "arcana": "oracle",
+   "suit": "snow",
+   "suitName": "Snow",
+   "rank": 3,
+   "shortLabel": "28",
+   "image": "cards/ko-28.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_a-pair-of-pheasants-in-the-snow.jpg",
+   "meaning": {
+    "context": "The green pheasant is Japan’s national bird. A proverb tells of a pheasant in a burning field that stays to shield her young.",
+    "keywordsUp": [
+     "devotion",
+     "color",
+     "foraging"
+    ],
+    "keywordsRev": [
+     "overprotection",
+     "standing out"
+    ],
+    "upright": "Look closely under the snow. There is something to live on.",
+    "reversed": "Guarding everything can leave you with nothing to eat."
+   }
+  },
+  {
+   "id": "ko-29",
+   "name": "The Long-Tailed Bird",
+   "arcana": "oracle",
+   "suit": "snow",
+   "suitName": "Snow",
+   "rank": 4,
+   "shortLabel": "29",
+   "image": "cards/ko-29.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_copper-pheasant-in-snow.jpg",
+   "meaning": {
+    "context": "A famous poem in the Hundred Poets collection likens a long night alone to the trailing tail of the mountain pheasant. Lore said the male and female slept on opposite sides of a valley.",
+    "keywordsUp": [
+     "solitude",
+     "endurance",
+     "longing"
+    ],
+    "keywordsRev": [
+     "loneliness",
+     "brooding"
+    ],
+    "upright": "A quiet stretch alone can be borne, and even beautiful.",
+    "reversed": "Cross the valley. Someone would welcome you."
+   }
+  },
+  {
+   "id": "ko-30",
+   "name": "The Broken Formation",
+   "arcana": "oracle",
+   "suit": "snow",
+   "suitName": "Snow",
+   "rank": 5,
+   "shortLabel": "30",
+   "image": "cards/ko-30.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_goose-on-the-snow.jpg",
+   "meaning": {
+    "context": "The warrior Minamoto no Yoshiie is said to have seen a line of geese suddenly scatter and understood that soldiers lay hidden below. He had learned to read signs, and it saved his army.",
+    "keywordsUp": [
+     "alertness",
+     "reading signs",
+     "caution"
+    ],
+    "keywordsRev": [
+     "false alarms",
+     "unease"
+    ],
+    "upright": "Notice what has changed its pattern. It is telling you something.",
+    "reversed": "Not every stir is an ambush."
+   }
+  },
+  {
+   "id": "ko-31",
+   "name": "The Foot Warmer",
+   "arcana": "oracle",
+   "suit": "snow",
+   "suitName": "Snow",
+   "rank": 6,
+   "shortLabel": "31",
+   "image": "cards/ko-31.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_goshawk-on-snowy-branch.jpg",
+   "meaning": {
+    "context": "Falconers told of nukume-dori, the warming bird: on a freezing night a hawk holds a small bird to warm its feet, then lets it go at dawn and will not hunt that way. It is a winter word in haiku.",
+    "keywordsUp": [
+     "mercy",
+     "restraint",
+     "gratitude"
+    ],
+    "keywordsRev": [
+     "power over others",
+     "a cold grip"
+    ],
+    "upright": "You hold the advantage. Use it kindly.",
+    "reversed": "Keeping someone past morning turns warmth into capture."
+   }
+  },
+  {
+   "id": "ko-32",
+   "name": "Duck with a Leek",
+   "arcana": "oracle",
+   "suit": "snow",
+   "suitName": "Snow",
+   "rank": 7,
+   "shortLabel": "32",
+   "image": "cards/ko-32.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_mallards.jpg",
+   "meaning": {
+    "context": "When luck drops into someone’s lap, Japanese say a duck has come carrying its own leek, since the two go together in hot pot. Mallards arrive as winter visitors.",
+    "keywordsUp": [
+     "windfall",
+     "timing",
+     "arrival"
+    ],
+    "keywordsRev": [
+     "being an easy mark"
+    ],
+    "upright": "A welcome piece of luck may fly right to you.",
+    "reversed": "If an offer is too tasty, ask who is the dinner."
+   }
+  },
+  {
+   "id": "ko-33",
+   "name": "The Snowy Willow",
+   "arcana": "oracle",
+   "suit": "snow",
+   "suitName": "Snow",
+   "rank": 8,
+   "shortLabel": "33",
+   "image": "cards/ko-33.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_night-heron-on-a-snowy-branch.jpg",
+   "meaning": {
+    "context": "A proverb says the willow does not break under snow: it bends and lets the weight slide off. The pliant outlast the rigid.",
+    "keywordsUp": [
+     "flexibility",
+     "survival",
+     "voice"
+    ],
+    "keywordsRev": [
+     "snapping",
+     "complaint"
+    ],
+    "upright": "Give a little and you will keep your branch.",
+    "reversed": "Stiffness is making the load heavier."
+   }
+  },
+  {
+   "id": "ko-34",
+   "name": "The Last Persimmons",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 1,
+   "shortLabel": "34",
+   "image": "cards/ko-34.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_crow-eating-a-persimmon.jpg",
+   "meaning": {
+    "context": "Many households left a few persimmons on the tree, a custom called kimamori, tree guarding. The gift to the birds was also a prayer for next year’s fruit.",
+    "keywordsUp": [
+     "sharing",
+     "plenty",
+     "looking ahead"
+    ],
+    "keywordsRev": [
+     "taking it all"
+    ],
+    "upright": "Enjoy your harvest and leave some on the branch.",
+    "reversed": "Picking it bare borrows from next year."
+   }
+  },
+  {
+   "id": "ko-35",
+   "name": "The Grateful Crow",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 2,
+   "shortLabel": "35",
+   "image": "cards/ko-35.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Crow_and_blossom_by_Ohara_Koson.jpg",
+   "meaning": {
+    "context": "An old saying, carried from China, holds that young crows feed their parents in return for having been fed. The dark bird became an example of family duty.",
+    "keywordsUp": [
+     "gratitude",
+     "family",
+     "repayment"
+    ],
+    "keywordsRev": [
+     "obligation",
+     "resentment"
+    ],
+    "upright": "Someone who fed you may need feeding.",
+    "reversed": "Duty without rest turns sour. Share the load."
+   }
+  },
+  {
+   "id": "ko-36",
+   "name": "The Talking Bird",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 3,
+   "shortLabel": "36",
+   "image": "cards/ko-36.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_Myna_on_Magnolia.jpg",
+   "meaning": {
+    "context": "Mynas came to Japan from southern Asia as prized cage birds, admired because they could copy human speech. Magnolias open their big blooms before their leaves.",
+    "keywordsUp": [
+     "voice",
+     "imitation",
+     "early bloom"
+    ],
+    "keywordsRev": [
+     "gossip",
+     "borrowed words"
+    ],
+    "upright": "Say the thing. Spring does not wait for leaves.",
+    "reversed": "Make sure the words are your own."
+   }
+  },
+  {
+   "id": "ko-37",
+   "name": "Shoulder to Shoulder",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 4,
+   "shortLabel": "37",
+   "image": "cards/ko-37.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_nuthatch.jpg",
+   "meaning": {
+    "context": "White-eyes, mejiro, huddle so tightly along a branch that jostling crowds are called mejiro-oshi, white-eye pushing. Persimmons are the taste of a Japanese autumn.",
+    "keywordsUp": [
+     "company",
+     "sweetness",
+     "abundance"
+    ],
+    "keywordsRev": [
+     "crowding",
+     "competition"
+    ],
+    "upright": "There is enough sweetness to squeeze in together.",
+    "reversed": "You need a branch of your own for a while."
+   }
+  },
+  {
+   "id": "ko-38",
+   "name": "The Linked Sparrows",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 5,
+   "shortLabel": "38",
+   "image": "cards/ko-38.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_jays-on-berry-tree.jpg",
+   "meaning": {
+    "context": "Waxwings are called renjaku in Japan, written with characters for linked sparrows, because they travel in flocks. They appear in winter, strip the berries and move on.",
+    "keywordsUp": [
+     "friendship",
+     "travel",
+     "feasting"
+    ],
+    "keywordsRev": [
+     "following the crowd"
+    ],
+    "upright": "Good companions find the good tree.",
+    "reversed": "When the flock moves, ask whether you want to go."
+   }
+  },
+  {
+   "id": "ko-39",
+   "name": "The Crossbill’s Beak",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 6,
+   "shortLabel": "39",
+   "image": "cards/ko-39.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_crossbill.jpg",
+   "meaning": {
+    "context": "Japanese call a mismatch isuka no hashi, the crossbill’s beak, because its two halves do not meet. That odd beak is exactly what lets the bird pry seeds from cones.",
+    "keywordsUp": [
+     "odd gifts",
+     "difference",
+     "fit"
+    ],
+    "keywordsRev": [
+     "things not meshing"
+    ],
+    "upright": "What seems crooked in you is a tool.",
+    "reversed": "Plans are crossing. Line them up before you bite."
+   }
+  },
+  {
+   "id": "ko-40",
+   "name": "First Dream of the Year",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 7,
+   "shortLabel": "40",
+   "image": "cards/ko-40.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_falcon-on-a-branch.jpg",
+   "meaning": {
+    "context": "Ask a Japanese elder about lucky New Year dreams and you may hear: first Mount Fuji, second a hawk, third an eggplant. The hawk stands for rising high.",
+    "keywordsUp": [
+     "aspiration",
+     "watchfulness",
+     "good omen"
+    ],
+    "keywordsRev": [
+     "pride",
+     "waiting on luck"
+    ],
+    "upright": "Perch high and look around. Your aim is sound.",
+    "reversed": "A lucky sign still needs you to take off."
+   }
+  },
+  {
+   "id": "ko-41",
+   "name": "Crane and Pine",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 8,
+   "shortLabel": "41",
+   "image": "cards/ko-41.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_crane-over-his-nest.jpg",
+   "meaning": {
+    "context": "Cranes on pine trees fill New Year art as a double wish for long life. Real cranes nest on the ground; painters joined the two because each means endurance.",
+    "keywordsUp": [
+     "lasting home",
+     "blessing",
+     "care"
+    ],
+    "keywordsRev": [
+     "idealizing",
+     "high expectations"
+    ],
+    "upright": "Build for the long term, and tend what is in the nest.",
+    "reversed": "The perfect picture may not be how things live."
+   }
+  },
+  {
+   "id": "ko-42",
+   "name": "A Thousand Cranes",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 9,
+   "shortLabel": "42",
+   "image": "cards/ko-42.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_not-detected-297386.jpg",
+   "meaning": {
+    "context": "Folding a thousand paper cranes is a prayer for healing or a wish. Sasaki Sadako, a child made ill by the Hiroshima bombing, folded them, and her story carried the custom around the world.",
+    "keywordsUp": [
+     "hope",
+     "protection",
+     "patient wishing"
+    ],
+    "keywordsRev": [
+     "worry",
+     "carrying too much"
+    ],
+    "upright": "Keep folding. Small repeated acts are a way of loving.",
+    "reversed": "Let others fold some with you."
+   }
+  },
+  {
+   "id": "ko-43",
+   "name": "First Call of Summer",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 10,
+   "shortLabel": "43",
+   "image": "cards/ko-43.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_bird-and-begonias.jpg",
+   "meaning": {
+    "context": "Court poets would sit up all night to catch the first call of the hototogisu, a little cuckoo that arrives with the early summer rains.",
+    "keywordsUp": [
+     "anticipation",
+     "rain",
+     "a long awaited sign"
+    ],
+    "keywordsRev": [
+     "restlessness",
+     "sorrow"
+    ],
+    "upright": "What you are waiting for is nearly audible.",
+    "reversed": "Do not miss today by listening only for tomorrow."
+   }
+  },
+  {
+   "id": "ko-44",
+   "name": "Paired Butterflies",
+   "arcana": "oracle",
+   "suit": "branch",
+   "suitName": "Branch and Bloom",
+   "rank": 11,
+   "shortLabel": "44",
+   "image": "cards/ko-44.webp",
+   "rights": "Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Koson_-_lily-and-butterflies.jpg",
+   "meaning": {
+    "context": "At traditional weddings the sake servers are dressed with paper butterflies, one male and one female. A pair of butterflies wishes a couple a shared life.",
+    "keywordsUp": [
+     "union",
+     "lightness",
+     "blossoming"
+    ],
+    "keywordsRev": [
+     "short-lived charm"
+    ],
+    "upright": "Something is coming into flower, and it is better shared.",
+    "reversed": "Pretty is not the same as lasting. Give it time."
+   }
+  }
+ ]
+}
