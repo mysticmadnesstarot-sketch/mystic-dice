@@ -1,7 +1,8 @@
 // The sky above the table: an orrery stands on the cloth at the top-left corner; tap it or drag toward it
 // and the view travels over and tilts up into today's sky. Positions are real (Astronomy Engine, MIT).
 // The ring of signs is a chart of the zodiac (tropical), not your local horizon; the faint stars are decoration.
-// No birth details or location yet.
+// With your birth details (sky/natal.js) it also marks where each planet stood then and how today meets it.
+import { loadNatal, chartFor, transits, houseOf, birthForm } from './natal.js?v=1';
 const SIGNS = [
   ['Aries', 'Fire, cardinal', 'beginnings and nerve'], ['Taurus', 'Earth, fixed', 'patience and the senses'],
   ['Gemini', 'Air, mutable', 'curiosity and talk'], ['Cancer', 'Water, cardinal', 'home and care'],
@@ -107,7 +108,7 @@ function wearTile() {
   }
   return (wear = c);
 }
-function orrery(g, { cx, cy, S, az, bodies, slant = 0.55, labels = 1 }) {
+function orrery(g, { cx, cy, S, az, bodies, natal = null, slant = 0.55, labels = 1 }) {
   const k = slant;
   const brass = (x0, x1) => {
     const f = g.createLinearGradient(x0, cy - S * 0.6, x1, cy + S * 0.4);
@@ -177,6 +178,13 @@ function orrery(g, { cx, cy, S, az, bodies, slant = 0.55, labels = 1 }) {
 
   const radius = (i) => S * (0.31 + i * 0.096);
   for (let i = ORDER.length - 1; i >= 0; i--) ring(radius(i), S * 0.028);
+
+  // where each planet stood at birth: a small ring left on its own track
+  for (const b of natal || []) {
+    const q = on(b.lon, radius(ORDER.indexOf(b.name))), size = S * 0.026;
+    g.strokeStyle = 'rgba(12,10,24,.9)'; g.lineWidth = size * 0.75; g.beginPath(); g.arc(q.x, q.y, size, 0, 7); g.stroke();
+    g.strokeStyle = SKIN[b.name][0]; g.lineWidth = size * 0.4; g.beginPath(); g.arc(q.x, q.y, size, 0, 7); g.stroke();
+  }
 
   // arms, then planets from far to near
   const list = (bodies || []).map((b) => {
@@ -301,7 +309,7 @@ export function initObservatory() {
   const stage = document.getElementById('stage');
   if (!stage) return;
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=8', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=9', import.meta.url);
   document.head.appendChild(css);
 
   // The orrery lives in the drawer. Taking it out stands it on the cloth, drawn with the table's own camera
@@ -423,6 +431,7 @@ export function initObservatory() {
           <p class="meaning-keywords-line"></p>
           <p class="sky-blurb"></p>
         </div>
+        <div class="sky-me"></div>
         <div class="meaning-card-body"><p class="meaning-copy"></p><p class="meaning-guidance"></p><p class="meaning-context"></p><p class="meaning-meta"></p></div>
       </section>`;
     document.body.appendChild(el);
@@ -455,8 +464,53 @@ export function initObservatory() {
       card.querySelector('.meaning-card-body').scrollTop = 0;
     };
     const sign = (lon) => SIGNS[Math.floor(lon / 30) % 12];
+    let record = loadNatal(), chart = null, showing = 'sky';
+    const me = card.querySelector('.sky-me');
+    const readChart = () => { chart = record && window.Astronomy ? chartFor(window.Astronomy, record) : null; state.natal = chart?.bodies || null; };
+    const button = (text, pressed, go) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = text;
+      if (pressed !== null) b.setAttribute('aria-pressed', String(pressed));
+      b.addEventListener('click', go); me.appendChild(b);
+    };
+    const tabs = () => {
+      me.replaceChildren();
+      if (!chart) { button('Add your birth details', null, editBirth); return; }
+      button('The sky', showing === 'sky', () => { setTall(false); showSky(); });
+      button('You today', showing === 'you', () => { setTall(false); showYou(); });
+      button('Edit', null, editBirth);
+    };
+    const editBirth = () => {
+      if (!data || el.querySelector('.sky-birth')) return;
+      setTall(false);
+      birthForm(el, {
+        record,
+        onSave: (next, kept) => { record = next; readChart(); showYou(kept ? '' : 'This browser would not save your details, so they last until you close the page.'); },
+        onForget: () => { record = null; readChart(); showSky(); },
+      });
+    };
+    const NATAL_THEMES = { Sun: 'your sense of self', Moon: 'your feelings and habits', Mercury: 'how you think and talk', Venus: 'what you love', Mars: 'how you act', Jupiter: 'where you grow', Saturn: 'your commitments' };
+    const HOUSE = ['yourself and how you come across', 'money and what you value', 'conversations and your surroundings', 'home and family', 'creativity and pleasure', 'daily work and care', 'partnership', 'what you share with others', 'learning and travel', 'work and reputation', 'friends and hopes', 'rest and what is hidden'];
+    const showYou = (warning = '') => {
+      showing = 'you';
+      const at = (name) => chart.bodies.find((b) => b.name === name);
+      const moonNow = data.bodies[1], hits = transits(data.bodies, chart), first = hits[0];
+      const house = houseOf(moonNow.lon, chart.asc);
+      const line = (h) => `Today’s ${h.now} ${h.verb} your ${h.then}, touching ${NATAL_THEMES[h.then]}: ${h.meaning}.`;
+      say({
+        title: 'You today',
+        keys: [`Sun ${sign(at('Sun').lon)[0]}`, chart.moonUnsure ? '' : `Moon ${sign(at('Moon').lon)[0]}`, chart.asc === null ? '' : `${sign(chart.asc)[0]} rising`].filter(Boolean).join(' · '),
+        blurb: first ? line(first) : house ? `No close contacts today. The Moon is moving through your area of ${HOUSE[house - 1]}.` : 'No close contacts to your chart today. A quiet sky for you.',
+        copy: hits.slice(1, 4).map(line).join(' ') || (first ? 'That is the one close contact today.' : ''),
+        ask: house ? `The Moon is in your house of ${HOUSE[house - 1]}. What there wants your care?` : QUESTIONS.Moon,
+        note: [chart.timeUnknown ? 'Without a birth time there is no rising sign or houses.' : '', chart.moonUnsure ? 'The Moon changed signs on your birth day, so it is left out.' : '', 'The small rings on the orrery mark where each planet was when you were born.', warning].filter(Boolean).join(' '),
+        meta: `${today} · Born in ${record.place.name} · Tropical zodiac, whole sign houses`,
+      });
+      tabs();
+      state.goal = { az: moonNow.lon, up: 0 };
+    };
     const today = new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
     const showSky = () => {
+      showing = 'sky'; tabs();
       const moon = data.bodies[1], sun = data.bodies[0];
       say({
         title: 'The sky today',
@@ -469,25 +523,29 @@ export function initObservatory() {
       });
     };
     const showBody = (b) => {
+      showing = 'planet'; tabs();
+      const born = chart && !(b.name === 'Moon' && chart.moonUnsure) ? chart.bodies.find((n) => n.name === b.name) : null;
+      const house = born ? houseOf(born.lon, chart.asc) : null;
+      const yours = born ? ` When you were born it was in ${sign(born.lon)[0]} ${Math.floor(born.lon % 30)}°${house ? `, your house of ${HOUSE[house - 1]}` : ''}.` : '';
       const [name, kind, about] = sign(b.lon);
       const moving = b.name === 'Moon' ? ` It is a ${data.phase.toLowerCase()}, ${data.lit}% lit.` : b.retro ? ' It is retrograde, so from Earth it seems to move backward. Astrologers treat that as a time to revisit.' : '';
       say({
         title: `${b.name} in ${name} ${Math.floor(b.lon % 30)}°`,
         keys: `${b.theme} and ${about}`.split(' and ').map(cap).join(' · '),
         blurb: `Astrologers link the ${b.name === 'Sun' || b.name === 'Moon' ? b.name : `planet ${b.name}`} with ${b.theme}. In ${name} that leans toward ${about}.`,
-        copy: `${name} is ${/^[aeiou]/i.test(kind) ? 'an' : 'a'} ${kind.toLowerCase()} sign.${moving}`,
+        copy: `${name} is ${/^[aeiou]/i.test(kind) ? 'an' : 'a'} ${kind.toLowerCase()} sign.${moving}${yours}`,
         ask: QUESTIONS[b.name], note: b.fact, meta: `${today} · Tropical zodiac`,
       });
       state.goal = { az: b.lon, up: 0 };
     };
-    const showSign = (i) => say({ title: SIGNS[i][0], keys: `${SIGNS[i][1]} · ${cap(SIGNS[i][2])}`, copy: `${SIGNS[i][0]} is traditionally tied to ${SIGNS[i][2]}.`, meta: 'Tropical zodiac: Aries begins at the March equinox.' });
+    const showSign = (i) => { showing = 'planet'; tabs(); say({ title: SIGNS[i][0], keys: `${SIGNS[i][1]} · ${cap(SIGNS[i][2])}`, copy: `${SIGNS[i][0]} is traditionally tied to ${SIGNS[i][2]}.`, meta: 'Tropical zodiac: Aries begins at the March equinox.' }); };
 
     loadFigures().catch(() => {}); // the sky is fine without them
     say({ title: 'The sky today', keys: 'Finding the planets…', copy: '' });
     loadLib().then((A) => {
       data ||= skyNow(A);
       if (view !== state) return;
-      state.az = az0(); showSky();
+      state.az = az0(); readChart(); if (chart) showYou(); else showSky();
     }).catch(() => say({ title: 'The sky is out of reach', keys: 'Check your connection and try again.', copy: 'The planet tables did not load.' }));
 
     let drag = null;
@@ -601,7 +659,7 @@ export function initObservatory() {
         g.globalAlpha = smooth((state.t - 0.1) / 0.5); g.fillStyle = cloth; g.fillRect(0, Math.max(0, horizon), W, H); g.globalAlpha = 1;
       }
       stand(g, { ...inst, cy: foot }, 1 - go);
-      const made = orrery(g, { ...inst, az, bodies: data?.bodies, labels: smooth((state.t - 0.7) / 0.3) });
+      const made = orrery(g, { ...inst, az, bodies: data?.bodies, natal: state.natal, labels: smooth((state.t - 0.7) / 0.3) });
       for (const h of made.hits) state.hits.push({ ...h, go: () => showBody(h.b) });
       state.hits.push({ x: made.earth.x, y: made.earth.y, r: made.earth.r * 1.4, p: 1, go: () => data && showSky() });
       el.querySelector('.sky-top').style.opacity = String(tilt);

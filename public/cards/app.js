@@ -3196,6 +3196,8 @@ async function initTarotCards() {
     } else {
       activeMeaningCardId = null;
       applyMeaningState('hidden');
+      // A deck held in focus keeps its title and keywords showing; only putting it down clears them.
+      if (sim.isInHand) updateHud();
     }
     updateOnboardingUi();
   }
@@ -4048,6 +4050,7 @@ async function initTarotCards() {
       readingAbort = null;
     }
     readingBackdrop.hidden = true;
+    if (sim.isInHand) requestAnimationFrame(updateHud);
     btnRead.setAttribute('aria-expanded', 'false');
     updateOnboardingUi();
   }

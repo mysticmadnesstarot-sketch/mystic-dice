@@ -13,3 +13,22 @@
 .sky .sky-card [hidden] { display: none; }
 
 .sky-blurb { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; opacity: .9; }
+.sky .sky-me { display: flex; gap: 8px; padding: 0 16px calc(12px + env(safe-area-inset-bottom)); }
+.sky .sky-me button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); font-size: 13px; }
+.sky .sky-me button[aria-pressed="true"] { background: #f4f1ff; color: #14121f; }
+.sky .sky-card[data-state="peek"] .meaning-card-top { padding-bottom: 10px; }
+.sky .sky-birth { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 40; box-sizing: border-box; width: min(500px, 100%); max-height: 88dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: #17130f; touch-action: pan-y; }
+.sky-birth-head { display: flex; justify-content: space-between; align-items: center; }
+.sky-birth h2 { margin: 0; font-size: 18px; }
+.sky-birth p { margin: 0; font-size: 13px; opacity: .8; }
+.sky-birth label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.sky-birth label.sky-check { flex-direction: row; align-items: center; gap: 8px; }
+.sky-birth input { font-size: 16px; min-height: 40px; box-sizing: border-box; width: 100%; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); color: #f4f1ff; color-scheme: dark; user-select: text; -webkit-user-select: text; -webkit-appearance: none; appearance: none; }
+.sky-birth input[type="checkbox"] { width: 20px; min-height: 20px; -webkit-appearance: auto; appearance: auto; }
+.sky-birth input:disabled { opacity: .4; }
+.sky-find { display: flex; gap: 8px; }
+.sky-places { display: flex; flex-direction: column; gap: 4px; }
+.sky-places button { text-align: left; }
+.sky .sky-birth button { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); }
+.sky .sky-birth .sky-main { background: #f4f1ff; color: #14121f; font-weight: 600; }
+.sky-error:empty { display: none; }

@@ -251,7 +251,7 @@ function renderExplanation() {
  if(p.retro&&p.i<10)target.append(makeText('p','Retrograde means this planet’s zodiac longitude is decreasing at the selected moment, as seen from Earth. Track several days to see its apparent change of direction.'));
  if(natalReference()&&!isBirthMoment()){
   const birth=state.birth[p.i];
-  target.append(makeText('p','At birth: '+longitudeText(birth.lon)+' · house '+houseOf(birth.lon,state.birthAsc)+'. Your natal placements provide the fixed reference for the moving sky.','readout'));
+  target.append(makeText('p','At birth: '+longitudeText(birth.lon)+(state.birthAsc===null?'':' · house '+houseOf(birth.lon,state.birthAsc))+'. Your natal placements provide the fixed reference for the moving sky.','readout'));
  }
 }
 function renderAspects() {
@@ -534,7 +534,7 @@ $('details-form').addEventListener('submit',event=>{
  }catch(error){$('form-error').textContent=error.message||'Check these details and try again.';}
 });
 function startWalkthrough() {
- if(!state.natal)return;
+ if(!state.natal||state.birthAsc===null)return;
  stopWalkthrough();state.mode='natal';state.place=state.natal.place;state.walkthrough=true;state.revealed=[];state.view='horizon';updateViewButtons();
  $('walkthrough').hidden=false;
  const end=state.natal.instant,start=end-2*3600000,duration=4200,began=performance.now();
@@ -575,7 +575,7 @@ function init() {
    const saved=JSON.parse(raw);
    if(typeof saved.name==='string'&&Number.isFinite(saved.instant)&&Number.isFinite(saved.place?.lat)&&Number.isFinite(saved.place?.lon)&&Math.abs(saved.place.lat)<90&&Math.abs(saved.place.lon)<=180){
     new Intl.DateTimeFormat('en',{timeZone:saved.place.zone}).format(new Date(saved.instant));
-    state.natal=saved;state.birth=positions(new Date(saved.instant));state.birthAsc=ascendant(new Date(saved.instant),saved.place);
+    state.natal=saved;state.birth=positions(new Date(saved.instant));state.birthAsc=saved.timeUnknown?null:ascendant(new Date(saved.instant),saved.place);
    }
   }
  }catch{/* A malformed or unavailable saved profile does not block the shared sky. */}
