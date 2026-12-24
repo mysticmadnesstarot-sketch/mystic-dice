@@ -6,12 +6,12 @@ import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=81';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=89';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=90';
 import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=191';
+import { TableDrawerController } from '../table/drawer.js?v=192';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=11';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=11';
@@ -2241,12 +2241,16 @@ async function initTarotCards() {
     if (MIXED && mixReady && deckOnTable && parked.size > 0) showZoomTip();
   }
 
+  var tableCandle = null; // var: placeTool can run during setup
+  tableCandle = import('../ritual/candle.js?v=2').then((m) => m.initTableCandle({ renderer }));
   function placeTool(id, opts) {
     // Rituals open in their own room; nothing is set down on the table.
     if (getToolById(id)?.kind === 'ritual') {
       recordRecent(id, TABLE_TOOLS);
       if (tableDrawer?.isOpen) tableDrawer.close();
-      import('../ritual/candle.js?v=1').then((m) => m.openCandle());
+      // Stand it just right of the deck
+      const home = sim.getDeckHome?.() || { x: 0, y: 0 };
+      tableCandle?.then((c) => c.place(home.x + 1.45, home.y + 0.1));
       return false;
     }
     const focus = Boolean(opts?.focus) && guideStep === 'done';

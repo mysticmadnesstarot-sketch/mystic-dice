@@ -3,6 +3,9 @@ Matthew and Jerry, Mystic Madness Tarot Co. | Captured 2026-12-19
 
 This extends the existing [unified table](SPEC-unified-table.md), [mixed-deck milestone](SPEC-mixed-decks.md), [library SEO](SPEC-library-seo.md) and AGENTS.md. The implementation tasks and current status live in TASKS.md/HANDOFF.md. It records product direction and hypotheses, not an instruction to immediately build everything. Preserve existing features, free access, rights, and hard rules. Challenge the design constructively before committing to an implementation.
 
+## One table (Matthew, 12-24)
+Every tool (candle, dice boxes, tiles, runes, coins, instruments) sits on the same tabletop as the decks, as a real object. It is a flexible space for readings and ritual. Do not give a new tool its own separate screen.
+
 ## North star: a personal ritual space and interactive historical library
 - The original free virtual dice demo markets our real products. Grow it into a tactile tabletop where people discover, learn about, collect and use divination tools from different traditions and eras. Historical discovery is as important as the reading: a playable museum of tools, not a gallery of pictures or a conventional card picker.
 - One coherent tabletop, real materials and proportions, wood, patinated metal, sound, gentle motion, tactile gestures. Use the wooden drawer for browsing/placing physical-feeling tools, with the existing bottom sheet for meanings, history and details. Avoid dashboards, clutter, compulsory onboarding, artificial urgency and gamified streak guilt.

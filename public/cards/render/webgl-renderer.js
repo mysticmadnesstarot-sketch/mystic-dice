@@ -1,3 +1,4 @@
+import { createCandleProp } from './candle-prop.js?v=1';
 import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=81';
 import {
   createCardBackCanvas,
@@ -595,6 +596,11 @@ export class WebGLDeckRenderer {
    * Table props: closed dice boxes and resting (not live) deck stacks.
    * Each: { id, kind: 'dice-box'|'deck-stack', x, y, rot, lift, w, h, d, lidUrl?, edgeHex? }
    */
+  setCandle(candle) {
+    this.candle = candle || null;
+    if (candle && !this.candleProp) this.candleProp = createCandleProp(this);
+  }
+
   setProps(props) {
     this.props = Array.isArray(props) ? props : [];
   }
@@ -1877,6 +1883,12 @@ export class WebGLDeckRenderer {
     this.candlePos[0] = 3.6 + swayX * 7.0;
     this.candlePos[1] = 2.7 + swayY * 7.0;
     this.candlePos[2] = 2.9 + focusLift * 2.1;
+    // A lit candle on the cloth becomes the warm light the cards catch
+    if (this.candle?.lit && !focusLift) {
+      this.candlePos[0] = this.candle.x + swayX * 3.0;
+      this.candlePos[1] = this.candle.y + swayY * 3.0;
+      this.candlePos[2] = 1.9;
+    }
 
     // 1. Draw velvet reading cloth table
     gl.useProgram(this.cardProg);
@@ -1917,6 +1929,7 @@ export class WebGLDeckRenderer {
     gl.bindTexture(gl.TEXTURE_2D, this.clothTex);
     gl.uniform1i(this.cardLocs.uTex, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
+    if (this.candle) this.candleProp.drawBody(this.candle);
 
     // No live deck out: still draw the table props (boxes, resting decks) with their shadows
     if (!this.deckVisible) {
@@ -1933,6 +1946,7 @@ export class WebGLDeckRenderer {
       gl.depthMask(true);
       this._drawProps();
       this._drawRestingDecks();
+      if (this.candle) this.candleProp.drawFlame(this.candle, t);
       return;
     }
 
@@ -2217,5 +2231,6 @@ export class WebGLDeckRenderer {
     if (hasStackedShadow) {
       gl.depthMask(true);
     }
+    if (this.candle) this.candleProp.drawFlame(this.candle, t);
   }
 }
