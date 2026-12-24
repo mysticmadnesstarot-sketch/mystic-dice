@@ -4179,6 +4179,7 @@ async function initTarotCards() {
     btnGatherAll.hidden = true; // Gather itself takes back every deck now
     if (now < restingSettleUntil) for (const d of parked.values()) d.sim.step(Math.min(dt, 1 / 30));
     renderer.render();
+    dispatchEvent(new Event('mm:frame')); // for things drawn over the table with the same camera
     updateDesktopCardControls();
 
     if (!gestureCoach.hidden && coachAnchor.dataset.anchor) {

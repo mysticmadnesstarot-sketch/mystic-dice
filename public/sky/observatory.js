@@ -244,6 +244,9 @@ const mix = (a, b, e) => a + (b - a) * e;
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const smooth = (v) => { const c = clamp(v); return c * c * (3 - 2 * c); };
 
+// Shear about the foot, so the foot stays planted and the top follows the table's perspective.
+const leanOver = (g, lean, footY) => g.transform(1, 0, -lean, 1, lean * footY, 0);
+
 // A turned brass pedestal, like a globe stand: the foot rests on the cloth and the rings ride above it.
 const RISE = 1.15; // how far above the table the instrument sits, in its own radius units
 function stand(g, { cx, cy, S, slant }, alpha) {
@@ -339,18 +342,19 @@ export function initObservatory() {
   };
   window.__MM_ORRERY__ = { place: bring, remove, get state() { return Boolean(anchor); } };
 
-  const unit = (table) => { const a = table.projectWorldToScreen(0, 0, 0), b = table.projectWorldToScreen(1, 0, 0); return Math.hypot(b.x - a.x, b.y - a.y); };
   const tableSpot = () => {
     const table = window.__CARD_ENGINE__?.renderer;
     if (!table?.viewProj || !anchor) return null;
     const top = document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 56;
     const q = table.projectWorldToScreen(anchor.x, anchor.y, 0);
-    return { cx: q.x, cy: q.y, S: unit(table) * 1.6, slant: 0.62, top };
+    // sized where it stands, and leaning the way anything upright leans from this viewpoint
+    const east = table.projectWorldToScreen(anchor.x + 1, anchor.y, 0), up = table.projectWorldToScreen(anchor.x, anchor.y, 1.6 * RISE);
+    const lean = (up.x - q.x) / Math.max(1, q.y - up.y);
+    return { cx: q.x, cy: q.y, S: Math.hypot(east.x - q.x, east.y - q.y) * 1.6, lean, slant: 0.62, top };
   };
   const az0 = () => data?.bodies[1].lon ?? 105;
 
-  const follow = () => {
-    requestAnimationFrame(follow);
+  const sync = () => {
     if (view) { prop.hidden = true; return; }
     const busy = stage.classList.contains('guide-lock') || (!moving && document.getElementById('drawer-scrim')?.classList.contains('is-open'))
       || document.body.classList.contains('dice-box-active') || document.body.classList.contains('box-open')
@@ -358,7 +362,7 @@ export function initObservatory() {
     const spot = busy ? null : tableSpot();
     peek.hidden = prop.hidden = !spot;
     if (!spot) { drawn = ''; return; }
-    const key = [spot.cx, spot.cy, spot.S].map((v) => v.toFixed(1)).join() + [innerWidth, innerHeight, Boolean(data), Boolean(moving?.lifted)].join();
+    const key = [spot.cx, spot.cy, spot.S, spot.lean * 100].map((v) => v.toFixed(2)).join() + [innerWidth, innerHeight, Boolean(data), Boolean(moving?.lifted)].join();
     if (key === drawn) return;
     drawn = key;
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -368,13 +372,17 @@ export function initObservatory() {
     const g = prop.getContext('2d');
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, prop.width, prop.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const lift = moving?.lifted ? spot.S * 0.14 : 0;
+    leanOver(g, spot.lean, spot.cy);
     stand(g, { ...spot, cy: spot.cy - lift }, 1);
     orrery(g, { ...spot, cy: spot.cy - spot.S * RISE - lift, az: az0(), bodies: data?.bodies, labels: 0 });
     const hit = Math.max(72, spot.S * 2), mid = spot.cy - spot.S * RISE * 0.7;
     const left = Math.max(0, spot.cx - hit / 2), up = Math.max(spot.top, mid - hit / 2);
     peek.style.cssText = `left:${left}px;top:${up}px;width:${Math.max(44, spot.cx + hit / 2 - left)}px;height:${Math.max(64, mid + hit / 2 - up)}px`;
   };
-  follow();
+  // draw on the table's own frame, after its camera has moved, or the orrery trails a frame behind the cloth
+  addEventListener('mm:frame', sync);
+  const idle = () => { requestAnimationFrame(idle); sync(); };
+  idle();
   addEventListener('resize', () => { drawn = ''; });
 
   // A tap looks up. Press and hold (or drag) picks it up: move it, or put it away like a deck.
@@ -667,8 +675,10 @@ export function initObservatory() {
         cloth.addColorStop(0, '#1b1420'); cloth.addColorStop(1, '#2e232f');
         g.globalAlpha = smooth((state.t - 0.1) / 0.5); g.fillStyle = cloth; g.fillRect(0, Math.max(0, horizon), W, H); g.globalAlpha = 1;
       }
+      g.save(); leanOver(g, (from.lean || 0) * (1 - go), foot);
       stand(g, { ...inst, cy: foot }, 1 - go);
       const made = orrery(g, { ...inst, az, bodies: data?.bodies, natal: state.natal, labels: smooth((state.t - 0.7) / 0.3) });
+      g.restore();
       for (const h of made.hits) state.hits.push({ ...h, go: () => showBody(h.b) });
       state.hits.push({ x: made.earth.x, y: made.earth.y, r: made.earth.r * 1.4, p: 1, go: () => data && showSky() });
       el.querySelector('.sky-top').style.opacity = String(tilt);
