@@ -1,0 +1,1219 @@
+{
+ "schemaVersion": 1,
+ "id": "hokusai-fuji",
+ "name": "Views of Mount Fuji",
+ "subtitle": "Hokusai · about 1830–1832 · 44 cards",
+ "creator": "Katsushika Hokusai",
+ "description": "An oracle of work, water and roads from Hokusai’s views of Mount Fuji.",
+ "cardCount": 44,
+ "dimensionsMm": {
+  "width": 104,
+  "height": 70,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1f3a5f",
+ "artworkLicense": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+ "credit": "Katsushika Hokusai, Thirty-six Views of Mount Fuji, about 1830-1832. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Katsushika Hokusai · about 1830–1832",
+  "history": [
+   "Hokusai was about seventy when Thirty-six Views of Mount Fuji began to appear around 1830. It was popular enough that ten more designs were added. Its rich blues owe much to Prussian blue, a pigment then newly affordable in Japan.",
+   "Fuji is sacred in Japan, and in these prints it watches over people at work, on the road and at rest. When used for divination, look for where you are in the picture and what the mountain, your steady point, is to you.",
+   "This deck holds 44 of the views. The Great Wave is not among them yet."
+  ]
+ },
+ "cards": [
+  {
+   "id": "fj-01",
+   "name": "Red Fuji",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "The Mountain",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/fj-01.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai33_red-fuji.jpg",
+   "meaning": {
+    "context": "Its proper title is Fine Wind, Clear Morning. In late summer and autumn, early light can turn the bare slopes red, and Hokusai shows that moment with almost nothing but mountain and cloud.",
+    "keywordsUp": [
+     "clarity",
+     "confidence",
+     "a good start"
+    ],
+    "keywordsRev": [
+     "glare",
+     "pride",
+     "a passing high"
+    ],
+    "upright": "Conditions are clear. Stand in plain view and begin.",
+    "reversed": "A bright moment is fading. Do not build your whole plan on it."
+   }
+  },
+  {
+   "id": "fj-02",
+   "name": "Storm Below the Summit",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "The Mountain",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/fj-02.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai32_black-fuji.jpg",
+   "meaning": {
+    "context": "Lightning forks across the lower slopes while the peak stays in calm light. Hokusai painted two weathers on one mountain.",
+    "keywordsUp": [
+     "composure",
+     "perspective",
+     "staying above it"
+    ],
+    "keywordsRev": [
+     "turmoil",
+     "delayed reaction",
+     "a storm underfoot"
+    ],
+    "upright": "Keep your head where the air is clear. The trouble is real, and it is not all of you.",
+    "reversed": "Something is brewing beneath a calm face. Look down and tend it."
+   }
+  },
+  {
+   "id": "fj-03",
+   "name": "The Climbers",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 1,
+   "shortLabel": "3",
+   "image": "cards/fj-03.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai34_climbing-fuji.jpg",
+   "meaning": {
+    "context": "Pilgrims in white hats climb on ladders and ropes, and some huddle in a rock hollow. Climbing Fuji was, and for many still is, an act of devotion.",
+    "keywordsUp": [
+     "devotion",
+     "effort",
+     "shared faith"
+    ],
+    "keywordsRev": [
+     "fatigue",
+     "crowding",
+     "forgetting why"
+    ],
+    "upright": "Keep climbing, and let the people beside you help. The effort is part of the offering.",
+    "reversed": "You are pushing on out of habit. Rest and remember what you set out to honor."
+   }
+  },
+  {
+   "id": "fj-04",
+   "name": "The Line Fisher",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 1,
+   "shortLabel": "4",
+   "image": "cards/fj-04.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai45_kajikazawa.jpg",
+   "meaning": {
+    "context": "At Kajikazawa a fisher leans from a rocky point, holding lines taut above a churning river while a child minds the basket. Their shape echoes the slope of the mountain.",
+    "keywordsUp": [
+     "patience",
+     "skill",
+     "providing"
+    ],
+    "keywordsRev": [
+     "strain",
+     "overreach",
+     "casting blind"
+    ],
+    "upright": "Hold steady and feel for the pull. What you need is moving under the surface.",
+    "reversed": "You are leaning too far for too little. Shift your footing before you cast again."
+   }
+  },
+  {
+   "id": "fj-05",
+   "name": "Lake Suwa",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 2,
+   "shortLabel": "5",
+   "image": "cards/fj-05.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai44_lake-suwa.jpg",
+   "meaning": {
+    "context": "A small hut and two twisting pines stand on a point above the still lake in Shinano province, with Fuji small in the distance.",
+    "keywordsUp": [
+     "stillness",
+     "refuge",
+     "the long view"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "stagnation",
+     "hiding"
+    ],
+    "upright": "Take the quiet place. From here the big thing looks its proper size.",
+    "reversed": "Your refuge is becoming a hiding place. Send a boat out."
+   }
+  },
+  {
+   "id": "fj-06",
+   "name": "The Other Reflection",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 3,
+   "shortLabel": "6",
+   "image": "cards/fj-06.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai42_fuji-lake.jpg",
+   "meaning": {
+    "context": "At Misaka Pass the lake shows Fuji capped with snow, though the mountain above it is bare. The reflection is also out of line with the real peak.",
+    "keywordsUp": [
+     "imagination",
+     "inner truth",
+     "another side"
+    ],
+    "keywordsRev": [
+     "illusion",
+     "mismatch",
+     "wishful seeing"
+    ],
+    "upright": "What you feel may show a season your eyes have not reached. Give it a hearing.",
+    "reversed": "The picture in your mind no longer matches what is there. Look up."
+   }
+  },
+  {
+   "id": "fj-07",
+   "name": "Hakone Lake",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 4,
+   "shortLabel": "7",
+   "image": "cards/fj-07.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai28_lake-hakone.jpg",
+   "meaning": {
+    "context": "Still water, cedar hills and a distant Fuji, with no people in sight. Hakone lay on the Tokaido, the great coast road between Edo and Kyoto.",
+    "keywordsUp": [
+     "peace",
+     "rest",
+     "enough"
+    ],
+    "keywordsRev": [
+     "emptiness",
+     "avoidance",
+     "too quiet"
+    ],
+    "upright": "Nothing needs adding. Let yourself be still.",
+    "reversed": "The calm feels hollow. Invite someone in."
+   }
+  },
+  {
+   "id": "fj-08",
+   "name": "Crossing the Oi River",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 2,
+   "shortLabel": "8",
+   "image": "cards/fj-08.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai37_kanaya.jpg",
+   "meaning": {
+    "context": "At Kanaya there was no bridge over the Oi River, so travelers were carried across by porters, on their shoulders or on litters.",
+    "keywordsUp": [
+     "support",
+     "trust",
+     "paying your way"
+    ],
+    "keywordsRev": [
+     "dependence",
+     "delay",
+     "deep water"
+    ],
+    "upright": "Let someone who knows the river carry you. Asking for help is how this crossing is done.",
+    "reversed": "The water is high. Wait, or be honest about what the help will cost."
+   }
+  },
+  {
+   "id": "fj-09",
+   "name": "Tago Bay",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 5,
+   "shortLabel": "9",
+   "image": "cards/fj-09.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai36_tagonoura.jpg",
+   "meaning": {
+    "context": "Boatmen strain through the waves while salt workers labor along the shore of Tago Bay, a view praised by Japanese poets for centuries.",
+    "keywordsUp": [
+     "teamwork",
+     "rhythm",
+     "beauty in labor"
+    ],
+    "keywordsRev": [
+     "pulling apart",
+     "routine",
+     "head down"
+    ],
+    "upright": "Row together. The view is there even while you work.",
+    "reversed": "You have stopped looking up, or stopped matching each other's stroke."
+   }
+  },
+  {
+   "id": "fj-10",
+   "name": "The Gateway at Noboto",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 3,
+   "shortLabel": "10",
+   "image": "cards/fj-10.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai18_nobuto-beach.jpg",
+   "meaning": {
+    "context": "A torii, the gate that marks sacred ground in Shinto, stands in the shallows of Noboto while people gather shellfish around it at low tide.",
+    "keywordsUp": [
+     "blessing",
+     "everyday sacred",
+     "good timing"
+    ],
+    "keywordsRev": [
+     "missed tide",
+     "carelessness",
+     "a closed door"
+    ],
+    "upright": "The sacred is right in the middle of your chores. Gather what the tide offers.",
+    "reversed": "You walked through the gate without noticing. Slow down and begin again."
+   }
+  },
+  {
+   "id": "fj-11",
+   "name": "The Cargo Ships",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 6,
+   "shortLabel": "11",
+   "image": "cards/fj-11.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai17_kazusa-sea.jpg",
+   "meaning": {
+    "context": "Two heavy sailing ships work the sea route off Kazusa province, carrying goods across the bay to the great city of Edo.",
+    "keywordsUp": [
+     "venture",
+     "trade",
+     "momentum"
+    ],
+    "keywordsRev": [
+     "overloaded",
+     "drifting",
+     "slow returns"
+    ],
+    "upright": "Set sail. What you carry has somewhere to go.",
+    "reversed": "You are hauling more than the voyage needs. Lighten the load."
+   }
+  },
+  {
+   "id": "fj-12",
+   "name": "Tsukuda Island",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 7,
+   "shortLabel": "12",
+   "image": "cards/fj-12.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai16_tsukuda-island.jpg",
+   "meaning": {
+    "context": "Fishing boats and heaped cargo boats cross the water around Tsukuda, a fishing island at the mouth of the Sumida River.",
+    "keywordsUp": [
+     "abundance",
+     "community",
+     "steady trade"
+    ],
+    "keywordsRev": [
+     "congestion",
+     "competition",
+     "spread thin"
+    ],
+    "upright": "There is plenty of work and plenty to share. Join the traffic.",
+    "reversed": "Too many boats in one channel. Pick your own water."
+   }
+  },
+  {
+   "id": "fj-13",
+   "name": "The Boat at Ushibori",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 8,
+   "shortLabel": "13",
+   "image": "cards/fj-13.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai19_ushibori.jpg",
+   "meaning": {
+    "context": "A man leans from his moored boat to pour out water, perhaps from washing rice, and two herons start up from the reeds.",
+    "keywordsUp": [
+     "home",
+     "small acts",
+     "noticing"
+    ],
+    "keywordsRev": [
+     "disturbance",
+     "carelessness",
+     "unsettled"
+    ],
+    "upright": "An ordinary chore can wake something beautiful. Pay attention while you do it.",
+    "reversed": "A small careless act has ripples. Check what you have startled."
+   }
+  },
+  {
+   "id": "fj-14",
+   "name": "The Tama River",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 9,
+   "shortLabel": "14",
+   "image": "cards/fj-14.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai22_tama-river.jpg",
+   "meaning": {
+    "context": "A boat crosses the broad river while a man leads a horse along the near bank, with mist lying between them and the mountain.",
+    "keywordsUp": [
+     "passage",
+     "patience",
+     "two shores"
+    ],
+    "keywordsRev": [
+     "distance",
+     "haze",
+     "waiting too long"
+    ],
+    "upright": "You are between one side and the other. Keep moving at the river's pace.",
+    "reversed": "The far shore stays vague because you have not stepped in."
+   }
+  },
+  {
+   "id": "fj-15",
+   "name": "The Evening Ferry",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 10,
+   "shortLabel": "15",
+   "image": "cards/fj-15.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai12_ryogoku-bridge.jpg",
+   "meaning": {
+    "context": "Passengers crowd a ferry at sunset below Ryogoku Bridge on the Sumida River. One trails a cloth in the water.",
+    "keywordsUp": [
+     "homecoming",
+     "ease",
+     "company"
+    ],
+    "keywordsRev": [
+     "lateness",
+     "drift",
+     "last chance"
+    ],
+    "upright": "The day's work is done. Let yourself be carried home.",
+    "reversed": "You are lingering as the light goes. Choose whether to board."
+   }
+  },
+  {
+   "id": "fj-16",
+   "name": "Mannen Bridge",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 1,
+   "shortLabel": "16",
+   "image": "cards/fj-16.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai06_mannen-bridge.jpg",
+   "meaning": {
+    "context": "Seen under the high arch of Mannen Bridge in Fukagawa, Fuji looks tiny. Its name means a bridge of ten thousand years.",
+    "keywordsUp": [
+     "framing",
+     "connection",
+     "lasting things"
+    ],
+    "keywordsRev": [
+     "narrow view",
+     "tunnel vision",
+     "shaky link"
+    ],
+    "upright": "Build or cross the bridge. It frames what matters.",
+    "reversed": "You see only what fits under the arch. Step to the side."
+   }
+  },
+  {
+   "id": "fj-17",
+   "name": "Nihonbashi",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 2,
+   "shortLabel": "17",
+   "image": "cards/fj-17.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai01_nihonbashi.jpg",
+   "meaning": {
+    "context": "Nihonbashi, the Bridge of Japan, was where the country's five great highways were measured from. Crowds, boats and warehouses lead the eye to Edo Castle and Fuji.",
+    "keywordsUp": [
+     "starting point",
+     "commerce",
+     "being in the thick of it"
+    ],
+    "keywordsRev": [
+     "noise",
+     "rush",
+     "losing direction"
+    ],
+    "upright": "Begin from the center. Every road you need starts here.",
+    "reversed": "The crowd is setting your pace. Find your own direction first."
+   }
+  },
+  {
+   "id": "fj-18",
+   "name": "The Cash Shop",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 3,
+   "shortLabel": "18",
+   "image": "cards/fj-18.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai02_new-year.jpg",
+   "meaning": {
+    "context": "Roofers work above Echigoya, a dry goods store known for selling at fixed cash prices and the forerunner of today's Mitsukoshi. Kites fly above them.",
+    "keywordsUp": [
+     "fair dealing",
+     "fresh ideas",
+     "rising"
+    ],
+    "keywordsRev": [
+     "precarious footing",
+     "showiness",
+     "debt"
+    ],
+    "upright": "A plain, honest way of doing business will lift you.",
+    "reversed": "Mind your footing while your eyes are on the kite."
+   }
+  },
+  {
+   "id": "fj-19",
+   "name": "Surugadai",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 4,
+   "shortLabel": "19",
+   "image": "cards/fj-19.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai03_suruga-hill.jpg",
+   "meaning": {
+    "context": "Travelers climb past trees on a hill in Edo: a man fans himself, others carry bundles, and the mountain waits beyond the rooftops.",
+    "keywordsUp": [
+     "daily progress",
+     "endurance",
+     "shade"
+    ],
+    "keywordsRev": [
+     "drudgery",
+     "heaviness",
+     "short of breath"
+    ],
+    "upright": "Carry your bundle at a pace you can keep. The view comes with the climb.",
+    "reversed": "You are hauling what could be set down. Stop in the shade."
+   }
+  },
+  {
+   "id": "fj-20",
+   "name": "The Temple Roof",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 5,
+   "shortLabel": "20",
+   "image": "cards/fj-20.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai04_honganji.jpg",
+   "meaning": {
+    "context": "The great roof of Honganji temple in Asakusa rises beside a tall wooden frame, while a kite floats between them and Fuji.",
+    "keywordsUp": [
+     "aspiration",
+     "faith",
+     "high spirits"
+    ],
+    "keywordsRev": [
+     "snapped string",
+     "distraction",
+     "grandness"
+    ],
+    "upright": "Aim high and keep hold of the string.",
+    "reversed": "Your hopes have come loose from anything practical. Reel them in."
+   }
+  },
+  {
+   "id": "fj-21",
+   "name": "The Timber Yard",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work",
+   "rank": 1,
+   "shortLabel": "21",
+   "image": "cards/fj-21.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai05_lumber-yard.jpg",
+   "meaning": {
+    "context": "At Tatekawa in Honjo, men saw, stack and toss lumber among towering bundles of timber.",
+    "keywordsUp": [
+     "industry",
+     "cooperation",
+     "raw material"
+    ],
+    "keywordsRev": [
+     "clutter",
+     "unsafe haste",
+     "waste"
+    ],
+    "upright": "You have what you need to build. Pass it hand to hand and get to work.",
+    "reversed": "The pile is growing faster than the plan. Sort before you add."
+   }
+  },
+  {
+   "id": "fj-22",
+   "name": "The Viewing Deck",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 6,
+   "shortLabel": "22",
+   "image": "cards/fj-22.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai07_gohyaku_rakan.jpg",
+   "meaning": {
+    "context": "Visitors at the Sazai Hall of the Temple of Five Hundred Arhats, Buddhist holy men, stop on a balcony to gaze toward Fuji and point.",
+    "keywordsUp": [
+     "shared wonder",
+     "pause",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "spectating",
+     "comparison",
+     "turning away"
+    ],
+    "upright": "Stop and look, and say what you see to someone.",
+    "reversed": "You are watching life from the rail. Come down into it."
+   }
+  },
+  {
+   "id": "fj-23",
+   "name": "The Spreading Pine",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 7,
+   "shortLabel": "23",
+   "image": "cards/fj-23.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai08_aoyama.jpg",
+   "meaning": {
+    "context": "A famous pine at Aoyama had grown so wide that its branches needed props. People picnic nearby while a gardener sweeps beneath it.",
+    "keywordsUp": [
+     "growth",
+     "care",
+     "shelter"
+    ],
+    "keywordsRev": [
+     "sprawl",
+     "propped up",
+     "neglect"
+    ],
+    "upright": "What you have tended can now shelter others. Keep supporting it.",
+    "reversed": "It has spread further than you can hold up. Prune."
+   }
+  },
+  {
+   "id": "fj-24",
+   "name": "The Waterwheel",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work",
+   "rank": 2,
+   "shortLabel": "24",
+   "image": "cards/fj-24.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai09_waterwheel.jpg",
+   "meaning": {
+    "context": "At Onden village a great wheel turns while women wash and a man bends under a heavy sack.",
+    "keywordsUp": [
+     "cycles",
+     "steady power",
+     "flow"
+    ],
+    "keywordsRev": [
+     "grind",
+     "repetition",
+     "running dry"
+    ],
+    "upright": "Let the current turn the wheel. Work with what already moves.",
+    "reversed": "The round keeps repeating. Ask what it is grinding for."
+   }
+  },
+  {
+   "id": "fj-25",
+   "name": "The Falconers",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work",
+   "rank": 3,
+   "shortLabel": "25",
+   "image": "cards/fj-25.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai10_shimo-meguro.jpg",
+   "meaning": {
+    "context": "At Shimo-Meguro, among folded green fields, a farmer climbs with his tools and two men tend hawks.",
+    "keywordsUp": [
+     "cultivation",
+     "focus",
+     "training"
+    ],
+    "keywordsRev": [
+     "waiting games",
+     "restraint",
+     "crossed purposes"
+    ],
+    "upright": "Skill is built in quiet fields. Keep training what you hope will fly.",
+    "reversed": "Someone's sport may be crossing your livelihood. Set a boundary."
+   }
+  },
+  {
+   "id": "fj-26",
+   "name": "Snow at Koishikawa",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 8,
+   "shortLabel": "26",
+   "image": "cards/fj-26.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai11_koishikawa.jpg",
+   "meaning": {
+    "context": "Guests gather on a teahouse balcony the morning after a snowfall, pointing at birds over a white town with Fuji beyond.",
+    "keywordsUp": [
+     "delight",
+     "fresh start",
+     "hospitality"
+    ],
+    "keywordsRev": [
+     "cold shoulder",
+     "gazing only",
+     "slippery"
+    ],
+    "upright": "Let the clean morning please you. Share it before it melts.",
+    "reversed": "It is pretty and it is cold. Make sure nobody is left outside."
+   }
+  },
+  {
+   "id": "fj-27",
+   "name": "Riders at Sekiya",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 4,
+   "shortLabel": "27",
+   "image": "cards/fj-27.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai13_sumida-river.jpg",
+   "meaning": {
+    "context": "Three riders gallop along a raised road beside the Sumida River in the early morning.",
+    "keywordsUp": [
+     "urgency",
+     "speed",
+     "a message"
+    ],
+    "keywordsRev": [
+     "reckless haste",
+     "chasing",
+     "falling behind"
+    ],
+    "upright": "Ride now. This one cannot wait.",
+    "reversed": "You are racing someone else's deadline. Check the road ahead."
+   }
+  },
+  {
+   "id": "fj-28",
+   "name": "The Sluice at Senju",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work",
+   "rank": 4,
+   "shortLabel": "28",
+   "image": "cards/fj-28.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai14_musashi-province.jpg",
+   "meaning": {
+    "context": "A man rests with his packhorse beside a water gate while two people sit fishing, the mountain seen between the posts.",
+    "keywordsUp": [
+     "timing",
+     "control of flow",
+     "a breather"
+    ],
+    "keywordsRev": [
+     "blocked",
+     "held back",
+     "idling"
+    ],
+    "upright": "Open and close the gate with care. Resting is part of the work.",
+    "reversed": "Something is dammed up that wants to move."
+   }
+  },
+  {
+   "id": "fj-29",
+   "name": "The Passing Procession",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 5,
+   "shortLabel": "29",
+   "image": "cards/fj-29.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai15_gay-quariers.jpg",
+   "meaning": {
+    "context": "A lord's retinue marches in line past the fields at Senju. Such processions to and from Edo were required of regional lords.",
+    "keywordsUp": [
+     "duty",
+     "order",
+     "formal steps"
+    ],
+    "keywordsRev": [
+     "obligation",
+     "show of rank",
+     "costly custom"
+    ],
+    "upright": "Follow the proper order this time. It will carry you through.",
+    "reversed": "You are marching because you are expected to. Count the cost."
+   }
+  },
+  {
+   "id": "fj-30",
+   "name": "The Pines of Hodogaya",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 6,
+   "shortLabel": "30",
+   "image": "cards/fj-30.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai23_hodogaya.jpg",
+   "meaning": {
+    "context": "Travelers, a packhorse and a palanquin, a chair carried on poles, pass a row of pines on the Tokaido with Fuji between the trunks.",
+    "keywordsUp": [
+     "journey",
+     "companions",
+     "glimpses"
+    ],
+    "keywordsRev": [
+     "weariness",
+     "getting through",
+     "head down"
+    ],
+    "upright": "The goal shows between the trees. Keep walking with those beside you.",
+    "reversed": "You are so tired that you miss the view. Rest at the next stop."
+   }
+  },
+  {
+   "id": "fj-31",
+   "name": "Seven Ri Beach",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 11,
+   "shortLabel": "31",
+   "image": "cards/fj-31.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai24_seven-leagues.jpg",
+   "meaning": {
+    "context": "The sweep of Shichirigahama in Sagami province lies quiet, with wooded headlands, rolling surf and no people at all.",
+    "keywordsUp": [
+     "solitude",
+     "open space",
+     "breathing"
+    ],
+    "keywordsRev": [
+     "loneliness",
+     "distance",
+     "out of reach"
+    ],
+    "upright": "Walk the long beach alone for a while. It will clear your head.",
+    "reversed": "You have gone further off than you meant to. Call someone."
+   }
+  },
+  {
+   "id": "fj-32",
+   "name": "The Way to Enoshima",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 12,
+   "shortLabel": "32",
+   "image": "cards/fj-32.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai25_enoshima.jpg",
+   "meaning": {
+    "context": "At low tide a sandbar lets pilgrims walk to Enoshima, an island shrine to Benzaiten, goddess of water, music and good fortune.",
+    "keywordsUp": [
+     "opening",
+     "pilgrimage",
+     "favor"
+    ],
+    "keywordsRev": [
+     "closing tide",
+     "bad timing",
+     "cut off"
+    ],
+    "upright": "The path is open. Make your offering while you can walk there.",
+    "reversed": "The tide has turned. Wait for the next low water."
+   }
+  },
+  {
+   "id": "fj-33",
+   "name": "The Plank Crossing",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 7,
+   "shortLabel": "33",
+   "image": "cards/fj-33.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai26_nakahara.jpg",
+   "meaning": {
+    "context": "At Nakahara a farm woman, a pilgrim with a pack and a peddler go their ways around a small plank bridge.",
+    "keywordsUp": [
+     "crossing paths",
+     "humble help",
+     "variety"
+    ],
+    "keywordsRev": [
+     "hurrying past",
+     "mismatched aims",
+     "wobble"
+    ],
+    "upright": "A small bridge and a passing stranger may be all you need.",
+    "reversed": "Everyone is busy with their own load. Ask clearly."
+   }
+  },
+  {
+   "id": "fj-34",
+   "name": "The Cranes at Umezawa",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 13,
+   "shortLabel": "34",
+   "image": "cards/fj-34.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai27_umezawa.jpg",
+   "meaning": {
+    "context": "Cranes, long a symbol of long life in Japan, wade and take off in a soft blue morning near Umezawa.",
+    "keywordsUp": [
+     "longevity",
+     "grace",
+     "good omen"
+    ],
+    "keywordsRev": [
+     "restless",
+     "scattered",
+     "out of reach"
+    ],
+    "upright": "Move gracefully and think long. This favors what will last.",
+    "reversed": "The good thing lifts off when grabbed at. Give it room."
+   }
+  },
+  {
+   "id": "fj-35",
+   "name": "The Great Cedar",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 8,
+   "shortLabel": "35",
+   "image": "cards/fj-35.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai29_mishima-pass.jpg",
+   "meaning": {
+    "context": "At Mishima Pass travelers stretch their arms around a giant cedar to measure it, while clouds rise behind the mountain.",
+    "keywordsUp": [
+     "wonder",
+     "roots",
+     "joining hands"
+    ],
+    "keywordsRev": [
+     "too big alone",
+     "distraction",
+     "underestimating"
+    ],
+    "upright": "Gather people around the big thing. Together you can take its measure.",
+    "reversed": "You are trying to get your arms around it alone."
+   }
+  },
+  {
+   "id": "fj-36",
+   "name": "The Tea Fields",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work",
+   "rank": 5,
+   "shortLabel": "36",
+   "image": "cards/fj-36.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai30_katakura.jpg",
+   "meaning": {
+    "context": "Workers pick, carry and pack tea below Fuji at Katakura in Suruga province, a region still known for tea.",
+    "keywordsUp": [
+     "harvest",
+     "many hands",
+     "patience repaid"
+    ],
+    "keywordsRev": [
+     "busywork",
+     "small yields",
+     "overpicked"
+    ],
+    "upright": "Gather leaf by leaf. It adds up.",
+    "reversed": "You are picking before it has grown. Give it a season."
+   }
+  },
+  {
+   "id": "fj-37",
+   "name": "The Reed Oxen",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work",
+   "rank": 6,
+   "shortLabel": "37",
+   "image": "cards/fj-37.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai31_ono-shinden.jpg",
+   "meaning": {
+    "context": "At Ono Shinden, oxen and people haul great bundles of reeds along the edge of a marsh while birds fly up.",
+    "keywordsUp": [
+     "endurance",
+     "loyal help",
+     "bringing it home"
+    ],
+    "keywordsRev": [
+     "overburdened",
+     "plodding",
+     "taken for granted"
+    ],
+    "upright": "Slow and strong gets it home. Thank whoever is carrying with you.",
+    "reversed": "The load is too heavy for too long. Take some off."
+   }
+  },
+  {
+   "id": "fj-38",
+   "name": "The Sudden Gust",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 9,
+   "shortLabel": "38",
+   "image": "cards/fj-38.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai35_ejiri.jpg",
+   "meaning": {
+    "context": "At Ejiri a wind bends the tree and snatches a traveler's papers into the sky, while a hat flies off. Fuji is drawn with a single line and does not move.",
+    "keywordsUp": [
+     "change",
+     "letting go",
+     "surprise"
+    ],
+    "keywordsRev": [
+     "scramble",
+     "loss of control",
+     "clutching"
+    ],
+    "upright": "Let the loose papers fly. Keep your feet and your eye on what stays.",
+    "reversed": "You are chasing everything at once. Pick what matters."
+   }
+  },
+  {
+   "id": "fj-39",
+   "name": "The Sawyers",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work",
+   "rank": 7,
+   "shortLabel": "39",
+   "image": "cards/fj-39.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai38_totomi.jpg",
+   "meaning": {
+    "context": "In the mountains of Totomi province, men saw a huge squared beam propped on trestles, one above and one below, while others work beside a fire.",
+    "keywordsUp": [
+     "craft",
+     "balance",
+     "teamwork"
+    ],
+    "keywordsRev": [
+     "uneven effort",
+     "precarious",
+     "dull blade"
+    ],
+    "upright": "Each stroke needs the other. Find your partner's rhythm.",
+    "reversed": "One of you is doing all the pulling. Say so and sharpen the saw."
+   }
+  },
+  {
+   "id": "fj-40",
+   "name": "The Teahouse at Yoshida",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 10,
+   "shortLabel": "40",
+   "image": "cards/fj-40.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai39_tea-house.jpg",
+   "meaning": {
+    "context": "A teahouse sign announces a view of Fuji. Inside, women rest and take tea while porters catch their breath.",
+    "keywordsUp": [
+     "rest stop",
+     "hospitality",
+     "comfort"
+    ],
+    "keywordsRev": [
+     "overstaying",
+     "gossip",
+     "put off"
+    ],
+    "upright": "Sit down and have the tea. The road will wait.",
+    "reversed": "Comfort has stretched into delay. Finish your cup."
+   }
+  },
+  {
+   "id": "fj-41",
+   "name": "The Barrel Maker",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work",
+   "rank": 8,
+   "shortLabel": "41",
+   "image": "cards/fj-41.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai40_fujimihara.jpg",
+   "meaning": {
+    "context": "At Fujimigahara a cooper scrapes the inside of an enormous tub, and Fuji appears as a small triangle within its circle.",
+    "keywordsUp": [
+     "focus",
+     "craftsmanship",
+     "the whole in view"
+    ],
+    "keywordsRev": [
+     "closed loop",
+     "absorption",
+     "out of round"
+    ],
+    "upright": "Work from the inside with care. Your aim is framed right there.",
+    "reversed": "You have been inside this one task too long. Step out of the ring."
+   }
+  },
+  {
+   "id": "fj-42",
+   "name": "Inume Pass",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "The Road",
+   "rank": 11,
+   "shortLabel": "42",
+   "image": "cards/fj-42.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai41_inume-pass.jpg",
+   "meaning": {
+    "context": "Travelers and packhorses climb a green slope toward Inume Pass, with the mountain broad and near above the mist.",
+    "keywordsUp": [
+     "ascent",
+     "steady going",
+     "nearing it"
+    ],
+    "keywordsRev": [
+     "long haul",
+     "low visibility",
+     "doubt"
+    ],
+    "upright": "You are higher than you think. Keep the same pace.",
+    "reversed": "The mist below hides how far you have come. Look back."
+   }
+  },
+  {
+   "id": "fj-43",
+   "name": "Dawn at Isawa",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 9,
+   "shortLabel": "43",
+   "image": "cards/fj-43.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hokusai43_izawa.jpg",
+   "meaning": {
+    "context": "Travelers leave the post town of Isawa before sunrise, the houses still dim and the river pale with mist.",
+    "keywordsUp": [
+     "early start",
+     "readiness",
+     "promise"
+    ],
+    "keywordsRev": [
+     "half awake",
+     "leaving too soon",
+     "forgotten things"
+    ],
+    "upright": "Set out while it is quiet. The early hour is yours.",
+    "reversed": "Check your pack before you go."
+   }
+  },
+  {
+   "id": "fj-44",
+   "name": "Blossoms at Goten Hill",
+   "arcana": "oracle",
+   "suit": "town",
+   "suitName": "Town",
+   "rank": 10,
+   "shortLabel": "44",
+   "image": "cards/fj-44.webp",
+   "rights": "Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai,_Goten-yama_hill,_Shinagawa_on_the_T%C5%8Dkaid%C5%8D,_ca._1832.jpg",
+   "meaning": {
+    "context": "At Goten-yama in Shinagawa, people spread out to drink and picnic under cherry blossoms, the sea and Fuji beyond.",
+    "keywordsUp": [
+     "celebration",
+     "friendship",
+     "the present"
+    ],
+    "keywordsRev": [
+     "excess",
+     "fleeting",
+     "missing the moment"
+    ],
+    "upright": "Celebrate now. Blossoms are loved partly because they fall.",
+    "reversed": "You are saving the joy for later, or drowning it. Come back to the tree."
+   }
+  }
+ ]
+}

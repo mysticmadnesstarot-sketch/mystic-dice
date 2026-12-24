@@ -10,7 +10,8 @@ export function setCardSize(dimensionsMm) {
   const h = Number(dimensionsMm && dimensionsMm.height) || 120;
   const tAt = Number(dimensionsMm && dimensionsMm.thickness) || 0;
   // Wood tiles keep true scale next to the cards (tarot 120 mm = 2.4); cards keep the 2.2 minimum.
-  CARD_H = tAt >= 1.5 ? h * 0.02 : Math.max(2.2, h * 0.02);
+  // A landscape card is sized by its width, so it takes about the room a tall card does.
+  CARD_H = w > h ? 2.3 * (h / w) : tAt >= 1.5 ? h * 0.02 : Math.max(2.2, h * 0.02);
   CARD_W = CARD_H * (w / h);
   // Card stock stays a thin 0.0115; thick pieces (wood tiles, >= 1.5 mm) get their real thickness at the same scale.
   const t = Number(dimensionsMm && dimensionsMm.thickness) || 0;
@@ -164,7 +165,7 @@ export class DeckPhysicsSim {
 
     const dm = deckModel && deckModel.manifest && deckModel.manifest.dimensionsMm;
     if (dm && Number(dm.width) && Number(dm.height)) {
-      this.cardH = Number(dm.thickness) >= 1.5 ? Number(dm.height) * 0.02 : Math.max(2.2, Number(dm.height) * 0.02);
+      this.cardH = Number(dm.width) > Number(dm.height) ? 2.3 * (Number(dm.height) / Number(dm.width)) : Number(dm.thickness) >= 1.5 ? Number(dm.height) * 0.02 : Math.max(2.2, Number(dm.height) * 0.02);
       this.cardW = this.cardH * (Number(dm.width) / Number(dm.height));
       this.cardT = Number(dm.thickness) >= 1.5 ? Number(dm.thickness) * 0.02 : 0.0115;
     } else {

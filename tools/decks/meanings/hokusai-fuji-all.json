@@ -1,0 +1,926 @@
+[
+ {
+  "id": "fj-01",
+  "title": "File:Hokusai33 red-fuji.jpg",
+  "suit": "mountain",
+  "name": "Red Fuji",
+  "meaning": {
+   "context": "Its proper title is Fine Wind, Clear Morning. In late summer and autumn, early light can turn the bare slopes red, and Hokusai shows that moment with almost nothing but mountain and cloud.",
+   "keywordsUp": [
+    "clarity",
+    "confidence",
+    "a good start"
+   ],
+   "keywordsRev": [
+    "glare",
+    "pride",
+    "a passing high"
+   ],
+   "upright": "Conditions are clear. Stand in plain view and begin.",
+   "reversed": "A bright moment is fading. Do not build your whole plan on it."
+  }
+ },
+ {
+  "id": "fj-02",
+  "title": "File:Hokusai32 black-fuji.jpg",
+  "suit": "mountain",
+  "name": "Storm Below the Summit",
+  "meaning": {
+   "context": "Lightning forks across the lower slopes while the peak stays in calm light. Hokusai painted two weathers on one mountain.",
+   "keywordsUp": [
+    "composure",
+    "perspective",
+    "staying above it"
+   ],
+   "keywordsRev": [
+    "turmoil",
+    "delayed reaction",
+    "a storm underfoot"
+   ],
+   "upright": "Keep your head where the air is clear. The trouble is real, and it is not all of you.",
+   "reversed": "Something is brewing beneath a calm face. Look down and tend it."
+  }
+ },
+ {
+  "id": "fj-03",
+  "title": "File:Hokusai34 climbing-fuji.jpg",
+  "suit": "road",
+  "name": "The Climbers",
+  "meaning": {
+   "context": "Pilgrims in white hats climb on ladders and ropes, and some huddle in a rock hollow. Climbing Fuji was, and for many still is, an act of devotion.",
+   "keywordsUp": [
+    "devotion",
+    "effort",
+    "shared faith"
+   ],
+   "keywordsRev": [
+    "fatigue",
+    "crowding",
+    "forgetting why"
+   ],
+   "upright": "Keep climbing, and let the people beside you help. The effort is part of the offering.",
+   "reversed": "You are pushing on out of habit. Rest and remember what you set out to honor."
+  }
+ },
+ {
+  "id": "fj-04",
+  "title": "File:Hokusai45 kajikazawa.jpg",
+  "suit": "water",
+  "name": "The Line Fisher",
+  "meaning": {
+   "context": "At Kajikazawa a fisher leans from a rocky point, holding lines taut above a churning river while a child minds the basket. Their shape echoes the slope of the mountain.",
+   "keywordsUp": [
+    "patience",
+    "skill",
+    "providing"
+   ],
+   "keywordsRev": [
+    "strain",
+    "overreach",
+    "casting blind"
+   ],
+   "upright": "Hold steady and feel for the pull. What you need is moving under the surface.",
+   "reversed": "You are leaning too far for too little. Shift your footing before you cast again."
+  }
+ },
+ {
+  "id": "fj-05",
+  "title": "File:Hokusai44 lake-suwa.jpg",
+  "suit": "water",
+  "name": "Lake Suwa",
+  "meaning": {
+   "context": "A small hut and two twisting pines stand on a point above the still lake in Shinano province, with Fuji small in the distance.",
+   "keywordsUp": [
+    "stillness",
+    "refuge",
+    "the long view"
+   ],
+   "keywordsRev": [
+    "isolation",
+    "stagnation",
+    "hiding"
+   ],
+   "upright": "Take the quiet place. From here the big thing looks its proper size.",
+   "reversed": "Your refuge is becoming a hiding place. Send a boat out."
+  }
+ },
+ {
+  "id": "fj-06",
+  "title": "File:Hokusai42 fuji-lake.jpg",
+  "suit": "water",
+  "name": "The Other Reflection",
+  "meaning": {
+   "context": "At Misaka Pass the lake shows Fuji capped with snow, though the mountain above it is bare. The reflection is also out of line with the real peak.",
+   "keywordsUp": [
+    "imagination",
+    "inner truth",
+    "another side"
+   ],
+   "keywordsRev": [
+    "illusion",
+    "mismatch",
+    "wishful seeing"
+   ],
+   "upright": "What you feel may show a season your eyes have not reached. Give it a hearing.",
+   "reversed": "The picture in your mind no longer matches what is there. Look up."
+  }
+ },
+ {
+  "id": "fj-07",
+  "title": "File:Hokusai28 lake-hakone.jpg",
+  "suit": "water",
+  "name": "Hakone Lake",
+  "meaning": {
+   "context": "Still water, cedar hills and a distant Fuji, with no people in sight. Hakone lay on the Tokaido, the great coast road between Edo and Kyoto.",
+   "keywordsUp": [
+    "peace",
+    "rest",
+    "enough"
+   ],
+   "keywordsRev": [
+    "emptiness",
+    "avoidance",
+    "too quiet"
+   ],
+   "upright": "Nothing needs adding. Let yourself be still.",
+   "reversed": "The calm feels hollow. Invite someone in."
+  }
+ },
+ {
+  "id": "fj-08",
+  "title": "File:Hokusai37 kanaya.jpg",
+  "suit": "road",
+  "name": "Crossing the Oi River",
+  "meaning": {
+   "context": "At Kanaya there was no bridge over the Oi River, so travelers were carried across by porters, on their shoulders or on litters.",
+   "keywordsUp": [
+    "support",
+    "trust",
+    "paying your way"
+   ],
+   "keywordsRev": [
+    "dependence",
+    "delay",
+    "deep water"
+   ],
+   "upright": "Let someone who knows the river carry you. Asking for help is how this crossing is done.",
+   "reversed": "The water is high. Wait, or be honest about what the help will cost."
+  }
+ },
+ {
+  "id": "fj-09",
+  "title": "File:Hokusai36 tagonoura.jpg",
+  "suit": "water",
+  "name": "Tago Bay",
+  "meaning": {
+   "context": "Boatmen strain through the waves while salt workers labor along the shore of Tago Bay, a view praised by Japanese poets for centuries.",
+   "keywordsUp": [
+    "teamwork",
+    "rhythm",
+    "beauty in labor"
+   ],
+   "keywordsRev": [
+    "pulling apart",
+    "routine",
+    "head down"
+   ],
+   "upright": "Row together. The view is there even while you work.",
+   "reversed": "You have stopped looking up, or stopped matching each other's stroke."
+  }
+ },
+ {
+  "id": "fj-10",
+  "title": "File:Hokusai18 nobuto-beach.jpg",
+  "suit": "road",
+  "name": "The Gateway at Noboto",
+  "meaning": {
+   "context": "A torii, the gate that marks sacred ground in Shinto, stands in the shallows of Noboto while people gather shellfish around it at low tide.",
+   "keywordsUp": [
+    "blessing",
+    "everyday sacred",
+    "good timing"
+   ],
+   "keywordsRev": [
+    "missed tide",
+    "carelessness",
+    "a closed door"
+   ],
+   "upright": "The sacred is right in the middle of your chores. Gather what the tide offers.",
+   "reversed": "You walked through the gate without noticing. Slow down and begin again."
+  }
+ },
+ {
+  "id": "fj-11",
+  "title": "File:Hokusai17 kazusa-sea.jpg",
+  "suit": "water",
+  "name": "The Cargo Ships",
+  "meaning": {
+   "context": "Two heavy sailing ships work the sea route off Kazusa province, carrying goods across the bay to the great city of Edo.",
+   "keywordsUp": [
+    "venture",
+    "trade",
+    "momentum"
+   ],
+   "keywordsRev": [
+    "overloaded",
+    "drifting",
+    "slow returns"
+   ],
+   "upright": "Set sail. What you carry has somewhere to go.",
+   "reversed": "You are hauling more than the voyage needs. Lighten the load."
+  }
+ },
+ {
+  "id": "fj-12",
+  "title": "File:Hokusai16 tsukuda-island.jpg",
+  "suit": "water",
+  "name": "Tsukuda Island",
+  "meaning": {
+   "context": "Fishing boats and heaped cargo boats cross the water around Tsukuda, a fishing island at the mouth of the Sumida River.",
+   "keywordsUp": [
+    "abundance",
+    "community",
+    "steady trade"
+   ],
+   "keywordsRev": [
+    "congestion",
+    "competition",
+    "spread thin"
+   ],
+   "upright": "There is plenty of work and plenty to share. Join the traffic.",
+   "reversed": "Too many boats in one channel. Pick your own water."
+  }
+ },
+ {
+  "id": "fj-13",
+  "title": "File:Hokusai19 ushibori.jpg",
+  "suit": "water",
+  "name": "The Boat at Ushibori",
+  "meaning": {
+   "context": "A man leans from his moored boat to pour out water, perhaps from washing rice, and two herons start up from the reeds.",
+   "keywordsUp": [
+    "home",
+    "small acts",
+    "noticing"
+   ],
+   "keywordsRev": [
+    "disturbance",
+    "carelessness",
+    "unsettled"
+   ],
+   "upright": "An ordinary chore can wake something beautiful. Pay attention while you do it.",
+   "reversed": "A small careless act has ripples. Check what you have startled."
+  }
+ },
+ {
+  "id": "fj-14",
+  "title": "File:Hokusai22 tama-river.jpg",
+  "suit": "water",
+  "name": "The Tama River",
+  "meaning": {
+   "context": "A boat crosses the broad river while a man leads a horse along the near bank, with mist lying between them and the mountain.",
+   "keywordsUp": [
+    "passage",
+    "patience",
+    "two shores"
+   ],
+   "keywordsRev": [
+    "distance",
+    "haze",
+    "waiting too long"
+   ],
+   "upright": "You are between one side and the other. Keep moving at the river's pace.",
+   "reversed": "The far shore stays vague because you have not stepped in."
+  }
+ },
+ {
+  "id": "fj-15",
+  "title": "File:Hokusai12 ryogoku-bridge.jpg",
+  "suit": "water",
+  "name": "The Evening Ferry",
+  "meaning": {
+   "context": "Passengers crowd a ferry at sunset below Ryogoku Bridge on the Sumida River. One trails a cloth in the water.",
+   "keywordsUp": [
+    "homecoming",
+    "ease",
+    "company"
+   ],
+   "keywordsRev": [
+    "lateness",
+    "drift",
+    "last chance"
+   ],
+   "upright": "The day's work is done. Let yourself be carried home.",
+   "reversed": "You are lingering as the light goes. Choose whether to board."
+  }
+ },
+ {
+  "id": "fj-16",
+  "title": "File:Hokusai06 mannen-bridge.jpg",
+  "suit": "town",
+  "name": "Mannen Bridge",
+  "meaning": {
+   "context": "Seen under the high arch of Mannen Bridge in Fukagawa, Fuji looks tiny. Its name means a bridge of ten thousand years.",
+   "keywordsUp": [
+    "framing",
+    "connection",
+    "lasting things"
+   ],
+   "keywordsRev": [
+    "narrow view",
+    "tunnel vision",
+    "shaky link"
+   ],
+   "upright": "Build or cross the bridge. It frames what matters.",
+   "reversed": "You see only what fits under the arch. Step to the side."
+  }
+ },
+ {
+  "id": "fj-17",
+  "title": "File:Hokusai01 nihonbashi.jpg",
+  "suit": "town",
+  "name": "Nihonbashi",
+  "meaning": {
+   "context": "Nihonbashi, the Bridge of Japan, was where the country's five great highways were measured from. Crowds, boats and warehouses lead the eye to Edo Castle and Fuji.",
+   "keywordsUp": [
+    "starting point",
+    "commerce",
+    "being in the thick of it"
+   ],
+   "keywordsRev": [
+    "noise",
+    "rush",
+    "losing direction"
+   ],
+   "upright": "Begin from the center. Every road you need starts here.",
+   "reversed": "The crowd is setting your pace. Find your own direction first."
+  }
+ },
+ {
+  "id": "fj-18",
+  "title": "File:Hokusai02 new-year.jpg",
+  "suit": "town",
+  "name": "The Cash Shop",
+  "meaning": {
+   "context": "Roofers work above Echigoya, a dry goods store known for selling at fixed cash prices and the forerunner of today's Mitsukoshi. Kites fly above them.",
+   "keywordsUp": [
+    "fair dealing",
+    "fresh ideas",
+    "rising"
+   ],
+   "keywordsRev": [
+    "precarious footing",
+    "showiness",
+    "debt"
+   ],
+   "upright": "A plain, honest way of doing business will lift you.",
+   "reversed": "Mind your footing while your eyes are on the kite."
+  }
+ },
+ {
+  "id": "fj-19",
+  "title": "File:Hokusai03 suruga-hill.jpg",
+  "suit": "town",
+  "name": "Surugadai",
+  "meaning": {
+   "context": "Travelers climb past trees on a hill in Edo: a man fans himself, others carry bundles, and the mountain waits beyond the rooftops.",
+   "keywordsUp": [
+    "daily progress",
+    "endurance",
+    "shade"
+   ],
+   "keywordsRev": [
+    "drudgery",
+    "heaviness",
+    "short of breath"
+   ],
+   "upright": "Carry your bundle at a pace you can keep. The view comes with the climb.",
+   "reversed": "You are hauling what could be set down. Stop in the shade."
+  }
+ },
+ {
+  "id": "fj-20",
+  "title": "File:Hokusai04 honganji.jpg",
+  "suit": "town",
+  "name": "The Temple Roof",
+  "meaning": {
+   "context": "The great roof of Honganji temple in Asakusa rises beside a tall wooden frame, while a kite floats between them and Fuji.",
+   "keywordsUp": [
+    "aspiration",
+    "faith",
+    "high spirits"
+   ],
+   "keywordsRev": [
+    "snapped string",
+    "distraction",
+    "grandness"
+   ],
+   "upright": "Aim high and keep hold of the string.",
+   "reversed": "Your hopes have come loose from anything practical. Reel them in."
+  }
+ },
+ {
+  "id": "fj-21",
+  "title": "File:Hokusai05 lumber-yard.jpg",
+  "suit": "work",
+  "name": "The Timber Yard",
+  "meaning": {
+   "context": "At Tatekawa in Honjo, men saw, stack and toss lumber among towering bundles of timber.",
+   "keywordsUp": [
+    "industry",
+    "cooperation",
+    "raw material"
+   ],
+   "keywordsRev": [
+    "clutter",
+    "unsafe haste",
+    "waste"
+   ],
+   "upright": "You have what you need to build. Pass it hand to hand and get to work.",
+   "reversed": "The pile is growing faster than the plan. Sort before you add."
+  }
+ },
+ {
+  "id": "fj-22",
+  "title": "File:Hokusai07 gohyaku rakan.jpg",
+  "suit": "town",
+  "name": "The Viewing Deck",
+  "meaning": {
+   "context": "Visitors at the Sazai Hall of the Temple of Five Hundred Arhats, Buddhist holy men, stop on a balcony to gaze toward Fuji and point.",
+   "keywordsUp": [
+    "shared wonder",
+    "pause",
+    "perspective"
+   ],
+   "keywordsRev": [
+    "spectating",
+    "comparison",
+    "turning away"
+   ],
+   "upright": "Stop and look, and say what you see to someone.",
+   "reversed": "You are watching life from the rail. Come down into it."
+  }
+ },
+ {
+  "id": "fj-23",
+  "title": "File:Hokusai08 aoyama.jpg",
+  "suit": "town",
+  "name": "The Spreading Pine",
+  "meaning": {
+   "context": "A famous pine at Aoyama had grown so wide that its branches needed props. People picnic nearby while a gardener sweeps beneath it.",
+   "keywordsUp": [
+    "growth",
+    "care",
+    "shelter"
+   ],
+   "keywordsRev": [
+    "sprawl",
+    "propped up",
+    "neglect"
+   ],
+   "upright": "What you have tended can now shelter others. Keep supporting it.",
+   "reversed": "It has spread further than you can hold up. Prune."
+  }
+ },
+ {
+  "id": "fj-24",
+  "title": "File:Hokusai09 waterwheel.jpg",
+  "suit": "work",
+  "name": "The Waterwheel",
+  "meaning": {
+   "context": "At Onden village a great wheel turns while women wash and a man bends under a heavy sack.",
+   "keywordsUp": [
+    "cycles",
+    "steady power",
+    "flow"
+   ],
+   "keywordsRev": [
+    "grind",
+    "repetition",
+    "running dry"
+   ],
+   "upright": "Let the current turn the wheel. Work with what already moves.",
+   "reversed": "The round keeps repeating. Ask what it is grinding for."
+  }
+ },
+ {
+  "id": "fj-25",
+  "title": "File:Hokusai10 shimo-meguro.jpg",
+  "suit": "work",
+  "name": "The Falconers",
+  "meaning": {
+   "context": "At Shimo-Meguro, among folded green fields, a farmer climbs with his tools and two men tend hawks.",
+   "keywordsUp": [
+    "cultivation",
+    "focus",
+    "training"
+   ],
+   "keywordsRev": [
+    "waiting games",
+    "restraint",
+    "crossed purposes"
+   ],
+   "upright": "Skill is built in quiet fields. Keep training what you hope will fly.",
+   "reversed": "Someone's sport may be crossing your livelihood. Set a boundary."
+  }
+ },
+ {
+  "id": "fj-26",
+  "title": "File:Hokusai11 koishikawa.jpg",
+  "suit": "town",
+  "name": "Snow at Koishikawa",
+  "meaning": {
+   "context": "Guests gather on a teahouse balcony the morning after a snowfall, pointing at birds over a white town with Fuji beyond.",
+   "keywordsUp": [
+    "delight",
+    "fresh start",
+    "hospitality"
+   ],
+   "keywordsRev": [
+    "cold shoulder",
+    "gazing only",
+    "slippery"
+   ],
+   "upright": "Let the clean morning please you. Share it before it melts.",
+   "reversed": "It is pretty and it is cold. Make sure nobody is left outside."
+  }
+ },
+ {
+  "id": "fj-27",
+  "title": "File:Hokusai13 sumida-river.jpg",
+  "suit": "road",
+  "name": "Riders at Sekiya",
+  "meaning": {
+   "context": "Three riders gallop along a raised road beside the Sumida River in the early morning.",
+   "keywordsUp": [
+    "urgency",
+    "speed",
+    "a message"
+   ],
+   "keywordsRev": [
+    "reckless haste",
+    "chasing",
+    "falling behind"
+   ],
+   "upright": "Ride now. This one cannot wait.",
+   "reversed": "You are racing someone else's deadline. Check the road ahead."
+  }
+ },
+ {
+  "id": "fj-28",
+  "title": "File:Hokusai14 musashi-province.jpg",
+  "suit": "work",
+  "name": "The Sluice at Senju",
+  "meaning": {
+   "context": "A man rests with his packhorse beside a water gate while two people sit fishing, the mountain seen between the posts.",
+   "keywordsUp": [
+    "timing",
+    "control of flow",
+    "a breather"
+   ],
+   "keywordsRev": [
+    "blocked",
+    "held back",
+    "idling"
+   ],
+   "upright": "Open and close the gate with care. Resting is part of the work.",
+   "reversed": "Something is dammed up that wants to move."
+  }
+ },
+ {
+  "id": "fj-29",
+  "title": "File:Hokusai15 gay-quariers.jpg",
+  "suit": "road",
+  "name": "The Passing Procession",
+  "meaning": {
+   "context": "A lord's retinue marches in line past the fields at Senju. Such processions to and from Edo were required of regional lords.",
+   "keywordsUp": [
+    "duty",
+    "order",
+    "formal steps"
+   ],
+   "keywordsRev": [
+    "obligation",
+    "show of rank",
+    "costly custom"
+   ],
+   "upright": "Follow the proper order this time. It will carry you through.",
+   "reversed": "You are marching because you are expected to. Count the cost."
+  }
+ },
+ {
+  "id": "fj-30",
+  "title": "File:Hokusai23 hodogaya.jpg",
+  "suit": "road",
+  "name": "The Pines of Hodogaya",
+  "meaning": {
+   "context": "Travelers, a packhorse and a palanquin, a chair carried on poles, pass a row of pines on the Tokaido with Fuji between the trunks.",
+   "keywordsUp": [
+    "journey",
+    "companions",
+    "glimpses"
+   ],
+   "keywordsRev": [
+    "weariness",
+    "getting through",
+    "head down"
+   ],
+   "upright": "The goal shows between the trees. Keep walking with those beside you.",
+   "reversed": "You are so tired that you miss the view. Rest at the next stop."
+  }
+ },
+ {
+  "id": "fj-31",
+  "title": "File:Hokusai24 seven-leagues.jpg",
+  "suit": "water",
+  "name": "Seven Ri Beach",
+  "meaning": {
+   "context": "The sweep of Shichirigahama in Sagami province lies quiet, with wooded headlands, rolling surf and no people at all.",
+   "keywordsUp": [
+    "solitude",
+    "open space",
+    "breathing"
+   ],
+   "keywordsRev": [
+    "loneliness",
+    "distance",
+    "out of reach"
+   ],
+   "upright": "Walk the long beach alone for a while. It will clear your head.",
+   "reversed": "You have gone further off than you meant to. Call someone."
+  }
+ },
+ {
+  "id": "fj-32",
+  "title": "File:Hokusai25 enoshima.jpg",
+  "suit": "water",
+  "name": "The Way to Enoshima",
+  "meaning": {
+   "context": "At low tide a sandbar lets pilgrims walk to Enoshima, an island shrine to Benzaiten, goddess of water, music and good fortune.",
+   "keywordsUp": [
+    "opening",
+    "pilgrimage",
+    "favor"
+   ],
+   "keywordsRev": [
+    "closing tide",
+    "bad timing",
+    "cut off"
+   ],
+   "upright": "The path is open. Make your offering while you can walk there.",
+   "reversed": "The tide has turned. Wait for the next low water."
+  }
+ },
+ {
+  "id": "fj-33",
+  "title": "File:Hokusai26 nakahara.jpg",
+  "suit": "road",
+  "name": "The Plank Crossing",
+  "meaning": {
+   "context": "At Nakahara a farm woman, a pilgrim with a pack and a peddler go their ways around a small plank bridge.",
+   "keywordsUp": [
+    "crossing paths",
+    "humble help",
+    "variety"
+   ],
+   "keywordsRev": [
+    "hurrying past",
+    "mismatched aims",
+    "wobble"
+   ],
+   "upright": "A small bridge and a passing stranger may be all you need.",
+   "reversed": "Everyone is busy with their own load. Ask clearly."
+  }
+ },
+ {
+  "id": "fj-34",
+  "title": "File:Hokusai27 umezawa.jpg",
+  "suit": "water",
+  "name": "The Cranes at Umezawa",
+  "meaning": {
+   "context": "Cranes, long a symbol of long life in Japan, wade and take off in a soft blue morning near Umezawa.",
+   "keywordsUp": [
+    "longevity",
+    "grace",
+    "good omen"
+   ],
+   "keywordsRev": [
+    "restless",
+    "scattered",
+    "out of reach"
+   ],
+   "upright": "Move gracefully and think long. This favors what will last.",
+   "reversed": "The good thing lifts off when grabbed at. Give it room."
+  }
+ },
+ {
+  "id": "fj-35",
+  "title": "File:Hokusai29 mishima-pass.jpg",
+  "suit": "road",
+  "name": "The Great Cedar",
+  "meaning": {
+   "context": "At Mishima Pass travelers stretch their arms around a giant cedar to measure it, while clouds rise behind the mountain.",
+   "keywordsUp": [
+    "wonder",
+    "roots",
+    "joining hands"
+   ],
+   "keywordsRev": [
+    "too big alone",
+    "distraction",
+    "underestimating"
+   ],
+   "upright": "Gather people around the big thing. Together you can take its measure.",
+   "reversed": "You are trying to get your arms around it alone."
+  }
+ },
+ {
+  "id": "fj-36",
+  "title": "File:Hokusai30 katakura.jpg",
+  "suit": "work",
+  "name": "The Tea Fields",
+  "meaning": {
+   "context": "Workers pick, carry and pack tea below Fuji at Katakura in Suruga province, a region still known for tea.",
+   "keywordsUp": [
+    "harvest",
+    "many hands",
+    "patience repaid"
+   ],
+   "keywordsRev": [
+    "busywork",
+    "small yields",
+    "overpicked"
+   ],
+   "upright": "Gather leaf by leaf. It adds up.",
+   "reversed": "You are picking before it has grown. Give it a season."
+  }
+ },
+ {
+  "id": "fj-37",
+  "title": "File:Hokusai31 ono-shinden.jpg",
+  "suit": "work",
+  "name": "The Reed Oxen",
+  "meaning": {
+   "context": "At Ono Shinden, oxen and people haul great bundles of reeds along the edge of a marsh while birds fly up.",
+   "keywordsUp": [
+    "endurance",
+    "loyal help",
+    "bringing it home"
+   ],
+   "keywordsRev": [
+    "overburdened",
+    "plodding",
+    "taken for granted"
+   ],
+   "upright": "Slow and strong gets it home. Thank whoever is carrying with you.",
+   "reversed": "The load is too heavy for too long. Take some off."
+  }
+ },
+ {
+  "id": "fj-38",
+  "title": "File:Hokusai35 ejiri.jpg",
+  "suit": "road",
+  "name": "The Sudden Gust",
+  "meaning": {
+   "context": "At Ejiri a wind bends the tree and snatches a traveler's papers into the sky, while a hat flies off. Fuji is drawn with a single line and does not move.",
+   "keywordsUp": [
+    "change",
+    "letting go",
+    "surprise"
+   ],
+   "keywordsRev": [
+    "scramble",
+    "loss of control",
+    "clutching"
+   ],
+   "upright": "Let the loose papers fly. Keep your feet and your eye on what stays.",
+   "reversed": "You are chasing everything at once. Pick what matters."
+  }
+ },
+ {
+  "id": "fj-39",
+  "title": "File:Hokusai38 totomi.jpg",
+  "suit": "work",
+  "name": "The Sawyers",
+  "meaning": {
+   "context": "In the mountains of Totomi province, men saw a huge squared beam propped on trestles, one above and one below, while others work beside a fire.",
+   "keywordsUp": [
+    "craft",
+    "balance",
+    "teamwork"
+   ],
+   "keywordsRev": [
+    "uneven effort",
+    "precarious",
+    "dull blade"
+   ],
+   "upright": "Each stroke needs the other. Find your partner's rhythm.",
+   "reversed": "One of you is doing all the pulling. Say so and sharpen the saw."
+  }
+ },
+ {
+  "id": "fj-40",
+  "title": "File:Hokusai39 tea-house.jpg",
+  "suit": "road",
+  "name": "The Teahouse at Yoshida",
+  "meaning": {
+   "context": "A teahouse sign announces a view of Fuji. Inside, women rest and take tea while porters catch their breath.",
+   "keywordsUp": [
+    "rest stop",
+    "hospitality",
+    "comfort"
+   ],
+   "keywordsRev": [
+    "overstaying",
+    "gossip",
+    "put off"
+   ],
+   "upright": "Sit down and have the tea. The road will wait.",
+   "reversed": "Comfort has stretched into delay. Finish your cup."
+  }
+ },
+ {
+  "id": "fj-41",
+  "title": "File:Hokusai40 fujimihara.jpg",
+  "suit": "work",
+  "name": "The Barrel Maker",
+  "meaning": {
+   "context": "At Fujimigahara a cooper scrapes the inside of an enormous tub, and Fuji appears as a small triangle within its circle.",
+   "keywordsUp": [
+    "focus",
+    "craftsmanship",
+    "the whole in view"
+   ],
+   "keywordsRev": [
+    "closed loop",
+    "absorption",
+    "out of round"
+   ],
+   "upright": "Work from the inside with care. Your aim is framed right there.",
+   "reversed": "You have been inside this one task too long. Step out of the ring."
+  }
+ },
+ {
+  "id": "fj-42",
+  "title": "File:Hokusai41 inume-pass.jpg",
+  "suit": "road",
+  "name": "Inume Pass",
+  "meaning": {
+   "context": "Travelers and packhorses climb a green slope toward Inume Pass, with the mountain broad and near above the mist.",
+   "keywordsUp": [
+    "ascent",
+    "steady going",
+    "nearing it"
+   ],
+   "keywordsRev": [
+    "long haul",
+    "low visibility",
+    "doubt"
+   ],
+   "upright": "You are higher than you think. Keep the same pace.",
+   "reversed": "The mist below hides how far you have come. Look back."
+  }
+ },
+ {
+  "id": "fj-43",
+  "title": "File:Hokusai43 izawa.jpg",
+  "suit": "town",
+  "name": "Dawn at Isawa",
+  "meaning": {
+   "context": "Travelers leave the post town of Isawa before sunrise, the houses still dim and the river pale with mist.",
+   "keywordsUp": [
+    "early start",
+    "readiness",
+    "promise"
+   ],
+   "keywordsRev": [
+    "half awake",
+    "leaving too soon",
+    "forgotten things"
+   ],
+   "upright": "Set out while it is quiet. The early hour is yours.",
+   "reversed": "Check your pack before you go."
+  }
+ },
+ {
+  "id": "fj-44",
+  "title": "File:Katsushika Hokusai, Goten-yama hill, Shinagawa on the Tōkaidō, ca. 1832.jpg",
+  "suit": "town",
+  "name": "Blossoms at Goten Hill",
+  "meaning": {
+   "context": "At Goten-yama in Shinagawa, people spread out to drink and picnic under cherry blossoms, the sea and Fuji beyond.",
+   "keywordsUp": [
+    "celebration",
+    "friendship",
+    "the present"
+   ],
+   "keywordsRev": [
+    "excess",
+    "fleeting",
+    "missing the moment"
+   ],
+   "upright": "Celebrate now. Blossoms are loved partly because they fall.",
+   "reversed": "You are saving the joy for later, or drowning it. Come back to the tree."
+  }
+ }
+]

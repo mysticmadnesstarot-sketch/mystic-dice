@@ -60,6 +60,7 @@ export const BLURBS = {
   'haeckel-forms': 'Ernst Haeckel’s plates of jellyfish, reefs, glassy plankton and mosses, published between 1899 and 1904.',
   'splendor-solis': 'Alchemy painted in gold borders: kings, queens, seven glass flasks and a red sun, from a 16th-century manuscript.',
   'blake-job': 'William Blake’s late engravings follow one man through loss, argument and a voice from the whirlwind.',
+  'hokusai-fuji': 'Hokusai’s views of Mount Fuji, with people working, traveling and resting beneath it.',
   'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',
   'redoute-roses': 'Roses painted by Pierre-Joseph Redouté in Paris, each plate as exact as a portrait.',
   'audubon-birds': 'Audubon painted American birds life size, caught mid-quarrel, mid-meal and mid-song.',

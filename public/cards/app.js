@@ -1,23 +1,23 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=129';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=130';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=82';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=83';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=96';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=200';
+import { TableDrawerController } from '../table/drawer.js?v=201';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=14';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=14';
-import { TABLE_TOOLS } from '../table/tools.js?v=166';
+import { recordRecent } from '../table/recents.js?v=15';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=15';
+import { TABLE_TOOLS } from '../table/tools.js?v=167';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=166';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=167';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -1361,12 +1361,16 @@ async function initTarotCards() {
     if (sim.isInHand || !parked.size) { actions.drawTopCard(); return; }
     if (guideStep !== 'done') { actions.drawTopCard(); return; }
     const mine = sim.reservedSlots;
+    const laidBy = (other) => allDecks().filter((d) => d.sim !== other).flatMap((d) => d.model.tableIds.map((id) => d.sim.bodies.get(id))
+      .filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY }))); // so one deck's card never lands on another's
     for (const d of parked.values()) {
+      d.sim.restingSpots = laidBy(d.sim);
       d.sim.reservedSlots = takenByOthers(d.sim);
       const card = d.model.drawTopCard({ fromCutPile: d.model.isCutOpen, faceUp: false });
       if (card) d.sim.placeDrawnCard(card.id);
     }
     sim.reservedSlots = takenByOthers(sim) || mine;
+    sim.restingSpots = laidBy(sim);
     if (deckOnTable) actions.drawTopCard();
     settleResting();
   }
@@ -2201,7 +2205,7 @@ async function initTarotCards() {
     // keep all three columns inside what a phone screen shows
     const edge = renderer.canvas.getBoundingClientRect();
     const rightEdge = renderer.screenToTable(edge.right - 8, edge.top + edge.height * 0.25, 0)?.x ?? cw * 1.7;
-    const w = Math.min(cw * 1.12, Math.max(cw * 0.9, rightEdge - cw * 0.55));
+    const w = Math.min(cw * 1.12, Math.max(cw * (cw > 1.8 ? 0.45 : 0.9), rightEdge - cw * 0.55)); // wide decks sit closer in
     const top = (sim.bounds?.maxY ?? 2.6) - getToolWorldSize(getToolById(id)).h * 0.75; // visible edge, below the header
     const spots = [-1, 1, 0].map((i) => clampToCloth(id, i * w, top));
     const used = occupied().filter((o) => o.id !== id);

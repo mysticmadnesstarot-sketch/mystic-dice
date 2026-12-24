@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
+BACKS = {'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -284,6 +284,22 @@ def ghosts():
     return card(500, 740, ground, s, paper, over=over)
 
 
+def fuji():
+    """Rows of blue wave scales, the mountain above and, turned, below, with a pale sun between."""
+    ground, deep, mid, paper, red = '#1f3a5f', '#152a47', '#4f7ba6', '#efe6d0', '#b4462f'
+    s = ''
+    for row in range(5):
+        y = 34 + row * 34
+        for k in range(-1, 14):
+            x = k * 60 + (30 if row % 2 else 0)
+            for r, c in ((30, mid), (20, deep), (10, paper)):
+                s += f'<path fill="none" stroke="{c}" stroke-width="3" d="M{x-r} {y} A{r} {r} 0 0 1 {x+r} {y}"/>'
+    s += path('M178 232 C236 206 318 148 352 112 Q370 104 388 112 C422 148 504 206 562 232 Z', mid)
+    s += path('M326 138 C340 124 346 118 352 112 Q370 104 388 112 C396 120 404 128 414 138 L398 134 L388 148 L372 134 L358 150 L346 134 Z', paper)
+    over = C(370, 250, 46, red, 5, paper) + C(370, 250, 30, 'none', 2, paper)
+    return card(740, 500, ground, s, paper, over=over)
+
+
 def roses():
     """One open rose seen from above, with a bud and leaves running to each end."""
     ground, cream, deep, mid, pink, leaf, vein = '#efe4cf', '#efe4cf', '#8c2636', '#b8404f', '#d9828a', '#47684c', '#9fb58f'
@@ -387,7 +403,7 @@ def biscia():
 
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
+    jobs = [('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

@@ -33,6 +33,16 @@ DECKS = {
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
+    'hokusai-fuji': dict(
+        name='Views of Mount Fuji', subtitle='Hokusai · about 1830–1832', creator='Katsushika Hokusai',
+        description='An oracle of work, water and roads from Hokusai’s views of Mount Fuji.', size=(740, 500), mm=(104, 70), edge='#1f3a5f',
+        suits={'mountain': 'The Mountain', 'water': 'Water', 'road': 'The Road', 'work': 'Work', 'town': 'Town'},
+        rights='Public domain woodblock print by Katsushika Hokusai (died 1849); reproduction via Wikimedia Commons.',
+        credit='Katsushika Hokusai, Thirty-six Views of Mount Fuji, about 1830-1832. Public domain, via Wikimedia Commons.',
+        byline='Katsushika Hokusai · about 1830–1832',
+        history=['Hokusai was about seventy when Thirty-six Views of Mount Fuji began to appear around 1830. It was popular enough that ten more designs were added. Its rich blues owe much to Prussian blue, a pigment then newly affordable in Japan.',
+                 'Fuji is sacred in Japan, and in these prints it watches over people at work, on the road and at rest. When used for divination, look for where you are in the picture and what the mountain, your steady point, is to you.',
+                 'This deck holds 44 of the views. The Great Wave is not among them yet.']),
     'redoute-roses': dict(
         name='Les Roses', subtitle='Redouté · 1817–1824', creator='Pierre-Joseph Redouté',
         description='A rose oracle from Redouté’s botanical plates.', size=(500, 700), mm=(70, 98), edge='#6b2f3d',

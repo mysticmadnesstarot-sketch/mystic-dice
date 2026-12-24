@@ -233,6 +233,18 @@ export const DECK_CATALOG = [
     edgeColor: '#2a2622',
   },
   {
+    id: 'hokusai-fuji',
+    label: 'Views of Mount Fuji',
+    shortLabel: 'Fuji 1830',
+    subtitle: 'Hokusai · about 1830 · 44 prints · oracle',
+    fullName: 'Views of Mount Fuji (Katsushika Hokusai)',
+    manifestUrl: `${DECKS_ROOT}hokusai-fuji/manifest.json`,
+    baseUrl: `${DECKS_ROOT}hokusai-fuji/`,
+    thumbUrl: `${DECKS_ROOT}hokusai-fuji/back-v1.webp`,
+    aspect: 740 / 500,
+    edgeColor: '#1f3a5f',
+  },
+  {
     id: 'yoshitoshi-ghosts',
     label: 'Thirty-Six Ghosts',
     shortLabel: 'Ghosts 1892',

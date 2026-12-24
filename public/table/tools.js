@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=129';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=130';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -239,6 +239,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 80, height: 102, depth: 11 },
     thumbUrl: '/cards/decks/blake-job/back-v1.webp',
     edgeColor: '#2a2622',
+    shopId: null,
+  },
+  {
+    id: 'hokusai-fuji',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Views of Mount Fuji',
+    shortLabel: 'Fuji 1830',
+    subtitle: 'Oracle · about 1830',
+    dimensionsMm: { width: 104, height: 70, depth: 17 },
+    thumbUrl: '/cards/decks/hokusai-fuji/back-v1.webp',
+    edgeColor: '#1f3a5f',
     shopId: null,
   },
   {

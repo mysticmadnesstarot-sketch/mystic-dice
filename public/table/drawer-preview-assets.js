@@ -106,5 +106,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/iching/cards/hex-01.webp": "/table/previews/iching/hex-01.151d06d088e0d7ba.webp",
   "/cards/decks/urania-mirror/cards/leo.webp": "/table/previews/urania-mirror/leo.5e1121266022ed90.webp",
   "/cards/decks/urania-mirror/cards/pegasus.webp": "/table/previews/urania-mirror/pegasus.8e285541f9c66c0a.webp",
-  "/cards/decks/urania-mirror/cards/andromeda.webp": "/table/previews/urania-mirror/andromeda.1944b18d1e31313f.webp"
+  "/cards/decks/urania-mirror/cards/andromeda.webp": "/table/previews/urania-mirror/andromeda.1944b18d1e31313f.webp",
+  "/cards/decks/hokusai-fuji/cards/fj-38.webp": "/table/previews/hokusai-fuji/fj-38.1d3b06242db8f3a0.webp",
+  "/cards/decks/hokusai-fuji/cards/fj-09.webp": "/table/previews/hokusai-fuji/fj-09.71f8bc959a28a17b.webp",
+  "/cards/decks/hokusai-fuji/cards/fj-01.webp": "/table/previews/hokusai-fuji/fj-01.d72fd9b5efe04ff2.webp"
 };

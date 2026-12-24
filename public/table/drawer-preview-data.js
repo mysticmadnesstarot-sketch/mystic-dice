@@ -312,6 +312,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/blake-job/cards/bj-15.webp"
     ]
   },
+  "hokusai-fuji": {
+    "label": "Views of Mount Fuji · Hokusai",
+    "aspect": 1.48,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/hokusai-fuji/cards/fj-01.webp",
+      "/cards/decks/hokusai-fuji/cards/fj-04.webp",
+      "/cards/decks/hokusai-fuji/cards/fj-38.webp",
+      "/cards/decks/hokusai-fuji/cards/fj-44.webp",
+      "/cards/decks/hokusai-fuji/cards/fj-09.webp"
+    ]
+  },
   "yoshitoshi-ghosts": {
     "label": "Thirty-Six Ghosts · Yoshitoshi",
     "aspect": 0.6757,
