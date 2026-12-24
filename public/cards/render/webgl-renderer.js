@@ -1931,6 +1931,8 @@ export class WebGLDeckRenderer {
     gl.bindTexture(gl.TEXTURE_2D, this.clothTex);
     gl.uniform1i(this.cardLocs.uTex, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
+    this.clearedFrame = !!this.clearTable;
+    if (this.clearTable) return; // a box in focus: just the cloth behind it
     if (this.candle) this.candleProp.drawBody(this.candle);
 
     // No live deck out: still draw the table props (boxes, resting decks) with their shadows

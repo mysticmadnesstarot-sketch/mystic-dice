@@ -6,7 +6,7 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=83';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=96';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=97';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
@@ -2581,6 +2581,7 @@ async function initTarotCards() {
     }
     afterSync = () => {
       updateOpenDrawerCta();
+      if (renderer.clearTable && boxViewId && !tableTools.some((t) => t.id === boxViewId)) closeBox();
       if (!BOX_DIRECT) return;
       const box = !deckOnTable && tableTools.find((t) => getToolById(t.id).kind === 'dice-box');
       const isOpen = boxView && boxView.classList.contains('is-open');
@@ -2622,6 +2623,7 @@ async function initTarotCards() {
     function openBox(t) {
       if (BOX_DIRECT) return showBoxDirect(t.id);
       ensureBoxView();
+      document.body.classList.add('box-open'); // the card controls step away while the box is in focus
       const cam = renderer.camera;
       camBefore = { z: cam.targetZoom, x: cam.targetPanX, y: cam.targetPanY };
       cam.targetZoom = 2.1;
@@ -2638,6 +2640,7 @@ async function initTarotCards() {
       if (window.mmTrack) window.mmTrack('openbox', t.id);
       setTimeout(() => {
         boxView.classList.add('is-open');
+        renderer.clearTable = true;
         t.lift = 0;
         syncProps();
       }, 420);
@@ -2645,6 +2648,8 @@ async function initTarotCards() {
     function closeBox() {
       if (!boxView) return;
       boxView.classList.remove('is-open');
+      document.body.classList.remove('box-open');
+      renderer.clearTable = false;
       audio.playWoodSet(true);
       const cam = renderer.camera;
       if (camBefore) {
@@ -4166,7 +4171,7 @@ async function initTarotCards() {
     // card table (the canvas keeps its last frame) so the phone isn't running two 3D scenes.
     if (document.body.classList.contains('box-open')) {
       if (!boxOpenSince) boxOpenSince = now;
-      if (now - boxOpenSince > 800) {
+      if (now - boxOpenSince > 800 && renderer.clearedFrame) {
         requestAnimationFrame(frame);
         return;
       }
