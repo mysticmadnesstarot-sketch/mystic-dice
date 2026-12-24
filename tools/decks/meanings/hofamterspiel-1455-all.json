@@ -1,7 +1,7 @@
 {
  "hof-bohemia-01": {
   "name": "Fool",
-  "context": "The fool of Bohemia's court plays the bagpipe and says what others will not.",
+  "context": "A fool plays the bagpipe. This game, painted around 1455, ranks a whole household in four courts, and even the fool has a place. Court fools could say what others dared not. Play the honest note.",
   "keywordsUp": [
    "play",
    "candor",
@@ -17,7 +17,7 @@
  },
  "hof-bohemia-02": {
   "name": "Potter",
-  "context": "The potter of Bohemia's court shapes vessels at the wheel.",
+  "context": "A potter works for Bohemia's court. A pot cracks in the kiln if the clay holds hidden air, so potters knead it out first. Do the unseen preparation before you apply heat.",
   "keywordsUp": [
    "craft",
    "patience",
@@ -33,7 +33,7 @@
  },
  "hof-bohemia-03": {
   "name": "Herald",
-  "context": "The herald of Bohemia's court carries the court's arms and announces its news.",
+  "context": "The herald wears his lord's arms. Heralds learned the painted shields of many families so they could name a stranger on sight. Know who is speaking before you carry the message.",
   "keywordsUp": [
    "announcement",
    "clarity",
@@ -49,7 +49,7 @@
  },
  "hof-bohemia-04": {
   "name": "Trumpeter",
-  "context": "The trumpeter of Bohemia's court sounds the call from horseback.",
+  "context": "A trumpeter rides for Bohemia. His call marked arrivals and announcements in a world without clocks in every room. A clear signal saves a hundred explanations.",
   "keywordsUp": [
    "signal",
    "summons",
@@ -65,7 +65,7 @@
  },
  "hof-bohemia-05": {
   "name": "Falconer",
-  "context": "The falconer of Bohemia's court trains a hawk to fly and return.",
+  "context": "The falconer stands with a hawk. Falcons were tamed by patience and food, never by force, and Emperor Frederick II wrote a whole book on the art. Trust is what brings the bird back.",
   "keywordsUp": [
    "trust",
    "timing",
@@ -81,7 +81,7 @@
  },
  "hof-bohemia-06": {
   "name": "Lady-in-Waiting",
-  "context": "The lady-in-waiting of Bohemia's court attends the queen and keeps her confidence.",
+  "context": "A lady-in-waiting serves the queen of Bohemia. She was often a noblewoman herself, sharing private hours that outsiders never saw. Keeping a confidence is a kind of rank.",
   "keywordsUp": [
    "loyalty",
    "discretion",
@@ -97,7 +97,7 @@
  },
  "hof-bohemia-07": {
   "name": "Chamberlain",
-  "context": "The chamberlain of Bohemia's court keeps the private rooms and the keys.",
+  "context": "The chamberlain keeps the private rooms. The word comes from chamber, and whoever held the keys also controlled who got near the ruler. Guard your door with care.",
   "keywordsUp": [
    "order",
    "privacy",
@@ -113,7 +113,7 @@
  },
  "hof-bohemia-08": {
   "name": "Physician",
-  "context": "The physician of Bohemia's court reads the signs and treats the household.",
+  "context": "The court physician studies his patient. Doctors of this age judged health partly by holding a flask of urine to the light. Look at the actual evidence before naming the trouble.",
   "keywordsUp": [
    "care",
    "diagnosis",
@@ -129,7 +129,7 @@
  },
  "hof-bohemia-09": {
   "name": "Marshal",
-  "context": "The marshal of Bohemia's court commands the horses and rides out first.",
+  "context": "The marshal rides out. His title once meant a servant who looked after horses, and it grew into one of the highest military offices. Humble work can grow into command.",
   "keywordsUp": [
    "courage",
    "leadership",
@@ -145,7 +145,7 @@
  },
  "hof-bohemia-10": {
   "name": "Steward",
-  "context": "The steward of Bohemia's court oversees the whole household.",
+  "context": "The steward oversees the household. He answered for food, servants and accounts, the machinery behind every feast. What runs smoothly has someone minding it.",
   "keywordsUp": [
    "management",
    "fairness",
@@ -161,7 +161,7 @@
  },
  "hof-bohemia-11": {
   "name": "Queen",
-  "context": "The queen of Bohemia's court presides with grace from her seat.",
+  "context": "The queen of Bohemia sits with her arms. A queen often ran her own household, with officers and income of her own. Govern the part that is yours.",
   "keywordsUp": [
    "grace",
    "discernment",
@@ -177,7 +177,7 @@
  },
  "hof-bohemia-12": {
   "name": "King",
-  "context": "The king of Bohemia's court holds the sword and the final word.",
+  "context": "The king heads Bohemia's court. Bohemia's king was one of the electors who chose the Holy Roman Emperor. A single voice can matter beyond its own borders.",
   "keywordsUp": [
    "authority",
    "decision",
@@ -193,7 +193,7 @@
  },
  "hof-germany-01": {
   "name": "Fool",
-  "context": "The fool of Germany's court keeps the court laughing and honest.",
+  "context": "Germany's fool keeps the company laughing. A fool's cap with ears and bells marked him as outside the usual rules. A joke can carry a truth past a guarded door.",
   "keywordsUp": [
    "lightness",
    "honesty",
@@ -209,7 +209,7 @@
  },
  "hof-germany-02": {
   "name": "Messenger",
-  "context": "The messenger of Germany's court carries letters on foot.",
+  "context": "A messenger carries letters on foot. Messengers often wore a small box bearing their lord's arms, which showed whose errand it was. Deliver what you were given, unchanged.",
   "keywordsUp": [
    "news",
    "delivery",
@@ -225,7 +225,7 @@
  },
  "hof-germany-03": {
   "name": "Runner",
-  "context": "The runner of Germany's court races ahead with urgent errands.",
+  "context": "A runner dashes on urgent business. Some courts employed runners to go beside or ahead of a lord's coach to clear the way. Speed helps most when the road is chosen.",
   "keywordsUp": [
    "speed",
    "initiative",
@@ -241,7 +241,7 @@
  },
  "hof-germany-04": {
   "name": "Barber",
-  "context": "The barber of Germany's court cuts, shaves and tends small ailments.",
+  "context": "The barber attends the court. Medieval barbers cut hair and also pulled teeth and let blood. Some small troubles want a practical hand, not a grand theory.",
   "keywordsUp": [
    "tidying",
    "maintenance",
@@ -257,7 +257,7 @@
  },
  "hof-germany-05": {
   "name": "Cupbearer",
-  "context": "The cupbearer of Germany's court pours the drink and tastes it first.",
+  "context": "The cupbearer offers the drink. He might taste it first, because poison was a real fear at great tables. Care sometimes means checking before you pass something on.",
   "keywordsUp": [
    "hospitality",
    "trust",
@@ -273,7 +273,7 @@
  },
  "hof-germany-06": {
   "name": "Lady-in-Waiting",
-  "context": "The lady-in-waiting of Germany's court attends the queen with patience.",
+  "context": "A lady-in-waiting stands ready. Young women came to court to learn manners and make marriages, so service was also schooling. Keep company and keep learning.",
   "keywordsUp": [
    "companionship",
    "tact",
@@ -289,7 +289,7 @@
  },
  "hof-germany-07": {
   "name": "Carver",
-  "context": "The carver of Germany's court serves at table and divides the food.",
+  "context": "The carver serves the table. Carving before a lord was an honour with its own rules, and each bird had a special word for cutting it. Divide things with skill and fairness.",
   "keywordsUp": [
    "sharing",
    "precision",
@@ -305,7 +305,7 @@
  },
  "hof-germany-08": {
   "name": "Chaplain",
-  "context": "The chaplain of Germany's court keeps the court's prayers and counsel.",
+  "context": "The chaplain keeps the court's prayers. His name traces to the cloak of Saint Martin, who cut it in two to share with a beggar. Offer half of your warmth.",
   "keywordsUp": [
    "reflection",
    "guidance",
@@ -321,7 +321,7 @@
  },
  "hof-germany-09": {
   "name": "Marshal",
-  "context": "The marshal of Germany's court keeps the stables and leads the riders.",
+  "context": "The marshal leads the riders. Horses were the court's transport and its strength, so their master planned every journey. Check the horses before promising the trip.",
   "keywordsUp": [
    "drive",
    "discipline",
@@ -337,7 +337,7 @@
  },
  "hof-germany-10": {
   "name": "Steward",
-  "context": "The steward of Germany's court answers for the household's daily running.",
+  "context": "The steward holds the household to account. Stewards carried a staff as the sign of office. Reliability is the authority people see.",
   "keywordsUp": [
    "reliability",
    "planning",
@@ -353,7 +353,7 @@
  },
  "hof-germany-11": {
   "name": "Queen",
-  "context": "The queen of Germany's court balances warmth with judgment.",
+  "context": "Germany's queen sits crowned. Royal women often interceded, asking a ruler to show mercy or settle a quarrel. Influence can soften a hard decision.",
   "keywordsUp": [
    "wisdom",
    "generosity",
@@ -369,7 +369,7 @@
  },
  "hof-germany-12": {
   "name": "King",
-  "context": "The king of Germany's court answers for the realm and everyone in it.",
+  "context": "Germany's king wears the crown. German kings were elected by princes, not simply born to it. Authority lasts while others agree to it, so keep earning yours.",
   "keywordsUp": [
    "duty",
    "structure",
@@ -385,7 +385,7 @@
  },
  "hof-france-01": {
   "name": "Fool",
-  "context": "The fool of France's court wanders in with bells and no filter.",
+  "context": "A fool wanders through France's court. French kings kept fools, and one, Triboulet, became legendary for his quick tongue. Say the surprising thing, kindly.",
   "keywordsUp": [
    "spontaneity",
    "wonder",
@@ -401,7 +401,7 @@
  },
  "hof-france-02": {
   "name": "Hunter",
-  "context": "The hunter of France's court tracks game through the woods.",
+  "context": "The hunter goes into the woods. A famous hunting book by Gaston Phoebus, a French count, teaches how to read a deer's tracks. Follow signs, not wishes.",
   "keywordsUp": [
    "pursuit",
    "instinct",
@@ -417,7 +417,7 @@
  },
  "hof-france-03": {
   "name": "Court Tailor",
-  "context": "The court tailor of France's court measures and cuts cloth to fit.",
+  "context": "The tailor measures and cuts. Sumptuary laws once limited who could wear which cloth, so clothes announced rank. Fit your work to the real person, not the label.",
   "keywordsUp": [
    "fit",
    "skill",
@@ -433,7 +433,7 @@
  },
  "hof-france-04": {
   "name": "Stable Master",
-  "context": "The stable master of France's court cares for the horses that carry everyone.",
+  "context": "The stable master tends the horses. The French title connétable, later a top military post, began as count of the stable. Look after what carries everyone.",
   "keywordsUp": [
    "foundation",
    "care",
@@ -449,7 +449,7 @@
  },
  "hof-france-05": {
   "name": "Cook",
-  "context": "The cook of France's court feeds the household from the fire.",
+  "context": "The cook minds the fire. Guillaume Tirel, known as Taillevent, cooked for French kings and is linked with a famous cookbook. Feeding people well is a craft worth signing.",
   "keywordsUp": [
    "nourishment",
    "transformation",
@@ -465,7 +465,7 @@
  },
  "hof-france-06": {
   "name": "Lady-in-Waiting",
-  "context": "The lady-in-waiting of France's court keeps the queen company and learns the court.",
+  "context": "A lady-in-waiting learns the court. The poet Christine de Pizan, who served French patrons with her pen, wrote advice for women at court on tact and self-respect. Watch, learn, stay yourself.",
   "keywordsUp": [
    "learning",
    "grace",
@@ -481,7 +481,7 @@
  },
  "hof-france-07": {
   "name": "Cellar Master",
-  "context": "The cellar master of France's court looks after the wine and pours it.",
+  "context": "The cellar master looks after the wine. Our word butler comes from the French for the officer in charge of bottles. Some things only need the right place and time.",
   "keywordsUp": [
    "ripeness",
    "enjoyment",
@@ -497,7 +497,7 @@
  },
  "hof-france-08": {
   "name": "Household Mistress",
-  "context": "The household mistress of France's court governs the women of the court.",
+  "context": "The household mistress governs the queen's women. She set conduct and looked out for the young ones in her charge. Teach the rules and also the reasons.",
   "keywordsUp": [
    "mentorship",
    "boundaries",
@@ -513,7 +513,7 @@
  },
  "hof-france-09": {
   "name": "Marshal",
-  "context": "The marshal of France's court leads the mounted company.",
+  "context": "The marshal commands the mounted company. Joan of Arc's companion La Hire and the marshals of her day fought to win France back. Lead from where you can see.",
   "keywordsUp": [
    "command",
    "bravery",
@@ -529,7 +529,7 @@
  },
  "hof-france-10": {
   "name": "Steward",
-  "context": "The steward of France's court keeps the court's affairs in order.",
+  "context": "The steward keeps affairs in order. Medieval stewards tallied accounts with counters on a checked cloth, which gave the Exchequer its name. Lay it out where you can count it.",
   "keywordsUp": [
    "organization",
    "accounts",
@@ -545,7 +545,7 @@
  },
  "hof-france-11": {
   "name": "Queen",
-  "context": "The queen of France's court rules with poise and a long view.",
+  "context": "France's queen sits in poise. French law came to bar women from inheriting the crown, yet queens ruled as regents for absent kings and young sons. Use the power you truly hold.",
   "keywordsUp": [
    "intuition",
    "patronage",
@@ -561,7 +561,7 @@
  },
  "hof-france-12": {
   "name": "King",
-  "context": "The king of France's court sets the direction of the realm.",
+  "context": "France's king bears the lilies. Legend says the fleur-de-lis was a gift from heaven to King Clovis. A shared story can point a whole realm one way.",
   "keywordsUp": [
    "vision",
    "confidence",
@@ -577,7 +577,7 @@
  },
  "hof-hungary-01": {
   "name": "Fool",
-  "context": "The fool of Hungary's court brings mischief and music to the hall.",
+  "context": "Hungary's fool brings music to the hall. Fools often doubled as musicians and tumblers, earning their place by skill. Delight is real work.",
   "keywordsUp": [
    "joy",
    "irreverence",
@@ -593,7 +593,7 @@
  },
  "hof-hungary-02": {
   "name": "Baker",
-  "context": "The baker of Hungary's court makes the daily bread.",
+  "context": "The baker makes the daily bread. Town laws fixed the price or weight of a loaf, and cheating bakers were punished. Be the one whose measure can be trusted.",
   "keywordsUp": [
    "consistency",
    "sustenance",
@@ -609,7 +609,7 @@
  },
  "hof-hungary-03": {
   "name": "Fisher",
-  "context": "The fisher of Hungary's court waits on the water with a net.",
+  "context": "The fisher waits on the water. Church rules set many meatless days, so a court needed a steady supply of fish. Patience feeds people on schedule.",
   "keywordsUp": [
    "patience",
    "receptivity",
@@ -625,7 +625,7 @@
  },
  "hof-hungary-04": {
   "name": "Trumpeter",
-  "context": "The trumpeter of Hungary's court sounds the hour and the arrival.",
+  "context": "Hungary's trumpeter announces arrivals. A court musician was paid to be heard, and his call gave others time to stand ready. Let your arrival be noticed.",
   "keywordsUp": [
    "recognition",
    "timing",
@@ -641,7 +641,7 @@
  },
  "hof-hungary-05": {
   "name": "Guard Archer",
-  "context": "The guard archer of Hungary's court keeps watch with a bow.",
+  "context": "An archer keeps guard. Hungarian mounted archers were famous for shooting accurately from the saddle. Keep your aim while the ground moves.",
   "keywordsUp": [
    "aim",
    "defense",
@@ -657,7 +657,7 @@
  },
  "hof-hungary-06": {
   "name": "Lady-in-Waiting",
-  "context": "The lady-in-waiting of Hungary's court serves close by and sees much.",
+  "context": "A lady-in-waiting serves close by. She saw moods, visitors and letters that officials missed. In 1440 one, Helene Kottanner, smuggled Hungary's crown for her queen and wrote about it.",
   "keywordsUp": [
    "observation",
    "devotion",
@@ -673,7 +673,7 @@
  },
  "hof-hungary-07": {
   "name": "Kitchen Master",
-  "context": "The kitchen master of Hungary's court runs the kitchen and its hands.",
+  "context": "The kitchen master runs many hands. A royal feast could need cooks, turnspits and servers moving in order. Good timing is how a crowd eats hot food.",
   "keywordsUp": [
    "coordination",
    "abundance",
@@ -689,7 +689,7 @@
  },
  "hof-hungary-08": {
   "name": "Chancellor",
-  "context": "The chancellor of Hungary's court writes and seals the court's documents.",
+  "context": "The chancellor writes and seals. A document without the right seal might not count, so the seal was closely guarded. Put your agreement in writing.",
   "keywordsUp": [
    "agreement",
    "record",
@@ -705,7 +705,7 @@
  },
  "hof-hungary-09": {
   "name": "Marshal",
-  "context": "The marshal of Hungary's court rides at the head of the host.",
+  "context": "The marshal rides at the head. Hungary spent this century guarding its southern border, where John Hunyadi won fame against Ottoman armies. Courage is showing up at the edge.",
   "keywordsUp": [
    "valor",
    "momentum",
@@ -721,7 +721,7 @@
  },
  "hof-hungary-10": {
   "name": "Steward",
-  "context": "The steward of Hungary's court holds the household together.",
+  "context": "The steward holds the household together. Courtiers served a ruler who was often travelling, and the household moved with him. Stability can be packed and carried.",
   "keywordsUp": [
    "stability",
    "judgment",
@@ -737,7 +737,7 @@
  },
  "hof-hungary-11": {
   "name": "Queen",
-  "context": "The queen of Hungary's court brings composure and care to the throne.",
+  "context": "Hungary's queen wears composure. Saint Elizabeth, a Hungarian princess, was loved for giving food to the poor. Compassion is something you do with your hands.",
   "keywordsUp": [
    "compassion",
    "presence",
@@ -753,7 +753,7 @@
  },
  "hof-hungary-12": {
   "name": "King",
-  "context": "The king of Hungary's court keeps the realm through hard seasons.",
+  "context": "The king of Hungary keeps the realm. A king was fully accepted only when crowned with the holy crown of Saint Stephen. Endurance rests on what people honour.",
   "keywordsUp": [
    "endurance",
    "sovereignty",
