@@ -28,6 +28,12 @@ export const PRODUCTS = {
     href: U('wooden-tarot-cards-set-engraved-major-arcana-22-pieces-handmade-animal-arcana-1'),
     img: IMG('1790810655677-NP2F05YRK5GNSP2L5CE1/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F59fcd0%2F8580241656%2Fil_fullxfull.8580241656_fgtl.jpg'),
   },
+  candle: {
+    title: 'Intention Candles',
+    sub: 'Soy beeswax tapers rolled in herbs',
+    href: U('handcrafted-intention-candles-soy-beeswax-tapers-herb-infused-1'),
+    img: IMG('1790810718806-KWX6695NBM3SEUNUNEK9/https%3A%2F%2Fi.etsystatic.com%2F48336745%2Fr%2Fil%2F210438%2F7697912248%2Fil_fullxfull.7697912248_1xlu.jpg'),
+  },
   celestial: {
     title: 'Celestial Divination Tiles',
     sub: '33 engraved maple wood tiles',
@@ -42,6 +48,7 @@ const OZ_GALLERY = ['/cards/decks/jtow-pocket/shop/1.webp', '/cards/decks/jtow-p
 const AA_GALLERY = [1, 2, 3, 4, 5].map((n) => `/cards/decks/animal-arcana/shop/${n}.webp`);
 const CE_GALLERY = [1, 2, 3, 4, 5, 6].map((n) => `/cards/decks/celestial-tiles/shop/${n}.webp`);
 const DECK_SHOP = {
+  'intention-candle': { product: 'candle', head: 'Hold the real candle', gallery: [1, 2, 3].map((n) => `/ritual/shop/${n}.webp`), more: ['ozPocket', 'tarotDice', 'animal', 'celestial', 'arcane'] },
   'celestial-tiles': { product: 'celestial', gallery: CE_GALLERY, more: ['animal', 'tarotDice', 'arcane', 'ozPocket'] },
   'animal-arcana': { product: 'animal', gallery: AA_GALLERY, more: ['celestial', 'tarotDice', 'arcane', 'ozPocket'] },
   'jtow-pocket': { product: 'ozPocket', gallery: OZ_GALLERY, more: ['tarotDice', 'animal', 'celestial', 'arcane'] },
@@ -61,7 +68,7 @@ export function renderDeckShop(el, deckId, baseUrl = '') {
   if (p) {
     const shots = cfg.gallery.map((g) => (g.startsWith('/') ? g : baseUrl + g));
     html +=
-      `<div class="ds-head"><h3>Hold the real deck</h3></div>` +
+      `<div class="ds-head"><h3>${cfg.head || 'Hold the real deck'}</h3></div>` +
       `<div class="ds-row ds-gallery">` +
       card(p) +
       shots.map((src) => `<a class="ds-shot" href="${esc(p.href)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('') +

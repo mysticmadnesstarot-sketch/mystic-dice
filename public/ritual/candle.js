@@ -1,6 +1,12 @@
 // Intention candle: it stands on the cloth beside the deck. Tap it, strike a match, carry the flame to the wick.
 // MMTC's own practice, not a historical custom. The intention stays on this device.
 import { CANDLE } from '../cards/render/candle-prop.js?v=2';
+import { renderDeckShop } from '../cards/data/shop.js?v=63';
+// The two intentions we pour, described as the shop listing describes them. Our "Balance" set is one of each.
+const KINDS = {
+  Release: ['Rose petals · white to charcoal', 'For clearing negative energy. Our Release taper is white fading to charcoal, infused with crushed rose petals.'],
+  Clarity: ['Cornflower · white to soft blue', 'For focus and communication. Our Clarity taper is white fading to soft blue, infused with cornflower petals.'],
+};
 const KEY = 'mm_candle_v1';
 
 export function initTableCandle({ renderer, drawer }) {
@@ -10,10 +16,11 @@ export function initTableCandle({ renderer, drawer }) {
   const write = () => { try { candle ? localStorage.setItem(KEY, JSON.stringify(candle)) : localStorage.removeItem(KEY); } catch (_) {} };
   let candle = read(); // { x, y, lit, endsAt, minutes, kind, words }
   let sheet = null, muted = false, audio = null, timer = 0, press = null;
+  if (candle && !KINDS[candle.kind]) candle.kind = 'Release';
   if (candle && candle.lit && candle.endsAt && candle.endsAt <= Date.now()) candle.lit = false;
 
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=2', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=3', import.meta.url);
   document.head.appendChild(css);
 
   const show = () => { renderer.setCandle(candle); write(); changed?.(); };
@@ -84,27 +91,41 @@ export function initTableCandle({ renderer, drawer }) {
     sheet.className = 'candle-sheet';
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-label', 'Intention candle');
-    const intention = candle.words || (candle.kind ? `${candle.kind}.` : '');
+    const intention = candle.words || `${candle.kind}.`;
     const chips = (items) => items.join('');
     sheet.innerHTML = `
-      <div class="cr-head"><p class="cr-line" aria-live="polite"></p><button type="button" class="cr-close" aria-label="Close">×</button></div>
-      ${candle.lit ? `
-        <p class="cr-time"></p>
-        <button type="button" class="cr-pill cr-snuff">Snuff the candle</button>` : `
-        <div class="cr-chips" role="group" aria-label="Intention">${chips(['Release', 'Clarity', 'Balance'].map((n) => `<button type="button" data-kind="${n}" aria-pressed="${candle.kind === n}">${n}</button>`))}</div>
-        <input class="cr-words" maxlength="80" placeholder="In your words (optional)" aria-label="Your intention, in your words">
-        <div class="cr-chips" role="group" aria-label="How long">${chips([[5, '5 min'], [10, '10 min'], [20, '20 min'], [0, 'No timer']].map(([m, t]) => `<button type="button" data-min="${m}" aria-pressed="${m === candle.minutes}">${t}</button>`))}</div>
-        <button type="button" class="cr-box" aria-label="Strike a match: swipe up toward the candle, or tap"><span>Swipe up to strike a match</span></button>`}
-      <div class="cr-foot"><button type="button" class="cr-mute" aria-pressed="${muted}">${muted ? 'Sound off' : 'Sound on'}</button><button type="button" class="cr-away">Put the candle away</button></div>`;
+      <div class="cr-top"><button type="button" class="cr-handle" aria-label="Expand or collapse"></button>
+        <div class="cr-head"><h2 class="cr-title">Intention Candle</h2><button type="button" class="cr-close" aria-label="Close">×</button></div>
+        <p class="cr-kind"></p></div>
+      <div class="cr-body">
+        <p class="cr-line" aria-live="polite"></p>
+        ${candle.lit ? `
+          <p class="cr-time"></p>
+          <button type="button" class="cr-pill cr-snuff">Snuff the candle</button>` : `
+          <div class="cr-chips" role="group" aria-label="Intention">${chips(Object.keys(KINDS).map((n) => `<button type="button" data-kind="${n}" aria-pressed="${candle.kind === n}">${n}</button>`))}</div>
+          <input class="cr-words" maxlength="80" placeholder="In your words (optional)" aria-label="Your intention, in your words">
+          <div class="cr-chips" role="group" aria-label="How long">${chips([[5, '5 min'], [10, '10 min'], [20, '20 min'], [0, 'No timer']].map(([m, t]) => `<button type="button" data-min="${m}" aria-pressed="${m === candle.minutes}">${t}</button>`))}</div>
+          <button type="button" class="cr-box" aria-label="Strike a match: swipe up toward the candle, or tap"><span>Swipe up to strike a match</span></button>`}
+        <div class="cr-foot"><button type="button" class="cr-mute" aria-pressed="${muted}">${muted ? 'Sound off' : 'Sound on'}</button><button type="button" class="cr-away">Put the candle away</button></div>
+        <p class="cr-about"></p>
+        <section class="deckshop" aria-label="Shop"></section>
+      </div>`;
+    const describe = () => {
+      sheet.querySelector('.cr-kind').textContent = KINDS[candle.kind][0];
+      sheet.querySelector('.cr-about').textContent = KINDS[candle.kind][1];
+    };
+    describe();
+    renderDeckShop(sheet.querySelector('.deckshop'), 'intention-candle');
     document.body.appendChild(sheet);
     sheet.querySelector('.cr-line').textContent = candle.lit ? (intention || 'Your candle is lit.') : 'Hold your intention in mind.';
     const words = sheet.querySelector('.cr-words');
     if (words) { words.value = candle.words || ''; words.addEventListener('input', () => { candle.words = words.value.trim(); write(); }); }
     sheet.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      const mark = () => b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b && (b.dataset.kind ? candle.kind !== '' : true))));
+      const mark = () => b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       if (b.dataset.min !== undefined) { candle.minutes = Number(b.dataset.min); mark(); write(); }
-      if (b.dataset.kind) { candle.kind = candle.kind === b.dataset.kind ? '' : b.dataset.kind; mark(); write(); }
+      if (b.dataset.kind) { candle.kind = b.dataset.kind; mark(); describe(); write(); }
+      if (b.classList.contains('cr-handle')) sheet.classList.toggle('is-tall');
       if (b.classList.contains('cr-mute')) { muted = !muted; b.textContent = muted ? 'Sound off' : 'Sound on'; b.setAttribute('aria-pressed', String(muted)); }
       if (b.classList.contains('cr-close')) closeSheet();
       if (b.classList.contains('cr-snuff')) { snuff(); closeSheet(); }
@@ -184,7 +205,7 @@ export function initTableCandle({ renderer, drawer }) {
     // Take it out of the drawer: stand it at (x, y) unless it is already on the table.
     place(x, y) {
       const fresh = !candle;
-      if (fresh) candle = { x, y, lit: false, endsAt: 0, minutes: 10, kind: '', words: '' };
+      if (fresh) candle = { x, y, lit: false, endsAt: 0, minutes: 10, kind: 'Release', words: '' };
       show();
       // A taper is tall: bring it toward the reader until its flame clears the top bar.
       const top = (document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 0) + 12;

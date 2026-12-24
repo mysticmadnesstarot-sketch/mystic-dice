@@ -1,5 +1,5 @@
 // The same in-app product carousel, with library attribution on shop referrals.
-import { renderDeckShop } from '/cards/data/shop.js?v=61';
+import { renderDeckShop } from '/cards/data/shop.js?v=63';
 
 const carousel = document.getElementById('library-shop-carousel');
 if (carousel) {
