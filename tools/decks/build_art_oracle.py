@@ -79,6 +79,16 @@ DECKS = {
         history=['The Visconti-Sforza cards were painted by hand with gold leaf for the ruling family of Milan around the middle of the 1400s. They are among the oldest tarot cards that survive.',
                  'They were made for a trick-taking game called tarocchi, not for fortune telling. The upright and reversed readings come from later practice.',
                  'The set here is incomplete: the Devil, the Tower and many suit cards are missing.']),
+    'cary-yale': dict(
+        name='Cary-Yale Visconti Tarot', subtitle='Milan · 1440s', creator='Attributed to Bonifacio Bembo and workshop',
+        description='A painted court tarot with six court cards to a suit and the three virtues among its trumps.', size=(500, 960), mm=(90, 180), edge='#7a5a1c', mat=(24, 18, 14),
+        suits={'major': 'Trumps and virtues', 'pentacles': 'Coins', 'cups': 'Cups', 'wands': 'Arrows and Staves', 'swords': 'Swords'},
+        rights='Public domain 15th-century painting; reproduction via Wikimedia Commons.',
+        credit='Cary-Yale Visconti tarot, Milan, mid 15th century. Public domain, via Wikimedia Commons.',
+        byline='Painted for the Visconti court · 1440s',
+        history=['These cards were painted by hand for the Visconti, dukes of Milan, and are among the oldest tarot cards that survive. The set takes its name from a later collector and from Yale, which holds it.',
+                 'It is unusual: each suit had six court cards, and Faith, Hope and Charity join the trumps.',
+                 'The set here is incomplete. It was made for a card game, and the upright and reversed readings come from later practice.']),
 }
 
 
@@ -87,6 +97,9 @@ def precrop(im, how):
         return im.crop((int(im.width * .53), int(im.height * .07), int(im.width * .96), int(im.height * .93)))
     if how == 'nocaption':
         return im.crop((0, 0, im.width, int(im.height * .875)))
+    if how == 'unwhite':  # white scanner margin around a whole card
+        box = im.convert('L').point(lambda v: 255 if v < 225 else 0).filter(ImageFilter.MedianFilter(5)).getbbox()
+        return im.crop(box) if box else im
     if how == 'trim':  # small figure on a big sheet: close in on the plate
         from PIL import ImageChops
         inner = im.crop((int(im.width * .1), int(im.height * .1), int(im.width * .9), int(im.height * .84)))  # leaves out plate numbers and captions

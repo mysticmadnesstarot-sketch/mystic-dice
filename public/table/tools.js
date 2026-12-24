@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=125';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=126';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -311,6 +311,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 87, height: 173, depth: 22 },
     thumbUrl: '/cards/decks/visconti-sforza/back-v1.webp',
     edgeColor: '#8a6a22',
+    shopId: null,
+  },
+  {
+    id: 'cary-yale',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Cary-Yale Visconti',
+    shortLabel: 'Cary-Yale',
+    subtitle: 'Milan · 1440s',
+    dimensionsMm: { width: 90, height: 180, depth: 20 },
+    thumbUrl: '/cards/decks/cary-yale/back-v1.webp',
+    edgeColor: '#7a5a1c',
     shopId: null,
   },
   {

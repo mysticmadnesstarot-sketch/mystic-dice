@@ -120,3 +120,4 @@ One line each. Claim with your name + date before starting. Status: todo / doing
 - done 12-24 (dev, awaiting push) — Favorites tab + deck star; smaller 'Draw your card'; decks Thirty-Six Ghosts and Les Roses.
 - done 12-24 (dev, awaiting push) — decks Birds of America, Metamorphosis, Divine Comedy.
 - done 12-24 (dev, awaiting push) — Visconti-Sforza deck.
+- done 12-24 (dev, awaiting push) — Cary-Yale Visconti deck.

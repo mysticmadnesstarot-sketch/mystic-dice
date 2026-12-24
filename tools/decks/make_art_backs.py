@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1'}
+BACKS = {'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -370,9 +370,24 @@ def raggiera():
     return card(500, 990, ground, s, gold, over=over)
 
 
+def biscia():
+    """A lattice of gilded lozenges with small suns, after the tooled gold grounds of Milanese painting."""
+    ground, gold, pale, blue = '#22345c', '#c99a3a', '#f0e0b4', '#7a2420'
+    s = ''
+    for y in range(95, 900, 100):
+        for x in range(70, 440, 90):
+            s += f'<path fill="none" stroke="{gold}" stroke-width="4" d="M{x} {y-50} L{x+45} {y} L{x} {y+50} L{x-45} {y} Z"/>' + C(x, y, 13, gold, 2, pale)
+    over = C(250, 495, 96, blue, 10, gold) + C(250, 495, 60, gold, 4, pale)
+    for i in range(8):
+        a = math.radians(i * 45)
+        over += C(250 + 34 * math.cos(a), 495 + 34 * math.sin(a), 9, ground, 1, pale)
+    over += C(250, 495, 16, pale, 3, blue)
+    return card(500, 960, ground, s, gold, over=over)
+
+
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera())]
+    jobs = [('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

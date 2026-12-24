@@ -97,5 +97,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/dore-comedy/cards/dc-01.webp": "/table/previews/dore-comedy/dc-01.bd55412f654ccd28.webp",
   "/cards/decks/visconti-sforza/cards/major-10-wheel-of-fortune.webp": "/table/previews/visconti-sforza/major-10-wheel-of-fortune.f9744ad06f3537f8.webp",
   "/cards/decks/visconti-sforza/cards/major-13-death.webp": "/table/previews/visconti-sforza/major-13-death.cb45223075195c66.webp",
-  "/cards/decks/visconti-sforza/cards/major-00-fool.webp": "/table/previews/visconti-sforza/major-00-fool.69115ca286085035.webp"
+  "/cards/decks/visconti-sforza/cards/major-00-fool.webp": "/table/previews/visconti-sforza/major-00-fool.69115ca286085035.webp",
+  "/cards/decks/cary-yale/cards/major-13-death.webp": "/table/previews/cary-yale/major-13-death.5d1c3a290c5f1422.webp",
+  "/cards/decks/cary-yale/cards/wands-12-horsewoman.webp": "/table/previews/cary-yale/wands-12-horsewoman.93361be18dd03fb7.webp",
+  "/cards/decks/cary-yale/cards/virtue-charity.webp": "/table/previews/cary-yale/virtue-charity.1727f4986fe04893.webp"
 };

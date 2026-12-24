@@ -1,0 +1,1162 @@
+{
+ "schemaVersion": 1,
+ "id": "cary-yale",
+ "name": "Cary-Yale Visconti Tarot",
+ "subtitle": "Milan · 1440s · 41 cards",
+ "creator": "Attributed to Bonifacio Bembo and workshop",
+ "description": "A painted court tarot with six court cards to a suit and the three virtues among its trumps.",
+ "cardCount": 41,
+ "dimensionsMm": {
+  "width": 90,
+  "height": 180,
+  "thickness": 0.5
+ },
+ "edgeColor": "#7a5a1c",
+ "artworkLicense": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+ "credit": "Cary-Yale Visconti tarot, Milan, mid 15th century. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Painted for the Visconti court · 1440s",
+  "history": [
+   "These cards were painted by hand for the Visconti, dukes of Milan, and are among the oldest tarot cards that survive. The set takes its name from a later collector and from Yale, which holds it.",
+   "It is unusual: each suit had six court cards, and Faith, Hope and Charity join the trumps.",
+   "The set here is incomplete. It was made for a card game, and the upright and reversed readings come from later practice."
+  ]
+ },
+ "cards": [
+  {
+   "id": "major-07-chariot",
+   "name": "The Chariot",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Trumps and virtues",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/major-07-chariot.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Chariot.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Direction",
+     "Determination",
+     "Momentum",
+     "Focus"
+    ],
+    "keywordsRev": [
+     "Conflict",
+     "Aimlessness",
+     "Impatience",
+     "Loss of control"
+    ],
+    "upright": "The Chariot carries a crowned figure above two horses whose heads turn in different directions. Progress doesn't require every part of your life to agree, but it does help to have a clear intention. Decide where you want to go and bring your competing energies into cooperation.",
+    "reversed": "Moving faster won't help much if your energy is pulling in opposing directions. Pause long enough to establish where you're actually trying to go.",
+    "context": "Here a richly dressed woman rides the car, with a rider on one of her white horses. Italian cities staged triumphs, festive parades with decorated wagons, and the early name for tarot trumps was \"trionfi\", triumphs. Move forward in full view."
+   }
+  },
+  {
+   "id": "major-13-death",
+   "name": "Death",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Trumps and virtues",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/major-13-death.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Death.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Transformation",
+     "Release",
+     "Endings",
+     "Renewal"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Attachment",
+     "Stagnation",
+     "Fear"
+    ],
+    "upright": "The skeletal figure works through the landscape with a scythe, clearing what stands before it. Consider which parts of your life have reached their natural conclusion and what becomes possible when you release them. This card need not predict physical death; it can speak to the many endings we experience while living.",
+    "reversed": "Holding onto something after its purpose has passed can prevent new energy from entering your life. Give yourself permission to grieve, release and begin again in your own time.",
+    "context": "A skeleton on horseback rides over people of rank. Painted after plagues had swept Italy, it repeats an old lesson: death takes bishop and beggar alike. In a reading it speaks of an ending that will not be bargained with. What matters now?"
+   }
+  },
+  {
+   "id": "major-20-judgement",
+   "name": "Judgement",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Trumps and virtues",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/major-20-judgement.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Judgement.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Awakening",
+     "Recognition",
+     "Accountability",
+     "Renewal"
+    ],
+    "keywordsRev": [
+     "Self-judgment",
+     "Avoidance",
+     "Guilt",
+     "Resistance"
+    ],
+    "upright": "The angel sounds a trumpet above figures emerging from below, suggesting a moment when something previously dormant can no longer be ignored. Consider what you're ready to recognize about yourself and what you might do differently with that understanding. Awakening is an opportunity, not a sentence.",
+    "reversed": "Constantly putting yourself on trial can keep you from moving forward. Acknowledge your past without allowing it to become the sole authority over your future.",
+    "context": "Angels sound trumpets above while the dead rise from their tombs, the Christian picture of the Last Judgement familiar from Italian churches. A call comes that cannot be slept through. What part of you is ready to get up and answer?"
+   }
+  },
+  {
+   "id": "virtue-faith",
+   "name": "Faith",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Trumps and virtues",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/virtue-faith.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Faith.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Trust",
+     "Devotion",
+     "Steadiness"
+    ],
+    "keywordsRev": [
+     "Doubt",
+     "Hollow habit",
+     "Wavering"
+    ],
+    "upright": "Act from what you trust, even before the proof is complete.",
+    "reversed": "A belief has gone hollow or shaky. Ask what you still truly hold.",
+    "context": "Faith is one of three Christian virtues named by Saint Paul, with hope and charity. Later standard tarot decks dropped all three, so this card is a rare guest. She sits enthroned with cross and chalice. Trust is something you can hold steadily."
+   }
+  },
+  {
+   "id": "virtue-hope",
+   "name": "Hope",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Trumps and virtues",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/virtue-hope.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Hope.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Hope",
+     "Aspiration",
+     "Patience"
+    ],
+    "keywordsRev": [
+     "Discouragement",
+     "Wishful waiting",
+     "Despair"
+    ],
+    "upright": "Keep looking up, and take one step toward what you hope for.",
+    "reversed": "Hope has sunk, or turned into waiting. Find one small thing you can do.",
+    "context": "Hope is painted as a woman looking upward in prayer, joined to the heavens by a cord. Medieval and Renaissance art often showed her reaching for what is not yet in hand. She asks you to keep your face turned toward the thing you want."
+   }
+  },
+  {
+   "id": "virtue-charity",
+   "name": "Charity",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Trumps and virtues",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/virtue-charity.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Charity.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Love",
+     "Generosity",
+     "Care"
+    ],
+    "keywordsRev": [
+     "Depletion",
+     "Strings attached",
+     "Coldness"
+    ],
+    "upright": "Give from love, and let care take a practical shape.",
+    "reversed": "Giving has drained you or come with strings. Refill and be honest.",
+    "context": "Charity, from the Latin caritas, meant love before it meant giving money. Italian art often shows her nursing a child or holding a flame, care that feeds and warms. Where is love asking to become something you actually do?"
+   }
+  },
+  {
+   "id": "wands-01-ace",
+   "name": "Ace of Arrows",
+   "arcana": "oracle",
+   "suit": "wands",
+   "suitName": "Arrows and Staves",
+   "rank": 1,
+   "shortLabel": "7",
+   "image": "cards/wands-01-ace.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Ace_of_Arrows.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Spark",
+     "Initiative",
+     "Energy"
+    ],
+    "keywordsRev": [
+     "Hesitation",
+     "Restlessness",
+     "Delay"
+    ],
+    "upright": "That branch still has life in it, even though it's been cut. You have a little energy to work with, so put it somewhere you actually want to see grow.",
+    "reversed": "Are you waiting for a perfect moment or spending all your energy on getting ready?",
+    "context": "In this deck the suit usually called batons or staves is painted as arrows. A single one is pure direction, the start of an effort with a point to it. Courts hunted and held archery as sport. Choose your mark before you let fly."
+   }
+  },
+  {
+   "id": "wands-04-four",
+   "name": "Four of Arrows",
+   "arcana": "oracle",
+   "suit": "wands",
+   "suitName": "Arrows and Staves",
+   "rank": 2,
+   "shortLabel": "8",
+   "image": "cards/wands-04-four.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Four_of_Arrows.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Foundation",
+     "Cooperation",
+     "Stability"
+    ],
+    "keywordsRev": [
+     "Instability",
+     "Isolation",
+     "Tension"
+    ],
+    "upright": "The sticks lean together, forming a little structure around something that can grow. Give your efforts a place to land, and make room to enjoy what you've built.",
+    "reversed": "A foundation that only works when you're exhausted is worth rebuilding.",
+    "context": "Four arrows make an ordered bundle. Italian card suits of this period came from the Mamluk cards of Egypt and Syria, where one suit was polo sticks; Europeans, not knowing polo, turned them into staves. Old forms get new uses. Steady yours."
+   }
+  },
+  {
+   "id": "wands-05-five",
+   "name": "Five of Arrows",
+   "arcana": "oracle",
+   "suit": "wands",
+   "suitName": "Arrows and Staves",
+   "rank": 3,
+   "shortLabel": "9",
+   "image": "cards/wands-05-five.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Five_of_Arrows.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Challenge",
+     "Friction",
+     "Practice"
+    ],
+    "keywordsRev": [
+     "Avoidance",
+     "Conflict",
+     "Overexertion"
+    ],
+    "upright": "There's more going on in this crossing, and the plants squeeze around it. A little friction can sharpen your skills, but you get to decide which challenges deserve your energy.",
+    "reversed": "Not every disagreement needs a winner, and not every obstacle is a challenge to take on.",
+    "context": "Five arrows cross one another. A pip card like this has no scene, only number and pattern, so the reader supplies the story. Five breaks the calm of four: several aims compete for the same air. Which one is yours?"
+   }
+  },
+  {
+   "id": "wands-08-eight",
+   "name": "Eight of Arrows",
+   "arcana": "oracle",
+   "suit": "wands",
+   "suitName": "Arrows and Staves",
+   "rank": 4,
+   "shortLabel": "10",
+   "image": "cards/wands-08-eight.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Eight_of_Arrows.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Speed",
+     "Alignment",
+     "Movement"
+    ],
+    "keywordsRev": [
+     "Overload",
+     "Interruption",
+     "Scattered"
+    ],
+    "upright": "There's a lot of energy here moving along the same diagonal paths. Once your actions line up, progress may feel surprisingly natural.",
+    "reversed": "If everything is happening at once, slow down enough to notice where you're going.",
+    "context": "Eight arrows fill the card in a woven pattern. Each was painted by hand, with patient repetition, for a game played by people who had time and money. Speed comes from practice. Line things up, and they can fly together."
+   }
+  },
+  {
+   "id": "wands-09-nine",
+   "name": "Nine of Arrows",
+   "arcana": "oracle",
+   "suit": "wands",
+   "suitName": "Arrows and Staves",
+   "rank": 5,
+   "shortLabel": "11",
+   "image": "cards/wands-09-nine.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Nine_of_Arrows.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Resilience",
+     "Focus",
+     "Discernment"
+    ],
+    "keywordsRev": [
+     "Weariness",
+     "Rigidity",
+     "Hypervigilance"
+    ],
+    "upright": "Even in this busy weave, one line remains distinct. Keep what matters in view without assuming that maintaining it means fighting every day.",
+    "reversed": "You can protect your energy by resting, too.",
+    "context": "Nine arrows stand crowded, one short of a full ten. In card play the high pips carried weight in their suit. You are near the end of a long effort. Hold your position, and notice what has already stuck."
+   }
+  },
+  {
+   "id": "wands-11-damsel",
+   "name": "Damsel of Staves",
+   "arcana": "oracle",
+   "suit": "wands",
+   "suitName": "Arrows and Staves",
+   "rank": 6,
+   "shortLabel": "12",
+   "image": "cards/wands-11-damsel.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Damsel_of_Staves.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Learning",
+     "Possibility"
+    ],
+    "keywordsRev": [
+     "Inexperience",
+     "Distraction",
+     "Hesitation"
+    ],
+    "upright": "The Page has a large living club in hand but hasn't gone anywhere yet. Explore that new interest without demanding mastery before you've even begun.",
+    "reversed": "Curiosity is useful, but collecting possibilities isn't quite the same as exploring one.",
+    "context": "A young woman holds a long staff beside her. This deck is unusual: each suit had six court cards, with a female rider and a damsel matching the knight and the knave. Her presence widens who gets to take the field. A fresh energy is asking for room. Give it something to do."
+   }
+  },
+  {
+   "id": "wands-11-page",
+   "name": "Knave of Staves",
+   "arcana": "oracle",
+   "suit": "wands",
+   "suitName": "Arrows and Staves",
+   "rank": 7,
+   "shortLabel": "13",
+   "image": "cards/wands-11-page.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Knave_of_Staves.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Learning",
+     "Possibility"
+    ],
+    "keywordsRev": [
+     "Inexperience",
+     "Distraction",
+     "Hesitation"
+    ],
+    "upright": "The Page has a large living club in hand but hasn't gone anywhere yet. Explore that new interest without demanding mastery before you've even begun.",
+    "reversed": "Curiosity is useful, but collecting possibilities isn't quite the same as exploring one.",
+    "context": "A youth on foot holds the staff, ready to run an errand or join a march. Young men often entered court life this way. Eagerness is the gift here. Take the small task seriously; it is how trust is built."
+   }
+  },
+  {
+   "id": "wands-12-horsewoman",
+   "name": "Horsewoman of Staves",
+   "arcana": "oracle",
+   "suit": "wands",
+   "suitName": "Arrows and Staves",
+   "rank": 8,
+   "shortLabel": "14",
+   "image": "cards/wands-12-horsewoman.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Horsewoman_of_Staves.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Adventure",
+     "Drive",
+     "Courage"
+    ],
+    "keywordsRev": [
+     "Impulsiveness",
+     "Scattering",
+     "Impatience"
+    ],
+    "upright": "A horse and a hefty branch make quite the pair: the means to move and the energy to do something. Where would you take them if you weren't in a rush to prove yourself?",
+    "reversed": "An exciting direction isn't automatically a good one; give your enthusiasm a little guidance.",
+    "context": "A woman on horseback carries the staff. This deck is unusual: each suit had six court cards, with a female rider and a damsel matching the knight and the knave. She is energy already in motion. Ride toward what excites you, and keep a hand on the reins."
+   }
+  },
+  {
+   "id": "cups-01-ace",
+   "name": "Ace of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 1,
+   "shortLabel": "15",
+   "image": "cards/cups-01-ace.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Ace_of_Cups.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Openness",
+     "Renewal",
+     "Connection",
+     "Abundance"
+    ],
+    "keywordsRev": [
+     "Withdrawal",
+     "Overwhelm",
+     "Depletion",
+     "Guardedness"
+    ],
+    "upright": "This cup looks grand enough to hold an entire world of feeling. Consider what you have the emotional space to welcome, whether that's affection, creative energy or a deeper connection with yourself. You decide what deserves a place in your cup.",
+    "reversed": "Before pouring your energy into something else, check how much you have left for yourself. An empty cup isn't a failure; it's an invitation to replenish.",
+    "context": "The single cup here is a tall, ornate fountain-like vessel, the kind of showpiece a noble table displayed. Cups stand for what is shared by drinking: welcome, love, faith. Something is filling up. Let yourself receive the first pour."
+   }
+  },
+  {
+   "id": "cups-04-four",
+   "name": "Four of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 2,
+   "shortLabel": "16",
+   "image": "cards/cups-04-four.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Four_of_Cups.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Stability",
+     "Reflection",
+     "Contentment",
+     "Rest"
+    ],
+    "keywordsRev": [
+     "Stagnation",
+     "Restlessness",
+     "Apathy",
+     "Avoidance"
+    ],
+    "upright": "Four cups occupy separate corners around a shared center, suggesting emotional stability without crowding. You don't need to manufacture excitement just because things are quiet. Take a moment to appreciate what already supports you.",
+    "reversed": "Comfort can become a hiding place when nothing is allowed to change. Ask yourself whether you're genuinely content or simply accustomed to where you are.",
+    "context": "Four cups stand in ordered pairs. At a feast, who was served and in what order mattered a great deal. Everything here is in place, which can feel restful or dull. Are you content, or only seated where you were put?"
+   }
+  },
+  {
+   "id": "cups-05-five",
+   "name": "Five of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 3,
+   "shortLabel": "17",
+   "image": "cards/cups-05-five.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Five_of_Cups.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Adjustment",
+     "Sensitivity",
+     "Discomfort",
+     "Reassessment"
+    ],
+    "keywordsRev": [
+     "Acceptance",
+     "Recovery",
+     "Release",
+     "Perspective"
+    ],
+    "upright": "The fifth cup interrupts the balance established by the four surrounding vessels. Something may be asking for your emotional attention, even if acknowledging it disrupts your usual sense of stability. Give yourself permission to feel it without letting it define everything else.",
+    "reversed": "The cup at the center isn't the only one present. You can acknowledge what has hurt you while making room for the energy and possibilities that remain.",
+    "context": "Five cups: four at the corners and one between. In Renaissance households fine cups were given at weddings and alliances, so a vessel carried a relationship. One sits apart from the set. Which bond needs your attention?"
+   }
+  },
+  {
+   "id": "cups-08-eight",
+   "name": "Eight of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 4,
+   "shortLabel": "18",
+   "image": "cards/cups-08-eight.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Eight_of_Cups.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Exploration",
+     "Transition",
+     "Discernment",
+     "Growth"
+    ],
+    "keywordsRev": [
+     "Resistance",
+     "Attachment",
+     "Inertia",
+     "Uncertainty"
+    ],
+    "upright": "The curling decoration winds through eight cups, connecting separate parts of the composition. Consider which experiences remain meaningful and which have already served their purpose. You can appreciate what you've built while choosing to direct your energy elsewhere.",
+    "reversed": "You may be holding onto a familiar emotional pattern because leaving it feels uncomfortable. There's no need to rush, but be honest about what's keeping you there.",
+    "context": "Eight cups fill the card in rows, a table laid for company. Banquets at Italian courts could run for hours, with music between courses. Plenty of feeling is here; the question is whether it still nourishes or has simply gone on too long."
+   }
+  },
+  {
+   "id": "cups-09-nine",
+   "name": "Nine of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 5,
+   "shortLabel": "19",
+   "image": "cards/cups-09-nine.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Nine_of_Cups.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Satisfaction",
+     "Gratitude",
+     "Pleasure",
+     "Fulfillment"
+    ],
+    "keywordsRev": [
+     "Indulgence",
+     "Dissatisfaction",
+     "Comparison",
+     "Expectations"
+    ],
+    "upright": "Nine cups share this flourishing space, leaving little room for anything else. Take stock of what already brings you pleasure, comfort and emotional fulfillment. You're allowed to enjoy the good stuff without immediately asking what comes next.",
+    "reversed": "Having plenty doesn't guarantee feeling fulfilled. Consider whether you're pursuing something you genuinely want or something you think is supposed to make you happy.",
+    "context": "Nine cups make a nearly full sideboard, the display a proud host would show guests. Later readers came to see the nine of cups as a wish granted. Take in the pleasure honestly, and ask who you would like to toast with."
+   }
+  },
+  {
+   "id": "cups-11-damsel",
+   "name": "Damsel of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 6,
+   "shortLabel": "20",
+   "image": "cards/cups-11-damsel.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Damsel_of_Cups.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Sensitivity",
+     "Playfulness",
+     "Inspiration"
+    ],
+    "keywordsRev": [
+     "Insecurity",
+     "Immaturity",
+     "Hesitation",
+     "Oversensitivity"
+    ],
+    "upright": "The Page directs their attention toward the cup, holding their hat in the other hand. Approach your feelings with that same curiosity rather than assuming you already know what they mean. Follow the little spark of inspiration and see where it takes you.",
+    "reversed": "Being sensitive doesn't mean every feeling needs an immediate response. Give yourself some space to explore what you're experiencing before acting on it.",
+    "context": "A damsel holds a cup with care, as an attendant would at table. She has no twin in the standard tarot. She stands for the first, attentive offering of feeling. Carry it steadily; you do not have to say everything at once."
+   }
+  },
+  {
+   "id": "cups-11-page",
+   "name": "Knave of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 7,
+   "shortLabel": "21",
+   "image": "cards/cups-11-page.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Knave_of_Cups.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Curiosity",
+     "Sensitivity",
+     "Playfulness",
+     "Inspiration"
+    ],
+    "keywordsRev": [
+     "Insecurity",
+     "Immaturity",
+     "Hesitation",
+     "Oversensitivity"
+    ],
+    "upright": "The Page directs their attention toward the cup, holding their hat in the other hand. Approach your feelings with that same curiosity rather than assuming you already know what they mean. Follow the little spark of inspiration and see where it takes you.",
+    "reversed": "Being sensitive doesn't mean every feeling needs an immediate response. Give yourself some space to explore what you're experiencing before acting on it.",
+    "context": "A young man presents a cup, like a page serving at a feast. Boys of good families learned manners and loyalty by serving others. An offer or a message is arriving. Receive it kindly, even if it is shy."
+   }
+  },
+  {
+   "id": "cups-12-knight",
+   "name": "Knight of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 8,
+   "shortLabel": "22",
+   "image": "cards/cups-12-knight.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Knight_of_Cups.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Devotion",
+     "Expression",
+     "Romance",
+     "Movement"
+    ],
+    "keywordsRev": [
+     "Idealization",
+     "Inconsistency",
+     "Impulsiveness",
+     "Disappointment"
+    ],
+    "upright": "The Knight carries their cup forward without setting it aside. Like the card itself, which was made to travel beyond France, this energy encourages movement toward new connections and experiences. Consider how you can turn a sincere feeling into a thoughtful action.",
+    "reversed": "Before galloping off after an exciting feeling, consider where it's actually taking you. Let your actions reflect your intentions rather than the intensity of the moment.",
+    "context": "A mounted knight offers a cup. Courtly love gave riders a language of devotion, shown in tournaments and gifts. He comes with feeling held out in front. Enjoy the gesture, and watch whether actions follow it."
+   }
+  },
+  {
+   "id": "cups-14-king",
+   "name": "King of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 9,
+   "shortLabel": "23",
+   "image": "cards/cups-14-king.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_King_of_Cups.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Composure",
+     "Maturity",
+     "Empathy",
+     "Responsibility"
+    ],
+    "keywordsRev": [
+     "Control",
+     "Detachment",
+     "Repression",
+     "Volatility"
+    ],
+    "upright": "The crowned King holds his cup upright while seated firmly in place. Recognize your feelings without surrendering your ability to choose how you respond. Emotional strength doesn't require you to feel less; it asks you to work with what you feel.",
+    "reversed": "Keeping a steady appearance isn't the same as being emotionally balanced. Make room for honest feelings rather than trying to control or conceal every one of them.",
+    "context": "A crowned man holds a cup, surrounded by members of his court. A ruler's table was where loyalty was made and tested. He governs through welcome. Lead with feeling that is steady enough for others to lean on."
+   }
+  },
+  {
+   "id": "swords-01-ace",
+   "name": "Ace of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 1,
+   "shortLabel": "24",
+   "image": "cards/swords-01-ace.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Ace_of_Spades.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Clarity",
+     "Truth",
+     "Decision"
+    ],
+    "keywordsRev": [
+     "Confusion",
+     "Harshness",
+     "Uncertainty"
+    ],
+    "upright": "That sword reaches right through the crown, putting power and clear direction in the same image. Decide what deserves your attention, and use your words carefully once you've found it.",
+    "reversed": "A sharp insight can still hurt when it's delivered without care.",
+    "context": "A single sword, often wound with a motto or crowned, was a sign of power and judgement in heraldry, the language of family emblems. One clean blade cuts through muddle. Name the truth plainly, and use it with care."
+   }
+  },
+  {
+   "id": "swords-04-four",
+   "name": "Four of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 2,
+   "shortLabel": "25",
+   "image": "cards/swords-04-four.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Four_of_Spades.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Rest",
+     "Protection",
+     "Stillness"
+    ],
+    "keywordsRev": [
+     "Restlessness",
+     "Withdrawal",
+     "Overthinking"
+    ],
+    "upright": "The blades make a boundary around a living thing. Give your mind some protected space without feeling obligated to fill it with another problem.",
+    "reversed": "Rest can become avoidance if you never return to the things that matter.",
+    "context": "Four long swords cross in a tidy fan, hilts up. When blades are held in order, nobody is being cut. Italian players counted swords as one of their four suits, alongside cups, coins and staves. Rest the argument, and let your mind go quiet first."
+   }
+  },
+  {
+   "id": "swords-05-five",
+   "name": "Five of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 3,
+   "shortLabel": "26",
+   "image": "cards/swords-05-five.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Five_of_Spades.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Conflict",
+     "Discernment",
+     "Resolve"
+    ],
+    "keywordsRev": [
+     "Hostility",
+     "Regret",
+     "Compromise"
+    ],
+    "upright": "One blade occupies the middle while the others surround it. Before defending your position, consider what is actually at stake and what a fair outcome might look like.",
+    "reversed": "Is it worth being right if everyone leaves feeling diminished?",
+    "context": "Five swords cross, one more than a balanced pair of pairs. The extra blade drives through the middle of the pattern. A conflict has a winner and a cost. Decide whether this is a fight worth its price."
+   }
+  },
+  {
+   "id": "swords-08-eight",
+   "name": "Eight of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 4,
+   "shortLabel": "27",
+   "image": "cards/swords-08-eight.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Eight_of_Swords.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Boundaries",
+     "Awareness",
+     "Perspective"
+    ],
+    "keywordsRev": [
+     "Restriction",
+     "Release",
+     "Fear"
+    ],
+    "upright": "That little flower is surrounded, but it still has its own space. Look at which limits are real and which ones you might be able to rethink.",
+    "reversed": "You don't have to solve every problem at once to start giving yourself a little more room.",
+    "context": "Eight long blades cross into a lattice. These are pip patterns, not scenes, yet the crowding is easy to feel. Thoughts can fence you in the same way. Find the gap between two of them and step through."
+   }
+  },
+  {
+   "id": "swords-09-nine",
+   "name": "Nine of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 5,
+   "shortLabel": "28",
+   "image": "cards/swords-09-nine.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Nine_of_Spades.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Anxiety",
+     "Reflection",
+     "Honesty"
+    ],
+    "keywordsRev": [
+     "Rumination",
+     "Relief",
+     "Perspective"
+    ],
+    "upright": "The central blade sits amid a whole crowd of others, much like one thought surrounded by a dozen worries. Give that thought a name and decide which parts deserve your attention.",
+    "reversed": "You can acknowledge a worry without letting it plan your whole day.",
+    "context": "Nine swords press close together, the suit nearly at its fullest. Milan's armourers were famous across Europe for their steel. A sharp mind is a fine tool until it turns on its owner. Set one worry down before picking up another."
+   }
+  },
+  {
+   "id": "swords-11-damsel",
+   "name": "Damsel of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 6,
+   "shortLabel": "29",
+   "image": "cards/swords-11-damsel.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Damsel_of_Swords.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Inquiry",
+     "Communication",
+     "Alertness"
+    ],
+    "keywordsRev": [
+     "Gossip",
+     "Reactivity",
+     "Uncertainty"
+    ],
+    "upright": "The Page has a sword but also a stance that leaves room to look around. Ask a thoughtful question before drawing your conclusions.",
+    "reversed": "Being quick with words isn't quite the same as understanding what happened.",
+    "context": "A damsel holds a sword upright. Renaissance Italy knew women such as Caterina Sforza of this very family line, who later defended her own fortress. She was born after these cards. Courage can arrive young. Stand your ground with a clear head."
+   }
+  },
+  {
+   "id": "swords-12-horsewoman",
+   "name": "Horsewoman of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 7,
+   "shortLabel": "30",
+   "image": "cards/swords-12-horsewoman.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Horsewoman_of_Swords.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Action",
+     "Directness",
+     "Focus"
+    ],
+    "keywordsRev": [
+     "Haste",
+     "Aggression",
+     "Bluntness"
+    ],
+    "upright": "This Knight has both movement and a blade already raised. If you have something important to say or do, bring intention to your approach instead of charging on instinct.",
+    "reversed": "A rushed conversation can create more work than a brief pause would have.",
+    "context": "A mounted woman raises the sword. Horses and blades were the marks of command, usually painted for men, which makes her striking. She acts on what she has decided. Speak and move directly, without cutting more than you must."
+   }
+  },
+  {
+   "id": "swords-14-king",
+   "name": "King of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 8,
+   "shortLabel": "31",
+   "image": "cards/swords-14-king.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_King_of_Sword.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Judgment",
+     "Integrity",
+     "Authority"
+    ],
+    "keywordsRev": [
+     "Dogmatism",
+     "Manipulation",
+     "Rigidity"
+    ],
+    "upright": "His sword is ready, but he has the capacity to deliberate before using it. Make the best decision you can with the facts you have, while staying willing to learn more.",
+    "reversed": "Check whether your certainty comes from evidence or simply from wanting the last word.",
+    "context": "The king is enthroned with sword in hand. In Italian art a ruler's blade stood for justice as much as war. His judgement affects everyone near him. Decide fairly, say why, and be willing to be held to it."
+   }
+  },
+  {
+   "id": "pentacles-01-ace",
+   "name": "Ace of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 1,
+   "shortLabel": "32",
+   "image": "cards/pentacles-01-ace.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Ace_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Opportunity",
+     "Resources",
+     "Grounding"
+    ],
+    "keywordsRev": [
+     "Scarcity",
+     "Neglect",
+     "Delay"
+    ],
+    "upright": "One large coin has its own space among the leaves. Start with the resource in front of you, whether that's time, money, skill, or a little energy.",
+    "reversed": "An opportunity needs some care and action before it becomes something tangible.",
+    "context": "One great coin fills the card, stamped like real money of the Milanese court, whose rulers put their devices on coins to show authority. A single solid thing is offered. Test its weight, then decide where it goes."
+   }
+  },
+  {
+   "id": "pentacles-04-four",
+   "name": "Four of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 2,
+   "shortLabel": "33",
+   "image": "cards/pentacles-04-four.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Four_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Security",
+     "Stability",
+     "Stewardship"
+    ],
+    "keywordsRev": [
+     "Possessiveness",
+     "Scarcity",
+     "Stagnation"
+    ],
+    "upright": "Four coins make a sturdy arrangement around a shield. Protect your resources and decide what enough looks like, without locking away everything you might enjoy.",
+    "reversed": "Security can become a cage when fear determines what you keep.",
+    "context": "Four coins sit in the corners of the card, stable as the legs of a table. Florence and Milan were banking and trading powers, where coins meant both safety and politics. Keep what you need; notice where guarding turns into gripping."
+   }
+  },
+  {
+   "id": "pentacles-05-five",
+   "name": "Five of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 3,
+   "shortLabel": "34",
+   "image": "cards/pentacles-05-five.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Five_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Support",
+     "Adjustment",
+     "Resourcefulness"
+    ],
+    "keywordsRev": [
+     "Isolation",
+     "Neglect",
+     "Insecurity"
+    ],
+    "upright": "There's something in the middle that both sides can gather around. If you feel stretched, look for the resource or connection that helps bring things back together.",
+    "reversed": "You don't have to pretend everything is fine before accepting help.",
+    "context": "Five coins set four steady points around one in the middle. That extra piece unsettles a neat square. Money and goods can be rearranged by one new demand. What has moved to the centre, and does it deserve the place?"
+   }
+  },
+  {
+   "id": "pentacles-08-eight",
+   "name": "Eight of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 4,
+   "shortLabel": "35",
+   "image": "cards/pentacles-08-eight.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Eight_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Practice",
+     "Consistency",
+     "Craft"
+    ],
+    "keywordsRev": [
+     "Perfectionism",
+     "Repetition",
+     "Stagnation"
+    ],
+    "upright": "Each coin is a little variation on a repeated pattern. Let doing something consistently be part of the pleasure instead of judging every attempt by the finished result.",
+    "reversed": "Check whether repetition is sharpening your skills or simply keeping you busy.",
+    "context": "Eight coins run in even pairs, each struck to the same pattern. A mint worker repeated one action again and again so that every coin could be trusted. Skill is built the same way. Make the next one well."
+   }
+  },
+  {
+   "id": "pentacles-09-nine",
+   "name": "Nine of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 5,
+   "shortLabel": "36",
+   "image": "cards/pentacles-09-nine.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Nine_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Independence",
+     "Enjoyment",
+     "Achievement"
+    ],
+    "keywordsRev": [
+     "Overwork",
+     "Dependence",
+     "Comparison"
+    ],
+    "upright": "One coin holds its own place within an abundant arrangement. Take a moment to enjoy what you've cultivated and consider which choices helped you get here.",
+    "reversed": "If accomplishment never feels like enough, perhaps it's time to define what enough means for you.",
+    "context": "Nine gold coins crowd a gilded ground. Gold leaf was laid on these cards sheet by sheet and tooled so it caught candlelight. Wealth here is something made with care. Enjoy what you have built, and let it shine a little."
+   }
+  },
+  {
+   "id": "pentacles-11-damsel",
+   "name": "Damsel of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 6,
+   "shortLabel": "37",
+   "image": "cards/pentacles-11-damsel.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Damsel_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Learning",
+     "Opportunity",
+     "Attention"
+    ],
+    "keywordsRev": [
+     "Distraction",
+     "Inexperience",
+     "Neglect"
+    ],
+    "upright": "The Page examines one coin while another waits below. Notice the opportunity you already have as well as the one that's catching your eye.",
+    "reversed": "You may be looking for the next resource before you've explored what is already available.",
+    "context": "A young woman stands holding a great coin. Court life trained girls in managing households and estates, work that was real though seldom celebrated. She studies what is in her hand. Learn the value of a thing before you spend it."
+   }
+  },
+  {
+   "id": "pentacles-12-horsewoman",
+   "name": "Horsewoman of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 7,
+   "shortLabel": "38",
+   "image": "cards/pentacles-12-horsewoman.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Horsewoman_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Steadiness",
+     "Effort",
+     "Commitment"
+    ],
+    "keywordsRev": [
+     "Stubbornness",
+     "Delay",
+     "Routine"
+    ],
+    "upright": "This rider doesn't need to race the other Knights; the coin is the focus of his journey. Make a practical plan and move at a pace you can actually sustain.",
+    "reversed": "Consistency is useful until a routine starts preventing you from trying anything different.",
+    "context": "A woman rides with the sign of coins, a mounted court figure you will not find in later decks. Noblewomen rode to hunt and to travel between estates. She moves resources where they are needed. Take practical care on the road."
+   }
+  },
+  {
+   "id": "pentacles-12-knight",
+   "name": "Knight of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 8,
+   "shortLabel": "39",
+   "image": "cards/pentacles-12-knight.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Knight_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Steadiness",
+     "Effort",
+     "Commitment"
+    ],
+    "keywordsRev": [
+     "Stubbornness",
+     "Delay",
+     "Routine"
+    ],
+    "upright": "This rider doesn't need to race the other Knights; the coin is the focus of his journey. Make a practical plan and move at a pace you can actually sustain.",
+    "reversed": "Consistency is useful until a routine starts preventing you from trying anything different.",
+    "context": "A knight rides at an easy pace bearing a coin. Italian states hired condottieri, captains paid by contract, and Francesco Sforza rose from that trade to rule Milan. Steady, paid work can carry you far. Keep your word."
+   }
+  },
+  {
+   "id": "pentacles-13-queen",
+   "name": "Queen of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 9,
+   "shortLabel": "40",
+   "image": "cards/pentacles-13-queen.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_Queen_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Nurture",
+     "Resources",
+     "Comfort"
+    ],
+    "keywordsRev": [
+     "Self-neglect",
+     "Overgiving",
+     "Insecurity"
+    ],
+    "upright": "She gives her attention to the coin in her hand while sitting on a substantial seat. Care for the resources that support your everyday well-being, not just those you give to others.",
+    "reversed": "Your energy is a resource too, and you get to reserve some of it for yourself.",
+    "context": "The queen sits with a coin among her attendants. Bianca Maria Visconti, who married Francesco Sforza, was known for governing capably alongside him. Practical wisdom can be warm. Tend what feeds the household, yourself included."
+   }
+  },
+  {
+   "id": "pentacles-14-king",
+   "name": "King of Coins",
+   "arcana": "oracle",
+   "suit": "pentacles",
+   "suitName": "Coins",
+   "rank": 10,
+   "shortLabel": "41",
+   "image": "cards/pentacles-14-king.webp",
+   "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cary-Yale_Tarot_deck_-_King_of_Coins.jpg",
+   "meaning": {
+    "keywordsUp": [
+     "Stewardship",
+     "Practicality",
+     "Security"
+    ],
+    "keywordsRev": [
+     "Control",
+     "Materialism",
+     "Inflexibility"
+    ],
+    "upright": "The King has his coin close to him and a place to sit with it. Consider how you can use what's available to support a satisfying life rather than collecting it for its own sake.",
+    "reversed": "Don't confuse the amount you possess with the amount of value you bring.",
+    "context": "The king sits richly robed with a coin, attendants near him. The dukes of Milan paid for soldiers, cathedrals and painters; money was how they ruled. Stewardship is his task. Ask what your resources are meant to hold up."
+   }
+  }
+ ]
+}

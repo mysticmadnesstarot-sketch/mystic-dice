@@ -305,6 +305,18 @@ export const DECK_CATALOG = [
     edgeColor: '#8a6a22',
   },
   {
+    id: 'cary-yale',
+    label: 'Cary-Yale Visconti',
+    shortLabel: 'Cary-Yale',
+    subtitle: 'Milan · 1440s · 41 painted cards',
+    fullName: 'Cary-Yale Visconti Tarot',
+    manifestUrl: `${DECKS_ROOT}cary-yale/manifest.json`,
+    baseUrl: `${DECKS_ROOT}cary-yale/`,
+    thumbUrl: `${DECKS_ROOT}cary-yale/back-v1.webp`,
+    aspect: 500 / 960,
+    edgeColor: '#7a5a1c',
+  },
+  {
     id: 'besancon-renault',
     label: 'Besançon Tarot',
     shortLabel: 'Besançon 1820',

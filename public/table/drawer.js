@@ -1,9 +1,9 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=160';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=161';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=12';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=11';
-import { readRecents } from './recents.js?v=11';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=11';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=13';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=12';
+import { readRecents } from './recents.js?v=12';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=12';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 

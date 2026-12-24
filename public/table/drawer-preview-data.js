@@ -383,5 +383,17 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/visconti-sforza/cards/major-21-world.webp",
       "/cards/decks/visconti-sforza/cards/major-13-death.webp"
     ]
+  },
+  "cary-yale": {
+    "label": "Cary-Yale Visconti",
+    "aspect": 0.5208,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/cary-yale/cards/virtue-charity.webp",
+      "/cards/decks/cary-yale/cards/major-07-chariot.webp",
+      "/cards/decks/cary-yale/cards/major-13-death.webp",
+      "/cards/decks/cary-yale/cards/major-20-judgement.webp",
+      "/cards/decks/cary-yale/cards/wands-12-horsewoman.webp"
+    ]
   }
 };
