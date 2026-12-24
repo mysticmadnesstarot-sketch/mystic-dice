@@ -1,287 +1,287 @@
 {
-  "01-saturn": {
-    "context": "Caraglio gives Saturn the scythe and the terrible image of consuming his own child, drawn from the myth of Kronos fearing his successor. Renaissance engravers made classical myths available as collectible prints.",
-    "keywordsUp": [
-      "time",
-      "limits",
-      "cycles"
-    ],
-    "keywordsRev": [
-      "fear",
-      "rigidity",
-      "clinging"
-    ],
-    "upright": "Time changes the things we think we can keep forever. What could you stop gripping so tightly and let grow on its own?",
-    "reversed": "Fear of losing control may be consuming the very thing you want to preserve."
-  },
-  "02-ops": {
-    "context": "Ops was a Roman goddess of abundance, associated with the earth and harvest. The animals surrounding her are part of the engraving's language of plenty.",
-    "keywordsUp": [
-      "nourishment",
-      "abundance",
-      "care"
-    ],
-    "keywordsRev": [
-      "scarcity",
-      "depletion",
-      "hoarding"
-    ],
-    "upright": "Give your energy to what sustains you rather than chasing more for its own sake. Notice what is already growing under your care.",
-    "reversed": "Are you holding back resources out of fear, or giving more than you can replenish?"
-  },
-  "03-jupiter": {
-    "context": "Jupiter's eagle and thunderbolt identify the Roman sky god and king of the gods. The Renaissance image makes his authority unmistakable.",
-    "keywordsUp": [
-      "authority",
-      "vision",
-      "judgment"
-    ],
-    "keywordsRev": [
-      "arrogance",
-      "pressure",
-      "domination"
-    ],
-    "upright": "Step back and look at the bigger picture before acting. Power comes with responsibility, and you decide how to use yours.",
-    "reversed": "Check whether the need to be right is getting in the way of a wise choice."
-  },
-  "04-juno": {
-    "context": "Juno's peacock is a well-established attribute of the Roman goddess of marriage and sovereign dignity. Caraglio presents her from behind, rather than as a seated queen.",
-    "keywordsUp": [
-      "dignity",
-      "loyalty",
-      "partnership"
-    ],
-    "keywordsRev": [
-      "jealousy",
-      "insecurity",
-      "comparison"
-    ],
-    "upright": "You can be devoted to someone without giving away your dignity. What would a partnership look like if it honored both people's needs?",
-    "reversed": "Notice where comparison or expectations are making connection harder."
-  },
-  "05-neptune": {
-    "context": "The trident and sea-horse identify Neptune, Roman god of the sea. The niche gives the print the appearance of a standing classical sculpture.",
-    "keywordsUp": [
-      "depth",
-      "emotion",
-      "movement"
-    ],
-    "keywordsRev": [
-      "turbulence",
-      "denial",
-      "overwhelm"
-    ],
-    "upright": "Feelings have their own tides. Let yourself notice what is moving beneath the surface without letting it decide your next step for you.",
-    "reversed": "Pause before reacting to a strong emotional current."
-  },
-  "06-thetis": {
-    "context": "The sea nymph Thetis is identified by maritime imagery and the vessel she pours. In Greek mythology she is also the mother of Achilles.",
-    "keywordsUp": [
-      "adaptability",
-      "protection",
-      "flowing"
-    ],
-    "keywordsRev": [
-      "overprotection",
-      "resistance",
-      "exhaustion"
-    ],
-    "upright": "Support what you love without trying to shield it from every change. Let your care move where it is genuinely needed.",
-    "reversed": "You may need to loosen a protective grip and allow room for another person's choices."
-  },
-  "07-pluto": {
-    "context": "The bident and Cerberus identify Pluto as ruler of the underworld. Cerberus guarded the entrance to the realm of the dead in classical mythology.",
-    "keywordsUp": [
-      "boundaries",
-      "endings",
-      "depth"
-    ],
-    "keywordsRev": [
-      "avoidance",
-      "attachment",
-      "fear"
-    ],
-    "upright": "Not every part of your life needs to remain open forever. Decide which door is ready to close and what deserves a place in your next chapter.",
-    "reversed": "Consider whether avoiding an ending is keeping you from living fully now."
-  },
-  "08-proserpina": {
-    "context": "Flowers recall Proserpina's connection with the earth and the myth of her return from the underworld. Her story became associated with seasonal renewal.",
-    "keywordsUp": [
-      "return",
-      "renewal",
-      "seasons"
-    ],
-    "keywordsRev": [
-      "impatience",
-      "grief",
-      "stagnation"
-    ],
-    "upright": "Some things return in a different season, not on our preferred schedule. Make room for what is beginning to grow again.",
-    "reversed": "Let yourself acknowledge what has changed instead of demanding the old season return."
-  },
-  "09-mars": {
-    "context": "Sword and shield mark Mars, the Roman god associated with warfare. His imagery also recalls the importance of martial virtue to Roman civic identity.",
-    "keywordsUp": [
-      "courage",
-      "defense",
-      "action"
-    ],
-    "keywordsRev": [
-      "aggression",
-      "conflict",
-      "haste"
-    ],
-    "upright": "Choose what is actually worth standing up for. Direct your energy toward a clear purpose instead of fighting every battle that appears.",
-    "reversed": "Strength can mean stepping away from conflict rather than escalating it."
-  },
-  "10-venus": {
-    "context": "Venus stands on a shell beside Cupid, recalling the classical story of her birth from the sea. Shell imagery became especially familiar in Renaissance art.",
-    "keywordsUp": [
-      "love",
-      "pleasure",
-      "attraction"
-    ],
-    "keywordsRev": [
-      "comparison",
-      "vanity",
-      "longing"
-    ],
-    "upright": "Make space for beauty and affection in ways that feel meaningful to you. What do you genuinely enjoy when no one is judging?",
-    "reversed": "Take care not to confuse being desired with being valued."
-  },
-  "11-apollo": {
-    "context": "Apollo is shown above a radiant chariot, linking the god to solar imagery. Renaissance audiences associated him with light, music and prophetic insight.",
-    "keywordsUp": [
-      "clarity",
-      "creativity",
-      "insight"
-    ],
-    "keywordsRev": [
-      "ego",
-      "burnout",
-      "certainty"
-    ],
-    "upright": "Let light fall on a question you have been avoiding. Choose a creative action that helps you explore what you notice.",
-    "reversed": "Clarity doesn't require you to know absolutely everything before acting."
-  },
-  "12-diana": {
-    "context": "The deer and quiver identify Diana, Roman goddess of the hunt. Her association with wild places and the Moon also became familiar in later art.",
-    "keywordsUp": [
-      "independence",
-      "instinct",
-      "attention"
-    ],
-    "keywordsRev": [
-      "withdrawal",
-      "suspicion",
-      "impatience"
-    ],
-    "upright": "Give yourself space to listen to your instincts without rushing to follow every one. Aim at the thing that truly matters to you.",
-    "reversed": "Notice whether solitude is restoring you or becoming a barrier."
-  },
-  "13-mercury": {
-    "context": "Mercury plays pipes in the engraving, recalling the myth in which he lulls the many-eyed Argus before killing him. He was also the messenger of the gods.",
-    "keywordsUp": [
-      "communication",
-      "cleverness",
-      "exchange"
-    ],
-    "keywordsRev": [
-      "deception",
-      "distraction",
-      "shortcuts"
-    ],
-    "upright": "Your words and wit are tools, so use them thoughtfully. A skillful conversation can open a path that force cannot.",
-    "reversed": "Check whether cleverness is becoming an excuse for avoiding an honest conversation."
-  },
-  "14-ceres": {
-    "context": "Ceres holds a sickle and torch, traditional agricultural and mythological attributes of the Roman goddess of grain and cultivation.",
-    "keywordsUp": [
-      "cultivation",
-      "sustenance",
-      "patience"
-    ],
-    "keywordsRev": [
-      "neglect",
-      "overgiving",
-      "scarcity"
-    ],
-    "upright": "Tend to something that needs consistent attention rather than an instant result. Growth has a rhythm of its own.",
-    "reversed": "Ask whether you're tending to the needs of others while forgetting your own."
-  },
-  "15-hercules": {
-    "context": "The lion skin and club identify Hercules and recall his legendary labors. The skin specifically recalls his defeat of the Nemean lion.",
-    "keywordsUp": [
-      "endurance",
-      "courage",
-      "effort"
-    ],
-    "keywordsRev": [
-      "exhaustion",
-      "pride",
-      "force"
-    ],
-    "upright": "You do not have to prove your strength by taking on every challenge. Which task is worth your energy right now?",
-    "reversed": "Ask for help or rest before pushing beyond your limits."
-  },
-  "16-hebe": {
-    "context": "Hebe was the personification of youth in Greek mythology and the gods' cupbearer. This Renaissance engraving presents her in lively motion.",
-    "keywordsUp": [
-      "vitality",
-      "play",
-      "renewal"
-    ],
-    "keywordsRev": [
-      "restlessness",
-      "nostalgia",
-      "avoidance"
-    ],
-    "upright": "Let yourself be curious and playful without needing to justify it. What would bring a little fresh energy into your day?",
-    "reversed": "You can honor earlier versions of yourself without trying to become them again."
-  },
-  "17-bacchus": {
-    "context": "Grapes and the young satyr identify Bacchus, the Roman name for Dionysus, associated with wine, theater and ecstatic celebration.",
-    "keywordsUp": [
-      "joy",
-      "expression",
-      "release"
-    ],
-    "keywordsRev": [
-      "excess",
-      "escapism",
-      "indulgence"
-    ],
-    "upright": "Let yourself celebrate without turning joy into a performance. What helps you feel genuinely alive and connected?",
-    "reversed": "Notice when pleasure stops replenishing you and starts helping you avoid something."
-  },
-  "18-vulcan": {
-    "context": "The hammer, anvil and tongs identify Vulcan, divine smith of Roman mythology. Renaissance prints readily communicated a figure's identity through the tools of their craft.",
-    "keywordsUp": [
-      "craft",
-      "making",
-      "resourcefulness"
-    ],
-    "keywordsRev": [
-      "frustration",
-      "perfectionism",
-      "haste"
-    ],
-    "upright": "Take an imperfect raw material and work with what it offers. Small deliberate actions can shape an intention into something tangible.",
-    "reversed": "Give the work time to cool rather than forcing another change."
-  },
-  "19-pallas-athena": {
-    "context": "The spear and shield bearing Medusa's head identify Athena, goddess of wisdom and strategic warfare in Greek myth. The Gorgon emblem was also used as a protective image.",
-    "keywordsUp": [
-      "wisdom",
-      "strategy",
-      "discernment"
-    ],
-    "keywordsRev": [
-      "overthinking",
-      "defensiveness",
-      "rigidity"
-    ],
-    "upright": "Take a moment to consider the whole situation before choosing your move. Wisdom is not just knowing how to win, but knowing which battles deserve you.",
-    "reversed": "Check whether analysis is helping you act or keeping you safely undecided."
-  }
+ "01-saturn": {
+  "context": "Told that one of his children would overthrow him, Saturn swallowed each at birth, until his wife Ops handed him a stone in place of Jupiter. Caraglio, an Italian engraver of the 1520s, shows the scythe and the terrible meal. Fear of losing your place can devour what comes next.",
+  "keywordsUp": [
+   "time",
+   "limits",
+   "cycles"
+  ],
+  "keywordsRev": [
+   "fear",
+   "rigidity",
+   "clinging"
+  ],
+  "upright": "Time changes the things we think we can keep forever. What could you stop gripping so tightly and let grow on its own?",
+  "reversed": "Fear of losing control may be consuming the very thing you want to preserve."
+ },
+ "02-ops": {
+  "context": "Ops, a Roman goddess of plenty and the earth, saved her son Jupiter by wrapping a stone in cloth for her husband to swallow. Our word opulence grows from the same root. Abundance sometimes needs a clever guardian.",
+  "keywordsUp": [
+   "nourishment",
+   "abundance",
+   "care"
+  ],
+  "keywordsRev": [
+   "scarcity",
+   "depletion",
+   "hoarding"
+  ],
+  "upright": "Give your energy to what sustains you rather than chasing more for its own sake. Notice what is already growing under your care.",
+  "reversed": "Are you holding back resources out of fear, or giving more than you can replenish?"
+ },
+ "03-jupiter": {
+  "context": "Once grown, Jupiter forced his father to give back the swallowed children, then shared the world with his brothers: sky for himself, sea and underworld for them. His eagle and thunderbolt mark him. Take charge, and divide the work.",
+  "keywordsUp": [
+   "authority",
+   "vision",
+   "judgment"
+  ],
+  "keywordsRev": [
+   "arrogance",
+   "pressure",
+   "domination"
+  ],
+  "upright": "Step back and look at the bigger picture before acting. Power comes with responsibility, and you decide how to use yours.",
+  "reversed": "Check whether the need to be right is getting in the way of a wise choice."
+ },
+ "04-juno": {
+  "context": "Juno set the hundred-eyed Argus to guard a rival. When he was killed, she placed his eyes on the peacock's tail, the bird that marks her here, seen from behind. She guarded marriage fiercely. Notice what you are watching over.",
+  "keywordsUp": [
+   "dignity",
+   "loyalty",
+   "partnership"
+  ],
+  "keywordsRev": [
+   "jealousy",
+   "insecurity",
+   "comparison"
+  ],
+  "upright": "You can be devoted to someone without giving away your dignity. What would a partnership look like if it honored both people's needs?",
+  "reversed": "Notice where comparison or expectations are making connection harder."
+ },
+ "05-neptune": {
+  "context": "Neptune and Minerva both wanted a city, the story goes, so each offered a gift. His trident struck water from rock, hers planted an olive, and the olive won Athens. Great force is not always the most useful offering.",
+  "keywordsUp": [
+   "depth",
+   "emotion",
+   "movement"
+  ],
+  "keywordsRev": [
+   "turbulence",
+   "denial",
+   "overwhelm"
+  ],
+  "upright": "Feelings have their own tides. Let yourself notice what is moving beneath the surface without letting it decide your next step for you.",
+  "reversed": "Pause before reacting to a strong emotional current."
+ },
+ "06-thetis": {
+  "context": "A prophecy said the son of Thetis, a sea nymph, would be greater than his father, so the gods married her to a mortal. Their child was Achilles. Here she pours from a vessel. What you carry may outgrow you.",
+  "keywordsUp": [
+   "adaptability",
+   "protection",
+   "flowing"
+  ],
+  "keywordsRev": [
+   "overprotection",
+   "resistance",
+   "exhaustion"
+  ],
+  "upright": "Support what you love without trying to shield it from every change. Let your care move where it is genuinely needed.",
+  "reversed": "You may need to loosen a protective grip and allow room for another person's choices."
+ },
+ "07-pluto": {
+  "context": "Pluto ruled the dead and also the riches under the ground, so his name was linked with wealth. Cerberus, the three-headed dog, kept the gate, and the bident marks its master. Some treasure is found only by going down.",
+  "keywordsUp": [
+   "boundaries",
+   "endings",
+   "depth"
+  ],
+  "keywordsRev": [
+   "avoidance",
+   "attachment",
+   "fear"
+  ],
+  "upright": "Not every part of your life needs to remain open forever. Decide which door is ready to close and what deserves a place in your next chapter.",
+  "reversed": "Consider whether avoiding an ending is keeping you from living fully now."
+ },
+ "08-proserpina": {
+  "context": "Pluto carried off Proserpina while she gathered flowers. Because she had eaten pomegranate seeds below, she had to spend part of each year there, and spring returns when she does. A season away is not forever.",
+  "keywordsUp": [
+   "return",
+   "renewal",
+   "seasons"
+  ],
+  "keywordsRev": [
+   "impatience",
+   "grief",
+   "stagnation"
+  ],
+  "upright": "Some things return in a different season, not on our preferred schedule. Make room for what is beginning to grow again.",
+  "reversed": "Let yourself acknowledge what has changed instead of demanding the old season return."
+ },
+ "09-mars": {
+  "context": "Romans honored Mars as father of Romulus, their city's founder, and gave him a month, March, when armies set out again. Sword and shield mark him. Courage is best spent defending something you can name.",
+  "keywordsUp": [
+   "courage",
+   "defense",
+   "action"
+  ],
+  "keywordsRev": [
+   "aggression",
+   "conflict",
+   "haste"
+  ],
+  "upright": "Choose what is actually worth standing up for. Direct your energy toward a clear purpose instead of fighting every battle that appears.",
+  "reversed": "Strength can mean stepping away from conflict rather than escalating it."
+ },
+ "10-venus": {
+  "context": "Venus rose from the sea and stepped ashore on a shell, with Cupid beside her here. A prize apple marked for the fairest went to her over two rivals, and the Trojan War followed. Desire has consequences worth weighing.",
+  "keywordsUp": [
+   "love",
+   "pleasure",
+   "attraction"
+  ],
+  "keywordsRev": [
+   "comparison",
+   "vanity",
+   "longing"
+  ],
+  "upright": "Make space for beauty and affection in ways that feel meaningful to you. What do you genuinely enjoy when no one is judging?",
+  "reversed": "Take care not to confuse being desired with being valued."
+ },
+ "11-apollo": {
+  "context": "Apollo drove away a great serpent at Delphi and made it his oracle, where people travelled to ask questions. His chariot and light appear here. The oracle's carved advice was to know yourself. Start there.",
+  "keywordsUp": [
+   "clarity",
+   "creativity",
+   "insight"
+  ],
+  "keywordsRev": [
+   "ego",
+   "burnout",
+   "certainty"
+  ],
+  "upright": "Let light fall on a question you have been avoiding. Choose a creative action that helps you explore what you notice.",
+  "reversed": "Clarity doesn't require you to know absolutely everything before acting."
+ },
+ "12-diana": {
+  "context": "A hunter named Actaeon stumbled on Diana bathing, and she turned him into a stag, chased by his own hounds. Deer and quiver mark her. Some places are private. Keep your boundaries and respect others'.",
+  "keywordsUp": [
+   "independence",
+   "instinct",
+   "attention"
+  ],
+  "keywordsRev": [
+   "withdrawal",
+   "suspicion",
+   "impatience"
+  ],
+  "upright": "Give yourself space to listen to your instincts without rushing to follow every one. Aim at the thing that truly matters to you.",
+  "reversed": "Notice whether solitude is restoring you or becoming a barrier."
+ },
+ "13-mercury": {
+  "context": "To free a captive, Mercury played his pipes until every one of the hundred eyes of Argus closed. Messenger of the gods, he also looked after traders and travellers. A soft approach can get past a hard guard.",
+  "keywordsUp": [
+   "communication",
+   "cleverness",
+   "exchange"
+  ],
+  "keywordsRev": [
+   "deception",
+   "distraction",
+   "shortcuts"
+  ],
+  "upright": "Your words and wit are tools, so use them thoughtfully. A skillful conversation can open a path that force cannot.",
+  "reversed": "Check whether cleverness is becoming an excuse for avoiding an honest conversation."
+ },
+ "14-ceres": {
+  "context": "When her daughter Proserpina vanished, Ceres searched with torches and let the fields go bare until a bargain was struck. Her name gives us the word cereal. Grief can stop all growth, and reunion restarts it.",
+  "keywordsUp": [
+   "cultivation",
+   "sustenance",
+   "patience"
+  ],
+  "keywordsRev": [
+   "neglect",
+   "overgiving",
+   "scarcity"
+  ],
+  "upright": "Tend to something that needs consistent attention rather than an instant result. Growth has a rhythm of its own.",
+  "reversed": "Ask whether you're tending to the needs of others while forgetting your own."
+ },
+ "15-hercules": {
+  "context": "The first labor of Hercules was a lion no weapon could pierce, so he wrestled it with his arms and wore its skin after. Here are pelt and club. When the usual tool fails, change your grip.",
+  "keywordsUp": [
+   "endurance",
+   "courage",
+   "effort"
+  ],
+  "keywordsRev": [
+   "exhaustion",
+   "pride",
+   "force"
+  ],
+  "upright": "You do not have to prove your strength by taking on every challenge. Which task is worth your energy right now?",
+  "reversed": "Ask for help or rest before pushing beyond your limits."
+ },
+ "16-hebe": {
+  "context": "Hebe, youth in person, poured the gods their drink, and later married Hercules when he joined them. The engraver catches her in lively motion. Freshness is something you can serve to others.",
+  "keywordsUp": [
+   "vitality",
+   "play",
+   "renewal"
+  ],
+  "keywordsRev": [
+   "restlessness",
+   "nostalgia",
+   "avoidance"
+  ],
+  "upright": "Let yourself be curious and playful without needing to justify it. What would bring a little fresh energy into your day?",
+  "reversed": "You can honor earlier versions of yourself without trying to become them again."
+ },
+ "17-bacchus": {
+  "context": "Pirates once tried to kidnap Bacchus, and vines climbed their mast while the sailors leapt into the sea as dolphins. Grapes and a young satyr stand by him. Joy does not like to be locked up.",
+  "keywordsUp": [
+   "joy",
+   "expression",
+   "release"
+  ],
+  "keywordsRev": [
+   "excess",
+   "escapism",
+   "indulgence"
+  ],
+  "upright": "Let yourself celebrate without turning joy into a performance. What helps you feel genuinely alive and connected?",
+  "reversed": "Notice when pleasure stops replenishing you and starts helping you avoid something."
+ },
+ "18-vulcan": {
+  "context": "Thrown from Olympus as a child, Vulcan limped, learned the forge and made the finest things the gods owned. Hammer, anvil and tongs name him. Skill can be built exactly where you were cast out.",
+  "keywordsUp": [
+   "craft",
+   "making",
+   "resourcefulness"
+  ],
+  "keywordsRev": [
+   "frustration",
+   "perfectionism",
+   "haste"
+  ],
+  "upright": "Take an imperfect raw material and work with what it offers. Small deliberate actions can shape an intention into something tangible.",
+  "reversed": "Give the work time to cool rather than forcing another change."
+ },
+ "19-pallas-athena": {
+  "context": "Athena sprang fully armed from her father's head. Perseus later gave her the head of Medusa, which she set on her shield, as seen here. She stands for strategy. Think it through, then act.",
+  "keywordsUp": [
+   "wisdom",
+   "strategy",
+   "discernment"
+  ],
+  "keywordsRev": [
+   "overthinking",
+   "defensiveness",
+   "rigidity"
+  ],
+  "upright": "Take a moment to consider the whole situation before choosing your move. Wisdom is not just knowing how to win, but knowing which battles deserve you.",
+  "reversed": "Check whether analysis is helping you act or keeping you safely undecided."
+ }
 }
