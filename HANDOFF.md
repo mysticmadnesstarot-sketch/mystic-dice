@@ -45,4 +45,5 @@
 - 12-24 10:35 (Claude): orrery brass scratches/dust; real zodiac constellation lines in the sky; fan opens from where the deck sits. Next: I Ching coin toss (Matthew asked). Dev only.
 - 12-24 (test only): Draw/Shuffle/Gather act on every deck, deck glow gone, two-finger tap gathers one; big candle back; orrery is a drawer object (not kept after reload) with metal wear that moves with it; drawer sections scroll, Today shows favorites; sky card shows a blurb while closed.
 - 12-24 (test only): personal astrology v1 in the orrery (public/sky/natal.js; shares mmtc-natal-v1 with the chart explorer). Meaning card returns to title+keywords when a held deck's sheet is closed.
-- 12-24 (test only): new deck hokusai-fuji (first landscape cards; setCardSize sizes wide cards by width). Matthew to review names, guide text and back. Next zips: koson, provinces, suikoden, temple, grandville.
+- 12-24 (test only): new deck hokusai-fuji (first landscape cards; setCardSize sizes wide cards by width). Matthew to review names, guide text and back.
+- 2026-12-24 pm (Claude): added koson-animals, hiroshige-provinces, kuniyoshi-heroes (test only; names/stories need review). Sky card follows the centred planet; orrery drawn on the table's frame. Next zips: salome, hevelius, mucha, temple, edo, lambspring, grandville; nielsen/dulac/rackham need pre-1931 date check.
