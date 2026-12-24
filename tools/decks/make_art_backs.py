@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'hofamterspiel-1455': 'back-v4', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3'}
+BACKS = {'hofamterspiel-1455': 'back-v5', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -46,14 +46,28 @@ def courts():
     s += path('M250 500 C292 478 318 440 326 398 C332 352 352 300 410 262 C396 290 392 306 392 318 C410 290 432 276 462 268 C438 292 428 310 424 328 '
               'C440 312 456 306 476 304 C452 322 438 344 432 362 C446 354 458 352 472 354 C448 368 434 388 426 408 C438 404 448 406 458 410 '
               'C434 420 418 438 404 458 C380 502 340 528 290 538 Z', gold)
+    # feather swoops inside the far wing
+    for x, y in ((318, 478), (340, 458), (336, 430), (358, 436), (356, 408), (376, 414), (300, 500)):
+        s += L(f'M{x-10} {y-4} q4 18 24 8', shade, 2.2)
+    for x, y in ((404, 290), (434, 306), (446, 350), (436, 396)):
+        s += L(f'M356 412 Q{(x+356)/2} {(y+412)/2-22} {x} {y}', shade, 1.8)
     # near wing, lower and in front
     s += path('M262 496 C226 462 178 440 112 438 C80 437 54 426 34 402 C38 436 56 458 82 470 C62 472 44 468 28 458 C40 488 66 504 96 508 '
               'C76 516 58 516 42 512 C62 538 92 548 124 544 C108 556 92 560 76 560 C114 582 168 578 208 562 C236 550 262 540 280 530 Z', cream)
+    # and inside the near wing
+    for x, y in ((236, 506), (214, 494), (192, 486), (168, 482), (206, 520), (182, 512), (158, 506), (228, 532)):
+        s += L(f'M{x+10} {y-10} q-4 18 -24 10', gold, 2.4)
+    for x, y in ((52, 420), (50, 462), (62, 508), (98, 558)):
+        s += L(f'M190 512 Q{(x+190)/2} {(y+512)/2-26} {x} {y}', shade, 1.8)
     # fanned tail
     s += path('M262 532 C300 552 340 578 384 590 C366 592 354 596 346 602 C362 612 370 626 374 644 C354 628 336 622 322 620 C330 636 330 652 322 668 '
               'C312 638 292 608 244 558 Z', cream)
     # body
     s += path('M230 470 C250 450 276 452 290 470 C308 492 312 514 304 536 C292 560 262 566 244 548 C224 528 218 494 230 470 Z', cream)
+    # chevrons on the chest
+    for y, xs in ((488, (250, 270)), (503, (240, 260, 280)), (518, (250, 270, 290)), (533, (260, 280))):
+        for x in xs:
+            s += L(f'M{x-5} {y} l5 6 l5 -6', '#9c2f22', 2.4)
     # raptor head in profile, lifted clear of the wings, with a deep hooked beak
     s += path('M236 484 C244 462 236 444 214 436 L208 404 C212 382 232 372 250 376 C274 382 286 402 284 424 C282 442 280 458 290 476 Z', cream)
     s += path('M214 392 C190 386 170 400 168 424 C167 436 172 446 182 454 C181 436 190 428 202 428 C206 434 214 437 222 434 L214 430 C208 418 208 404 214 392 Z', gold)

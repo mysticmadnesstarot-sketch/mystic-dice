@@ -36,7 +36,7 @@ def main(src):
     manifest = dict(schemaVersion=1, id=DID, name='Courtly Household Cards', subtitle='Hofämterspiel · c. 1455 · 48 cards', creator='Unknown, 15th century',
                     description='All 48 cards of the Hofämterspiel: the household of four courts, from fool to king.', cardCount=48,
                     dimensionsMm=dict(width=70, height=97, thickness=.45), edgeColor='#d8c49a', artworkLicense=RIGHTS, credit=CREDIT,
-                    back=dict(image='back-v4.webp', rights='Original MMTC design, not an archival back'),
+                    back=dict(image='back-v5.webp', rights='Original MMTC design, not an archival back'),
                     about=dict(byline='Unknown maker · c. 1455', history=[
                         'The Hofämterspiel, or Courtly Household Cards, is a 48-card set from around 1455. Each of four realms, Germany, France, Hungary and Bohemia, has a king, a queen and ten members of their household, numbered from the fool at I to the steward of the court at X.',
                         'It was made for play, not for divination. The readings here are contemporary reflection prompts built on each figure\'s job at court. The back is an original MMTC design: a hawk lifting from a gloved hand.']),
