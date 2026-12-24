@@ -71,6 +71,14 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   return [...favorites, today, ...library('other'), ...library('tarot'), ...library('oracle')];
 }
 
+// The drawer shows no deck taller than a standard tarot card. A few old decks are far
+// bigger than that; they keep their real size once they are on the table.
+export const SHELF_MAX_MM = 120;
+export function shelfSize({ width, height }) {
+  const k = Math.min(1, SHELF_MAX_MM / height);
+  return { width: width * k, height: height * k };
+}
+
 export function drawerMetrics(width, height, headerHeight = 56, desktop = false) {
   const peek = desktop ? 0 : width < 360 ? 20 : Math.min(60, 26 + Math.round(Math.max(0, width - 430) * .136));
   const pageWidth = width - 2 * peek;
@@ -325,7 +333,7 @@ export class TableDrawerController {
         return label;
       };
       const makeTile = (item, grow = 1) => {
-        const dm = item.dimensionsMm;
+        const dm = shelfSize(item.dimensionsMm);
         const w = Math.round(dm.width * pxPerMm * grow);
         const h = Math.round(dm.height * pxPerMm * grow);
         const tile = document.createElement('div');
@@ -623,8 +631,8 @@ export class TableDrawerController {
     fan.setAttribute('aria-label', `Open ${item.label}`);
     fan.style.setProperty('--card-aspect', data?.aspect || item.dimensionsMm.width / item.dimensionsMm.height);
     // Fanned cards are cut to the size of the deck they came from.
-    fan.style.setProperty('--card-w', Math.round(item.dimensionsMm.width * pxPerMm * SHOWCASE) + 'px');
-    fan.style.setProperty('--card-h', Math.round(item.dimensionsMm.height * pxPerMm * SHOWCASE) + 'px');
+    fan.style.setProperty('--card-w', Math.round(shelfSize(item.dimensionsMm).width * pxPerMm * SHOWCASE) + 'px');
+    fan.style.setProperty('--card-h', Math.round(shelfSize(item.dimensionsMm).height * pxPerMm * SHOWCASE) + 'px');
     for (const src of (data?.faces || []).slice(0, 3)) {
       const img = document.createElement('img');
       img.src = PREVIEW_ASSETS[src] || src;
@@ -643,7 +651,7 @@ export class TableDrawerController {
     // One wide lit slot, the same height as the daily one, holds the deck and its sample cards.
     const slot = document.createElement('div');
     slot.className = 'drawer-featured-slot';
-    slot.style.setProperty('--card-h', Math.round(item.dimensionsMm.height * pxPerMm * SHOWCASE) + 'px');
+    slot.style.setProperty('--card-h', Math.round(shelfSize(item.dimensionsMm).height * pxPerMm * SHOWCASE) + 'px');
     slot.append(tile, fan);
     el.append(slot, name);
     return el;
@@ -656,9 +664,9 @@ export class TableDrawerController {
     card.type = 'button';
     card.className = 'drawer-daycard';
     const shown = pulled ? this.items.find(tool => tool.id === pulled.deck) || item : item;
-    const { width, height } = shown.dimensionsMm;
+    const { width, height } = shelfSize(shown.dimensionsMm);
     // Cut to the same size as the featured deck beside it.
-    const tall = Math.round(item.dimensionsMm.height * pxPerMm * SHOWCASE);
+    const tall = Math.round(shelfSize(item.dimensionsMm).height * pxPerMm * SHOWCASE);
     card.style.setProperty('--card-h', tall + 'px');
     card.style.setProperty('--card-w', Math.round(tall * (DRAWER_PREVIEWS[shown.id]?.aspect || width / height)) + 'px');
     const face = document.createElement('span');
