@@ -17,7 +17,7 @@ def main(src):
     src = pathlib.Path(src)
     meanings = json.loads((ROOT / 'tools/decks/meanings' / f'{DID}-all.json').read_text())
     files = {}
-    for p in src.glob('*.png'):
+    for p in [*src.glob('*.png'), *src.glob('*.jpg')]:
         _, realm, rest = [s.strip() for s in p.stem.replace('-VII', '- VII').split(' -')]
         files[(realm, rest.split()[0])] = p
     (OUT / 'cards').mkdir(parents=True, exist_ok=True)
@@ -31,7 +31,7 @@ def main(src):
             im.save(OUT / 'cards' / f'{cid}.webp', 'WEBP', quality=84)
             cards.append(dict(id=cid, name=f'{name} of {rname}', arcana='oracle', suit=rid, suitName=rname, rank=n,
                               shortLabel={11: 'Q', 12: 'K'}.get(n, key), image=f'cards/{cid}.webp', rights=RIGHTS,
-                              source='https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(p.name.replace(' ', '_')), meaning=data))
+                              source='https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote((p.stem + '.png').replace(' ', '_')), meaning=data))
     assert len(cards) == 48
     manifest = dict(schemaVersion=1, id=DID, name='Courtly Household Cards', subtitle='Hofämterspiel · c. 1455 · 48 cards', creator='Unknown, 15th century',
                     description='All 48 cards of the Hofämterspiel: the household of four courts, from fool to king.', cardCount=48,
