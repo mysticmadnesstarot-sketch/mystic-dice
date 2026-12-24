@@ -312,6 +312,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/blake-job/cards/bj-15.webp"
     ]
   },
+  "hiroshige-provinces": {
+    "label": "Famous Places · Hiroshige",
+    "aspect": 0.6667,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/hiroshige-provinces/cards/hp-01.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-06.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-20.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-29.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-38.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

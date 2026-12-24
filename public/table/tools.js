@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=131';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=132';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -239,6 +239,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 80, height: 102, depth: 11 },
     thumbUrl: '/cards/decks/blake-job/back-v1.webp',
     edgeColor: '#2a2622',
+    shopId: null,
+  },
+  {
+    id: 'hiroshige-provinces',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Famous Places',
+    shortLabel: 'Places 1856',
+    subtitle: 'Oracle · 1853–1856',
+    dimensionsMm: { width: 70, height: 105, depth: 17 },
+    thumbUrl: '/cards/decks/hiroshige-provinces/back-v1.webp',
+    edgeColor: '#244a6b',
     shopId: null,
   },
   {

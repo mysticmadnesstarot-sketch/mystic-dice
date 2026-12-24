@@ -60,6 +60,7 @@ export const BLURBS = {
   'haeckel-forms': 'Ernst Haeckel’s plates of jellyfish, reefs, glassy plankton and mosses, published between 1899 and 1904.',
   'splendor-solis': 'Alchemy painted in gold borders: kings, queens, seven glass flasks and a red sun, from a 16th-century manuscript.',
   'blake-job': 'William Blake’s late engravings follow one man through loss, argument and a voice from the whirlwind.',
+  'hiroshige-provinces': 'Hiroshige’s famous places, each with the legend, poem or pilgrimage it is known for.',
   'koson-animals': 'Koson’s animals and birds, each with the story Japan tells about it.',
   'hokusai-fuji': 'Hokusai’s views of Mount Fuji, with people working, traveling and resting beneath it.',
   'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',

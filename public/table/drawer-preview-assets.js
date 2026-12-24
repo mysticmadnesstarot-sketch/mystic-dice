@@ -112,5 +112,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/hokusai-fuji/cards/fj-01.webp": "/table/previews/hokusai-fuji/fj-01.d72fd9b5efe04ff2.webp",
   "/cards/decks/koson-animals/cards/ko-09.webp": "/table/previews/koson-animals/ko-09.8dda97f833cc587e.webp",
   "/cards/decks/koson-animals/cards/ko-35.webp": "/table/previews/koson-animals/ko-35.890c868ce97b7e17.webp",
-  "/cards/decks/koson-animals/cards/ko-01.webp": "/table/previews/koson-animals/ko-01.49790e673e29cb5d.webp"
+  "/cards/decks/koson-animals/cards/ko-01.webp": "/table/previews/koson-animals/ko-01.49790e673e29cb5d.webp",
+  "/cards/decks/hiroshige-provinces/cards/hp-20.webp": "/table/previews/hiroshige-provinces/hp-20.14c7286ec6d07c51.webp",
+  "/cards/decks/hiroshige-provinces/cards/hp-38.webp": "/table/previews/hiroshige-provinces/hp-38.edb2f6ad93befc3d.webp",
+  "/cards/decks/hiroshige-provinces/cards/hp-01.webp": "/table/previews/hiroshige-provinces/hp-01.8e0b8c8ce8715501.webp"
 };

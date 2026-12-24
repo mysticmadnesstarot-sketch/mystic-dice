@@ -233,6 +233,18 @@ export const DECK_CATALOG = [
     edgeColor: '#2a2622',
   },
   {
+    id: 'hiroshige-provinces',
+    label: 'Famous Places',
+    shortLabel: 'Places 1856',
+    subtitle: 'Hiroshige · 1853–1856 · 44 prints · oracle',
+    fullName: 'Famous Places of the Provinces (Utagawa Hiroshige)',
+    manifestUrl: `${DECKS_ROOT}hiroshige-provinces/manifest.json`,
+    baseUrl: `${DECKS_ROOT}hiroshige-provinces/`,
+    thumbUrl: `${DECKS_ROOT}hiroshige-provinces/back-v1.webp`,
+    aspect: 500 / 750,
+    edgeColor: '#244a6b',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

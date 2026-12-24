@@ -33,6 +33,15 @@ DECKS = {
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
+    'hiroshige-provinces': dict(
+        name='Famous Places', subtitle='Hiroshige · 1853–1856', creator='Utagawa Hiroshige',
+        description='An oracle of journeys and places from Hiroshige’s views of Japan’s old provinces.', size=(500, 750), mm=(70, 105), edge='#244a6b',
+        suits={'sea': 'Sea and Shore', 'mountain': 'Mountain', 'river': 'River and Falls', 'shrine': 'Shrine and Story', 'work': 'Work and Festival'},
+        rights='Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.',
+        credit='Utagawa Hiroshige, Famous Places in the Sixty-odd Provinces, 1853-1856. Public domain, via Wikimedia Commons.',
+        byline='Utagawa Hiroshige · 1853–1856',
+        history=['Between 1853 and 1856 Hiroshige designed a view for each of Japan’s old provinces. Few people could visit them all, so prints like these let readers travel from home, often working from guidebooks and others’ sketches.',
+                 'In Japan a famous place, or meisho, carries poems, legends and pilgrimages with it. When used for divination, ask what kind of place you are in now: a crossing, a shelter, a climb or a festival.']),
     'koson-animals': dict(
         name='Koson’s Creatures', subtitle='Ohara Koson · early 1900s', creator='Ohara Koson',
         description='An oracle of animals, birds and seasons from Koson’s woodblock prints.', size=(360, 690), mm=(62, 118), edge='#3d4650',

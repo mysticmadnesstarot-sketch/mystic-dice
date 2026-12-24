@@ -1,0 +1,1171 @@
+{
+ "schemaVersion": 1,
+ "id": "hiroshige-provinces",
+ "name": "Famous Places",
+ "subtitle": "Hiroshige · 1853–1856 · 44 cards",
+ "creator": "Utagawa Hiroshige",
+ "description": "An oracle of journeys and places from Hiroshige’s views of Japan’s old provinces.",
+ "cardCount": 44,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 105,
+  "thickness": 0.5
+ },
+ "edgeColor": "#244a6b",
+ "artworkLicense": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+ "credit": "Utagawa Hiroshige, Famous Places in the Sixty-odd Provinces, 1853-1856. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Utagawa Hiroshige · 1853–1856",
+  "history": [
+   "Between 1853 and 1856 Hiroshige designed a view for each of Japan’s old provinces. Few people could visit them all, so prints like these let readers travel from home, often working from guidebooks and others’ sketches.",
+   "In Japan a famous place, or meisho, carries poems, legends and pilgrimages with it. When used for divination, ask what kind of place you are in now: a crossing, a shelter, a climb or a festival."
+  ]
+ },
+ "cards": [
+  {
+   "id": "hp-01",
+   "name": "The Naruto Whirlpools",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/hp-01.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Awa,_Naruto_Whirlpools,_ca_1855.jpg",
+   "meaning": {
+    "context": "The tides squeeze through the narrow strait between Awa and Awaji and spin into whirlpools, strongest around the new and full moon. Boatmen survived by knowing the hour.",
+    "keywordsUp": [
+     "power",
+     "timing",
+     "pull"
+    ],
+    "keywordsRev": [
+     "turmoil",
+     "being drawn in"
+    ],
+    "upright": "Great force is moving. Cross when the tide favors you.",
+    "reversed": "Do not row into the spin to prove you can."
+   }
+  },
+  {
+   "id": "hp-02",
+   "name": "Know No Parents",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/hp-02.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Echigo_Province,_Oyashirazu_(5765347899).jpg",
+   "meaning": {
+    "context": "This stretch of cliff coast is called Oyashirazu, “not knowing parents”: travelers ran between waves with no chance to look back even for family. Old stories remember those the sea took.",
+    "keywordsUp": [
+     "focus",
+     "passage",
+     "nerve"
+    ],
+    "keywordsRev": [
+     "recklessness",
+     "leaving others behind"
+    ],
+    "upright": "Some passages take all your attention. Watch the wave, then go.",
+    "reversed": "Look back for the one who cannot keep your pace."
+   }
+  },
+  {
+   "id": "hp-03",
+   "name": "The Road in the Sea",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/hp-03.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Chikuzen_Province,_Hakozaki,_Umi_no_Nakamichi_(5765897534).jpg",
+   "meaning": {
+    "context": "Umi no Nakamichi, the middle road of the sea, is a long sandbar off Hakata. Nearby Hakozaki shrine grew up facing the water that brought both trade and Mongol invasion fleets.",
+    "keywordsUp": [
+     "connection",
+     "defense",
+     "crossing"
+    ],
+    "keywordsRev": [
+     "exposure",
+     "thin support"
+    ],
+    "upright": "A narrow way links two solid places. Take it.",
+    "reversed": "What protects you is thinner than it looks. Shore it up."
+   }
+  },
+  {
+   "id": "hp-04",
+   "name": "Ninety-Nine Ri Beach",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/hp-04.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kazusa_Yazashi-ga-ura_tsumei-%E5%85%AD%E5%8D%81%E4%BD%99%E5%B7%9E%E5%90%8D%E6%89%80%E5%9B%B3%E4%BC%9A_%E4%B8%8A%E7%B7%8F_%E7%9F%A2%E3%81%95%E3%81%97%E3%81%8B%E6%B5%A6_%E9%80%9A%E5%90%8D%E4%B9%9D%E5%8D%81%E4%B9%9D%E9%87%8C-Yasashi_Beach,_known_as_Kuj%C5%ABkuri,_Kazusa_Province,_from_the_series_Views_of_Famous_Places_in_the_Sixty-Odd_Provinces_MET_DP122161.jpg",
+   "meaning": {
+    "context": "Kujukuri, ninety-nine ri, is the long Pacific beach of Kazusa, where whole villages once hauled seine nets for sardines. The dried fish fertilized cotton fields far away.",
+    "keywordsUp": [
+     "shared labor",
+     "abundance",
+     "reach"
+    ],
+    "keywordsRev": [
+     "endless effort",
+     "scattering"
+    ],
+    "upright": "Pull together and the net comes in full.",
+    "reversed": "The beach is longer than one person can cover."
+   }
+  },
+  {
+   "id": "hp-05",
+   "name": "Cranes at Waka Bay",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/hp-05.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kii_Province,_Waka_no_ura_(5765348381).jpg",
+   "meaning": {
+    "context": "An ancient poem by Yamabe no Akahito tells of the tide filling Waka Bay, the flats vanishing and cranes calling as they fly to the reeds. The place has been a poets’ goal ever since.",
+    "keywordsUp": [
+     "poetry",
+     "tides",
+     "moving on"
+    ],
+    "keywordsRev": [
+     "loss of footing",
+     "nostalgia"
+    ],
+    "upright": "When your ground floods, fly to the reeds. Move gracefully.",
+    "reversed": "Yesterday’s shoreline will not come back by waiting."
+   }
+  },
+  {
+   "id": "hp-06",
+   "name": "Takashi Beach",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/hp-06.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Izumi_Province,_Takashi_Beach_(5765346463).jpg",
+   "meaning": {
+    "context": "Takashi beach in Izumi appears in the Hundred Poets collection, where a woman declines a flirt: she will not let his famous waves soak her sleeves. Wet sleeves meant tears.",
+    "keywordsUp": [
+     "wit",
+     "caution",
+     "self-respect"
+    ],
+    "keywordsRev": [
+     "guardedness",
+     "missed warmth"
+    ],
+    "upright": "Charm is arriving. You may admire it from dry sand.",
+    "reversed": "Not every approach is a trick."
+   }
+  },
+  {
+   "id": "hp-07",
+   "name": "The Pines of Maiko",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/hp-07.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Maiko_Beach,_Harima_Province,_from_the_series_Views_of_Famous_Places_in_the_Sixty-Odd_Provinces_(IA_mma_maiko_beach_harima_province_from_the_series_views_of_famous_places_in_the_53780).jpg",
+   "meaning": {
+    "context": "Maiko means dancing girl, and the twisting pines on this Harima beach were said to sway like dancers. It faces Awaji across a busy strait.",
+    "keywordsUp": [
+     "grace",
+     "resilience",
+     "beauty in bending"
+    ],
+    "keywordsRev": [
+     "twisting yourself",
+     "strain"
+    ],
+    "upright": "The wind has shaped you into something worth seeing.",
+    "reversed": "You have bent to every gust. Which way do you lean?"
+   }
+  },
+  {
+   "id": "hp-08",
+   "name": "The Sword Rocks",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/hp-08.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Satsuma_Province,_Bo_Bay,_the_Two-Sword_Rocks_LACMA_M.2007.152.31.jpg",
+   "meaning": {
+    "context": "At Bo Bay in Satsuma two tall rocks stand like a pair of swords. Bo was an old port for ships bound to China, so these were a last and first sight of home.",
+    "keywordsUp": [
+     "threshold",
+     "landmarks",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "standoff",
+     "rigidity"
+    ],
+    "upright": "Choose a landmark and steer by it.",
+    "reversed": "Two hard points and no give. Sail around."
+   }
+  },
+  {
+   "id": "hp-09",
+   "name": "The Harbor at Nagasaki",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/hp-09.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_63_Hizen.jpg",
+   "meaning": {
+    "context": "For over two centuries, while Japan tightly limited foreign contact, Nagasaki was where Chinese and Dutch ships were allowed to trade. News of the wider world came in here.",
+    "keywordsUp": [
+     "openings",
+     "exchange",
+     "news"
+    ],
+    "keywordsRev": [
+     "suspicion",
+     "closed doors"
+    ],
+    "upright": "A new idea is in harbor. Go and meet it.",
+    "reversed": "Your one window has narrowed. Let some air in."
+   }
+  },
+  {
+   "id": "hp-10",
+   "name": "The Island Rainbow",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/hp-10.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_69_Tsushima.jpg",
+   "meaning": {
+    "context": "Tsushima lies between Japan and Korea, and for centuries its lords handled the diplomacy and trade between the two. It was a bridge made of people.",
+    "keywordsUp": [
+     "bridges",
+     "diplomacy",
+     "promise"
+    ],
+    "keywordsRev": [
+     "caught between",
+     "distant hopes"
+    ],
+    "upright": "You can be the link between two shores.",
+    "reversed": "Serving both sides has left you nowhere to stand."
+   }
+  },
+  {
+   "id": "hp-11",
+   "name": "The Waterfall Rocks",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "Sea and Shore",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/hp-11.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_33_Noto.jpg",
+   "meaning": {
+    "context": "Noto is a rugged peninsula reaching into the Sea of Japan, where waves carve arches and falls drop straight to the shore. Its people still make salt by hand from seawater.",
+    "keywordsUp": [
+     "erosion",
+     "patience",
+     "shaping"
+    ],
+    "keywordsRev": [
+     "wearing down",
+     "exposure"
+    ],
+    "upright": "Slow steady work is opening a way through.",
+    "reversed": "Something is being worn thin. Give it cover."
+   }
+  },
+  {
+   "id": "hp-12",
+   "name": "Haruna in Snow",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "Mountain",
+   "rank": 1,
+   "shortLabel": "12",
+   "image": "cards/hp-12.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:26_Kozuke.jpg",
+   "meaning": {
+    "context": "Mount Haruna is one of three great mountains of Kozuke, with an old shrine tucked among strange rocks. Villagers far away sent representatives to pray there for rain.",
+    "keywordsUp": [
+     "stillness",
+     "prayer",
+     "shelter"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "frozen plans"
+    ],
+    "upright": "Quiet has settled. Ask for what your field will need.",
+    "reversed": "Plans are snowed in. Wait for the thaw, then move."
+   }
+  },
+  {
+   "id": "hp-13",
+   "name": "Planting under Daisen",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "Mountain",
+   "rank": 2,
+   "shortLabel": "13",
+   "image": "cards/hp-13.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hoki_Province,_Ono,_Distant_View_of_Mount_Daisen_(5759400410).jpg",
+   "meaning": {
+    "context": "Mount Daisen was held so sacred that for centuries ordinary people could not climb it. Its foot hosted a great ox and horse market, and rice planting came with songs.",
+    "keywordsUp": [
+     "steady work",
+     "blessing",
+     "rain"
+    ],
+    "keywordsRev": [
+     "drudgery",
+     "soggy progress"
+    ],
+    "upright": "Plant now, rain and all. Work goes easier with a song.",
+    "reversed": "You are too bent over to see what you are growing."
+   }
+  },
+  {
+   "id": "hp-14",
+   "name": "A Moon in Every Paddy",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "Mountain",
+   "rank": 3,
+   "shortLabel": "14",
+   "image": "cards/hp-14.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Shinano_Province,_The_Moon_Reflected_in_the_Sarashina_Paddy-fields,_Mount_Kyodai_(5765891918).jpg",
+   "meaning": {
+    "context": "At Sarashina the moon is said to appear in each small terraced field, a sight called tagoto no tsuki. It is also near Obasute, linked to the legend of an old mother carried up the mountain and brought home again.",
+    "keywordsUp": [
+     "many views",
+     "reflection",
+     "tenderness"
+    ],
+    "keywordsRev": [
+     "fragmented focus",
+     "guilt"
+    ],
+    "upright": "Each small plot holds the whole light. Tend yours.",
+    "reversed": "Do not set down what still has wisdom to give."
+   }
+  },
+  {
+   "id": "hp-15",
+   "name": "The Fire Island",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "Mountain",
+   "rank": 4,
+   "shortLabel": "15",
+   "image": "cards/hp-15.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_66_Osumi.jpg",
+   "meaning": {
+    "context": "Sakurajima was an island volcano in Kagoshima Bay until a great eruption in 1914 joined it to Osumi with lava. It still sends up ash.",
+    "keywordsUp": [
+     "latent power",
+     "change",
+     "living with risk"
+    ],
+    "keywordsRev": [
+     "eruption",
+     "fallout"
+    ],
+    "upright": "Something dormant is alive. Respect it and build wisely.",
+    "reversed": "Pressure needs a vent before it chooses one."
+   }
+  },
+  {
+   "id": "hp-16",
+   "name": "Elephant Head Mountain",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "Mountain",
+   "rank": 5,
+   "shortLabel": "16",
+   "image": "cards/hp-16.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sanuki_Province,_Distant_View_of_Mount_Zozu_(5765892320).jpg",
+   "meaning": {
+    "context": "Zozu, elephant head, is named for its shape and is home to Konpira shrine, protector of sailors. Pilgrims came from across Japan, some sending a dog with a pouch in their place.",
+    "keywordsUp": [
+     "pilgrimage",
+     "protection",
+     "proxy"
+    ],
+    "keywordsRev": [
+     "a long climb",
+     "delegating too much"
+    ],
+    "upright": "Make the journey toward what keeps you safe. Help is allowed.",
+    "reversed": "Some steps cannot be sent on another’s behalf."
+   }
+  },
+  {
+   "id": "hp-17",
+   "name": "Man Mountain at Hirakata",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "Mountain",
+   "rank": 6,
+   "shortLabel": "17",
+   "image": "cards/hp-17.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kawachi_Province,_Mount_Otoko_in_Hirakata_(5765347007).jpg",
+   "meaning": {
+    "context": "Mount Otoko looks across the Yodo River, the water road between Kyoto and Osaka. Passing boats at Hirakata were famous for food sellers who shouted rudely at their customers.",
+    "keywordsUp": [
+     "trade",
+     "banter",
+     "flow"
+    ],
+    "keywordsRev": [
+     "rough words",
+     "hustle"
+    ],
+    "upright": "Plain talk and a warm bowl go a long way.",
+    "reversed": "The sharp tongue may cost you the sale."
+   }
+  },
+  {
+   "id": "hp-18",
+   "name": "The Five Hundred Arhats",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "Mountain",
+   "rank": 7,
+   "shortLabel": "18",
+   "image": "cards/hp-18.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_61_Buzen.jpg",
+   "meaning": {
+    "context": "At Rakan Temple, carved rakan, disciples of the Buddha, sit in caves on a steep crag. Visitors often find one whose face resembles someone they miss.",
+    "keywordsUp": [
+     "devotion",
+     "memory",
+     "many faces"
+    ],
+    "keywordsRev": [
+     "comparison",
+     "a steep path"
+    ],
+    "upright": "Look for the face that teaches you. There are many.",
+    "reversed": "You are measuring yourself against five hundred others."
+   }
+  },
+  {
+   "id": "hp-19",
+   "name": "Teahouses on Mount Asama",
+   "arcana": "oracle",
+   "suit": "mountain",
+   "suitName": "Mountain",
+   "rank": 8,
+   "shortLabel": "19",
+   "image": "cards/hp-19.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ise_Province,_Mount_Asama,_Teahouses_on_the_Mountain_Pass_(5765347747).jpg",
+   "meaning": {
+    "context": "Pilgrims to the great shrine at Ise often climbed Mount Asama too, and a popular song said a visit to Ise without it was only half done. Teahouses waited at the pass.",
+    "keywordsUp": [
+     "completion",
+     "rest",
+     "the wider view"
+    ],
+    "keywordsRev": [
+     "stopping halfway"
+    ],
+    "upright": "Take the extra climb. The view finishes the story.",
+    "reversed": "Do not call it done while the pass is still ahead."
+   }
+  },
+  {
+   "id": "hp-20",
+   "name": "The Basket Ferry",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Falls",
+   "rank": 1,
+   "shortLabel": "20",
+   "image": "cards/hp-20.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hida_Kagowatashi_Hiroshige.jpg",
+   "meaning": {
+    "context": "In the deep gorges of Hida, travelers crossed in a basket hung from a rope, hauling themselves hand over hand. There was no room for a bridge.",
+    "keywordsUp": [
+     "trust",
+     "ingenuity",
+     "crossing"
+    ],
+    "keywordsRev": [
+     "dangling",
+     "hesitation halfway"
+    ],
+    "upright": "There is a way over, even if it looks odd. Hold the rope.",
+    "reversed": "Stopping midway is the hardest place to rest."
+   }
+  },
+  {
+   "id": "hp-21",
+   "name": "The Monkey Bridge",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Falls",
+   "rank": 2,
+   "shortLabel": "21",
+   "image": "cards/hp-21.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_13_Kai.jpg",
+   "meaning": {
+    "context": "Saruhashi in Kai is built from layers of beams jutting out from each cliff. Legend says the builder got the idea from monkeys linking their bodies to cross.",
+    "keywordsUp": [
+     "clever support",
+     "linking",
+     "design"
+    ],
+    "keywordsRev": [
+     "weak joints",
+     "copying blindly"
+    ],
+    "upright": "Build out from both sides, one layer on another.",
+    "reversed": "Check what each beam is resting on."
+   }
+  },
+  {
+   "id": "hp-22",
+   "name": "The Waterfall of Sake",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Falls",
+   "rank": 3,
+   "shortLabel": "22",
+   "image": "cards/hp-22.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_23_Mino.jpg",
+   "meaning": {
+    "context": "A tale tells of a poor, devoted son who found that Yoro Falls ran with sake for his ailing father. An empress visited and renamed her era Yoro, “care for the aged”.",
+    "keywordsUp": [
+     "devotion rewarded",
+     "refreshment",
+     "care"
+    ],
+    "keywordsRev": [
+     "too good to be true",
+     "indulgence"
+    ],
+    "upright": "Care given faithfully can find an unexpected spring.",
+    "reversed": "Sweet relief is not the same as a cure."
+   }
+  },
+  {
+   "id": "hp-23",
+   "name": "Behind the Falls",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Falls",
+   "rank": 4,
+   "shortLabel": "23",
+   "image": "cards/hp-23.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_27_Shimotsuke.jpg",
+   "meaning": {
+    "context": "Urami Falls near Nikko means “seen from behind”, since a path let you stand inside the curtain of water. The poet Basho wrote of retreating there.",
+    "keywordsUp": [
+     "another angle",
+     "retreat",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "hiding",
+     "a blurred view"
+    ],
+    "upright": "Step behind the noise and look from the other side.",
+    "reversed": "Come out before you forget the way."
+   }
+  },
+  {
+   "id": "hp-24",
+   "name": "The Boat Bridge",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Falls",
+   "rank": 5,
+   "shortLabel": "24",
+   "image": "cards/hp-24.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Etchu_Province,_Toyama,_Pontoon_(5765895158).jpg",
+   "meaning": {
+    "context": "At Toyama the river was too fierce for fixed piers, so dozens of boats were chained side by side and planked over. It could give with a flood.",
+    "keywordsUp": [
+     "many hands",
+     "flexibility",
+     "passage"
+    ],
+    "keywordsRev": [
+     "a broken link",
+     "wobbling"
+    ],
+    "upright": "Line up small supports and walk across.",
+    "reversed": "One loose boat moves the whole bridge. Find it."
+   }
+  },
+  {
+   "id": "hp-25",
+   "name": "The Brocade Bridge",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Falls",
+   "rank": 6,
+   "shortLabel": "25",
+   "image": "cards/hp-25.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Suo_Province,_Iwakuni,_Kintai_Bridge_(5765346543).jpg",
+   "meaning": {
+    "context": "Iwakuni’s Kintai Bridge leaps the river in five wooden arches set on stone piers, built after floods washed earlier bridges away. Its name suggests a brocade sash.",
+    "keywordsUp": [
+     "craft",
+     "lasting design",
+     "rebuilding"
+    ],
+    "keywordsRev": [
+     "over-engineering",
+     "upkeep"
+    ],
+    "upright": "Learn from what washed away and build it better.",
+    "reversed": "Even a fine bridge needs its boards replaced."
+   }
+  },
+  {
+   "id": "hp-26",
+   "name": "The Weir",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Falls",
+   "rank": 7,
+   "shortLabel": "26",
+   "image": "cards/hp-26.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Chikugo_Province,_The_Currents_Around_the_Weir_(5765346825).jpg",
+   "meaning": {
+    "context": "On the Chikugo, the largest river of Kyushu, farmers built weirs to lift water into their fields. Boats and rafts had to find the gap.",
+    "keywordsUp": [
+     "harnessing",
+     "direction",
+     "supply"
+    ],
+    "keywordsRev": [
+     "blockage",
+     "forcing the flow"
+    ],
+    "upright": "Guide the current where it can feed something.",
+    "reversed": "What you hold back is piling up."
+   }
+  },
+  {
+   "id": "hp-27",
+   "name": "The Maple River",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Falls",
+   "rank": 8,
+   "shortLabel": "27",
+   "image": "cards/hp-27.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_02_Yamato.jpg",
+   "meaning": {
+    "context": "The Tatsuta River is so tied to autumn that a famous poem says even the gods never saw it dyed so red. Tatsutahime is the goddess of autumn.",
+    "keywordsUp": [
+     "beauty",
+     "season",
+     "color"
+    ],
+    "keywordsRev": [
+     "passing glory",
+     "sentiment"
+    ],
+    "upright": "Let this season show its full color.",
+    "reversed": "The leaves are floating on. Let them."
+   }
+  },
+  {
+   "id": "hp-28",
+   "name": "Snow on the Sumida",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Falls",
+   "rank": 9,
+   "shortLabel": "28",
+   "image": "cards/hp-28.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_16_Musashi.jpg",
+   "meaning": {
+    "context": "Edo residents took boats on the Sumida to view blossoms, moon and snow. A much older tale has a homesick traveler here asking the capital birds for news of his love.",
+    "keywordsUp": [
+     "appreciation",
+     "longing",
+     "hush"
+    ],
+    "keywordsRev": [
+     "homesickness",
+     "coldness"
+    ],
+    "upright": "Go out and see the quiet version of your city.",
+    "reversed": "Missing somewhere else is hiding what is here."
+   }
+  },
+  {
+   "id": "hp-29",
+   "name": "Where the Gods Gather",
+   "arcana": "oracle",
+   "suit": "shrine",
+   "suitName": "Shrine and Story",
+   "rank": 1,
+   "shortLabel": "29",
+   "image": "cards/hp-29.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_42_Izumo.jpg",
+   "meaning": {
+    "context": "In the tenth lunar month the gods of Japan are said to gather at Izumo, so it is called the godless month elsewhere and the month with gods here. They discuss who will be matched with whom.",
+    "keywordsUp": [
+     "en",
+     "fated ties",
+     "gathering"
+    ],
+    "keywordsRev": [
+     "missed connection",
+     "absence"
+    ],
+    "upright": "A meaningful tie is being arranged. Show up.",
+    "reversed": "Do not force a match that will not take."
+   }
+  },
+  {
+   "id": "hp-30",
+   "name": "The Floating Gate",
+   "arcana": "oracle",
+   "suit": "shrine",
+   "suitName": "Shrine and Story",
+   "rank": 2,
+   "shortLabel": "30",
+   "image": "cards/hp-30.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_50_Aki.jpg",
+   "meaning": {
+    "context": "The island of Itsukushima was so sacred that its shrine was built over the tide, and the great red gate seems to float. Births and burials were long avoided there.",
+    "keywordsUp": [
+     "sacred threshold",
+     "tides",
+     "reverence"
+    ],
+    "keywordsRev": [
+     "unsteadiness",
+     "rules that bind"
+    ],
+    "upright": "Approach with care. Timing changes what you can touch.",
+    "reversed": "When the tide is out, see what really holds it up."
+   }
+  },
+  {
+   "id": "hp-31",
+   "name": "The Gate at Yuga",
+   "arcana": "oracle",
+   "suit": "shrine",
+   "suitName": "Shrine and Story",
+   "rank": 3,
+   "shortLabel": "31",
+   "image": "cards/hp-31.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bizen_Province,_Tanokuchi_Coast,_Yugasan_torii_(5765891374).jpg",
+   "meaning": {
+    "context": "Yuga shrine was popular with pilgrims who also visited Konpira across the water, since going to only one was said to bring half the blessing. Its gate greets boats.",
+    "keywordsUp": [
+     "pairs",
+     "welcome",
+     "safe passage"
+    ],
+    "keywordsRev": [
+     "half measures"
+    ],
+    "upright": "Finish both sides of the round.",
+    "reversed": "You have done half and hoped for the whole."
+   }
+  },
+  {
+   "id": "hp-32",
+   "name": "The Fire on the Water",
+   "arcana": "oracle",
+   "suit": "shrine",
+   "suitName": "Shrine and Story",
+   "rank": 4,
+   "shortLabel": "32",
+   "image": "cards/hp-32.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_44_Oki.jpg",
+   "meaning": {
+    "context": "Sailors off the Oki islands prayed to Takuhi, “burning fire”, shrine in a storm, and told of a sacred flame that appeared to guide them to harbor.",
+    "keywordsUp": [
+     "guidance",
+     "hope",
+     "rescue"
+    ],
+    "keywordsRev": [
+     "panic",
+     "lost bearings"
+    ],
+    "upright": "Ask for a light, then steer for the one you see.",
+    "reversed": "Flailing in the dark drifts you farther."
+   }
+  },
+  {
+   "id": "hp-33",
+   "name": "The Kashima Stone",
+   "arcana": "oracle",
+   "suit": "shrine",
+   "suitName": "Shrine and Story",
+   "rank": 5,
+   "shortLabel": "33",
+   "image": "cards/hp-33.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_21_Hitachi.jpg",
+   "meaning": {
+    "context": "Kashima shrine honors a warrior god who is said to hold down a giant catfish with a stone, so it cannot shake the earth. Catfish prints spread after the Edo quake of 1855.",
+    "keywordsUp": [
+     "holding steady",
+     "containment",
+     "strength"
+    ],
+    "keywordsRev": [
+     "a shake-up",
+     "suppression"
+    ],
+    "upright": "Keep a firm hand on what would upend things.",
+    "reversed": "What is pinned is still wriggling. Deal with it."
+   }
+  },
+  {
+   "id": "hp-34",
+   "name": "The Feather Robe",
+   "arcana": "oracle",
+   "suit": "shrine",
+   "suitName": "Shrine and Story",
+   "rank": 6,
+   "shortLabel": "34",
+   "image": "cards/hp-34.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Suruga_Province,_Miho_Pine_Grove_(5765894044).jpg",
+   "meaning": {
+    "context": "At Miho a fisherman found a heavenly maiden’s feather robe on a pine. He returned it, and she danced for him before rising past Mount Fuji, a story played on the Noh stage.",
+    "keywordsUp": [
+     "grace",
+     "honesty",
+     "returning what is not yours"
+    ],
+    "keywordsRev": [
+     "keeping",
+     "broken trust"
+    ],
+    "upright": "Give it back freely and something lovely follows.",
+    "reversed": "Holding on would ground what was meant to fly."
+   }
+  },
+  {
+   "id": "hp-35",
+   "name": "The Bridge of Heaven",
+   "arcana": "oracle",
+   "suit": "shrine",
+   "suitName": "Shrine and Story",
+   "rank": 7,
+   "shortLabel": "35",
+   "image": "cards/hp-35.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Tango_Province,_Ama_no_Hashidate_(5765349381).jpg",
+   "meaning": {
+    "context": "Amanohashidate is a pine-covered sandbar counted among Japan’s Three Views. Visitors turn and look between their legs so it seems to hang in the sky like a stair to heaven.",
+    "keywordsUp": [
+     "new angle",
+     "wonder",
+     "link"
+    ],
+    "keywordsRev": [
+     "illusion",
+     "upside down"
+    ],
+    "upright": "Turn it upside down. It may look like a way up.",
+    "reversed": "A lovely illusion is still sand. Walk it carefully."
+   }
+  },
+  {
+   "id": "hp-36",
+   "name": "The Pine Grove at Kehi",
+   "arcana": "oracle",
+   "suit": "shrine",
+   "suitName": "Shrine and Story",
+   "rank": 8,
+   "shortLabel": "36",
+   "image": "cards/hp-36.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Echizen_Province,_Tsuruga,_Kehi_Pine_Grove_(5765889926).jpg",
+   "meaning": {
+    "context": "Legend says Kehi pine grove appeared in a single night to frighten off an invading fleet, with white herons massed in the branches like banners.",
+    "keywordsUp": [
+     "sudden protection",
+     "unity"
+    ],
+    "keywordsRev": [
+     "bluffing",
+     "false alarm"
+    ],
+    "upright": "Help can stand up overnight.",
+    "reversed": "A show of strength may be only that."
+   }
+  },
+  {
+   "id": "hp-37",
+   "name": "The Year-End Fair",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work and Festival",
+   "rank": 1,
+   "shortLabel": "37",
+   "image": "cards/hp-37.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edo,_Asakusa_Fair_(5765347941).jpg",
+   "meaning": {
+    "context": "Asakusa’s temple held a great market at the close of the year, where people bought New Year decorations and lucky battledores. Haggling ended with rhythmic clapping.",
+    "keywordsUp": [
+     "preparation",
+     "bustle",
+     "fresh start"
+    ],
+    "keywordsRev": [
+     "crowding",
+     "overspending"
+    ],
+    "upright": "Clear the old year and gather what the new one needs.",
+    "reversed": "Buying more will not settle unfinished business."
+   }
+  },
+  {
+   "id": "hp-38",
+   "name": "The Gold Mine",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work and Festival",
+   "rank": 2,
+   "shortLabel": "38",
+   "image": "cards/hp-38.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hiroshige,_Gold_mine_in_Sado_province,_1853.jpg",
+   "meaning": {
+    "context": "Sado’s mines supplied much of the shogun’s gold. The work was brutal, and many diggers were sent there against their will.",
+    "keywordsUp": [
+     "value",
+     "digging deep",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "exploitation",
+     "costly gain"
+    ],
+    "upright": "What you want is down there. Dig with your eyes open.",
+    "reversed": "Ask who is paying for the shine."
+   }
+  },
+  {
+   "id": "hp-39",
+   "name": "The Bonito Boats",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work and Festival",
+   "rank": 3,
+   "shortLabel": "39",
+   "image": "cards/hp-39.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Tosa_Province,_Bonito_Fishing_at_Sea_(5765897714).jpg",
+   "meaning": {
+    "context": "Tosa fishers took bonito one by one with pole and line. The season’s first bonito was so prized that Edo people were said to pawn things to taste it.",
+    "keywordsUp": [
+     "quick skill",
+     "first fruits",
+     "teamwork"
+    ],
+    "keywordsRev": [
+     "frenzy",
+     "paying too much"
+    ],
+    "upright": "The run is on. Be ready and quick.",
+    "reversed": "First is not worth any price."
+   }
+  },
+  {
+   "id": "hp-40",
+   "name": "The Lantern Boats",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work and Festival",
+   "rank": 4,
+   "shortLabel": "40",
+   "image": "cards/hp-40.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_09_Owari.jpg",
+   "meaning": {
+    "context": "Tsushima shrine in Owari holds a summer river festival where boats carry great mounds of lanterns, one for each day of the year. The rite asks protection from illness.",
+    "keywordsUp": [
+     "celebration",
+     "community",
+     "light"
+    ],
+    "keywordsRev": [
+     "spectacle",
+     "strain to perform"
+    ],
+    "upright": "Light yours and set out with the others.",
+    "reversed": "Keep the meaning, not only the display."
+   }
+  },
+  {
+   "id": "hp-41",
+   "name": "Five-Color Beach",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work and Festival",
+   "rank": 5,
+   "shortLabel": "41",
+   "image": "cards/hp-41.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_54_Awaji.jpg",
+   "meaning": {
+    "context": "Awaji’s Goshiki beach is named for its many colored pebbles. In myth Awaji is the first island born to the creator gods Izanagi and Izanami.",
+    "keywordsUp": [
+     "beginnings",
+     "small treasures",
+     "variety"
+    ],
+    "keywordsRev": [
+     "picking over",
+     "imperfect starts"
+    ],
+    "upright": "Start small. The first piece need not be the grandest.",
+    "reversed": "A rough first try is still a beginning."
+   }
+  },
+  {
+   "id": "hp-42",
+   "name": "The Strait of Shimonoseki",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work and Festival",
+   "rank": 6,
+   "shortLabel": "42",
+   "image": "cards/hp-42.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Nagato_Province,_Shimonoseki_(5765341811).jpg",
+   "meaning": {
+    "context": "In 1185 the Taira clan met its end in a sea battle at Dan-no-ura in this strait. A local story says crabs with faces on their shells carry the fallen warriors.",
+    "keywordsUp": [
+     "turning tides",
+     "endings",
+     "memory"
+    ],
+    "keywordsRev": [
+     "old defeats",
+     "pride"
+    ],
+    "upright": "The tide of a long contest is turning.",
+    "reversed": "Stop refighting a battle that is over."
+   }
+  },
+  {
+   "id": "hp-43",
+   "name": "The Snowbound Island",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work and Festival",
+   "rank": 7,
+   "shortLabel": "43",
+   "image": "cards/hp-43.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Iki_Province,_Shisa_(5765343819).jpg",
+   "meaning": {
+    "context": "Iki, a small island on the sea road to the continent, has seen envoys, traders and invaders pass. Islanders lived by both fields and boats.",
+    "keywordsUp": [
+     "self-reliance",
+     "quiet",
+     "waystation"
+    ],
+    "keywordsRev": [
+     "cut off",
+     "long winter"
+    ],
+    "upright": "Rest at the waystation. You have what you need.",
+    "reversed": "Send word. Being snowed in is not being forgotten."
+   }
+  },
+  {
+   "id": "hp-44",
+   "name": "The Cliff Temple",
+   "arcana": "oracle",
+   "suit": "work",
+   "suitName": "Work and Festival",
+   "rank": 8,
+   "shortLabel": "44",
+   "image": "cards/hp-44.webp",
+   "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kannondo,_Abuto,_Bingo_Province,_from_the_series_Views_of_Famous_Places_in_the_Sixty-Odd_Provinces_(IA_mma_kannondo_abuto_bingo_province_from_the_series_views_of_famous_places_in_t_53784).jpg",
+   "meaning": {
+    "context": "At Abuto a small hall to Kannon, bodhisattva of compassion, stands on a sheer rock over the water. People pray there for safe childbirth and safe voyages.",
+    "keywordsUp": [
+     "compassion",
+     "safekeeping",
+     "vantage"
+    ],
+    "keywordsRev": [
+     "precarious perch",
+     "worry"
+    ],
+    "upright": "Ask for safe passage for someone you love.",
+    "reversed": "Worry alone cannot keep them safe. Do the practical thing too."
+   }
+  }
+ ]
+}
