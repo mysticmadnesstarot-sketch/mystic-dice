@@ -103,5 +103,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/cary-yale/cards/virtue-charity.webp": "/table/previews/cary-yale/virtue-charity.1727f4986fe04893.webp",
   "/cards/decks/iching/cards/hex-29.webp": "/table/previews/iching/hex-29.1a454eb7c34181f6.webp",
   "/cards/decks/iching/cards/hex-64.webp": "/table/previews/iching/hex-64.4fb746b7b5dbad75.webp",
-  "/cards/decks/iching/cards/hex-01.webp": "/table/previews/iching/hex-01.151d06d088e0d7ba.webp"
+  "/cards/decks/iching/cards/hex-01.webp": "/table/previews/iching/hex-01.151d06d088e0d7ba.webp",
+  "/cards/decks/urania-mirror/cards/leo.webp": "/table/previews/urania-mirror/leo.5e1121266022ed90.webp",
+  "/cards/decks/urania-mirror/cards/pegasus.webp": "/table/previews/urania-mirror/pegasus.8e285541f9c66c0a.webp",
+  "/cards/decks/urania-mirror/cards/andromeda.webp": "/table/previews/urania-mirror/andromeda.1944b18d1e31313f.webp"
 };

@@ -407,5 +407,17 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/iching/cards/hex-30.webp",
       "/cards/decks/iching/cards/hex-64.webp"
     ]
+  },
+  "urania-mirror": {
+    "label": "Urania’s Mirror",
+    "aspect": 0.6667,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/urania-mirror/cards/andromeda.webp",
+      "/cards/decks/urania-mirror/cards/aries.webp",
+      "/cards/decks/urania-mirror/cards/leo.webp",
+      "/cards/decks/urania-mirror/cards/orion.webp",
+      "/cards/decks/urania-mirror/cards/pegasus.webp"
+    ]
   }
 };

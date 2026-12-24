@@ -1,0 +1,611 @@
+[
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Gloria Frederici, Andromeda, and Triangula.png",
+  "id": "andromeda",
+  "name": "Andromeda",
+  "suit": "major",
+  "meaning": {
+   "context": "Queen Cassiopeia boasted of her beauty, and her daughter Andromeda was chained to a sea rock to pay for it, until Perseus freed her. This plate also crowns her neighbor with a star group honoring Frederick the Great, later dropped from maps.",
+   "keywordsUp": [
+    "release",
+    "rescue",
+    "dignity"
+   ],
+   "keywordsRev": [
+    "bound",
+    "blame",
+    "waiting"
+   ],
+   "upright": "A tie that was never yours to carry can come off. Accept the help.",
+   "reversed": "Check whose boast you are paying for."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Aquarius, Piscis Australis & Ballon Aerostatique.jpg",
+  "id": "aquarius",
+  "name": "Aquarius",
+  "suit": "major",
+  "meaning": {
+   "context": "Greek tellers said this water carrier was Ganymede, a shepherd boy lifted by Zeus's eagle to pour for the gods. Below him floats a hot-air balloon, a new marvel that astronomers briefly placed in the sky.",
+   "keywordsUp": [
+    "pouring",
+    "service",
+    "ideas"
+   ],
+   "keywordsRev": [
+    "drought",
+    "detachment",
+    "spills"
+   ],
+   "upright": "Share what you carry. Fresh thinking is welcome.",
+   "reversed": "You may be giving from an empty jar."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Delphinus, Sagitta, Aquila, and Antinous.png",
+  "id": "aquila",
+  "name": "Aquila and Delphinus",
+  "suit": "major",
+  "meaning": {
+   "context": "The eagle carried thunderbolts for Zeus, and the dolphin was honored for finding the sea nymph Amphitrite when she hid from Poseidon. Antinous, a youth mourned by the emperor Hadrian, flies with the eagle here.",
+   "keywordsUp": [
+    "messenger",
+    "loyalty",
+    "rise"
+   ],
+   "keywordsRev": [
+    "errand",
+    "grief",
+    "overreach"
+   ],
+   "upright": "Carry the message faithfully and take the high view.",
+   "reversed": "Ask whose errand you are on."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Aries and Musca Borealis.png",
+  "id": "aries",
+  "name": "Aries",
+  "suit": "major",
+  "meaning": {
+   "context": "A golden ram flew two children away from a cruel stepmother. The boy reached safety, and the ram's fleece became the prize Jason later sailed to win. A small fly buzzes above, once its own constellation.",
+   "keywordsUp": [
+    "beginning",
+    "courage",
+    "escape"
+   ],
+   "keywordsRev": [
+    "rashness",
+    "fall",
+    "impatience"
+   ],
+   "upright": "Make the first leap, and hold on tight.",
+   "reversed": "Slow down before you lose your grip."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Auriga.png",
+  "id": "auriga",
+  "name": "Auriga",
+  "suit": "major",
+  "meaning": {
+   "context": "The charioteer holds a she-goat and her kids. Its bright star Capella means little goat, linked in myth with the goat that nursed the infant Zeus. A driver who minds small animals is an odd, gentle sight.",
+   "keywordsUp": [
+    "steering",
+    "care",
+    "skill"
+   ],
+   "keywordsRev": [
+    "loose reins",
+    "burden",
+    "distraction"
+   ],
+   "upright": "Take the reins, and look after what rides with you.",
+   "reversed": "You cannot drive well with your arms this full."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Bootes, Canes Venatici, Coma Berenices, and Quadrans Muralis.jpg",
+  "id": "bootes",
+  "name": "Boötes",
+  "suit": "major",
+  "meaning": {
+   "context": "The herdsman drives the Great Bear around the pole with his hunting dogs. Above the dogs sits a lock of hair: Queen Berenice cut hers as an offering for her husband's safe return, and an astronomer said it rose to the sky.",
+   "keywordsUp": [
+    "tending",
+    "devotion",
+    "pursuit"
+   ],
+   "keywordsRev": [
+    "circling",
+    "sacrifice",
+    "restless"
+   ],
+   "upright": "Keep steady watch and keep your promises.",
+   "reversed": "You may be chasing something that only goes round."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Camelopardalis, Tarandus and Custos Messium.png",
+  "id": "camelopardalis",
+  "name": "Camelopardalis",
+  "suit": "major",
+  "meaning": {
+   "context": "A faint patch of sky became a giraffe on maps of the 1600s; the old name means camel-leopard. Beside it stand a reindeer and a harvest keeper, inventions that astronomers have since retired.",
+   "keywordsUp": [
+    "reach",
+    "novelty",
+    "patience"
+   ],
+   "keywordsRev": [
+    "awkward",
+    "invented",
+    "overlooked"
+   ],
+   "upright": "Look higher and name the thing nobody else has noticed.",
+   "reversed": "A clever label is not the same as something real."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Cancer.png",
+  "id": "cancer",
+  "name": "Cancer",
+  "suit": "major",
+  "meaning": {
+   "context": "While Hercules fought the Hydra, Hera sent a crab to pinch his foot. It was crushed at once, and she honored it with a place in the sky anyway. Loyalty counted, even in a losing part.",
+   "keywordsUp": [
+    "protection",
+    "home",
+    "loyalty"
+   ],
+   "keywordsRev": [
+    "shell",
+    "clinging",
+    "nipping"
+   ],
+   "upright": "Defend what you love. Small efforts are seen.",
+   "reversed": "Retreating and pinching will not settle it."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Canis Major, Lepus, Columba Noachi & Cela Sculptoris.jpg",
+  "id": "canis-major",
+  "name": "Canis Major and Lepus",
+  "suit": "major",
+  "meaning": {
+   "context": "The great dog, home of Sirius, the brightest night star, leaps after a hare. Egyptians watched for Sirius to reappear before dawn around the time of the Nile flood. Here too flies Noah's dove.",
+   "keywordsUp": [
+    "devotion",
+    "alertness",
+    "timing"
+   ],
+   "keywordsRev": [
+    "chasing",
+    "fright",
+    "heat"
+   ],
+   "upright": "Watch for your signal, then move.",
+   "reversed": "Not everything that runs needs chasing."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Capricornus.png",
+  "id": "capricornus",
+  "name": "Capricornus",
+  "suit": "major",
+  "meaning": {
+   "context": "A goat with a fish's tail: one tale says the god Pan leapt into a river to flee the monster Typhon, and changed only halfway. The creature goes back to Mesopotamia, where it belonged to a god of waters.",
+   "keywordsUp": [
+    "ambition",
+    "adapting",
+    "endurance"
+   ],
+   "keywordsRev": [
+    "split",
+    "coldness",
+    "slog"
+   ],
+   "upright": "Use both your climbing and your swimming.",
+   "reversed": "You are half in one plan and half in another."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Cassiopeia (image right side up).png",
+  "id": "cassiopeia",
+  "name": "Cassiopeia",
+  "suit": "major",
+  "meaning": {
+   "context": "The vain queen sits in her chair, combing her hair. Because she circles the pole, she spends part of each night upside down, which storytellers took as her lesson. Her five bright stars make an easy W.",
+   "keywordsUp": [
+    "self-regard",
+    "beauty",
+    "presence"
+   ],
+   "keywordsRev": [
+    "vanity",
+    "boasting",
+    "tumble"
+   ],
+   "upright": "Enjoy your own worth, without comparing it.",
+   "reversed": "What you brag about may tip you over."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Cepheus.png",
+  "id": "cepheus",
+  "name": "Cepheus",
+  "suit": "major",
+  "meaning": {
+   "context": "Andromeda's father, a king, was told only his daughter's sacrifice would save the land, and agreed. He sits crowned among the stars near the family he nearly lost.",
+   "keywordsUp": [
+    "authority",
+    "duty",
+    "counsel"
+   ],
+   "keywordsRev": [
+    "compromise",
+    "weakness",
+    "regret"
+   ],
+   "upright": "Lead, and weigh who bears the cost of your decision.",
+   "reversed": "Do not hand someone else the price of peace."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Draco and Ursa Minor.png",
+  "id": "draco",
+  "name": "Draco and Ursa Minor",
+  "suit": "major",
+  "meaning": {
+   "context": "A dragon coils around the Little Bear, whose tail holds the pole star. In one story Draco guarded golden apples until Hercules came. About five thousand years ago a star in the dragon was the pole star.",
+   "keywordsUp": [
+    "guarding",
+    "constancy",
+    "north"
+   ],
+   "keywordsRev": [
+    "hoarding",
+    "coils",
+    "lost bearing"
+   ],
+   "upright": "Find the still point and circle it patiently.",
+   "reversed": "Guarding too tightly can tie you in knots."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Gemini.png",
+  "id": "gemini",
+  "name": "Gemini",
+  "suit": "major",
+  "meaning": {
+   "context": "Castor was mortal and Pollux was not. When Castor died, his brother asked to share his immortality, and the two took turns below and above. Sailors counted on the Twins in storms.",
+   "keywordsUp": [
+    "partnership",
+    "sharing",
+    "dialogue"
+   ],
+   "keywordsRev": [
+    "imbalance",
+    "doubling",
+    "distance"
+   ],
+   "upright": "Share your strength with your other half.",
+   "reversed": "Two voices are pulling. Hear both."
+  }
+ },
+ {
+  "title": "File:Sidney Hall - Urania's Mirror - Hercules and Corona Borealis.png",
+  "id": "hercules",
+  "name": "Hercules",
+  "suit": "major",
+  "meaning": {
+   "context": "The hero kneels, club in hand, with the Northern Crown nearby. Greek star writers first called the figure simply the Kneeler, a man at hard labor with no name. Heroism can begin on one knee.",
+   "keywordsUp": [
+    "effort",
+    "strength",
+    "labor"
+   ],
+   "keywordsRev": [
+    "strain",
+    "pride",
+    "exhaustion"
+   ],
+   "upright": "Do the next labor. Kneeling is not giving up.",
+   "reversed": "Muscle alone will not do this one."
+  }
+ },
+ {
+  "title": "File:HydraUrania.jpg",
+  "id": "hydra",
+  "name": "Hydra, Corvus and Crater",
+  "suit": "major",
+  "meaning": {
+   "context": "A crow sent by Apollo to fetch water dawdled for ripe figs, then blamed a water snake. Apollo set crow, cup and snake in the sky, with the cup forever just out of the bird's reach.",
+   "keywordsUp": [
+    "honesty",
+    "consequence",
+    "length"
+   ],
+   "keywordsRev": [
+    "excuses",
+    "delay",
+    "temptation"
+   ],
+   "upright": "Own the delay and tell it straight.",
+   "reversed": "The blame you are passing will stay in view."
+  }
+ },
+ {
+  "title": "File:Lacerta, Cygnus, Lyra, Vulpecula and Anser.jpg",
+  "id": "cygnus",
+  "name": "Cygnus and Lyra",
+  "suit": "major",
+  "meaning": {
+   "context": "The swan flies beside the lyre of Orpheus, whose music could charm animals and even the lord of the dead. He lost his wife by looking back too soon. A lizard, fox and goose share the plate.",
+   "keywordsUp": [
+    "music",
+    "grace",
+    "devotion"
+   ],
+   "keywordsRev": [
+    "looking back",
+    "longing",
+    "doubt"
+   ],
+   "upright": "Let what you make speak for you.",
+   "reversed": "Keep walking. Looking back may undo it."
+  }
+ },
+ {
+  "title": "File:Leourania.jpg",
+  "id": "leo",
+  "name": "Leo",
+  "suit": "major",
+  "meaning": {
+   "context": "Hercules' first labor was the Nemean lion, whose hide no weapon could pierce. Its bright star Regulus means little king. A smaller lion, added in the 1600s, walks above.",
+   "keywordsUp": [
+    "courage",
+    "heart",
+    "command"
+   ],
+   "keywordsRev": [
+    "pride",
+    "roar",
+    "bluster"
+   ],
+   "upright": "Stand in your own light, generously.",
+   "reversed": "A loud roar may be covering a sore paw."
+  }
+ },
+ {
+  "title": "File:Libraurania.jpg",
+  "id": "libra",
+  "name": "Libra",
+  "suit": "major",
+  "meaning": {
+   "context": "These scales were once the claws of the Scorpion, and Romans came to see them as a balance. It is the only sign of the zodiac that is an object rather than a living thing.",
+   "keywordsUp": [
+    "balance",
+    "fairness",
+    "weighing"
+   ],
+   "keywordsRev": [
+    "tilt",
+    "indecision",
+    "bias"
+   ],
+   "upright": "Weigh it honestly and then decide.",
+   "reversed": "One side has your thumb on it."
+  }
+ },
+ {
+  "title": "File:LynxUrania.jpg",
+  "id": "lynx",
+  "name": "Lynx",
+  "suit": "major",
+  "meaning": {
+   "context": "Johannes Hevelius, a Danzig brewer and astronomer, named this faint stretch for the lynx around 1687, saying you needed a lynx's eyes to see it. A telescope honoring William Herschel sits below.",
+   "keywordsUp": [
+    "keen sight",
+    "subtlety",
+    "study"
+   ],
+   "keywordsRev": [
+    "faintness",
+    "suspicion",
+    "squinting"
+   ],
+   "upright": "Look closely. The quiet detail matters.",
+   "reversed": "You may be straining to see what is not there."
+  }
+ },
+ {
+  "title": "File:Monoceros, Canis Minor, Atelier Typographique 3g10076u.jpg",
+  "id": "monoceros",
+  "name": "Monoceros and Canis Minor",
+  "suit": "major",
+  "meaning": {
+   "context": "The unicorn is a late arrival, drawn into a dim gap beside the little dog. At its feet is a printing workshop, a constellation invented to honor printing and later abandoned.",
+   "keywordsUp": [
+    "rarity",
+    "companionship",
+    "craft"
+   ],
+   "keywordsRev": [
+    "fantasy",
+    "oddity",
+    "unfinished"
+   ],
+   "upright": "Trust the rare thing, and do the craft that records it.",
+   "reversed": "Separate the wish from the fact."
+  }
+ },
+ {
+  "title": "File:Ophiuchusurania.jpg",
+  "id": "ophiuchus",
+  "name": "Ophiuchus",
+  "suit": "major",
+  "meaning": {
+   "context": "The serpent holder is linked with Asclepius, the healer so skilled he could revive the dead, until Zeus struck him down. A snake on a staff still marks medicine.",
+   "keywordsUp": [
+    "healing",
+    "knowledge",
+    "handling"
+   ],
+   "keywordsRev": [
+    "overstepping",
+    "venom",
+    "fatigue"
+   ],
+   "upright": "Handle the difficult thing calmly. Skill heals.",
+   "reversed": "Even good help has limits."
+  }
+ },
+ {
+  "title": "File:Orionurania.jpg",
+  "id": "orion",
+  "name": "Orion",
+  "suit": "major",
+  "meaning": {
+   "context": "A giant hunter lifts his club against a lion's skin. One story says he boasted he could kill any animal, and a scorpion was sent to stop him. They were placed apart: as one rises, the other sets.",
+   "keywordsUp": [
+    "boldness",
+    "pursuit",
+    "prowess"
+   ],
+   "keywordsRev": [
+    "boasting",
+    "sting",
+    "excess"
+   ],
+   "upright": "Go after it with your whole body.",
+   "reversed": "The claim is getting bigger than the plan."
+  }
+ },
+ {
+  "title": "File:Pegasusurania.jpg",
+  "id": "pegasus",
+  "name": "Pegasus",
+  "suit": "major",
+  "meaning": {
+   "context": "The winged horse sprang from Medusa's blood, and where its hoof struck Mount Helicon a spring of poets burst out. The plate shows only its front half, upside down, beside a little horse.",
+   "keywordsUp": [
+    "inspiration",
+    "flight",
+    "freedom"
+   ],
+   "keywordsRev": [
+    "flightiness",
+    "fall",
+    "unbridled"
+   ],
+   "upright": "Let the idea lift you, and draw from the spring.",
+   "reversed": "Come down long enough to finish something."
+  }
+ },
+ {
+  "title": "File:Perseusurania.jpg",
+  "id": "perseus",
+  "name": "Perseus",
+  "suit": "major",
+  "meaning": {
+   "context": "Perseus carries Medusa's head, having watched her reflection in a shield to avoid being turned to stone. The star Algol in the head dims every few days, as one star passes before another.",
+   "keywordsUp": [
+    "strategy",
+    "courage",
+    "rescue"
+   ],
+   "keywordsRev": [
+    "staring",
+    "harshness",
+    "delay"
+   ],
+   "upright": "Face it indirectly if you must, but face it.",
+   "reversed": "Do not look so hard at the fear that you freeze."
+  }
+ },
+ {
+  "title": "File:Piscesurania.jpg",
+  "id": "pisces",
+  "name": "Pisces",
+  "suit": "major",
+  "meaning": {
+   "context": "Venus and Cupid, fleeing the monster Typhon, became two fish and tied themselves together with a cord so they would not lose each other. The ribbon still joins them.",
+   "keywordsUp": [
+    "connection",
+    "compassion",
+    "flow"
+   ],
+   "keywordsRev": [
+    "tangle",
+    "escape",
+    "drifting"
+   ],
+   "upright": "Stay tied to the ones you love while the water is rough.",
+   "reversed": "Notice whether the cord holds you or only tugs."
+  }
+ },
+ {
+  "title": "File:Sagittariusurania.jpg",
+  "id": "sagittarius",
+  "name": "Sagittarius",
+  "suit": "major",
+  "meaning": {
+   "context": "A centaur draws his bow toward the heart of the Scorpion. His stars look toward the center of our galaxy. A laurel crown lies at his feet, with a microscope and telescope beside it.",
+   "keywordsUp": [
+    "aim",
+    "quest",
+    "learning"
+   ],
+   "keywordsRev": [
+    "scatter",
+    "overshoot",
+    "bluntness"
+   ],
+   "upright": "Pick the target and draw fully.",
+   "reversed": "Too many arrows, not enough aim."
+  }
+ },
+ {
+  "title": "File:Scorpio etching.jpg",
+  "id": "scorpio",
+  "name": "Scorpius",
+  "suit": "major",
+  "meaning": {
+   "context": "The scorpion that stopped Orion keeps its curled sting raised. Its red star Antares was named as a rival of Mars for its color. Many cultures saw a creature here, some a fishhook.",
+   "keywordsUp": [
+    "intensity",
+    "truth",
+    "transformation"
+   ],
+   "keywordsRev": [
+    "sting",
+    "grudge",
+    "secrecy"
+   ],
+   "upright": "Go to the real matter, even if it is sharp.",
+   "reversed": "Put the sting down before it lands on you."
+  }
+ },
+ {
+  "title": "File:CetusUrania.jpg",
+  "id": "cetus",
+  "name": "Cetus",
+  "suit": "major",
+  "meaning": {
+   "context": "The sea monster sent for Andromeda was turned to stone by Medusa's head. Its star Mira, meaning wonderful, fades from view and returns over about eleven months. A chemist's furnace and an electric machine sit below.",
+   "keywordsUp": [
+    "depths",
+    "return",
+    "wonder"
+   ],
+   "keywordsRev": [
+    "overwhelm",
+    "fading",
+    "dread"
+   ],
+   "upright": "What disappeared may brighten again. Wait and watch.",
+   "reversed": "The monster looks biggest while you refuse to look."
+  }
+ }
+]

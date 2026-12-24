@@ -329,6 +329,18 @@ export const DECK_CATALOG = [
     edgeColor: '#1d2a44',
   },
   {
+    id: 'urania-mirror',
+    label: 'Urania’s Mirror',
+    shortLabel: 'Urania',
+    subtitle: 'London · 1824 · 29 constellations',
+    fullName: 'Urania’s Mirror · Constellation Cards',
+    manifestUrl: `${DECKS_ROOT}urania-mirror/manifest.json`,
+    baseUrl: `${DECKS_ROOT}urania-mirror/`,
+    thumbUrl: `${DECKS_ROOT}urania-mirror/back-v1.webp`,
+    aspect: 500 / 750,
+    edgeColor: '#1b2748',
+  },
+  {
     id: 'besancon-renault',
     label: 'Besançon Tarot',
     shortLabel: 'Besançon 1820',

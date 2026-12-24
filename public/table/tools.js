@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=128';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=129';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -335,6 +335,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 112, depth: 32 },
     thumbUrl: '/cards/decks/iching/back-v1.webp',
     edgeColor: '#1d2a44',
+    shopId: null,
+  },
+  {
+    id: 'urania-mirror',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Urania’s Mirror',
+    shortLabel: 'Urania',
+    subtitle: 'London · 1824',
+    dimensionsMm: { width: 80, height: 120, depth: 14 },
+    thumbUrl: '/cards/decks/urania-mirror/back-v1.webp',
+    edgeColor: '#1b2748',
     shopId: null,
   },
   {

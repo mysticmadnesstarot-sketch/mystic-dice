@@ -1,0 +1,814 @@
+{
+ "schemaVersion": 1,
+ "id": "urania-mirror",
+ "name": "Urania’s Mirror",
+ "subtitle": "London · 1824 · 29 cards",
+ "creator": "Engraved by Sidney Hall",
+ "description": "Hand-colored constellation cards from 1820s London.",
+ "cardCount": 29,
+ "dimensionsMm": {
+  "width": 80,
+  "height": 120,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1b2748",
+ "artworkLicense": "Public domain 1824 prints; scans via Wikimedia Commons.",
+ "credit": "Urania’s Mirror, engraved by Sidney Hall, London, 1824. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "London · 1824",
+  "history": [
+   "Urania’s Mirror was a boxed set of 32 constellation cards sold in London to teach the night sky. Urania is the Greek Muse of astronomy.",
+   "The original cards had small holes at the main stars, so holding one to a lamp showed the pattern shining. The designer was credited only as “a lady”, long a puzzle.",
+   "This is a selection of 29 views, some of which show constellations astronomers no longer use. It was a teaching set, not a divination deck: the readings here are our own."
+  ]
+ },
+ "cards": [
+  {
+   "id": "andromeda",
+   "name": "Andromeda",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/andromeda.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Gloria_Frederici,_Andromeda,_and_Triangula.png",
+   "meaning": {
+    "context": "Queen Cassiopeia boasted of her beauty, and her daughter Andromeda was chained to a sea rock to pay for it, until Perseus freed her. This plate also crowns her neighbor with a star group honoring Frederick the Great, later dropped from maps.",
+    "keywordsUp": [
+     "release",
+     "rescue",
+     "dignity"
+    ],
+    "keywordsRev": [
+     "bound",
+     "blame",
+     "waiting"
+    ],
+    "upright": "A tie that was never yours to carry can come off. Accept the help.",
+    "reversed": "Check whose boast you are paying for."
+   }
+  },
+  {
+   "id": "aquarius",
+   "name": "Aquarius",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/aquarius.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Aquarius,_Piscis_Australis_%26_Ballon_Aerostatique.jpg",
+   "meaning": {
+    "context": "Greek tellers said this water carrier was Ganymede, a shepherd boy lifted by Zeus's eagle to pour for the gods. Below him floats a hot-air balloon, a new marvel that astronomers briefly placed in the sky.",
+    "keywordsUp": [
+     "pouring",
+     "service",
+     "ideas"
+    ],
+    "keywordsRev": [
+     "drought",
+     "detachment",
+     "spills"
+    ],
+    "upright": "Share what you carry. Fresh thinking is welcome.",
+    "reversed": "You may be giving from an empty jar."
+   }
+  },
+  {
+   "id": "aquila",
+   "name": "Aquila and Delphinus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/aquila.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Delphinus,_Sagitta,_Aquila,_and_Antinous.png",
+   "meaning": {
+    "context": "The eagle carried thunderbolts for Zeus, and the dolphin was honored for finding the sea nymph Amphitrite when she hid from Poseidon. Antinous, a youth mourned by the emperor Hadrian, flies with the eagle here.",
+    "keywordsUp": [
+     "messenger",
+     "loyalty",
+     "rise"
+    ],
+    "keywordsRev": [
+     "errand",
+     "grief",
+     "overreach"
+    ],
+    "upright": "Carry the message faithfully and take the high view.",
+    "reversed": "Ask whose errand you are on."
+   }
+  },
+  {
+   "id": "aries",
+   "name": "Aries",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/aries.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Aries_and_Musca_Borealis.png",
+   "meaning": {
+    "context": "A golden ram flew two children away from a cruel stepmother. The boy reached safety, and the ram's fleece became the prize Jason later sailed to win. A small fly buzzes above, once its own constellation.",
+    "keywordsUp": [
+     "beginning",
+     "courage",
+     "escape"
+    ],
+    "keywordsRev": [
+     "rashness",
+     "fall",
+     "impatience"
+    ],
+    "upright": "Make the first leap, and hold on tight.",
+    "reversed": "Slow down before you lose your grip."
+   }
+  },
+  {
+   "id": "auriga",
+   "name": "Auriga",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/auriga.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Auriga.png",
+   "meaning": {
+    "context": "The charioteer holds a she-goat and her kids. Its bright star Capella means little goat, linked in myth with the goat that nursed the infant Zeus. A driver who minds small animals is an odd, gentle sight.",
+    "keywordsUp": [
+     "steering",
+     "care",
+     "skill"
+    ],
+    "keywordsRev": [
+     "loose reins",
+     "burden",
+     "distraction"
+    ],
+    "upright": "Take the reins, and look after what rides with you.",
+    "reversed": "You cannot drive well with your arms this full."
+   }
+  },
+  {
+   "id": "bootes",
+   "name": "Boötes",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/bootes.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Bootes,_Canes_Venatici,_Coma_Berenices,_and_Quadrans_Muralis.jpg",
+   "meaning": {
+    "context": "The herdsman drives the Great Bear around the pole with his hunting dogs. Above the dogs sits a lock of hair: Queen Berenice cut hers as an offering for her husband's safe return, and an astronomer said it rose to the sky.",
+    "keywordsUp": [
+     "tending",
+     "devotion",
+     "pursuit"
+    ],
+    "keywordsRev": [
+     "circling",
+     "sacrifice",
+     "restless"
+    ],
+    "upright": "Keep steady watch and keep your promises.",
+    "reversed": "You may be chasing something that only goes round."
+   }
+  },
+  {
+   "id": "camelopardalis",
+   "name": "Camelopardalis",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/camelopardalis.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Camelopardalis,_Tarandus_and_Custos_Messium.png",
+   "meaning": {
+    "context": "A faint patch of sky became a giraffe on maps of the 1600s; the old name means camel-leopard. Beside it stand a reindeer and a harvest keeper, inventions that astronomers have since retired.",
+    "keywordsUp": [
+     "reach",
+     "novelty",
+     "patience"
+    ],
+    "keywordsRev": [
+     "awkward",
+     "invented",
+     "overlooked"
+    ],
+    "upright": "Look higher and name the thing nobody else has noticed.",
+    "reversed": "A clever label is not the same as something real."
+   }
+  },
+  {
+   "id": "cancer",
+   "name": "Cancer",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/cancer.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Cancer.png",
+   "meaning": {
+    "context": "While Hercules fought the Hydra, Hera sent a crab to pinch his foot. It was crushed at once, and she honored it with a place in the sky anyway. Loyalty counted, even in a losing part.",
+    "keywordsUp": [
+     "protection",
+     "home",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "shell",
+     "clinging",
+     "nipping"
+    ],
+    "upright": "Defend what you love. Small efforts are seen.",
+    "reversed": "Retreating and pinching will not settle it."
+   }
+  },
+  {
+   "id": "canis-major",
+   "name": "Canis Major and Lepus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/canis-major.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Canis_Major,_Lepus,_Columba_Noachi_%26_Cela_Sculptoris.jpg",
+   "meaning": {
+    "context": "The great dog, home of Sirius, the brightest night star, leaps after a hare. Egyptians watched for Sirius to reappear before dawn around the time of the Nile flood. Here too flies Noah's dove.",
+    "keywordsUp": [
+     "devotion",
+     "alertness",
+     "timing"
+    ],
+    "keywordsRev": [
+     "chasing",
+     "fright",
+     "heat"
+    ],
+    "upright": "Watch for your signal, then move.",
+    "reversed": "Not everything that runs needs chasing."
+   }
+  },
+  {
+   "id": "capricornus",
+   "name": "Capricornus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/capricornus.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Capricornus.png",
+   "meaning": {
+    "context": "A goat with a fish's tail: one tale says the god Pan leapt into a river to flee the monster Typhon, and changed only halfway. The creature goes back to Mesopotamia, where it belonged to a god of waters.",
+    "keywordsUp": [
+     "ambition",
+     "adapting",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "split",
+     "coldness",
+     "slog"
+    ],
+    "upright": "Use both your climbing and your swimming.",
+    "reversed": "You are half in one plan and half in another."
+   }
+  },
+  {
+   "id": "cassiopeia",
+   "name": "Cassiopeia",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/cassiopeia.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Cassiopeia_(image_right_side_up).png",
+   "meaning": {
+    "context": "The vain queen sits in her chair, combing her hair. Because she circles the pole, she spends part of each night upside down, which storytellers took as her lesson. Her five bright stars make an easy W.",
+    "keywordsUp": [
+     "self-regard",
+     "beauty",
+     "presence"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "boasting",
+     "tumble"
+    ],
+    "upright": "Enjoy your own worth, without comparing it.",
+    "reversed": "What you brag about may tip you over."
+   }
+  },
+  {
+   "id": "cepheus",
+   "name": "Cepheus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/cepheus.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Cepheus.png",
+   "meaning": {
+    "context": "Andromeda's father, a king, was told only his daughter's sacrifice would save the land, and agreed. He sits crowned among the stars near the family he nearly lost.",
+    "keywordsUp": [
+     "authority",
+     "duty",
+     "counsel"
+    ],
+    "keywordsRev": [
+     "compromise",
+     "weakness",
+     "regret"
+    ],
+    "upright": "Lead, and weigh who bears the cost of your decision.",
+    "reversed": "Do not hand someone else the price of peace."
+   }
+  },
+  {
+   "id": "draco",
+   "name": "Draco and Ursa Minor",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/draco.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Draco_and_Ursa_Minor.png",
+   "meaning": {
+    "context": "A dragon coils around the Little Bear, whose tail holds the pole star. In one story Draco guarded golden apples until Hercules came. About five thousand years ago a star in the dragon was the pole star.",
+    "keywordsUp": [
+     "guarding",
+     "constancy",
+     "north"
+    ],
+    "keywordsRev": [
+     "hoarding",
+     "coils",
+     "lost bearing"
+    ],
+    "upright": "Find the still point and circle it patiently.",
+    "reversed": "Guarding too tightly can tie you in knots."
+   }
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/gemini.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Gemini.png",
+   "meaning": {
+    "context": "Castor was mortal and Pollux was not. When Castor died, his brother asked to share his immortality, and the two took turns below and above. Sailors counted on the Twins in storms.",
+    "keywordsUp": [
+     "partnership",
+     "sharing",
+     "dialogue"
+    ],
+    "keywordsRev": [
+     "imbalance",
+     "doubling",
+     "distance"
+    ],
+    "upright": "Share your strength with your other half.",
+    "reversed": "Two voices are pulling. Hear both."
+   }
+  },
+  {
+   "id": "hercules",
+   "name": "Hercules",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/hercules.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Hercules_and_Corona_Borealis.png",
+   "meaning": {
+    "context": "The hero kneels, club in hand, with the Northern Crown nearby. Greek star writers first called the figure simply the Kneeler, a man at hard labor with no name. Heroism can begin on one knee.",
+    "keywordsUp": [
+     "effort",
+     "strength",
+     "labor"
+    ],
+    "keywordsRev": [
+     "strain",
+     "pride",
+     "exhaustion"
+    ],
+    "upright": "Do the next labor. Kneeling is not giving up.",
+    "reversed": "Muscle alone will not do this one."
+   }
+  },
+  {
+   "id": "hydra",
+   "name": "Hydra, Corvus and Crater",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/hydra.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:HydraUrania.jpg",
+   "meaning": {
+    "context": "A crow sent by Apollo to fetch water dawdled for ripe figs, then blamed a water snake. Apollo set crow, cup and snake in the sky, with the cup forever just out of the bird's reach.",
+    "keywordsUp": [
+     "honesty",
+     "consequence",
+     "length"
+    ],
+    "keywordsRev": [
+     "excuses",
+     "delay",
+     "temptation"
+    ],
+    "upright": "Own the delay and tell it straight.",
+    "reversed": "The blame you are passing will stay in view."
+   }
+  },
+  {
+   "id": "cygnus",
+   "name": "Cygnus and Lyra",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/cygnus.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Lacerta,_Cygnus,_Lyra,_Vulpecula_and_Anser.jpg",
+   "meaning": {
+    "context": "The swan flies beside the lyre of Orpheus, whose music could charm animals and even the lord of the dead. He lost his wife by looking back too soon. A lizard, fox and goose share the plate.",
+    "keywordsUp": [
+     "music",
+     "grace",
+     "devotion"
+    ],
+    "keywordsRev": [
+     "looking back",
+     "longing",
+     "doubt"
+    ],
+    "upright": "Let what you make speak for you.",
+    "reversed": "Keep walking. Looking back may undo it."
+   }
+  },
+  {
+   "id": "leo",
+   "name": "Leo",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/leo.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Leourania.jpg",
+   "meaning": {
+    "context": "Hercules' first labor was the Nemean lion, whose hide no weapon could pierce. Its bright star Regulus means little king. A smaller lion, added in the 1600s, walks above.",
+    "keywordsUp": [
+     "courage",
+     "heart",
+     "command"
+    ],
+    "keywordsRev": [
+     "pride",
+     "roar",
+     "bluster"
+    ],
+    "upright": "Stand in your own light, generously.",
+    "reversed": "A loud roar may be covering a sore paw."
+   }
+  },
+  {
+   "id": "libra",
+   "name": "Libra",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/libra.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Libraurania.jpg",
+   "meaning": {
+    "context": "These scales were once the claws of the Scorpion, and Romans came to see them as a balance. It is the only sign of the zodiac that is an object rather than a living thing.",
+    "keywordsUp": [
+     "balance",
+     "fairness",
+     "weighing"
+    ],
+    "keywordsRev": [
+     "tilt",
+     "indecision",
+     "bias"
+    ],
+    "upright": "Weigh it honestly and then decide.",
+    "reversed": "One side has your thumb on it."
+   }
+  },
+  {
+   "id": "lynx",
+   "name": "Lynx",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/lynx.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:LynxUrania.jpg",
+   "meaning": {
+    "context": "Johannes Hevelius, a Danzig brewer and astronomer, named this faint stretch for the lynx around 1687, saying you needed a lynx's eyes to see it. A telescope honoring William Herschel sits below.",
+    "keywordsUp": [
+     "keen sight",
+     "subtlety",
+     "study"
+    ],
+    "keywordsRev": [
+     "faintness",
+     "suspicion",
+     "squinting"
+    ],
+    "upright": "Look closely. The quiet detail matters.",
+    "reversed": "You may be straining to see what is not there."
+   }
+  },
+  {
+   "id": "monoceros",
+   "name": "Monoceros and Canis Minor",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/monoceros.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Monoceros,_Canis_Minor,_Atelier_Typographique_3g10076u.jpg",
+   "meaning": {
+    "context": "The unicorn is a late arrival, drawn into a dim gap beside the little dog. At its feet is a printing workshop, a constellation invented to honor printing and later abandoned.",
+    "keywordsUp": [
+     "rarity",
+     "companionship",
+     "craft"
+    ],
+    "keywordsRev": [
+     "fantasy",
+     "oddity",
+     "unfinished"
+    ],
+    "upright": "Trust the rare thing, and do the craft that records it.",
+    "reversed": "Separate the wish from the fact."
+   }
+  },
+  {
+   "id": "ophiuchus",
+   "name": "Ophiuchus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/ophiuchus.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ophiuchusurania.jpg",
+   "meaning": {
+    "context": "The serpent holder is linked with Asclepius, the healer so skilled he could revive the dead, until Zeus struck him down. A snake on a staff still marks medicine.",
+    "keywordsUp": [
+     "healing",
+     "knowledge",
+     "handling"
+    ],
+    "keywordsRev": [
+     "overstepping",
+     "venom",
+     "fatigue"
+    ],
+    "upright": "Handle the difficult thing calmly. Skill heals.",
+    "reversed": "Even good help has limits."
+   }
+  },
+  {
+   "id": "orion",
+   "name": "Orion",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/orion.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Orionurania.jpg",
+   "meaning": {
+    "context": "A giant hunter lifts his club against a lion's skin. One story says he boasted he could kill any animal, and a scorpion was sent to stop him. They were placed apart: as one rises, the other sets.",
+    "keywordsUp": [
+     "boldness",
+     "pursuit",
+     "prowess"
+    ],
+    "keywordsRev": [
+     "boasting",
+     "sting",
+     "excess"
+    ],
+    "upright": "Go after it with your whole body.",
+    "reversed": "The claim is getting bigger than the plan."
+   }
+  },
+  {
+   "id": "pegasus",
+   "name": "Pegasus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/pegasus.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Pegasusurania.jpg",
+   "meaning": {
+    "context": "The winged horse sprang from Medusa's blood, and where its hoof struck Mount Helicon a spring of poets burst out. The plate shows only its front half, upside down, beside a little horse.",
+    "keywordsUp": [
+     "inspiration",
+     "flight",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "flightiness",
+     "fall",
+     "unbridled"
+    ],
+    "upright": "Let the idea lift you, and draw from the spring.",
+    "reversed": "Come down long enough to finish something."
+   }
+  },
+  {
+   "id": "perseus",
+   "name": "Perseus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/perseus.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Perseusurania.jpg",
+   "meaning": {
+    "context": "Perseus carries Medusa's head, having watched her reflection in a shield to avoid being turned to stone. The star Algol in the head dims every few days, as one star passes before another.",
+    "keywordsUp": [
+     "strategy",
+     "courage",
+     "rescue"
+    ],
+    "keywordsRev": [
+     "staring",
+     "harshness",
+     "delay"
+    ],
+    "upright": "Face it indirectly if you must, but face it.",
+    "reversed": "Do not look so hard at the fear that you freeze."
+   }
+  },
+  {
+   "id": "pisces",
+   "name": "Pisces",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 26,
+   "shortLabel": "26",
+   "image": "cards/pisces.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Piscesurania.jpg",
+   "meaning": {
+    "context": "Venus and Cupid, fleeing the monster Typhon, became two fish and tied themselves together with a cord so they would not lose each other. The ribbon still joins them.",
+    "keywordsUp": [
+     "connection",
+     "compassion",
+     "flow"
+    ],
+    "keywordsRev": [
+     "tangle",
+     "escape",
+     "drifting"
+    ],
+    "upright": "Stay tied to the ones you love while the water is rough.",
+    "reversed": "Notice whether the cord holds you or only tugs."
+   }
+  },
+  {
+   "id": "sagittarius",
+   "name": "Sagittarius",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 27,
+   "shortLabel": "27",
+   "image": "cards/sagittarius.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sagittariusurania.jpg",
+   "meaning": {
+    "context": "A centaur draws his bow toward the heart of the Scorpion. His stars look toward the center of our galaxy. A laurel crown lies at his feet, with a microscope and telescope beside it.",
+    "keywordsUp": [
+     "aim",
+     "quest",
+     "learning"
+    ],
+    "keywordsRev": [
+     "scatter",
+     "overshoot",
+     "bluntness"
+    ],
+    "upright": "Pick the target and draw fully.",
+    "reversed": "Too many arrows, not enough aim."
+   }
+  },
+  {
+   "id": "scorpio",
+   "name": "Scorpius",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 28,
+   "shortLabel": "28",
+   "image": "cards/scorpio.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Scorpio_etching.jpg",
+   "meaning": {
+    "context": "The scorpion that stopped Orion keeps its curled sting raised. Its red star Antares was named as a rival of Mars for its color. Many cultures saw a creature here, some a fishhook.",
+    "keywordsUp": [
+     "intensity",
+     "truth",
+     "transformation"
+    ],
+    "keywordsRev": [
+     "sting",
+     "grudge",
+     "secrecy"
+    ],
+    "upright": "Go to the real matter, even if it is sharp.",
+    "reversed": "Put the sting down before it lands on you."
+   }
+  },
+  {
+   "id": "cetus",
+   "name": "Cetus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Constellations",
+   "rank": 29,
+   "shortLabel": "29",
+   "image": "cards/cetus.webp",
+   "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:CetusUrania.jpg",
+   "meaning": {
+    "context": "The sea monster sent for Andromeda was turned to stone by Medusa's head. Its star Mira, meaning wonderful, fades from view and returns over about eleven months. A chemist's furnace and an electric machine sit below.",
+    "keywordsUp": [
+     "depths",
+     "return",
+     "wonder"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "fading",
+     "dread"
+    ],
+    "upright": "What disappeared may brighten again. Wait and watch.",
+    "reversed": "The monster looks biggest while you refuse to look."
+   }
+  }
+ ]
+}
