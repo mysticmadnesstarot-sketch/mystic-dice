@@ -33,7 +33,7 @@
 - Egyptian: ~90 more plates on Commons (rawpixel) are tagged CC BY-SA 4.0; not imported, needs Matthew's call.
 - 12-24 11:00 (Claude): I Ching coin casting built (drawer > Objects > I Ching). Dev only, not phone-tested. Next: the 24 art zips Matthew uploaded 12-24 (some repeat earlier ones).
 
-- public/deck-fetch.html and deck-fetch-2.html are temporary dev-only art download pages: REMOVE both before any main push.
+- public/deck-fetch.html and deck-fetch-2.html are temporary dev-only art download pages: REMOVE them (and deck-fetch-3.html) before any main push.
 
 ## Watch out
 - Email records are also in D1 (`emails:` / `preview-emails:` keys). Any expired-row cleanup must keep them. Not yet checked on the real dev site.
