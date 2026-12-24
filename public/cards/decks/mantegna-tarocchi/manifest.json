@@ -1,1433 +1,1433 @@
 {
-  "schemaVersion": 1,
-  "id": "mantegna-tarocchi",
-  "pinterest": true,
-  "name": "Mantegna Tarocchi",
-  "subtitle": "E-series · before 1467 · 50 engravings",
-  "creator": "Master of the E-Series Tarocchi",
-  "description": "Fifty Renaissance engravings tracing human life, the arts, virtues and the celestial spheres.",
-  "cardCount": 50,
-  "dimensionsMm": {
-    "width": 70,
-    "height": 97.2222,
-    "thickness": 0.35
-  },
-  "edgeColor": "#d8c9a9",
-  "artworkLicense": "All 50 historical engravings and their digital scans are published under CC0 by the Cleveland Museum of Art.",
-  "credit": "Master of the E-Series Tarocchi, Italy, before 1467. Cleveland Museum of Art, Dudley P. Allen Fund, accession nos. 1924.432.1–50.",
-  "numbering": "mantegna",
-  "back": {
-    "image": "back.webp",
-    "rights": "Original MMTC celestial design inspired by the engravings; no historical back is claimed."
-  },
-  "about": {
-    "byline": "Master of the E-Series · before 1467",
-    "history": [
-      "Despite their familiar name, the Mantegna Tarocchi are not securely attributed to Andrea Mantegna and are not a standard tarot deck. These fifty Renaissance engravings from northern Italy are arranged in five numbered groups, climbing from human social ranks through the arts and virtues to the cosmos.",
-      "The Cleveland Museum of Art preserves this complete E-series, dated before 1467. Its exact original purpose is uncertain. These images reflect Renaissance education and a medieval Earth-centered picture of the heavens, rather than a documented system of fortune-telling.",
-      "Here you can use the engravings as a contemporary reflective oracle. The meanings and optional reversed prompts are original modern interpretations, not claimed historical reading rules. The engraved faces retain their inscriptions, paper and repairs; the matching back is a new celestial design."
-    ]
-  },
-  "cards": [
-    {
-      "id": "mantegna-01-the-beggar",
-      "name": "The Beggar",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 1,
-      "shortLabel": "1",
-      "image": "cards/mantegna-01-the-beggar.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.1",
-      "accessionNumber": "1924.432.1",
-      "meaning": {
-        "context": "At the foot of the Renaissance social ladder stands Misero, with a walking stick and two dogs. This particular impression has a fascinating repair: its missing lower third was redrawn in pen and ink.",
-        "keywordsUp": [
-          "humility",
-          "support",
-          "resilience"
-        ],
-        "keywordsRev": [
-          "isolation",
-          "scarcity",
-          "shame"
-        ],
-        "upright": "You don't have to have everything to take the next step. Like the repaired print, what is missing need not be the end of the story.",
-        "reversed": "Notice where pride keeps you from accepting help."
-      }
-    },
-    {
-      "id": "mantegna-02-the-servant",
-      "name": "The Servant",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 2,
-      "shortLabel": "2",
-      "image": "cards/mantegna-02-the-servant.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.2",
-      "accessionNumber": "1924.432.2",
-      "meaning": {
-        "context": "The elegantly dressed Fameio carries a vessel and cloth, placing service just above poverty in the print's social hierarchy.",
-        "keywordsUp": [
-          "service",
-          "care",
-          "reliability"
-        ],
-        "keywordsRev": [
-          "overgiving",
-          "resentment",
-          "neglect"
-        ],
-        "upright": "There is dignity in taking care of the little things. Decide which acts of service are truly yours to offer.",
-        "reversed": "Check whether your energy is being given freely or out of obligation."
-      }
-    },
-    {
-      "id": "mantegna-03-the-artisan",
-      "name": "The Artisan",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 3,
-      "shortLabel": "3",
-      "image": "cards/mantegna-03-the-artisan.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.3",
-      "accessionNumber": "1924.432.3",
-      "meaning": {
-        "context": "The Artixan is pictured at his workbench with a fire and an apprentice nearby, a glimpse of skilled workshop life in fifteenth-century Italy.",
-        "keywordsUp": [
-          "skill",
-          "practice",
-          "creation"
-        ],
-        "keywordsRev": [
-          "shortcuts",
-          "perfectionism",
-          "stagnation"
-        ],
-        "upright": "Your hands know things your mind hasn't caught up with yet. Give your craft the time to become something real.",
-        "reversed": "Make room for practice without demanding perfection."
-      }
-    },
-    {
-      "id": "mantegna-04-the-merchant",
-      "name": "The Merchant",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 4,
-      "shortLabel": "4",
-      "image": "cards/mantegna-04-the-merchant.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.4",
-      "accessionNumber": "1924.432.4",
-      "meaning": {
-        "context": "Merchadante studies a document, a reminder of the growing importance of written transactions in Renaissance commerce.",
-        "keywordsUp": [
-          "exchange",
-          "discernment",
-          "opportunity"
-        ],
-        "keywordsRev": [
-          "imbalance",
-          "haste",
-          "overspending"
-        ],
-        "upright": "Read the fine print, literally or otherwise. What are you giving, and what are you receiving in return?",
-        "reversed": "An attractive offer isn't automatically the right one. Check the terms."
-      }
-    },
-    {
-      "id": "mantegna-05-the-gentleman",
-      "name": "The Gentleman",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 5,
-      "shortLabel": "5",
-      "image": "cards/mantegna-05-the-gentleman.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.5",
-      "accessionNumber": "1924.432.5",
-      "meaning": {
-        "context": "The gentleman's falcon and attendant belong to a world where falconry was a marker of elite leisure and status.",
-        "keywordsUp": [
-          "privilege",
-          "refinement",
-          "freedom"
-        ],
-        "keywordsRev": [
-          "vanity",
-          "entitlement",
-          "dependence"
-        ],
-        "upright": "Enjoy the freedoms you have, but notice the people who make them possible. What will you do with your advantages?",
-        "reversed": "Don't mistake appearance or status for character."
-      }
-    },
-    {
-      "id": "mantegna-06-the-knight",
-      "name": "The Knight",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 6,
-      "shortLabel": "6",
-      "image": "cards/mantegna-06-the-knight.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.6",
-      "accessionNumber": "1924.432.6",
-      "meaning": {
-        "context": "The knight carries a dagger while his attendant bears a sword, presenting knighthood through the equipment of rank rather than a battle scene.",
-        "keywordsUp": [
-          "courage",
-          "duty",
-          "resolve"
-        ],
-        "keywordsRev": [
-          "recklessness",
-          "pride",
-          "conflict"
-        ],
-        "upright": "You don't have to draw a sword to be brave. Choose what is worth standing up for and act accordingly.",
-        "reversed": "Not every disagreement deserves a fight."
-      }
-    },
-    {
-      "id": "mantegna-07-the-doge",
-      "name": "The Doge",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 7,
-      "shortLabel": "7",
-      "image": "cards/mantegna-07-the-doge.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.7",
-      "accessionNumber": "1924.432.7",
-      "meaning": {
-        "context": "Doxe wears the distinctive cap of a doge, a title held by the elected rulers of Venice and Genoa rather than a hereditary king.",
-        "keywordsUp": [
-          "leadership",
-          "diplomacy",
-          "stewardship"
-        ],
-        "keywordsRev": [
-          "politics",
-          "favoritism",
-          "control"
-        ],
-        "upright": "Leadership can be a responsibility shared with others. Listen to the people your decisions affect.",
-        "reversed": "Consider whether you're protecting a community or merely your position."
-      }
-    },
-    {
-      "id": "mantegna-08-the-king",
-      "name": "The King",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 8,
-      "shortLabel": "8",
-      "image": "cards/mantegna-08-the-king.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.8",
-      "accessionNumber": "1924.432.8",
-      "meaning": {
-        "context": "The enthroned king holds a scepter, a longstanding emblem of royal authority; he ranks below the emperor in this sequence.",
-        "keywordsUp": [
-          "authority",
-          "responsibility",
-          "order"
-        ],
-        "keywordsRev": [
-          "domination",
-          "rigidity",
-          "insecurity"
-        ],
-        "upright": "Take responsibility for what is within your sphere. Set a clear direction without treating everyone else as your subjects.",
-        "reversed": "Loosen your grip where control is getting in the way of cooperation."
-      }
-    },
-    {
-      "id": "mantegna-09-the-emperor",
-      "name": "The Emperor",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 9,
-      "shortLabel": "9",
-      "image": "cards/mantegna-09-the-emperor.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.9",
-      "accessionNumber": "1924.432.9",
-      "meaning": {
-        "context": "The globe and eagle are signs of imperial rule, placing the Emperor above ordinary kings in this Renaissance hierarchy.",
-        "keywordsUp": [
-          "structure",
-          "vision",
-          "governance"
-        ],
-        "keywordsRev": [
-          "overreach",
-          "inflexibility",
-          "pressure"
-        ],
-        "upright": "Think beyond the immediate problem. Build a structure that can support the larger thing you're creating.",
-        "reversed": "A larger plan isn't necessarily a better one. Make room for what doesn't fit."
-      }
-    },
-    {
-      "id": "mantegna-10-the-pope",
-      "name": "The Pope",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Human conditions",
-      "rank": 10,
-      "shortLabel": "10",
-      "image": "cards/mantegna-10-the-pope.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.10",
-      "accessionNumber": "1924.432.10",
-      "meaning": {
-        "context": "The tiara and keys identify the Pope, the highest earthly rank in this series; the keys refer to the Christian tradition of Saint Peter.",
-        "keywordsUp": [
-          "tradition",
-          "guidance",
-          "principles"
-        ],
-        "keywordsRev": [
-          "dogma",
-          "conformity",
-          "doubt"
-        ],
-        "upright": "What teachings help you live with intention? You can learn from a tradition without surrendering your own judgment.",
-        "reversed": "Question rules that no longer serve your conscience."
-      }
-    },
-    {
-      "id": "mantegna-11-calliope",
-      "name": "Calliope",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 11,
-      "shortLabel": "11",
-      "image": "cards/mantegna-11-calliope.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.11",
-      "accessionNumber": "1924.432.11",
-      "meaning": {
-        "context": "The first in this sequence of Muses plays a horn beside the Castalian spring, sacred to the Muses and associated with poetic inspiration. Calliope presided over epic poetry.",
-        "keywordsUp": [
-          "storytelling",
-          "voice",
-          "inspiration"
-        ],
-        "keywordsRev": [
-          "silence",
-          "exaggeration",
-          "hesitation"
-        ],
-        "upright": "Your experiences form a story, but you decide how to tell it. Give the important part a voice.",
-        "reversed": "Notice when an old story about yourself has become a script you no longer need."
-      }
-    },
-    {
-      "id": "mantegna-12-urania",
-      "name": "Urania",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 12,
-      "shortLabel": "12",
-      "image": "cards/mantegna-12-urania.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.12",
-      "accessionNumber": "1924.432.12",
-      "meaning": {
-        "context": "Urania holds a celestial globe and compass, instruments of the Muse of astronomy and a reminder of the Renaissance desire to measure the heavens.",
-        "keywordsUp": [
-          "curiosity",
-          "perspective",
-          "observation"
-        ],
-        "keywordsRev": [
-          "confusion",
-          "fixation",
-          "detachment"
-        ],
-        "upright": "Step back far enough to see the pattern. What does careful observation tell you that a first impression did not?",
-        "reversed": "Not every pattern needs to carry a personal message. Let curiosity remain curiosity."
-      }
-    },
-    {
-      "id": "mantegna-13-terpsichore",
-      "name": "Terpsichore",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 13,
-      "shortLabel": "13",
-      "image": "cards/mantegna-13-terpsichore.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.13",
-      "accessionNumber": "1924.432.13",
-      "meaning": {
-        "context": "The Muse of dance and song plays a stringed instrument, giving the ancient Greek figure the musical language of the engraver's time.",
-        "keywordsUp": [
-          "rhythm",
-          "embodiment",
-          "flow"
-        ],
-        "keywordsRev": [
-          "stiffness",
-          "restlessness",
-          "resistance"
-        ],
-        "upright": "Get out of your head for a moment and into your body. Find a rhythm that feels like yours.",
-        "reversed": "You needn't keep pace with everybody else."
-      }
-    },
-    {
-      "id": "mantegna-14-erato",
-      "name": "Erato",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 14,
-      "shortLabel": "14",
-      "image": "cards/mantegna-14-erato.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.14",
-      "accessionNumber": "1924.432.14",
-      "meaning": {
-        "context": "Erato, associated with lyric and love poetry, dances with a tambourine here; her image shares some of the imagery normally associated with dance.",
-        "keywordsUp": [
-          "affection",
-          "expression",
-          "attraction"
-        ],
-        "keywordsRev": [
-          "idealization",
-          "inhibition",
-          "longing"
-        ],
-        "upright": "Give your affection a form it can actually take. A small honest expression may say more than an elaborate performance.",
-        "reversed": "Ask whether you are relating to someone as they are or as you imagine them."
-      }
-    },
-    {
-      "id": "mantegna-15-polyhymnia",
-      "name": "Polyhymnia",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 15,
-      "shortLabel": "15",
-      "image": "cards/mantegna-15-polyhymnia.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.15",
-      "accessionNumber": "1924.432.15",
-      "meaning": {
-        "context": "The Muse of hymns plays a small portable organ, a medieval instrument used in both sacred and secular music.",
-        "keywordsUp": [
-          "devotion",
-          "reverence",
-          "focus"
-        ],
-        "keywordsRev": [
-          "routine",
-          "distraction",
-          "pretence"
-        ],
-        "upright": "What deserves a moment of your undivided attention? Let a simple ritual reconnect you with its purpose.",
-        "reversed": "A ritual can be meaningful without being elaborate. Revisit the intention behind it."
-      }
-    },
-    {
-      "id": "mantegna-16-thalia",
-      "name": "Thalia",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 16,
-      "shortLabel": "16",
-      "image": "cards/mantegna-16-thalia.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.16",
-      "accessionNumber": "1924.432.16",
-      "meaning": {
-        "context": "Thalia, the Muse of comedy, is seated with a bowed instrument rather than the theatrical mask often associated with her.",
-        "keywordsUp": [
-          "humor",
-          "play",
-          "ease"
-        ],
-        "keywordsRev": [
-          "avoidance",
-          "cynicism",
-          "strain"
-        ],
-        "upright": "A little levity can change the way a problem feels. Give yourself permission to enjoy the process.",
-        "reversed": "Humor can soothe, but it can also hide what needs to be said."
-      }
-    },
-    {
-      "id": "mantegna-17-melpomene",
-      "name": "Melpomene",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 17,
-      "shortLabel": "17",
-      "image": "cards/mantegna-17-melpomene.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.17",
-      "accessionNumber": "1924.432.17",
-      "meaning": {
-        "context": "Melpomene was the Muse of tragedy; the horn in this Renaissance interpretation gives dramatic expression to a figure rooted in Greek theater.",
-        "keywordsUp": [
-          "grief",
-          "honesty",
-          "catharsis"
-        ],
-        "keywordsRev": [
-          "suppression",
-          "dramatization",
-          "avoidance"
-        ],
-        "upright": "Some feelings need to be heard rather than fixed. Give a hard experience its proper place in your story.",
-        "reversed": "You can honor pain without letting it write every chapter."
-      }
-    },
-    {
-      "id": "mantegna-18-euterpe",
-      "name": "Euterpe",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 18,
-      "shortLabel": "18",
-      "image": "cards/mantegna-18-euterpe.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.18",
-      "accessionNumber": "1924.432.18",
-      "meaning": {
-        "context": "Euterpe plays a wind instrument beside a tree. Her name belongs to the ancient Muse of music and lyric poetry.",
-        "keywordsUp": [
-          "harmony",
-          "listening",
-          "delight"
-        ],
-        "keywordsRev": [
-          "discord",
-          "noise",
-          "disconnection"
-        ],
-        "upright": "Listen for the things that bring your energy into harmony. What happens when you make space for them today?",
-        "reversed": "Turn down the noise long enough to hear what you actually need."
-      }
-    },
-    {
-      "id": "mantegna-19-clio",
-      "name": "Clio",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 19,
-      "shortLabel": "19",
-      "image": "cards/mantegna-19-clio.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.19",
-      "accessionNumber": "1924.432.19",
-      "meaning": {
-        "context": "Clio, the Muse of history, stands upon a swan. Here historical memory is included among the creative arts.",
-        "keywordsUp": [
-          "memory",
-          "wisdom",
-          "lineage"
-        ],
-        "keywordsRev": [
-          "nostalgia",
-          "distortion",
-          "repetition"
-        ],
-        "upright": "What has the past already taught you about this moment? Carry the lesson forward instead of copying the whole situation.",
-        "reversed": "Revisit the evidence, not just the story you remember."
-      }
-    },
-    {
-      "id": "mantegna-20-apollo",
-      "name": "Apollo",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Apollo and the Muses",
-      "rank": 20,
-      "shortLabel": "20",
-      "image": "cards/mantegna-20-apollo.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.20",
-      "accessionNumber": "1924.432.20",
-      "meaning": {
-        "context": "Apollo sits on swans with a laurel branch and a celestial globe, completing the sequence of the nine Muses and their divine patron.",
-        "keywordsUp": [
-          "unity",
-          "artistry",
-          "illumination"
-        ],
-        "keywordsRev": [
-          "ego",
-          "scattered focus",
-          "pressure"
-        ],
-        "upright": "Bring your different gifts together around a clear intention. Creation doesn't have to happen in separate little boxes.",
-        "reversed": "You do not need to excel at every art at once."
-      }
-    },
-    {
-      "id": "mantegna-21-grammar",
-      "name": "Grammar",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 21,
-      "shortLabel": "21",
-      "image": "cards/mantegna-21-grammar.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.21",
-      "accessionNumber": "1924.432.21",
-      "meaning": {
-        "context": "Grammar was the foundation of the medieval liberal arts. The file and medicinal vessel in her hands were visual metaphors for correcting speech.",
-        "keywordsUp": [
-          "language",
-          "clarity",
-          "learning"
-        ],
-        "keywordsRev": [
-          "miscommunication",
-          "criticism",
-          "confusion"
-        ],
-        "upright": "Words help shape how you experience a situation. Choose them carefully, especially the ones you use about yourself.",
-        "reversed": "Correct what needs correcting without tearing yourself or others down."
-      }
-    },
-    {
-      "id": "mantegna-22-logic",
-      "name": "Logic",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 22,
-      "shortLabel": "22",
-      "image": "cards/mantegna-22-logic.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.22",
-      "accessionNumber": "1924.432.22",
-      "meaning": {
-        "context": "The veiled serpent in Logic's hand is an unusual emblem of one of the three verbal arts taught in medieval education.",
-        "keywordsUp": [
-          "reason",
-          "inquiry",
-          "discernment"
-        ],
-        "keywordsRev": [
-          "fallacy",
-          "overthinking",
-          "evasion"
-        ],
-        "upright": "Separate what you know from what you assume. Curiosity and intuition can work alongside a clear line of reasoning.",
-        "reversed": "An argument can sound convincing and still be missing something."
-      }
-    },
-    {
-      "id": "mantegna-23-rhetoric",
-      "name": "Rhetoric",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 23,
-      "shortLabel": "23",
-      "image": "cards/mantegna-23-rhetoric.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.23",
-      "accessionNumber": "1924.432.23",
-      "meaning": {
-        "context": "Rhetoric, another of the medieval verbal arts, is armed with a sword and flanked by trumpet-blowing figures, giving eloquence a visual force.",
-        "keywordsUp": [
-          "expression",
-          "persuasion",
-          "confidence"
-        ],
-        "keywordsRev": [
-          "manipulation",
-          "exaggeration",
-          "noise"
-        ],
-        "upright": "Say what you mean in a way others can hear. Your words are tools, not weapons you have to use against someone.",
-        "reversed": "Notice when winning an argument has become more important than being understood."
-      }
-    },
-    {
-      "id": "mantegna-24-geometry",
-      "name": "Geometry",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 24,
-      "shortLabel": "24",
-      "image": "cards/mantegna-24-geometry.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.24",
-      "accessionNumber": "1924.432.24",
-      "meaning": {
-        "context": "The figure of Geometry traces a circle, square and triangle in the sky; the engraver even corrected the series letter on the plate from E to C.",
-        "keywordsUp": [
-          "proportion",
-          "design",
-          "foundations"
-        ],
-        "keywordsRev": [
-          "disorder",
-          "rigidity",
-          "imbalance"
-        ],
-        "upright": "Look at the shape of what you're building. A sound foundation and a little room to adjust can make all the difference.",
-        "reversed": "If the shape doesn't fit, change the plan rather than forcing everything into it."
-      }
-    },
-    {
-      "id": "mantegna-25-arithmetic",
-      "name": "Arithmetic",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 25,
-      "shortLabel": "25",
-      "image": "cards/mantegna-25-arithmetic.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.25",
-      "accessionNumber": "1924.432.25",
-      "meaning": {
-        "context": "Arithmetic counts coins, grounding one of the traditional mathematical arts in the familiar practice of keeping accounts.",
-        "keywordsUp": [
-          "resources",
-          "calculation",
-          "priorities"
-        ],
-        "keywordsRev": [
-          "miscounting",
-          "waste",
-          "obsessive tracking"
-        ],
-        "upright": "Get a clear picture of what you have to work with. Time, money and energy all deserve deliberate attention.",
-        "reversed": "Don't let the numbers alone decide what matters to you."
-      }
-    },
-    {
-      "id": "mantegna-26-music",
-      "name": "Music",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 26,
-      "shortLabel": "26",
-      "image": "cards/mantegna-26-music.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.26",
-      "accessionNumber": "1924.432.26",
-      "meaning": {
-        "context": "Music is surrounded by recognizable fifteenth-century instruments. Her swan recalls the old belief that a swan sings beautifully before its death.",
-        "keywordsUp": [
-          "harmony",
-          "resonance",
-          "collaboration"
-        ],
-        "keywordsRev": [
-          "discord",
-          "imbalance",
-          "overwhelm"
-        ],
-        "upright": "Notice what sounds right together and what needs its own space. You don't have to carry every part of the melody yourself.",
-        "reversed": "A little silence may be more helpful than another layer of sound."
-      }
-    },
-    {
-      "id": "mantegna-27-poetry",
-      "name": "Poetry",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 27,
-      "shortLabel": "27",
-      "image": "cards/mantegna-27-poetry.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.27",
-      "accessionNumber": "1924.432.27",
-      "meaning": {
-        "context": "The laurel-crowned Poetry waters the earth from the Castalian spring, connecting classical inspiration with the idea of cultivating creation.",
-        "keywordsUp": [
-          "imagination",
-          "expression",
-          "nourishment"
-        ],
-        "keywordsRev": [
-          "creative block",
-          "imitation",
-          "dryness"
-        ],
-        "upright": "Water what inspires you before asking it to bloom. A thought can become a poem, an object or a different way to live.",
-        "reversed": "Give inspiration room to return instead of forcing it."
-      }
-    },
-    {
-      "id": "mantegna-28-philosophy",
-      "name": "Philosophy",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 28,
-      "shortLabel": "28",
-      "image": "cards/mantegna-28-philosophy.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.28",
-      "accessionNumber": "1924.432.28",
-      "meaning": {
-        "context": "Philosophy appears as Athena with the shield bearing Medusa's head, borrowing the Greek goddess's association with both wisdom and defense.",
-        "keywordsUp": [
-          "wisdom",
-          "questioning",
-          "insight"
-        ],
-        "keywordsRev": [
-          "certainty",
-          "abstraction",
-          "stubbornness"
-        ],
-        "upright": "Ask a better question before rushing to an answer. What belief is shaping the way you see the whole situation?",
-        "reversed": "Being willing to change your mind can protect you better than defending every conviction."
-      }
-    },
-    {
-      "id": "mantegna-29-astrology",
-      "name": "Astrology",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 29,
-      "shortLabel": "29",
-      "image": "cards/mantegna-29-astrology.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.29",
-      "accessionNumber": "1924.432.29",
-      "meaning": {
-        "context": "A winged figure points toward the starry heavens; astrology and astronomy were closely intertwined in Renaissance intellectual life.",
-        "keywordsUp": [
-          "cycles",
-          "reflection",
-          "timing"
-        ],
-        "keywordsRev": [
-          "fatalism",
-          "fixation",
-          "projection"
-        ],
-        "upright": "Use the sky as an invitation to consider the cycles in your own life. You still decide how to act on what you notice.",
-        "reversed": "A chart is not a sentence. Leave yourself room to choose."
-      }
-    },
-    {
-      "id": "mantegna-30-theology",
-      "name": "Theology",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Liberal arts",
-      "rank": 30,
-      "shortLabel": "30",
-      "image": "cards/mantegna-30-theology.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.30",
-      "accessionNumber": "1924.432.30",
-      "meaning": {
-        "context": "The double-faced Theology stands on a starry sphere, joining contemplation of the heavens with consideration of earthly life.",
-        "keywordsUp": [
-          "contemplation",
-          "meaning",
-          "devotion"
-        ],
-        "keywordsRev": [
-          "dogmatism",
-          "doubt",
-          "detachment"
-        ],
-        "upright": "Explore what the sacred means to you and how it shows up in daily life. Beliefs become meaningful through the way we live them.",
-        "reversed": "You are allowed to have questions about things that matter deeply."
-      }
-    },
-    {
-      "id": "mantegna-31-genius-of-the-sun",
-      "name": "Genius of the Sun",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 31,
-      "shortLabel": "31",
-      "image": "cards/mantegna-31-genius-of-the-sun.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.31",
-      "accessionNumber": "1924.432.31",
-      "meaning": {
-        "context": "This winged youth holds a human-faced sun, embodying the spirit of light before the sequence moves into the virtues.",
-        "keywordsUp": [
-          "vitality",
-          "clarity",
-          "awareness"
-        ],
-        "keywordsRev": [
-          "burnout",
-          "glare",
-          "exhaustion"
-        ],
-        "upright": "Notice what gives you energy and what brings things into focus. Put a little more of your attention there.",
-        "reversed": "Rest is part of sustaining your light."
-      }
-    },
-    {
-      "id": "mantegna-32-genius-of-time",
-      "name": "Genius of Time",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 32,
-      "shortLabel": "32",
-      "image": "cards/mantegna-32-genius-of-time.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.32",
-      "accessionNumber": "1924.432.32",
-      "meaning": {
-        "context": "Chronico carries a creature biting its own tail, the ancient ouroboros image reused here as an emblem of consuming, cyclical time.",
-        "keywordsUp": [
-          "timing",
-          "cycles",
-          "patience"
-        ],
-        "keywordsRev": [
-          "urgency",
-          "repetition",
-          "delay"
-        ],
-        "upright": "Not everything has to happen today. Look at the cycle you're in and choose the next step rather than demanding the ending.",
-        "reversed": "Notice whether waiting wisely has turned into getting stuck."
-      }
-    },
-    {
-      "id": "mantegna-33-genius-of-the-world",
-      "name": "Genius of the World",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 33,
-      "shortLabel": "33",
-      "image": "cards/mantegna-33-genius-of-the-world.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.33",
-      "accessionNumber": "1924.432.33",
-      "meaning": {
-        "context": "The winged Cosmico holds a celestial sphere, completing the trio of universal principles of light, time and space.",
-        "keywordsUp": [
-          "connection",
-          "wholeness",
-          "place"
-        ],
-        "keywordsRev": [
-          "alienation",
-          "fragmentation",
-          "overwhelm"
-        ],
-        "upright": "You belong to a larger world than the problem right in front of you. Consider how your choices connect with the people and places around you.",
-        "reversed": "Return to the part of the world you can actually care for today."
-      }
-    },
-    {
-      "id": "mantegna-34-temperance",
-      "name": "Temperance",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 34,
-      "shortLabel": "34",
-      "image": "cards/mantegna-34-temperance.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.34",
-      "accessionNumber": "1924.432.34",
-      "meaning": {
-        "context": "Temperance pours between vessels, a familiar image of moderation in the cardinal virtues that also appears in historical tarot.",
-        "keywordsUp": [
-          "balance",
-          "blending",
-          "moderation"
-        ],
-        "keywordsRev": [
-          "excess",
-          "deprivation",
-          "impatience"
-        ],
-        "upright": "Try adjusting the proportions rather than choosing one extreme. What's the right mix for you at the moment?",
-        "reversed": "Notice where more has stopped being better."
-      }
-    },
-    {
-      "id": "mantegna-35-prudence",
-      "name": "Prudence",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 35,
-      "shortLabel": "35",
-      "image": "cards/mantegna-35-prudence.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.35",
-      "accessionNumber": "1924.432.35",
-      "meaning": {
-        "context": "Prudence has two faces and a mirror, linking the traditional virtue to learning from the past, foresight and self-knowledge.",
-        "keywordsUp": [
-          "foresight",
-          "reflection",
-          "discernment"
-        ],
-        "keywordsRev": [
-          "avoidance",
-          "suspicion",
-          "indecision"
-        ],
-        "upright": "Look both ways through time before deciding. What have you learned, and what might your future self thank you for?",
-        "reversed": "Careful consideration is useful until it becomes a reason never to move."
-      }
-    },
-    {
-      "id": "mantegna-36-fortitude",
-      "name": "Fortitude",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 36,
-      "shortLabel": "36",
-      "image": "cards/mantegna-36-fortitude.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.36",
-      "accessionNumber": "1924.432.36",
-      "meaning": {
-        "context": "The lion skin and broken column combine classical imagery with a reference to Samson, a biblical figure known for extraordinary strength.",
-        "keywordsUp": [
-          "strength",
-          "endurance",
-          "courage"
-        ],
-        "keywordsRev": [
-          "force",
-          "depletion",
-          "defensiveness"
-        ],
-        "upright": "Strength isn't always the energy to push harder. Sometimes it's knowing which burden to carry and which one to put down.",
-        "reversed": "Consider whether you're using force where steadiness would serve you better."
-      }
-    },
-    {
-      "id": "mantegna-37-justice",
-      "name": "Justice",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 37,
-      "shortLabel": "37",
-      "image": "cards/mantegna-37-justice.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.37",
-      "accessionNumber": "1924.432.37",
-      "meaning": {
-        "context": "Justice carries scales and a sword; her crane clutches a stone, recalling a medieval tale in which dropping it would wake a sleepy watchman.",
-        "keywordsUp": [
-          "fairness",
-          "vigilance",
-          "accountability"
-        ],
-        "keywordsRev": [
-          "bias",
-          "harshness",
-          "neglect"
-        ],
-        "upright": "Weigh the situation honestly, including your own part in it. What would a fair next step look like?",
-        "reversed": "Don't confuse punishment with fairness. Consider the full picture before judging."
-      }
-    },
-    {
-      "id": "mantegna-38-charity",
-      "name": "Charity",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 38,
-      "shortLabel": "38",
-      "image": "cards/mantegna-38-charity.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.38",
-      "accessionNumber": "1924.432.38",
-      "meaning": {
-        "context": "Charity reveals a flaming heart and gives coins. Her pelican recalls a Christian symbol of sacrificial love, based on the old belief that the bird fed its young with its blood.",
-        "keywordsUp": [
-          "generosity",
-          "compassion",
-          "care"
-        ],
-        "keywordsRev": [
-          "self-sacrifice",
-          "obligation",
-          "depletion"
-        ],
-        "upright": "Give from a place of love, but remember that you are also someone worthy of care. Choose what you can genuinely afford to give.",
-        "reversed": "Generosity doesn't require emptying yourself."
-      }
-    },
-    {
-      "id": "mantegna-39-hope",
-      "name": "Hope",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 39,
-      "shortLabel": "39",
-      "image": "cards/mantegna-39-hope.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.39",
-      "accessionNumber": "1924.432.39",
-      "meaning": {
-        "context": "The phoenix rises from a fire beside the praying figure, associating the Christian virtue of Hope with renewal after destruction.",
-        "keywordsUp": [
-          "renewal",
-          "possibility",
-          "trust"
-        ],
-        "keywordsRev": [
-          "despair",
-          "wishful thinking",
-          "discouragement"
-        ],
-        "upright": "Something can begin again without returning to exactly what it was. Find the possibility you can nurture today.",
-        "reversed": "Hope is not a guarantee. Let a small practical step support it."
-      }
-    },
-    {
-      "id": "mantegna-40-faith",
-      "name": "Faith",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Cosmic principles and virtues",
-      "rank": 40,
-      "shortLabel": "40",
-      "image": "cards/mantegna-40-faith.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.40",
-      "accessionNumber": "1924.432.40",
-      "meaning": {
-        "context": "Faith holds a cross and Eucharistic chalice and host; the dog at her feet evokes loyalty. This was the last of the three Christian theological virtues in the series.",
-        "keywordsUp": [
-          "trust",
-          "devotion",
-          "conviction"
-        ],
-        "keywordsRev": [
-          "doubt",
-          "blind trust",
-          "rigidity"
-        ],
-        "upright": "What do you trust deeply, and how does that trust influence your choices? You can honor your beliefs while making room for questions.",
-        "reversed": "Trust needn't mean ignoring evidence or your own boundaries."
-      }
-    },
-    {
-      "id": "mantegna-41-moon",
-      "name": "Moon",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 41,
-      "shortLabel": "41",
-      "image": "cards/mantegna-41-moon.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.41",
-      "accessionNumber": "1924.432.41",
-      "meaning": {
-        "context": "In the first of the seven classical planetary spheres, Luna drives a two-horse chariot and raises a crescent. The Moon was counted among the planets in ancient astronomy.",
-        "keywordsUp": [
-          "cycles",
-          "intuition",
-          "reflection"
-        ],
-        "keywordsRev": [
-          "uncertainty",
-          "projection",
-          "restlessness"
-        ],
-        "upright": "Tune into your changing energy without needing to explain every feeling. Give yourself time to see what becomes clearer.",
-        "reversed": "Don't mistake uncertainty for danger. Let the next phase reveal itself."
-      }
-    },
-    {
-      "id": "mantegna-42-mercury",
-      "name": "Mercury",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 42,
-      "shortLabel": "42",
-      "image": "cards/mantegna-42-mercury.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.42",
-      "accessionNumber": "1924.432.42",
-      "meaning": {
-        "context": "The winged hat, shoes and caduceus identify Mercury with Hermes, the messenger of the gods; the rooster was associated with him.",
-        "keywordsUp": [
-          "communication",
-          "movement",
-          "cleverness"
-        ],
-        "keywordsRev": [
-          "misreading",
-          "trickery",
-          "haste"
-        ],
-        "upright": "Make a connection, ask a question or send the message you've been considering. Clarity often begins with a conversation.",
-        "reversed": "Slow down and check what you actually heard before responding."
-      }
-    },
-    {
-      "id": "mantegna-43-venus",
-      "name": "Venus",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 43,
-      "shortLabel": "43",
-      "image": "cards/mantegna-43-venus.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.43",
-      "accessionNumber": "1924.432.43",
-      "meaning": {
-        "context": "Venus bathes with Cupid nearby and the three Graces across the water, drawing together classical figures of love and beauty.",
-        "keywordsUp": [
-          "love",
-          "pleasure",
-          "appreciation"
-        ],
-        "keywordsRev": [
-          "comparison",
-          "excess",
-          "attachment"
-        ],
-        "upright": "Notice what makes life feel beautiful and what helps you connect with others. You can choose pleasure without losing your footing.",
-        "reversed": "Don't let a desire to be wanted eclipse what you want."
-      }
-    },
-    {
-      "id": "mantegna-44-sun",
-      "name": "Sun",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 44,
-      "shortLabel": "44",
-      "image": "cards/mantegna-44-sun.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.44",
-      "accessionNumber": "1924.432.44",
-      "meaning": {
-        "context": "The Sun drives a four-horse chariot above the falling Phaethon, recalling the Greek story of a mortal who could not control his father's celestial vehicle.",
-        "keywordsUp": [
-          "illumination",
-          "joy",
-          "confidence"
-        ],
-        "keywordsRev": [
-          "overconfidence",
-          "exposure",
-          "burnout"
-        ],
-        "upright": "Let yourself shine, but stay aware of what your energy can realistically carry. Confidence works best when it has direction.",
-        "reversed": "You don't need to prove your brightness by burning yourself out."
-      }
-    },
-    {
-      "id": "mantegna-45-mars",
-      "name": "Mars",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 45,
-      "shortLabel": "45",
-      "image": "cards/mantegna-45-mars.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.45",
-      "accessionNumber": "1924.432.45",
-      "meaning": {
-        "context": "Mars, the armored planetary god, holds a sword with a wolf at his feet, reflecting his classical association with war.",
-        "keywordsUp": [
-          "action",
-          "courage",
-          "boundaries"
-        ],
-        "keywordsRev": [
-          "aggression",
-          "impatience",
-          "conflict"
-        ],
-        "upright": "Choose where to put your fire. A decisive action or a clear boundary may be more useful than fighting everything at once.",
-        "reversed": "Pause before reacting. Is this a battle you actually want to enter?"
-      }
-    },
-    {
-      "id": "mantegna-46-jupiter",
-      "name": "Jupiter",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 46,
-      "shortLabel": "46",
-      "image": "cards/mantegna-46-jupiter.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.46",
-      "accessionNumber": "1924.432.46",
-      "meaning": {
-        "context": "Jupiter sits within a mandorla on rainbows with an eagle above, borrowing the imagery of supreme celestial authority.",
-        "keywordsUp": [
-          "expansion",
-          "leadership",
-          "possibility"
-        ],
-        "keywordsRev": [
-          "excess",
-          "arrogance",
-          "overpromising"
-        ],
-        "upright": "Think bigger while keeping your feet on the ground. What opportunity is worth growing into rather than merely acquiring?",
-        "reversed": "Growth is not the same as taking up as much room as possible."
-      }
-    },
-    {
-      "id": "mantegna-47-saturn",
-      "name": "Saturn",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 47,
-      "shortLabel": "47",
-      "image": "cards/mantegna-47-saturn.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.47",
-      "accessionNumber": "1924.432.47",
-      "meaning": {
-        "context": "Saturn's sickle and serpent biting its tail evoke time, while the scene of him devouring his child recalls the myth of Cronus.",
-        "keywordsUp": [
-          "limits",
-          "patience",
-          "maturity"
-        ],
-        "keywordsRev": [
-          "fear",
-          "restriction",
-          "stagnation"
-        ],
-        "upright": "Boundaries and time can help shape what you're creating. Notice which limits provide support and which are simply inherited fear.",
-        "reversed": "Don't let the fear of losing control consume the thing you love."
-      }
-    },
-    {
-      "id": "mantegna-48-the-eighth-sphere",
-      "name": "The Eighth Sphere",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 48,
-      "shortLabel": "48",
-      "image": "cards/mantegna-48-the-eighth-sphere.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.48",
-      "accessionNumber": "1924.432.48",
-      "meaning": {
-        "context": "The angel holds a star-filled sphere, representing fixed stars in the Earth-centered cosmology that preceded modern astronomy.",
-        "keywordsUp": [
-          "patterns",
-          "belonging",
-          "perspective"
-        ],
-        "keywordsRev": [
-          "fixation",
-          "distance",
-          "inflexibility"
-        ],
-        "upright": "Zoom out and see what has remained steady through the changes in your life. Let those anchors help you navigate.",
-        "reversed": "A pattern can be a guide without being a rule you have to obey."
-      }
-    },
-    {
-      "id": "mantegna-49-the-ninth-sphere",
-      "name": "The Ninth Sphere",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 49,
-      "shortLabel": "49",
-      "image": "cards/mantegna-49-the-ninth-sphere.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.49",
-      "accessionNumber": "1924.432.49",
-      "meaning": {
-        "context": "The angel holds an empty disc, representing the invisible prime mover of medieval cosmology, believed to transmit motion to the lower spheres.",
-        "keywordsUp": [
-          "momentum",
-          "influence",
-          "unseen causes"
-        ],
-        "keywordsRev": [
-          "inertia",
-          "confusion",
-          "loss of direction"
-        ],
-        "upright": "What deeper intention is setting your actions in motion? Reconnect with it before deciding where to go next.",
-        "reversed": "If you're moving without knowing why, pause and check your direction."
-      }
-    },
-    {
-      "id": "mantegna-50-the-first-cause",
-      "name": "The First Cause",
-      "arcana": "oracle",
-      "suit": null,
-      "suitName": "Spheres of the universe",
-      "rank": 50,
-      "shortLabel": "50",
-      "image": "cards/mantegna-50-the-first-cause.webp",
-      "rights": "Cleveland Museum of Art Open Access (CC0).",
-      "source": "https://clevelandart.org/art/1924.432.50",
-      "accessionNumber": "1924.432.50",
-      "meaning": {
-        "context": "Prima Causa is a concentric diagram of a medieval Earth-centered universe with the four elements at its center and radiant circles beyond the planetary spheres.",
-        "keywordsUp": [
-          "origin",
-          "unity",
-          "contemplation"
-        ],
-        "keywordsRev": [
-          "disconnection",
-          "overwhelm",
-          "certainty"
-        ],
-        "upright": "Consider what lies at the heart of your intention. You needn't understand the whole universe to choose how you participate in it.",
-        "reversed": "Let the big questions remain open while you care for the small things within reach."
-      }
-    }
+ "schemaVersion": 1,
+ "id": "mantegna-tarocchi",
+ "pinterest": true,
+ "name": "Mantegna Tarocchi",
+ "subtitle": "E-series · before 1467 · 50 engravings",
+ "creator": "Master of the E-Series Tarocchi",
+ "description": "Fifty Renaissance engravings tracing human life, the arts, virtues and the celestial spheres.",
+ "cardCount": 50,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 97.2222,
+  "thickness": 0.35
+ },
+ "edgeColor": "#d8c9a9",
+ "artworkLicense": "All 50 historical engravings and their digital scans are published under CC0 by the Cleveland Museum of Art.",
+ "credit": "Master of the E-Series Tarocchi, Italy, before 1467. Cleveland Museum of Art, Dudley P. Allen Fund, accession nos. 1924.432.1–50.",
+ "numbering": "mantegna",
+ "back": {
+  "image": "back.webp",
+  "rights": "Original MMTC celestial design inspired by the engravings; no historical back is claimed."
+ },
+ "about": {
+  "byline": "Master of the E-Series · before 1467",
+  "history": [
+   "Despite their familiar name, the Mantegna Tarocchi are not securely attributed to Andrea Mantegna and are not a standard tarot deck. These fifty Renaissance engravings from northern Italy are arranged in five numbered groups, climbing from human social ranks through the arts and virtues to the cosmos.",
+   "The Cleveland Museum of Art preserves this complete E-series, dated before 1467. Its exact original purpose is uncertain. These images reflect Renaissance education and a medieval Earth-centered picture of the heavens, rather than a documented system of fortune-telling.",
+   "Here you can use the engravings as a contemporary reflective oracle. The meanings and optional reversed prompts are original modern interpretations, not claimed historical reading rules. The engraved faces retain their inscriptions, paper and repairs; the matching back is a new celestial design."
   ]
+ },
+ "cards": [
+  {
+   "id": "mantegna-01-the-beggar",
+   "name": "The Beggar",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/mantegna-01-the-beggar.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.1",
+   "accessionNumber": "1924.432.1",
+   "meaning": {
+    "context": "Misero, the wretched one, leans on a stick while two dogs worry at him. These Italian prints of about 1465 rank the whole world from the bottom rung up to God, and this is the first step. Every climb starts somewhere honest.",
+    "keywordsUp": [
+     "humility",
+     "support",
+     "resilience"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "scarcity",
+     "shame"
+    ],
+    "upright": "You don't have to have everything to take the next step. Like the repaired print, what is missing need not be the end of the story.",
+    "reversed": "Notice where pride keeps you from accepting help."
+   }
+  },
+  {
+   "id": "mantegna-02-the-servant",
+   "name": "The Servant",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/mantegna-02-the-servant.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.2",
+   "accessionNumber": "1924.432.2",
+   "meaning": {
+    "context": "Fameio, the servant, carries a vessel and cloth and is dressed neatly. In a great house, a good servant noticed needs before they were spoken. Service done well is a skill, and a rung of its own.",
+    "keywordsUp": [
+     "service",
+     "care",
+     "reliability"
+    ],
+    "keywordsRev": [
+     "overgiving",
+     "resentment",
+     "neglect"
+    ],
+    "upright": "There is dignity in taking care of the little things. Decide which acts of service are truly yours to offer.",
+    "reversed": "Check whether your energy is being given freely or out of obligation."
+   }
+  },
+  {
+   "id": "mantegna-03-the-artisan",
+   "name": "The Artisan",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/mantegna-03-the-artisan.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.3",
+   "accessionNumber": "1924.432.3",
+   "meaning": {
+    "context": "An artisan works at his bench, fire lit, an apprentice nearby. Italian guilds required years of training before someone could be called master. Make the thing, and teach the next pair of hands.",
+    "keywordsUp": [
+     "skill",
+     "practice",
+     "creation"
+    ],
+    "keywordsRev": [
+     "shortcuts",
+     "perfectionism",
+     "stagnation"
+    ],
+    "upright": "Your hands know things your mind hasn't caught up with yet. Give your craft the time to become something real.",
+    "reversed": "Make room for practice without demanding perfection."
+   }
+  },
+  {
+   "id": "mantegna-04-the-merchant",
+   "name": "The Merchant",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/mantegna-04-the-merchant.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.4",
+   "accessionNumber": "1924.432.4",
+   "meaning": {
+    "context": "A merchant studies a paper. Italian traders spread double-entry bookkeeping, writing each sum twice so errors would show. Read before you sign, and check that your books agree.",
+    "keywordsUp": [
+     "exchange",
+     "discernment",
+     "opportunity"
+    ],
+    "keywordsRev": [
+     "imbalance",
+     "haste",
+     "overspending"
+    ],
+    "upright": "Read the fine print, literally or otherwise. What are you giving, and what are you receiving in return?",
+    "reversed": "An attractive offer isn't automatically the right one. Check the terms."
+   }
+  },
+  {
+   "id": "mantegna-05-the-gentleman",
+   "name": "The Gentleman",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/mantegna-05-the-gentleman.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.5",
+   "accessionNumber": "1924.432.5",
+   "meaning": {
+    "context": "The gentleman goes out with a falcon and attendants. Handbooks of courtesy taught that nobility should show in conduct as well as birth. Let your manners do the introducing.",
+    "keywordsUp": [
+     "privilege",
+     "refinement",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "entitlement",
+     "dependence"
+    ],
+    "upright": "Enjoy the freedoms you have, but notice the people who make them possible. What will you do with your advantages?",
+    "reversed": "Don't mistake appearance or status for character."
+   }
+  },
+  {
+   "id": "mantegna-06-the-knight",
+   "name": "The Knight",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/mantegna-06-the-knight.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.6",
+   "accessionNumber": "1924.432.6",
+   "meaning": {
+    "context": "The knight stands with a dagger while an attendant holds his sword. Knighthood came with vows as well as weapons, and a squire learned by serving. Carry your rank as a duty.",
+    "keywordsUp": [
+     "courage",
+     "duty",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "recklessness",
+     "pride",
+     "conflict"
+    ],
+    "upright": "You don't have to draw a sword to be brave. Choose what is worth standing up for and act accordingly.",
+    "reversed": "Not every disagreement deserves a fight."
+   }
+  },
+  {
+   "id": "mantegna-07-the-doge",
+   "name": "The Doge",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/mantegna-07-the-doge.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.7",
+   "accessionNumber": "1924.432.7",
+   "meaning": {
+    "context": "Doxe is the doge, the elected head of Venice, who was bound by sworn promises limiting his power. He led, but could not do as he liked. Accept the limits that keep you trusted.",
+    "keywordsUp": [
+     "leadership",
+     "diplomacy",
+     "stewardship"
+    ],
+    "keywordsRev": [
+     "politics",
+     "favoritism",
+     "control"
+    ],
+    "upright": "Leadership can be a responsibility shared with others. Listen to the people your decisions affect.",
+    "reversed": "Consider whether you're protecting a community or merely your position."
+   }
+  },
+  {
+   "id": "mantegna-08-the-king",
+   "name": "The King",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/mantegna-08-the-king.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.8",
+   "accessionNumber": "1924.432.8",
+   "meaning": {
+    "context": "The king sits with his scepter, ranked one step under the emperor. The makers of this series loved order, each figure in its place. Rule your own ground well before reaching higher.",
+    "keywordsUp": [
+     "authority",
+     "responsibility",
+     "order"
+    ],
+    "keywordsRev": [
+     "domination",
+     "rigidity",
+     "insecurity"
+    ],
+    "upright": "Take responsibility for what is within your sphere. Set a clear direction without treating everyone else as your subjects.",
+    "reversed": "Loosen your grip where control is getting in the way of cooperation."
+   }
+  },
+  {
+   "id": "mantegna-09-the-emperor",
+   "name": "The Emperor",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/mantegna-09-the-emperor.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.9",
+   "accessionNumber": "1924.432.9",
+   "meaning": {
+    "context": "The emperor holds globe and eagle, the eagle borrowed from ancient Rome. Frederick III wore that title when these prints were made. Think about the whole, not only your corner.",
+    "keywordsUp": [
+     "structure",
+     "vision",
+     "governance"
+    ],
+    "keywordsRev": [
+     "overreach",
+     "inflexibility",
+     "pressure"
+    ],
+    "upright": "Think beyond the immediate problem. Build a structure that can support the larger thing you're creating.",
+    "reversed": "A larger plan isn't necessarily a better one. Make room for what doesn't fit."
+   }
+  },
+  {
+   "id": "mantegna-10-the-pope",
+   "name": "The Pope",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Human conditions",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/mantegna-10-the-pope.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.10",
+   "accessionNumber": "1924.432.10",
+   "meaning": {
+    "context": "The pope with tiara and keys tops the ladder of human ranks. The keys recall the gospel story of Peter receiving keys to heaven. Ask what you have truly been trusted to open.",
+    "keywordsUp": [
+     "tradition",
+     "guidance",
+     "principles"
+    ],
+    "keywordsRev": [
+     "dogma",
+     "conformity",
+     "doubt"
+    ],
+    "upright": "What teachings help you live with intention? You can learn from a tradition without surrendering your own judgment.",
+    "reversed": "Question rules that no longer serve your conscience."
+   }
+  },
+  {
+   "id": "mantegna-11-calliope",
+   "name": "Calliope",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/mantegna-11-calliope.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.11",
+   "accessionNumber": "1924.432.11",
+   "meaning": {
+    "context": "Calliope, whose name means beautiful voice, led the nine Muses, daughters of Memory. Poets began long works by calling on her. Find the voice for the big story and begin.",
+    "keywordsUp": [
+     "storytelling",
+     "voice",
+     "inspiration"
+    ],
+    "keywordsRev": [
+     "silence",
+     "exaggeration",
+     "hesitation"
+    ],
+    "upright": "Your experiences form a story, but you decide how to tell it. Give the important part a voice.",
+    "reversed": "Notice when an old story about yourself has become a script you no longer need."
+   }
+  },
+  {
+   "id": "mantegna-12-urania",
+   "name": "Urania",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/mantegna-12-urania.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.12",
+   "accessionNumber": "1924.432.12",
+   "meaning": {
+    "context": "Urania holds a globe and compass, the Muse of the stars. Sailors, calendar makers and astrologers all needed the sky measured. Step back far enough to see the pattern.",
+    "keywordsUp": [
+     "curiosity",
+     "perspective",
+     "observation"
+    ],
+    "keywordsRev": [
+     "confusion",
+     "fixation",
+     "detachment"
+    ],
+    "upright": "Step back far enough to see the pattern. What does careful observation tell you that a first impression did not?",
+    "reversed": "Not every pattern needs to carry a personal message. Let curiosity remain curiosity."
+   }
+  },
+  {
+   "id": "mantegna-13-terpsichore",
+   "name": "Terpsichore",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/mantegna-13-terpsichore.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.13",
+   "accessionNumber": "1924.432.13",
+   "meaning": {
+    "context": "Terpsichore, delight in dancing, plays as she keeps time. Courts of the period hired dancing masters who wrote the first dance manuals. Let your body learn the rhythm.",
+    "keywordsUp": [
+     "rhythm",
+     "embodiment",
+     "flow"
+    ],
+    "keywordsRev": [
+     "stiffness",
+     "restlessness",
+     "resistance"
+    ],
+    "upright": "Get out of your head for a moment and into your body. Find a rhythm that feels like yours.",
+    "reversed": "You needn't keep pace with everybody else."
+   }
+  },
+  {
+   "id": "mantegna-14-erato",
+   "name": "Erato",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/mantegna-14-erato.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.14",
+   "accessionNumber": "1924.432.14",
+   "meaning": {
+    "context": "Erato, the Muse of love poetry, takes her name from the Greek for desire. Here she moves with a tambourine. Say the tender thing with some music in it.",
+    "keywordsUp": [
+     "affection",
+     "expression",
+     "attraction"
+    ],
+    "keywordsRev": [
+     "idealization",
+     "inhibition",
+     "longing"
+    ],
+    "upright": "Give your affection a form it can actually take. A small honest expression may say more than an elaborate performance.",
+    "reversed": "Ask whether you are relating to someone as they are or as you imagine them."
+   }
+  },
+  {
+   "id": "mantegna-15-polyhymnia",
+   "name": "Polyhymnia",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/mantegna-15-polyhymnia.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.15",
+   "accessionNumber": "1924.432.15",
+   "meaning": {
+    "context": "Polyhymnia, many hymns, plays a little organ that could be carried. Praise sung together was part of daily life. Give thanks out loud.",
+    "keywordsUp": [
+     "devotion",
+     "reverence",
+     "focus"
+    ],
+    "keywordsRev": [
+     "routine",
+     "distraction",
+     "pretence"
+    ],
+    "upright": "What deserves a moment of your undivided attention? Let a simple ritual reconnect you with its purpose.",
+    "reversed": "A ritual can be meaningful without being elaborate. Revisit the intention behind it."
+   }
+  },
+  {
+   "id": "mantegna-16-thalia",
+   "name": "Thalia",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/mantegna-16-thalia.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.16",
+   "accessionNumber": "1924.432.16",
+   "meaning": {
+    "context": "Thalia was the Muse of comedy, and her name means blooming. Comedy ends in reconciliation more often than ruin. Allow this to turn out lightly.",
+    "keywordsUp": [
+     "humor",
+     "play",
+     "ease"
+    ],
+    "keywordsRev": [
+     "avoidance",
+     "cynicism",
+     "strain"
+    ],
+    "upright": "A little levity can change the way a problem feels. Give yourself permission to enjoy the process.",
+    "reversed": "Humor can soothe, but it can also hide what needs to be said."
+   }
+  },
+  {
+   "id": "mantegna-17-melpomene",
+   "name": "Melpomene",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/mantegna-17-melpomene.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.17",
+   "accessionNumber": "1924.432.17",
+   "meaning": {
+    "context": "Melpomene was the Muse of tragedy. Aristotle said tragedy could stir pity and fear and then clear them out. Let the hard feeling be heard all the way through.",
+    "keywordsUp": [
+     "grief",
+     "honesty",
+     "catharsis"
+    ],
+    "keywordsRev": [
+     "suppression",
+     "dramatization",
+     "avoidance"
+    ],
+    "upright": "Some feelings need to be heard rather than fixed. Give a hard experience its proper place in your story.",
+    "reversed": "You can honor pain without letting it write every chapter."
+   }
+  },
+  {
+   "id": "mantegna-18-euterpe",
+   "name": "Euterpe",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/mantegna-18-euterpe.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.18",
+   "accessionNumber": "1924.432.18",
+   "meaning": {
+    "context": "Euterpe, giver of delight, plays her pipe by a tree. Shepherds' music was thought the oldest and simplest kind. Make something for the pleasure of it.",
+    "keywordsUp": [
+     "harmony",
+     "listening",
+     "delight"
+    ],
+    "keywordsRev": [
+     "discord",
+     "noise",
+     "disconnection"
+    ],
+    "upright": "Listen for the things that bring your energy into harmony. What happens when you make space for them today?",
+    "reversed": "Turn down the noise long enough to hear what you actually need."
+   }
+  },
+  {
+   "id": "mantegna-19-clio",
+   "name": "Clio",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/mantegna-19-clio.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.19",
+   "accessionNumber": "1924.432.19",
+   "meaning": {
+    "context": "Clio, the Muse of history, stands on a swan. The Greek historian Herodotus was later honored by naming the first of his books after her. Write down what happened while you remember.",
+    "keywordsUp": [
+     "memory",
+     "wisdom",
+     "lineage"
+    ],
+    "keywordsRev": [
+     "nostalgia",
+     "distortion",
+     "repetition"
+    ],
+    "upright": "What has the past already taught you about this moment? Carry the lesson forward instead of copying the whole situation.",
+    "reversed": "Revisit the evidence, not just the story you remember."
+   }
+  },
+  {
+   "id": "mantegna-20-apollo",
+   "name": "Apollo",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Apollo and the Muses",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/mantegna-20-apollo.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.20",
+   "accessionNumber": "1924.432.20",
+   "meaning": {
+    "context": "Apollo, leader of the Muses, rests on swans with laurel and globe. Laurel crowned winners because of Daphne, the nymph who became a laurel to escape him. Honor the prize and the cost.",
+    "keywordsUp": [
+     "unity",
+     "artistry",
+     "illumination"
+    ],
+    "keywordsRev": [
+     "ego",
+     "scattered focus",
+     "pressure"
+    ],
+    "upright": "Bring your different gifts together around a clear intention. Creation doesn't have to happen in separate little boxes.",
+    "reversed": "You do not need to excel at every art at once."
+   }
+  },
+  {
+   "id": "mantegna-21-grammar",
+   "name": "Grammar",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/mantegna-21-grammar.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.21",
+   "accessionNumber": "1924.432.21",
+   "meaning": {
+    "context": "Grammar holds a file to smooth rough speech and a vessel to water young minds. She was the first of the seven liberal arts, the gate to the rest. Get the basics right.",
+    "keywordsUp": [
+     "language",
+     "clarity",
+     "learning"
+    ],
+    "keywordsRev": [
+     "miscommunication",
+     "criticism",
+     "confusion"
+    ],
+    "upright": "Words help shape how you experience a situation. Choose them carefully, especially the ones you use about yourself.",
+    "reversed": "Correct what needs correcting without tearing yourself or others down."
+   }
+  },
+  {
+   "id": "mantegna-22-logic",
+   "name": "Logic",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/mantegna-22-logic.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.22",
+   "accessionNumber": "1924.432.22",
+   "meaning": {
+    "context": "Logic holds a veiled serpent. Students learned to argue for and against a question, a method called disputation. Look under the veil before accepting the argument.",
+    "keywordsUp": [
+     "reason",
+     "inquiry",
+     "discernment"
+    ],
+    "keywordsRev": [
+     "fallacy",
+     "overthinking",
+     "evasion"
+    ],
+    "upright": "Separate what you know from what you assume. Curiosity and intuition can work alongside a clear line of reasoning.",
+    "reversed": "An argument can sound convincing and still be missing something."
+   }
+  },
+  {
+   "id": "mantegna-23-rhetoric",
+   "name": "Rhetoric",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/mantegna-23-rhetoric.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.23",
+   "accessionNumber": "1924.432.23",
+   "meaning": {
+    "context": "Rhetoric, armed with a sword, is flanked by trumpets. The Roman orator Cicero was her great model in these years. Speak to move people, and keep it true.",
+    "keywordsUp": [
+     "expression",
+     "persuasion",
+     "confidence"
+    ],
+    "keywordsRev": [
+     "manipulation",
+     "exaggeration",
+     "noise"
+    ],
+    "upright": "Say what you mean in a way others can hear. Your words are tools, not weapons you have to use against someone.",
+    "reversed": "Notice when winning an argument has become more important than being understood."
+   }
+  },
+  {
+   "id": "mantegna-24-geometry",
+   "name": "Geometry",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/mantegna-24-geometry.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.24",
+   "accessionNumber": "1924.432.24",
+   "meaning": {
+    "context": "Geometry draws shapes in the air. The word means measuring the earth, and Greek writers traced it to re-marking Egyptian fields after floods. Re-draw your boundaries carefully.",
+    "keywordsUp": [
+     "proportion",
+     "design",
+     "foundations"
+    ],
+    "keywordsRev": [
+     "disorder",
+     "rigidity",
+     "imbalance"
+    ],
+    "upright": "Look at the shape of what you're building. A sound foundation and a little room to adjust can make all the difference.",
+    "reversed": "If the shape doesn't fit, change the plan rather than forcing everything into it."
+   }
+  },
+  {
+   "id": "mantegna-25-arithmetic",
+   "name": "Arithmetic",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/mantegna-25-arithmetic.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.25",
+   "accessionNumber": "1924.432.25",
+   "meaning": {
+    "context": "Arithmetic counts coins. Italian abacus schools taught merchants' sons the new numerals we still use. Put real numbers to the worry.",
+    "keywordsUp": [
+     "resources",
+     "calculation",
+     "priorities"
+    ],
+    "keywordsRev": [
+     "miscounting",
+     "waste",
+     "obsessive tracking"
+    ],
+    "upright": "Get a clear picture of what you have to work with. Time, money and energy all deserve deliberate attention.",
+    "reversed": "Don't let the numbers alone decide what matters to you."
+   }
+  },
+  {
+   "id": "mantegna-26-music",
+   "name": "Music",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 26,
+   "shortLabel": "26",
+   "image": "cards/mantegna-26-music.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.26",
+   "accessionNumber": "1924.432.26",
+   "meaning": {
+    "context": "Music sits among instruments with a swan, once believed to sing sweetest at death. Students studied music as mathematics, the harmony of ratios. Look for the proportion that sounds right.",
+    "keywordsUp": [
+     "harmony",
+     "resonance",
+     "collaboration"
+    ],
+    "keywordsRev": [
+     "discord",
+     "imbalance",
+     "overwhelm"
+    ],
+    "upright": "Notice what sounds right together and what needs its own space. You don't have to carry every part of the melody yourself.",
+    "reversed": "A little silence may be more helpful than another layer of sound."
+   }
+  },
+  {
+   "id": "mantegna-27-poetry",
+   "name": "Poetry",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 27,
+   "shortLabel": "27",
+   "image": "cards/mantegna-27-poetry.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.27",
+   "accessionNumber": "1924.432.27",
+   "meaning": {
+    "context": "Poetry pours water from the spring of the Muses onto the ground. Humanists argued that poets taught truths through stories. Water what you want to grow.",
+    "keywordsUp": [
+     "imagination",
+     "expression",
+     "nourishment"
+    ],
+    "keywordsRev": [
+     "creative block",
+     "imitation",
+     "dryness"
+    ],
+    "upright": "Water what inspires you before asking it to bloom. A thought can become a poem, an object or a different way to live.",
+    "reversed": "Give inspiration room to return instead of forcing it."
+   }
+  },
+  {
+   "id": "mantegna-28-philosophy",
+   "name": "Philosophy",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 28,
+   "shortLabel": "28",
+   "image": "cards/mantegna-28-philosophy.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.28",
+   "accessionNumber": "1924.432.28",
+   "meaning": {
+    "context": "Philosophy, love of wisdom, appears armed like Athena. Raphael and others soon painted her as ruling the whole house of learning. Question kindly and do not flinch.",
+    "keywordsUp": [
+     "wisdom",
+     "questioning",
+     "insight"
+    ],
+    "keywordsRev": [
+     "certainty",
+     "abstraction",
+     "stubbornness"
+    ],
+    "upright": "Ask a better question before rushing to an answer. What belief is shaping the way you see the whole situation?",
+    "reversed": "Being willing to change your mind can protect you better than defending every conviction."
+   }
+  },
+  {
+   "id": "mantegna-29-astrology",
+   "name": "Astrology",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 29,
+   "shortLabel": "29",
+   "image": "cards/mantegna-29-astrology.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.29",
+   "accessionNumber": "1924.432.29",
+   "meaning": {
+    "context": "A winged figure of Astrology looks to the heavens. Many Italian rulers consulted astrologers before founding buildings or starting campaigns. Watch the timing, and keep your own judgement.",
+    "keywordsUp": [
+     "cycles",
+     "reflection",
+     "timing"
+    ],
+    "keywordsRev": [
+     "fatalism",
+     "fixation",
+     "projection"
+    ],
+    "upright": "Use the sky as an invitation to consider the cycles in your own life. You still decide how to act on what you notice.",
+    "reversed": "A chart is not a sentence. Leave yourself room to choose."
+   }
+  },
+  {
+   "id": "mantegna-30-theology",
+   "name": "Theology",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Liberal arts",
+   "rank": 30,
+   "shortLabel": "30",
+   "image": "cards/mantegna-30-theology.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.30",
+   "accessionNumber": "1924.432.30",
+   "meaning": {
+    "context": "Theology has two faces on a starry sphere, one turned upward and one toward earth. She crowned the medieval ladder of study. Let what you believe meet what you do.",
+    "keywordsUp": [
+     "contemplation",
+     "meaning",
+     "devotion"
+    ],
+    "keywordsRev": [
+     "dogmatism",
+     "doubt",
+     "detachment"
+    ],
+    "upright": "Explore what the sacred means to you and how it shows up in daily life. Beliefs become meaningful through the way we live them.",
+    "reversed": "You are allowed to have questions about things that matter deeply."
+   }
+  },
+  {
+   "id": "mantegna-31-genius-of-the-sun",
+   "name": "Genius of the Sun",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 31,
+   "shortLabel": "31",
+   "image": "cards/mantegna-31-genius-of-the-sun.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.31",
+   "accessionNumber": "1924.432.31",
+   "meaning": {
+    "context": "The spirit of the Sun holds a bright disk with a face. With this card the series leaves human learning for the powers of the universe. Bring things into the light.",
+    "keywordsUp": [
+     "vitality",
+     "clarity",
+     "awareness"
+    ],
+    "keywordsRev": [
+     "burnout",
+     "glare",
+     "exhaustion"
+    ],
+    "upright": "Notice what gives you energy and what brings things into focus. Put a little more of your attention there.",
+    "reversed": "Rest is part of sustaining your light."
+   }
+  },
+  {
+   "id": "mantegna-32-genius-of-time",
+   "name": "Genius of Time",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 32,
+   "shortLabel": "32",
+   "image": "cards/mantegna-32-genius-of-time.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.32",
+   "accessionNumber": "1924.432.32",
+   "meaning": {
+    "context": "Chronico, the spirit of Time, holds a creature biting its own tail, an ancient sign of endless return. What ends feeds what begins. Give it its full cycle.",
+    "keywordsUp": [
+     "timing",
+     "cycles",
+     "patience"
+    ],
+    "keywordsRev": [
+     "urgency",
+     "repetition",
+     "delay"
+    ],
+    "upright": "Not everything has to happen today. Look at the cycle you're in and choose the next step rather than demanding the ending.",
+    "reversed": "Notice whether waiting wisely has turned into getting stuck."
+   }
+  },
+  {
+   "id": "mantegna-33-genius-of-the-world",
+   "name": "Genius of the World",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 33,
+   "shortLabel": "33",
+   "image": "cards/mantegna-33-genius-of-the-world.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.33",
+   "accessionNumber": "1924.432.33",
+   "meaning": {
+    "context": "Cosmico, the spirit of the World, holds a sphere. Scholars pictured the universe as ordered and whole, with humans as a small world inside it. See how your part fits.",
+    "keywordsUp": [
+     "connection",
+     "wholeness",
+     "place"
+    ],
+    "keywordsRev": [
+     "alienation",
+     "fragmentation",
+     "overwhelm"
+    ],
+    "upright": "You belong to a larger world than the problem right in front of you. Consider how your choices connect with the people and places around you.",
+    "reversed": "Return to the part of the world you can actually care for today."
+   }
+  },
+  {
+   "id": "mantegna-34-temperance",
+   "name": "Temperance",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 34,
+   "shortLabel": "34",
+   "image": "cards/mantegna-34-temperance.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.34",
+   "accessionNumber": "1924.432.34",
+   "meaning": {
+    "context": "Temperance pours from one vessel to another. Cooling strong wine with water was ordinary good manners. Mix rather than choose an extreme.",
+    "keywordsUp": [
+     "balance",
+     "blending",
+     "moderation"
+    ],
+    "keywordsRev": [
+     "excess",
+     "deprivation",
+     "impatience"
+    ],
+    "upright": "Try adjusting the proportions rather than choosing one extreme. What's the right mix for you at the moment?",
+    "reversed": "Notice where more has stopped being better."
+   }
+  },
+  {
+   "id": "mantegna-35-prudence",
+   "name": "Prudence",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 35,
+   "shortLabel": "35",
+   "image": "cards/mantegna-35-prudence.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.35",
+   "accessionNumber": "1924.432.35",
+   "meaning": {
+    "context": "Prudence has two faces and a mirror, one face looking back and one ahead. Self-knowledge was counted part of wisdom. Learn from what happened, then plan.",
+    "keywordsUp": [
+     "foresight",
+     "reflection",
+     "discernment"
+    ],
+    "keywordsRev": [
+     "avoidance",
+     "suspicion",
+     "indecision"
+    ],
+    "upright": "Look both ways through time before deciding. What have you learned, and what might your future self thank you for?",
+    "reversed": "Careful consideration is useful until it becomes a reason never to move."
+   }
+  },
+  {
+   "id": "mantegna-36-fortitude",
+   "name": "Fortitude",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 36,
+   "shortLabel": "36",
+   "image": "cards/mantegna-36-fortitude.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.36",
+   "accessionNumber": "1924.432.36",
+   "meaning": {
+    "context": "Fortitude stands with a lion skin and a broken column, recalling Hercules and Samson. Courage here includes enduring. Stand firm while it shakes.",
+    "keywordsUp": [
+     "strength",
+     "endurance",
+     "courage"
+    ],
+    "keywordsRev": [
+     "force",
+     "depletion",
+     "defensiveness"
+    ],
+    "upright": "Strength isn't always the energy to push harder. Sometimes it's knowing which burden to carry and which one to put down.",
+    "reversed": "Consider whether you're using force where steadiness would serve you better."
+   }
+  },
+  {
+   "id": "mantegna-37-justice",
+   "name": "Justice",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 37,
+   "shortLabel": "37",
+   "image": "cards/mantegna-37-justice.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.37",
+   "accessionNumber": "1924.432.37",
+   "meaning": {
+    "context": "Justice holds scales and sword, with a crane beside her. Old lore said a watchful crane held a stone, so dozing would drop it and wake her. Stay alert while you judge.",
+    "keywordsUp": [
+     "fairness",
+     "vigilance",
+     "accountability"
+    ],
+    "keywordsRev": [
+     "bias",
+     "harshness",
+     "neglect"
+    ],
+    "upright": "Weigh the situation honestly, including your own part in it. What would a fair next step look like?",
+    "reversed": "Don't confuse punishment with fairness. Consider the full picture before judging."
+   }
+  },
+  {
+   "id": "mantegna-38-charity",
+   "name": "Charity",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 38,
+   "shortLabel": "38",
+   "image": "cards/mantegna-38-charity.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.38",
+   "accessionNumber": "1924.432.38",
+   "meaning": {
+    "context": "Charity gives coins and shows a flaming heart, with a pelican that was believed to feed its young on its own blood. Give warmly, and not past what you can survive.",
+    "keywordsUp": [
+     "generosity",
+     "compassion",
+     "care"
+    ],
+    "keywordsRev": [
+     "self-sacrifice",
+     "obligation",
+     "depletion"
+    ],
+    "upright": "Give from a place of love, but remember that you are also someone worthy of care. Choose what you can genuinely afford to give.",
+    "reversed": "Generosity doesn't require emptying yourself."
+   }
+  },
+  {
+   "id": "mantegna-39-hope",
+   "name": "Hope",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 39,
+   "shortLabel": "39",
+   "image": "cards/mantegna-39-hope.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.39",
+   "accessionNumber": "1924.432.39",
+   "meaning": {
+    "context": "Hope prays beside a phoenix rising from fire, the bird said to be reborn from its ashes. Something can come after the burning. Keep looking up.",
+    "keywordsUp": [
+     "renewal",
+     "possibility",
+     "trust"
+    ],
+    "keywordsRev": [
+     "despair",
+     "wishful thinking",
+     "discouragement"
+    ],
+    "upright": "Something can begin again without returning to exactly what it was. Find the possibility you can nurture today.",
+    "reversed": "Hope is not a guarantee. Let a small practical step support it."
+   }
+  },
+  {
+   "id": "mantegna-40-faith",
+   "name": "Faith",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Cosmic principles and virtues",
+   "rank": 40,
+   "shortLabel": "40",
+   "image": "cards/mantegna-40-faith.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.40",
+   "accessionNumber": "1924.432.40",
+   "meaning": {
+    "context": "Faith holds a cross and chalice, a dog at her feet as a sign of loyalty. She completes the three virtues of Christian teaching. Keep your word to what you trust.",
+    "keywordsUp": [
+     "trust",
+     "devotion",
+     "conviction"
+    ],
+    "keywordsRev": [
+     "doubt",
+     "blind trust",
+     "rigidity"
+    ],
+    "upright": "What do you trust deeply, and how does that trust influence your choices? You can honor your beliefs while making room for questions.",
+    "reversed": "Trust needn't mean ignoring evidence or your own boundaries."
+   }
+  },
+  {
+   "id": "mantegna-41-moon",
+   "name": "Moon",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 41,
+   "shortLabel": "41",
+   "image": "cards/mantegna-41-moon.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.41",
+   "accessionNumber": "1924.432.41",
+   "meaning": {
+    "context": "The Moon drives a two-horse car, first of the seven planets as then counted. Because it was closest and quickest, it was tied to change. Expect the mood to turn.",
+    "keywordsUp": [
+     "cycles",
+     "intuition",
+     "reflection"
+    ],
+    "keywordsRev": [
+     "uncertainty",
+     "projection",
+     "restlessness"
+    ],
+    "upright": "Tune into your changing energy without needing to explain every feeling. Give yourself time to see what becomes clearer.",
+    "reversed": "Don't mistake uncertainty for danger. Let the next phase reveal itself."
+   }
+  },
+  {
+   "id": "mantegna-42-mercury",
+   "name": "Mercury",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 42,
+   "shortLabel": "42",
+   "image": "cards/mantegna-42-mercury.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.42",
+   "accessionNumber": "1924.432.42",
+   "meaning": {
+    "context": "Mercury, with winged hat and serpent staff, was linked with talk, trade and quick wits. Astrologers called people born under him clever. Send the message.",
+    "keywordsUp": [
+     "communication",
+     "movement",
+     "cleverness"
+    ],
+    "keywordsRev": [
+     "misreading",
+     "trickery",
+     "haste"
+    ],
+    "upright": "Make a connection, ask a question or send the message you've been considering. Clarity often begins with a conversation.",
+    "reversed": "Slow down and check what you actually heard before responding."
+   }
+  },
+  {
+   "id": "mantegna-43-venus",
+   "name": "Venus",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 43,
+   "shortLabel": "43",
+   "image": "cards/mantegna-43-venus.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.43",
+   "accessionNumber": "1924.432.43",
+   "meaning": {
+    "context": "Venus bathes with Cupid near the three Graces, who were pictured giving, receiving and returning kindness. Let affection go all the way round.",
+    "keywordsUp": [
+     "love",
+     "pleasure",
+     "appreciation"
+    ],
+    "keywordsRev": [
+     "comparison",
+     "excess",
+     "attachment"
+    ],
+    "upright": "Notice what makes life feel beautiful and what helps you connect with others. You can choose pleasure without losing your footing.",
+    "reversed": "Don't let a desire to be wanted eclipse what you want."
+   }
+  },
+  {
+   "id": "mantegna-44-sun",
+   "name": "Sun",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 44,
+   "shortLabel": "44",
+   "image": "cards/mantegna-44-sun.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.44",
+   "accessionNumber": "1924.432.44",
+   "meaning": {
+    "context": "The Sun drives four horses while Phaethon tumbles below, the boy who begged to steer his father's chariot and lost control. Know what you are ready to drive.",
+    "keywordsUp": [
+     "illumination",
+     "joy",
+     "confidence"
+    ],
+    "keywordsRev": [
+     "overconfidence",
+     "exposure",
+     "burnout"
+    ],
+    "upright": "Let yourself shine, but stay aware of what your energy can realistically carry. Confidence works best when it has direction.",
+    "reversed": "You don't need to prove your brightness by burning yourself out."
+   }
+  },
+  {
+   "id": "mantegna-45-mars",
+   "name": "Mars",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 45,
+   "shortLabel": "45",
+   "image": "cards/mantegna-45-mars.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.45",
+   "accessionNumber": "1924.432.45",
+   "meaning": {
+    "context": "Mars sits armed with a wolf, the animal that nursed Rome's founders in legend. Astrologers gave him heat and quarrels. Aim that energy before it finds its own target.",
+    "keywordsUp": [
+     "action",
+     "courage",
+     "boundaries"
+    ],
+    "keywordsRev": [
+     "aggression",
+     "impatience",
+     "conflict"
+    ],
+    "upright": "Choose where to put your fire. A decisive action or a clear boundary may be more useful than fighting everything at once.",
+    "reversed": "Pause before reacting. Is this a battle you actually want to enter?"
+   }
+  },
+  {
+   "id": "mantegna-46-jupiter",
+   "name": "Jupiter",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 46,
+   "shortLabel": "46",
+   "image": "cards/mantegna-46-jupiter.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.46",
+   "accessionNumber": "1924.432.46",
+   "meaning": {
+    "context": "Jupiter sits among rainbows with his eagle. Astrologers called him the great benefic, the planet of good fortune, which is where our word jovial comes from. Be generous with your luck.",
+    "keywordsUp": [
+     "expansion",
+     "leadership",
+     "possibility"
+    ],
+    "keywordsRev": [
+     "excess",
+     "arrogance",
+     "overpromising"
+    ],
+    "upright": "Think bigger while keeping your feet on the ground. What opportunity is worth growing into rather than merely acquiring?",
+    "reversed": "Growth is not the same as taking up as much room as possible."
+   }
+  },
+  {
+   "id": "mantegna-47-saturn",
+   "name": "Saturn",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 47,
+   "shortLabel": "47",
+   "image": "cards/mantegna-47-saturn.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.47",
+   "accessionNumber": "1924.432.47",
+   "meaning": {
+    "context": "Saturn carries a sickle and devours his child. The slowest planet then known, he ruled old age and patience, and gloomy people were called saturnine. Take the long way and mean it.",
+    "keywordsUp": [
+     "limits",
+     "patience",
+     "maturity"
+    ],
+    "keywordsRev": [
+     "fear",
+     "restriction",
+     "stagnation"
+    ],
+    "upright": "Boundaries and time can help shape what you're creating. Notice which limits provide support and which are simply inherited fear.",
+    "reversed": "Don't let the fear of losing control consume the thing you love."
+   }
+  },
+  {
+   "id": "mantegna-48-the-eighth-sphere",
+   "name": "The Eighth Sphere",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 48,
+   "shortLabel": "48",
+   "image": "cards/mantegna-48-the-eighth-sphere.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.48",
+   "accessionNumber": "1924.432.48",
+   "meaning": {
+    "context": "An angel holds the eighth sphere, set with the fixed stars. In the old Earth-centered model, all the stars turned together on this great shell. Look for what stays constant.",
+    "keywordsUp": [
+     "patterns",
+     "belonging",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "fixation",
+     "distance",
+     "inflexibility"
+    ],
+    "upright": "Zoom out and see what has remained steady through the changes in your life. Let those anchors help you navigate.",
+    "reversed": "A pattern can be a guide without being a rule you have to obey."
+   }
+  },
+  {
+   "id": "mantegna-49-the-ninth-sphere",
+   "name": "The Ninth Sphere",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 49,
+   "shortLabel": "49",
+   "image": "cards/mantegna-49-the-ninth-sphere.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.49",
+   "accessionNumber": "1924.432.49",
+   "meaning": {
+    "context": "An angel holds an empty disk, the ninth sphere, called the prime mover because it was thought to set all the others turning. Ask what is moving everything else.",
+    "keywordsUp": [
+     "momentum",
+     "influence",
+     "unseen causes"
+    ],
+    "keywordsRev": [
+     "inertia",
+     "confusion",
+     "loss of direction"
+    ],
+    "upright": "What deeper intention is setting your actions in motion? Reconnect with it before deciding where to go next.",
+    "reversed": "If you're moving without knowing why, pause and check your direction."
+   }
+  },
+  {
+   "id": "mantegna-50-the-first-cause",
+   "name": "The First Cause",
+   "arcana": "oracle",
+   "suit": null,
+   "suitName": "Spheres of the universe",
+   "rank": 50,
+   "shortLabel": "50",
+   "image": "cards/mantegna-50-the-first-cause.webp",
+   "rights": "Cleveland Museum of Art Open Access (CC0).",
+   "source": "https://clevelandart.org/art/1924.432.50",
+   "accessionNumber": "1924.432.50",
+   "meaning": {
+    "context": "Prima Causa, the First Cause, rings the whole universe, with earth and its elements at the center. The ladder that began with a beggar ends here, with God as that age understood it. Remember the whole you belong to.",
+    "keywordsUp": [
+     "origin",
+     "unity",
+     "contemplation"
+    ],
+    "keywordsRev": [
+     "disconnection",
+     "overwhelm",
+     "certainty"
+    ],
+    "upright": "Consider what lies at the heart of your intention. You needn't understand the whole universe to choose how you participate in it.",
+    "reversed": "Let the big questions remain open while you care for the small things within reach."
+   }
+  }
+ ]
 }
