@@ -127,5 +127,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/mucha-panels/cards/mu-01.webp": "/table/previews/mucha-panels/mu-01.9e3018cce64acf0d.webp",
   "/cards/decks/beardsley-line/cards/be-14.webp": "/table/previews/beardsley-line/be-14.dfa12962599aa838.webp",
   "/cards/decks/beardsley-line/cards/be-38.webp": "/table/previews/beardsley-line/be-38.cb94e7aa8cf8723b.webp",
-  "/cards/decks/beardsley-line/cards/be-01.webp": "/table/previews/beardsley-line/be-01.8d676f14e6f45794.webp"
+  "/cards/decks/beardsley-line/cards/be-01.webp": "/table/previews/beardsley-line/be-01.8d676f14e6f45794.webp",
+  "/cards/decks/lambspring/cards/ls-03.webp": "/table/previews/lambspring/ls-03.63e5bcbbee82d0bf.webp",
+  "/cards/decks/lambspring/cards/ls-15.webp": "/table/previews/lambspring/ls-15.61b5554c876646e8.webp",
+  "/cards/decks/lambspring/cards/ls-01.webp": "/table/previews/lambspring/ls-01.c2021c95bbe1005f.webp"
 };

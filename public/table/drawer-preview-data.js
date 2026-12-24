@@ -372,6 +372,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/beardsley-line/cards/be-38.webp"
     ]
   },
+  "lambspring": {
+    "label": "Book of Lambspring · 1678",
+    "aspect": 0.7246,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/lambspring/cards/ls-01.webp",
+      "/cards/decks/lambspring/cards/ls-02.webp",
+      "/cards/decks/lambspring/cards/ls-03.webp",
+      "/cards/decks/lambspring/cards/ls-09.webp",
+      "/cards/decks/lambspring/cards/ls-15.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

@@ -1,0 +1,554 @@
+{
+ "schemaVersion": 1,
+ "id": "temple-flora",
+ "name": "The Temple of Flora",
+ "subtitle": "Thornton · 1799 to 1807 · 22 cards",
+ "creator": "Robert John Thornton and his artists",
+ "description": "A flower oracle from Thornton’s dramatic botanical plates.",
+ "cardCount": 22,
+ "dimensionsMm": {
+  "width": 72,
+  "height": 98,
+  "thickness": 0.5
+ },
+ "edgeColor": "#2f4038",
+ "artworkLicense": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+ "credit": "Plates from Robert John Thornton’s The Temple of Flora, 1799 to 1807. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Robert John Thornton · 1799 to 1807",
+  "history": [
+   "Thornton, a London doctor, set out to make the grandest flower book ever printed, with each plant posed in its own dramatic landscape. The project ruined him.",
+   "The flowers stand like characters in a play. When used for divination, ask what is blooming for you and what conditions it needs."
+  ]
+ },
+ "cards": [
+  {
+   "id": "tf-01",
+   "name": "The Sacred Lotus",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/tf-01.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Sacred_Egyptian_Beane_-_132036.jpeg",
+   "meaning": {
+    "context": "Thornton calls it the Egyptian bean. Across Asia the lotus rises clean from mud, so it became a sign of awakening.",
+    "keywordsUp": [
+     "rising clear",
+     "grace"
+    ],
+    "keywordsRev": [
+     "stuck in the mud"
+    ],
+    "upright": "Grow up through what is murky.",
+    "reversed": "You are waiting for clean water first."
+   }
+  },
+  {
+   "id": "tf-02",
+   "name": "The Blue Water Lily",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/tf-02.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Blue_Egyptian_Water_Lily,_from_%22The_Temple_of_Flora,_or_Garden_of_Nature%22_MET_DP861134.jpg",
+   "meaning": {
+    "context": "Ancient Egyptians painted this lily again and again. It opens with the morning and closes later in the day, like the sun’s own cycle.",
+    "keywordsUp": [
+     "daily renewal",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "closing up"
+    ],
+    "upright": "Open while the light is here.",
+    "reversed": "It is all right to close for the night."
+   }
+  },
+  {
+   "id": "tf-03",
+   "name": "The Bog Plants",
+   "arcana": "oracle",
+   "suit": "water",
+   "suitName": "Water",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/tf-03.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_American_Bog_Plants_-_132000.jpeg",
+   "meaning": {
+    "context": "Pitcher plants of American wetlands catch insects in their tall tubes. Poor soil taught them another way to eat.",
+    "keywordsUp": [
+     "resourcefulness"
+    ],
+    "keywordsRev": [
+     "traps"
+    ],
+    "upright": "Make a living from hard ground.",
+    "reversed": "Look before you go down an inviting tube."
+   }
+  },
+  {
+   "id": "tf-04",
+   "name": "Indian Reed",
+   "arcana": "oracle",
+   "suit": "warm",
+   "suitName": "Warm Lands",
+   "rank": 1,
+   "shortLabel": "4",
+   "image": "cards/tf-04.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_Indian_Reed_-_132001.jpeg",
+   "meaning": {
+    "context": "The canna, with seeds so hard they have been strung as beads and used in rattles. Europeans grew it as a warm-country marvel.",
+    "keywordsUp": [
+     "vivid expression",
+     "resilience"
+    ],
+    "keywordsRev": [
+     "showiness"
+    ],
+    "upright": "Be bright and keep a hard core.",
+    "reversed": "Color is standing in for substance."
+   }
+  },
+  {
+   "id": "tf-05",
+   "name": "The American Aloe",
+   "arcana": "oracle",
+   "suit": "warm",
+   "suitName": "Warm Lands",
+   "rank": 2,
+   "shortLabel": "5",
+   "image": "cards/tf-05.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_American_Aloe_-_132006.jpeg",
+   "meaning": {
+    "context": "The agave was said in Europe to bloom once in a hundred years. It really flowers once after many years, then dies.",
+    "keywordsUp": [
+     "the long wait",
+     "one great effort"
+    ],
+    "keywordsRev": [
+     "spending everything"
+    ],
+    "upright": "Your season is coming. Give it all.",
+    "reversed": "Save some root for afterward."
+   }
+  },
+  {
+   "id": "tf-06",
+   "name": "The Night-Blooming Cereus",
+   "arcana": "oracle",
+   "suit": "night",
+   "suitName": "Night",
+   "rank": 1,
+   "shortLabel": "6",
+   "image": "cards/tf-06.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Night_Blooming_Cereus_-_132007.jpeg",
+   "meaning": {
+    "context": "A cactus flower that opens after dark and is wilted by morning. People still stay up to watch it.",
+    "keywordsUp": [
+     "rare moment",
+     "attention"
+    ],
+    "keywordsRev": [
+     "missed chance"
+    ],
+    "upright": "Stay up for the thing that will not repeat.",
+    "reversed": "You are saving it for a day that will not come."
+   }
+  },
+  {
+   "id": "tf-07",
+   "name": "The Dragon Arum",
+   "arcana": "oracle",
+   "suit": "night",
+   "suitName": "Night",
+   "rank": 2,
+   "shortLabel": "7",
+   "image": "cards/tf-07.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Dragon_Arum_-_132008.jpeg",
+   "meaning": {
+    "context": "It smells of rotting meat to draw flies. Thornton painted it looming under a stormy sky, like a villain on stage.",
+    "keywordsUp": [
+     "strange power",
+     "honesty"
+    ],
+    "keywordsRev": [
+     "repulsion"
+    ],
+    "upright": "Your odd quality attracts exactly who it should.",
+    "reversed": "Something here does not smell right."
+   }
+  },
+  {
+   "id": "tf-08",
+   "name": "The Carrion Flower",
+   "arcana": "oracle",
+   "suit": "night",
+   "suitName": "Night",
+   "rank": 3,
+   "shortLabel": "8",
+   "image": "cards/tf-08.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Maggot-bearing_Stapelia_-_132005.jpeg",
+   "meaning": {
+    "context": "This Stapelia, from southern Africa, fools flies with the look and smell of meat so they lay eggs on it.",
+    "keywordsUp": [
+     "disguise",
+     "cunning"
+    ],
+    "keywordsRev": [
+     "deception"
+    ],
+    "upright": "See how the lure works.",
+    "reversed": "You are about to invest in an illusion."
+   }
+  },
+  {
+   "id": "tf-09",
+   "name": "The American Cowslip",
+   "arcana": "oracle",
+   "suit": "hill",
+   "suitName": "Hills",
+   "rank": 1,
+   "shortLabel": "9",
+   "image": "cards/tf-09.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_American_Cowslip_-_132004.jpeg",
+   "meaning": {
+    "context": "Now often called shooting star for its swept-back petals. Linnaeus named the group after the twelve gods.",
+    "keywordsUp": [
+     "wish",
+     "direction"
+    ],
+    "keywordsRev": [
+     "scattering"
+    ],
+    "upright": "Aim yourself and let go.",
+    "reversed": "Falling is being mistaken for flying."
+   }
+  },
+  {
+   "id": "tf-10",
+   "name": "The Chinese Orchid",
+   "arcana": "oracle",
+   "suit": "hill",
+   "suitName": "Hills",
+   "rank": 2,
+   "shortLabel": "10",
+   "image": "cards/tf-10.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_China_Limodoron_-_132003.jpeg",
+   "meaning": {
+    "context": "An orchid brought from China, when such plants were prized rarities in English glasshouses. Keeping one alive took skill.",
+    "keywordsUp": [
+     "refinement",
+     "care"
+    ],
+    "keywordsRev": [
+     "fussiness"
+    ],
+    "upright": "Tend the delicate thing properly.",
+    "reversed": "It does not need that much handling."
+   }
+  },
+  {
+   "id": "tf-11",
+   "name": "The Sensitive Plant",
+   "arcana": "oracle",
+   "suit": "warm",
+   "suitName": "Warm Lands",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/tf-11.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Large_flowering_sensitive_plant_(Mimosa_grandiflora)_-_New_illustration_of_the_Sexual_System_of_Carolus_von_Linnaeus_(1807)_-_BL.jpg",
+   "meaning": {
+    "context": "A tropical relative of the mimosa, shown with hummingbirds. Sensitive plants fascinated people by seeming to respond like animals.",
+    "keywordsUp": [
+     "sensitivity",
+     "responsiveness"
+    ],
+    "keywordsRev": [
+     "touchiness"
+    ],
+    "upright": "Trust how quickly you notice.",
+    "reversed": "Not every brush is an attack."
+   }
+  },
+  {
+   "id": "tf-12",
+   "name": "The Blue Passion Flower",
+   "arcana": "oracle",
+   "suit": "vine",
+   "suitName": "Vines",
+   "rank": 1,
+   "shortLabel": "12",
+   "image": "cards/tf-12.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Blue_Passion_Flower_-_131999.jpeg",
+   "meaning": {
+    "context": "Missionaries in South America read its parts as symbols of the Crucifixion, which gave it its name.",
+    "keywordsUp": [
+     "devotion",
+     "pattern"
+    ],
+    "keywordsRev": [
+     "reading too much in"
+    ],
+    "upright": "Find meaning in the details.",
+    "reversed": "Sometimes a flower is a flower."
+   }
+  },
+  {
+   "id": "tf-13",
+   "name": "The Great Granadilla",
+   "arcana": "oracle",
+   "suit": "vine",
+   "suitName": "Vines",
+   "rank": 2,
+   "shortLabel": "13",
+   "image": "cards/tf-13.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Quadrangular_Passion-Flower_-_132002.jpeg",
+   "meaning": {
+    "context": "A passion flower whose large fruit is eaten in the tropics. Beauty here comes with supper.",
+    "keywordsUp": [
+     "sweet result",
+     "climbing"
+    ],
+    "keywordsRev": [
+     "overreach"
+    ],
+    "upright": "Climb with something to hold.",
+    "reversed": "The fruit is not ripe yet."
+   }
+  },
+  {
+   "id": "tf-14",
+   "name": "The Winged Passion Flower",
+   "arcana": "oracle",
+   "suit": "vine",
+   "suitName": "Vines",
+   "rank": 3,
+   "shortLabel": "14",
+   "image": "cards/tf-14.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Winged_Passion_Flower_-_132042.jpeg",
+   "meaning": {
+    "context": "Named for its winged stems, it climbs by tendrils. Thornton set it against a plank wall.",
+    "keywordsUp": [
+     "finding support",
+     "reach"
+    ],
+    "keywordsRev": [
+     "clinging"
+    ],
+    "upright": "Take hold of what is near.",
+    "reversed": "Check the wall before you trust it."
+   }
+  },
+  {
+   "id": "tf-15",
+   "name": "The Auriculas",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Garden",
+   "rank": 1,
+   "shortLabel": "15",
+   "image": "cards/tf-15.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_A_Group_of_Auriculas_-_132038.jpeg",
+   "meaning": {
+    "context": "English gardeners held competitions for auriculas and displayed them in little theaters. Weavers and other workers bred fine ones.",
+    "keywordsUp": [
+     "pride in craft"
+    ],
+    "keywordsRev": [
+     "competitiveness"
+    ],
+    "upright": "Show what you have nurtured.",
+    "reversed": "A prize is crowding out the pleasure."
+   }
+  },
+  {
+   "id": "tf-16",
+   "name": "The Hyacinths",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Garden",
+   "rank": 2,
+   "shortLabel": "16",
+   "image": "cards/tf-16.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hyacinths,_from_%22The_Temple_of_Flora,_or_Garden_of_Nature%22_MET_DP861133.jpg",
+   "meaning": {
+    "context": "In Greek myth Hyacinthus was a youth loved by Apollo, and the flower rose where he died. Later, Dutch growers sold prized bulbs.",
+    "keywordsUp": [
+     "grief into bloom"
+    ],
+    "keywordsRev": [
+     "sorrow held tight"
+    ],
+    "upright": "Let something grow from what you lost.",
+    "reversed": "Give the feeling some air."
+   }
+  },
+  {
+   "id": "tf-17",
+   "name": "The Carnations",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Garden",
+   "rank": 3,
+   "shortLabel": "17",
+   "image": "cards/tf-17.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Temple_of_Flora,_Carnations.jpg",
+   "meaning": {
+    "context": "Florists bred striped and flecked carnations to strict standards. A single bloom could be judged petal by petal.",
+    "keywordsUp": [
+     "variety",
+     "discernment"
+    ],
+    "keywordsRev": [
+     "nitpicking"
+    ],
+    "upright": "Appreciate each difference.",
+    "reversed": "The standard has grown too narrow."
+   }
+  },
+  {
+   "id": "tf-18",
+   "name": "The Begonia",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Garden",
+   "rank": 4,
+   "shortLabel": "18",
+   "image": "cards/tf-18.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Oblique-leaved_Begonia_-_132043.jpeg",
+   "meaning": {
+    "context": "The leaves are lopsided, which gives it the name oblique-leaved. The genus honors Michel Bégon, a patron of botany.",
+    "keywordsUp": [
+     "asymmetry",
+     "charm"
+    ],
+    "keywordsRev": [
+     "feeling off balance"
+    ],
+    "upright": "Your unevenness is part of the design.",
+    "reversed": "Something needs leveling."
+   }
+  },
+  {
+   "id": "tf-19",
+   "name": "The White Lily",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Garden",
+   "rank": 5,
+   "shortLabel": "19",
+   "image": "cards/tf-19.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_White_Lily_with_variegated-leaves_-_132041.jpeg",
+   "meaning": {
+    "context": "The Madonna lily has stood for purity in European painting for centuries, often in scenes of the Annunciation.",
+    "keywordsUp": [
+     "sincerity",
+     "announcement"
+    ],
+    "keywordsRev": [
+     "perfectionism"
+    ],
+    "upright": "Speak with a clean heart.",
+    "reversed": "Purity rules are keeping you from living."
+   }
+  },
+  {
+   "id": "tf-20",
+   "name": "The Pontic Rhododendron",
+   "arcana": "oracle",
+   "suit": "hill",
+   "suitName": "Hills",
+   "rank": 3,
+   "shortLabel": "20",
+   "image": "cards/tf-20.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Pontic_Rhododendron_-_132039.jpeg",
+   "meaning": {
+    "context": "Its name points to the Black Sea coast. An ancient army is said to have been sickened by honey made from such flowers.",
+    "keywordsUp": [
+     "abundance",
+     "spread"
+    ],
+    "keywordsRev": [
+     "too much sweetness"
+    ],
+    "upright": "Enjoy, in measure.",
+    "reversed": "What spreads well may crowd others out."
+   }
+  },
+  {
+   "id": "tf-21",
+   "name": "The Persian Cyclamen",
+   "arcana": "oracle",
+   "suit": "winter",
+   "suitName": "Cold Months",
+   "rank": 1,
+   "shortLabel": "21",
+   "image": "cards/tf-21.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Persian_Cyclamen_-_132040.jpeg",
+   "meaning": {
+    "context": "It flowers in the cool months and rests underground through summer heat. Its petals sweep back like ears.",
+    "keywordsUp": [
+     "quiet endurance"
+    ],
+    "keywordsRev": [
+     "going dormant"
+    ],
+    "upright": "Bloom in your own season.",
+    "reversed": "You have rested long enough."
+   }
+  },
+  {
+   "id": "tf-22",
+   "name": "The Snowdrop",
+   "arcana": "oracle",
+   "suit": "winter",
+   "suitName": "Cold Months",
+   "rank": 2,
+   "shortLabel": "22",
+   "image": "cards/tf-22.webp",
+   "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Snowdrop_-_132037.jpeg",
+   "meaning": {
+    "context": "Among the first flowers of the English year, pushing through snow. Thornton gave it a wintry village behind.",
+    "keywordsUp": [
+     "hope",
+     "first sign"
+    ],
+    "keywordsRev": [
+     "false spring"
+    ],
+    "upright": "A thaw has begun.",
+    "reversed": "Keep your coat on a while yet."
+   }
+  }
+ ]
+}

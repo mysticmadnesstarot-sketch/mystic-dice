@@ -1,0 +1,390 @@
+{
+ "schemaVersion": 1,
+ "id": "lambspring",
+ "name": "The Book of Lambspring",
+ "subtitle": "Alchemical emblems · 1678 · 15 cards",
+ "creator": "Lambspring; engravings from the Musaeum Hermeticum",
+ "description": "Fifteen alchemical emblems of soul, spirit and body.",
+ "cardCount": 15,
+ "dimensionsMm": {
+  "width": 72,
+  "height": 99,
+  "thickness": 0.5
+ },
+ "edgeColor": "#5a4326",
+ "artworkLicense": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+ "credit": "The Book of Lambspring, from the Musaeum Hermeticum, Frankfurt, 1678. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Lambspring · printed 1678",
+  "history": [
+   "Lambspring is the name on a small German book of alchemy, told as fifteen pictures with verses. Alchemists sought the philosophers’ stone, and many also read their work as a change in the person doing it.",
+   "The pictures move from two fish to a throne and a family reunited. When used for divination, ask which two things in your question want to become one."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ls-01",
+   "name": "Two Fishes",
+   "arcana": "oracle",
+   "suit": "sea",
+   "suitName": "The Sea",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ls-01.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_59).jpg",
+   "meaning": {
+    "context": "The alchemist says the sea holds two fish, and they are one: spirit and soul in a body. Alchemy often began by naming a hidden pair.",
+    "keywordsUp": [
+     "unity in two",
+     "searching deep"
+    ],
+    "keywordsRev": [
+     "split self"
+    ],
+    "upright": "Two things you treat as separate belong together.",
+    "reversed": "You are feeding only one of them."
+   }
+  },
+  {
+   "id": "ls-02",
+   "name": "The Knight and the Dragon",
+   "arcana": "oracle",
+   "suit": "forest",
+   "suitName": "The Forest",
+   "rank": 1,
+   "shortLabel": "2",
+   "image": "cards/ls-02.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_12).jpg",
+   "meaning": {
+    "context": "A knight fights a dragon in the forest. The page calls the stage putrefaction, the breaking down that alchemists said must come first.",
+    "keywordsUp": [
+     "facing decay",
+     "courage"
+    ],
+    "keywordsRev": [
+     "avoiding the mess"
+    ],
+    "upright": "Let the old form break down.",
+    "reversed": "What you will not face keeps rotting."
+   }
+  },
+  {
+   "id": "ls-03",
+   "name": "The Stag and the Unicorn",
+   "arcana": "oracle",
+   "suit": "forest",
+   "suitName": "The Forest",
+   "rank": 2,
+   "shortLabel": "3",
+   "image": "cards/ls-03.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_35).jpg",
+   "meaning": {
+    "context": "Stag and unicorn meet in one wood, standing for soul and spirit. The wise man, says the text, keeps them in the body.",
+    "keywordsUp": [
+     "soul and spirit",
+     "meeting"
+    ],
+    "keywordsRev": [
+     "drifting apart"
+    ],
+    "upright": "Invite both heart and higher aim in.",
+    "reversed": "One of them has wandered off."
+   }
+  },
+  {
+   "id": "ls-04",
+   "name": "Two Lions",
+   "arcana": "oracle",
+   "suit": "forest",
+   "suitName": "The Forest",
+   "rank": 3,
+   "shortLabel": "4",
+   "image": "cards/ls-04.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_44).jpg",
+   "meaning": {
+    "context": "A lion and lioness walk together, a rare thing to see. They stand for spirit and soul joined and returned to the body.",
+    "keywordsUp": [
+     "partnership",
+     "strength"
+    ],
+    "keywordsRev": [
+     "rival pride"
+    ],
+    "upright": "Join forces with your equal.",
+    "reversed": "Two strong wills are circling."
+   }
+  },
+  {
+   "id": "ls-05",
+   "name": "The Wolf and the Dog",
+   "arcana": "oracle",
+   "suit": "forest",
+   "suitName": "The Forest",
+   "rank": 4,
+   "shortLabel": "5",
+   "image": "cards/ls-05.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_62).jpg",
+   "meaning": {
+    "context": "Two beasts from the same house turn savage and then become one. Their poison and their cure come from each other.",
+    "keywordsUp": [
+     "taming",
+     "medicine from conflict"
+    ],
+    "keywordsRev": [
+     "feud"
+    ],
+    "upright": "The fight may be making something useful.",
+    "reversed": "Stop before you only injure each other."
+   }
+  },
+  {
+   "id": "ls-06",
+   "name": "The Coiled Dragon",
+   "arcana": "oracle",
+   "suit": "forest",
+   "suitName": "The Forest",
+   "rank": 5,
+   "shortLabel": "6",
+   "image": "cards/ls-06.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_36).jpg",
+   "meaning": {
+    "context": "A dragon swallows its own tail, the ouroboros. It is among the oldest signs of a cycle that feeds itself.",
+    "keywordsUp": [
+     "cycle",
+     "self-renewal"
+    ],
+    "keywordsRev": [
+     "going in circles"
+    ],
+    "upright": "What ends is feeding what begins.",
+    "reversed": "You are chewing the same thing again."
+   }
+  },
+  {
+   "id": "ls-07",
+   "name": "Two Birds",
+   "arcana": "oracle",
+   "suit": "forest",
+   "suitName": "The Forest",
+   "rank": 6,
+   "shortLabel": "7",
+   "image": "cards/ls-07.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_29).jpg",
+   "meaning": {
+    "context": "Two birds in a nest, one trying to fly while the other holds it. In alchemy this is the volatile and the fixed.",
+    "keywordsUp": [
+     "balance of flight and home"
+    ],
+    "keywordsRev": [
+     "tug of war"
+    ],
+    "upright": "Let one part of you ground the other.",
+    "reversed": "Something is holding both of you still."
+   }
+  },
+  {
+   "id": "ls-08",
+   "name": "Two Noble Birds",
+   "arcana": "oracle",
+   "suit": "forest",
+   "suitName": "The Forest",
+   "rank": 7,
+   "shortLabel": "8",
+   "image": "cards/ls-08.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_19).jpg",
+   "meaning": {
+    "context": "Two birds tear at each other until both change. The text presents this struggle as a stage of the stone.",
+    "keywordsUp": [
+     "transformation through struggle"
+    ],
+    "keywordsRev": [
+     "attrition"
+    ],
+    "upright": "Let the friction change you.",
+    "reversed": "No one wins this by pecking harder."
+   }
+  },
+  {
+   "id": "ls-09",
+   "name": "The King on His Throne",
+   "arcana": "oracle",
+   "suit": "court",
+   "suitName": "The Court",
+   "rank": 1,
+   "shortLabel": "9",
+   "image": "cards/ls-09.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_51).jpg",
+   "meaning": {
+    "context": "A crowned figure sits above all his kingdoms, having gained the power of the stone. Mercury lies under his feet.",
+    "keywordsUp": [
+     "mastery",
+     "order"
+    ],
+    "keywordsRev": [
+     "arrogance"
+    ],
+    "upright": "Take charge of what you have earned.",
+    "reversed": "A throne is a lonely place to hide."
+   }
+  },
+  {
+   "id": "ls-10",
+   "name": "The Salamander",
+   "arcana": "oracle",
+   "suit": "court",
+   "suitName": "The Court",
+   "rank": 2,
+   "shortLabel": "10",
+   "image": "cards/ls-10.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_55).jpg",
+   "meaning": {
+    "context": "The salamander was believed to live in fire. Here it is pierced and gives up its color, the reddening that ends the Work.",
+    "keywordsUp": [
+     "endurance",
+     "ripening"
+    ],
+    "keywordsRev": [
+     "burning out"
+    ],
+    "upright": "Stay in the heat a little longer.",
+    "reversed": "Not every fire will refine you."
+   }
+  },
+  {
+   "id": "ls-11",
+   "name": "The Guide and the Son",
+   "arcana": "oracle",
+   "suit": "court",
+   "suitName": "The Court",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/ls-11.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_26).jpg",
+   "meaning": {
+    "context": "A father and son, with a guide between them, stand for body, spirit and soul. A journey is about to start.",
+    "keywordsUp": [
+     "guidance",
+     "trust"
+    ],
+    "keywordsRev": [
+     "dependence"
+    ],
+    "upright": "Take a teacher for this stretch.",
+    "reversed": "Ask where the guide is leading."
+   }
+  },
+  {
+   "id": "ls-12",
+   "name": "The Mountain",
+   "arcana": "oracle",
+   "suit": "court",
+   "suitName": "The Court",
+   "rank": 4,
+   "shortLabel": "12",
+   "image": "cards/ls-12.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_58).jpg",
+   "meaning": {
+    "context": "The guide leads the son up a high mountain to see the sky and sea below. From there he longs for home.",
+    "keywordsUp": [
+     "vision",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "homesickness",
+     "vertigo"
+    ],
+    "upright": "Climb until you can see the whole.",
+    "reversed": "The view does not replace the descent."
+   }
+  },
+  {
+   "id": "ls-13",
+   "name": "The Father’s Longing",
+   "arcana": "oracle",
+   "suit": "court",
+   "suitName": "The Court",
+   "rank": 5,
+   "shortLabel": "13",
+   "image": "cards/ls-13.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_17).jpg",
+   "meaning": {
+    "context": "Back at home the father waits and calls for the son. The separation has made him ready to receive what returns.",
+    "keywordsUp": [
+     "yearning",
+     "return"
+    ],
+    "keywordsRev": [
+     "clinging"
+    ],
+    "upright": "Say that you miss them.",
+    "reversed": "Do not hold the door so tight it cannot open."
+   }
+  },
+  {
+   "id": "ls-14",
+   "name": "The Great Sweat",
+   "arcana": "oracle",
+   "suit": "court",
+   "suitName": "The Court",
+   "rank": 6,
+   "shortLabel": "14",
+   "image": "cards/ls-14.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_41).jpg",
+   "meaning": {
+    "context": "The father, having taken the son back into himself, sweats in bed. Alchemists read this as long gentle heat that transforms.",
+    "keywordsUp": [
+     "incubation",
+     "patience"
+    ],
+    "keywordsRev": [
+     "fever",
+     "forcing"
+    ],
+    "upright": "Rest while the change works.",
+    "reversed": "You are trying to sweat it out too fast."
+   }
+  },
+  {
+   "id": "ls-15",
+   "name": "The Three United",
+   "arcana": "oracle",
+   "suit": "court",
+   "suitName": "The Court",
+   "rank": 7,
+   "shortLabel": "15",
+   "image": "cards/ls-15.webp",
+   "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_30).jpg",
+   "meaning": {
+    "context": "Father, son and guide sit as one, never to be parted. It is the last figure: the Work complete.",
+    "keywordsUp": [
+     "completion",
+     "harmony"
+    ],
+    "keywordsRev": [
+     "refusing to finish"
+    ],
+    "upright": "Let the parts live together now.",
+    "reversed": "One voice is still left outside."
+   }
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=136';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=137';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -299,6 +299,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 105, depth: 17 },
     thumbUrl: '/cards/decks/beardsley-line/back-v1.webp',
     edgeColor: '#111111',
+    shopId: null,
+  },
+  {
+    id: 'lambspring',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Book of Lambspring',
+    shortLabel: 'Lambspring',
+    subtitle: 'Oracle · 1678',
+    dimensionsMm: { width: 72, height: 99, depth: 17 },
+    thumbUrl: '/cards/decks/lambspring/back-v1.webp',
+    edgeColor: '#5a4326',
     shopId: null,
   },
   {

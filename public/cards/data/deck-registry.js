@@ -293,6 +293,18 @@ export const DECK_CATALOG = [
     edgeColor: '#111111',
   },
   {
+    id: 'lambspring',
+    label: 'The Book of Lambspring',
+    shortLabel: 'Lambspring',
+    subtitle: 'Alchemical emblems · 1678 · 15 figures · oracle',
+    fullName: 'The Book of Lambspring',
+    manifestUrl: `${DECKS_ROOT}lambspring/manifest.json`,
+    baseUrl: `${DECKS_ROOT}lambspring/`,
+    thumbUrl: `${DECKS_ROOT}lambspring/back-v1.webp`,
+    aspect: 500 / 690,
+    edgeColor: '#5a4326',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',
