@@ -1,9 +1,10 @@
 // Intention candle: it stands on the cloth beside the deck. Tap it, strike a match, carry the flame to the wick.
 // MMTC's own practice, not a historical custom. The intention stays on this device.
-import { CANDLE } from '../cards/render/candle-prop.js?v=1';
+import { CANDLE } from '../cards/render/candle-prop.js?v=2';
 const KEY = 'mm_candle_v1';
 
-export function initTableCandle({ renderer, onChange }) {
+export function initTableCandle({ renderer, drawer }) {
+  let changed = null;
   const canvas = renderer.canvas;
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (_) { return null; } };
   const write = () => { try { candle ? localStorage.setItem(KEY, JSON.stringify(candle)) : localStorage.removeItem(KEY); } catch (_) {} };
@@ -15,7 +16,7 @@ export function initTableCandle({ renderer, onChange }) {
   css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=2', import.meta.url);
   document.head.appendChild(css);
 
-  const show = () => { renderer.setCandle(candle); write(); onChange?.(); };
+  const show = () => { renderer.setCandle(candle); write(); changed?.(); };
 
   // Small synthesized sounds, so there is nothing to download.
   const actx = () => { if (muted) return null; try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); return audio; } catch (_) { return null; } };
@@ -39,8 +40,7 @@ export function initTableCandle({ renderer, onChange }) {
   const buzz = (ms) => { try { navigator.vibrate?.(ms); } catch (_) {} };
 
   const screenOf = (z) => renderer.projectWorldToScreen(candle.x, candle.y, z);
-  // Canvas-relative or client coordinates, whichever the renderer returns, as client coordinates.
-  const clientOf = (z) => { const p = screenOf(z), r = canvas.getBoundingClientRect(); return p && { x: p.x + r.left, y: p.y + r.top }; };
+  const clientOf = (z) => screenOf(z); // the renderer already answers in client coordinates
 
   function hit(cx, cy) {
     if (!candle) return false;
@@ -148,7 +148,7 @@ export function initTableCandle({ renderer, onChange }) {
     box.addEventListener('pointercancel', end);
   }
 
-  // Tap opens the sheet; press and drag moves the candle, and dropping it on the drawer handle puts it away.
+  // Tap opens the sheet; press and drag moves the candle, and it goes back in the drawer the way a deck does.
   window.addEventListener('pointerdown', (e) => {
     if (e.target !== canvas || !e.isPrimary || !hit(e.clientX, e.clientY)) return;
     e.stopImmediatePropagation(); e.preventDefault();
@@ -164,6 +164,7 @@ export function initTableCandle({ renderer, onChange }) {
     if (!pt) return;
     candle.x = pt.x - press.ox; candle.y = pt.y - press.oy; candle.lift = 0.25;
     renderer.setCandle(candle);
+    drawer?.()?.updatePutAwayDropZone(true, e.clientY, 'intention-candle');
   }, true);
   const up = (e) => {
     if (!press || e.pointerId !== press.pid) return;
@@ -171,8 +172,8 @@ export function initTableCandle({ renderer, onChange }) {
     const moved = press.moving; press = null;
     if (!moved) { if (e.type === 'pointerup') open(); return; }
     candle.lift = 0;
-    const bar = document.querySelector('.sitebar')?.getBoundingClientRect();
-    if (bar && e.clientY < bar.bottom + 12) remove(); else show();
+    const away = drawer?.()?.finishPutAwayDrag(e.clientY, { cancelled: e.type === 'pointercancel', toolId: 'intention-candle' });
+    if (away) remove(); else show();
   };
   window.addEventListener('pointerup', up, true);
   window.addEventListener('pointercancel', up, true);
@@ -182,10 +183,16 @@ export function initTableCandle({ renderer, onChange }) {
   return {
     // Take it out of the drawer: stand it at (x, y) unless it is already on the table.
     place(x, y) {
-      if (!candle) candle = { x, y, lit: false, endsAt: 0, minutes: 10, kind: '', words: '' };
-      show(); open();
+      const fresh = !candle;
+      if (fresh) candle = { x, y, lit: false, endsAt: 0, minutes: 10, kind: '', words: '' };
+      show();
+      // A taper is tall: bring it toward the reader until its flame clears the top bar.
+      const top = (document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 0) + 12;
+      for (let i = 0; fresh && i < 16 && clientOf(CANDLE.h + 0.9)?.y < top; i++) { candle.y -= 0.2; show(); }
+      open();
     },
     remove,
+    onChange(fn) { changed = fn; },
     get state() { return candle; },
   };
 }

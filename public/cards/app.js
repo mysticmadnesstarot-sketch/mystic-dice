@@ -6,7 +6,7 @@ import { renderDeckShop } from './data/shop.js?v=61';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=81';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=90';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=91';
 import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
@@ -2032,7 +2032,7 @@ async function initTarotCards() {
     }
     syncResting();
     renderer.setProps(ONE_TOOL ? [] : tableTools.filter((t) => !parked.has(t.id)).map(propFor));
-    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds()]);
+    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? ['intention-candle'] : [])]);
     // Header button names the tool in use
     const label = document.getElementById('drawer-handle-label');
     if (label) {
@@ -2161,6 +2161,7 @@ async function initTarotCards() {
     return clampToCloth(id, spot.x, spot.y);
   }
   function isOut(id) {
+    if (id === 'intention-candle') return Boolean(candleApi?.state);
     return tableTools.some((t) => t.id === id) || (deckOnTable && activeDeckId === id);
   }
 
@@ -2242,7 +2243,13 @@ async function initTarotCards() {
   }
 
   var tableCandle = null; // var: placeTool can run during setup
-  tableCandle = import('../ritual/candle.js?v=2').then((m) => m.initTableCandle({ renderer }));
+  var candleApi = null;
+  tableCandle = import('../ritual/candle.js?v=4').then((m) => {
+    candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
+    candleApi.onChange(syncProps);
+    syncProps();
+    return candleApi;
+  });
   function placeTool(id, opts) {
     // Rituals open in their own room; nothing is set down on the table.
     if (getToolById(id)?.kind === 'ritual') {
@@ -2250,7 +2257,7 @@ async function initTarotCards() {
       if (tableDrawer?.isOpen) tableDrawer.close();
       // Stand it just right of the deck
       const home = sim.getDeckHome?.() || { x: 0, y: 0 };
-      tableCandle?.then((c) => c.place(home.x + 1.45, home.y + 0.1));
+      tableCandle?.then((c) => c.place(home.x + 1.9, home.y - 0.2));
       return false;
     }
     const focus = Boolean(opts?.focus) && guideStep === 'done';
@@ -2299,7 +2306,10 @@ async function initTarotCards() {
 
   function putAwayTool(id) {
     if (id === dailyId) finishDaily();
-    if (deckOnTable && activeDeckId === id) {
+    if (id === 'intention-candle') {
+      candleApi?.remove();
+      audio.playWoodSet(false);
+    } else if (deckOnTable && activeDeckId === id) {
       putAwayDeck();
     } else {
       tableTools = tableTools.filter((t) => t.id !== id);

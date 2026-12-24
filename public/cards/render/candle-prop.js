@@ -1,6 +1,9 @@
-// The intention candle as a real object on the cloth: wax pillar, wick, flame and the pool of light it throws.
-export const CANDLE = { r: 0.36, h: 0.95 };
-const SEG = 40;
+// The intention candle as a real object on the cloth, modelled on MMTC's petal-rolled tapers
+// in a black holder: turned surfaces, so it holds up from whatever angle the table is viewed.
+// 1 drawing unit is about 1mm of the real candle.
+const U = 0.0145;
+export const CANDLE = { r: 42 * U, h: 289 * U };
+const SEG = 56;
 
 const FLAME_VERT = `
   attribute vec2 aPos;
@@ -16,6 +19,11 @@ const FLAME_FRAG = `
   uniform float uMode, uTime;
   varying vec2 vLocal;
   void main() {
+    if (uMode > 2.5) { // contact shadow under the holder
+      float s = 1.0 - smoothstep(0.45, 1.0, length(vLocal));
+      gl_FragColor = vec4(0.0, 0.0, 0.0, s * 0.55);
+      return;
+    }
     if (uMode > 0.5) { // soft round light: halo or pool on the cloth
       float a = 1.0 - smoothstep(0.0, 1.0, length(vLocal));
       gl_FragColor = vec4(1.0, 0.55, 0.20, a * a * (uMode > 1.5 ? 0.30 : 0.42));
@@ -33,23 +41,82 @@ const FLAME_FRAG = `
     gl_FragColor = vec4(col, a);
   }`;
 
-function buildVbo(gl) {
-  const v = [];
-  const p = (x, y, z, nx, ny, nz, u, w) => v.push(x, y, z, nx, ny, nz, u, w);
-  for (let i = 0; i < SEG; i++) {
-    const a = (i / SEG) * Math.PI * 2, b = ((i + 1) / SEG) * Math.PI * 2;
-    const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
-    p(ca, sa, 0.5, ca, sa, 0, i / SEG, 0); p(ca, sa, -0.5, ca, sa, 0, i / SEG, 1); p(cb, sb, -0.5, cb, sb, 0, (i + 1) / SEG, 1);
-    p(ca, sa, 0.5, ca, sa, 0, i / SEG, 0); p(cb, sb, -0.5, cb, sb, 0, (i + 1) / SEG, 1); p(cb, sb, 0.5, cb, sb, 0, (i + 1) / SEG, 0);
+const BODY_VERT = `
+  attribute vec3 aPos;
+  attribute vec3 aNormal;
+  attribute vec2 aUv;
+  uniform mat4 uViewProj;
+  uniform vec3 uAt;
+  varying vec3 vN, vPos;
+  varying vec2 vUv;
+  varying float vH;
+  void main() {
+    vN = aNormal; vUv = aUv; vH = aPos.z;
+    vPos = uAt + aPos;
+    gl_Position = uViewProj * vec4(vPos, 1.0);
+  }`;
+const BODY_FRAG = `
+  precision mediump float;
+  uniform sampler2D uTex;
+  uniform vec3 uEye;
+  uniform float uMetal, uLit, uFlicker, uTop;
+  varying vec3 vN, vPos;
+  varying vec2 vUv;
+  varying float vH;
+  void main() {
+    vec3 N = normalize(vN), V = normalize(uEye - vPos);
+    if (dot(N, V) < 0.0) N = -N;
+    vec3 K = normalize(vec3(-0.6, -0.65, 0.45)), F = normalize(vec3(0.8, -0.3, 0.15));
+    float nk = max(dot(N, K), 0.0), nf = max(dot(N, F), 0.0);
+    float warm = uLit * (1.0 + uFlicker * 0.4);
+    vec3 col;
+    if (uMetal > 0.5) {
+      float sp = pow(max(dot(N, normalize(K + V)), 0.0), 38.0);
+      float sp2 = pow(max(dot(N, normalize(F + V)), 0.0), 16.0);
+      float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+      col = vec3(0.071, 0.067, 0.076) + nk * vec3(0.10) + sp * vec3(0.84, 0.80, 0.77)
+          + sp2 * vec3(0.29, 0.20, 0.14) + rim * vec3(0.12, 0.11, 0.13) + warm * max(N.z, 0.0) * vec3(0.10, 0.05, 0.01);
+    } else {
+      float dif = 0.45 + 0.60 * clamp((dot(N, K) + 0.25) / 1.25, 0.0, 1.0) + 0.14 * nf;
+      float thru = pow(clamp((vH / uTop - 0.84) / 0.16, 0.0, 1.0), 1.5);
+      col = texture2D(uTex, vUv).rgb * dif + pow(max(dot(N, normalize(K + V)), 0.0), 24.0) * 0.14;
+      col += warm * (thru * vec3(0.42, 0.25, 0.07) + pow(clamp(vH / uTop, 0.0, 1.0), 3.0) * vec3(0.10, 0.05, 0.01));
+    }
+    gl_FragColor = vec4(col, 1.0);
+  }`;
+
+const HOLDER = [[0,0],[41,0],[42,3],[41,6],[36,10],[27,15],[17,19],[11,23],[8,28],[6,33],[9,37],[11,41],[9,45],[5,49],[5,55],[9,59],[14,63],[16,70],[17,80],[18.5,88],[21,93],[21.5,95],[19.5,96],[17,93],[14,86],[13,80]];
+const WAX = [[12.6,82],[13.6,100],[13.8,180],[13.4,255],[13,268],[12,280],[10.6,289],[9.6,294],[8.6,295],[7.4,292],[5,289.5],[0,289]];
+const WICK = [[1.3,289],[1,297],[1.2,302],[0,303]];
+
+// A surface of revolution: position, normal, texture coordinate for each corner of each triangle.
+function lathe(profile, v0, v1, lumpy) {
+  const pts = [];
+  profile.forEach((b, i) => {
+    if (i) { const a = profile[i - 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 9));
+      for (let k = 1; k <= n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    } else pts.push(b);
+  });
+  const rows = pts.map(([r, h], i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    const dr = b[0] - a[0], dh = b[1] - a[1], len = Math.hypot(dr, dh) || 1;
+    return { r, h, nr: dh / len, nz: -dr / len };
+  });
+  const corner = (p, j) => {
+    const t = (j / SEG) * Math.PI * 2, s = Math.sin(t), c = Math.cos(t);
+    let r = p.r, h = p.h;
+    if (lumpy) {
+      r *= 1 + 0.028 * Math.sin(3 * t + h * 0.11) + 0.022 * Math.sin(5 * t - h * 0.23) + 0.018 * Math.sin(2 * t + h * 0.47);
+      h += Math.min(1, Math.max(0, (h - 278) / 16)) * (1.9 * Math.sin(2 * t + 1) + 1.1 * Math.sin(5 * t));
+    }
+    return [r * s * U, -r * c * U, h * U, p.nr * s, -p.nr * c, p.nz, j / SEG, (v1 - p.h) / (v1 - v0)];
+  };
+  const out = [];
+  for (let i = 1; i < rows.length; i++) for (let j = 0; j < SEG; j++) {
+    const a = corner(rows[i - 1], j), b = corner(rows[i - 1], j + 1), c = corner(rows[i], j + 1), d = corner(rows[i], j);
+    out.push(...a, ...b, ...c, ...a, ...c, ...d);
   }
-  for (let i = 0; i < SEG; i++) {
-    const a = (i / SEG) * Math.PI * 2, b = ((i + 1) / SEG) * Math.PI * 2;
-    for (const [x, y] of [[0, 0], [Math.cos(a), Math.sin(a)], [Math.cos(b), Math.sin(b)]]) p(x, y, 0.5, 0, 0, 1, 0.5 + x * 0.5, 0.5 - y * 0.5);
-  }
-  const vbo = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
-  return vbo;
+  return out;
 }
 
 function paint(w, h, draw) {
@@ -59,6 +126,43 @@ function paint(w, h, draw) {
   return c;
 }
 
+// Wax fading from white at the tip to its colour at the base, rolled in dried petals.
+const WAXES = {
+  rose: { stops: [[0, '#eee8e2'], [0.45, '#c2bcbe'], [0.72, '#3e3438'], [1, '#1e1c22']],
+    petals: ['#801a28', '#a52434', '#5c141e', '#be3746', '#461e24'], count: 1500, long: 1 },
+  cornflower: { stops: [[0, '#f2f0ec'], [0.28, '#e8dcce'], [0.6, '#8aaad4'], [1, '#5c80ba']],
+    petals: ['#264280', '#345496', '#1e3060', '#5070aa', '#404670', '#606e60'], count: 2100, long: 2.4 },
+};
+function waxCanvas({ stops, petals, count, long }) {
+  return paint(256, 512, (g, w, h) => {
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const fade = g.createLinearGradient(0, 0, 0, h);
+    stops.forEach(([at, col]) => fade.addColorStop(at, col));
+    g.fillStyle = fade; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) {
+      g.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(40,20,20,.08)';
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, 1 + rnd() * 5, 0, 7); g.fill();
+    }
+    for (let i = 0; i < count; i++) {
+      const up = rnd();
+      if (rnd() < Math.max(0, (up - 0.62) * 2.2)) continue; // fewer near the flame
+      const x = rnd() * w, y = (1 - up) * h, size = 0.55 + rnd() * rnd() * 1.4;
+      const rx = 5.5 * size * Math.sqrt(long), ry = 4.2 * size / long, turn = rnd() * Math.PI;
+      const colour = petals[Math.floor(rnd() * petals.length)];
+      const shape = Array.from({ length: 7 }, (_, k) => {
+        const a = (k / 7) * Math.PI * 2, j = 0.6 + rnd() * 0.7;
+        return [Math.cos(a) * rx * j, Math.sin(a) * ry * j];
+      });
+      for (const dx of [-w, 0, w]) {
+        for (const [ox, oy, fill, alpha] of [[1.2, 1.8, '#000', 0.28], [-0.8, -1, '#fff', 0.3], [0, 0, colour, 0.68 + (i % 7) * 0.05]]) {
+          g.save(); g.translate(x + dx + ox, y + oy); g.rotate(turn); g.globalAlpha = alpha; g.fillStyle = fill;
+          g.beginPath(); shape.forEach(([px, py], k) => (k ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath(); g.fill(); g.restore();
+        }
+      }
+    }
+  });
+}
 export function createCandleProp(renderer) {
   const gl = renderer.gl;
   const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -68,43 +172,66 @@ export function createCandleProp(renderer) {
   gl.linkProgram(prog);
   const loc = { aPos: gl.getAttribLocation(prog, 'aPos') };
   for (const n of ['uViewProj', 'uBase', 'uRight', 'uUp', 'uMode', 'uTime']) loc[n] = gl.getUniformLocation(prog, n);
-  const vbo = buildVbo(gl);
-  const side = renderer._createTextureFromCanvas(paint(8, 128, (g, w, h) => {
-    const s = g.createLinearGradient(0, 0, 0, h);
-    s.addColorStop(0, '#fff0cc'); s.addColorStop(0.18, '#efe2c2'); s.addColorStop(1, '#bfae8c');
-    g.fillStyle = s; g.fillRect(0, 0, w, h);
-  }));
-  const top = renderer._createTextureFromCanvas(paint(128, 128, (g) => {
-    const s = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-    s.addColorStop(0, '#c9ae78'); s.addColorStop(0.55, '#e3cf9f'); s.addColorStop(0.78, '#f8edd0'); s.addColorStop(1, '#d9c8a2');
-    g.fillStyle = s; g.fillRect(0, 0, 128, 128);
-  }));
+  const bodyProg = gl.createProgram();
+  gl.attachShader(bodyProg, compile(gl.VERTEX_SHADER, BODY_VERT));
+  gl.attachShader(bodyProg, compile(gl.FRAGMENT_SHADER, BODY_FRAG));
+  gl.linkProgram(bodyProg);
+  const at = {};
+  for (const n of ['aPos', 'aNormal', 'aUv']) at[n] = gl.getAttribLocation(bodyProg, n);
+  for (const n of ['uViewProj', 'uAt', 'uTex', 'uEye', 'uMetal', 'uLit', 'uFlicker', 'uTop']) at[n] = gl.getUniformLocation(bodyProg, n);
+  const mesh = (data) => {
+    const vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    return { vbo, count: data.length / 8 };
+  };
+  const holder = mesh(lathe(HOLDER, 0, 96, false));
+  const wax = mesh(lathe(WAX, 82, 297, true));
+  const wick = mesh(lathe(WICK, 289, 303, false));
+  const textures = {};
+  const waxTexture = (name) => (textures[name] ||= renderer._createTextureFromCanvas(waxCanvas(WAXES[name])));
   const dark = renderer._createSolid1x1Texture(38, 26, 18, 255);
-  const model = new Float32Array(16);
-  const place = (x, y, z, r, h) => {
-    model.fill(0);
-    model[0] = r; model[5] = r; model[10] = h; model[12] = x; model[13] = y; model[14] = z; model[15] = 1;
-    return model;
+  const drawMesh = (m) => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
+    for (const [name, size, off] of [['aPos', 3, 0], ['aNormal', 3, 12], ['aUv', 2, 24]]) {
+      gl.enableVertexAttribArray(at[name]);
+      gl.vertexAttribPointer(at[name], size, gl.FLOAT, false, 32, off);
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, m.count);
+  };
+  const flat = (c, time) => {
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, renderer.shadowVbo);
+    gl.enableVertexAttribArray(loc.aPos);
+    gl.vertexAttribPointer(loc.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.uniformMatrix4fv(loc.uViewProj, false, renderer.viewProj);
+    gl.uniform1f(loc.uTime, time);
+    gl.depthMask(false);
+    return (mode, base, right, upv) => {
+      gl.uniform1f(loc.uMode, mode);
+      gl.uniform3fv(loc.uBase, base); gl.uniform3fv(loc.uRight, right); gl.uniform3fv(loc.uUp, upv);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
   };
 
   return {
-    // Solid parts, drawn with the card shader right after the cloth.
+    // Solid parts, drawn right after the cloth. Leaves the card program current.
     drawBody(c) {
-      const L = renderer.cardLocs;
-      renderer._bindCardAttributes(vbo);
-      gl.uniform1f(L.uSpecStrength, 0.08);
-      gl.uniform1f(L.uHighlight, c.lit ? 0.35 : 0);
-      const z = c.lift || 0;
-      gl.uniformMatrix4fv(L.uModel, false, place(c.x, c.y, z + CANDLE.h / 2, CANDLE.r, CANDLE.h));
-      gl.bindTexture(gl.TEXTURE_2D, side);
-      gl.drawArrays(gl.TRIANGLES, 0, SEG * 6);
-      gl.bindTexture(gl.TEXTURE_2D, top);
-      gl.drawArrays(gl.TRIANGLES, SEG * 6, SEG * 3);
-      gl.uniformMatrix4fv(L.uModel, false, place(c.x, c.y, z + CANDLE.h + 0.08, 0.022, 0.16));
-      gl.bindTexture(gl.TEXTURE_2D, dark);
-      gl.drawArrays(gl.TRIANGLES, 0, SEG * 9);
-      gl.uniform1f(L.uHighlight, 0);
-      gl.uniform1f(L.uSpecStrength, 0.04);
+      flat(c, 0)(3, [c.x + 0.1, c.y - 0.04, 0.004], [CANDLE.r * 1.5, 0, 0], [0, CANDLE.r * 1.35, 0]);
+      gl.depthMask(true);
+      gl.useProgram(bodyProg);
+      gl.uniformMatrix4fv(at.uViewProj, false, renderer.viewProj);
+      gl.uniform3f(at.uAt, c.x, c.y, c.lift || 0);
+      gl.uniform3fv(at.uEye, renderer.eyePos);
+      gl.uniform1f(at.uLit, c.lit ? 1 : 0);
+      gl.uniform1f(at.uFlicker, renderer.candleFlicker[0]);
+      gl.uniform1f(at.uTop, 295 * U);
+      gl.uniform1i(at.uTex, 0);
+      gl.uniform1f(at.uMetal, 1); drawMesh(holder);
+      gl.uniform1f(at.uMetal, 0);
+      gl.bindTexture(gl.TEXTURE_2D, waxTexture(c.kind === 'Clarity' ? 'cornflower' : 'rose')); drawMesh(wax);
+      gl.bindTexture(gl.TEXTURE_2D, dark); drawMesh(wick);
+      gl.useProgram(renderer.cardProg);
     },
     // Light, drawn last so it glows over everything near it.
     drawFlame(c, time) {
@@ -115,25 +242,14 @@ export function createCandleProp(renderer) {
       const up = [-fx * fz, -fy * fz, 1 - fz * fz];
       const un = Math.hypot(...up); up.forEach((v, i) => { up[i] = v / un; });
       const breathe = 1 + Math.sin(time * 9) * 0.04 + Math.sin(time * 4.3) * 0.03;
-      const z = (c.lift || 0) + CANDLE.h;
-      gl.useProgram(prog);
-      gl.bindBuffer(gl.ARRAY_BUFFER, renderer.shadowVbo);
-      gl.enableVertexAttribArray(loc.aPos);
-      gl.vertexAttribPointer(loc.aPos, 2, gl.FLOAT, false, 0, 0);
-      gl.uniformMatrix4fv(loc.uViewProj, false, renderer.viewProj);
-      gl.uniform1f(loc.uTime, time);
-      gl.depthMask(false);
-      const quad = (mode, base, right, upv) => {
-        gl.uniform1f(loc.uMode, mode);
-        gl.uniform3fv(loc.uBase, base); gl.uniform3fv(loc.uRight, right); gl.uniform3fv(loc.uUp, upv);
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-      };
+      const z = (c.lift || 0) + 298 * U;
+      const quad = flat(c, time);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
       quad(1, [c.x, c.y, 0.006], [2.3 * breathe, 0, 0], [0, 2.3 * breathe, 0]);
-      const mid = [c.x + up[0] * 0.4, c.y + up[1] * 0.4, z + up[2] * 0.4];
-      quad(2, mid, [0.62 * breathe, 0, 0], up.map((v) => v * 0.62 * breathe));
+      const mid = [c.x + up[0] * 0.3, c.y + up[1] * 0.3, z + up[2] * 0.3];
+      quad(2, mid, [0.6 * breathe, 0, 0], up.map((v) => v * 0.6 * breathe));
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      quad(0, [c.x + up[0] * 0.38, c.y + up[1] * 0.38, z + up[2] * 0.38], [0.14, 0, 0], up.map((v) => v * 0.32 * breathe));
+      quad(0, mid, [0.13, 0, 0], up.map((v) => v * 0.34 * breathe));
       gl.depthMask(true);
     },
   };

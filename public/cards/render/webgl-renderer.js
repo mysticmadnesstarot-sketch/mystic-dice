@@ -1,4 +1,4 @@
-import { createCandleProp } from './candle-prop.js?v=1';
+import { createCandleProp } from './candle-prop.js?v=2';
 import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=81';
 import {
   createCardBackCanvas,
@@ -1887,7 +1887,7 @@ export class WebGLDeckRenderer {
     if (this.candle?.lit && !focusLift) {
       this.candlePos[0] = this.candle.x + swayX * 3.0;
       this.candlePos[1] = this.candle.y + swayY * 3.0;
-      this.candlePos[2] = 1.9;
+      this.candlePos[2] = 3.0;
     }
 
     // 1. Draw velvet reading cloth table

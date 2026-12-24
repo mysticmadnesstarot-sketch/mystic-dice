@@ -2,6 +2,7 @@
 
 - 12-24 ~02:40 Matthew: unattended = art, decks and guide text only. UX/features wait for him (candle on dev needs his review). Contexts for redoute-roses, audubon-birds, merian-insects, dore-comedy rewritten to standard (dev, needs his read; not all facts re-verified online). Stopped there to save usage. Runes draft parked on claude/runes-draft.
 - 12-24 ~02:40 (Claude): on dev, intention candle (public/ritual/, Objects tab, kind 'ritual') and Beta tag. Not phone-tested.
+- 12-24 09:10 (Claude), Matthew approved the look: candle is now a petal-rolled taper in a black holder (rose; Clarity = cornflower, pairing unconfirmed), put away by dragging to the drawer like a deck. Fixed tap/match target offset. Dev only, not phone-tested.
 ## Done (dev only: test-preview and ag/unified-table; main untouched)
 - 2026-12-24 (Claude, dev only): added audubon-birds, merian-insects, dore-comedy (new backs await approval). Art zips are only in the Claude session; build with tools/decks/build_art_oracle.py.
 - 2026-12-24 (Claude, dev only): Favorites tab left of Today (`public/table/favorites.js`, per device, no account sync; star on the deck info card, so dice/objects can't be starred yet), smaller 'Draw your card', decks Thirty-Six Ghosts + Les Roses. Not tried on a phone. Ghosts/Roses/Solis/Job backs await Matthew's approval.
