@@ -1,0 +1,1162 @@
+{
+ "schemaVersion": 1,
+ "id": "mucha-panels",
+ "name": "Mucha’s Muses",
+ "subtitle": "Alphonse Mucha · 1894 to 1914 · 47 cards",
+ "creator": "Alphonse Mucha",
+ "description": "An art nouveau oracle from Mucha’s posters and panels.",
+ "cardCount": 47,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 126,
+  "thickness": 0.5
+ },
+ "edgeColor": "#6b5530",
+ "artworkLicense": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+ "credit": "Alphonse Mucha, posters and decorative panels, 1894 to 1914. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Alphonse Mucha · 1894 to 1914",
+  "history": [
+   "Mucha was a Czech artist working in Paris when a poster for the actress Sarah Bernhardt made his name. His flowing lines and haloed women came to stand for art nouveau, on theaters, biscuit tins and calendars.",
+   "He wanted art to live on ordinary walls. When used for divination, ask which figure you would hang where you could see it today."
+  ]
+ },
+ "cards": [
+  {
+   "id": "mu-01",
+   "name": "Gismonda",
+   "arcana": "oracle",
+   "suit": "stage",
+   "suitName": "The Stage",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/mu-01.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Poster_for_Victorien_Sardou%27s_Gismonda_starring_Sarah_Bernhardt.jpg",
+   "meaning": {
+    "context": "Mucha took this rush job at Christmas 1894, and Sarah Bernhardt loved it. The tall, quiet poster made him famous almost overnight.",
+    "keywordsUp": [
+     "breakthrough",
+     "being seen"
+    ],
+    "keywordsRev": [
+     "missed cue",
+     "stage fright"
+    ],
+    "upright": "Say yes to the sudden chance.",
+    "reversed": "You are waiting to feel ready."
+   }
+  },
+  {
+   "id": "mu-02",
+   "name": "The Lady of the Camellias",
+   "arcana": "oracle",
+   "suit": "stage",
+   "suitName": "The Stage",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/mu-02.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1896_-_La_Dame_aux_Cam%C3%A9lias_-_Sarah_Bernhardt.jpg",
+   "meaning": {
+    "context": "Bernhardt’s great role was a Paris courtesan who gives up her love for his family’s sake. Verdi turned the same story into La Traviata.",
+    "keywordsUp": [
+     "devotion",
+     "sacrifice"
+    ],
+    "keywordsRev": [
+     "martyrdom"
+    ],
+    "upright": "Love generously, with your eyes open.",
+    "reversed": "Do not give up what nobody asked you to."
+   }
+  },
+  {
+   "id": "mu-03",
+   "name": "Medea",
+   "arcana": "oracle",
+   "suit": "stage",
+   "suitName": "The Stage",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/mu-03.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_A33_-c.jpg",
+   "meaning": {
+    "context": "In the Greek tragedy Medea takes a terrible revenge on the husband who left her. Mucha drew a snake bracelet that Bernhardt then had made to wear.",
+    "keywordsUp": [
+     "fierce feeling",
+     "betrayal"
+    ],
+    "keywordsRev": [
+     "revenge",
+     "scorched earth"
+    ],
+    "upright": "Name the hurt at full strength.",
+    "reversed": "Anger is about to cost more than the wrong."
+   }
+  },
+  {
+   "id": "mu-04",
+   "name": "Hamlet",
+   "arcana": "oracle",
+   "suit": "stage",
+   "suitName": "The Stage",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/mu-04.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_A42_-c.jpg",
+   "meaning": {
+    "context": "Bernhardt, a woman in her fifties, played the young prince of Denmark in 1899. Audiences in Paris and London came to see it.",
+    "keywordsUp": [
+     "daring casting",
+     "doubt"
+    ],
+    "keywordsRev": [
+     "endless delay"
+    ],
+    "upright": "Take the part nobody expects of you.",
+    "reversed": "Thinking has replaced doing."
+   }
+  },
+  {
+   "id": "mu-05",
+   "name": "Leslie Carter",
+   "arcana": "oracle",
+   "suit": "stage",
+   "suitName": "The Stage",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/mu-05.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_A55_-c.jpg",
+   "meaning": {
+    "context": "Mucha made this for an American actress whose career began after a scandalous divorce. She became a star of the stage.",
+    "keywordsUp": [
+     "second act",
+     "poise"
+    ],
+    "keywordsRev": [
+     "old gossip"
+    ],
+    "upright": "Begin again in your own name.",
+    "reversed": "Do not let an old story cast you."
+   }
+  },
+  {
+   "id": "mu-06",
+   "name": "Salammbô",
+   "arcana": "oracle",
+   "suit": "stage",
+   "suitName": "The Stage",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/mu-06.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1896_-_Salammb%C3%B4.jpg",
+   "meaning": {
+    "context": "The heroine of Flaubert’s novel is a priestess of ancient Carthage, serving the moon goddess. Her story turns on a stolen sacred veil.",
+    "keywordsUp": [
+     "ritual",
+     "mystery"
+    ],
+    "keywordsRev": [
+     "forbidden reach"
+    ],
+    "upright": "Honor what is sacred to you.",
+    "reversed": "Something private is being handled carelessly."
+   }
+  },
+  {
+   "id": "mu-07",
+   "name": "The Spring Festival",
+   "arcana": "oracle",
+   "suit": "stage",
+   "suitName": "The Stage",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/mu-07.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:345Spring_festival_of_song_and_music_in_Prague_by_Alphonse_Mucha.(1860-1939)._Lithograph_1914..jpg",
+   "meaning": {
+    "context": "Mucha made this in 1914 for a festival of song and music in Prague, after returning home to work for Czech culture.",
+    "keywordsUp": [
+     "homecoming",
+     "gathering"
+    ],
+    "keywordsRev": [
+     "performing unity"
+    ],
+    "upright": "Join the chorus where you belong.",
+    "reversed": "Sing your own part, not the expected one."
+   }
+  },
+  {
+   "id": "mu-08",
+   "name": "Job",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 1,
+   "shortLabel": "8",
+   "image": "cards/mu-08.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Job_Cigarettes_1.jpg",
+   "meaning": {
+    "context": "This woman sells Job cigarette papers. Her looping hair became so typical of Mucha that people called such lines macaroni.",
+    "keywordsUp": [
+     "pleasure",
+     "allure"
+    ],
+    "keywordsRev": [
+     "habit",
+     "haze"
+    ],
+    "upright": "Enjoy the moment fully.",
+    "reversed": "Check who is profiting from the craving."
+   }
+  },
+  {
+   "id": "mu-09",
+   "name": "The Biscuit Maker’s Muse",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 2,
+   "shortLabel": "9",
+   "image": "cards/mu-09.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1896_-_Biscuits_Lef%C3%A8vre-Utile.jpg",
+   "meaning": {
+    "context": "Lefèvre-Utile of Nantes hired leading artists to make biscuits feel elegant. Their LU biscuits are still sold.",
+    "keywordsUp": [
+     "everyday delight",
+     "hospitality"
+    ],
+    "keywordsRev": [
+     "sweet distraction"
+    ],
+    "upright": "Make the ordinary gracious.",
+    "reversed": "Pretty packaging is doing the talking."
+   }
+  },
+  {
+   "id": "mu-10",
+   "name": "Vanilla Wafers",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 3,
+   "shortLabel": "10",
+   "image": "cards/mu-10.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Lef%C3%A8vre-Utile,_Gaufrettes_vanille,_1898.jpg",
+   "meaning": {
+    "context": "A tin label for the same biscuit house, with poppies in the model’s hair. Art nouveau wanted good design in the kitchen cupboard.",
+    "keywordsUp": [
+     "small treat",
+     "craft"
+    ],
+    "keywordsRev": [
+     "surface over substance"
+    ],
+    "upright": "Give a small thing real care.",
+    "reversed": "Look inside the tin."
+   }
+  },
+  {
+   "id": "mu-11",
+   "name": "Beers of the Meuse",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 4,
+   "shortLabel": "11",
+   "image": "cards/mu-11.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Bieres_de_la_Muse.jpg",
+   "meaning": {
+    "context": "Barley and hops crown a woman advertising beer from eastern France. Her wreath is the recipe.",
+    "keywordsUp": [
+     "harvest",
+     "good company"
+    ],
+    "keywordsRev": [
+     "one too many"
+    ],
+    "upright": "Raise a glass with people who matter.",
+    "reversed": "Cheer is covering something."
+   }
+  },
+  {
+   "id": "mu-12",
+   "name": "Cycles Perfecta",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 5,
+   "shortLabel": "12",
+   "image": "cards/mu-12.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Cycles_Perfecta.jpg",
+   "meaning": {
+    "context": "Her hair flies although she is only leaning on the handlebars. In the 1890s the bicycle gave many women a new freedom to travel alone.",
+    "keywordsUp": [
+     "freedom",
+     "momentum"
+    ],
+    "keywordsRev": [
+     "restlessness"
+    ],
+    "upright": "Go under your own power.",
+    "reversed": "Speed is not the same as direction."
+   }
+  },
+  {
+   "id": "mu-13",
+   "name": "Nestlé’s Food",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 6,
+   "shortLabel": "13",
+   "image": "cards/mu-13.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_A34_-c.jpg",
+   "meaning": {
+    "context": "A mother and baby advertise infant food, made for a British market. It sells reassurance to tired parents.",
+    "keywordsUp": [
+     "nurture",
+     "support"
+    ],
+    "keywordsRev": [
+     "worry",
+     "being sold to"
+    ],
+    "upright": "Accept help with what you are tending.",
+    "reversed": "Fear is making the choice."
+   }
+  },
+  {
+   "id": "mu-14",
+   "name": "Nectar",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 7,
+   "shortLabel": "14",
+   "image": "cards/mu-14.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_A41_-c.jpg",
+   "meaning": {
+    "context": "A liqueur poster borrowing the name of the Greek gods’ drink. Advertising often lends a bottle a myth.",
+    "keywordsUp": [
+     "sweetness",
+     "reward"
+    ],
+    "keywordsRev": [
+     "inflated promise"
+    ],
+    "upright": "Savor what you earned.",
+    "reversed": "The label is grander than the contents."
+   }
+  },
+  {
+   "id": "mu-15",
+   "name": "White Star",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 8,
+   "shortLabel": "15",
+   "image": "cards/mu-15.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_G01g-5_-c.jpg",
+   "meaning": {
+    "context": "One of a tall pair for the champagne house Moët et Chandon. This calm figure in pale dress offers grapes.",
+    "keywordsUp": [
+     "celebration",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "cool distance"
+    ],
+    "upright": "Mark the occasion, quietly.",
+    "reversed": "A polite surface is keeping people out."
+   }
+  },
+  {
+   "id": "mu-16",
+   "name": "The Imperial Toast",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 9,
+   "shortLabel": "16",
+   "image": "cards/mu-16.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_G01g-8_-c.jpg",
+   "meaning": {
+    "context": "The warmer partner of the White Star panel, raising a cup. Mucha designed the two to hang side by side.",
+    "keywordsUp": [
+     "joy",
+     "sharing"
+    ],
+    "keywordsRev": [
+     "excess"
+    ],
+    "upright": "Celebrate with someone.",
+    "reversed": "The party has outrun the reason."
+   }
+  },
+  {
+   "id": "mu-17",
+   "name": "The Bosnian Menu",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 10,
+   "shortLabel": "17",
+   "image": "cards/mu-17.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_G01h_-c.jpg",
+   "meaning": {
+    "context": "For the 1900 Paris fair Mucha decorated the pavilion of Bosnia and Herzegovina. This menu shows a server in regional dress.",
+    "keywordsUp": [
+     "welcome",
+     "heritage"
+    ],
+    "keywordsRev": [
+     "being on display"
+    ],
+    "upright": "Feed people something of where you come from.",
+    "reversed": "You are performing for guests."
+   }
+  },
+  {
+   "id": "mu-18",
+   "name": "The Fair Guide",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 11,
+   "shortLabel": "18",
+   "image": "cards/mu-18.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_G02j_-c.jpg",
+   "meaning": {
+    "context": "Cover for the Austrian sections of the 1900 World’s Fair. The woman holds a model building as visitors held the guide.",
+    "keywordsUp": [
+     "orientation",
+     "showing the way"
+    ],
+    "keywordsRev": [
+     "official gloss"
+    ],
+    "upright": "Get the map before you wander.",
+    "reversed": "The brochure is not the place."
+   }
+  },
+  {
+   "id": "mu-19",
+   "name": "Austria at Paris",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 12,
+   "shortLabel": "19",
+   "image": "cards/mu-19.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_A45_-c.jpg",
+   "meaning": {
+    "context": "At this time Mucha’s Czech homeland was ruled from Vienna, so he worked for Austria while caring deeply about Slav identity.",
+    "keywordsUp": [
+     "mixed loyalties",
+     "craft"
+    ],
+    "keywordsRev": [
+     "divided self"
+    ],
+    "upright": "Do good work and keep your own heart.",
+    "reversed": "You are speaking for something you doubt."
+   }
+  },
+  {
+   "id": "mu-20",
+   "name": "The Ivančice Exhibition",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 13,
+   "shortLabel": "20",
+   "image": "cards/mu-20.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_CP12i_-c.jpg",
+   "meaning": {
+    "context": "Mucha drew this in 1913 for his Moravian birthplace, with girls in folk dress and the town tower.",
+    "keywordsUp": [
+     "roots",
+     "local pride"
+    ],
+    "keywordsRev": [
+     "nostalgia"
+    ],
+    "upright": "Bring your skill back home.",
+    "reversed": "The past you miss had its troubles too."
+   }
+  },
+  {
+   "id": "mu-21",
+   "name": "Salon of the Hundred",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 14,
+   "shortLabel": "21",
+   "image": "cards/mu-21.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_Exposition_poster.jpg",
+   "meaning": {
+    "context": "An invitation to a Paris show run by the arts magazine La Plume. A woman holds a brush, lost in thought.",
+    "keywordsUp": [
+     "creative circle",
+     "showing work"
+    ],
+    "keywordsRev": [
+     "hiding drafts"
+    ],
+    "upright": "Put the work on a wall.",
+    "reversed": "Waiting for perfect keeps it unseen."
+   }
+  },
+  {
+   "id": "mu-22",
+   "name": "The Zodiac",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 15,
+   "shortLabel": "22",
+   "image": "cards/mu-22.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Zodiac.jpg",
+   "meaning": {
+    "context": "First a printer’s calendar, then borrowed by La Plume. The twelve signs form a halo behind a jeweled head.",
+    "keywordsUp": [
+     "cycles",
+     "right timing"
+    ],
+    "keywordsRev": [
+     "waiting on the stars"
+    ],
+    "upright": "Notice the season you are in.",
+    "reversed": "Do not blame the calendar."
+   }
+  },
+  {
+   "id": "mu-23",
+   "name": "The Winter Calendar",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 16,
+   "shortLabel": "23",
+   "image": "cards/mu-23.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_C03-1_-c.jpg",
+   "meaning": {
+    "context": "A chocolate maker’s calendar with the seasons as women. Shopkeepers gave such calendars so their name stayed on the wall all year.",
+    "keywordsUp": [
+     "rest",
+     "patience"
+    ],
+    "keywordsRev": [
+     "long chill"
+    ],
+    "upright": "Keep warm and count the days.",
+    "reversed": "You can ask someone in from the cold."
+   }
+  },
+  {
+   "id": "mu-24",
+   "name": "The Autumn Calendar",
+   "arcana": "oracle",
+   "suit": "street",
+   "suitName": "The Street",
+   "rank": 17,
+   "shortLabel": "24",
+   "image": "cards/mu-24.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_C03-2_-c.jpg",
+   "meaning": {
+    "context": "Another chocolate calendar, rich with fall color. Chocolate came to Europe from Mexico, which the maker’s name recalls.",
+    "keywordsUp": [
+     "ripening",
+     "plenty"
+    ],
+    "keywordsRev": [
+     "taking for granted"
+    ],
+    "upright": "Gather what has ripened.",
+    "reversed": "Remember who grew it."
+   }
+  },
+  {
+   "id": "mu-25",
+   "name": "Reverie",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 1,
+   "shortLabel": "25",
+   "image": "cards/mu-25.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P01_-c.jpg",
+   "meaning": {
+    "context": "A young woman looks up from a book of designs. Panels like this were sold as affordable art for ordinary rooms.",
+    "keywordsUp": [
+     "daydream",
+     "inspiration"
+    ],
+    "keywordsRev": [
+     "drifting"
+    ],
+    "upright": "Let the idea wander a while.",
+    "reversed": "Close the book and begin."
+   }
+  },
+  {
+   "id": "mu-26",
+   "name": "Autumn",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 2,
+   "shortLabel": "26",
+   "image": "cards/mu-26.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P05_-c.jpg",
+   "meaning": {
+    "context": "From a set of four seasons, a form Mucha returned to several times. Autumn sits among grapevines with a bowl.",
+    "keywordsUp": [
+     "harvest",
+     "taking stock"
+    ],
+    "keywordsRev": [
+     "clinging to summer"
+    ],
+    "upright": "Enjoy the yield.",
+    "reversed": "Let the leaves fall."
+   }
+  },
+  {
+   "id": "mu-27",
+   "name": "Spring",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 3,
+   "shortLabel": "27",
+   "image": "cards/mu-27.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P38_-c.jpg",
+   "meaning": {
+    "context": "A later Spring, from 1900, carrying fresh blooms. Personified seasons go back to ancient Greek art.",
+    "keywordsUp": [
+     "new growth",
+     "lightness"
+    ],
+    "keywordsRev": [
+     "too soon"
+    ],
+    "upright": "Start something green.",
+    "reversed": "A frost may still come."
+   }
+  },
+  {
+   "id": "mu-28",
+   "name": "The Carnation",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 4,
+   "shortLabel": "28",
+   "image": "cards/mu-28.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P10_-c.jpg",
+   "meaning": {
+    "context": "From The Flowers, a set of 1898. Europe’s flower language gave carnations meanings that changed with their color.",
+    "keywordsUp": [
+     "affection",
+     "noticing"
+    ],
+    "keywordsRev": [
+     "mixed signals"
+    ],
+    "upright": "Say it with a small gesture.",
+    "reversed": "Make sure the meaning lands as intended."
+   }
+  },
+  {
+   "id": "mu-29",
+   "name": "Flowers",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 5,
+   "shortLabel": "29",
+   "image": "cards/mu-29.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P17_-c.jpg",
+   "meaning": {
+    "context": "She is almost hidden in lilies. Paired with Fruit, this panel shows two halves of a growing year.",
+    "keywordsUp": [
+     "blossoming",
+     "beauty"
+    ],
+    "keywordsRev": [
+     "overwhelm"
+    ],
+    "upright": "Let yourself bloom openly.",
+    "reversed": "Too many good things crowd the view."
+   }
+  },
+  {
+   "id": "mu-30",
+   "name": "Fruit",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 6,
+   "shortLabel": "30",
+   "image": "cards/mu-30.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P18_-c.jpg",
+   "meaning": {
+    "context": "The partner of Flowers, with arms full of grapes and pears. What was promised has arrived.",
+    "keywordsUp": [
+     "abundance",
+     "results"
+    ],
+    "keywordsRev": [
+     "more than you can hold"
+    ],
+    "upright": "Share the yield before it spoils.",
+    "reversed": "Set something down."
+   }
+  },
+  {
+   "id": "mu-31",
+   "name": "Music",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 7,
+   "shortLabel": "31",
+   "image": "cards/mu-31.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Arts_Music.jpg",
+   "meaning": {
+    "context": "From The Arts, 1898. Mucha skipped the usual instruments and showed someone listening to birds.",
+    "keywordsUp": [
+     "listening",
+     "harmony"
+    ],
+    "keywordsRev": [
+     "noise"
+    ],
+    "upright": "Hear it before you answer.",
+    "reversed": "Turn something off."
+   }
+  },
+  {
+   "id": "mu-32",
+   "name": "Painting",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 8,
+   "shortLabel": "32",
+   "image": "cards/mu-32.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Arts_Painting.jpg",
+   "meaning": {
+    "context": "A woman studies a flower inside rings of color. The set ties each art to a time of day and nature.",
+    "keywordsUp": [
+     "looking closely",
+     "color"
+    ],
+    "keywordsRev": [
+     "fussing"
+    ],
+    "upright": "Look until you really see.",
+    "reversed": "Step back from the detail."
+   }
+  },
+  {
+   "id": "mu-33",
+   "name": "Dance",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 9,
+   "shortLabel": "33",
+   "image": "cards/mu-33.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1898_-_Dance.jpg",
+   "meaning": {
+    "context": "Hair and drapery spin with the dancer. Mucha often photographed models in his studio to catch poses like this.",
+    "keywordsUp": [
+     "movement",
+     "joy"
+    ],
+    "keywordsRev": [
+     "dizziness"
+    ],
+    "upright": "Move first and think after.",
+    "reversed": "Find your feet again."
+   }
+  },
+  {
+   "id": "mu-34",
+   "name": "Poetry",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 10,
+   "shortLabel": "34",
+   "image": "cards/mu-34.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Arts_Poetry.jpg",
+   "meaning": {
+    "context": "A quiet figure with a laurel branch watches evening come. Laurel crowned poets since ancient Greece.",
+    "keywordsUp": [
+     "reflection",
+     "words"
+    ],
+    "keywordsRev": [
+     "brooding"
+    ],
+    "upright": "Write it down.",
+    "reversed": "The mood is not the whole truth."
+   }
+  },
+  {
+   "id": "mu-35",
+   "name": "The Quill",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 11,
+   "shortLabel": "35",
+   "image": "cards/mu-35.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P27_-c.jpg",
+   "meaning": {
+    "context": "A woman holds a feather pen and laurel. The panel has a companion holding a different emblem of the arts.",
+    "keywordsUp": [
+     "authorship",
+     "record"
+    ],
+    "keywordsRev": [
+     "unsent words"
+    ],
+    "upright": "Put your name to it.",
+    "reversed": "Think before it is in ink."
+   }
+  },
+  {
+   "id": "mu-36",
+   "name": "Night’s Rest",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 12,
+   "shortLabel": "36",
+   "image": "cards/mu-36.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P31_-c.jpg",
+   "meaning": {
+    "context": "One of four Times of the Day from 1899. She sleeps in a garden within an arched frame like a church window.",
+    "keywordsUp": [
+     "sleep",
+     "restoration"
+    ],
+    "keywordsRev": [
+     "avoidance"
+    ],
+    "upright": "Rest is part of the work.",
+    "reversed": "Sleep is standing in for an answer."
+   }
+  },
+  {
+   "id": "mu-37",
+   "name": "The Veiled Star",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 13,
+   "shortLabel": "37",
+   "image": "cards/mu-37.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P46_-c.jpg",
+   "meaning": {
+    "context": "A draped figure moves through a dusk sky. Mucha gave stars and moon the bodies of women, as old allegory did.",
+    "keywordsUp": [
+     "transition",
+     "guidance"
+    ],
+    "keywordsRev": [
+     "hiding"
+    ],
+    "upright": "Follow the first light you can see.",
+    "reversed": "Lift the veil a little."
+   }
+  },
+  {
+   "id": "mu-38",
+   "name": "Topaz",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 14,
+   "shortLabel": "38",
+   "image": "cards/mu-38.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P34_-c.jpg",
+   "meaning": {
+    "context": "From The Precious Stones, 1900. The stone’s warm color sets the gown, the halo and the flowers below.",
+    "keywordsUp": [
+     "warmth",
+     "contemplation"
+    ],
+    "keywordsRev": [
+     "boredom"
+    ],
+    "upright": "Sit with it until it warms.",
+    "reversed": "You are waiting for someone else to move."
+   }
+  },
+  {
+   "id": "mu-39",
+   "name": "Emerald",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 15,
+   "shortLabel": "39",
+   "image": "cards/mu-39.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P35_-c.jpg",
+   "meaning": {
+    "context": "The greenest of the four stones, with a serpent-headed seat. Emeralds have long been linked with sharp sight.",
+    "keywordsUp": [
+     "insight",
+     "watchfulness"
+    ],
+    "keywordsRev": [
+     "envy"
+    ],
+    "upright": "Look straight at it.",
+    "reversed": "Comparison is coloring your view."
+   }
+  },
+  {
+   "id": "mu-40",
+   "name": "Ruby",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 16,
+   "shortLabel": "40",
+   "image": "cards/mu-40.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P37_-c.jpg",
+   "meaning": {
+    "context": "Red poinsettias echo the gem. Ruby has long stood for passion and courage in European lore.",
+    "keywordsUp": [
+     "passion",
+     "confidence"
+    ],
+    "keywordsRev": [
+     "hot pride"
+    ],
+    "upright": "Claim what you care about.",
+    "reversed": "Cool down before deciding."
+   }
+  },
+  {
+   "id": "mu-41",
+   "name": "Heather from the Coast",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 17,
+   "shortLabel": "41",
+   "image": "cards/mu-41.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P43_-c.jpg",
+   "meaning": {
+    "context": "A woman in a white Breton cap holds heather. Brittany’s lace caps once told which district a woman came from.",
+    "keywordsUp": [
+     "origin",
+     "steadiness"
+    ],
+    "keywordsRev": [
+     "typecasting"
+    ],
+    "upright": "Wear where you are from.",
+    "reversed": "A label is not all of you."
+   }
+  },
+  {
+   "id": "mu-42",
+   "name": "Thistle from the Sands",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 18,
+   "shortLabel": "42",
+   "image": "cards/mu-42.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_P44_-c.jpg",
+   "meaning": {
+    "context": "The companion to the heather panel, with sea holly and regional headdress. Coastal plants hold dunes in place.",
+    "keywordsUp": [
+     "toughness",
+     "anchoring"
+    ],
+    "keywordsRev": [
+     "prickliness"
+    ],
+    "upright": "Grow where conditions are hard.",
+    "reversed": "Your defenses are pricking friends."
+   }
+  },
+  {
+   "id": "mu-43",
+   "name": "The Fair Byzantine",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 19,
+   "shortLabel": "43",
+   "image": "cards/mu-43.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_CP04a_-c.jpg",
+   "meaning": {
+    "context": "A profile in jeweled headdress, echoing the mosaics of the old Byzantine empire. A lock of hair escapes the circle.",
+    "keywordsUp": [
+     "refinement",
+     "inward calm"
+    ],
+    "keywordsRev": [
+     "stiffness"
+    ],
+    "upright": "Carry yourself with care.",
+    "reversed": "Let one thing break the frame."
+   }
+  },
+  {
+   "id": "mu-44",
+   "name": "The Dark Byzantine",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 20,
+   "shortLabel": "44",
+   "image": "cards/mu-44.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_CP04b_-c.jpg",
+   "meaning": {
+    "context": "The partner head, made to face the other way. Together they show two tempers in matching frames.",
+    "keywordsUp": [
+     "depth",
+     "counterpart"
+    ],
+    "keywordsRev": [
+     "rivalry"
+    ],
+    "upright": "Seek your complement.",
+    "reversed": "Comparing the pair helps neither."
+   }
+  },
+  {
+   "id": "mu-45",
+   "name": "Salomé",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 21,
+   "shortLabel": "45",
+   "image": "cards/mu-45.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mucha_-_Bridges,_R10c_-c.jpg",
+   "meaning": {
+    "context": "The dancer of the Gospel story, whose dance led to John the Baptist’s death. Artists of the 1890s were fascinated by her.",
+    "keywordsUp": [
+     "performance",
+     "influence"
+    ],
+    "keywordsRev": [
+     "a costly wish"
+    ],
+    "upright": "Know the power of your performance.",
+    "reversed": "Be careful what you ask as a reward."
+   }
+  },
+  {
+   "id": "mu-46",
+   "name": "Ivy",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 22,
+   "shortLabel": "46",
+   "image": "cards/mu-46.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Ivy_(1901).jpg",
+   "meaning": {
+    "context": "A profile framed in ivy, a plant that stays green and holds fast. It is an old sign of fidelity.",
+    "keywordsUp": [
+     "loyalty",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "clinging"
+    ],
+    "upright": "Hold on to what stays green.",
+    "reversed": "Some holds damage the wall."
+   }
+  },
+  {
+   "id": "mu-47",
+   "name": "Laurel",
+   "arcana": "oracle",
+   "suit": "panel",
+   "suitName": "The Panels",
+   "rank": 23,
+   "shortLabel": "47",
+   "image": "cards/mu-47.webp",
+   "rights": "Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Laurel_(1901).jpg",
+   "meaning": {
+    "context": "The partner of Ivy, crowned with laurel. Victors and poets wore it in Greece and Rome.",
+    "keywordsUp": [
+     "achievement",
+     "honor"
+    ],
+    "keywordsRev": [
+     "resting on it"
+    ],
+    "upright": "Accept the recognition.",
+    "reversed": "Yesterday’s wreath is drying."
+   }
+  }
+ ]
+}

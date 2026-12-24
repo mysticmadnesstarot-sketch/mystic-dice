@@ -1,0 +1,852 @@
+[
+ {
+  "id": "mu-01",
+  "title": "File:Alphonse Mucha - Poster for Victorien Sardou's Gismonda starring Sarah Bernhardt.jpg",
+  "suit": "stage",
+  "name": "Gismonda",
+  "meaning": {
+   "context": "Mucha took this rush job at Christmas 1894, and Sarah Bernhardt loved it. The tall, quiet poster made him famous almost overnight.",
+   "keywordsUp": [
+    "breakthrough",
+    "being seen"
+   ],
+   "keywordsRev": [
+    "missed cue",
+    "stage fright"
+   ],
+   "upright": "Say yes to the sudden chance.",
+   "reversed": "You are waiting to feel ready."
+  }
+ },
+ {
+  "id": "mu-02",
+  "title": "File:Alfons Mucha - 1896 - La Dame aux Camélias - Sarah Bernhardt.jpg",
+  "suit": "stage",
+  "name": "The Lady of the Camellias",
+  "meaning": {
+   "context": "Bernhardt’s great role was a Paris courtesan who gives up her love for his family’s sake. Verdi turned the same story into La Traviata.",
+   "keywordsUp": [
+    "devotion",
+    "sacrifice"
+   ],
+   "keywordsRev": [
+    "martyrdom"
+   ],
+   "upright": "Love generously, with your eyes open.",
+   "reversed": "Do not give up what nobody asked you to."
+  }
+ },
+ {
+  "id": "mu-03",
+  "title": "File:Mucha - Bridges, A33 -c.jpg",
+  "suit": "stage",
+  "name": "Medea",
+  "meaning": {
+   "context": "In the Greek tragedy Medea takes a terrible revenge on the husband who left her. Mucha drew a snake bracelet that Bernhardt then had made to wear.",
+   "keywordsUp": [
+    "fierce feeling",
+    "betrayal"
+   ],
+   "keywordsRev": [
+    "revenge",
+    "scorched earth"
+   ],
+   "upright": "Name the hurt at full strength.",
+   "reversed": "Anger is about to cost more than the wrong."
+  }
+ },
+ {
+  "id": "mu-04",
+  "title": "File:Mucha - Bridges, A42 -c.jpg",
+  "suit": "stage",
+  "name": "Hamlet",
+  "meaning": {
+   "context": "Bernhardt, a woman in her fifties, played the young prince of Denmark in 1899. Audiences in Paris and London came to see it.",
+   "keywordsUp": [
+    "daring casting",
+    "doubt"
+   ],
+   "keywordsRev": [
+    "endless delay"
+   ],
+   "upright": "Take the part nobody expects of you.",
+   "reversed": "Thinking has replaced doing."
+  }
+ },
+ {
+  "id": "mu-05",
+  "title": "File:Mucha - Bridges, A55 -c.jpg",
+  "suit": "stage",
+  "name": "Leslie Carter",
+  "meaning": {
+   "context": "Mucha made this for an American actress whose career began after a scandalous divorce. She became a star of the stage.",
+   "keywordsUp": [
+    "second act",
+    "poise"
+   ],
+   "keywordsRev": [
+    "old gossip"
+   ],
+   "upright": "Begin again in your own name.",
+   "reversed": "Do not let an old story cast you."
+  }
+ },
+ {
+  "id": "mu-06",
+  "title": "File:Alfons Mucha - 1896 - Salammbô.jpg",
+  "suit": "stage",
+  "name": "Salammbô",
+  "meaning": {
+   "context": "The heroine of Flaubert’s novel is a priestess of ancient Carthage, serving the moon goddess. Her story turns on a stolen sacred veil.",
+   "keywordsUp": [
+    "ritual",
+    "mystery"
+   ],
+   "keywordsRev": [
+    "forbidden reach"
+   ],
+   "upright": "Honor what is sacred to you.",
+   "reversed": "Something private is being handled carelessly."
+  }
+ },
+ {
+  "id": "mu-07",
+  "title": "File:345Spring festival of song and music in Prague by Alphonse Mucha.(1860-1939). Lithograph 1914..jpg",
+  "suit": "stage",
+  "name": "The Spring Festival",
+  "meaning": {
+   "context": "Mucha made this in 1914 for a festival of song and music in Prague, after returning home to work for Czech culture.",
+   "keywordsUp": [
+    "homecoming",
+    "gathering"
+   ],
+   "keywordsRev": [
+    "performing unity"
+   ],
+   "upright": "Join the chorus where you belong.",
+   "reversed": "Sing your own part, not the expected one."
+  }
+ },
+ {
+  "id": "mu-08",
+  "title": "File:Alphonse Mucha - Job Cigarettes 1.jpg",
+  "suit": "street",
+  "name": "Job",
+  "meaning": {
+   "context": "This woman sells Job cigarette papers. Her looping hair became so typical of Mucha that people called such lines macaroni.",
+   "keywordsUp": [
+    "pleasure",
+    "allure"
+   ],
+   "keywordsRev": [
+    "habit",
+    "haze"
+   ],
+   "upright": "Enjoy the moment fully.",
+   "reversed": "Check who is profiting from the craving."
+  }
+ },
+ {
+  "id": "mu-09",
+  "title": "File:Alfons Mucha - 1896 - Biscuits Lefèvre-Utile.jpg",
+  "suit": "street",
+  "name": "The Biscuit Maker’s Muse",
+  "meaning": {
+   "context": "Lefèvre-Utile of Nantes hired leading artists to make biscuits feel elegant. Their LU biscuits are still sold.",
+   "keywordsUp": [
+    "everyday delight",
+    "hospitality"
+   ],
+   "keywordsRev": [
+    "sweet distraction"
+   ],
+   "upright": "Make the ordinary gracious.",
+   "reversed": "Pretty packaging is doing the talking."
+  }
+ },
+ {
+  "id": "mu-10",
+  "title": "File:Alphonse Mucha - Lefèvre-Utile, Gaufrettes vanille, 1898.jpg",
+  "suit": "street",
+  "name": "Vanilla Wafers",
+  "meaning": {
+   "context": "A tin label for the same biscuit house, with poppies in the model’s hair. Art nouveau wanted good design in the kitchen cupboard.",
+   "keywordsUp": [
+    "small treat",
+    "craft"
+   ],
+   "keywordsRev": [
+    "surface over substance"
+   ],
+   "upright": "Give a small thing real care.",
+   "reversed": "Look inside the tin."
+  }
+ },
+ {
+  "id": "mu-11",
+  "title": "File:Alphonse Mucha - Bieres de la Muse.jpg",
+  "suit": "street",
+  "name": "Beers of the Meuse",
+  "meaning": {
+   "context": "Barley and hops crown a woman advertising beer from eastern France. Her wreath is the recipe.",
+   "keywordsUp": [
+    "harvest",
+    "good company"
+   ],
+   "keywordsRev": [
+    "one too many"
+   ],
+   "upright": "Raise a glass with people who matter.",
+   "reversed": "Cheer is covering something."
+  }
+ },
+ {
+  "id": "mu-12",
+  "title": "File:Alphonse Mucha - Cycles Perfecta.jpg",
+  "suit": "street",
+  "name": "Cycles Perfecta",
+  "meaning": {
+   "context": "Her hair flies although she is only leaning on the handlebars. In the 1890s the bicycle gave many women a new freedom to travel alone.",
+   "keywordsUp": [
+    "freedom",
+    "momentum"
+   ],
+   "keywordsRev": [
+    "restlessness"
+   ],
+   "upright": "Go under your own power.",
+   "reversed": "Speed is not the same as direction."
+  }
+ },
+ {
+  "id": "mu-13",
+  "title": "File:Mucha - Bridges, A34 -c.jpg",
+  "suit": "street",
+  "name": "Nestlé’s Food",
+  "meaning": {
+   "context": "A mother and baby advertise infant food, made for a British market. It sells reassurance to tired parents.",
+   "keywordsUp": [
+    "nurture",
+    "support"
+   ],
+   "keywordsRev": [
+    "worry",
+    "being sold to"
+   ],
+   "upright": "Accept help with what you are tending.",
+   "reversed": "Fear is making the choice."
+  }
+ },
+ {
+  "id": "mu-14",
+  "title": "File:Mucha - Bridges, A41 -c.jpg",
+  "suit": "street",
+  "name": "Nectar",
+  "meaning": {
+   "context": "A liqueur poster borrowing the name of the Greek gods’ drink. Advertising often lends a bottle a myth.",
+   "keywordsUp": [
+    "sweetness",
+    "reward"
+   ],
+   "keywordsRev": [
+    "inflated promise"
+   ],
+   "upright": "Savor what you earned.",
+   "reversed": "The label is grander than the contents."
+  }
+ },
+ {
+  "id": "mu-15",
+  "title": "File:Mucha - Bridges, G01g-5 -c.jpg",
+  "suit": "street",
+  "name": "White Star",
+  "meaning": {
+   "context": "One of a tall pair for the champagne house Moët et Chandon. This calm figure in pale dress offers grapes.",
+   "keywordsUp": [
+    "celebration",
+    "clarity"
+   ],
+   "keywordsRev": [
+    "cool distance"
+   ],
+   "upright": "Mark the occasion, quietly.",
+   "reversed": "A polite surface is keeping people out."
+  }
+ },
+ {
+  "id": "mu-16",
+  "title": "File:Mucha - Bridges, G01g-8 -c.jpg",
+  "suit": "street",
+  "name": "The Imperial Toast",
+  "meaning": {
+   "context": "The warmer partner of the White Star panel, raising a cup. Mucha designed the two to hang side by side.",
+   "keywordsUp": [
+    "joy",
+    "sharing"
+   ],
+   "keywordsRev": [
+    "excess"
+   ],
+   "upright": "Celebrate with someone.",
+   "reversed": "The party has outrun the reason."
+  }
+ },
+ {
+  "id": "mu-17",
+  "title": "File:Mucha - Bridges, G01h -c.jpg",
+  "suit": "street",
+  "name": "The Bosnian Menu",
+  "meaning": {
+   "context": "For the 1900 Paris fair Mucha decorated the pavilion of Bosnia and Herzegovina. This menu shows a server in regional dress.",
+   "keywordsUp": [
+    "welcome",
+    "heritage"
+   ],
+   "keywordsRev": [
+    "being on display"
+   ],
+   "upright": "Feed people something of where you come from.",
+   "reversed": "You are performing for guests."
+  }
+ },
+ {
+  "id": "mu-18",
+  "title": "File:Mucha - Bridges, G02j -c.jpg",
+  "suit": "street",
+  "name": "The Fair Guide",
+  "meaning": {
+   "context": "Cover for the Austrian sections of the 1900 World’s Fair. The woman holds a model building as visitors held the guide.",
+   "keywordsUp": [
+    "orientation",
+    "showing the way"
+   ],
+   "keywordsRev": [
+    "official gloss"
+   ],
+   "upright": "Get the map before you wander.",
+   "reversed": "The brochure is not the place."
+  }
+ },
+ {
+  "id": "mu-19",
+  "title": "File:Mucha - Bridges, A45 -c.jpg",
+  "suit": "street",
+  "name": "Austria at Paris",
+  "meaning": {
+   "context": "At this time Mucha’s Czech homeland was ruled from Vienna, so he worked for Austria while caring deeply about Slav identity.",
+   "keywordsUp": [
+    "mixed loyalties",
+    "craft"
+   ],
+   "keywordsRev": [
+    "divided self"
+   ],
+   "upright": "Do good work and keep your own heart.",
+   "reversed": "You are speaking for something you doubt."
+  }
+ },
+ {
+  "id": "mu-20",
+  "title": "File:Mucha - Bridges, CP12i -c.jpg",
+  "suit": "street",
+  "name": "The Ivančice Exhibition",
+  "meaning": {
+   "context": "Mucha drew this in 1913 for his Moravian birthplace, with girls in folk dress and the town tower.",
+   "keywordsUp": [
+    "roots",
+    "local pride"
+   ],
+   "keywordsRev": [
+    "nostalgia"
+   ],
+   "upright": "Bring your skill back home.",
+   "reversed": "The past you miss had its troubles too."
+  }
+ },
+ {
+  "id": "mu-21",
+  "title": "File:Alphonse Mucha Exposition poster.jpg",
+  "suit": "street",
+  "name": "Salon of the Hundred",
+  "meaning": {
+   "context": "An invitation to a Paris show run by the arts magazine La Plume. A woman holds a brush, lost in thought.",
+   "keywordsUp": [
+    "creative circle",
+    "showing work"
+   ],
+   "keywordsRev": [
+    "hiding drafts"
+   ],
+   "upright": "Put the work on a wall.",
+   "reversed": "Waiting for perfect keeps it unseen."
+  }
+ },
+ {
+  "id": "mu-22",
+  "title": "File:Alphonse Mucha - Zodiac.jpg",
+  "suit": "street",
+  "name": "The Zodiac",
+  "meaning": {
+   "context": "First a printer’s calendar, then borrowed by La Plume. The twelve signs form a halo behind a jeweled head.",
+   "keywordsUp": [
+    "cycles",
+    "right timing"
+   ],
+   "keywordsRev": [
+    "waiting on the stars"
+   ],
+   "upright": "Notice the season you are in.",
+   "reversed": "Do not blame the calendar."
+  }
+ },
+ {
+  "id": "mu-23",
+  "title": "File:Mucha - Bridges, C03-1 -c.jpg",
+  "suit": "street",
+  "name": "The Winter Calendar",
+  "meaning": {
+   "context": "A chocolate maker’s calendar with the seasons as women. Shopkeepers gave such calendars so their name stayed on the wall all year.",
+   "keywordsUp": [
+    "rest",
+    "patience"
+   ],
+   "keywordsRev": [
+    "long chill"
+   ],
+   "upright": "Keep warm and count the days.",
+   "reversed": "You can ask someone in from the cold."
+  }
+ },
+ {
+  "id": "mu-24",
+  "title": "File:Mucha - Bridges, C03-2 -c.jpg",
+  "suit": "street",
+  "name": "The Autumn Calendar",
+  "meaning": {
+   "context": "Another chocolate calendar, rich with fall color. Chocolate came to Europe from Mexico, which the maker’s name recalls.",
+   "keywordsUp": [
+    "ripening",
+    "plenty"
+   ],
+   "keywordsRev": [
+    "taking for granted"
+   ],
+   "upright": "Gather what has ripened.",
+   "reversed": "Remember who grew it."
+  }
+ },
+ {
+  "id": "mu-25",
+  "title": "File:Mucha - Bridges, P01 -c.jpg",
+  "suit": "panel",
+  "name": "Reverie",
+  "meaning": {
+   "context": "A young woman looks up from a book of designs. Panels like this were sold as affordable art for ordinary rooms.",
+   "keywordsUp": [
+    "daydream",
+    "inspiration"
+   ],
+   "keywordsRev": [
+    "drifting"
+   ],
+   "upright": "Let the idea wander a while.",
+   "reversed": "Close the book and begin."
+  }
+ },
+ {
+  "id": "mu-26",
+  "title": "File:Mucha - Bridges, P05 -c.jpg",
+  "suit": "panel",
+  "name": "Autumn",
+  "meaning": {
+   "context": "From a set of four seasons, a form Mucha returned to several times. Autumn sits among grapevines with a bowl.",
+   "keywordsUp": [
+    "harvest",
+    "taking stock"
+   ],
+   "keywordsRev": [
+    "clinging to summer"
+   ],
+   "upright": "Enjoy the yield.",
+   "reversed": "Let the leaves fall."
+  }
+ },
+ {
+  "id": "mu-27",
+  "title": "File:Mucha - Bridges, P38 -c.jpg",
+  "suit": "panel",
+  "name": "Spring",
+  "meaning": {
+   "context": "A later Spring, from 1900, carrying fresh blooms. Personified seasons go back to ancient Greek art.",
+   "keywordsUp": [
+    "new growth",
+    "lightness"
+   ],
+   "keywordsRev": [
+    "too soon"
+   ],
+   "upright": "Start something green.",
+   "reversed": "A frost may still come."
+  }
+ },
+ {
+  "id": "mu-28",
+  "title": "File:Mucha - Bridges, P10 -c.jpg",
+  "suit": "panel",
+  "name": "The Carnation",
+  "meaning": {
+   "context": "From The Flowers, a set of 1898. Europe’s flower language gave carnations meanings that changed with their color.",
+   "keywordsUp": [
+    "affection",
+    "noticing"
+   ],
+   "keywordsRev": [
+    "mixed signals"
+   ],
+   "upright": "Say it with a small gesture.",
+   "reversed": "Make sure the meaning lands as intended."
+  }
+ },
+ {
+  "id": "mu-29",
+  "title": "File:Mucha - Bridges, P17 -c.jpg",
+  "suit": "panel",
+  "name": "Flowers",
+  "meaning": {
+   "context": "She is almost hidden in lilies. Paired with Fruit, this panel shows two halves of a growing year.",
+   "keywordsUp": [
+    "blossoming",
+    "beauty"
+   ],
+   "keywordsRev": [
+    "overwhelm"
+   ],
+   "upright": "Let yourself bloom openly.",
+   "reversed": "Too many good things crowd the view."
+  }
+ },
+ {
+  "id": "mu-30",
+  "title": "File:Mucha - Bridges, P18 -c.jpg",
+  "suit": "panel",
+  "name": "Fruit",
+  "meaning": {
+   "context": "The partner of Flowers, with arms full of grapes and pears. What was promised has arrived.",
+   "keywordsUp": [
+    "abundance",
+    "results"
+   ],
+   "keywordsRev": [
+    "more than you can hold"
+   ],
+   "upright": "Share the yield before it spoils.",
+   "reversed": "Set something down."
+  }
+ },
+ {
+  "id": "mu-31",
+  "title": "File:The Arts Music.jpg",
+  "suit": "panel",
+  "name": "Music",
+  "meaning": {
+   "context": "From The Arts, 1898. Mucha skipped the usual instruments and showed someone listening to birds.",
+   "keywordsUp": [
+    "listening",
+    "harmony"
+   ],
+   "keywordsRev": [
+    "noise"
+   ],
+   "upright": "Hear it before you answer.",
+   "reversed": "Turn something off."
+  }
+ },
+ {
+  "id": "mu-32",
+  "title": "File:The Arts Painting.jpg",
+  "suit": "panel",
+  "name": "Painting",
+  "meaning": {
+   "context": "A woman studies a flower inside rings of color. The set ties each art to a time of day and nature.",
+   "keywordsUp": [
+    "looking closely",
+    "color"
+   ],
+   "keywordsRev": [
+    "fussing"
+   ],
+   "upright": "Look until you really see.",
+   "reversed": "Step back from the detail."
+  }
+ },
+ {
+  "id": "mu-33",
+  "title": "File:Alfons Mucha - 1898 - Dance.jpg",
+  "suit": "panel",
+  "name": "Dance",
+  "meaning": {
+   "context": "Hair and drapery spin with the dancer. Mucha often photographed models in his studio to catch poses like this.",
+   "keywordsUp": [
+    "movement",
+    "joy"
+   ],
+   "keywordsRev": [
+    "dizziness"
+   ],
+   "upright": "Move first and think after.",
+   "reversed": "Find your feet again."
+  }
+ },
+ {
+  "id": "mu-34",
+  "title": "File:The Arts Poetry.jpg",
+  "suit": "panel",
+  "name": "Poetry",
+  "meaning": {
+   "context": "A quiet figure with a laurel branch watches evening come. Laurel crowned poets since ancient Greece.",
+   "keywordsUp": [
+    "reflection",
+    "words"
+   ],
+   "keywordsRev": [
+    "brooding"
+   ],
+   "upright": "Write it down.",
+   "reversed": "The mood is not the whole truth."
+  }
+ },
+ {
+  "id": "mu-35",
+  "title": "File:Mucha - Bridges, P27 -c.jpg",
+  "suit": "panel",
+  "name": "The Quill",
+  "meaning": {
+   "context": "A woman holds a feather pen and laurel. The panel has a companion holding a different emblem of the arts.",
+   "keywordsUp": [
+    "authorship",
+    "record"
+   ],
+   "keywordsRev": [
+    "unsent words"
+   ],
+   "upright": "Put your name to it.",
+   "reversed": "Think before it is in ink."
+  }
+ },
+ {
+  "id": "mu-36",
+  "title": "File:Mucha - Bridges, P31 -c.jpg",
+  "suit": "panel",
+  "name": "Night’s Rest",
+  "meaning": {
+   "context": "One of four Times of the Day from 1899. She sleeps in a garden within an arched frame like a church window.",
+   "keywordsUp": [
+    "sleep",
+    "restoration"
+   ],
+   "keywordsRev": [
+    "avoidance"
+   ],
+   "upright": "Rest is part of the work.",
+   "reversed": "Sleep is standing in for an answer."
+  }
+ },
+ {
+  "id": "mu-37",
+  "title": "File:Mucha - Bridges, P46 -c.jpg",
+  "suit": "panel",
+  "name": "The Veiled Star",
+  "meaning": {
+   "context": "A draped figure moves through a dusk sky. Mucha gave stars and moon the bodies of women, as old allegory did.",
+   "keywordsUp": [
+    "transition",
+    "guidance"
+   ],
+   "keywordsRev": [
+    "hiding"
+   ],
+   "upright": "Follow the first light you can see.",
+   "reversed": "Lift the veil a little."
+  }
+ },
+ {
+  "id": "mu-38",
+  "title": "File:Mucha - Bridges, P34 -c.jpg",
+  "suit": "panel",
+  "name": "Topaz",
+  "meaning": {
+   "context": "From The Precious Stones, 1900. The stone’s warm color sets the gown, the halo and the flowers below.",
+   "keywordsUp": [
+    "warmth",
+    "contemplation"
+   ],
+   "keywordsRev": [
+    "boredom"
+   ],
+   "upright": "Sit with it until it warms.",
+   "reversed": "You are waiting for someone else to move."
+  }
+ },
+ {
+  "id": "mu-39",
+  "title": "File:Mucha - Bridges, P35 -c.jpg",
+  "suit": "panel",
+  "name": "Emerald",
+  "meaning": {
+   "context": "The greenest of the four stones, with a serpent-headed seat. Emeralds have long been linked with sharp sight.",
+   "keywordsUp": [
+    "insight",
+    "watchfulness"
+   ],
+   "keywordsRev": [
+    "envy"
+   ],
+   "upright": "Look straight at it.",
+   "reversed": "Comparison is coloring your view."
+  }
+ },
+ {
+  "id": "mu-40",
+  "title": "File:Mucha - Bridges, P37 -c.jpg",
+  "suit": "panel",
+  "name": "Ruby",
+  "meaning": {
+   "context": "Red poinsettias echo the gem. Ruby has long stood for passion and courage in European lore.",
+   "keywordsUp": [
+    "passion",
+    "confidence"
+   ],
+   "keywordsRev": [
+    "hot pride"
+   ],
+   "upright": "Claim what you care about.",
+   "reversed": "Cool down before deciding."
+  }
+ },
+ {
+  "id": "mu-41",
+  "title": "File:Mucha - Bridges, P43 -c.jpg",
+  "suit": "panel",
+  "name": "Heather from the Coast",
+  "meaning": {
+   "context": "A woman in a white Breton cap holds heather. Brittany’s lace caps once told which district a woman came from.",
+   "keywordsUp": [
+    "origin",
+    "steadiness"
+   ],
+   "keywordsRev": [
+    "typecasting"
+   ],
+   "upright": "Wear where you are from.",
+   "reversed": "A label is not all of you."
+  }
+ },
+ {
+  "id": "mu-42",
+  "title": "File:Mucha - Bridges, P44 -c.jpg",
+  "suit": "panel",
+  "name": "Thistle from the Sands",
+  "meaning": {
+   "context": "The companion to the heather panel, with sea holly and regional headdress. Coastal plants hold dunes in place.",
+   "keywordsUp": [
+    "toughness",
+    "anchoring"
+   ],
+   "keywordsRev": [
+    "prickliness"
+   ],
+   "upright": "Grow where conditions are hard.",
+   "reversed": "Your defenses are pricking friends."
+  }
+ },
+ {
+  "id": "mu-43",
+  "title": "File:Mucha - Bridges, CP04a -c.jpg",
+  "suit": "panel",
+  "name": "The Fair Byzantine",
+  "meaning": {
+   "context": "A profile in jeweled headdress, echoing the mosaics of the old Byzantine empire. A lock of hair escapes the circle.",
+   "keywordsUp": [
+    "refinement",
+    "inward calm"
+   ],
+   "keywordsRev": [
+    "stiffness"
+   ],
+   "upright": "Carry yourself with care.",
+   "reversed": "Let one thing break the frame."
+  }
+ },
+ {
+  "id": "mu-44",
+  "title": "File:Mucha - Bridges, CP04b -c.jpg",
+  "suit": "panel",
+  "name": "The Dark Byzantine",
+  "meaning": {
+   "context": "The partner head, made to face the other way. Together they show two tempers in matching frames.",
+   "keywordsUp": [
+    "depth",
+    "counterpart"
+   ],
+   "keywordsRev": [
+    "rivalry"
+   ],
+   "upright": "Seek your complement.",
+   "reversed": "Comparing the pair helps neither."
+  }
+ },
+ {
+  "id": "mu-45",
+  "title": "File:Mucha - Bridges, R10c -c.jpg",
+  "suit": "panel",
+  "name": "Salomé",
+  "meaning": {
+   "context": "The dancer of the Gospel story, whose dance led to John the Baptist’s death. Artists of the 1890s were fascinated by her.",
+   "keywordsUp": [
+    "performance",
+    "influence"
+   ],
+   "keywordsRev": [
+    "a costly wish"
+   ],
+   "upright": "Know the power of your performance.",
+   "reversed": "Be careful what you ask as a reward."
+  }
+ },
+ {
+  "id": "mu-46",
+  "title": "File:Alphonse Mucha - Ivy (1901).jpg",
+  "suit": "panel",
+  "name": "Ivy",
+  "meaning": {
+   "context": "A profile framed in ivy, a plant that stays green and holds fast. It is an old sign of fidelity.",
+   "keywordsUp": [
+    "loyalty",
+    "endurance"
+   ],
+   "keywordsRev": [
+    "clinging"
+   ],
+   "upright": "Hold on to what stays green.",
+   "reversed": "Some holds damage the wall."
+  }
+ },
+ {
+  "id": "mu-47",
+  "title": "File:Alphonse Mucha - Laurel (1901).jpg",
+  "suit": "panel",
+  "name": "Laurel",
+  "meaning": {
+   "context": "The partner of Ivy, crowned with laurel. Victors and poets wore it in Greece and Rome.",
+   "keywordsUp": [
+    "achievement",
+    "honor"
+   ],
+   "keywordsRev": [
+    "resting on it"
+   ],
+   "upright": "Accept the recognition.",
+   "reversed": "Yesterday’s wreath is drying."
+  }
+ }
+]

@@ -121,5 +121,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/kuniyoshi-heroes/cards/sk-01.webp": "/table/previews/kuniyoshi-heroes/sk-01.cd79aacb6275e974.webp",
   "/cards/decks/hevelius-sky/cards/hv-13.webp": "/table/previews/hevelius-sky/hv-13.e06e7042f3177788.webp",
   "/cards/decks/hevelius-sky/cards/hv-34.webp": "/table/previews/hevelius-sky/hv-34.54ee91cb6f44209a.webp",
-  "/cards/decks/hevelius-sky/cards/hv-01.webp": "/table/previews/hevelius-sky/hv-01.fedf896dc79397b2.webp"
+  "/cards/decks/hevelius-sky/cards/hv-01.webp": "/table/previews/hevelius-sky/hv-01.fedf896dc79397b2.webp",
+  "/cards/decks/mucha-panels/cards/mu-12.webp": "/table/previews/mucha-panels/mu-12.9017a25d25650d48.webp",
+  "/cards/decks/mucha-panels/cards/mu-40.webp": "/table/previews/mucha-panels/mu-40.119b9a1773487c58.webp",
+  "/cards/decks/mucha-panels/cards/mu-01.webp": "/table/previews/mucha-panels/mu-01.9e3018cce64acf0d.webp"
 };

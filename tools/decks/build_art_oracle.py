@@ -33,6 +33,15 @@ DECKS = {
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
+    'mucha-panels': dict(
+        name='Mucha’s Muses', subtitle='Alphonse Mucha · 1894 to 1914', creator='Alphonse Mucha',
+        description='An art nouveau oracle from Mucha’s posters and panels.', size=(500, 900), mm=(70, 126), edge='#6b5530', mat=(38, 32, 26),
+        suits={'stage': 'The Stage', 'street': 'The Street', 'panel': 'The Panels'},
+        rights='Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.',
+        credit='Alphonse Mucha, posters and decorative panels, 1894 to 1914. Public domain, via Wikimedia Commons.',
+        byline='Alphonse Mucha · 1894 to 1914',
+        history=['Mucha was a Czech artist working in Paris when a poster for the actress Sarah Bernhardt made his name. His flowing lines and haloed women came to stand for art nouveau, on theaters, biscuit tins and calendars.',
+                 'He wanted art to live on ordinary walls. When used for divination, ask which figure you would hang where you could see it today.']),
     'hevelius-sky': dict(
         name='Hevelius’s Sky', subtitle='Johannes Hevelius · 1690', creator='Johannes Hevelius',
         description='A star oracle from the engraved constellations of Hevelius’s atlas.', size=(500, 408), mm=(105, 86), edge='#1c2448',

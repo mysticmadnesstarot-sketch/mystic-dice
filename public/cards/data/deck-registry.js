@@ -269,6 +269,18 @@ export const DECK_CATALOG = [
     edgeColor: '#1c2448',
   },
   {
+    id: 'mucha-panels',
+    label: 'Mucha’s Muses',
+    shortLabel: 'Mucha 1900',
+    subtitle: 'Alphonse Mucha · 1894 to 1914 · 47 works · oracle',
+    fullName: 'Mucha’s Muses (Alphonse Mucha)',
+    manifestUrl: `${DECKS_ROOT}mucha-panels/manifest.json`,
+    baseUrl: `${DECKS_ROOT}mucha-panels/`,
+    thumbUrl: `${DECKS_ROOT}mucha-panels/back-v1.webp`,
+    aspect: 500 / 900,
+    edgeColor: '#6b5530',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

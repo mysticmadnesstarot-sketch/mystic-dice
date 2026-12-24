@@ -348,6 +348,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/hevelius-sky/cards/hv-34.webp"
     ]
   },
+  "mucha-panels": {
+    "label": "Mucha’s Muses · art nouveau",
+    "aspect": 0.5556,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/mucha-panels/cards/mu-01.webp",
+      "/cards/decks/mucha-panels/cards/mu-08.webp",
+      "/cards/decks/mucha-panels/cards/mu-12.webp",
+      "/cards/decks/mucha-panels/cards/mu-23.webp",
+      "/cards/decks/mucha-panels/cards/mu-40.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,
