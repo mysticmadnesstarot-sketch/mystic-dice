@@ -17,11 +17,21 @@
 .cr-chips button, .cr-pill { min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); font-size: 13px; cursor: pointer; }
 .cr-chips button[aria-pressed="true"] { background: #f4ede2; color: #17100c; }
 .cr-words { width: 100%; box-sizing: border-box; height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); padding: 0 12px; font-size: 16px; text-align: center; }
-.cr-box { width: 230px; height: 56px; border-radius: 8px; border: 1px solid rgba(255,255,255,.22); background: linear-gradient(#efe6d2 0 66%, #5a3524 66% 100%); cursor: grab; touch-action: none; user-select: none; }
-.cr-box span { display: block; color: #2a1d14 !important; font-size: 13px; margin-top: -10px; }
 .cr-time { font-size: 24px; font-variant-numeric: tabular-nums; margin: 0; }
 .cr-foot { display: flex; width: 100%; justify-content: space-between; }
 .cr-foot button { background: none; border: 0; padding: 4px 2px; font-size: 12px; opacity: .7; cursor: pointer; }
 .cr-match { position: fixed; z-index: 61; width: 0; height: 0; pointer-events: none; }
 .cr-match::after { content: ''; position: absolute; left: -2px; top: 0; width: 5px; height: 76px; border-radius: 3px; background: linear-gradient(#3a1d10 0 11px, #d8b98a 11px); transform: rotate(-28deg); transform-origin: top; }
 .cr-match i { position: absolute; left: -8px; top: -30px; width: 16px; height: 34px; border-radius: 50% 50% 46% 46% / 66% 66% 34% 34%; background: radial-gradient(ellipse at 50% 74%, #fff8d6 0 18%, #ffd36b 42%, #f4872a 72%, rgba(190,60,10,0) 100%); box-shadow: 0 0 26px 8px rgba(255,160,60,.35); }
+.cr-pick { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 10px; background: none; border: 0; cursor: pointer; font-size: 13px; }
+.cr-pick svg { width: 112px; height: auto; }
+.cr-focus { position: fixed; inset: 0; z-index: 60; background: radial-gradient(ellipse at 50% 80%, rgba(0,0,0,.6), rgba(0,0,0,.2) 70%); touch-action: none; user-select: none; -webkit-user-select: none; transition: background .3s; }
+.cr-hint { position: absolute; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); margin: 0; text-align: center; color: #f4ede2; font-size: 14px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+.cr-held { position: absolute; left: 50%; bottom: calc(48px + env(safe-area-inset-bottom)); width: min(300px, 78vw); padding: 0; border: 0; background: none; transform: translateX(-50%); cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; animation: cr-rise .35s cubic-bezier(.22,1,.36,1); transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .35s; }
+.cr-held svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.cr-held:focus-visible { outline: 2px solid rgba(255,255,255,.6); border-radius: 12px; }
+.cr-focus.is-struck { background: transparent; }
+.cr-focus.is-struck .cr-held { opacity: 0; transform: translate(-50%, 70px) rotate(8deg); }
+.cr-focus.is-leaving { opacity: 0; transition: opacity .2s; }
+@keyframes cr-rise { from { opacity: 0; transform: translate(-50%, 90px) scale(.8); } }
+

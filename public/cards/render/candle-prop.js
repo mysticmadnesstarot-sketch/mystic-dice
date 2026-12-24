@@ -1,8 +1,10 @@
 // The intention candle as a real object on the cloth, modelled on MMTC's petal-rolled tapers
 // in a black holder: turned surfaces, so it holds up from whatever angle the table is viewed.
 // 1 drawing unit is about 1mm of the real candle.
-const U = 0.0145;
+const U = 0.008; // small enough that the cards stay the main thing on the table
 export const CANDLE = { r: 42 * U, h: 289 * U };
+// How brightly it burns, 0 to 1: it catches and dies down gradually, so this is not just lit or unlit.
+const glowOf = (c) => c.glow ?? (c.lit ? 1 : 0);
 const SEG = 56;
 
 const FLAME_VERT = `
@@ -16,7 +18,7 @@ const FLAME_VERT = `
   }`;
 const FLAME_FRAG = `
   precision mediump float;
-  uniform float uMode, uTime;
+  uniform float uMode, uTime, uAlpha;
   varying vec2 vLocal;
   void main() {
     if (uMode > 2.5) { // contact shadow under the holder
@@ -26,7 +28,7 @@ const FLAME_FRAG = `
     }
     if (uMode > 0.5) { // soft round light: halo or pool on the cloth
       float a = 1.0 - smoothstep(0.0, 1.0, length(vLocal));
-      gl_FragColor = vec4(1.0, 0.55, 0.20, a * a * (uMode > 1.5 ? 0.30 : 0.42));
+      gl_FragColor = vec4(1.0, 0.55, 0.20, a * a * (uMode > 1.5 ? 0.30 : 0.42) * uAlpha);
       return;
     }
     float y = vLocal.y * 0.5 + 0.5; // 0 at the wick, 1 at the tip
@@ -38,7 +40,7 @@ const FLAME_FRAG = `
     vec3 col = mix(vec3(1.0, 0.50, 0.12), vec3(1.0, 0.86, 0.45), 1.0 - smoothstep(0.1, 0.8, d));
     col = mix(col, vec3(1.0, 0.98, 0.90), core);
     col = mix(col, vec3(0.35, 0.45, 1.0), (1.0 - smoothstep(0.02, 0.16, y)) * 0.6);
-    gl_FragColor = vec4(col, a);
+    gl_FragColor = vec4(col, a * uAlpha);
   }`;
 
 const BODY_VERT = `
@@ -171,7 +173,7 @@ export function createCandleProp(renderer) {
   gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FLAME_FRAG));
   gl.linkProgram(prog);
   const loc = { aPos: gl.getAttribLocation(prog, 'aPos') };
-  for (const n of ['uViewProj', 'uBase', 'uRight', 'uUp', 'uMode', 'uTime']) loc[n] = gl.getUniformLocation(prog, n);
+  for (const n of ['uViewProj', 'uBase', 'uRight', 'uUp', 'uMode', 'uTime', 'uAlpha']) loc[n] = gl.getUniformLocation(prog, n);
   const bodyProg = gl.createProgram();
   gl.attachShader(bodyProg, compile(gl.VERTEX_SHADER, BODY_VERT));
   gl.attachShader(bodyProg, compile(gl.FRAGMENT_SHADER, BODY_FRAG));
@@ -223,7 +225,7 @@ export function createCandleProp(renderer) {
       gl.uniformMatrix4fv(at.uViewProj, false, renderer.viewProj);
       gl.uniform3f(at.uAt, c.x, c.y, c.lift || 0);
       gl.uniform3fv(at.uEye, renderer.eyePos);
-      gl.uniform1f(at.uLit, c.lit ? 1 : 0);
+      gl.uniform1f(at.uLit, glowOf(c));
       gl.uniform1f(at.uFlicker, renderer.candleFlicker[0]);
       gl.uniform1f(at.uTop, 295 * U);
       gl.uniform1i(at.uTex, 0);
@@ -235,7 +237,9 @@ export function createCandleProp(renderer) {
     },
     // Light, drawn last so it glows over everything near it.
     drawFlame(c, time) {
-      if (!c.lit) return;
+      const glow = glowOf(c);
+      if (glow <= 0.005) return;
+      const size = 0.3 + 0.7 * glow;
       const e = renderer.eyePos, t = renderer.lookTarget;
       let fx = t[0] - e[0], fy = t[1] - e[1], fz = t[2] - e[2];
       const n = Math.hypot(fx, fy, fz); fx /= n; fy /= n; fz /= n;
@@ -244,12 +248,16 @@ export function createCandleProp(renderer) {
       const breathe = 1 + Math.sin(time * 9) * 0.04 + Math.sin(time * 4.3) * 0.03;
       const z = (c.lift || 0) + 298 * U;
       const quad = flat(c, time);
+      const reach = (0.55 + 0.45 * glow) * breathe;
+      const rise = -0.03 + 0.27 * size; // the foot of the flame stays on the wick as it grows
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-      quad(1, [c.x, c.y, 0.006], [2.3 * breathe, 0, 0], [0, 2.3 * breathe, 0]);
-      const mid = [c.x + up[0] * 0.3, c.y + up[1] * 0.3, z + up[2] * 0.3];
-      quad(2, mid, [0.6 * breathe, 0, 0], up.map((v) => v * 0.6 * breathe));
+      gl.uniform1f(loc.uAlpha, glow);
+      quad(1, [c.x, c.y, 0.006], [2.3 * reach, 0, 0], [0, 2.3 * reach, 0]);
+      const mid = [c.x + up[0] * rise, c.y + up[1] * rise, z + up[2] * rise];
+      quad(2, mid, [0.6 * reach, 0, 0], up.map((v) => v * 0.6 * reach));
+      gl.uniform1f(loc.uAlpha, Math.min(1, glow * 2.5));
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      quad(0, mid, [0.13, 0, 0], up.map((v) => v * 0.34 * breathe));
+      quad(0, mid, [0.1 * size, 0, 0], up.map((v) => v * 0.27 * size * breathe));
       gl.depthMask(true);
     },
   };

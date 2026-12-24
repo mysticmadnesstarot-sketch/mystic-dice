@@ -6,7 +6,7 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=81';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=92';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=94';
 import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
@@ -2244,7 +2244,7 @@ async function initTarotCards() {
 
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
-  tableCandle = import('../ritual/candle.js?v=8').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=11').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4008,6 +4008,7 @@ async function initTarotCards() {
     renderer,
     actions,
     get gestures() { return gestures; },
+    get drawer() { return tableDrawer; },
     placeTool: (id) => placeTool(id), putAwayTool: (id) => putAwayTool(id),
     get parked() { return parked; }, get live() { return { id: activeDeckId, model, sim }; },
     motion,

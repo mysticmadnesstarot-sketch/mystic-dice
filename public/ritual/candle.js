@@ -1,6 +1,6 @@
 // Intention candle: it stands on the cloth beside the deck. Tap it, strike a match, carry the flame to the wick.
 // MMTC's own practice, not a historical custom. The intention stays on this device.
-import { CANDLE } from '../cards/render/candle-prop.js?v=2';
+import { CANDLE } from '../cards/render/candle-prop.js?v=4';
 import { renderDeckShop } from '../cards/data/shop.js?v=65';
 // The two intentions we pour, described as the shop listing describes them. Our "Balance" set is one of each.
 const KINDS = {
@@ -8,22 +8,50 @@ const KINDS = {
   Clarity: ['Cornflower · white to soft blue', 'For focus and communication. Our Clarity taper is white fading to soft blue, infused with cornflower petals.'],
 };
 const KEY = 'mm_candle_v1';
+// A kitchen matchbox, seen a little from above: the label on top, the rough striking strip down its side.
+const MATCHBOX = `<svg viewBox="0 0 240 160" aria-hidden="true">
+  <ellipse cx="122" cy="143" rx="108" ry="11" fill="rgba(0,0,0,.45)"/>
+  <path d="M22 34 L204 18 L222 104 L40 126 Z" fill="#2a2140"/>
+  <path d="M40 126 L222 104 L222 128 L40 152 Z" fill="#5a3a26"/>
+  <path d="M40 126 L222 104 L222 128 L40 152 Z" fill="url(#crGrit)"/>
+  <path d="M22 34 L40 126 L40 152 L22 58 Z" fill="#d8c7a0"/>
+  <path d="M34 43 L195 29 L209 97 L49 115 Z" fill="none" stroke="#e8dcc0" stroke-width="1.6"/>
+  <g fill="#e8dcc0" transform="rotate(-5 121 71)"><path d="M121 47a19 19 0 1 0 16 29a15 15 0 1 1-16-29z"/>
+  <path d="M150 52l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5zM88 74l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  <text x="121" y="103" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="12">Mystic Madness</text></g>
+  <defs><pattern id="crGrit" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="2" r="1.1" fill="#1d110a"/><circle cx="4.5" cy="4.5" r=".8" fill="#b98a5c"/></pattern></defs>
+</svg>`;
+const CATCH_MS = 1500; // how long the match has to stay on the wick
 
 export function initTableCandle({ renderer, drawer }) {
   let changed = null;
   const canvas = renderer.canvas;
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (_) { return null; } };
-  const write = () => { try { candle ? localStorage.setItem(KEY, JSON.stringify(candle)) : localStorage.removeItem(KEY); } catch (_) {} };
+  const write = () => { try { candle ? localStorage.setItem(KEY, JSON.stringify({ ...candle, glow: undefined })) : localStorage.removeItem(KEY); } catch (_) {} };
   let candle = read(); // { x, y, lit, endsAt, minutes, kind, words }
   let sheet = null, muted = false, audio = null, timer = 0, press = null;
   if (candle && !KINDS[candle.kind]) candle.kind = 'Release';
   if (candle && candle.lit && candle.endsAt && candle.endsAt <= Date.now()) candle.lit = false;
 
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=3', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=4', import.meta.url);
   document.head.appendChild(css);
 
   const show = () => { renderer.setCandle(candle); write(); changed?.(); };
+
+  // The flame catches and dies down gradually.
+  let fading = 0;
+  function fade(to, ms) {
+    cancelAnimationFrame(fading);
+    const it = candle, from = it.glow ?? (it.lit ? 1 : 0), start = performance.now();
+    it.glow = from;
+    const step = (now) => {
+      const k = Math.max(0, Math.min(1, (now - start) / ms));
+      it.glow = from + (to - from) * k * k * (3 - 2 * k);
+      if (k < 1) fading = requestAnimationFrame(step);
+    };
+    fading = requestAnimationFrame(step);
+  }
 
   // Small synthesized sounds, so there is nothing to download.
   const actx = () => { if (muted) return null; try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); return audio; } catch (_) { return null; } };
@@ -69,8 +97,9 @@ export function initTableCandle({ renderer, drawer }) {
   }
   const run = () => { clearInterval(timer); timer = setInterval(tick, 500); tick(); };
 
-  function light() {
+  function light(ms = 1800) {
     if (!candle || candle.lit) return;
+    fade(1, ms);
     candle.lit = true;
     candle.endsAt = candle.minutes ? Date.now() + candle.minutes * 60000 : 0;
     buzz(15); closeSheet(); show(); run();
@@ -78,10 +107,11 @@ export function initTableCandle({ renderer, drawer }) {
   }
   function snuff() {
     if (!candle) return;
+    fade(0, 1600);
     candle.lit = false; candle.endsAt = 0;
     clearInterval(timer); timer = 0; show();
   }
-  function remove() { closeSheet(); clearInterval(timer); candle = null; show(); }
+  function remove() { putBoxAway(); closeSheet(); clearInterval(timer); candle = null; show(); }
 
   function closeSheet() { sheet?.remove(); sheet = null; }
   function open() {
@@ -105,7 +135,7 @@ export function initTableCandle({ renderer, drawer }) {
           <div class="cr-chips" role="group" aria-label="Intention">${chips(Object.keys(KINDS).map((n) => `<button type="button" data-kind="${n}" aria-pressed="${candle.kind === n}">${n}</button>`))}</div>
           <input class="cr-words" maxlength="80" placeholder="In your words (optional)" aria-label="Your intention, in your words">
           <div class="cr-chips" role="group" aria-label="How long">${chips([[5, '5 min'], [10, '10 min'], [20, '20 min'], [0, 'No timer']].map(([m, t]) => `<button type="button" data-min="${m}" aria-pressed="${m === candle.minutes}">${t}</button>`))}</div>
-          <button type="button" class="cr-box" aria-label="Strike a match: swipe up toward the candle, or tap"><span>Swipe up to strike a match</span></button>`}
+          <button type="button" class="cr-pick" aria-label="Pick up the matchbox">${MATCHBOX}<span>Pick up the matchbox</span></button>`}
         <div class="cr-foot"><button type="button" class="cr-mute" aria-pressed="${muted}">${muted ? 'Sound off' : 'Sound on'}</button><button type="button" class="cr-away">Put the candle away</button></div>
         <p class="cr-about"></p>
         <section class="deckshop" aria-label="Shop"></section>
@@ -130,43 +160,83 @@ export function initTableCandle({ renderer, drawer }) {
       if (b.classList.contains('cr-close')) closeSheet();
       if (b.classList.contains('cr-snuff')) { snuff(); closeSheet(); }
       if (b.classList.contains('cr-away')) remove();
-      if (b.classList.contains('cr-box') && e.detail === 0) light(); // keyboard
+      if (b.classList.contains('cr-pick')) takeMatchbox();
     });
-    const box = sheet.querySelector('.cr-box');
-    if (box) matchbox(box);
     if (candle.lit) tick();
   }
 
-  // The match follows the finger up onto the table; touching the wick lights it.
-  function matchbox(box) {
-    let from = null, match = null;
-    const move = (x, y) => {
-      match.style.left = `${x}px`; match.style.top = `${y}px`;
-      const w = clientOf(CANDLE.h + 0.12);
-      if (w && Math.hypot(x - w.x, y - w.y) < 36) { end(); light(); }
+  // The matchbox comes up into your hand, like a deck does. Strike a match on it and the box drops away;
+  // carry the flame to the wick and hold it until the candle catches. Let go too soon and the box comes
+  // back. Tap anywhere else to put it away.
+  let focus = null;
+  function putBoxAway() { focus?.close(); }
+  function takeMatchbox() {
+    closeSheet(); putBoxAway();
+    if (!candle || candle.lit) return;
+    const el = document.createElement('div');
+    el.className = 'cr-focus';
+    el.innerHTML = `<p class="cr-hint" aria-live="polite">Swipe across the box to strike a match.</p>
+      <button type="button" class="cr-held" aria-label="Matchbox. Swipe to strike, or press Enter to light the candle">${MATCHBOX}</button>`;
+    document.body.appendChild(el);
+    let outside = false; // the press began off the box: a drag that ends elsewhere is not a tap away
+    const box = el.querySelector('.cr-held'), line = (text) => { el.querySelector('.cr-hint').textContent = text; };
+    let from = null, match = null, at = null, held = 0, frame = 0, pid = null;
+    const catching = () => {
+      const w = candle && clientOf(CANDLE.h + 0.12);
+      return Boolean(match && at && w && Math.hypot(at.x - w.x, at.y - w.y) < 40);
     };
-    const end = () => { match?.remove(); match = null; from = null; };
+    const move = (x, y) => { at = { x, y }; match.style.left = `${x}px`; match.style.top = `${y}px`; };
+    const lost = () => {
+      if (!held) return;
+      held = 0;
+      if (candle && !candle.lit) fade(0, 350);
+    };
+    const watch = (now) => {
+      if (!match) return;
+      if (catching()) {
+        if (!held) { held = now; cancelAnimationFrame(fading); line('Hold it there.'); }
+        const k = (now - held) / CATCH_MS;
+        candle.glow = Math.min(0.6, k * 0.6); // the wick takes the flame a little at a time
+        if (k >= 1) { held = 0; close(); buzz(20); light(900); return; }
+      } else if (held) { lost(); line('Not yet. Hold the flame on the wick.'); }
+      frame = requestAnimationFrame(watch);
+    };
+    const drop = () => { cancelAnimationFrame(frame); lost(); match?.remove(); match = null; from = null; at = null; pid = null; };
     const strike = (x, y) => {
       scratch(); buzz(25);
       match = document.createElement('div');
       match.className = 'cr-match';
       match.innerHTML = '<i></i>';
       document.body.appendChild(match);
-      sheet.querySelector('.cr-line').textContent = 'Carry the flame to the wick.';
+      el.classList.add('is-struck');
+      line('Carry the flame to the wick and hold it there.');
       move(x, y);
+      frame = requestAnimationFrame(watch);
     };
-    box.addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY }; box.setPointerCapture?.(e.pointerId); });
-    box.addEventListener('pointermove', (e) => {
-      if (!from) return;
-      if (!match && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 30) strike(e.clientX, e.clientY - 44);
+    const onMove = (e) => {
+      if (!from || e.pointerId !== pid) return;
+      if (!match && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 45) strike(e.clientX, e.clientY - 44);
       else if (match) move(e.clientX, e.clientY - 44);
-    });
-    box.addEventListener('pointerup', (e) => {
-      // A plain tap strikes and lights in one go, for anyone who would rather not drag
-      if (from && !match && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 8) { scratch(); from = null; light(); return; }
-      end();
-    });
-    box.addEventListener('pointercancel', end);
+    };
+    const onUp = (e) => {
+      if (!from || e.pointerId !== pid) return;
+      const struck = Boolean(match);
+      drop();
+      el.classList.remove('is-struck'); // the box pops back for another try
+      line(struck ? 'It went out. Strike another.' : 'Swipe across the box to strike a match.');
+    };
+    function close() {
+      drop();
+      removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
+      el.remove(); focus = null;
+    }
+    box.addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY }; pid = e.pointerId; });
+    box.addEventListener('click', (e) => { if (e.detail === 0) { close(); light(); } }); // keyboard
+    el.addEventListener('pointerdown', (e) => { outside = !e.target.closest('.cr-held'); if (outside) { e.preventDefault(); e.stopPropagation(); el.classList.add('is-leaving'); } });
+    el.addEventListener('click', (e) => { if (outside && !e.target.closest('.cr-held')) close(); });
+    addEventListener('pointermove', onMove); addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp);
+    focus = { close };
+    box.focus({ preventScroll: true });
   }
 
   // Tap opens the sheet; press and drag moves the candle, and it goes back in the drawer the way a deck does.
@@ -198,7 +268,7 @@ export function initTableCandle({ renderer, drawer }) {
   };
   window.addEventListener('pointerup', up, true);
   window.addEventListener('pointercancel', up, true);
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSheet(); putBoxAway(); } });
 
   if (candle) { show(); if (candle.lit) run(); }
   return {

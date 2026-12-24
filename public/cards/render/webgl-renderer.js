@@ -1,4 +1,4 @@
-import { createCandleProp } from './candle-prop.js?v=2';
+import { createCandleProp } from './candle-prop.js?v=4';
 import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=81';
 import {
   createCardBackCanvas,
@@ -1884,10 +1884,12 @@ export class WebGLDeckRenderer {
     this.candlePos[1] = 2.7 + swayY * 7.0;
     this.candlePos[2] = 2.9 + focusLift * 2.1;
     // A lit candle on the cloth becomes the warm light the cards catch
-    if (this.candle?.lit && !focusLift) {
-      this.candlePos[0] = this.candle.x + swayX * 3.0;
-      this.candlePos[1] = this.candle.y + swayY * 3.0;
-      this.candlePos[2] = 3.0;
+    const burning = this.candle ? (this.candle.glow ?? (this.candle.lit ? 1 : 0)) : 0;
+    if (burning > 0 && !focusLift) {
+      const toward = (i, v) => { this.candlePos[i] += (v - this.candlePos[i]) * burning; };
+      toward(0, this.candle.x + swayX * 3.0);
+      toward(1, this.candle.y + swayY * 3.0);
+      toward(2, 3.0);
     }
 
     // 1. Draw velvet reading cloth table

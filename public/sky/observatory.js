@@ -65,6 +65,26 @@ const SKIN = {
   Venus: ['#fff2e6', '#e6bfa0', '#86573c'], Mars: ['#ffc0a0', '#c9603f', '#5d2314'], Jupiter: ['#fff0da', '#cfa377', '#6d4a2c'],
   Saturn: ['#fff6d2', '#cdb676', '#6b5a2e'],
 };
+let grain = null;
+function grainTile() {
+  if (grain) return grain;
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d');
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  x.fillStyle = '#808080'; x.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 900; i++) { // brushed streaks
+    x.strokeStyle = rnd() < 0.5 ? `rgba(255,255,255,${0.14 + rnd() * 0.34})` : `rgba(0,0,0,${0.14 + rnd() * 0.34})`;
+    x.lineWidth = 0.6 + rnd(); const px = rnd() * 256, py = rnd() * 256;
+    x.beginPath(); x.moveTo(px, py); x.lineTo(px + 8 + rnd() * 30, py + (rnd() - 0.5) * 3); x.stroke();
+  }
+  for (let i = 0; i < 420; i++) { // pits and hammer marks
+    const px = rnd() * 256, py = rnd() * 256, r = 0.6 + rnd() * rnd() * 5;
+    x.fillStyle = `rgba(0,0,0,${0.18 + rnd() * 0.3})`; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+    x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.arc(px - r * 0.3, py + r * 0.5, r * 0.55, 0, 7); x.fill();
+  }
+  return (grain = c);
+}
 function orrery(g, { cx, cy, S, az, bodies, slant = 0.55, labels = 1 }) {
   const k = slant;
   const brass = (x0, x1) => {
@@ -72,6 +92,9 @@ function orrery(g, { cx, cy, S, az, bodies, slant = 0.55, labels = 1 }) {
     ['#6e5129', '#f1d79a', '#a98449', '#e4c27e', '#5a4020'].forEach((c, i) => f.addColorStop(i / 4, c));
     return f;
   };
+  const worked = g.createPattern(grainTile(), 'repeat');
+  worked.setTransform(new DOMMatrix().translate(cx, cy).scale(Math.max(0.3, S / 260)));
+  const texture = (draw) => { g.save(); g.globalCompositeOperation = 'overlay'; draw(worked); g.globalCompositeOperation = 'soft-light'; draw(worked); g.restore(); };
   const band = (r, w, dy, fill) => {
     g.beginPath();
     g.ellipse(cx, cy + dy, r + w / 2, (r + w / 2) * k, 0, 0, Math.PI * 2);
@@ -82,6 +105,7 @@ function orrery(g, { cx, cy, S, az, bodies, slant = 0.55, labels = 1 }) {
     band(r, w, w * 0.55, 'rgba(0,0,0,.45)');
     for (let d = Math.ceil(w * 0.3); d > 0; d -= 1) band(r, w, d, '#4a3419');
     band(r, w, 0, brass(cx - r, cx + r));
+    texture((p) => band(r, w, 0, p));
     band(r + w * 0.32, 1, 0, 'rgba(255,244,205,.7)');
     band(r - w * 0.3, 1, 0, 'rgba(50,32,12,.65)');
   };
@@ -96,6 +120,7 @@ function orrery(g, { cx, cy, S, az, bodies, slant = 0.55, labels = 1 }) {
     for (const [dw, style, dy] of [[w + 3, '#2a1c0c', 3], [w, brass(cx - rx, cx + rx), 0], [1.2, 'rgba(255,244,205,.65)', -w * 0.28]]) {
       g.lineWidth = dw; g.strokeStyle = style; g.beginPath(); g.ellipse(cx, cy + dy, rx, ry, tilt, Math.PI, Math.PI * 2); g.stroke();
     }
+    texture((p) => { g.lineWidth = w; g.strokeStyle = p; g.beginPath(); g.ellipse(cx, cy, rx, ry, tilt, Math.PI, Math.PI * 2); g.stroke(); });
     for (let i = 1; i < 36; i++) {
       const a = Math.PI + (i / 36) * Math.PI, x = Math.cos(a) * rx, y = Math.sin(a) * ry;
       ball(g, cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt), i % 3 ? w * 0.13 : w * 0.24, '#fff0c4', '#b88f4e', '#3c2a12');
@@ -107,6 +132,14 @@ function orrery(g, { cx, cy, S, az, bodies, slant = 0.55, labels = 1 }) {
   // the zodiac dial, engraved, turning with the view
   const dial = S * 1.04, dw = S * 0.15;
   ring(dial, dw);
+  g.strokeStyle = 'rgba(45,28,8,.7)'; g.lineWidth = 1;
+  for (let d = 0; d < 360; d += 5) { // degree marks cut into the dial's inner and outer edges
+    const long = d % 10 ? 0.09 : 0.16;
+    for (const [from, to] of [[dial - dw * 0.46, dial - dw * (0.46 - long)], [dial + dw * 0.46, dial + dw * (0.46 - long)]]) {
+      const a = on(d, from), b = on(d, to); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    }
+  }
+  SIGNS.forEach((_, i) => { const q = on(i * 30, dial); ball(g, q.x, q.y, Math.max(1, S * 0.014), '#fff3cc', '#a98449', '#2e1f0b'); });
   g.textAlign = 'center'; g.textBaseline = 'middle';
   if (S > 150) SIGNS.forEach(([name], i) => {
     const a = on(i * 30, dial - dw / 2), b = on(i * 30, dial + dw / 2);
@@ -179,11 +212,74 @@ const mix = (a, b, e) => a + (b - a) * e;
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const smooth = (v) => { const c = clamp(v); return c * c * (3 - 2 * c); };
 
+// A turned brass pedestal, like a globe stand: the foot rests on the cloth and the rings ride above it.
+const RISE = 1.15; // how far above the table the instrument sits, in its own radius units
+function stand(g, { cx, cy, S, slant }, alpha) {
+  if (alpha <= 0) return;
+  g.save();
+  g.globalAlpha = alpha;
+  const disc = (r, dx, dy, fill) => { g.fillStyle = fill; g.beginPath(); g.ellipse(cx + dx, cy + dy, r, r * slant, 0, 0, 7); g.fill(); };
+  const gold = (w) => {
+    const f = g.createLinearGradient(cx - w, 0, cx + w, 0);
+    ['#3c2a12', '#f4dc9f', '#9a7639', '#d9b76f', '#33230e'].forEach((c, i) => f.addColorStop(i / 4, c));
+    return f;
+  };
+  const metal = (path) => {
+    path(); g.fill();
+    g.save(); path(); g.clip(); g.globalCompositeOperation = 'overlay';
+    g.fillStyle = g.createPattern(grainTile(), 'repeat');
+    g.fillRect(cx - S * 1.2, cy - S * 1.6, S * 2.4, S * 2.4);
+    g.restore();
+  };
+  for (let i = 0; i < 5; i++) disc(S * (0.98 - i * 0.07), S * 0.14, S * 0.14, 'rgba(0,0,0,.15)'); // shadow
+  const tier = (r, y, thick) => {
+    const ry = r * slant;
+    g.fillStyle = gold(r);
+    metal(() => { g.beginPath(); g.ellipse(cx, y, r, ry, 0, 0, Math.PI); g.ellipse(cx, y - thick, r, ry, 0, Math.PI, 0, true); g.closePath(); });
+    metal(() => { g.beginPath(); g.ellipse(cx, y - thick, r, ry, 0, 0, 7); });
+    g.strokeStyle = 'rgba(255,236,190,.55)'; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, y - thick, r * 0.93, ry * 0.93, 0, 0, 7); g.stroke();
+  };
+  tier(S * 0.72, cy, S * 0.09); tier(S * 0.44, cy - S * 0.09, S * 0.08);
+  const stem = () => { // turned column with a swell in the middle
+    const y0 = cy - S * 0.17, y1 = cy - S * RISE, at = (k) => y0 + (y1 - y0) * k;
+    g.beginPath(); g.moveTo(cx - S * 0.19, y0);
+    g.bezierCurveTo(cx - S * 0.04, at(0.18), cx - S * 0.2, at(0.45), cx - S * 0.07, at(0.68));
+    g.lineTo(cx - S * 0.1, y1); g.lineTo(cx + S * 0.1, y1); g.lineTo(cx + S * 0.07, at(0.68));
+    g.bezierCurveTo(cx + S * 0.2, at(0.45), cx + S * 0.04, at(0.18), cx + S * 0.19, y0); g.closePath();
+  };
+  g.fillStyle = gold(S * 0.19); metal(stem);
+  g.restore();
+}
+// The corner button: a small illustrated brass orrery, simpler than the one on the table so it reads at a glance.
+function paintIcon(canvas) {
+  const g = canvas.getContext('2d');
+  g.clearRect(0, 0, 180, 180);
+  const brass = g.createLinearGradient(30, 30, 150, 150);
+  ['#fbe7ad', '#b88f46', '#f3d58e', '#8a672d', '#d9b56a'].forEach((c, i) => brass.addColorStop(i / 4, c));
+  g.strokeStyle = brass; g.fillStyle = brass; g.lineCap = 'round';
+  const oval = (rx, ry, tilt, w) => { g.lineWidth = w; g.beginPath(); g.ellipse(90, 76, rx, ry, tilt, 0, 7); g.stroke(); };
+  oval(62, 24, -0.28, 9); oval(40, 56, 0.45, 7);
+  g.beginPath(); g.moveTo(82, 140); g.quadraticCurveTo(92, 120, 85, 100); g.lineTo(95, 100); g.quadraticCurveTo(88, 120, 98, 140); g.fill();
+  g.beginPath(); g.ellipse(90, 150, 40, 13, 0, 0, 7); g.fill();
+  const orb = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  orb(90, 76, 22); orb(32, 93, 11); orb(147, 57, 9); orb(112, 25, 8);
+  g.save(); g.globalCompositeOperation = 'source-atop';
+  g.globalAlpha = 0.75; g.fillStyle = g.createPattern(grainTile(), 'repeat'); g.globalCompositeOperation = 'source-atop'; g.fillRect(0, 0, 180, 180);
+  g.restore();
+  // light catching the globes, and engraved shading beneath them
+  for (const [x, y, r] of [[90, 76, 22], [32, 93, 11], [147, 57, 9], [112, 25, 8]]) {
+    const f = g.createRadialGradient(x - r * 0.35, y - r * 0.4, 1, x, y, r);
+    f.addColorStop(0, 'rgba(255,250,225,.95)'); f.addColorStop(0.35, 'rgba(255,230,160,.15)'); f.addColorStop(1, 'rgba(40,22,4,.75)');
+    g.fillStyle = f; orb(x, y, r);
+  }
+}
+const SPOT_KEY = 'mm_orrery_v1';
+
 export function initObservatory() {
   const stage = document.getElementById('stage');
   if (!stage) return;
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=5', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=6', import.meta.url);
   document.head.appendChild(css);
 
   // The orrery stands on the reading table at the top-left corner, drawn with the table's own camera,
@@ -193,20 +289,20 @@ export function initObservatory() {
   const peek = document.createElement('button');
   peek.type = 'button'; peek.className = 'sky-peek'; peek.setAttribute('aria-label', 'Look up at today’s sky');
   document.body.appendChild(peek);
-  let view = null, anchor = null, drawn = '', data = null;
-  // A small sticker of the orrery, under the settings button. It carries you across the table to the real one.
+  let view = null, anchor = null, drawn = '', data = null, saved = null, moving = null;
+  try { saved = JSON.parse(localStorage.getItem(SPOT_KEY)); } catch { /* start in the corner */ }
+  const keep = () => { try { localStorage.setItem(SPOT_KEY, JSON.stringify(saved)); } catch { /* stays for this visit */ } };
+  // A brass button in the upper left. It carries you across the table to the orrery, wherever it stands.
   const sticker = document.createElement('button');
   sticker.type = 'button'; sticker.className = 'sky-go util-btn icon-only'; sticker.setAttribute('aria-label', 'Go to the orrery');
   sticker.innerHTML = '<canvas width="180" height="180" aria-hidden="true"></canvas>';
   document.body.appendChild(sticker);
-  const paintSticker = () => {
-    const g = sticker.firstChild.getContext('2d');
-    g.clearRect(0, 0, 180, 180);
-    orrery(g, { cx: 90, cy: 102, S: 74, az: az0(), bodies: data?.bodies, slant: 0.6, labels: 0 });
-  };
   sticker.addEventListener('click', () => {
     const table = window.__CARD_ENGINE__?.renderer;
-    if (!table || !anchor) return;
+    if (!table) return;
+    if (saved?.away) { saved.away = false; keep(); drawn = ''; }
+    tableSpot();
+    if (!anchor) return;
     table.camera.targetZoom = 1.1;
     table.camera.targetPanX = anchor.x;
     table.camera.targetPanY = anchor.y - table.baseTargetY - 0.6;
@@ -216,34 +312,26 @@ export function initObservatory() {
     const table = window.__CARD_ENGINE__?.renderer;
     if (!table?.viewProj) return null;
     const top = document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 56;
-    anchor ||= table.screenToTable(-22, top + 22, 0); // just past the corner: only its edge shows
+    anchor ||= Number.isFinite(saved?.x) ? { x: saved.x, y: saved.y } : table.screenToTable(-40, top + 120, 0); // just past the edge, under the button
     const q = table.projectWorldToScreen(anchor.x, anchor.y, 0), side = table.projectWorldToScreen(anchor.x + 1, anchor.y, 0);
-    return { cx: q.x, cy: q.y, S: Math.hypot(side.x - q.x, side.y - q.y) * 0.85, slant: 0.9, top };
+    return { cx: q.x, cy: q.y, S: Math.hypot(side.x - q.x, side.y - q.y) * 0.78, slant: 0.62, top };
   };
   const az0 = () => data?.bodies[1].lon ?? 105;
-  const stand = (g, { cx, cy, S, slant }, alpha) => { // shadow and brass plate where it rests on the cloth
-    if (alpha <= 0) return;
-    g.globalAlpha = alpha;
-    const disc = (r, dx, dy, fill) => { g.fillStyle = fill; g.beginPath(); g.ellipse(cx + dx, cy + dy, r, r * slant, 0, 0, 7); g.fill(); };
-    for (let i = 0; i < 5; i++) disc(S * (1.34 - i * 0.05), S * 0.1, S * 0.16, 'rgba(0,0,0,.14)');
-    disc(S * 1.17, 0, S * 0.07, '#2c1f0f'); disc(S * 1.17, 0, 0, '#4a361b');
-    g.globalAlpha = 1;
-  };
-
   const follow = () => {
     requestAnimationFrame(follow);
     if (view) { prop.hidden = sticker.hidden = true; return; }
-    const busy = stage.classList.contains('guide-lock') || document.getElementById('drawer-scrim')?.classList.contains('is-open')
+    const busy = stage.classList.contains('guide-lock') || (!moving && document.getElementById('drawer-scrim')?.classList.contains('is-open'))
       || document.body.classList.contains('dice-box-active') || document.body.classList.contains('box-open');
     const spot = busy ? null : tableSpot();
-    peek.hidden = prop.hidden = !spot;
     sticker.hidden = !spot;
+    peek.hidden = prop.hidden = !spot || Boolean(saved?.away);
     if (!spot) { drawn = ''; return; }
     const gear = document.getElementById('btn-settings')?.getBoundingClientRect();
-    if (gear?.width) sticker.style.cssText = `left:${gear.left}px;top:${gear.bottom + 8}px;width:${gear.width}px;height:${gear.height}px`;
+    if (gear?.width) sticker.style.cssText = `left:${innerWidth - gear.right}px;top:${gear.top}px;width:${gear.width}px;height:${gear.height}px`;
     // once the real one is in view, the sticker steps aside
-    sticker.classList.toggle('is-gone', spot.cx > innerWidth * 0.12 && spot.cx < innerWidth * 0.88 && spot.cy > spot.top && spot.cy < innerHeight * 0.85);
-    const key = [spot.cx, spot.cy, spot.S].map((v) => v.toFixed(1)).join() + [innerWidth, innerHeight, Boolean(data)].join();
+    sticker.classList.toggle('is-gone', !saved?.away && spot.cx > innerWidth * 0.12 && spot.cx < innerWidth * 0.88 && spot.cy > spot.top && spot.cy < innerHeight * 0.85);
+    if (saved?.away) return;
+    const key = [spot.cx, spot.cy, spot.S].map((v) => v.toFixed(1)).join() + [innerWidth, innerHeight, Boolean(data), Boolean(moving?.lifted)].join();
     if (key === drawn) return;
     drawn = key;
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -252,39 +340,54 @@ export function initObservatory() {
     }
     const g = prop.getContext('2d');
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, prop.width, prop.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stand(g, spot, 1);
-    orrery(g, { ...spot, az: az0(), bodies: data?.bodies, labels: 0 });
-    const hit = Math.max(72, spot.S * 2);
-    const left = Math.max(0, spot.cx - hit / 2), up = Math.max(spot.top, spot.cy - hit / 2);
-    peek.style.cssText = `left:${left}px;top:${up}px;width:${Math.max(64, spot.cx + hit / 2 - left)}px;height:${Math.max(64, spot.cy + hit / 2 - up)}px`;
+    const lift = moving?.lifted ? spot.S * 0.14 : 0;
+    stand(g, { ...spot, cy: spot.cy - lift }, 1);
+    orrery(g, { ...spot, cy: spot.cy - spot.S * RISE - lift, az: az0(), bodies: data?.bodies, labels: 0 });
+    const hit = Math.max(72, spot.S * 2), mid = spot.cy - spot.S * RISE * 0.7;
+    const left = Math.max(0, spot.cx - hit / 2), up = Math.max(spot.top, mid - hit / 2);
+    peek.style.cssText = `left:${left}px;top:${up}px;width:${Math.max(44, spot.cx + hit / 2 - left)}px;height:${Math.max(64, mid + hit / 2 - up)}px`;
   };
   follow();
-  paintSticker();
+  paintIcon(sticker.firstChild);
   addEventListener('resize', () => { anchor = null; drawn = ''; });
-  setTimeout(() => loadLib().then((A) => { data ||= skyNow(A); drawn = ''; paintSticker(); }).catch(() => {}), 2500);
+  setTimeout(() => loadLib().then((A) => { data ||= skyNow(A); drawn = ''; }).catch(() => {}), 2500);
 
-  // tap it, or drag it toward you to travel there by hand
-  let grab = null;
-  peek.addEventListener('pointerdown', (e) => { grab = { x: e.clientX, y: e.clientY, far: 0, state: null }; });
-  addEventListener('pointermove', (e) => {
-    if (!grab) return;
-    grab.far = clamp(((e.clientX - grab.x) + (e.clientY - grab.y)) / Math.max(260, innerWidth * 0.8));
-    if (!grab.state && grab.far > 0.05) grab.state = open(true);
-    if (grab.state) grab.state.t = grab.far;
+  // A tap looks up. Press and hold (or drag) picks it up: move it, or put it away like a deck.
+  let skipTap = false;
+  const tray = () => window.__CARD_ENGINE__?.drawer || null;
+  peek.addEventListener('pointerdown', (e) => {
+    const table = window.__CARD_ENGINE__?.renderer;
+    const pt = table?.screenToTable(e.clientX, e.clientY, 0);
+    if (!pt || !anchor) return;
+    skipTap = false;
+    peek.setPointerCapture?.(e.pointerId);
+    moving = { pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: pt.x - anchor.x, oy: pt.y - anchor.y, lifted: false, dragged: false };
+    moving.timer = setTimeout(() => { if (moving) { moving.lifted = true; navigator.vibrate?.(12); } }, 350);
   });
-  const letGo = () => {
-    const s = grab?.state;
-    if (s && s.dir === 0) {
-      s.dir = grab.far > 0.25 ? 1 : -1;
-      s.start = performance.now() - (s.dir > 0 ? s.t : 1 - s.t) * s.length;
-    }
-    grab = null;
+  peek.addEventListener('pointermove', (e) => {
+    if (!moving || e.pointerId !== moving.pid) return;
+    if (!moving.dragged && Math.hypot(e.clientX - moving.sx, e.clientY - moving.sy) < 10) return;
+    moving.dragged = moving.lifted = true;
+    const pt = window.__CARD_ENGINE__.renderer.screenToTable(e.clientX, e.clientY, 0);
+    if (!pt) return;
+    anchor = { x: pt.x - moving.ox, y: pt.y - moving.oy };
+    tray()?.updatePutAwayDropZone(true, e.clientY, 'orrery');
+  });
+  const letGo = (e) => {
+    if (!moving || e.pointerId !== moving.pid) return;
+    const { lifted, dragged } = moving;
+    clearTimeout(moving.timer); moving = null; skipTap = lifted; drawn = '';
+    if (!dragged) return;
+    const away = tray()?.finishPutAwayDrag(e.clientY, { cancelled: e.type === 'pointercancel', toolId: 'orrery' });
+    if (away) { saved = { away: true }; anchor = null; } else saved = { x: anchor.x, y: anchor.y };
+    keep();
   };
-  addEventListener('pointerup', letGo);
-  addEventListener('pointercancel', letGo);
-  peek.addEventListener('click', () => { open(false); });
+  peek.addEventListener('pointerup', letGo);
+  peek.addEventListener('pointercancel', letGo);
+  peek.addEventListener('contextmenu', (e) => e.preventDefault());
+  peek.addEventListener('click', () => { if (!skipTap) open(); skipTap = false; });
 
-  function open(byHand) {
+  function open() {
     if (view) return null;
     const from = tableSpot();
     if (!from) return null;
@@ -309,7 +412,7 @@ export function initObservatory() {
     const canvas = el.querySelector('canvas'), g = canvas.getContext('2d');
     const card = el.querySelector('.sky-card'), head = card.querySelector('.meaning-card-top');
     const length = 1900;
-    const state = view = { t: 0, start: performance.now(), dir: byHand ? 0 : 1, length, az: az0(), up: 0, goal: null, hits: [], raf: 0, tall: false, shown: null };
+    const state = view = { t: 0, start: performance.now(), dir: 1, length, az: az0(), up: 0, goal: null, hits: [], raf: 0, tall: false, shown: null };
     const close = () => {
       if (state.dir < 0) return;
       state.dir = -1; state.start = performance.now() - (1 - state.t) * length; el.classList.add('is-leaving');
@@ -399,13 +502,13 @@ export function initObservatory() {
       if (state.goal) { state.az += wrap(state.goal.az - state.az) * 0.09; state.up += (state.goal.up - state.up) * 0.09; }
       const az = az0() + wrap(state.az - az0()) * go;
       const inst = {
-        cx: mix(from.cx, W / 2, go), cy: mix(from.cy, H * 0.73, go),
+        cx: mix(from.cx, W / 2, go), cy: mix(from.cy - from.S * RISE, H * 0.73, go),
         S: from.S * ((Math.min(W * 0.84, H * 0.5) / from.S) ** go), slant: mix(from.slant, 0.55, go),
       };
       // the real table moves with it, so it never leaves the cloth it stands on
-      const s = inst.S / from.S;
+      const s = inst.S / from.S, foot = inst.cy + inst.S * RISE * (1 - go);
       deck.style.transformOrigin = '0 0';
-      deck.style.transform = `translate(${inst.cx - box.left - s * (from.cx - box.left)}px, ${inst.cy - box.top - s * (from.cy - box.top)}px) scale(${s})`;
+      deck.style.transform = `translate(${inst.cx - box.left - s * (from.cx - box.left)}px, ${foot - box.top - s * (from.cy - box.top)}px) scale(${s})`;
 
       const pitch = (17 + state.up) * RAD, f = (H / 2) / Math.tan(40 * RAD);
       const settled = H / 2 + f * Math.tan(pitch), horizon = mix(-4, settled, tilt);
@@ -462,7 +565,7 @@ export function initObservatory() {
         cloth.addColorStop(0, '#1b1420'); cloth.addColorStop(1, '#2e232f');
         g.globalAlpha = smooth((state.t - 0.1) / 0.5); g.fillStyle = cloth; g.fillRect(0, Math.max(0, horizon), W, H); g.globalAlpha = 1;
       }
-      stand(g, inst, 1 - go);
+      stand(g, { ...inst, cy: foot }, 1 - go);
       const made = orrery(g, { ...inst, az, bodies: data?.bodies, labels: smooth((state.t - 0.7) / 0.3) });
       for (const h of made.hits) state.hits.push({ ...h, go: () => showBody(h.b) });
       state.hits.push({ x: made.earth.x, y: made.earth.y, r: made.earth.r * 1.4, p: 1, go: () => data && showSky() });
