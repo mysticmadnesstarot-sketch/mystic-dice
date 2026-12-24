@@ -490,6 +490,8 @@ export function getDiceBoxCanvases(boxId) {
     composeLid(lidArt, pad, rimBurn, rimBrass, true, false);
     G = lg;
     composeLid(lidArt, pad, rimBurn, rimBrass, false);
+    // The box standing on the table is seen through its glass: its dice rest on the floor
+    if (diceSheet) { fg.save(); fg.translate(-rx, -ry); drawDrawerDice(fg, diceLayout, diceSheet); fg.restore(); }
   };
   const composeLid = (lidArt, pad, rimBurn, rimBrass, withDice, withGlass = true) => {
     composeGlass(lidArt, pad);

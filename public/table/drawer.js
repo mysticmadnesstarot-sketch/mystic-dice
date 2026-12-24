@@ -5,7 +5,7 @@ import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=14';
 import { readRecents } from './recents.js?v=14';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=14';
 import { readFavorites } from './favorites.js?v=1';
-import { getDiceBoxCanvases } from './wood.js?v=75';
+import { getDiceBoxCanvases } from './wood.js?v=76';
 
 /**
  * Top pull-down tool drawer for the unified table.
