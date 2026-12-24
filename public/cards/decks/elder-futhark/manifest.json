@@ -1,0 +1,679 @@
+{
+ "schemaVersion": 1,
+ "id": "elder-futhark",
+ "name": "Elder Futhark Runes",
+ "subtitle": "24 rune stones",
+ "creator": "Mystic Madness Tarot Co.",
+ "description": "The 24 staves of the oldest runic alphabet, with what the old rune poems say about their names.",
+ "cardCount": 24,
+ "dimensionsMm": {
+  "width": 25.4,
+  "height": 34.9,
+  "thickness": 6
+ },
+ "edgeColor": "#4a4544",
+ "artworkLicense": "Original artwork © Mystic Madness Tarot Co.",
+ "back": {
+  "image": "back.webp",
+  "rights": "Original artwork © Mystic Madness Tarot Co.",
+  "source": null
+ },
+ "about": {
+  "byline": "Elder Futhark · 24 runes",
+  "history": [
+   "The Elder Futhark is the oldest known runic alphabet, used by Germanic-speaking peoples from around the second century. Its name spells its first six sounds.",
+   "No rune poem for these 24 survives. The stories here lean on the later Old English, Norwegian and Icelandic poems, and the names are reconstructions.",
+   "Casting runes for guidance, and reading them reversed, is largely a modern practice. Take it as a prompt for reflection."
+  ]
+ },
+ "cards": [
+  {
+   "id": "fehu",
+   "name": "Fehu",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 0,
+   "shortLabel": "Feh",
+   "image": "cards/fehu.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Wealth that walks: the name means cattle, the savings of early northern farmers. The Old English poem says wealth comforts anyone, yet should be shared freely. Sound: f.",
+    "keywordsUp": [
+     "Wealth",
+     "Earnings",
+     "Generosity"
+    ],
+    "keywordsRev": [
+     "Loss",
+     "Greed",
+     "Strain"
+    ],
+    "upright": "Something you worked for is bearing. Enjoy it, and let some of it move to others.",
+    "reversed": "Look at what you are clutching or spending without noticing. What is it for?"
+   }
+  },
+  {
+   "id": "uruz",
+   "name": "Uruz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 1,
+   "shortLabel": "Uru",
+   "image": "cards/uruz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "The aurochs, a huge wild ox of old Europe, gives this rune its name in the Old English poem. It was fierce and hard to face. The last known one died in Poland in 1627. Sound: u.",
+    "keywordsUp": [
+     "Strength",
+     "Vitality",
+     "Courage"
+    ],
+    "keywordsRev": [
+     "Weakness",
+     "Force",
+     "Fatigue"
+    ],
+    "upright": "Raw strength is available to you. Meet the hard thing with your whole body behind it.",
+    "reversed": "Your power may be spent or misdirected. Rest, or aim before you push."
+   }
+  },
+  {
+   "id": "thurisaz",
+   "name": "Thurisaz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 2,
+   "shortLabel": "Thu",
+   "image": "cards/thurisaz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Thurs means a giant, a danger to gods and people in Norse story. The Old English poem calls it a thorn instead, sharp to anyone who grasps it. Sound: th.",
+    "keywordsUp": [
+     "Protection",
+     "Warning",
+     "Threshold"
+    ],
+    "keywordsRev": [
+     "Rashness",
+     "Exposure",
+     "Hurt"
+    ],
+    "upright": "A boundary with a point on it. Pause at the doorway and defend what matters.",
+    "reversed": "Grabbing now will sting. Slow down before you react."
+   }
+  },
+  {
+   "id": "ansuz",
+   "name": "Ansuz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 3,
+   "shortLabel": "Ans",
+   "image": "cards/ansuz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "The name points to a god, one of the Aesir. In Norse story Odin hung nine nights on a tree to win the runes, so this stave is tied to breath, speech and inspiration. Sound: a.",
+    "keywordsUp": [
+     "Message",
+     "Insight",
+     "Voice"
+    ],
+    "keywordsRev": [
+     "Confusion",
+     "Deceit",
+     "Silence"
+    ],
+    "upright": "Listen closely: the right words are arriving, from you or to you.",
+    "reversed": "Something is garbled or withheld. Ask again, plainly."
+   }
+  },
+  {
+   "id": "raidho",
+   "name": "Raidho",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 4,
+   "shortLabel": "Rai",
+   "image": "cards/raidho.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Raidho means riding or a journey. The Old English poem jokes that riding seems easy to a warrior indoors and much harder astride a horse on long roads. Sound: r.",
+    "keywordsUp": [
+     "Journey",
+     "Rhythm",
+     "Right action"
+    ],
+    "keywordsRev": [
+     "Delay",
+     "Detour",
+     "Restlessness"
+    ],
+    "upright": "Set out. Keep a steady pace and the road will teach you the rest.",
+    "reversed": "The plan looked easier from the couch. Adjust the route before giving up."
+   }
+  },
+  {
+   "id": "kenaz",
+   "name": "Kenaz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 5,
+   "shortLabel": "Ken",
+   "image": "cards/kenaz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "The Old English poem calls this a torch, pale and bright, burning where noble folk rest indoors. The Norse poems read the same stave as a sore, so fire here both lights and stings. Sound: k.",
+    "keywordsUp": [
+     "Clarity",
+     "Craft",
+     "Spark"
+    ],
+    "keywordsRev": [
+     "Dimness",
+     "Burnout",
+     "Blind spot"
+    ],
+    "upright": "Light has come to the work. Make something with what you can now see.",
+    "reversed": "The flame is low. Find what feeds it, or what is burning you."
+   }
+  },
+  {
+   "id": "gebo",
+   "name": "Gebo",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 6,
+   "shortLabel": "Geb",
+   "image": "cards/gebo.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Gift. In the old northern world a gift made a bond, and the saying went that a gift looks for a return. The Old English poem praises generosity as a support to those with nothing. Sound: g.",
+    "keywordsUp": [
+     "Gift",
+     "Partnership",
+     "Exchange"
+    ],
+    "keywordsRev": [
+     "Gift",
+     "Partnership",
+     "Exchange"
+    ],
+    "upright": "A fair exchange is on offer. Give, receive, and honour the bond it makes.",
+    "reversed": "This stave looks the same either way up, so it has no reversed face. Read it as above."
+   }
+  },
+  {
+   "id": "wunjo",
+   "name": "Wunjo",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 7,
+   "shortLabel": "Wun",
+   "image": "cards/wunjo.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Joy. The Old English poem says it belongs to one who knows little of sorrow and has plenty, good health and a secure home among others. Sound: w.",
+    "keywordsUp": [
+     "Joy",
+     "Belonging",
+     "Ease"
+    ],
+    "keywordsRev": [
+     "Alienation",
+     "Gloom",
+     "Strife"
+    ],
+    "upright": "Let yourself be glad, and notice who you are glad with.",
+    "reversed": "Joy feels far off. Reach toward one person or place that returns it."
+   }
+  },
+  {
+   "id": "hagalaz",
+   "name": "Hagalaz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 8,
+   "shortLabel": "Hag",
+   "image": "cards/hagalaz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Hail. The Old English poem calls it the whitest of grains, falling from the sky, tossed by wind and then turned to water. A farmer's crop could be flattened in minutes. Sound: h.",
+    "keywordsUp": [
+     "Disruption",
+     "Weather",
+     "Release"
+    ],
+    "keywordsRev": [
+     "Disruption",
+     "Weather",
+     "Release"
+    ],
+    "upright": "Something outside your control breaks the pattern. Take cover, then see what the melt waters.",
+    "reversed": "This stave looks the same either way up, so it has no reversed face. Read it as above."
+   }
+  },
+  {
+   "id": "nauthiz",
+   "name": "Nauthiz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 9,
+   "shortLabel": "Nau",
+   "image": "cards/nauthiz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Need. The rune poems call it a tight band on the chest, yet one that can become a help if heeded in time. Friction is also how a need-fire was kindled. Sound: n.",
+    "keywordsUp": [
+     "Need",
+     "Patience",
+     "Resolve"
+    ],
+    "keywordsRev": [
+     "Want",
+     "Pressure",
+     "Resentment"
+    ],
+    "upright": "Constraint is teaching you what matters. Work with it steadily.",
+    "reversed": "Pressure is running the show. Name the real need underneath."
+   }
+  },
+  {
+   "id": "isa",
+   "name": "Isa",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 10,
+   "shortLabel": "Isa",
+   "image": "cards/isa.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Ice. The Old English poem calls it very cold and very slippery, glittering like glass and fair to look at. Beautiful ground that will not yet bear a careless step. Sound: i.",
+    "keywordsUp": [
+     "Stillness",
+     "Pause",
+     "Focus"
+    ],
+    "keywordsRev": [
+     "Stillness",
+     "Pause",
+     "Focus"
+    ],
+    "upright": "Hold still. What is frozen is not finished; wait for the thaw.",
+    "reversed": "This stave looks the same either way up, so it has no reversed face. Read it as above."
+   }
+  },
+  {
+   "id": "jera",
+   "name": "Jera",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 11,
+   "shortLabel": "Jer",
+   "image": "cards/jera.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Year, and above all a good harvest. The Norwegian poem calls plenty a gift to people and recalls the legendary King Frodi, whose reign was remembered for peace and full barns. Sound: j / y.",
+    "keywordsUp": [
+     "Harvest",
+     "Cycle",
+     "Reward"
+    ],
+    "keywordsRev": [
+     "Harvest",
+     "Cycle",
+     "Reward"
+    ],
+    "upright": "Effort ripens in its season. Keep tending; it is coming round.",
+    "reversed": "This stave looks the same either way up, so it has no reversed face. Read it as above."
+   }
+  },
+  {
+   "id": "eihwaz",
+   "name": "Eihwaz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 12,
+   "shortLabel": "Eih",
+   "image": "cards/eihwaz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "The yew: evergreen, very long-lived, poisonous, and prized for bows. The Old English poem calls it rough outside and firm in the earth, a keeper of fire. Sound: ei.",
+    "keywordsUp": [
+     "Endurance",
+     "Protection",
+     "Change"
+    ],
+    "keywordsRev": [
+     "Endurance",
+     "Protection",
+     "Change"
+    ],
+    "upright": "Stay rooted through a long passage. You are tougher than the season.",
+    "reversed": "This stave looks the same either way up, so it has no reversed face. Read it as above."
+   }
+  },
+  {
+   "id": "perthro",
+   "name": "Perthro",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 13,
+   "shortLabel": "Per",
+   "image": "cards/perthro.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "No one is certain what the name meant. The Old English poem links it to play and laughter in the hall, so many readers see a dice cup: chance, and what is not yet shown. Sound: p.",
+    "keywordsUp": [
+     "Chance",
+     "Mystery",
+     "Play"
+    ],
+    "keywordsRev": [
+     "Secrets",
+     "Stagnation",
+     "Bad bet"
+    ],
+    "upright": "Cast and see. Something hidden has room to surprise you.",
+    "reversed": "The game may be tilted or the secret heavy. Do not stake more than you can lose."
+   }
+  },
+  {
+   "id": "algiz",
+   "name": "Algiz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 14,
+   "shortLabel": "Alg",
+   "image": "cards/algiz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "The stave branches like antlers or a raised hand. The Old English poem pairs it with a sharp marsh sedge that cuts whoever tries to seize it, a plant that guards itself. Sound: z.",
+    "keywordsUp": [
+     "Guarding",
+     "Sanctuary",
+     "Awareness"
+    ],
+    "keywordsRev": [
+     "Vulnerability",
+     "Alarm",
+     "Lowered guard"
+    ],
+    "upright": "You are sheltered if you stay alert. Keep your edges.",
+    "reversed": "A defence is thin. Step back and protect your energy."
+   }
+  },
+  {
+   "id": "sowilo",
+   "name": "Sowilo",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 15,
+   "shortLabel": "Sow",
+   "image": "cards/sowilo.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "The sun. The Old English poem says seafarers always hope in it as they cross the water, until their ship brings them to land. Sound: s.",
+    "keywordsUp": [
+     "Sun",
+     "Success",
+     "Guidance"
+    ],
+    "keywordsRev": [
+     "Sun",
+     "Success",
+     "Guidance"
+    ],
+    "upright": "Steer by the clear thing. Warmth and direction are with you.",
+    "reversed": "This stave looks the same either way up, so it has no reversed face. Read it as above."
+   }
+  },
+  {
+   "id": "tiwaz",
+   "name": "Tiwaz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 16,
+   "shortLabel": "Tiw",
+   "image": "cards/tiwaz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Named for Tyr. When the gods bound the wolf Fenrir, Tyr put his hand in its jaws as a pledge of good faith, and lost it. The rune speaks of keeping your word at a cost. Sound: t.",
+    "keywordsUp": [
+     "Justice",
+     "Honour",
+     "Commitment"
+    ],
+    "keywordsRev": [
+     "Imbalance",
+     "Retreat",
+     "Broken word"
+    ],
+    "upright": "Do the right thing even though it costs something.",
+    "reversed": "A promise or a fight is lopsided. Check what you are willing to give."
+   }
+  },
+  {
+   "id": "berkano",
+   "name": "Berkano",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 17,
+   "shortLabel": "Ber",
+   "image": "cards/berkano.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Birch, among the first trees to return to open ground. The Old English poem says it sends up shoots without seed and lifts a lovely crown of leaves. Sound: b.",
+    "keywordsUp": [
+     "Growth",
+     "Birth",
+     "Care"
+    ],
+    "keywordsRev": [
+     "Stall",
+     "Neglect",
+     "Smothering"
+    ],
+    "upright": "A new beginning wants gentle tending. Protect the young shoot.",
+    "reversed": "Growth is held back. See whether it needs water or room."
+   }
+  },
+  {
+   "id": "ehwaz",
+   "name": "Ehwaz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 18,
+   "shortLabel": "Ehw",
+   "image": "cards/ehwaz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Horse. The Old English poem praises it as a joy to nobles and a comfort to the restless. Horse and rider only travel well when they trust each other. Sound: e.",
+    "keywordsUp": [
+     "Trust",
+     "Teamwork",
+     "Movement"
+    ],
+    "keywordsRev": [
+     "Mistrust",
+     "Mismatch",
+     "Impatience"
+    ],
+    "upright": "Move together. Progress comes through a partner you can rely on.",
+    "reversed": "You and your mount are pulling apart. Rebuild trust before speed."
+   }
+  },
+  {
+   "id": "mannaz",
+   "name": "Mannaz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 19,
+   "shortLabel": "Man",
+   "image": "cards/mannaz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Human being. The Old English poem says people are dear to one another in their joy, though each must one day part. The stave looks like two figures holding each other. Sound: m.",
+    "keywordsUp": [
+     "Humanity",
+     "Self",
+     "Community"
+    ],
+    "keywordsRev": [
+     "Isolation",
+     "Self-doubt",
+     "Pride"
+    ],
+    "upright": "See yourself among others: you give help and you may ask for it.",
+    "reversed": "You are standing apart, above or below. Come back level."
+   }
+  },
+  {
+   "id": "laguz",
+   "name": "Laguz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 20,
+   "shortLabel": "Lag",
+   "image": "cards/laguz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Water or a lake. The Old English poem says the sea seems endless to people who venture out on a rolling ship that will not answer its bridle. Sound: l.",
+    "keywordsUp": [
+     "Flow",
+     "Intuition",
+     "Depth"
+    ],
+    "keywordsRev": [
+     "Overwhelm",
+     "Drift",
+     "Fear"
+    ],
+    "upright": "Trust what you sense beneath the surface, and go with the current.",
+    "reversed": "The water is rough. Find something steady before you go further."
+   }
+  },
+  {
+   "id": "ingwaz",
+   "name": "Ingwaz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 21,
+   "shortLabel": "Ing",
+   "image": "cards/ingwaz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Named for Ing, a god or hero. The Old English poem says he was first seen among the East Danes, then left eastward over the waves with his wagon behind him. Sound: ng.",
+    "keywordsUp": [
+     "Seed",
+     "Gestation",
+     "Completion"
+    ],
+    "keywordsRev": [
+     "Seed",
+     "Gestation",
+     "Completion"
+    ],
+    "upright": "Something is gathering strength in private. Let it finish before you show it.",
+    "reversed": "This stave looks the same either way up, so it has no reversed face. Read it as above."
+   }
+  },
+  {
+   "id": "dagaz",
+   "name": "Dagaz",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 22,
+   "shortLabel": "Dag",
+   "image": "cards/dagaz.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Day. The Old English poem calls daylight the Maker's messenger, dear to all, a hope to rich and poor alike. Sound: d.",
+    "keywordsUp": [
+     "Dawn",
+     "Breakthrough",
+     "Balance"
+    ],
+    "keywordsRev": [
+     "Dawn",
+     "Breakthrough",
+     "Balance"
+    ],
+    "upright": "The turn has come: what was dark is showing itself plainly.",
+    "reversed": "This stave looks the same either way up, so it has no reversed face. Read it as above."
+   }
+  },
+  {
+   "id": "othala",
+   "name": "Othala",
+   "arcana": "oracle",
+   "suit": "futhark",
+   "suitName": "Elder Futhark",
+   "rank": 23,
+   "shortLabel": "Oth",
+   "image": "cards/othala.webp",
+   "rights": "Original artwork © Mystic Madness Tarot Co.",
+   "source": null,
+   "meaning": {
+    "context": "Ancestral land, the home estate handed down in a family. The Old English poem says it is dear to everyone who can live there rightly and in peace. Sound: o.",
+    "keywordsUp": [
+     "Home",
+     "Inheritance",
+     "Belonging"
+    ],
+    "keywordsRev": [
+     "Uprooting",
+     "Family strain",
+     "Clinging"
+    ],
+    "upright": "Tend what was handed to you, and choose what you will hand on.",
+    "reversed": "Something about home or inheritance is unsettled. Keep what nourishes; release the rest."
+   }
+  }
+ ]
+}
