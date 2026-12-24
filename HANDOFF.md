@@ -31,6 +31,8 @@
 - Egyptian: ~90 more plates on Commons (rawpixel) are tagged CC BY-SA 4.0; not imported, needs Matthew's call.
 - I Ching coin casting on the table is not built (UX: needs Matthew).
 
+- public/deck-fetch.html is a temporary dev-only art download page: REMOVE before any main push.
+
 ## Watch out
 - Email records are also in D1 (`emails:` / `preview-emails:` keys). Any expired-row cleanup must keep them. Not yet checked on the real dev site.
 - Mixed decks are behind `?mix=1`, no phone QA (docs/SPEC-mixed-decks.md).
