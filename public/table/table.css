@@ -1098,7 +1098,7 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 .tool-drawer::before {
   z-index: 1;
   background: linear-gradient(180deg,rgba(24,8,3,.4),rgba(40,14,6,.16) 52%,rgba(24,8,3,.34)),
-              rgba(62,20,6,.44);
+              rgba(52,23,7,.34);
   box-shadow: inset 0 1px 1px rgba(255,223,177,.11);
 }
 .tool-drawer.is-carousel-swiping .drawer-wood-shift { transition: none; }
@@ -1329,17 +1329,17 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-carousel-page .drawer-featured .drawer-item.cubby { width: calc(70px * 1.3 * var(--px-mm) + 10px); margin: 0; }
 .drawer-featured .drawer-item-title { display: none; }
 .drawer-featured-fan { display: flex; justify-content: center; padding: 0 3px; border: 0; background: none; cursor: pointer; }
-.drawer-featured-fan img { width: 47px; aspect-ratio: var(--card-aspect); object-fit: cover; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,.6); }
-.drawer-featured-fan img + img { margin-left: -5px; }
+.drawer-featured-fan img { position: relative; flex: 0 0 auto; width: var(--card-w); height: var(--card-h); object-fit: cover; border-radius: 4px; filter: brightness(.84); box-shadow: 0 3px 3px rgba(0,0,0,.6), 0 11px 12px -1px rgba(0,0,0,.72); }
+.drawer-featured-fan img:nth-child(2) { z-index: 2; filter: brightness(1.04); box-shadow: 0 0 9px rgba(0,0,0,.55), 0 4px 4px rgba(0,0,0,.6), 0 14px 14px -1px rgba(0,0,0,.75); }
+.drawer-featured-fan img + img { margin-left: calc(var(--card-w) * -.22); }
 .drawer-featured-fan img:first-child { transform: rotate(-7deg) translateY(2px); }
 .drawer-featured-fan img:nth-child(3) { transform: rotate(7deg) translateY(2px); }
 .drawer-featured-name { grid-column: 1 / -1; justify-self: center; font-size: 11.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); margin-top: 3px; }
 .drawer-daycard-name.is-invite { font-style: italic; font-weight: 500; white-space: nowrap; }
-.drawer-daycard-blurb { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: -4px; width: 100%; font-size: 9.5px; line-height: 1.2; text-align: center; color: rgba(255,255,255,.8); }
 .drawer-tabs { display: flex; justify-content: space-around; margin: 0 auto 4px; position: relative; width: 100%; padding-top: 6px; }
 .drawer-tab { border: 0; border-bottom: 2px solid transparent; background: none; color: rgba(255,255,255,.82); font: 600 12px/1 inherit; font-family: inherit; letter-spacing: .12em; padding: 6px 4px; cursor: pointer; }
 .drawer-tab[aria-current="true"] { border-bottom-color: #fff; color: #fff; }
-@media (max-height: 480px) { .drawer-daycard-blurb, .drawer-featured-fan { display: none; } }
+@media (max-height: 480px) { .drawer-featured-fan { display: none; } }
 
 /* Today's deck */
 .daily-pill { position: absolute; z-index: 5; top: 8px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 128px); padding: 6px 6px 6px 14px; border-radius: 999px; color: #fff; font-size: 11px; line-height: 1.3; background: rgba(28,24,40,.72); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
@@ -1353,4 +1353,13 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 
 
 /* Deep mahogany, sampled from Matthew's mockup. */
-.drawer-wood-shift, .drawer-bottom-grip { filter: brightness(.64) saturate(1.25) hue-rotate(-4deg); }
+.drawer-wood-shift, .drawer-bottom-grip { filter: brightness(.7) contrast(1.38) saturate(1.06) hue-rotate(-1deg); }
+
+/* Chiaroscuro: warm light falls from the lamps above, edges sink into shadow, stacks throw shadows down. */
+.tool-drawer::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(34% 30% at 17% 20%, rgba(255,180,100,.17), transparent 100%),
+    radial-gradient(46% 30% at 68% 20%, rgba(255,180,100,.17), transparent 100%),
+    radial-gradient(125% 95% at 50% 26%, transparent 42%, rgba(8,2,0,.6) 100%); }
+.drawer-carousel-page .cubby-tool.is-deck { filter: drop-shadow(0 3px 2px rgba(0,0,0,.7)) drop-shadow(0 9px 7px rgba(0,0,0,.65)); }
+.drawer-carousel-page .cubby-tool.is-box { filter: drop-shadow(0 8px 7px rgba(0,0,0,.7)); }
+.drawer-daycard-face { filter: drop-shadow(0 9px 7px rgba(0,0,0,.7)); }

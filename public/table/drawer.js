@@ -345,7 +345,7 @@ export class TableDrawerController {
         daily.append(makeLabel('Daily pull'), this._dayCardSlot(rows.featured, pxPerMm));
         const spot = document.createElement('div');
         spot.className = 'drawer-today-featured';
-        spot.append(makeLabel('Today’s featured'), this._featuredShelf(rows.featured, makeTile(rows.featured, SHOWCASE)));
+        spot.append(makeLabel('Today’s featured'), this._featuredShelf(rows.featured, makeTile(rows.featured, SHOWCASE), pxPerMm));
         grid.append(daily, spot);
         rowHome = document.createElement('div');
         rowHome.className = 'drawer-today-recent';
@@ -574,7 +574,7 @@ export class TableDrawerController {
   }
 
   // Today's deck: the deck in its slot, three of its cards fanned beside it, and its name.
-  _featuredShelf(item, tile) {
+  _featuredShelf(item, tile, pxPerMm) {
     const el = document.createElement('div');
     el.className = 'drawer-featured';
     const data = DRAWER_PREVIEWS[item.id];
@@ -583,6 +583,9 @@ export class TableDrawerController {
     fan.className = 'drawer-featured-fan';
     fan.setAttribute('aria-label', `Open ${item.label}`);
     fan.style.setProperty('--card-aspect', data?.aspect || item.dimensionsMm.width / item.dimensionsMm.height);
+    // Fanned cards are cut to the size of the deck they came from.
+    fan.style.setProperty('--card-w', Math.round(item.dimensionsMm.width * pxPerMm * SHOWCASE) + 'px');
+    fan.style.setProperty('--card-h', Math.round(item.dimensionsMm.height * pxPerMm * SHOWCASE) + 'px');
     for (const src of (data?.faces || []).slice(0, 3)) {
       const img = document.createElement('img');
       img.src = PREVIEW_ASSETS[src] || src;
@@ -640,11 +643,6 @@ export class TableDrawerController {
     if (!pulled) {
       caption.classList.add('is-invite');
       caption.textContent = 'Draw your card';
-    } else if (pulled.text) {
-      const blurb = document.createElement('span');
-      blurb.className = 'drawer-daycard-blurb';
-      blurb.textContent = pulled.text;
-      card.append(blurb);
     }
     card.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
     return card;
