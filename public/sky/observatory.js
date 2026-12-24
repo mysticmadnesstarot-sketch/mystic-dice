@@ -517,13 +517,14 @@ export function initObservatory() {
         keys: `${data.phase} · Moon in ${sign(moon.lon)[0]} · Sun in ${sign(sun.lon)[0]}`,
         blurb: `The Moon is in ${sign(moon.lon)[0]}, a mood of ${sign(moon.lon)[2]}. The Sun in ${sign(sun.lon)[0]} leans toward ${sign(sun.lon)[2]}.`,
         copy: 'This is an orrery, a model of the planets on turning rings. Ours puts Earth in the middle, the way a birth chart sees the sky. Each little globe sits where that planet is in the zodiac today.',
-        ask: 'Tap a planet to see its sign. Drag to turn the rings.',
+        ask: 'Turn the rings to bring a planet to the middle, or tap one.',
         note: 'The faint star figures are the real constellations. Over about two thousand years they have drifted roughly one place from the signs that share their names. The orrery is named for the 4th Earl of Orrery, who had one made in the early 1700s.',
         meta: `${today} · Tropical zodiac · Ring sizes are not real distances`,
       });
     };
-    const showBody = (b) => {
-      showing = 'planet'; tabs();
+    let read = null; // the planet on the card
+    const showBody = (b, turn = true) => {
+      showing = 'planet'; read = b.name; tabs();
       const born = chart && !(b.name === 'Moon' && chart.moonUnsure) ? chart.bodies.find((n) => n.name === b.name) : null;
       const house = born ? houseOf(born.lon, chart.asc) : null;
       const yours = born ? ` When you were born it was in ${sign(born.lon)[0]} ${Math.floor(born.lon % 30)}°${house ? `, your house of ${HOUSE[house - 1]}` : ''}.` : '';
@@ -536,9 +537,17 @@ export function initObservatory() {
         copy: `${name} is ${/^[aeiou]/i.test(kind) ? 'an' : 'a'} ${kind.toLowerCase()} sign.${moving}${yours}`,
         ask: QUESTIONS[b.name], note: b.fact, meta: `${today} · Tropical zodiac`,
       });
-      state.goal = { az: b.lon, up: 0 };
+      if (turn) state.goal = { az: b.lon, up: 0 };
     };
-    const showSign = (i) => { showing = 'planet'; tabs(); say({ title: SIGNS[i][0], keys: `${SIGNS[i][1]} · ${cap(SIGNS[i][2])}`, copy: `${SIGNS[i][0]} is traditionally tied to ${SIGNS[i][2]}.`, meta: 'Tropical zodiac: Aries begins at the March equinox.' }); };
+    // as the rings turn, the card reads whichever planet is nearest the middle
+    const readMiddle = () => {
+      if (!data) return;
+      const off = (b) => Math.abs(wrap(b.lon - state.az));
+      const near = data.bodies.reduce((a, b) => (off(b) < off(a) ? b : a));
+      const held = showing === 'planet' && data.bodies.find((b) => b.name === read);
+      if (!held || off(near) + 3 < off(held)) showBody(near, false); // a little give, so close pairs do not flicker
+    };
+    const showSign = (i) => { showing = 'planet'; read = null; tabs(); say({ title: SIGNS[i][0], keys: `${SIGNS[i][1]} · ${cap(SIGNS[i][2])}`, copy: `${SIGNS[i][0]} is traditionally tied to ${SIGNS[i][2]}.`, meta: 'Tropical zodiac: Aries begins at the March equinox.' }); };
 
     loadFigures().catch(() => {}); // the sky is fine without them
     say({ title: 'The sky today', keys: 'Finding the planets…', copy: '' });
@@ -554,7 +563,7 @@ export function initObservatory() {
       if (!drag) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (Math.hypot(dx, dy) > 8) drag.moved = true;
-      if (drag.moved) { state.az = drag.az + dx * 0.3; state.up = Math.max(-8, Math.min(22, drag.up + dy * 0.1)); }
+      if (drag.moved) { state.az = drag.az + dx * 0.3; state.up = Math.max(-8, Math.min(22, drag.up + dy * 0.1)); readMiddle(); }
     });
     canvas.addEventListener('pointerup', (e) => {
       if (drag && !drag.moved) {
