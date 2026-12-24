@@ -1311,14 +1311,20 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-today { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; padding-bottom: 8px; }
 .drawer-today .drawer-page-label, .drawer-today-recent > .drawer-page-label { padding: 0; font-size: 12px; color: #fff; }
 .drawer-today .drawer-page-label { text-align: center; margin-bottom: 10px; white-space: nowrap; }
-.drawer-today-daily { flex: 0 0 88px; display: flex; flex-direction: column; align-items: center; }
+.drawer-today-daily { flex: 0 0 92px; display: flex; flex-direction: column; align-items: center; }
 .drawer-today-featured { flex: 1; min-width: 0; }
-.drawer-today-recent { border-top: 1px solid rgba(20,7,2,.75); box-shadow: inset 0 1px 0 rgba(255,205,160,.2); padding: 6px 0 0; }
+.drawer-today-recent { position: relative; padding: 14px 0 12px; }
+/* Shelf edge, edge to edge: dark gap, lit copper lip fading down, dark gap. */
+.drawer-today-recent::before, .drawer-tabs::before { content: ''; position: absolute; left: -48px; right: -48px; height: 8px; pointer-events: none; background: linear-gradient(180deg, #2a0e03 0 1px, #8d4c24 1px 2px, #ee975b 2px 3px, #a95f38 3px 4px, #733719 4px 6px, #2a0e03 6px 7px, rgba(42,14,3,.5) 7px 8px); }
+.drawer-today-recent::before { top: 0; }
+.drawer-tabs::before { top: -6px; left: -100px; right: -100px; }
 .drawer-daycard { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; padding: 0; border: 0; background: none; color: #fff; font-family: inherit; cursor: pointer; }
 .drawer-daycard-slot, .drawer-featured .cubby-well { position: relative; border-radius: 9px; }
-.drawer-daycard-slot { isolation: isolate; display: block; padding: 5px 5px 10px; background: rgba(16,6,2,.62); box-shadow: inset 0 3px 8px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,222,169,.2), 0 1px 1px rgba(255,222,169,.15); }
+.drawer-daycard-slot { isolation: isolate; display: block; padding: 17px 13px 11px; background: radial-gradient(120% 55% at 50% 0%, rgba(150,82,32,.55), rgba(150,82,32,0) 70%), rgba(16,6,2,.74); box-shadow: inset 0 3px 8px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,222,169,.2), 0 1px 1px rgba(255,222,169,.15); }
 /* A small brass lamp over each showcase, with its pool of light. Still; only the unpulled card breathes. */
-.drawer-daycard-slot::after, .drawer-featured::before { content: ''; position: absolute; left: 50%; top: -5px; width: 26px; height: 4px; margin-left: -13px; border-radius: 50%; background: #ffd9a0; box-shadow: 0 0 8px 3px rgba(255,178,92,.7), 0 12px 20px 10px rgba(255,170,85,.22); pointer-events: none; z-index: 3; }
+.drawer-daycard-slot::after, .drawer-featured-fan::before { content: ''; position: absolute; left: 50%; top: 4px; width: 26px; height: 4px; margin-left: -13px; border-radius: 50%; background: #ffd9a0; box-shadow: 0 0 8px 3px rgba(255,178,92,.7), 0 12px 20px 10px rgba(255,170,85,.22); pointer-events: none; z-index: 3; }
+.drawer-featured-fan::before { top: -9px; }
+.drawer-featured-fan { position: relative; }
 .drawer-featured { position: relative; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 5px; row-gap: 5px; }
 .drawer-carousel-page .drawer-featured .drawer-item.cubby { width: calc(70px * 1.3 * var(--px-mm) + 10px); margin: 0; }
 .drawer-featured .drawer-item-title { display: none; }
@@ -1330,7 +1336,7 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-featured-name { grid-column: 1 / -1; justify-self: center; font-size: 11.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); margin-top: 3px; }
 .drawer-daycard-name.is-invite { font-style: italic; font-weight: 500; white-space: nowrap; }
 .drawer-daycard-blurb { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: -4px; width: 100%; font-size: 9.5px; line-height: 1.2; text-align: center; color: rgba(255,255,255,.8); }
-.drawer-tabs { display: flex; justify-content: space-around; margin: 0 auto 4px; position: relative; width: 100%; }
+.drawer-tabs { display: flex; justify-content: space-around; margin: 0 auto 4px; position: relative; width: 100%; padding-top: 6px; }
 .drawer-tab { border: 0; border-bottom: 2px solid transparent; background: none; color: rgba(255,255,255,.82); font: 600 12px/1 inherit; font-family: inherit; letter-spacing: .12em; padding: 6px 4px; cursor: pointer; }
 .drawer-tab[aria-current="true"] { border-bottom-color: #fff; color: #fff; }
 @media (max-height: 480px) { .drawer-daycard-blurb, .drawer-featured-fan { display: none; } }
@@ -1345,3 +1351,6 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-carousel-page .drawer-row { display: flex; justify-content: flex-start; flex-wrap: nowrap; column-gap: 8px; }
 .drawer-carousel-page .drawer-row .drawer-item.cubby { flex: 0 1 max(62px, calc(var(--cubby-mm) * var(--px-mm) * 1px + 8px)); width: auto; }
 
+
+/* Deep mahogany, sampled from Matthew's mockup. */
+.drawer-wood-shift, .drawer-bottom-grip { filter: brightness(.64) saturate(1.25) hue-rotate(-4deg); }
