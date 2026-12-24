@@ -6,6 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
+BACKS = {'hofamterspiel-1455': 'back-v4', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -28,11 +29,11 @@ def path(d, fill):
     return f'<path fill="{fill}" d="{d}"/>'
 
 
-def card(w, h, ground, half, frame, over=''):
+def card(w, h, ground, half, frame, over='', under=''):
     cx, cy = w / 2, h / 2
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
             f'<rect width="{w}" height="{h}" fill="{ground}"/><clipPath id="in"><rect x="19" y="19" width="{w - 38}" height="{h - 38}" rx="{20 if h < 800 else 118}"/></clipPath>'
-            f'<g clip-path="url(#in)"><g id="half">{half}</g>'
+            f'<g clip-path="url(#in)">{under}<g id="half">{half}</g>'
             f'<use href="#half" transform="rotate(180 {cx} {cy})"/></g>{over}'
             f'<rect x="15" y="15" width="{w - 30}" height="{h - 30}" rx="{22 if h < 800 else 120}" fill="none" stroke="{frame}" stroke-width="7"/></svg>')
 
@@ -67,7 +68,17 @@ def courts():
     s += path('M70 602 L98 594 L134 678 L104 692 L112 668 L88 674 L94 650 L70 650 L80 628 L58 624 Z', gold)
     s = s[:start] + f'<g transform="translate(8 6)">{s[start:]}</g>'
     over = path('M250 322 L266 346 L250 370 L234 346 Z', cream)
-    return card(500, 692, ground, s, cream, over)
+    d = 44
+    lattice = ''
+    for k in range(-16, 17):
+        for m in (1, -1):
+            lattice += f'<path d="M{250-400} {346+k*d-m*400} L{250+400} {346+k*d+m*400}" stroke="#7d2a21" stroke-width="1.6" fill="none"/>'
+    for i in range(-12, 13):
+        for j in range(-17, 18):
+            if (i + j) % 2:
+                x, y = 250 + i * d / 2, 346 + j * d / 2
+                lattice += f'<path d="M{x} {y-4} L{x+4} {y} L{x} {y+4} L{x-4} {y} Z" fill="#84302a"/>'
+    return card(500, 692, ground, s, cream, over, lattice)
 
 
 INK = '#2b1b12'
@@ -83,51 +94,6 @@ def C(x, y, r, fill, sw=1.6, stroke=INK):
 
 def L(d, col=INK, sw=1.2, extra=''):
     return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" {extra}/>'
-
-
-def courts():
-    """A hawk lifting off a gauntlet: big cut shapes, finished with the woodcut's ink line and feather strokes."""
-    ground, cream, gold, shade, red, blue = '#6b1f19', '#ecd9b2', '#c9973f', '#3f100c', '#9c2f22', '#284f86'
-    far = ('M250 500 C292 478 318 440 326 398 C332 352 352 300 410 262 C396 290 392 306 392 318 C410 290 432 276 462 268 C438 292 428 310 424 328 '
-           'C440 312 456 306 476 304 C452 322 438 344 432 362 C446 354 458 352 472 354 C448 368 434 388 426 408 C438 404 448 406 458 410 '
-           'C434 420 418 438 404 458 C380 502 340 528 290 538 Z')
-    near = ('M262 496 C226 462 178 440 112 438 C80 437 54 426 34 402 C38 436 56 458 82 470 C62 472 44 468 28 458 C40 488 66 504 96 508 '
-            'C76 516 58 516 42 512 C62 538 92 548 124 544 C108 556 92 560 76 560 C114 582 168 578 208 562 C236 550 262 540 280 530 Z')
-    tail = ('M262 532 C300 552 340 578 384 590 C366 592 354 596 346 602 C362 612 370 626 374 644 C354 628 336 622 322 620 C330 636 330 652 322 668 '
-            'C312 638 292 608 244 558 Z')
-    s = P(far, gold, 3)
-    # covert scallops and a few long quills
-    for x, y in ((318, 478), (340, 458), (336, 430), (358, 436), (356, 408), (376, 414), (300, 500)):
-        s += L(f'M{x-10} {y-4} q4 18 24 8', shade, 2.2)
-    for x, y in ((404, 290), (434, 306), (446, 350), (436, 396)):
-        s += L(f'M356 412 Q{(x+356)/2} {(y+412)/2-22} {x} {y}', shade, 1.8)
-    s += P(near, cream, 3)
-    for x, y in ((236, 506), (214, 494), (192, 486), (168, 482), (206, 520), (182, 512), (158, 506), (228, 532)):
-        s += L(f'M{x+10} {y-10} q-4 18 -24 10', gold, 2.4)
-    for x, y in ((52, 420), (50, 462), (62, 508), (98, 558)):
-        s += L(f'M190 512 Q{(x+190)/2} {(y+512)/2-26} {x} {y}', shade, 1.8)
-    s += P(tail, cream, 3) + L('M270 548 L360 594 M262 556 L350 634 M258 560 L318 648', gold, 2.4)
-    for d in ('M318 578 l-14 18', 'M340 590 l-16 20', 'M300 596 l-12 16'):
-        s += L(d, shade, 3)
-    s += P('M230 470 C250 450 276 452 290 470 C308 492 312 514 304 536 C292 560 262 566 244 548 C224 528 218 494 230 470 Z', cream, 3)
-    for row, (y, xs) in enumerate(((488, (250, 270)), (503, (240, 260, 280)), (518, (250, 270, 290)), (533, (260, 280)))):
-        for x in xs:
-            s += L(f'M{x-5} {y} l5 6 l5 -6', red, 2.4)
-    s += P('M236 484 C244 462 236 444 214 436 L208 404 C212 382 232 372 250 376 C274 382 286 402 284 424 C282 442 280 458 290 476 Z', cream, 3)
-    s += P('M214 392 C190 386 170 400 168 424 C167 436 172 446 182 454 C181 436 190 428 202 428 C206 434 214 437 222 434 L214 430 C208 418 208 404 214 392 Z', gold, 3)
-    s += C(238, 402, 8, gold, 2.4) + C(236, 402, 3.6, INK, 0) + L('M224 392 C236 384 252 388 260 396', INK, 2.6) + L('M250 420 q10 10 8 26 M264 414 q10 10 8 24', gold, 2.6)
-    glove = P('M-10 640 L92 606 C112 598 134 590 160 588 C186 574 222 570 250 576 C278 568 306 578 302 592 C298 602 278 600 262 602 C292 604 298 624 276 628 C292 636 288 654 262 652 C234 668 190 660 162 650 L118 668 L-10 720 Z', shade, 3, gold)
-    glove += L('M298 602 C268 596 240 598 214 604 M274 628 C252 620 232 622 212 628', gold, 2)
-    glove += P('M70 602 L98 594 L134 678 L104 692 L112 668 L88 674 L94 650 L70 650 L80 628 L58 624 Z', gold, 3)
-    glove += P('M82 599 L96 595 L130 676 L116 682 Z', blue, 1.6) + ''.join(C(89 + k * 7.6, 608 + k * 17, 2.6, cream, 1) for k in range(5))
-    s += f'<g transform="translate(8 6)">{glove}</g>'
-    for x, d in ((232, -1), (270, 1)):
-        s += P(f'M{x+4} 546 L{x+16} 548 L{x+6} 588 L{x-6} 584 Z', gold, 2.4)
-        s += C(x + 2, 590, 7, gold, 2.4) + L(f'M{x-3} 592 h10', INK, 1.4)
-    s += L('M236 590 C206 602 214 632 170 642 M276 592 C290 616 262 628 280 662', gold, 5)
-    over = P('M250 320 L270 346 L250 372 L230 346 Z', gold, 2.6, cream) + C(250, 346, 6, red, 1.6, cream)
-    over += f'<rect x="27" y="27" width="446" height="638" rx="13" fill="none" stroke="{gold}" stroke-width="2"/>'
-    return card(500, 692, ground, s, cream, over)
 
 
 def horn(fill, gap):
@@ -229,13 +195,13 @@ def main():
         browser = p.chromium.launch(**kw)
         for did, svg in jobs:
             d = ROOT / did; d.mkdir(parents=True, exist_ok=True)
-            (d / 'back-v3.svg').write_text(svg)
+            (d / f'{BACKS[did]}.svg').write_text(svg)
             w, h = (int(svg.split(f'{k}="')[1].split('"')[0]) for k in ('width', 'height'))
             page = browser.new_page(viewport={'width': w, 'height': h})
             page.set_content(f'<body style="margin:0">{svg}</body>')
             page.screenshot(path='/tmp/back.png')
             from PIL import Image
-            Image.open('/tmp/back.png').convert('RGB').save(d / 'back-v3.webp', 'WEBP', quality=92)
+            Image.open('/tmp/back.png').convert('RGB').save(d / f'{BACKS[did]}.webp', 'WEBP', quality=92)
             page.close()
         browser.close()
 
