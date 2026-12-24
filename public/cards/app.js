@@ -496,7 +496,7 @@ async function initTarotCards() {
                 tableDrawer.dismissDiceDemo();
                 tourTimer = setTimeout(() => {
                   ring.classList.remove('is-box-spotlight');
-                  label.textContent = desktopInput ? 'Explore historical decks, tiles and dice with the arrows or by scrolling.' : 'Swipe to find more decks, tiles and Zodiac Dice.';
+                  label.textContent = desktopInput ? 'Explore historical decks, tiles and dice with the arrows or by scrolling.' : 'Swipe, or tap a name below, to find more decks, dice and tiles.';
                   tip.style.opacity = '1';
                   tableDrawer.advancePage();
                   tourTimer = setTimeout(() => {
