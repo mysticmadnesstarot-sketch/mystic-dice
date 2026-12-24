@@ -1,137 +1,155 @@
 {
-  "01-amun-ra": {
-    "context": "This 1820s plate documents a ram-headed solar deity under Champollion's name Amon-Ra. Amun and Ra were joined in Egyptian theology, especially in the New Kingdom.",
-    "keywordsUp": [
-      "vitality",
-      "presence",
-      "mystery"
-    ],
-    "keywordsRev": [
-      "exhaustion",
-      "concealment",
-      "control"
-    ],
-    "upright": "Let your energy be steady rather than loud. What part of yourself can you honor without needing to explain it to everyone?",
-    "reversed": "You do not need to make every private part of yourself visible."
-  },
-  "02-apis": {
-    "context": "Apis was a sacred bull associated with Memphis and the god Ptah. The decorated bull in Dubois's illustration records ancient religious imagery, not a historical oracle card.",
-    "keywordsUp": [
-      "strength",
-      "grounding",
-      "devotion"
-    ],
-    "keywordsRev": [
-      "stubbornness",
-      "inertia",
-      "excess"
-    ],
-    "upright": "Pay attention to what makes you feel rooted in your body and your practice. Choose a small act that honors what you value.",
-    "reversed": "Check whether being grounded has become a refusal to move."
-  },
-  "03-khnum-and-the-nile": {
-    "context": "Champollion identified this ram-headed representation as Cnouphis-Nilus. Khnum was associated with the Nile's sources and creative power; nineteenth-century identifications warrant caution.",
-    "keywordsUp": [
-      "flow",
-      "creation",
-      "resources"
-    ],
-    "keywordsRev": [
-      "stagnation",
-      "scarcity",
-      "resistance"
-    ],
-    "upright": "Give your intention a practical channel through which to flow. What resources can you work with rather than waiting for more?",
-    "reversed": "Look for the place where your own resistance is obstructing movement."
-  },
-  "04-hathor": {
-    "context": "Hathor's solar disk between cow horns is a familiar attribute of the Egyptian goddess associated with music, joy and motherhood. The plate preserves her carefully drawn jewelry and regalia.",
-    "keywordsUp": [
-      "joy",
-      "love",
-      "care"
-    ],
-    "keywordsRev": [
-      "depletion",
-      "longing",
-      "neglect"
-    ],
-    "upright": "Make room for something that brings genuine warmth to your day. Let care include yourself as well as the people around you.",
-    "reversed": "Consider where an unmet need is making it harder to receive or offer affection."
-  },
-  "05-anuket": {
-    "context": "Dubois depicts a ceremonial boat in a plate that Champollion identifies with Anouké, now commonly called Anuket. Her worship was associated with the Nile at the First Cataract.",
-    "keywordsUp": [
-      "passage",
-      "nourishment",
-      "connection"
-    ],
-    "keywordsRev": [
-      "resistance",
-      "separation",
-      "uncertainty"
-    ],
-    "upright": "Consider what carries you from one part of life into another. You can accept support during a transition without giving away your agency.",
-    "reversed": "Give yourself room to adjust rather than demanding that a transition feel effortless."
-  },
-  "06-neith": {
-    "context": "Neith was an important goddess of Sais with associations including creation and protection. Champollion's nineteenth-century plate records a winged image that he identifies with Neith.",
-    "keywordsUp": [
-      "creation",
-      "protection",
-      "weaving"
-    ],
-    "keywordsRev": [
-      "overprotection",
-      "doubt",
-      "tangle"
-    ],
-    "upright": "Look at the threads that make up your present situation. Which can you work with, and which need to be gently untangled?",
-    "reversed": "Trying to control every thread may keep you from seeing the pattern."
-  },
-  "07-iah": {
-    "context": "This moon-deity plate is labeled Pooh, Phoh or Loh in Champollion's historical transliteration. Iah is a name of the Egyptian moon god, distinct from other lunar deities such as Khonsu.",
-    "keywordsUp": [
-      "cycles",
-      "reflection",
-      "rhythm"
-    ],
-    "keywordsRev": [
-      "impatience",
-      "fluctuation",
-      "confusion"
-    ],
-    "upright": "Your energy need not be the same every day. Let today's pace reflect what you actually need.",
-    "reversed": "Notice if you are judging a temporary phase as though it were permanent."
-  },
-  "08-sobek": {
-    "context": "The crocodile-headed god is Sobek, named Sovk in Champollion's publication. Ancient Egyptian associations included the Nile, its dangers and protective strength.",
-    "keywordsUp": [
-      "instinct",
-      "power",
-      "protection"
-    ],
-    "keywordsRev": [
-      "reactivity",
-      "fear",
-      "rigidity"
-    ],
-    "upright": "Give your instincts a little room to speak, then choose how to respond. What is genuinely worth protecting?",
-    "reversed": "A protective reaction can be useful without being the final word."
-  },
-  "09-thoth": {
-    "context": "Dubois depicts Thoth with an ibis head, a familiar representation of the Egyptian god associated with writing, knowledge and reckoning. Champollion called him Thoout.",
-    "keywordsUp": [
-      "knowledge",
-      "reflection",
-      "words"
-    ],
-    "keywordsRev": [
-      "confusion",
-      "evasion",
-      "assumption"
-    ],
-    "upright": "Write down what you know, what you feel and what you still want to understand. Give your intuition a place alongside careful observation.",
-    "reversed": "Separate your assumptions from what you can actually verify."
-  }
+ "01-amun-ra": {
+  "context": "Amun began as a god whose very name suggests \"hidden\", a power like unseen wind. Thebes rose to rule Egypt and joined him with Ra, the sun, so one god was both concealed and blazing. In this 1820s plate Champollion, who had just cracked hieroglyphs, shows him ram-headed. The ram was one of Amun's animals.",
+  "keywordsUp": [
+   "vitality",
+   "presence",
+   "mystery",
+   "renewal"
+  ],
+  "keywordsRev": [
+   "exhaustion",
+   "concealment",
+   "control",
+   "display"
+  ],
+  "upright": "Let your strength be steady and warm. Some of it can shine where people see it, and some can stay private and keep feeding you. Choose one thing to do in full daylight today.",
+  "reversed": "You may be spending light you do not have, or hiding what deserves to be seen. Ask which, then give yourself one quiet hour before you answer anyone."
+ },
+ "02-apis": {
+  "context": "At Memphis one living bull was chosen as Apis, known by special markings, and linked with the god Ptah. He lived in his own quarters, and when he died he was embalmed and buried with great ceremony while the search began for the next. The plate shows him richly decorated.",
+  "keywordsUp": [
+   "strength",
+   "grounding",
+   "devotion",
+   "worth"
+  ],
+  "keywordsRev": [
+   "stubbornness",
+   "inertia",
+   "excess",
+   "neglect"
+  ],
+  "upright": "Your body and your daily habits are worth honoring. Feed what keeps you strong and give it regular attention, not only when something goes wrong.",
+  "reversed": "Comfort may have turned into standing still, or care into indulgence. Move one thing: a walk, a cleared shelf, a promise kept."
+ },
+ "03-khnum-and-the-nile": {
+  "context": "Khnum, a ram-headed god of the river's source region near Elephantine, was said to shape children on a potter's wheel together with their life force. Egypt's fields depended on the yearly flood leaving fresh dark silt. Maker and river belong together: both give something to build with.",
+  "keywordsUp": [
+   "creation",
+   "nourishment",
+   "craft",
+   "flow"
+  ],
+  "keywordsRev": [
+   "drought",
+   "overflow",
+   "rushing",
+   "rigidity"
+  ],
+  "upright": "You have clay and water. Start shaping, and expect to work it more than once. What you make slowly with your hands will hold.",
+  "reversed": "Too little or too much can both spoil the season. Check whether you are starved of input or flooded by it, and correct the flow before you force the form."
+ },
+ "04-hathor": {
+  "context": "Hathor was goddess of love, music, dancing and drink, often shown as a cow or wearing cow's horns around the sun disk. One story tells how the sun god's fierce eye was calmed with beer dyed red, and the fury turned to gladness. Joy was taken seriously as something that heals.",
+  "keywordsUp": [
+   "joy",
+   "love",
+   "music",
+   "welcome"
+  ],
+  "keywordsRev": [
+   "overindulgence",
+   "loneliness",
+   "sourness",
+   "performance"
+  ],
+  "upright": "Let pleasure do some of the repair. Put music on, feed someone, say the affectionate thing while it is easy to say.",
+  "reversed": "The celebration may feel hollow or go on too long. Notice what you were hoping it would cover, and give that its own care."
+ },
+ "05-anuket": {
+  "context": "Anuket was worshipped near the first cataract of the Nile, where the river rushes through rock, and wears a tall crown of plumes. Her name is linked with embracing, the way floodwater gathers in the fields. She completed a local family of gods with Khnum and Satet.",
+  "keywordsUp": [
+   "embrace",
+   "release",
+   "abundance",
+   "generosity"
+  ],
+  "keywordsRev": [
+   "clinging",
+   "flooding",
+   "withholding",
+   "overwhelm"
+  ],
+  "upright": "Something is ready to spread beyond its banks. Offer it freely: your help, your work, your affection. Hold close without holding back.",
+  "reversed": "An embrace can tighten. Ask whether someone has room to breathe, including you, and loosen your arms a little."
+ },
+ "06-neith": {
+  "context": "Neith of Sais was among the oldest goddesses, shown with crossed arrows and a shield, or wearing the red crown of the north. Hunting, war and, in later accounts, weaving and creation were linked to her. In one tale the quarrelling gods write to her for a judgement.",
+  "keywordsUp": [
+   "wisdom",
+   "protection",
+   "craft",
+   "judgement"
+  ],
+  "keywordsRev": [
+   "defensiveness",
+   "tangles",
+   "harshness",
+   "indecision"
+  ],
+  "upright": "Think like a weaver and a guard at once. See which threads hold the pattern, protect those, and give your honest view when asked.",
+  "reversed": "Armor may be up where no one is attacking, or the threads have knotted. Undo one knot before you weave anything new."
+ },
+ "07-iah": {
+  "context": "Iah is the Egyptian word for the moon and the name of its god. In a story retold by the Greek writer Plutarch, a game of draughts with the moon won enough extra light to make five new days, on which important gods could be born. Time itself could be gained by play.",
+  "keywordsUp": [
+   "cycles",
+   "reflection",
+   "timing",
+   "patience"
+  ],
+  "keywordsRev": [
+   "drift",
+   "moodiness",
+   "delay",
+   "illusion"
+  ],
+  "upright": "Count in phases. What is thin now can fill out, so mark where you are and come back to it in two weeks.",
+  "reversed": "You may be judging the whole month by one dark night. Wait for more light before deciding what you saw."
+ },
+ "08-sobek": {
+  "context": "Sobek was the crocodile god, feared and prayed to in a land where crocodiles were a daily danger. In the Faiyum, at the town the Greeks called Crocodile City, a living sacred crocodile was fed and adorned. Respect for a dangerous power could win its protection.",
+  "keywordsUp": [
+   "power",
+   "instinct",
+   "protection",
+   "fertility"
+  ],
+  "keywordsRev": [
+   "aggression",
+   "fear",
+   "ambush",
+   "appetite"
+  ],
+  "upright": "Your instincts are alert. Use that force to guard what is yours, calmly, and let others see that you mean it.",
+  "reversed": "The bite may be coming out sideways, or fear is keeping you on the bank. Name the real threat before you snap or retreat."
+ },
+ "09-thoth": {
+  "context": "Thoth, shown with the head of an ibis, was god of writing, counting, the moon and wise judgement. At the weighing of the heart after death he stands by the scales and records the result. Scribes treated him as their patron, and careful words were a sacred matter.",
+  "keywordsUp": [
+   "knowledge",
+   "language",
+   "fairness",
+   "record"
+  ],
+  "keywordsRev": [
+   "cleverness",
+   "gossip",
+   "overthinking",
+   "distortion"
+  ],
+  "upright": "Write it down exactly. Weigh both sides, check the numbers, and choose words you would be willing to have kept.",
+  "reversed": "A sharp mind can argue itself into anything. Stop polishing the case and ask what is simply true."
+ }
 }
