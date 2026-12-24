@@ -888,7 +888,7 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 .drawer-face-preview.is-placing .drawer-face-preview-flip { transform: rotateY(180deg); transition: none; }
 .drawer-face-preview.is-placing .drawer-face-preview-side.is-back { display: none; }
 .drawer-face-preview.is-placing { opacity: 0; transition: opacity 90ms ease 200ms; }
-/* The box lifts in place whilst the acrylic lid slides up and away. */
+/* The box lifts in place whilst the acrylic lid slides off to the right, and back in from there. */
 .drawer-box-preview {
   position: absolute;
   left: var(--preview-x);
@@ -913,11 +913,11 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 }
 .drawer-box-preview-lid {
   background: rgba(20,10,4,.16);
-  transform-origin: center top;
+  transform-origin: right center;
   transition: transform 220ms ease-in-out, opacity 200ms ease;
 }
 .drawer-face-preview.is-open .drawer-box-preview-lid {
-  transform: translateY(-30%) rotateX(20deg);
+  transform: translateX(30%) rotateY(20deg);
   opacity: 0;
 }
 .drawer-face-preview-label {
