@@ -4,7 +4,7 @@ import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799'});
 const cats=pages.map(p=>p.category);
-assert(cats.join()===[...cats].sort((a,b)=>['today','other','tarot','oracle'].indexOf(a)-['today','other','tarot','oracle'].indexOf(b)).join(),'sections run Today, Dice, Tarot, Oracle');
+assert(cats.join()===[...cats].sort((a,b)=>['today','other','tarot','oracle'].indexOf(a)-['today','other','tarot','oracle'].indexOf(b)).join(),'sections run Today, Objects, Tarot, Oracle');
 assert(pages.every(p=>p.length<=2),'two rows maximum');
 const listed=pages.filter(p=>p.category!=='today').flatMap(p=>p.flat());
 assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'the library lists every tool once');

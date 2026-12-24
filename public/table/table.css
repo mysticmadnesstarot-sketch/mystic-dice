@@ -1385,3 +1385,17 @@ button, [role="button"], summary, label { -webkit-user-select: none; user-select
 :focus:not(:focus-visible) { outline: none; }
 :focus-visible { outline: 2px solid rgba(160, 152, 140, .8); outline-offset: 2px; }
 input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 140, .7); outline-offset: 0; }
+
+/* 12-24: no shelf lines, tighter spacing, and the section names live in the drawer's bottom lip. */
+.drawer-shelf::before, .drawer-tabs::before { display: none; }
+.drawer-today { padding-bottom: 0; }
+.drawer-today .drawer-page-label { margin-bottom: 6px; }
+.drawer-today-recent { padding: 8px 0 6px; }
+@media (min-height: 481px) {
+  .drawer-carousel-page:not(.is-today) > .drawer-row { padding-bottom: 8px; }
+  .drawer-carousel-page:not(.is-today) > .drawer-row + .drawer-row { height: 138px; padding-bottom: 6px; }
+}
+.drawer-bottom-grip { height: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 0 5px; }
+.drawer-bottom-grip .drawer-tabs { width: min(100vw, 520px); margin: 0; padding: 0; }
+.drawer-bottom-grip .drawer-tab { min-height: 38px; padding: 8px 10px 4px; }
+.drawer-bottom-grip > span { width: 44px; height: 5px; margin-top: 3px; }

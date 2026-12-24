@@ -19,15 +19,15 @@ import { getDiceBoxCanvases } from './wood.js?v=75';
  * - Drag downward off any deck tile -> drag a floating deck ghost straight onto the cloth
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
-// Decks that are not tarot. Everything else that is a deck files under Tarot; boxes are Dice.
+// Decks that are not tarot. Everything else that is a deck files under Tarot; boxes and tile piles are Objects.
 const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'mantegna-tarocchi', 'caraglio-gods',
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
-export const CATEGORIES = [['today', 'Today'], ['other', 'Dice'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
+export const CATEGORIES = [['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
 // How much larger than shelf scale the two showcase pieces stand.
 const SHOWCASE = 1.3;
-export const categoryOf = item => item.kind !== 'deck' ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
+export const categoryOf = item => item.kind !== 'deck' || item.pile ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
 
 const widthMm = item => (item.kind === 'deck' ? 70 : 160);
 
@@ -36,7 +36,8 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const byId = new Map(items.map(item => [item.id, item]));
   const page = (category, rows) => Object.assign(rows.filter(row => row.length), { category });
   const library = category => {
-    const list = items.filter(item => categoryOf(item) === category);
+    const list = items.filter(item => categoryOf(item) === category)
+      .sort((a, b) => Boolean(a.pile) - Boolean(b.pile)); // Objects: boxes first, then the tile piles
     const per = category === 'other' ? 6 : desktop ? 14 : 10;
     const pages = [];
     for (let at = 0; at < list.length; at += per) {
@@ -401,7 +402,10 @@ export class TableDrawerController {
       this.pipEls.push(button);
       this.pipsEl.appendChild(button);
     }
-    this.shelfEl.after(this.pipsEl);
+    // The section names sit in the drawer's bottom lip.
+    const lip = this.drawerEl?.querySelector?.('.drawer-bottom-grip');
+    if (lip) lip.prepend(this.pipsEl);
+    else this.shelfEl.after(this.pipsEl);
     this.navButtons = [-1, 1].map(direction => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -933,7 +937,7 @@ export class TableDrawerController {
     // Swipe up on bottom grip or empty area of drawer to close
     let drawerSwipe = null;
     this.drawerEl.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.drawer-item, button')) return;
+      if (e.target.closest('.drawer-item, button:not(.drawer-tab)')) return;
       drawerSwipe = {
         pointerId: e.pointerId,
         startY: e.clientY,
