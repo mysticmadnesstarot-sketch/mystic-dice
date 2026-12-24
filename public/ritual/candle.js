@@ -1,7 +1,7 @@
 // Intention candle: it stands on the cloth beside the deck. Tap it, strike a match, carry the flame to the wick.
 // MMTC's own practice, not a historical custom. The intention stays on this device.
 import { CANDLE } from '../cards/render/candle-prop.js?v=2';
-import { renderDeckShop } from '../cards/data/shop.js?v=63';
+import { renderDeckShop } from '../cards/data/shop.js?v=64';
 // The two intentions we pour, described as the shop listing describes them. Our "Balance" set is one of each.
 const KINDS = {
   Release: ['Rose petals · white to charcoal', 'For clearing negative energy. Our Release taper is white fading to charcoal, infused with crushed rose petals.'],

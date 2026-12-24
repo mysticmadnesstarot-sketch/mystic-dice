@@ -183,7 +183,7 @@ export function initObservatory() {
   const stage = document.getElementById('stage');
   if (!stage) return;
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=4', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=5', import.meta.url);
   document.head.appendChild(css);
 
   // The orrery stands on the reading table at the top-left corner, drawn with the table's own camera,
@@ -194,14 +194,31 @@ export function initObservatory() {
   peek.type = 'button'; peek.className = 'sky-peek'; peek.setAttribute('aria-label', 'Look up at today’s sky');
   document.body.appendChild(peek);
   let view = null, anchor = null, drawn = '', data = null;
+  // A small sticker of the orrery, under the settings button. It carries you across the table to the real one.
+  const sticker = document.createElement('button');
+  sticker.type = 'button'; sticker.className = 'sky-go util-btn icon-only'; sticker.setAttribute('aria-label', 'Go to the orrery');
+  sticker.innerHTML = '<canvas width="180" height="180" aria-hidden="true"></canvas>';
+  document.body.appendChild(sticker);
+  const paintSticker = () => {
+    const g = sticker.firstChild.getContext('2d');
+    g.clearRect(0, 0, 180, 180);
+    orrery(g, { cx: 90, cy: 102, S: 74, az: az0(), bodies: data?.bodies, slant: 0.6, labels: 0 });
+  };
+  sticker.addEventListener('click', () => {
+    const table = window.__CARD_ENGINE__?.renderer;
+    if (!table || !anchor) return;
+    table.camera.targetZoom = 1.1;
+    table.camera.targetPanX = anchor.x;
+    table.camera.targetPanY = anchor.y - table.baseTargetY - 0.6;
+  });
 
   const tableSpot = () => {
     const table = window.__CARD_ENGINE__?.renderer;
     if (!table?.viewProj) return null;
     const top = document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 56;
-    anchor ||= table.screenToTable(6, top + 34, 0);
+    anchor ||= table.screenToTable(-22, top + 22, 0); // just past the corner: only its edge shows
     const q = table.projectWorldToScreen(anchor.x, anchor.y, 0), side = table.projectWorldToScreen(anchor.x + 1, anchor.y, 0);
-    return { cx: q.x, cy: q.y, S: Math.hypot(side.x - q.x, side.y - q.y) * 0.75, slant: 0.9, top };
+    return { cx: q.x, cy: q.y, S: Math.hypot(side.x - q.x, side.y - q.y) * 0.85, slant: 0.9, top };
   };
   const az0 = () => data?.bodies[1].lon ?? 105;
   const stand = (g, { cx, cy, S, slant }, alpha) => { // shadow and brass plate where it rests on the cloth
@@ -215,12 +232,17 @@ export function initObservatory() {
 
   const follow = () => {
     requestAnimationFrame(follow);
-    if (view) { prop.hidden = true; return; }
+    if (view) { prop.hidden = sticker.hidden = true; return; }
     const busy = stage.classList.contains('guide-lock') || document.getElementById('drawer-scrim')?.classList.contains('is-open')
       || document.body.classList.contains('dice-box-active') || document.body.classList.contains('box-open');
     const spot = busy ? null : tableSpot();
     peek.hidden = prop.hidden = !spot;
+    sticker.hidden = !spot;
     if (!spot) { drawn = ''; return; }
+    const gear = document.getElementById('btn-settings')?.getBoundingClientRect();
+    if (gear?.width) sticker.style.cssText = `left:${gear.left}px;top:${gear.bottom + 8}px;width:${gear.width}px;height:${gear.height}px`;
+    // once the real one is in view, the sticker steps aside
+    sticker.classList.toggle('is-gone', spot.cx > innerWidth * 0.12 && spot.cx < innerWidth * 0.88 && spot.cy > spot.top && spot.cy < innerHeight * 0.85);
     const key = [spot.cx, spot.cy, spot.S].map((v) => v.toFixed(1)).join() + [innerWidth, innerHeight, Boolean(data)].join();
     if (key === drawn) return;
     drawn = key;
@@ -237,8 +259,9 @@ export function initObservatory() {
     peek.style.cssText = `left:${left}px;top:${up}px;width:${Math.max(64, spot.cx + hit / 2 - left)}px;height:${Math.max(64, spot.cy + hit / 2 - up)}px`;
   };
   follow();
+  paintSticker();
   addEventListener('resize', () => { anchor = null; drawn = ''; });
-  setTimeout(() => loadLib().then((A) => { data ||= skyNow(A); drawn = ''; }).catch(() => {}), 2500);
+  setTimeout(() => loadLib().then((A) => { data ||= skyNow(A); drawn = ''; paintSticker(); }).catch(() => {}), 2500);
 
   // tap it, or drag it toward you to travel there by hand
   let grab = null;

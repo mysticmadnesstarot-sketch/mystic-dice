@@ -2,7 +2,7 @@ import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=129';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
-import { renderDeckShop } from './data/shop.js?v=63';
+import { renderDeckShop } from './data/shop.js?v=64';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=81';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
@@ -2244,7 +2244,7 @@ async function initTarotCards() {
 
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
-  tableCandle = import('../ritual/candle.js?v=6').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=7').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
