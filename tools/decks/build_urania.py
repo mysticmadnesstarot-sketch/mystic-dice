@@ -61,7 +61,7 @@ man=dict(schemaVersion=1,id='urania-mirror',name='Urania’s Mirror',subtitle=f'
  back=dict(image='back-v1.webp',rights='Original MMTC design, not an archival back'),
  about=dict(byline='London · 1824',history=['Urania’s Mirror was a boxed set of 32 constellation cards sold in London to teach the night sky. Urania is the Greek Muse of astronomy.',
  'The original cards had small holes at the main stars, so holding one to a lamp showed the pattern shining. The designer was credited only as “a lady”, long a puzzle.',
- 'This is a selection of 29 views, some of which show constellations astronomers no longer use. It was a teaching set, not a divination deck: the readings here are our own.']),cards=mine)
+ 'This is a selection of 29 views, some of which show constellations astronomers no longer use. It was made to teach the stars. When used for divination, each constellation brings its figure and story to your question, and the readings are our own.']),cards=mine)
 (out/'manifest.json').write_text(json.dumps(man,ensure_ascii=False,indent=1)+'\n')
 # back: a pierced star chart, the same either way up
 S=2;W,H=500,750

@@ -14,7 +14,7 @@ DECKS = {
         credit='Splendor Solis, chiefly British Library Harley MS 3469 (1582). Public domain, via Wikimedia Commons.',
         byline='Splendor Solis · 16th century',
         history=['Splendor Solis is an illuminated alchemical treatise, traditionally ascribed to the legendary Salomon Trismosin. Its best-known copy, British Library Harley MS 3469, is dated 1582; 19 of these cards come from it and three from other copies.',
-                 'The paintings illustrate alchemy, not fortune telling. The card names and readings are contemporary reflection prompts drawn from what each painting shows.']),
+                 'The paintings picture alchemy, the slow work of turning one thing into another. When used for divination, they suit questions about change: what is breaking down, what is being refined and what is ready. Our readings follow what each painting shows.']),
     'blake-job': dict(
         name='The Book of Job', subtitle='William Blake · 1826', creator='William Blake',
         description='An oracle of loss, argument and repair from Blake’s engravings.', size=(500, 640), mm=(80, 102), edge='#2a2622',
@@ -23,7 +23,7 @@ DECKS = {
         credit='William Blake, Illustrations of the Book of Job, 1826. Public domain, via Wikimedia Commons.',
         byline='William Blake · 1826',
         history=['William Blake engraved Illustrations of the Book of Job late in life: a title page and 21 plates, each framed with lines of scripture and drawn ornament. The set was published in 1826.',
-                 'Blake made a visual reading of a biblical story, not a divination deck. The card names and readings are contemporary reflection prompts drawn from what each plate shows.']),
+                 'Blake retold the Book of Job in pictures, following one man through loss, doubt and restoration. When used for divination, that arc helps you place where you are in a hard stretch and what might come into view next. Our readings follow what each plate shows.']),
     'yoshitoshi-ghosts': dict(
         name='Thirty-Six Ghosts', subtitle='Yoshitoshi · 1889–1892', creator='Tsukioka Yoshitoshi',
         description='A ghost-story oracle from Yoshitoshi’s last great woodblock series.', size=(500, 740), mm=(70, 104), edge='#1d1a1d',
@@ -32,7 +32,7 @@ DECKS = {
         credit='Tsukioka Yoshitoshi, New Forms of Thirty-Six Ghosts, 1889-1892. Public domain, via Wikimedia Commons.',
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
-                 'The prints illustrate stories, not divination. The card names and readings are contemporary reflection prompts drawn from what each print shows.']),
+                 'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
     'redoute-roses': dict(
         name='Les Roses', subtitle='Redouté · 1817–1824', creator='Pierre-Joseph Redouté',
         description='A rose oracle from Redouté’s botanical plates.', size=(500, 700), mm=(70, 98), edge='#6b2f3d',
@@ -41,7 +41,7 @@ DECKS = {
         credit='Pierre-Joseph Redouté, Les Roses, 1817-1824. Public domain or CC0, via Wikimedia Commons.',
         byline='Pierre-Joseph Redouté · 1817–1824',
         history=['Pierre-Joseph Redouté painted roses for Les Roses, published in Paris between 1817 and 1824 with text by the botanist Claude-Antoine Thory. Engravers turned his watercolors into color plates.',
-                 'The plates are botanical illustration, not divination. The English card names are our own, loosely following the roses pictured, and the readings are contemporary reflection prompts.']),
+                 'When used for divination, each rose’s color, form and stage of bloom gives you a way into matters of the heart, care and timing. The English card names are our own, loosely following the roses pictured.']),
     'audubon-birds': dict(
         name='Birds of America', subtitle='Audubon · 1827–1838', creator='John James Audubon',
         description='A bird oracle from Audubon’s plates.', size=(500, 740), mm=(70, 104), edge='#4a5a3a',
@@ -50,7 +50,7 @@ DECKS = {
         credit='John James Audubon, The Birds of America, 1827-1838. Public domain, via Wikimedia Commons.',
         byline='John James Audubon · 1827–1838',
         history=['The Birds of America was published in Britain between 1827 and 1838: 435 hand-colored plates of birds drawn life size from Audubon’s watercolors, engraved chiefly by Robert Havell.',
-                 'Audubon shot many of the birds he painted and held slaves; the plates are admired and his life is debated. The readings are contemporary reflection prompts, not natural history.']),
+                 'Audubon shot many of the birds he painted and held slaves; the plates are admired and his life is debated. When used for divination, each bird offers a behavior to notice, such as how it hunts, nests or keeps watch, and our readings turn that back toward your question.']),
     'merian-insects': dict(
         name='Metamorphosis', subtitle='Maria Sibylla Merian · 1705', creator='Maria Sibylla Merian',
         description='An oracle of change from Merian’s insects of Suriname.', size=(500, 690), mm=(72, 99), edge='#5a4a2a',
@@ -59,7 +59,7 @@ DECKS = {
         credit='Maria Sibylla Merian, Metamorphosis Insectorum Surinamensium, 1705 and later editions. Public domain, via Wikimedia Commons.',
         byline='Maria Sibylla Merian · 1705',
         history=['Maria Sibylla Merian travelled to Suriname in 1699 to watch insects change, at a time when few had recorded it. Her Metamorphosis of the Insects of Suriname appeared in Amsterdam in 1705.',
-                 'She relied on knowledge from enslaved and Indigenous people there, often without naming them. The card names and readings are contemporary reflection prompts drawn from what each plate shows.']),
+                 'She relied on knowledge from enslaved and Indigenous people there, often without naming them. When used for divination, her insects and plants speak to change: feeding, waiting, transforming and emerging. Our readings ask which stage you are in.']),
     'dore-comedy': dict(
         name='The Divine Comedy', subtitle='Gustave Doré · 1860s', creator='Gustave Doré',
         description='An oracle of descent and ascent from Doré’s engravings for Dante.', size=(500, 680), mm=(72, 98), edge='#222222', mat=(20, 19, 18),
@@ -68,7 +68,7 @@ DECKS = {
         credit='Gustave Doré, illustrations to Dante’s Divine Comedy, 1861-1868. Public domain, via Wikimedia Commons.',
         byline='Gustave Doré · 1861–1868',
         history=['Gustave Doré’s illustrations to Dante’s Divine Comedy appeared in the 1860s, the Inferno first. His engravings shaped how many readers picture the poem.',
-                 'The pictures illustrate a poem, not a divination system. The card names and readings are contemporary reflection prompts drawn from what each scene shows.']),
+                 'The pictures follow Dante’s journey from being lost toward the light. When used for divination, each scene marks a stage of that road, showing what holds you, what you are working through or what is opening up. Our readings follow what the scene shows.']),
     'visconti-sforza': dict(
         name='Visconti-Sforza Tarot', subtitle='Milan · about 1450', creator='Attributed to Bonifacio Bembo and workshop',
         description='The surviving painted tarocchi of the dukes of Milan.', size=(500, 990), mm=(87, 173), edge='#8a6a22',
@@ -77,7 +77,7 @@ DECKS = {
         credit='Visconti-Sforza tarot, Milan, mid 15th century. Public domain, via Wikimedia Commons.',
         byline='Bonifacio Bembo and workshop · about 1450',
         history=['The Visconti-Sforza cards were painted by hand with gold leaf for the ruling family of Milan around the middle of the 1400s. They are among the oldest tarot cards that survive.',
-                 'They were made for a trick-taking game called tarocchi, not for fortune telling. The upright and reversed readings come from later practice.',
+                 'They were made for a trick-taking game called tarocchi. When used for divination, their trumps and courts give you the familiar tarot journey in one of its earliest surviving forms, with upright and reversed readings from later practice.',
                  'The set here is incomplete: the Devil, the Tower and many suit cards are missing.']),
     'cary-yale': dict(
         name='Cary-Yale Visconti Tarot', subtitle='Milan · 1440s', creator='Attributed to Bonifacio Bembo and workshop',

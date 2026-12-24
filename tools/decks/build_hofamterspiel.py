@@ -39,7 +39,7 @@ def main(src):
                     back=dict(image='back-v8.webp', rights='Original MMTC design, not an archival back'),
                     about=dict(byline='Unknown maker · c. 1455', history=[
                         'The Hofämterspiel, or Courtly Household Cards, is a 48-card set from around 1455. Each of four realms, Germany, France, Hungary and Bohemia, has a king, a queen and ten members of their household, numbered from the fool at I to the steward of the court at X.',
-                        'It was made for play, not for divination. The readings here are contemporary reflection prompts built on each figure\'s job at court. The back is an original MMTC design: a hawk lifting from a gloved hand.']),
+                        'It was made for play. When used for divination, each figure’s job at court becomes a role to consider: who is leading, serving, watching or keeping things running. The back is an original MMTC design: a hawk lifting from a gloved hand.']),
                     cards=cards)
     (OUT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     print(DID, len(cards))

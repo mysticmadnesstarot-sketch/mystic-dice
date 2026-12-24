@@ -50,7 +50,7 @@ def main(src):
                     back=dict(image='back-v3.webp', rights='Original MMTC design, not an archival back'),
                     about=dict(byline='Ernst Haeckel · 1899–1904', history=[
                         'Ernst Haeckel, a German zoologist, published Kunstformen der Natur in parts between 1899 and 1904: 100 plates showing the symmetry of living things, from jellyfish to mosses.',
-                        'The plates were made as natural history, not for divination. The card names and readings are contemporary reflection prompts drawn from what each plate shows.']),
+                        'Haeckel drew these as natural history. When used for divination, their shapes invite slow looking: symmetry, branching, shelter and growth. Our readings follow those patterns back to your question.']),
                     cards=cards)
     (OUT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     print(DID, len(cards))

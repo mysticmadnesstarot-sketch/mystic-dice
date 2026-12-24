@@ -64,7 +64,7 @@ def main(src):
                     back=dict(image='back-v3.webp', rights='Original MMTC design, not an archival back'),
                     about=dict(byline='South Netherlandish · c. 1475-80', history=[
                         'These 52 oval cards, now at The Met Cloisters, are regarded as the oldest complete deck of ordinary playing cards known. Their four suits are pieces of hunting gear: dog collars, hunting horns, game nooses and dog tethers.',
-                        'They were made as playing cards, not for divination. The readings here are contemporary reflection prompts built on each suit and rank. The original versos are blank; the patterned back is an MMTC design.']),
+                        'They were made as playing cards. When used for divination, the suit sets the arena and the rank shows how much is at play, which makes a spread quick to read. The original versos are blank; the patterned back is an MMTC design.']),
                     cards=cards)
     (OUT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     print(DID, len(cards))
