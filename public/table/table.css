@@ -1315,7 +1315,7 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-today-featured { flex: 1; min-width: 0; }
 .drawer-today-recent { position: relative; padding: 14px 0 12px; }
 /* Shelf edge, edge to edge: dark gap, lit copper lip fading down, dark gap. */
-.drawer-today-recent::before, .drawer-tabs::before { content: ''; position: absolute; left: -48px; right: -48px; height: 8px; pointer-events: none; background: linear-gradient(180deg, #2a0e03 0 1px, #8d4c24 1px 2px, #ee975b 2px 3px, #a95f38 3px 4px, #733719 4px 6px, #2a0e03 6px 7px, rgba(42,14,3,.5) 7px 8px); }
+.drawer-today-recent::before, .drawer-tabs::before, .drawer-carousel-page:not(.is-today)::before { content: ''; position: absolute; left: -48px; right: -48px; height: 8px; pointer-events: none; background: linear-gradient(180deg, #2a0e03 0 1px, #8d4c24 1px 2px, #ee975b 2px 3px, #a95f38 3px 4px, #733719 4px 6px, #2a0e03 6px 7px, rgba(42,14,3,.5) 7px 8px); }
 .drawer-today-recent::before { top: 0; }
 .drawer-tabs::before { top: -6px; left: -100px; right: -100px; }
 .drawer-daycard { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; padding: 0; border: 0; background: none; color: #fff; font-family: inherit; cursor: pointer; }
@@ -1365,3 +1365,12 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-carousel-page .cubby-tool.is-deck { filter: drop-shadow(0 3px 2px rgba(0,0,0,.7)) drop-shadow(0 9px 7px rgba(0,0,0,.65)); }
 .drawer-carousel-page .cubby-tool.is-box { filter: drop-shadow(0 8px 7px rgba(0,0,0,.7)); }
 .drawer-daycard-face { filter: drop-shadow(0 9px 7px rgba(0,0,0,.7)); }
+
+/* Every section sits on the same two shelves as Today: one edge between them, and rows standing on the same lines. */
+@media (min-height: 481px) {
+  .drawer-carousel-page:not(.is-today) { position: relative; row-gap: 0; justify-content: flex-start; }
+  .drawer-carousel-page:not(.is-today)::before { top: 158px; }
+  .drawer-carousel-page:not(.is-today) > .drawer-row { flex: 0 0 auto; box-sizing: border-box; height: 158px; padding-bottom: 15px; align-items: flex-end; }
+  .drawer-carousel-page:not(.is-today) > .drawer-row + .drawer-row { height: 157px; padding-bottom: 12px; }
+  .drawer-carousel-page:not(.is-today) .drawer-item-title { overflow-wrap: normal; word-break: normal; margin: 0 -7px; }
+}
