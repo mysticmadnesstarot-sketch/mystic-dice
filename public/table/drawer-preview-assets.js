@@ -64,5 +64,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/aesop-fables/cards/02-the-crow-and-the-pitcher.webp": "/table/previews/aesop-fables/02-the-crow-and-the-pitcher.2ab4b545c15eb5f3.webp",
   "/cards/decks/bauer-folklore/cards/03-skutt-and-tuvstarr.webp": "/table/previews/bauer-folklore/03-skutt-and-tuvstarr.1e2f38cfc6f6ee89.webp",
   "/cards/decks/bauer-folklore/cards/11-lena-and-the-knight.webp": "/table/previews/bauer-folklore/11-lena-and-the-knight.6cadd93cad9b4c5c.webp",
-  "/cards/decks/bauer-folklore/cards/01-tuvstarr-at-the-forest-pool.webp": "/table/previews/bauer-folklore/01-tuvstarr-at-the-forest-pool.5f586293221dacb3.webp"
+  "/cards/decks/bauer-folklore/cards/01-tuvstarr-at-the-forest-pool.webp": "/table/previews/bauer-folklore/01-tuvstarr-at-the-forest-pool.5f586293221dacb3.webp",
+  "/cards/decks/hofamterspiel-1455/cards/hof-bohemia-05.webp": "/table/previews/hofamterspiel-1455/hof-bohemia-05.c64b4d3b86c3bb75.webp",
+  "/cards/decks/hofamterspiel-1455/cards/hof-france-05.webp": "/table/previews/hofamterspiel-1455/hof-france-05.89858e45615b9820.webp",
+  "/cards/decks/hofamterspiel-1455/cards/hof-france-12.webp": "/table/previews/hofamterspiel-1455/hof-france-12.1fa52e0da50e095e.webp"
 };

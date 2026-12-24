@@ -55,6 +55,7 @@ export const BLURBS = {
   'minchiate-baragioli': 'Florence’s 97-card expansion of tarot, made for a card game, adds the virtues, the four elements and the zodiac.',
   'mantegna-tarocchi': 'Fifty Renaissance engravings that climb from human ranks through the arts and virtues to the cosmos. Not quite tarot.',
   'game-of-hope-1799': 'A 36-card race game from around 1799 where the anchor wins. Its numbered emblems became the Lenormand deck we know.',
+  'hofamterspiel-1455': 'Four royal households from around 1455: fools, cooks, falconers and physicians, up to their kings and queens.',
   'caraglio-gods': 'Classical gods posed in stone niches with their attributes, engraved in 1526 by Caraglio after Rosso Fiorentino.',
   'egyptian-pantheon': 'Nine colored plates of Egyptian deities from Champollion’s 1820s Panthéon, drawn by Dubois for European readers.',
   'yoshitoshi-moon': 'Moonlit scenes from Japanese and Chinese story, poetry and history, from Yoshitoshi’s woodblocks of 1885 to 1892.',

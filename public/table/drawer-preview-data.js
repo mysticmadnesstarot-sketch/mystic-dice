@@ -251,5 +251,17 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/bauer-folklore/cards/05-the-golden-keys.webp",
       "/cards/decks/bauer-folklore/cards/11-lena-and-the-knight.webp"
     ]
+  },
+  "hofamterspiel-1455": {
+    "label": "Courtly Household Cards · c. 1455",
+    "aspect": 0.7225,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/hofamterspiel-1455/cards/hof-france-12.webp",
+      "/cards/decks/hofamterspiel-1455/cards/hof-germany-06.webp",
+      "/cards/decks/hofamterspiel-1455/cards/hof-bohemia-05.webp",
+      "/cards/decks/hofamterspiel-1455/cards/hof-hungary-01.webp",
+      "/cards/decks/hofamterspiel-1455/cards/hof-france-05.webp"
+    ]
   }
 };

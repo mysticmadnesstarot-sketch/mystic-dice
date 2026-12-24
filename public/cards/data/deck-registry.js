@@ -173,6 +173,18 @@ export const DECK_CATALOG = [
     edgeColor: '#d9caa6',
   },
   {
+    id: 'hofamterspiel-1455',
+    label: 'Courtly Household Cards',
+    shortLabel: 'Courts 1455',
+    subtitle: 'c. 1455 · 48 cards · four courts',
+    fullName: 'Courtly Household Cards (Hofämterspiel, c. 1455)',
+    manifestUrl: `${DECKS_ROOT}hofamterspiel-1455/manifest.json`,
+    baseUrl: `${DECKS_ROOT}hofamterspiel-1455/`,
+    thumbUrl: `${DECKS_ROOT}hofamterspiel-1455/back.webp`,
+    aspect: 500 / 692,
+    edgeColor: '#d8c49a',
+  },
+  {
     id: 'besancon-renault',
     label: 'Besançon Tarot',
     shortLabel: 'Besançon 1820',

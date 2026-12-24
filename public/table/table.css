@@ -1368,9 +1368,10 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 
 /* Every section sits on the same two shelves as Today: one edge between them, and rows standing on the same lines. */
 @media (min-height: 481px) {
-  .drawer-carousel-page:not(.is-today) { position: relative; row-gap: 0; justify-content: flex-start; }
-  .drawer-carousel-page:not(.is-today)::before { top: 158px; }
-  .drawer-carousel-page:not(.is-today) > .drawer-row { flex: 0 0 auto; box-sizing: border-box; height: 158px; padding-bottom: 15px; align-items: flex-end; }
+  .drawer-carousel-page { position: relative; }
+  .drawer-carousel-page:not(.is-today) { row-gap: 0; justify-content: flex-start; }
+  .drawer-carousel-page:not(.is-today)::before { top: var(--shelf, 158px); }
+  .drawer-carousel-page:not(.is-today) > .drawer-row { flex: 0 0 auto; box-sizing: border-box; height: var(--shelf, 158px); padding-bottom: 15px; align-items: flex-end; }
   .drawer-carousel-page:not(.is-today) > .drawer-row + .drawer-row { height: 157px; padding-bottom: 12px; }
   .drawer-carousel-page:not(.is-today) .drawer-item-title { overflow-wrap: normal; word-break: normal; margin: 0 -7px; }
 }

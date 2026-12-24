@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=109';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=110';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -179,6 +179,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 58, height: 80, depth: 12.6 },
     thumbUrl: '/cards/decks/game-of-hope-1799/back-v2.webp',
     edgeColor: '#d9caa6',
+    shopId: null,
+  },
+  {
+    id: 'hofamterspiel-1455',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Courtly Household Cards',
+    shortLabel: 'Courts 1455',
+    subtitle: 'Oracle · c. 1455',
+    dimensionsMm: { width: 70, height: 97, depth: 21.6 },
+    thumbUrl: '/cards/decks/hofamterspiel-1455/back.webp',
+    edgeColor: '#d8c49a',
     shopId: null,
   },
   {
