@@ -317,6 +317,18 @@ export const DECK_CATALOG = [
     edgeColor: '#2f4038',
   },
   {
+    id: 'grandville-flowers',
+    label: 'Flowers Come to Life',
+    shortLabel: 'Flowers 1847',
+    subtitle: 'J. J. Grandville · 1847 · 13 plates · oracle',
+    fullName: 'Flowers Come to Life (J. J. Grandville)',
+    manifestUrl: `${DECKS_ROOT}grandville-flowers/manifest.json`,
+    baseUrl: `${DECKS_ROOT}grandville-flowers/`,
+    thumbUrl: `${DECKS_ROOT}grandville-flowers/back-v1.webp`,
+    aspect: 500 / 750,
+    edgeColor: '#7a4a55',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

@@ -133,5 +133,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/lambspring/cards/ls-01.webp": "/table/previews/lambspring/ls-01.c2021c95bbe1005f.webp",
   "/cards/decks/temple-flora/cards/tf-07.webp": "/table/previews/temple-flora/tf-07.a4a0060d3aebf792.webp",
   "/cards/decks/temple-flora/cards/tf-22.webp": "/table/previews/temple-flora/tf-22.861290dd74987f84.webp",
-  "/cards/decks/temple-flora/cards/tf-01.webp": "/table/previews/temple-flora/tf-01.34575044146a779f.webp"
+  "/cards/decks/temple-flora/cards/tf-01.webp": "/table/previews/temple-flora/tf-01.34575044146a779f.webp",
+  "/cards/decks/grandville-flowers/cards/gv-06.webp": "/table/previews/grandville-flowers/gv-06.f32cf98fee624e4f.webp",
+  "/cards/decks/grandville-flowers/cards/gv-12.webp": "/table/previews/grandville-flowers/gv-12.8e91d780576cd825.webp",
+  "/cards/decks/grandville-flowers/cards/gv-01.webp": "/table/previews/grandville-flowers/gv-01.1687304c4cfc44ba.webp"
 };

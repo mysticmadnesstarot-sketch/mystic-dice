@@ -33,6 +33,15 @@ DECKS = {
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
+    'grandville-flowers': dict(
+        name='Flowers Come to Life', subtitle='J. J. Grandville · 1847', creator='J. J. Grandville',
+        description='A small oracle of flowers who took human form.', size=(500, 750), mm=(70, 105), edge='#7a4a55', mat=(238, 228, 205),
+        suits={'queen': 'The Court', 'hearth': 'Hearth', 'meadow': 'Meadow'},
+        rights='Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.',
+        credit='J. J. Grandville, Les Fleurs animées, 1847. Public domain, via Wikimedia Commons.',
+        byline='J. J. Grandville · 1847',
+        history=['Les Fleurs animées imagines that the flowers, tired of being used as symbols, ask to live as women and find out what people are like. Grandville, a French caricaturist, drew them; the book appeared the year he died.',
+                 'Each one carries the temper of her plant. When used for divination, ask which flower’s manners the moment calls for.']),
     'lambspring': dict(
         name='The Book of Lambspring', subtitle='Alchemical emblems · 1678', creator='Lambspring; engravings from the Musaeum Hermeticum',
         description='Fifteen alchemical emblems of soul, spirit and body.', size=(500, 690), mm=(72, 99), edge='#5a4326', mat=(226, 210, 176),

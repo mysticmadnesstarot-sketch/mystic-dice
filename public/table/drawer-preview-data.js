@@ -396,6 +396,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/temple-flora/cards/tf-22.webp"
     ]
   },
+  "grandville-flowers": {
+    "label": "Flowers Come to Life · 1847",
+    "aspect": 0.6667,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/grandville-flowers/cards/gv-01.webp",
+      "/cards/decks/grandville-flowers/cards/gv-02.webp",
+      "/cards/decks/grandville-flowers/cards/gv-06.webp",
+      "/cards/decks/grandville-flowers/cards/gv-08.webp",
+      "/cards/decks/grandville-flowers/cards/gv-12.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

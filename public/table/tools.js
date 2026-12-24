@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=138';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=139';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -323,6 +323,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 72, height: 98, depth: 17 },
     thumbUrl: '/cards/decks/temple-flora/back-v1.webp',
     edgeColor: '#2f4038',
+    shopId: null,
+  },
+  {
+    id: 'grandville-flowers',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Flowers Come to Life',
+    shortLabel: 'Flowers 1847',
+    subtitle: 'Oracle · 1847',
+    dimensionsMm: { width: 70, height: 105, depth: 17 },
+    thumbUrl: '/cards/decks/grandville-flowers/back-v1.webp',
+    edgeColor: '#7a4a55',
     shopId: null,
   },
   {

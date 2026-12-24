@@ -1,0 +1,237 @@
+[
+ {
+  "id": "gv-01",
+  "title": "File:Grandville, Rose in Les Fleurs animées, 1847.jpg",
+  "suit": "queen",
+  "name": "The Rose",
+  "meaning": {
+   "context": "Grandville drew flowers who leave the garden to live as women. The Rose sits as their queen, as she has in poetry for centuries.",
+   "keywordsUp": [
+    "love",
+    "worth"
+   ],
+   "keywordsRev": [
+    "vanity",
+    "thorns"
+   ],
+   "upright": "Accept the place you have earned.",
+   "reversed": "Admiration is not the same as care."
+  }
+ },
+ {
+  "id": "gv-02",
+  "title": "File:Cactus (Grandville).jpg",
+  "suit": "queen",
+  "name": "The Cactus",
+  "meaning": {
+   "context": "Her spiky red finery suits a plant of dry country. In Europe cacti were exotic collectibles.",
+   "keywordsUp": [
+    "boldness",
+    "self-protection"
+   ],
+   "keywordsRev": [
+    "prickliness"
+   ],
+   "upright": "Keep your edges where they guard you.",
+   "reversed": "You are keeping friends at arm’s length."
+  }
+ },
+ {
+  "id": "gv-03",
+  "title": "File:Laurier (Grandville).jpg",
+  "suit": "queen",
+  "name": "The Laurel",
+  "meaning": {
+   "context": "Here the laurel is a hand holding sword and branches together. Victory in Rome was crowned with its leaves.",
+   "keywordsUp": [
+    "achievement",
+    "honor"
+   ],
+   "keywordsRev": [
+    "glory at a cost"
+   ],
+   "upright": "Claim what you won.",
+   "reversed": "Put the sword down once it is over."
+  }
+ },
+ {
+  "id": "gv-04",
+  "title": "File:Chèvre-Feuille (Grandville).jpg",
+  "suit": "hearth",
+  "name": "Honeysuckle",
+  "meaning": {
+   "context": "A climbing vine that twines tightly, long a sign of lovers bound together. Here she climbs steps with a goat below.",
+   "keywordsUp": [
+    "attachment",
+    "sweetness"
+   ],
+   "keywordsRev": [
+    "entwined"
+   ],
+   "upright": "Draw close.",
+   "reversed": "Leave each other room to grow."
+  }
+ },
+ {
+  "id": "gv-05",
+  "title": "File:Guimauve (Grandville, Les Fleurs animées, 1847).jpg",
+  "suit": "hearth",
+  "name": "Marshmallow",
+  "meaning": {
+   "context": "The plant that once flavored the sweet was a soothing medicine for coughs. She sits like a nurse among her remedies.",
+   "keywordsUp": [
+    "healing",
+    "comfort"
+   ],
+   "keywordsRev": [
+    "coddling"
+   ],
+   "upright": "Take the gentle remedy.",
+   "reversed": "Comfort is delaying the cure."
+  }
+ },
+ {
+  "id": "gv-06",
+  "title": "File:Pavot (Grandville).jpg",
+  "suit": "hearth",
+  "name": "The Poppy",
+  "meaning": {
+   "context": "She walks by night with a lamp, sprinkling sleep. Poppies are tied to sleep and dreams since ancient Greece.",
+   "keywordsUp": [
+    "rest",
+    "dreams"
+   ],
+   "keywordsRev": [
+    "numbness"
+   ],
+   "upright": "Lay it down for tonight.",
+   "reversed": "You are sleeping through something."
+  }
+ },
+ {
+  "id": "gv-07",
+  "title": "File:Pensée (Grandville).jpg",
+  "suit": "hearth",
+  "name": "The Pansy",
+  "meaning": {
+   "context": "The French name pensée also means thought. To give one was to say you were thinking of someone.",
+   "keywordsUp": [
+    "thought",
+    "remembrance"
+   ],
+   "keywordsRev": [
+    "brooding"
+   ],
+   "upright": "Tell them you thought of them.",
+   "reversed": "The thought is going round and round."
+  }
+ },
+ {
+  "id": "gv-08",
+  "title": "File:Violette (Grandville).jpg",
+  "suit": "meadow",
+  "name": "The Violet",
+  "meaning": {
+   "context": "She hides under broad leaves. In the language of flowers violets stand for modesty.",
+   "keywordsUp": [
+    "modesty",
+    "quiet joy"
+   ],
+   "keywordsRev": [
+    "hiding"
+   ],
+   "upright": "Do good work without noise.",
+   "reversed": "You may be found if you lift a leaf."
+  }
+ },
+ {
+  "id": "gv-09",
+  "title": "File:Primevère et Perce-neige (Grandville, Les Fleurs animées, 1847).jpg",
+  "suit": "meadow",
+  "name": "Primrose and Snowdrop",
+  "meaning": {
+   "context": "Two early flowers huddle in the thaw, among the first to risk the cold.",
+   "keywordsUp": [
+    "early hope",
+    "companionship"
+   ],
+   "keywordsRev": [
+    "too soon"
+   ],
+   "upright": "Begin together while it is still cool.",
+   "reversed": "Wait for one more warm day."
+  }
+ },
+ {
+  "id": "gv-10",
+  "title": "File:Scabieuse et Souci, Les Fleurs Animées Tome 2, J.-J. Grandville.jpg",
+  "suit": "meadow",
+  "name": "Scabious and Marigold",
+  "meaning": {
+   "context": "The French often linked these two with mourning and sorrow. They keep each other company.",
+   "keywordsUp": [
+    "shared grief",
+    "comfort"
+   ],
+   "keywordsRev": [
+    "heaviness"
+   ],
+   "upright": "Sit with someone who is sad.",
+   "reversed": "Let a little sun in."
+  }
+ },
+ {
+  "id": "gv-11",
+  "title": "File:Hortensia couronne impériale, Les Fleurs Animées Tome 2, J.-J. Grandville.jpg",
+  "suit": "meadow",
+  "name": "Hydrangea and Crown Imperial",
+  "meaning": {
+   "context": "A bird bears a flower aloft over a mound of blooms. The crown imperial hangs its bells downward under a tuft of leaves.",
+   "keywordsUp": [
+    "rising",
+    "display"
+   ],
+   "keywordsRev": [
+    "pride before a drop"
+   ],
+   "upright": "Let yourself be lifted.",
+   "reversed": "Check who is carrying you."
+  }
+ },
+ {
+  "id": "gv-12",
+  "title": "File:Jasmin, Les Fleurs Animées Tome 2, J.-J. Grandville.jpg",
+  "suit": "queen",
+  "name": "Jasmine",
+  "meaning": {
+   "context": "She sits indoors by a curtain, quietly elegant. Jasmine’s scent is strongest toward evening.",
+   "keywordsUp": [
+    "grace",
+    "allure"
+   ],
+   "keywordsRev": [
+    "languor"
+   ],
+   "upright": "Let your presence speak softly.",
+   "reversed": "Get up and open a window."
+  }
+ },
+ {
+  "id": "gv-13",
+  "title": "File:Le traité des fleurs, Les Fleurs Animées Tome 2, J.-J. Grandville.jpg",
+  "suit": "queen",
+  "name": "The Court of Flowers",
+  "meaning": {
+   "context": "The book’s flowers gather to discuss their own affairs. Grandville loved giving people’s manners to plants and animals.",
+   "keywordsUp": [
+    "council",
+    "community"
+   ],
+   "keywordsRev": [
+    "squabble"
+   ],
+   "upright": "Bring everyone to the table.",
+   "reversed": "Too many voices, no decision."
+  }
+ }
+]
