@@ -1,688 +1,688 @@
 [
-{
-"title": "File:36 GHOST.jpg",
-"id": "gh-01",
-"name": "The Poet and the Sparrows",
-"suit": "spirits",
-"meaning": {
-"context": "A man in black kneels among yellow flowers as sparrows wheel above.",
-"keywordsUp": [
-"longing",
-"poetry",
-"memory"
-],
-"keywordsRev": [
-"regret",
-"clinging",
-"self-pity"
-],
-"upright": "Missing something can be turned into something made. Make it.",
-"reversed": "You are living inside the old ache instead of beside it."
-}
-},
-{
-"title": "File:Botaro's Nurse Otsuji Prays to the God of Kompira for His Success LACMA M.84.31.112.jpg",
-"id": "gh-02",
-"name": "The Prayer in the Falls",
-"suit": "spirits",
-"meaning": {
-"context": "A pale figure in white stands praying beneath a waterfall.",
-"keywordsUp": [
-"devotion",
-"endurance",
-"cleansing"
-],
-"keywordsRev": [
-"self-denial",
-"extremes",
-"martyrdom"
-],
-"upright": "Stay with what you have vowed to do. Let it wash the rest away.",
-"reversed": "Devotion does not require you to freeze. Come out and get warm."
-}
-},
-{
-"title": "File:NDL-DC 1309667 Tsukioka Yoshitoshi 小町桜の情 crd.jpg",
-"id": "gh-03",
-"name": "The Cherry Tree Spirit",
-"suit": "spirits",
-"meaning": {
-"context": "A woman in pale robes drifts among falling petals.",
-"keywordsUp": [
-"beauty",
-"passing time",
-"grace"
-],
-"keywordsRev": [
-"fading",
-"vanity",
-"holding on"
-],
-"upright": "Enjoy it while it is here. Its passing is part of it.",
-"reversed": "You are trying to keep a season that has already turned."
-}
-},
-{
-"title": "File:Yoshitoshi Ariwara Narihira.jpg",
-"id": "gh-04",
-"name": "The Voice in the Reeds",
-"suit": "spirits",
-"meaning": {
-"context": "A man sits by lamplight turning toward the grasses outside.",
-"keywordsUp": [
-"listening",
-"remembrance",
-"quiet"
-],
-"keywordsRev": [
-"loneliness",
-"brooding",
-"imagining"
-],
-"upright": "Something from the past wants a moment of your attention. Give it one.",
-"reversed": "Not every sound in the night is a message."
-}
-},
-{
-"title": "File:Yoshitoshi Kuzunoha.jpg",
-"id": "gh-05",
-"name": "The Fox Mother",
-"suit": "spirits",
-"meaning": {
-"context": "A woman slips through a sliding door while a child reaches after her.",
-"keywordsUp": [
-"love",
-"secrets",
-"leaving"
-],
-"keywordsRev": [
-"abandonment",
-"hiding your nature"
-],
-"upright": "You can love fully and still have a self to return to.",
-"reversed": "A secret kept to protect someone may now be what hurts them."
-}
-},
-{
-"title": "File:Yoshitoshi Ogiku.jpg",
-"id": "gh-06",
-"name": "The Ghost by the Willow",
-"suit": "spirits",
-"meaning": {
-"context": "A faint figure stands among willow strands holding a cloth.",
-"keywordsUp": [
-"unfinished business",
-"patience",
-"truth"
-],
-"keywordsRev": [
-"being haunted",
-"repeating the count"
-],
-"upright": "Something wants to be acknowledged. Say what happened.",
-"reversed": "You keep counting it over. The number will not change."
-}
-},
-{
-"title": "File:Yoshitoshi Sagi-musume.jpg",
-"id": "gh-07",
-"name": "The Heron Maiden",
-"suit": "spirits",
-"meaning": {
-"context": "A figure in white stands under an umbrella as a heron flies close.",
-"keywordsUp": [
-"purity",
-"performance",
-"gentleness"
-],
-"keywordsRev": [
-"fragility",
-"role-playing"
-],
-"upright": "Move lightly and with care. Gentleness is a skill.",
-"reversed": "The part you play is beautiful and tiring. Set it down for a while."
-}
-},
-{
-"title": "File:Yoshitoshi Sogi.jpg",
-"id": "gh-08",
-"name": "The Visitor at the Screen",
-"suit": "spirits",
-"meaning": {
-"context": "An old man bends over among autumn flowers as a shape waits beyond.",
-"keywordsUp": [
-"age",
-"acceptance",
-"humility"
-],
-"keywordsRev": [
-"dread",
-"avoidance"
-],
-"upright": "Some things arrive in their own time. You can greet them calmly.",
-"reversed": "Fear of the ending is taking space from today."
-}
-},
-{
-"title": "File:Yoshitoshi The Ghost of Taira no Tomomori.jpg",
-"id": "gh-09",
-"name": "The Ghost on the Waves",
-"suit": "spirits",
-"meaning": {
-"context": "A pale warrior rises with a long staff amid breaking surf.",
-"keywordsUp": [
-"legacy",
-"loyalty",
-"rough seas"
-],
-"keywordsRev": [
-"old battles",
-"refusing defeat"
-],
-"upright": "Honor what was fought for, then steer your own boat.",
-"reversed": "That war is over. You can stop fighting it."
-}
-},
-{
-"title": "File:The Wicked Thoughts of the Priest Raigo of Miidera Transform Him into a Rat LACMA M.84.31.124.jpg",
-"id": "gh-10",
-"name": "The Rat Priest",
-"suit": "restless",
-"meaning": {
-"context": "A priest hunches over torn scrolls while rats swarm at his feet.",
-"keywordsUp": [
-"grievance",
-"obsession",
-"warning"
-],
-"keywordsRev": [
-"resentment",
-"gnawing thoughts"
-],
-"upright": "Notice what the grudge is eating before it eats more.",
-"reversed": "The wrong done to you was real. Feeding it is now the harm."
-}
-},
-{
-"title": "File:Yoshitoshi Botan Doro.jpg",
-"id": "gh-11",
-"name": "The Lantern Ghost",
-"suit": "restless",
-"meaning": {
-"context": "Two faint women walk the night with a peony lantern.",
-"keywordsUp": [
-"attraction",
-"return",
-"caution"
-],
-"keywordsRev": [
-"infatuation",
-"losing yourself"
-],
-"upright": "What calls you back is lovely. Ask what it costs.",
-"reversed": "You are following a memory that cannot walk beside you."
-}
-},
-{
-"title": "File:Yoshitoshi Encountering a Demon.jpg",
-"id": "gh-12",
-"name": "The River Crossing",
-"suit": "restless",
-"meaning": {
-"context": "A man wades by moonlight carrying a figure hidden under a robe.",
-"keywordsUp": [
-"trust",
-"burden",
-"discernment"
-],
-"keywordsRev": [
-"being fooled",
-"carrying too much"
-],
-"upright": "Help, and keep your eyes open while you do.",
-"reversed": "Look at what you have agreed to carry. It may not be what you thought."
-}
-},
-{
-"title": "File:Yoshitoshi Kiyohime.jpg",
-"id": "gh-13",
-"name": "Into the River",
-"suit": "restless",
-"meaning": {
-"context": "A woman with long wet hair rises from the water in bright layered robes.",
-"keywordsUp": [
-"passion",
-"transformation",
-"intensity"
-],
-"keywordsRev": [
-"obsession",
-"jealousy",
-"being consumed"
-],
-"upright": "This feeling is powerful enough to change your shape. Choose the shape.",
-"reversed": "Wanting has turned into hunting. Come back to shore."
-}
-},
-{
-"title": "File:Yoshitoshi Minamoto no Yoshihira.jpg",
-"id": "gh-14",
-"name": "The Waterfall Thunder",
-"suit": "restless",
-"meaning": {
-"context": "An armored spirit descends inside a great dark swirl.",
-"keywordsUp": [
-"reckoning",
-"force",
-"justice"
-],
-"keywordsRev": [
-"vengeance",
-"rage"
-],
-"upright": "What was left unsettled is arriving. Meet it honestly.",
-"reversed": "Getting even will not get you back what was lost."
-}
-},
-{
-"title": "File:Yoshitoshi Skulls at Furuhara.jpg",
-"id": "gh-15",
-"name": "The Eyes in the Garden",
-"suit": "restless",
-"meaning": {
-"context": "An old lord stares as dim shapes and great eyes gather outside.",
-"keywordsUp": [
-"conscience",
-"consequence",
-"facing it"
-],
-"keywordsRev": [
-"paranoia",
-"guilt",
-"denial"
-],
-"upright": "Look back steadily at what looks at you. It may shrink.",
-"reversed": "What you will not face is taking up the whole window."
-}
-},
-{
-"title": "File:Yoshitoshi The Death Stone of Nasu Moor.jpg",
-"id": "gh-16",
-"name": "The Killing Stone",
-"suit": "restless",
-"meaning": {
-"context": "A woman in green robes sits among grasses under a pink moon.",
-"keywordsUp": [
-"allure",
-"hidden danger",
-"discretion"
-],
-"keywordsRev": [
-"manipulation",
-"toxic charm"
-],
-"upright": "Charm is real. So is what sits underneath. Notice both.",
-"reversed": "Something you find beautiful is not good for you to touch."
-}
-},
-{
-"title": "File:Yoshitoshi The Flying Demon.jpg",
-"id": "gh-17",
-"name": "The Arm Reclaimed",
-"suit": "restless",
-"meaning": {
-"context": "An old woman flies off clutching what was taken from her.",
-"keywordsUp": [
-"reclaiming",
-"cunning",
-"resolve"
-],
-"keywordsRev": [
-"trickery",
-"grabbing back"
-],
-"upright": "Take back what is yours, and be clear about why.",
-"reversed": "Watch who is at the door with a friendly story."
-}
-},
-{
-"title": "File:Yoshitoshi The Ghost of Seigen.jpg",
-"id": "gh-18",
-"name": "The Shade of Seigen",
-"suit": "restless",
-"meaning": {
-"context": "A pale shape forms in the smoke behind a startled young woman.",
-"keywordsUp": [
-"old attachment",
-"boundaries"
-],
-"keywordsRev": [
-"fixation",
-"unwanted return"
-],
-"upright": "You may close the door on someone who will not let go.",
-"reversed": "An old longing is still rearranging your rooms. Air it out."
-}
-},
-{
-"title": "File:Yoshitoshi Demon in the Night Palace.jpg",
-"id": "gh-19",
-"name": "The Minister Stands Firm",
-"suit": "courage",
-"meaning": {
-"context": "A stern official faces down a demon in the palace at night.",
-"keywordsUp": [
-"composure",
-"authority",
-"duty"
-],
-"keywordsRev": [
-"stubbornness",
-"bluster"
-],
-"upright": "Calm is its own strength. Do not give the fright your voice.",
-"reversed": "Refusing to flinch is not the same as dealing with it."
-}
-},
-{
-"title": "File:Yoshitoshi Driving away the Demons.jpg",
-"id": "gh-20",
-"name": "The Demons Turned Away",
-"suit": "courage",
-"meaning": {
-"context": "An old warrior looks down as small red spirits tumble off.",
-"keywordsUp": [
-"protection",
-"health",
-"resolve"
-],
-"keywordsRev": [
-"neglect",
-"false security"
-],
-"upright": "Guard your house and your body. The small things will leave.",
-"reversed": "A nuisance you laughed off has not actually gone."
-}
-},
-{
-"title": "File:Yoshitoshi Fujiwara no Hidesato.jpg",
-"id": "gh-21",
-"name": "The Archer at the Palace",
-"suit": "courage",
-"meaning": {
-"context": "A nobleman readies his bow while others crouch behind him.",
-"keywordsUp": [
-"readiness",
-"aim",
-"service"
-],
-"keywordsRev": [
-"tension",
-"overreaction"
-],
-"upright": "Prepare before the moment, so you only need one shot.",
-"reversed": "The bow has been drawn so long your arms are shaking."
-}
-},
-{
-"title": "File:Yoshitoshi Hurling a Demon King.jpg",
-"id": "gh-22",
-"name": "The Demon King Thrown",
-"suit": "courage",
-"meaning": {
-"context": "A warrior wrestles a huge spirit in a burst of color and butterflies.",
-"keywordsUp": [
-"boldness",
-"breakthrough",
-"vigor"
-],
-"keywordsRev": [
-"bravado",
-"struggle for its own sake"
-],
-"upright": "Take hold of it. It is less solid than it looks.",
-"reversed": "You may be enjoying the fight more than the outcome."
-}
-},
-{
-"title": "File:Yoshitoshi Killing of a Nue.jpg",
-"id": "gh-23",
-"name": "The Night Beast",
-"suit": "courage",
-"meaning": {
-"context": "A warrior pins a strange beast that came down in a black cloud.",
-"keywordsUp": [
-"facing fear",
-"precision",
-"relief"
-],
-"keywordsRev": [
-"lashing out",
-"scapegoats"
-],
-"upright": "Name the thing that has been troubling the house and deal with it.",
-"reversed": "Be sure it is the culprit before you strike."
-}
-},
-{
-"title": "File:Yoshitoshi Shoki.jpg",
-"id": "gh-24",
-"name": "The Demon Queller",
-"suit": "courage",
-"meaning": {
-"context": "A bearded guardian holds his sword over a small cowering devil.",
-"keywordsUp": [
-"guardianship",
-"order",
-"clearing out"
-],
-"keywordsRev": [
-"harshness",
-"policing others"
-],
-"upright": "Be the one who keeps the door. Decide what does not come in.",
-"reversed": "Your watchfulness has started to frighten the household too."
-}
-},
-{
-"title": "File:Yoshitoshi The Demon of Mount Togakushi.jpg",
-"id": "gh-25",
-"name": "The Maple Viewing",
-"suit": "courage",
-"meaning": {
-"context": "A warrior dozes over his cup while a lady stands behind him.",
-"keywordsUp": [
-"awareness",
-"restraint",
-"waking up"
-],
-"keywordsRev": [
-"intoxication",
-"being lulled"
-],
-"upright": "Enjoy the party and keep one eye open.",
-"reversed": "You have been lulled. Wake up and check who is in the room."
-}
-},
-{
-"title": "File:Yoshitoshi The Great Carp.jpg",
-"id": "gh-26",
-"name": "The Boy and the Great Carp",
-"suit": "courage",
-"meaning": {
-"context": "A youth leans from a rock over a huge fish in swirling water.",
-"keywordsUp": [
-"daring",
-"patience",
-"a big goal"
-],
-"keywordsRev": [
-"impulsiveness",
-"out of your depth"
-],
-"upright": "Watch closely and wait for your moment. It is a big one.",
-"reversed": "Jumping in now would be for show."
-}
-},
-{
-"title": "File:Yoshitoshi Apparition in a Cave.jpg",
-"id": "gh-27",
-"name": "The Night Storm",
-"suit": "wonders",
-"meaning": {
-"context": "A traveler grips a staff as dark waves and a pale light whirl around.",
-"keywordsUp": [
-"turbulence",
-"courage",
-"focus"
-],
-"keywordsRev": [
-"recklessness",
-"losing bearings"
-],
-"upright": "Hold on to the one thing that steadies you and move through.",
-"reversed": "You keep heading into weather you could wait out."
-}
-},
-{
-"title": "File:Yoshitoshi Bunbuku Chagama.jpg",
-"id": "gh-28",
-"name": "The Teakettle Sleeper",
-"suit": "wonders",
-"meaning": {
-"context": "A priest dozes over his desk, and he has the face of a badger.",
-"keywordsUp": [
-"hidden nature",
-"humor",
-"ease"
-],
-"keywordsRev": [
-"deception",
-"masks",
-"laziness"
-],
-"upright": "Let your odd side show. It does good work.",
-"reversed": "Someone, maybe you, is not quite who the robes suggest."
-}
-},
-{
-"title": "File:Yoshitoshi Kobayakawa Takakage.jpg",
-"id": "gh-29",
-"name": "The Meeting with the Tengu",
-"suit": "wonders",
-"meaning": {
-"context": "A warrior in a court robe faces a long-nosed mountain spirit.",
-"keywordsUp": [
-"debate",
-"confidence",
-"respect"
-],
-"keywordsRev": [
-"pride",
-"showing off"
-],
-"upright": "Meet a challenge of wits without bowing or boasting.",
-"reversed": "Winning the exchange may cost you an ally."
-}
-},
-{
-"title": "File:Yoshitoshi Takeda Shingen.jpg",
-"id": "gh-30",
-"name": "The Tumbling Night",
-"suit": "wonders",
-"meaning": {
-"context": "A boy and a wild creature tumble together in a tangle of red.",
-"keywordsUp": [
-"energy",
-"youth",
-"surprise"
-],
-"keywordsRev": [
-"chaos",
-"rough handling"
-],
-"upright": "Get into it. You will learn by grappling.",
-"reversed": "Everything is upside down. Stop before you flail harder."
-}
-},
-{
-"title": "File:Yoshitoshi The Enlightenment.jpg",
-"id": "gh-31",
-"name": "The Courtesan’s Awakening",
-"suit": "wonders",
-"meaning": {
-"context": "A woman in splendid robes sits calmly while skeletons rise behind her.",
-"keywordsUp": [
-"insight",
-"mortality",
-"clarity"
-],
-"keywordsRev": [
-"emptiness",
-"detachment"
-],
-"upright": "Seeing how brief it all is can make you kinder and freer.",
-"reversed": "Looking past everything is not the same as understanding it."
-}
-},
-{
-"title": "File:Yoshitoshi The Foxfires.jpg",
-"id": "gh-32",
-"name": "The Foxfire Dance",
-"suit": "wonders",
-"meaning": {
-"context": "A figure in bright robes moves among floating flames.",
-"keywordsUp": [
-"inspiration",
-"daring",
-"enchantment"
-],
-"keywordsRev": [
-"glamour",
-"wild goose chase"
-],
-"upright": "Follow the spark. It knows a way across.",
-"reversed": "Not every light leads somewhere."
-}
-},
-{
-"title": "File:Yoshitoshi The Ground Spider.jpg",
-"id": "gh-33",
-"name": "The Spider Under the Sheet",
-"suit": "wonders",
-"meaning": {
-"context": "A sick warrior turns as a great-eyed creature lifts a white cloth.",
-"keywordsUp": [
-"exposure",
-"vigilance",
-"recovery"
-],
-"keywordsRev": [
-"illness",
-"creeping trouble"
-],
-"upright": "What has been draining you can now be seen. Act on it.",
-"reversed": "Something is taking advantage while you are low. Ask for help."
-}
-},
-{
-"title": "File:Yoshitoshi The Heavy Basket.jpg",
-"id": "gh-34",
-"name": "The Heavy Basket",
-"suit": "wonders",
-"meaning": {
-"context": "Goblins burst from an opened box over a startled old woman.",
-"keywordsUp": [
-"consequences",
-"surprise",
-"modesty"
-],
-"keywordsRev": [
-"greed",
-"choosing the big one"
-],
-"upright": "Choose what you can carry. It is usually enough.",
-"reversed": "The larger prize came with more than you wanted."
-}
-}
+ {
+  "title": "File:36 GHOST.jpg",
+  "id": "gh-01",
+  "name": "The Poet and the Sparrows",
+  "suit": "spirits",
+  "meaning": {
+   "context": "Fujiwara no Sanekata, a court poet of tenth-century Japan, quarreled at court and was sent to govern the far north. Lonely there, he envied the sparrows their freedom, and in the telling he became one. Yoshitoshi shows him on the ground, watching them fly.",
+   "keywordsUp": [
+    "longing",
+    "poetry",
+    "memory"
+   ],
+   "keywordsRev": [
+    "regret",
+    "clinging",
+    "self-pity"
+   ],
+   "upright": "Missing something can be turned into something made. Make it.",
+   "reversed": "You are living inside the old ache instead of beside it."
+  }
+ },
+ {
+  "title": "File:Botaro's Nurse Otsuji Prays to the God of Kompira for His Success LACMA M.84.31.112.jpg",
+  "id": "gh-02",
+  "name": "The Prayer in the Falls",
+  "suit": "spirits",
+  "meaning": {
+   "context": "A boy's fencing-master father has been killed, and enemies may come for the child next. His nurse Otsuji stands under a freezing waterfall, an old Japanese form of hard prayer, and calls on Konpira, a protector deity, offering herself on the boy's behalf.",
+   "keywordsUp": [
+    "devotion",
+    "endurance",
+    "cleansing"
+   ],
+   "keywordsRev": [
+    "self-denial",
+    "extremes",
+    "martyrdom"
+   ],
+   "upright": "Stay with what you have vowed to do. Let it wash the rest away.",
+   "reversed": "Devotion does not require you to freeze. Come out and get warm."
+  }
+ },
+ {
+  "title": "File:NDL-DC 1309667 Tsukioka Yoshitoshi 小町桜の情 crd.jpg",
+  "id": "gh-03",
+  "name": "The Cherry Tree Spirit",
+  "suit": "spirits",
+  "meaning": {
+   "context": "The story comes from the kabuki theatre: a man sets out to fell a great cherry tree, and a beautiful courtesan appears to distract him. She is the tree's own spirit, and she turns on him. In Japan very old trees were often thought to hold a living presence.",
+   "keywordsUp": [
+    "beauty",
+    "passing time",
+    "grace"
+   ],
+   "keywordsRev": [
+    "fading",
+    "vanity",
+    "holding on"
+   ],
+   "upright": "Enjoy it while it is here. Its passing is part of it.",
+   "reversed": "You are trying to keep a season that has already turned."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Ariwara Narihira.jpg",
+  "id": "gh-04",
+  "name": "The Voice in the Reeds",
+  "suit": "spirits",
+  "meaning": {
+   "context": "The poet Narihira, a famous lover of the ninth century, lodges one night where the poet Ono no Komachi is said to have died. He hears the wind and imagines her skull with grass growing through it, and answers with a poem. Beauty fades; the verse remains.",
+   "keywordsUp": [
+    "listening",
+    "remembrance",
+    "quiet"
+   ],
+   "keywordsRev": [
+    "loneliness",
+    "brooding",
+    "imagining"
+   ],
+   "upright": "Something from the past wants a moment of your attention. Give it one.",
+   "reversed": "Not every sound in the night is a message."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Kuzunoha.jpg",
+  "id": "gh-05",
+  "name": "The Fox Mother",
+  "suit": "spirits",
+  "meaning": {
+   "context": "A man saves a fox, and later marries a woman named Kuzunoha, who is that fox. Their son catches her true shape in her shadow on the screen, and she has to leave him. Foxes in Japanese lore are clever shapeshifters and servants of Inari, the rice deity.",
+   "keywordsUp": [
+    "love",
+    "secrets",
+    "leaving"
+   ],
+   "keywordsRev": [
+    "abandonment",
+    "hiding your nature"
+   ],
+   "upright": "You can love fully and still have a self to return to.",
+   "reversed": "A secret kept to protect someone may now be what hurts them."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Ogiku.jpg",
+  "id": "gh-06",
+  "name": "The Ghost by the Willow",
+  "suit": "spirits",
+  "meaning": {
+   "context": "Okiku, a maid, turns down her master's advances, so he hides one of ten precious plates and blames her. She dies at the well, and at night her voice counts to nine and breaks off. It is one of Japan's best known ghost stories.",
+   "keywordsUp": [
+    "unfinished business",
+    "patience",
+    "truth"
+   ],
+   "keywordsRev": [
+    "being haunted",
+    "repeating the count"
+   ],
+   "upright": "Something wants to be acknowledged. Say what happened.",
+   "reversed": "You keep counting it over. The number will not change."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Sagi-musume.jpg",
+  "id": "gh-07",
+  "name": "The Heron Maiden",
+  "suit": "spirits",
+  "meaning": {
+   "context": "The Heron Maiden is a much loved kabuki dance: a white heron takes the form of a young woman because she has fallen in love with a man. Her joy turns to suffering, and she fades in the falling snow.",
+   "keywordsUp": [
+    "purity",
+    "performance",
+    "gentleness"
+   ],
+   "keywordsRev": [
+    "fragility",
+    "role-playing"
+   ],
+   "upright": "Move lightly and with care. Gentleness is a skill.",
+   "reversed": "The part you play is beautiful and tiring. Set it down for a while."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Sogi.jpg",
+  "id": "gh-08",
+  "name": "The Visitor at the Screen",
+  "suit": "spirits",
+  "meaning": {
+   "context": "Sogi, a travelling master of linked verse, a poetry game in which one poet answers another, shelters in a ruin. Two ghosts are quarreling over an unfinished line. He supplies the answer at once, and they leave, a little put out.",
+   "keywordsUp": [
+    "age",
+    "acceptance",
+    "humility"
+   ],
+   "keywordsRev": [
+    "dread",
+    "avoidance"
+   ],
+   "upright": "Some things arrive in their own time. You can greet them calmly.",
+   "reversed": "Fear of the ending is taking space from today."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Ghost of Taira no Tomomori.jpg",
+  "id": "gh-09",
+  "name": "The Ghost on the Waves",
+  "suit": "spirits",
+  "meaning": {
+   "context": "Taira no Tomomori went down with an anchor when his clan lost the great sea battle against the Minamoto in 1185. In legend and theatre he rises from the storm waves off Daimotsu Bay to meet the victors' fleet again.",
+   "keywordsUp": [
+    "legacy",
+    "loyalty",
+    "rough seas"
+   ],
+   "keywordsRev": [
+    "old battles",
+    "refusing defeat"
+   ],
+   "upright": "Honor what was fought for, then steer your own boat.",
+   "reversed": "That war is over. You can stop fighting it."
+  }
+ },
+ {
+  "title": "File:The Wicked Thoughts of the Priest Raigo of Miidera Transform Him into a Rat LACMA M.84.31.124.jpg",
+  "id": "gh-10",
+  "name": "The Rat Priest",
+  "suit": "restless",
+  "meaning": {
+   "context": "The priest Raigo prayed for the emperor to have an heir and was promised a reward. When the reward, an ordination platform for his temple, was refused, he starved himself in fury. His grudge became a swarm of rats that gnawed the sacred scrolls.",
+   "keywordsUp": [
+    "grievance",
+    "obsession",
+    "warning"
+   ],
+   "keywordsRev": [
+    "resentment",
+    "gnawing thoughts"
+   ],
+   "upright": "Notice what the grudge is eating before it eats more.",
+   "reversed": "The wrong done to you was real. Feeding it is now the harm."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Botan Doro.jpg",
+  "id": "gh-11",
+  "name": "The Lantern Ghost",
+  "suit": "restless",
+  "meaning": {
+   "context": "In The Peony Lantern, a young man is visited each night by a lovely woman whose maid lights the way with a flower-painted lantern. A neighbor peeks in and sees him holding a skeleton. The tale came from China and became a Japanese favorite.",
+   "keywordsUp": [
+    "attraction",
+    "return",
+    "caution"
+   ],
+   "keywordsRev": [
+    "infatuation",
+    "losing yourself"
+   ],
+   "upright": "What calls you back is lovely. Ask what it costs.",
+   "reversed": "You are following a memory that cannot walk beside you."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Encountering a Demon.jpg",
+  "id": "gh-12",
+  "name": "The River Crossing",
+  "suit": "restless",
+  "meaning": {
+   "context": "Omori Hikoshichi, a fourteenth-century samurai, offers to carry a young woman across a stream. Halfway over, the moonlit water shows her reflection with horns. He acts before she can strike.",
+   "keywordsUp": [
+    "trust",
+    "burden",
+    "discernment"
+   ],
+   "keywordsRev": [
+    "being fooled",
+    "carrying too much"
+   ],
+   "upright": "Help, and keep your eyes open while you do.",
+   "reversed": "Look at what you have agreed to carry. It may not be what you thought."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Kiyohime.jpg",
+  "id": "gh-13",
+  "name": "Into the River",
+  "suit": "restless",
+  "meaning": {
+   "context": "Kiyohime loves a travelling monk, Anchin, who flees rather than keep his word to return. Her anger turns her into a serpent that swims the Hidaka River after him and coils around the temple bell where he hides. The story lives on in Noh and kabuki.",
+   "keywordsUp": [
+    "passion",
+    "transformation",
+    "intensity"
+   ],
+   "keywordsRev": [
+    "obsession",
+    "jealousy",
+    "being consumed"
+   ],
+   "upright": "This feeling is powerful enough to change your shape. Choose the shape.",
+   "reversed": "Wanting has turned into hunting. Come back to shore."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Minamoto no Yoshihira.jpg",
+  "id": "gh-14",
+  "name": "The Waterfall Thunder",
+  "suit": "restless",
+  "meaning": {
+   "context": "The young warrior Minamoto no Yoshihira was captured and executed by Namba's side. In the legend he promises to return as thunder, and does, striking Namba down beside the Nunobiki waterfall. Japan has long told of angry spirits who ride the storm.",
+   "keywordsUp": [
+    "reckoning",
+    "force",
+    "justice"
+   ],
+   "keywordsRev": [
+    "vengeance",
+    "rage"
+   ],
+   "upright": "What was left unsettled is arriving. Meet it honestly.",
+   "reversed": "Getting even will not get you back what was lost."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Skulls at Furuhara.jpg",
+  "id": "gh-15",
+  "name": "The Eyes in the Garden",
+  "suit": "restless",
+  "meaning": {
+   "context": "Taira no Kiyomori rose to rule the court by force. The old war tale, the Heike, says that at his new capital of Fukuhara he looked into his garden and saw skulls heaping up. He stared them down until they vanished.",
+   "keywordsUp": [
+    "conscience",
+    "consequence",
+    "facing it"
+   ],
+   "keywordsRev": [
+    "paranoia",
+    "guilt",
+    "denial"
+   ],
+   "upright": "Look back steadily at what looks at you. It may shrink.",
+   "reversed": "What you will not face is taking up the whole window."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Death Stone of Nasu Moor.jpg",
+  "id": "gh-16",
+  "name": "The Killing Stone",
+  "suit": "restless",
+  "meaning": {
+   "context": "Tamamo-no-Mae, a brilliant favorite at court, was exposed as a nine-tailed fox and fled. When hunted down she became the Killing Stone, deadly to touch, until a Buddhist priest calmed her spirit. A real rock at Nasu carries the name.",
+   "keywordsUp": [
+    "allure",
+    "hidden danger",
+    "discretion"
+   ],
+   "keywordsRev": [
+    "manipulation",
+    "toxic charm"
+   ],
+   "upright": "Charm is real. So is what sits underneath. Notice both.",
+   "reversed": "Something you find beautiful is not good for you to touch."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Flying Demon.jpg",
+  "id": "gh-17",
+  "name": "The Arm Reclaimed",
+  "suit": "restless",
+  "meaning": {
+   "context": "A warrior cuts off a demon's arm at the Rashomon gate in Kyoto and locks it away. An old woman who seems to be his aunt begs to see it. It is the demon herself, and she snatches it up and flies off.",
+   "keywordsUp": [
+    "reclaiming",
+    "cunning",
+    "resolve"
+   ],
+   "keywordsRev": [
+    "trickery",
+    "grabbing back"
+   ],
+   "upright": "Take back what is yours, and be clear about why.",
+   "reversed": "Watch who is at the door with a friendly story."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Ghost of Seigen.jpg",
+  "id": "gh-18",
+  "name": "The Shade of Seigen",
+  "suit": "restless",
+  "meaning": {
+   "context": "The monk Seigen forsakes his vows for love of Princess Sakura. After his death he cannot let go, and his ghost rises in the smoke beside her. Kabuki audiences knew him as a warning about longing that turns into haunting.",
+   "keywordsUp": [
+    "old attachment",
+    "boundaries"
+   ],
+   "keywordsRev": [
+    "fixation",
+    "unwanted return"
+   ],
+   "upright": "You may close the door on someone who will not let go.",
+   "reversed": "An old longing is still rearranging your rooms. Air it out."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Demon in the Night Palace.jpg",
+  "id": "gh-19",
+  "name": "The Minister Stands Firm",
+  "suit": "courage",
+  "meaning": {
+   "context": "A demon comes by night into the imperial palace to frighten a nobleman named Sadanobu. He puts a hand to his sword and faces it without flinching, and it withdraws. Court tales prized exactly this kind of composure.",
+   "keywordsUp": [
+    "composure",
+    "authority",
+    "duty"
+   ],
+   "keywordsRev": [
+    "stubbornness",
+    "bluster"
+   ],
+   "upright": "Calm is its own strength. Do not give the fright your voice.",
+   "reversed": "Refusing to flinch is not the same as dealing with it."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Driving away the Demons.jpg",
+  "id": "gh-20",
+  "name": "The Demons Turned Away",
+  "suit": "courage",
+  "meaning": {
+   "context": "Smallpox was once pictured in Japan as a spirit that could be driven off. Tametomo, a giant of an archer from the twelfth century, was said to be so fierce that the disease demons fled his island, and pictures of him were kept as protection.",
+   "keywordsUp": [
+    "protection",
+    "health",
+    "resolve"
+   ],
+   "keywordsRev": [
+    "neglect",
+    "false security"
+   ],
+   "upright": "Guard your house and your body. The small things will leave.",
+   "reversed": "A nuisance you laughed off has not actually gone."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Fujiwara no Hidesato.jpg",
+  "id": "gh-21",
+  "name": "The Archer at the Palace",
+  "suit": "courage",
+  "meaning": {
+   "context": "Hidesato walks calmly past a dragon lying across a bridge. It is the Dragon King testing for courage, who then asks him to kill a giant centipede that is preying on his family. Hidesato's arrow finds its eye.",
+   "keywordsUp": [
+    "readiness",
+    "aim",
+    "service"
+   ],
+   "keywordsRev": [
+    "tension",
+    "overreaction"
+   ],
+   "upright": "Prepare before the moment, so you only need one shot.",
+   "reversed": "The bow has been drawn so long your arms are shaking."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Hurling a Demon King.jpg",
+  "id": "gh-22",
+  "name": "The Demon King Thrown",
+  "suit": "courage",
+  "meaning": {
+   "context": "Toki Motosada goes to see why an old temple on Mount Inohana is haunted and finds it full of spirits making a racket. He seizes the biggest and throws it down, and the rest scatter while a statue of the Buddha looks on.",
+   "keywordsUp": [
+    "boldness",
+    "breakthrough",
+    "vigor"
+   ],
+   "keywordsRev": [
+    "bravado",
+    "struggle for its own sake"
+   ],
+   "upright": "Take hold of it. It is less solid than it looks.",
+   "reversed": "You may be enjoying the fight more than the outcome."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Killing of a Nue.jpg",
+  "id": "gh-23",
+  "name": "The Night Beast",
+  "suit": "courage",
+  "meaning": {
+   "context": "A nue is a beast stitched from others, with a monkey's head, a tiger's legs and a snake for a tail. When one troubled the emperor's nights, an archer brought it down and his retainer Ii no Hayata finished it, a scene told in The Tale of the Heike.",
+   "keywordsUp": [
+    "facing fear",
+    "precision",
+    "relief"
+   ],
+   "keywordsRev": [
+    "lashing out",
+    "scapegoats"
+   ],
+   "upright": "Name the thing that has been troubling the house and deal with it.",
+   "reversed": "Be sure it is the culprit before you strike."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Shoki.jpg",
+  "id": "gh-24",
+  "name": "The Demon Queller",
+  "suit": "courage",
+  "meaning": {
+   "context": "Shoki began in China: an emperor lay feverish and dreamed that a bearded scholar's ghost seized the demon plaguing him. He woke well. Japanese families came to hang Shoki's picture to guard the house, especially around Boys' Day.",
+   "keywordsUp": [
+    "guardianship",
+    "order",
+    "clearing out"
+   ],
+   "keywordsRev": [
+    "harshness",
+    "policing others"
+   ],
+   "upright": "Be the one who keeps the door. Decide what does not come in.",
+   "reversed": "Your watchfulness has started to frighten the household too."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Demon of Mount Togakushi.jpg",
+  "id": "gh-25",
+  "name": "The Maple Viewing",
+  "suit": "courage",
+  "meaning": {
+   "context": "The warrior Taira no Koremochi meets a lovely party viewing autumn leaves and drifts asleep over their wine. In a reflection he glimpses what his hostess really is, a demon, and wakes to fight. Noh theatre tells it as Momijigari, maple hunting.",
+   "keywordsUp": [
+    "awareness",
+    "restraint",
+    "waking up"
+   ],
+   "keywordsRev": [
+    "intoxication",
+    "being lulled"
+   ],
+   "upright": "Enjoy the party and keep one eye open.",
+   "reversed": "You have been lulled. Wake up and check who is in the room."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Great Carp.jpg",
+  "id": "gh-26",
+  "name": "The Boy and the Great Carp",
+  "suit": "courage",
+  "meaning": {
+   "context": "A boy called Oniwaka, who would grow up to be the famous warrior monk Benkei, waits by a pool for the giant carp that took his mother. He goes in with a blade. The tale celebrates nerve long before strength.",
+   "keywordsUp": [
+    "daring",
+    "patience",
+    "a big goal"
+   ],
+   "keywordsRev": [
+    "impulsiveness",
+    "out of your depth"
+   ],
+   "upright": "Watch closely and wait for your moment. It is a big one.",
+   "reversed": "Jumping in now would be for show."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Apparition in a Cave.jpg",
+  "id": "gh-27",
+  "name": "The Night Storm",
+  "suit": "wonders",
+  "meaning": {
+   "context": "Nitta Tadatsune is sent to explore a deep cave on Mount Fuji. In the dark he meets a divine presence that few were meant to see. Fuji's caves were holy places, and pilgrims still crawl through them as a kind of rebirth.",
+   "keywordsUp": [
+    "turbulence",
+    "courage",
+    "focus"
+   ],
+   "keywordsRev": [
+    "recklessness",
+    "losing bearings"
+   ],
+   "upright": "Hold on to the one thing that steadies you and move through.",
+   "reversed": "You keep heading into weather you could wait out."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Bunbuku Chagama.jpg",
+  "id": "gh-28",
+  "name": "The Teakettle Sleeper",
+  "suit": "wonders",
+  "meaning": {
+   "context": "A kind man rescues a tanuki, the trickster raccoon dog of Japanese folklore, and it repays him by becoming a tea kettle sold to a temple. Heated on the fire, it cannot keep up the act. Morin-ji temple still tells the tale.",
+   "keywordsUp": [
+    "hidden nature",
+    "humor",
+    "ease"
+   ],
+   "keywordsRev": [
+    "deception",
+    "masks",
+    "laziness"
+   ],
+   "upright": "Let your odd side show. It does good work.",
+   "reversed": "Someone, maybe you, is not quite who the robes suggest."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Kobayakawa Takakage.jpg",
+  "id": "gh-29",
+  "name": "The Meeting with the Tengu",
+  "suit": "wonders",
+  "meaning": {
+   "context": "Kobayakawa Takakage, a sixteenth-century general, meets a tengu of Mount Hiko and holds his ground in talk. Tengu are mountain spirits, part bird, proud and clever, who test people who think they know it all.",
+   "keywordsUp": [
+    "debate",
+    "confidence",
+    "respect"
+   ],
+   "keywordsRev": [
+    "pride",
+    "showing off"
+   ],
+   "upright": "Meet a challenge of wits without bowing or boasting.",
+   "reversed": "Winning the exchange may cost you an ally."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi Takeda Shingen.jpg",
+  "id": "gh-30",
+  "name": "The Tumbling Night",
+  "suit": "wonders",
+  "meaning": {
+   "context": "The story is told of young Takeda Shingen, later a great warlord: his horse begins behaving strangely under the moon. Seeing that an old badger spirit is behind it, he strikes at the right mark and the trick collapses.",
+   "keywordsUp": [
+    "energy",
+    "youth",
+    "surprise"
+   ],
+   "keywordsRev": [
+    "chaos",
+    "rough handling"
+   ],
+   "upright": "Get into it. You will learn by grappling.",
+   "reversed": "Everything is upside down. Stop before you flail harder."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Enlightenment.jpg",
+  "id": "gh-31",
+  "name": "The Courtesan’s Awakening",
+  "suit": "wonders",
+  "meaning": {
+   "context": "Jigoku-dayu, the Hell Courtesan, wore robes painted with scenes of the underworld. The sharp-tongued Zen monk Ikkyu became her teacher, and she came to see the beauty around her as passing. The skeletons make the lesson plain.",
+   "keywordsUp": [
+    "insight",
+    "mortality",
+    "clarity"
+   ],
+   "keywordsRev": [
+    "emptiness",
+    "detachment"
+   ],
+   "upright": "Seeing how brief it all is can make you kinder and freer.",
+   "reversed": "Looking past everything is not the same as understanding it."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Foxfires.jpg",
+  "id": "gh-32",
+  "name": "The Foxfire Dance",
+  "suit": "wonders",
+  "meaning": {
+   "context": "In a kabuki and puppet play, Princess Yaegaki learns that the man she loves is walking into an ambush. She takes up a sacred helmet, and fox spirits guide her across a frozen lake, their ghostly fires dancing around her.",
+   "keywordsUp": [
+    "inspiration",
+    "daring",
+    "enchantment"
+   ],
+   "keywordsRev": [
+    "glamour",
+    "wild goose chase"
+   ],
+   "upright": "Follow the spark. It knows a way across.",
+   "reversed": "Not every light leads somewhere."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Ground Spider.jpg",
+  "id": "gh-33",
+  "name": "The Spider Under the Sheet",
+  "suit": "wonders",
+  "meaning": {
+   "context": "The warrior Raiko lies ill when a strange monk creeps to his bedside throwing threads. It is the Earth Spider in disguise. He wakes to the danger and slashes it, and his men follow the trail to its lair.",
+   "keywordsUp": [
+    "exposure",
+    "vigilance",
+    "recovery"
+   ],
+   "keywordsRev": [
+    "illness",
+    "creeping trouble"
+   ],
+   "upright": "What has been draining you can now be seen. Act on it.",
+   "reversed": "Something is taking advantage while you are low. Ask for help."
+  }
+ },
+ {
+  "title": "File:Yoshitoshi The Heavy Basket.jpg",
+  "id": "gh-34",
+  "name": "The Heavy Basket",
+  "suit": "wonders",
+  "meaning": {
+   "context": "In the tale of the tongue-cut sparrow, a kind old man chooses a small basket as a gift and finds treasure. His greedy neighbor, who had hurt the bird, grabs the heavy one. Out come monsters. The story is still read to children.",
+   "keywordsUp": [
+    "consequences",
+    "surprise",
+    "modesty"
+   ],
+   "keywordsRev": [
+    "greed",
+    "choosing the big one"
+   ],
+   "upright": "Choose what you can carry. It is usually enough.",
+   "reversed": "The larger prize came with more than you wanted."
+  }
+ }
 ]
