@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
+BACKS = {'beardsley-line': 'back-v1', 'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -284,6 +284,26 @@ def ghosts():
     return card(500, 740, ground, s, paper, over=over)
 
 
+def masks():
+    """Black, ivory and one scarlet: two candles and two half masks, turned end for end."""
+    ground, deep, ivory, red, gold = '#121013', '#000000', '#ece5d4', '#c33b25', '#cbb26f'
+    s = ''
+    for k in range(12):
+        x = 40 + k * 38
+        for y in (44, 706):
+            s += C(x, y, 4, ivory, 0, ivory)
+    for mx, my in ((1, 1), (-1, -1)):
+        def p(x, y):
+            return f'{250 + mx * x:.0f} {375 + my * y:.0f}'
+        s += path(f'M{p(-150, -200)} C{p(-90, -260)} {p(30, -240)} {p(0, -200)} C{p(-30, -240)} {p(-90, -150)} {p(-150, -200)} Z', ivory)
+        s += C(250 + mx * -100, 375 + my * -214, 13, ground, 0, ground) + C(250 + mx * -45, 375 + my * -214, 13, ground, 0, ground)
+        s += L(f'M{p(110, -300)} L{p(110, -100)}', ivory, 7)
+        s += path(f'M{p(110, -305)} C{p(84, -335)} {p(104, -350)} {p(110, -368)} C{p(122, -345)} {p(140, -330)} {p(110, -305)} Z', red)
+        s += L(f'M{p(0, -130)} C{p(200, -100)} {p(150, 40)} {p(40, 60)}', gold, 3)
+    over = C(250, 375, 92, red, 5, ivory) + C(250, 375, 66, 'none', 2, gold) + C(250, 375, 34, ground, 4, ivory)
+    return card(500, 750, ground, s, ivory, over=over)
+
+
 def whiplash():
     """Art nouveau halo with mirrored whiplash stems, the same top and bottom."""
     ground, deep, gold, sage, rose = '#2f3b33', '#222c26', '#cdb57a', '#8fa488', '#c98d78'
@@ -498,7 +518,7 @@ def biscia():
 
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
+    jobs = [('beardsley-line', masks()), ('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

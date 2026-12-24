@@ -281,6 +281,18 @@ export const DECK_CATALOG = [
     edgeColor: '#6b5530',
   },
   {
+    id: 'beardsley-line',
+    label: 'Beardsley’s Masquerade',
+    shortLabel: 'Beardsley',
+    subtitle: 'Aubrey Beardsley · 1890s · 40 works · oracle',
+    fullName: 'Beardsley’s Masquerade (Aubrey Beardsley)',
+    manifestUrl: `${DECKS_ROOT}beardsley-line/manifest.json`,
+    baseUrl: `${DECKS_ROOT}beardsley-line/`,
+    thumbUrl: `${DECKS_ROOT}beardsley-line/back-v1.webp`,
+    aspect: 500 / 750,
+    edgeColor: '#111111',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

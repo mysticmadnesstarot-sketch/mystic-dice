@@ -1,0 +1,724 @@
+[
+ {
+  "id": "be-01",
+  "title": "File:A Large Christmas Card, by Aubrey Beardsley.jpg",
+  "suit": "story",
+  "name": "The Christmas Card",
+  "meaning": {
+   "context": "Beardsley made this Madonna and child as a loose card for a magazine in the 1890s, wrapping her in a robe of flowers.",
+   "keywordsUp": [
+    "shelter",
+    "tenderness"
+   ],
+   "keywordsRev": [
+    "overprotection"
+   ],
+   "upright": "Hold what is new with care.",
+   "reversed": "It needs air as well as arms."
+  }
+ },
+ {
+  "id": "be-02",
+  "title": "File:P543, Idler magazine 1898--Aubrey Beardsley.png",
+  "suit": "story",
+  "name": "Merlin Takes Arthur",
+  "meaning": {
+   "context": "In the legend the infant Arthur is handed to Merlin and raised in secret. These borders come from Beardsley’s first big job, Le Morte Darthur.",
+   "keywordsUp": [
+    "safekeeping",
+    "destiny"
+   ],
+   "keywordsRev": [
+    "hidden origins"
+   ],
+   "upright": "Trust the plan to grow quietly.",
+   "reversed": "A secret kept too long weighs on someone."
+  }
+ },
+ {
+  "id": "be-03",
+  "title": "File:P538, Idler magazine 1898--Aubrey Beardsley.png",
+  "suit": "story",
+  "name": "The Vision at the Altar",
+  "meaning": {
+   "context": "Knights kneel before an angel in the Arthurian story of the quest for the Grail, the holy vessel.",
+   "keywordsUp": [
+    "devotion",
+    "quest"
+   ],
+   "keywordsRev": [
+    "distant ideals"
+   ],
+   "upright": "Kneel to what you truly serve.",
+   "reversed": "The search is avoiding the life at hand."
+  }
+ },
+ {
+  "id": "be-04",
+  "title": "File:Aubrey Beardsley, Tannhäuser, NGA 4600.jpg",
+  "suit": "story",
+  "name": "Tannhäuser",
+  "meaning": {
+   "context": "A German minstrel knight lives with Venus, then longs to return to the world. Wagner made his story into an opera.",
+   "keywordsUp": [
+    "turning back",
+    "longing"
+   ],
+   "keywordsRev": [
+    "divided heart"
+   ],
+   "upright": "Walk toward the life you want.",
+   "reversed": "You want both worlds at once."
+  }
+ },
+ {
+  "id": "be-05",
+  "title": "File:P545, Idler magazine 1898--Aubrey Beardsley.png",
+  "suit": "story",
+  "name": "Through the Thorns",
+  "meaning": {
+   "context": "A pale figure reaches across a tangle of briars under a black wood. Beardsley used solid black as boldly as line.",
+   "keywordsUp": [
+    "pushing through",
+    "urgency"
+   ],
+   "keywordsRev": [
+    "flailing"
+   ],
+   "upright": "Keep going, carefully.",
+   "reversed": "Stop and free one thorn at a time."
+  }
+ },
+ {
+  "id": "be-06",
+  "title": "File:Lucian's True History - DREAMS.png",
+  "suit": "story",
+  "name": "Dreams",
+  "meaning": {
+   "context": "Made for Lucian’s True History, an ancient Greek spoof of travelers’ tales that includes a visit to the island of Dreams.",
+   "keywordsUp": [
+    "imagination",
+    "strange counsel"
+   ],
+   "keywordsRev": [
+    "muddle"
+   ],
+   "upright": "Write down what you dreamed.",
+   "reversed": "Not every vision needs obeying."
+  }
+ },
+ {
+  "id": "be-07",
+  "title": "File:Aubrey Beardsley, Ali Baba.jpg",
+  "suit": "story",
+  "name": "Ali Baba",
+  "meaning": {
+   "context": "The woodcutter of The Thousand and One Nights, now rich and very pleased. The treasure came from a thieves’ cave.",
+   "keywordsUp": [
+    "fortune",
+    "a password found"
+   ],
+   "keywordsRev": [
+    "greed",
+    "display"
+   ],
+   "upright": "Enjoy your luck wisely.",
+   "reversed": "Wealth draws attention you may not want."
+  }
+ },
+ {
+  "id": "be-08",
+  "title": "File:Ali Baba in the Wood.jpg",
+  "suit": "story",
+  "name": "Ali Baba in the Wood",
+  "meaning": {
+   "context": "The same hero before his fortune, startled among dark trees. From here he overhears the words that open the cave.",
+   "keywordsUp": [
+    "overhearing",
+    "discovery"
+   ],
+   "keywordsRev": [
+    "fear"
+   ],
+   "upright": "Stay still and listen.",
+   "reversed": "You are jumping at shadows."
+  }
+ },
+ {
+  "id": "be-09",
+  "title": "File:Cinderella Beardsley.jpg",
+  "suit": "story",
+  "name": "Cinderella",
+  "meaning": {
+   "context": "Her tale is told in hundreds of versions across the world. Beardsley dresses her in bold red for a Christmas magazine.",
+   "keywordsUp": [
+    "transformation",
+    "invitation"
+   ],
+   "keywordsRev": [
+    "waiting to be rescued"
+   ],
+   "upright": "Accept the invitation.",
+   "reversed": "The midnight terms matter."
+  }
+ },
+ {
+  "id": "be-10",
+  "title": "File:Houghton HEW 11.10.11 - Beardsley, St. Rose of Lima.jpg",
+  "suit": "story",
+  "name": "Saint Rose’s Ascent",
+  "meaning": {
+   "context": "Rose of Lima, the first canonized saint of the Americas, is lifted by the Virgin. She was known for prayer and severe self-denial.",
+   "keywordsUp": [
+    "grace",
+    "being carried"
+   ],
+   "keywordsRev": [
+    "leaving the ground"
+   ],
+   "upright": "Let yourself be helped up.",
+   "reversed": "Devotion should not cost your health."
+  }
+ },
+ {
+  "id": "be-11",
+  "title": "File:Houghton HEW 11.10.11 - Beardsley, fruit bearers.jpg",
+  "suit": "story",
+  "name": "The Fruit Bearers",
+  "meaning": {
+   "context": "Attendants carry a heaped feast through a garden thick with roses. Beardsley filled every inch like a tapestry.",
+   "keywordsUp": [
+    "bounty",
+    "service"
+   ],
+   "keywordsRev": [
+    "excess"
+   ],
+   "upright": "Bring what you have to the table.",
+   "reversed": "Too much detail hides the meal."
+  }
+ },
+ {
+  "id": "be-12",
+  "title": "File:Aubrey Beardsley, Withered Spring, NGA 4599.jpg",
+  "suit": "story",
+  "name": "Withered Spring",
+  "meaning": {
+   "context": "An early drawing of a youth sitting among dry reeds, in a style learned from the Pre-Raphaelite painters.",
+   "keywordsUp": [
+    "pause",
+    "early promise"
+   ],
+   "keywordsRev": [
+    "discouragement"
+   ],
+   "upright": "A slow season is still a season.",
+   "reversed": "Do not call it dead too soon."
+  }
+ },
+ {
+  "id": "be-13",
+  "title": "File:Adoramus Te Beardsley.jpg",
+  "suit": "story",
+  "name": "Adoramus Te",
+  "meaning": {
+   "context": "The Latin title means we adore you, a phrase from church song. This soft early work shows angel musicians.",
+   "keywordsUp": [
+    "reverence",
+    "harmony"
+   ],
+   "keywordsRev": [
+    "sentiment"
+   ],
+   "upright": "Give thanks out loud.",
+   "reversed": "Feeling is standing in for doing."
+  }
+ },
+ {
+  "id": "be-14",
+  "title": "File:Aubrey Beardsley (British, 1872-1898), Printed by William Griggs (British, 1832-1911), inventor of photo-chromo-lithography - Isolde - 2010.651 - Cleveland Museum of Art.jpg",
+  "suit": "stage",
+  "name": "Isolde",
+  "meaning": {
+   "context": "In the old romance she drinks a love potion with Tristan. Printed with a flat scarlet ground, it shows her with the cup.",
+   "keywordsUp": [
+    "fateful choice",
+    "passion"
+   ],
+   "keywordsRev": [
+    "spellbound"
+   ],
+   "upright": "Know what you are drinking to.",
+   "reversed": "A feeling is making decisions for you."
+  }
+ },
+ {
+  "id": "be-15",
+  "title": "File:Beardsley-Scarlet Pastorale.jpeg",
+  "suit": "stage",
+  "name": "The Scarlet Pastorale",
+  "meaning": {
+   "context": "Harlequin and other players of the old Italian comedy crowd a stage lit by hanging candles.",
+   "keywordsUp": [
+    "play",
+    "performance"
+   ],
+   "keywordsRev": [
+    "mischief"
+   ],
+   "upright": "Join the dance.",
+   "reversed": "Notice who is wearing a mask."
+  }
+ },
+ {
+  "id": "be-16",
+  "title": "File:Posters in miniature (IA postersinminiatu00poll) (page 13 crop).jpg",
+  "suit": "stage",
+  "name": "A Comedy of Sighs",
+  "meaning": {
+   "context": "Beardsley’s poster for a London theater in 1894. Its mysterious woman behind a curtain startled people used to sweeter posters.",
+   "keywordsUp": [
+    "intrigue",
+    "bold entrance"
+   ],
+   "keywordsRev": [
+    "misreading"
+   ],
+   "upright": "Let them wonder about you.",
+   "reversed": "Atmosphere is hiding the facts."
+  }
+ },
+ {
+  "id": "be-17",
+  "title": "File:Madame Réjane MET DP800796.jpg",
+  "suit": "stage",
+  "name": "Réjane",
+  "meaning": {
+   "context": "Gabrielle Réjane was a much loved French comic actress. Beardsley drew her more than once.",
+   "keywordsUp": [
+    "wit",
+    "charm"
+   ],
+   "keywordsRev": [
+    "typecast"
+   ],
+   "upright": "Use your lightness.",
+   "reversed": "There is more to you than the funny part."
+  }
+ },
+ {
+  "id": "be-18",
+  "title": "File:P542b, Idler magazine 1898--Aubrey Beardsley.png",
+  "suit": "stage",
+  "name": "The Dancer",
+  "meaning": {
+   "context": "A full black skirt drawn almost as a single shape. Beardsley learned such flat bold areas partly from Japanese prints.",
+   "keywordsUp": [
+    "confidence",
+    "flair"
+   ],
+   "keywordsRev": [
+    "posturing"
+   ],
+   "upright": "Take up space.",
+   "reversed": "Style is covering nerves."
+  }
+ },
+ {
+  "id": "be-19",
+  "title": "File:P544a, Idler magazine 1898--Aubrey Beardsley.png",
+  "suit": "stage",
+  "name": "The Pierrot",
+  "meaning": {
+   "context": "Pierrot is the sad white clown of French pantomime, forever unlucky in love. Artists of the 1890s often saw themselves in him.",
+   "keywordsUp": [
+    "sensitivity",
+    "humor"
+   ],
+   "keywordsRev": [
+    "self pity"
+   ],
+   "upright": "Feel it and still play.",
+   "reversed": "The sorrow has become a costume."
+  }
+ },
+ {
+  "id": "be-20",
+  "title": "File:Aubrey Beardsley - The driving of Cupid from the garden - preparatory drawing for the cover design of 'The Savoy', no.3... - Google Art Project.jpg",
+  "suit": "garden",
+  "name": "The Garden Walk",
+  "meaning": {
+   "context": "Elegant strollers pass clipped hedges and urns, with a small winged figure trailing behind. Beardsley loved the eighteenth century’s manners.",
+   "keywordsUp": [
+    "courtship",
+    "poise"
+   ],
+   "keywordsRev": [
+    "stiffness"
+   ],
+   "upright": "Go slowly and notice who follows.",
+   "reversed": "Manners are replacing honesty."
+  }
+ },
+ {
+  "id": "be-21",
+  "title": "File:Aubrey Beardsley, 1895.JPG",
+  "suit": "garden",
+  "name": "By the Still Water",
+  "meaning": {
+   "context": "Picnickers lounge under tall trees beside an urn on a plinth. The scene borrows from old French garden parties.",
+   "keywordsUp": [
+    "leisure",
+    "company"
+   ],
+   "keywordsRev": [
+    "idleness"
+   ],
+   "upright": "Rest with good people.",
+   "reversed": "The afternoon is slipping by."
+  }
+ },
+ {
+  "id": "be-22",
+  "title": "File:Aubrey Beardsley - Et in Arcadia Ego (1896).jpg",
+  "suit": "garden",
+  "name": "Et in Arcadia Ego",
+  "meaning": {
+   "context": "The Latin means even in Arcadia, am I, long read as death speaking from paradise. A dandy tiptoes past the monument.",
+   "keywordsUp": [
+    "perspective",
+    "humility"
+   ],
+   "keywordsRev": [
+    "denial"
+   ],
+   "upright": "Savor it because it ends.",
+   "reversed": "Do not tiptoe around what you know."
+  }
+ },
+ {
+  "id": "be-23",
+  "title": "File:Aubrey Beardsley - Salome on Settle, The Conductor - B2010.6.2 - Yale Center for British Art.jpg",
+  "suit": "garden",
+  "name": "At the Dressing Stool",
+  "meaning": {
+   "context": "A woman seen from behind, mostly one black cape and a few fine lines. Much is left for the viewer.",
+   "keywordsUp": [
+    "restraint",
+    "privacy"
+   ],
+   "keywordsRev": [
+    "turning away"
+   ],
+   "upright": "Keep some things to yourself.",
+   "reversed": "Someone needs to see your face."
+  }
+ },
+ {
+  "id": "be-24",
+  "title": "File:Aubrey Beardsley - Arbuscula.jpg",
+  "suit": "garden",
+  "name": "The Masked Lady",
+  "meaning": {
+   "context": "A woman holds a mask she has just lowered. Masquerade balls let people step outside their rank for a night.",
+   "keywordsUp": [
+    "reveal",
+    "identity"
+   ],
+   "keywordsRev": [
+    "hiding"
+   ],
+   "upright": "Put the mask down.",
+   "reversed": "Choose whom you show."
+  }
+ },
+ {
+  "id": "be-25",
+  "title": "File:Aubrey Beardsley - Cover of \"The Yellow Book, an Illustrated Quarterly\", Volume I, April 1894 - B1994.4.671 - Yale Center for British Art.jpg",
+  "suit": "print",
+  "name": "The Yellow Book",
+  "meaning": {
+   "context": "The first cover, 1894, of a London quarterly. Yellow was the color of daring French novels, and Beardsley was its art editor.",
+   "keywordsUp": [
+    "new venture",
+    "nerve"
+   ],
+   "keywordsRev": [
+    "scandal",
+    "pose"
+   ],
+   "upright": "Launch the thing.",
+   "reversed": "Shock is not the same as substance."
+  }
+ },
+ {
+  "id": "be-26",
+  "title": "File:Aubrey Beardsley - Cover of \"The Yellow Book, an Illustrated Quarterly\", Volume II, July 1894 - B1994.4.670 - Yale Center for British Art.jpg",
+  "suit": "print",
+  "name": "The Second Number",
+  "meaning": {
+   "context": "The cover for volume two. When Oscar Wilde was arrested in 1895, public anger cost Beardsley this job, though the two were uneasy friends.",
+   "keywordsUp": [
+    "follow through",
+    "reputation"
+   ],
+   "keywordsRev": [
+    "guilt by association"
+   ],
+   "upright": "Make the second one too.",
+   "reversed": "Protect your name from others’ storms."
+  }
+ },
+ {
+  "id": "be-27",
+  "title": "File:Aankondiging voor het tijdschrift The Yellow Book, RP-P-2015-26-1628.jpg",
+  "suit": "print",
+  "name": "The Announcement",
+  "meaning": {
+   "context": "A leaflet for the new quarterly shows a woman browsing a bookstall by night.",
+   "keywordsUp": [
+    "curiosity",
+    "news"
+   ],
+   "keywordsRev": [
+    "hype"
+   ],
+   "upright": "Go and look.",
+   "reversed": "Promises outrun the pages."
+  }
+ },
+ {
+  "id": "be-28",
+  "title": "File:Poster for The Yellow Book, Volume IV Met DP884635.jpg",
+  "suit": "print",
+  "name": "The Contents Page",
+  "meaning": {
+   "context": "An advertisement listing everything inside one volume, with a slim figure beside it.",
+   "keywordsUp": [
+    "overview",
+    "choosing"
+   ],
+   "keywordsRev": [
+    "overload"
+   ],
+   "upright": "Read the list before you pick.",
+   "reversed": "Too many items blur the point."
+  }
+ },
+ {
+  "id": "be-29",
+  "title": "File:Posters in miniature (IA postersinminiatu00poll) (page 14 crop).jpg",
+  "suit": "print",
+  "name": "The White Gown",
+  "meaning": {
+   "context": "A tall narrow poster for the publisher John Lane. Plain white against black was enough to stop a passerby.",
+   "keywordsUp": [
+    "simplicity",
+    "clarity"
+   ],
+   "keywordsRev": [
+    "blankness"
+   ],
+   "upright": "Say less and be seen.",
+   "reversed": "You have left out too much."
+  }
+ },
+ {
+  "id": "be-30",
+  "title": "File:Posters in miniature (IA postersinminiatu00poll) (page 15 crop).jpg",
+  "suit": "print",
+  "name": "The Bodley Head",
+  "meaning": {
+   "context": "A poster for John Lane’s publishing house, named for its sign of Sir Thomas Bodley’s head.",
+   "keywordsUp": [
+    "learning",
+    "taste"
+   ],
+   "keywordsRev": [
+    "snobbery"
+   ],
+   "upright": "Choose good company for your mind.",
+   "reversed": "Owning the book is not reading it."
+  }
+ },
+ {
+  "id": "be-31",
+  "title": "File:Beardsley Pseudonym library.jpg",
+  "suit": "print",
+  "name": "Pseudonym and Autonym",
+  "meaning": {
+   "context": "A poster for two book series, one by authors using pen names and one under their own.",
+   "keywordsUp": [
+    "voice",
+    "naming"
+   ],
+   "keywordsRev": [
+    "hiding behind a name"
+   ],
+   "upright": "Sign it, or choose your alias well.",
+   "reversed": "The false name is wearing thin."
+  }
+ },
+ {
+  "id": "be-32",
+  "title": "File:Aubrey Beardsley poster for The Studio.jpg",
+  "suit": "print",
+  "name": "The Studio",
+  "meaning": {
+   "context": "A cover for an art magazine whose first issue in 1893 introduced Beardsley to many readers.",
+   "keywordsUp": [
+    "recognition",
+    "first notice"
+   ],
+   "keywordsRev": [
+    "comparison"
+   ],
+   "upright": "Show your work to someone who can spread it.",
+   "reversed": "Do not wait to be discovered."
+  }
+ },
+ {
+  "id": "be-33",
+  "title": "File:Lezende vrouw op een bank, RP-P-2015-26-567.jpg",
+  "suit": "print",
+  "name": "The Rare Books",
+  "meaning": {
+   "context": "A catalogue cover for Leonard Smithers, the bookseller who kept publishing Beardsley when others would not.",
+   "keywordsUp": [
+    "loyal backer",
+    "study"
+   ],
+   "keywordsRev": [
+    "risky company"
+   ],
+   "upright": "Value who stands by you.",
+   "reversed": "Read the terms of the favor."
+  }
+ },
+ {
+  "id": "be-34",
+  "title": "File:Keynotes cover.jpg",
+  "suit": "print",
+  "name": "Keynotes",
+  "meaning": {
+   "context": "A cover for George Egerton’s stories. Egerton was the pen name of Mary Chavelita Dunne, who wrote frankly about women’s lives.",
+   "keywordsUp": [
+    "candor",
+    "a new voice"
+   ],
+   "keywordsRev": [
+    "guardedness"
+   ],
+   "upright": "Tell it as it is.",
+   "reversed": "The key is in your own story."
+  }
+ },
+ {
+  "id": "be-35",
+  "title": "File:Posters in miniature (IA postersinminiatu00poll) (page 17 crop).jpg",
+  "suit": "fancy",
+  "name": "The Flowered Hat",
+  "meaning": {
+   "context": "A figure buried in blooms and trailing ribbons, set off by one block of black.",
+   "keywordsUp": [
+    "adornment",
+    "delight"
+   ],
+   "keywordsRev": [
+    "fuss"
+   ],
+   "upright": "Dress for your own pleasure.",
+   "reversed": "The trimmings are taking over."
+  }
+ },
+ {
+  "id": "be-36",
+  "title": "File:P546, Idler magazine 1898--Aubrey Beardsley.png",
+  "suit": "fancy",
+  "name": "The Winged Head",
+  "meaning": {
+   "context": "A curly head rises from dark feathers. Beardsley drew many such small ornaments for books of witty sayings.",
+   "keywordsUp": [
+    "lofty thought",
+    "lightness"
+   ],
+   "keywordsRev": [
+    "head in the air"
+   ],
+   "upright": "Let the idea lift you.",
+   "reversed": "Come down for the details."
+  }
+ },
+ {
+  "id": "be-37",
+  "title": "File:Grotesques by Aubrey Beardsley. Facsimile Platinum Prints by Frederick H. Evans from the Twelve Original Drawings in His Collection with a Portrait Frontispiece MET DP366706.jpg",
+  "suit": "fancy",
+  "name": "Three Faces",
+  "meaning": {
+   "context": "Three heads share one long sweeping line. It comes from his grotesques, drawings made to surprise.",
+   "keywordsUp": [
+    "many sides",
+    "kinship"
+   ],
+   "keywordsRev": [
+    "gossip"
+   ],
+   "upright": "Hear all three voices.",
+   "reversed": "The whispering has gone round enough."
+  }
+ },
+ {
+  "id": "be-38",
+  "title": "File:P542, Idler magazine 1898--Aubrey Beardsley.png",
+  "suit": "fancy",
+  "name": "The Grotesque",
+  "meaning": {
+   "context": "A horned creature crouches with a peacock feather. Grotesque first named fanciful ornament found in buried Roman rooms.",
+   "keywordsUp": [
+    "shadow side",
+    "humor"
+   ],
+   "keywordsRev": [
+    "spite"
+   ],
+   "upright": "Laugh with your inner goblin.",
+   "reversed": "Do not feed the mean streak."
+  }
+ },
+ {
+  "id": "be-39",
+  "title": "File:Grotesques by Aubrey Beardsley. Facsimile Platinum Prints by Frederick H. Evans from the Twelve Original Drawings in His Collection with a Portrait Frontispiece MET DP366705.jpg",
+  "suit": "fancy",
+  "name": "The Lady and the Cat",
+  "meaning": {
+   "context": "A woman in a sweeping robe shares the line with an arching black cat.",
+   "keywordsUp": [
+    "instinct",
+    "companionship"
+   ],
+   "keywordsRev": [
+    "bristling"
+   ],
+   "upright": "Trust the creature sense.",
+   "reversed": "Read the arched back and give room."
+  }
+ },
+ {
+  "id": "be-40",
+  "title": "File:P544c, Idler magazine 1898--Aubrey Beardsley.png",
+  "suit": "fancy",
+  "name": "The Bonnet",
+  "meaning": {
+   "context": "A profile in a huge bonnet, balanced on one slender stem like a lamp or a flower.",
+   "keywordsUp": [
+    "poise",
+    "wit"
+   ],
+   "keywordsRev": [
+    "fragility"
+   ],
+   "upright": "Balance with a light touch.",
+   "reversed": "The base is too narrow for this."
+  }
+ }
+]

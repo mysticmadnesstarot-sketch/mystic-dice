@@ -33,6 +33,15 @@ DECKS = {
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
+    'beardsley-line': dict(
+        name='Beardsley’s Masquerade', subtitle='Aubrey Beardsley · the 1890s', creator='Aubrey Beardsley',
+        description='A black and white oracle of masks, legends and print from Beardsley.', size=(500, 750), mm=(70, 105), edge='#111111', mat=(236, 229, 212),
+        suits={'story': 'Tales', 'stage': 'The Stage', 'garden': 'The Garden', 'print': 'In Print', 'fancy': 'Fancies'},
+        rights='Public domain drawing by Aubrey Beardsley (died 1898); reproduction via Wikimedia Commons.',
+        credit='Aubrey Beardsley, drawings, posters and covers of the 1890s. Public domain, via Wikimedia Commons.',
+        byline='Aubrey Beardsley · the 1890s',
+        history=['Beardsley worked for only about six years before dying of tuberculosis at twenty five. With black ink and very fine line he drew legends, theater posters and magazine covers that shocked and delighted 1890s London.',
+                 'His figures love masks and performance. When used for divination, ask what is being shown and what is being kept back.']),
     'mucha-panels': dict(
         name='Mucha’s Muses', subtitle='Alphonse Mucha · 1894 to 1914', creator='Alphonse Mucha',
         description='An art nouveau oracle from Mucha’s posters and panels.', size=(500, 900), mm=(70, 126), edge='#6b5530', mat=(38, 32, 26),

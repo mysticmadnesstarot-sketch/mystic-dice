@@ -124,5 +124,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/hevelius-sky/cards/hv-01.webp": "/table/previews/hevelius-sky/hv-01.fedf896dc79397b2.webp",
   "/cards/decks/mucha-panels/cards/mu-12.webp": "/table/previews/mucha-panels/mu-12.9017a25d25650d48.webp",
   "/cards/decks/mucha-panels/cards/mu-40.webp": "/table/previews/mucha-panels/mu-40.119b9a1773487c58.webp",
-  "/cards/decks/mucha-panels/cards/mu-01.webp": "/table/previews/mucha-panels/mu-01.9e3018cce64acf0d.webp"
+  "/cards/decks/mucha-panels/cards/mu-01.webp": "/table/previews/mucha-panels/mu-01.9e3018cce64acf0d.webp",
+  "/cards/decks/beardsley-line/cards/be-14.webp": "/table/previews/beardsley-line/be-14.dfa12962599aa838.webp",
+  "/cards/decks/beardsley-line/cards/be-38.webp": "/table/previews/beardsley-line/be-38.cb94e7aa8cf8723b.webp",
+  "/cards/decks/beardsley-line/cards/be-01.webp": "/table/previews/beardsley-line/be-01.8d676f14e6f45794.webp"
 };

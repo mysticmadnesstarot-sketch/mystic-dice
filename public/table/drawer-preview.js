@@ -1,5 +1,5 @@
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=22';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=20';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=23';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=21';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
 export const TAP_SLOP = 8;
