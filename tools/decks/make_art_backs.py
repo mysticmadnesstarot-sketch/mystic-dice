@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1'}
+BACKS = {'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -264,9 +264,53 @@ def job():
     return card(500, 640, ground, s, ink, over=over)
 
 
+def ghosts():
+    """Two foxfires trailing under a pale moon, on night indigo with the prints' ragged edge."""
+    ground, paper, red, blue = '#1d2038', '#efe6d0', '#c4472f', '#8fb7c9'
+    s = ''
+    for x, y, f in ((250, 92, red), (112, 214, blue), (388, 214, blue)):
+        k = 1 if f == red else .7
+        s += path(f'M{x+14*k} {y-74*k} C{x-10*k} {y-48*k} {x+40*k} {y-28*k} {x+34*k} {y+22*k} C{x+30*k} {y+48*k} {x-30*k} {y+48*k} {x-34*k} {y+22*k} C{x-44*k} {y-14*k} {x-18*k} {y-28*k} {x-20*k} {y-48*k} C{x-4*k} {y-30*k} {x-6*k} {y-58*k} {x+14*k} {y-74*k} Z', f)
+        s += path(f'M{x} {y-12*k} C{x+16*k} {y+4*k} {x+18*k} {y+30*k} {x} {y+30*k} C{x-18*k} {y+30*k} {x-14*k} {y+6*k} {x} {y-12*k} Z', paper)
+    for k, y in enumerate((282, 306, 330)):
+        s += ribbon([((40, y), (120, y - 34), (170, y + 30), (250, y)), ((250, y), (330, y - 30), (380, y + 34), (460, y))], 9 - k * 2, 9 - k * 2, paper)
+    over = C(250, 370, 58, paper, 5, red) + C(250, 370, 40, 'none', 2, red)
+    # torn-paper border, as on the prints
+    pts = []
+    for i in range(41):
+        pts.append((20 + i * 11.5, 20 + (5 if i % 2 else 0) + (3 if i % 7 == 0 else 0)))
+    edge = 'M0 0 H500 V' + '20 ' + ' '.join(f'L{x:.0f} {y:.0f}' for x, y in pts[::-1]) + ' L0 20 Z'
+    s += path(edge, paper)
+    return card(500, 740, ground, s, paper, over=over)
+
+
+def roses():
+    """One open rose seen from above, with a bud and leaves running to each end."""
+    ground, cream, deep, mid, pink, leaf, vein = '#efe4cf', '#efe4cf', '#8c2636', '#b8404f', '#d9828a', '#47684c', '#9fb58f'
+    s = ''
+    s += ribbon([((250, 260), (250, 210), (232, 160), (250, 118))], 10, 6, leaf)
+    for side in (-1, 1):
+        for bx, by, tx, ty in ((250, 226, 108, 168), (248, 168, 150, 70)):
+            tx2 = 250 + side * (250 - tx)
+            mx, my = (250 + tx2) / 2, (by + ty) / 2
+            s += path(f'M250 {by} Q{mx} {ty-30} {tx2} {ty} Q{mx+side*10} {by+22} 250 {by} Z', leaf)
+            s += L(f'M250 {by} Q{mx} {my-14} {tx2} {ty}', vein, 2)
+    s += path('M250 56 C276 78 282 108 250 128 C218 108 224 78 250 56 Z', mid)
+    s += path('M226 92 C232 116 240 124 250 130 C260 124 268 116 274 92 C268 112 258 108 250 96 C242 108 232 112 226 92 Z', leaf)
+    over = ''
+    for n, r, col, off in ((5, 108, deep, -90), (5, 84, mid, -54), (5, 60, pink, -90)):
+        for k in range(n):
+            a = math.radians(k * 360 / n + off)
+            x, y = 250 + r * .52 * math.cos(a), 350 + r * .52 * math.sin(a)
+            over += C(round(x, 1), round(y, 1), round(r * .55), col, 2.5, cream)
+    over += C(250, 350, 26, deep, 2.5, cream)
+    over += L('M240 350 q10 -16 20 0 q-4 14 -16 8', cream, 3)
+    return card(500, 700, ground, s, deep, over=over)
+
+
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job())]
+    jobs = [('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

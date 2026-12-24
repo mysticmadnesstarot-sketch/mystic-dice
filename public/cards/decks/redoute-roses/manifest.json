@@ -1,0 +1,852 @@
+{
+ "schemaVersion": 1,
+ "id": "redoute-roses",
+ "name": "Les Roses",
+ "subtitle": "Redouté · 1817–1824 · 32 cards",
+ "creator": "Pierre-Joseph Redouté",
+ "description": "A rose oracle from Redouté’s botanical plates.",
+ "cardCount": 32,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 98,
+  "thickness": 0.5
+ },
+ "edgeColor": "#6b2f3d",
+ "artworkLicense": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+ "credit": "Pierre-Joseph Redouté, Les Roses, 1817-1824. Public domain or CC0, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Pierre-Joseph Redouté · 1817–1824",
+  "history": [
+   "Pierre-Joseph Redouté painted roses for Les Roses, published in Paris between 1817 and 1824 with text by the botanist Claude-Antoine Thory. Engravers turned his watercolors into color plates.",
+   "The plates are botanical illustration, not divination. The English card names are our own, loosely following the roses pictured, and the readings are contemporary reflection prompts."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ro-01",
+   "name": "The Cinnamon Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ro-01.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_cinnamomea_-_1955.472_-_Cleveland_Museum_of_Art.jpg",
+   "meaning": {
+    "context": "A light pink rose on slender reddish stems.",
+    "keywordsUp": [
+     "first warmth",
+     "sweetness",
+     "a start"
+    ],
+    "keywordsRev": [
+     "shyness",
+     "faintness"
+    ],
+    "upright": "Something gentle is beginning. Give it light.",
+    "reversed": "You are holding back a kindness you want to offer."
+   }
+  },
+  {
+   "id": "ro-02",
+   "name": "The Willow-Leaf Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ro-02.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_Hudsoniana_Salicifolia_-_1965.292_-_Cleveland_Museum_of_Art.jpg",
+   "meaning": {
+    "context": "Pink blooms among long narrow leaves.",
+    "keywordsUp": [
+     "adaptability",
+     "ease",
+     "grace"
+    ],
+    "keywordsRev": [
+     "drifting",
+     "giving way"
+    ],
+    "upright": "Bend with this and you will keep your shape.",
+    "reversed": "You have bent so often you forget which way you grew."
+   }
+  },
+  {
+   "id": "ro-03",
+   "name": "The Resin Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ro-03.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_Villosa_Terebenthina_-_1965.296_-_Cleveland_Museum_of_Art.jpg",
+   "meaning": {
+    "context": "An open single pink bloom with fragrant, sticky foliage.",
+    "keywordsUp": [
+     "honesty",
+     "simplicity",
+     "openness"
+    ],
+    "keywordsRev": [
+     "exposure",
+     "naivety"
+    ],
+    "upright": "Be plainly yourself. It is enough.",
+    "reversed": "Too open, too soon. Keep a little back."
+   }
+  },
+  {
+   "id": "ro-04",
+   "name": "The Apple Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ro-04.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_villosa,_pomifera_-_1955.470_-_Cleveland_Museum_of_Art.jpg",
+   "meaning": {
+    "context": "A pink flower beside a round red hip.",
+    "keywordsUp": [
+     "fruit",
+     "patience",
+     "reward"
+    ],
+    "keywordsRev": [
+     "waiting too long",
+     "sourness"
+    ],
+    "upright": "Your effort is ripening into something you can use.",
+    "reversed": "Pick it now or admit you do not want it."
+   }
+  },
+  {
+   "id": "ro-05",
+   "name": "The China Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ro-05.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_The_Roses-_China_or_Bengal_Rose_-_1943.138_-_Cleveland_Museum_of_Art.tif",
+   "meaning": {
+    "context": "A soft pink bloom with slim buds.",
+    "keywordsUp": [
+     "renewal",
+     "return",
+     "resilience"
+    ],
+    "keywordsRev": [
+     "repetition",
+     "restlessness"
+    ],
+    "upright": "You can bloom again, more than once a year.",
+    "reversed": "Starting over has become a way to skip the middle."
+   }
+  },
+  {
+   "id": "ro-06",
+   "name": "The Twice-Blooming Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ro-06.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Pierre-Joseph_Redout%C3%A9_-_Rosa_Bifera_Macrocarpa_-_WGA19030.jpg",
+   "meaning": {
+    "context": "A pink flower above yellowing thorny leaves.",
+    "keywordsUp": [
+     "second chances",
+     "stamina"
+    ],
+    "keywordsRev": [
+     "spent energy",
+     "neglect"
+    ],
+    "upright": "There is another round in you.",
+    "reversed": "Rest and feed yourself before asking for more bloom."
+   }
+  },
+  {
+   "id": "ro-07",
+   "name": "The Leafy Hundred-Petal",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/ro-07.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_centifolia_foliacea.jpg",
+   "meaning": {
+    "context": "A full pink rose ruffled with extra leaves.",
+    "keywordsUp": [
+     "abundance",
+     "generosity"
+    ],
+    "keywordsRev": [
+     "excess",
+     "clutter"
+    ],
+    "upright": "There is more here than you counted. Share some.",
+    "reversed": "Too much on one stem. Prune something."
+   }
+  },
+  {
+   "id": "ro-08",
+   "name": "The Thornless Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/ro-08.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Redoute-rosa_inermis.jpg",
+   "meaning": {
+    "context": "A rosy bloom on a smooth stem.",
+    "keywordsUp": [
+     "trust",
+     "softness",
+     "safety"
+    ],
+    "keywordsRev": [
+     "defenselessness"
+    ],
+    "upright": "You can let your guard down here.",
+    "reversed": "A boundary would not make you less kind."
+   }
+  },
+  {
+   "id": "ro-09",
+   "name": "The Cabbage Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/ro-09.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_centifolia_101.JPG",
+   "meaning": {
+    "context": "A round, densely petalled pink rose.",
+    "keywordsUp": [
+     "depth",
+     "fullness",
+     "comfort"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "heaviness"
+    ],
+    "upright": "Take your time. There are many layers to this.",
+    "reversed": "You are wrapped up too tightly to be seen."
+   }
+  },
+  {
+   "id": "ro-10",
+   "name": "The Scented Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/ro-10.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_indica_fragrans_001.JPG",
+   "meaning": {
+    "context": "A warm salmon-pink bloom with a single hip.",
+    "keywordsUp": [
+     "charm",
+     "presence",
+     "attraction"
+    ],
+    "keywordsRev": [
+     "flattery",
+     "surface"
+    ],
+    "upright": "Your warmth carries farther than you think.",
+    "reversed": "Sweet words are covering a plain question. Ask it."
+   }
+  },
+  {
+   "id": "ro-11",
+   "name": "The Everyday Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/ro-11.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_indica_vulgaris.jpg",
+   "meaning": {
+    "context": "A nodding pink rose with many buds.",
+    "keywordsUp": [
+     "consistency",
+     "quiet love"
+    ],
+    "keywordsRev": [
+     "taking for granted"
+    ],
+    "upright": "What shows up daily is worth noticing.",
+    "reversed": "You have stopped seeing the good thing that stays."
+   }
+  },
+  {
+   "id": "ro-12",
+   "name": "The Climbing Cluster",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/ro-12.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_multiflora_carnea_001.JPG",
+   "meaning": {
+    "context": "Many small pink flowers crowd one branch.",
+    "keywordsUp": [
+     "friendship",
+     "community",
+     "joy"
+    ],
+    "keywordsRev": [
+     "crowding",
+     "group pressure"
+    ],
+    "upright": "Gather your people.",
+    "reversed": "Find your own voice in the bunch."
+   }
+  },
+  {
+   "id": "ro-13",
+   "name": "The Turnip Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/ro-13.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_rapa.jpg",
+   "meaning": {
+    "context": "A loose pink rose with soft leaves.",
+    "keywordsUp": [
+     "roots",
+     "nourishment",
+     "plainness"
+    ],
+    "keywordsRev": [
+     "dullness",
+     "false modesty"
+    ],
+    "upright": "Look below the surface for what feeds you.",
+    "reversed": "Do not talk yourself down to stay comfortable."
+   }
+  },
+  {
+   "id": "ro-14",
+   "name": "The Hedge Rose",
+   "arcana": "oracle",
+   "suit": "blush",
+   "suitName": "Blush",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/ro-14.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_sepium_flore_submultiplia_001.JPG",
+   "meaning": {
+    "context": "Small pink blooms scattered along a wiry branch.",
+    "keywordsUp": [
+     "boundaries",
+     "shelter",
+     "wildness"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "prickliness"
+    ],
+    "upright": "Make a hedge around what matters.",
+    "reversed": "The hedge has grown so thick no friend can get in."
+   }
+  },
+  {
+   "id": "ro-15",
+   "name": "The Northern Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 1,
+   "shortLabel": "15",
+   "image": "cards/ro-15.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Chapuy,_after_Pierre-_Joseph_Redout%C3%A9_-_Kamtschatka_Rose_(Rosa_Kamtschatica),_from_Redout%C3%A9,_%22_Les_Roses%22,_Paris,_1817%E2%80%931824)_-_Google_Art_Project.jpg",
+   "meaning": {
+    "context": "A deep pink rose with wrinkled leaves and a bright hip.",
+    "keywordsUp": [
+     "hardiness",
+     "survival",
+     "vigor"
+    ],
+    "keywordsRev": [
+     "hardening",
+     "stubbornness"
+    ],
+    "upright": "You are built for this weather.",
+    "reversed": "Toughness served you. Notice if it still does."
+   }
+  },
+  {
+   "id": "ro-16",
+   "name": "The Pompon Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 2,
+   "shortLabel": "16",
+   "image": "cards/ro-16.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Pompon_Rose_-_1943.142_-_Cleveland_Museum_of_Art.jpg",
+   "meaning": {
+    "context": "Tiny round red blooms fill a small bush.",
+    "keywordsUp": [
+     "delight",
+     "play",
+     "small joys"
+    ],
+    "keywordsRev": [
+     "trivia",
+     "scattered effort"
+    ],
+    "upright": "Small pleasures count. Collect a few.",
+    "reversed": "Many little things are standing in for the big one."
+   }
+  },
+  {
+   "id": "ro-17",
+   "name": "The Provence Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 3,
+   "shortLabel": "17",
+   "image": "cards/ro-17.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Provence_or_French_Rose_-_1943.139_-_Cleveland_Museum_of_Art.jpg",
+   "meaning": {
+    "context": "A little red rose held on a fine stem.",
+    "keywordsUp": [
+     "devotion",
+     "modest love"
+    ],
+    "keywordsRev": [
+     "longing from afar"
+    ],
+    "upright": "A small, sincere gesture says it.",
+    "reversed": "Say it, or stop rehearsing it."
+   }
+  },
+  {
+   "id": "ro-18",
+   "name": "The Great Gallic Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 4,
+   "shortLabel": "18",
+   "image": "cards/ro-18.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_gallica_flore_giganteo_-_brighter.jpg",
+   "meaning": {
+    "context": "A huge dark red-violet bloom.",
+    "keywordsUp": [
+     "power",
+     "passion",
+     "magnificence"
+    ],
+    "keywordsRev": [
+     "overpowering",
+     "pride"
+    ],
+    "upright": "Take up your full size.",
+    "reversed": "Your intensity is filling the room. Leave space."
+   }
+  },
+  {
+   "id": "ro-19",
+   "name": "The Pontic Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 5,
+   "shortLabel": "19",
+   "image": "cards/ro-19.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_gallica_pontiana.jpg",
+   "meaning": {
+    "context": "A rich crimson flower among broad leaves.",
+    "keywordsUp": [
+     "courage",
+     "conviction",
+     "heart"
+    ],
+    "keywordsRev": [
+     "anger",
+     "impulse"
+    ],
+    "upright": "Act from the heart and stand by it.",
+    "reversed": "Heat is deciding. Let it cool first."
+   }
+  },
+  {
+   "id": "ro-20",
+   "name": "The Violet-Crimson Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 6,
+   "shortLabel": "20",
+   "image": "cards/ro-20.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_gallica_purpuro-violacea_magna.jpg",
+   "meaning": {
+    "context": "Two dark blooms lean together.",
+    "keywordsUp": [
+     "intimacy",
+     "partnership"
+    ],
+    "keywordsRev": [
+     "jealousy",
+     "merging"
+    ],
+    "upright": "Two can be close and still be two.",
+    "reversed": "Closeness is turning into keeping watch."
+   }
+  },
+  {
+   "id": "ro-21",
+   "name": "The Royal Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 7,
+   "shortLabel": "21",
+   "image": "cards/ro-21.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_gallica_regalis.jpg",
+   "meaning": {
+    "context": "A large flower flecked in layered pinks and reds.",
+    "keywordsUp": [
+     "honor",
+     "complexity",
+     "worth"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "mixed motives"
+    ],
+    "upright": "You have earned your place. Accept it.",
+    "reversed": "Which color is true? Look past the display."
+   }
+  },
+  {
+   "id": "ro-22",
+   "name": "The Duchess Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 8,
+   "shortLabel": "22",
+   "image": "cards/ro-22.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_gallica_aurelianensis.jpg",
+   "meaning": {
+    "context": "A coral-red bloom on a bronze-leaved stem.",
+    "keywordsUp": [
+     "dignity",
+     "leadership",
+     "poise"
+    ],
+    "keywordsRev": [
+     "coldness",
+     "performance"
+    ],
+    "upright": "Carry yourself with care and others will steady.",
+    "reversed": "Poise is keeping people at arm’s length."
+   }
+  },
+  {
+   "id": "ro-23",
+   "name": "The Blood Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 9,
+   "shortLabel": "23",
+   "image": "cards/ro-23.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_Indica_Cruenta_001.JPG",
+   "meaning": {
+    "context": "A deep red flower on a dark, slender stem.",
+    "keywordsUp": [
+     "sacrifice",
+     "vitality",
+     "truth"
+    ],
+    "keywordsRev": [
+     "depletion",
+     "old wounds"
+    ],
+    "upright": "Put your life into what you truly mean.",
+    "reversed": "You are giving from a place that needs tending."
+   }
+  },
+  {
+   "id": "ro-24",
+   "name": "The Low Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 10,
+   "shortLabel": "24",
+   "image": "cards/ro-24.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_pumila_001.JPG",
+   "meaning": {
+    "context": "Red blooms on a short, spreading plant.",
+    "keywordsUp": [
+     "grounding",
+     "humility",
+     "reach"
+    ],
+    "keywordsRev": [
+     "holding yourself small"
+    ],
+    "upright": "Grow outward from where you are.",
+    "reversed": "You were not meant to stay this close to the ground."
+   }
+  },
+  {
+   "id": "ro-25",
+   "name": "The Frankfurt Rose",
+   "arcana": "oracle",
+   "suit": "crimson",
+   "suitName": "Crimson",
+   "rank": 11,
+   "shortLabel": "25",
+   "image": "cards/ro-25.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_turbinata_001.JPG",
+   "meaning": {
+    "context": "A full crimson rose with a swelling hip.",
+    "keywordsUp": [
+     "strength",
+     "ripeness",
+     "commitment"
+    ],
+    "keywordsRev": [
+     "overfull",
+     "strain"
+    ],
+    "upright": "It is ready. Commit.",
+    "reversed": "You have taken on more than the stem can hold."
+   }
+  },
+  {
+   "id": "ro-26",
+   "name": "The White Damask",
+   "arcana": "oracle",
+   "suit": "pale",
+   "suitName": "White and Gold",
+   "rank": 1,
+   "shortLabel": "26",
+   "image": "cards/ro-26.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_Damascena,_subalba_-_1965.291_-_Cleveland_Museum_of_Art.jpg",
+   "meaning": {
+    "context": "Pale white blooms with golden centers.",
+    "keywordsUp": [
+     "clarity",
+     "peace",
+     "fresh page"
+    ],
+    "keywordsRev": [
+     "blankness",
+     "distance"
+    ],
+    "upright": "Clear a space and let it stay clear for a while.",
+    "reversed": "Calm on the outside is hiding something unsaid."
+   }
+  },
+  {
+   "id": "ro-27",
+   "name": "The Meadow Rose",
+   "arcana": "oracle",
+   "suit": "pale",
+   "suitName": "White and Gold",
+   "rank": 2,
+   "shortLabel": "27",
+   "image": "cards/ro-27.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_clinophylla.jpg",
+   "meaning": {
+    "context": "White flowers on fine feathery leaves.",
+    "keywordsUp": [
+     "lightness",
+     "air",
+     "wandering"
+    ],
+    "keywordsRev": [
+     "aimlessness"
+    ],
+    "upright": "Travel light and see where the path opens.",
+    "reversed": "Pick a direction, even a small one."
+   }
+  },
+  {
+   "id": "ro-28",
+   "name": "The Yellow Briar",
+   "arcana": "oracle",
+   "suit": "pale",
+   "suitName": "White and Gold",
+   "rank": 3,
+   "shortLabel": "28",
+   "image": "cards/ro-28.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_eglanteria_drawing1.jpg",
+   "meaning": {
+    "context": "Bright yellow blooms on a thorny green spray.",
+    "keywordsUp": [
+     "cheer",
+     "friendship",
+     "energy"
+    ],
+    "keywordsRev": [
+     "envy",
+     "sharpness"
+    ],
+    "upright": "Bring brightness. It will be returned.",
+    "reversed": "A prick of envy is showing you what you want."
+   }
+  },
+  {
+   "id": "ro-29",
+   "name": "The Musk Rose",
+   "arcana": "oracle",
+   "suit": "pale",
+   "suitName": "White and Gold",
+   "rank": 4,
+   "shortLabel": "29",
+   "image": "cards/ro-29.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_moschata.jpg",
+   "meaning": {
+    "context": "A spray of white flowers with yellow hearts.",
+    "keywordsUp": [
+     "memory",
+     "fragrance",
+     "evening"
+    ],
+    "keywordsRev": [
+     "nostalgia",
+     "fading"
+    ],
+    "upright": "Let a good memory keep you company.",
+    "reversed": "You are living in a scent from years ago."
+   }
+  },
+  {
+   "id": "ro-30",
+   "name": "The Pink Moss Rose",
+   "arcana": "oracle",
+   "suit": "pale",
+   "suitName": "White and Gold",
+   "rank": 5,
+   "shortLabel": "30",
+   "image": "cards/ro-30.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_muscosa_multiplex_001.JPG",
+   "meaning": {
+    "context": "A soft bloom wrapped in mossy buds.",
+    "keywordsUp": [
+     "tenderness",
+     "care",
+     "admiration"
+    ],
+    "keywordsRev": [
+     "smothering",
+     "fuss"
+    ],
+    "upright": "Handle this one with care, yourself included.",
+    "reversed": "Too much wrapping. Let it breathe."
+   }
+  },
+  {
+   "id": "ro-31",
+   "name": "The Sulphur Rose",
+   "arcana": "oracle",
+   "suit": "pale",
+   "suitName": "White and Gold",
+   "rank": 6,
+   "shortLabel": "31",
+   "image": "cards/ro-31.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rosa_sulfurea_001.JPG",
+   "meaning": {
+    "context": "Heavy double yellow blooms.",
+    "keywordsUp": [
+     "optimism",
+     "riches",
+     "sunlight"
+    ],
+    "keywordsRev": [
+     "forced cheer",
+     "drooping"
+    ],
+    "upright": "Good fortune is heavy on the branch. Prop it up and enjoy it.",
+    "reversed": "Brightness you have to force will not open."
+   }
+  },
+  {
+   "id": "ro-32",
+   "name": "The White Moss Rose",
+   "arcana": "oracle",
+   "suit": "pale",
+   "suitName": "White and Gold",
+   "rank": 7,
+   "shortLabel": "32",
+   "image": "cards/ro-32.webp",
+   "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:RosaMuscosa_Alba-Rosier-mousseux-a-fleurs-blanches.jpg",
+   "meaning": {
+    "context": "A white rose with mossy buds.",
+    "keywordsUp": [
+     "innocence",
+     "promise",
+     "quiet hope"
+    ],
+    "keywordsRev": [
+     "hesitation",
+     "over-protection"
+    ],
+    "upright": "A quiet hope deserves room.",
+    "reversed": "Waiting for perfect conditions keeps the bud shut."
+   }
+  }
+ ]
+}

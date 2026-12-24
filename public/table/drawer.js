@@ -1,9 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=156';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=157';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=9';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=8';
-import { readRecents } from './recents.js?v=8';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=8';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=10';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=9';
+import { readRecents } from './recents.js?v=9';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=9';
+import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -20,19 +21,19 @@ import { getDiceBoxCanvases } from './wood.js?v=75';
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
 // Decks that are not tarot. Everything else that is a deck files under Tarot; boxes and tile piles are Objects.
-const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'blake-job', 'mantegna-tarocchi', 'caraglio-gods',
+const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'blake-job', 'yoshitoshi-ghosts', 'redoute-roses', 'mantegna-tarocchi', 'caraglio-gods',
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
-export const CATEGORIES = [['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
+export const CATEGORIES = [['favorites', 'Favorites'], ['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
 // How much larger than shelf scale the two showcase pieces stand.
 const SHOWCASE = 1;
 export const categoryOf = item => item.kind !== 'deck' || item.pile ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
 
 const widthMm = item => (item.kind === 'deck' ? 70 : 160);
 
-/** Pages left to right: Today (featured deck over recents), Dice, Tarot, Oracle. Category pages list every tool. */
-export function planShelf(items, { recentIds = [], todayId = null, desktop = false, pulled = false } = {}) {
+/** Pages left to right: Favorites (one swipe back from home), Today (featured deck over recents), Dice, Tarot, Oracle. Category pages list every tool. */
+export function planShelf(items, { recentIds = [], todayId = null, desktop = false, pulled = false, favoriteIds = [] } = {}) {
   const byId = new Map(items.map(item => [item.id, item]));
   const page = (category, rows) => Object.assign(rows.filter(row => row.length), { category });
   const library = category => {
@@ -60,7 +61,14 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const today = page('today', [row]);
   today.featured = featured;
   today.label = known.length ? 'Recent' : 'Start here';
-  return [today, ...library('other'), ...library('tarot'), ...library('oracle')];
+  const starred = favoriteIds.map(id => byId.get(id)).filter(Boolean);
+  const favorites = [];
+  const per = desktop ? 14 : 10;
+  for (let at = 0; at < Math.max(1, starred.length); at += per) {
+    const group = starred.slice(at, at + per);
+    favorites.push(page('favorites', [group.slice(0, per / 2), group.slice(per / 2)]));
+  }
+  return [...favorites, today, ...library('other'), ...library('tarot'), ...library('oracle')];
 }
 
 export function drawerMetrics(width, height, headerHeight = 56, desktop = false) {
@@ -144,7 +152,7 @@ export class TableDrawerController {
   }
 
   // What the first page depends on: the date and the recent tools.
-  _shelfKey() { const c = dayCard(); return `${dayKey()} ${c?.deck} ${c?.id} ${c?.reversed} ${readRecents().join()}`; }
+  _shelfKey() { const c = dayCard(); return `${dayKey()} ${c?.deck} ${c?.id} ${c?.reversed} ${readRecents().join()} ${readFavorites().join()}`; }
 
   _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'today') ?? 0); }
 
@@ -285,7 +293,7 @@ export class TableDrawerController {
     this.pageIndex = 0;
     this.pages = planShelf(this.items, {
       recentIds: readRecents(), todayId: featuredDeck(this.items), desktop: Boolean(this.desktopMedia?.matches),
-      pulled: Boolean(dayCard()),
+      pulled: Boolean(dayCard()), favoriteIds: readFavorites(),
     });
     this.recentKey = this._shelfKey();
     this.pageEls = [];
@@ -353,6 +361,12 @@ export class TableDrawerController {
         pageEl.append(grid, rowHome);
       }
       if (rows.label) rowHome.appendChild(makeLabel(rows.label));
+      if (rows.category === 'favorites' && !rows.length) {
+        const empty = document.createElement('p');
+        empty.className = 'drawer-empty';
+        empty.textContent = 'Pick up a deck and tap its star to keep it here.';
+        rowHome.appendChild(empty);
+      }
       for (const row of rows) {
         const rowEl = document.createElement('div');
         rowEl.className = 'drawer-row';

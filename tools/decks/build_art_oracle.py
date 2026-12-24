@@ -24,6 +24,24 @@ DECKS = {
         byline='William Blake · 1826',
         history=['William Blake engraved Illustrations of the Book of Job late in life: a title page and 21 plates, each framed with lines of scripture and drawn ornament. The set was published in 1826.',
                  'Blake made a visual reading of a biblical story, not a divination deck. The card names and readings are contemporary reflection prompts drawn from what each plate shows.']),
+    'yoshitoshi-ghosts': dict(
+        name='Thirty-Six Ghosts', subtitle='Yoshitoshi · 1889–1892', creator='Tsukioka Yoshitoshi',
+        description='A ghost-story oracle from Yoshitoshi’s last great woodblock series.', size=(500, 740), mm=(70, 104), edge='#1d1a1d',
+        suits={'spirits': 'Spirits', 'restless': 'The Restless', 'courage': 'Courage', 'wonders': 'Wonders'},
+        rights='Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.',
+        credit='Tsukioka Yoshitoshi, New Forms of Thirty-Six Ghosts, 1889-1892. Public domain, via Wikimedia Commons.',
+        byline='Tsukioka Yoshitoshi · 1889–1892',
+        history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
+                 'The prints illustrate stories, not divination. The card names and readings are contemporary reflection prompts drawn from what each print shows.']),
+    'redoute-roses': dict(
+        name='Les Roses', subtitle='Redouté · 1817–1824', creator='Pierre-Joseph Redouté',
+        description='A rose oracle from Redouté’s botanical plates.', size=(500, 700), mm=(70, 98), edge='#6b2f3d',
+        suits={'blush': 'Blush', 'crimson': 'Crimson', 'pale': 'White and Gold'},
+        rights='Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.',
+        credit='Pierre-Joseph Redouté, Les Roses, 1817-1824. Public domain or CC0, via Wikimedia Commons.',
+        byline='Pierre-Joseph Redouté · 1817–1824',
+        history=['Pierre-Joseph Redouté painted roses for Les Roses, published in Paris between 1817 and 1824 with text by the botanist Claude-Antoine Thory. Engravers turned his watercolors into color plates.',
+                 'The plates are botanical illustration, not divination. The English card names are our own, loosely following the roses pictured, and the readings are contemporary reflection prompts.']),
 }
 
 
@@ -32,6 +50,9 @@ def face(path, W, H):
     edge = Image.new('RGB', (im.width * 2, 2))
     edge.paste(im.crop((0, 1, im.width, 3)), (0, 0)); edge.paste(im.crop((0, im.height - 3, im.width, im.height - 1)), (im.width, 0))
     mat = tuple(ImageStat.Stat(edge).median)
+    if max(mat) < 40:  # a black scanner surround, not part of the print
+        im = im.crop(im.convert('L').point(lambda v: 255 if v > 60 else 0).getbbox())
+        mat = (239, 230, 208)
     k = min(W / im.width, H / im.height)
     im = im.resize((round(im.width * k), round(im.height * k)), Image.Resampling.LANCZOS)
     canvas = Image.new('RGB', (W, H), mat)

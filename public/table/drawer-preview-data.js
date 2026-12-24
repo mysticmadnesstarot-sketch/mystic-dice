@@ -311,5 +311,29 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/blake-job/cards/bj-02.webp",
       "/cards/decks/blake-job/cards/bj-15.webp"
     ]
+  },
+  "yoshitoshi-ghosts": {
+    "label": "Thirty-Six Ghosts · Yoshitoshi",
+    "aspect": 0.6757,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/yoshitoshi-ghosts/cards/gh-01.webp",
+      "/cards/decks/yoshitoshi-ghosts/cards/gh-09.webp",
+      "/cards/decks/yoshitoshi-ghosts/cards/gh-20.webp",
+      "/cards/decks/yoshitoshi-ghosts/cards/gh-28.webp",
+      "/cards/decks/yoshitoshi-ghosts/cards/gh-31.webp"
+    ]
+  },
+  "redoute-roses": {
+    "label": "Les Roses · Redouté",
+    "aspect": 0.7143,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/redoute-roses/cards/ro-14.webp",
+      "/cards/decks/redoute-roses/cards/ro-19.webp",
+      "/cards/decks/redoute-roses/cards/ro-23.webp",
+      "/cards/decks/redoute-roses/cards/ro-27.webp",
+      "/cards/decks/redoute-roses/cards/ro-03.webp"
+    ]
   }
 };

@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=122';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=123';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -11,12 +11,13 @@ import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=187';
-import { recordRecent } from '../table/recents.js?v=8';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=8';
-import { TABLE_TOOLS } from '../table/tools.js?v=156';
+import { TableDrawerController } from '../table/drawer.js?v=188';
+import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
+import { recordRecent } from '../table/recents.js?v=9';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=9';
+import { TABLE_TOOLS } from '../table/tools.js?v=157';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=156';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=157';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2931,11 +2932,19 @@ async function initTarotCards() {
     }
   }
 
+  const meaningFavBtn = document.getElementById('meaning-fav');
+  const paintFavorite = () => meaningFavBtn.setAttribute('aria-pressed', String(isFavorite(activeDeckId)));
+  // Its own control: a press here must not drag or toggle the sheet underneath.
+  for (const type of ['pointerdown', 'keydown']) meaningFavBtn.addEventListener(type, (e) => e.stopPropagation());
+  meaningFavBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFavorite(activeDeckId); paintFavorite(); });
+
   // The same bottom sheet doubles as the deck's own info card while the deck is held.
   function renderDeckInfoView() {
     const about = deckManifest && deckManifest.about;
     if (!about) return false;
     sheetMode = 'deck';
+    meaningFavBtn.hidden = false;
+    paintFavorite();
     meaningTitleEl.textContent = deckManifest.name || 'This deck';
     meaningOrientTagEl.hidden = true;
     meaningPosTagEl.hidden = true;
@@ -2958,6 +2967,7 @@ async function initTarotCards() {
 
   function renderCardMeaningView() {
     sheetMode = 'card';
+    meaningFavBtn.hidden = true;
     meaningTextEl.classList.remove('is-deck-history');
     const card = activeMeaningCardId ? model.getCard(activeMeaningCardId) : null;
     const meaning = getCardMeaning(card);

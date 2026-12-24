@@ -1,0 +1,920 @@
+{
+ "schemaVersion": 1,
+ "id": "yoshitoshi-ghosts",
+ "name": "Thirty-Six Ghosts",
+ "subtitle": "Yoshitoshi · 1889–1892 · 34 cards",
+ "creator": "Tsukioka Yoshitoshi",
+ "description": "A ghost-story oracle from Yoshitoshi’s last great woodblock series.",
+ "cardCount": 34,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 104,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1d1a1d",
+ "artworkLicense": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+ "credit": "Tsukioka Yoshitoshi, New Forms of Thirty-Six Ghosts, 1889-1892. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Tsukioka Yoshitoshi · 1889–1892",
+  "history": [
+   "New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.",
+   "The prints illustrate stories, not divination. The card names and readings are contemporary reflection prompts drawn from what each print shows."
+  ]
+ },
+ "cards": [
+  {
+   "id": "gh-01",
+   "name": "The Poet and the Sparrows",
+   "arcana": "oracle",
+   "suit": "spirits",
+   "suitName": "Spirits",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/gh-01.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:36_GHOST.jpg",
+   "meaning": {
+    "context": "A man in black kneels among yellow flowers as sparrows wheel above.",
+    "keywordsUp": [
+     "longing",
+     "poetry",
+     "memory"
+    ],
+    "keywordsRev": [
+     "regret",
+     "clinging",
+     "self-pity"
+    ],
+    "upright": "Missing something can be turned into something made. Make it.",
+    "reversed": "You are living inside the old ache instead of beside it."
+   }
+  },
+  {
+   "id": "gh-02",
+   "name": "The Prayer in the Falls",
+   "arcana": "oracle",
+   "suit": "spirits",
+   "suitName": "Spirits",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/gh-02.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Botaro%27s_Nurse_Otsuji_Prays_to_the_God_of_Kompira_for_His_Success_LACMA_M.84.31.112.jpg",
+   "meaning": {
+    "context": "A pale figure in white stands praying beneath a waterfall.",
+    "keywordsUp": [
+     "devotion",
+     "endurance",
+     "cleansing"
+    ],
+    "keywordsRev": [
+     "self-denial",
+     "extremes",
+     "martyrdom"
+    ],
+    "upright": "Stay with what you have vowed to do. Let it wash the rest away.",
+    "reversed": "Devotion does not require you to freeze. Come out and get warm."
+   }
+  },
+  {
+   "id": "gh-03",
+   "name": "The Cherry Tree Spirit",
+   "arcana": "oracle",
+   "suit": "spirits",
+   "suitName": "Spirits",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/gh-03.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:NDL-DC_1309667_Tsukioka_Yoshitoshi_%E5%B0%8F%E7%94%BA%E6%A1%9C%E3%81%AE%E6%83%85_crd.jpg",
+   "meaning": {
+    "context": "A woman in pale robes drifts among falling petals.",
+    "keywordsUp": [
+     "beauty",
+     "passing time",
+     "grace"
+    ],
+    "keywordsRev": [
+     "fading",
+     "vanity",
+     "holding on"
+    ],
+    "upright": "Enjoy it while it is here. Its passing is part of it.",
+    "reversed": "You are trying to keep a season that has already turned."
+   }
+  },
+  {
+   "id": "gh-04",
+   "name": "The Voice in the Reeds",
+   "arcana": "oracle",
+   "suit": "spirits",
+   "suitName": "Spirits",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/gh-04.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Ariwara_Narihira.jpg",
+   "meaning": {
+    "context": "A man sits by lamplight turning toward the grasses outside.",
+    "keywordsUp": [
+     "listening",
+     "remembrance",
+     "quiet"
+    ],
+    "keywordsRev": [
+     "loneliness",
+     "brooding",
+     "imagining"
+    ],
+    "upright": "Something from the past wants a moment of your attention. Give it one.",
+    "reversed": "Not every sound in the night is a message."
+   }
+  },
+  {
+   "id": "gh-05",
+   "name": "The Fox Mother",
+   "arcana": "oracle",
+   "suit": "spirits",
+   "suitName": "Spirits",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/gh-05.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Kuzunoha.jpg",
+   "meaning": {
+    "context": "A woman slips through a sliding door while a child reaches after her.",
+    "keywordsUp": [
+     "love",
+     "secrets",
+     "leaving"
+    ],
+    "keywordsRev": [
+     "abandonment",
+     "hiding your nature"
+    ],
+    "upright": "You can love fully and still have a self to return to.",
+    "reversed": "A secret kept to protect someone may now be what hurts them."
+   }
+  },
+  {
+   "id": "gh-06",
+   "name": "The Ghost by the Willow",
+   "arcana": "oracle",
+   "suit": "spirits",
+   "suitName": "Spirits",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/gh-06.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Ogiku.jpg",
+   "meaning": {
+    "context": "A faint figure stands among willow strands holding a cloth.",
+    "keywordsUp": [
+     "unfinished business",
+     "patience",
+     "truth"
+    ],
+    "keywordsRev": [
+     "being haunted",
+     "repeating the count"
+    ],
+    "upright": "Something wants to be acknowledged. Say what happened.",
+    "reversed": "You keep counting it over. The number will not change."
+   }
+  },
+  {
+   "id": "gh-07",
+   "name": "The Heron Maiden",
+   "arcana": "oracle",
+   "suit": "spirits",
+   "suitName": "Spirits",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/gh-07.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Sagi-musume.jpg",
+   "meaning": {
+    "context": "A figure in white stands under an umbrella as a heron flies close.",
+    "keywordsUp": [
+     "purity",
+     "performance",
+     "gentleness"
+    ],
+    "keywordsRev": [
+     "fragility",
+     "role-playing"
+    ],
+    "upright": "Move lightly and with care. Gentleness is a skill.",
+    "reversed": "The part you play is beautiful and tiring. Set it down for a while."
+   }
+  },
+  {
+   "id": "gh-08",
+   "name": "The Visitor at the Screen",
+   "arcana": "oracle",
+   "suit": "spirits",
+   "suitName": "Spirits",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/gh-08.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Sogi.jpg",
+   "meaning": {
+    "context": "An old man bends over among autumn flowers as a shape waits beyond.",
+    "keywordsUp": [
+     "age",
+     "acceptance",
+     "humility"
+    ],
+    "keywordsRev": [
+     "dread",
+     "avoidance"
+    ],
+    "upright": "Some things arrive in their own time. You can greet them calmly.",
+    "reversed": "Fear of the ending is taking space from today."
+   }
+  },
+  {
+   "id": "gh-09",
+   "name": "The Ghost on the Waves",
+   "arcana": "oracle",
+   "suit": "spirits",
+   "suitName": "Spirits",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/gh-09.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Ghost_of_Taira_no_Tomomori.jpg",
+   "meaning": {
+    "context": "A pale warrior rises with a long staff amid breaking surf.",
+    "keywordsUp": [
+     "legacy",
+     "loyalty",
+     "rough seas"
+    ],
+    "keywordsRev": [
+     "old battles",
+     "refusing defeat"
+    ],
+    "upright": "Honor what was fought for, then steer your own boat.",
+    "reversed": "That war is over. You can stop fighting it."
+   }
+  },
+  {
+   "id": "gh-10",
+   "name": "The Rat Priest",
+   "arcana": "oracle",
+   "suit": "restless",
+   "suitName": "The Restless",
+   "rank": 1,
+   "shortLabel": "10",
+   "image": "cards/gh-10.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Wicked_Thoughts_of_the_Priest_Raigo_of_Miidera_Transform_Him_into_a_Rat_LACMA_M.84.31.124.jpg",
+   "meaning": {
+    "context": "A priest hunches over torn scrolls while rats swarm at his feet.",
+    "keywordsUp": [
+     "grievance",
+     "obsession",
+     "warning"
+    ],
+    "keywordsRev": [
+     "resentment",
+     "gnawing thoughts"
+    ],
+    "upright": "Notice what the grudge is eating before it eats more.",
+    "reversed": "The wrong done to you was real. Feeding it is now the harm."
+   }
+  },
+  {
+   "id": "gh-11",
+   "name": "The Lantern Ghost",
+   "arcana": "oracle",
+   "suit": "restless",
+   "suitName": "The Restless",
+   "rank": 2,
+   "shortLabel": "11",
+   "image": "cards/gh-11.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Botan_Doro.jpg",
+   "meaning": {
+    "context": "Two faint women walk the night with a peony lantern.",
+    "keywordsUp": [
+     "attraction",
+     "return",
+     "caution"
+    ],
+    "keywordsRev": [
+     "infatuation",
+     "losing yourself"
+    ],
+    "upright": "What calls you back is lovely. Ask what it costs.",
+    "reversed": "You are following a memory that cannot walk beside you."
+   }
+  },
+  {
+   "id": "gh-12",
+   "name": "The River Crossing",
+   "arcana": "oracle",
+   "suit": "restless",
+   "suitName": "The Restless",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/gh-12.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Encountering_a_Demon.jpg",
+   "meaning": {
+    "context": "A man wades by moonlight carrying a figure hidden under a robe.",
+    "keywordsUp": [
+     "trust",
+     "burden",
+     "discernment"
+    ],
+    "keywordsRev": [
+     "being fooled",
+     "carrying too much"
+    ],
+    "upright": "Help, and keep your eyes open while you do.",
+    "reversed": "Look at what you have agreed to carry. It may not be what you thought."
+   }
+  },
+  {
+   "id": "gh-13",
+   "name": "Into the River",
+   "arcana": "oracle",
+   "suit": "restless",
+   "suitName": "The Restless",
+   "rank": 4,
+   "shortLabel": "13",
+   "image": "cards/gh-13.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Kiyohime.jpg",
+   "meaning": {
+    "context": "A woman with long wet hair rises from the water in bright layered robes.",
+    "keywordsUp": [
+     "passion",
+     "transformation",
+     "intensity"
+    ],
+    "keywordsRev": [
+     "obsession",
+     "jealousy",
+     "being consumed"
+    ],
+    "upright": "This feeling is powerful enough to change your shape. Choose the shape.",
+    "reversed": "Wanting has turned into hunting. Come back to shore."
+   }
+  },
+  {
+   "id": "gh-14",
+   "name": "The Waterfall Thunder",
+   "arcana": "oracle",
+   "suit": "restless",
+   "suitName": "The Restless",
+   "rank": 5,
+   "shortLabel": "14",
+   "image": "cards/gh-14.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Minamoto_no_Yoshihira.jpg",
+   "meaning": {
+    "context": "An armored spirit descends inside a great dark swirl.",
+    "keywordsUp": [
+     "reckoning",
+     "force",
+     "justice"
+    ],
+    "keywordsRev": [
+     "vengeance",
+     "rage"
+    ],
+    "upright": "What was left unsettled is arriving. Meet it honestly.",
+    "reversed": "Getting even will not get you back what was lost."
+   }
+  },
+  {
+   "id": "gh-15",
+   "name": "The Eyes in the Garden",
+   "arcana": "oracle",
+   "suit": "restless",
+   "suitName": "The Restless",
+   "rank": 6,
+   "shortLabel": "15",
+   "image": "cards/gh-15.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Skulls_at_Furuhara.jpg",
+   "meaning": {
+    "context": "An old lord stares as dim shapes and great eyes gather outside.",
+    "keywordsUp": [
+     "conscience",
+     "consequence",
+     "facing it"
+    ],
+    "keywordsRev": [
+     "paranoia",
+     "guilt",
+     "denial"
+    ],
+    "upright": "Look back steadily at what looks at you. It may shrink.",
+    "reversed": "What you will not face is taking up the whole window."
+   }
+  },
+  {
+   "id": "gh-16",
+   "name": "The Killing Stone",
+   "arcana": "oracle",
+   "suit": "restless",
+   "suitName": "The Restless",
+   "rank": 7,
+   "shortLabel": "16",
+   "image": "cards/gh-16.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Death_Stone_of_Nasu_Moor.jpg",
+   "meaning": {
+    "context": "A woman in green robes sits among grasses under a pink moon.",
+    "keywordsUp": [
+     "allure",
+     "hidden danger",
+     "discretion"
+    ],
+    "keywordsRev": [
+     "manipulation",
+     "toxic charm"
+    ],
+    "upright": "Charm is real. So is what sits underneath. Notice both.",
+    "reversed": "Something you find beautiful is not good for you to touch."
+   }
+  },
+  {
+   "id": "gh-17",
+   "name": "The Arm Reclaimed",
+   "arcana": "oracle",
+   "suit": "restless",
+   "suitName": "The Restless",
+   "rank": 8,
+   "shortLabel": "17",
+   "image": "cards/gh-17.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Flying_Demon.jpg",
+   "meaning": {
+    "context": "An old woman flies off clutching what was taken from her.",
+    "keywordsUp": [
+     "reclaiming",
+     "cunning",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "trickery",
+     "grabbing back"
+    ],
+    "upright": "Take back what is yours, and be clear about why.",
+    "reversed": "Watch who is at the door with a friendly story."
+   }
+  },
+  {
+   "id": "gh-18",
+   "name": "The Shade of Seigen",
+   "arcana": "oracle",
+   "suit": "restless",
+   "suitName": "The Restless",
+   "rank": 9,
+   "shortLabel": "18",
+   "image": "cards/gh-18.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Ghost_of_Seigen.jpg",
+   "meaning": {
+    "context": "A pale shape forms in the smoke behind a startled young woman.",
+    "keywordsUp": [
+     "old attachment",
+     "boundaries"
+    ],
+    "keywordsRev": [
+     "fixation",
+     "unwanted return"
+    ],
+    "upright": "You may close the door on someone who will not let go.",
+    "reversed": "An old longing is still rearranging your rooms. Air it out."
+   }
+  },
+  {
+   "id": "gh-19",
+   "name": "The Minister Stands Firm",
+   "arcana": "oracle",
+   "suit": "courage",
+   "suitName": "Courage",
+   "rank": 1,
+   "shortLabel": "19",
+   "image": "cards/gh-19.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Demon_in_the_Night_Palace.jpg",
+   "meaning": {
+    "context": "A stern official faces down a demon in the palace at night.",
+    "keywordsUp": [
+     "composure",
+     "authority",
+     "duty"
+    ],
+    "keywordsRev": [
+     "stubbornness",
+     "bluster"
+    ],
+    "upright": "Calm is its own strength. Do not give the fright your voice.",
+    "reversed": "Refusing to flinch is not the same as dealing with it."
+   }
+  },
+  {
+   "id": "gh-20",
+   "name": "The Demons Turned Away",
+   "arcana": "oracle",
+   "suit": "courage",
+   "suitName": "Courage",
+   "rank": 2,
+   "shortLabel": "20",
+   "image": "cards/gh-20.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Driving_away_the_Demons.jpg",
+   "meaning": {
+    "context": "An old warrior looks down as small red spirits tumble off.",
+    "keywordsUp": [
+     "protection",
+     "health",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "neglect",
+     "false security"
+    ],
+    "upright": "Guard your house and your body. The small things will leave.",
+    "reversed": "A nuisance you laughed off has not actually gone."
+   }
+  },
+  {
+   "id": "gh-21",
+   "name": "The Archer at the Palace",
+   "arcana": "oracle",
+   "suit": "courage",
+   "suitName": "Courage",
+   "rank": 3,
+   "shortLabel": "21",
+   "image": "cards/gh-21.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Fujiwara_no_Hidesato.jpg",
+   "meaning": {
+    "context": "A nobleman readies his bow while others crouch behind him.",
+    "keywordsUp": [
+     "readiness",
+     "aim",
+     "service"
+    ],
+    "keywordsRev": [
+     "tension",
+     "overreaction"
+    ],
+    "upright": "Prepare before the moment, so you only need one shot.",
+    "reversed": "The bow has been drawn so long your arms are shaking."
+   }
+  },
+  {
+   "id": "gh-22",
+   "name": "The Demon King Thrown",
+   "arcana": "oracle",
+   "suit": "courage",
+   "suitName": "Courage",
+   "rank": 4,
+   "shortLabel": "22",
+   "image": "cards/gh-22.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Hurling_a_Demon_King.jpg",
+   "meaning": {
+    "context": "A warrior wrestles a huge spirit in a burst of color and butterflies.",
+    "keywordsUp": [
+     "boldness",
+     "breakthrough",
+     "vigor"
+    ],
+    "keywordsRev": [
+     "bravado",
+     "struggle for its own sake"
+    ],
+    "upright": "Take hold of it. It is less solid than it looks.",
+    "reversed": "You may be enjoying the fight more than the outcome."
+   }
+  },
+  {
+   "id": "gh-23",
+   "name": "The Night Beast",
+   "arcana": "oracle",
+   "suit": "courage",
+   "suitName": "Courage",
+   "rank": 5,
+   "shortLabel": "23",
+   "image": "cards/gh-23.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Killing_of_a_Nue.jpg",
+   "meaning": {
+    "context": "A warrior pins a strange beast that came down in a black cloud.",
+    "keywordsUp": [
+     "facing fear",
+     "precision",
+     "relief"
+    ],
+    "keywordsRev": [
+     "lashing out",
+     "scapegoats"
+    ],
+    "upright": "Name the thing that has been troubling the house and deal with it.",
+    "reversed": "Be sure it is the culprit before you strike."
+   }
+  },
+  {
+   "id": "gh-24",
+   "name": "The Demon Queller",
+   "arcana": "oracle",
+   "suit": "courage",
+   "suitName": "Courage",
+   "rank": 6,
+   "shortLabel": "24",
+   "image": "cards/gh-24.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Shoki.jpg",
+   "meaning": {
+    "context": "A bearded guardian holds his sword over a small cowering devil.",
+    "keywordsUp": [
+     "guardianship",
+     "order",
+     "clearing out"
+    ],
+    "keywordsRev": [
+     "harshness",
+     "policing others"
+    ],
+    "upright": "Be the one who keeps the door. Decide what does not come in.",
+    "reversed": "Your watchfulness has started to frighten the household too."
+   }
+  },
+  {
+   "id": "gh-25",
+   "name": "The Maple Viewing",
+   "arcana": "oracle",
+   "suit": "courage",
+   "suitName": "Courage",
+   "rank": 7,
+   "shortLabel": "25",
+   "image": "cards/gh-25.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Demon_of_Mount_Togakushi.jpg",
+   "meaning": {
+    "context": "A warrior dozes over his cup while a lady stands behind him.",
+    "keywordsUp": [
+     "awareness",
+     "restraint",
+     "waking up"
+    ],
+    "keywordsRev": [
+     "intoxication",
+     "being lulled"
+    ],
+    "upright": "Enjoy the party and keep one eye open.",
+    "reversed": "You have been lulled. Wake up and check who is in the room."
+   }
+  },
+  {
+   "id": "gh-26",
+   "name": "The Boy and the Great Carp",
+   "arcana": "oracle",
+   "suit": "courage",
+   "suitName": "Courage",
+   "rank": 8,
+   "shortLabel": "26",
+   "image": "cards/gh-26.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Great_Carp.jpg",
+   "meaning": {
+    "context": "A youth leans from a rock over a huge fish in swirling water.",
+    "keywordsUp": [
+     "daring",
+     "patience",
+     "a big goal"
+    ],
+    "keywordsRev": [
+     "impulsiveness",
+     "out of your depth"
+    ],
+    "upright": "Watch closely and wait for your moment. It is a big one.",
+    "reversed": "Jumping in now would be for show."
+   }
+  },
+  {
+   "id": "gh-27",
+   "name": "The Night Storm",
+   "arcana": "oracle",
+   "suit": "wonders",
+   "suitName": "Wonders",
+   "rank": 1,
+   "shortLabel": "27",
+   "image": "cards/gh-27.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Apparition_in_a_Cave.jpg",
+   "meaning": {
+    "context": "A traveler grips a staff as dark waves and a pale light whirl around.",
+    "keywordsUp": [
+     "turbulence",
+     "courage",
+     "focus"
+    ],
+    "keywordsRev": [
+     "recklessness",
+     "losing bearings"
+    ],
+    "upright": "Hold on to the one thing that steadies you and move through.",
+    "reversed": "You keep heading into weather you could wait out."
+   }
+  },
+  {
+   "id": "gh-28",
+   "name": "The Teakettle Sleeper",
+   "arcana": "oracle",
+   "suit": "wonders",
+   "suitName": "Wonders",
+   "rank": 2,
+   "shortLabel": "28",
+   "image": "cards/gh-28.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Bunbuku_Chagama.jpg",
+   "meaning": {
+    "context": "A priest dozes over his desk, and he has the face of a badger.",
+    "keywordsUp": [
+     "hidden nature",
+     "humor",
+     "ease"
+    ],
+    "keywordsRev": [
+     "deception",
+     "masks",
+     "laziness"
+    ],
+    "upright": "Let your odd side show. It does good work.",
+    "reversed": "Someone, maybe you, is not quite who the robes suggest."
+   }
+  },
+  {
+   "id": "gh-29",
+   "name": "The Meeting with the Tengu",
+   "arcana": "oracle",
+   "suit": "wonders",
+   "suitName": "Wonders",
+   "rank": 3,
+   "shortLabel": "29",
+   "image": "cards/gh-29.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Kobayakawa_Takakage.jpg",
+   "meaning": {
+    "context": "A warrior in a court robe faces a long-nosed mountain spirit.",
+    "keywordsUp": [
+     "debate",
+     "confidence",
+     "respect"
+    ],
+    "keywordsRev": [
+     "pride",
+     "showing off"
+    ],
+    "upright": "Meet a challenge of wits without bowing or boasting.",
+    "reversed": "Winning the exchange may cost you an ally."
+   }
+  },
+  {
+   "id": "gh-30",
+   "name": "The Tumbling Night",
+   "arcana": "oracle",
+   "suit": "wonders",
+   "suitName": "Wonders",
+   "rank": 4,
+   "shortLabel": "30",
+   "image": "cards/gh-30.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_Takeda_Shingen.jpg",
+   "meaning": {
+    "context": "A boy and a wild creature tumble together in a tangle of red.",
+    "keywordsUp": [
+     "energy",
+     "youth",
+     "surprise"
+    ],
+    "keywordsRev": [
+     "chaos",
+     "rough handling"
+    ],
+    "upright": "Get into it. You will learn by grappling.",
+    "reversed": "Everything is upside down. Stop before you flail harder."
+   }
+  },
+  {
+   "id": "gh-31",
+   "name": "The Courtesan’s Awakening",
+   "arcana": "oracle",
+   "suit": "wonders",
+   "suitName": "Wonders",
+   "rank": 5,
+   "shortLabel": "31",
+   "image": "cards/gh-31.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Enlightenment.jpg",
+   "meaning": {
+    "context": "A woman in splendid robes sits calmly while skeletons rise behind her.",
+    "keywordsUp": [
+     "insight",
+     "mortality",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "emptiness",
+     "detachment"
+    ],
+    "upright": "Seeing how brief it all is can make you kinder and freer.",
+    "reversed": "Looking past everything is not the same as understanding it."
+   }
+  },
+  {
+   "id": "gh-32",
+   "name": "The Foxfire Dance",
+   "arcana": "oracle",
+   "suit": "wonders",
+   "suitName": "Wonders",
+   "rank": 6,
+   "shortLabel": "32",
+   "image": "cards/gh-32.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Foxfires.jpg",
+   "meaning": {
+    "context": "A figure in bright robes moves among floating flames.",
+    "keywordsUp": [
+     "inspiration",
+     "daring",
+     "enchantment"
+    ],
+    "keywordsRev": [
+     "glamour",
+     "wild goose chase"
+    ],
+    "upright": "Follow the spark. It knows a way across.",
+    "reversed": "Not every light leads somewhere."
+   }
+  },
+  {
+   "id": "gh-33",
+   "name": "The Spider Under the Sheet",
+   "arcana": "oracle",
+   "suit": "wonders",
+   "suitName": "Wonders",
+   "rank": 7,
+   "shortLabel": "33",
+   "image": "cards/gh-33.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Ground_Spider.jpg",
+   "meaning": {
+    "context": "A sick warrior turns as a great-eyed creature lifts a white cloth.",
+    "keywordsUp": [
+     "exposure",
+     "vigilance",
+     "recovery"
+    ],
+    "keywordsRev": [
+     "illness",
+     "creeping trouble"
+    ],
+    "upright": "What has been draining you can now be seen. Act on it.",
+    "reversed": "Something is taking advantage while you are low. Ask for help."
+   }
+  },
+  {
+   "id": "gh-34",
+   "name": "The Heavy Basket",
+   "arcana": "oracle",
+   "suit": "wonders",
+   "suitName": "Wonders",
+   "rank": 8,
+   "shortLabel": "34",
+   "image": "cards/gh-34.webp",
+   "rights": "Public domain woodblock print by Tsukioka Yoshitoshi (died 1892); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_The_Heavy_Basket.jpg",
+   "meaning": {
+    "context": "Goblins burst from an opened box over a startled old woman.",
+    "keywordsUp": [
+     "consequences",
+     "surprise",
+     "modesty"
+    ],
+    "keywordsRev": [
+     "greed",
+     "choosing the big one"
+    ],
+    "upright": "Choose what you can carry. It is usually enough.",
+    "reversed": "The larger prize came with more than you wanted."
+   }
+  }
+ ]
+}

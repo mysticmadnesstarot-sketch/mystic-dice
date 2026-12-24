@@ -60,6 +60,8 @@ export const BLURBS = {
   'haeckel-forms': 'Ernst Haeckel’s plates of jellyfish, reefs, glassy plankton and mosses, published between 1899 and 1904.',
   'splendor-solis': 'Alchemy painted in gold borders: kings, queens, seven glass flasks and a red sun, from a 16th-century manuscript.',
   'blake-job': 'William Blake’s late engravings follow one man through loss, argument and a voice from the whirlwind.',
+  'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',
+  'redoute-roses': 'Roses painted by Pierre-Joseph Redouté in Paris, each plate as exact as a portrait.',
   'caraglio-gods': 'Classical gods posed in stone niches with their attributes, engraved in 1526 by Caraglio after Rosso Fiorentino.',
   'egyptian-pantheon': 'Nine colored plates of Egyptian deities from Champollion’s 1820s Panthéon, drawn by Dubois for European readers.',
   'yoshitoshi-moon': 'Moonlit scenes from Japanese and Chinese story, poetry and history, from Yoshitoshi’s woodblocks of 1885 to 1892.',

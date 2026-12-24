@@ -79,5 +79,11 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/splendor-solis/cards/ss-04.webp": "/table/previews/splendor-solis/ss-04.c88757ce5c297f36.webp",
   "/cards/decks/blake-job/cards/bj-01.webp": "/table/previews/blake-job/bj-01.08970627e2b4f4da.webp",
   "/cards/decks/blake-job/cards/bj-15.webp": "/table/previews/blake-job/bj-15.7670ecfe4af5d233.webp",
-  "/cards/decks/blake-job/cards/bj-17.webp": "/table/previews/blake-job/bj-17.36b8ff969927a94b.webp"
+  "/cards/decks/blake-job/cards/bj-17.webp": "/table/previews/blake-job/bj-17.36b8ff969927a94b.webp",
+  "/cards/decks/yoshitoshi-ghosts/cards/gh-20.webp": "/table/previews/yoshitoshi-ghosts/gh-20.2247594e32df7fea.webp",
+  "/cards/decks/yoshitoshi-ghosts/cards/gh-31.webp": "/table/previews/yoshitoshi-ghosts/gh-31.51686d592aebf852.webp",
+  "/cards/decks/yoshitoshi-ghosts/cards/gh-01.webp": "/table/previews/yoshitoshi-ghosts/gh-01.dd8d3ff7e7fbfbe7.webp",
+  "/cards/decks/redoute-roses/cards/ro-23.webp": "/table/previews/redoute-roses/ro-23.33eac7121fc1d50a.webp",
+  "/cards/decks/redoute-roses/cards/ro-03.webp": "/table/previews/redoute-roses/ro-03.f2c46b6747e87cbe.webp",
+  "/cards/decks/redoute-roses/cards/ro-14.webp": "/table/previews/redoute-roses/ro-14.4252311d78d1617b.webp"
 };

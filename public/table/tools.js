@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=122';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=123';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -239,6 +239,30 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 80, height: 102, depth: 11 },
     thumbUrl: '/cards/decks/blake-job/back-v1.webp',
     edgeColor: '#2a2622',
+    shopId: null,
+  },
+  {
+    id: 'yoshitoshi-ghosts',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Thirty-Six Ghosts',
+    shortLabel: 'Ghosts 1892',
+    subtitle: 'Oracle · 1889–1892',
+    dimensionsMm: { width: 70, height: 104, depth: 17 },
+    thumbUrl: '/cards/decks/yoshitoshi-ghosts/back-v1.webp',
+    edgeColor: '#1d1a1d',
+    shopId: null,
+  },
+  {
+    id: 'redoute-roses',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Les Roses',
+    shortLabel: 'Roses 1824',
+    subtitle: 'Oracle · 1817–1824',
+    dimensionsMm: { width: 70, height: 98, depth: 16 },
+    thumbUrl: '/cards/decks/redoute-roses/back-v1.webp',
+    edgeColor: '#6b2f3d',
     shopId: null,
   },
   {

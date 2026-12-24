@@ -1,0 +1,632 @@
+[
+{
+"title": "File:Henry Joseph Redouté - Les Roses- Rosa cinnamomea - 1955.472 - Cleveland Museum of Art.jpg",
+"id": "ro-01",
+"name": "The Cinnamon Rose",
+"suit": "blush",
+"meaning": {
+"context": "A light pink rose on slender reddish stems.",
+"keywordsUp": [
+"first warmth",
+"sweetness",
+"a start"
+],
+"keywordsRev": [
+"shyness",
+"faintness"
+],
+"upright": "Something gentle is beginning. Give it light.",
+"reversed": "You are holding back a kindness you want to offer."
+}
+},
+{
+"title": "File:Henry Joseph Redouté - Les Roses- Rosa Hudsoniana Salicifolia - 1965.292 - Cleveland Museum of Art.jpg",
+"id": "ro-02",
+"name": "The Willow-Leaf Rose",
+"suit": "blush",
+"meaning": {
+"context": "Pink blooms among long narrow leaves.",
+"keywordsUp": [
+"adaptability",
+"ease",
+"grace"
+],
+"keywordsRev": [
+"drifting",
+"giving way"
+],
+"upright": "Bend with this and you will keep your shape.",
+"reversed": "You have bent so often you forget which way you grew."
+}
+},
+{
+"title": "File:Henry Joseph Redouté - Les Roses- Rosa Villosa Terebenthina - 1965.296 - Cleveland Museum of Art.jpg",
+"id": "ro-03",
+"name": "The Resin Rose",
+"suit": "blush",
+"meaning": {
+"context": "An open single pink bloom with fragrant, sticky foliage.",
+"keywordsUp": [
+"honesty",
+"simplicity",
+"openness"
+],
+"keywordsRev": [
+"exposure",
+"naivety"
+],
+"upright": "Be plainly yourself. It is enough.",
+"reversed": "Too open, too soon. Keep a little back."
+}
+},
+{
+"title": "File:Henry Joseph Redouté - Les Roses- Rosa villosa, pomifera - 1955.470 - Cleveland Museum of Art.jpg",
+"id": "ro-04",
+"name": "The Apple Rose",
+"suit": "blush",
+"meaning": {
+"context": "A pink flower beside a round red hip.",
+"keywordsUp": [
+"fruit",
+"patience",
+"reward"
+],
+"keywordsRev": [
+"waiting too long",
+"sourness"
+],
+"upright": "Your effort is ripening into something you can use.",
+"reversed": "Pick it now or admit you do not want it."
+}
+},
+{
+"title": "File:Henry Joseph Redouté - The Roses- China or Bengal Rose - 1943.138 - Cleveland Museum of Art.tif",
+"id": "ro-05",
+"name": "The China Rose",
+"suit": "blush",
+"meaning": {
+"context": "A soft pink bloom with slim buds.",
+"keywordsUp": [
+"renewal",
+"return",
+"resilience"
+],
+"keywordsRev": [
+"repetition",
+"restlessness"
+],
+"upright": "You can bloom again, more than once a year.",
+"reversed": "Starting over has become a way to skip the middle."
+}
+},
+{
+"title": "File:Pierre-Joseph Redouté - Rosa Bifera Macrocarpa - WGA19030.jpg",
+"id": "ro-06",
+"name": "The Twice-Blooming Rose",
+"suit": "blush",
+"meaning": {
+"context": "A pink flower above yellowing thorny leaves.",
+"keywordsUp": [
+"second chances",
+"stamina"
+],
+"keywordsRev": [
+"spent energy",
+"neglect"
+],
+"upright": "There is another round in you.",
+"reversed": "Rest and feed yourself before asking for more bloom."
+}
+},
+{
+"title": "File:Redoute - Rosa centifolia foliacea.jpg",
+"id": "ro-07",
+"name": "The Leafy Hundred-Petal",
+"suit": "blush",
+"meaning": {
+"context": "A full pink rose ruffled with extra leaves.",
+"keywordsUp": [
+"abundance",
+"generosity"
+],
+"keywordsRev": [
+"excess",
+"clutter"
+],
+"upright": "There is more here than you counted. Share some.",
+"reversed": "Too much on one stem. Prune something."
+}
+},
+{
+"title": "File:Redoute-rosa inermis.jpg",
+"id": "ro-08",
+"name": "The Thornless Rose",
+"suit": "blush",
+"meaning": {
+"context": "A rosy bloom on a smooth stem.",
+"keywordsUp": [
+"trust",
+"softness",
+"safety"
+],
+"keywordsRev": [
+"defenselessness"
+],
+"upright": "You can let your guard down here.",
+"reversed": "A boundary would not make you less kind."
+}
+},
+{
+"title": "File:Rosa centifolia 101.JPG",
+"id": "ro-09",
+"name": "The Cabbage Rose",
+"suit": "blush",
+"meaning": {
+"context": "A round, densely petalled pink rose.",
+"keywordsUp": [
+"depth",
+"fullness",
+"comfort"
+],
+"keywordsRev": [
+"overwhelm",
+"heaviness"
+],
+"upright": "Take your time. There are many layers to this.",
+"reversed": "You are wrapped up too tightly to be seen."
+}
+},
+{
+"title": "File:Rosa indica fragrans 001.JPG",
+"id": "ro-10",
+"name": "The Scented Rose",
+"suit": "blush",
+"meaning": {
+"context": "A warm salmon-pink bloom with a single hip.",
+"keywordsUp": [
+"charm",
+"presence",
+"attraction"
+],
+"keywordsRev": [
+"flattery",
+"surface"
+],
+"upright": "Your warmth carries farther than you think.",
+"reversed": "Sweet words are covering a plain question. Ask it."
+}
+},
+{
+"title": "File:Rosa indica vulgaris.jpg",
+"id": "ro-11",
+"name": "The Everyday Rose",
+"suit": "blush",
+"meaning": {
+"context": "A nodding pink rose with many buds.",
+"keywordsUp": [
+"consistency",
+"quiet love"
+],
+"keywordsRev": [
+"taking for granted"
+],
+"upright": "What shows up daily is worth noticing.",
+"reversed": "You have stopped seeing the good thing that stays."
+}
+},
+{
+"title": "File:Rosa multiflora carnea 001.JPG",
+"id": "ro-12",
+"name": "The Climbing Cluster",
+"suit": "blush",
+"meaning": {
+"context": "Many small pink flowers crowd one branch.",
+"keywordsUp": [
+"friendship",
+"community",
+"joy"
+],
+"keywordsRev": [
+"crowding",
+"group pressure"
+],
+"upright": "Gather your people.",
+"reversed": "Find your own voice in the bunch."
+}
+},
+{
+"title": "File:Rosa rapa.jpg",
+"id": "ro-13",
+"name": "The Turnip Rose",
+"suit": "blush",
+"meaning": {
+"context": "A loose pink rose with soft leaves.",
+"keywordsUp": [
+"roots",
+"nourishment",
+"plainness"
+],
+"keywordsRev": [
+"dullness",
+"false modesty"
+],
+"upright": "Look below the surface for what feeds you.",
+"reversed": "Do not talk yourself down to stay comfortable."
+}
+},
+{
+"title": "File:Rosa sepium flore submultiplia 001.JPG",
+"id": "ro-14",
+"name": "The Hedge Rose",
+"suit": "blush",
+"meaning": {
+"context": "Small pink blooms scattered along a wiry branch.",
+"keywordsUp": [
+"boundaries",
+"shelter",
+"wildness"
+],
+"keywordsRev": [
+"isolation",
+"prickliness"
+],
+"upright": "Make a hedge around what matters.",
+"reversed": "The hedge has grown so thick no friend can get in."
+}
+},
+{
+"title": "File:Chapuy, after Pierre- Joseph Redouté - Kamtschatka Rose (Rosa Kamtschatica), from Redouté, \" Les Roses\", Paris, 1817–1824) - Google Art Project.jpg",
+"id": "ro-15",
+"name": "The Northern Rose",
+"suit": "crimson",
+"meaning": {
+"context": "A deep pink rose with wrinkled leaves and a bright hip.",
+"keywordsUp": [
+"hardiness",
+"survival",
+"vigor"
+],
+"keywordsRev": [
+"hardening",
+"stubbornness"
+],
+"upright": "You are built for this weather.",
+"reversed": "Toughness served you. Notice if it still does."
+}
+},
+{
+"title": "File:Henry Joseph Redouté - Pompon Rose - 1943.142 - Cleveland Museum of Art.jpg",
+"id": "ro-16",
+"name": "The Pompon Rose",
+"suit": "crimson",
+"meaning": {
+"context": "Tiny round red blooms fill a small bush.",
+"keywordsUp": [
+"delight",
+"play",
+"small joys"
+],
+"keywordsRev": [
+"trivia",
+"scattered effort"
+],
+"upright": "Small pleasures count. Collect a few.",
+"reversed": "Many little things are standing in for the big one."
+}
+},
+{
+"title": "File:Henry Joseph Redouté - Provence or French Rose - 1943.139 - Cleveland Museum of Art.jpg",
+"id": "ro-17",
+"name": "The Provence Rose",
+"suit": "crimson",
+"meaning": {
+"context": "A little red rose held on a fine stem.",
+"keywordsUp": [
+"devotion",
+"modest love"
+],
+"keywordsRev": [
+"longing from afar"
+],
+"upright": "A small, sincere gesture says it.",
+"reversed": "Say it, or stop rehearsing it."
+}
+},
+{
+"title": "File:Redoute - Rosa gallica flore giganteo - brighter.jpg",
+"id": "ro-18",
+"name": "The Great Gallic Rose",
+"suit": "crimson",
+"meaning": {
+"context": "A huge dark red-violet bloom.",
+"keywordsUp": [
+"power",
+"passion",
+"magnificence"
+],
+"keywordsRev": [
+"overpowering",
+"pride"
+],
+"upright": "Take up your full size.",
+"reversed": "Your intensity is filling the room. Leave space."
+}
+},
+{
+"title": "File:Redoute - Rosa gallica pontiana.jpg",
+"id": "ro-19",
+"name": "The Pontic Rose",
+"suit": "crimson",
+"meaning": {
+"context": "A rich crimson flower among broad leaves.",
+"keywordsUp": [
+"courage",
+"conviction",
+"heart"
+],
+"keywordsRev": [
+"anger",
+"impulse"
+],
+"upright": "Act from the heart and stand by it.",
+"reversed": "Heat is deciding. Let it cool first."
+}
+},
+{
+"title": "File:Redoute - Rosa gallica purpuro-violacea magna.jpg",
+"id": "ro-20",
+"name": "The Violet-Crimson Rose",
+"suit": "crimson",
+"meaning": {
+"context": "Two dark blooms lean together.",
+"keywordsUp": [
+"intimacy",
+"partnership"
+],
+"keywordsRev": [
+"jealousy",
+"merging"
+],
+"upright": "Two can be close and still be two.",
+"reversed": "Closeness is turning into keeping watch."
+}
+},
+{
+"title": "File:Redoute - Rosa gallica regalis.jpg",
+"id": "ro-21",
+"name": "The Royal Rose",
+"suit": "crimson",
+"meaning": {
+"context": "A large flower flecked in layered pinks and reds.",
+"keywordsUp": [
+"honor",
+"complexity",
+"worth"
+],
+"keywordsRev": [
+"vanity",
+"mixed motives"
+],
+"upright": "You have earned your place. Accept it.",
+"reversed": "Which color is true? Look past the display."
+}
+},
+{
+"title": "File:Rosa gallica aurelianensis.jpg",
+"id": "ro-22",
+"name": "The Duchess Rose",
+"suit": "crimson",
+"meaning": {
+"context": "A coral-red bloom on a bronze-leaved stem.",
+"keywordsUp": [
+"dignity",
+"leadership",
+"poise"
+],
+"keywordsRev": [
+"coldness",
+"performance"
+],
+"upright": "Carry yourself with care and others will steady.",
+"reversed": "Poise is keeping people at arm’s length."
+}
+},
+{
+"title": "File:Rosa Indica Cruenta 001.JPG",
+"id": "ro-23",
+"name": "The Blood Rose",
+"suit": "crimson",
+"meaning": {
+"context": "A deep red flower on a dark, slender stem.",
+"keywordsUp": [
+"sacrifice",
+"vitality",
+"truth"
+],
+"keywordsRev": [
+"depletion",
+"old wounds"
+],
+"upright": "Put your life into what you truly mean.",
+"reversed": "You are giving from a place that needs tending."
+}
+},
+{
+"title": "File:Rosa pumila 001.JPG",
+"id": "ro-24",
+"name": "The Low Rose",
+"suit": "crimson",
+"meaning": {
+"context": "Red blooms on a short, spreading plant.",
+"keywordsUp": [
+"grounding",
+"humility",
+"reach"
+],
+"keywordsRev": [
+"holding yourself small"
+],
+"upright": "Grow outward from where you are.",
+"reversed": "You were not meant to stay this close to the ground."
+}
+},
+{
+"title": "File:Rosa turbinata 001.JPG",
+"id": "ro-25",
+"name": "The Frankfurt Rose",
+"suit": "crimson",
+"meaning": {
+"context": "A full crimson rose with a swelling hip.",
+"keywordsUp": [
+"strength",
+"ripeness",
+"commitment"
+],
+"keywordsRev": [
+"overfull",
+"strain"
+],
+"upright": "It is ready. Commit.",
+"reversed": "You have taken on more than the stem can hold."
+}
+},
+{
+"title": "File:Henry Joseph Redouté - Les Roses- Rosa Damascena, subalba - 1965.291 - Cleveland Museum of Art.jpg",
+"id": "ro-26",
+"name": "The White Damask",
+"suit": "pale",
+"meaning": {
+"context": "Pale white blooms with golden centers.",
+"keywordsUp": [
+"clarity",
+"peace",
+"fresh page"
+],
+"keywordsRev": [
+"blankness",
+"distance"
+],
+"upright": "Clear a space and let it stay clear for a while.",
+"reversed": "Calm on the outside is hiding something unsaid."
+}
+},
+{
+"title": "File:Rosa clinophylla.jpg",
+"id": "ro-27",
+"name": "The Meadow Rose",
+"suit": "pale",
+"meaning": {
+"context": "White flowers on fine feathery leaves.",
+"keywordsUp": [
+"lightness",
+"air",
+"wandering"
+],
+"keywordsRev": [
+"aimlessness"
+],
+"upright": "Travel light and see where the path opens.",
+"reversed": "Pick a direction, even a small one."
+}
+},
+{
+"title": "File:Rosa eglanteria drawing1.jpg",
+"id": "ro-28",
+"name": "The Yellow Briar",
+"suit": "pale",
+"meaning": {
+"context": "Bright yellow blooms on a thorny green spray.",
+"keywordsUp": [
+"cheer",
+"friendship",
+"energy"
+],
+"keywordsRev": [
+"envy",
+"sharpness"
+],
+"upright": "Bring brightness. It will be returned.",
+"reversed": "A prick of envy is showing you what you want."
+}
+},
+{
+"title": "File:Rosa moschata.jpg",
+"id": "ro-29",
+"name": "The Musk Rose",
+"suit": "pale",
+"meaning": {
+"context": "A spray of white flowers with yellow hearts.",
+"keywordsUp": [
+"memory",
+"fragrance",
+"evening"
+],
+"keywordsRev": [
+"nostalgia",
+"fading"
+],
+"upright": "Let a good memory keep you company.",
+"reversed": "You are living in a scent from years ago."
+}
+},
+{
+"title": "File:Rosa muscosa multiplex 001.JPG",
+"id": "ro-30",
+"name": "The Pink Moss Rose",
+"suit": "pale",
+"meaning": {
+"context": "A soft bloom wrapped in mossy buds.",
+"keywordsUp": [
+"tenderness",
+"care",
+"admiration"
+],
+"keywordsRev": [
+"smothering",
+"fuss"
+],
+"upright": "Handle this one with care, yourself included.",
+"reversed": "Too much wrapping. Let it breathe."
+}
+},
+{
+"title": "File:Rosa sulfurea 001.JPG",
+"id": "ro-31",
+"name": "The Sulphur Rose",
+"suit": "pale",
+"meaning": {
+"context": "Heavy double yellow blooms.",
+"keywordsUp": [
+"optimism",
+"riches",
+"sunlight"
+],
+"keywordsRev": [
+"forced cheer",
+"drooping"
+],
+"upright": "Good fortune is heavy on the branch. Prop it up and enjoy it.",
+"reversed": "Brightness you have to force will not open."
+}
+},
+{
+"title": "File:RosaMuscosa Alba-Rosier-mousseux-a-fleurs-blanches.jpg",
+"id": "ro-32",
+"name": "The White Moss Rose",
+"suit": "pale",
+"meaning": {
+"context": "A white rose with mossy buds.",
+"keywordsUp": [
+"innocence",
+"promise",
+"quiet hope"
+],
+"keywordsRev": [
+"hesitation",
+"over-protection"
+],
+"upright": "A quiet hope deserves room.",
+"reversed": "Waiting for perfect conditions keeps the bud shut."
+}
+}
+]

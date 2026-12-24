@@ -1,6 +1,7 @@
 # Handoff · Claude · 2026-12-23 (afternoon)
 
 ## Done (dev only: test-preview and ag/unified-table; main untouched)
+- 2026-12-24 (Claude, dev only): Favorites tab left of Today (`public/table/favorites.js`, per device, no account sync; star on the deck info card, so dice/objects can't be starred yet), smaller 'Draw your card', decks Thirty-Six Ghosts + Les Roses. Not tried on a phone. Ghosts/Roses/Solis/Job backs await Matthew's approval.
 - Drawer "Recent" page (public/table/recents.js), saved on device.
 - Optional sign-in by emailed code or Continue with Google, recents follow the account (tools/account.src.mjs, public/table/account.js). Privacy page updated. Google app is in Testing: Publish it (Google Auth Platform > Audience) before outsiders can rely on it.
 - Stats fix: drawer, openbox, homeask, homeadd events were being dropped.
@@ -27,8 +28,3 @@
 - Email records are also in D1 (`emails:` / `preview-emails:` keys). Any expired-row cleanup must keep them. Not yet checked on the real dev site.
 - Mixed decks are behind `?mix=1`, no phone QA (docs/SPEC-mixed-decks.md).
 
-## Tested
-tools/tests/*.mjs and deck-engine test pass; Recent and sign-in UI checked headless with a mocked API. No phone QA.
-- 12-23 late: Haeckel 'Forms in Nature' (42) added; backs v3 for Courts/Cloisters/Haeckel, waiting on Matthew's look. Next deck: Visconti-Sforza (check scan source).
-- 12-24: pushed live: lid preview slides right, brass tab indicator, true-scale featured/daily decks, spread pill fades in hand. Art download page removed (template: git show cfa1290:public/deck-fetch.html).
-- 12-24 (night): added splendor-solis (22) and blake-job (22) on dev; backs await Matthew. Art zips in his upload; next: ghosts, roses, then Visconti/insects/birds/sky/Dore. Lenormand/Sibilla/Fuji/Edo/Fleurs/Bilibin/Atalanta too thin.
