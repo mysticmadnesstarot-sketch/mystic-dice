@@ -1,0 +1,880 @@
+{
+ "schemaVersion": 1,
+ "id": "dore-comedy",
+ "name": "The Divine Comedy",
+ "subtitle": "Gustave Doré · 1860s · 34 cards",
+ "creator": "Gustave Doré",
+ "description": "An oracle of descent and ascent from Doré’s engravings for Dante.",
+ "cardCount": 34,
+ "dimensionsMm": {
+  "width": 72,
+  "height": 98,
+  "thickness": 0.5
+ },
+ "edgeColor": "#222222",
+ "artworkLicense": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+ "credit": "Gustave Doré, illustrations to Dante’s Divine Comedy, 1861-1868. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Gustave Doré · 1861–1868",
+  "history": [
+   "Gustave Doré’s illustrations to Dante’s Divine Comedy appeared in the 1860s, the Inferno first. His engravings shaped how many readers picture the poem.",
+   "The pictures illustrate a poem, not a divination system. The card names and readings are contemporary reflection prompts drawn from what each scene shows."
+  ]
+ },
+ "cards": [
+  {
+   "id": "dc-01",
+   "name": "The Dark Wood",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/dc-01.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoDuskyWood_m.jpg",
+   "meaning": {
+    "context": "Dante stands alone among enormous trunks.",
+    "keywordsUp": [
+     "lost",
+     "honest start"
+    ],
+    "keywordsRev": [
+     "wandering",
+     "denial"
+    ],
+    "upright": "Admitting you are lost is where the path begins.",
+    "reversed": "Walking faster will not help. Stop and look."
+   }
+  },
+  {
+   "id": "dc-02",
+   "name": "The Lion",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/dc-02.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoLionConfrontsDante_m.jpg",
+   "meaning": {
+    "context": "A lion blocks the rocky path.",
+    "keywordsUp": [
+     "obstacle",
+     "fear"
+    ],
+    "keywordsRev": [
+     "retreat",
+     "pride"
+    ],
+    "upright": "Name what stands in the way.",
+    "reversed": "The roar may be larger than the danger."
+   }
+  },
+  {
+   "id": "dc-03",
+   "name": "The Evening Road",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/dc-03.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoDarkeningSky_m.jpg",
+   "meaning": {
+    "context": "Two travelers set out under the first stars.",
+    "keywordsUp": [
+     "setting out",
+     "guidance"
+    ],
+    "keywordsRev": [
+     "doubt",
+     "delay"
+    ],
+    "upright": "Go with someone who knows the way.",
+    "reversed": "Second thoughts are fine. Do not live in them."
+   }
+  },
+  {
+   "id": "dc-04",
+   "name": "The Ferryman",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/dc-04.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_Dante_Alighieri_-_Inferno_-_Plate_9_(Canto_III_-_Charon).jpg",
+   "meaning": {
+    "context": "An old boatman poles across black water.",
+    "keywordsUp": [
+     "crossing",
+     "threshold"
+    ],
+    "keywordsRev": [
+     "refusal",
+     "fare"
+    ],
+    "upright": "Some crossings only go forward. Know your fare.",
+    "reversed": "You can still stand on this shore and think."
+   }
+  },
+  {
+   "id": "dc-05",
+   "name": "The Far Bank",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/dc-05.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoDoomedSoulsCrossAcheron.jpg",
+   "meaning": {
+    "context": "A crowd presses toward the river.",
+    "keywordsUp": [
+     "shared fate",
+     "momentum"
+    ],
+    "keywordsRev": [
+     "herd",
+     "drifting"
+    ],
+    "upright": "Notice where everyone is heading, then choose.",
+    "reversed": "Following the push is still a choice."
+   }
+  },
+  {
+   "id": "dc-06",
+   "name": "The Old Poets",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/dc-06.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoHomerClassicPoets_m.jpg",
+   "meaning": {
+    "context": "Dante meets the great poets in a quiet grove.",
+    "keywordsUp": [
+     "mentors",
+     "lineage"
+    ],
+    "keywordsRev": [
+     "comparison",
+     "awe"
+    ],
+    "upright": "Sit with those who did it before you.",
+    "reversed": "Admiration is not a substitute for your own line."
+   }
+  },
+  {
+   "id": "dc-07",
+   "name": "The Demons at the Gate",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/dc-07.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoDemonsThreatenVirgil.jpg",
+   "meaning": {
+    "context": "Winged demons rush at the guide on a ledge.",
+    "keywordsUp": [
+     "opposition",
+     "nerve"
+    ],
+    "keywordsRev": [
+     "bluff",
+     "panic"
+    ],
+    "upright": "Stay calm and keep your guide close.",
+    "reversed": "Do not argue with every heckler."
+   }
+  },
+  {
+   "id": "dc-08",
+   "name": "The Marsh",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/dc-08.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoFerryAcrossTheStyx_m.jpg",
+   "meaning": {
+    "context": "A small boat passes figures struggling in dark water.",
+    "keywordsUp": [
+     "passing through",
+     "restraint"
+    ],
+    "keywordsRev": [
+     "wallowing",
+     "grudges"
+    ],
+    "upright": "Keep your boat moving past old quarrels.",
+    "reversed": "Anger pulls at the hull. Let go of the oar fight."
+   }
+  },
+  {
+   "id": "dc-09",
+   "name": "The Furies",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/dc-09.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoMegaeraTisifphoneAlecto_m.jpg",
+   "meaning": {
+    "context": "Three winged women rise over the travelers.",
+    "keywordsUp": [
+     "reckoning",
+     "fierce feeling"
+    ],
+    "keywordsRev": [
+     "torment",
+     "spiral"
+    ],
+    "upright": "Let the feeling speak, then look away from the mirror.",
+    "reversed": "Guilt that only circles is not repair."
+   }
+  },
+  {
+   "id": "dc-10",
+   "name": "The Open Tomb",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/dc-10.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoUbertiAddressesDante_m.jpg",
+   "meaning": {
+    "context": "A proud figure rises from a fiery grave to speak.",
+    "keywordsUp": [
+     "conviction",
+     "old loyalties"
+    ],
+    "keywordsRev": [
+     "stubbornness",
+     "faction"
+    ],
+    "upright": "Hear the history before you judge it.",
+    "reversed": "Some fights ended long ago."
+   }
+  },
+  {
+   "id": "dc-11",
+   "name": "The Teacher in the Fire",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/dc-11.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoBrunettoLatiniAccostsDante_m.jpg",
+   "meaning": {
+    "context": "Dante walks beside a former teacher under falling flames.",
+    "keywordsUp": [
+     "gratitude",
+     "legacy"
+    ],
+    "keywordsRev": [
+     "regret",
+     "distance"
+    ],
+    "upright": "Thank the one who taught you.",
+    "reversed": "Love them and still see them clearly."
+   }
+  },
+  {
+   "id": "dc-12",
+   "name": "The Leaden Cloaks",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/dc-12.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoHypocritesAddressDante_m.jpg",
+   "meaning": {
+    "context": "The travelers look down on a line of hooded figures.",
+    "keywordsUp": [
+     "seeing through",
+     "integrity"
+    ],
+    "keywordsRev": [
+     "pretense",
+     "weight"
+    ],
+    "upright": "Set down the face that is heavy to wear.",
+    "reversed": "Polish on the outside is costing you."
+   }
+  },
+  {
+   "id": "dc-13",
+   "name": "The Flames",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/dc-13.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoFlamingSpiritsOfEvilCounsellors_m.jpg",
+   "meaning": {
+    "context": "The travelers look down into a gorge of fire.",
+    "keywordsUp": [
+     "consequence",
+     "words"
+    ],
+    "keywordsRev": [
+     "manipulation",
+     "smoke"
+    ],
+    "upright": "Mind what your cleverness is used for.",
+    "reversed": "A good story can burn the teller."
+   }
+  },
+  {
+   "id": "dc-14",
+   "name": "The Minotaur",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/dc-14.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoMinotaurOnCliff_m.jpg",
+   "meaning": {
+    "context": "A bull-headed guardian sprawls across the rocks.",
+    "keywordsUp": [
+     "raw force",
+     "temper"
+    ],
+    "keywordsRev": [
+     "rage",
+     "blindness"
+    ],
+    "upright": "Step around the anger while it is busy.",
+    "reversed": "The beast may be your own. Give it rest."
+   }
+  },
+  {
+   "id": "dc-15",
+   "name": "The Lovers on the Wind",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/dc-15.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoPaoloFrancesca_m.jpg",
+   "meaning": {
+    "context": "Two embracing lovers are carried on the gale.",
+    "keywordsUp": [
+     "passion",
+     "devotion"
+    ],
+    "keywordsRev": [
+     "swept away",
+     "excuses"
+    ],
+    "upright": "Love moves you. Admit how much.",
+    "reversed": "Ask who is steering."
+   }
+  },
+  {
+   "id": "dc-16",
+   "name": "The Winged Descent",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/dc-16.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoIntoAbyssOnGeryonsBack_m.jpg",
+   "meaning": {
+    "context": "The travelers ride a monster down into the deep.",
+    "keywordsUp": [
+     "necessary risk",
+     "trust"
+    ],
+    "keywordsRev": [
+     "deceit",
+     "vertigo"
+    ],
+    "upright": "Use the strange vehicle, with open eyes.",
+    "reversed": "A kind face can carry a sting."
+   }
+  },
+  {
+   "id": "dc-17",
+   "name": "The Giant's Hand",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/dc-17.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoGiantAntaeusLoweringDanteAndVirgil_m.jpg",
+   "meaning": {
+    "context": "A giant stoops and sets the travelers down.",
+    "keywordsUp": [
+     "help",
+     "scale"
+    ],
+    "keywordsRev": [
+     "dependence",
+     "flattery"
+    ],
+    "upright": "Let a bigger strength carry this stretch.",
+    "reversed": "Watch what you promised to get the lift."
+   }
+  },
+  {
+   "id": "dc-18",
+   "name": "The Upside Down",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/dc-18.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DvinfernoPopeNicholasIII_m.jpg",
+   "meaning": {
+    "context": "Dante bends to hear a figure buried head first.",
+    "keywordsUp": [
+     "accountability",
+     "inversion"
+    ],
+    "keywordsRev": [
+     "corruption",
+     "blame"
+    ],
+    "upright": "Turn the question over and look again.",
+    "reversed": "Selling what was not yours to sell comes around."
+   }
+  },
+  {
+   "id": "dc-19",
+   "name": "The Frozen King",
+   "arcana": "oracle",
+   "suit": "inferno",
+   "suitName": "Inferno",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/dc-19.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:DVinfernoLuciferKingOfHell_m.jpg",
+   "meaning": {
+    "context": "A great winged figure sits locked in ice.",
+    "keywordsUp": [
+     "bottom",
+     "turning point"
+    ],
+    "keywordsRev": [
+     "frozen",
+     "self-absorption"
+    ],
+    "upright": "This is the lowest point. The way out starts here.",
+    "reversed": "Flapping harder keeps the ice cold. Stop."
+   }
+  },
+  {
+   "id": "dc-20",
+   "name": "The Two Circles",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 1,
+   "shortLabel": "20",
+   "image": "cards/dc-20.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_12.jpg",
+   "meaning": {
+    "context": "Rings of light turn above the clouds.",
+    "keywordsUp": [
+     "harmony",
+     "many truths"
+    ],
+    "keywordsRev": [
+     "circling",
+     "abstraction"
+    ],
+    "upright": "Two views can turn together.",
+    "reversed": "Come down to one small act."
+   }
+  },
+  {
+   "id": "dc-21",
+   "name": "The Cross of Souls",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 2,
+   "shortLabel": "21",
+   "image": "cards/dc-21.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_14_dore.jpg",
+   "meaning": {
+    "context": "Countless figures gather into a great shining cross.",
+    "keywordsUp": [
+     "meaning",
+     "sacrifice"
+    ],
+    "keywordsRev": [
+     "martyrdom",
+     "grandness"
+    ],
+    "upright": "Your part belongs to a larger shape.",
+    "reversed": "You do not have to carry it alone to make it count."
+   }
+  },
+  {
+   "id": "dc-22",
+   "name": "The Rising Host",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 3,
+   "shortLabel": "22",
+   "image": "cards/dc-22.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_14.jpg",
+   "meaning": {
+    "context": "Two watch a bright company sweep overhead.",
+    "keywordsUp": [
+     "inspiration",
+     "ascent"
+    ],
+    "keywordsRev": [
+     "dazzle",
+     "distance"
+    ],
+    "upright": "Look up and let it lift you.",
+    "reversed": "Wonder is a start, not the whole journey."
+   }
+  },
+  {
+   "id": "dc-23",
+   "name": "The Ancestor's Light",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 4,
+   "shortLabel": "23",
+   "image": "cards/dc-23.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_16_cacciaguida.jpg",
+   "meaning": {
+    "context": "A figure appears in a shaft of light.",
+    "keywordsUp": [
+     "roots",
+     "calling"
+    ],
+    "keywordsRev": [
+     "expectation",
+     "nostalgia"
+    ],
+    "upright": "Listen to where you come from.",
+    "reversed": "You may honor them and still choose differently."
+   }
+  },
+  {
+   "id": "dc-24",
+   "name": "The Eagle of Light",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 5,
+   "shortLabel": "24",
+   "image": "cards/dc-24.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_18_dore.jpg",
+   "meaning": {
+    "context": "Spirits form a vast eagle in the sky.",
+    "keywordsUp": [
+     "justice",
+     "common voice"
+    ],
+    "keywordsRev": [
+     "certainty",
+     "verdicts"
+    ],
+    "upright": "Fairness is something made together.",
+    "reversed": "Ask who is missing from the judgment."
+   }
+  },
+  {
+   "id": "dc-25",
+   "name": "The Living Script",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 6,
+   "shortLabel": "25",
+   "image": "cards/dc-25.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_18.jpg",
+   "meaning": {
+    "context": "Streams of spirits wheel in long bands.",
+    "keywordsUp": [
+     "message",
+     "pattern"
+    ],
+    "keywordsRev": [
+     "overreading",
+     "noise"
+    ],
+    "upright": "A pattern is showing. Read it slowly.",
+    "reversed": "Not every shape is a sign for you."
+   }
+  },
+  {
+   "id": "dc-26",
+   "name": "The Flight of Birds",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 7,
+   "shortLabel": "26",
+   "image": "cards/dc-26.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_19_aquila.jpg",
+   "meaning": {
+    "context": "Bright flocks spell themselves across the dusk.",
+    "keywordsUp": [
+     "coordination",
+     "grace"
+    ],
+    "keywordsRev": [
+     "conformity",
+     "scatter"
+    ],
+    "upright": "Move with others without losing your wings.",
+    "reversed": "Check that the formation is going your way."
+   }
+  },
+  {
+   "id": "dc-27",
+   "name": "The Meeting in Glory",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 8,
+   "shortLabel": "27",
+   "image": "cards/dc-27.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_20.jpg",
+   "meaning": {
+    "context": "Angels crowd around the travelers on the clouds.",
+    "keywordsUp": [
+     "welcome",
+     "support"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "doubt"
+    ],
+    "upright": "Let yourself be welcomed.",
+    "reversed": "Praise is hard to take. Take a little."
+   }
+  },
+  {
+   "id": "dc-28",
+   "name": "The Ladder of Lights",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 9,
+   "shortLabel": "28",
+   "image": "cards/dc-28.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_21_dore.jpg",
+   "meaning": {
+    "context": "Lights pour down in a great bright stair.",
+    "keywordsUp": [
+     "steps upward",
+     "contemplation"
+    ],
+    "keywordsRev": [
+     "skipping steps",
+     "retreat"
+    ],
+    "upright": "Climb one rung. Quiet helps.",
+    "reversed": "A view from above is not a place to hide."
+   }
+  },
+  {
+   "id": "dc-29",
+   "name": "The Guide Beside",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 10,
+   "shortLabel": "29",
+   "image": "cards/dc-29.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_21.jpg",
+   "meaning": {
+    "context": "A seated pilgrim and a radiant woman rest on a cloud.",
+    "keywordsUp": [
+     "guidance",
+     "rest"
+    ],
+    "keywordsRev": [
+     "reliance",
+     "silence"
+    ],
+    "upright": "Let someone wise stand with you.",
+    "reversed": "Ask the question you are sitting on."
+   }
+  },
+  {
+   "id": "dc-30",
+   "name": "The Great Company",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 11,
+   "shortLabel": "30",
+   "image": "cards/dc-30.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_27.jpg",
+   "meaning": {
+    "context": "Ranks of angels fill the dim sky.",
+    "keywordsUp": [
+     "belonging",
+     "chorus"
+    ],
+    "keywordsRev": [
+     "lost in the crowd",
+     "noise"
+    ],
+    "upright": "Add your voice to the many.",
+    "reversed": "Find your own note first."
+   }
+  },
+  {
+   "id": "dc-31",
+   "name": "The Spheres",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 12,
+   "shortLabel": "31",
+   "image": "cards/dc-31.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_28.jpg",
+   "meaning": {
+    "context": "Endless rows of spirits turn about a distant point.",
+    "keywordsUp": [
+     "order",
+     "center"
+    ],
+    "keywordsRev": [
+     "rigidity",
+     "remoteness"
+    ],
+    "upright": "Find the center and arrange around it.",
+    "reversed": "Order should serve the living."
+   }
+  },
+  {
+   "id": "dc-32",
+   "name": "The Queen of Heaven",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 13,
+   "shortLabel": "32",
+   "image": "cards/dc-32.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Par_31_madonna.jpg",
+   "meaning": {
+    "context": "A crowned woman sits enthroned among a multitude.",
+    "keywordsUp": [
+     "mercy",
+     "honor"
+    ],
+    "keywordsRev": [
+     "pedestal",
+     "waiting"
+    ],
+    "upright": "Ask for mercy, and give it.",
+    "reversed": "Do not wait to be chosen before acting kindly."
+   }
+  },
+  {
+   "id": "dc-33",
+   "name": "The White Rose",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 14,
+   "shortLabel": "33",
+   "image": "cards/dc-33.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Paradiso_Canto_31.jpg",
+   "meaning": {
+    "context": "Two figures gaze into a vast rose of angels.",
+    "keywordsUp": [
+     "wholeness",
+     "arrival"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "ending"
+    ],
+    "upright": "Stand still and take in how far you came.",
+    "reversed": "Arrival is not the end of paying attention."
+   }
+  },
+  {
+   "id": "dc-34",
+   "name": "The Elders",
+   "arcana": "oracle",
+   "suit": "paradise",
+   "suitName": "Paradiso",
+   "rank": 15,
+   "shortLabel": "34",
+   "image": "cards/dc-34.webp",
+   "rights": "Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:San_Giovanni,_illustrazione_di_Gustave_Dor%C3%A9_-_Par_26.jpg",
+   "meaning": {
+    "context": "Robed saints speak with a kneeling pilgrim.",
+    "keywordsUp": [
+     "examination",
+     "faithfulness"
+    ],
+    "keywordsRev": [
+     "test anxiety",
+     "dogma"
+    ],
+    "upright": "Say what you believe in your own words.",
+    "reversed": "Reciting is not the same as knowing."
+   }
+  }
+ ]
+}

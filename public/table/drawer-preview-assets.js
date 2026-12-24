@@ -85,5 +85,14 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/yoshitoshi-ghosts/cards/gh-01.webp": "/table/previews/yoshitoshi-ghosts/gh-01.dd8d3ff7e7fbfbe7.webp",
   "/cards/decks/redoute-roses/cards/ro-23.webp": "/table/previews/redoute-roses/ro-23.33eac7121fc1d50a.webp",
   "/cards/decks/redoute-roses/cards/ro-03.webp": "/table/previews/redoute-roses/ro-03.f2c46b6747e87cbe.webp",
-  "/cards/decks/redoute-roses/cards/ro-14.webp": "/table/previews/redoute-roses/ro-14.4252311d78d1617b.webp"
+  "/cards/decks/redoute-roses/cards/ro-14.webp": "/table/previews/redoute-roses/ro-14.4252311d78d1617b.webp",
+  "/cards/decks/audubon-birds/cards/ab-23.webp": "/table/previews/audubon-birds/ab-23.245c6086f13ef986.webp",
+  "/cards/decks/audubon-birds/cards/ab-33.webp": "/table/previews/audubon-birds/ab-33.69dee6e31b774251.webp",
+  "/cards/decks/audubon-birds/cards/ab-05.webp": "/table/previews/audubon-birds/ab-05.952efaae21e32294.webp",
+  "/cards/decks/merian-insects/cards/mi-06.webp": "/table/previews/merian-insects/mi-06.6420c2aeedc3aabe.webp",
+  "/cards/decks/merian-insects/cards/mi-15.webp": "/table/previews/merian-insects/mi-15.5d8db359b5be3d2c.webp",
+  "/cards/decks/merian-insects/cards/mi-02.webp": "/table/previews/merian-insects/mi-02.320b9a5a1fc564e2.webp",
+  "/cards/decks/dore-comedy/cards/dc-21.webp": "/table/previews/dore-comedy/dc-21.2278668a261017f3.webp",
+  "/cards/decks/dore-comedy/cards/dc-33.webp": "/table/previews/dore-comedy/dc-33.00fbe21fa358dc3e.webp",
+  "/cards/decks/dore-comedy/cards/dc-01.webp": "/table/previews/dore-comedy/dc-01.bd55412f654ccd28.webp"
 };

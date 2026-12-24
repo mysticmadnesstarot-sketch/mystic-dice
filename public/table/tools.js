@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=123';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=124';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -263,6 +263,42 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 98, depth: 16 },
     thumbUrl: '/cards/decks/redoute-roses/back-v1.webp',
     edgeColor: '#6b2f3d',
+    shopId: null,
+  },
+  {
+    id: 'audubon-birds',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Birds of America',
+    shortLabel: 'Birds 1838',
+    subtitle: 'Oracle · 1827–1838',
+    dimensionsMm: { width: 70, height: 104, depth: 18 },
+    thumbUrl: '/cards/decks/audubon-birds/back-v1.webp',
+    edgeColor: '#4a5a3a',
+    shopId: null,
+  },
+  {
+    id: 'merian-insects',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Metamorphosis',
+    shortLabel: 'Merian 1705',
+    subtitle: 'Oracle · 1705',
+    dimensionsMm: { width: 72, height: 99, depth: 15 },
+    thumbUrl: '/cards/decks/merian-insects/back-v1.webp',
+    edgeColor: '#5a4a2a',
+    shopId: null,
+  },
+  {
+    id: 'dore-comedy',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Divine Comedy',
+    shortLabel: 'Doré 1860s',
+    subtitle: 'Oracle · 1861–1868',
+    dimensionsMm: { width: 72, height: 98, depth: 17 },
+    thumbUrl: '/cards/decks/dore-comedy/back-v1.webp',
+    edgeColor: '#222222',
     shopId: null,
   },
   {

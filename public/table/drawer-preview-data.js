@@ -335,5 +335,41 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/redoute-roses/cards/ro-27.webp",
       "/cards/decks/redoute-roses/cards/ro-03.webp"
     ]
+  },
+  "audubon-birds": {
+    "label": "Birds of America",
+    "aspect": 0.6757,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/audubon-birds/cards/ab-05.webp",
+      "/cards/decks/audubon-birds/cards/ab-11.webp",
+      "/cards/decks/audubon-birds/cards/ab-23.webp",
+      "/cards/decks/audubon-birds/cards/ab-14.webp",
+      "/cards/decks/audubon-birds/cards/ab-33.webp"
+    ]
+  },
+  "merian-insects": {
+    "label": "Metamorphosis",
+    "aspect": 0.7246,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/merian-insects/cards/mi-02.webp",
+      "/cards/decks/merian-insects/cards/mi-03.webp",
+      "/cards/decks/merian-insects/cards/mi-06.webp",
+      "/cards/decks/merian-insects/cards/mi-08.webp",
+      "/cards/decks/merian-insects/cards/mi-15.webp"
+    ]
+  },
+  "dore-comedy": {
+    "label": "The Divine Comedy",
+    "aspect": 0.7353,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/dore-comedy/cards/dc-01.webp",
+      "/cards/decks/dore-comedy/cards/dc-04.webp",
+      "/cards/decks/dore-comedy/cards/dc-21.webp",
+      "/cards/decks/dore-comedy/cards/dc-25.webp",
+      "/cards/decks/dore-comedy/cards/dc-33.webp"
+    ]
   }
 };

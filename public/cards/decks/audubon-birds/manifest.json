@@ -1,0 +1,930 @@
+{
+ "schemaVersion": 1,
+ "id": "audubon-birds",
+ "name": "Birds of America",
+ "subtitle": "Audubon · 1827–1838 · 36 cards",
+ "creator": "John James Audubon",
+ "description": "A bird oracle from Audubon’s plates.",
+ "cardCount": 36,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 104,
+  "thickness": 0.5
+ },
+ "edgeColor": "#4a5a3a",
+ "artworkLicense": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+ "credit": "John James Audubon, The Birds of America, 1827-1838. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "John James Audubon · 1827–1838",
+  "history": [
+   "The Birds of America was published in Britain between 1827 and 1838: 435 hand-colored plates of birds drawn life size from Audubon’s watercolors, engraved chiefly by Robert Havell.",
+   "Audubon shot many of the birds he painted and held slaves; the plates are admired and his life is debated. The readings are contemporary reflection prompts, not natural history."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ab-01",
+   "name": "Wild Turkey",
+   "arcana": "oracle",
+   "suit": "ground",
+   "suitName": "Ground",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ab-01.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:1_Wild_Turkey.jpg",
+   "meaning": {
+    "context": "A large bronze turkey strides through cane.",
+    "keywordsUp": [
+     "presence",
+     "plenty"
+    ],
+    "keywordsRev": [
+     "bluster",
+     "weight"
+    ],
+    "upright": "Take up your full size. What you bring is enough to be seen.",
+    "reversed": "Notice where puffing up is standing in for confidence."
+   }
+  },
+  {
+   "id": "ab-02",
+   "name": "Prothonotary Warbler",
+   "arcana": "oracle",
+   "suit": "song",
+   "suitName": "Songbirds",
+   "rank": 1,
+   "shortLabel": "2",
+   "image": "cards/ab-02.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:3_Prothonotary_Warbler.jpg",
+   "meaning": {
+    "context": "Two yellow warblers perch among narrow leaves.",
+    "keywordsUp": [
+     "brightness",
+     "pairing"
+    ],
+    "keywordsRev": [
+     "glare",
+     "restlessness"
+    ],
+    "upright": "Good company makes the day lighter. Share the branch.",
+    "reversed": "Cheer that never pauses can hide what needs saying."
+   }
+  },
+  {
+   "id": "ab-03",
+   "name": "Purple Finch",
+   "arcana": "oracle",
+   "suit": "song",
+   "suitName": "Songbirds",
+   "rank": 2,
+   "shortLabel": "3",
+   "image": "cards/ab-03.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:4_Purple_Finch.jpg",
+   "meaning": {
+    "context": "Red and brown finches feed along a budding branch.",
+    "keywordsUp": [
+     "arrival",
+     "appetite"
+    ],
+    "keywordsRev": [
+     "crowding",
+     "comparison"
+    ],
+    "upright": "There is enough on this branch. Take your share gladly.",
+    "reversed": "Stop counting what the others have."
+   }
+  },
+  {
+   "id": "ab-04",
+   "name": "Grackle",
+   "arcana": "oracle",
+   "suit": "flock",
+   "suitName": "The Flock",
+   "rank": 1,
+   "shortLabel": "4",
+   "image": "cards/ab-04.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:7_Purple_Grakle_or_Common_Crow_Blackbird.jpg",
+   "meaning": {
+    "context": "Black birds tear into ripening ears of corn.",
+    "keywordsUp": [
+     "resourcefulness",
+     "hunger"
+    ],
+    "keywordsRev": [
+     "grabbing",
+     "waste"
+    ],
+    "upright": "Use what is in reach. Clever hunger is still honest.",
+    "reversed": "Check who pays for what you are taking."
+   }
+  },
+  {
+   "id": "ab-05",
+   "name": "Great Eagle",
+   "arcana": "oracle",
+   "suit": "hunt",
+   "suitName": "Hunters",
+   "rank": 1,
+   "shortLabel": "5",
+   "image": "cards/ab-05.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:11_Bird_of_Washington.jpg",
+   "meaning": {
+    "context": "A dark eagle stands still on a rock.",
+    "keywordsUp": [
+     "patience",
+     "stature"
+    ],
+    "keywordsRev": [
+     "distance",
+     "pride"
+    ],
+    "upright": "Wait and look before you move. Stillness is strength.",
+    "reversed": "Being above it all can leave you alone up there."
+   }
+  },
+  {
+   "id": "ab-06",
+   "name": "Baltimore Oriole",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Home",
+   "rank": 1,
+   "shortLabel": "6",
+   "image": "cards/ab-06.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:12_Baltimore_Oriole.jpg",
+   "meaning": {
+    "context": "Bright orioles tend a hanging woven nest.",
+    "keywordsUp": [
+     "making a home",
+     "craft"
+    ],
+    "keywordsRev": [
+     "fuss",
+     "exposure"
+    ],
+    "upright": "Build it strand by strand. Care shows in the weave.",
+    "reversed": "A nest needs living in more than perfecting."
+   }
+  },
+  {
+   "id": "ab-07",
+   "name": "Turtle Doves",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Home",
+   "rank": 2,
+   "shortLabel": "7",
+   "image": "cards/ab-07.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:17_Carolina_Turtle_Dove.jpg",
+   "meaning": {
+    "context": "Doves sit close among white blossoms.",
+    "keywordsUp": [
+     "tenderness",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "avoidance"
+    ],
+    "upright": "Gentle attention is the gift today.",
+    "reversed": "Keeping the peace may be keeping something unsaid."
+   }
+  },
+  {
+   "id": "ab-08",
+   "name": "Mockingbirds",
+   "arcana": "oracle",
+   "suit": "flock",
+   "suitName": "The Flock",
+   "rank": 2,
+   "shortLabel": "8",
+   "image": "cards/ab-08.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:21_Mocking_Bird.jpg",
+   "meaning": {
+    "context": "Mockingbirds defend a crowded nest among flowers.",
+    "keywordsUp": [
+     "defense",
+     "voice"
+    ],
+    "keywordsRev": [
+     "alarm",
+     "noise"
+    ],
+    "upright": "Speak up for what is yours to protect.",
+    "reversed": "Not every rustle is a threat."
+   }
+  },
+  {
+   "id": "ab-09",
+   "name": "Purple Martins",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Home",
+   "rank": 3,
+   "shortLabel": "9",
+   "image": "cards/ab-09.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:22_Purple_Martin.jpg",
+   "meaning": {
+    "context": "Martins gather around a hanging gourd house.",
+    "keywordsUp": [
+     "shelter",
+     "community"
+    ],
+    "keywordsRev": [
+     "crowding",
+     "dependence"
+    ],
+    "upright": "Accept the roof someone offers, or offer one.",
+    "reversed": "Ask whether this shared space still has room for you."
+   }
+  },
+  {
+   "id": "ab-10",
+   "name": "Carolina Parakeets",
+   "arcana": "oracle",
+   "suit": "flock",
+   "suitName": "The Flock",
+   "rank": 3,
+   "shortLabel": "10",
+   "image": "cards/ab-10.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:26_Carolina_Parrot.jpg",
+   "meaning": {
+    "context": "A noisy band of green and yellow parakeets fills a bush. The species is now extinct.",
+    "keywordsUp": [
+     "joy",
+     "togetherness"
+    ],
+    "keywordsRev": [
+     "loss",
+     "taking for granted"
+    ],
+    "upright": "Enjoy the people who are here, loudly.",
+    "reversed": "What feels endless may not be. Tend it now."
+   }
+  },
+  {
+   "id": "ab-11",
+   "name": "Red-headed Woodpeckers",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Home",
+   "rank": 4,
+   "shortLabel": "11",
+   "image": "cards/ab-11.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:27_Red_headed_Woodpecker.jpg",
+   "meaning": {
+    "context": "Woodpeckers pass food at a weathered trunk.",
+    "keywordsUp": [
+     "sharing",
+     "work"
+    ],
+    "keywordsRev": [
+     "squabbling",
+     "hollowness"
+    ],
+    "upright": "Steady work feeds more than you.",
+    "reversed": "Look at who is doing all the fetching."
+   }
+  },
+  {
+   "id": "ab-12",
+   "name": "American Goldfinch",
+   "arcana": "oracle",
+   "suit": "song",
+   "suitName": "Songbirds",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/ab-12.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:33_American_Goldfinch.jpg",
+   "meaning": {
+    "context": "Goldfinches pick seed from prickly thistles.",
+    "keywordsUp": [
+     "finding good",
+     "lightness"
+    ],
+    "keywordsRev": [
+     "prickliness",
+     "scarcity"
+    ],
+    "upright": "There is sweetness inside the thorny task.",
+    "reversed": "Handle this carefully before you decide it is not worth it."
+   }
+  },
+  {
+   "id": "ab-13",
+   "name": "Towhee",
+   "arcana": "oracle",
+   "suit": "ground",
+   "suitName": "Ground",
+   "rank": 2,
+   "shortLabel": "13",
+   "image": "cards/ab-13.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:29_Towhe_Bunting.jpg",
+   "meaning": {
+    "context": "Two towhees perch among bare twigs.",
+    "keywordsUp": [
+     "plainness",
+     "persistence"
+    ],
+    "keywordsRev": [
+     "scratching",
+     "worry"
+    ],
+    "upright": "Search patiently close to the ground.",
+    "reversed": "Turning the same leaves again will not change them."
+   }
+  },
+  {
+   "id": "ab-14",
+   "name": "Stanley Hawk",
+   "arcana": "oracle",
+   "suit": "hunt",
+   "suitName": "Hunters",
+   "rank": 2,
+   "shortLabel": "14",
+   "image": "cards/ab-14.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:36_Stanley_Hawk.jpg",
+   "meaning": {
+    "context": "A hawk dives after a small blue bird.",
+    "keywordsUp": [
+     "pursuit",
+     "focus"
+    ],
+    "keywordsRev": [
+     "chasing",
+     "fright"
+    ],
+    "upright": "Go after it with your whole attention.",
+    "reversed": "Ask whether you are the hawk or the bluebird, and whether that is working."
+   }
+  },
+  {
+   "id": "ab-15",
+   "name": "Golden-winged Woodpeckers",
+   "arcana": "oracle",
+   "suit": "flock",
+   "suitName": "The Flock",
+   "rank": 4,
+   "shortLabel": "15",
+   "image": "cards/ab-15.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:37_Golden-winged_Woodpecker.jpg",
+   "meaning": {
+    "context": "Flickers meet and call around a broken stump.",
+    "keywordsUp": [
+     "conversation",
+     "courtship"
+    ],
+    "keywordsRev": [
+     "chatter",
+     "rivalry"
+    ],
+    "upright": "Say it to their face, with some warmth.",
+    "reversed": "Talking around it keeps everyone tapping."
+   }
+  },
+  {
+   "id": "ab-16",
+   "name": "Kentucky Warbler",
+   "arcana": "oracle",
+   "suit": "song",
+   "suitName": "Songbirds",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/ab-16.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:38_Kentucky_Warbler.jpg",
+   "meaning": {
+    "context": "A yellow warbler rests by a great magnolia bud.",
+    "keywordsUp": [
+     "promise",
+     "waiting"
+    ],
+    "keywordsRev": [
+     "hurry",
+     "hesitation"
+    ],
+    "upright": "Something is about to open. Stay near it.",
+    "reversed": "Prying a bud does not make a flower."
+   }
+  },
+  {
+   "id": "ab-17",
+   "name": "Crested Titmouse",
+   "arcana": "oracle",
+   "suit": "song",
+   "suitName": "Songbirds",
+   "rank": 5,
+   "shortLabel": "17",
+   "image": "cards/ab-17.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:39_Crested_Titmouse.jpg",
+   "meaning": {
+    "context": "A small crested bird clings to a pine branch.",
+    "keywordsUp": [
+     "hardiness",
+     "curiosity"
+    ],
+    "keywordsRev": [
+     "fretting",
+     "smallness"
+    ],
+    "upright": "Small and awake is a fine way to be.",
+    "reversed": "Do not mistake your size for your reach."
+   }
+  },
+  {
+   "id": "ab-18",
+   "name": "American Redstart",
+   "arcana": "oracle",
+   "suit": "song",
+   "suitName": "Songbirds",
+   "rank": 6,
+   "shortLabel": "18",
+   "image": "cards/ab-18.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:40_American_Redstart.jpg",
+   "meaning": {
+    "context": "Redstarts flash around a little nest.",
+    "keywordsUp": [
+     "quickness",
+     "spark"
+    ],
+    "keywordsRev": [
+     "scatter",
+     "show"
+    ],
+    "upright": "Move while the idea is bright.",
+    "reversed": "A flash of wings is not yet a plan."
+   }
+  },
+  {
+   "id": "ab-19",
+   "name": "Orchard Oriole",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Home",
+   "rank": 5,
+   "shortLabel": "19",
+   "image": "cards/ab-19.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:42_Orchard_Oriole.jpg",
+   "meaning": {
+    "context": "Several orioles share a thorny tree and its nest.",
+    "keywordsUp": [
+     "family",
+     "generations"
+    ],
+    "keywordsRev": [
+     "tangle",
+     "too many voices"
+    ],
+    "upright": "Every age at the table has something to add.",
+    "reversed": "Step out of the branches long enough to hear yourself."
+   }
+  },
+  {
+   "id": "ab-20",
+   "name": "Cedar Waxwings",
+   "arcana": "oracle",
+   "suit": "flock",
+   "suitName": "The Flock",
+   "rank": 5,
+   "shortLabel": "20",
+   "image": "cards/ab-20.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:43_Cedar_Bird.jpg",
+   "meaning": {
+    "context": "Two waxwings sit in a berry-laden cedar.",
+    "keywordsUp": [
+     "sharing",
+     "manners"
+    ],
+    "keywordsRev": [
+     "indulgence",
+     "sameness"
+    ],
+    "upright": "Pass the berry along.",
+    "reversed": "Too much of a sweet thing is still too much."
+   }
+  },
+  {
+   "id": "ab-21",
+   "name": "Summer Tanager",
+   "arcana": "oracle",
+   "suit": "song",
+   "suitName": "Songbirds",
+   "rank": 7,
+   "shortLabel": "21",
+   "image": "cards/ab-21.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:44_Summer_Red_Bird.jpg",
+   "meaning": {
+    "context": "Red and yellow birds gather among dark berries.",
+    "keywordsUp": [
+     "warmth",
+     "season"
+    ],
+    "keywordsRev": [
+     "fading",
+     "envy"
+    ],
+    "upright": "This is your season. Wear your color.",
+    "reversed": "Another person's red takes nothing from yours."
+   }
+  },
+  {
+   "id": "ab-22",
+   "name": "Barred Owl",
+   "arcana": "oracle",
+   "suit": "hunt",
+   "suitName": "Hunters",
+   "rank": 3,
+   "shortLabel": "22",
+   "image": "cards/ab-22.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:46_Barred_Owl.jpg",
+   "meaning": {
+    "context": "An owl leans down toward a startled squirrel.",
+    "keywordsUp": [
+     "insight",
+     "timing"
+    ],
+    "keywordsRev": [
+     "looming",
+     "secrecy"
+    ],
+    "upright": "See what moves in the dark before you act.",
+    "reversed": "Watching someone closely is not the same as understanding them."
+   }
+  },
+  {
+   "id": "ab-23",
+   "name": "Ruby-throated Hummingbirds",
+   "arcana": "oracle",
+   "suit": "song",
+   "suitName": "Songbirds",
+   "rank": 8,
+   "shortLabel": "23",
+   "image": "cards/ab-23.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:47_Ruby-throated_Humming_Bird.jpg",
+   "meaning": {
+    "context": "Tiny birds hover at orange trumpet flowers.",
+    "keywordsUp": [
+     "delight",
+     "energy"
+    ],
+    "keywordsRev": [
+     "frenzy",
+     "depletion"
+    ],
+    "upright": "Take the nectar. Joy is fuel.",
+    "reversed": "Hovering nonstop costs more than it looks."
+   }
+  },
+  {
+   "id": "ab-24",
+   "name": "Blue-green Warbler",
+   "arcana": "oracle",
+   "suit": "song",
+   "suitName": "Songbirds",
+   "rank": 9,
+   "shortLabel": "24",
+   "image": "cards/ab-24.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:50_Black_%26_Yellow_Warbler.jpg",
+   "meaning": {
+    "context": "A lone small bird clings to a long leafy stem.",
+    "keywordsUp": [
+     "quiet",
+     "self-possession"
+    ],
+    "keywordsRev": [
+     "overlooked",
+     "withdrawal"
+    ],
+    "upright": "Your quiet note still counts.",
+    "reversed": "Let someone know where you are."
+   }
+  },
+  {
+   "id": "ab-25",
+   "name": "Red-tailed Hawks",
+   "arcana": "oracle",
+   "suit": "hunt",
+   "suitName": "Hunters",
+   "rank": 4,
+   "shortLabel": "25",
+   "image": "cards/ab-25.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:51_Red-tailed_Hawk.jpg",
+   "meaning": {
+    "context": "Two hawks tumble over a hare they both want.",
+    "keywordsUp": [
+     "stakes",
+     "contest"
+    ],
+    "keywordsRev": [
+     "grappling",
+     "escalation"
+    ],
+    "upright": "Name what you are both reaching for.",
+    "reversed": "The struggle may now be bigger than the prize."
+   }
+  },
+  {
+   "id": "ab-26",
+   "name": "Chuck-will's Widow",
+   "arcana": "oracle",
+   "suit": "ground",
+   "suitName": "Ground",
+   "rank": 3,
+   "shortLabel": "26",
+   "image": "cards/ab-26.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:52_Chuck-will%27s_Widow.jpg",
+   "meaning": {
+    "context": "Night birds spread and hiss along a flowering branch.",
+    "keywordsUp": [
+     "boundaries",
+     "night wisdom"
+    ],
+    "keywordsRev": [
+     "defensiveness",
+     "hiding"
+    ],
+    "upright": "It is fine to warn people off your rest.",
+    "reversed": "Nobody can come close while every feather is up."
+   }
+  },
+  {
+   "id": "ab-27",
+   "name": "Painted Buntings",
+   "arcana": "oracle",
+   "suit": "flock",
+   "suitName": "The Flock",
+   "rank": 6,
+   "shortLabel": "27",
+   "image": "cards/ab-27.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:53_Painted_Finch.jpg",
+   "meaning": {
+    "context": "Brilliantly colored finches scatter through a slim tree.",
+    "keywordsUp": [
+     "color",
+     "variety"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "discord"
+    ],
+    "upright": "Let the mix be the point.",
+    "reversed": "Sorting who shines most spoils the tree."
+   }
+  },
+  {
+   "id": "ab-28",
+   "name": "Bobolink",
+   "arcana": "oracle",
+   "suit": "ground",
+   "suitName": "Ground",
+   "rank": 4,
+   "shortLabel": "28",
+   "image": "cards/ab-28.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:54_Rice_Bird.jpg",
+   "meaning": {
+    "context": "A black and white bird sings above hanging red seeds.",
+    "keywordsUp": [
+     "song",
+     "migration"
+    ],
+    "keywordsRev": [
+     "drifting",
+     "excess"
+    ],
+    "upright": "Sing on your way through.",
+    "reversed": "Decide whether you are traveling or avoiding landing."
+   }
+  },
+  {
+   "id": "ab-29",
+   "name": "Red-shouldered Hawks",
+   "arcana": "oracle",
+   "suit": "hunt",
+   "suitName": "Hunters",
+   "rank": 5,
+   "shortLabel": "29",
+   "image": "cards/ab-29.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:56_Red-shouldered_Hawk.jpg",
+   "meaning": {
+    "context": "A pair of hawks face each other from broken limbs.",
+    "keywordsUp": [
+     "partnership",
+     "candor"
+    ],
+    "keywordsRev": [
+     "standoff",
+     "sharpness"
+    ],
+    "upright": "Meet as equals and say it plainly.",
+    "reversed": "Soften the call before repeating it."
+   }
+  },
+  {
+   "id": "ab-30",
+   "name": "Loggerhead Shrike",
+   "arcana": "oracle",
+   "suit": "hunt",
+   "suitName": "Hunters",
+   "rank": 6,
+   "shortLabel": "30",
+   "image": "cards/ab-30.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:57_Loggerhead_Shrike.jpg",
+   "meaning": {
+    "context": "Gray shrikes perch with dark masks among birch leaves.",
+    "keywordsUp": [
+     "precision",
+     "strategy"
+    ],
+    "keywordsRev": [
+     "coldness",
+     "ambush"
+    ],
+    "upright": "Choose your moment and be exact.",
+    "reversed": "Cleverness without kindness leaves marks."
+   }
+  },
+  {
+   "id": "ab-31",
+   "name": "Great Horned Owls",
+   "arcana": "oracle",
+   "suit": "hunt",
+   "suitName": "Hunters",
+   "rank": 7,
+   "shortLabel": "31",
+   "image": "cards/ab-31.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:61_Great_Horned_Owl.jpg",
+   "meaning": {
+    "context": "Two large owls stare out from a dead branch.",
+    "keywordsUp": [
+     "wisdom",
+     "watchfulness"
+    ],
+    "keywordsRev": [
+     "judgment",
+     "stubbornness"
+    ],
+    "upright": "Ask the elder, or be one.",
+    "reversed": "Staring harder is not the same as knowing."
+   }
+  },
+  {
+   "id": "ab-32",
+   "name": "Passenger Pigeons",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Home",
+   "rank": 6,
+   "shortLabel": "32",
+   "image": "cards/ab-32.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:62_Passenger_Pigeon.jpg",
+   "meaning": {
+    "context": "One pigeon feeds another. The species is now extinct.",
+    "keywordsUp": [
+     "care",
+     "exchange"
+    ],
+    "keywordsRev": [
+     "loss",
+     "assumption"
+    ],
+    "upright": "Give directly to the one in front of you.",
+    "reversed": "Numbers and habit are no guarantee. Protect what you love."
+   }
+  },
+  {
+   "id": "ab-33",
+   "name": "Ivory-billed Woodpeckers",
+   "arcana": "oracle",
+   "suit": "ground",
+   "suitName": "Ground",
+   "rank": 5,
+   "shortLabel": "33",
+   "image": "cards/ab-33.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:66_Ivory-billed_Woodpecker.jpg",
+   "meaning": {
+    "context": "Three striking woodpeckers strip bark from a dead tree.",
+    "keywordsUp": [
+     "digging deep",
+     "rare gifts"
+    ],
+    "keywordsRev": [
+     "damage",
+     "rarity"
+    ],
+    "upright": "Pry past the surface. Something is under there.",
+    "reversed": "Be careful with what cannot grow back."
+   }
+  },
+  {
+   "id": "ab-34",
+   "name": "Red-winged Blackbirds",
+   "arcana": "oracle",
+   "suit": "flock",
+   "suitName": "The Flock",
+   "rank": 7,
+   "shortLabel": "34",
+   "image": "cards/ab-34.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:67_Red-winged_Starling_or_Marsh_Blackbird.jpg",
+   "meaning": {
+    "context": "Blackbirds flash red shoulders over thin branches.",
+    "keywordsUp": [
+     "signal",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "territory",
+     "posturing"
+    ],
+    "upright": "Show your colors so your people find you.",
+    "reversed": "Not every branch needs guarding."
+   }
+  },
+  {
+   "id": "ab-35",
+   "name": "Cliff Swallows",
+   "arcana": "oracle",
+   "suit": "home",
+   "suitName": "Home",
+   "rank": 7,
+   "shortLabel": "35",
+   "image": "cards/ab-35.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:68_Republican_or_Cliff_Swallow.jpg",
+   "meaning": {
+    "context": "Swallows look out from clay nests built side by side.",
+    "keywordsUp": [
+     "neighbors",
+     "building"
+    ],
+    "keywordsRev": [
+     "confinement",
+     "gossip"
+    ],
+    "upright": "Build beside others and borrow their method.",
+    "reversed": "Close walls carry every word."
+   }
+  },
+  {
+   "id": "ab-36",
+   "name": "Indigo Buntings",
+   "arcana": "oracle",
+   "suit": "flock",
+   "suitName": "The Flock",
+   "rank": 8,
+   "shortLabel": "36",
+   "image": "cards/ab-36.webp",
+   "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:74_Indigo_Bird.jpg",
+   "meaning": {
+    "context": "Blue birds in several shades share a vine.",
+    "keywordsUp": [
+     "growth",
+     "many stages"
+    ],
+    "keywordsRev": [
+     "impatience",
+     "mismatch"
+    ],
+    "upright": "You are allowed to be mid-change.",
+    "reversed": "Do not judge a young color as the final one."
+   }
+  }
+ ]
+}

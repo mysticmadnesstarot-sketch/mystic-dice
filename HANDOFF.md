@@ -1,6 +1,7 @@
 # Handoff · Claude · 2026-12-23 (afternoon)
 
 ## Done (dev only: test-preview and ag/unified-table; main untouched)
+- 2026-12-24 (Claude, dev only): added audubon-birds, merian-insects, dore-comedy (new backs await approval). Art zips are only in the Claude session; build with tools/decks/build_art_oracle.py.
 - 2026-12-24 (Claude, dev only): Favorites tab left of Today (`public/table/favorites.js`, per device, no account sync; star on the deck info card, so dice/objects can't be starred yet), smaller 'Draw your card', decks Thirty-Six Ghosts + Les Roses. Not tried on a phone. Ghosts/Roses/Solis/Job backs await Matthew's approval.
 - Drawer "Recent" page (public/table/recents.js), saved on device.
 - Optional sign-in by emailed code or Continue with Google, recents follow the account (tools/account.src.mjs, public/table/account.js). Privacy page updated. Google app is in Testing: Publish it (Google Auth Platform > Audience) before outsiders can rely on it.
@@ -27,4 +28,3 @@
 ## Watch out
 - Email records are also in D1 (`emails:` / `preview-emails:` keys). Any expired-row cleanup must keep them. Not yet checked on the real dev site.
 - Mixed decks are behind `?mix=1`, no phone QA (docs/SPEC-mixed-decks.md).
-

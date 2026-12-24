@@ -1,0 +1,722 @@
+[
+ {
+  "title": "File:1 Wild Turkey.jpg",
+  "id": "ab-01",
+  "name": "Wild Turkey",
+  "suit": "ground",
+  "meaning": {
+   "context": "A large bronze turkey strides through cane.",
+   "keywordsUp": [
+    "presence",
+    "plenty"
+   ],
+   "keywordsRev": [
+    "bluster",
+    "weight"
+   ],
+   "upright": "Take up your full size. What you bring is enough to be seen.",
+   "reversed": "Notice where puffing up is standing in for confidence."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:3 Prothonotary Warbler.jpg",
+  "id": "ab-02",
+  "name": "Prothonotary Warbler",
+  "suit": "song",
+  "meaning": {
+   "context": "Two yellow warblers perch among narrow leaves.",
+   "keywordsUp": [
+    "brightness",
+    "pairing"
+   ],
+   "keywordsRev": [
+    "glare",
+    "restlessness"
+   ],
+   "upright": "Good company makes the day lighter. Share the branch.",
+   "reversed": "Cheer that never pauses can hide what needs saying."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:4 Purple Finch.jpg",
+  "id": "ab-03",
+  "name": "Purple Finch",
+  "suit": "song",
+  "meaning": {
+   "context": "Red and brown finches feed along a budding branch.",
+   "keywordsUp": [
+    "arrival",
+    "appetite"
+   ],
+   "keywordsRev": [
+    "crowding",
+    "comparison"
+   ],
+   "upright": "There is enough on this branch. Take your share gladly.",
+   "reversed": "Stop counting what the others have."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:7 Purple Grakle or Common Crow Blackbird.jpg",
+  "id": "ab-04",
+  "name": "Grackle",
+  "suit": "flock",
+  "meaning": {
+   "context": "Black birds tear into ripening ears of corn.",
+   "keywordsUp": [
+    "resourcefulness",
+    "hunger"
+   ],
+   "keywordsRev": [
+    "grabbing",
+    "waste"
+   ],
+   "upright": "Use what is in reach. Clever hunger is still honest.",
+   "reversed": "Check who pays for what you are taking."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:11 Bird of Washington.jpg",
+  "id": "ab-05",
+  "name": "Great Eagle",
+  "suit": "hunt",
+  "meaning": {
+   "context": "A dark eagle stands still on a rock.",
+   "keywordsUp": [
+    "patience",
+    "stature"
+   ],
+   "keywordsRev": [
+    "distance",
+    "pride"
+   ],
+   "upright": "Wait and look before you move. Stillness is strength.",
+   "reversed": "Being above it all can leave you alone up there."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:12 Baltimore Oriole.jpg",
+  "id": "ab-06",
+  "name": "Baltimore Oriole",
+  "suit": "home",
+  "meaning": {
+   "context": "Bright orioles tend a hanging woven nest.",
+   "keywordsUp": [
+    "making a home",
+    "craft"
+   ],
+   "keywordsRev": [
+    "fuss",
+    "exposure"
+   ],
+   "upright": "Build it strand by strand. Care shows in the weave.",
+   "reversed": "A nest needs living in more than perfecting."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:17 Carolina Turtle Dove.jpg",
+  "id": "ab-07",
+  "name": "Turtle Doves",
+  "suit": "home",
+  "meaning": {
+   "context": "Doves sit close among white blossoms.",
+   "keywordsUp": [
+    "tenderness",
+    "loyalty"
+   ],
+   "keywordsRev": [
+    "clinging",
+    "avoidance"
+   ],
+   "upright": "Gentle attention is the gift today.",
+   "reversed": "Keeping the peace may be keeping something unsaid."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:21 Mocking Bird.jpg",
+  "id": "ab-08",
+  "name": "Mockingbirds",
+  "suit": "flock",
+  "meaning": {
+   "context": "Mockingbirds defend a crowded nest among flowers.",
+   "keywordsUp": [
+    "defense",
+    "voice"
+   ],
+   "keywordsRev": [
+    "alarm",
+    "noise"
+   ],
+   "upright": "Speak up for what is yours to protect.",
+   "reversed": "Not every rustle is a threat."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:22 Purple Martin.jpg",
+  "id": "ab-09",
+  "name": "Purple Martins",
+  "suit": "home",
+  "meaning": {
+   "context": "Martins gather around a hanging gourd house.",
+   "keywordsUp": [
+    "shelter",
+    "community"
+   ],
+   "keywordsRev": [
+    "crowding",
+    "dependence"
+   ],
+   "upright": "Accept the roof someone offers, or offer one.",
+   "reversed": "Ask whether this shared space still has room for you."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:26 Carolina Parrot.jpg",
+  "id": "ab-10",
+  "name": "Carolina Parakeets",
+  "suit": "flock",
+  "meaning": {
+   "context": "A noisy band of green and yellow parakeets fills a bush. The species is now extinct.",
+   "keywordsUp": [
+    "joy",
+    "togetherness"
+   ],
+   "keywordsRev": [
+    "loss",
+    "taking for granted"
+   ],
+   "upright": "Enjoy the people who are here, loudly.",
+   "reversed": "What feels endless may not be. Tend it now."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:27 Red headed Woodpecker.jpg",
+  "id": "ab-11",
+  "name": "Red-headed Woodpeckers",
+  "suit": "home",
+  "meaning": {
+   "context": "Woodpeckers pass food at a weathered trunk.",
+   "keywordsUp": [
+    "sharing",
+    "work"
+   ],
+   "keywordsRev": [
+    "squabbling",
+    "hollowness"
+   ],
+   "upright": "Steady work feeds more than you.",
+   "reversed": "Look at who is doing all the fetching."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:33 American Goldfinch.jpg",
+  "id": "ab-12",
+  "name": "American Goldfinch",
+  "suit": "song",
+  "meaning": {
+   "context": "Goldfinches pick seed from prickly thistles.",
+   "keywordsUp": [
+    "finding good",
+    "lightness"
+   ],
+   "keywordsRev": [
+    "prickliness",
+    "scarcity"
+   ],
+   "upright": "There is sweetness inside the thorny task.",
+   "reversed": "Handle this carefully before you decide it is not worth it."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:29 Towhe Bunting.jpg",
+  "id": "ab-13",
+  "name": "Towhee",
+  "suit": "ground",
+  "meaning": {
+   "context": "Two towhees perch among bare twigs.",
+   "keywordsUp": [
+    "plainness",
+    "persistence"
+   ],
+   "keywordsRev": [
+    "scratching",
+    "worry"
+   ],
+   "upright": "Search patiently close to the ground.",
+   "reversed": "Turning the same leaves again will not change them."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:36 Stanley Hawk.jpg",
+  "id": "ab-14",
+  "name": "Stanley Hawk",
+  "suit": "hunt",
+  "meaning": {
+   "context": "A hawk dives after a small blue bird.",
+   "keywordsUp": [
+    "pursuit",
+    "focus"
+   ],
+   "keywordsRev": [
+    "chasing",
+    "fright"
+   ],
+   "upright": "Go after it with your whole attention.",
+   "reversed": "Ask whether you are the hawk or the bluebird, and whether that is working."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:37 Golden-winged Woodpecker.jpg",
+  "id": "ab-15",
+  "name": "Golden-winged Woodpeckers",
+  "suit": "flock",
+  "meaning": {
+   "context": "Flickers meet and call around a broken stump.",
+   "keywordsUp": [
+    "conversation",
+    "courtship"
+   ],
+   "keywordsRev": [
+    "chatter",
+    "rivalry"
+   ],
+   "upright": "Say it to their face, with some warmth.",
+   "reversed": "Talking around it keeps everyone tapping."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:38 Kentucky Warbler.jpg",
+  "id": "ab-16",
+  "name": "Kentucky Warbler",
+  "suit": "song",
+  "meaning": {
+   "context": "A yellow warbler rests by a great magnolia bud.",
+   "keywordsUp": [
+    "promise",
+    "waiting"
+   ],
+   "keywordsRev": [
+    "hurry",
+    "hesitation"
+   ],
+   "upright": "Something is about to open. Stay near it.",
+   "reversed": "Prying a bud does not make a flower."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:39 Crested Titmouse.jpg",
+  "id": "ab-17",
+  "name": "Crested Titmouse",
+  "suit": "song",
+  "meaning": {
+   "context": "A small crested bird clings to a pine branch.",
+   "keywordsUp": [
+    "hardiness",
+    "curiosity"
+   ],
+   "keywordsRev": [
+    "fretting",
+    "smallness"
+   ],
+   "upright": "Small and awake is a fine way to be.",
+   "reversed": "Do not mistake your size for your reach."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:40 American Redstart.jpg",
+  "id": "ab-18",
+  "name": "American Redstart",
+  "suit": "song",
+  "meaning": {
+   "context": "Redstarts flash around a little nest.",
+   "keywordsUp": [
+    "quickness",
+    "spark"
+   ],
+   "keywordsRev": [
+    "scatter",
+    "show"
+   ],
+   "upright": "Move while the idea is bright.",
+   "reversed": "A flash of wings is not yet a plan."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:42 Orchard Oriole.jpg",
+  "id": "ab-19",
+  "name": "Orchard Oriole",
+  "suit": "home",
+  "meaning": {
+   "context": "Several orioles share a thorny tree and its nest.",
+   "keywordsUp": [
+    "family",
+    "generations"
+   ],
+   "keywordsRev": [
+    "tangle",
+    "too many voices"
+   ],
+   "upright": "Every age at the table has something to add.",
+   "reversed": "Step out of the branches long enough to hear yourself."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:43 Cedar Bird.jpg",
+  "id": "ab-20",
+  "name": "Cedar Waxwings",
+  "suit": "flock",
+  "meaning": {
+   "context": "Two waxwings sit in a berry-laden cedar.",
+   "keywordsUp": [
+    "sharing",
+    "manners"
+   ],
+   "keywordsRev": [
+    "indulgence",
+    "sameness"
+   ],
+   "upright": "Pass the berry along.",
+   "reversed": "Too much of a sweet thing is still too much."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:44 Summer Red Bird.jpg",
+  "id": "ab-21",
+  "name": "Summer Tanager",
+  "suit": "song",
+  "meaning": {
+   "context": "Red and yellow birds gather among dark berries.",
+   "keywordsUp": [
+    "warmth",
+    "season"
+   ],
+   "keywordsRev": [
+    "fading",
+    "envy"
+   ],
+   "upright": "This is your season. Wear your color.",
+   "reversed": "Another person's red takes nothing from yours."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:46 Barred Owl.jpg",
+  "id": "ab-22",
+  "name": "Barred Owl",
+  "suit": "hunt",
+  "meaning": {
+   "context": "An owl leans down toward a startled squirrel.",
+   "keywordsUp": [
+    "insight",
+    "timing"
+   ],
+   "keywordsRev": [
+    "looming",
+    "secrecy"
+   ],
+   "upright": "See what moves in the dark before you act.",
+   "reversed": "Watching someone closely is not the same as understanding them."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:47 Ruby-throated Humming Bird.jpg",
+  "id": "ab-23",
+  "name": "Ruby-throated Hummingbirds",
+  "suit": "song",
+  "meaning": {
+   "context": "Tiny birds hover at orange trumpet flowers.",
+   "keywordsUp": [
+    "delight",
+    "energy"
+   ],
+   "keywordsRev": [
+    "frenzy",
+    "depletion"
+   ],
+   "upright": "Take the nectar. Joy is fuel.",
+   "reversed": "Hovering nonstop costs more than it looks."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:50 Black & Yellow Warbler.jpg",
+  "id": "ab-24",
+  "name": "Blue-green Warbler",
+  "suit": "song",
+  "meaning": {
+   "context": "A lone small bird clings to a long leafy stem.",
+   "keywordsUp": [
+    "quiet",
+    "self-possession"
+   ],
+   "keywordsRev": [
+    "overlooked",
+    "withdrawal"
+   ],
+   "upright": "Your quiet note still counts.",
+   "reversed": "Let someone know where you are."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:51 Red-tailed Hawk.jpg",
+  "id": "ab-25",
+  "name": "Red-tailed Hawks",
+  "suit": "hunt",
+  "meaning": {
+   "context": "Two hawks tumble over a hare they both want.",
+   "keywordsUp": [
+    "stakes",
+    "contest"
+   ],
+   "keywordsRev": [
+    "grappling",
+    "escalation"
+   ],
+   "upright": "Name what you are both reaching for.",
+   "reversed": "The struggle may now be bigger than the prize."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:52 Chuck-will's Widow.jpg",
+  "id": "ab-26",
+  "name": "Chuck-will's Widow",
+  "suit": "ground",
+  "meaning": {
+   "context": "Night birds spread and hiss along a flowering branch.",
+   "keywordsUp": [
+    "boundaries",
+    "night wisdom"
+   ],
+   "keywordsRev": [
+    "defensiveness",
+    "hiding"
+   ],
+   "upright": "It is fine to warn people off your rest.",
+   "reversed": "Nobody can come close while every feather is up."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:53 Painted Finch.jpg",
+  "id": "ab-27",
+  "name": "Painted Buntings",
+  "suit": "flock",
+  "meaning": {
+   "context": "Brilliantly colored finches scatter through a slim tree.",
+   "keywordsUp": [
+    "color",
+    "variety"
+   ],
+   "keywordsRev": [
+    "vanity",
+    "discord"
+   ],
+   "upright": "Let the mix be the point.",
+   "reversed": "Sorting who shines most spoils the tree."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:54 Rice Bird.jpg",
+  "id": "ab-28",
+  "name": "Bobolink",
+  "suit": "ground",
+  "meaning": {
+   "context": "A black and white bird sings above hanging red seeds.",
+   "keywordsUp": [
+    "song",
+    "migration"
+   ],
+   "keywordsRev": [
+    "drifting",
+    "excess"
+   ],
+   "upright": "Sing on your way through.",
+   "reversed": "Decide whether you are traveling or avoiding landing."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:56 Red-shouldered Hawk.jpg",
+  "id": "ab-29",
+  "name": "Red-shouldered Hawks",
+  "suit": "hunt",
+  "meaning": {
+   "context": "A pair of hawks face each other from broken limbs.",
+   "keywordsUp": [
+    "partnership",
+    "candor"
+   ],
+   "keywordsRev": [
+    "standoff",
+    "sharpness"
+   ],
+   "upright": "Meet as equals and say it plainly.",
+   "reversed": "Soften the call before repeating it."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:57 Loggerhead Shrike.jpg",
+  "id": "ab-30",
+  "name": "Loggerhead Shrike",
+  "suit": "hunt",
+  "meaning": {
+   "context": "Gray shrikes perch with dark masks among birch leaves.",
+   "keywordsUp": [
+    "precision",
+    "strategy"
+   ],
+   "keywordsRev": [
+    "coldness",
+    "ambush"
+   ],
+   "upright": "Choose your moment and be exact.",
+   "reversed": "Cleverness without kindness leaves marks."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:61 Great Horned Owl.jpg",
+  "id": "ab-31",
+  "name": "Great Horned Owls",
+  "suit": "hunt",
+  "meaning": {
+   "context": "Two large owls stare out from a dead branch.",
+   "keywordsUp": [
+    "wisdom",
+    "watchfulness"
+   ],
+   "keywordsRev": [
+    "judgment",
+    "stubbornness"
+   ],
+   "upright": "Ask the elder, or be one.",
+   "reversed": "Staring harder is not the same as knowing."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:62 Passenger Pigeon.jpg",
+  "id": "ab-32",
+  "name": "Passenger Pigeons",
+  "suit": "home",
+  "meaning": {
+   "context": "One pigeon feeds another. The species is now extinct.",
+   "keywordsUp": [
+    "care",
+    "exchange"
+   ],
+   "keywordsRev": [
+    "loss",
+    "assumption"
+   ],
+   "upright": "Give directly to the one in front of you.",
+   "reversed": "Numbers and habit are no guarantee. Protect what you love."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:66 Ivory-billed Woodpecker.jpg",
+  "id": "ab-33",
+  "name": "Ivory-billed Woodpeckers",
+  "suit": "ground",
+  "meaning": {
+   "context": "Three striking woodpeckers strip bark from a dead tree.",
+   "keywordsUp": [
+    "digging deep",
+    "rare gifts"
+   ],
+   "keywordsRev": [
+    "damage",
+    "rarity"
+   ],
+   "upright": "Pry past the surface. Something is under there.",
+   "reversed": "Be careful with what cannot grow back."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:67 Red-winged Starling or Marsh Blackbird.jpg",
+  "id": "ab-34",
+  "name": "Red-winged Blackbirds",
+  "suit": "flock",
+  "meaning": {
+   "context": "Blackbirds flash red shoulders over thin branches.",
+   "keywordsUp": [
+    "signal",
+    "belonging"
+   ],
+   "keywordsRev": [
+    "territory",
+    "posturing"
+   ],
+   "upright": "Show your colors so your people find you.",
+   "reversed": "Not every branch needs guarding."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:68 Republican or Cliff Swallow.jpg",
+  "id": "ab-35",
+  "name": "Cliff Swallows",
+  "suit": "home",
+  "meaning": {
+   "context": "Swallows look out from clay nests built side by side.",
+   "keywordsUp": [
+    "neighbors",
+    "building"
+   ],
+   "keywordsRev": [
+    "confinement",
+    "gossip"
+   ],
+   "upright": "Build beside others and borrow their method.",
+   "reversed": "Close walls carry every word."
+  },
+  "crop": "trim"
+ },
+ {
+  "title": "File:74 Indigo Bird.jpg",
+  "id": "ab-36",
+  "name": "Indigo Buntings",
+  "suit": "flock",
+  "meaning": {
+   "context": "Blue birds in several shades share a vine.",
+   "keywordsUp": [
+    "growth",
+    "many stages"
+   ],
+   "keywordsRev": [
+    "impatience",
+    "mismatch"
+   ],
+   "upright": "You are allowed to be mid-change.",
+   "reversed": "Do not judge a young color as the final one."
+  },
+  "crop": "trim"
+ }
+]

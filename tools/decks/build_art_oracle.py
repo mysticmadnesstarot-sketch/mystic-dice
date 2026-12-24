@@ -3,7 +3,7 @@ Usage: python3 tools/decks/build_art_oracle.py <deck-id> /dir/from/the/zip
 The zip's manifest.json supplies each image's title, page and licence. The back is drawn by make_art_backs.py.
 """
 import json, sys, pathlib
-from PIL import Image, ImageStat
+from PIL import Image, ImageFilter, ImageStat
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DECKS = {
     'splendor-solis': dict(
@@ -42,17 +42,62 @@ DECKS = {
         byline='Pierre-Joseph Redouté · 1817–1824',
         history=['Pierre-Joseph Redouté painted roses for Les Roses, published in Paris between 1817 and 1824 with text by the botanist Claude-Antoine Thory. Engravers turned his watercolors into color plates.',
                  'The plates are botanical illustration, not divination. The English card names are our own, loosely following the roses pictured, and the readings are contemporary reflection prompts.']),
+    'audubon-birds': dict(
+        name='Birds of America', subtitle='Audubon · 1827–1838', creator='John James Audubon',
+        description='A bird oracle from Audubon’s plates.', size=(500, 740), mm=(70, 104), edge='#4a5a3a',
+        suits={'song': 'Songbirds', 'home': 'Home', 'flock': 'The Flock', 'ground': 'Ground', 'hunt': 'Hunters'},
+        rights='Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.',
+        credit='John James Audubon, The Birds of America, 1827-1838. Public domain, via Wikimedia Commons.',
+        byline='John James Audubon · 1827–1838',
+        history=['The Birds of America was published in Britain between 1827 and 1838: 435 hand-colored plates of birds drawn life size from Audubon’s watercolors, engraved chiefly by Robert Havell.',
+                 'Audubon shot many of the birds he painted and held slaves; the plates are admired and his life is debated. The readings are contemporary reflection prompts, not natural history.']),
+    'merian-insects': dict(
+        name='Metamorphosis', subtitle='Maria Sibylla Merian · 1705', creator='Maria Sibylla Merian',
+        description='An oracle of change from Merian’s insects of Suriname.', size=(500, 690), mm=(72, 99), edge='#5a4a2a',
+        suits={'wings': 'Wings', 'bloom': 'Bloom', 'fruit': 'Fruit', 'crawl': 'Crawlers'},
+        rights='Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.',
+        credit='Maria Sibylla Merian, Metamorphosis Insectorum Surinamensium, 1705 and later editions. Public domain, via Wikimedia Commons.',
+        byline='Maria Sibylla Merian · 1705',
+        history=['Maria Sibylla Merian travelled to Suriname in 1699 to watch insects change, at a time when few had recorded it. Her Metamorphosis of the Insects of Suriname appeared in Amsterdam in 1705.',
+                 'She relied on knowledge from enslaved and Indigenous people there, often without naming them. The card names and readings are contemporary reflection prompts drawn from what each plate shows.']),
+    'dore-comedy': dict(
+        name='The Divine Comedy', subtitle='Gustave Doré · 1860s', creator='Gustave Doré',
+        description='An oracle of descent and ascent from Doré’s engravings for Dante.', size=(500, 680), mm=(72, 98), edge='#222222', mat=(20, 19, 18),
+        suits={'inferno': 'Inferno', 'paradise': 'Paradiso'},
+        rights='Public domain engraving after Gustave Doré (died 1883); reproduction via Wikimedia Commons.',
+        credit='Gustave Doré, illustrations to Dante’s Divine Comedy, 1861-1868. Public domain, via Wikimedia Commons.',
+        byline='Gustave Doré · 1861–1868',
+        history=['Gustave Doré’s illustrations to Dante’s Divine Comedy appeared in the 1860s, the Inferno first. His engravings shaped how many readers picture the poem.',
+                 'The pictures illustrate a poem, not a divination system. The card names and readings are contemporary reflection prompts drawn from what each scene shows.']),
 }
 
 
-def face(path, W, H):
-    im = Image.open(path).convert('RGB')
+def precrop(im, how):
+    if how == 'right':  # scanned spread: keep the plate on the right-hand page
+        return im.crop((int(im.width * .53), int(im.height * .07), int(im.width * .96), int(im.height * .93)))
+    if how == 'nocaption':
+        return im.crop((0, 0, im.width, int(im.height * .875)))
+    if how == 'trim':  # small figure on a big sheet: close in on the plate
+        from PIL import ImageChops
+        inner = im.crop((int(im.width * .1), int(im.height * .1), int(im.width * .9), int(im.height * .84)))  # leaves out plate numbers and captions
+        paper = Image.new('RGB', inner.size, inner.getpixel((8, 8)))
+        box = ImageChops.difference(inner, paper).convert('L').filter(ImageFilter.MedianFilter(5)).point(lambda v: 255 if v > 50 else 0).getbbox()
+        if box[2] - box[0] > inner.width * .93 or box[3] - box[1] > inner.height * .93:
+            return im  # already fills the sheet: cropping would cut the bird
+        pad = int(inner.width * .04)
+        return inner.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(inner.width, box[2] + pad), min(inner.height, box[3] + pad)))
+    return im
+
+
+def face(path, W, H, how=None, fixed_mat=None):
+    im = precrop(Image.open(path).convert('RGB'), how)
     edge = Image.new('RGB', (im.width * 2, 2))
     edge.paste(im.crop((0, 1, im.width, 3)), (0, 0)); edge.paste(im.crop((0, im.height - 3, im.width, im.height - 1)), (im.width, 0))
     mat = tuple(ImageStat.Stat(edge).median)
     if max(mat) < 40:  # a black scanner surround, not part of the print
         im = im.crop(im.convert('L').point(lambda v: 255 if v > 60 else 0).getbbox())
         mat = (239, 230, 208)
+    mat = fixed_mat or mat
     k = min(W / im.width, H / im.height)
     im = im.resize((round(im.width * k), round(im.height * k)), Image.Resampling.LANCZOS)
     canvas = Image.new('RGB', (W, H), mat)
@@ -69,7 +114,7 @@ def main(did, src):
     cards, rank = [], {}
     for n, x in enumerate(entries, 1):
         item = found[x['title']]
-        face(src / item['file'], *d['size']).save(out / 'cards' / f"{x['id']}.webp", 'WEBP', quality=82)
+        face(src / item['file'], *d['size'], x.get('crop'), d.get('mat')).save(out / 'cards' / f"{x['id']}.webp", 'WEBP', quality=82)
         rank[x['suit']] = rank.get(x['suit'], 0) + 1
         cards.append(dict(id=x['id'], name=x['name'], arcana='oracle', suit=x['suit'], suitName=d['suits'][x['suit']], rank=rank[x['suit']],
                           shortLabel=str(n), image=f"cards/{x['id']}.webp", rights=d['rights'], source=item['page'], meaning=x['meaning']))

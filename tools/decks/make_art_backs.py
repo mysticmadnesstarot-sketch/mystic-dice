@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1'}
+BACKS = {'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -308,9 +308,55 @@ def roses():
     return card(500, 700, ground, s, deep, over=over)
 
 
+def birds():
+    """Two swallows wheeling head to tail around a ringed egg."""
+    ground, cream, blue, rust, leaf = '#2f4438', '#efe6cc', '#24395c', '#b8603a', '#8fa878'
+    bird = (path('M250 150 C262 156 270 170 270 184 C318 168 376 176 438 232 C380 214 328 220 276 246 C284 270 292 300 320 340 C286 318 268 300 254 278 L250 300 L246 278 C232 300 214 318 180 340 C208 300 216 270 224 246 C172 220 120 214 62 232 C124 176 182 168 230 184 C230 170 238 156 250 150 Z', cream)
+            + path('M250 156 C260 162 266 172 266 184 L250 196 L234 184 C234 172 240 162 250 156 Z', rust)
+            + L('M250 196 L250 270', blue, 6) + L('M222 210 C180 198 140 200 108 208', blue, 4) + L('M278 210 C320 198 360 200 392 208', blue, 4))
+    s = f'<g transform="translate(0 -64)">{bird}</g>'
+    for x in (66, 434):
+        for y in (110, 190, 270):
+            s += path(f'M{x} {y-28} Q{x+20} {y} {x} {y+28} Q{x-20} {y} {x} {y-28} Z', leaf)
+    over = C(250, 370, 46, blue, 6, cream) + C(250, 370, 20, rust, 3, cream)
+    return card(500, 740, ground, s, cream, over=over)
+
+
+def moths():
+    """A broad blue morpho above its mirror, with the caterpillar's beads between."""
+    ground, ink, blue, sky, cream, red = '#efe3c2', '#2a2118', '#2f6f9f', '#7db4cc', '#efe3c2', '#a8432c'
+    s = ''
+    for m in (1, -1):
+        X = lambda v: 250 + m * v
+        s += path(f'M250 176 C{X(60)} 80 {X(170)} 62 {X(200)} 104 C{X(214)} 160 {X(150)} 214 {X(60)} 218 C{X(140)} 232 {X(164)} 286 {X(128)} 312 C{X(80)} 330 {X(30)} 280 250 226 Z', ink)
+        s += path(f'M250 184 C{X(58)} 106 {X(150)} 84 {X(178)} 112 C{X(188)} 154 {X(134)} 194 250 208 Z', blue)
+        s += path(f'M250 220 C{X(70)} 228 {X(132)} 268 {X(118)} 296 C{X(82)} 312 {X(34)} 270 250 220 Z', blue)
+        s += path(f'M250 190 C{X(46)} 136 {X(104)} 120 {X(132)} 132 C{X(120)} 164 {X(76)} 190 250 202 Z', sky)
+        s += C(X(160), 116, 7, cream) + C(X(140), 102, 5, cream) + C(X(104), 290, 6, cream)
+        s += L(f'M250 140 Q{X(20)} 90 {X(46)} 70', ink, 4) + C(X(46), 70, 6, ink)
+    s += path('M250 134 C262 146 262 250 250 268 C238 250 238 146 250 134 Z', red)
+    over = ''.join(C(250 + d, 345, 17 - abs(d) // 12, red if (d // 34) % 2 else blue, 3, ink) for d in (-102, -68, -34, 0, 34, 68, 102))
+    return card(500, 690, ground, s, ink, over=over)
+
+
+def comedy():
+    """Flames below turning into the same flames above, around rings of stars."""
+    ground, cream, gold, grey = '#141312', '#e8e0cc', '#b9ad90', '#6d665a'
+    s = ''
+    for x, h, w in ((250, 190, 54), (178, 148, 40), (322, 148, 40), (114, 104, 30), (386, 104, 30), (64, 70, 20), (436, 70, 20)):
+        s += path(f'M{x} {66} C{x+w*.2} {66+h*.45} {x+w} {66+h*.55} {x+w*.55} {66+h*.85} C{x+w*.3} {66+h} {x-w*.3} {66+h} {x-w*.55} {66+h*.85} C{x-w} {66+h*.55} {x-w*.2} {66+h*.45} {x} 66 Z', cream)
+        s += path(f'M{x} {66+h*.42} C{x+w*.45} {66+h*.66} {x+w*.3} {66+h*.82} {x} {66+h*.84} C{x-w*.3} {66+h*.82} {x-w*.45} {66+h*.66} {x} {66+h*.42} Z', grey)
+    over = C(250, 340, 66, ground, 4, cream) + C(250, 340, 44, 'none', 2, gold)
+    for i in range(16):
+        a = math.radians(i * 22.5)
+        over += C(round(250 + 55 * math.cos(a), 1), round(340 + 55 * math.sin(a), 1), 5, cream)
+    over += C(250, 340, 18, cream)
+    return card(500, 680, ground, s, cream, over=over)
+
+
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses())]
+    jobs = [('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

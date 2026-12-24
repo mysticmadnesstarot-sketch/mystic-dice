@@ -1,0 +1,780 @@
+{
+ "schemaVersion": 1,
+ "id": "merian-insects",
+ "name": "Metamorphosis",
+ "subtitle": "Maria Sibylla Merian · 1705 · 30 cards",
+ "creator": "Maria Sibylla Merian",
+ "description": "An oracle of change from Merian’s insects of Suriname.",
+ "cardCount": 30,
+ "dimensionsMm": {
+  "width": 72,
+  "height": 99,
+  "thickness": 0.5
+ },
+ "edgeColor": "#5a4a2a",
+ "artworkLicense": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+ "credit": "Maria Sibylla Merian, Metamorphosis Insectorum Surinamensium, 1705 and later editions. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Maria Sibylla Merian · 1705",
+  "history": [
+   "Maria Sibylla Merian travelled to Suriname in 1699 to watch insects change, at a time when few had recorded it. Her Metamorphosis of the Insects of Suriname appeared in Amsterdam in 1705.",
+   "She relied on knowledge from enslaved and Indigenous people there, often without naming them. The card names and readings are contemporary reflection prompts drawn from what each plate shows."
+  ]
+ },
+ "cards": [
+  {
+   "id": "mi-01",
+   "name": "The Crimson Heart",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/mi-01.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat01.jpg",
+   "meaning": {
+    "context": "A pineapple in early bloom, red bracts opening, with small insects.",
+    "keywordsUp": [
+     "beginning",
+     "anticipation"
+    ],
+    "keywordsRev": [
+     "forcing",
+     "bristling"
+    ],
+    "upright": "Something is forming at the center. Give it warmth.",
+    "reversed": "Guarding it with spikes may be keeping help out."
+   }
+  },
+  {
+   "id": "mi-02",
+   "name": "The Pineapple",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/mi-02.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat02.jpg",
+   "meaning": {
+    "context": "A ripe pineapple visited by butterflies.",
+    "keywordsUp": [
+     "welcome",
+     "reward"
+    ],
+    "keywordsRev": [
+     "sweet talk",
+     "excess"
+    ],
+    "upright": "Enjoy what took a long time to ripen.",
+    "reversed": "Check whether the sweetness still nourishes."
+   }
+  },
+  {
+   "id": "mi-03",
+   "name": "Banana Flower",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/mi-03.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Maria_Sibylla_Merian_Banana_Flower_and_Fruit,_from_Metamorphosis_insectorum_Surinamensium_1705.jpg",
+   "meaning": {
+    "context": "A heavy banana blossom with a caterpillar and moth.",
+    "keywordsUp": [
+     "abundance",
+     "unfolding"
+    ],
+    "keywordsRev": [
+     "heaviness",
+     "overload"
+    ],
+    "upright": "Plenty arrives in layers. Peel one back.",
+    "reversed": "The stem is bending. Share the load."
+   }
+  },
+  {
+   "id": "mi-04",
+   "name": "The Blue Lizard",
+   "arcana": "oracle",
+   "suit": "crawl",
+   "suitName": "Crawlers",
+   "rank": 1,
+   "shortLabel": "4",
+   "image": "cards/mi-04.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Merian_Metamorphosis_XXIII.jpg",
+   "meaning": {
+    "context": "A blue lizard curls among fruit under broad butterflies.",
+    "keywordsUp": [
+     "alertness",
+     "coexistence"
+    ],
+    "keywordsRev": [
+     "intrusion",
+     "camouflage"
+    ],
+    "upright": "There is room for the strange visitor.",
+    "reversed": "Look again at what is blending in."
+   }
+  },
+  {
+   "id": "mi-05",
+   "name": "The White Moth",
+   "arcana": "oracle",
+   "suit": "wings",
+   "suitName": "Wings",
+   "rank": 1,
+   "shortLabel": "5",
+   "image": "cards/mi-05.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat03.jpg",
+   "meaning": {
+    "context": "A pale moth and a plump caterpillar on a flowering branch.",
+    "keywordsUp": [
+     "transition",
+     "softness"
+    ],
+    "keywordsRev": [
+     "fragility",
+     "delay"
+    ],
+    "upright": "The old shape and the new one belong to one life.",
+    "reversed": "Do not rush out of the cocoon to prove anything."
+   }
+  },
+  {
+   "id": "mi-06",
+   "name": "The Coiling Snake",
+   "arcana": "oracle",
+   "suit": "crawl",
+   "suitName": "Crawlers",
+   "rank": 2,
+   "shortLabel": "6",
+   "image": "cards/mi-06.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat04.jpg",
+   "meaning": {
+    "context": "A patterned snake winds up a cassava plant.",
+    "keywordsUp": [
+     "renewal",
+     "instinct"
+    ],
+    "keywordsRev": [
+     "entanglement",
+     "unease"
+    ],
+    "upright": "Shed what has grown tight.",
+    "reversed": "Unwind slowly. Pulling tightens the loop."
+   }
+  },
+  {
+   "id": "mi-07",
+   "name": "The Root and the Coil",
+   "arcana": "oracle",
+   "suit": "crawl",
+   "suitName": "Crawlers",
+   "rank": 3,
+   "shortLabel": "7",
+   "image": "cards/mi-07.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat05.jpg",
+   "meaning": {
+    "context": "A snake loops over thick roots below a hungry caterpillar.",
+    "keywordsUp": [
+     "foundation",
+     "hidden work"
+    ],
+    "keywordsRev": [
+     "gnawing",
+     "neglect"
+    ],
+    "upright": "Feed what is underground.",
+    "reversed": "Something is eating quietly at the base."
+   }
+  },
+  {
+   "id": "mi-08",
+   "name": "The Thorn Plant",
+   "arcana": "oracle",
+   "suit": "crawl",
+   "suitName": "Crawlers",
+   "rank": 4,
+   "shortLabel": "8",
+   "image": "cards/mi-08.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat06.jpg",
+   "meaning": {
+    "context": "A spiny plant hosts caterpillars, a snail and moths.",
+    "keywordsUp": [
+     "resilience",
+     "habitat"
+    ],
+    "keywordsRev": [
+     "defensiveness",
+     "irritation"
+    ],
+    "upright": "Even a prickly place can raise something lovely.",
+    "reversed": "The thorns may be yours."
+   }
+  },
+  {
+   "id": "mi-09",
+   "name": "The Cherry Morpho",
+   "arcana": "oracle",
+   "suit": "wings",
+   "suitName": "Wings",
+   "rank": 2,
+   "shortLabel": "9",
+   "image": "cards/mi-09.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat07.jpg",
+   "meaning": {
+    "context": "Great blue butterflies circle a branch of red fruit.",
+    "keywordsUp": [
+     "transformation",
+     "brilliance"
+    ],
+    "keywordsRev": [
+     "display",
+     "fleetingness"
+    ],
+    "upright": "Open your wings and let the blue show.",
+    "reversed": "Brilliance on one side, camouflage on the other. Which are you using?"
+   }
+  },
+  {
+   "id": "mi-10",
+   "name": "The Rose Branch",
+   "arcana": "oracle",
+   "suit": "bloom",
+   "suitName": "Bloom",
+   "rank": 1,
+   "shortLabel": "10",
+   "image": "cards/mi-10.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat08.jpg",
+   "meaning": {
+    "context": "Pink blossoms rise over insects at work below.",
+    "keywordsUp": [
+     "grace",
+     "growth"
+    ],
+    "keywordsRev": [
+     "unevenness",
+     "strain"
+    ],
+    "upright": "Growth goes on above and below at once.",
+    "reversed": "Do not admire the flower and starve the root."
+   }
+  },
+  {
+   "id": "mi-11",
+   "name": "The Pomegranate",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 4,
+   "shortLabel": "11",
+   "image": "cards/mi-11.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat09.jpg",
+   "meaning": {
+    "context": "A split pomegranate with blue butterflies above.",
+    "keywordsUp": [
+     "richness",
+     "many seeds"
+    ],
+    "keywordsRev": [
+     "spilling",
+     "scattering"
+    ],
+    "upright": "One choice holds many futures. Taste it.",
+    "reversed": "Pick a few seeds. You cannot plant them all."
+   }
+  },
+  {
+   "id": "mi-12",
+   "name": "The Melon",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 5,
+   "shortLabel": "12",
+   "image": "cards/mi-12.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat15.jpg",
+   "meaning": {
+    "context": "A striped melon on a curling vine.",
+    "keywordsUp": [
+     "fullness",
+     "patience"
+    ],
+    "keywordsRev": [
+     "sprawl",
+     "overgrowth"
+    ],
+    "upright": "Let the vine wander until the fruit sets.",
+    "reversed": "Trim what is all curl and no fruit."
+   }
+  },
+  {
+   "id": "mi-13",
+   "name": "The Spider and the Ants",
+   "arcana": "oracle",
+   "suit": "crawl",
+   "suitName": "Crawlers",
+   "rank": 5,
+   "shortLabel": "13",
+   "image": "cards/mi-13.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat18.jpg",
+   "meaning": {
+    "context": "Large spiders and ants crowd the branches of a fruit tree.",
+    "keywordsUp": [
+     "hard truth",
+     "industry"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "predation"
+    ],
+    "upright": "Nature takes and builds at once. Look without flinching.",
+    "reversed": "Step out of the swarm before you answer it."
+   }
+  },
+  {
+   "id": "mi-14",
+   "name": "The Silk Nest",
+   "arcana": "oracle",
+   "suit": "crawl",
+   "suitName": "Crawlers",
+   "rank": 6,
+   "shortLabel": "14",
+   "image": "cards/mi-14.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat19.jpg",
+   "meaning": {
+    "context": "A thick cocoon hangs by yellow fruit and clear-winged butterflies.",
+    "keywordsUp": [
+     "incubation",
+     "privacy"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "stuckness"
+    ],
+    "upright": "Wrap up and do your changing quietly.",
+    "reversed": "Check whether the shelter has become a hiding place."
+   }
+  },
+  {
+   "id": "mi-15",
+   "name": "The Flowering Tangle",
+   "arcana": "oracle",
+   "suit": "bloom",
+   "suitName": "Bloom",
+   "rank": 2,
+   "shortLabel": "15",
+   "image": "cards/mi-15.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat35.jpg",
+   "meaning": {
+    "context": "A purple passion flower among leaves, butterflies overhead.",
+    "keywordsUp": [
+     "intricacy",
+     "wonder"
+    ],
+    "keywordsRev": [
+     "confusion",
+     "fuss"
+    ],
+    "upright": "Look closely. The detail is the answer.",
+    "reversed": "You may be making it more elaborate than it is."
+   }
+  },
+  {
+   "id": "mi-16",
+   "name": "The Green Fruit",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 6,
+   "shortLabel": "16",
+   "image": "cards/mi-16.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat48.jpg",
+   "meaning": {
+    "context": "Unripe fruit with beetles, a bee and a caterpillar.",
+    "keywordsUp": [
+     "not yet",
+     "apprenticeship"
+    ],
+    "keywordsRev": [
+     "sourness",
+     "impatience"
+    ],
+    "upright": "Stay with the green stage. It is doing something.",
+    "reversed": "Picking now would waste it."
+   }
+  },
+  {
+   "id": "mi-17",
+   "name": "The Peppers",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 7,
+   "shortLabel": "17",
+   "image": "cards/mi-17.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat55.jpg",
+   "meaning": {
+    "context": "Bright peppers hang beside a moth and caterpillar.",
+    "keywordsUp": [
+     "heat",
+     "courage"
+    ],
+    "keywordsRev": [
+     "temper",
+     "burning"
+    ],
+    "upright": "Add some spice. Say the lively thing.",
+    "reversed": "A little goes a long way."
+   }
+  },
+  {
+   "id": "mi-18",
+   "name": "The Owl Butterfly",
+   "arcana": "oracle",
+   "suit": "wings",
+   "suitName": "Wings",
+   "rank": 3,
+   "shortLabel": "18",
+   "image": "cards/mi-18.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_(KB)_-_plaat_60.jpg",
+   "meaning": {
+    "context": "A huge butterfly shows eye spots beside a blue one.",
+    "keywordsUp": [
+     "seeing and being seen",
+     "two sides"
+    ],
+    "keywordsRev": [
+     "mimicry",
+     "fright"
+    ],
+    "upright": "Your other side is also beautiful.",
+    "reversed": "A false eye can scare off a real friend."
+   }
+  },
+  {
+   "id": "mi-19",
+   "name": "The Golden Blooms",
+   "arcana": "oracle",
+   "suit": "bloom",
+   "suitName": "Bloom",
+   "rank": 3,
+   "shortLabel": "19",
+   "image": "cards/mi-19.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._11)_BHL41398694.jpg",
+   "meaning": {
+    "context": "Orange flowers host moths at every stage.",
+    "keywordsUp": [
+     "cycles",
+     "completeness"
+    ],
+    "keywordsRev": [
+     "repetition",
+     "churn"
+    ],
+    "upright": "Honor each stage, including the plain ones.",
+    "reversed": "If the cycle keeps returning, change one thing."
+   }
+  },
+  {
+   "id": "mi-20",
+   "name": "The Orange Cluster",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 8,
+   "shortLabel": "20",
+   "image": "cards/mi-20.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._13)_BHL41398700.jpg",
+   "meaning": {
+    "context": "A cluster of orange fruit beneath lacy leaves.",
+    "keywordsUp": [
+     "harvest",
+     "generosity"
+    ],
+    "keywordsRev": [
+     "glut",
+     "delay"
+    ],
+    "upright": "Gather it and give some away.",
+    "reversed": "Fruit left too long goes to the flies."
+   }
+  },
+  {
+   "id": "mi-21",
+   "name": "The Cacao Pods",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 9,
+   "shortLabel": "21",
+   "image": "cards/mi-21.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._26)_BHL41398777.jpg",
+   "meaning": {
+    "context": "Ridged cacao pods split to show their seeds.",
+    "keywordsUp": [
+     "hidden richness",
+     "preparation"
+    ],
+    "keywordsRev": [
+     "bitterness",
+     "shell"
+    ],
+    "upright": "The good part is inside and needs work.",
+    "reversed": "Do not judge it raw."
+   }
+  },
+  {
+   "id": "mi-22",
+   "name": "The Pale Blossom",
+   "arcana": "oracle",
+   "suit": "bloom",
+   "suitName": "Bloom",
+   "rank": 4,
+   "shortLabel": "22",
+   "image": "cards/mi-22.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._44)_BHL41398831.jpg",
+   "meaning": {
+    "context": "A light blossom over a red caterpillar and dark beetle.",
+    "keywordsUp": [
+     "gentleness",
+     "contrast"
+    ],
+    "keywordsRev": [
+     "vulnerability",
+     "pests"
+    ],
+    "upright": "Protect the soft new thing.",
+    "reversed": "Notice what is feeding on your patience."
+   }
+  },
+  {
+   "id": "mi-23",
+   "name": "The Climbing Vine",
+   "arcana": "oracle",
+   "suit": "bloom",
+   "suitName": "Bloom",
+   "rank": 5,
+   "shortLabel": "23",
+   "image": "cards/mi-23.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._50)_BHL41398849.jpg",
+   "meaning": {
+    "context": "A twining vine with a gourd and large water bugs.",
+    "keywordsUp": [
+     "reaching",
+     "support"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "dependence"
+    ],
+    "upright": "Find something sturdy and climb.",
+    "reversed": "Be sure the support agreed to hold you."
+   }
+  },
+  {
+   "id": "mi-24",
+   "name": "The Citrus Moth",
+   "arcana": "oracle",
+   "suit": "wings",
+   "suitName": "Wings",
+   "rank": 4,
+   "shortLabel": "24",
+   "image": "cards/mi-24.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._52)_BHL41398855.jpg",
+   "meaning": {
+    "context": "A broad brown moth spreads above oranges.",
+    "keywordsUp": [
+     "maturity",
+     "span"
+    ],
+    "keywordsRev": [
+     "dullness",
+     "night drift"
+    ],
+    "upright": "Quiet colors can cover great distance.",
+    "reversed": "Come toward a real light, not just a bright one."
+   }
+  },
+  {
+   "id": "mi-25",
+   "name": "The Toad in the Water",
+   "arcana": "oracle",
+   "suit": "crawl",
+   "suitName": "Crawlers",
+   "rank": 7,
+   "shortLabel": "25",
+   "image": "cards/mi-25.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._59)_BHL41398876.jpg",
+   "meaning": {
+    "context": "A toad carries young on her back beside shells.",
+    "keywordsUp": [
+     "carrying",
+     "care"
+    ],
+    "keywordsRev": [
+     "burden",
+     "surface calm"
+    ],
+    "upright": "What you carry is becoming someone. Keep going.",
+    "reversed": "Ask who could carry some of this."
+   }
+  },
+  {
+   "id": "mi-26",
+   "name": "The White Nest",
+   "arcana": "oracle",
+   "suit": "crawl",
+   "suitName": "Crawlers",
+   "rank": 8,
+   "shortLabel": "26",
+   "image": "cards/mi-26.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_014-plaat14.jpg",
+   "meaning": {
+    "context": "A long pale nest lies under a leafy stem with a moth.",
+    "keywordsUp": [
+     "shelter",
+     "gestation"
+    ],
+    "keywordsRev": [
+     "dormancy",
+     "avoidance"
+    ],
+    "upright": "Rest inside the work. It is not wasted time.",
+    "reversed": "Wake gently. It has been long enough."
+   }
+  },
+  {
+   "id": "mi-27",
+   "name": "The Green Globes",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 10,
+   "shortLabel": "27",
+   "image": "cards/mi-27.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat20v-plaat21.jpg",
+   "meaning": {
+    "context": "Round green fruit and white flowers with small creatures below.",
+    "keywordsUp": [
+     "simplicity",
+     "ripening"
+    ],
+    "keywordsRev": [
+     "plainness",
+     "waiting"
+    ],
+    "upright": "Modest and steady will get there.",
+    "reversed": "Look for the flower you are walking past."
+   }
+  },
+  {
+   "id": "mi-28",
+   "name": "The Yellow Fruit",
+   "arcana": "oracle",
+   "suit": "fruit",
+   "suitName": "Fruit",
+   "rank": 11,
+   "shortLabel": "28",
+   "image": "cards/mi-28.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat28v-plaat29.jpg",
+   "meaning": {
+    "context": "A large golden fruit with a butterfly and dark beetle.",
+    "keywordsUp": [
+     "satisfaction",
+     "gold in hand"
+    ],
+    "keywordsRev": [
+     "overripeness",
+     "envy"
+    ],
+    "upright": "Enjoy what you already hold.",
+    "reversed": "Waiting for a better one may spoil this one."
+   }
+  },
+  {
+   "id": "mi-29",
+   "name": "The Dark Wings",
+   "arcana": "oracle",
+   "suit": "wings",
+   "suitName": "Wings",
+   "rank": 5,
+   "shortLabel": "29",
+   "image": "cards/mi-29.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat32v-plaat33.jpg",
+   "meaning": {
+    "context": "Dusky moths fly over a stem bearing purple fruit.",
+    "keywordsUp": [
+     "evening work",
+     "subtlety"
+    ],
+    "keywordsRev": [
+     "gloom",
+     "secrecy"
+    ],
+    "upright": "Some things pollinate only after dark.",
+    "reversed": "Open a window on what you keep to yourself."
+   }
+  },
+  {
+   "id": "mi-30",
+   "name": "The Blue Trumpet",
+   "arcana": "oracle",
+   "suit": "bloom",
+   "suitName": "Bloom",
+   "rank": 6,
+   "shortLabel": "30",
+   "image": "cards/mi-30.webp",
+   "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat40v-plaat41.jpg",
+   "meaning": {
+    "context": "A mixed vine with blue and orange flowers and a root.",
+    "keywordsUp": [
+     "variety",
+     "surprise"
+    ],
+    "keywordsRev": [
+     "clutter",
+     "distraction"
+    ],
+    "upright": "Let unlike things share the page.",
+    "reversed": "Choose which bloom gets your water."
+   }
+  }
+ ]
+}
