@@ -353,6 +353,18 @@ export const DECK_CATALOG = [
     edgeColor: '#22301f',
   },
   {
+    id: 'cellarius-harmonia',
+    label: 'The Celestial Atlas',
+    shortLabel: 'Atlas',
+    subtitle: 'Andreas Cellarius · 1660',
+    fullName: 'The Celestial Atlas of Cellarius',
+    manifestUrl: `${DECKS_ROOT}cellarius-harmonia/manifest.json`,
+    baseUrl: `${DECKS_ROOT}cellarius-harmonia/`,
+    thumbUrl: `${DECKS_ROOT}cellarius-harmonia/back-v1.webp`,
+    aspect: 500 / 420,
+    edgeColor: '#19233f',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'rackham-tales': 'back-v1', 'dulac-tales': 'back-v1', 'grandville-flowers': 'back-v1', 'lambspring': 'back-v1', 'temple-flora': 'back-v1', 'beardsley-line': 'back-v1', 'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
+BACKS = {'cellarius-harmonia': 'back-v1', 'rackham-tales': 'back-v1', 'dulac-tales': 'back-v1', 'grandville-flowers': 'back-v1', 'lambspring': 'back-v1', 'temple-flora': 'back-v1', 'beardsley-line': 'back-v1', 'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -351,6 +351,24 @@ def bramble():
     return card(500, 700, ground, s, gold, over=over)
 
 
+def orrery_back():
+    """Nested orbits on midnight blue, a sun at the middle, turned end for end."""
+    ground, deep, gold, cream, rose = '#19233f', '#111a30', '#cfae66', '#efe5c9', '#b9606a'
+    s = ''
+    for i in range(70):
+        s += C((i * 137) % 480 + 10, (i * 97) % 200 + 12, 2 + i % 3 * 0.6, cream, 0, cream)
+    for r in (70, 115, 165):
+        s += C(250, 210, r, 'none', 3, gold)
+    for r, a, col in ((70, 0.7, rose), (115, -1.1, cream), (165, 2.4, rose)):
+        s += C(250 + r * math.sin(a), 210 - r * math.cos(a), 14, col, 3, gold)
+    over = C(250, 210, 44, deep, 5, gold)
+    for i in range(16):
+        a = i * math.pi / 8
+        over += L(f'M{250+22*math.sin(a):.0f} {210-22*math.cos(a):.0f} L{250+40*math.sin(a):.0f} {210-40*math.cos(a):.0f}', gold, 3)
+    over += C(250, 210, 20, gold, 3, cream)
+    return card(500, 420, ground, s, gold, over=over)
+
+
 def ouroboros():
     """Parchment ring of the serpent twice over: two heads, two tails, turned end for end."""
     ground, deep, gold, paper, red = '#3b2b18', '#291d0e', '#c9a355', '#e8d9b4', '#9c3b28'
@@ -624,7 +642,7 @@ def biscia():
 
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('rackham-tales', bramble()), ('dulac-tales', lattice()), ('grandville-flowers', posy()), ('lambspring', ouroboros()), ('temple-flora', glasshouse()), ('beardsley-line', masks()), ('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
+    jobs = [('cellarius-harmonia', orrery_back()), ('rackham-tales', bramble()), ('dulac-tales', lattice()), ('grandville-flowers', posy()), ('lambspring', ouroboros()), ('temple-flora', glasshouse()), ('beardsley-line', masks()), ('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

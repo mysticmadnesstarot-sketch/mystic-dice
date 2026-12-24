@@ -142,5 +142,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/dulac-tales/cards/du-01.webp": "/table/previews/dulac-tales/du-01.6387ee81310ef2a7.webp",
   "/cards/decks/rackham-tales/cards/rk-19.webp": "/table/previews/rackham-tales/rk-19.fda54e70a6c9177f.webp",
   "/cards/decks/rackham-tales/cards/rk-28.webp": "/table/previews/rackham-tales/rk-28.c4b4984f0d1a1218.webp",
-  "/cards/decks/rackham-tales/cards/rk-20.webp": "/table/previews/rackham-tales/rk-20.e92a67878a45bc6c.webp"
+  "/cards/decks/rackham-tales/cards/rk-20.webp": "/table/previews/rackham-tales/rk-20.e92a67878a45bc6c.webp",
+  "/cards/decks/cellarius-harmonia/cards/ce-05.webp": "/table/previews/cellarius-harmonia/ce-05.5430cba00ffa56c1.webp",
+  "/cards/decks/cellarius-harmonia/cards/ce-27.webp": "/table/previews/cellarius-harmonia/ce-27.c23593085fe21b19.webp",
+  "/cards/decks/cellarius-harmonia/cards/ce-04.webp": "/table/previews/cellarius-harmonia/ce-04.8588248ec8e111a2.webp"
 };

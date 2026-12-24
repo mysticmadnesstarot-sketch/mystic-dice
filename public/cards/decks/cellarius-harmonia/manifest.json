@@ -1,0 +1,721 @@
+{
+ "schemaVersion": 1,
+ "id": "cellarius-harmonia",
+ "name": "The Celestial Atlas",
+ "subtitle": "Andreas Cellarius · 1660 · 29 cards",
+ "creator": "Andreas Cellarius",
+ "description": "A sky oracle from a great baroque atlas of the heavens.",
+ "cardCount": 29,
+ "dimensionsMm": {
+  "width": 105,
+  "height": 88,
+  "thickness": 0.5
+ },
+ "edgeColor": "#19233f",
+ "artworkLicense": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+ "credit": "Andreas Cellarius, Harmonia Macrocosmica, 1660. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Andreas Cellarius · 1660",
+  "history": [
+   "Andreas Cellarius, a schoolmaster in the Netherlands, compiled this atlas for the Amsterdam publisher Johannes Janssonius. It sets rival plans of the universe side by side, those of Ptolemy, Tycho Brahe and Copernicus, with lavish constellation charts.",
+   "Each plate is one way of arranging the heavens. When used for divination, ask what sits at the center of your question."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ce-01",
+   "name": "The Astronomers",
+   "arcana": "oracle",
+   "suit": "court",
+   "suitName": "The Court",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ce-01.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_macrocosica_1708_titleFXD.jpg",
+   "meaning": {
+    "context": "The title page seats Urania, muse of astronomy, among famous sky watchers with their globes and instruments. They do not all agree.",
+    "keywordsUp": [
+     "learning",
+     "good company"
+    ],
+    "keywordsRev": [
+     "too many experts"
+    ],
+    "upright": "Gather several ways of seeing.",
+    "reversed": "The debate has replaced the looking."
+   }
+  },
+  {
+   "id": "ce-02",
+   "name": "The Seven Wanderers",
+   "arcana": "oracle",
+   "suit": "worlds",
+   "suitName": "World Systems",
+   "rank": 1,
+   "shortLabel": "2",
+   "image": "cards/ce-02.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Ptolemaicum.jpg",
+   "meaning": {
+    "context": "Ptolemy’s universe puts Earth at the center with seven “planets” around it, the Sun and Moon among them. Planet comes from a Greek word for wanderer.",
+    "keywordsUp": [
+     "order",
+     "taking turns"
+    ],
+    "keywordsRev": [
+     "old map"
+    ],
+    "upright": "Know which influence has the floor today.",
+    "reversed": "The arrangement you trust may need redrawing."
+   }
+  },
+  {
+   "id": "ce-03",
+   "name": "The Still Earth",
+   "arcana": "oracle",
+   "suit": "worlds",
+   "suitName": "World Systems",
+   "rank": 2,
+   "shortLabel": "3",
+   "image": "cards/ce-03.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_mundani_Ptolemaici.jpg",
+   "meaning": {
+    "context": "Here Earth sits motionless while the zodiac band wheels around it. For many centuries this matched what everyone felt underfoot.",
+    "keywordsUp": [
+     "stability",
+     "center"
+    ],
+    "keywordsRev": [
+     "self-centeredness"
+    ],
+    "upright": "Stand steady while things circle.",
+    "reversed": "Not everything revolves around this."
+   }
+  },
+  {
+   "id": "ce-04",
+   "name": "The Sun at the Center",
+   "arcana": "oracle",
+   "suit": "worlds",
+   "suitName": "World Systems",
+   "rank": 3,
+   "shortLabel": "4",
+   "image": "cards/ce-04.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Copernicanum.jpg",
+   "meaning": {
+    "context": "Copernicus’s plan, published in 1543, sets the Sun in the middle and makes Earth one planet among others. Four small moons circle Jupiter.",
+    "keywordsUp": [
+     "new center",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "resisting the shift"
+    ],
+    "upright": "Move the true source to the middle.",
+    "reversed": "You are defending the old center."
+   }
+  },
+  {
+   "id": "ce-05",
+   "name": "The Traveling Earth",
+   "arcana": "oracle",
+   "suit": "worlds",
+   "suitName": "World Systems",
+   "rank": 4,
+   "shortLabel": "5",
+   "image": "cards/ce-05.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg",
+   "meaning": {
+    "context": "Earth appears four times around the Sun, its tilted globe half lit. That tilt, carried around the year, gives us seasons.",
+    "keywordsUp": [
+     "cycles",
+     "phases of life"
+    ],
+    "keywordsRev": [
+     "stuck in one season"
+    ],
+    "upright": "This is one quarter of a longer round.",
+    "reversed": "You expect summer from a winter position."
+   }
+  },
+  {
+   "id": "ce-06",
+   "name": "Tycho’s Compromise",
+   "arcana": "oracle",
+   "suit": "worlds",
+   "suitName": "World Systems",
+   "rank": 5,
+   "shortLabel": "6",
+   "image": "cards/ce-06.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Braheum.jpg",
+   "meaning": {
+    "context": "Tycho Brahe had the Sun circle Earth while the other planets circled the Sun. It was a careful middle way for a careful observer.",
+    "keywordsUp": [
+     "bridging",
+     "workable answer"
+    ],
+    "keywordsRev": [
+     "fence sitting"
+    ],
+    "upright": "Hold both until the evidence settles.",
+    "reversed": "A halfway answer is delaying a full one."
+   }
+  },
+  {
+   "id": "ce-07",
+   "name": "The Poet’s Sky",
+   "arcana": "oracle",
+   "suit": "worlds",
+   "suitName": "World Systems",
+   "rank": 6,
+   "shortLabel": "7",
+   "image": "cards/ce-07.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Planisphaerium_Arateum.jpg",
+   "meaning": {
+    "context": "This plan follows Aratus, a Greek poet of the third century BC whose verses on the stars were memorized and translated for centuries.",
+    "keywordsUp": [
+     "memory",
+     "beauty that teaches"
+    ],
+    "keywordsRev": [
+     "pretty but vague"
+    ],
+    "upright": "Put what you know into words that stick.",
+    "reversed": "Check the facts behind the lovely phrasing."
+   }
+  },
+  {
+   "id": "ce-08",
+   "name": "The Measured Distances",
+   "arcana": "oracle",
+   "suit": "worlds",
+   "suitName": "World Systems",
+   "rank": 7,
+   "shortLabel": "8",
+   "image": "cards/ce-08.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Tychonis_Brahe_Calculus.jpg",
+   "meaning": {
+    "context": "A diagram after Tycho lists how far off each sphere should be. The numbers were far too small, and honestly worked out.",
+    "keywordsUp": [
+     "estimate",
+     "scale"
+    ],
+    "keywordsRev": [
+     "false precision"
+    ],
+    "upright": "Make your best measure and label it one.",
+    "reversed": "The distance is larger than you think."
+   }
+  },
+  {
+   "id": "ce-09",
+   "name": "The Great and the Small",
+   "arcana": "oracle",
+   "suit": "worlds",
+   "suitName": "World Systems",
+   "rank": 8,
+   "shortLabel": "9",
+   "image": "cards/ce-09.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atlas-coelestis-harmonia-macrocosmica-facsimile-edition-01.jpg",
+   "meaning": {
+    "context": "Heavenly bodies are nested by size in one huge stack, the Sun dwarfing the rest. Comparing them was half the fun.",
+    "keywordsUp": [
+     "proportion"
+    ],
+    "keywordsRev": [
+     "inflating a small thing"
+    ],
+    "upright": "Ask how big this is beside everything else.",
+    "reversed": "One worry is filling the whole sky."
+   }
+  },
+  {
+   "id": "ce-10",
+   "name": "The Known World",
+   "arcana": "oracle",
+   "suit": "worlds",
+   "suitName": "World Systems",
+   "rank": 9,
+   "shortLabel": "10",
+   "image": "cards/ce-10.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Hemisphaerium_Orbis_Antiqui.jpg",
+   "meaning": {
+    "context": "A globe of the old hemisphere is banded into climate zones. Ancient geographers guessed the middle belt was too hot to cross.",
+    "keywordsUp": [
+     "exploring",
+     "testing limits"
+    ],
+    "keywordsRev": [
+     "assumed barriers"
+    ],
+    "upright": "Go and see for yourself.",
+    "reversed": "The line you will not cross was drawn by guesswork."
+   }
+  },
+  {
+   "id": "ce-11",
+   "name": "The Off-Center Circle",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 1,
+   "shortLabel": "11",
+   "image": "cards/ce-11.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Andreas_Cellarius%27_Harmonia_Macrocosmica.jpg",
+   "meaning": {
+    "context": "To explain why the Sun seems to speed and slow, astronomers set its circle slightly off center. It worked well for a very long time.",
+    "keywordsUp": [
+     "adjustment",
+     "nuance"
+    ],
+    "keywordsRev": [
+     "patching a flaw"
+    ],
+    "upright": "Shift your viewpoint a little.",
+    "reversed": "You keep adding fixes to a shaky idea."
+   }
+  },
+  {
+   "id": "ce-12",
+   "name": "The Woven Orbits",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 2,
+   "shortLabel": "12",
+   "image": "cards/ce-12.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Atlas_Coelestis._Harmonia_Macrocosmica_seu_Atlas.jpg",
+   "meaning": {
+    "context": "Ribbon-like paths loop around one another, one for each wanderer. Drawing the sky from Earth takes a lot of curves.",
+    "keywordsUp": [
+     "complex pattern"
+    ],
+    "keywordsRev": [
+     "overcomplication"
+    ],
+    "upright": "Follow one thread at a time.",
+    "reversed": "A simpler explanation is waiting."
+   }
+  },
+  {
+   "id": "ce-13",
+   "name": "The Outer Planets",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 3,
+   "shortLabel": "13",
+   "image": "cards/ce-13.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Andreas_Cellarius%27_Theoria_Lunae,_Eius_Motum_Per_Eccentricum_Et_Epicyclum_Demonstrans.jpg",
+   "meaning": {
+    "context": "Small Earths and planets line up in different positions to show why a planet sometimes seems to back up. We still call that retrograde.",
+    "keywordsUp": [
+     "review",
+     "second look"
+    ],
+    "keywordsRev": [
+     "feeling you are going backward"
+    ],
+    "upright": "What loops back deserves another look.",
+    "reversed": "The reversal is partly where you are standing."
+   }
+  },
+  {
+   "id": "ce-14",
+   "name": "The Aspects",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 4,
+   "shortLabel": "14",
+   "image": "cards/ce-14.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Typus_Aspectuum,_Oppositionum_et_Conjunctionum.jpg",
+   "meaning": {
+    "context": "A star of straight lines joins points of the zodiac. Astrologers call these angles aspects, such as trine and square.",
+    "keywordsUp": [
+     "relationship",
+     "angles"
+    ],
+    "keywordsRev": [
+     "friction"
+    ],
+    "upright": "Notice what supports what.",
+    "reversed": "A square is asking for work."
+   }
+  },
+  {
+   "id": "ce-15",
+   "name": "The Moon’s Small Circles",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 5,
+   "shortLabel": "15",
+   "image": "cards/ce-15.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Theoria_Lunae.jpg",
+   "meaning": {
+    "context": "The Moon rides a small circle carried on a larger one, called an epicycle. It was a clever way to match its uneven pace.",
+    "keywordsUp": [
+     "layers",
+     "rhythm within rhythm"
+    ],
+    "keywordsRev": [
+     "wheels spinning"
+    ],
+    "upright": "There is a smaller cycle inside this one.",
+    "reversed": "You are circling inside a circle."
+   }
+  },
+  {
+   "id": "ce-16",
+   "name": "The Five Wanderers",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 6,
+   "shortLabel": "16",
+   "image": "cards/ce-16.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Theoria_Trium_Superiorum_Planetarum.jpg",
+   "meaning": {
+    "context": "Mercury, Venus, Mars, Jupiter and Saturn are the planets seen with bare eyes. Their names still label days in several languages.",
+    "keywordsUp": [
+     "variety",
+     "five strengths"
+    ],
+    "keywordsRev": [
+     "pulled five ways"
+    ],
+    "upright": "Call on the quality the day needs.",
+    "reversed": "Choose one before you scatter."
+   }
+  },
+  {
+   "id": "ce-17",
+   "name": "The Moon’s Faces",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 7,
+   "shortLabel": "17",
+   "image": "cards/ce-17.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Typus_Selenographicus_Lunae_Phases.jpg",
+   "meaning": {
+    "context": "Eight and more moons circle Earth to show the phases. The Moon keeps one face to us; only the sunlight on it shifts.",
+    "keywordsUp": [
+     "timing",
+     "waxing"
+    ],
+    "keywordsRev": [
+     "waning"
+    ],
+    "upright": "Act with the phase you are in.",
+    "reversed": "Let this one go dark and rest."
+   }
+  },
+  {
+   "id": "ce-18",
+   "name": "Light and Shadow",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 8,
+   "shortLabel": "18",
+   "image": "cards/ce-18.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Theoria_Solis_per_Eccentricum_sine_Epicyclo.jpg",
+   "meaning": {
+    "context": "Lines from the Sun to many small Earths chart how daylight falls through the year. At the equinoxes day and night come close to equal.",
+    "keywordsUp": [
+     "balance",
+     "season"
+    ],
+    "keywordsRev": [
+     "imbalance"
+    ],
+    "upright": "Give rest and effort fair shares.",
+    "reversed": "The nights are running long for now."
+   }
+  },
+  {
+   "id": "ce-19",
+   "name": "The Inner Planets",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 9,
+   "shortLabel": "19",
+   "image": "cards/ce-19.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Theoria_Veneris_et_Mercurii.jpg",
+   "meaning": {
+    "context": "Venus and Mercury never stray far from the Sun in our sky. Astronomers drew small circles to keep them close.",
+    "keywordsUp": [
+     "closeness",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "unable to step away"
+    ],
+    "upright": "Stay near what lights you.",
+    "reversed": "You could use some distance."
+   }
+  },
+  {
+   "id": "ce-20",
+   "name": "The Grid of Stars",
+   "arcana": "oracle",
+   "suit": "motions",
+   "suitName": "Motions",
+   "rank": 10,
+   "shortLabel": "20",
+   "image": "cards/ce-20.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaeria_Sphaerarum_Rectae_et_Obliquae.jpg",
+   "meaning": {
+    "context": "A spare chart of lines lets a star be given a position, much as latitude and longitude do for a town.",
+    "keywordsUp": [
+     "precision",
+     "locating"
+    ],
+    "keywordsRev": [
+     "lost in coordinates"
+    ],
+    "upright": "Pin down exactly where you are.",
+    "reversed": "A point on a chart is not the whole place."
+   }
+  },
+  {
+   "id": "ce-21",
+   "name": "The Tilted Globe",
+   "arcana": "oracle",
+   "suit": "globe",
+   "suitName": "Globes",
+   "rank": 1,
+   "shortLabel": "21",
+   "image": "cards/ce-21.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Situs_Terrae_Circulis_coelestibus_Circundatae.jpg",
+   "meaning": {
+    "context": "Rings for the horizon and zodiac surround Earth. Instruments like this, armillary spheres, were used to teach how the sky turns.",
+    "keywordsUp": [
+     "learning by model"
+    ],
+    "keywordsRev": [
+     "mistaking model for world"
+    ],
+    "upright": "Build a small version first.",
+    "reversed": "Real life has more rings than your plan."
+   }
+  },
+  {
+   "id": "ce-22",
+   "name": "The Sun’s Spiral",
+   "arcana": "oracle",
+   "suit": "globe",
+   "suitName": "Globes",
+   "rank": 2,
+   "shortLabel": "22",
+   "image": "cards/ce-22.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Solis_circa_Orbem_Terrarum_Spiralis_Revolutio.jpg",
+   "meaning": {
+    "context": "Day by day the Sun’s path shifts north or south, tracing a tight spiral around the globe. Over a year it winds up and back.",
+    "keywordsUp": [
+     "steady progress"
+    ],
+    "keywordsRev": [
+     "same loop"
+    ],
+    "upright": "Small daily shifts are adding up.",
+    "reversed": "It looks repetitive because you are inside one turn."
+   }
+  },
+  {
+   "id": "ce-23",
+   "name": "The Old Constellations",
+   "arcana": "oracle",
+   "suit": "skies",
+   "suitName": "Constellations",
+   "rank": 1,
+   "shortLabel": "23",
+   "image": "cards/ce-23.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_Terrestri.jpg",
+   "meaning": {
+    "context": "The northern stars appear as bears, heroes and a queen in her chair. Many of these figures come down from Greek and earlier sky lore.",
+    "keywordsUp": [
+     "inherited stories",
+     "guidance"
+    ],
+    "keywordsRev": [
+     "stale stories"
+    ],
+    "upright": "Steer by an old, tested light.",
+    "reversed": "A story about you needs a new telling."
+   }
+  },
+  {
+   "id": "ce-24",
+   "name": "The Northern Heavens",
+   "arcana": "oracle",
+   "suit": "skies",
+   "suitName": "Constellations",
+   "rank": 2,
+   "shortLabel": "24",
+   "image": "cards/ce-24.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Hemisphaerii_Borealis_Coeli_et_Terrae_Sphaerica_Scenographia.jpg",
+   "meaning": {
+    "context": "The sphere is shown from outside, with people below holding instruments. The pole star sits near the middle of the northern turning.",
+    "keywordsUp": [
+     "true north"
+    ],
+    "keywordsRev": [
+     "drifting"
+    ],
+    "upright": "Find the point that does not move.",
+    "reversed": "You are steering by the wrong star."
+   }
+  },
+  {
+   "id": "ce-25",
+   "name": "The Southern Heavens",
+   "arcana": "oracle",
+   "suit": "skies",
+   "suitName": "Constellations",
+   "rank": 3,
+   "shortLabel": "25",
+   "image": "cards/ce-25.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Scenographicum_Australe_Coeli_Stellati_et_Terrae.jpg",
+   "meaning": {
+    "context": "Southern stars were new to European maps, and sailors named many of their figures. Birds and fish from long voyages joined the sky.",
+    "keywordsUp": [
+     "discovery",
+     "new names"
+    ],
+    "keywordsRev": [
+     "homesickness for the known"
+    ],
+    "upright": "Name what you found out there.",
+    "reversed": "Unfamiliar is being treated as wrong."
+   }
+  },
+  {
+   "id": "ce-26",
+   "name": "The Ocean of Sky",
+   "arcana": "oracle",
+   "suit": "skies",
+   "suitName": "Constellations",
+   "rank": 4,
+   "shortLabel": "26",
+   "image": "cards/ce-26.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_southern_scenographic.jpg",
+   "meaning": {
+    "context": "A globe of southern stars floats above ships and scholars. Sailors crossing the equator had to learn a new set of guides.",
+    "keywordsUp": [
+     "voyaging",
+     "adaptation"
+    ],
+    "keywordsRev": [
+     "no landmarks"
+    ],
+    "upright": "Learn the local stars.",
+    "reversed": "Your old directions do not work here."
+   }
+  },
+  {
+   "id": "ce-27",
+   "name": "The Starry Zoo",
+   "arcana": "oracle",
+   "suit": "skies",
+   "suitName": "Constellations",
+   "rank": 5,
+   "shortLabel": "27",
+   "image": "cards/ce-27.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Australe_Antiquum.jpg",
+   "meaning": {
+    "context": "A serpent, a crab, a whale and more crowd one circle. People across the world have joined dots of light into different animals.",
+    "keywordsUp": [
+     "imagination",
+     "pattern"
+    ],
+    "keywordsRev": [
+     "seeing what is not there"
+    ],
+    "upright": "Let your own pattern appear.",
+    "reversed": "Some stars are only neighbors by accident."
+   }
+  },
+  {
+   "id": "ce-28",
+   "name": "The Christian Sky",
+   "arcana": "oracle",
+   "suit": "skies",
+   "suitName": "Constellations",
+   "rank": 6,
+   "shortLabel": "28",
+   "image": "cards/ce-28.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Coeli_Stellati_Christiani_Haemisphaerium_Posterius.jpg",
+   "meaning": {
+    "context": "Cellarius reprints an idea from Julius Schiller’s 1627 atlas, which replaced the old constellations with biblical figures. It never caught on.",
+    "keywordsUp": [
+     "reframing",
+     "conviction"
+    ],
+    "keywordsRev": [
+     "forcing a new name"
+    ],
+    "upright": "Retell it in words that mean something to you.",
+    "reversed": "Renaming it will not change what it is."
+   }
+  },
+  {
+   "id": "ce-29",
+   "name": "The Ark Among the Stars",
+   "arcana": "oracle",
+   "suit": "skies",
+   "suitName": "Constellations",
+   "rank": 7,
+   "shortLabel": "29",
+   "image": "cards/ce-29.webp",
+   "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cellarius_schiller_1.jpg",
+   "meaning": {
+    "context": "In the same scheme, the southern ship Argo becomes Noah’s Ark. One boat in the sky carries two stories.",
+    "keywordsUp": [
+     "rescue",
+     "carrying over"
+    ],
+    "keywordsRev": [
+     "crowded cargo"
+    ],
+    "upright": "Bring what must survive.",
+    "reversed": "You cannot take everything aboard."
+   }
+  }
+ ]
+}

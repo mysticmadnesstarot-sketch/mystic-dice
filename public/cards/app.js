@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=141';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=142';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -10,14 +10,14 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=97';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
-import { initAccount } from '../table/account.js?v=16';
-import { TableDrawerController } from '../table/drawer.js?v=212';
+import { initAccount } from '../table/account.js?v=17';
+import { TableDrawerController } from '../table/drawer.js?v=213';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=26';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=26';
-import { TABLE_TOOLS } from '../table/tools.js?v=178';
+import { recordRecent } from '../table/recents.js?v=27';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=27';
+import { TABLE_TOOLS } from '../table/tools.js?v=179';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=178';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=179';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)

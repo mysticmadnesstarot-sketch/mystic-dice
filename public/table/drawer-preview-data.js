@@ -432,6 +432,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/rackham-tales/cards/rk-28.webp"
     ]
   },
+  "cellarius-harmonia": {
+    "label": "Atlas",
+    "aspect": 1.1905,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/cellarius-harmonia/cards/ce-04.webp",
+      "/cards/decks/cellarius-harmonia/cards/ce-02.webp",
+      "/cards/decks/cellarius-harmonia/cards/ce-05.webp",
+      "/cards/decks/cellarius-harmonia/cards/ce-17.webp",
+      "/cards/decks/cellarius-harmonia/cards/ce-27.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

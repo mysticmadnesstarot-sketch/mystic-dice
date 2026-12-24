@@ -1,0 +1,519 @@
+[
+ {
+  "id": "ce-01",
+  "title": "File:Cellarius Harmonia macrocosica 1708 titleFXD.jpg",
+  "suit": "court",
+  "name": "The Astronomers",
+  "meaning": {
+   "context": "The title page seats Urania, muse of astronomy, among famous sky watchers with their globes and instruments. They do not all agree.",
+   "keywordsUp": [
+    "learning",
+    "good company"
+   ],
+   "keywordsRev": [
+    "too many experts"
+   ],
+   "upright": "Gather several ways of seeing.",
+   "reversed": "The debate has replaced the looking."
+  }
+ },
+ {
+  "id": "ce-02",
+  "title": "File:Cellarius Harmonia Macrocosmica - Planisphaerium Ptolemaicum.jpg",
+  "suit": "worlds",
+  "name": "The Seven Wanderers",
+  "meaning": {
+   "context": "Ptolemy’s universe puts Earth at the center with seven “planets” around it, the Sun and Moon among them. Planet comes from a Greek word for wanderer.",
+   "keywordsUp": [
+    "order",
+    "taking turns"
+   ],
+   "keywordsRev": [
+    "old map"
+   ],
+   "upright": "Know which influence has the floor today.",
+   "reversed": "The arrangement you trust may need redrawing."
+  }
+ },
+ {
+  "id": "ce-03",
+  "title": "File:Cellarius Harmonia Macrocosmica - Scenographia Systematis mundani Ptolemaici.jpg",
+  "suit": "worlds",
+  "name": "The Still Earth",
+  "meaning": {
+   "context": "Here Earth sits motionless while the zodiac band wheels around it. For many centuries this matched what everyone felt underfoot.",
+   "keywordsUp": [
+    "stability",
+    "center"
+   ],
+   "keywordsRev": [
+    "self-centeredness"
+   ],
+   "upright": "Stand steady while things circle.",
+   "reversed": "Not everything revolves around this."
+  }
+ },
+ {
+  "id": "ce-04",
+  "title": "File:Cellarius Harmonia Macrocosmica - Planisphaerium Copernicanum.jpg",
+  "suit": "worlds",
+  "name": "The Sun at the Center",
+  "meaning": {
+   "context": "Copernicus’s plan, published in 1543, sets the Sun in the middle and makes Earth one planet among others. Four small moons circle Jupiter.",
+   "keywordsUp": [
+    "new center",
+    "clarity"
+   ],
+   "keywordsRev": [
+    "resisting the shift"
+   ],
+   "upright": "Move the true source to the middle.",
+   "reversed": "You are defending the old center."
+  }
+ },
+ {
+  "id": "ce-05",
+  "title": "File:Cellarius Harmonia Macrocosmica - Scenographia Systematis Copernicani.jpg",
+  "suit": "worlds",
+  "name": "The Traveling Earth",
+  "meaning": {
+   "context": "Earth appears four times around the Sun, its tilted globe half lit. That tilt, carried around the year, gives us seasons.",
+   "keywordsUp": [
+    "cycles",
+    "phases of life"
+   ],
+   "keywordsRev": [
+    "stuck in one season"
+   ],
+   "upright": "This is one quarter of a longer round.",
+   "reversed": "You expect summer from a winter position."
+  }
+ },
+ {
+  "id": "ce-06",
+  "title": "File:Cellarius Harmonia Macrocosmica - Planisphaerium Braheum.jpg",
+  "suit": "worlds",
+  "name": "Tycho’s Compromise",
+  "meaning": {
+   "context": "Tycho Brahe had the Sun circle Earth while the other planets circled the Sun. It was a careful middle way for a careful observer.",
+   "keywordsUp": [
+    "bridging",
+    "workable answer"
+   ],
+   "keywordsRev": [
+    "fence sitting"
+   ],
+   "upright": "Hold both until the evidence settles.",
+   "reversed": "A halfway answer is delaying a full one."
+  }
+ },
+ {
+  "id": "ce-07",
+  "title": "File:Cellarius Harmonia Macrocosmica - Planisphaerium Arateum.jpg",
+  "suit": "worlds",
+  "name": "The Poet’s Sky",
+  "meaning": {
+   "context": "This plan follows Aratus, a Greek poet of the third century BC whose verses on the stars were memorized and translated for centuries.",
+   "keywordsUp": [
+    "memory",
+    "beauty that teaches"
+   ],
+   "keywordsRev": [
+    "pretty but vague"
+   ],
+   "upright": "Put what you know into words that stick.",
+   "reversed": "Check the facts behind the lovely phrasing."
+  }
+ },
+ {
+  "id": "ce-08",
+  "title": "File:Cellarius Harmonia Macrocosmica - Tychonis Brahe Calculus.jpg",
+  "suit": "worlds",
+  "name": "The Measured Distances",
+  "meaning": {
+   "context": "A diagram after Tycho lists how far off each sphere should be. The numbers were far too small, and honestly worked out.",
+   "keywordsUp": [
+    "estimate",
+    "scale"
+   ],
+   "keywordsRev": [
+    "false precision"
+   ],
+   "upright": "Make your best measure and label it one.",
+   "reversed": "The distance is larger than you think."
+  }
+ },
+ {
+  "id": "ce-09",
+  "title": "File:Atlas-coelestis-harmonia-macrocosmica-facsimile-edition-01.jpg",
+  "suit": "worlds",
+  "name": "The Great and the Small",
+  "meaning": {
+   "context": "Heavenly bodies are nested by size in one huge stack, the Sun dwarfing the rest. Comparing them was half the fun.",
+   "keywordsUp": [
+    "proportion"
+   ],
+   "keywordsRev": [
+    "inflating a small thing"
+   ],
+   "upright": "Ask how big this is beside everything else.",
+   "reversed": "One worry is filling the whole sky."
+  }
+ },
+ {
+  "id": "ce-10",
+  "title": "File:Cellarius Harmonia Macrocosmica - Hemisphaerium Orbis Antiqui.jpg",
+  "suit": "worlds",
+  "name": "The Known World",
+  "meaning": {
+   "context": "A globe of the old hemisphere is banded into climate zones. Ancient geographers guessed the middle belt was too hot to cross.",
+   "keywordsUp": [
+    "exploring",
+    "testing limits"
+   ],
+   "keywordsRev": [
+    "assumed barriers"
+   ],
+   "upright": "Go and see for yourself.",
+   "reversed": "The line you will not cross was drawn by guesswork."
+  }
+ },
+ {
+  "id": "ce-11",
+  "title": "File:Andreas Cellarius' Harmonia Macrocosmica.jpg",
+  "suit": "motions",
+  "name": "The Off-Center Circle",
+  "meaning": {
+   "context": "To explain why the Sun seems to speed and slow, astronomers set its circle slightly off center. It worked well for a very long time.",
+   "keywordsUp": [
+    "adjustment",
+    "nuance"
+   ],
+   "keywordsRev": [
+    "patching a flaw"
+   ],
+   "upright": "Shift your viewpoint a little.",
+   "reversed": "You keep adding fixes to a shaky idea."
+  }
+ },
+ {
+  "id": "ce-12",
+  "title": "File:Atlas Coelestis. Harmonia Macrocosmica seu Atlas.jpg",
+  "suit": "motions",
+  "name": "The Woven Orbits",
+  "meaning": {
+   "context": "Ribbon-like paths loop around one another, one for each wanderer. Drawing the sky from Earth takes a lot of curves.",
+   "keywordsUp": [
+    "complex pattern"
+   ],
+   "keywordsRev": [
+    "overcomplication"
+   ],
+   "upright": "Follow one thread at a time.",
+   "reversed": "A simpler explanation is waiting."
+  }
+ },
+ {
+  "id": "ce-13",
+  "title": "File:Andreas Cellarius' Theoria Lunae, Eius Motum Per Eccentricum Et Epicyclum Demonstrans.jpg",
+  "suit": "motions",
+  "name": "The Outer Planets",
+  "meaning": {
+   "context": "Small Earths and planets line up in different positions to show why a planet sometimes seems to back up. We still call that retrograde.",
+   "keywordsUp": [
+    "review",
+    "second look"
+   ],
+   "keywordsRev": [
+    "feeling you are going backward"
+   ],
+   "upright": "What loops back deserves another look.",
+   "reversed": "The reversal is partly where you are standing."
+  }
+ },
+ {
+  "id": "ce-14",
+  "title": "File:Cellarius Harmonia Macrocosmica - Typus Aspectuum, Oppositionum et Conjunctionum.jpg",
+  "suit": "motions",
+  "name": "The Aspects",
+  "meaning": {
+   "context": "A star of straight lines joins points of the zodiac. Astrologers call these angles aspects, such as trine and square.",
+   "keywordsUp": [
+    "relationship",
+    "angles"
+   ],
+   "keywordsRev": [
+    "friction"
+   ],
+   "upright": "Notice what supports what.",
+   "reversed": "A square is asking for work."
+  }
+ },
+ {
+  "id": "ce-15",
+  "title": "File:Cellarius Harmonia Macrocosmica - Theoria Lunae.jpg",
+  "suit": "motions",
+  "name": "The Moon’s Small Circles",
+  "meaning": {
+   "context": "The Moon rides a small circle carried on a larger one, called an epicycle. It was a clever way to match its uneven pace.",
+   "keywordsUp": [
+    "layers",
+    "rhythm within rhythm"
+   ],
+   "keywordsRev": [
+    "wheels spinning"
+   ],
+   "upright": "There is a smaller cycle inside this one.",
+   "reversed": "You are circling inside a circle."
+  }
+ },
+ {
+  "id": "ce-16",
+  "title": "File:Cellarius Harmonia Macrocosmica - Theoria Trium Superiorum Planetarum.jpg",
+  "suit": "motions",
+  "name": "The Five Wanderers",
+  "meaning": {
+   "context": "Mercury, Venus, Mars, Jupiter and Saturn are the planets seen with bare eyes. Their names still label days in several languages.",
+   "keywordsUp": [
+    "variety",
+    "five strengths"
+   ],
+   "keywordsRev": [
+    "pulled five ways"
+   ],
+   "upright": "Call on the quality the day needs.",
+   "reversed": "Choose one before you scatter."
+  }
+ },
+ {
+  "id": "ce-17",
+  "title": "File:Cellarius Harmonia Macrocosmica - Typus Selenographicus Lunae Phases.jpg",
+  "suit": "motions",
+  "name": "The Moon’s Faces",
+  "meaning": {
+   "context": "Eight and more moons circle Earth to show the phases. The Moon keeps one face to us; only the sunlight on it shifts.",
+   "keywordsUp": [
+    "timing",
+    "waxing"
+   ],
+   "keywordsRev": [
+    "waning"
+   ],
+   "upright": "Act with the phase you are in.",
+   "reversed": "Let this one go dark and rest."
+  }
+ },
+ {
+  "id": "ce-18",
+  "title": "File:Cellarius Harmonia Macrocosmica - Theoria Solis per Eccentricum sine Epicyclo.jpg",
+  "suit": "motions",
+  "name": "Light and Shadow",
+  "meaning": {
+   "context": "Lines from the Sun to many small Earths chart how daylight falls through the year. At the equinoxes day and night come close to equal.",
+   "keywordsUp": [
+    "balance",
+    "season"
+   ],
+   "keywordsRev": [
+    "imbalance"
+   ],
+   "upright": "Give rest and effort fair shares.",
+   "reversed": "The nights are running long for now."
+  }
+ },
+ {
+  "id": "ce-19",
+  "title": "File:Cellarius Harmonia Macrocosmica - Theoria Veneris et Mercurii.jpg",
+  "suit": "motions",
+  "name": "The Inner Planets",
+  "meaning": {
+   "context": "Venus and Mercury never stray far from the Sun in our sky. Astronomers drew small circles to keep them close.",
+   "keywordsUp": [
+    "closeness",
+    "loyalty"
+   ],
+   "keywordsRev": [
+    "unable to step away"
+   ],
+   "upright": "Stay near what lights you.",
+   "reversed": "You could use some distance."
+  }
+ },
+ {
+  "id": "ce-20",
+  "title": "File:Cellarius Harmonia Macrocosmica - Haemisphaeria Sphaerarum Rectae et Obliquae.jpg",
+  "suit": "motions",
+  "name": "The Grid of Stars",
+  "meaning": {
+   "context": "A spare chart of lines lets a star be given a position, much as latitude and longitude do for a town.",
+   "keywordsUp": [
+    "precision",
+    "locating"
+   ],
+   "keywordsRev": [
+    "lost in coordinates"
+   ],
+   "upright": "Pin down exactly where you are.",
+   "reversed": "A point on a chart is not the whole place."
+  }
+ },
+ {
+  "id": "ce-21",
+  "title": "File:Cellarius Harmonia Macrocosmica - Situs Terrae Circulis coelestibus Circundatae.jpg",
+  "suit": "globe",
+  "name": "The Tilted Globe",
+  "meaning": {
+   "context": "Rings for the horizon and zodiac surround Earth. Instruments like this, armillary spheres, were used to teach how the sky turns.",
+   "keywordsUp": [
+    "learning by model"
+   ],
+   "keywordsRev": [
+    "mistaking model for world"
+   ],
+   "upright": "Build a small version first.",
+   "reversed": "Real life has more rings than your plan."
+  }
+ },
+ {
+  "id": "ce-22",
+  "title": "File:Cellarius Harmonia Macrocosmica - Solis circa Orbem Terrarum Spiralis Revolutio.jpg",
+  "suit": "globe",
+  "name": "The Sun’s Spiral",
+  "meaning": {
+   "context": "Day by day the Sun’s path shifts north or south, tracing a tight spiral around the globe. Over a year it winds up and back.",
+   "keywordsUp": [
+    "steady progress"
+   ],
+   "keywordsRev": [
+    "same loop"
+   ],
+   "upright": "Small daily shifts are adding up.",
+   "reversed": "It looks repetitive because you are inside one turn."
+  }
+ },
+ {
+  "id": "ce-23",
+  "title": "File:Cellarius Harmonia Macrocosmica - Haemisphaerium Stellatum Boreale cum Subjecto Haemisphaerio Terrestri.jpg",
+  "suit": "skies",
+  "name": "The Old Constellations",
+  "meaning": {
+   "context": "The northern stars appear as bears, heroes and a queen in her chair. Many of these figures come down from Greek and earlier sky lore.",
+   "keywordsUp": [
+    "inherited stories",
+    "guidance"
+   ],
+   "keywordsRev": [
+    "stale stories"
+   ],
+   "upright": "Steer by an old, tested light.",
+   "reversed": "A story about you needs a new telling."
+  }
+ },
+ {
+  "id": "ce-24",
+  "title": "File:Cellarius Harmonia Macrocosmica - Hemisphaerii Borealis Coeli et Terrae Sphaerica Scenographia.jpg",
+  "suit": "skies",
+  "name": "The Northern Heavens",
+  "meaning": {
+   "context": "The sphere is shown from outside, with people below holding instruments. The pole star sits near the middle of the northern turning.",
+   "keywordsUp": [
+    "true north"
+   ],
+   "keywordsRev": [
+    "drifting"
+   ],
+   "upright": "Find the point that does not move.",
+   "reversed": "You are steering by the wrong star."
+  }
+ },
+ {
+  "id": "ce-25",
+  "title": "File:Cellarius Harmonia Macrocosmica - Haemisphaerium Scenographicum Australe Coeli Stellati et Terrae.jpg",
+  "suit": "skies",
+  "name": "The Southern Heavens",
+  "meaning": {
+   "context": "Southern stars were new to European maps, and sailors named many of their figures. Birds and fish from long voyages joined the sky.",
+   "keywordsUp": [
+    "discovery",
+    "new names"
+   ],
+   "keywordsRev": [
+    "homesickness for the known"
+   ],
+   "upright": "Name what you found out there.",
+   "reversed": "Unfamiliar is being treated as wrong."
+  }
+ },
+ {
+  "id": "ce-26",
+  "title": "File:Cellarius southern scenographic.jpg",
+  "suit": "skies",
+  "name": "The Ocean of Sky",
+  "meaning": {
+   "context": "A globe of southern stars floats above ships and scholars. Sailors crossing the equator had to learn a new set of guides.",
+   "keywordsUp": [
+    "voyaging",
+    "adaptation"
+   ],
+   "keywordsRev": [
+    "no landmarks"
+   ],
+   "upright": "Learn the local stars.",
+   "reversed": "Your old directions do not work here."
+  }
+ },
+ {
+  "id": "ce-27",
+  "title": "File:Cellarius Harmonia Macrocosmica - Haemisphaerium Stellatum Australe Antiquum.jpg",
+  "suit": "skies",
+  "name": "The Starry Zoo",
+  "meaning": {
+   "context": "A serpent, a crab, a whale and more crowd one circle. People across the world have joined dots of light into different animals.",
+   "keywordsUp": [
+    "imagination",
+    "pattern"
+   ],
+   "keywordsRev": [
+    "seeing what is not there"
+   ],
+   "upright": "Let your own pattern appear.",
+   "reversed": "Some stars are only neighbors by accident."
+  }
+ },
+ {
+  "id": "ce-28",
+  "title": "File:Cellarius Harmonia Macrocosmica - Coeli Stellati Christiani Haemisphaerium Posterius.jpg",
+  "suit": "skies",
+  "name": "The Christian Sky",
+  "meaning": {
+   "context": "Cellarius reprints an idea from Julius Schiller’s 1627 atlas, which replaced the old constellations with biblical figures. It never caught on.",
+   "keywordsUp": [
+    "reframing",
+    "conviction"
+   ],
+   "keywordsRev": [
+    "forcing a new name"
+   ],
+   "upright": "Retell it in words that mean something to you.",
+   "reversed": "Renaming it will not change what it is."
+  }
+ },
+ {
+  "id": "ce-29",
+  "title": "File:Cellarius schiller 1.jpg",
+  "suit": "skies",
+  "name": "The Ark Among the Stars",
+  "meaning": {
+   "context": "In the same scheme, the southern ship Argo becomes Noah’s Ark. One boat in the sky carries two stories.",
+   "keywordsUp": [
+    "rescue",
+    "carrying over"
+   ],
+   "keywordsRev": [
+    "crowded cargo"
+   ],
+   "upright": "Bring what must survive.",
+   "reversed": "You cannot take everything aboard."
+  }
+ }
+]

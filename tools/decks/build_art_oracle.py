@@ -51,6 +51,15 @@ DECKS = {
         byline='Arthur Rackham · 1901 to 1920',
         history=['Arthur Rackham was an English illustrator whose gnarled trees and sharp pen line shaped how many readers picture fairy tales. These pictures come from Aesop, Grimm, nursery rhymes, British legend and the Norse myths.',
                  'Every picture belongs to a story. When used for divination, ask who you are in the tale and what that character does next.']),
+    'cellarius-harmonia': dict(
+        name='The Celestial Atlas', subtitle='Andreas Cellarius · 1660', creator='Andreas Cellarius',
+        description='A sky oracle from a great baroque atlas of the heavens.', size=(500, 420), mm=(105, 88), edge='#19233f', mat=(238, 232, 214),
+        suits={'court': 'The Court', 'worlds': 'World Systems', 'motions': 'Motions', 'globe': 'Globes', 'skies': 'Constellations'},
+        rights='Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.',
+        credit='Andreas Cellarius, Harmonia Macrocosmica, 1660. Public domain, via Wikimedia Commons.',
+        byline='Andreas Cellarius · 1660',
+        history=['Andreas Cellarius, a schoolmaster in the Netherlands, compiled this atlas for the Amsterdam publisher Johannes Janssonius. It sets rival plans of the universe side by side, those of Ptolemy, Tycho Brahe and Copernicus, with lavish constellation charts.',
+                 'Each plate is one way of arranging the heavens. When used for divination, ask what sits at the center of your question.']),
     'grandville-flowers': dict(
         name='Flowers Come to Life', subtitle='J. J. Grandville · 1847', creator='J. J. Grandville',
         description='A small oracle of flowers who took human form.', size=(500, 750), mm=(70, 105), edge='#7a4a55', mat=(238, 228, 205),

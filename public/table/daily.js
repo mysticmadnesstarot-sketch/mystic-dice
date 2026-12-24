@@ -70,6 +70,7 @@ export const BLURBS = {
   'grandville-flowers': 'Grandville’s flowers, each with a woman’s temper.',
   'dulac-tales': 'Fairy tales and Persian verses as Dulac painted them.',
   'rackham-tales': 'A fable, a tale, a myth',
+  'cellarius-harmonia': 'Worlds, orbits and constellations',
   'koson-animals': 'Koson’s animals and birds, each with the story Japan tells about it.',
   'hokusai-fuji': 'Hokusai’s views of Mount Fuji, with people working, traveling and resting beneath it.',
   'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',

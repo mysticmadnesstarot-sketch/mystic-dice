@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=141';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=142';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -359,6 +359,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 72, height: 101, depth: 17 },
     thumbUrl: '/cards/decks/rackham-tales/back-v1.webp',
     edgeColor: '#22301f',
+    shopId: null,
+  },
+  {
+    id: 'cellarius-harmonia',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Celestial Atlas',
+    shortLabel: 'Atlas',
+    subtitle: 'Star atlas · Oracle',
+    dimensionsMm: { width: 105, height: 88, depth: 17 },
+    thumbUrl: '/cards/decks/cellarius-harmonia/back-v1.webp',
+    edgeColor: '#19233f',
     shopId: null,
   },
   {
