@@ -9,7 +9,8 @@
 
 - Daily featured deck (public/table/daily.js) + "Card of the Day" spread (also in the spread menu; picking it brings out today's deck). Hand picks go in PICKS. The day's card is saved and, once turned, named in the spread menu (no meaning there). Still open: the daily deck replaces the last deck on load. Checked headless; no phone QA.
 
-- Drawer (Matthew 12-23 evening): tabs Today | Dice | Tarot | Oracle. Today: one recessed compartment on the far left, Daily pull over the featured deck; pull words and recents to its right. Daily pull (black diamond back, soft aurora pulse, arrow + "Pull your card of the day"; after the pull, card + name + one line). Only it opens the Card of the Day spread. Featured deck: alone in a lit slot (no art or blurb; one tap opens it in hand, free spread).  BLURBS in daily.js now unused. First-visit tutorial not rechecked against these pages; do that before live.
+- Drawer (Matthew 12-23, built to his mockup): tabs Today | Dice | Tarot | Oracle. Today: Daily pull (lit slot, black diamond back, soft aurora, "Draw your card"; after the pull card + name + line) beside Today's featured (deck slot, 3 fanned faces, name · year; one tap opens in hand, free spread); recents on the shelf below. "Unlocked today" from the mockup left out: nothing is locked. First-visit tutorial not rechecked; do that before live.
+- Deck imports started: Hofämterspiel (48, PD) downloading from Commons (slow, throttled); next candidates Cloisters cards (Met CC0), Visconti-Sforza (check facsimile source).
 
 ## Next
 1. Android: android/ builds an unsigned bundle (app.divinary) via GitHub Actions onto the android-build branch. Next: upload key (repo is PUBLIC, never commit it), sign, then assetlinks.json on the live site. Not yet run on a phone.

@@ -25,6 +25,8 @@ const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'mantegna-ta
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
 export const CATEGORIES = [['today', 'Today'], ['other', 'Dice'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
+// How much larger than shelf scale the two showcase pieces stand.
+const SHOWCASE = 1.3;
 export const categoryOf = item => item.kind !== 'deck' ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
 
 const widthMm = item => (item.kind === 'deck' ? 70 : 160);
@@ -50,7 +52,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const row = [];
   let used = 0;
   for (const item of list) {
-    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : 230)) continue;
+    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : 440)) continue;
     row.push(item);
     used += widthMm(item);
   }
@@ -333,8 +335,7 @@ export class TableDrawerController {
       if (rows.featured) {
         pageEl.classList.add('is-today');
       }
-      // Today: one compartment on the far left (daily pull over the featured deck).
-      // What belongs to each sits to its right: the pull's words, then recents.
+      // Today: the day's pull and the featured deck side by side, recents on the shelf below.
       let rowHome = pageEl;
       if (rows.featured) {
         const grid = document.createElement('div');
@@ -344,11 +345,11 @@ export class TableDrawerController {
         daily.append(makeLabel('Daily pull'), this._dayCardSlot(rows.featured, pxPerMm));
         const spot = document.createElement('div');
         spot.className = 'drawer-today-featured';
-        spot.append(makeLabel('Today’s\nfeatured'), this._featuredShelf(makeTile(rows.featured)));
+        spot.append(makeLabel('Today’s featured'), this._featuredShelf(rows.featured, makeTile(rows.featured, SHOWCASE)));
+        grid.append(daily, spot);
         rowHome = document.createElement('div');
         rowHome.className = 'drawer-today-recent';
-        grid.append(daily, spot, rowHome);
-        pageEl.appendChild(grid);
+        pageEl.append(grid, rowHome);
       }
       if (rows.label) rowHome.appendChild(makeLabel(rows.label));
       for (const row of rows) {
@@ -572,11 +573,32 @@ export class TableDrawerController {
     });
   }
 
-  // Today's deck: just the deck in its own slot, lit like a display case.
-  _featuredShelf(tile) {
+  // Today's deck: the deck in its slot, three of its cards fanned beside it, and its name.
+  _featuredShelf(item, tile) {
     const el = document.createElement('div');
     el.className = 'drawer-featured';
-    el.appendChild(tile);
+    const data = DRAWER_PREVIEWS[item.id];
+    const fan = document.createElement('button');
+    fan.type = 'button';
+    fan.className = 'drawer-featured-fan';
+    fan.setAttribute('aria-label', `Open ${item.label}`);
+    fan.style.setProperty('--card-aspect', data?.aspect || item.dimensionsMm.width / item.dimensionsMm.height);
+    for (const src of (data?.faces || []).slice(0, 3)) {
+      const img = document.createElement('img');
+      img.src = PREVIEW_ASSETS[src] || src;
+      img.alt = '';
+      img.draggable = false;
+      img.decoding = 'async';
+      fan.appendChild(img);
+    }
+    fan.addEventListener('click', () => {
+      if (this.isOpen && !this.onTable.has(item.id)) this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
+    });
+    const name = document.createElement('div');
+    name.className = 'drawer-featured-name';
+    const year = item.id.match(/-(\d{4})$/)?.[1];
+    name.textContent = year && !item.label.includes(year) ? `${item.label} · ${year}` : item.label;
+    el.append(tile, fan, name);
     return el;
   }
 
@@ -588,10 +610,10 @@ export class TableDrawerController {
     card.className = 'drawer-daycard';
     const shown = pulled ? this.items.find(tool => tool.id === pulled.deck) || item : item;
     const { width, height } = shown.dimensionsMm;
-    const tall = Math.round(item.dimensionsMm.height * pxPerMm);
-    // Sized to the deck's whole slot (the card plus the well's 8px rim), so the two read as equals.
-    card.style.setProperty('--card-h', tall + 8 + 'px');
-    card.style.setProperty('--card-w', Math.round(tall * (DRAWER_PREVIEWS[shown.id]?.aspect || width / height)) + 8 + 'px');
+    // Cut to the same size as the featured deck beside it.
+    const tall = Math.round(item.dimensionsMm.height * pxPerMm * SHOWCASE);
+    card.style.setProperty('--card-h', tall + 'px');
+    card.style.setProperty('--card-w', Math.round(tall * (DRAWER_PREVIEWS[shown.id]?.aspect || width / height)) + 'px');
     const face = document.createElement('span');
     face.className = 'drawer-daycard-face';
     const caption = document.createElement('span');
@@ -610,22 +632,19 @@ export class TableDrawerController {
       caption.textContent = pulled.name;
       card.setAttribute('aria-label', `Your card of the day: ${pulled.name}`);
     }
-    // The card's name sits under it, like a deck's; a line of the reading sits to the right.
-    const stack = document.createElement('span');
-    stack.className = 'drawer-daycard-stack';
-    stack.append(face, caption);
-    card.append(stack);
-    if (pulled) {
-      card.classList.add('has-card');
+    // The card stands in its own lit slot, with its name (or the invitation) underneath.
+    const slot = document.createElement('span');
+    slot.className = 'drawer-daycard-slot';
+    slot.appendChild(face);
+    card.append(slot, caption);
+    if (!pulled) {
+      caption.classList.add('is-invite');
+      caption.textContent = 'Draw your card';
+    } else if (pulled.text) {
       const blurb = document.createElement('span');
       blurb.className = 'drawer-daycard-blurb';
-      blurb.textContent = pulled.text || '';
+      blurb.textContent = pulled.text;
       card.append(blurb);
-    } else {
-      const prompt = document.createElement('span');
-      prompt.className = 'drawer-daycard-prompt';
-      prompt.innerHTML = '<svg viewBox="0 0 34 12" aria-hidden="true"><path d="M33 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pull your card of the day</span>';
-      card.append(prompt);
     }
     card.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
     return card;
