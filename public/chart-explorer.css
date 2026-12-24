@@ -18,3 +18,12 @@ button{border-color:transparent;background:#1c1b25}button:hover{background:#2b28
 .time-buttons button{font-size:12px;padding:7px 11px;min-height:38px}.time-buttons{gap:5px}
 @media(min-width:850px){.sky-area{display:block;height:auto;border:0}#sky{height:440px}}
 @media(max-width:400px){#sky{height:310px}.time-buttons button{padding:6px 8px}.clockbar{padding-top:16px}.wheel-area{padding-top:14px}}
+
+/* No native blue tap flash, focus ring or selection tint on controls (Matthew, 12-23).
+   Keyboard users still get a quiet neutral ring. */
+:root { accent-color: #b9b0a2; }
+* { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], summary, label { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid rgba(160, 152, 140, .8); outline-offset: 2px; }
+input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 140, .7); outline-offset: 0; }

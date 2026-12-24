@@ -1,1 +1,9 @@
 :root{color-scheme:light;background:#f4ecdd;color:#2b1d12;font:17px/1.65 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:1000px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}a{color:#315f42;text-underline-offset:3px}header a{font-weight:650}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px;padding:30px 0 42px}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(36px,6vw,60px);margin:0 0 20px}h2{font-size:27px;margin-top:28px}p{margin:0 0 16px}.hero img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.button{display:inline-block;background:#315f42;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700;margin:12px 0}.secondary{display:block;font-size:15px}.body{max-width:720px}footer{border-top:1px solid #d7c7af;font-size:14px}li{margin-bottom:8px}@media(max-width:650px){header,main,footer{padding:18px}.hero{grid-template-columns:1fr;gap:21px;padding-top:14px}.hero img{max-width:420px}}
+/* No native blue tap flash, focus ring or selection tint on controls (Matthew, 12-23).
+   Keyboard users still get a quiet neutral ring. */
+:root { accent-color: #b9b0a2; }
+* { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], summary, label { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid rgba(160, 152, 140, .8); outline-offset: 2px; }
+input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 140, .7); outline-offset: 0; }

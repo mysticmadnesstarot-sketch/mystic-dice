@@ -1376,3 +1376,12 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
   .drawer-carousel-page:not(.is-today) > .drawer-row + .drawer-row { height: 157px; padding-bottom: 12px; }
   .drawer-carousel-page:not(.is-today) .drawer-item-title { overflow-wrap: normal; word-break: normal; margin: 0 -7px; }
 }
+
+/* No native blue tap flash, focus ring or selection tint on controls (Matthew, 12-23).
+   Keyboard users still get a quiet neutral ring. */
+:root { accent-color: #b9b0a2; }
+* { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], summary, label { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid rgba(160, 152, 140, .8); outline-offset: 2px; }
+input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 140, .7); outline-offset: 0; }

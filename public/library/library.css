@@ -29,3 +29,12 @@
 .library-shop .ds-card:hover b { text-decoration: underline; }
 .library-shop .ds-row:focus-visible, .library-shop .ds-card:focus-visible { outline: 2px solid #315f42; outline-offset: 2px; }
 .library-shop-link { font-size: 15px; font-weight: 650; }
+
+/* No native blue tap flash, focus ring or selection tint on controls (Matthew, 12-23).
+   Keyboard users still get a quiet neutral ring. */
+:root { accent-color: #b9b0a2; }
+* { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], summary, label { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid rgba(160, 152, 140, .8); outline-offset: 2px; }
+input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 140, .7); outline-offset: 0; }

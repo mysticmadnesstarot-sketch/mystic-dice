@@ -3052,3 +3052,12 @@ body {
 /* Deck info card peeking while the deck is held: lift the deck controls above it */
 .stage.deck-info-peek .fab-cluster { bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--deck-peek-h, 92px)); transition: bottom .25s ease; }
 .meaning-context{margin:0 0 12px;line-height:1.5;font-size:.92em;color:rgba(255,255,255,.72);padding-left:10px;border-left:2px solid rgba(255,255,255,.22)}
+
+/* No native blue tap flash, focus ring or selection tint on controls (Matthew, 12-23).
+   Keyboard users still get a quiet neutral ring. */
+:root { accent-color: #b9b0a2; }
+* { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], summary, label { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid rgba(160, 152, 140, .8); outline-offset: 2px; }
+input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 140, .7); outline-offset: 0; }

@@ -53,7 +53,7 @@ def page(title, desc, path, body, og_image=None, crumbs=None):
 <meta property="og:type" content="article"><meta property="og:site_name" content="Divinary"><meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(img)}">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icon-192.png">
-<link rel="stylesheet" href="/seo.css"><link rel="stylesheet" href="/library/library.css?v=2"></head><body>
+<link rel="stylesheet" href="/seo.css"><link rel="stylesheet" href="/library/library.css?v=3"></head><body>
 <header><a href="/">Divinary · Mystic Madness Tarot Co.</a><nav aria-label="Site"><a href="/library/tarot/">Tarot library</a><a href="/">Reading table</a><a href="{e(SHOP)}">Shop</a></nav></header>
 <main>{bc}{body}
 <section class="library-shop" aria-label="From our studio">
