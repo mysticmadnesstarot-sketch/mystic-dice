@@ -3,7 +3,7 @@ import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=5';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=4';
 import { readRecents } from './recents.js?v=4';
-import { featuredDeck, dayKey, dayCard, BLURBS } from './daily.js?v=4';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=4';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -50,7 +50,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const row = [];
   let used = 0;
   for (const item of list) {
-    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : pulled ? 230 : 300)) continue;
+    if (row.length >= (desktop ? 7 : 5) || used + widthMm(item) > (desktop ? 620 : 230)) continue;
     row.push(item);
     used += widthMm(item);
   }
@@ -332,23 +332,24 @@ export class TableDrawerController {
       };
       if (rows.featured) {
         pageEl.classList.add('is-today');
-        pageEl.appendChild(makeLabel('Today’s featured deck'));
-        pageEl.appendChild(this._featuredShelf(rows.featured, makeTile(rows.featured), makeLabel, pxPerMm));
       }
-      // Today's first row: the day's card on the left, recents just to its right.
+      // Today: the day's card on top; below it the featured deck, with recents just to its right.
       let rowHome = pageEl;
       if (rows.featured) {
-        const lower = document.createElement('div');
-        lower.className = 'drawer-today-lower';
         const daily = document.createElement('div');
         daily.className = 'drawer-today-daily';
-        const dayCard = pageEl.querySelector('.drawer-daycard');
+        const dayCard = this._dayCardSlot(rows.featured, pxPerMm);
         daily.classList.toggle('has-card', dayCard.classList.contains('has-card'));
         daily.append(makeLabel('Daily pull'), dayCard);
+        const lower = document.createElement('div');
+        lower.className = 'drawer-today-lower';
+        const spot = document.createElement('div');
+        spot.className = 'drawer-today-featured';
+        spot.append(makeLabel('Today’s featured deck'), this._featuredShelf(makeTile(rows.featured)));
         rowHome = document.createElement('div');
         rowHome.className = 'drawer-today-recent';
-        lower.append(daily, rowHome);
-        pageEl.prepend(lower); // above the featured deck: the pull is the daily habit
+        lower.append(spot, rowHome);
+        pageEl.append(daily, lower);
       }
       if (rows.label) rowHome.appendChild(makeLabel(rows.label));
       for (const row of rows) {
@@ -572,28 +573,11 @@ export class TableDrawerController {
     });
   }
 
-  // Today's deck across the top: the deck in its cubby, five of its cards and a blurb, then the day's card.
-  _featuredShelf(item, tile, makeLabel, pxPerMm) {
+  // Today's deck: just the deck in its own slot, lit like a display case.
+  _featuredShelf(tile) {
     const el = document.createElement('div');
     el.className = 'drawer-featured';
-    const about = document.createElement('div');
-    about.className = 'drawer-featured-about';
-    const art = document.createElement('div');
-    art.className = 'drawer-featured-art';
-    const data = DRAWER_PREVIEWS[item.id];
-    art.style.setProperty('--card-aspect', data?.aspect || item.dimensionsMm.width / item.dimensionsMm.height);
-    for (const src of (data?.faces || []).slice(0, 5)) {
-      const img = document.createElement('img');
-      img.src = PREVIEW_ASSETS[src] || src;
-      img.alt = '';
-      img.draggable = false;
-      img.decoding = 'async';
-      art.appendChild(img);
-    }
-    const blurb = document.createElement('p');
-    blurb.textContent = BLURBS[item.id] || '';
-    about.append(art, blurb);
-    el.append(tile, about, this._dayCardSlot(item, pxPerMm));
+    el.appendChild(tile);
     return el;
   }
 
@@ -614,8 +598,8 @@ export class TableDrawerController {
     const caption = document.createElement('span');
     caption.className = 'drawer-daycard-name';
     if (!pulled) {
-      face.classList.add('is-empty');
-      face.textContent = 'Pull card';
+      face.classList.add('is-empty'); // our black diamond back, pulsing until it is pulled
+      face.innerHTML = '<svg viewBox="0 0 40 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".9"><rect x="3" y="3" width="34" height="54" rx="3" opacity=".55"/><path d="M20 8 35 30 20 52 5 30Z"/><path d="M20 17 29 30 20 43 11 30Z" opacity=".7"/></g><path d="M20 25 23.5 30 20 35 16.5 30Z" fill="#fff"/></svg>';
       card.setAttribute('aria-label', 'Pull your card of the day');
     } else {
       const img = document.createElement('img');
@@ -638,6 +622,11 @@ export class TableDrawerController {
       blurb.className = 'drawer-daycard-blurb';
       blurb.textContent = pulled.text || '';
       card.append(blurb);
+    } else {
+      const prompt = document.createElement('span');
+      prompt.className = 'drawer-daycard-prompt';
+      prompt.innerHTML = '<svg viewBox="0 0 34 12" aria-hidden="true"><path d="M33 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pull your card of the day</span>';
+      card.append(prompt);
     }
     card.addEventListener('click', () => globalThis.dispatchEvent(new Event('mm:daycard')));
     return card;
@@ -678,6 +667,7 @@ export class TableDrawerController {
 
   // Second tap: the fan folds closed face-up and is gone; the cubby is left empty.
   _placeFromPreview(tile, item) {
+    const focus = Boolean(tile.closest?.('.drawer-featured'));
     tile.classList.remove('is-previewing');
     tile.setAttribute('aria-expanded', 'false');
     this.previewTile = null;
@@ -692,6 +682,12 @@ export class TableDrawerController {
 
   _activateItem(tile, item, tapY = null, tapX = null) {
     if (!this.isOpen) return;
+    // One tap on the featured deck opens it in focus, with no card preview first.
+    if (tile.closest?.('.drawer-featured') && !this.onTable.has(item.id)) {
+      this._dismissPreview();
+      this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
+      return;
+    }
     if (this.previewTile === tile) {
       if (!this.onTable.has(item.id)) return this._placeFromPreview(tile, item);
       this._dismissPreview();

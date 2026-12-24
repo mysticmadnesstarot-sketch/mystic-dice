@@ -11,7 +11,7 @@ import { DeckGestureController } from './input/gesture-controller.js?v=91';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=59';
 import { initAccount } from '../table/account.js?v=4';
-import { TableDrawerController } from '../table/drawer.js?v=166';
+import { TableDrawerController } from '../table/drawer.js?v=167';
 import { recordRecent } from '../table/recents.js?v=4';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=4';
 import { TABLE_TOOLS } from '../table/tools.js?v=143';
@@ -2241,6 +2241,7 @@ async function initTarotCards() {
   }
 
   function placeTool(id, opts) {
+    const focus = Boolean(opts?.focus) && guideStep === 'done';
     if (isOut(id)) {
       putAwayTool(id);
       return;
@@ -2249,7 +2250,9 @@ async function initTarotCards() {
     if (!tool) return;
     // Swapping decks on the day's spread stays on it, card drawn or not. Read before the old deck
     // is put away, which resets the spread.
-    const stayOnDay = dayWanted || activeSpreadId === 'daily';
+    // The featured slot is never the day's spread: it opens the deck to be explored.
+    if (focus) dayWanted = false;
+    const stayOnDay = !focus && (dayWanted || activeSpreadId === 'daily');
     if (ONE_TOOL) {
       if (deckOnTable) putAwayDeck();
       tableTools = [];
@@ -2268,6 +2271,11 @@ async function initTarotCards() {
         actions.selectSpread('daily');
         layDayCard(); // bringing the card's own deck back lays it down again
         updateHud();
+      });
+      if (focus) Promise.resolve(live).then(() => {
+        if (activeDeckId !== id) return;
+        if (activeSpreadId !== 'free') actions.selectSpread('free');
+        actions.setViewMode('in-hand');
       });
       return live;
     }
@@ -2303,7 +2311,7 @@ async function initTarotCards() {
       onPlaceTool: (id, opts) => {
         if (guideLocksDrawer()) return false;
         if (isOut(id)) { putAwayTool(id); return; }
-        if (placeTool(id, opts && opts.via === 'drag' ? opts : null) === false) return false;
+        if (placeTool(id, opts && (opts.via === 'drag' || opts.focus) ? opts : null) === false) return false;
         showDrawerTipOnce();
         // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open.
         if (ONE_TOOL && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
