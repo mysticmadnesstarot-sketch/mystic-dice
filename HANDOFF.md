@@ -30,4 +30,4 @@
 ## Tested
 tools/tests/*.mjs and deck-engine test pass; Recent and sign-in UI checked headless with a mocked API. No phone QA.
 - 12-23 late: Haeckel 'Forms in Nature' (42) added; backs v3 for Courts/Cloisters/Haeckel, waiting on Matthew's look. Next deck: Visconti-Sforza (check scan source).
-- 12-24: dev only, not on main: lid preview slides right; brass pull is the tab indicator; public/deck-fetch.html (temporary art download page, git rm before any main push).
+- 12-24: pushed live: lid preview slides right, brass tab indicator, true-scale featured/daily decks, spread pill fades in hand. Art download page removed (template: git show cfa1290:public/deck-fetch.html).
