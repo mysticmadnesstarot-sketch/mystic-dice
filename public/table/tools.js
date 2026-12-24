@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=140';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=141';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -347,6 +347,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 72, height: 98, depth: 17 },
     thumbUrl: '/cards/decks/dulac-tales/back-v1.webp',
     edgeColor: '#1f2a55',
+    shopId: null,
+  },
+  {
+    id: 'rackham-tales',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Rackham’s Storybook',
+    shortLabel: 'Rackham',
+    subtitle: 'Fables and tales · Oracle',
+    dimensionsMm: { width: 72, height: 101, depth: 17 },
+    thumbUrl: '/cards/decks/rackham-tales/back-v1.webp',
+    edgeColor: '#22301f',
     shopId: null,
   },
   {

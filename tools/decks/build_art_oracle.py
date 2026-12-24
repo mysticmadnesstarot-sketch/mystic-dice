@@ -42,6 +42,15 @@ DECKS = {
         byline='Edmund Dulac · 1909 to 1916',
         history=['Dulac was born in France and made his name in London illustrating gift books. These plates come from fairy tales of many countries and from the Rubáiyát, verses of the Persian poet Omar Khayyám as Edward FitzGerald rendered them.',
                  'Each picture opens a story. When used for divination, ask which part of the tale you are in and what usually happens next.']),
+    'rackham-tales': dict(
+        name='Rackham’s Storybook', subtitle='Arthur Rackham · 1901 to 1920', creator='Arthur Rackham',
+        description='A story oracle of fables, fairy tales and old northern myths.', size=(500, 700), mm=(72, 101), edge='#22301f', mat=(236, 226, 201),
+        suits={'aesop': 'Fables', 'tale': 'Tales and Rhymes', 'faery': 'Faery', 'legend': 'Legends', 'north': 'The North'},
+        rights='Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.',
+        credit='Arthur Rackham, book and magazine illustrations. Public domain, via Wikimedia Commons.',
+        byline='Arthur Rackham · 1901 to 1920',
+        history=['Arthur Rackham was an English illustrator whose gnarled trees and sharp pen line shaped how many readers picture fairy tales. These pictures come from Aesop, Grimm, nursery rhymes, British legend and the Norse myths.',
+                 'Every picture belongs to a story. When used for divination, ask who you are in the tale and what that character does next.']),
     'grandville-flowers': dict(
         name='Flowers Come to Life', subtitle='J. J. Grandville · 1847', creator='J. J. Grandville',
         description='A small oracle of flowers who took human form.', size=(500, 750), mm=(70, 105), edge='#7a4a55', mat=(238, 228, 205),

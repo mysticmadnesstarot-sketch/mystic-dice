@@ -1,0 +1,655 @@
+[
+ {
+  "id": "rk-01",
+  "title": "File:Aesops Fables-Rackham-008.jpg",
+  "suit": "aesop",
+  "name": "The Animals at the Door",
+  "meaning": {
+   "context": "Hare, tortoise, fox, crane and wolf crowd one doorway. Aesop’s fables lend animals our habits so we can laugh at them without flinching.",
+   "keywordsUp": [
+    "gathering",
+    "mixed company"
+   ],
+   "keywordsRev": [
+    "crowding",
+    "rival agendas"
+   ],
+   "upright": "Hear every kind of voice.",
+   "reversed": "Too many guests want something."
+  }
+ },
+ {
+  "id": "rk-02",
+  "title": "File:Aesops Fables-Rackham-045.jpg",
+  "suit": "aesop",
+  "name": "The Fox and the Crow",
+  "meaning": {
+   "context": "A fox praises a crow’s voice until she sings and drops her cheese. “Sour flattery” is one of the oldest lessons told to children.",
+   "keywordsUp": [
+    "wit",
+    "attention"
+   ],
+   "keywordsRev": [
+    "flattery"
+   ],
+   "upright": "Enjoy praise and keep hold of the cheese.",
+   "reversed": "Ask what the compliment is after."
+  }
+ },
+ {
+  "id": "rk-03",
+  "title": "File:Aesops Fables-Rackham-059.jpg",
+  "suit": "aesop",
+  "name": "The Crow and the Pitcher",
+  "meaning": {
+   "context": "A thirsty crow drops pebbles into a jug until the water rises. Real crows and their relatives have since solved this puzzle in experiments.",
+   "keywordsUp": [
+    "ingenuity",
+    "patience"
+   ],
+   "keywordsRev": [
+    "giving up early"
+   ],
+   "upright": "Add one small stone at a time.",
+   "reversed": "Force will not tip the jug."
+  }
+ },
+ {
+  "id": "rk-04",
+  "title": "File:Aesops Fables-Rackham-065-1.jpg",
+  "suit": "aesop",
+  "name": "The Fox’s Dinner",
+  "meaning": {
+   "context": "The fox invites a stork and serves soup in a flat dish, so only the fox can eat. Hospitality in name only.",
+   "keywordsUp": [
+    "noticing a guest’s needs"
+   ],
+   "keywordsRev": [
+    "mean jokes"
+   ],
+   "upright": "Set the table so your guest can use it.",
+   "reversed": "A trick now may be served back."
+  }
+ },
+ {
+  "id": "rk-05",
+  "title": "File:Aesops Fables-Rackham-065-2.jpg",
+  "suit": "aesop",
+  "name": "The Stork’s Dinner",
+  "meaning": {
+   "context": "The stork returns the invitation and serves food in a tall narrow jar. Now the fox goes hungry.",
+   "keywordsUp": [
+    "fair return"
+   ],
+   "keywordsRev": [
+    "score keeping"
+   ],
+   "upright": "What you give comes back in kind.",
+   "reversed": "Stop trading slights."
+  }
+ },
+ {
+  "id": "rk-06",
+  "title": "File:Aesops Fables-Rackham-039-2.jpg",
+  "suit": "aesop",
+  "name": "The Fox and the Grapes",
+  "meaning": {
+   "context": "Unable to reach the grapes, the fox decides they were sour. This fable gave English the phrase “sour grapes.”",
+   "keywordsUp": [
+    "honest wanting"
+   ],
+   "keywordsRev": [
+    "sour grapes"
+   ],
+   "upright": "Admit you wanted it.",
+   "reversed": "You are calling it worthless because it is out of reach."
+  }
+ },
+ {
+  "id": "rk-07",
+  "title": "File:Aesops Fables-Rackham-076.jpg",
+  "suit": "aesop",
+  "name": "The Gnat and the Bull",
+  "meaning": {
+   "context": "A gnat rests on a bull’s horn and asks if the bull would like him to leave. The bull had not noticed him.",
+   "keywordsUp": [
+    "humility",
+    "proportion"
+   ],
+   "keywordsRev": [
+    "self-importance"
+   ],
+   "upright": "You can relax: fewer people are watching.",
+   "reversed": "You matter more here than you think."
+  }
+ },
+ {
+  "id": "rk-08",
+  "title": "File:Aesops Fables-Rackham-103.jpg",
+  "suit": "aesop",
+  "name": "The Ass in the Lion’s Skin",
+  "meaning": {
+   "context": "A donkey frightens everyone in a lion’s skin until he brays. The voice gives him away.",
+   "keywordsUp": [
+    "being yourself"
+   ],
+   "keywordsRev": [
+    "pretense"
+   ],
+   "upright": "Speak in your own voice.",
+   "reversed": "A borrowed image is about to slip."
+  }
+ },
+ {
+  "id": "rk-09",
+  "title": "File:Aesops Fables-Rackham-118.jpg",
+  "suit": "aesop",
+  "name": "The Dog in the Manger",
+  "meaning": {
+   "context": "A dog lies in the hay, not eating it and not letting the ox eat. The name still describes a spoiler.",
+   "keywordsUp": [
+    "sharing",
+    "release"
+   ],
+   "keywordsRev": [
+    "hoarding"
+   ],
+   "upright": "Let someone else use what you cannot.",
+   "reversed": "You are guarding something out of spite."
+  }
+ },
+ {
+  "id": "rk-10",
+  "title": "File:Rackham town mouse and country mouse.jpg",
+  "suit": "aesop",
+  "name": "Town Mouse and Country Mouse",
+  "meaning": {
+   "context": "The town mouse offers rich food with constant danger. The country mouse goes home to plain fare and peace.",
+   "keywordsUp": [
+    "knowing your place of ease"
+   ],
+   "keywordsRev": [
+    "envy"
+   ],
+   "upright": "Choose the life you can enjoy.",
+   "reversed": "The grander table has a hidden cost."
+  }
+ },
+ {
+  "id": "rk-11",
+  "title": "File:Rackham gallus.jpg",
+  "suit": "aesop",
+  "name": "The Cat and the Cock",
+  "meaning": {
+   "context": "In the fable a cat looks for an excuse to eat a rooster and, when every excuse fails, eats him anyway.",
+   "keywordsUp": [
+    "seeing motives"
+   ],
+   "keywordsRev": [
+    "bad faith"
+   ],
+   "upright": "Some arguments are not about reasons.",
+   "reversed": "Do not keep pleading with someone who has decided."
+  }
+ },
+ {
+  "id": "rk-12",
+  "title": "File:Aesops Fables-Rackham-061.jpg",
+  "suit": "aesop",
+  "name": "The North Wind and the Sun",
+  "meaning": {
+   "context": "They compete to take off a traveler’s cloak. The wind’s blasts make him clutch it; the sun’s warmth makes him shed it.",
+   "keywordsUp": [
+    "gentle persuasion"
+   ],
+   "keywordsRev": [
+    "bluster"
+   ],
+   "upright": "Warmth will get further.",
+   "reversed": "Pushing harder tightens the grip."
+  }
+ },
+ {
+  "id": "rk-13",
+  "title": "File:Aesops Fables-Rackham-101.jpg",
+  "suit": "aesop",
+  "name": "The Parliament of Birds",
+  "meaning": {
+   "context": "Owls, cocks and wading birds press together. Fables often seat the birds in council, with the owl as the cautious voice.",
+   "keywordsUp": [
+    "counsel",
+    "many views"
+   ],
+   "keywordsRev": [
+    "noise"
+   ],
+   "upright": "Listen for the quiet sensible one.",
+   "reversed": "A crowd is mistaking volume for wisdom."
+  }
+ },
+ {
+  "id": "rk-14",
+  "title": "File:Aesops Fables-Rackham-055.jpg",
+  "suit": "aesop",
+  "name": "The Moon and Her Mother",
+  "meaning": {
+   "context": "The Moon asks for a gown that fits. Her mother replies that she is never the same shape two nights running.",
+   "keywordsUp": [
+    "change",
+    "self-knowledge"
+   ],
+   "keywordsRev": [
+    "impossible demands"
+   ],
+   "upright": "Plan for who you are becoming.",
+   "reversed": "Nothing will fit while you keep shifting the measure."
+  }
+ },
+ {
+  "id": "rk-15",
+  "title": "File:Aesops Fables-Rackham-093.jpg",
+  "suit": "aesop",
+  "name": "The Crab and Her Child",
+  "meaning": {
+   "context": "A mother crab tells her young one to walk straight. The child asks her to show how.",
+   "keywordsUp": [
+    "leading by example"
+   ],
+   "keywordsRev": [
+    "preaching"
+   ],
+   "upright": "Do the thing you are asking for.",
+   "reversed": "Check your own footprints first."
+  }
+ },
+ {
+  "id": "rk-16",
+  "title": "File:Aesops Fables-Rackham-113.jpg",
+  "suit": "aesop",
+  "name": "The Quack Frog",
+  "meaning": {
+   "context": "A frog sells himself as a doctor until a fox asks why he cannot cure his own wrinkled skin.",
+   "keywordsUp": [
+    "healthy doubt"
+   ],
+   "keywordsRev": [
+    "snake oil"
+   ],
+   "upright": "Ask for proof.",
+   "reversed": "Someone is selling a cure they have not tried."
+  }
+ },
+ {
+  "id": "rk-17",
+  "title": "File:A Crowned Merman - Arthur Rackham.jpg",
+  "suit": "tale",
+  "name": "The Old Merman",
+  "meaning": {
+   "context": "A crowned merman rests in a rocky cove. Sea kings in northern tales are old, powerful and often lonely for the human shore.",
+   "keywordsUp": [
+    "depth",
+    "long memory"
+   ],
+   "keywordsRev": [
+    "brooding"
+   ],
+   "upright": "Let an old feeling speak.",
+   "reversed": "You have been beached by a mood."
+  }
+ },
+ {
+  "id": "rk-18",
+  "title": "File:Allerleirauh by Arthur Rackham.jpg",
+  "suit": "tale",
+  "name": "Allerleirauh",
+  "meaning": {
+   "context": "In Grimm’s tale a princess flees her father in a cloak made from the fur of every kind of animal. Her name means “all kinds of fur.”",
+   "keywordsUp": [
+    "escape",
+    "hidden worth"
+   ],
+   "keywordsRev": [
+    "hiding too long"
+   ],
+   "upright": "Protect yourself until it is safe to shine.",
+   "reversed": "The disguise has outlived the danger."
+  }
+ },
+ {
+  "id": "rk-19",
+  "title": "File:Arthur Rackham Little Miss Muffet.jpg",
+  "suit": "tale",
+  "name": "Little Miss Muffet",
+  "meaning": {
+   "context": "A spider sits down beside her and she runs. The rhyme was in print by the early 1800s.",
+   "keywordsUp": [
+    "startle",
+    "noticing"
+   ],
+   "keywordsRev": [
+    "jumping too soon"
+   ],
+   "upright": "Name what made you jump.",
+   "reversed": "You are leaving your supper over a small thing."
+  }
+ },
+ {
+  "id": "rk-20",
+  "title": "File:Mother Goose. The Old Nursery Rhymes MET DT270091.jpg",
+  "suit": "tale",
+  "name": "The Cat and the Fiddle",
+  "meaning": {
+   "context": "The cow jumps the moon and the dish runs off with the spoon. Nonsense rhymes keep rhythm first and sense a distant second.",
+   "keywordsUp": [
+    "play",
+    "delight"
+   ],
+   "keywordsRev": [
+    "silliness as cover"
+   ],
+   "upright": "Do something for the fun of it.",
+   "reversed": "A serious matter is being laughed off."
+  }
+ },
+ {
+  "id": "rk-21",
+  "title": "File:Get Up and Bar the Door. by Arthur Rackham.png",
+  "suit": "tale",
+  "name": "Get Up and Bar the Door",
+  "meaning": {
+   "context": "In a Scottish ballad a couple agree that whoever speaks first must shut the door. Both sit mute while strangers walk in.",
+   "keywordsUp": [
+    "seeing the stakes"
+   ],
+   "keywordsRev": [
+    "stubborn silence"
+   ],
+   "upright": "Speak before pride costs you.",
+   "reversed": "Winning the standoff will lose the house."
+  }
+ },
+ {
+  "id": "rk-22",
+  "title": "File:Rackham Sleeping children.jpg",
+  "suit": "tale",
+  "name": "Angels Over the Bed",
+  "meaning": {
+   "context": "Children sleep under a bright guard. An old bedtime rhyme asks angels to watch the four corners of the bed.",
+   "keywordsUp": [
+    "protection",
+    "rest"
+   ],
+   "keywordsRev": [
+    "uneasy nights"
+   ],
+   "upright": "You may set the watch down.",
+   "reversed": "Make your room feel safe again."
+  }
+ },
+ {
+  "id": "rk-23",
+  "title": "File:Arthur Rackham, untitled, 1904.jpg",
+  "suit": "faery",
+  "name": "The Fairy Court",
+  "meaning": {
+   "context": "A lady sits among small armored attendants in a wood of thin stems. Rackham’s fairies are bark-brown and busy, more hedge than glitter.",
+   "keywordsUp": [
+    "enchantment",
+    "service"
+   ],
+   "keywordsRev": [
+    "being charmed"
+   ],
+   "upright": "Honor the small helpers.",
+   "reversed": "The court’s favor is fickle."
+  }
+ },
+ {
+  "id": "rk-24",
+  "title": "File:Arthur Rackman- Fades a la tardor .jpg",
+  "suit": "faery",
+  "name": "Leaf Fairies",
+  "meaning": {
+   "context": "Fairies tumble along with blown leaves. In Peter Pan in Kensington Gardens, Barrie has fairies pass as flowers and dodge our eyes.",
+   "keywordsUp": [
+    "lightness",
+    "change of season"
+   ],
+   "keywordsRev": [
+    "scatter"
+   ],
+   "upright": "Go with the gust.",
+   "reversed": "Your attention is blowing everywhere."
+  }
+ },
+ {
+  "id": "rk-25",
+  "title": "File:Rackham Puck.jpg",
+  "suit": "faery",
+  "name": "Puck of Pook’s Hill",
+  "meaning": {
+   "context": "In Kipling’s book two children act Shakespeare on a meadow and call up Puck, who then shows them England’s past.",
+   "keywordsUp": [
+    "history alive",
+    "curiosity"
+   ],
+   "keywordsRev": [
+    "mischief"
+   ],
+   "upright": "Ask the land what it remembers.",
+   "reversed": "A prank is wearing thin."
+  }
+ },
+ {
+  "id": "rk-26",
+  "title": "File:Imagina-010.jpg",
+  "suit": "faery",
+  "name": "The Moonlit Oak",
+  "meaning": {
+   "context": "A twisted oak leans under a low moon while small folk travel past its roots. Old British lore gave great trees their own dwellers.",
+   "keywordsUp": [
+    "shelter",
+    "old places"
+   ],
+   "keywordsRev": [
+    "tangles"
+   ],
+   "upright": "Take the long path past something ancient.",
+   "reversed": "You are caught in roots of habit."
+  }
+ },
+ {
+  "id": "rk-27",
+  "title": "File:Aesops Fables-Rackham-073.jpg",
+  "suit": "faery",
+  "name": "The Tall Tree Man",
+  "meaning": {
+   "context": "Two small travelers look up at a trunk with a face and hands. Rackham’s trees often watch back.",
+   "keywordsUp": [
+    "respect",
+    "awe"
+   ],
+   "keywordsRev": [
+    "feeling small"
+   ],
+   "upright": "Ask permission before you take.",
+   "reversed": "Something large is noticing what you do."
+  }
+ },
+ {
+  "id": "rk-28",
+  "title": "File:Princess Marys Gift Book-081.jpg",
+  "suit": "faery",
+  "name": "Under the Rainbow",
+  "meaning": {
+   "context": "Two old people peer from a hollow as a rainbow crosses the fields. Folklore sets a reward at the rainbow’s end, always a step further on.",
+   "keywordsUp": [
+    "promise after rain"
+   ],
+   "keywordsRev": [
+    "chasing the end"
+   ],
+   "upright": "Enjoy the sign while it is here.",
+   "reversed": "Stop walking toward what keeps moving."
+  }
+ },
+ {
+  "id": "rk-29",
+  "title": "File:Arthur rackham the entrance to the witches castle 034000).jpg",
+  "suit": "legend",
+  "name": "The Witch’s Castle",
+  "meaning": {
+   "context": "A road climbs over a bridge to a crowded keep. Fairy-tale castles mark where the test begins.",
+   "keywordsUp": [
+    "threshold",
+    "challenge"
+   ],
+   "keywordsRev": [
+    "dread"
+   ],
+   "upright": "Cross and see.",
+   "reversed": "The castle looks larger from the bridge."
+  }
+ },
+ {
+  "id": "rk-30",
+  "title": "File:Arthur Rackham - Gareth.png",
+  "suit": "legend",
+  "name": "Sir Gareth",
+  "meaning": {
+   "context": "In Malory’s tales Gareth arrives at Arthur’s court unnamed and works in the kitchen before proving himself a knight.",
+   "keywordsUp": [
+    "earned honor",
+    "mercy"
+   ],
+   "keywordsRev": [
+    "rough judgment"
+   ],
+   "upright": "Let your work introduce you.",
+   "reversed": "Show mercy to the one who is down."
+  }
+ },
+ {
+  "id": "rk-31",
+  "title": "File:He raised his hammer with a mighty swing (1901) by Arthur Rackham.jpg",
+  "suit": "north",
+  "name": "Thor’s Hammer",
+  "meaning": {
+   "context": "Thor’s hammer Mjölnir protected gods and people. Norse people wore small hammer charms.",
+   "keywordsUp": [
+    "strength",
+    "protection"
+   ],
+   "keywordsRev": [
+    "overreaction"
+   ],
+   "upright": "Strike once and well.",
+   "reversed": "Not every problem is a giant."
+  }
+ },
+ {
+  "id": "rk-32",
+  "title": "File:Held a cup to catch the venomous drops (1901) by Arthur Rackham.jpg",
+  "suit": "north",
+  "name": "Sigyn’s Bowl",
+  "meaning": {
+   "context": "Loki is bound under a dripping serpent. His wife Sigyn holds a bowl to catch the venom, and he writhes when she must empty it.",
+   "keywordsUp": [
+    "loyalty",
+    "care"
+   ],
+   "keywordsRev": [
+    "caregiver’s fatigue"
+   ],
+   "upright": "Stay with someone in a hard place.",
+   "reversed": "You cannot hold the bowl forever without rest."
+  }
+ },
+ {
+  "id": "rk-33",
+  "title": "File:Hymir rushed forward and cut through the line.jpg",
+  "suit": "north",
+  "name": "Fishing for the World Serpent",
+  "meaning": {
+   "context": "Thor goes fishing with the giant Hymir and hooks the serpent that circles the world. Hymir cuts the line.",
+   "keywordsUp": [
+    "daring"
+   ],
+   "keywordsRev": [
+    "biting off too much"
+   ],
+   "upright": "Cast for something great.",
+   "reversed": "Someone nearby is ready to cut the line."
+  }
+ },
+ {
+  "id": "rk-34",
+  "title": "File:Once again the buzzing fly came in at the window (1901) by Arthur Rackham.jpg",
+  "suit": "north",
+  "name": "The Stinging Fly",
+  "meaning": {
+   "context": "While dwarfs forge treasures, a fly, said to be Loki, bites them to spoil the work. The hammer comes out with a short handle.",
+   "keywordsUp": [
+    "finishing despite bother"
+   ],
+   "keywordsRev": [
+    "sabotage"
+   ],
+   "upright": "Keep pumping the bellows.",
+   "reversed": "A small pest is shaping the result."
+  }
+ },
+ {
+  "id": "rk-35",
+  "title": "File:Sigurd pierced him with his sword (1901) by Arthur Rackham.jpg",
+  "suit": "north",
+  "name": "Sigurd and the Dragon",
+  "meaning": {
+   "context": "Sigurd waits in a pit and stabs the dragon Fafnir from below. Tasting its blood, he understands the speech of birds.",
+   "keywordsUp": [
+    "courage",
+    "new understanding"
+   ],
+   "keywordsRev": [
+    "greed like Fafnir’s"
+   ],
+   "upright": "Meet it from an angle it does not expect.",
+   "reversed": "Guarding the gold turned Fafnir into a dragon."
+  }
+ },
+ {
+  "id": "rk-36",
+  "title": "File:Nornsweaving.jpg",
+  "suit": "north",
+  "name": "The Norns",
+  "meaning": {
+   "context": "Three women sit beneath the world tree and shape lives. Their names are linked with what was, what is becoming and what must be.",
+   "keywordsUp": [
+    "fate and choice",
+    "time"
+   ],
+   "keywordsRev": [
+    "fatalism"
+   ],
+   "upright": "Weave the next thread on purpose.",
+   "reversed": "The past is not the whole cloth."
+  }
+ },
+ {
+  "id": "rk-37",
+  "title": "File:Alberich hagen.jpg",
+  "suit": "north",
+  "name": "Alberich and Hagen",
+  "meaning": {
+   "context": "In Wagner’s Ring the dwarf Alberich visits his sleeping son Hagen and urges him to win back the ring.",
+   "keywordsUp": [
+    "inherited drive"
+   ],
+   "keywordsRev": [
+    "someone else’s grudge"
+   ],
+   "upright": "Know which ambitions are yours.",
+   "reversed": "Do not carry a parent’s revenge."
+  }
+ }
+]

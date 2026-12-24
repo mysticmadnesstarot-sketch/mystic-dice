@@ -341,6 +341,18 @@ export const DECK_CATALOG = [
     edgeColor: '#1f2a55',
   },
   {
+    id: 'rackham-tales',
+    label: 'Rackham’s Storybook',
+    shortLabel: 'Rackham',
+    subtitle: 'Arthur Rackham · fables and tales',
+    fullName: 'Rackham’s Storybook',
+    manifestUrl: `${DECKS_ROOT}rackham-tales/manifest.json`,
+    baseUrl: `${DECKS_ROOT}rackham-tales/`,
+    thumbUrl: `${DECKS_ROOT}rackham-tales/back-v1.webp`,
+    aspect: 500 / 700,
+    edgeColor: '#22301f',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

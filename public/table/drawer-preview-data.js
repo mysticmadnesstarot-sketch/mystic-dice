@@ -420,6 +420,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/dulac-tales/cards/du-21.webp"
     ]
   },
+  "rackham-tales": {
+    "label": "Rackham",
+    "aspect": 0.7143,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/rackham-tales/cards/rk-20.webp",
+      "/cards/decks/rackham-tales/cards/rk-01.webp",
+      "/cards/decks/rackham-tales/cards/rk-19.webp",
+      "/cards/decks/rackham-tales/cards/rk-02.webp",
+      "/cards/decks/rackham-tales/cards/rk-28.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,
