@@ -34,6 +34,8 @@ What Matthew steered toward on Bauer: mood and depth over character detail, silh
 
 **House style for new card backs (Matthew, 12-22):** minimal, icon-style layered silhouettes, like cut paper or a photographed silhouette. Few, big shapes; a small flat palette drawn from the deck (the moon deck keeps red as a key color); depth from overlap. No outlines or interior detail. Branches, needles, wingtips and foam end in sharp points, never rounded ends. A gradient is acceptable only if quiet and tasteful. The approved Bauer back predates this rule and stays.
 
+**Update (Matthew, 12-23):** for historical decks, backs carry real detail and nod clearly to how the deck itself is drawn (woodcut ink line, the deck's own objects and border rules, plate linework), with true 180° symmetry. See tools/decks/make_art_backs.py.
+
 ### Card context writing standard (Matthew, 12-21)
 - The opening context is a tiny cultural lesson, not a caption or a generic symbolic association. Explain why this image, motif, gesture or story mattered in its own culture/time and how that understanding naturally leads to the modern oracle reading. Use a concrete, memorable cultural fact specific to the artwork.
 - Assume curiosity, not prior knowledge: introduce unfamiliar people, deities, practices and objects with a short inline appositive (e.g. “Inari, the Japanese deity associated with rice and prosperity, …”). Explain their cultural role, not merely their category. Avoid unexplained terms or encyclopedia-style tangents.

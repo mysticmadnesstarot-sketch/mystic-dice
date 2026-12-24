@@ -1,6 +1,6 @@
 """Import The Cloisters Playing Cards (South Netherlandish, c. 1475-80; Met CC0 photos via Wikimedia Commons).
 Usage: python3 tools/decks/build_cloisters.py /dir/from/the/zip   (files named Rank-Suit-DPnumber.jpg)
-The back is drawn by make_silhouette_backs.py.
+The back is drawn by make_art_backs.py.
 """
 import json, sys, pathlib, urllib.parse
 from PIL import Image, ImageDraw, ImageFilter

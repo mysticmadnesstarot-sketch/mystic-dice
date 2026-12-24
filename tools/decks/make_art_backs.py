@@ -1,6 +1,6 @@
 """Illustrated card backs, each drawn the way its own deck is drawn, with true 180° symmetry
 (one half is drawn, the other is the same group turned). Writes an editable SVG beside each WebP.
-    python3 tools/decks/make_silhouette_backs.py
+    python3 tools/decks/make_art_backs.py
 Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 """
 import math, os, pathlib
