@@ -1319,13 +1319,15 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-today-recent::before { top: 0; }
 .drawer-tabs::before { top: -6px; left: -100px; right: -100px; }
 .drawer-daycard { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; padding: 0; border: 0; background: none; color: #fff; font-family: inherit; cursor: pointer; }
-.drawer-daycard-slot, .drawer-featured .cubby-well { position: relative; border-radius: 9px; }
-.drawer-daycard-slot { isolation: isolate; display: block; padding: 17px 13px 11px; background: radial-gradient(120% 55% at 50% 0%, rgba(150,82,32,.55), rgba(150,82,32,0) 70%), rgba(16,6,2,.74); box-shadow: inset 0 3px 8px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,222,169,.2), 0 1px 1px rgba(255,222,169,.15); }
+.drawer-daycard-slot, .drawer-featured-slot { position: relative; border-radius: 9px; }
+.drawer-daycard-slot { isolation: isolate; display: block; padding: 17px 13px 11px; }
+.drawer-daycard-slot, .drawer-featured-slot { background: radial-gradient(120% 55% at 50% 0%, rgba(150,82,32,.55), rgba(150,82,32,0) 70%), rgba(16,6,2,.74); box-shadow: inset 0 3px 8px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,222,169,.2), 0 1px 1px rgba(255,222,169,.15); }
 /* A small brass lamp over each showcase, with its pool of light. Still; only the unpulled card breathes. */
-.drawer-daycard-slot::after, .drawer-featured-fan::before { content: ''; position: absolute; left: 50%; top: 4px; width: 26px; height: 4px; margin-left: -13px; border-radius: 50%; background: #ffd9a0; box-shadow: 0 0 8px 3px rgba(255,178,92,.7), 0 12px 20px 10px rgba(255,170,85,.22); pointer-events: none; z-index: 3; }
-.drawer-featured-fan::before { top: -9px; }
+.drawer-daycard-slot::after, .drawer-featured-slot::after { content: ''; position: absolute; left: 50%; top: 4px; width: 26px; height: 4px; margin-left: -13px; border-radius: 50%; background: #ffd9a0; box-shadow: 0 0 8px 3px rgba(255,178,92,.7), 0 12px 20px 10px rgba(255,170,85,.22); pointer-events: none; z-index: 3; }
 .drawer-featured-fan { position: relative; }
-.drawer-featured { position: relative; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 5px; row-gap: 5px; }
+.drawer-featured { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.drawer-featured-slot { display: flex; align-items: center; justify-content: center; gap: 8px; align-self: stretch; height: calc(var(--card-h) + 28px); box-sizing: border-box; padding: 17px 8px 11px; }
+.drawer-featured-slot .cubby-well { background: none; box-shadow: none; }
 .drawer-carousel-page .drawer-featured .drawer-item.cubby { width: calc(70px * 1.3 * var(--px-mm) + 10px); margin: 0; }
 .drawer-featured .drawer-item-title { display: none; }
 .drawer-featured-fan { display: flex; justify-content: center; padding: 0 3px; border: 0; background: none; cursor: pointer; }
@@ -1334,7 +1336,7 @@ body.box-open > #ownerReset, body.box-open > #ownerNotice { display: none !impor
 .drawer-featured-fan img + img { margin-left: calc(var(--card-w) * -.22); }
 .drawer-featured-fan img:first-child { transform: rotate(-7deg) translateY(2px); }
 .drawer-featured-fan img:nth-child(3) { transform: rotate(7deg) translateY(2px); }
-.drawer-featured-name { grid-column: 1 / -1; justify-self: center; font-size: 11.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); margin-top: 3px; }
+.drawer-featured-name { font-size: 11.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
 .drawer-daycard-name.is-invite { font-style: italic; font-weight: 500; white-space: nowrap; }
 .drawer-tabs { display: flex; justify-content: space-around; margin: 0 auto 4px; position: relative; width: 100%; padding-top: 6px; }
 .drawer-tab { border: 0; border-bottom: 2px solid transparent; background: none; color: rgba(255,255,255,.82); font: 600 12px/1 inherit; font-family: inherit; letter-spacing: .12em; padding: 6px 4px; cursor: pointer; }

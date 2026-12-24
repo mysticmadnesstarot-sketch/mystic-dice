@@ -601,7 +601,12 @@ export class TableDrawerController {
     name.className = 'drawer-featured-name';
     const year = item.id.match(/-(\d{4})$/)?.[1];
     name.textContent = year && !item.label.includes(year) ? `${item.label} · ${year}` : item.label;
-    el.append(tile, fan, name);
+    // One wide lit slot, the same height as the daily one, holds the deck and its sample cards.
+    const slot = document.createElement('div');
+    slot.className = 'drawer-featured-slot';
+    slot.style.setProperty('--card-h', Math.round(item.dimensionsMm.height * pxPerMm * SHOWCASE) + 'px');
+    slot.append(tile, fan);
+    el.append(slot, name);
     return el;
   }
 
