@@ -185,6 +185,18 @@ export const DECK_CATALOG = [
     edgeColor: '#d8c49a',
   },
   {
+    id: 'cloisters-1475',
+    label: 'Cloisters Playing Cards',
+    shortLabel: 'Cloisters 1475',
+    subtitle: 'c. 1475 · 52 cards · hunting suits',
+    fullName: 'The Cloisters Playing Cards (South Netherlandish, c. 1475)',
+    manifestUrl: `${DECKS_ROOT}cloisters-1475/manifest.json`,
+    baseUrl: `${DECKS_ROOT}cloisters-1475/`,
+    thumbUrl: `${DECKS_ROOT}cloisters-1475/back.webp`,
+    aspect: 500 / 940,
+    edgeColor: '#d9c7a3',
+  },
+  {
     id: 'besancon-renault',
     label: 'Besançon Tarot',
     shortLabel: 'Besançon 1820',

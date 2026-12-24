@@ -263,5 +263,17 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/hofamterspiel-1455/cards/hof-hungary-01.webp",
       "/cards/decks/hofamterspiel-1455/cards/hof-france-05.webp"
     ]
+  },
+  "cloisters-1475": {
+    "label": "Cloisters Playing Cards · c. 1475",
+    "aspect": 0.5319,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/cloisters-1475/cards/cl-collars-12.webp",
+      "/cards/decks/cloisters-1475/cards/cl-horns-13.webp",
+      "/cards/decks/cloisters-1475/cards/cl-horns-11.webp",
+      "/cards/decks/cloisters-1475/cards/cl-nooses-10.webp",
+      "/cards/decks/cloisters-1475/cards/cl-tethers-13.webp"
+    ]
   }
 };

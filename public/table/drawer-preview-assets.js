@@ -67,5 +67,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/bauer-folklore/cards/01-tuvstarr-at-the-forest-pool.webp": "/table/previews/bauer-folklore/01-tuvstarr-at-the-forest-pool.5f586293221dacb3.webp",
   "/cards/decks/hofamterspiel-1455/cards/hof-bohemia-05.webp": "/table/previews/hofamterspiel-1455/hof-bohemia-05.c64b4d3b86c3bb75.webp",
   "/cards/decks/hofamterspiel-1455/cards/hof-france-05.webp": "/table/previews/hofamterspiel-1455/hof-france-05.89858e45615b9820.webp",
-  "/cards/decks/hofamterspiel-1455/cards/hof-france-12.webp": "/table/previews/hofamterspiel-1455/hof-france-12.1fa52e0da50e095e.webp"
+  "/cards/decks/hofamterspiel-1455/cards/hof-france-12.webp": "/table/previews/hofamterspiel-1455/hof-france-12.1fa52e0da50e095e.webp",
+  "/cards/decks/cloisters-1475/cards/cl-horns-11.webp": "/table/previews/cloisters-1475/cl-horns-11.a6e9c615b3662b0c.webp",
+  "/cards/decks/cloisters-1475/cards/cl-tethers-13.webp": "/table/previews/cloisters-1475/cl-tethers-13.b55d2f28b2eb3d83.webp",
+  "/cards/decks/cloisters-1475/cards/cl-collars-12.webp": "/table/previews/cloisters-1475/cl-collars-12.a7063220ba0caf76.webp"
 };

@@ -1,9 +1,9 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=144';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=145';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=6';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=5';
-import { readRecents } from './recents.js?v=5';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=5';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=7';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=6';
+import { readRecents } from './recents.js?v=6';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=6';
 import { getDiceBoxCanvases } from './wood.js?v=75';
 
 /**
@@ -20,7 +20,7 @@ import { getDiceBoxCanvases } from './wood.js?v=75';
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
 // Decks that are not tarot. Everything else that is a deck files under Tarot; boxes are Dice.
-const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'mantegna-tarocchi', 'caraglio-gods',
+const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'mantegna-tarocchi', 'caraglio-gods',
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
@@ -372,11 +372,18 @@ export class TableDrawerController {
       }
       this.trackEl.appendChild(pageEl);
     }
-    // The other sections put their shelf edge exactly where Today's falls, whatever size today's deck is.
-    requestAnimationFrame(() => {
-      const recent = this.trackEl.querySelector('.drawer-today-recent');
-      if (recent?.offsetTop) this.trackEl.style.setProperty('--shelf', recent.offsetTop + 'px');
-    });
+    // One shelf edge for the whole drawer, at the height Today needs; it stays put while the sections slide.
+    this.shelfSizer?.disconnect();
+    const grid = this.trackEl.querySelector('.drawer-today');
+    if (grid && window.ResizeObserver) {
+      this.shelfSizer = new ResizeObserver(() => {
+        const recent = this.trackEl.querySelector('.drawer-today-recent');
+        if (!recent?.offsetHeight) return; // drawer not laid out yet
+        const top = recent.getBoundingClientRect().top - this.shelfEl.getBoundingClientRect().top;
+        this.shelfEl.style.setProperty('--shelf', Math.round(top) + 'px');
+      });
+      this.shelfSizer.observe(grid);
+    }
     // Named tabs stand where the page dots were.
     this.pipsEl = document.createElement('div');
     this.pipsEl.className = 'drawer-tabs';

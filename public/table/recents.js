@@ -3,7 +3,7 @@
 const KEY = 'mm_recent_tools_v1';
 const AT = 'mm_recent_at'; // when this device's list last changed
 export const RECENT_MAX = 10;
-const ORACLE = new Set(['celestial-tiles', 'animal-arcana', 'game-of-hope-1799', 'hofamterspiel-1455', 'mantegna-tarocchi',
+const ORACLE = new Set(['celestial-tiles', 'animal-arcana', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'mantegna-tarocchi',
   'caraglio-gods', 'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 export function systemOf(item) {
   if (item.kind !== 'deck') return 'dice';

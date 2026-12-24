@@ -1,0 +1,782 @@
+{
+ "cl-collars-01": {
+  "context": "A single hound's collar sits alone on the pale oval. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "belonging",
+   "first promise",
+   "identity"
+  ],
+  "keywordsRev": [
+   "loose fit",
+   "hesitation",
+   "isolation"
+  ],
+  "upright": "Something wants to claim you, or you it. Notice whether it feels like home.",
+  "reversed": "Are you resisting a tie you actually want, or wearing one you don't?"
+ },
+ "cl-collars-02": {
+  "context": "Two collars are arranged across the oval card. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "partnership",
+   "agreement",
+   "balance"
+  ],
+  "keywordsRev": [
+   "mismatch",
+   "one-sidedness",
+   "doubt"
+  ],
+  "upright": "Two can pull together. Name what each of you brings.",
+  "reversed": "If one side does all the pulling, say so."
+ },
+ "cl-collars-03": {
+  "context": "Three collars are arranged across the oval card. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "community",
+   "welcome",
+   "shared effort"
+  ],
+  "keywordsRev": [
+   "cliques",
+   "exclusion",
+   "crowding"
+  ],
+  "upright": "Find your pack. Good company makes the work lighter.",
+  "reversed": "Belonging shouldn't cost you your own voice."
+ },
+ "cl-collars-04": {
+  "context": "Four collars are arranged across the oval card. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "stability",
+   "home",
+   "loyalty"
+  ],
+  "keywordsRev": [
+   "stuck",
+   "routine",
+   "stubbornness"
+  ],
+  "upright": "Build the dependable thing and keep showing up for it.",
+  "reversed": "Comfort may have turned into a fence. Open a gate."
+ },
+ "cl-collars-05": {
+  "context": "Five collars are arranged across the oval card. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "friction",
+   "change",
+   "testing ties"
+  ],
+  "keywordsRev": [
+   "avoidance",
+   "resentment",
+   "rupture"
+  ],
+  "upright": "A bond is being tested. Honest talk can refit it.",
+  "reversed": "Ignoring the chafing won't stop it."
+ },
+ "cl-collars-06": {
+  "context": "Six collars are arranged across the oval card. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "care",
+   "generosity",
+   "mutual help"
+  ],
+  "keywordsRev": [
+   "obligation",
+   "scorekeeping",
+   "debt"
+  ],
+  "upright": "Give and accept help without keeping count.",
+  "reversed": "What are you doing only because you feel you owe it?"
+ },
+ "cl-collars-07": {
+  "context": "Seven collars are arranged across the oval card. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "discernment",
+   "standing firm",
+   "values"
+  ],
+  "keywordsRev": [
+   "suspicion",
+   "defensiveness",
+   "second-guessing"
+  ],
+  "upright": "Check that your loyalties still match your values.",
+  "reversed": "Guarding everything leaves no room to move."
+ },
+ "cl-collars-08": {
+  "context": "Eight collars are arranged across the oval card. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "dedication",
+   "practice",
+   "training"
+  ],
+  "keywordsRev": [
+   "drudgery",
+   "rigidity",
+   "compliance"
+  ],
+  "upright": "Steady training pays off. Keep at what you chose.",
+  "reversed": "Are you obeying a rule that no longer serves anyone?"
+ },
+ "cl-collars-09": {
+  "context": "Nine collars are arranged across the oval card. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "contentment",
+   "self-possession",
+   "trust earned"
+  ],
+  "keywordsRev": [
+   "complacency",
+   "clinging",
+   "pride"
+  ],
+  "upright": "Enjoy the place you've earned among your people.",
+  "reversed": "Don't mistake being needed for being valued."
+ },
+ "cl-collars-10": {
+  "context": "Ten collars are arranged across the oval card. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "legacy",
+   "full commitment",
+   "family"
+  ],
+  "keywordsRev": [
+   "burden",
+   "overcommitment",
+   "weight"
+  ],
+  "upright": "You're holding a lot because it matters. Share the load.",
+  "reversed": "Too many promises at once. Which one can be handed back?"
+ },
+ "cl-collars-11": {
+  "context": "The knave stands with a hound's collar, a young member of the hunt. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "apprentice",
+   "eagerness",
+   "message of loyalty"
+  ],
+  "keywordsRev": [
+   "fickleness",
+   "people-pleasing",
+   "immaturity"
+  ],
+  "upright": "Volunteer. A willing hand is noticed.",
+  "reversed": "Saying yes to everyone leaves no one well served."
+ },
+ "cl-collars-12": {
+  "context": "The crowned queen appears with the sign of Collars. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "devotion",
+   "protection",
+   "warmth"
+  ],
+  "keywordsRev": [
+   "possessiveness",
+   "smothering",
+   "worry"
+  ],
+  "upright": "Hold people close with an open hand.",
+  "reversed": "Care can turn into control. Ask what they need."
+ },
+ "cl-collars-13": {
+  "context": "The crowned king heads the suit of Collars. Collars speak to belonging and commitment.",
+  "keywordsUp": [
+   "responsibility",
+   "patronage",
+   "fair rule"
+  ],
+  "keywordsRev": [
+   "demanding loyalty",
+   "control",
+   "favoritism"
+  ],
+  "upright": "Lead by keeping your own word first.",
+  "reversed": "Loyalty can't be ordered. Earn it again."
+ },
+ "cl-horns-01": {
+  "context": "A single hunting horn sits alone on the pale oval. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "announcement",
+   "spark",
+   "breath"
+  ],
+  "keywordsRev": [
+   "muted",
+   "false start",
+   "hesitation"
+  ],
+  "upright": "A clear first note. Say the thing that wants saying.",
+  "reversed": "The call is there but you're holding your breath."
+ },
+ "cl-horns-02": {
+  "context": "Two horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "dialogue",
+   "answer",
+   "exchange"
+  ],
+  "keywordsRev": [
+   "talking past",
+   "silence",
+   "mixed signals"
+  ],
+  "upright": "Call and answer. Listen for the reply.",
+  "reversed": "Two tunes at once. Slow down and take turns."
+ },
+ "cl-horns-03": {
+  "context": "Three horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "celebration",
+   "gathering",
+   "good news"
+  ],
+  "keywordsRev": [
+   "noise",
+   "gossip",
+   "overexcitement"
+  ],
+  "upright": "Gather people. This is worth sharing.",
+  "reversed": "Check the story before passing it on."
+ },
+ "cl-horns-04": {
+  "context": "Four horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "pause",
+   "rest",
+   "listening"
+  ],
+  "keywordsRev": [
+   "boredom",
+   "tuning out",
+   "stagnation"
+  ],
+  "upright": "Rest the horn. Quiet will tell you something.",
+  "reversed": "You may have stopped listening. Perk up."
+ },
+ "cl-horns-05": {
+  "context": "Five horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "discord",
+   "competition",
+   "argument"
+  ],
+  "keywordsRev": [
+   "peace offering",
+   "exhaustion",
+   "grudge"
+  ],
+  "upright": "Everyone's blowing at once. Pick your moment.",
+  "reversed": "Let the quarrel drop if winning gains you nothing."
+ },
+ "cl-horns-06": {
+  "context": "Six horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "harmony",
+   "support",
+   "shared news"
+  ],
+  "keywordsRev": [
+   "nostalgia",
+   "hollow praise",
+   "strings attached"
+  ],
+  "upright": "A kind word, given or received, carries far.",
+  "reversed": "Praise with a hook in it isn't praise."
+ },
+ "cl-horns-07": {
+  "context": "Seven horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "strategy",
+   "signal",
+   "timing"
+  ],
+  "keywordsRev": [
+   "bluff",
+   "secrecy",
+   "poor timing"
+  ],
+  "upright": "Choose when and to whom you speak.",
+  "reversed": "A bluff may be working against you."
+ },
+ "cl-horns-08": {
+  "context": "Eight horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "movement",
+   "swift news",
+   "momentum"
+  ],
+  "keywordsRev": [
+   "delay",
+   "static",
+   "scattered messages"
+  ],
+  "upright": "Things move fast now. Keep your message short.",
+  "reversed": "The message is stuck. Try another route."
+ },
+ "cl-horns-09": {
+  "context": "Nine horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "confidence",
+   "satisfaction",
+   "recognition"
+  ],
+  "keywordsRev": [
+   "boasting",
+   "insecurity",
+   "echo chamber"
+  ],
+  "upright": "It's fine to sound your own success once.",
+  "reversed": "Who are you trying to convince?"
+ },
+ "cl-horns-10": {
+  "context": "Ten horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "culmination",
+   "legacy of words",
+   "proclamation"
+  ],
+  "keywordsRev": [
+   "overwhelm",
+   "information overload",
+   "din"
+  ],
+  "upright": "The whole story is ready to be told.",
+  "reversed": "Too much noise to think. Mute something."
+ },
+ "cl-horns-11": {
+  "context": "The knave stands with a hunting horn, a young member of the hunt. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "scout",
+   "curiosity",
+   "messenger"
+  ],
+  "keywordsRev": [
+   "rumor",
+   "carelessness",
+   "impulsiveness"
+  ],
+  "upright": "Go find out, then report back honestly.",
+  "reversed": "Don't sound the alarm on half a story."
+ },
+ "cl-horns-12": {
+  "context": "The crowned queen appears with the sign of Horns. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "empathy",
+   "eloquence",
+   "good counsel"
+  ],
+  "keywordsRev": [
+   "flattery",
+   "indirectness",
+   "holding back"
+  ],
+  "upright": "Speak gently and mean it.",
+  "reversed": "Hints won't do the work of a plain sentence."
+ },
+ "cl-horns-13": {
+  "context": "The crowned king heads the suit of Horns. Horns speak to calls, news and speaking up.",
+  "keywordsUp": [
+   "authority",
+   "clear command",
+   "integrity"
+  ],
+  "keywordsRev": [
+   "shouting",
+   "dogma",
+   "not listening"
+  ],
+  "upright": "Set the call others can follow.",
+  "reversed": "Louder isn't clearer. Ask before you announce."
+ },
+ "cl-nooses-01": {
+  "context": "A single game noose sits alone on the pale oval. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "insight",
+   "focus",
+   "a single catch"
+  ],
+  "keywordsRev": [
+   "confusion",
+   "tangle",
+   "self-deception"
+  ],
+  "upright": "One sharp idea. Hold it before it slips.",
+  "reversed": "The knot may be in how you're looking at it."
+ },
+ "cl-nooses-02": {
+  "context": "Two nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "choice",
+   "weighing",
+   "stalemate"
+  ],
+  "keywordsRev": [
+   "indecision",
+   "forced hand",
+   "avoidance"
+  ],
+  "upright": "Two loops, one step. Weigh them honestly.",
+  "reversed": "Not choosing is catching you too."
+ },
+ "cl-nooses-03": {
+  "context": "Three nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "disappointment",
+   "truth",
+   "clearing"
+  ],
+  "keywordsRev": [
+   "brooding",
+   "old hurt",
+   "release"
+  ],
+  "upright": "Name what stings; then it can be untied.",
+  "reversed": "The snare has loosened. You can step out."
+ },
+ "cl-nooses-04": {
+  "context": "Four nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "retreat",
+   "recovery",
+   "planning"
+  ],
+  "keywordsRev": [
+   "restlessness",
+   "burnout",
+   "isolation"
+  ],
+  "upright": "Stop moving for a moment so you don't tighten the knot.",
+  "reversed": "Rest is overdue. Take it on purpose."
+ },
+ "cl-nooses-05": {
+  "context": "Five nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "conflict",
+   "hollow win",
+   "caution"
+  ],
+  "keywordsRev": [
+   "regret",
+   "amends",
+   "letting go"
+  ],
+  "upright": "Winning this one may cost more than it gives.",
+  "reversed": "Offer to undo it. That takes strength."
+ },
+ "cl-nooses-06": {
+  "context": "Six nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "transition",
+   "passage",
+   "moving on"
+  ],
+  "keywordsRev": [
+   "baggage",
+   "resisting change",
+   "delay"
+  ],
+  "upright": "Walk the clearer path, even slowly.",
+  "reversed": "Something is still hooked on you. Unhook it."
+ },
+ "cl-nooses-07": {
+  "context": "Seven nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "tact",
+   "stealth",
+   "shortcuts"
+  ],
+  "keywordsRev": [
+   "coming clean",
+   "exposure",
+   "overthinking"
+  ],
+  "upright": "Be clever, and stay honest about it.",
+  "reversed": "Say what you left out."
+ },
+ "cl-nooses-08": {
+  "context": "Eight nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "restriction",
+   "doubt",
+   "feeling caught"
+  ],
+  "keywordsRev": [
+   "freedom",
+   "new view",
+   "self-acceptance"
+  ],
+  "upright": "Look again. The loop may be wider than it feels.",
+  "reversed": "You're working free. Keep going."
+ },
+ "cl-nooses-09": {
+  "context": "Nine nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "worry",
+   "sleepless thoughts",
+   "dread"
+  ],
+  "keywordsRev": [
+   "relief",
+   "perspective",
+   "asking help"
+  ],
+  "upright": "Put the fear on paper or tell someone. It shrinks.",
+  "reversed": "The night is easing. Let help in."
+ },
+ "cl-nooses-10": {
+  "context": "Ten nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "ending",
+   "surrender",
+   "hard truth"
+  ],
+  "keywordsRev": [
+   "recovery",
+   "second wind",
+   "refusal to finish"
+  ],
+  "upright": "This has run its course. Let it end cleanly.",
+  "reversed": "Begin again, gently. The worst is behind the card."
+ },
+ "cl-nooses-11": {
+  "context": "The knave stands with a game noose, a young member of the hunt. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "vigilance",
+   "questions",
+   "fresh idea"
+  ],
+  "keywordsRev": [
+   "nosiness",
+   "sharp tongue",
+   "haste"
+  ],
+  "upright": "Ask the awkward question kindly.",
+  "reversed": "Watch what your cleverness cuts."
+ },
+ "cl-nooses-12": {
+  "context": "The crowned queen appears with the sign of Nooses. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "clarity",
+   "independence",
+   "honest boundary"
+  ],
+  "keywordsRev": [
+   "coldness",
+   "bitterness",
+   "overcritical"
+  ],
+  "upright": "See it as it is and say it with care.",
+  "reversed": "A guard built from old hurt may be too high."
+ },
+ "cl-nooses-13": {
+  "context": "The crowned king heads the suit of Nooses. Nooses speak to snags, choices and seeing clearly.",
+  "keywordsUp": [
+   "judgment",
+   "logic",
+   "principle"
+  ],
+  "keywordsRev": [
+   "manipulation",
+   "harshness",
+   "abuse of rules"
+  ],
+  "upright": "Decide on the facts and explain why.",
+  "reversed": "Rules can become traps. Whom does this one catch?"
+ },
+ "cl-tethers-01": {
+  "context": "A single hound's tether sits alone on the pale oval. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "anchor",
+   "opportunity",
+   "solid start"
+  ],
+  "keywordsRev": [
+   "slipped lead",
+   "waste",
+   "missed chance"
+  ],
+  "upright": "Tie your effort to something real and begin.",
+  "reversed": "Secure the basics before chasing the next thing."
+ },
+ "cl-tethers-02": {
+  "context": "Two tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "juggling",
+   "flexibility",
+   "two commitments"
+  ],
+  "keywordsRev": [
+   "overwhelm",
+   "tangled lines",
+   "dropped ball"
+  ],
+  "upright": "Keep both leads loose enough to move.",
+  "reversed": "Something has to be set down."
+ },
+ "cl-tethers-03": {
+  "context": "Three tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "teamwork",
+   "craft",
+   "building"
+  ],
+  "keywordsRev": [
+   "poor coordination",
+   "shoddy work",
+   "ego"
+  ],
+  "upright": "Plan it together. Skill adds up.",
+  "reversed": "Agree who holds which end."
+ },
+ "cl-tethers-04": {
+  "context": "Four tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "security",
+   "saving",
+   "holding on"
+  ],
+  "keywordsRev": [
+   "clenching",
+   "scarcity",
+   "release"
+  ],
+  "upright": "Keep what keeps you steady.",
+  "reversed": "A tight grip is costing you room."
+ },
+ "cl-tethers-05": {
+  "context": "Five tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "lean times",
+   "worry",
+   "asking for help"
+  ],
+  "keywordsRev": [
+   "recovery",
+   "support found",
+   "pride"
+  ],
+  "upright": "Help may be closer than you think. Ask.",
+  "reversed": "Things are turning. Accept the hand offered."
+ },
+ "cl-tethers-06": {
+  "context": "Six tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "sharing",
+   "fair exchange",
+   "patronage"
+  ],
+  "keywordsRev": [
+   "imbalance",
+   "debt",
+   "strings"
+  ],
+  "upright": "Give what you can; take what you need.",
+  "reversed": "Check the terms of the gift."
+ },
+ "cl-tethers-07": {
+  "context": "Seven tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "patience",
+   "assessment",
+   "slow growth"
+  ],
+  "keywordsRev": [
+   "impatience",
+   "poor return",
+   "second thoughts"
+  ],
+  "upright": "Wait and look at what's actually growing.",
+  "reversed": "Stop feeding what gives nothing back."
+ },
+ "cl-tethers-08": {
+  "context": "Eight tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "apprenticeship",
+   "diligence",
+   "detail"
+  ],
+  "keywordsRev": [
+   "perfectionism",
+   "dullness",
+   "cutting corners"
+  ],
+  "upright": "Practice the small motion until it's easy.",
+  "reversed": "Good enough and done beats endless adjusting."
+ },
+ "cl-tethers-09": {
+  "context": "Nine tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "self-reliance",
+   "enjoyment",
+   "discipline"
+  ],
+  "keywordsRev": [
+   "overwork",
+   "showing off",
+   "dependence"
+  ],
+  "upright": "Enjoy what your restraint has built.",
+  "reversed": "Look at what your comfort depends on."
+ },
+ "cl-tethers-10": {
+  "context": "Ten tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "inheritance",
+   "household",
+   "lasting gain"
+  ],
+  "keywordsRev": [
+   "family strain",
+   "short-term thinking",
+   "loss"
+  ],
+  "upright": "Think in generations. What holds after you?",
+  "reversed": "Don't trade the long good for a quick one."
+ },
+ "cl-tethers-11": {
+  "context": "The knave stands with a hound's tether, a young member of the hunt. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "study",
+   "practical news",
+   "first earnings"
+  ],
+  "keywordsRev": [
+   "daydreaming",
+   "procrastination",
+   "neglect"
+  ],
+  "upright": "Learn the trade one knot at a time.",
+  "reversed": "The plan needs a first action."
+ },
+ "cl-tethers-12": {
+  "context": "The crowned queen appears with the sign of Tethers. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "nurture",
+   "practicality",
+   "provision"
+  ],
+  "keywordsRev": [
+   "smothering",
+   "self-neglect",
+   "money worry"
+  ],
+  "upright": "Tend home and work with the same warmth.",
+  "reversed": "Feed yourself before you feed the pack."
+ },
+ "cl-tethers-13": {
+  "context": "The crowned king heads the suit of Tethers. Tethers speak to resources, restraint and what keeps you grounded.",
+  "keywordsUp": [
+   "stewardship",
+   "abundance",
+   "dependability"
+  ],
+  "keywordsRev": [
+   "greed",
+   "rigidity",
+   "materialism"
+  ],
+  "upright": "Hold resources as someone trusted with them.",
+  "reversed": "Having more isn't the same as being secure."
+ }
+}

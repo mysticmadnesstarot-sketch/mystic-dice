@@ -1,0 +1,1434 @@
+{
+ "schemaVersion": 1,
+ "id": "cloisters-1475",
+ "name": "The Cloisters Playing Cards",
+ "subtitle": "South Netherlandish · c. 1475 · 52 cards",
+ "creator": "Unknown, South Netherlandish workshop",
+ "description": "A 15th-century hunting deck: collars, horns, nooses and tethers.",
+ "cardCount": 52,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 132,
+  "thickness": 0.5
+ },
+ "edgeColor": "#d9c7a3",
+ "artworkLicense": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+ "credit": "The Cloisters Playing Cards, South Netherlandish, c. 1475-80. The Metropolitan Museum of Art, The Cloisters Collection (CC0).",
+ "back": {
+  "image": "back.webp",
+  "rights": "Original MMTC design using the deck's suit emblems, not an archival back"
+ },
+ "about": {
+  "byline": "South Netherlandish · c. 1475-80",
+  "history": [
+   "These 52 oval cards, now at The Met Cloisters, are regarded as the oldest complete deck of ordinary playing cards known. Their four suits are pieces of hunting gear: dog collars, hunting horns, game nooses and dog tethers.",
+   "They were made as playing cards, not for divination. The readings here are contemporary reflection prompts built on each suit and rank. The original versos are blank; the patterned back is an MMTC design."
+  ]
+ },
+ "cards": [
+  {
+   "id": "cl-collars-01",
+   "name": "Ace of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 1,
+   "shortLabel": "A",
+   "image": "cards/cl-collars-01.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:1_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354541.jpg",
+   "meaning": {
+    "context": "A single hound's collar sits alone on the pale oval. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "belonging",
+     "first promise",
+     "identity"
+    ],
+    "keywordsRev": [
+     "loose fit",
+     "hesitation",
+     "isolation"
+    ],
+    "upright": "Something wants to claim you, or you it. Notice whether it feels like home.",
+    "reversed": "Are you resisting a tie you actually want, or wearing one you don't?"
+   }
+  },
+  {
+   "id": "cl-collars-02",
+   "name": "Two of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/cl-collars-02.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:2_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354540.jpg",
+   "meaning": {
+    "context": "Two collars are arranged across the oval card. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "partnership",
+     "agreement",
+     "balance"
+    ],
+    "keywordsRev": [
+     "mismatch",
+     "one-sidedness",
+     "doubt"
+    ],
+    "upright": "Two can pull together. Name what each of you brings.",
+    "reversed": "If one side does all the pulling, say so."
+   }
+  },
+  {
+   "id": "cl-collars-03",
+   "name": "Three of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/cl-collars-03.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:3_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354539.jpg",
+   "meaning": {
+    "context": "Three collars are arranged across the oval card. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "community",
+     "welcome",
+     "shared effort"
+    ],
+    "keywordsRev": [
+     "cliques",
+     "exclusion",
+     "crowding"
+    ],
+    "upright": "Find your pack. Good company makes the work lighter.",
+    "reversed": "Belonging shouldn't cost you your own voice."
+   }
+  },
+  {
+   "id": "cl-collars-04",
+   "name": "Four of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/cl-collars-04.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:4_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354538.jpg",
+   "meaning": {
+    "context": "Four collars are arranged across the oval card. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "stability",
+     "home",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "stuck",
+     "routine",
+     "stubbornness"
+    ],
+    "upright": "Build the dependable thing and keep showing up for it.",
+    "reversed": "Comfort may have turned into a fence. Open a gate."
+   }
+  },
+  {
+   "id": "cl-collars-05",
+   "name": "Five of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/cl-collars-05.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:5_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354537.jpg",
+   "meaning": {
+    "context": "Five collars are arranged across the oval card. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "friction",
+     "change",
+     "testing ties"
+    ],
+    "keywordsRev": [
+     "avoidance",
+     "resentment",
+     "rupture"
+    ],
+    "upright": "A bond is being tested. Honest talk can refit it.",
+    "reversed": "Ignoring the chafing won't stop it."
+   }
+  },
+  {
+   "id": "cl-collars-06",
+   "name": "Six of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/cl-collars-06.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:6_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354536.jpg",
+   "meaning": {
+    "context": "Six collars are arranged across the oval card. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "care",
+     "generosity",
+     "mutual help"
+    ],
+    "keywordsRev": [
+     "obligation",
+     "scorekeeping",
+     "debt"
+    ],
+    "upright": "Give and accept help without keeping count.",
+    "reversed": "What are you doing only because you feel you owe it?"
+   }
+  },
+  {
+   "id": "cl-collars-07",
+   "name": "Seven of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/cl-collars-07.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:7_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354535.jpg",
+   "meaning": {
+    "context": "Seven collars are arranged across the oval card. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "discernment",
+     "standing firm",
+     "values"
+    ],
+    "keywordsRev": [
+     "suspicion",
+     "defensiveness",
+     "second-guessing"
+    ],
+    "upright": "Check that your loyalties still match your values.",
+    "reversed": "Guarding everything leaves no room to move."
+   }
+  },
+  {
+   "id": "cl-collars-08",
+   "name": "Eight of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/cl-collars-08.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:8_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354534.jpg",
+   "meaning": {
+    "context": "Eight collars are arranged across the oval card. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "dedication",
+     "practice",
+     "training"
+    ],
+    "keywordsRev": [
+     "drudgery",
+     "rigidity",
+     "compliance"
+    ],
+    "upright": "Steady training pays off. Keep at what you chose.",
+    "reversed": "Are you obeying a rule that no longer serves anyone?"
+   }
+  },
+  {
+   "id": "cl-collars-09",
+   "name": "Nine of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/cl-collars-09.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:9_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354533.jpg",
+   "meaning": {
+    "context": "Nine collars are arranged across the oval card. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "contentment",
+     "self-possession",
+     "trust earned"
+    ],
+    "keywordsRev": [
+     "complacency",
+     "clinging",
+     "pride"
+    ],
+    "upright": "Enjoy the place you've earned among your people.",
+    "reversed": "Don't mistake being needed for being valued."
+   }
+  },
+  {
+   "id": "cl-collars-10",
+   "name": "Ten of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/cl-collars-10.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:10_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354532.jpg",
+   "meaning": {
+    "context": "Ten collars are arranged across the oval card. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "legacy",
+     "full commitment",
+     "family"
+    ],
+    "keywordsRev": [
+     "burden",
+     "overcommitment",
+     "weight"
+    ],
+    "upright": "You're holding a lot because it matters. Share the load.",
+    "reversed": "Too many promises at once. Which one can be handed back?"
+   }
+  },
+  {
+   "id": "cl-collars-11",
+   "name": "Knave of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 11,
+   "shortLabel": "Kn",
+   "image": "cards/cl-collars-11.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Knave_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354531.jpg",
+   "meaning": {
+    "context": "The knave stands with a hound's collar, a young member of the hunt. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "apprentice",
+     "eagerness",
+     "message of loyalty"
+    ],
+    "keywordsRev": [
+     "fickleness",
+     "people-pleasing",
+     "immaturity"
+    ],
+    "upright": "Volunteer. A willing hand is noticed.",
+    "reversed": "Saying yes to everyone leaves no one well served."
+   }
+  },
+  {
+   "id": "cl-collars-12",
+   "name": "Queen of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 12,
+   "shortLabel": "Q",
+   "image": "cards/cl-collars-12.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Queen_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP354530.jpg",
+   "meaning": {
+    "context": "The crowned queen appears with the sign of Collars. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "devotion",
+     "protection",
+     "warmth"
+    ],
+    "keywordsRev": [
+     "possessiveness",
+     "smothering",
+     "worry"
+    ],
+    "upright": "Hold people close with an open hand.",
+    "reversed": "Care can turn into control. Ask what they need."
+   }
+  },
+  {
+   "id": "cl-collars-13",
+   "name": "King of Collars",
+   "arcana": "oracle",
+   "suit": "collars",
+   "suitName": "Collars",
+   "rank": 13,
+   "shortLabel": "K",
+   "image": "cards/cl-collars-13.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:King_of_Collars%2C_from_The_Cloisters_Playing_Cards_MET_DP366851.jpg",
+   "meaning": {
+    "context": "The crowned king heads the suit of Collars. Collars speak to belonging and commitment.",
+    "keywordsUp": [
+     "responsibility",
+     "patronage",
+     "fair rule"
+    ],
+    "keywordsRev": [
+     "demanding loyalty",
+     "control",
+     "favoritism"
+    ],
+    "upright": "Lead by keeping your own word first.",
+    "reversed": "Loyalty can't be ordered. Earn it again."
+   }
+  },
+  {
+   "id": "cl-horns-01",
+   "name": "Ace of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 1,
+   "shortLabel": "A",
+   "image": "cards/cl-horns-01.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:1_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354507.jpg",
+   "meaning": {
+    "context": "A single hunting horn sits alone on the pale oval. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "announcement",
+     "spark",
+     "breath"
+    ],
+    "keywordsRev": [
+     "muted",
+     "false start",
+     "hesitation"
+    ],
+    "upright": "A clear first note. Say the thing that wants saying.",
+    "reversed": "The call is there but you're holding your breath."
+   }
+  },
+  {
+   "id": "cl-horns-02",
+   "name": "Two of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/cl-horns-02.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:2_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354506.jpg",
+   "meaning": {
+    "context": "Two horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "dialogue",
+     "answer",
+     "exchange"
+    ],
+    "keywordsRev": [
+     "talking past",
+     "silence",
+     "mixed signals"
+    ],
+    "upright": "Call and answer. Listen for the reply.",
+    "reversed": "Two tunes at once. Slow down and take turns."
+   }
+  },
+  {
+   "id": "cl-horns-03",
+   "name": "Three of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/cl-horns-03.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:3_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354504.jpg",
+   "meaning": {
+    "context": "Three horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "celebration",
+     "gathering",
+     "good news"
+    ],
+    "keywordsRev": [
+     "noise",
+     "gossip",
+     "overexcitement"
+    ],
+    "upright": "Gather people. This is worth sharing.",
+    "reversed": "Check the story before passing it on."
+   }
+  },
+  {
+   "id": "cl-horns-04",
+   "name": "Four of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/cl-horns-04.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:4_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354505.jpg",
+   "meaning": {
+    "context": "Four horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "pause",
+     "rest",
+     "listening"
+    ],
+    "keywordsRev": [
+     "boredom",
+     "tuning out",
+     "stagnation"
+    ],
+    "upright": "Rest the horn. Quiet will tell you something.",
+    "reversed": "You may have stopped listening. Perk up."
+   }
+  },
+  {
+   "id": "cl-horns-05",
+   "name": "Five of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/cl-horns-05.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:5_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354528.jpg",
+   "meaning": {
+    "context": "Five horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "discord",
+     "competition",
+     "argument"
+    ],
+    "keywordsRev": [
+     "peace offering",
+     "exhaustion",
+     "grudge"
+    ],
+    "upright": "Everyone's blowing at once. Pick your moment.",
+    "reversed": "Let the quarrel drop if winning gains you nothing."
+   }
+  },
+  {
+   "id": "cl-horns-06",
+   "name": "Six of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/cl-horns-06.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:6_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354527.jpg",
+   "meaning": {
+    "context": "Six horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "harmony",
+     "support",
+     "shared news"
+    ],
+    "keywordsRev": [
+     "nostalgia",
+     "hollow praise",
+     "strings attached"
+    ],
+    "upright": "A kind word, given or received, carries far.",
+    "reversed": "Praise with a hook in it isn't praise."
+   }
+  },
+  {
+   "id": "cl-horns-07",
+   "name": "Seven of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/cl-horns-07.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:7_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354526.jpg",
+   "meaning": {
+    "context": "Seven horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "strategy",
+     "signal",
+     "timing"
+    ],
+    "keywordsRev": [
+     "bluff",
+     "secrecy",
+     "poor timing"
+    ],
+    "upright": "Choose when and to whom you speak.",
+    "reversed": "A bluff may be working against you."
+   }
+  },
+  {
+   "id": "cl-horns-08",
+   "name": "Eight of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/cl-horns-08.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:8_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354525.jpg",
+   "meaning": {
+    "context": "Eight horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "movement",
+     "swift news",
+     "momentum"
+    ],
+    "keywordsRev": [
+     "delay",
+     "static",
+     "scattered messages"
+    ],
+    "upright": "Things move fast now. Keep your message short.",
+    "reversed": "The message is stuck. Try another route."
+   }
+  },
+  {
+   "id": "cl-horns-09",
+   "name": "Nine of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/cl-horns-09.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:9_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354524.jpg",
+   "meaning": {
+    "context": "Nine horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "confidence",
+     "satisfaction",
+     "recognition"
+    ],
+    "keywordsRev": [
+     "boasting",
+     "insecurity",
+     "echo chamber"
+    ],
+    "upright": "It's fine to sound your own success once.",
+    "reversed": "Who are you trying to convince?"
+   }
+  },
+  {
+   "id": "cl-horns-10",
+   "name": "Ten of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/cl-horns-10.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:10_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354523.jpg",
+   "meaning": {
+    "context": "Ten horns are arranged across the oval card. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "culmination",
+     "legacy of words",
+     "proclamation"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "information overload",
+     "din"
+    ],
+    "upright": "The whole story is ready to be told.",
+    "reversed": "Too much noise to think. Mute something."
+   }
+  },
+  {
+   "id": "cl-horns-11",
+   "name": "Knave of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 11,
+   "shortLabel": "Kn",
+   "image": "cards/cl-horns-11.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Knave_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354522.jpg",
+   "meaning": {
+    "context": "The knave stands with a hunting horn, a young member of the hunt. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "scout",
+     "curiosity",
+     "messenger"
+    ],
+    "keywordsRev": [
+     "rumor",
+     "carelessness",
+     "impulsiveness"
+    ],
+    "upright": "Go find out, then report back honestly.",
+    "reversed": "Don't sound the alarm on half a story."
+   }
+  },
+  {
+   "id": "cl-horns-12",
+   "name": "Queen of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 12,
+   "shortLabel": "Q",
+   "image": "cards/cl-horns-12.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Queen_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354514.jpg",
+   "meaning": {
+    "context": "The crowned queen appears with the sign of Horns. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "empathy",
+     "eloquence",
+     "good counsel"
+    ],
+    "keywordsRev": [
+     "flattery",
+     "indirectness",
+     "holding back"
+    ],
+    "upright": "Speak gently and mean it.",
+    "reversed": "Hints won't do the work of a plain sentence."
+   }
+  },
+  {
+   "id": "cl-horns-13",
+   "name": "King of Horns",
+   "arcana": "oracle",
+   "suit": "horns",
+   "suitName": "Horns",
+   "rank": 13,
+   "shortLabel": "K",
+   "image": "cards/cl-horns-13.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:King_of_Horns%2C_from_The_Cloisters_Playing_Cards_MET_DP354503.jpg",
+   "meaning": {
+    "context": "The crowned king heads the suit of Horns. Horns speak to calls, news and speaking up.",
+    "keywordsUp": [
+     "authority",
+     "clear command",
+     "integrity"
+    ],
+    "keywordsRev": [
+     "shouting",
+     "dogma",
+     "not listening"
+    ],
+    "upright": "Set the call others can follow.",
+    "reversed": "Louder isn't clearer. Ask before you announce."
+   }
+  },
+  {
+   "id": "cl-nooses-01",
+   "name": "Ace of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 1,
+   "shortLabel": "A",
+   "image": "cards/cl-nooses-01.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:1_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354554.jpg",
+   "meaning": {
+    "context": "A single game noose sits alone on the pale oval. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "insight",
+     "focus",
+     "a single catch"
+    ],
+    "keywordsRev": [
+     "confusion",
+     "tangle",
+     "self-deception"
+    ],
+    "upright": "One sharp idea. Hold it before it slips.",
+    "reversed": "The knot may be in how you're looking at it."
+   }
+  },
+  {
+   "id": "cl-nooses-02",
+   "name": "Two of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/cl-nooses-02.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:2_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354553.jpg",
+   "meaning": {
+    "context": "Two nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "choice",
+     "weighing",
+     "stalemate"
+    ],
+    "keywordsRev": [
+     "indecision",
+     "forced hand",
+     "avoidance"
+    ],
+    "upright": "Two loops, one step. Weigh them honestly.",
+    "reversed": "Not choosing is catching you too."
+   }
+  },
+  {
+   "id": "cl-nooses-03",
+   "name": "Three of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/cl-nooses-03.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:3_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354552.jpg",
+   "meaning": {
+    "context": "Three nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "disappointment",
+     "truth",
+     "clearing"
+    ],
+    "keywordsRev": [
+     "brooding",
+     "old hurt",
+     "release"
+    ],
+    "upright": "Name what stings; then it can be untied.",
+    "reversed": "The snare has loosened. You can step out."
+   }
+  },
+  {
+   "id": "cl-nooses-04",
+   "name": "Four of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/cl-nooses-04.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:4_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354551.jpg",
+   "meaning": {
+    "context": "Four nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "retreat",
+     "recovery",
+     "planning"
+    ],
+    "keywordsRev": [
+     "restlessness",
+     "burnout",
+     "isolation"
+    ],
+    "upright": "Stop moving for a moment so you don't tighten the knot.",
+    "reversed": "Rest is overdue. Take it on purpose."
+   }
+  },
+  {
+   "id": "cl-nooses-05",
+   "name": "Five of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/cl-nooses-05.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:5_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354550.jpg",
+   "meaning": {
+    "context": "Five nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "conflict",
+     "hollow win",
+     "caution"
+    ],
+    "keywordsRev": [
+     "regret",
+     "amends",
+     "letting go"
+    ],
+    "upright": "Winning this one may cost more than it gives.",
+    "reversed": "Offer to undo it. That takes strength."
+   }
+  },
+  {
+   "id": "cl-nooses-06",
+   "name": "Six of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/cl-nooses-06.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:6_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354549.jpg",
+   "meaning": {
+    "context": "Six nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "transition",
+     "passage",
+     "moving on"
+    ],
+    "keywordsRev": [
+     "baggage",
+     "resisting change",
+     "delay"
+    ],
+    "upright": "Walk the clearer path, even slowly.",
+    "reversed": "Something is still hooked on you. Unhook it."
+   }
+  },
+  {
+   "id": "cl-nooses-07",
+   "name": "Seven of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/cl-nooses-07.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:7_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354548.jpg",
+   "meaning": {
+    "context": "Seven nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "tact",
+     "stealth",
+     "shortcuts"
+    ],
+    "keywordsRev": [
+     "coming clean",
+     "exposure",
+     "overthinking"
+    ],
+    "upright": "Be clever, and stay honest about it.",
+    "reversed": "Say what you left out."
+   }
+  },
+  {
+   "id": "cl-nooses-08",
+   "name": "Eight of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/cl-nooses-08.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:8_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354547.jpg",
+   "meaning": {
+    "context": "Eight nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "restriction",
+     "doubt",
+     "feeling caught"
+    ],
+    "keywordsRev": [
+     "freedom",
+     "new view",
+     "self-acceptance"
+    ],
+    "upright": "Look again. The loop may be wider than it feels.",
+    "reversed": "You're working free. Keep going."
+   }
+  },
+  {
+   "id": "cl-nooses-09",
+   "name": "Nine of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/cl-nooses-09.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:9_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354546.jpg",
+   "meaning": {
+    "context": "Nine nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "worry",
+     "sleepless thoughts",
+     "dread"
+    ],
+    "keywordsRev": [
+     "relief",
+     "perspective",
+     "asking help"
+    ],
+    "upright": "Put the fear on paper or tell someone. It shrinks.",
+    "reversed": "The night is easing. Let help in."
+   }
+  },
+  {
+   "id": "cl-nooses-10",
+   "name": "Ten of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/cl-nooses-10.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:10_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354545.jpg",
+   "meaning": {
+    "context": "Ten nooses are arranged across the oval card. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "ending",
+     "surrender",
+     "hard truth"
+    ],
+    "keywordsRev": [
+     "recovery",
+     "second wind",
+     "refusal to finish"
+    ],
+    "upright": "This has run its course. Let it end cleanly.",
+    "reversed": "Begin again, gently. The worst is behind the card."
+   }
+  },
+  {
+   "id": "cl-nooses-11",
+   "name": "Knave of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 11,
+   "shortLabel": "Kn",
+   "image": "cards/cl-nooses-11.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Knave_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354544.jpg",
+   "meaning": {
+    "context": "The knave stands with a game noose, a young member of the hunt. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "vigilance",
+     "questions",
+     "fresh idea"
+    ],
+    "keywordsRev": [
+     "nosiness",
+     "sharp tongue",
+     "haste"
+    ],
+    "upright": "Ask the awkward question kindly.",
+    "reversed": "Watch what your cleverness cuts."
+   }
+  },
+  {
+   "id": "cl-nooses-12",
+   "name": "Queen of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 12,
+   "shortLabel": "Q",
+   "image": "cards/cl-nooses-12.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Queen_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354543.jpg",
+   "meaning": {
+    "context": "The crowned queen appears with the sign of Nooses. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "clarity",
+     "independence",
+     "honest boundary"
+    ],
+    "keywordsRev": [
+     "coldness",
+     "bitterness",
+     "overcritical"
+    ],
+    "upright": "See it as it is and say it with care.",
+    "reversed": "A guard built from old hurt may be too high."
+   }
+  },
+  {
+   "id": "cl-nooses-13",
+   "name": "King of Nooses",
+   "arcana": "oracle",
+   "suit": "nooses",
+   "suitName": "Nooses",
+   "rank": 13,
+   "shortLabel": "K",
+   "image": "cards/cl-nooses-13.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:King_of_Nooses%2C_from_The_Cloisters_Playing_Cards_MET_DP354542.jpg",
+   "meaning": {
+    "context": "The crowned king heads the suit of Nooses. Nooses speak to snags, choices and seeing clearly.",
+    "keywordsUp": [
+     "judgment",
+     "logic",
+     "principle"
+    ],
+    "keywordsRev": [
+     "manipulation",
+     "harshness",
+     "abuse of rules"
+    ],
+    "upright": "Decide on the facts and explain why.",
+    "reversed": "Rules can become traps. Whom does this one catch?"
+   }
+  },
+  {
+   "id": "cl-tethers-01",
+   "name": "Ace of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 1,
+   "shortLabel": "A",
+   "image": "cards/cl-tethers-01.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:1_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354521.jpg",
+   "meaning": {
+    "context": "A single hound's tether sits alone on the pale oval. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "anchor",
+     "opportunity",
+     "solid start"
+    ],
+    "keywordsRev": [
+     "slipped lead",
+     "waste",
+     "missed chance"
+    ],
+    "upright": "Tie your effort to something real and begin.",
+    "reversed": "Secure the basics before chasing the next thing."
+   }
+  },
+  {
+   "id": "cl-tethers-02",
+   "name": "Two of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/cl-tethers-02.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:2_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354520.jpg",
+   "meaning": {
+    "context": "Two tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "juggling",
+     "flexibility",
+     "two commitments"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "tangled lines",
+     "dropped ball"
+    ],
+    "upright": "Keep both leads loose enough to move.",
+    "reversed": "Something has to be set down."
+   }
+  },
+  {
+   "id": "cl-tethers-03",
+   "name": "Three of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/cl-tethers-03.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:3_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354519.jpg",
+   "meaning": {
+    "context": "Three tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "teamwork",
+     "craft",
+     "building"
+    ],
+    "keywordsRev": [
+     "poor coordination",
+     "shoddy work",
+     "ego"
+    ],
+    "upright": "Plan it together. Skill adds up.",
+    "reversed": "Agree who holds which end."
+   }
+  },
+  {
+   "id": "cl-tethers-04",
+   "name": "Four of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/cl-tethers-04.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:4_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354518.jpg",
+   "meaning": {
+    "context": "Four tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "security",
+     "saving",
+     "holding on"
+    ],
+    "keywordsRev": [
+     "clenching",
+     "scarcity",
+     "release"
+    ],
+    "upright": "Keep what keeps you steady.",
+    "reversed": "A tight grip is costing you room."
+   }
+  },
+  {
+   "id": "cl-tethers-05",
+   "name": "Five of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/cl-tethers-05.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:5_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354517.jpg",
+   "meaning": {
+    "context": "Five tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "lean times",
+     "worry",
+     "asking for help"
+    ],
+    "keywordsRev": [
+     "recovery",
+     "support found",
+     "pride"
+    ],
+    "upright": "Help may be closer than you think. Ask.",
+    "reversed": "Things are turning. Accept the hand offered."
+   }
+  },
+  {
+   "id": "cl-tethers-06",
+   "name": "Six of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/cl-tethers-06.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:6_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354516.jpg",
+   "meaning": {
+    "context": "Six tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "sharing",
+     "fair exchange",
+     "patronage"
+    ],
+    "keywordsRev": [
+     "imbalance",
+     "debt",
+     "strings"
+    ],
+    "upright": "Give what you can; take what you need.",
+    "reversed": "Check the terms of the gift."
+   }
+  },
+  {
+   "id": "cl-tethers-07",
+   "name": "Seven of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/cl-tethers-07.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:7_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354515.jpg",
+   "meaning": {
+    "context": "Seven tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "patience",
+     "assessment",
+     "slow growth"
+    ],
+    "keywordsRev": [
+     "impatience",
+     "poor return",
+     "second thoughts"
+    ],
+    "upright": "Wait and look at what's actually growing.",
+    "reversed": "Stop feeding what gives nothing back."
+   }
+  },
+  {
+   "id": "cl-tethers-08",
+   "name": "Eight of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/cl-tethers-08.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:8_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354513.jpg",
+   "meaning": {
+    "context": "Eight tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "apprenticeship",
+     "diligence",
+     "detail"
+    ],
+    "keywordsRev": [
+     "perfectionism",
+     "dullness",
+     "cutting corners"
+    ],
+    "upright": "Practice the small motion until it's easy.",
+    "reversed": "Good enough and done beats endless adjusting."
+   }
+  },
+  {
+   "id": "cl-tethers-09",
+   "name": "Nine of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/cl-tethers-09.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:9_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354512.jpg",
+   "meaning": {
+    "context": "Nine tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "self-reliance",
+     "enjoyment",
+     "discipline"
+    ],
+    "keywordsRev": [
+     "overwork",
+     "showing off",
+     "dependence"
+    ],
+    "upright": "Enjoy what your restraint has built.",
+    "reversed": "Look at what your comfort depends on."
+   }
+  },
+  {
+   "id": "cl-tethers-10",
+   "name": "Ten of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/cl-tethers-10.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:10_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354511.jpg",
+   "meaning": {
+    "context": "Ten tethers are arranged across the oval card. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "inheritance",
+     "household",
+     "lasting gain"
+    ],
+    "keywordsRev": [
+     "family strain",
+     "short-term thinking",
+     "loss"
+    ],
+    "upright": "Think in generations. What holds after you?",
+    "reversed": "Don't trade the long good for a quick one."
+   }
+  },
+  {
+   "id": "cl-tethers-11",
+   "name": "Knave of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 11,
+   "shortLabel": "Kn",
+   "image": "cards/cl-tethers-11.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Knave_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354510.jpg",
+   "meaning": {
+    "context": "The knave stands with a hound's tether, a young member of the hunt. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "study",
+     "practical news",
+     "first earnings"
+    ],
+    "keywordsRev": [
+     "daydreaming",
+     "procrastination",
+     "neglect"
+    ],
+    "upright": "Learn the trade one knot at a time.",
+    "reversed": "The plan needs a first action."
+   }
+  },
+  {
+   "id": "cl-tethers-12",
+   "name": "Queen of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 12,
+   "shortLabel": "Q",
+   "image": "cards/cl-tethers-12.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Queen_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354509.jpg",
+   "meaning": {
+    "context": "The crowned queen appears with the sign of Tethers. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "nurture",
+     "practicality",
+     "provision"
+    ],
+    "keywordsRev": [
+     "smothering",
+     "self-neglect",
+     "money worry"
+    ],
+    "upright": "Tend home and work with the same warmth.",
+    "reversed": "Feed yourself before you feed the pack."
+   }
+  },
+  {
+   "id": "cl-tethers-13",
+   "name": "King of Tethers",
+   "arcana": "oracle",
+   "suit": "tethers",
+   "suitName": "Tethers",
+   "rank": 13,
+   "shortLabel": "K",
+   "image": "cards/cl-tethers-13.webp",
+   "rights": "Historical artwork; Met photograph released CC0, via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:King_of_Tethers%2C_from_The_Cloisters_Playing_Cards_MET_DP354508.jpg",
+   "meaning": {
+    "context": "The crowned king heads the suit of Tethers. Tethers speak to resources, restraint and what keeps you grounded.",
+    "keywordsUp": [
+     "stewardship",
+     "abundance",
+     "dependability"
+    ],
+    "keywordsRev": [
+     "greed",
+     "rigidity",
+     "materialism"
+    ],
+    "upright": "Hold resources as someone trusted with them.",
+    "reversed": "Having more isn't the same as being secure."
+   }
+  }
+ ]
+}
