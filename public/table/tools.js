@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=133';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=134';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -263,6 +263,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 103, depth: 17 },
     thumbUrl: '/cards/decks/kuniyoshi-heroes/back-v1.webp',
     edgeColor: '#5a1d18',
+    shopId: null,
+  },
+  {
+    id: 'hevelius-sky',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Hevelius’s Sky',
+    shortLabel: 'Sky 1690',
+    subtitle: 'Oracle · 1690',
+    dimensionsMm: { width: 105, height: 86, depth: 17 },
+    thumbUrl: '/cards/decks/hevelius-sky/back-v1.webp',
+    edgeColor: '#1c2448',
     shopId: null,
   },
   {

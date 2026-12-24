@@ -62,6 +62,7 @@ export const BLURBS = {
   'blake-job': 'William Blake’s late engravings follow one man through loss, argument and a voice from the whirlwind.',
   'hiroshige-provinces': 'Hiroshige’s famous places, each with the legend, poem or pilgrimage it is known for.',
   'kuniyoshi-heroes': 'Kuniyoshi’s outlaw heroes, each with a nickname, a talent and a turning point.',
+  'hevelius-sky': 'Constellations engraved for Hevelius’s atlas, each with its story.',
   'koson-animals': 'Koson’s animals and birds, each with the story Japan tells about it.',
   'hokusai-fuji': 'Hokusai’s views of Mount Fuji, with people working, traveling and resting beneath it.',
   'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',

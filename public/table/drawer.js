@@ -1,9 +1,9 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=170';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=171';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=20';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=18';
-import { readRecents } from './recents.js?v=18';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=18';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=21';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=19';
+import { readRecents } from './recents.js?v=19';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=19';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
@@ -21,7 +21,7 @@ import { getDiceBoxCanvases } from './wood.js?v=76';
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
 // Decks that are not tarot. Everything else that is a deck files under Tarot; boxes and tile piles are Objects.
-const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'iching', 'urania-mirror', 'blake-job', 'hokusai-fuji', 'koson-animals', 'kuniyoshi-heroes', 'hiroshige-provinces', 'yoshitoshi-ghosts', 'redoute-roses', 'audubon-birds', 'merian-insects', 'dore-comedy', 'mantegna-tarocchi', 'caraglio-gods',
+const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'iching', 'urania-mirror', 'blake-job', 'hokusai-fuji', 'koson-animals', 'hevelius-sky', 'kuniyoshi-heroes', 'hiroshige-provinces', 'yoshitoshi-ghosts', 'redoute-roses', 'audubon-birds', 'merian-insects', 'dore-comedy', 'mantegna-tarocchi', 'caraglio-gods',
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];

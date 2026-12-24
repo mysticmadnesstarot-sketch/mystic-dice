@@ -118,5 +118,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/hiroshige-provinces/cards/hp-01.webp": "/table/previews/hiroshige-provinces/hp-01.8e0b8c8ce8715501.webp",
   "/cards/decks/kuniyoshi-heroes/cards/sk-10.webp": "/table/previews/kuniyoshi-heroes/sk-10.6baeeebe851b81f8.webp",
   "/cards/decks/kuniyoshi-heroes/cards/sk-24.webp": "/table/previews/kuniyoshi-heroes/sk-24.7b180c7986fecd64.webp",
-  "/cards/decks/kuniyoshi-heroes/cards/sk-01.webp": "/table/previews/kuniyoshi-heroes/sk-01.cd79aacb6275e974.webp"
+  "/cards/decks/kuniyoshi-heroes/cards/sk-01.webp": "/table/previews/kuniyoshi-heroes/sk-01.cd79aacb6275e974.webp",
+  "/cards/decks/hevelius-sky/cards/hv-13.webp": "/table/previews/hevelius-sky/hv-13.e06e7042f3177788.webp",
+  "/cards/decks/hevelius-sky/cards/hv-34.webp": "/table/previews/hevelius-sky/hv-34.54ee91cb6f44209a.webp",
+  "/cards/decks/hevelius-sky/cards/hv-01.webp": "/table/previews/hevelius-sky/hv-01.fedf896dc79397b2.webp"
 };

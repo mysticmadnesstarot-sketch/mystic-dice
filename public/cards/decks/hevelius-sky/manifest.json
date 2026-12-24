@@ -1,0 +1,1134 @@
+{
+ "schemaVersion": 1,
+ "id": "hevelius-sky",
+ "name": "Hevelius’s Sky",
+ "subtitle": "Johannes Hevelius · 1690 · 45 cards",
+ "creator": "Johannes Hevelius",
+ "description": "A star oracle from the engraved constellations of Hevelius’s atlas.",
+ "cardCount": 45,
+ "dimensionsMm": {
+  "width": 105,
+  "height": 86,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1c2448",
+ "artworkLicense": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+ "credit": "Johannes Hevelius, constellation plates from Firmamentum Sobiescianum, 1690. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Johannes Hevelius · published 1690",
+  "history": [
+   "Hevelius was a brewer in Gdańsk who built an observatory across his rooftops. His wife Elisabeth observed beside him, and after his death she saw the atlas into print in 1690. Many figures appear mirrored, as if the sky were a globe seen from outside.",
+   "He drew old myths and added new figures of his own to fill the gaps. When used for divination, ask what story you are standing under and where it points."
+  ]
+ },
+ "cards": [
+  {
+   "id": "hv-01",
+   "name": "The Ram",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/hv-01.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_BB_-_Aries.jpg",
+   "meaning": {
+    "context": "Greeks told of a golden-fleeced ram that carried two children from danger. Its fleece became the prize Jason sailed to win.",
+    "keywordsUp": [
+     "rescue",
+     "first move",
+     "courage"
+    ],
+    "keywordsRev": [
+     "rushing off"
+    ],
+    "upright": "Begin. Something needs carrying to safety.",
+    "reversed": "Do not leap before you know who is riding."
+   }
+  },
+  {
+   "id": "hv-02",
+   "name": "The Bull",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/hv-02.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_CC_-_Taurus.jpg",
+   "meaning": {
+    "context": "This is Zeus as a gentle white bull who swam Europa to Crete. The Pleiades on its shoulder are watched by farmers across the world.",
+    "keywordsUp": [
+     "steadiness",
+     "desire",
+     "ground"
+    ],
+    "keywordsRev": [
+     "stubbornness",
+     "possession"
+    ],
+    "upright": "Build slowly on solid ground.",
+    "reversed": "Holding tight may be holding you back."
+   }
+  },
+  {
+   "id": "hv-03",
+   "name": "The Twins",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/hv-03.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_DD_-_Gemini.jpg",
+   "meaning": {
+    "context": "Castor was mortal and Pollux was not. When Castor died, Pollux asked to share his immortality, so the two stay together.",
+    "keywordsUp": [
+     "kinship",
+     "sharing",
+     "two sides"
+    ],
+    "keywordsRev": [
+     "split attention"
+    ],
+    "upright": "Share what you have with your other half.",
+    "reversed": "Two plans are pulling apart. Pick a shared one."
+   }
+  },
+  {
+   "id": "hv-04",
+   "name": "The Crab",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/hv-04.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_EE_-_Cancer.jpg",
+   "meaning": {
+    "context": "The goddess Hera sent this crab to nip Heracles while he fought the Hydra. He crushed it, and she set it among the stars for trying.",
+    "keywordsUp": [
+     "loyalty",
+     "small brave act",
+     "home"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "defensiveness"
+    ],
+    "upright": "A small effort counts, even if it loses.",
+    "reversed": "Let go before the pinch hurts you."
+   }
+  },
+  {
+   "id": "hv-05",
+   "name": "The Lion",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/hv-05.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_FF_-_Leo.jpg",
+   "meaning": {
+    "context": "The Nemean lion had a hide no weapon could pierce. Heracles strangled it and wore the skin as armor.",
+    "keywordsUp": [
+     "strength",
+     "pride",
+     "presence"
+    ],
+    "keywordsRev": [
+     "ego",
+     "a thick skin"
+    ],
+    "upright": "Meet the challenge with your bare self.",
+    "reversed": "Armor is keeping out help too."
+   }
+  },
+  {
+   "id": "hv-06",
+   "name": "The Maiden",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/hv-06.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_GG_-_Virgo.jpg",
+   "meaning": {
+    "context": "Often seen as Astraea, goddess of justice, the last immortal to leave a worsening world. Her bright star Spica is an ear of grain.",
+    "keywordsUp": [
+     "fairness",
+     "harvest",
+     "care"
+    ],
+    "keywordsRev": [
+     "perfectionism",
+     "withdrawal"
+    ],
+    "upright": "Gather what you tended. Judge it fairly.",
+    "reversed": "Do not leave just because it is imperfect."
+   }
+  },
+  {
+   "id": "hv-07",
+   "name": "The Scales",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/hv-07.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_HH_-_Libra.jpg",
+   "meaning": {
+    "context": "The only zodiac sign that is an object. Romans linked it to balance and law; earlier skywatchers saw it as the Scorpion’s claws.",
+    "keywordsUp": [
+     "balance",
+     "weighing",
+     "agreement"
+    ],
+    "keywordsRev": [
+     "indecision",
+     "tilt"
+    ],
+    "upright": "Weigh both pans before you answer.",
+    "reversed": "One side has been getting a free pass."
+   }
+  },
+  {
+   "id": "hv-08",
+   "name": "The Scorpion",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/hv-08.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_II_-_Scorpius.jpg",
+   "meaning": {
+    "context": "In one tale it was sent to humble the hunter Orion. The two were set on opposite sides of the sky, so they are never up together.",
+    "keywordsUp": [
+     "intensity",
+     "truth",
+     "limits"
+    ],
+    "keywordsRev": [
+     "grudge",
+     "sting"
+    ],
+    "upright": "Say the sharp true thing with care.",
+    "reversed": "Some quarrels are best kept a sky apart."
+   }
+  },
+  {
+   "id": "hv-09",
+   "name": "The Archer",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/hv-09.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_KK_-_Sagittarius.jpg",
+   "meaning": {
+    "context": "The drawn bow aims toward the Scorpion’s heart. Behind it lies the center of our galaxy, which Hevelius could not have known.",
+    "keywordsUp": [
+     "aim",
+     "reach",
+     "adventure"
+    ],
+    "keywordsRev": [
+     "scattered aim"
+    ],
+    "upright": "Pick a far target and draw.",
+    "reversed": "Too many arrows leave the quiver at once."
+   }
+  },
+  {
+   "id": "hv-10",
+   "name": "The Sea Goat",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/hv-10.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Capricorn_Hevelius.jpg",
+   "meaning": {
+    "context": "A goat with a fish tail goes back to Mesopotamia, linked to the god of fresh water. Greeks said Pan made the shape escaping a monster.",
+    "keywordsUp": [
+     "adapting",
+     "ambition",
+     "depth"
+    ],
+    "keywordsRev": [
+     "half in",
+     "half out"
+    ],
+    "upright": "Use both sides of your nature to climb.",
+    "reversed": "Choose your footing before you push on."
+   }
+  },
+  {
+   "id": "hv-11",
+   "name": "The Water Bearer",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/hv-11.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_MM_-_Aquarius.jpg",
+   "meaning": {
+    "context": "Often named as Ganymede, a shepherd carried off to pour drinks for the gods. In Babylon the figure was a great god spilling streams.",
+    "keywordsUp": [
+     "giving",
+     "ideas",
+     "flow"
+    ],
+    "keywordsRev": [
+     "pouring till empty"
+    ],
+    "upright": "Share freely. It moves things.",
+    "reversed": "Refill your own jar first."
+   }
+  },
+  {
+   "id": "hv-12",
+   "name": "The Two Fish",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "The Zodiac",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/hv-12.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_NN_-_Pisces.jpg",
+   "meaning": {
+    "context": "Aphrodite and Eros leapt into a river to escape the monster Typhon, as fish. A cord ties them so they will not be parted.",
+    "keywordsUp": [
+     "connection",
+     "compassion",
+     "drift"
+    ],
+    "keywordsRev": [
+     "tangle",
+     "blur"
+    ],
+    "upright": "Stay tied to what you love as you move.",
+    "reversed": "Two fish are swimming opposite ways. Choose."
+   }
+  },
+  {
+   "id": "hv-13",
+   "name": "The Chained Princess",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 1,
+   "shortLabel": "13",
+   "image": "cards/hv-13.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_V_-_Andromeda.jpg",
+   "meaning": {
+    "context": "Andromeda was chained to a rock to pay for her mother’s boast. Perseus freed her, and the family fills this corner of the sky.",
+    "keywordsUp": [
+     "release",
+     "inherited trouble"
+    ],
+    "keywordsRev": [
+     "staying bound"
+    ],
+    "upright": "You did not make this chain. Accept help out of it.",
+    "reversed": "Notice which chain you are still holding."
+   }
+  },
+  {
+   "id": "hv-14",
+   "name": "The Queen",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 2,
+   "shortLabel": "14",
+   "image": "cards/hv-14.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_N_-_Cassiopeia.jpg",
+   "meaning": {
+    "context": "Cassiopeia boasted of beauty beyond the sea nymphs. She circles the pole on her throne, sometimes upside down, as the price.",
+    "keywordsUp": [
+     "confidence",
+     "self worth"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "boasting"
+    ],
+    "upright": "Own your gifts without ranking others.",
+    "reversed": "A boast is about to cost someone else."
+   }
+  },
+  {
+   "id": "hv-15",
+   "name": "The King",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 3,
+   "shortLabel": "15",
+   "image": "cards/hv-15.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cepheus_Hevelius_2.jpg",
+   "meaning": {
+    "context": "Cepheus, king of Ethiopia in Greek myth, faced the choice of offering his daughter to save his land. He is a quiet, faint figure.",
+    "keywordsUp": [
+     "duty",
+     "hard choices"
+    ],
+    "keywordsRev": [
+     "giving in to pressure"
+    ],
+    "upright": "Lead with those you protect in mind.",
+    "reversed": "Do not let someone else pay for peace."
+   }
+  },
+  {
+   "id": "hv-16",
+   "name": "The Hero with the Head",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/hv-16.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Perseus_Hevelius_2.jpg",
+   "meaning": {
+    "context": "Perseus carries the head of Medusa. The star Algol, her eye, dims every few days, and its Arabic name means the demon.",
+    "keywordsUp": [
+     "boldness",
+     "borrowed tools"
+    ],
+    "keywordsRev": [
+     "looking too directly"
+    ],
+    "upright": "Face it indirectly, with good gear.",
+    "reversed": "Do not stare down what you can reflect."
+   }
+  },
+  {
+   "id": "hv-17",
+   "name": "Hercules",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 5,
+   "shortLabel": "17",
+   "image": "cards/hv-17.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hev_11_fig_H_hercules_et_cerberus.jpg",
+   "meaning": {
+    "context": "Once known simply as the Kneeler, this figure became Heracles. Here he grips Cerberus, the guard dog he hauled up from the underworld.",
+    "keywordsUp": [
+     "labor",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "overwork"
+    ],
+    "upright": "Finish the hard task one grip at a time.",
+    "reversed": "Not every labor is yours."
+   }
+  },
+  {
+   "id": "hv-18",
+   "name": "The Hunter",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 6,
+   "shortLabel": "18",
+   "image": "cards/hv-18.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Uranographia_(1687)_-_Orion.jpg",
+   "meaning": {
+    "context": "Orion’s belt is known around the world, as hunters, three kings or a tool. Hevelius gives him shield and club facing the Bull.",
+    "keywordsUp": [
+     "pursuit",
+     "visibility"
+    ],
+    "keywordsRev": [
+     "boasting",
+     "overreach"
+    ],
+    "upright": "Stand tall and be seen.",
+    "reversed": "Orion bragged he could beat any beast. Careful."
+   }
+  },
+  {
+   "id": "hv-19",
+   "name": "The Herdsman",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 7,
+   "shortLabel": "19",
+   "image": "cards/hv-19.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bootes.jpg",
+   "meaning": {
+    "context": "Boötes follows the Great Bear round the pole. His star Arcturus, whose name means bear guard, is among the brightest at night.",
+    "keywordsUp": [
+     "tending",
+     "patience",
+     "watch"
+    ],
+    "keywordsRev": [
+     "driving too hard"
+    ],
+    "upright": "Keep watch and steer gently.",
+    "reversed": "You are chasing what needs guiding."
+   }
+  },
+  {
+   "id": "hv-20",
+   "name": "The Serpent Holder",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 8,
+   "shortLabel": "20",
+   "image": "cards/hv-20.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_P_-_Serpens_et_Serpentarius.jpg",
+   "meaning": {
+    "context": "Linked to Asclepius, the healer said to have learned medicine from a snake. A serpent on a staff still marks healing.",
+    "keywordsUp": [
+     "healing",
+     "knowledge"
+    ],
+    "keywordsRev": [
+     "meddling"
+    ],
+    "upright": "Learn from the thing that frightens you.",
+    "reversed": "Some fixes go a step too far."
+   }
+  },
+  {
+   "id": "hv-21",
+   "name": "The Charioteer",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 9,
+   "shortLabel": "21",
+   "image": "cards/hv-21.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hevelius_Auriga_constellation.jpg",
+   "meaning": {
+    "context": "The driver holds a goat and kids, led by the bright star Capella, meaning little she-goat. An odd load for a racer.",
+    "keywordsUp": [
+     "steering",
+     "care on the move"
+    ],
+    "keywordsRev": [
+     "grip slipping"
+    ],
+    "upright": "Drive, and carry the small ones safely.",
+    "reversed": "Ease the reins before you overturn."
+   }
+  },
+  {
+   "id": "hv-22",
+   "name": "The Centaur",
+   "arcana": "oracle",
+   "suit": "sky",
+   "suitName": "Figures of Myth",
+   "rank": 10,
+   "shortLabel": "22",
+   "image": "cards/hv-22.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Centaurus_hevelius.png",
+   "meaning": {
+    "context": "Identified with a centaur, half horse and half human. It holds Alpha Centauri, the nearest star system to our Sun.",
+    "keywordsUp": [
+     "instinct and learning"
+    ],
+    "keywordsRev": [
+     "wild streak"
+    ],
+    "upright": "Let head and legs work together.",
+    "reversed": "One half is dragging the other."
+   }
+  },
+  {
+   "id": "hv-23",
+   "name": "The Ship Argo",
+   "arcana": "oracle",
+   "suit": "voyage",
+   "suitName": "Waters and Voyages",
+   "rank": 1,
+   "shortLabel": "23",
+   "image": "cards/hv-23.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Argo_Navis_Hevelius.jpg",
+   "meaning": {
+    "context": "Jason’s ship carried heroes after the Golden Fleece. It was so large that astronomers later split it into keel, stern and sails.",
+    "keywordsUp": [
+     "journey",
+     "crew",
+     "quest"
+    ],
+    "keywordsRev": [
+     "too big to steer"
+    ],
+    "upright": "Gather a crew for the long trip.",
+    "reversed": "Break it into parts you can handle."
+   }
+  },
+  {
+   "id": "hv-24",
+   "name": "The River",
+   "arcana": "oracle",
+   "suit": "voyage",
+   "suitName": "Waters and Voyages",
+   "rank": 2,
+   "shortLabel": "24",
+   "image": "cards/hv-24.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_PP_-_Eridanus_Phoenix_et_Toucan.jpg",
+   "meaning": {
+    "context": "Eridanus is a long river of stars, tied to the fall of Phaethon, who lost control of the Sun’s chariot.",
+    "keywordsUp": [
+     "flow",
+     "long course"
+    ],
+    "keywordsRev": [
+     "runaway pace"
+    ],
+    "upright": "Follow the bends. It does lead somewhere.",
+    "reversed": "Hand back the reins before you scorch things."
+   }
+  },
+  {
+   "id": "hv-25",
+   "name": "The Sea Monster",
+   "arcana": "oracle",
+   "suit": "voyage",
+   "suitName": "Waters and Voyages",
+   "rank": 3,
+   "shortLabel": "25",
+   "image": "cards/hv-25.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_OO_-_Cetus.jpg",
+   "meaning": {
+    "context": "Cetus was sent to ravage a coast and was stopped by Perseus. Its star Mira, the wonderful, fades from sight and returns.",
+    "keywordsUp": [
+     "big fear",
+     "cycles"
+    ],
+    "keywordsRev": [
+     "feeding the monster"
+    ],
+    "upright": "What vanished will come round. Be ready.",
+    "reversed": "The dread has grown larger than the thing."
+   }
+  },
+  {
+   "id": "hv-26",
+   "name": "The Water Serpent",
+   "arcana": "oracle",
+   "suit": "voyage",
+   "suitName": "Waters and Voyages",
+   "rank": 4,
+   "shortLabel": "26",
+   "image": "cards/hv-26.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_TT_-_Hydra_et_Robur_Carolinum.jpg",
+   "meaning": {
+    "context": "The largest constellation. Its many-headed namesake grew two heads for each one cut, until the stumps were seared.",
+    "keywordsUp": [
+     "persistence",
+     "long task"
+    ],
+    "keywordsRev": [
+     "problems multiplying"
+    ],
+    "upright": "Deal with the root, not only the heads.",
+    "reversed": "Quick fixes are doubling your work."
+   }
+  },
+  {
+   "id": "hv-27",
+   "name": "Fish and Crane",
+   "arcana": "oracle",
+   "suit": "voyage",
+   "suitName": "Waters and Voyages",
+   "rank": 5,
+   "shortLabel": "27",
+   "image": "cards/hv-27.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_BBB_-_Piscis_Notius_et_Grus.jpg",
+   "meaning": {
+    "context": "The Southern Fish drinks the Water Bearer’s stream. The Crane is newer, drawn from the reports of Dutch sailors in the 1590s.",
+    "keywordsUp": [
+     "old meets new",
+     "receiving"
+    ],
+    "keywordsRev": [
+     "taking it all in"
+    ],
+    "upright": "Drink deep, then lift off.",
+    "reversed": "Notice what you are swallowing whole."
+   }
+  },
+  {
+   "id": "hv-28",
+   "name": "The Swan",
+   "arcana": "oracle",
+   "suit": "wing",
+   "suitName": "Wings and Wyrms",
+   "rank": 1,
+   "shortLabel": "28",
+   "image": "cards/hv-28.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cygnus.jpg",
+   "meaning": {
+    "context": "The Swan flies along the Milky Way. In one Greek tale Zeus took this form; its tail star Deneb is immensely distant.",
+    "keywordsUp": [
+     "grace",
+     "long flight"
+    ],
+    "keywordsRev": [
+     "disguise"
+    ],
+    "upright": "Spread out. You are built for distance.",
+    "reversed": "Be honest about who is inside the feathers."
+   }
+  },
+  {
+   "id": "hv-29",
+   "name": "The Eagle",
+   "arcana": "oracle",
+   "suit": "wing",
+   "suitName": "Wings and Wyrms",
+   "rank": 2,
+   "shortLabel": "29",
+   "image": "cards/hv-29.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_R_-_Aquila_et_Antinous.jpg",
+   "meaning": {
+    "context": "Zeus’s eagle carries Antinous, a youth the Roman emperor Hadrian placed in the sky in mourning. That part has since been dropped.",
+    "keywordsUp": [
+     "lift",
+     "remembrance"
+    ],
+    "keywordsRev": [
+     "being carried off"
+    ],
+    "upright": "Let grief or love lift your view.",
+    "reversed": "Something is sweeping you along."
+   }
+  },
+  {
+   "id": "hv-30",
+   "name": "Crow and Cup",
+   "arcana": "oracle",
+   "suit": "wing",
+   "suitName": "Wings and Wyrms",
+   "rank": 3,
+   "shortLabel": "30",
+   "image": "cards/hv-30.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_WW_-_Crater_et_Corvus.jpg",
+   "meaning": {
+    "context": "Apollo sent a crow for water. It dawdled for figs, blamed a snake, and was punished with endless thirst beside the cup.",
+    "keywordsUp": [
+     "messages",
+     "honesty"
+    ],
+    "keywordsRev": [
+     "excuses",
+     "delay"
+    ],
+    "upright": "Tell it straight, even if you were late.",
+    "reversed": "The excuse is worse than the delay."
+   }
+  },
+  {
+   "id": "hv-31",
+   "name": "Hare and Dove",
+   "arcana": "oracle",
+   "suit": "wing",
+   "suitName": "Wings and Wyrms",
+   "rank": 4,
+   "shortLabel": "31",
+   "image": "cards/hv-31.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_CCC_-_Lepus_et_Columba.jpg",
+   "meaning": {
+    "context": "The Hare crouches under Orion’s feet. The Dove, added by the Dutch mapmaker Plancius, recalls the bird that brought Noah an olive leaf.",
+    "keywordsUp": [
+     "hope",
+     "alertness"
+    ],
+    "keywordsRev": [
+     "hiding",
+     "nerves"
+    ],
+    "upright": "Good news can come to a careful watcher.",
+    "reversed": "You can come out of the grass now."
+   }
+  },
+  {
+   "id": "hv-32",
+   "name": "Arrow, Dolphin, Foal",
+   "arcana": "oracle",
+   "suit": "wing",
+   "suitName": "Wings and Wyrms",
+   "rank": 5,
+   "shortLabel": "32",
+   "image": "cards/hv-32.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_S_-_Sagitta_Delphinus_et_Equuleus.jpg",
+   "meaning": {
+    "context": "Three tiny figures. The dolphin is said to have found the sea god’s bride for him and was thanked with stars.",
+    "keywordsUp": [
+     "small helpers",
+     "matchmaking"
+    ],
+    "keywordsRev": [
+     "overlooked detail"
+    ],
+    "upright": "A small messenger will close the gap.",
+    "reversed": "Do not dismiss it because it is little."
+   }
+  },
+  {
+   "id": "hv-33",
+   "name": "The Winged Horse",
+   "arcana": "oracle",
+   "suit": "wing",
+   "suitName": "Wings and Wyrms",
+   "rank": 6,
+   "shortLabel": "33",
+   "image": "cards/hv-33.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_T_-_Pegasus.jpg",
+   "meaning": {
+    "context": "Pegasus sprang from Medusa when she was slain. A stamp of his hoof opened a spring loved by poets.",
+    "keywordsUp": [
+     "inspiration",
+     "flight"
+    ],
+    "keywordsRev": [
+     "thrown rider"
+    ],
+    "upright": "Ride the idea while it is up.",
+    "reversed": "Pride took a rider too high once."
+   }
+  },
+  {
+   "id": "hv-34",
+   "name": "The Dragon",
+   "arcana": "oracle",
+   "suit": "wing",
+   "suitName": "Wings and Wyrms",
+   "rank": 7,
+   "shortLabel": "34",
+   "image": "cards/hv-34.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Draco_Hevelius.jpg",
+   "meaning": {
+    "context": "Draco winds around the north pole. About five thousand years ago one of its stars, Thuban, was the Pole Star.",
+    "keywordsUp": [
+     "guardianship",
+     "long time"
+    ],
+    "keywordsRev": [
+     "hoarding"
+    ],
+    "upright": "Protect what is at the center.",
+    "reversed": "What you guard may have moved on."
+   }
+  },
+  {
+   "id": "hv-35",
+   "name": "The Great Bear",
+   "arcana": "oracle",
+   "suit": "beast",
+   "suitName": "Beasts",
+   "rank": 1,
+   "shortLabel": "35",
+   "image": "cards/hv-35.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ursa_Major_Hevelius.jpg",
+   "meaning": {
+    "context": "Many peoples on several continents have seen a bear or a wagon here. Seven of its stars make the Big Dipper.",
+    "keywordsUp": [
+     "home sky",
+     "guidance"
+    ],
+    "keywordsRev": [
+     "heaviness"
+    ],
+    "upright": "Use the familiar markers to find your way.",
+    "reversed": "A burden has become your landmark."
+   }
+  },
+  {
+   "id": "hv-36",
+   "name": "The Little Bear",
+   "arcana": "oracle",
+   "suit": "beast",
+   "suitName": "Beasts",
+   "rank": 2,
+   "shortLabel": "36",
+   "image": "cards/hv-36.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ursa_Minor_Hevelius.jpg",
+   "meaning": {
+    "context": "The tip of its tail is Polaris, which sits almost still while the sky turns. Travelers have long steered by it.",
+    "keywordsUp": [
+     "true north",
+     "constancy"
+    ],
+    "keywordsRev": [
+     "fixation"
+    ],
+    "upright": "Return to the one fixed thing.",
+    "reversed": "Check that your north is still true."
+   }
+  },
+  {
+   "id": "hv-37",
+   "name": "The Giraffe",
+   "arcana": "oracle",
+   "suit": "beast",
+   "suitName": "Beasts",
+   "rank": 3,
+   "shortLabel": "37",
+   "image": "cards/hv-37.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_O_-_Camelopardalus.jpg",
+   "meaning": {
+    "context": "A newer figure from about 1612. Its Latin name joins camel and leopard, which is how Europeans once described a giraffe.",
+    "keywordsUp": [
+     "long view",
+     "oddity"
+    ],
+    "keywordsRev": [
+     "awkwardness"
+    ],
+    "upright": "Your strange shape lets you see farther.",
+    "reversed": "Do not fold yourself to look ordinary."
+   }
+  },
+  {
+   "id": "hv-38",
+   "name": "The Unicorn",
+   "arcana": "oracle",
+   "suit": "beast",
+   "suitName": "Beasts",
+   "rank": 4,
+   "shortLabel": "38",
+   "image": "cards/hv-38.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_RR_-_Monoceros.jpg",
+   "meaning": {
+    "context": "Added in the early 1600s in the faint space beside Orion. Few bright stars mark it, yet it holds rich nebulae.",
+    "keywordsUp": [
+     "hidden wonder"
+    ],
+    "keywordsRev": [
+     "chasing fancy"
+    ],
+    "upright": "Look again at the quiet patch.",
+    "reversed": "Do not build on a creature you only imagined."
+   }
+  },
+  {
+   "id": "hv-39",
+   "name": "The Lynx",
+   "arcana": "oracle",
+   "suit": "beast",
+   "suitName": "Beasts",
+   "rank": 5,
+   "shortLabel": "39",
+   "image": "cards/hv-39.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_Y_-_Lynx.jpg",
+   "meaning": {
+    "context": "Hevelius invented this one to fill a gap, and said you would need the eyes of a lynx to see it.",
+    "keywordsUp": [
+     "sharp sight",
+     "subtlety"
+    ],
+    "keywordsRev": [
+     "missing it"
+    ],
+    "upright": "Trust your close attention.",
+    "reversed": "Squinting will not invent what is not there."
+   }
+  },
+  {
+   "id": "hv-40",
+   "name": "The Hunting Dogs",
+   "arcana": "oracle",
+   "suit": "hevel",
+   "suitName": "Small Lights",
+   "rank": 1,
+   "shortLabel": "40",
+   "image": "cards/hv-40.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:CanesVenatici_Hevelius.jpg",
+   "meaning": {
+    "context": "Hevelius set two hounds on the Herdsman’s leash. Their brightest star is called Cor Caroli, the heart of Charles.",
+    "keywordsUp": [
+     "teamwork",
+     "pursuit"
+    ],
+    "keywordsRev": [
+     "straining at the leash"
+    ],
+    "upright": "Run with good companions.",
+    "reversed": "Someone needs to hold the lead."
+   }
+  },
+  {
+   "id": "hv-41",
+   "name": "The Lizard",
+   "arcana": "oracle",
+   "suit": "hevel",
+   "suitName": "Small Lights",
+   "rank": 2,
+   "shortLabel": "41",
+   "image": "cards/hv-41.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Lacerta_Hevelius.jpg",
+   "meaning": {
+    "context": "A small figure Hevelius slipped between older neighbors. It has no myth of its own.",
+    "keywordsUp": [
+     "small niche",
+     "fresh start"
+    ],
+    "keywordsRev": [
+     "feeling unnoticed"
+    ],
+    "upright": "You may write your own story here.",
+    "reversed": "Do not borrow a legend that does not fit."
+   }
+  },
+  {
+   "id": "hv-42",
+   "name": "Sobieski’s Shield",
+   "arcana": "oracle",
+   "suit": "hevel",
+   "suitName": "Small Lights",
+   "rank": 3,
+   "shortLabel": "42",
+   "image": "cards/hv-42.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Scutum_Hevelius.jpg",
+   "meaning": {
+    "context": "Hevelius honored King Jan III Sobieski, who turned back the siege of Vienna in 1683 and had helped him after a terrible fire.",
+    "keywordsUp": [
+     "gratitude",
+     "protection"
+    ],
+    "keywordsRev": [
+     "flattery",
+     "debt"
+    ],
+    "upright": "Thank your backer openly.",
+    "reversed": "Check what a favor expects of you."
+   }
+  },
+  {
+   "id": "hv-43",
+   "name": "The Southern Crown",
+   "arcana": "oracle",
+   "suit": "hevel",
+   "suitName": "Small Lights",
+   "rank": 4,
+   "shortLabel": "43",
+   "image": "cards/hv-43.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_AAA_-_Corona_Australis.jpg",
+   "meaning": {
+    "context": "A faint arc of stars at the Archer’s feet, sometimes told as a wreath. Its northern twin belongs to Ariadne.",
+    "keywordsUp": [
+     "quiet honor"
+    ],
+    "keywordsRev": [
+     "wanting applause"
+    ],
+    "upright": "A modest laurel is still earned.",
+    "reversed": "The prize may not be the point."
+   }
+  },
+  {
+   "id": "hv-44",
+   "name": "Altar and Peacock",
+   "arcana": "oracle",
+   "suit": "hevel",
+   "suitName": "Small Lights",
+   "rank": 5,
+   "shortLabel": "44",
+   "image": "cards/hv-44.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_ZZ_-_Ara_Triang_Austr_et_Pavo.jpg",
+   "meaning": {
+    "context": "The Altar is ancient, where the gods swore before their war with the Titans. The Peacock is a newcomer from southern voyages.",
+    "keywordsUp": [
+     "vow",
+     "display"
+    ],
+    "keywordsRev": [
+     "empty show"
+    ],
+    "upright": "Make the promise, then let it show.",
+    "reversed": "Feathers are standing in for the vow."
+   }
+  },
+  {
+   "id": "hv-45",
+   "name": "The Triangles",
+   "arcana": "oracle",
+   "suit": "hevel",
+   "suitName": "Small Lights",
+   "rank": 6,
+   "shortLabel": "45",
+   "image": "cards/hv-45.webp",
+   "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_AA_-_Triangulum_Majus_Minus_et_Musca.jpg",
+   "meaning": {
+    "context": "Greeks saw the letter Delta, or the island of Sicily. Hevelius added a second, smaller triangle and a fly lands nearby.",
+    "keywordsUp": [
+     "structure",
+     "three points"
+    ],
+    "keywordsRev": [
+     "a third wheel"
+    ],
+    "upright": "Three supports will hold it.",
+    "reversed": "One corner is carrying too much."
+   }
+  }
+ ]
+}

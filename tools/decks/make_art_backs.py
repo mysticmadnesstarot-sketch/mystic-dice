@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
+BACKS = {'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -284,6 +284,22 @@ def ghosts():
     return card(500, 740, ground, s, paper, over=over)
 
 
+def star_wheel():
+    """A star wheel with matching halves: rings, spokes and scattered stars."""
+    ground, deep, gold, paper = '#1c2448', '#10162f', '#d2b36a', '#efe6cc'
+    s = ''
+    for x, y, r in ((60, 60, 7), (130, 130, 4), (72, 190, 3), (190, 62, 4), (110, 300, 5)):
+        for px, py in ((x, y), (500 - x, y), (x, 408 - y), (500 - x, 408 - y)):
+            s += C(px, py, r, paper, 0, paper)
+    for i in range(16):
+        a = i * math.pi / 8
+        s += L(f'M250 204 L{250 + 150 * math.sin(a):.1f} {204 - 150 * math.cos(a):.1f}', gold, 1.5)
+    over = C(250, 204, 150, 'none', 4, gold) + C(250, 204, 112, 'none', 2, gold) + C(250, 204, 46, deep, 4, gold)
+    star = ' '.join(f'{"M" if i == 0 else "L"}{250 + (40 if i % 2 == 0 else 14) * math.sin(i*math.pi/8):.1f} {204 - (40 if i % 2 == 0 else 14) * math.cos(i*math.pi/8):.1f}' for i in range(16)) + ' Z'
+    over += P(star, paper, 2, gold)
+    return card(500, 408, ground, s, gold, over=over)
+
+
 def heroes():
     """Two crossed spears with red tassels around a star medallion, on wave scales."""
     ground, deep, gold, paper, red = '#5a1d18', '#3d120f', '#d2a857', '#efe2c4', '#b83a2a'
@@ -461,7 +477,7 @@ def biscia():
 
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
+    jobs = [('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

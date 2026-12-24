@@ -257,6 +257,18 @@ export const DECK_CATALOG = [
     edgeColor: '#5a1d18',
   },
   {
+    id: 'hevelius-sky',
+    label: 'Hevelius’s Sky',
+    shortLabel: 'Sky 1690',
+    subtitle: 'Johannes Hevelius · 1690 · 45 plates · oracle',
+    fullName: 'Hevelius’s Sky (Johannes Hevelius)',
+    manifestUrl: `${DECKS_ROOT}hevelius-sky/manifest.json`,
+    baseUrl: `${DECKS_ROOT}hevelius-sky/`,
+    thumbUrl: `${DECKS_ROOT}hevelius-sky/back-v1.webp`,
+    aspect: 500 / 408,
+    edgeColor: '#1c2448',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

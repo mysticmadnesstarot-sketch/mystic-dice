@@ -33,6 +33,15 @@ DECKS = {
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
+    'hevelius-sky': dict(
+        name='Hevelius’s Sky', subtitle='Johannes Hevelius · 1690', creator='Johannes Hevelius',
+        description='A star oracle from the engraved constellations of Hevelius’s atlas.', size=(500, 408), mm=(105, 86), edge='#1c2448',
+        suits={'zodiac': 'The Zodiac', 'sky': 'Figures of Myth', 'voyage': 'Waters and Voyages', 'wing': 'Wings and Wyrms', 'beast': 'Beasts', 'hevel': 'Small Lights'},
+        rights='Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.',
+        credit='Johannes Hevelius, constellation plates from Firmamentum Sobiescianum, 1690. Public domain, via Wikimedia Commons.',
+        byline='Johannes Hevelius · published 1690',
+        history=['Hevelius was a brewer in Gdańsk who built an observatory across his rooftops. His wife Elisabeth observed beside him, and after his death she saw the atlas into print in 1690. Many figures appear mirrored, as if the sky were a globe seen from outside.',
+                 'He drew old myths and added new figures of his own to fill the gaps. When used for divination, ask what story you are standing under and where it points.']),
     'kuniyoshi-heroes': dict(
         name='Heroes of the Water Margin', subtitle='Kuniyoshi · from about 1827', creator='Utagawa Kuniyoshi',
         description='An oracle of courage, wits and loyalty from Kuniyoshi’s outlaw heroes.', size=(500, 737), mm=(70, 103), edge='#5a1d18',

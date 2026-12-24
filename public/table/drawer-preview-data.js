@@ -336,6 +336,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/kuniyoshi-heroes/cards/sk-24.webp"
     ]
   },
+  "hevelius-sky": {
+    "label": "Hevelius’s Sky · 1690",
+    "aspect": 1.2255,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/hevelius-sky/cards/hv-01.webp",
+      "/cards/decks/hevelius-sky/cards/hv-05.webp",
+      "/cards/decks/hevelius-sky/cards/hv-13.webp",
+      "/cards/decks/hevelius-sky/cards/hv-20.webp",
+      "/cards/decks/hevelius-sky/cards/hv-34.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,
