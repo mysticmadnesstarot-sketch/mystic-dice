@@ -33,6 +33,15 @@ DECKS = {
         byline='Tsukioka Yoshitoshi · 1889–1892',
         history=['New Forms of Thirty-Six Ghosts was Yoshitoshi’s last great series, published from 1889 and completed around his death in 1892. It draws on ghost stories, legends and theatre.',
                  'When used for divination, each story hands you a charged moment: a visitor, a warning, a debt still unsettled. Our readings follow what the print shows and ask what is haunting your question, and what it wants from you.']),
+    'kuniyoshi-heroes': dict(
+        name='Heroes of the Water Margin', subtitle='Kuniyoshi · from about 1827', creator='Utagawa Kuniyoshi',
+        description='An oracle of courage, wits and loyalty from Kuniyoshi’s outlaw heroes.', size=(500, 737), mm=(70, 103), edge='#5a1d18',
+        suits={'champion': 'Champions', 'wit': 'Wits and Arts', 'water': 'The Waters', 'wild': 'Wild Hearts', 'loyal': 'Loyalty'},
+        rights='Public domain woodblock print by Utagawa Kuniyoshi (died 1861); reproduction via Wikimedia Commons.',
+        credit='Utagawa Kuniyoshi, prints of heroes of the Suikoden, from about 1827. Public domain, via Wikimedia Commons.',
+        byline='Utagawa Kuniyoshi · from about 1827',
+        history=['The Water Margin is a great Chinese novel about 108 outlaws who gather in a marsh to defy corrupt officials. It was hugely popular in Japan, where it is called the Suikoden. Kuniyoshi’s heroes, begun about 1827, made his name and fed an Edo craze for pictorial tattoos.',
+                 'Every hero has a nickname, a talent and a turning point. When used for divination, ask which of them you are being right now, and which one you need beside you.']),
     'hiroshige-provinces': dict(
         name='Famous Places', subtitle='Hiroshige · 1853–1856', creator='Utagawa Hiroshige',
         description='An oracle of journeys and places from Hiroshige’s views of Japan’s old provinces.', size=(500, 750), mm=(70, 105), edge='#244a6b',

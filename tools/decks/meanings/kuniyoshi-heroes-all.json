@@ -1,0 +1,822 @@
+[
+ {
+  "id": "sk-01",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 84).jpg",
+  "suit": "champion",
+  "name": "Wu Song and the Tiger",
+  "meaning": {
+   "context": "Warned of a tiger, Wu Song drank heavily and crossed the ridge anyway, then killed it bare-handed. The scene is one of the best loved in Chinese storytelling.",
+   "keywordsUp": [
+    "courage",
+    "raw strength",
+    "meeting it head on"
+   ],
+   "keywordsRev": [
+    "bravado",
+    "needless risk"
+   ],
+   "upright": "You are stronger than this fright. Stand your ground.",
+   "reversed": "Heed the warning sign before proving yourself."
+  }
+ },
+ {
+  "id": "sk-02",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 20).jpg",
+  "suit": "champion",
+  "name": "Lin Chong, Panther Head",
+  "meaning": {
+   "context": "A drill instructor to the imperial guard, Lin Chong endured insult after insult from a corrupt marshal who framed him. Only when they tried to kill him did he finally turn outlaw.",
+   "keywordsUp": [
+    "patience",
+    "skill",
+    "the last straw"
+   ],
+   "keywordsRev": [
+    "bottled anger",
+    "enduring too much"
+   ],
+   "upright": "You have been fair long enough. Act on what you know.",
+   "reversed": "Swallowing it is costing you. Say it sooner."
+  }
+ },
+ {
+  "id": "sk-03",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 10).jpg",
+  "suit": "champion",
+  "name": "The Jade Unicorn",
+  "meaning": {
+   "context": "Lu Junyi was a rich man of Beijing and a matchless staff fighter. The outlaws tricked him with a riddling poem, and after losing everything he became their second in command.",
+   "keywordsUp": [
+    "mastery",
+    "stature",
+    "a changed life"
+   ],
+   "keywordsRev": [
+    "complacency",
+    "being lured"
+   ],
+   "upright": "A larger role is calling, even if it upends your comfort.",
+   "reversed": "Read the fine print of a flattering invitation."
+  }
+ },
+ {
+  "id": "sk-04",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 關勝 2.jpg",
+  "suit": "champion",
+  "name": "The Great Blade",
+  "meaning": {
+   "context": "Guan Sheng descends from Guan Yu, the general honored in China as a god of loyalty. He carries the same great curved blade and is judged by that name.",
+   "keywordsUp": [
+    "heritage",
+    "integrity",
+    "leadership"
+   ],
+   "keywordsRev": [
+    "living on a name",
+    "rigidity"
+   ],
+   "upright": "Carry what you inherited, and earn it again.",
+   "reversed": "Your ancestor’s way may not fit this fight."
+  }
+ },
+ {
+  "id": "sk-05",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 11).jpg",
+  "suit": "champion",
+  "name": "The Vanguard",
+  "meaning": {
+   "context": "Suo Chao was called the Urgent Vanguard because he always charged first. The outlaws caught him by letting him rush straight into a pit hidden in the snow.",
+   "keywordsUp": [
+    "initiative",
+    "speed",
+    "fire"
+   ],
+   "keywordsRev": [
+    "haste",
+    "the hidden pit"
+   ],
+   "upright": "Go first. Your energy moves others.",
+   "reversed": "Look at the ground before you charge it."
+  }
+ },
+ {
+  "id": "sk-06",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 1).jpg",
+  "suit": "champion",
+  "name": "The Featherless Arrow",
+  "meaning": {
+   "context": "Zhang Qing fought with stones drawn from a pouch and struck fifteen Liangshan heroes one after another. His arrows needed no feathers.",
+   "keywordsUp": [
+    "aim",
+    "surprise",
+    "a simple tool"
+   ],
+   "keywordsRev": [
+    "cheap shots",
+    "overconfidence"
+   ],
+   "upright": "Use the humble thing you are very good at.",
+   "reversed": "One clever trick will not work forever."
+  }
+ },
+ {
+  "id": "sk-07",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 31).jpg",
+  "suit": "champion",
+  "name": "The Golden Lance",
+  "meaning": {
+   "context": "Xu Ning alone knew the hooked lance that could topple armored horsemen chained together. To recruit him, the outlaws stole his family’s precious armor so he would follow it.",
+   "keywordsUp": [
+    "specialist skill",
+    "needed now"
+   ],
+   "keywordsRev": [
+    "being manipulated",
+    "attachment"
+   ],
+   "upright": "Your rare knowledge is exactly the answer. Teach it.",
+   "reversed": "Someone knows what you cannot bear to lose."
+  }
+ },
+ {
+  "id": "sk-08",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 扈三娘 2.jpg",
+  "suit": "champion",
+  "name": "Ten Feet of Blue",
+  "meaning": {
+   "context": "Hu Sanniang rides with two sabres and a lasso that plucks riders from their saddles. She is one of only three women among the hundred and eight.",
+   "keywordsUp": [
+    "fierceness",
+    "grace",
+    "capture"
+   ],
+   "keywordsRev": [
+    "being claimed",
+    "held back"
+   ],
+   "upright": "Ride in. You can take what you are after cleanly.",
+   "reversed": "Others are deciding your side for you. Speak."
+  }
+ },
+ {
+  "id": "sk-09",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 4).jpg",
+  "suit": "champion",
+  "name": "The Eye of Heaven",
+  "meaning": {
+   "context": "Peng Qi served the emperor’s army until the outlaws captured him. Treated with honor, he changed sides and stayed.",
+   "keywordsUp": [
+    "perspective",
+    "turning point",
+    "respect"
+   ],
+   "keywordsRev": [
+    "divided loyalty"
+   ],
+   "upright": "A former rival can become an ally. Let it happen.",
+   "reversed": "Be sure where you stand before the next fight."
+  }
+ },
+ {
+  "id": "sk-10",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 5).jpg",
+  "suit": "champion",
+  "name": "The Flying Great Sage",
+  "meaning": {
+   "context": "Li Gun fought behind a great shield and could hurl javelins from it. He and his partner Xiang Chong made a formidable pair.",
+   "keywordsUp": [
+    "cover",
+    "partnership",
+    "reach"
+   ],
+   "keywordsRev": [
+    "hiding behind defenses"
+   ],
+   "upright": "Protect yourself and you can still strike.",
+   "reversed": "The shield is heavy. Set it down among friends."
+  }
+ },
+ {
+  "id": "sk-11",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 39).jpg",
+  "suit": "wit",
+  "name": "The Strategist",
+  "meaning": {
+   "context": "Zhu Wu, the Resourceful Strategist, began as chief of a bandit fort on Mount Shaohua. He wins by formations and patience more than by his own blade.",
+   "keywordsUp": [
+    "planning",
+    "foresight",
+    "counsel"
+   ],
+   "keywordsRev": [
+    "overthinking",
+    "armchair command"
+   ],
+   "upright": "Map it before you move. The pattern is visible.",
+   "reversed": "A perfect plan is waiting on an actual step."
+  }
+ },
+ {
+  "id": "sk-12",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 43).jpg",
+  "suit": "wit",
+  "name": "Dragon in the Clouds",
+  "meaning": {
+   "context": "Gongsun Sheng is a Daoist priest who can call wind and rain. He joins the outlaws, then leaves again to care for his mother and teacher.",
+   "keywordsUp": [
+    "mystery",
+    "spiritual skill",
+    "timing"
+   ],
+   "keywordsRev": [
+    "withdrawal",
+    "showy power"
+   ],
+   "upright": "Call on what you have quietly practiced.",
+   "reversed": "Power without grounding drifts off into cloud."
+  }
+ },
+ {
+  "id": "sk-13",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 19).jpg",
+  "suit": "wit",
+  "name": "The Divine Physician",
+  "meaning": {
+   "context": "When their leader Song Jiang lay dying of an abscess, the outlaws went to great lengths to fetch An Daoquan. His skill was worth more to them than another sword.",
+   "keywordsUp": [
+    "healing",
+    "expertise",
+    "care"
+   ],
+   "keywordsRev": [
+    "delaying help",
+    "depending on one person"
+   ],
+   "upright": "Get the right help. This can be mended.",
+   "reversed": "Do not wait until it is urgent to call."
+  }
+ },
+ {
+  "id": "sk-14",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 55).jpg",
+  "suit": "wit",
+  "name": "The Coin-Spotted Leopard",
+  "meaning": {
+   "context": "Tang Long was a blacksmith from a family of armorers. He forged the hooked lances and knew just how to draw their master to the camp.",
+   "keywordsUp": [
+    "craft",
+    "preparation",
+    "making tools"
+   ],
+   "keywordsRev": [
+    "stubborn repetition"
+   ],
+   "upright": "Forge the tool first and the job gets easy.",
+   "reversed": "You are hammering at something already cold."
+  }
+ },
+ {
+  "id": "sk-15",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 44).jpg",
+  "suit": "wit",
+  "name": "The Signal Arrow",
+  "meaning": {
+   "context": "Zhu Gui kept a lakeside tavern that was secretly the stronghold’s lookout. To summon a boat for a newcomer he shot a whistling arrow across the reeds.",
+   "keywordsUp": [
+    "messages",
+    "watching",
+    "gateways"
+   ],
+   "keywordsRev": [
+    "gossip",
+    "suspicion"
+   ],
+   "upright": "Send the signal. Someone is waiting to ferry you.",
+   "reversed": "Watch what you say over a friendly drink."
+  }
+ },
+ {
+  "id": "sk-16",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 16).jpg",
+  "suit": "wit",
+  "name": "The Knife-Wielding Devil",
+  "meaning": {
+   "context": "Cao Zheng was a butcher and a student of Lin Chong. His cunning, more than his cleaver, helped two heroes seize a mountain stronghold.",
+   "keywordsUp": [
+    "everyday skill",
+    "clever ruse"
+   ],
+   "keywordsRev": [
+    "rough methods"
+   ],
+   "upright": "Your trade has taught you more than you think.",
+   "reversed": "Cut carefully. Not everything comes apart cleanly."
+  }
+ },
+ {
+  "id": "sk-17",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 石勇.jpg",
+  "suit": "wit",
+  "name": "The Stone General",
+  "meaning": {
+   "context": "Shi Yong was a gambler on the run who carried a letter to Song Jiang. That one errand brought news of home at a turning point in the story.",
+   "keywordsUp": [
+    "delivery",
+    "chance meetings"
+   ],
+   "keywordsRev": [
+    "bad news",
+    "stubbornness"
+   ],
+   "upright": "Carry the message. A small errand can change a path.",
+   "reversed": "Check the whole letter before acting on it."
+  }
+ },
+ {
+  "id": "sk-18",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 51).jpg",
+  "suit": "wit",
+  "name": "The Hairy Star",
+  "meaning": {
+   "context": "Kong Ming and his brother Kong Liang were hot-headed sons of a country landowner who took lessons from Song Jiang. Teaching gave them direction.",
+   "keywordsUp": [
+    "learning",
+    "mentorship"
+   ],
+   "keywordsRev": [
+    "quick temper"
+   ],
+   "upright": "Take the lesson. A good teacher steadies your swing.",
+   "reversed": "Pride is getting ahead of practice."
+  }
+ },
+ {
+  "id": "sk-19",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 47).jpg",
+  "suit": "water",
+  "name": "White Streak in the Waves",
+  "meaning": {
+   "context": "Zhang Shun could stay under water for days, the storytellers said. He died storming a water gate at Hangzhou, the scene that made this print famous.",
+   "keywordsUp": [
+    "fluency",
+    "daring",
+    "deep feeling"
+   ],
+   "keywordsRev": [
+    "one dive too many"
+   ],
+   "upright": "You are in your element. Go deep.",
+   "reversed": "Know which gate is not worth your life."
+  }
+ },
+ {
+  "id": "sk-20",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 15).jpg",
+  "suit": "water",
+  "name": "The Boat Flame",
+  "meaning": {
+   "context": "Zhang Heng ran a ferry with a nasty habit of robbing passengers midstream before he joined the heroes. He is Zhang Shun’s elder brother.",
+   "keywordsUp": [
+    "passage",
+    "reinvention",
+    "kinship"
+   ],
+   "keywordsRev": [
+    "hidden costs",
+    "midstream trouble"
+   ],
+   "upright": "You can put old habits ashore and ferry honestly.",
+   "reversed": "Agree on the fare before leaving the bank."
+  }
+ },
+ {
+  "id": "sk-21",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 27).jpg",
+  "suit": "water",
+  "name": "The River Dragon",
+  "meaning": {
+   "context": "Li Jun led the outlaws’ water forces. At the end he slipped away from rewards and court politics and, the novel says, became a king in Siam.",
+   "keywordsUp": [
+    "knowing when to leave",
+    "self rule"
+   ],
+   "keywordsRev": [
+    "drifting",
+    "evasion"
+   ],
+   "upright": "Sail toward your own shore while the wind holds.",
+   "reversed": "Leaving is not the only way to be free."
+  }
+ },
+ {
+  "id": "sk-22",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 30).jpg",
+  "suit": "water",
+  "name": "Elder of the Ruans",
+  "meaning": {
+   "context": "Ruan Xiaoer was the eldest of three fisher brothers squeezed by taxes. They joined a famous raid on a convoy of birthday treasure meant for a corrupt minister.",
+   "keywordsUp": [
+    "responsibility",
+    "family",
+    "resistance"
+   ],
+   "keywordsRev": [
+    "recklessness from hardship"
+   ],
+   "upright": "Stand with your own people against an unfair weight.",
+   "reversed": "Desperation makes a poor navigator."
+  }
+ },
+ {
+  "id": "sk-23",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 阮小五 3.jpg",
+  "suit": "water",
+  "name": "Short-Lived Second Son",
+  "meaning": {
+   "context": "Ruan Xiaowu, the middle brother, was a fisherman and a gambler with a leopard tattoo. His fierce nickname dared fate to try him.",
+   "keywordsUp": [
+    "nerve",
+    "luck",
+    "boldness"
+   ],
+   "keywordsRev": [
+    "gambling what you need"
+   ],
+   "upright": "Take the calculated chance.",
+   "reversed": "Do not stake the boat."
+  }
+ },
+ {
+  "id": "sk-24",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 阮小七.jpg",
+  "suit": "water",
+  "name": "The Living King of Hell",
+  "meaning": {
+   "context": "Ruan Xiaoqi, the youngest, is the wildest and most cheerful. After a later victory he tried on an emperor’s robes for a joke, and it cost him his post.",
+   "keywordsUp": [
+    "spirit",
+    "mischief",
+    "honesty"
+   ],
+   "keywordsRev": [
+    "a joke that goes too far"
+   ],
+   "upright": "Be your unvarnished self. It is refreshing.",
+   "reversed": "Play carries a price in some rooms."
+  }
+ },
+ {
+  "id": "sk-25",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 40).jpg",
+  "suit": "wild",
+  "name": "The Flowery Monk",
+  "meaning": {
+   "context": "Lu Zhishen killed a bully to protect a young woman, then hid by becoming a monk. He drank, brawled and once uprooted a willow tree.",
+   "keywordsUp": [
+    "big heart",
+    "protection",
+    "unruliness"
+   ],
+   "keywordsRev": [
+    "excess",
+    "temper"
+   ],
+   "upright": "Defend who needs it, with your whole strength.",
+   "reversed": "Kindness delivered like a landslide still crushes."
+  }
+ },
+ {
+  "id": "sk-26",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 12).jpg",
+  "suit": "wild",
+  "name": "The Red-Haired Devil",
+  "meaning": {
+   "context": "Liu Tang arrived with news of a treasure convoy, and that tip set the great heist in motion. A red birthmark gave him his name.",
+   "keywordsUp": [
+    "opportunity",
+    "a bold tip"
+   ],
+   "keywordsRev": [
+    "rash schemes"
+   ],
+   "upright": "A lead has arrived. Weigh it, then move.",
+   "reversed": "Not every rumor of treasure is a gift."
+  }
+ },
+ {
+  "id": "sk-27",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 25).jpg",
+  "suit": "wild",
+  "name": "The Demon King",
+  "meaning": {
+   "context": "Fan Rui led a mountain band by sorcery until Gongsun Sheng outmatched him. He then became the Daoist’s student.",
+   "keywordsUp": [
+    "raw talent",
+    "learning",
+    "humility"
+   ],
+   "keywordsRev": [
+    "chaos",
+    "showing off"
+   ],
+   "upright": "Meeting someone better is the start of real skill.",
+   "reversed": "Stirring up a storm is not the same as steering it."
+  }
+ },
+ {
+  "id": "sk-28",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 34).jpg",
+  "suit": "wild",
+  "name": "The Golden-Haired Dog",
+  "meaning": {
+   "context": "Duan Jingzhu stole a superb horse in the north as a gift for the outlaws, only to have it seized on the way. The loss started a war.",
+   "keywordsUp": [
+    "daring",
+    "offering",
+    "pursuit"
+   ],
+   "keywordsRev": [
+    "trouble that follows a prize"
+   ],
+   "upright": "Go after it, and guard it on the way home.",
+   "reversed": "A stolen shine brings others after it."
+  }
+ },
+ {
+  "id": "sk-29",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 37).jpg",
+  "suit": "wild",
+  "name": "The Gardener",
+  "meaning": {
+   "context": "Zhang Qing, once a vegetable grower, ran a wayside tavern with his wife Sun Erniang that travelers had good reason to fear. They became loyal friends of Wu Song.",
+   "keywordsUp": [
+    "partnership",
+    "second impressions"
+   ],
+   "keywordsRev": [
+    "hidden danger",
+    "poor hospitality"
+   ],
+   "upright": "Look past the signboard. An ally may be inside.",
+   "reversed": "Be careful what you accept from strangers."
+  }
+ },
+ {
+  "id": "sk-30",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 32).jpg",
+  "suit": "wild",
+  "name": "Arrow-Struck Tiger",
+  "meaning": {
+   "context": "Ding Desun was a lieutenant of the stone thrower Zhang Qing, scarred from old wounds. In the novel it is a snake, not a soldier, that finally fells him.",
+   "keywordsUp": [
+    "endurance",
+    "watchfulness"
+   ],
+   "keywordsRev": [
+    "the unexpected bite"
+   ],
+   "upright": "You have come through worse. Stay alert.",
+   "reversed": "Guard the small gap while you watch the big foe."
+  }
+ },
+ {
+  "id": "sk-31",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 53).jpg",
+  "suit": "wild",
+  "name": "Touches the Sky",
+  "meaning": {
+   "context": "Du Qian, named for his great height, was among the first chiefs of the marsh stronghold. As greater heroes arrived he gracefully took a lower seat.",
+   "keywordsUp": [
+    "founding",
+    "humility",
+    "reach"
+   ],
+   "keywordsRev": [
+    "being overshadowed"
+   ],
+   "upright": "Make room for talent. You built the hall.",
+   "reversed": "Do not shrink yourself past what is fair."
+  }
+ },
+ {
+  "id": "sk-32",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 38).jpg",
+  "suit": "wild",
+  "name": "Guardian in the Clouds",
+  "meaning": {
+   "context": "Song Wan was another of the marsh’s first chiefs, holding it before it became famous. His nickname likens him to a towering temple guardian.",
+   "keywordsUp": [
+    "steadfastness",
+    "early work"
+   ],
+   "keywordsRev": [
+    "dated ways"
+   ],
+   "upright": "Early, unglamorous work holds everything up.",
+   "reversed": "The place has grown. Grow with it."
+  }
+ },
+ {
+  "id": "sk-33",
+  "title": "File:Kinhyōshi yōrin, hero of the Suikoden LCCN2002700096.jpg",
+  "suit": "wild",
+  "name": "The Spotted Leopard",
+  "meaning": {
+   "context": "Yang Lin was a wanderer of the roads who chanced to meet the swift messenger Dai Zong. That meeting brought him into the band.",
+   "keywordsUp": [
+    "chance",
+    "travel",
+    "openness"
+   ],
+   "keywordsRev": [
+    "drifting without aim"
+   ],
+   "upright": "The stranger on the road may be your way in.",
+   "reversed": "Wandering is not the same as looking."
+  }
+ },
+ {
+  "id": "sk-34",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 楊春.jpg",
+  "suit": "wild",
+  "name": "The White Flower Snake",
+  "meaning": {
+   "context": "Yang Chun was one of three chiefs on Mount Shaohua, alongside the strategist Zhu Wu. They chose loyalty to one another over safety.",
+   "keywordsUp": [
+    "trio",
+    "quiet strength"
+   ],
+   "keywordsRev": [
+    "coiled suspicion"
+   ],
+   "upright": "Stick with your small circle. It is sturdy.",
+   "reversed": "Do not strike at a friend out of nerves."
+  }
+ },
+ {
+  "id": "sk-35",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 石秀 2.jpg",
+  "suit": "loyal",
+  "name": "The Daredevil Third",
+  "meaning": {
+   "context": "Shi Xiu, a wandering firewood seller, once leapt alone from an upper window into an execution ground to save Lu Junyi. He was badly outnumbered.",
+   "keywordsUp": [
+    "loyalty",
+    "decisive rescue"
+   ],
+   "keywordsRev": [
+    "foolhardy sacrifice"
+   ],
+   "upright": "Show up for your friend, now.",
+   "reversed": "Get help before you jump."
+  }
+ },
+ {
+  "id": "sk-36",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 楊雄 2.jpg",
+  "suit": "loyal",
+  "name": "The Sick Guan Suo",
+  "meaning": {
+   "context": "Yang Xiong worked as a jailer and executioner until a street fight gave him a sworn brother in Shi Xiu, who stepped in to help. His nickname refers to his sallow face.",
+   "keywordsUp": [
+    "sworn friendship",
+    "backing"
+   ],
+   "keywordsRev": [
+    "doubting a true friend"
+   ],
+   "upright": "Let someone stand beside you.",
+   "reversed": "Jealous talk is testing a good bond."
+  }
+ },
+ {
+  "id": "sk-37",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 8).jpg",
+  "suit": "loyal",
+  "name": "Lightning Wang",
+  "meaning": {
+   "context": "Wang Dingliu was so quick on foot and in water that he was compared to a flash of lightning. A tavern keeper’s son, he helped bring the physician through.",
+   "keywordsUp": [
+    "speed",
+    "help from the sidelines"
+   ],
+   "keywordsRev": [
+    "scattered haste"
+   ],
+   "upright": "Quick, humble help makes the difference.",
+   "reversed": "Slow down enough to know where you are running."
+  }
+ },
+ {
+  "id": "sk-38",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 杜興.jpg",
+  "suit": "loyal",
+  "name": "Devil Face",
+  "meaning": {
+   "context": "Du Xing was frightening to look at and entirely dependable as a steward. He went to great trouble to rescue others on behalf of a man who had once saved him.",
+   "keywordsUp": [
+    "gratitude",
+    "trust",
+    "management"
+   ],
+   "keywordsRev": [
+    "judging by looks"
+   ],
+   "upright": "Repay a kindness. Reliability is its own beauty.",
+   "reversed": "First impressions are misleading you."
+  }
+ },
+ {
+  "id": "sk-39",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 宣贊 2.jpg",
+  "suit": "loyal",
+  "name": "The Ugly Consort",
+  "meaning": {
+   "context": "Xuan Zan won a royal marriage through his archery, then was mocked for his face. It was he who spoke up to recommend Guan Sheng to command.",
+   "keywordsUp": [
+    "merit",
+    "speaking for others"
+   ],
+   "keywordsRev": [
+    "shame",
+    "slights"
+   ],
+   "upright": "Put forward the person who deserves it.",
+   "reversed": "Another’s scorn is not your measure."
+  }
+ },
+ {
+  "id": "sk-40",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 28).jpg",
+  "suit": "loyal",
+  "name": "The Tangled Halberds",
+  "meaning": {
+   "context": "Guo Sheng first met his rival Lu Fang in a duel where their halberd tassels knotted together. An archer shot the knot apart, and both joined the band.",
+   "keywordsUp": [
+    "rivalry into fellowship"
+   ],
+   "keywordsRev": [
+    "deadlock"
+   ],
+   "upright": "A stalemate can be cut. You may end up friends.",
+   "reversed": "Pulling harder only tightens the knot."
+  }
+ },
+ {
+  "id": "sk-41",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 14).jpg",
+  "suit": "loyal",
+  "name": "Friend of the Great Blade",
+  "meaning": {
+   "context": "Hao Siwen was the sworn friend of Guan Sheng, whom he followed into service and then into the outlaws. His mother was said to have dreamed of a star beast before his birth.",
+   "keywordsUp": [
+    "faithful company",
+    "destiny"
+   ],
+   "keywordsRev": [
+    "following without choosing"
+   ],
+   "upright": "Walk beside someone worth following.",
+   "reversed": "Ask whether this is your road too."
+  }
+ },
+ {
+  "id": "sk-42",
+  "title": "File:Honcho Suikoden Goketsu (BM 1973,0723,0.29 23).jpg",
+  "suit": "loyal",
+  "name": "Golden Wings",
+  "meaning": {
+   "context": "Ou Peng left the army after trouble with a superior and made his home on Yellow Gate Mountain. His nickname compares him to a great bird that brushes the clouds.",
+   "keywordsUp": [
+    "fresh start",
+    "lift"
+   ],
+   "keywordsRev": [
+    "grudges",
+    "restlessness"
+   ],
+   "upright": "Leave the place that clips you and climb.",
+   "reversed": "Carrying the old quarrel keeps you low."
+  }
+ },
+ {
+  "id": "sk-43",
+  "title": "File:Utagawa Kuniyoshi - 水滸傳 - 雷橫 2.jpg",
+  "suit": "loyal",
+  "name": "The Winged Tiger",
+  "meaning": {
+   "context": "Lei Heng was a town constable who could leap across wide streams. He let wanted friends slip away more than once before joining them.",
+   "keywordsUp": [
+    "agility",
+    "discretion",
+    "leniency"
+   ],
+   "keywordsRev": [
+    "bending rules",
+    "hot temper"
+   ],
+   "upright": "There is room for mercy in how you do your duty.",
+   "reversed": "A quick temper could undo a careful career."
+  }
+ }
+]

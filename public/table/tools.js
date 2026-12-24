@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=132';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=133';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -251,6 +251,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 105, depth: 17 },
     thumbUrl: '/cards/decks/hiroshige-provinces/back-v1.webp',
     edgeColor: '#244a6b',
+    shopId: null,
+  },
+  {
+    id: 'kuniyoshi-heroes',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Heroes of the Water Margin',
+    shortLabel: 'Heroes 1827',
+    subtitle: 'Oracle · about 1827',
+    dimensionsMm: { width: 70, height: 103, depth: 17 },
+    thumbUrl: '/cards/decks/kuniyoshi-heroes/back-v1.webp',
+    edgeColor: '#5a1d18',
     shopId: null,
   },
   {

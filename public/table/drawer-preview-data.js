@@ -324,6 +324,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/hiroshige-provinces/cards/hp-38.webp"
     ]
   },
+  "kuniyoshi-heroes": {
+    "label": "Water Margin Heroes · Kuniyoshi",
+    "aspect": 0.6784,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/kuniyoshi-heroes/cards/sk-01.webp",
+      "/cards/decks/kuniyoshi-heroes/cards/sk-02.webp",
+      "/cards/decks/kuniyoshi-heroes/cards/sk-10.webp",
+      "/cards/decks/kuniyoshi-heroes/cards/sk-17.webp",
+      "/cards/decks/kuniyoshi-heroes/cards/sk-24.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

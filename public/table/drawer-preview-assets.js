@@ -115,5 +115,8 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/koson-animals/cards/ko-01.webp": "/table/previews/koson-animals/ko-01.49790e673e29cb5d.webp",
   "/cards/decks/hiroshige-provinces/cards/hp-20.webp": "/table/previews/hiroshige-provinces/hp-20.14c7286ec6d07c51.webp",
   "/cards/decks/hiroshige-provinces/cards/hp-38.webp": "/table/previews/hiroshige-provinces/hp-38.edb2f6ad93befc3d.webp",
-  "/cards/decks/hiroshige-provinces/cards/hp-01.webp": "/table/previews/hiroshige-provinces/hp-01.8e0b8c8ce8715501.webp"
+  "/cards/decks/hiroshige-provinces/cards/hp-01.webp": "/table/previews/hiroshige-provinces/hp-01.8e0b8c8ce8715501.webp",
+  "/cards/decks/kuniyoshi-heroes/cards/sk-10.webp": "/table/previews/kuniyoshi-heroes/sk-10.6baeeebe851b81f8.webp",
+  "/cards/decks/kuniyoshi-heroes/cards/sk-24.webp": "/table/previews/kuniyoshi-heroes/sk-24.7b180c7986fecd64.webp",
+  "/cards/decks/kuniyoshi-heroes/cards/sk-01.webp": "/table/previews/kuniyoshi-heroes/sk-01.cd79aacb6275e974.webp"
 };

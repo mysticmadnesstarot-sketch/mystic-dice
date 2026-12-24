@@ -245,6 +245,18 @@ export const DECK_CATALOG = [
     edgeColor: '#244a6b',
   },
   {
+    id: 'kuniyoshi-heroes',
+    label: 'Heroes of the Water Margin',
+    shortLabel: 'Heroes 1827',
+    subtitle: 'Kuniyoshi · from about 1827 · 43 prints · oracle',
+    fullName: 'Heroes of the Water Margin (Utagawa Kuniyoshi)',
+    manifestUrl: `${DECKS_ROOT}kuniyoshi-heroes/manifest.json`,
+    baseUrl: `${DECKS_ROOT}kuniyoshi-heroes/`,
+    thumbUrl: `${DECKS_ROOT}kuniyoshi-heroes/back-v1.webp`,
+    aspect: 500 / 737,
+    edgeColor: '#5a1d18',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',
