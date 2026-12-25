@@ -1862,16 +1862,6 @@ export class WebGLDeckRenderer {
     gl.uniform1f(this.cardLocs.uHighlight, 0);
     gl.activeTexture(gl.TEXTURE0);
   }
-  flatShadow(x, y, w, h, rot, opacity) {
-    const gl = this.gl;
-    gl.useProgram(this.shadowProg);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
-    gl.enableVertexAttribArray(this.shadowLocs.aPos);
-    gl.vertexAttribPointer(this.shadowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
-    gl.uniformMatrix4fv(this.shadowLocs.uViewProj, false, this.viewProj);
-    this._drawShadowQuad(x, y - 0.02, 0.08, rot, w * 1.03, h * 1.03, opacity);
-  }
-
   _drawShadowQuad(x, y, zHeight, rotZ, scaleX, scaleY, opacity, planeZ = 0.002) {
     const gl = this.gl;
     const hAbovePlane = Math.max(0.01, zHeight - planeZ);

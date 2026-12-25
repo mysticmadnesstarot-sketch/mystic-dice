@@ -100,9 +100,9 @@ export class TableMats {
     return this._texture('altar:' + id, (load) => { const img = new Image(); img.onload = () => load(img); img.src = `/table/mats/${id}.webp`; });
   }
 
-  _quad(tex, x, y, w, h, rot, alpha) {
+  _quad(tex, x, y, w, h, rot, alpha, light = 1) {
     const { gl, cardLocs: loc } = this.r;
-    gl.uniform4f(loc.uColor, 1, 1, 1, alpha);
+    gl.uniform4f(loc.uColor, light, light, light, alpha);
     gl.uniformMatrix4fv(loc.uModel, false, this.r.flatMatrix(x, y, w, h, rot));
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.drawArrays(gl.TRIANGLES, this.r.boxLidOffset, this.r.boxLidCount);
@@ -133,8 +133,10 @@ export class TableMats {
     if (!list.length) return;
     gl.disable(gl.DEPTH_TEST);
     for (const [tex, x, y, w, h, rot, alpha, lifted] of list) {
-      r.flatShadow(x, y, w, h, rot, (lifted ? 0.4 : 0.34) * alpha);
       r.useFlat();
+      // Cloth lies flat, so its shadow is only a thin dark line along the edges turned from the light.
+      this._quad(tex, x + 0.012, y - 0.022, w + 0.05, h + 0.05, rot, 0.16 * alpha, 0);
+      this._quad(tex, x + 0.008, y - 0.016, w + 0.015, h + 0.015, rot, (lifted ? 0.42 : 0.36) * alpha, 0);
       this._quad(tex, x, y, w, h, rot, alpha);
     }
     gl.uniform4f(r.cardLocs.uColor, 1, 1, 1, 1);
