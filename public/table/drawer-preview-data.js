@@ -864,6 +864,54 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/fearsome-creatures/cards/lw-18.webp"
     ]
   },
+  "spirit-photographs": {
+    "label": "Spirit Photos",
+    "aspect": 0.6667,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/spirit-photographs/cards/sp-04.webp",
+      "/cards/decks/spirit-photographs/cards/sp-17.webp",
+      "/cards/decks/spirit-photographs/cards/sp-03.webp",
+      "/cards/decks/spirit-photographs/cards/sp-01.webp",
+      "/cards/decks/spirit-photographs/cards/sp-19.webp"
+    ]
+  },
+  "thought-forms": {
+    "label": "Thought-Forms",
+    "aspect": 0.7576,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/thought-forms/cards/tf-04.webp",
+      "/cards/decks/thought-forms/cards/tf-09.webp",
+      "/cards/decks/thought-forms/cards/tf-34.webp",
+      "/cards/decks/thought-forms/cards/tf-46.webp",
+      "/cards/decks/thought-forms/cards/tf-28.webp"
+    ]
+  },
+  "christmas-carol": {
+    "label": "Christmas Carol",
+    "aspect": 0.7143,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/christmas-carol/cards/cc-08.webp",
+      "/cards/decks/christmas-carol/cards/cc-04.webp",
+      "/cards/decks/christmas-carol/cards/cc-19.webp",
+      "/cards/decks/christmas-carol/cards/cc-29.webp",
+      "/cards/decks/christmas-carol/cards/cc-07.webp"
+    ]
+  },
+  "halloween-cards": {
+    "label": "Old Halloween",
+    "aspect": 0.641,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/halloween-cards/cards/hw-03.webp",
+      "/cards/decks/halloween-cards/cards/hw-14.webp",
+      "/cards/decks/halloween-cards/cards/hw-19.webp",
+      "/cards/decks/halloween-cards/cards/hw-05.webp",
+      "/cards/decks/halloween-cards/cards/hw-28.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

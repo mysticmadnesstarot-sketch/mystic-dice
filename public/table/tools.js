@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=168';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=169';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -792,6 +792,54 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 80, height: 94, depth: 17 },
     thumbUrl: '/cards/decks/fearsome-creatures/back-v1.webp',
     edgeColor: '#3b2f22',
+    shopId: null,
+  },
+  {
+    id: 'spirit-photographs',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Spirit Photographs',
+    shortLabel: 'Spirit Photos',
+    subtitle: '1850s–1920s',
+    dimensionsMm: { width: 64, height: 96, depth: 17 },
+    thumbUrl: '/cards/decks/spirit-photographs/back-v1.webp',
+    edgeColor: '#3a2f25',
+    shopId: null,
+  },
+  {
+    id: 'thought-forms',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Thought-Forms',
+    shortLabel: 'Thought-Forms',
+    subtitle: 'London, 1905',
+    dimensionsMm: { width: 70, height: 92, depth: 17 },
+    thumbUrl: '/cards/decks/thought-forms/back-v1.webp',
+    edgeColor: '#241a30',
+    shopId: null,
+  },
+  {
+    id: 'christmas-carol',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'A Christmas Carol',
+    shortLabel: 'Christmas Carol',
+    subtitle: 'Rackham and Leech',
+    dimensionsMm: { width: 72, height: 101, depth: 17 },
+    thumbUrl: '/cards/decks/christmas-carol/back-v1.webp',
+    edgeColor: '#5a2420',
+    shopId: null,
+  },
+  {
+    id: 'halloween-cards',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Old Halloween Cards',
+    shortLabel: 'Old Halloween',
+    subtitle: 'Postcards, 1908–1923',
+    dimensionsMm: { width: 89, height: 139, depth: 17 },
+    thumbUrl: '/cards/decks/halloween-cards/back-v1.webp',
+    edgeColor: '#3a2416',
     shopId: null,
   },
   {

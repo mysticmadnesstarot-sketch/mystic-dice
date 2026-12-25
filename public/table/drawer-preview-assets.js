@@ -334,5 +334,21 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/dance-of-death/back-v1.webp": "/table/previews/dance-of-death/back-v1.7d6a961610789249.webp",
   "/cards/decks/fearsome-creatures/back-v1.webp": "/table/previews/fearsome-creatures/back-v1.59b55e81c4563f5b.webp",
   "/cards/decks/infernal-dictionary/back-v1.webp": "/table/previews/infernal-dictionary/back-v1.2df28790bb3a9a23.webp",
-  "/cards/decks/night-parade/back-v1.webp": "/table/previews/night-parade/back-v1.b299596327bd96d5.webp"
+  "/cards/decks/night-parade/back-v1.webp": "/table/previews/night-parade/back-v1.b299596327bd96d5.webp",
+  "/cards/decks/spirit-photographs/cards/sp-03.webp": "/table/previews/spirit-photographs/sp-03.dcde2bd416029a27.webp",
+  "/cards/decks/spirit-photographs/cards/sp-19.webp": "/table/previews/spirit-photographs/sp-19.4d6cb6e6b234014c.webp",
+  "/cards/decks/spirit-photographs/cards/sp-04.webp": "/table/previews/spirit-photographs/sp-04.95a08d70c0c95163.webp",
+  "/cards/decks/thought-forms/cards/tf-34.webp": "/table/previews/thought-forms/tf-34.5eb682d5e923906d.webp",
+  "/cards/decks/thought-forms/cards/tf-28.webp": "/table/previews/thought-forms/tf-28.ed7dfe25c67a8454.webp",
+  "/cards/decks/thought-forms/cards/tf-04.webp": "/table/previews/thought-forms/tf-04.33770eb3b0979318.webp",
+  "/cards/decks/christmas-carol/cards/cc-19.webp": "/table/previews/christmas-carol/cc-19.7ce5687b40247ab6.webp",
+  "/cards/decks/christmas-carol/cards/cc-07.webp": "/table/previews/christmas-carol/cc-07.bc892254e2ae6808.webp",
+  "/cards/decks/christmas-carol/cards/cc-08.webp": "/table/previews/christmas-carol/cc-08.2ecb05844d68db84.webp",
+  "/cards/decks/halloween-cards/cards/hw-19.webp": "/table/previews/halloween-cards/hw-19.70ebaf4ee4a6cc13.webp",
+  "/cards/decks/halloween-cards/cards/hw-28.webp": "/table/previews/halloween-cards/hw-28.342e3d996b449011.webp",
+  "/cards/decks/halloween-cards/cards/hw-03.webp": "/table/previews/halloween-cards/hw-03.5d3cff7fcedac747.webp",
+  "/cards/decks/christmas-carol/back-v1.webp": "/table/previews/christmas-carol/back-v1.2cad7a30e7b3f096.webp",
+  "/cards/decks/halloween-cards/back-v1.webp": "/table/previews/halloween-cards/back-v1.c2852bba35399e4b.webp",
+  "/cards/decks/spirit-photographs/back-v1.webp": "/table/previews/spirit-photographs/back-v1.6104279120046e17.webp",
+  "/cards/decks/thought-forms/back-v1.webp": "/table/previews/thought-forms/back-v1.1560ed264c42c134.webp"
 };

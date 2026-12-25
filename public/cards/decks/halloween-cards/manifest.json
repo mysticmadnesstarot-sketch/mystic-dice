@@ -1,0 +1,1003 @@
+{
+ "schemaVersion": 1,
+ "id": "halloween-cards",
+ "name": "Old Halloween Cards",
+ "subtitle": "United States · about 1908 to 1923 · 36 cards · 36 cards",
+ "creator": "Ellen Clapsaddle, Frances Brundage, H. B. Griggs and unnamed postcard artists",
+ "description": "Witches, lanterns, mirrors and pranks from the great age of the Halloween postcard.",
+ "cardCount": 36,
+ "dimensionsMm": {
+  "width": 89,
+  "height": 139,
+  "thickness": 0.5
+ },
+ "edgeColor": "#3a2416",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Halloween postcards, about 1908 to 1923. Missouri Historical Society, New York Public Library, Cooper Hewitt, Historic New England, Indiana State Library and other collections. Public domain or no known restrictions, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "American holiday postcards · about 1908 to 1923",
+  "history": [
+   "For a few years before the First World War, Americans mailed each other Halloween. Collectors count about 3,000 different designs from the best years, roughly 1905 to 1915, and those cards helped settle what the holiday looks like: black cats, brooms, a grinning pumpkin and a large moon.",
+   "They also remember an older Halloween, brought over from Scotland and Ireland, when the night was for asking about love. Girls took a candle to the mirror at midnight, bobbed for apples and watched nuts burn on the fire. Some cards of the time mocked Black Americans. We have left those out.",
+   "Fortune-telling is part of what these cards show, though they were made to be mailed and not drawn from a pack. When used for divination, upright is the treat and reversed is the trick, and both mean well. The readings are ours, written for this deck."
+  ]
+ },
+ "cards": [
+  {
+   "id": "hw-01",
+   "name": "The Night Ride",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/hw-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:%22Hallowe%27en.%22_(A_Witch_riding_a_broomstick_with_a_black_cat).jpg",
+   "meaning": {
+    "context": "One of the oldest known pictures of witches on broomsticks was drawn in the margin of a French poem around 1451, when such stories could cost people their lives. By about 1908 Raphael Tuck, a London firm, could sell the witch as a cheerful traveler with a cat.",
+    "keywordsUp": [
+     "freedom",
+     "momentum",
+     "night travel"
+    ],
+    "keywordsRev": [
+     "escape",
+     "haste",
+     "old fears"
+    ],
+    "upright": "You know the way in the dark. Lean forward and go.",
+    "reversed": "You may be running from something on the ground. Look down and see how small it is."
+   }
+  },
+  {
+   "id": "hw-02",
+   "name": "The Pumpkin Steed",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/hw-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:%22Hallowe%27en.%22_(A_Witch_riding_a_broomstick_being_pulled_by_a_jack-o-lantern_with_a_black_cat).jpg",
+   "meaning": {
+    "context": "Pumpkins are native to the Americas, so this is a New World witch, riding above the corn shocks of a harvest field. A shock is a bundle of cut stalks stood up to dry. On American cards the shocks, the pumpkin and the moon tell you what season it is.",
+    "keywordsUp": [
+     "harvest",
+     "drive",
+     "control"
+    ],
+    "keywordsRev": [
+     "stubbornness",
+     "runaway plans",
+     "bluster"
+    ],
+    "upright": "You have hold of the reins, even if they are vines. Steer by what you have grown.",
+    "reversed": "The thing pulling you has a big grin and no plan. Shorten the reins."
+   }
+  },
+  {
+   "id": "hw-03",
+   "name": "The Moon's Passenger",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/hw-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:All_Hallween_Card_1911.jpg",
+   "meaning": {
+    "context": "John Winsch of New York copyrighted this design in 1911, and his Halloween cards are still among the most collected. The owl on her broom is an old companion. A Latin word for a screech owl, strix, also meant a night witch, and gave Italian its word for one, strega.",
+    "keywordsUp": [
+     "allure",
+     "night wisdom",
+     "confidence"
+    ],
+    "keywordsRev": [
+     "sleeplessness",
+     "vanity",
+     "distraction"
+    ],
+    "upright": "Travel at your own pace tonight. Even the moon has turned to look.",
+    "reversed": "You are awake when you need rest. Close the curtains, and the sky will manage."
+   }
+  },
+  {
+   "id": "hw-04",
+   "name": "The Watchers at the Window",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/hw-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Greeting_Card,_ca._1880_(CH_18442867).jpg",
+   "meaning": {
+    "context": "Two sisters kneel on the window seat with their apples, and there she goes across the moon. When this was made, Halloween in America was becoming a night for children at home. Sharing a fright with somebody bigger beside you was half the pleasure of it.",
+    "keywordsUp": [
+     "wonder",
+     "shared secrets",
+     "closeness"
+    ],
+    "keywordsRev": [
+     "spying",
+     "wishing",
+     "staying inside"
+    ],
+    "upright": "Wake someone up to see this. It will be a story for both of you.",
+    "reversed": "You have watched other people's adventures all evening. Open the window a little wider."
+   }
+  },
+  {
+   "id": "hw-05",
+   "name": "The Startled Witch",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/hw-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallowe%27en_postcard_circa_1919.jpg",
+   "meaning": {
+    "context": "Even the witch has heard something. A black cat is bad luck in much of America, yet in many parts of Britain one crossing your path was a good sign. This card came from Raphael Tuck of London, so perhaps the cat on her shoulder is trying to reassure her.",
+    "keywordsUp": [
+     "alertness",
+     "instinct",
+     "company"
+    ],
+    "keywordsRev": [
+     "jumpiness",
+     "superstition",
+     "bad press"
+    ],
+    "upright": "Your ears are working well. Pause with one finger up and listen again.",
+    "reversed": "You were told that something was unlucky. Find out who said it, and whether it ever harmed you."
+   }
+  },
+  {
+   "id": "hw-06",
+   "name": "Remembrance of Things Past",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/hw-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:1910s-Witch-Cauldron-Halloween-Postcard-I-Summon-Up-Remembrance-1152x1536.jpg",
+   "meaning": {
+    "context": "The words are from Shakespeare's Sonnet 30, about calling up old griefs and old friends in quiet thought. Someone had the happy idea of handing them to a witch at her pot. Below the picture is the handwriting of a sender from about 1915, who signed it \"Pearl.\"",
+    "keywordsUp": [
+     "memory",
+     "reflection",
+     "old friends"
+    ],
+    "keywordsRev": [
+     "brooding",
+     "nostalgia",
+     "smoke"
+    ],
+    "upright": "Stir gently and see who rises. A person you miss is worth a letter.",
+    "reversed": "You have gone over the same sorrow many times. The sonnet ends by thinking of a friend, so try that."
+   }
+  },
+  {
+   "id": "hw-07",
+   "name": "The Witch in an Aeroplane",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/hw-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallowe-%27en_greeting..jpg",
+   "meaning": {
+    "context": "The Wright brothers first flew for the public in 1908, and witches changed vehicles almost at once. The verse says her charms are \"new and right up to date\" and that she tells fortunes by cards. Look for the heart and diamond on the wings.",
+    "keywordsUp": [
+     "invention",
+     "news",
+     "adaptation"
+    ],
+    "keywordsRev": [
+     "gadgets",
+     "fads",
+     "turbulence"
+    ],
+    "upright": "An old gift works perfectly well in a new machine. Climb in and learn the controls.",
+    "reversed": "Newer has not made it better. Ask what the broom did well."
+   }
+  },
+  {
+   "id": "hw-08",
+   "name": "Hallowe'en Precautions",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/hw-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallowe%27en_precautions..jpg",
+   "meaning": {
+    "context": "Here is a recipe: ten pumpkin seeds, planted in a cross before the witches' door, and you will be rid of them. We know of no older source for this charm, so the card's poet may have made it up. Real ones, like horseshoes over doors, worked on the same idea.",
+    "keywordsUp": [
+     "protection",
+     "boundaries",
+     "preparation"
+    ],
+    "keywordsRev": [
+     "worry",
+     "over-caution",
+     "blame"
+    ],
+    "upright": "A small, deliberate act can settle the mind. Plant your seeds and go home to supper.",
+    "reversed": "You have guarded the door so well that no one visits. Leave off one lock."
+   }
+  },
+  {
+   "id": "hw-09",
+   "name": "A Jolly Hallowe'en",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/hw-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Halloween_postcard_-_DPLA_-_f567189d6685266387a868a256399742_(page_1).jpg",
+   "meaning": {
+    "context": "This card was made around 1910, and the wishes on such cards were jolly, merry and happy, much like Christmas ones. Printers had borrowed freely from cards for other holidays when they first took Halloween on. The owl, bats and cats around the edge are the new vocabulary.",
+    "keywordsUp": [
+     "festivity",
+     "boldness",
+     "good company"
+    ],
+    "keywordsRev": [
+     "forced cheer",
+     "noise",
+     "clutter"
+    ],
+    "upright": "Dress up and go. You are allowed to enjoy the dark half of the year.",
+    "reversed": "Jolly can wear you out. Choose the one party you truly like."
+   }
+  },
+  {
+   "id": "hw-10",
+   "name": "May Fortune Smile on You",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/hw-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jolly_Hallowe%27en..jpg",
+   "meaning": {
+    "context": "Her cat rides behind and the town sleeps below. Halloween was the night to ask about luck. In 1909 a Los Angeles newspaper suggested baking a cake with a ring, a thimble, a button and a coin inside, and letting each slice decide somebody's year.",
+    "keywordsUp": [
+     "luck",
+     "blessing",
+     "optimism"
+    ],
+    "keywordsRev": [
+     "chance",
+     "impatience",
+     "wishful thinking"
+    ],
+    "upright": "Wave back. Good fortune likes to be greeted.",
+    "reversed": "You found the thimble when you wanted the ring. The cake is still good."
+   }
+  },
+  {
+   "id": "hw-11",
+   "name": "Ye Spell of Witchcraft",
+   "arcana": "oracle",
+   "suit": "witches",
+   "suitName": "Witches and Night Rides",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/hw-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:On_Hallowe%27en.jpg",
+   "meaning": {
+    "context": "\"Ye\" was never pronounced with a y. It is an old way of writing \"the,\" using a letter called thorn that printers replaced with a y because the two looked alike. Card makers loved it for atmosphere. This witch drives bats on strings, like a carriage team.",
+    "keywordsUp": [
+     "enchantment",
+     "skill",
+     "leading"
+    ],
+    "keywordsRev": [
+     "manipulation",
+     "tangles",
+     "pretense"
+    ],
+    "upright": "You are holding several lines at once, and they all answer to you. Keep a light hand.",
+    "reversed": "Notice who is holding the string. You can let go of your end."
+   }
+  },
+  {
+   "id": "hw-12",
+   "name": "The Vegetable Band",
+   "arcana": "oracle",
+   "suit": "lanterns",
+   "suitName": "Pumpkins and Lanterns",
+   "rank": 1,
+   "shortLabel": "12",
+   "image": "cards/hw-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:%22A_Merry_Halloween.%22_(Girl_blowing_a_horn_with_three_Jack-o-Lanterns)._-_DPLA_-_9bb444deda3f3a1f720cf5a52537e136.jpg",
+   "meaning": {
+    "context": "Three gourd people sit on a melon and a girl plays them a tune. Noise was part of the night. Children went out with tin horns, rattles and bells, and grown-ups grumbled. The smallest one here seems to agree with them.",
+    "keywordsUp": [
+     "music",
+     "celebration",
+     "making noise"
+    ],
+    "keywordsRev": [
+     "racket",
+     "stage fright",
+     "sour notes"
+    ],
+    "upright": "Play it loudly. Someone on the melon is delighted.",
+    "reversed": "One listener looks worried. Turn it down a little and ask what is wrong."
+   }
+  },
+  {
+   "id": "hw-13",
+   "name": "Carrying the Lantern",
+   "arcana": "oracle",
+   "suit": "lanterns",
+   "suitName": "Pumpkins and Lanterns",
+   "rank": 2,
+   "shortLabel": "13",
+   "image": "cards/hw-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:%22Halloween_Greetings.%22_(Two_boys_carrying_a_large_Jack-O-Lantern).jpg",
+   "meaning": {
+    "context": "Before pumpkins there were turnips. In Ireland and Scotland people hollowed them out, cut faces and put a light inside, and a museum in County Mayo has a cast of a fierce little one from about 1900. Immigrants found that American pumpkins were far easier to carve.",
+    "keywordsUp": [
+     "teamwork",
+     "tradition",
+     "carrying on"
+    ],
+    "keywordsRev": [
+     "dead weight",
+     "unequal load",
+     "clumsiness"
+    ],
+    "upright": "Take one end of the pole. The big thing is easy with two.",
+    "reversed": "One of you is carrying more. Stop, set it down and change shoulders."
+   }
+  },
+  {
+   "id": "hw-14",
+   "name": "You Auto Have a Happy Hallowe'en",
+   "arcana": "oracle",
+   "suit": "lanterns",
+   "suitName": "Pumpkins and Lanterns",
+   "rank": 3,
+   "shortLabel": "14",
+   "image": "cards/hw-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:%22You_Auto_Have_a_Happy_Hallowe%27en.%22_(Jack-O-Lantern_driving_a_car).jpg",
+   "meaning": {
+    "context": "International Art copyrighted this card in 1908, the same autumn that Ford's first Model T went on sale. Cars were noisy, new and a little alarming, so naturally a pumpkin was driving. The pun, sadly, is just as old, and has been going strong ever since.",
+    "keywordsUp": [
+     "humor",
+     "progress",
+     "taking the wheel"
+    ],
+    "keywordsRev": [
+     "showing off",
+     "bad jokes",
+     "speeding"
+    ],
+    "upright": "Get in and drive. Nobody else in this story has a license either.",
+    "reversed": "You are enjoying the horn more than the road. Slow down at the crossing."
+   }
+  },
+  {
+   "id": "hw-15",
+   "name": "The Pumpkin Airship",
+   "arcana": "oracle",
+   "suit": "lanterns",
+   "suitName": "Pumpkins and Lanterns",
+   "rank": 4,
+   "shortLabel": "15",
+   "image": "cards/hw-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Dirigible_Halloween_card_01.jpg",
+   "meaning": {
+    "context": "Germany's Count Zeppelin was a world celebrity when Ellen Clapsaddle's design was registered in 1909. She was one of the busiest postcard artists of her day. Her airship is a long yellow squash with a basket hung below, and it wishes you a \"highly entertaining\" night.",
+    "keywordsUp": [
+     "elevation",
+     "partnership",
+     "imagination"
+    ],
+    "keywordsRev": [
+     "hot air",
+     "drifting",
+     "inflated plans"
+    ],
+    "upright": "Bring a friend and go up. The view will make you both laugh.",
+    "reversed": "The idea is large and mostly gas. Tie it to something before you climb aboard."
+   }
+  },
+  {
+   "id": "hw-16",
+   "name": "The Girl in the Orchard of Lights",
+   "arcana": "oracle",
+   "suit": "lanterns",
+   "suitName": "Pumpkins and Lanterns",
+   "rank": 5,
+   "shortLabel": "16",
+   "image": "cards/hw-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Halloween_Postcard_1923-1925.jpg",
+   "meaning": {
+    "context": "This one is marked 1923. The great postcard craze was over by then, but Halloween had never been bigger, with paper decorations, costumes and parties. Behind her the lanterns float among the trees. Hers is the size of her whole body, and she is in no hurry to put it down.",
+    "keywordsUp": [
+     "contentment",
+     "treasure",
+     "simple joy"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "solitude",
+     "holding tight"
+    ],
+    "upright": "You have what you came for. Sit down with it for a while.",
+    "reversed": "Your arms are full, so nothing else can reach you. Put it beside you."
+   }
+  },
+  {
+   "id": "hw-17",
+   "name": "The Imp in the Pumpkin",
+   "arcana": "oracle",
+   "suit": "lanterns",
+   "suitName": "Pumpkins and Lanterns",
+   "rank": 6,
+   "shortLabel": "17",
+   "image": "cards/hw-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:%22Hallowe%27en.%22_(Devil-demon_seated_on_top_of_a_Jack-O-Lantern).jpg",
+   "meaning": {
+    "context": "The jack-o'-lantern owes its name to a tale of Stingy Jack, who tricked the Devil twice and was then let into neither heaven nor hell. He walks the marshes with one coal in a turnip. H. B. Griggs, who signed this HBG, shows who gave him the light.",
+    "keywordsUp": [
+     "cunning",
+     "mischief",
+     "warmth"
+    ],
+    "keywordsRev": [
+     "a bad deal",
+     "being too clever",
+     "wandering"
+    ],
+    "upright": "A little devilry is good for you. Sit on top of the thing that scares people.",
+    "reversed": "You won the argument and lost your welcome. Go back and be generous about it."
+   }
+  },
+  {
+   "id": "hw-18",
+   "name": "The Hallowe'en Lantern",
+   "arcana": "oracle",
+   "suit": "lanterns",
+   "suitName": "Pumpkins and Lanterns",
+   "rank": 7,
+   "shortLabel": "18",
+   "image": "cards/hw-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Halloween_Lantern_car_1914.jpg",
+   "meaning": {
+    "context": "A witch, a corn man and a pumpkin go motoring, and the car's own radiator is the jack-o'-lantern. Winsch copyrighted this in 1914. War with Germany, where many of the finest cards were printed, was about to bring the great years of the postcard to an end.",
+    "keywordsUp": [
+     "joyride",
+     "friendship",
+     "last summer nights"
+    ],
+    "keywordsRev": [
+     "crowding",
+     "wrong turns",
+     "endings"
+    ],
+    "upright": "Everyone is aboard and the lamps are lit. Enjoy the road you are on.",
+    "reversed": "A good era is closing. Take the long way home, and thank the passengers."
+   }
+  },
+  {
+   "id": "hw-19",
+   "name": "A Hallowe'en Wish",
+   "arcana": "oracle",
+   "suit": "lanterns",
+   "suitName": "Pumpkins and Lanterns",
+   "rank": 8,
+   "shortLabel": "19",
+   "image": "cards/hw-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Halloween_Wish_1912.jpg",
+   "meaning": {
+    "context": "In Nathaniel Hawthorne's story \"Feathertop,\" from 1852, a witch builds a scarecrow with a pumpkin head and sends him out to court a lady, who falls for him. This card's verse adds its own caution: your slightest wish may come true tonight, so be careful.",
+    "keywordsUp": [
+     "wishing",
+     "charm",
+     "odd couples"
+    ],
+    "keywordsRev": [
+     "illusion",
+     "regret",
+     "hollow promises"
+    ],
+    "upright": "Ask for it plainly. Tonight somebody is listening, and he has a kind face.",
+    "reversed": "He looks wonderful by candlelight. Wait for morning before you sign anything."
+   }
+  },
+  {
+   "id": "hw-20",
+   "name": "The Face in the Mirror",
+   "arcana": "oracle",
+   "suit": "glass",
+   "suitName": "Mirrors and Fortunes",
+   "rank": 1,
+   "shortLabel": "20",
+   "image": "cards/hw-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:A_happy_Hallowe%27en..jpg",
+   "meaning": {
+    "context": "Robert Burns wrote down the rule in 1785. Go alone with a candle to a looking glass and eat an apple before it. Some said you must comb your hair as well. The face of the one you will marry then appears, as if peeping over your shoulder.",
+    "keywordsUp": [
+     "love",
+     "revelation",
+     "readiness"
+    ],
+    "keywordsRev": [
+     "fantasy",
+     "impatience",
+     "fixation"
+    ],
+    "upright": "Someone is closer than you think. Turn around, away from the glass.",
+    "reversed": "You are looking so hard for one face that you have missed the others. Finish the apple."
+   }
+  },
+  {
+   "id": "hw-21",
+   "name": "The Glass at Midnight",
+   "arcana": "oracle",
+   "suit": "glass",
+   "suitName": "Mirrors and Fortunes",
+   "rank": 2,
+   "shortLabel": "21",
+   "image": "cards/hw-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Greeting_Card,_ca._1880_(CH_18442865).jpg",
+   "meaning": {
+    "context": "Look at the corner of the room: a witch has come to watch. In older tellings the mirror charm was a frightening one, done alone, and the face might be a stranger's. Tuck's card keeps a shiver of that. The girl has seen two faces and does not look afraid.",
+    "keywordsUp": [
+     "courage",
+     "curiosity",
+     "hidden help"
+    ],
+    "keywordsRev": [
+     "being watched",
+     "nerves",
+     "second thoughts"
+    ],
+    "upright": "You asked, and you are brave enough to look. Hold the candle steady.",
+    "reversed": "You do not need to know tonight. Blow out the light and let it stay a mystery."
+   }
+  },
+  {
+   "id": "hw-22",
+   "name": "Come Do the Dishes",
+   "arcana": "oracle",
+   "suit": "glass",
+   "suitName": "Mirrors and Fortunes",
+   "rank": 3,
+   "shortLabel": "22",
+   "image": "cards/hw-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallow%27een_greeting._-_4055670937.jpg",
+   "meaning": {
+    "context": "By about 1908 the marriage mirror was so well known that a printer could sell a whole series making fun of it. This lady hopes for romance. The glass shows her a tired face over a dish, and a loud voice telling her to come and wash up.",
+    "keywordsUp": [
+     "humor",
+     "chores",
+     "real life"
+    ],
+    "keywordsRev": [
+     "unfairness",
+     "disappointment",
+     "nagging"
+    ],
+    "upright": "Love looks a good deal like shared dishes. Pick up a towel.",
+    "reversed": "The work is landing on one person. Say so before the next stack."
+   }
+  },
+  {
+   "id": "hw-23",
+   "name": "Kissing the Cook",
+   "arcana": "oracle",
+   "suit": "glass",
+   "suitName": "Mirrors and Fortunes",
+   "rank": 4,
+   "shortLabel": "23",
+   "image": "cards/hw-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallow%27een_greeting._-_4056412260.jpg",
+   "meaning": {
+    "context": "She asked for her future husband and got her brother in the pantry with the cook. In a house with servants that was a small scandal. Mirrors on Halloween were supposed to show what was hidden, so you might argue that this one worked perfectly.",
+    "keywordsUp": [
+     "surprise",
+     "open secrets",
+     "laughter"
+    ],
+    "keywordsRev": [
+     "scandal",
+     "meddling",
+     "wrong question"
+    ],
+    "upright": "You found out something funny instead of something useful. Enjoy it, and be discreet.",
+    "reversed": "That secret belongs to somebody else. Put the mirror down gently."
+   }
+  },
+  {
+   "id": "hw-24",
+   "name": "Such a Face",
+   "arcana": "oracle",
+   "suit": "glass",
+   "suitName": "Mirrors and Fortunes",
+   "rank": 5,
+   "shortLabel": "24",
+   "image": "cards/hw-24.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallow%27een_greeting..jpg",
+   "meaning": {
+    "context": "She wanted height and a good family tree. The mirror sent a gloomy fellow with his collar up. Similar charms sorted husbands by the look of a cabbage stalk, pulled blind from the garden: straight or crooked, and with earth on the root if there was money.",
+    "keywordsUp": [
+     "second look",
+     "kindness",
+     "open mind"
+    ],
+    "keywordsRev": [
+     "fussiness",
+     "snobbery",
+     "low spirits"
+    ],
+    "upright": "He may only be cold. Give the first impression another ten minutes.",
+    "reversed": "Your list is very long. Cross off everything that would not matter in a kitchen."
+   }
+  },
+  {
+   "id": "hw-25",
+   "name": "Comb and Candle",
+   "arcana": "oracle",
+   "suit": "glass",
+   "suitName": "Mirrors and Fortunes",
+   "rank": 6,
+   "shortLabel": "25",
+   "image": "cards/hw-25.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Other_things_to_frighten_you.jpg",
+   "meaning": {
+    "context": "It is midnight by the clock, a book marked \"Magic\" is on the floor, and a barefoot girl is combing her hair before a hand mirror, exactly as the old charm asks. The verse worries about ghosts and goblins. She has simply followed the instructions and stayed up late.",
+    "keywordsUp": [
+     "curiosity",
+     "learning",
+     "bravery"
+    ],
+    "keywordsRev": [
+     "bedtime",
+     "copying",
+     "too much too soon"
+    ],
+    "upright": "You are new at this, and doing it properly. Keep going.",
+    "reversed": "You read ahead to the frightening chapter. Go back to page one and get some sleep."
+   }
+  },
+  {
+   "id": "hw-26",
+   "name": "The Lady in the Smoke",
+   "arcana": "oracle",
+   "suit": "glass",
+   "suitName": "Mirrors and Fortunes",
+   "rank": 7,
+   "shortLabel": "26",
+   "image": "cards/hw-26.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallowe%27en_greetings..jpg",
+   "meaning": {
+    "context": "A masked woman rises from a candle flame. Candles had their own questions to answer. At a New York settlement house in 1905, young women took turns blowing them out, and the number of tries told each one how many years she would wait to marry.",
+    "keywordsUp": [
+     "mystery",
+     "vision",
+     "transformation"
+    ],
+    "keywordsRev": [
+     "disguise",
+     "vagueness",
+     "smoke"
+    ],
+    "upright": "Something is taking shape. Watch it without grabbing, and it will turn to face you.",
+    "reversed": "You are hearing hints when you need a straight answer. Ask for the mask to come off."
+   }
+  },
+  {
+   "id": "hw-27",
+   "name": "The Pumpkin Kiss",
+   "arcana": "oracle",
+   "suit": "glass",
+   "suitName": "Mirrors and Fortunes",
+   "rank": 8,
+   "shortLabel": "27",
+   "image": "cards/hw-27.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:All_Hallowe%27en_greetings..jpg",
+   "meaning": {
+    "context": "The printer left a blank space, and somebody wrote \"I send you a kiss\" in it. Until 1907 the United States allowed only the address on the back of a postcard, so messages were squeezed onto the front. Cards made this way kept the habit a little longer.",
+    "keywordsUp": [
+     "affection",
+     "messages",
+     "midnight"
+    ],
+    "keywordsRev": [
+     "silliness",
+     "mixed signals",
+     "unsent words"
+    ],
+    "upright": "Send it. Five words are plenty.",
+    "reversed": "You wrote the message and kept the card. The post still runs in the morning."
+   }
+  },
+  {
+   "id": "hw-28",
+   "name": "The Cat Cavalry",
+   "arcana": "oracle",
+   "suit": "mischief",
+   "suitName": "Games and Mischief",
+   "rank": 1,
+   "shortLabel": "28",
+   "image": "cards/hw-28.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:%22A_Thrilling_Hallowe%27en.%22_(Three_black_cats_flying_through_the_air_with_Jack-o-lanterns).jpg",
+   "meaning": {
+    "context": "Three pumpkin ghosts go racing on three black cats, and the moon has a witch on it. The white robes are bedsheets, which made the cheapest costume in any house. They also recall the shroud, the plain cloth in which people were once buried.",
+    "keywordsUp": [
+     "speed",
+     "thrill",
+     "comradeship"
+    ],
+    "keywordsRev": [
+     "panic",
+     "stampede",
+     "scratches"
+    ],
+    "upright": "Hold on by the scruff and shout. It is over sooner than you would like.",
+    "reversed": "Everyone is galloping and nobody has asked where. Let the others go past."
+   }
+  },
+  {
+   "id": "hw-29",
+   "name": "Bobbing for Apples",
+   "arcana": "oracle",
+   "suit": "mischief",
+   "suitName": "Games and Mischief",
+   "rank": 2,
+   "shortLabel": "29",
+   "image": "cards/hw-29.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:%22Hallowe%27en_Pleasures._Bobbing,_bobbing_everywhere._Apples_in_a_Tub.%22_(Young_girl_bobbing_for_apples).jpg",
+   "meaning": {
+    "context": "Your hands stay out of it, and your face goes in. By 1900 a San Francisco writer could treat apple bobbing as something everybody knew. The game came over from Britain and Ireland, where some players slept with the apple under the pillow to dream of a sweetheart.",
+    "keywordsUp": [
+     "play",
+     "appetite",
+     "commitment"
+    ],
+    "keywordsRev": [
+     "splashing about",
+     "slipping away",
+     "dignity"
+    ],
+    "upright": "You cannot win this and keep your hair dry. Take a breath and go under.",
+    "reversed": "It bobs away each time you lunge. Pin it gently against the side."
+   }
+  },
+  {
+   "id": "hw-30",
+   "name": "Things Are Seldom What They Seem",
+   "arcana": "oracle",
+   "suit": "mischief",
+   "suitName": "Games and Mischief",
+   "rank": 3,
+   "shortLabel": "30",
+   "image": "cards/hw-30.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:H._B._Griggs,_Don%E2%80%99t_Be_scared_on_Hallow-E%E2%80%99en.jpg",
+   "meaning": {
+    "context": "The line comes from Gilbert and Sullivan's comic opera H.M.S. Pinafore, of 1878, where it introduces a secret about two babies. H. B. Griggs gives it to a pumpkin in a cape. The cloak looks enormous until you notice that there is only a vegetable on top.",
+    "keywordsUp": [
+     "discernment",
+     "calm",
+     "curiosity"
+    ],
+    "keywordsRev": [
+     "false alarm",
+     "bluff",
+     "looming"
+    ],
+    "upright": "Look at the feet of the thing. There is less of it than there appears to be.",
+    "reversed": "Someone is using size to frighten you. Ask a small, exact question."
+   }
+  },
+  {
+   "id": "hw-31",
+   "name": "The Fence Cats",
+   "arcana": "oracle",
+   "suit": "mischief",
+   "suitName": "Games and Mischief",
+   "rank": 4,
+   "shortLabel": "31",
+   "image": "cards/hw-31.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallowe%27en_Greetings_postcard_1920-1925.jpg",
+   "meaning": {
+    "context": "An arched cat with its fur on end is frightened. It is trying to look bigger. Card makers turned that pose into a sign for Halloween so successfully that these two need no witch. Their pumpkin was printed in Massachusetts, by the Whitney company, around 1920.",
+    "keywordsUp": [
+     "standing your ground",
+     "balance",
+     "neutrality"
+    ],
+    "keywordsRev": [
+     "standoff",
+     "bristling",
+     "stubbornness"
+    ],
+    "upright": "Two sides, one grinning pumpkin. Be the one in the middle who is not upset.",
+    "reversed": "You are both frightened and both showing it as anger. Sit down first."
+   }
+  },
+  {
+   "id": "hw-32",
+   "name": "The Boy with the Biggest Pumpkin",
+   "arcana": "oracle",
+   "suit": "mischief",
+   "suitName": "Games and Mischief",
+   "rank": 5,
+   "shortLabel": "32",
+   "image": "cards/hw-32.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallowe%27en_pranks..jpg",
+   "meaning": {
+    "context": "\"Tonight your love you shall see,\" says the verse, though this boy has other plans. In 1895 a Hawaiian newspaper told its readers that Halloween in America was mostly for boys, who called it Cabbage Night. Lifting garden gates off their hinges was a favorite.",
+    "keywordsUp": [
+     "high spirits",
+     "harmless fun",
+     "youth"
+    ],
+    "keywordsRev": [
+     "going too far",
+     "blame",
+     "broken gates"
+    ],
+    "upright": "Make the joke one that everyone can laugh at in the morning.",
+    "reversed": "The fun cost somebody a gate. Knock on their door and help to hang it again."
+   }
+  },
+  {
+   "id": "hw-33",
+   "name": "The Runaway Pumpkin",
+   "arcana": "oracle",
+   "suit": "mischief",
+   "suitName": "Games and Mischief",
+   "rank": 6,
+   "shortLabel": "33",
+   "image": "cards/hw-33.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Hallowe%27en..jpg",
+   "meaning": {
+    "context": "Three boys carved him and now he is after them. In Washington Irving's \"Legend of Sleepy Hollow,\" of 1820, the schoolmaster Ichabod Crane is chased by a headless rider, and a smashed pumpkin is found in the road next day. That story did much to tie pumpkins to fright.",
+    "keywordsUp": [
+     "chase",
+     "comeuppance",
+     "exercise"
+    ],
+    "keywordsRev": [
+     "consequences",
+     "tripping",
+     "panic"
+    ],
+    "upright": "What you made has a life of its own. Run, laugh, and be a little proud.",
+    "reversed": "Stop and turn around. It has very short legs, and it may only want to be asked to play."
+   }
+  },
+  {
+   "id": "hw-34",
+   "name": "Hold on to Me",
+   "arcana": "oracle",
+   "suit": "mischief",
+   "suitName": "Games and Mischief",
+   "rank": 7,
+   "shortLabel": "34",
+   "image": "cards/hw-34.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Postcard_BRundage_c1910.JPG",
+   "meaning": {
+    "context": "Frances Brundage painted hundreds of children for cards and books, and signed this one below the pumpkin. One girl squeals and the other puts both arms around her. The lantern has done its job. Being scared together is one of the things that the holiday is for.",
+    "keywordsUp": [
+     "comfort",
+     "friendship",
+     "safety"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "alarm",
+     "teasing"
+    ],
+    "upright": "Put your arms around someone who is frightened. You need not explain the pumpkin.",
+    "reversed": "You are pretending not to be scared. Say it, and let yourself be held."
+   }
+  },
+  {
+   "id": "hw-35",
+   "name": "Dressing the Witch",
+   "arcana": "oracle",
+   "suit": "mischief",
+   "suitName": "Games and Mischief",
+   "rank": 8,
+   "shortLabel": "35",
+   "image": "cards/hw-35.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_witch..jpg",
+   "meaning": {
+    "context": "Broom, sheet, pumpkin, hat: the witch is made on the spot by two boys. Straw figures of witches are still burned on bonfires in Denmark at midsummer. American boys preferred to stand theirs where a neighbor would open the door, and then hide and listen.",
+    "keywordsUp": [
+     "craft",
+     "collaboration",
+     "imagination"
+    ],
+    "keywordsRev": [
+     "scapegoating",
+     "pretense",
+     "gossip"
+    ],
+    "upright": "You can make a wonder from what is in the shed. Find a friend and start with the hat.",
+    "reversed": "Someone has been dressed up as the villain. Look underneath, and you will find a broom."
+   }
+  },
+  {
+   "id": "hw-36",
+   "name": "What the Boys Did to the Cow",
+   "arcana": "oracle",
+   "suit": "mischief",
+   "suitName": "Games and Mischief",
+   "rank": 9,
+   "shortLabel": "36",
+   "image": "cards/hw-36.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:What_the_boys_did_to_the_cow..jpg",
+   "meaning": {
+    "context": "A milkmaid finds pumpkins where the horns should be. Farm pranks were a Halloween staple, and stories went around of wagons on barn roofs and cows in schoolhouses. The boys are out of sight, as always. Only the cow looks as though she would like a word.",
+    "keywordsUp": [
+     "absurdity",
+     "laughter",
+     "resilience"
+    ],
+    "keywordsRev": [
+     "embarrassment",
+     "being the butt",
+     "spilled milk"
+    ],
+    "upright": "It is ridiculous, and no one is hurt. Set down the pail and laugh.",
+    "reversed": "Spare a thought for the cow. Undo it, and bring her something nice."
+   }
+  }
+ ]
+}

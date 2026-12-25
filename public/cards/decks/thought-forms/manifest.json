@@ -1,0 +1,1300 @@
+{
+ "schemaVersion": 1,
+ "id": "thought-forms",
+ "name": "Thought-Forms",
+ "subtitle": "London · published 1905 · 47 cards · 47 cards",
+ "creator": "Annie Besant and C. W. Leadbeater; painted by John Varley, Mr. Prince and Miss Macfarlane",
+ "description": "Feelings painted as shapes and colors in a 1905 Theosophical book, from a mother’s love to a burst of temper.",
+ "cardCount": 47,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 92,
+  "thickness": 0.5
+ },
+ "edgeColor": "#241a30",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Annie Besant and C. W. Leadbeater, Thought-Forms, 1905. Public domain, via Wikimedia Commons and Project Gutenberg.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Thought-Forms · Theosophical Publishing Society, 1905",
+  "history": [
+   "Annie Besant and Charles Leadbeater were leaders of the Theosophical Society, a spiritual movement that drew on Hindu, Buddhist and Western esoteric teaching and is still active today. They said that a strong thought sends out a vibration and builds a floating shape, and that they could see these shapes by clairvoyance.",
+   "Besant published first results in a magazine in 1896, and the book followed in 1905. The authors described what they saw to three artists, John Varley, Mr. Prince and Miss Macfarlane, who had to paint glowing, moving things in ordinary pigments. Color gives the kind of feeling: rose for affection, blue for devotion, yellow for intellect, orange for pride, green for sympathy, gray for fear. The painter Wassily Kandinsky owned a German copy.",
+   "The authors wrote so that people would take care with their thoughts, because they believed thoughts reach others. When used for divination, a card asks what shape your own mind is in, and where you are sending it. The descriptions follow the book; the readings are ours, written for this deck."
+  ]
+ },
+ "cards": [
+  {
+   "id": "tf-01",
+   "name": "Vague Pure Affection",
+   "arcana": "oracle",
+   "suit": "heart",
+   "suitName": "Affection",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/tf-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form8.jpg",
+   "meaning": {
+    "context": "Theosophists taught that every feeling makes a shape and color around us, and that rose means affection. This soft cloud belongs to someone happy and at peace, thinking fondly of a friend. It asks for nothing and does nothing in particular. It simply glows.",
+    "keywordsUp": [
+     "fondness",
+     "contentment",
+     "warmth"
+    ],
+    "keywordsRev": [
+     "vagueness",
+     "unspoken love",
+     "drifting"
+    ],
+    "upright": "Enjoy the glow of liking somebody. If you can, tell them.",
+    "reversed": "The feeling is lovely and nobody knows about it. Give it one clear sentence."
+   }
+  },
+  {
+   "id": "tf-02",
+   "name": "Vague Selfish Affection",
+   "arcana": "oracle",
+   "suit": "heart",
+   "suitName": "Affection",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/tf-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:FIG._9._VAGUE_SELFISH_AFFECTION.jpg",
+   "meaning": {
+    "context": "The rose cloud again, with a dull brown-gray stirred through it. In the book’s color code that shade is selfishness. The authors saw it in love that is pleased with favors received and already expecting the next. They thought it very common, which is a comfort.",
+    "keywordsUp": [
+     "honesty",
+     "needs",
+     "self-knowledge"
+    ],
+    "keywordsRev": [
+     "scorekeeping",
+     "expectation",
+     "sulking"
+    ],
+    "upright": "You want something back. Admit it kindly, and the cloud begins to clear.",
+    "reversed": "The tally of favors is spoiling the friendship. Tear up the page."
+   }
+  },
+  {
+   "id": "tf-03",
+   "name": "Definite Affection",
+   "arcana": "oracle",
+   "suit": "heart",
+   "suitName": "Affection",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/tf-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form10.jpg",
+   "meaning": {
+    "context": "A mother’s thought, say the authors, on its way to her child. The clean color stands for the purity of the feeling and the firm outline for its strength of purpose. This is love that knows exactly where it is going, shaped for the journey.",
+    "keywordsUp": [
+     "care",
+     "aim",
+     "commitment"
+    ],
+    "keywordsRev": [
+     "hovering",
+     "urgency",
+     "missed target"
+    ],
+    "upright": "Send love with an address on it. Do the one thing that person needs.",
+    "reversed": "You are aiming care at someone who needs room. Check before you launch it."
+   }
+  },
+  {
+   "id": "tf-04",
+   "name": "Radiating Affection",
+   "arcana": "oracle",
+   "suit": "heart",
+   "suitName": "Affection",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/tf-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form11.jpg",
+   "meaning": {
+    "context": "Someone set out deliberately to love every living being and, the book says, made this star. The authors admired how sharp the points are. Loving everybody usually turns to fog; keeping it clear took training. Similar loving-kindness practices are found in Buddhism.",
+    "keywordsUp": [
+     "goodwill",
+     "generosity",
+     "radiance"
+    ],
+    "keywordsRev": [
+     "spreading thin",
+     "abstraction",
+     "exhaustion"
+    ],
+    "upright": "Begin with one person, then the street, then further. Keep each wish clear.",
+    "reversed": "You love humanity and are short with the neighbors. Start next door."
+   }
+  },
+  {
+   "id": "tf-05",
+   "name": "Peace and Protection",
+   "arcana": "oracle",
+   "suit": "heart",
+   "suitName": "Affection",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/tf-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form12.jpg",
+   "meaning": {
+    "context": "Rose wings for affection, a golden center for thought. The authors describe a blessing sent by someone who had earned the right to give one, and compare it to a guardian angel. They believed a loving thought could truly stay beside a person and shield them.",
+    "keywordsUp": [
+     "blessing",
+     "safety",
+     "guardianship"
+    ],
+    "keywordsRev": [
+     "worry",
+     "overprotection",
+     "fear"
+    ],
+    "upright": "Wish someone well before they set out. Let it go with them lightly.",
+    "reversed": "Your wings have become a fence. Trust them to manage the road."
+   }
+  },
+  {
+   "id": "tf-06",
+   "name": "Grasping Affection",
+   "arcana": "oracle",
+   "suit": "heart",
+   "suitName": "Affection",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/tf-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form13.jpg",
+   "meaning": {
+    "context": "Look at the ends: every strand curls into a hook. The authors read this as love that asks how much it can gain, and they were stern about it. They also called it a stage of growth. Nearly everyone has held on this way once.",
+    "keywordsUp": [
+     "desire",
+     "attachment",
+     "self-awareness"
+    ],
+    "keywordsRev": [
+     "possessiveness",
+     "jealousy",
+     "control"
+    ],
+    "upright": "Notice what your hands are doing. Wanting is human; opening the hand is a skill.",
+    "reversed": "You are holding so hard that it hurts you both. Loosen one finger."
+   }
+  },
+  {
+   "id": "tf-07",
+   "name": "Vague Religious Feeling",
+   "arcana": "oracle",
+   "suit": "spirit",
+   "suitName": "Devotion",
+   "rank": 1,
+   "shortLabel": "7",
+   "image": "cards/tf-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Vague_Religious_Feelings.jpg",
+   "meaning": {
+    "context": "Blue meant devotion in this system, and here it has no edges. The authors thought such clouds common over congregations: sincere, a little sleepy, unsure what they are reaching for. They did not laugh at it. To them it was the first hint of something wiser.",
+    "keywordsUp": [
+     "reverence",
+     "longing",
+     "beginnings"
+    ],
+    "keywordsRev": [
+     "sleepiness",
+     "habit",
+     "uncertainty"
+    ],
+    "upright": "You feel something larger and cannot name it yet. That is a fine place to begin.",
+    "reversed": "You are going through the motions. Ask what first moved you."
+   }
+  },
+  {
+   "id": "tf-08",
+   "name": "Upward Rush of Devotion",
+   "arcana": "oracle",
+   "suit": "spirit",
+   "suitName": "Devotion",
+   "rank": 2,
+   "shortLabel": "8",
+   "image": "cards/tf-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form15.jpg",
+   "meaning": {
+    "context": "From the same blue comes a spire. The book credits it to someone whose faith rests on knowledge and who has learned to think clearly. Builders had long given this shape to churches. Here a person is said to have raised it alone, in thought.",
+    "keywordsUp": [
+     "faith",
+     "clarity",
+     "aspiration"
+    ],
+    "keywordsRev": [
+     "rigidity",
+     "zeal",
+     "loneliness"
+    ],
+    "upright": "Bring your whole mind to what you hold sacred. It will stand taller.",
+    "reversed": "A spire is narrow at the top. Leave room for people who pray differently."
+   }
+  },
+  {
+   "id": "tf-09",
+   "name": "Self-Renunciation",
+   "arcana": "oracle",
+   "suit": "spirit",
+   "suitName": "Devotion",
+   "rank": 3,
+   "shortLabel": "9",
+   "image": "cards/tf-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form16.jpg",
+   "meaning": {
+    "context": "A pale azure flower, half open, with white light showing through. The authors saw it as an act of willing self-surrender. It resembles a lotus, the flower that rises clean from muddy water and is honored in Hindu and Buddhist art. The Theosophical Society has its headquarters in India.",
+    "keywordsUp": [
+     "surrender",
+     "grace",
+     "offering"
+    ],
+    "keywordsRev": [
+     "self-erasure",
+     "martyrdom",
+     "resentment"
+    ],
+    "upright": "Give up the need to be thanked. What opens after that is yours.",
+    "reversed": "Giving yourself away is not the same as devotion. Keep some of the flower."
+   }
+  },
+  {
+   "id": "tf-10",
+   "name": "The Response to Devotion",
+   "arcana": "oracle",
+   "suit": "spirit",
+   "suitName": "Devotion",
+   "rank": 4,
+   "shortLabel": "10",
+   "image": "cards/tf-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form17.jpg",
+   "meaning": {
+    "context": "The small blue spire goes up, and a flood of light comes down. This is how the authors explained answered prayer: an unselfish thought opens a channel, and a power already waiting pours through. They held that this was a law of nature and no special favor.",
+    "keywordsUp": [
+     "grace",
+     "answer",
+     "openness"
+    ],
+    "keywordsRev": [
+     "impatience",
+     "blocked channel",
+     "bargaining"
+    ],
+    "upright": "You have asked; now leave the door open. Help may come larger than the request.",
+    "reversed": "You are asking and holding the door shut. Rest your arm."
+   }
+  },
+  {
+   "id": "tf-11",
+   "name": "Vague Intellectual Pleasure",
+   "arcana": "oracle",
+   "suit": "mind",
+   "suitName": "Mind and Ambition",
+   "rank": 1,
+   "shortLabel": "11",
+   "image": "cards/tf-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form18.jpg",
+   "meaning": {
+    "context": "Yellow is for the mind. This golden cloud was linked to the quiet enjoyment of something clever, such as a neat argument or a well-made thing, with no personal stake in it. It has no job to do. The authors did not mind that.",
+    "keywordsUp": [
+     "enjoyment",
+     "curiosity",
+     "appreciation"
+    ],
+    "keywordsRev": [
+     "dabbling",
+     "distraction",
+     "armchair ideas"
+    ],
+    "upright": "Read, look or listen for pleasure alone. The mind needs play as much as work.",
+    "reversed": "You have admired ten ideas and used none. Pick one."
+   }
+  },
+  {
+   "id": "tf-12",
+   "name": "Vague Sympathy",
+   "arcana": "oracle",
+   "suit": "mind",
+   "suitName": "Mind and Ambition",
+   "rank": 2,
+   "shortLabel": "12",
+   "image": "cards/tf-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form18a.jpg",
+   "meaning": {
+    "context": "Green in its purest shade was sympathy, which the authors ranked among the highest human powers. Here it has gone soft at the edges. It is the feeling of being sorry for someone from across the room, sincere and not yet on its feet.",
+    "keywordsUp": [
+     "compassion",
+     "softness",
+     "feeling with"
+    ],
+    "keywordsRev": [
+     "pity",
+     "inaction",
+     "helplessness"
+    ],
+    "upright": "Your heart has moved. Let your feet follow with one small act.",
+    "reversed": "Being sorry has replaced being useful. Ask them what would help."
+   }
+  },
+  {
+   "id": "tf-13",
+   "name": "The Intention to Know",
+   "arcana": "oracle",
+   "suit": "mind",
+   "suitName": "Mind and Ambition",
+   "rank": 3,
+   "shortLabel": "13",
+   "image": "cards/tf-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form19.jpg",
+   "meaning": {
+    "context": "Two yellow-orange forms twist forward like corkscrews. The upper is an easy question. In the lower the curiosity has hardened into resolve, and the form loops to bore its way in. The authors watched minds at work the way naturalists watch snakes.",
+    "keywordsUp": [
+     "inquiry",
+     "persistence",
+     "study"
+    ],
+    "keywordsRev": [
+     "prying",
+     "overthinking",
+     "going in circles"
+    ],
+    "upright": "Ask again, more exactly. The second question is where the answer lives.",
+    "reversed": "You have circled this enough times to wear a groove. Rest, or ask somebody."
+   }
+  },
+  {
+   "id": "tf-14",
+   "name": "High Ambition",
+   "arcana": "oracle",
+   "suit": "mind",
+   "suitName": "Mind and Ambition",
+   "rank": 4,
+   "shortLabel": "14",
+   "image": "cards/tf-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form20.jpg",
+   "meaning": {
+    "context": "Orange was the color of pride and ambition, and the book gives it a fair hearing. This clear form pushes toward its goal, said to be a position wanted for other people’s good. The many reaching fingers show the wish to get hold of it.",
+    "keywordsUp": [
+     "ambition",
+     "service",
+     "drive"
+    ],
+    "keywordsRev": [
+     "impatience",
+     "overreach",
+     "justification"
+    ],
+    "upright": "Go after it openly. Ambition is honest work when others share the harvest.",
+    "reversed": "You keep saying it is for everyone. Check whose name is on the door."
+   }
+  },
+  {
+   "id": "tf-15",
+   "name": "Selfish Ambition",
+   "arcana": "oracle",
+   "suit": "mind",
+   "suitName": "Mind and Ambition",
+   "rank": 5,
+   "shortLabel": "15",
+   "image": "cards/tf-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form21.jpg",
+   "meaning": {
+    "context": "The same orange has a duller stain in it now, and it goes nowhere. It hangs in place with hooks on every side, ready to catch whatever drifts past. The authors were describing a wish to have simply everything. It does look like a cheerful little sun.",
+    "keywordsUp": [
+     "appetite",
+     "energy",
+     "stocktaking"
+    ],
+    "keywordsRev": [
+     "acquisitiveness",
+     "envy",
+     "never enough"
+    ],
+    "upright": "There is real energy here. Choose one direction and give it a job.",
+    "reversed": "You are reaching for things you do not even want. Let three of them pass."
+   }
+  },
+  {
+   "id": "tf-16",
+   "name": "Rage and Resentment",
+   "arcana": "oracle",
+   "suit": "storm",
+   "suitName": "Storms",
+   "rank": 1,
+   "shortLabel": "16",
+   "image": "cards/tf-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Forms22-23.jpg",
+   "meaning": {
+    "context": "On the right, a flash of murderous fury breaks out of a cloud. On the left, anger held steady, straight as a needle. The authors feared the quiet one more. A blaze burns out, they reasoned, but a long grudge keeps finding its mark.",
+    "keywordsUp": [
+     "anger",
+     "truth",
+     "release"
+    ],
+    "keywordsRev": [
+     "grudge",
+     "revenge",
+     "bitterness"
+    ],
+    "upright": "You are angry for a reason. Name the reason and leave the person whole.",
+    "reversed": "You have been sharpening this for a long time. Lay it down; your hand is tired."
+   }
+  },
+  {
+   "id": "tf-17",
+   "name": "Explosive Anger",
+   "arcana": "oracle",
+   "suit": "storm",
+   "suitName": "Storms",
+   "rank": 2,
+   "shortLabel": "17",
+   "image": "cards/tf-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form24.jpg",
+   "meaning": {
+    "context": "Nobody in particular is being attacked here. The authors describe a burst of temper at the whole world, over in a moment, and point out the empty center. By the time the sparks land there is nothing left behind them.",
+    "keywordsUp": [
+     "outburst",
+     "honesty",
+     "clearing the air"
+    ],
+    "keywordsRev": [
+     "irritability",
+     "collateral damage",
+     "short fuse"
+    ],
+    "upright": "It is out, and it is already over. Apologize to whoever was standing nearby.",
+    "reversed": "Find what is truly bothering you. It is seldom the dropped spoon."
+   }
+  },
+  {
+   "id": "tf-18",
+   "name": "Watchful Jealousy",
+   "arcana": "oracle",
+   "suit": "storm",
+   "suitName": "Storms",
+   "rank": 3,
+   "shortLabel": "18",
+   "image": "cards/tf-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form25.jpg",
+   "meaning": {
+    "context": "A brown-green serpent lifts its head to look. In English, jealousy has been green at least since Shakespeare’s “green-eyed monster,” and the book follows suit. The creature has seen nothing yet. It is watching for a sign, and a watcher usually finds one.",
+    "keywordsUp": [
+     "caution",
+     "insecurity",
+     "noticing"
+    ],
+    "keywordsRev": [
+     "suspicion",
+     "spying",
+     "imagined slights"
+    ],
+    "upright": "You are uneasy. Say so before you start collecting evidence.",
+    "reversed": "Looking harder will not make you feel safe. Ask, then believe the answer."
+   }
+  },
+  {
+   "id": "tf-19",
+   "name": "Angry Jealousy",
+   "arcana": "oracle",
+   "suit": "storm",
+   "suitName": "Storms",
+   "rank": 4,
+   "shortLabel": "19",
+   "image": "cards/tf-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form26.jpg",
+   "meaning": {
+    "context": "The serpent has given up watching. Now the brownish-green cloud is full of red darts, some still circling inside and some already flying out. The authors took this to be what jealousy usually becomes when anger joins it. Most of the darts have not left home.",
+    "keywordsUp": [
+     "hurt",
+     "passion",
+     "boundaries"
+    ],
+    "keywordsRev": [
+     "accusation",
+     "self-blame",
+     "old wounds"
+    ],
+    "upright": "Under the darts there is something you cherish. Speak about that first.",
+    "reversed": "The sharpest points are turned inward. Be as fair to yourself as to them."
+   }
+  },
+  {
+   "id": "tf-20",
+   "name": "Sudden Fright",
+   "arcana": "oracle",
+   "suit": "storm",
+   "suitName": "Storms",
+   "rank": 5,
+   "shortLabel": "20",
+   "image": "cards/tf-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sudden_Fright.jpg",
+   "meaning": {
+    "context": "A man was badly startled, and the book shows it as a spray of crescents. Pale gray is fear. The ones nearest him are turning red, because he is already getting cross at having been scared. Fright into annoyance: the whole comedy takes seconds.",
+    "keywordsUp": [
+     "alarm",
+     "reflex",
+     "quick recovery"
+    ],
+    "keywordsRev": [
+     "jumpiness",
+     "snapping",
+     "shock"
+    ],
+    "upright": "That was only a jolt. Breathe out and see what is actually there.",
+    "reversed": "You are snapping because you were frightened. Tell them that instead."
+   }
+  },
+  {
+   "id": "tf-21",
+   "name": "Selfish Greed",
+   "arcana": "oracle",
+   "suit": "storm",
+   "suitName": "Storms",
+   "rank": 6,
+   "shortLabel": "21",
+   "image": "cards/tf-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form28.jpg",
+   "meaning": {
+    "context": "Four thin claws reach for one particular thing. Muddy green stood for deceit, so this is a wanting that would cheat to be satisfied. The authors distinguished it from general grabbiness. This person knows exactly what is on the shelf, and that nobody is looking.",
+    "keywordsUp": [
+     "temptation",
+     "focus",
+     "scruple"
+    ],
+    "keywordsRev": [
+     "deceit",
+     "theft",
+     "rationalizing"
+    ],
+    "upright": "You want it badly. Ask for it out loud and see how it feels.",
+    "reversed": "If it has to be hidden, it costs more than it looks. Leave it on the shelf."
+   }
+  },
+  {
+   "id": "tf-22",
+   "name": "Craving",
+   "arcana": "oracle",
+   "suit": "storm",
+   "suitName": "Storms",
+   "rank": 7,
+   "shortLabel": "22",
+   "image": "cards/tf-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Greed_for_alcohol_-_Annie_Besant_Thought_Form_-_Project_Gutenberg_eText_16269.PNG",
+   "meaning": {
+    "context": "The authors drew this from a man walking into a bar, his longing gone ahead of him. Their words about him are harsh, as was common then. We know more now about how thirst can take hold of a person, and he deserves kindness.",
+    "keywordsUp": [
+     "craving",
+     "honesty",
+     "asking for help"
+    ],
+    "keywordsRev": [
+     "compulsion",
+     "shame",
+     "secrecy"
+    ],
+    "upright": "Something has its hooks in you. Tell one safe person the truth about it.",
+    "reversed": "Shame feeds this. Support and patience starve it, one day at a time."
+   }
+  },
+  {
+   "id": "tf-23",
+   "name": "At a Shipwreck",
+   "arcana": "oracle",
+   "suit": "life",
+   "suitName": "Scenes from Life",
+   "rank": 1,
+   "shortLabel": "23",
+   "image": "cards/tf-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form30.jpg",
+   "meaning": {
+    "context": "Three people in one disaster. The gray burst is someone lost in panic. The cloud with a small blue point is a woman trying to pray through her fear. The firm bright form belongs to the officer, thinking hard about how to get everyone off alive.",
+    "keywordsUp": [
+     "steadiness",
+     "prayer",
+     "duty"
+    ],
+    "keywordsRev": [
+     "panic",
+     "freezing",
+     "chaos"
+    ],
+    "upright": "All three are in you. Let the officer hold the wheel for now.",
+    "reversed": "You do not have to be calm to be useful. Take the next small instruction."
+   }
+  },
+  {
+   "id": "tf-24",
+   "name": "On the First Night",
+   "arcana": "oracle",
+   "suit": "life",
+   "suitName": "Scenes from Life",
+   "rank": 2,
+   "shortLabel": "24",
+   "image": "cards/tf-24.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form31.jpg",
+   "meaning": {
+    "context": "An actor stands in the wings before the opening of a new play. The orange band is confidence he has earned. The gray around it is dread of the audience, and there is slightly more gray than orange. The whole thing flutters like a flag in a gale.",
+    "keywordsUp": [
+     "nerves",
+     "readiness",
+     "courage"
+    ],
+    "keywordsRev": [
+     "stage fright",
+     "doubt",
+     "stalling"
+    ],
+    "upright": "You have done the work. Shaking and ready can be the same feeling.",
+    "reversed": "The gray has talked you out of it before. Go on anyway, trembling."
+   }
+  },
+  {
+   "id": "tf-25",
+   "name": "The Gamblers",
+   "arcana": "oracle",
+   "suit": "life",
+   "suitName": "Scenes from Life",
+   "rank": 3,
+   "shortLabel": "25",
+   "image": "cards/tf-25.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form32.jpg",
+   "meaning": {
+    "context": "Two thoughts seen at the tables in Monte Carlo. Above, a winner gloats, sure that his luck is genius. Below, a loser’s fear and anger close into something like an eye. All that has really happened is that some money changed chairs.",
+    "keywordsUp": [
+     "risk",
+     "luck",
+     "humility"
+    ],
+    "keywordsRev": [
+     "gloating",
+     "chasing losses",
+     "despair"
+    ],
+    "upright": "You won this one. Be gracious, and know when to leave the table.",
+    "reversed": "The way out is not one more try. Step away and talk to someone tonight."
+   }
+  },
+  {
+   "id": "tf-26",
+   "name": "At a Street Accident",
+   "arcana": "oracle",
+   "suit": "life",
+   "suitName": "Scenes from Life",
+   "rank": 4,
+   "shortLabel": "26",
+   "image": "cards/tf-26.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:At_a_street_acident_-_Annie_Besant_Thought_Form_-_Project_Gutenberg_eText_16269.PNG",
+   "meaning": {
+    "context": "Somebody was knocked down in the road and slightly hurt. Two bystanders both cared, so the colors match, green sympathy and rose affection. The shapes differ. One man thought how sad it was. The other was already hurrying over to help.",
+    "keywordsUp": [
+     "help",
+     "response",
+     "kindness"
+    ],
+    "keywordsRev": [
+     "bystanding",
+     "paralysis",
+     "sentiment"
+    ],
+    "upright": "Your care is real. Cross the road with it.",
+    "reversed": "If you froze last time, forgive yourself, and decide now what you will do next time."
+   }
+  },
+  {
+   "id": "tf-27",
+   "name": "At a Funeral",
+   "arcana": "oracle",
+   "suit": "life",
+   "suitName": "Scenes from Life",
+   "rank": 5,
+   "shortLabel": "27",
+   "image": "cards/tf-27.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form34.jpg",
+   "meaning": {
+    "context": "Two mourners for the same man. On the right a gray weight hooks downward, wanting him back. On the left, love, sympathy and devotion rise toward gold stars. The authors credited belief. Most of us have been both mourners in one afternoon.",
+    "keywordsUp": [
+     "farewell",
+     "love",
+     "consolation"
+    ],
+    "keywordsRev": [
+     "heaviness",
+     "clinging",
+     "isolation"
+    ],
+    "upright": "Let love go upward a little today. It is still love.",
+    "reversed": "You are allowed to want them back. Sit with the gray; the stars can wait."
+   }
+  },
+  {
+   "id": "tf-28",
+   "name": "On Meeting a Friend",
+   "arcana": "oracle",
+   "suit": "life",
+   "suitName": "Scenes from Life",
+   "rank": 6,
+   "shortLabel": "28",
+   "image": "cards/tf-28.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form35.jpg",
+   "meaning": {
+    "context": "A man sees a friend after a long separation, and his thought opens its arms. Rose is affection, green is sympathy, and the yellow along the bottom is the pleasure of old memories coming back. Hardly any plate in the book is happier.",
+    "keywordsUp": [
+     "reunion",
+     "embrace",
+     "shared memory"
+    ],
+    "keywordsRev": [
+     "distance",
+     "awkwardness",
+     "waiting"
+    ],
+    "upright": "Go and see them. Bring one good story you both remember.",
+    "reversed": "It has been too long and it feels strange. The first minute is the only hard one."
+   }
+  },
+  {
+   "id": "tf-29",
+   "name": "In Front of a Painting",
+   "arcana": "oracle",
+   "suit": "life",
+   "suitName": "Scenes from Life",
+   "rank": 7,
+   "shortLabel": "29",
+   "image": "cards/tf-29.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form36.jpg",
+   "meaning": {
+    "context": "A man stands before a fine religious picture. Yellow is his admiration for the painter’s skill, green his feeling for its central figure, blue his devotion, violet the ideal it lifts him toward. A single look at one work of art holds all of that.",
+    "keywordsUp": [
+     "appreciation",
+     "uplift",
+     "art"
+    ],
+    "keywordsRev": [
+     "glancing",
+     "distraction",
+     "snobbery"
+    ],
+    "upright": "Spend five minutes with one beautiful thing. Let every part of you respond.",
+    "reversed": "You looked at the label and missed the picture. Go back."
+   }
+  },
+  {
+   "id": "tf-30",
+   "name": "Love for All",
+   "arcana": "oracle",
+   "suit": "med",
+   "suitName": "Meditation",
+   "rank": 1,
+   "shortLabel": "30",
+   "image": "cards/tf-30.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form37.jpg",
+   "meaning": {
+    "context": "This leaf or shell came, the book says, from someone in meditation, trying to hold sympathy and love toward everyone. Green lines of sympathy curve around a rose glow. The authors said that better examples had lines too fine for any artist to copy.",
+    "keywordsUp": [
+     "sympathy",
+     "practice",
+     "tenderness"
+    ],
+    "keywordsRev": [
+     "strain",
+     "perfectionism",
+     "compassion fatigue"
+    ],
+    "upright": "Hold everyone gently in mind, for one minute, including yourself.",
+    "reversed": "You are trying to feel the right thing. Let it be ordinary and small."
+   }
+  },
+  {
+   "id": "tf-31",
+   "name": "To Enfold the World",
+   "arcana": "oracle",
+   "suit": "med",
+   "suitName": "Meditation",
+   "rank": 2,
+   "shortLabel": "31",
+   "image": "cards/tf-31.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form38.jpg",
+   "meaning": {
+    "context": "Follow the violet line: the book says it is one single thread, crossing itself again and again. A machine drew it, since no hand could. The thought behind it was a wish to gather up all humanity and lift it toward a goal the meditator could see.",
+    "keywordsUp": [
+     "vision",
+     "embrace",
+     "wholeness"
+    ],
+    "keywordsRev": [
+     "savior feelings",
+     "overextension",
+     "tangles"
+    ],
+    "upright": "One steady line can hold a great deal. Stay with yours.",
+    "reversed": "You cannot carry everybody. Set a few down and find your thread."
+   }
+  },
+  {
+   "id": "tf-32",
+   "name": "The Six Directions",
+   "arcana": "oracle",
+   "suit": "med",
+   "suitName": "Meditation",
+   "rank": 3,
+   "shortLabel": "32",
+   "image": "cards/tf-32.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form39.jpg",
+   "meaning": {
+    "context": "A reader of Hindu books tried to send love in the six directions, meaning north, south, east, west, up and down. He forgot the last two and sent it to six points around him in a ring. The authors enjoyed the mistake; the love, they thought, went out anyway.",
+    "keywordsUp": [
+     "goodwill",
+     "sincerity",
+     "reach"
+    ],
+    "keywordsRev": [
+     "misreading",
+     "confusion",
+     "half-learned lessons"
+    ],
+    "upright": "Your aim may be a little off. Your good intentions still arrive.",
+    "reversed": "You have borrowed a practice without learning it well. Go back to the source, with respect."
+   }
+  },
+  {
+   "id": "tf-33",
+   "name": "Cosmic Order",
+   "arcana": "oracle",
+   "suit": "med",
+   "suitName": "Meditation",
+   "rank": 4,
+   "shortLabel": "33",
+   "image": "cards/tf-33.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form40.jpg",
+   "meaning": {
+    "context": "One triangle points up for spirit and one points down for matter, locked together. The Theosophical Society used this figure in its seal. It is much older and widely shared, above all as the Star of David. This one is all yellow, the color of someone thinking very hard.",
+    "keywordsUp": [
+     "balance",
+     "order",
+     "understanding"
+    ],
+    "keywordsRev": [
+     "abstraction",
+     "dryness",
+     "rigid systems"
+    ],
+    "upright": "Two opposite things are both true. Draw them as one figure.",
+    "reversed": "The diagram is perfect and nobody is in it. Add some feeling."
+   }
+  },
+  {
+   "id": "tf-34",
+   "name": "The Star in Us",
+   "arcana": "oracle",
+   "suit": "med",
+   "suitName": "Meditation",
+   "rank": 5,
+   "shortLabel": "34",
+   "image": "cards/tf-34.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form41.jpg",
+   "meaning": {
+    "context": "Someone meditated on the divine source of life and asked for it to shine through them. The five-pointed star has long stood for the human being, with head, arms and legs outstretched. Blue shows devotion, and yellow rays stand for reverence and thought.",
+    "keywordsUp": [
+     "dignity",
+     "inner light",
+     "calling"
+    ],
+    "keywordsRev": [
+     "self-doubt",
+     "vanity",
+     "dimming"
+    ],
+    "upright": "Stand with your arms wide for a moment. You take up the right amount of room.",
+    "reversed": "You are waiting for permission to shine. Do the next good thing plainly."
+   }
+  },
+  {
+   "id": "tf-35",
+   "name": "The Golden Globe",
+   "arcana": "oracle",
+   "suit": "med",
+   "suitName": "Meditation",
+   "rank": 6,
+   "shortLabel": "35",
+   "image": "cards/tf-35.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form42.jpg",
+   "meaning": {
+    "context": "The book’s simplest figure tries for its biggest idea: the divine present in the whole of nature. The authors used the Greek word Logos, the creative Word. They called this golden ball the visible part and drew its hidden lines on a separate plate.",
+    "keywordsUp": [
+     "wholeness",
+     "presence",
+     "simplicity"
+    ],
+    "keywordsRev": [
+     "searching",
+     "restlessness",
+     "complication"
+    ],
+    "upright": "Nothing is missing from this moment. Rest your eyes on something round.",
+    "reversed": "You are looking everywhere for what is all around you. Stop for a breath."
+   }
+  },
+  {
+   "id": "tf-36",
+   "name": "The Fine Lines",
+   "arcana": "oracle",
+   "suit": "med",
+   "suitName": "Meditation",
+   "rank": 7,
+   "shortLabel": "36",
+   "image": "cards/tf-36.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Forms44-47.png",
+   "meaning": {
+    "context": "Four high meditations are drawn in white because their lines were too delicate for color. One ring has three bands, for a threefold divine life, and one opens into seven petals. The authors compared the rippling patterns to the figured steel of old Eastern swords.",
+    "keywordsUp": [
+     "subtlety",
+     "pattern",
+     "contemplation"
+    ],
+    "keywordsRev": [
+     "overcomplexity",
+     "dizziness",
+     "hairsplitting"
+    ],
+    "upright": "Look for the pattern under the pattern. It shows itself slowly.",
+    "reversed": "You are lost in fine detail. Hold it at arm’s length and see the shape."
+   }
+  },
+  {
+   "id": "tf-37",
+   "name": "The Bright Spear",
+   "arcana": "oracle",
+   "suit": "med",
+   "suitName": "Meditation",
+   "rank": 8,
+   "shortLabel": "37",
+   "image": "cards/tf-37.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form43.jpg",
+   "meaning": {
+    "context": "A core of pale violet, the color of devotion joined with love, runs inside an edge of clear yellow thought. Compared with the blue spire of simple devotion, the authors considered this far along the road. They add a plea: use your power of thought on purpose, for good.",
+    "keywordsUp": [
+     "purpose",
+     "integrity",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "single-mindedness",
+     "impatience",
+     "sharpness"
+    ],
+    "upright": "Heart and mind point the same way. Go.",
+    "reversed": "You are so set on the goal that you graze people passing. Slow down."
+   }
+  },
+  {
+   "id": "tf-38",
+   "name": "The Blue Arch",
+   "arcana": "oracle",
+   "suit": "help",
+   "suitName": "Helpful Thoughts",
+   "rank": 1,
+   "shortLabel": "38",
+   "image": "cards/tf-38.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form48.jpg",
+   "meaning": {
+    "context": "Two friends ran an experiment. At a fixed hour each day one sent a helpful thought and the other sketched what arrived. A wide blue arch hung with golden beads was one result. Blue was for devotion, yellow for courage and strength of mind.",
+    "keywordsUp": [
+     "support",
+     "shelter",
+     "faithfulness"
+    ],
+    "keywordsRev": [
+     "missed signals",
+     "dependence",
+     "distance"
+    ],
+    "upright": "Choose an hour and think kindly of someone. Ask them later how the day went.",
+    "reversed": "Support is reaching you and you have not looked up. Look up."
+   }
+  },
+  {
+   "id": "tf-39",
+   "name": "The Golden Bell",
+   "arcana": "oracle",
+   "suit": "help",
+   "suitName": "Helpful Thoughts",
+   "rank": 2,
+   "shortLabel": "39",
+   "image": "cards/tf-39.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form49.jpg",
+   "meaning": {
+    "context": "When the sender had time to sit quietly, the receiver saw a large, clear form such as this one, pouring out rays. Yellow was meant to carry fortitude, a strong mind in a hard time. The friend who did the sending also supplied the sketches for the book.",
+    "keywordsUp": [
+     "fortitude",
+     "encouragement",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "discouragement",
+     "mumbling",
+     "weak signal"
+    ],
+    "upright": "Give someone your clear, unhurried attention. It strengthens them more than advice.",
+    "reversed": "You are trying to help while doing three other things. Do this one first."
+   }
+  },
+  {
+   "id": "tf-40",
+   "name": "The Blue and Rose Globe",
+   "arcana": "oracle",
+   "suit": "help",
+   "suitName": "Helpful Thoughts",
+   "rank": 3,
+   "shortLabel": "40",
+   "image": "cards/tf-40.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form54.jpg",
+   "meaning": {
+    "context": "Blue for devotion, rose for affection. The sender was trying to blend the two, and the receiver first saw this tidy globe. Then the sender began to worry that the affection might be misunderstood, and the picture changed. The next part of the tale is the Green Triangles.",
+    "keywordsUp": [
+     "blend",
+     "sincerity",
+     "wholeness"
+    ],
+    "keywordsRev": [
+     "mixed messages",
+     "self-consciousness",
+     "hedging"
+    ],
+    "upright": "Say the warm thing plainly. It is clearer than you think.",
+    "reversed": "Worry is about to blur a good message. Send it before you edit it."
+   }
+  },
+  {
+   "id": "tf-41",
+   "name": "Bells on the Wind",
+   "arcana": "oracle",
+   "suit": "help",
+   "suitName": "Helpful Thoughts",
+   "rank": 4,
+   "shortLabel": "41",
+   "image": "cards/tf-41.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form51.jpg",
+   "meaning": {
+    "context": "One day the sender was out walking, with other things to mind, and the thought went out in pieces. The receiver drew small scattered shapes where a single large one might have been. The blue and the rose came through all the same.",
+    "keywordsUp": [
+     "small gifts",
+     "persistence",
+     "good enough"
+    ],
+    "keywordsRev": [
+     "fragmentation",
+     "hurry",
+     "distraction"
+    ],
+    "upright": "Send the short message from the bus. Little pieces of care add up.",
+    "reversed": "You are scattered. Gather one piece and finish it."
+   }
+  },
+  {
+   "id": "tf-42",
+   "name": "Six Blue Crosses",
+   "arcana": "oracle",
+   "suit": "help",
+   "suitName": "Helpful Thoughts",
+   "rank": 5,
+   "shortLabel": "42",
+   "image": "cards/tf-42.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form52.jpg",
+   "meaning": {
+    "context": "Like the scattered bells, these came when the sender was thinking under difficulty. The two friends kept notes and compared them, hits and muddles together. Around 1900 many people hoped telepathy would soon be shown as plainly as radio, which was itself brand new.",
+    "keywordsUp": [
+     "effort",
+     "sharing notes",
+     "hope"
+    ],
+    "keywordsRev": [
+     "static",
+     "frustration",
+     "crossed wires"
+    ],
+    "upright": "It got through imperfectly, and that still counts. Try again tomorrow.",
+    "reversed": "You assume they understood. Compare notes and find out."
+   }
+  },
+  {
+   "id": "tf-43",
+   "name": "The Green Triangles",
+   "arcana": "oracle",
+   "suit": "help",
+   "suitName": "Helpful Thoughts",
+   "rank": 6,
+   "shortLabel": "43",
+   "image": "cards/tf-43.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Form53.jpg",
+   "meaning": {
+    "context": "The globe of blue and rose broke off, and a line of small green triangles marched in. At that moment, the authors say, the sender had grown anxious that the affection would be taken the wrong way. The receiver drew the worry instead of the message.",
+    "keywordsUp": [
+     "noticing",
+     "sympathy",
+     "adjustment"
+    ],
+    "keywordsRev": [
+     "anxiety",
+     "second-guessing",
+     "leaking worry"
+    ],
+    "upright": "People can sense your mood under your words. Mention it, and it settles.",
+    "reversed": "Your worry arrived before your kindness did. Send the kindness again."
+   }
+  },
+  {
+   "id": "tf-44",
+   "name": "The Pendulum’s Drawing",
+   "arcana": "oracle",
+   "suit": "music",
+   "suitName": "Music",
+   "rank": 1,
+   "shortLabel": "44",
+   "image": "cards/tf-44.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Forms4-7.png",
+   "meaning": {
+    "context": "These come from a machine. Swinging pendulums move a pen, and the lines cross into wings, shells and stars. Frederick Bligh Bond, an architect, lent the book his essay on them. The authors’ point was that vibration, which cannot be seen, can leave a shape that can.",
+    "keywordsUp": [
+     "rhythm",
+     "pattern",
+     "patience"
+    ],
+    "keywordsRev": [
+     "repetition",
+     "momentum",
+     "stuck loops"
+    ],
+    "upright": "Set something swinging and let it finish. Beauty takes a few hundred passes.",
+    "reversed": "You are retracing one groove. A small push from the side would change everything."
+   }
+  },
+  {
+   "id": "tf-45",
+   "name": "Mendelssohn",
+   "arcana": "oracle",
+   "suit": "music",
+   "suitName": "Music",
+   "rank": 2,
+   "shortLabel": "45",
+   "image": "cards/tf-45.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Annie_Besant_Thought_Forms_Mendelssohn_-_Project_Gutenberg_etext_16269.jpg",
+   "meaning": {
+    "context": "A short piece from Songs Without Words is played on a church organ. The authors claimed to see it hang in the air above the tower, as four crossing lines for the four voices, a scalloped edge for the arpeggios and little crescents for the crisp chords.",
+    "keywordsUp": [
+     "harmony",
+     "delicacy",
+     "listening"
+    ],
+    "keywordsRev": [
+     "fussiness",
+     "discord",
+     "drowned voices"
+    ],
+    "upright": "Four lines cross and none of them shouts. Find your part and leave air for the rest.",
+    "reversed": "One voice is missing. Ask who has not spoken."
+   }
+  },
+  {
+   "id": "tf-46",
+   "name": "Gounod",
+   "arcana": "oracle",
+   "suit": "music",
+   "suitName": "Music",
+   "rank": 3,
+   "shortLabel": "46",
+   "image": "cards/tf-46.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Music_of_Gounod_-_Annie_Besant_Thought_Form_-_Project_Gutenberg_eText_16269.jpg",
+   "meaning": {
+    "context": "Now a ringing chorus on the same organ. The authors put it six hundred feet above the tower, a hollow globe of chords growing outward and fading like a smoke ring. It looks like chaos, they said, and has a perfectly good order inside.",
+    "keywordsUp": [
+     "joy",
+     "exuberance",
+     "celebration"
+    ],
+    "keywordsRev": [
+     "noise",
+     "overwhelm",
+     "showing off"
+    ],
+    "upright": "Sing it with everyone. The joy goes farther than the building.",
+    "reversed": "It is loud and you have lost the tune. Step outside and listen from there."
+   }
+  },
+  {
+   "id": "tf-47",
+   "name": "Wagner",
+   "arcana": "oracle",
+   "suit": "music",
+   "suitName": "Music",
+   "rank": 4,
+   "shortLabel": "47",
+   "image": "cards/tf-47.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Annie_Besant_Thought_Forms_-_Project_Gutenberg_etext_16269.jpg",
+   "meaning": {
+    "context": "The grandest plate: a bell-shaped mountain of sound, said to stand nine hundred feet high over the little church. Each range of peaks is one stretch of the music. Many artists were chasing this link between sound and color, and the painter Wassily Kandinsky owned the book in German.",
+    "keywordsUp": [
+     "grandeur",
+     "ambition",
+     "awe"
+    ],
+    "keywordsRev": [
+     "excess",
+     "drama",
+     "drowning others out"
+    ],
+    "upright": "Make the big thing. Build it range by range, and let it be strange.",
+    "reversed": "All this thunder is hiding a simple tune. Hum that."
+   }
+  }
+ ]
+}

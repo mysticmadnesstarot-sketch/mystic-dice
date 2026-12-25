@@ -1,0 +1,868 @@
+{
+ "schemaVersion": 1,
+ "id": "spirit-photographs",
+ "name": "Spirit Photographs",
+ "subtitle": "United States, Britain and France · 1850s–1920s · 31 cards · 31 cards",
+ "creator": "William H. Mumler, Frederick Hudson, Édouard Buguet, William Hope and others",
+ "description": "Ghosts made with a camera, the people who longed for them and the people who showed how it was done.",
+ "cardCount": 31,
+ "dimensionsMm": {
+  "width": 64,
+  "height": 96,
+  "thickness": 0.5
+ },
+ "edgeColor": "#3a2f25",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Historical photographs and prints by Mumler, Hudson, Buguet, Hope, Thiébault, Corbet and others, from period books and museum and library collections. Public domain or no known restrictions, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Studio portraits, stage pictures and tests · 1850s–1920s",
+  "history": [
+   "In the 1860s a Boston engraver named William Mumler began selling portraits in which a pale second figure stood behind the sitter. The Civil War had filled homes with grief, and people came. Studios followed in London and Paris, and later in Crewe, a railway town in England.",
+   "These pictures are claims, and many were shown to be faked. Mumler was tried in 1869 and acquitted. Buguet confessed in a Paris court in 1875. William Hope was caught switching plates in 1922. Double exposure, gauze and cutouts explain a great deal, and nothing here is offered as proof of spirits. The love and the loss in front of the camera were real, and so was the faith of many who sat for it.",
+   "The deck has four groups: the sitters who missed someone, the seekers who believed, the showmen who played ghosts for fun, and the doubters who showed the trick. When used for divination, it speaks about memory, trust, comfort and seeing clearly. The readings are ours, written for this deck."
+  ]
+ },
+ "cards": [
+  {
+   "id": "sp-01",
+   "name": "Mrs. Lincoln",
+   "arcana": "oracle",
+   "suit": "sit",
+   "suitName": "The Sitters",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/sp-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mumler_(Lincoln).jpg",
+   "meaning": {
+    "context": "She came to the Boston studio in black and gave a false name. William Mumler, already tried for fraud and acquitted in 1869, handed her a picture with Abraham Lincoln’s hands on her shoulders. It is widely taken for a double exposure. Her loss needed no trick.",
+    "keywordsUp": [
+     "devotion",
+     "memory",
+     "tenderness"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "exploitation",
+     "unspoken grief"
+    ],
+    "upright": "Somebody you miss still shapes how you stand. Say their name out loud to a person who will listen.",
+    "reversed": "Be careful who sells you comfort while you are raw. Take a friend along before you agree to anything."
+   }
+  },
+  {
+   "id": "sp-02",
+   "name": "The Woman Who Waits",
+   "arcana": "oracle",
+   "suit": "sit",
+   "suitName": "The Sitters",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/sp-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Spirit_photograph_of_a_woman_with_a_hand_on_her_face_with_an_image_of_a_man_in_the_background_(1865).jpg",
+   "meaning": {
+    "context": "Nobody recorded her name, the maker’s, or the faint man’s. The tintype, a cheap photograph on a thin iron sheet, is dated January 1865, in the last winter of the American Civil War. Families everywhere were learning to live beside an empty chair.",
+    "keywordsUp": [
+     "patience",
+     "longing",
+     "quiet"
+    ],
+    "keywordsRev": [
+     "limbo",
+     "isolation",
+     "unanswered questions"
+    ],
+    "upright": "Let yourself miss what you miss. Sitting still for a while is not the same as being stuck.",
+    "reversed": "You have been waiting without telling anyone. Let one person sit in the room with you."
+   }
+  },
+  {
+   "id": "sp-03",
+   "name": "Karl and Me",
+   "arcana": "oracle",
+   "suit": "sit",
+   "suitName": "The Sitters",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/sp-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Karl_and_me_2_Crop.jpg",
+   "meaning": {
+    "context": "In 1853 two young friends in San Francisco had their portrait taken side by side. Twenty years later one sat again beneath a pale face, and a label with the pictures names Henry H. Gage, died 1869. Somebody kept both images together. That is a friendship.",
+    "keywordsUp": [
+     "friendship",
+     "loyalty",
+     "keepsakes"
+    ],
+    "keywordsRev": [
+     "distance",
+     "regret",
+     "lost touch"
+    ],
+    "upright": "An old friend made you who you are. Look out a picture of the two of you and send it, or simply keep it close.",
+    "reversed": "A friendship has gone quiet by neglect, not by choice. One short message is enough to begin."
+   }
+  },
+  {
+   "id": "sp-04",
+   "name": "Lady Helena’s Daughter",
+   "arcana": "oracle",
+   "suit": "sit",
+   "suitName": "The Sitters",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/sp-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Frederick_A._Hudson.jpg",
+   "meaning": {
+    "context": "Lady Helena Newenham sat for Frederick Hudson in London on June 4, 1872, and the draped figure was given to her as her daughter. Hudson was accused of dressing up accomplices and exposing plates twice. She bows her head all the same, as any mother might.",
+    "keywordsUp": [
+     "mourning",
+     "reverence",
+     "love"
+    ],
+    "keywordsRev": [
+     "yearning",
+     "veils",
+     "wishful seeing"
+    ],
+    "upright": "Make a small place for someone who is gone: a cup, a chair, a flower. Love likes somewhere to go.",
+    "reversed": "You may be seeing what you hope to see. Hope is no fault, but check it in daylight."
+   }
+  },
+  {
+   "id": "sp-05",
+   "name": "The President’s Bouquet",
+   "arcana": "oracle",
+   "suit": "sit",
+   "suitName": "The Sitters",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/sp-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alexander_Calder_spiritualist.png",
+   "meaning": {
+    "context": "Alexander Calder was president of Britain’s national association of Spiritualists, people who believe the dead can speak with us. The artist Georgiana Houghton prized this picture of him and printed it in her 1882 book. Two veiled shapes kneel beside him over what look like flowers.",
+    "keywordsUp": [
+     "offering",
+     "welcome",
+     "respect"
+    ],
+    "keywordsRev": [
+     "flattery",
+     "clutter",
+     "overbelief"
+    ],
+    "upright": "Something is being offered to you. Take it with thanks and decide later what it means.",
+    "reversed": "Your standing makes people tell you what you like to hear. Invite a plain opinion."
+   }
+  },
+  {
+   "id": "sp-06",
+   "name": "The Lost Emperor",
+   "arcana": "oracle",
+   "suit": "sit",
+   "suitName": "The Sitters",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/sp-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Napoleon_III_%22ghost%22_photo.jpg",
+   "meaning": {
+    "context": "Napoleon III of France lost his throne in 1870 and died in exile in England in 1873. The Paris photographer Édouard Buguet still supplied him, wrapped in gauze, beside a white-haired sitter. The name inked along the bottom tells us whom we are meant to see.",
+    "keywordsUp": [
+     "allegiance",
+     "nostalgia",
+     "legacy"
+    ],
+    "keywordsRev": [
+     "living in the past",
+     "faded glory",
+     "borrowed fame"
+    ],
+    "upright": "Honor what an earlier time gave you, then ask which part of it is worth carrying on.",
+    "reversed": "The good old days have been retouched. Put the picture down and look at this year."
+   }
+  },
+  {
+   "id": "sp-07",
+   "name": "The Doctor’s Visitor",
+   "arcana": "oracle",
+   "suit": "sit",
+   "suitName": "The Sitters",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/sp-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Stanhope_Speer_spirit_photograph.png",
+   "meaning": {
+    "context": "Stanhope Speer was a London chest doctor who had climbed a great Swiss peak in 1844. His friend William Stainton Moses, a clergyman and medium, stands behind him. The wrapped figure was said to be Rector, one of the spirits Moses wrote for.",
+    "keywordsUp": [
+     "curiosity",
+     "friendship",
+     "nerve"
+    ],
+    "keywordsRev": [
+     "credulity",
+     "crowding",
+     "divided loyalties"
+    ],
+    "upright": "You can be sensible and curious at once. Follow the odd question with a friend beside you.",
+    "reversed": "Someone else’s certainty is standing very close. Step out from between them and think."
+   }
+  },
+  {
+   "id": "sp-08",
+   "name": "Father in the Veil",
+   "arcana": "oracle",
+   "suit": "sit",
+   "suitName": "The Sitters",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/sp-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Charles_L._Tweedale.jpg",
+   "meaning": {
+    "context": "The Reverend Charles Tweedale and his wife sat for William Hope, a former carpenter from Crewe, in September 1919. They took the bearded face for her late father. In 1922 investigators marked Hope’s plates in secret and found them switched. The family’s fondness was real enough.",
+    "keywordsUp": [
+     "family",
+     "blessing",
+     "recognition"
+    ],
+    "keywordsRev": [
+     "doubt",
+     "disappointment",
+     "old roles"
+    ],
+    "upright": "You carry a parent’s look or habit. Thank them for the useful ones.",
+    "reversed": "A trusted source has let you down. Keep the love and let go of the false proof."
+   }
+  },
+  {
+   "id": "sp-09",
+   "name": "The Archdeacon’s Cloud",
+   "arcana": "oracle",
+   "suit": "sit",
+   "suitName": "The Sitters",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/sp-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Archdeacon_Colley_spirit_photograph.png",
+   "meaning": {
+    "context": "Thomas Colley, an Anglican archdeacon, tried out William Hope early on, vouched for him and gave him his first stand camera. A good name carries weight, and Hope’s circle grew. In this picture a cloud of faces hangs over Colley, printed in a 1919 book of proofs.",
+    "keywordsUp": [
+     "trust",
+     "sponsorship",
+     "generosity"
+    ],
+    "keywordsRev": [
+     "misplaced backing",
+     "haste",
+     "reputation"
+    ],
+    "upright": "Your word opens doors for others. Lend it warmly to work you have seen for yourself.",
+    "reversed": "You vouched too quickly. You can say so without shame and still be kind."
+   }
+  },
+  {
+   "id": "sp-10",
+   "name": "The Lecturer and the Composer",
+   "arcana": "oracle",
+   "suit": "seek",
+   "suitName": "The Seekers",
+   "rank": 1,
+   "shortLabel": "10",
+   "image": "cards/sp-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Emma_Hardinge_Britten_by_Mumler.png",
+   "meaning": {
+    "context": "Emma Hardinge Britten was a famous lecturer when a woman on the platform was still a novelty. A set of principles credited to her still guides British Spiritualists. Mumler photographed her with a wild-haired figure that was said to be Beethoven.",
+    "keywordsUp": [
+     "inspiration",
+     "voice",
+     "courage"
+    ],
+    "keywordsRev": [
+     "stage fright",
+     "name-dropping",
+     "borrowed authority"
+    ],
+    "upright": "Speak on the thing you love. The great ones you admire were once beginners too.",
+    "reversed": "You are leaning on a famous name. What do you think yourself?"
+   }
+  },
+  {
+   "id": "sp-11",
+   "name": "The Medium at Home",
+   "arcana": "oracle",
+   "suit": "seek",
+   "suitName": "The Seekers",
+   "rank": 2,
+   "shortLabel": "11",
+   "image": "cards/sp-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mrs_Everitt_spirit_photograph.png",
+   "meaning": {
+    "context": "Mrs. Everitt, a tailor’s wife from Pentonville in London, held sittings from 1855 as a private medium. Her front room mattered: Spiritualism gave ordinary women a rare kind of authority. Here a veiled form rises behind her and a friend, W. P. Adshead, looks on.",
+    "keywordsUp": [
+     "hospitality",
+     "gifts",
+     "listening"
+    ],
+    "keywordsRev": [
+     "overgiving",
+     "performance",
+     "blurred boundaries"
+    ],
+    "upright": "A gift you use quietly at home is still a gift. Offer it to someone you trust.",
+    "reversed": "People have grown used to your being available. Close the door for an evening."
+   }
+  },
+  {
+   "id": "sp-12",
+   "name": "Thomas in the Clouds",
+   "arcana": "oracle",
+   "suit": "seek",
+   "suitName": "The Seekers",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/sp-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Thomas_Everitt_spirit_photograph.png",
+   "meaning": {
+    "context": "Thomas Everitt helped found a national Spiritualist association in 1873 and led a London one for 25 years, until he died in 1905. Four years later this picture appeared in a book called The Busy Life Beyond Death. His friends imagined him still at work.",
+    "keywordsUp": [
+     "purpose",
+     "legacy",
+     "continuing"
+    ],
+    "keywordsRev": [
+     "overwork",
+     "unfinished business",
+     "restlessness"
+    ],
+    "upright": "What you build with others goes on without you. Tend that part today.",
+    "reversed": "Even in the clouds he is on a committee. Put something down and rest."
+   }
+  },
+  {
+   "id": "sp-13",
+   "name": "The Duchess’s Evening",
+   "arcana": "oracle",
+   "suit": "seek",
+   "suitName": "The Seekers",
+   "rank": 4,
+   "shortLabel": "13",
+   "image": "cards/sp-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Apparition_chez_la_duchesse_de_Pomar.jpg",
+   "meaning": {
+    "context": "A Paris weekly printed this in 1902 as an apparition photographed at the Duchess of Pomar’s. She was Marie Sinclair, Countess of Caithness, a leading Theosophist who arranged rooms in her home like Holyrood Palace, out of devotion to Mary, Queen of Scots.",
+    "keywordsUp": [
+     "imagination",
+     "devotion",
+     "atmosphere"
+    ],
+    "keywordsRev": [
+     "escapism",
+     "grandeur",
+     "obsession"
+    ],
+    "upright": "Set the room for the life you want to live in. Beauty helps the spirit pay attention.",
+    "reversed": "The scenery has taken over. Open a window and ask what the evening was for."
+   }
+  },
+  {
+   "id": "sp-14",
+   "name": "Bonjour",
+   "arcana": "oracle",
+   "suit": "seek",
+   "suitName": "The Seekers",
+   "rank": 5,
+   "shortLabel": "14",
+   "image": "cards/sp-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Gustav_Geley_and_Stanley_De_Brath.png",
+   "meaning": {
+    "context": "Two researchers sat for William Hope in November 1919: Gustav Geley, who ran a new psychical institute in Paris, and Stanley De Brath. On the plate they found neither a face nor a veil, only pale handwriting that begins “Bonjour.” Good day to you too.",
+    "keywordsUp": [
+     "greeting",
+     "lightness",
+     "connection"
+    ],
+    "keywordsRev": [
+     "small talk",
+     "misread signs",
+     "hesitation"
+    ],
+    "upright": "Say hello first. The simplest message is often the one people keep.",
+    "reversed": "You are hunting for a hidden meaning in an ordinary word. Perhaps it only means hello."
+   }
+  },
+  {
+   "id": "sp-15",
+   "name": "The Shape of Light",
+   "arcana": "oracle",
+   "suit": "seek",
+   "suitName": "The Seekers",
+   "rank": 6,
+   "shortLabel": "15",
+   "image": "cards/sp-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Spirit_sessions.jpg",
+   "meaning": {
+    "context": "John Beattie was a retired Bristol photographer who set out to test the spirit pictures for himself. Many plates came out blank. Then, in the early 1870s, came glowing shapes like this one. He knew Hudson’s tricks and called them out, yet he stood by his own results.",
+    "keywordsUp": [
+     "experiment",
+     "patience",
+     "openness"
+    ],
+    "keywordsRev": [
+     "blank plates",
+     "bias",
+     "uncertainty"
+    ],
+    "upright": "Keep going a little longer, and write down the failures as well.",
+    "reversed": "It is easier to doubt someone else’s results than your own. Hold both to one standard."
+   }
+  },
+  {
+   "id": "sp-16",
+   "name": "The Empty Chair",
+   "arcana": "oracle",
+   "suit": "seek",
+   "suitName": "The Seekers",
+   "rank": 7,
+   "shortLabel": "16",
+   "image": "cards/sp-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:This_photograph_of_the_Library_in_Combermere_Abbey_was_taken_by_Sybell_Corbet_in_1891.jpg",
+   "meaning": {
+    "context": "In December 1891, while the household was at Lord Combermere’s funeral, Sybell Corbet left her camera open for an hour in his library. The plate showed a faint man in his chair. Perhaps a servant sat down for a minute. Staff thought it looked like him.",
+    "keywordsUp": [
+     "presence",
+     "stillness",
+     "remembrance"
+    ],
+    "keywordsRev": [
+     "absence",
+     "coincidence",
+     "avoidance"
+    ],
+    "upright": "Sit for a while in a place that belonged to someone. See what you remember.",
+    "reversed": "You keep walking past the empty chair. Sit in it once, and it will be a chair again."
+   }
+  },
+  {
+   "id": "sp-17",
+   "name": "Robin and the Skeleton",
+   "arcana": "oracle",
+   "suit": "show",
+   "suitName": "The Showmen",
+   "rank": 1,
+   "shortLabel": "17",
+   "image": "cards/sp-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henri_Robin_et_un_spectre.jpg",
+   "meaning": {
+    "context": "Henri Robin was a stage magician with his own theatre on the Boulevard du Temple in Paris. This was his publicity photograph, taken in 1863. No one was meant to be fooled. Audiences paid for the shiver and went home delighted.",
+    "keywordsUp": [
+     "showmanship",
+     "play",
+     "delight"
+    ],
+    "keywordsRev": [
+     "melodrama",
+     "alarm",
+     "overacting"
+    ],
+    "upright": "Make an entrance. A little theater can carry a serious idea a long way.",
+    "reversed": "You are startled by something you staged yourself. Enjoy it, then lower the curtain."
+   }
+  },
+  {
+   "id": "sp-18",
+   "name": "The Ghost at Supper",
+   "arcana": "oracle",
+   "suit": "show",
+   "suitName": "The Showmen",
+   "rank": 2,
+   "shortLabel": "18",
+   "image": "cards/sp-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The-Ghost-in-the-Stereoscope-Stereoview-Card.jpg",
+   "meaning": {
+    "context": "In 1856 the scientist Sir David Brewster explained how to photograph a ghost: have a figure stand in view for part of the exposure, then slip away. Publishers sold the result as stereoviews, twin pictures that leap into depth in a viewer. This is one half of a pair.",
+    "keywordsUp": [
+     "humor",
+     "surprise",
+     "shared fun"
+    ],
+    "keywordsRev": [
+     "jumpiness",
+     "interruption",
+     "tall tales"
+    ],
+    "upright": "Something unexpected turns up at the table. Laugh, and find it a plate.",
+    "reversed": "Not every bump is a visitor. Finish your supper and look again."
+   }
+  },
+  {
+   "id": "sp-19",
+   "name": "The Haunted Lane",
+   "arcana": "oracle",
+   "suit": "show",
+   "suitName": "The Showmen",
+   "rank": 3,
+   "shortLabel": "19",
+   "image": "cards/sp-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Haunted_Lane_(c.1875).png",
+   "meaning": {
+    "context": "Before cinema, a family could pass a viewer around the parlor and scare each other with comic scenes in three dimensions. This one was sold as The Haunted Lane. The see-through ghost only had to walk away before the exposure ended, while the two frightened men held still.",
+    "keywordsUp": [
+     "adventure",
+     "thrill",
+     "companionship"
+    ],
+    "keywordsRev": [
+     "panic",
+     "rumor",
+     "bravado"
+    ],
+    "upright": "Take the dark lane with a friend. Half of courage is having company.",
+    "reversed": "The story has grown each time you told it. How big was it really?"
+   }
+  },
+  {
+   "id": "sp-20",
+   "name": "How to Make a Ghost",
+   "arcana": "oracle",
+   "suit": "show",
+   "suitName": "The Showmen",
+   "rank": 4,
+   "shortLabel": "20",
+   "image": "cards/sp-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Illustration_from_Walter_Woodbury%E2%80%99s_Photographic_Amusements,_1896.jpg",
+   "meaning": {
+    "context": "Walter Woodbury’s Photographic Amusements, published in New York in 1896, taught hobbyists to make ghost pictures at home. By then the secret was a parlor game. People knew exactly how it was done and went on enjoying it.",
+    "keywordsUp": [
+     "learning",
+     "craft",
+     "know-how"
+    ],
+    "keywordsRev": [
+     "cynicism",
+     "spoiled surprise",
+     "overexplaining"
+    ],
+    "upright": "Learn how the thing is done. Knowing the method can deepen the wonder.",
+    "reversed": "You explained the joke until it died. Let somebody have their moment."
+   }
+  },
+  {
+   "id": "sp-21",
+   "name": "The Swordsman",
+   "arcana": "oracle",
+   "suit": "show",
+   "suitName": "The Showmen",
+   "rank": 5,
+   "shortLabel": "21",
+   "image": "cards/sp-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Henry_Evans_fake_spirit_photograph.png",
+   "meaning": {
+    "context": "Henry Ridgely Evans loved magic and wrote its history. For his 1897 book Hours with the Ghosts he posed in evening dress against a bedsheet phantom, with a skull on the table for company. He made fun of fakery and dearly loved a good trick.",
+    "keywordsUp": [
+     "wit",
+     "bravery",
+     "clear sight"
+    ],
+    "keywordsRev": [
+     "mockery",
+     "shadowboxing",
+     "vanity"
+    ],
+    "upright": "Face the thing with a straight back and a sense of humor. It may be mostly linen.",
+    "reversed": "You are fencing with something that has no body. Save your arm."
+   }
+  },
+  {
+   "id": "sp-22",
+   "name": "Medium in Spite of Himself",
+   "arcana": "oracle",
+   "suit": "show",
+   "suitName": "The Showmen",
+   "rank": 6,
+   "shortLabel": "22",
+   "image": "cards/sp-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Buguet,_Edouard,_par_P%C3%A9pin_(Le_Grelot,_1875-07-11).jpg",
+   "meaning": {
+    "context": "A Paris satirical paper drew Buguet in July 1875, weeks after his trial for fraud. He runs off with his camera, a “box of spirits,” while ghosts and angry customers give chase. The caption plays on a Molière comedy about a man forced to be a doctor.",
+    "keywordsUp": [
+     "satire",
+     "consequences",
+     "candor"
+    ],
+    "keywordsRev": [
+     "scandal",
+     "running away",
+     "blame"
+    ],
+    "upright": "The truth is out, and it is funnier than you feared. Own your part and stand still.",
+    "reversed": "You are running with the evidence under your arm. Put it down and talk."
+   }
+  },
+  {
+   "id": "sp-23",
+   "name": "The Floating Chair",
+   "arcana": "oracle",
+   "suit": "show",
+   "suitName": "The Showmen",
+   "rank": 7,
+   "shortLabel": "23",
+   "image": "cards/sp-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Edouard-Isidore-Buguet-PK-spirit-photographer.jpg",
+   "meaning": {
+    "context": "Buguet called this “Fluidic Effect,” after an invisible force some people thought could move objects. In 1875 he confessed in court to faking his spirit pictures and was sent to prison. Some of his customers still would not believe him.",
+    "keywordsUp": [
+     "illusion",
+     "confidence",
+     "focus"
+    ],
+    "keywordsRev": [
+     "denial",
+     "sunk cost",
+     "sleight of hand"
+    ],
+    "upright": "Hands off for a moment. See what moves when you stop pushing.",
+    "reversed": "You were told the truth and preferred the trick. It is all right to change your mind."
+   }
+  },
+  {
+   "id": "sp-24",
+   "name": "The Doll in the Shawl",
+   "arcana": "oracle",
+   "suit": "doubt",
+   "suitName": "The Doubters",
+   "rank": 1,
+   "shortLabel": "24",
+   "image": "cards/sp-24.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Frederick_Hudson_fake_spirit_photograph.png",
+   "meaning": {
+    "context": "The magician William Marriott wrote about fake spirit pictures for a London magazine in 1910. He said the “spirit” child in this Hudson portrait was only a doll. The grown-ups sat close around it for the long pose. Whatever they knew, they made a family.",
+    "keywordsUp": [
+     "care",
+     "make-believe",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "pretense",
+     "substitutes",
+     "silence"
+    ],
+    "upright": "Families are partly made of what we agree to cherish. Choose something kind.",
+    "reversed": "Everyone in the room knows. Find a gentle way to be the one who says it."
+   }
+  },
+  {
+   "id": "sp-25",
+   "name": "Faces of the Living",
+   "arcana": "oracle",
+   "suit": "doubt",
+   "suitName": "The Doubters",
+   "rank": 2,
+   "shortLabel": "25",
+   "image": "cards/sp-25.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Spirit_photograph_fraud_2.png",
+   "meaning": {
+    "context": "A Chicago photographer named Fallis made this imitation after studying how a local couple produced their spirits. He put well-known mediums among the floating heads, and they were very much alive. A crowd of ghosts, he showed, could be made from ordinary portraits.",
+    "keywordsUp": [
+     "community",
+     "investigation",
+     "many voices"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "gossip",
+     "crowded mind"
+    ],
+    "upright": "You are made of many people’s faces and words. Pick the three you trust most.",
+    "reversed": "Too many opinions are floating around your head. Send most of them home."
+   }
+  },
+  {
+   "id": "sp-26",
+   "name": "Top Hat and Muse",
+   "arcana": "oracle",
+   "suit": "doubt",
+   "suitName": "The Doubters",
+   "rank": 3,
+   "shortLabel": "26",
+   "image": "cards/sp-26.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Fake_spirit_photograph_example.png",
+   "meaning": {
+    "context": "Henry Evans printed this in 1897 as the work of a “pretended medium.” The lovely face looks more like a painting than a person, and pictures of artworks did make convenient spirits. The bearded gentleman seems not to have noticed that anyone is behind him.",
+    "keywordsUp": [
+     "beauty",
+     "inspiration",
+     "second look"
+    ],
+    "keywordsRev": [
+     "deception",
+     "idealizing",
+     "blind spots"
+    ],
+    "upright": "Turn around. Something lovely has been at your shoulder for some time.",
+    "reversed": "You have fallen for a picture. Ask what the real person is like."
+   }
+  },
+  {
+   "id": "sp-27",
+   "name": "The Face on the Watch Chain",
+   "arcana": "oracle",
+   "suit": "doubt",
+   "suitName": "The Doubters",
+   "rank": 4,
+   "shortLabel": "27",
+   "image": "cards/sp-27.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Richard_Hodgson_fake_spirit_photograph.png",
+   "meaning": {
+    "context": "Believers said no fake could put a face across jewelry, so Richard Hodgson had one made across his own watch chain. He exposed many mediums. Yet the Boston medium Leonora Piper convinced him, and after he died in 1905 she was said to speak for him.",
+    "keywordsUp": [
+     "fairness",
+     "testing",
+     "changing your mind"
+    ],
+    "keywordsRev": [
+     "stubbornness",
+     "double standards",
+     "showing off"
+    ],
+    "upright": "Test the claim on yourself first, with good humor. Then stay willing to be surprised.",
+    "reversed": "You have a rule for them and another for the one you like. Notice it."
+   }
+  },
+  {
+   "id": "sp-28",
+   "name": "The Wife’s Embrace",
+   "arcana": "oracle",
+   "suit": "doubt",
+   "suitName": "The Doubters",
+   "rank": 5,
+   "shortLabel": "28",
+   "image": "cards/sp-28.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Spirit_photograph_fraud.png",
+   "meaning": {
+    "context": "Hereward Carrington printed this in 1907 and pointed out its flaws: the odd left hand, the unfinished nose. The spirit was said to be the sitter’s wife, and he had developed the picture himself. We may see a clumsy cutout. He may have seen two arms he knew.",
+    "keywordsUp": [
+     "affection",
+     "closeness",
+     "forgiveness"
+    ],
+    "keywordsRev": [
+     "smothering",
+     "flaws",
+     "pasted-on comfort"
+    ],
+    "upright": "Hold someone, or let yourself be held. It need not look graceful.",
+    "reversed": "A patched-up version is in the way of a true memory. Remember her as she was, faults and all."
+   }
+  },
+  {
+   "id": "sp-29",
+   "name": "The Priest’s Trick",
+   "arcana": "oracle",
+   "suit": "doubt",
+   "suitName": "The Doubters",
+   "rank": 6,
+   "shortLabel": "29",
+   "image": "cards/sp-29.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Magician_Heredia_fake_spirit_photograph.png",
+   "meaning": {
+    "context": "Carlos María de Heredia was a Jesuit priest from Mexico City and a skilled magician. He staged mock séances to teach audiences how they were fooled, and made this ghost for his 1922 book. His faith was not threatened by honest questions.",
+    "keywordsUp": [
+     "honesty",
+     "teaching",
+     "faith"
+    ],
+    "keywordsRev": [
+     "debunking for sport",
+     "dizziness",
+     "pride"
+    ],
+    "upright": "Belief and good questions can live in one person. Let them talk.",
+    "reversed": "You want to win more than to help. Show how it works and leave out the sneer."
+   }
+  },
+  {
+   "id": "sp-30",
+   "name": "Houdini’s Netting",
+   "arcana": "oracle",
+   "suit": "doubt",
+   "suitName": "The Doubters",
+   "rank": 7,
+   "shortLabel": "30",
+   "image": "cards/sp-30.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Houdini_demonstrating_fake_ectoplasm.png",
+   "meaning": {
+    "context": "Harry Houdini showed magazine readers in 1925 how “ectoplasm,” the filmy stuff said to flow from mediums, could be made: fine netting in his teeth, a glowing mask and a hidden helper. He had longed to hear from his own mother and hated to see mourners cheated.",
+    "keywordsUp": [
+     "protection",
+     "exposure",
+     "skill"
+    ],
+    "keywordsRev": [
+     "anger",
+     "spectacle",
+     "hidden helpers"
+    ],
+    "upright": "Use what you know to protect somebody. Show them the netting.",
+    "reversed": "Your crusade has a sorrow underneath it. Give that some of your time."
+   }
+  },
+  {
+   "id": "sp-31",
+   "name": "Houdini and Lincoln",
+   "arcana": "oracle",
+   "suit": "doubt",
+   "suitName": "The Doubters",
+   "rank": 8,
+   "shortLabel": "31",
+   "image": "cards/sp-31.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Houdini_and_Lincoln.jpg",
+   "meaning": {
+    "context": "Abraham Lincoln died nine years before Houdini was born, yet here the two consult over a book. Houdini had the slide made in the 1920s to show how easily it could be done. It answers Mumler’s portrait of Mrs. Lincoln, half a century on.",
+    "keywordsUp": [
+     "perspective",
+     "truth",
+     "conversation"
+    ],
+    "keywordsRev": [
+     "false history",
+     "name-dropping",
+     "easy proof"
+    ],
+    "upright": "Sit down with someone from history: read their own words tonight.",
+    "reversed": "A convincing picture is not evidence. Ask where it came from."
+   }
+  }
+ ]
+}
