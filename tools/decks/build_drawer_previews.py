@@ -6,6 +6,7 @@ Requires Pillow. Original artwork and full-size deck manifests are untouched.
 import hashlib
 import io
 import json
+import re
 from pathlib import Path
 from PIL import Image
 
@@ -37,6 +38,29 @@ for deck, entry in data.items():
         assets[src] = "/" + target.relative_to(ROOT).as_posix()
         before += len(original)
         after += len(blob)
+
+# The deck backs shown in the drawer cubbies: they are drawn about 100 CSS px wide,
+# so the full 500px files only slow the drawer down on a weak signal.
+for src in sorted(set(re.findall(r"thumbUrl: '(/cards/decks/[^']+\.webp)'", (TABLE / "tools.js").read_text()))):
+    path = ROOT / src.lstrip("/")
+    if not path.exists() or src in assets:
+        continue
+    original = path.read_bytes()
+    with Image.open(io.BytesIO(original)) as image:
+        thumb = image.copy()
+        thumb.thumbnail((300, 300), Image.Resampling.LANCZOS)
+        out = io.BytesIO()
+        thumb.save(out, "WEBP", quality=80, method=6)
+        blob = out.getvalue()
+    if len(original) < len(blob):
+        blob = original
+    deck = src.split("/")[3]
+    target = DEST / deck / f"{path.stem}.{hashlib.sha256(blob).hexdigest()[:16]}.webp"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(blob)
+    assets[src] = "/" + target.relative_to(ROOT).as_posix()
+    before += len(original)
+    after += len(blob)
 
 # Delete only obsolete generated derivatives; the immutable URL changes when bytes change.
 keep = {ROOT / path.lstrip("/") for path in assets.values()}

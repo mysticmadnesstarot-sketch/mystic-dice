@@ -1,7 +1,7 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=183';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=33';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=31';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=32';
 import { readRecents } from './recents.js?v=31';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=31';
 import { readFavorites } from './favorites.js?v=1';
@@ -699,7 +699,7 @@ export class TableDrawerController {
       card.setAttribute('aria-label', 'Pull your card of the day');
     } else {
       const img = document.createElement('img');
-      img.src = pulled.image ? `/cards/decks/${pulled.deck}/${pulled.image}` : shown.thumbUrl;
+      img.src = pulled.image ? `/cards/decks/${pulled.deck}/${pulled.image}` : PREVIEW_ASSETS[shown.thumbUrl] || shown.thumbUrl;
       img.alt = '';
       img.draggable = false;
       if (pulled.reversed) img.className = 'is-reversed';
@@ -724,7 +724,12 @@ export class TableDrawerController {
   _toolFace(item, w, h) {
     if (item.kind === 'deck' || item.kind === 'ritual') {
       const img = document.createElement('img');
-      img.src = item.thumbUrl;
+      img.src = PREVIEW_ASSETS[item.thumbUrl] || item.thumbUrl;
+      // A dropped request on a weak signal would leave the cubby blank; ask once or twice more.
+      let tries = 0;
+      img.addEventListener('error', () => {
+        if (tries++ < 2) setTimeout(() => { img.src = `${item.thumbUrl}?retry=${tries}`; }, 1500 * tries);
+      });
       img.alt = '';
       img.draggable = false;
       img.decoding = 'async';
