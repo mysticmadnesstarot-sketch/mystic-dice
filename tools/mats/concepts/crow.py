@@ -1,122 +1,203 @@
-# Third Eye: black and white, built from overlapping silhouettes. No outline or feather linework.
-from lib import *
-BLACK, DEEP, GREY, ASH, WHITE = '#0e0e11', '#2b2b31', '#6c6b73', '#b9b7bd', '#f1eff0'
-c = Cloth('crow', BLACK)
-S = lambda pts, n=10: poly(smooth(pts, n, True))
-def disc(x, y, r, col):
-    a = np.linspace(0, 2*math.pi, 160, endpoint=False); c.add(poly(np.c_[x+r*np.cos(a), y+r*np.sin(a)]), col)
+# Third Eye in a litho tattoo manner: black ink on bone paper, bold contours, stipple shading, painted back to front.
+import math, io, base64, pathlib
+import numpy as np, cv2
+from PIL import Image
+from lib import smooth
+S, O = 2896, 1448
+INK = np.array((22, 18, 18), np.float32); PAPER = np.array((234, 225, 205), np.float32)
+rng = np.random.RandomState(9)
+img = np.empty((S, S, 3), np.float32); img[:] = PAPER
 
-def feather(x, y, a, l, w):
-    u = np.array([math.cos(a), math.sin(a)]); n = np.array([-u[1], u[0]]); t = np.linspace(0, 1, 26)
-    mid = np.array([x, y])+np.outer(t*l, u)+np.outer(l*.07*np.sin(t*math.pi), n); wd = w*np.sin(math.pi*np.clip(t*.93+.04, 0, 1))**.6
-    return poly(np.vstack([mid+np.outer(wd, n), (mid-np.outer(wd, n))[::-1]]))
+def px(P): return np.round((np.asarray(P, float)+O)*16).astype(np.int32)
+def mask_of(P):
+    m = np.zeros((S, S), np.uint8); cv2.fillPoly(m, [px(P)], 255, cv2.LINE_AA, 4); return m
+def paint(m, col):
+    ys, xs = np.nonzero(m)
+    if len(ys): img[ys, xs] += (col-img[ys, xs])*(m[ys, xs, None]/255.)
+def line(P, w, col=INK, taper=(0, 0)):
+    P = np.asarray(P, float)
+    if len(P) < 2: return
+    if taper == (0, 0):
+        m = np.zeros((S, S), np.uint8); cv2.polylines(m, [px(P)], False, 255, int(round(w)), cv2.LINE_AA, 4); paint(m, col); return
+    s = np.linspace(0, 1, len(P)); W = np.ones(len(P))*w/2
+    if taper[0]: W *= np.clip(s/taper[0], 0, 1)
+    if taper[1]: W *= np.clip((1-s)/taper[1], 0, 1)
+    T = np.gradient(P, axis=0); N = np.c_[-T[:, 1], T[:, 0]]/(np.hypot(*T.T)+1e-9)[:, None]
+    paint(mask_of(np.vstack([P+N*W[:, None], (P-N*W[:, None])[::-1]])), col)
+def dots(m, dens, col=INK, sp=9, r=3.0):
+    """dotwork: a jittered grid, each dot kept by the density under it"""
+    ys, xs = np.nonzero(m > 127)
+    if not len(ys): return
+    gx, gy = np.meshgrid(np.arange(xs.min(), xs.max(), sp), np.arange(ys.min(), ys.max(), sp))
+    gx = gx+rng.uniform(-sp*.45, sp*.45, gx.shape); gy = gy+rng.uniform(-sp*.45, sp*.45, gy.shape)
+    gx, gy = gx.ravel(), gy.ravel(); ix = np.clip(gx.astype(int), 0, S-1); iy = np.clip(gy.astype(int), 0, S-1)
+    d = dens(ix-O, iy-O, iy, ix); keep = (m[iy, ix] > 127) & (rng.rand(len(ix)) < d)
+    d2 = np.zeros((S, S), np.uint8)
+    for x, y, q in zip(gx[keep], gy[keep], d[keep]):
+        cv2.circle(d2, (int(x*16), int(y*16)), int(16*r*(.6+.55*min(q, 1))), 255, -1, cv2.LINE_AA, 4)
+    paint(np.minimum(d2, m), col)
+def shape(P, fill=PAPER, outline=9, rim=0, rimw=60, grad=None, ink=INK, dotcol=INK):
+    """one cut-out: fill, stipple gathering at its edge (rim) or along a direction (grad), then the contour"""
+    m = mask_of(P); paint(m, fill)
+    if rim or grad:
+        dist = cv2.distanceTransform((m > 127).astype(np.uint8), cv2.DIST_L2, 3)
+        def dens(x, y, iy, ix):
+            d = np.zeros(len(x))
+            if rim: d = rim*np.clip(1-dist[iy, ix]/rimw, 0, 1)**1.4
+            if grad:
+                (x0, y0), (x1, y1), a, b = grad; t = np.clip(((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/((x1-x0)**2+(y1-y0)**2), 0, 1)
+                d = np.maximum(d, a+(b-a)*t)
+            return d
+        dots(m, dens, dotcol)
+    if outline: line(np.vstack([P, P[:2]]), outline, ink)
+def disc_pts(x, y, r, n=180):
+    a = np.linspace(0, 2*math.pi, n, endpoint=False); return np.c_[x+r*np.cos(a), y+r*np.sin(a)]
+def disc(x, y, r, **k): shape(disc_pts(x, y, r), **k)
+def S_(pts, n=14): return smooth(pts, n, True)
 
-def branch(pts, w0, w1, col):
-    P = smooth(pts, 14); c.add(ribbon(P, np.linspace(w0, w1, len(P)), jit=.05), col)
+def quill(x, y, a, l, w, fill=INK, shaft=True, light=False):
+    """a tattoo feather: rounded tip, dark, a pale shaft and a few barbs"""
+    u = np.array([math.cos(a), math.sin(a)]); n = np.array([-u[1], u[0]]); t = np.linspace(0, 1, 30)
+    mid = np.array([x, y])+np.outer(t*l, u)+np.outer(l*.05*np.sin(t*math.pi), n); wd = w*np.sin(math.pi*np.clip(t*.88+.07, 0, 1))**.55
+    P = np.vstack([mid+np.outer(wd, n), (mid-np.outer(wd, n))[::-1]])
+    if light: shape(P, PAPER, 7, grad=((x, y), (x+u[0]*l, y+u[1]*l), .9, .05))
+    else:
+        shape(P, INK, 0); line(np.vstack([P, P[:2]]), 6, PAPER)
+    if shaft:
+        c = INK if light else PAPER
+        line(mid[3:25], 6, c, (.1, .8))
+        for i in (8, 12, 16, 20):
+            for s in (-1, 1): line([mid[i], mid[i+4]+n*s*wd[i+3]*.7], 3, c, (.1, .7))
 
-def soft(pts, col, n=12): c.add(poly(smooth(pts, n, True)), col)
-# far layer: a wide halo, then slow hills of mist at the foot
-disc(0, -40, 800, DEEP)
-def hill(y0, amp, phase, col):
-    x = np.linspace(-1300, 1300, 120); y = y0 + amp*np.sin(x/330+phase)
-    c.add(poly(np.vstack([np.c_[x, y], [(1300, 1600), (-1300, 1600)]])), col)
-hill(640, 45, .6, GREY); hill(735, 40, 2.8, DEEP); hill(850, 30, 4.6, BLACK)
-# the moon the cards sit on, with a soft second ring and a few pale seas
-disc(0, 40, 585, GREY); disc(0, 40, 548, ASH); disc(0, 40, 505, WHITE)
-PALE = '#e4e2e6'
-for x, y, r in ((-250, -180, 85), (-165, -115, 52), (230, 250, 105), (310, 150, 46), (-90, 330, 38), (190, -240, 30)):
-    disc(x, y+40, r, PALE)
+# ---- sky: fine rings of dots behind, the calm moon in the middle
+m = mask_of([(0, -1448), (1448, 0), (0, 1448), (-1448, 0)])
+dots(m, lambda x, y, iy, ix: .08+.5*np.clip((np.hypot(x, y-40)-560)/700, 0, 1)*0+.55*np.exp(-((np.hypot(x, y-40)-585)/130)**2), r=3.1)
+for r in (640, 690): line(np.vstack([disc_pts(0, 40, r, 240), disc_pts(0, 40, r, 240)[:2]]), 3)
+disc(0, 40, 530, outline=11, rim=.75, rimw=110)
+line(np.vstack([disc_pts(0, 40, 556, 240), disc_pts(0, 40, 556, 240)[:2]]), 4)
+for x, y, r in ((-250, -150, 80), (-160, -90, 46), (230, 280, 98), (320, 180, 40), (-80, 360, 34)):
+    mm = mask_of(disc_pts(x, y+40, r)); dist = cv2.distanceTransform((mm > 127).astype(np.uint8), cv2.DIST_L2, 3)
+    dots(mm, lambda X, Y, iy, ix: .34*np.clip(1-dist[iy, ix]/(r*.8), 0, 1)+.04, r=2.4)
 
-# drooping boughs with long leaves
-def leaf(x, y, a, l, w, col):
-    u = np.array([math.cos(a), math.sin(a)]); n = np.array([-u[1], u[0]]); t = np.linspace(0, 1, 18)
+# ---- leaf boughs
+def leaf(x, y, a, l, w):
+    u = np.array([math.cos(a), math.sin(a)]); n = np.array([-u[1], u[0]]); t = np.linspace(0, 1, 24)
     mid = np.array([x, y])+np.outer(t*l, u); wd = w*np.sin(math.pi*t**.8)
-    c.add(poly(np.vstack([mid+np.outer(wd, n), (mid-np.outer(wd, n))[::-1]])), col)
-def bough(pts, col, w0, size):
-    P = smooth(pts, 14); c.add(ribbon(P, np.linspace(w0, 5, len(P)), jit=.03), col)
-    for i in range(6, len(P)-2, 5):
-        d = P[i+1]-P[i-1]; a = math.atan2(d[1], d[0]); k = 1 if (i//5) % 2 else -1
-        leaf(*P[i], a+k*.8, size*(1-.35*i/len(P)), size*.17, col)
-    leaf(*P[-1], math.atan2(*(P[-1]-P[-3])[::-1]), size*.7, size*.14, col)
+    shape(np.vstack([mid+np.outer(wd, n), (mid-np.outer(wd, n))[::-1]]), PAPER, 7)
+    half = mask_of(np.vstack([mid, (mid-np.outer(wd, n))[::-1]])); dots(half, lambda X, Y, iy, ix: np.full(len(X), .62), r=2.8)
+    line(mid[:-4], 4, INK, (0, .7))
+def bough(pts, w0, size):
+    P = smooth(pts, 16); line(P, w0, INK, (0, .85))
+    for i in range(7, len(P)-3, 7):
+        d = P[i+1]-P[i-1]; a = math.atan2(d[1], d[0]); k = 1 if (i//7) % 2 else -1
+        leaf(*P[i], a+k*.82, size*(1-.3*i/len(P)), size*.2)
+    leaf(*P[-2], math.atan2(*(P[-1]-P[-4])[::-1]), size*.75, size*.16)
 for s in (-1, 1):
     X = lambda pts: [(s*x, y) for x, y in pts]
-    bough(X([(1180, -250), (900, -420), (700, -520), (560, -500), (470, -430)]), GREY, 34, 120)
-    bough(X([(1150, -200), (980, -200), (870, -90), (850, 60)]), GREY, 22, 105)
-    bough(X([(880, -460), (760, -640), (600, -720), (440, -700)]), GREY, 20, 92)
+    bough(X([(1180, -240), (900, -400), (700, -500), (560, -480), (470, -400)]), 26, 140)
+    bough(X([(1150, -180), (990, -180), (880, -70), (860, 80)]), 18, 118)
+    bough(X([(860, -500), (740, -660), (590, -730), (440, -700)]), 16, 100)
 
-# a resting third eye: lowered lid, soft even rays
+# ---- the third eye with a fine sunburst
 ey = -880
-for i in range(32):
-    a = i*2*math.pi/32 - math.pi/2; L = 340 if i % 2 == 0 else 295
-    c.add(ribbon(np.linspace((262*math.cos(a), ey+262*math.sin(a)), (L*math.cos(a), ey+L*math.sin(a)), 8), 17, (.45, .45), jit=0), ASH if i % 2 == 0 else GREY)
-disc(0, ey, 236, BLACK)
-t = np.linspace(-1, 1, 70)
-def lens(w, up, down, col, dy=0):
-    c.add(poly(np.vstack([np.c_[w*t, ey+dy-up*(1-t*t)], np.c_[w*t[::-1], ey+dy+down*(1-t[::-1]**2)]])), col)
-lens(212, 122, 122, WHITE)
-disc(0, ey+18, 82, BLACK); disc(0, ey+18, 58, GREY); disc(0, ey+18, 30, BLACK); disc(-24, ey-2, 15, WHITE)
-# the upper lid comes down over the top of the iris
-c.add(poly(np.vstack([np.c_[214*t, ey-124*(1-t*t)], np.c_[214*t[::-1], ey-30*(1-t[::-1]**2)]])), ASH)
-c.add(ribbon(np.c_[214*t, ey-30*(1-t*t)], 20, (.3, .3), jit=0), BLACK)
-c.add(ribbon(np.c_[160*t, ey-158-58*(1-t*t)], 16, (.35, .35), jit=0), GREY)
+for i in range(64):
+    a = i*2*math.pi/64 - math.pi/2; L = (390 if i % 4 == 0 else 345) if i % 2 == 0 else 305
+    line(np.linspace((250*math.cos(a), ey+250*math.sin(a)), (L*math.cos(a), ey+L*math.sin(a)), 12), 12 if i % 4 == 0 else 7, INK, (0, .95))
+disc(0, ey, 245, outline=11, rim=.9, rimw=85)
+line(np.vstack([disc_pts(0, ey, 268), disc_pts(0, ey, 268)[:2]]), 4)
+t = np.linspace(-1, 1, 90)
+almond = np.vstack([np.c_[205*t, ey-118*(1-t*t)], np.c_[205*t[::-1], ey+110*(1-t[::-1]**2)]])
+shape(almond, PAPER, 12, rim=.5, rimw=45)
+disc(0, ey+10, 84, outline=10, rim=1, rimw=55)
+for i in range(36):
+    a = i*math.pi/18; line([(38*math.cos(a), ey+10+38*math.sin(a)), (72*math.cos(a), ey+10+72*math.sin(a))], 4)
+disc(0, ey+10, 36, fill=INK); disc(-22, ey-12, 16, outline=0)
+lid = np.vstack([np.c_[207*t, ey-120*(1-t*t)], np.c_[207*t[::-1], ey-34*(1-t[::-1]**2)]])
+shape(lid, PAPER, 10, grad=((0, ey-125), (0, ey-30), .04, .6))
+line(np.c_[207*t, ey-34*(1-t*t)], 24, INK, (.35, .35))
+line(np.c_[180*t, ey-150-42*(1-t*t)], 14, INK, (.4, .4))
+for u in np.linspace(-.8, .8, 9):
+    x, y = 207*u, ey-34*(1-u*u); line([(x, y), (x+u*34, y+36)], 9, INK, (0, .9))
 
-# two crows at rest: folded wings in scalloped rows, long quiet tails
+# ---- two crows at rest
 def crow(s):
     M = lambda pts: np.array([(s*x, y) for x, y in pts], float)
     ang = lambda a: a if s > 0 else math.pi-a
-    fan = lambda x, y, a, l, w, col: c.add(feather(s*x, y, ang(a), l, w), col)
-    for k, (a, l) in enumerate(((1.12, 500), (1.27, 540), (1.42, 470))):
-        fan(650+k*14, 240, a, l, 50, DEEP if k == 1 else BLACK)
-    body = [(425, -250), (500, -285), (580, -250), (625, -150), (720, -40), (790, 110), (810, 290), (740, 420), (620, 440), (505, 345), (432, 190), (420, 30), (450, -80), (415, -160)]
-    c.add(S(M([(x+(x-610)*.055, y+(y-70)*.04) for x, y in body])), ASH)
-    c.add(S(M(body)), BLACK)
-    wing = [(505, -75), (610, -65), (720, 30), (800, 180), (835, 340), (870, 480), (780, 420), (660, 340), (560, 210), (495, 70)]
-    c.add(S(M(wing)), DEEP)
-    for row, (n, x0, y0, dx, dy, r) in enumerate(((4, 545, -5, 34, 27, 30), (5, 560, 55, 38, 29, 33), (5, 590, 120, 40, 31, 36))):
-        for k in range(n):
-            x, y = x0+k*dx, y0+k*dy
-            c.add(feather(s*(x-6), y-10, ang(.95), r*2.3, r*.72), BLACK)
-            c.add(feather(s*(x-2), y-4, ang(.95), r*1.7, r*.46), DEEP)
-    for k, (x, y, l) in enumerate(((600, 190, 330), (660, 210, 330), (715, 235, 300))):
-        fan(x, y, 1.0-k*.04, l, 30, GREY if k == 1 else BLACK)
-    c.add(S(M([(410, -232), (452, -288), (530, -298), (592, -250), (590, -180), (520, -150), (440, -158)])), BLACK)
-    c.add(S(M([(430, -262), (352, -252), (272, -214), (232, -168), (262, -176), (330, -196), (430, -190)]), 8), BLACK)
-    c.add(poly(M([(424, -196), (300, -176), (338, -160), (430, -160)])), BLACK)
-    c.add(ribbon(smooth(M([(432, -210), (340, -204), (252, -172)]), 10), 5, (.1, .7)), GREY)
-    for a, l in ((2.05, 115), (1.82, 145), (1.6, 125)):
-        fan(462, -165, a, l, 24, BLACK)
-    for k in range(3):   # a little sheen across the crown
-        c.add(ribbon(smooth(M([(470+k*24, -272+k*16), (525+k*20, -262+k*20), (560+k*12, -228+k*26)]), 10), 7, (.3, .5)), DEEP)
-    disc(s*478, -230, 27, ASH); disc(s*476, -230, 19, BLACK); disc(s*470, -236, 6, WHITE)
-    # one long bough to sit on
-    for x in (545, 665):
-        branch(M([(x, 400), (x-5, 455), (x, 505)]), 28, 22, BLACK)
-        for dx, dy in ((-62, 36), (-16, 56), (48, 40)):
-            branch(M([(x, 494), (x+dx*.7, 505+dy*.3), (x+dx, 510+dy)]), 20, 3, BLACK)
-    bough(M([(1300, 470), (1000, 500), (760, 495), (520, 505), (330, 540), (175, 520)]), BLACK, 70, 112)
+    fan = lambda x, y, a, l, w, **k: quill(s*x, y, ang(a), l, w, **k)
+    for k, (a, l) in enumerate(((1.12, 500), (1.44, 470), (1.27, 545))): fan(645+k*12, 235, a, l, 52)
+    body = S_(M([(425, -250), (500, -285), (580, -250), (625, -150), (720, -40), (790, 110), (810, 290), (740, 420), (620, 440), (505, 345), (432, 190), (420, 30), (450, -80), (415, -160)]))
+    shape(body, INK, 26, ink=PAPER); line(np.vstack([body, body[:2]]), 11)
+    mb = mask_of(body)   # breast: pale dots lifting off the black, then short hackle strokes
+    dots(mb, lambda x, y, iy, ix: .75*np.exp(-(((s*x-462)/70)**2+((y-60)/230)**2)), PAPER, sp=10, r=2.6)
+    for row in range(8):
+        for k in range(3):
+            x, y = 455+k*26+(row % 2)*13, -70+row*46+k*16
+            line(smooth(M([(x, y), (x+2, y+24), (x+16, y+46)]), 8), 6, PAPER, (.2, .8))
+    for row, (n, x0, y0, dx, dy, l) in enumerate(((5, 555, 160, 44, 26, 280), (6, 535, 55, 42, 33, 170), (5, 540, -30, 34, 32, 115), (4, 545, -85, 28, 30, 82))):
+        for k in range(n-1, -1, -1):
+            fan(x0+k*dx, y0+k*dy, 1.0-k*.015, l, 30 if row else 34, shaft=row < 2, light=(row == 1 and k % 2 == 0))
+    head = S_(M([(410, -232), (452, -290), (530, -300), (594, -250), (592, -176), (520, -140), (440, -158)]))
+    shape(head, INK, 24, ink=PAPER); line(np.vstack([head, head[:2]]), 10)
+    top = S_(M([(432, -262), (352, -254), (270, -216), (228, -164), (262, -180), (330, -198), (436, -196)]), 10)
+    low = S_(M([(428, -194), (300, -176), (330, -158), (434, -150)]), 10)
+    shape(low, INK, 9); shape(top, INK, 9)
+    line(smooth(M([(424, -238), (340, -234), (270, -200)]), 12), 9, PAPER, (.1, .6))
+    line(smooth(M([(426, -196), (340, -192), (246, -172)]), 12), 6, PAPER, (.1, .6))
+    for k in range(5):
+        line(smooth(M([(446+k*18, -272+k*8), (510+k*18, -264+k*14), (552+k*12, -226+k*24)]), 10), 6, PAPER, (.3, .7))
+    for k in range(4): fan(478+k*28, -158+k*10, 1.75-k*.12, 110+k*12, 16, shaft=False)
+    disc(s*476, -228, 30, outline=7); disc(s*473, -228, 17, fill=INK, outline=0); disc(s*466, -236, 7, outline=0)
+    for x in (545, 668):   # scaled legs
+        line(smooth(M([(x, 400), (x-6, 458), (x, 508)]), 10), 34)
+        for y in range(420, 500, 20): line(M([(x-16, y), (x+10, y+6)]), 5, PAPER)
+    bough(M([(1300, 470), (1000, 505), (760, 500), (520, 512), (330, 548), (170, 525)]), 56, 122)
+    for x in (545, 668):
+        for dx, dy in ((-62, 34), (-18, 58), (46, 42)):
+            line(smooth(M([(x, 494), (x+dx*.75, 502+dy*.25), (x+dx, 512+dy)]), 10), 24, INK, (0, .75))
 for s in (-1, 1): crow(s)
 
-# below: the phases in one slow arc, three still flames
+# ---- phases, candles
 for i, k in enumerate((-2, -1, 0, 1, 2)):
-    x, y, r = k*150, 690-k*k*22, 60 if k == 0 else 45
-    disc(x, y, r+15, BLACK); disc(x, y, r, WHITE)
-    if k: disc(x-math.copysign(r*(.55 if abs(k) == 1 else .95), k), y, r*.96, BLACK if abs(k) == 2 else DEEP)
+    x, y, r = k*152, 705-k*k*22, 62 if k == 0 else 46
+    disc(x, y, r+17, outline=4)
+    if k == 0: disc(x, y, r, outline=9, rim=.8, rimw=34)
     else:
-        for dx, dy, q in ((-18, -14, 14), (16, 12, 18), (8, -24, 8)): disc(x+dx, y+dy, q, PALE)
-for y, w, col in ((1148, 300, DEEP), (1185, 215, GREY), (1215, 130, DEEP)):
-    c.add(ribbon(np.c_[np.linspace(-w, w, 40), np.full(40, y)], 9, (.4, .4), jit=0), col)
-def candle(x, top, w, col):
-    base = 1115
-    c.add(S([(x-w, top), (x, top+12), (x+w, top+4), (x+w*.95, base), (x, base+12), (x-w*.95, base)], 6), col)
-    c.add(ribbon(np.linspace((x+w*.45, top+26), (x+w*.45, base-14), 12), w*.28, (.2, .2), jit=0), BLACK if col == ASH else DEEP)
-    disc(x, top-66, 74, DEEP)
-    c.add(S([(x, top-132), (x+27, top-68), (x+20, top-32), (x, top-20), (x-20, top-32), (x-26, top-66)]), WHITE)
-    c.add(S([(x, top-78), (x+10, top-46), (x, top-30), (x-10, top-46)]), GREY)
-candle(-150, 945, 36, GREY); candle(150, 945, 36, GREY); candle(0, 895, 46, ASH)
+        full = mask_of(disc_pts(x, y, r)); cut = mask_of(disc_pts(x-math.copysign(r*(.6 if abs(k) == 1 else 1.05), k), y, r))
+        paint(full, INK); paint(np.minimum(full, cut), PAPER)
+        dots(np.minimum(full, cut), lambda X, Y, iy, ix: np.full(len(X), .12), r=2.2)
+        line(np.vstack([disc_pts(x, y, r), disc_pts(x, y, r)[:2]]), 8)
+def candle(x, top, w):
+    base = 1125
+    shape(S_([(x-w, top), (x, top+14), (x+w, top+4), (x+w*1.02, base), (x, base+14), (x-w*1.02, base)], 8), PAPER, 9, grad=((x-w*.2, top), (x+w, top), 0, .95))
+    shape(S_([(x-w*1.05, top), (x-w*.3, top+22), (x-w*.5, top+74), (x-w*.8, top+52)], 8), PAPER, 6)
+    line([(x, top+8), (x+4, top-26)], 8)
+    flame = S_([(x+4, top-140), (x+30, top-78), (x+24, top-40), (x+2, top-24), (x-20, top-42), (x-24, top-78)])
+    for i in range(12):
+        a = i*math.pi/6; line([(x+50*math.cos(a), top-72+78*math.sin(a)), (x+68*math.cos(a), top-72+104*math.sin(a))], 5, INK, (0, .9))
+    shape(flame, PAPER, 9, grad=((x, top-140), (x, top-24), 0, .8))
+candle(-165, 945, 38); candle(165, 945, 38); candle(0, 890, 48)
+for y, w in ((1165, 300), (1196, 205), (1224, 115)): line(np.c_[np.linspace(-w, w, 60), np.full(60, y)], 9, INK, (.45, .45))
 
-# a few evenly spaced stars and a plain border with small moons
-for x, y, q in ((-880, -40, 30), (-960, 170, 18), (-790, -190, 16), (-900, 300, 14), (-330, -1010, 14)):
-    for s in (-1, 1): c.add(star(s*x, y, q, 4, .2), WHITE)
-c.add(frame(46, 100), BLACK); c.add(frame(34, 34), WHITE); c.add(frame(84, 8), GREY)
-c.add([dot(*edge(k, u, 110)[0], 7) for k in range(4) for u in np.arange(-840, 841, 120)], GREY)
-c.save(0, 0)
+# ---- stars, border
+def star(x, y, r):
+    a = np.arange(8)*math.pi/4-math.pi/2; rr = np.where(np.arange(8) % 2 == 0, r, r*.18)
+    shape(np.c_[x+rr*np.cos(a), y+rr*np.sin(a)], INK, 0)
+for x, y, q in ((880, -30, 44), (975, 180, 24), (800, -190, 22), (905, 315, 18), (330, -1005, 22)):
+    for s in (-1, 1): disc(s*x, y, q*1.1, outline=0); star(s*x, y, q)
+def dia(m_): d = O-m_*1.41421; return np.array([(0, -d), (d, 0), (0, d), (-d, 0)], float)
+ring = np.minimum(mask_of(dia(0)), 255-mask_of(dia(96))); paint(ring, INK)
+for d_, w, col in ((34, 9, PAPER), (72, 4, PAPER), (118, 11, INK), (136, 3, INK)): line(np.vstack([dia(d_), dia(d_)[:2]]), w, col)
+for k in range(4):
+    a0, a1 = dia(53)[k], dia(53)[(k+1) % 4]
+    for t_ in np.linspace(.03, .97, 27): disc(*(a0+(a1-a0)*t_), 9, outline=0)
+
+# ---- litho grain, turn to lie as the mat lies, and wrap for the renderer
+grain = cv2.GaussianBlur(rng.normal(0, 1, (S, S)).astype(np.float32), (0, 0), 1.1)
+mottle = cv2.resize(rng.normal(0, 1, (48, 48)).astype(np.float32), (S, S), interpolation=cv2.INTER_CUBIC)
+img = np.clip(img+(grain*11+mottle*4)[..., None], 0, 255).astype(np.uint8)
+out = Image.fromarray(img).rotate(45, Image.BICUBIC, fillcolor=(22, 18, 18))
+c = (S-2048)//2; out = out.crop((c, c, c+2048, c+2048))
+b = io.BytesIO(); out.save(b, 'JPEG', quality=88)
+pathlib.Path('/tmp/br/mats2/crow.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048"><image width="2048" height="2048" href="data:image/jpeg;base64,%s"/></svg>' % base64.b64encode(b.getvalue()).decode())
+Image.fromarray(img).resize((1400, 1400), Image.LANCZOS).save('/tmp/br/crow3.png')
+print('ok', len(b.getvalue())//1024, 'KB')
