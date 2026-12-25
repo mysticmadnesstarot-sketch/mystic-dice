@@ -1057,7 +1057,7 @@
   <url><loc>https://divinary.app/library/tarot/falconnier-1896/the-crocodile/</loc></url>
   <url><loc>https://divinary.app/library/tarot/falconnier-1896/</loc></url>
   <url><loc>https://divinary.app/library/tarot/french-bonne-aventure/the-merchant/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/french-bonne-aventure/the-sharp-woman/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/french-bonne-aventure/the-spiteful-woman/</loc></url>
   <url><loc>https://divinary.app/library/tarot/french-bonne-aventure/the-soldier/</loc></url>
   <url><loc>https://divinary.app/library/tarot/french-bonne-aventure/the-letter/</loc></url>
   <url><loc>https://divinary.app/library/tarot/french-bonne-aventure/chatter/</loc></url>
@@ -1257,7 +1257,7 @@
   <url><loc>https://divinary.app/library/tarot/dulac-tales/the-feast/</loc></url>
   <url><loc>https://divinary.app/library/tarot/dulac-tales/the-jar-at-the-door/</loc></url>
   <url><loc>https://divinary.app/library/tarot/dulac-tales/the-doctors-debate/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/dulac-tales/the-last-draught/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/dulac-tales/the-tent-comes-down/</loc></url>
   <url><loc>https://divinary.app/library/tarot/dulac-tales/the-night-in-the-tent/</loc></url>
   <url><loc>https://divinary.app/library/tarot/dulac-tales/</loc></url>
   <url><loc>https://divinary.app/library/tarot/grandville-flowers/the-rose/</loc></url>
@@ -1272,7 +1272,7 @@
   <url><loc>https://divinary.app/library/tarot/grandville-flowers/scabious-and-marigold/</loc></url>
   <url><loc>https://divinary.app/library/tarot/grandville-flowers/hydrangea-and-crown-imperial/</loc></url>
   <url><loc>https://divinary.app/library/tarot/grandville-flowers/jasmine/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/grandville-flowers/the-court-of-flowers/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/grandville-flowers/the-flower-trade/</loc></url>
   <url><loc>https://divinary.app/library/tarot/grandville-flowers/</loc></url>
   <url><loc>https://divinary.app/library/tarot/temple-flora/the-sacred-lotus/</loc></url>
   <url><loc>https://divinary.app/library/tarot/temple-flora/the-blue-water-lily/</loc></url>
@@ -2129,9 +2129,9 @@
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/messenger-of-germany/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/runner-of-germany/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/barber-of-germany/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/cupbearer-of-germany/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/cellar-master-of-germany/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/lady-in-waiting-of-germany/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/carver-of-germany/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/dish-bearer-of-germany/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/chaplain-of-germany/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/marshal-of-germany/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/steward-of-germany/</loc></url>
@@ -2143,7 +2143,7 @@
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/stable-master-of-france/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/cook-of-france/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/lady-in-waiting-of-france/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/cellar-master-of-france/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/cupbearer-of-france/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/household-mistress-of-france/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/marshal-of-france/</loc></url>
   <url><loc>https://divinary.app/library/tarot/hofamterspiel-1455/steward-of-france/</loc></url>
@@ -2355,7 +2355,7 @@
   <url><loc>https://divinary.app/library/tarot/redoute-roses/the-hedge-rose/</loc></url>
   <url><loc>https://divinary.app/library/tarot/redoute-roses/the-northern-rose/</loc></url>
   <url><loc>https://divinary.app/library/tarot/redoute-roses/the-pompon-rose/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/redoute-roses/the-provence-rose/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/redoute-roses/the-ranunculus-rose/</loc></url>
   <url><loc>https://divinary.app/library/tarot/redoute-roses/the-great-gallic-rose/</loc></url>
   <url><loc>https://divinary.app/library/tarot/redoute-roses/the-pontic-rose/</loc></url>
   <url><loc>https://divinary.app/library/tarot/redoute-roses/the-violet-crimson-rose/</loc></url>
@@ -2395,7 +2395,7 @@
   <url><loc>https://divinary.app/library/tarot/audubon-birds/summer-tanager/</loc></url>
   <url><loc>https://divinary.app/library/tarot/audubon-birds/barred-owl/</loc></url>
   <url><loc>https://divinary.app/library/tarot/audubon-birds/ruby-throated-hummingbirds/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/audubon-birds/blue-green-warbler/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/audubon-birds/black-and-yellow-warbler/</loc></url>
   <url><loc>https://divinary.app/library/tarot/audubon-birds/red-tailed-hawks/</loc></url>
   <url><loc>https://divinary.app/library/tarot/audubon-birds/chuck-wills-widow/</loc></url>
   <url><loc>https://divinary.app/library/tarot/audubon-birds/painted-buntings/</loc></url>
@@ -2883,14 +2883,14 @@
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/jolantha-in-the-garden/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/the-king-of-the-hill/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/the-mountain-gathering/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/bauer-folklore/the-boy-and-the-wood-spirits/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/bauer-folklore/the-crow-beneath-the-water/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/the-boy-who-was-never-afraid/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/princess-daga-and-the-knight/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/princess-daga-among-the-trolls/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/agneta-and-the-sea-king/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/agneta-by-the-water/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/the-magic-ride-through-the-forest/</loc></url>
-  <url><loc>https://divinary.app/library/tarot/bauer-folklore/the-rider-and-the-sleeping-figure/</loc></url>
+  <url><loc>https://divinary.app/library/tarot/bauer-folklore/the-rider-and-the-troll-woman/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/the-fairy-shepherd/</loc></url>
   <url><loc>https://divinary.app/library/tarot/bauer-folklore/</loc></url>
   <!-- LIBRARY END -->

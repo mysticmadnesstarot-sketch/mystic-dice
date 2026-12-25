@@ -886,7 +886,7 @@ export const DECK_CATALOG = [
     shortLabel: "Forest Folklore",
     subtitle: "1907–1915 · 37 cards",
     fullName: "Among Gnomes & Trolls · 1907–1915",
-    manifestUrl: `${DECKS_ROOT}bauer-folklore/manifest.json?v=diamond2`,
+    manifestUrl: `${DECKS_ROOT}bauer-folklore/manifest.json?v=diamond3`,
     baseUrl: `${DECKS_ROOT}bauer-folklore/`,
     thumbUrl: `${DECKS_ROOT}bauer-folklore/back-vector-emblem17.webp`,
     aspect: 82 / 100,

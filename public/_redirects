@@ -2,3 +2,14 @@
 # Change the destination here any time. utm_source shows the scan in Squarespace analytics.
 /tag      https://mysticmadnesstarot.com/?utm_source=qr-tag  302
 /tag/*    https://mysticmadnesstarot.com/?utm_source=qr-tag-:splat  302
+# Library cards renamed after a fact check
+/library/tarot/audubon-birds/blue-green-warbler/  /library/tarot/audubon-birds/black-and-yellow-warbler/  301
+/library/tarot/bauer-folklore/the-boy-and-the-wood-spirits/  /library/tarot/bauer-folklore/the-crow-beneath-the-water/  301
+/library/tarot/bauer-folklore/the-rider-and-the-sleeping-figure/  /library/tarot/bauer-folklore/the-rider-and-the-troll-woman/  301
+/library/tarot/dulac-tales/the-last-draught/  /library/tarot/dulac-tales/the-tent-comes-down/  301
+/library/tarot/french-bonne-aventure/the-sharp-woman/  /library/tarot/french-bonne-aventure/the-spiteful-woman/  301
+/library/tarot/grandville-flowers/the-court-of-flowers/  /library/tarot/grandville-flowers/the-flower-trade/  301
+/library/tarot/hofamterspiel-1455/carver-of-germany/  /library/tarot/hofamterspiel-1455/dish-bearer-of-germany/  301
+/library/tarot/hofamterspiel-1455/cellar-master-of-france/  /library/tarot/hofamterspiel-1455/cupbearer-of-france/  301
+/library/tarot/hofamterspiel-1455/cupbearer-of-germany/  /library/tarot/hofamterspiel-1455/cellar-master-of-germany/  301
+/library/tarot/redoute-roses/the-provence-rose/  /library/tarot/redoute-roses/the-ranunculus-rose/  301
