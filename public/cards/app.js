@@ -9,7 +9,7 @@ import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from '
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=97';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
-import { CardAudioEngine } from './audio/card-audio.js?v=59';
+import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=21';
 import { TableDrawerController } from '../table/drawer.js?v=217';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
@@ -2316,8 +2316,8 @@ async function initTarotCards() {
     return candleApi;
   });
   var coinsApi = null;
-  var tableCoins = import('../ritual/coins.js?v=1').then((m) => {
-    coinsApi = m.initTableCoins({ renderer, drawer: () => tableDrawer });
+  var tableCoins = import('../ritual/coins.js?v=3').then((m) => {
+    coinsApi = m.initTableCoins({ renderer, drawer: () => tableDrawer, audio });
     coinsApi.onChange(syncProps);
     syncProps();
     return coinsApi;
@@ -2331,7 +2331,7 @@ async function initTarotCards() {
       // Stand the candle just right of the deck; the coins are cast on the open cloth below it
       const home = sim.getDeckHome?.() || { x: 0, y: 0 };
       if (id === 'orrery') window.__MM_ORRERY__?.place();
-      else if (id === 'iching-coins') tableCoins?.then((c) => c.place(0, home.y - 2.1));
+      else if (id === 'iching-coins') tableCoins?.then((c) => c.place(0, home.y - 1.95));
       else tableCandle?.then((c) => {
         // Beside the deck, unless that would stand it off the edge of a phone screen.
         const beside = renderer.projectWorldToScreen(home.x + 1.9, home.y - 0.2, 0);

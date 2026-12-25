@@ -125,6 +125,22 @@ export class CardAudioEngine {
     this._playFilteredNoise({ duration: 0.06, freqStart: 1100, freqEnd: 700, q: 1.4, gain: heavy ? 0.06 : 0.04 });
   }
 
+  // Brass cash coins striking one another: two thin ringing partials
+  playCoin(level = 1, when = 0) {
+    if (!this.unlock()) return;
+    const t0 = this.ctx.currentTime + when;
+    const base = 2300 + Math.random() * 700;
+    for (const [ratio, gain, length] of [[1, 0.05, 0.16], [2.76, 0.03, 0.09]]) {
+      const osc = this.ctx.createOscillator(), env = this.ctx.createGain();
+      osc.frequency.setValueAtTime(base * ratio, t0);
+      env.gain.setValueAtTime(0.0001, t0);
+      env.gain.linearRampToValueAtTime(gain * level, t0 + 0.003);
+      env.gain.exponentialRampToValueAtTime(0.0001, t0 + length);
+      osc.connect(env); env.connect(this.ctx.destination);
+      osc.start(t0); osc.stop(t0 + length + 0.01);
+    }
+  }
+
   // Two quick knocks on a box lid
   playKnock() {
     this._playSoftThud({ freq: 210, gain: 0.12, duration: 0.07 });

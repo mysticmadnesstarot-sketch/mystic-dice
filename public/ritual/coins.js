@@ -3,12 +3,13 @@ const KEY = 'mm_coins_v1';
 const R = 0.42; // coin radius, in table units
 const SEATS = [[-0.62, 0.12], [0.62, 0.2], [0.02, -0.5]];
 const TOSS_MS = 900;
+const FLICK_MS = 450; // an upward swipe quicker than this tosses; anything slower drags the set
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const flip = () => (crypto.getRandomValues(new Uint8Array(1))[0] & 1 ? 3 : 2); // 3 plain side, 2 written side
 const yang = (sum) => sum === 7 || sum === 9;
 const changing = (sum) => sum === 6 || sum === 9;
 
-export function initTableCoins({ renderer, drawer }) {
+export function initTableCoins({ renderer, drawer, audio }) {
   const css = document.createElement('link');
   css.rel = 'stylesheet'; css.href = new URL('./coins.css?v=1', import.meta.url);
   document.head.appendChild(css);
@@ -25,15 +26,24 @@ export function initTableCoins({ renderer, drawer }) {
   const hexagrams = () => (book ||= fetch('/cards/decks/iching/manifest.json').then((r) => r.json()).then((m) => new Map(m.cards.map((c) => [c.lines, c])))
     .catch((e) => { book = null; throw e; }));
 
-  function throwCoins() {
+  const seats = () => state.seats || SEATS;
+  function throwCoins(power = 1) {
+    if (!state || toss) return;
     if (!state || toss) return;
     if (done()) { read(); return; }
     const faces = SEATS.map(flip);
-    toss = { start: performance.now(), faces, from: state.faces, turns: SEATS.map(() => 3 + Math.floor(Math.random() * 3)), spin: SEATS.map(() => (Math.random() - 0.5) * 2.4) };
+    const start = performance.now();
+    // each cast scatters them somewhere new, still within their own patch of cloth
+    const to = SEATS.map(([x, y]) => [x + (Math.random() - 0.5) * 0.36, y + (Math.random() - 0.5) * 0.36]);
+    const origin = seats().map(([x, y]) => [x, y, 0]);
+    audio?.playCoin(0.6);
+    toss = { start, power, faces, to, origin, from: state.faces, turns: SEATS.map(() => 3 + Math.floor(Math.random() * 3)), spin: SEATS.map(() => (Math.random() - 0.5) * 2.4) };
     navigator.vibrate?.(12);
   }
   function land() {
     state.faces = toss.faces;
+    state.seats = toss.to;
+    [0, 0.07, 0.16].forEach((when) => audio?.playCoin(1, when));
     state.angles = state.angles.map((a, i) => a + toss.spin[i]);
     state.throws.push(toss.faces.reduce((a, b) => a + b, 0));
     toss = null; write(); navigator.vibrate?.(18);
@@ -110,7 +120,7 @@ export function initTableCoins({ renderer, drawer }) {
     const { x, y } = state, lift = press?.moving ? 0.18 : 0;
     // the hexagram, line one nearest you
     for (let i = 0; i < 6; i++) {
-      const s = state.throws[i], ly = y - 2.35 + i * 0.25;
+      const s = state.throws[i], ly = y - 2.05 + i * 0.19;
       flat(g, dpr, x, ly);
       g.fillStyle = s ? '#e9cf94' : 'rgba(255,255,255,.1)';
       const bar = (from, to) => { g.fillRect(from, -0.055, to - from, 0.11); };
@@ -122,8 +132,14 @@ export function initTableCoins({ renderer, drawer }) {
       }
     }
     const k = toss ? Math.min(1, (now - toss.start) / (still ? 1 : TOSS_MS)) : 0;
-    SEATS.forEach(([dx, dy], i) => {
-      const up = toss ? 1.7 * 4 * k * (1 - k) * (1 - i * 0.12) : 0;
+    seats().forEach((seat, i) => {
+      let [dx, dy] = seat;
+      let up = press?.flick ? 0.22 : 0;
+      if (toss) { // from where they lay to where they land, over an arc; a harder flick goes higher
+        const [ox, oy, oz] = toss.origin[i], [tx, ty] = toss.to[i];
+        dx = ox + (tx - ox) * k; dy = oy + (ty - oy) * k;
+        up = oz * (1 - k) + 1.7 * toss.power * 4 * k * (1 - k) * (1 - i * 0.12);
+      }
       let side = state.faces[i], squash = 1;
       if (toss) { // an even number of half turns keeps the old side; odd shows the other
         const halves = toss.turns[i] * 2 + (toss.faces[i] === toss.from[i] ? 0 : 1), c = Math.cos(k * halves * Math.PI);
@@ -152,11 +168,11 @@ export function initTableCoins({ renderer, drawer }) {
     const show = state && renderer.viewProj && !busy();
     layer.hidden = !show; prompt.hidden = !show || Boolean(card);
     if (!show) { drawn = ''; return; }
-    const at = renderer.projectWorldToScreen(state.x, state.y - 2.75, 0);
+    const at = renderer.projectWorldToScreen(state.x, state.y + 1.05, 0);
     prompt.style.left = `${at.x}px`; prompt.style.top = `${at.y}px`;
-    const text = toss ? '…' : done() ? 'Read your hexagram' : `Hold your question. Tap the coins · ${state.throws.length + 1} of 6`;
+    const text = toss ? '…' : done() ? 'Read your hexagram' : `Flick the coins up to toss · ${state.throws.length + 1} of 6`;
     if (prompt.textContent !== text) prompt.textContent = text;
-    const key = [at.x, at.y, state.throws.length, innerWidth, innerHeight, Boolean(press?.moving)].join();
+    const key = [at.x, at.y, state.throws.length, innerWidth, innerHeight, Boolean(press?.moving), Boolean(press?.flick)].join();
     if (key === drawn && !toss) return;
     drawn = key;
     paint(now);
@@ -170,13 +186,18 @@ export function initTableCoins({ renderer, drawer }) {
     if (e.target !== canvas || !e.isPrimary || !hit(e.clientX, e.clientY)) return;
     e.stopImmediatePropagation(); e.preventDefault();
     const pt = renderer.screenToTable(e.clientX, e.clientY, 0);
-    press = { pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: pt.x - state.x, oy: pt.y - state.y, moving: false };
+    press = { pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: pt.x - state.x, oy: pt.y - state.y, moving: false, flick: false, at: performance.now() };
   }, true);
   addEventListener('pointermove', (e) => {
     if (!press || e.pointerId !== press.pid) return;
     e.stopImmediatePropagation();
-    if (!press.moving && Math.hypot(e.clientX - press.sx, e.clientY - press.sy) < 10) return;
-    press.moving = true; closeCard();
+    const dx = e.clientX - press.sx, dy = e.clientY - press.sy;
+    if (!press.moving) {
+      if (Math.hypot(dx, dy) < 10) return;
+      const quick = performance.now() - press.at < FLICK_MS;
+      if (quick && !done() && (press.flick || (dy < 0 && -dy > Math.abs(dx)))) { press.flick = true; return; }
+    }
+    press.flick = false; press.moving = true; closeCard();
     const pt = renderer.screenToTable(e.clientX, e.clientY, 0);
     if (!pt) return;
     state.x = pt.x - press.ox; state.y = pt.y - press.oy;
@@ -185,14 +206,21 @@ export function initTableCoins({ renderer, drawer }) {
   const up = (e) => {
     if (!press || e.pointerId !== press.pid) return;
     e.stopImmediatePropagation();
-    const moved = press.moving; press = null; drawn = '';
-    if (!moved) { if (e.type === 'pointerup') throwCoins(); return; }
+    const { moving: moved, sx, sy, at } = press; press = null; drawn = '';
+    if (!moved) {
+      if (e.type !== 'pointerup') return;
+      const ms = Math.max(30, performance.now() - at), rise = sy - e.clientY;
+      if (done()) read();
+      else if (rise > 30 && rise > Math.abs(e.clientX - sx) && ms < FLICK_MS * 1.5) throwCoins(Math.min(1.6, Math.max(0.7, rise / ms))); // px per ms
+      return;
+    }
     const away = drawer?.()?.finishPutAwayDrag(e.clientY, { cancelled: e.type === 'pointercancel', toolId: 'iching-coins' });
     if (away) remove(); else write();
   };
   addEventListener('pointerup', up, true);
   addEventListener('pointercancel', up, true);
-  prompt.addEventListener('click', throwCoins);
+  prompt.addEventListener('click', () => throwCoins());
+  addEventListener('contextmenu', (e) => { if (press) e.preventDefault(); }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCard(); });
 
   function remove() { closeCard(); toss = null; state = null; drawn = ''; write(); layer.hidden = prompt.hidden = true; changed?.(); }
