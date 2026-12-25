@@ -182,7 +182,7 @@ export class TableDrawerController {
     this._bindEvents();
     // Avoid competing with startup art; warm the first visible page only after load/idle.
     const warm = () => {
-      if (this.pageIndex === this._homeIndex()) this._warmCurrentPage();
+      if (this.pageIndex === this._openIndex()) this._warmCurrentPage();
     };
     const schedule = () => {
       if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 2000 });
@@ -196,6 +196,14 @@ export class TableDrawerController {
   _shelfKey() { const c = dayCard(); return `${dayKey()} ${c?.deck} ${c?.id} ${c?.reversed} ${readRecents().join()} ${readFavorites().join()}`; }
 
   _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'today') ?? 0); }
+
+  // The drawer opens on the section you were last looking at, and on Today the first time.
+  _openIndex() {
+    let last = this.lastSection;
+    if (!last) try { last = localStorage.getItem('mm_drawer_section'); } catch (_) {}
+    const index = last ? this.pages?.findIndex(page => page.category === last) ?? -1 : -1;
+    return index >= 0 ? index : this._homeIndex();
+  }
 
   // The first rows only: touching any other deck starts loading its faces before the tap is done.
   _warmCurrentPage() {
@@ -243,8 +251,7 @@ export class TableDrawerController {
   open() {
     // Rebuild only between openings, so tools never move under a finger.
     if (!this.isOpen && this.recentKey !== undefined && this.recentKey !== this._shelfKey()) this._renderShelf();
-    // Each opening starts at Today.
-    if (!this.isOpen && this.pages?.length) this._goToPage(this._homeIndex());
+    if (!this.isOpen && this.pages?.length) this._goToPage(this._openIndex());
     this.isOpen = true;
     this._sizeCarousel?.();
     this.drawerEl.classList.remove('is-dragging', 'is-dragging-out');
@@ -482,7 +489,7 @@ export class TableDrawerController {
       this.shelfEl.appendChild(button);
       return button;
     });
-    this._goToPage(this._homeIndex());
+    this._goToPage(this._openIndex());
     this.setOnTable([...this.onTable]);
   }
 
@@ -651,7 +658,10 @@ export class TableDrawerController {
       this.navButtons[1].disabled = this.pageIndex === this.pages.length - 1;
       this.navButtons.forEach(b => b.hidden = this.pages.length < 2);
     }
-    if (this.isOpen) this._warmCurrentPage();
+    if (!this.isOpen) return;
+    this.lastSection = category;
+    try { localStorage.setItem('mm_drawer_section', category); } catch (_) {}
+    this._warmCurrentPage();
   }
 
   _bindCarousel() {
