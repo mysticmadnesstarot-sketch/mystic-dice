@@ -1,6 +1,6 @@
 // Your chart beside one other person's. Their details are kept only on this device, under their own key.
 // Nothing that builds a reading imports this file, so they can never go out with one.
-import { loadNatal } from './natal.js?v=3';
+import { loadNatal } from './natal.js?v=4';
 const KEY = 'mmtc-natal-other-v1';
 export const loadOther = () => { const o = loadNatal(KEY); return o?.name ? o : null; };
 /** What the birth form needs to ask about someone else instead of the reader. */
