@@ -1402,7 +1402,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .drawer-bottom-grip { height: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 0 5px; }
 .drawer-bottom-grip .drawer-tabs { width: min(100vw, 520px); margin: 0; padding: 0; }
 .drawer-bottom-grip .drawer-tab { min-height: 38px; padding: 8px 10px 4px; }
-.drawer-bottom-grip > span { width: 44px; height: 5px; margin-top: 3px; }
+.drawer-bottom-grip > span { display: none; }
 
 /* The brass pull is the tab indicator: low in the lip, under whichever tab is open. */
 .drawer-bottom-grip { padding: 0 0 3px; }
@@ -1433,11 +1433,11 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 /* While the featured deck is on the table, its place in the tray stays marked. */
 .drawer-carousel-page .drawer-featured .drawer-item.cubby.is-out .cubby-well { border-radius: 8px; background: rgba(0,0,0,.34); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.2), inset 0 3px 8px rgba(0,0,0,.45); }
 
-/* A dot marks the open section; the brass pull sits centered below the names. */
+/* A brass dot marks the open section; no pull handle (Matthew, 12-24). */
 .drawer-bottom-grip { padding: 0 0 5px; }
-.drawer-bottom-grip > span { display: block; width: 44px; height: 5px; margin-top: 2px; border-radius: 5px; background: linear-gradient(180deg, #f0bd8e, #b3703f 55%, #74401f); box-shadow: 0 2px 3px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,232,214,.7); }
+.drawer-bottom-grip > span { display: none; }
 .drawer-bottom-grip .drawer-tab { padding-bottom: 10px; }
-.drawer-bottom-grip .drawer-tab[aria-current="true"]::after { width: 5px; height: 5px; margin-left: -2.5px; bottom: 1px; border-radius: 50%; background: #fff; box-shadow: none; }
+.drawer-bottom-grip .drawer-tab[aria-current="true"]::after { width: 7px; height: 7px; margin-left: -3.5px; bottom: 0; border-radius: 50%; background: linear-gradient(180deg, #f0bd8e, #b3703f 55%, #74401f); box-shadow: 0 1px 2px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,232,214,.7); }
 /* Tint only the wood in the bottom lip, so the names and the brass pull keep their color. */
 .drawer-bottom-grip { filter: none; background: none; isolation: isolate; }
 .drawer-bottom-grip::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg,rgba(46,22,8,.30),rgba(22,10,4,.46)), var(--drawer-wood-image) center 44% / 760px 760px repeat-x; filter: brightness(.6) contrast(1.12) saturate(.55) hue-rotate(-3deg); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
