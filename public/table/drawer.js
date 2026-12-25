@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=193';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=194';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=43';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=42';
@@ -25,12 +25,12 @@ const ORACLE_IDS = new Set(['celestial-tiles', 'game-of-hope-1799', 'hofamterspi
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
-export const CATEGORIES = [['favorites', 'Favorites'], ['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
+export const CATEGORIES = [['favorites', 'Favorites'], ['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
 // How much larger than shelf scale the two showcase pieces stand.
 const SHOWCASE = 1;
-export const categoryOf = item => item.kind !== 'deck' || item.pile ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
+export const categoryOf = item => item.id === 'orrery' ? 'sky' : item.kind !== 'deck' || item.pile ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
 
-const widthMm = item => (item.kind === 'deck' ? 70 : 160);
+const widthMm = item => (item.kind === 'deck' ? 70 : item.kind === 'ritual' ? item.dimensionsMm.width : 160);
 
 /** Pages left to right: Favorites (one swipe back from home), Today (featured deck over recents), Dice, Tarot, Oracle. Category pages list every tool. */
 export function planShelf(items, { recentIds = [], todayId = null, desktop = false, pulled = false, favoriteIds = [] } = {}) {
@@ -50,8 +50,8 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   };
   const library = category => {
     const list = items.filter(item => categoryOf(item) === category)
-      .sort((a, b) => Boolean(a.pile) - Boolean(b.pile)); // Objects: boxes first, then the tile piles
-    return list.length ? [page(category, category === 'other' ? fit(list, desktop ? 5 : 3) : fit(list))] : [];
+      .sort((a, b) => shelfOrder(a) - shelfOrder(b)); // Objects: candles and coins, then dice boxes, then tile piles
+    return list.length ? [page(category, category === 'other' ? fit(list, 5, desktop ? 620 : 480) : fit(list))] : [];
   };
   const featured = byId.get(todayId) || null;
   // Favorites, most recently used first; ones not used lately keep the order they were starred in.
@@ -61,7 +61,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const today = page('today', starred.length ? fit(shown) : fit(shown).slice(0, 1));
   today.featured = featured;
   today.label = starred.length ? 'Favorites' : 'Start here';
-  return [today, ...library('other'), ...library('tarot'), ...library('oracle')];
+  return [...library('sky'), today, ...library('other'), ...library('tarot'), ...library('oracle')];
 }
 
 // The drawer shows no deck taller than a standard tarot card. A few old decks are far
@@ -69,6 +69,12 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
 export const SHELF_MAX_MM = 120;
 export function shelfSize({ width, height }) {
   const k = Math.min(1, SHELF_MAX_MM / height);
+  return { width: width * k, height: height * k };
+}
+
+const shelfOrder = item => item.kind === 'ritual' ? 0 : item.kind === 'dice-box' ? 1 : 2;
+function ritualSize({ width, height }, most) {
+  const k = Math.min(1, most / height);
   return { width: width * k, height: height * k };
 }
 
@@ -326,7 +332,8 @@ export class TableDrawerController {
         return label;
       };
       const makeTile = (item, grow = 1) => {
-        const dm = shelfSize(item.dimensionsMm);
+        // The small pieces keep their own height; only the Astrology shelf has room for the orrery at full size.
+        const dm = item.kind === 'ritual' ? ritualSize(item.dimensionsMm, rows.category === 'sky' ? 400 : 165) : shelfSize(item.dimensionsMm);
         const w = Math.round(dm.width * pxPerMm * grow);
         const h = Math.round(dm.height * pxPerMm * grow);
         const tile = document.createElement('div');
@@ -340,7 +347,7 @@ export class TableDrawerController {
         tile.setAttribute('aria-label', item.label);
         tile.innerHTML = `
           <div class="cubby-well" style="--tool-w:${dm.width * grow};--tool-h:${dm.height * grow}">
-            <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
+            <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}${item.kind === 'ritual' ? ' is-prop' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
           </div>
           <div class="drawer-item-title">${item.shortLabel || item.label}</div>
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;

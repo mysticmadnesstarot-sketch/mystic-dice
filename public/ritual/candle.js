@@ -113,6 +113,9 @@ export function initTableCandle({ renderer, drawer }) {
   }
   function remove() { putBoxAway(); closeSheet(); clearInterval(timer); candle = null; show(); }
 
+  // Each pour has its own place in the drawer.
+  const toolId = () => (candle?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle');
+
   function closeSheet() { sheet?.remove(); sheet = null; }
   function open() {
     closeSheet();
@@ -154,7 +157,7 @@ export function initTableCandle({ renderer, drawer }) {
       const b = e.target.closest('button'); if (!b) return;
       const mark = () => b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       if (b.dataset.min !== undefined) { candle.minutes = Number(b.dataset.min); mark(); write(); }
-      if (b.dataset.kind) { candle.kind = b.dataset.kind; mark(); describe(); write(); }
+      if (b.dataset.kind) { candle.kind = b.dataset.kind; mark(); describe(); show(); }
       if (b.classList.contains('cr-handle')) sheet.classList.toggle('is-tall');
       if (b.classList.contains('cr-mute')) { muted = !muted; b.textContent = muted ? 'Sound off' : 'Sound on'; b.setAttribute('aria-pressed', String(muted)); }
       if (b.classList.contains('cr-close')) closeSheet();
@@ -255,7 +258,7 @@ export function initTableCandle({ renderer, drawer }) {
     if (!pt) return;
     candle.x = pt.x - press.ox; candle.y = pt.y - press.oy; candle.lift = 0.25;
     renderer.setCandle(candle);
-    drawer?.()?.updatePutAwayDropZone(true, e.clientY, 'intention-candle');
+    drawer?.()?.updatePutAwayDropZone(true, e.clientY, toolId());
   }, true);
   const up = (e) => {
     if (!press || e.pointerId !== press.pid) return;
@@ -263,7 +266,7 @@ export function initTableCandle({ renderer, drawer }) {
     const moved = press.moving; press = null;
     if (!moved) { if (e.type === 'pointerup') open(); return; }
     candle.lift = 0;
-    const away = drawer?.()?.finishPutAwayDrag(e.clientY, { cancelled: e.type === 'pointercancel', toolId: 'intention-candle' });
+    const away = drawer?.()?.finishPutAwayDrag(e.clientY, { cancelled: e.type === 'pointercancel', toolId: toolId() });
     if (away) remove(); else show();
   };
   window.addEventListener('pointerup', up, true);
@@ -273,9 +276,10 @@ export function initTableCandle({ renderer, drawer }) {
   if (candle) { show(); if (candle.lit) run(); }
   return {
     // Take it out of the drawer: stand it at (x, y) unless it is already on the table.
-    place(x, y) {
+    place(x, y, kind = 'Release') {
       const fresh = !candle;
-      if (fresh) candle = { x, y, lit: false, endsAt: 0, minutes: 10, kind: 'Release', words: '' };
+      if (fresh) candle = { x, y, lit: false, endsAt: 0, minutes: 10, kind, words: '' };
+      else if (candle.kind !== kind) { if (candle.lit) snuff(); candle.kind = kind; candle.words = ''; }
       show();
       // A taper is tall: bring it toward the reader until its flame clears the top bar.
       const top = (document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 0) + 12;

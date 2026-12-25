@@ -108,6 +108,14 @@ export function initTableCoins({ renderer, drawer, audio }) {
     g.lineWidth = 2; g.strokeStyle = 'rgba(60,36,8,.7)'; g.beginPath(); g.arc(0, 0, 86, 0, 7); g.stroke();
     g.strokeStyle = 'rgba(255,240,200,.35)'; g.lineWidth = 1;
     for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 32 + ((i * 37) % 54); g.beginPath(); g.moveTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a + 0.12) * (r + 9), Math.sin(a + 0.12) * (r + 9)); g.stroke(); }
+    // old cash bronze: casting pits, dark grime by the rims and a little verdigris
+    let seed = written ? 41 : 17;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 240; i++) {
+      const a = rnd() * 7, r = 34 + rnd() * 62, green = rnd() < 0.16;
+      g.fillStyle = green ? `rgba(78,122,96,${0.18 + rnd() * 0.3})` : rnd() < 0.7 ? `rgba(54,30,6,${0.15 + rnd() * 0.35})` : `rgba(255,236,190,${0.1 + rnd() * 0.3})`;
+      g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r, 0.5 + rnd() * rnd() * (green ? 6 : 3), 0, 7); g.fill();
+    }
     if (written) { // Kaiyuan tongbao, read top, bottom, right, left
       g.fillStyle = '#4a2f0c'; g.font = '700 40px "Noto Serif SC", "Songti SC", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText('開', 0, -57); g.fillText('元', 0, 60); g.fillText('通', 58, 2); g.fillText('寶', -58, 2);

@@ -11,13 +11,13 @@ import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=31';
-import { TableDrawerController } from '../table/drawer.js?v=228';
+import { TableDrawerController } from '../table/drawer.js?v=229';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=41';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=41';
-import { TABLE_TOOLS } from '../table/tools.js?v=193';
+import { TABLE_TOOLS } from '../table/tools.js?v=194';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=193';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=194';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2095,7 +2095,7 @@ async function initTarotCards() {
     }
     syncResting();
     renderer.setProps(ONE_TOOL ? [] : tableTools.filter((t) => !parked.has(t.id)).map(propFor));
-    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? ['intention-candle'] : []), ...(coinsApi?.state ? ['iching-coins'] : []), ...(window.__MM_ORRERY__?.state ? ['orrery'] : [])]);
+    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? [candleToolId()] : []), ...(coinsApi?.state ? ['iching-coins'] : []), ...(window.__MM_ORRERY__?.state ? ['orrery'] : [])]);
     // Header button names the tool in use
     const label = document.getElementById('drawer-handle-label');
     if (label) {
@@ -2224,7 +2224,7 @@ async function initTarotCards() {
     return clampToCloth(id, spot.x, spot.y);
   }
   function isOut(id) {
-    if (id === 'intention-candle') return Boolean(candleApi?.state);
+    if (id === 'intention-candle' || id === 'candle-clarity') return Boolean(candleApi?.state) && candleToolId() === id;
     if (id === 'iching-coins') return Boolean(coinsApi?.state);
     if (id === 'orrery') return Boolean(window.__MM_ORRERY__?.state);
     return tableTools.some((t) => t.id === id) || (deckOnTable && activeDeckId === id);
@@ -2309,14 +2309,15 @@ async function initTarotCards() {
 
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
-  tableCandle = import('../ritual/candle.js?v=12').then((m) => {
+  function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
+  tableCandle = import('../ritual/candle.js?v=13').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
     return candleApi;
   });
   var coinsApi = null;
-  var tableCoins = import('../ritual/coins.js?v=6').then((m) => {
+  var tableCoins = import('../ritual/coins.js?v=7').then((m) => {
     coinsApi = m.initTableCoins({ renderer, drawer: () => tableDrawer, audio });
     coinsApi.onChange(syncProps);
     syncProps();
@@ -2336,7 +2337,7 @@ async function initTarotCards() {
         // Beside the deck, unless that would stand it off the edge of a phone screen.
         const beside = renderer.projectWorldToScreen(home.x + 1.9, home.y - 0.2, 0);
         const open = beside.x > innerWidth - 40 && renderer.screenToTable(innerWidth * 0.76, innerHeight * 0.68, 0);
-        c.place(open ? open.x : home.x + 1.9, open ? open.y : home.y - 0.2);
+        c.place(open ? open.x : home.x + 1.9, open ? open.y : home.y - 0.2, id === 'candle-clarity' ? 'Clarity' : 'Release');
       });
       return false;
     }
@@ -2386,7 +2387,7 @@ async function initTarotCards() {
 
   function putAwayTool(id) {
     if (id === dailyId) finishDaily();
-    if (id === 'intention-candle') {
+    if (id === 'intention-candle' || id === 'candle-clarity') {
       candleApi?.remove();
       audio.playWoodSet(false);
     } else if (id === 'orrery') {

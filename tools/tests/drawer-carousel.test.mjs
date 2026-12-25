@@ -4,8 +4,8 @@ import { TABLE_TOOLS } from '../../public/table/tools.js';
 function assert(value,message){if(!value)throw Error(message);}
 const pages=planShelf(TABLE_TOOLS,{todayId:'game-of-hope-1799'});
 const cats=pages.map(p=>p.category);
-assert(cats.join()==='today,other,tarot,oracle','one page per section: Today, Objects, Tarot, Oracle');
-const starred=planShelf(TABLE_TOOLS,{favoriteIds:['rws-1909','zodiac','gone'],recentIds:['zodiac','rws-1909']})[0];
+assert(cats.join()==='sky,today,other,tarot,oracle','one page per section: Astrology, Today, Objects, Tarot, Oracle');
+const starred=planShelf(TABLE_TOOLS,{favoriteIds:['rws-1909','zodiac','gone'],recentIds:['zodiac','rws-1909']}).find(p=>p.category==='today');
 assert(starred.label==='Favorites' && starred.flat().map(t=>t.id).join()==='zodiac,rws-1909','favorites that exist, most recently used first');
 const listed=pages.filter(p=>p.category!=='today').flatMap(p=>p.flat());
 assert(listed.length===TABLE_TOOLS.length && new Set(listed.map(t=>t.id)).size===TABLE_TOOLS.length,'the library lists every tool once');
