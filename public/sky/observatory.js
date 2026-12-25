@@ -349,7 +349,8 @@ export function initObservatory() {
     const q = table.projectWorldToScreen(anchor.x, anchor.y, 0);
     // sized where it stands, and leaning the way anything upright leans from this viewpoint
     const east = table.projectWorldToScreen(anchor.x + 1, anchor.y, 0), up = table.projectWorldToScreen(anchor.x, anchor.y, 1.6 * RISE);
-    const lean = (up.x - q.x) / Math.max(1, q.y - up.y);
+    // Only a hint of lean: shearing the drawing any further slants its rings and planets on a wide screen.
+    const lean = Math.max(-0.06, Math.min(0.06, (up.x - q.x) / Math.max(1, q.y - up.y)));
     return { cx: q.x, cy: q.y, S: Math.hypot(east.x - q.x, east.y - q.y) * 1.6, lean, slant: 0.62, top };
   };
   const az0 = () => data?.bodies[1].lon ?? 105;
