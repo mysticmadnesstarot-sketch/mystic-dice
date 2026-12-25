@@ -6,16 +6,16 @@ const RAD = Math.PI / 180, DAY = 864e5;
 const norm = (n) => ((n % 360) + 360) % 360;
 export const signIndex = (lon) => Math.floor(norm(lon) / 30);
 
-export function loadNatal() {
+export function loadNatal(key = KEY) {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY));
+    const s = JSON.parse(localStorage.getItem(key));
     if (!Number.isFinite(s?.instant) || !Number.isFinite(s.place?.lat) || !Number.isFinite(s.place?.lon) || Math.abs(s.place.lat) >= 90) return null;
     new Intl.DateTimeFormat('en', { timeZone: s.place.zone }).format(s.instant);
     return s;
   } catch { return null; }
 }
-export function saveNatal(record) { try { localStorage.setItem(KEY, JSON.stringify(record)); return true; } catch { return false; } }
-export function forgetNatal() { try { localStorage.removeItem(KEY); } catch { /* nothing saved */ } }
+export function saveNatal(record, key = KEY) { try { localStorage.setItem(key, JSON.stringify(record)); return true; } catch { return false; } }
+export function forgetNatal(key = KEY) { try { localStorage.removeItem(key); } catch { /* nothing saved */ } }
 
 function wall(at, zone) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -80,11 +80,14 @@ export async function searchPlaces(query, signal) {
     .map((p) => ({ name: [p.name, p.admin1, p.country].filter(Boolean).join(', '), lat: p.latitude, lon: p.longitude, zone: p.timezone }));
 }
 
-// The birth details form, laid over the sky.
-export function birthForm(host, { record, onSave, onForget }) {
+// The birth details form, laid over the sky. With `other` ({ key, title, intro, submit, forget }) it asks about
+// someone else: it adds a name, saves under that key, and never touches the reader's own details or choices.
+export function birthForm(host, { record, onSave, onForget, other = null }) {
+  const words = (text) => other ? text.replace(/you were/g, 'they were').replace(/\b(your|my)\b/g, 'their') : text;
   const box = document.createElement('form');
   box.className = 'sky-birth';
-  box.noValidate = true;
+  box.noValidate = true; box.tabIndex = -1;
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', other?.title || 'Your birth details');
   box.innerHTML = `<div class="sky-birth-head"><h2>Your birth details</h2><button type="button" data-x aria-label="Close">×</button></div>
     <p>Your birth details stay on this device. Only the town name is sent out, to find it on the map.</p>
     <label>Date<input name="date" type="date" min="1900-01-01" max="2100-12-31"></label>
@@ -96,12 +99,23 @@ export function birthForm(host, { record, onSave, onForget }) {
     <p class="sky-error" role="alert"></p>
     <button type="submit" class="sky-main">Show my chart</button>
     <button type="button" data-forget hidden>Remove my birth details</button>`;
+  if (other) {
+    box.querySelector('h2').textContent = other.title;
+    box.querySelector('p').textContent = other.intro;
+    box.querySelector('.sky-main').textContent = other.submit;
+    box.querySelector('[data-forget]').textContent = other.forget;
+    box.querySelector('[name=readings]').closest('label').remove();
+    for (const label of box.querySelectorAll('label')) for (const n of label.childNodes) if (n.nodeType === 3) n.data = words(n.data);
+    box.querySelector('p').insertAdjacentHTML('afterend', '<label>Name or nickname<input name="who" type="text" maxlength="24" autocomplete="off"></label>');
+  }
   host.appendChild(box);
-  try { box.elements.readings.checked = localStorage.getItem('mmtc-chart-reading') !== 'off'; } catch { /* stays as it is */ }
+  box.focus({ preventScroll: true });
+  if (!other) try { box.elements.readings.checked = localStorage.getItem('mmtc-chart-reading') !== 'off'; } catch { /* stays as it is */ }
   const f = box.elements, list = box.querySelector('.sky-places'), error = box.querySelector('.sky-error');
   let place = null, request = null;
   const pick = (p) => { place = p; f.town.value = p.name; list.replaceChildren(); error.textContent = ''; };
   if (record) {
+    if (other) f.who.value = record.name;
     const shown = new Date(wall(record.instant, record.place.zone)).toISOString();
     f.date.value = shown.slice(0, 10);
     if (!record.timeUnknown) f.time.value = shown.slice(11, 16);
@@ -129,20 +143,22 @@ export function birthForm(host, { record, onSave, onForget }) {
   box.querySelector('[data-find]').addEventListener('click', find);
   f.town.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); find(); } });
   box.querySelector('[data-x]').addEventListener('click', () => box.remove());
-  box.querySelector('[data-forget]').addEventListener('click', () => { forgetNatal(); box.remove(); onForget?.(); });
+  box.querySelector('[data-forget]').addEventListener('click', () => { forgetNatal(other?.key); box.remove(); onForget?.(); });
   box.addEventListener('submit', (e) => {
     e.preventDefault();
     try {
+      const who = other ? f.who.value.trim() : record?.name || 'Your chart';
+      if (!who) throw Error('Enter a name or nickname.');
       if (!f.date.value) throw Error('Enter your birth date.');
       if (f.date.value < '1900-01-01' || f.date.value > '2100-12-31') throw Error('Choose a date from 1900 onward.');
       if (!f.unknown.checked && !f.time.value) throw Error('Enter your birth time, or tick that you don’t know it.');
       if (!place) throw Error('Tap Find, then pick your town from the list.');
-      const next = { name: record?.name || 'Your chart', place, instant: instantFrom(f.date.value, f.unknown.checked ? '12:00' : f.time.value, place.zone) };
+      const next = { name: who, place, instant: instantFrom(f.date.value, f.unknown.checked ? '12:00' : f.time.value, place.zone) };
       if (f.unknown.checked) next.timeUnknown = true;
-      const kept = saveNatal(next);
-      try { localStorage.setItem('mmtc-chart-reading', f.readings.checked ? 'on' : 'off'); } catch { /* not kept */ }
+      const kept = saveNatal(next, other?.key);
+      if (!other) try { localStorage.setItem('mmtc-chart-reading', f.readings.checked ? 'on' : 'off'); } catch { /* not kept */ }
       box.remove(); onSave(next, kept);
-    } catch (err) { error.textContent = err.message; }
+    } catch (err) { error.textContent = words(err.message); }
   });
 }
 

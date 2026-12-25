@@ -2,7 +2,9 @@
 // and the view travels over and tilts up into today's sky. Positions are real (Astronomy Engine, MIT).
 // The ring of signs is a chart of the zodiac (tropical), not your local horizon; the faint stars are decoration.
 // With your birth details (sky/natal.js) it also marks where each planet stood then and how today meets it.
-import { loadNatal, chartFor, transits, houseOf, birthForm, natalAspects } from './natal.js?v=2';
+import { loadNatal, chartFor, transits, houseOf, birthForm, natalAspects } from './natal.js?v=3';
+import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=1';
+import { dateBar, dayKey, momentOf, longDay, nextMoons } from './sky-date.js?v=1';
 const SIGNS = [
   ['Aries', 'Fire, cardinal', 'beginnings and nerve'], ['Taurus', 'Earth, fixed', 'patience and the senses'],
   ['Gemini', 'Air, mutable', 'curiosity and talk'], ['Cancer', 'Water, cardinal', 'home and care'],
@@ -108,7 +110,7 @@ function wearTile() {
   }
   return (wear = c);
 }
-function orrery(g, { cx, cy, S, az, bodies, natal = null, slant = 0.55, labels = 1 }) {
+function orrery(g, { cx, cy, S, az, bodies, natal = null, pair = null, slant = 0.55, labels = 1 }) {
   const k = slant;
   const brass = (x0, x1) => {
     const f = g.createLinearGradient(x0, cy - S * 0.6, x1, cy + S * 0.4);
@@ -180,11 +182,13 @@ function orrery(g, { cx, cy, S, az, bodies, natal = null, slant = 0.55, labels =
   for (let i = ORDER.length - 1; i >= 0; i--) ring(radius(i), S * 0.028);
 
   // where each planet stood at birth: a small ring left on its own track
-  for (const b of natal || []) {
+  for (const b of pair ? [] : natal || []) {
     const q = on(b.lon, radius(ORDER.indexOf(b.name))), size = S * 0.026;
     g.strokeStyle = 'rgba(12,10,24,.9)'; g.lineWidth = size * 0.75; g.beginPath(); g.arc(q.x, q.y, size, 0, 7); g.stroke();
     g.strokeStyle = SKIN[b.name][0]; g.lineWidth = size * 0.4; g.beginPath(); g.arc(q.x, q.y, size, 0, 7); g.stroke();
   }
+
+  const pairUp = () => pair && drawPair(g, { mine: natal, theirs: pair, on, radius: (name) => radius(ORDER.indexOf(name)), S, skin: SKIN, alpha: labels });
 
   // arms, then planets from far to near
   const list = (bodies || []).map((b) => {
@@ -226,6 +230,7 @@ function orrery(g, { cx, cy, S, az, bodies, natal = null, slant = 0.55, labels =
     hits.push({ x: top.x, y: top.y, r: Math.max(24, size * 1.6), p: 0, b });
   }
   if (!hubDrawn) hub();
+  pairUp();
   g.font = '600 12px Inter, system-ui, sans-serif'; g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = 'rgba(10,8,18,.85)'; g.fillStyle = '#fff';
   g.globalAlpha = labels;
   for (const n of labels > 0.01 ? names : []) { g.strokeText(n.text, n.x, n.y); g.fillText(n.text, n.x, n.y); }
@@ -312,7 +317,7 @@ export function initObservatory() {
   const stage = document.getElementById('stage');
   if (!stage) return;
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=9', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=10', import.meta.url);
   document.head.appendChild(css);
 
   // The orrery lives in the drawer. Taking it out stands it on the cloth, drawn with the table's own camera
@@ -430,6 +435,7 @@ export function initObservatory() {
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Today’s sky');
     el.innerHTML = `<canvas></canvas>
       <div class="sky-top"><button type="button" class="sky-back">Back to the table</button></div>
+      <p class="sky-said" role="status"></p>
       <section class="meaning-card sky-card" data-state="hidden" aria-label="About the sky">
         <div class="meaning-card-top" role="button" tabindex="0" aria-expanded="false">
           <div class="sheet-handle" aria-hidden="true"></div>
@@ -447,13 +453,19 @@ export function initObservatory() {
     const canvas = el.querySelector('canvas'), g = canvas.getContext('2d');
     const card = el.querySelector('.sky-card'), head = card.querySelector('.meaning-card-top');
     const length = 1900;
-    const state = view = { t: 0, start: performance.now(), dir: 1, length, az: az0(), up: 0, goal: null, hits: [], raf: 0, tall: false, shown: null };
+    const state = view = { t: 0, start: performance.now(), dir: 1, length, az: az0(), up: 0, goal: null, hits: [], raf: 0, tall: false, day: dayKey(), sky: null, was: null, moved: 0, rise: 0 };
     const close = () => {
       if (state.dir < 0) return;
+      state.pair = null;
+      setDay(dayKey(), false); // the table's orrery always shows today, so travel back on the way out
       state.dir = -1; state.start = performance.now() - (1 - state.t) * length; el.classList.add('is-leaving');
     };
     el.querySelector('.sky-back').addEventListener('click', close);
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      const form = el.querySelector('.sky-birth');
+      if (form) form.remove(); else close();
+    };
     addEventListener('keydown', onKey);
 
     const setTall = (tall) => { state.tall = tall; head.setAttribute('aria-expanded', String(tall)); };
@@ -473,24 +485,52 @@ export function initObservatory() {
       card.querySelector('.meaning-card-body').scrollTop = 0;
     };
     const sign = (lon) => SIGNS[Math.floor(lon / 30) % 12];
-    let record = loadNatal(), chart = null, showing = 'sky';
+    // Where each planet is drawn right now: on its way from the last date to the one shown.
+    const drawnBodies = (now = performance.now()) => {
+      const k = smooth((now - state.moved) / 900);
+      if (!state.was || k >= 1) return state.sky?.bodies;
+      return state.sky.bodies.map((b, i) => ({ ...b, lon: state.was[i].lon + wrap(b.lon - state.was[i].lon) * k }));
+    };
+    const isToday = () => state.day === dayKey();
+    const shownDay = () => longDay(momentOf(state.day));
+    const setDay = (day, tell = true) => {
+      if (!state.sky || day === state.day) return;
+      state.was = still ? null : drawnBodies(); state.moved = performance.now();
+      state.day = day; state.sky = skyNow(window.Astronomy, momentOf(day));
+      if (!tell) return;
+      if (showing === 'you') showYou(); else if (showing === 'sky') showSky(); else if (showing === 'pair') tabs();
+      else if (showing === 'planet' && read) showBody(state.sky.bodies.find((b) => b.name === read)); else tabs();
+      el.querySelector('.sky-said').textContent = `The planets now show ${isToday() ? 'today, ' : ''}${shownDay()}.`;
+    };
+    const bar = dateBar(el.querySelector('.sky-top'), (day) => setDay(day));
+    bar.el.hidden = true; // until the planets are found
+    let record = loadNatal(), chart = null, other = loadOther(), theirs = null, showing = 'sky';
     const me = card.querySelector('.sky-me');
-    const readChart = () => { chart = record && window.Astronomy ? chartFor(window.Astronomy, record) : null; state.natal = chart?.bodies.filter((b) => ORDER.includes(b.name)) || null; };
+    const onRings = (c) => c?.bodies.filter((b) => ORDER.includes(b.name) && !(b.name === 'Moon' && c.moonUnsure)) || null;
+    const readChart = () => { chart = record && window.Astronomy ? chartFor(window.Astronomy, record) : null; state.natal = onRings(chart);
+      theirs = chart && other ? chartFor(window.Astronomy, other) : null; };
     const button = (text, pressed, go) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = text;
       if (pressed !== null) b.setAttribute('aria-pressed', String(pressed));
       b.addEventListener('click', go); me.appendChild(b);
     };
     const tabs = () => {
+      // Two birth charts side by side: today's planets step aside, and so does the date they belong to.
+      state.pair = showing === 'pair' && theirs ? onRings(theirs) : null;
+      bar.el.hidden = Boolean(state.pair);
+      const held = [...me.children].indexOf(document.activeElement);
       me.replaceChildren();
       if (!chart) { button('Add your birth details', null, editBirth); return; }
       button('The sky', showing === 'sky', () => { setTall(false); showSky(); });
-      button('You today', showing === 'you', () => { setTall(false); showYou(); });
+      button(isToday() ? 'You today' : 'You then', showing === 'you', () => { setTall(false); showYou(); });
       button('Your chart', showing === 'chart', () => { showChart(); setTall(true); });
-      button('Edit', null, editBirth);
+      button('Connection', showing === 'pair', () => { setTall(false); showPair(); });
+      if (showing !== 'pair') button('Edit', null, editBirth);
+      else button(theirs ? `Edit ${other.name}` : 'Add someone', null, editOther);
+      me.children[held]?.focus(); // the buttons are rebuilt, so keep a keyboard reader's place
     };
     const editBirth = () => {
-      if (!data || el.querySelector('.sky-birth')) return;
+      if (!state.sky || el.querySelector('.sky-birth')) return;
       setTall(false);
       birthForm(el, {
         record,
@@ -498,22 +538,59 @@ export function initObservatory() {
         onForget: () => { record = null; readChart(); showSky(); },
       });
     };
+    const editOther = () => {
+      if (!state.sky || el.querySelector('.sky-birth')) return;
+      setTall(false);
+      birthForm(el, {
+        record: other, other: otherForm,
+        onSave: (next, kept) => { other = next; readChart(); showPair(kept ? '' : 'This browser would not save their details, so they last until you close the page.'); },
+        onForget: () => { other = null; readChart(); showPair(); },
+      });
+    };
+    const showPair = (warning = '') => {
+      showing = 'pair'; tabs();
+      if (!theirs) {
+        say({
+          title: 'Connection', keys: 'Your chart beside one other person’s',
+          blurb: 'See where your planets and theirs meet on the same zodiac. Add someone only if they are fine with it. Their details stay on this device and never go out with a reading.', copy: '',
+        });
+        return;
+      }
+      const name = other.name, list = contacts(chart, theirs).slice(0, 5), spot = (c, planet) => {
+        const b = c.bodies.find((x) => x.name === planet);
+        return planet === 'Moon' && c.moonUnsure ? 'left out' : `${sign(b.lon)[0]} ${planet === 'Moon' && c.timeUnknown ? '(degree not known)' : `${Math.floor(b.lon % 30)}°`}`;
+      };
+      const rise = (c) => c.asc === null ? 'not known' : `${sign(c.asc)[0]} ${Math.floor(c.asc % 30)}°`;
+      const untimed = [chart.timeUnknown ? 'your' : '', theirs.timeUnknown ? `${name}’s` : ''].filter(Boolean).join(' and ');
+      say({
+        title: `You and ${name}`,
+        keys: `○ You · ◆ ${name}`,
+        blurb: list.length ? contactLine(list[0], name) : `No close contacts between your planets and ${name}’s. That says nothing for or against the two of you.`,
+        copy: list.slice(1).map((c) => contactLine(c, name)).join('\n\n'),
+        ask: 'These are leanings to notice and talk about, not a verdict on the two of you. Which one do you recognize?',
+        note: [`Side by side, you then ${name}`, ...BODIES.map(([p]) => `${p}: ${spot(chart, p)} · ${spot(theirs, p)}`), `Rising: ${rise(chart)} · ${rise(theirs)}`,
+          untimed ? `Without ${untimed} birth time there is no rising sign or houses, and the Moon is left out of the contacts because it moves too far in a day.` : '', warning].filter(Boolean).join('\n'),
+        meta: 'Rings mark where your planets stood at birth, diamonds mark theirs, on the same tropical zodiac.',
+      });
+      state.goal = { az: chart.bodies.find((b) => b.name === (list[0]?.mine || 'Sun')).lon, up: 0 };
+    };
     const NATAL_THEMES = { Sun: 'your sense of self', Moon: 'your feelings and habits', Mercury: 'how you think and talk', Venus: 'what you love', Mars: 'how you act', Jupiter: 'where you grow', Saturn: 'your commitments', Uranus: 'where you break the mold', Neptune: 'what you dream of', Pluto: 'what transforms you' };
     const HOUSE = ['yourself and how you come across', 'money and what you value', 'conversations and your surroundings', 'home and family', 'creativity and pleasure', 'daily work and care', 'partnership', 'what you share with others', 'learning and travel', 'work and reputation', 'friends and hopes', 'rest and what is hidden'];
+    const onDay = () => isToday() ? 'today' : 'on this day';
     const showYou = (warning = '') => {
       showing = 'you';
       const at = (name) => chart.bodies.find((b) => b.name === name);
-      const moonNow = data.bodies[1], hits = transits(data.bodies, chart), first = hits[0];
+      const moonNow = state.sky.bodies[1], hits = transits(state.sky.bodies, chart), first = hits[0];
       const house = houseOf(moonNow.lon, chart.asc);
-      const line = (h) => `Today’s ${h.now} ${h.verb} your ${h.then}, touching ${NATAL_THEMES[h.then]}: ${h.meaning}.`;
+      const line = (h) => `${isToday() ? 'Today’s ' : h.now === 'Sun' || h.now === 'Moon' ? 'The ' : ''}${h.now} ${h.verb} your ${h.then}, touching ${NATAL_THEMES[h.then]}: ${h.meaning}.`;
       say({
-        title: 'You today',
+        title: isToday() ? 'You today' : `You on ${shownDay()}`,
         keys: [`Sun ${sign(at('Sun').lon)[0]}`, chart.moonUnsure ? '' : `Moon ${sign(at('Moon').lon)[0]}`, chart.asc === null ? '' : `${sign(chart.asc)[0]} rising`].filter(Boolean).join(' · '),
-        blurb: first ? line(first) : house ? `No close contacts today. The Moon is moving through your area of ${HOUSE[house - 1]}.` : 'No close contacts to your chart today. A quiet sky for you.',
-        copy: hits.slice(1, 4).map(line).join(' ') || (first ? 'That is the one close contact today.' : ''),
+        blurb: first ? line(first) : house ? `No close contacts ${onDay()}. The Moon is moving through your area of ${HOUSE[house - 1]}.` : `No close contacts to your chart ${onDay()}. A quiet sky for you.`,
+        copy: hits.slice(1, 4).map(line).join(' ') || (first ? `That is the one close contact ${onDay()}.` : ''),
         ask: house ? `The Moon is in your house of ${HOUSE[house - 1]}. What there wants your care?` : QUESTIONS.Moon,
         note: [chart.timeUnknown ? 'Without a birth time there is no rising sign or houses.' : '', chart.moonUnsure ? 'The Moon changed signs on your birth day, so it is left out.' : '', 'The small rings on the orrery mark where each planet was when you were born.', warning].filter(Boolean).join(' '),
-        meta: `${today} · Born in ${record.place.name} · Tropical zodiac, whole sign houses`,
+        meta: `${shownDay()} · Born in ${record.place.name} · Tropical zodiac, whole sign houses`,
       });
       tabs();
       state.goal = { az: moonNow.lon, up: 0 };
@@ -541,18 +618,19 @@ export function initObservatory() {
       });
       tabs();
     };
-    const today = new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+    const moonDates = () => nextMoons(window.Astronomy, state.day)
+      .map((m) => `the next ${m.name} Moon is ${m.at.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}`).join(' and ');
     const showSky = () => {
       showing = 'sky'; tabs();
-      const moon = data.bodies[1], sun = data.bodies[0];
+      const moon = state.sky.bodies[1], sun = state.sky.bodies[0];
       say({
-        title: 'The sky today',
-        keys: `${data.phase} · Moon in ${sign(moon.lon)[0]} · Sun in ${sign(sun.lon)[0]}`,
-        blurb: `The Moon is in ${sign(moon.lon)[0]}, a mood of ${sign(moon.lon)[2]}. The Sun in ${sign(sun.lon)[0]} leans toward ${sign(sun.lon)[2]}.`,
-        copy: 'This is an orrery, a model of the planets on turning rings. Ours puts Earth in the middle, the way a birth chart sees the sky. Each little globe sits where that planet is in the zodiac today.',
+        title: isToday() ? 'The sky today' : `The sky on ${shownDay()}`,
+        keys: `${state.sky.phase} · Moon in ${sign(moon.lon)[0]} · Sun in ${sign(sun.lon)[0]}`,
+        blurb: `The Moon is in ${sign(moon.lon)[0]}, a mood of ${sign(moon.lon)[2]}. The Sun in ${sign(sun.lon)[0]} leans toward ${sign(sun.lon)[2]}. ${cap(moonDates())}.`,
+        copy: 'This is an orrery, a model of the planets on turning rings. Ours puts Earth in the middle, the way a birth chart sees the sky. Each little globe sits where that planet is in the zodiac on the date shown. Step a day at a time, or pick a date, and they travel there.',
         ask: 'Turn the rings to bring a planet to the middle, or tap one.',
         note: 'The faint star figures are the real constellations. Over about two thousand years they have drifted roughly one place from the signs that share their names. The orrery is named for the 4th Earl of Orrery, who had one made in the early 1700s.',
-        meta: `${today} · Tropical zodiac · Ring sizes are not real distances`,
+        meta: `${shownDay()} · Tropical zodiac · Ring sizes are not real distances`,
       });
     };
     let read = null; // the planet on the card
@@ -562,22 +640,22 @@ export function initObservatory() {
       const house = born ? houseOf(born.lon, chart.asc) : null;
       const yours = born ? ` When you were born it was in ${sign(born.lon)[0]} ${Math.floor(born.lon % 30)}°${house ? `, your house of ${HOUSE[house - 1]}` : ''}.` : '';
       const [name, kind, about] = sign(b.lon);
-      const moving = b.name === 'Moon' ? ` It is a ${data.phase.toLowerCase()}, ${data.lit}% lit.` : b.retro ? ' It is retrograde, so from Earth it seems to move backward. Astrologers treat that as a time to revisit.' : '';
+      const moving = b.name === 'Moon' ? ` It is a ${state.sky.phase.toLowerCase()}, ${state.sky.lit}% lit.` : b.retro ? ' It is retrograde, so from Earth it seems to move backward. Astrologers treat that as a time to revisit.' : '';
       say({
         title: `${b.name} in ${name} ${Math.floor(b.lon % 30)}°`,
         keys: `${b.theme} and ${about}`.split(' and ').map(cap).join(' · '),
         blurb: `Astrologers link the ${b.name === 'Sun' || b.name === 'Moon' ? b.name : `planet ${b.name}`} with ${b.theme}. In ${name} that leans toward ${about}.`,
         copy: `${name} is ${/^[aeiou]/i.test(kind) ? 'an' : 'a'} ${kind.toLowerCase()} sign.${moving}${yours}`,
-        ask: QUESTIONS[b.name], note: b.fact, meta: `${today} · Tropical zodiac`,
+        ask: isToday() ? QUESTIONS[b.name] : QUESTIONS[b.name].replace(' today', ''), note: b.fact, meta: `${shownDay()} · Tropical zodiac`,
       });
       if (turn) state.goal = { az: b.lon, up: 0 };
     };
     // as the rings turn, the card reads whichever planet is nearest the middle
     const readMiddle = () => {
-      if (!data) return;
+      if (!state.sky || state.pair) return; // comparing two charts, the card stays put
       const off = (b) => Math.abs(wrap(b.lon - state.az));
-      const near = data.bodies.reduce((a, b) => (off(b) < off(a) ? b : a));
-      const held = showing === 'planet' && data.bodies.find((b) => b.name === read);
+      const near = state.sky.bodies.reduce((a, b) => (off(b) < off(a) ? b : a));
+      const held = showing === 'planet' && state.sky.bodies.find((b) => b.name === read);
       if (!held || off(near) + 3 < off(held)) showBody(near, false); // a little give, so close pairs do not flicker
     };
     const showSign = (i) => { showing = 'planet'; read = null; tabs(); say({ title: SIGNS[i][0], keys: `${SIGNS[i][1]} · ${cap(SIGNS[i][2])}`, copy: `${SIGNS[i][0]} is traditionally tied to ${SIGNS[i][2]}.`, meta: 'Tropical zodiac: Aries begins at the March equinox.' }); };
@@ -585,8 +663,9 @@ export function initObservatory() {
     loadFigures().catch(() => {}); // the sky is fine without them
     say({ title: 'The sky today', keys: 'Finding the planets…', copy: '' });
     loadLib().then((A) => {
-      data ||= skyNow(A);
+      data = skyNow(A);
       if (view !== state) return;
+      state.sky = skyNow(A, momentOf(state.day)); bar.el.hidden = false;
       state.az = az0(); readChart(); if (chart) showYou(); else showSky();
     }).catch(() => say({ title: 'The sky is out of reach', keys: 'Check your connection and try again.', copy: 'The planet tables did not load.' }));
 
@@ -621,8 +700,10 @@ export function initObservatory() {
       const go = smooth(state.t / 0.75), tilt = smooth((state.t - 0.3) / 0.7);
       if (state.goal) { state.az += wrap(state.goal.az - state.az) * 0.09; state.up += (state.goal.up - state.up) * 0.09; }
       const az = az0() + wrap(state.az - az0()) * go;
+      const rise = state.pair ? 0.07 : 0; // lift the rings clear of the taller card when comparing charts
+      state.rise = still ? rise : mix(state.rise, rise, 0.1);
       const inst = {
-        cx: mix(from.cx, W / 2, go), cy: mix(from.cy - from.S * RISE, H * 0.73, go),
+        cx: mix(from.cx, W / 2, go), cy: mix(from.cy - from.S * RISE, H * (0.73 - state.rise), go),
         S: from.S * ((Math.min(W * 0.84, H * 0.5) / from.S) ** go), slant: mix(from.slant, 0.55, go),
       };
       // the real table moves with it, so it never leaves the cloth it stands on
@@ -638,6 +719,7 @@ export function initObservatory() {
       };
       g.clearRect(0, 0, W, H);
       state.hits = [];
+      const bodies = drawnBodies(now);
       if (horizon > 0) {
         g.save();
         g.beginPath(); g.rect(0, 0, W, horizon); g.clip();
@@ -685,7 +767,7 @@ export function initObservatory() {
           g.font = '600 13px Inter, system-ui, sans-serif'; g.fillStyle = 'rgba(232,226,255,.85)'; g.fillText(name.toUpperCase(), q.x, q.y);
           state.hits.push({ x: q.x, y: q.y - 4 + shift, r: 34, p: 2, go: () => showSign(i) });
         });
-        for (const b of data?.bodies || []) { // the same planets, faint and far off overhead
+        for (const b of (!state.pair && bodies) || []) { // the same planets, faint and far off overhead
           const [a, elv] = skyAt(b.lon);
           if (Math.abs(a) > 80) continue;
           const q = far(a, elv + 4); if (!q) continue;
@@ -702,10 +784,10 @@ export function initObservatory() {
       }
       g.save(); leanOver(g, (from.lean || 0) * (1 - go), foot);
       stand(g, { ...inst, cy: foot }, 1 - go);
-      const made = orrery(g, { ...inst, az, bodies: data?.bodies, natal: state.natal, labels: smooth((state.t - 0.7) / 0.3) });
+      const made = orrery(g, { ...inst, az, bodies: state.pair ? [] : bodies || data?.bodies, natal: state.natal, pair: state.pair, labels: smooth((state.t - 0.7) / 0.3) });
       g.restore();
-      for (const h of made.hits) state.hits.push({ ...h, go: () => showBody(h.b) });
-      state.hits.push({ x: made.earth.x, y: made.earth.y, r: made.earth.r * 1.4, p: 1, go: () => data && showSky() });
+      for (const h of made.hits) state.hits.push({ ...h, go: () => showBody(state.sky.bodies.find((b) => b.name === h.b.name)) });
+      state.hits.push({ x: made.earth.x, y: made.earth.y, r: made.earth.r * 1.4, p: 1, go: () => state.sky && showSky() });
       el.querySelector('.sky-top').style.opacity = String(tilt);
       card.dataset.state = state.t > 0.94 && state.dir >= 0 ? (state.tall ? 'expanded' : 'peek') : 'hidden';
       state.raf = requestAnimationFrame(frame);

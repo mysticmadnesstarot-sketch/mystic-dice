@@ -1,6 +1,6 @@
 // Brings the birth chart into a card reading. Everything is worked out here on the device; only the resulting
 // signs and contacts go out with the cards. The birth date, time and town never do.
-import { loadNatal, chartFor, transits, houseOf, signIndex, birthForm } from './natal.js?v=2';
+import { loadNatal, chartFor, transits, houseOf, signIndex, birthForm } from './natal.js?v=3';
 
 const CHOICE = 'mmtc-chart-reading';
 export const SIGN_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
