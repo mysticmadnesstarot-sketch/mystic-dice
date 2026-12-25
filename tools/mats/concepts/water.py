@@ -70,6 +70,32 @@ pad(190, 930, 165, 3.84); pad(-175, 865, 112, 5.74); lotus(-20, 990)
 for s in (-1, 1):
     pad(s*830, s*40, 108, 1.5+s); pad(s*770, -s*150, 66, 4)
     for x, y in ((s*520, -s*520), (s*620, -s*400), (s*440, -s*640)): brush(circle(x, y, 30, 40, .3, 5.6), 7, INK, .45, 4)
+# greenery: drawn for one half, then turned half way round so the pond stays balanced
+MOSS, LEAF, SAGE = rgb(62, 98, 72), rgb(96, 134, 86), rgb(146, 164, 112)
+def leaflet(x, y, a, l, w, col):
+    d = np.array((math.cos(a), math.sin(a))); m = np.array((-d[1], d[0])); p = np.array((x, y))
+    wash(S_([p, p+d*l*.45+m*w, p+d*l, p+d*l*.45-m*w]), col, .85, 5, .7); brush(open_([p, p+d*l*.45, p+d*l*.85]), 4, INK, .4, 3)
+def greenery(flip):
+    T = lambda x, y: tuple(turn(np.array([(x, y)]), flip)[0])
+    for x, y, r, a, col in ((500, -510, 112, 2.2, LEAF), (625, -420, 70, .4, MOSS), (400, -640, 58, 4.4, SAGE), (-520, -500, 96, 5.3, MOSS),
+                            (-410, -615, 66, 1.2, LEAF), (-640, -390, 50, 3.0, SAGE), (335, -760, 48, 3.6, JADE)):
+        pad(*T(x, y), r, a+flip, col)
+    # reeds standing in from the side corner
+    for x0, y0, x1, y1, w, col in ((1215, 60, 930, -360, 30, MOSS), (1190, 90, 850, -190, 26, LEAF), (1225, 40, 1070, -300, 22, SAGE),
+                                   (1170, 110, 915, -40, 20, MOSS), (1200, 100, 1010, -330, 14, LEAF)):
+        P = open_([T(x0, y0), T((x0+x1)/2+45, (y0+y1)/2-35), T(x1, y1)], 30)
+        brush(P, w, col, .9, 16)
+    # leafy sprigs leaning over the water from the edges
+    for stem in (((-1010, -330), (-870, -300), (-760, -185), (-745, -70)), ((-800, -545), (-690, -490), (-640, -350)), ((720, -610), (670, -520), (700, -360))):
+        P = open_([T(*q) for q in stem], 30); brush(P, 9, MOSS, .9, 6)
+        for k, i in enumerate(range(5, len(P)-2, max(1, len(P)//8))):
+            d = P[i+1]-P[i-1]; th = math.atan2(d[1], d[0]); side = 1 if k % 2 else -1
+            leaflet(*P[i], th+side*.85, 96, 24, (LEAF, MOSS, SAGE)[k % 3])
+    for _ in range(110):   # duckweed
+        cx, cy = ((250, -720), (-270, -740), (700, -250), (-760, 140))[rng.randint(4)]
+        x, y = cx+rng.normal(0, 55), cy+rng.normal(0, 45)
+        if abs(x)+abs(y) < 1330: dot(*T(x, y), rng.uniform(5, 12), (LEAF, SAGE, MOSS)[rng.randint(3)], rng.uniform(.6, .95))
+greenery(0); greenery(math.pi)
 koi(0); koi(math.pi)
 for _ in range(140):
     x, y = rng.uniform(-1300, 1300, 2)
