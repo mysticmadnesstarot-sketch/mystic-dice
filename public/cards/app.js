@@ -18,6 +18,7 @@ import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../
 import { TABLE_TOOLS } from '../table/tools.js?v=201';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=3';
 import { TableMats } from './render/table-mats.js?v=2';
+import { initShareSpread } from './share-spread.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=201';
@@ -3930,6 +3931,7 @@ async function initTarotCards() {
           reversed: Boolean(card.reversed),
           jumperOrigin: Boolean(card.jumperOrigin),
           deckName: mixed ? d.manifest.name : '',
+          manifest: d.manifest,
         });
       }
     }
@@ -3962,6 +3964,14 @@ async function initTarotCards() {
     return flipped;
   }
 
+  const shareSpread = initShareSpread({
+    after: readingLensEl,
+    layer: readingBackdrop,
+    collect: collectTableEntriesForReading,
+    question: () => qIn.value.trim(),
+    summary: () => (readingLensEl.classList.contains('is-complete') ? mOutEl.textContent.trim() : ''),
+  });
+
   function syncReadingSheetControls() {
     const { entries, spread } = collectTableEntriesForReading();
     const isSpread = Boolean(spread && spread.id !== 'free' && spread.slots.length > 0);
@@ -3979,6 +3989,7 @@ async function initTarotCards() {
       readingFacedownBanner.hidden = true;
     }
 
+    shareSpread.sync(entries);
     syncReadButton();
   }
 
@@ -4076,6 +4087,7 @@ async function initTarotCards() {
       readingTitleEl.textContent = built.title;
       readingTitleEl.hidden = false;
       readingLensEl.classList.add('is-complete');
+      shareSpread.readingDone(entries, built.payload.chart);
 
       const summary = String(v.summary || '').trim();
       if (summary) {
