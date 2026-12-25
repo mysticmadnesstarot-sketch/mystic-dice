@@ -97,3 +97,4 @@
 ## 2026-12-25, Egyptian Pantheon 9 → 83 (test only)
 - Built from the public-domain ebook plates. The 9 old ids/names kept; `06-neith` now uses a different plate (the old one is really a three-headed Mut, now card 19).
 - Min (plate 11) held out as explicit; owner's call. Several identities uncertain: see /tmp notes summarised in DECK-STATUS. Faces are 500x685, not printable.
+- Schneider faces were cropped edge to edge after the build (wide ones on a blurred fill). Re-running build_art_oracle from the matted sources would undo it.
