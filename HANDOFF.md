@@ -81,3 +81,10 @@
 - Unverified card facts are listed in each writer's notes (DECK-STATUS has the counts).
 - Idea, not started: a queer love deck (Simeon Solomon, Sascha Schneider); no explicit art, nothing involving youths.
 - public/deck-fetch-11.html is still on test; remove before any push to main.
+
+## 2026-12-25, more on test (not on main)
+- Decks `spirit-photographs` (31), `thought-forms` (47), `christmas-carol` (35), `halloween-cards` (36). Their backs are the plain emblem style, not yet custom drawings.
+- Before release: Leadbeater (Thought-Forms co-author) faced serious misconduct allegations (unresearched); decide whether to say anything or ship. Spirit photo and Halloween rights need a look before any print or Pinterest use. 16 Halloween cards are wide postcards with big cream margins.
+- Poe/Clarke deck skipped (too thin); a wider "Harry Clarke's Tales" deck is possible.
+- docs/FACT-CHECK.md now lists unverified points for all eight test decks.
+- public/deck-fetch-12.html (queer love art) is test only, like deck-fetch-11: remove both before any main push.

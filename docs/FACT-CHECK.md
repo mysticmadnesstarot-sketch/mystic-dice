@@ -32,3 +32,42 @@ Check each point against a reliable source. Fix the card text in tools/decks/mea
 - [ ] Left out: the Snoligoster (Cox, 1910), because the drawing shows a dead man impaled on its tail and the original entry is demeaning about him.
 - [ ] The tales were checked against machine-made summaries of a scan of Cox’s book, not read line by line.
 - [ ] From general knowledge, not checked: Caesar’s knee-less elk, gray pine cones, hemlock bark for tanneries, the word widowmaker, the Tohono O’odham saguaro wine ceremony, Irish loggers on the Madawaska, acorn-fed pigs, and the details about Rico, Hyampom and the Humptulips River.
+
+
+## spirit-photographs
+
+- [ ] Rights rest on the licence, date and source in the image manifest; the Commons file pages could not be opened to recheck them. The Library of Congress page was read and says no known restrictions for Houdini and Lincoln (made 1920 to 1930).
+- [ ] Father in the Veil is listed as published in 1919 and Bonjour as published in 1930; first publication was not checked in the books. The museum page for Lady Helena’s Daughter carries a general site copyright notice, although the photograph is dated 1872.
+- [ ] The Haunted Lane is dated about 1875 and credited to the London Stereoscopic Company in the manifest, but the Library of Congress dates a card of that title to 1889 by Melander & Bro. Maker and date are unsettled, so the card names neither.
+- [ ] Mrs. Lincoln’s sitting is dated anywhere from 1869 to 1872; the card gives no date for it.
+- [ ] John Beattie’s pictures are dated 1872 in the manifest and 1873 in the encyclopedia entry; the card says early 1870s.
+- [ ] From the image manifest only: the names in Karl and Me, the sitter and spirit named in The Doctor’s Visitor, W. P. Adshead in The Medium at Home, the 1909 book for Thomas in the Clouds, and the claim that the Duchess’s Evening was made at her home. It is not known whether the woman pictured there is the Duchess.
+- [ ] From general knowledge: Emma Hardinge Britten’s lecturing and the principles credited to her, Houdini’s grief for his mother, the Molière joke in the Buguet caption, and Evans’s wider work on magic. The Beethoven claim comes from a picture-agency caption.
+- [ ] Project Gutenberg was blocked from this workspace, so Evans’s book was not read. The Fallis, Hodgson, Carrington, Marriott and Houdini details come from the captions printed under the pictures, which are trimmed off the cards.
+
+## thought-forms
+
+- [ ] The image manifest says 1901; the title page and Wikipedia say 1905, which is used here.
+- [ ] Project Gutenberg and the Heidelberg scan could not be opened. The book’s text was checked through summaries of an online transcription, not read line by line against a scan.
+- [ ] The helpful-thoughts chapter does not say what each of Figs. 48 to 52 was meant to convey; those cards use the book’s general color meanings and the story of the experiment. That the smaller shapes came from hurried sending is in the text.
+- [ ] Which of the four drawings on The Fine Lines is which follows the printed numbers. The chapter on the seven-petaled one (Fig. 47) was not read.
+- [ ] In At a Street Accident the text does not say which shape belongs to which bystander, so the card does not either. In At a Funeral the sides were matched from the colors described.
+- [ ] From general knowledge: the Buddhist loving-kindness and lotus notes, the Theosophical Society’s headquarters in India, the wider history of the six-pointed star, the Shakespeare phrase, the pendulum method, and the telepathy and radio remark.
+- [ ] The titles In Front of a Painting, Love for All, To Enfold the World, The Star in Us, Craving and most of the Helpful Thoughts names are ours, shortened or softened from the book’s headings or made up where it gives none.
+
+## christmas-carol
+
+- [ ] Gutenberg, which holds the full 1915 text with its illustrations, was blocked in this session. Scene matches for the uncaptioned ink drawings (turkey and sausages, voices over the trees, holly, candle snuffer, uneasy sleeper, horn of plenty, street greeting, snapdragon) rest on the picture and its page number, not on a printed caption.
+- [ ] Plot details and short quotations from the story are from general knowledge and were not checked line by line against the text.
+- [ ] From general knowledge: Dickens at the blacking factory, breach-of-promise law, Henry Cole’s 1843 card, London graveyard reform, the origin of Old Scratch, the green robe of Father Christmas, the Amalthea story, the Wordsworth line and the rules of snapdragon.
+- [ ] The turkey droves, blindman’s buff, smoking bishop, pudding and jaw-cloth notes come from one annotated web edition.
+- [ ] The two dates given for the first pictures and plates follow Wikimedia Commons; the hand coloring of the Marley plate is as shown in the British Library scan.
+
+## halloween-cards
+
+- [ ] Most of the New York Public Library cards have no exact year or artist. The library marks them as having no known restrictions; the style and the known dates of sister cards point to about 1905 to 1915.
+- [ ] The two Tuck cards from Cooper Hewitt (The Watchers at the Window, The Glass at Midnight) are catalogued as about 1880. They match a Tuck card dated about 1908, so the text leaves the date out.
+- [ ] The dates of A Hallowe’en Wish (1912) and Remembrance of Things Past (1915), and the maker of Comb and Candle, follow Wikimedia Commons only.
+- [ ] H. B. Griggs’s life dates are not established. The cards rest on their age, not on the artist’s death date.
+- [ ] From general knowledge: the 1451 broomstick drawing, strix and strega, black cat luck in Britain and America, the Wright flights, the Model T date, Zeppelin’s fame, the 1907 postcard rule, German printing before the war, the origin of “ye”, the Pinafore line, Danish midsummer witches, noise-making, apples under pillows and cow pranks.
+- [ ] No older source was found for the ten pumpkin seeds charm, and the card says so.
