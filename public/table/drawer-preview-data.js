@@ -540,6 +540,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/grand-lenormand/cards/gl-32.webp"
     ]
   },
+  "etteilla": {
+    "label": "Etteilla",
+    "aspect": 0.5708,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/etteilla/cards/et-05.webp",
+      "/cards/decks/etteilla/cards/et-20.webp",
+      "/cards/decks/etteilla/cards/et-48.webp",
+      "/cards/decks/etteilla/cards/et-10.webp",
+      "/cards/decks/etteilla/cards/et-02.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

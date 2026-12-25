@@ -78,6 +78,15 @@ DECKS = {
         byline='Grand Jeu Lenormand · Paris',
         history=['Marie-Anne Lenormand (1772 to 1843) was the most talked-about card reader in Paris. Publishers put her name on packs after her death, and this large one is among them.',
                  'Each card stacks a playing card, a star chart, a scene from myth or the alchemist’s workshop, and small pictures with flowers. This set has 53 of the 54 cards; the queen of diamonds is missing. When used for divination, read the large scene first, then let the small ones add detail.']),
+    'etteilla': dict(
+        name='Etteilla', subtitle='Paris · 19th century', creator='After Etteilla (Jean-Baptiste Alliette)',
+        description='The first tarot redesigned for fortune telling, with a meaning printed at each end.', size=(500, 876), mm=(62, 109), edge='#2f5d50', mat=(238, 228, 204),
+        suits={'trumps': 'Trumps', 'batons': 'Batons', 'cups': 'Cups', 'swords': 'Swords', 'coins': 'Coins'},
+        rights='Public domain French prints, 19th century; scans via Wikimedia Commons.',
+        credit='Etteilla tarot, Bibliothèque nationale de France and other collections. Public domain, via Wikimedia Commons.',
+        byline='Etteilla · Paris',
+        history=['Jean-Baptiste Alliette (1738 to 1791), who spelled his surname backwards as Etteilla, was a Paris teacher of card reading. In the late 1780s he reshaped the tarot around fortune telling and linked it to ancient Egypt, a story popular at the time.',
+                 'His pack stayed in print long after him. Each card has one word at the top and another, upside down, at the bottom. This set has 76 of the 78 cards; the ace of cups and ace of swords are missing. When used for divination, read whichever word comes up on top.']),
     'rackham-tales': dict(
         name='Rackham’s Storybook', subtitle='Arthur Rackham · 1901 to 1920', creator='Arthur Rackham',
         description='A story oracle of fables, fairy tales and old northern myths.', size=(500, 700), mm=(72, 101), edge='#22301f', mat=(236, 226, 201),

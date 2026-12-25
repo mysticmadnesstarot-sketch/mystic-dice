@@ -1,0 +1,1831 @@
+{
+ "schemaVersion": 1,
+ "id": "etteilla",
+ "name": "Etteilla",
+ "subtitle": "Paris · 19th century · 76 cards",
+ "creator": "After Etteilla (Jean-Baptiste Alliette)",
+ "description": "The first tarot redesigned for fortune telling, with a meaning printed at each end.",
+ "cardCount": 76,
+ "dimensionsMm": {
+  "width": 62,
+  "height": 109,
+  "thickness": 0.5
+ },
+ "edgeColor": "#2f5d50",
+ "artworkLicense": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+ "credit": "Etteilla tarot, Bibliothèque nationale de France and other collections. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Etteilla · Paris",
+  "history": [
+   "Jean-Baptiste Alliette (1738 to 1791), who spelled his surname backwards as Etteilla, was a Paris teacher of card reading. In the late 1780s he reshaped the tarot around fortune telling and linked it to ancient Egypt, a story popular at the time.",
+   "His pack stayed in print long after him. Each card has one word at the top and another, upside down, at the bottom. This set has 76 of the 78 cards; the ace of cups and ace of swords are missing. When used for divination, read whichever word comes up on top."
+  ]
+ },
+ "cards": [
+  {
+   "id": "et-01",
+   "name": "The Man Who Asks",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/et-01.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(001_of_166).jpg",
+   "meaning": {
+    "context": "A sun breaks through cloud under the sign of Aries. Etteilla set this card apart to stand for a man seeking the reading.",
+    "keywordsUp": [
+     "the seeker",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "cloudiness"
+    ],
+    "upright": "Name your question plainly.",
+    "reversed": "Your view is still hazy."
+   }
+  },
+  {
+   "id": "et-02",
+   "name": "Enlightenment",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/et-02.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(003_of_166).jpg",
+   "meaning": {
+    "context": "Two children embrace below a red star and a brick furnace, tagged with the element fire. The corner notes count the days of creation.",
+    "keywordsUp": [
+     "understanding",
+     "fire"
+    ],
+    "keywordsRev": [
+     "heat",
+     "temper"
+    ],
+    "upright": "Light is being thrown on it.",
+    "reversed": "Passion is running ahead of sense."
+   }
+  },
+  {
+   "id": "et-03",
+   "name": "Conversation",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/et-03.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(005_of_166).jpg",
+   "meaning": {
+    "context": "Two towers, a dog and a lion sit under a pale disc, tagged with water. The scene is close kin to the old tarot Moon.",
+    "keywordsUp": [
+     "talk",
+     "proposal"
+    ],
+    "keywordsRev": [
+     "murky water"
+    ],
+    "upright": "Open the subject.",
+    "reversed": "Listen for what is not said."
+   }
+  },
+  {
+   "id": "et-04",
+   "name": "Stripping Away",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/et-04.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(007_of_166).jpg",
+   "meaning": {
+    "context": "A woman pours two jugs beneath the planets, tagged with air. Older tarots call this figure the Star.",
+    "keywordsUp": [
+     "letting go",
+     "air"
+    ],
+    "keywordsRev": [
+     "loss of cover"
+    ],
+    "upright": "Set down what you do not need.",
+    "reversed": "You feel exposed."
+   }
+  },
+  {
+   "id": "et-05",
+   "name": "The Voyage",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/et-05.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(009_of_166).jpg",
+   "meaning": {
+    "context": "A woman stands in a serpent ring with an angel, eagle, bull and lion around. The four creatures come from the vision of Ezekiel.",
+    "keywordsUp": [
+     "journey",
+     "completion"
+    ],
+    "keywordsRev": [
+     "grounded",
+     "earth"
+    ],
+    "upright": "Set out.",
+    "reversed": "Stay and tend your ground."
+   }
+  },
+  {
+   "id": "et-06",
+   "name": "Night",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/et-06.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(011_of_166).jpg",
+   "meaning": {
+    "context": "A great light and a small one fill the sky. The reversed word is simply its partner, day.",
+    "keywordsUp": [
+     "mystery",
+     "rest"
+    ],
+    "keywordsRev": [
+     "daylight"
+    ],
+    "upright": "Wait for morning.",
+    "reversed": "Things are coming into view."
+   }
+  },
+  {
+   "id": "et-07",
+   "name": "Support",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/et-07.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(013_of_166).jpg",
+   "meaning": {
+    "context": "Birds fly over a sea where creatures lurk. The word below, protection, completes the thought.",
+    "keywordsUp": [
+     "backing",
+     "help"
+    ],
+    "keywordsRev": [
+     "shelter"
+    ],
+    "upright": "Lean on your support.",
+    "reversed": "Guard what is under your care."
+   }
+  },
+  {
+   "id": "et-08",
+   "name": "The Woman Who Asks",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/et-08.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(015_of_166).jpg",
+   "meaning": {
+    "context": "A woman stands ringed by lines beside a windblown tree. Etteilla gave this card to a woman seeking the reading.",
+    "keywordsUp": [
+     "the seeker",
+     "self"
+    ],
+    "keywordsRev": [
+     "unsettled self"
+    ],
+    "upright": "Put yourself in the question.",
+    "reversed": "Find your center again."
+   }
+  },
+  {
+   "id": "et-09",
+   "name": "Justice",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/et-09.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(017_of_166).jpg",
+   "meaning": {
+    "context": "A crowned woman holds a sword. The lower word, legiste, means a man of law.",
+    "keywordsUp": [
+     "fairness",
+     "verdict"
+    ],
+    "keywordsRev": [
+     "legal matters"
+    ],
+    "upright": "Act so you could defend it.",
+    "reversed": "Get proper advice."
+   }
+  },
+  {
+   "id": "et-10",
+   "name": "Temperance",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/et-10.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(019_of_166).jpg",
+   "meaning": {
+    "context": "A winged figure pours from a golden vessel with one foot on a block. The lower word names a priest.",
+    "keywordsUp": [
+     "balance",
+     "measure"
+    ],
+    "keywordsRev": [
+     "counsel"
+    ],
+    "upright": "Mix in moderation.",
+    "reversed": "Ask someone you trust."
+   }
+  },
+  {
+   "id": "et-11",
+   "name": "Strength",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/et-11.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(021_of_166).jpg",
+   "meaning": {
+    "context": "A crowned woman rests her hand on a lion. The lower word is sovereign, the one who rules.",
+    "keywordsUp": [
+     "courage",
+     "command"
+    ],
+    "keywordsRev": [
+     "authority"
+    ],
+    "upright": "Lead calmly.",
+    "reversed": "Check how you use power."
+   }
+  },
+  {
+   "id": "et-12",
+   "name": "Prudence",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/et-12.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(023_of_166).jpg",
+   "meaning": {
+    "context": "A woman steps over a snake holding a winged staff. Tarots usually lack this fourth virtue, and Etteilla gave it a card.",
+    "keywordsUp": [
+     "foresight",
+     "care"
+    ],
+    "keywordsRev": [
+     "the crowd"
+    ],
+    "upright": "Watch where you step.",
+    "reversed": "Do not just follow the public mood."
+   }
+  },
+  {
+   "id": "et-13",
+   "name": "Marriage",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/et-13.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(025_of_166).jpg",
+   "meaning": {
+    "context": "A man in a tall cap joins a couple beneath a garland. Both halves of the card say the same thing: join.",
+    "keywordsUp": [
+     "marriage",
+     "pact"
+    ],
+    "keywordsRev": [
+     "union"
+    ],
+    "upright": "Make the bond.",
+    "reversed": "Something still ties you together."
+   }
+  },
+  {
+   "id": "et-14",
+   "name": "Greater Force",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/et-14.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(027_of_166).jpg",
+   "meaning": {
+    "context": "A winged figure stands on a pillar with two chained below. This is the old Devil card, renamed for what cannot be resisted.",
+    "keywordsUp": [
+     "the unavoidable",
+     "power"
+    ],
+    "keywordsRev": [
+     "grip"
+    ],
+    "upright": "Bend where you must.",
+    "reversed": "Look at which chain you could slip."
+   }
+  },
+  {
+   "id": "et-15",
+   "name": "Illness",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/et-15.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(029_of_166).jpg",
+   "meaning": {
+    "context": "A man in a tall cap works at an altar with a wand. This card descends from the tarot Magician.",
+    "keywordsUp": [
+     "health",
+     "care"
+    ],
+    "keywordsRev": [
+     "ailing"
+    ],
+    "upright": "Tend your body.",
+    "reversed": "Do not put off seeing to it."
+   }
+  },
+  {
+   "id": "et-16",
+   "name": "Judgment",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/et-16.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:16_Le_Judement_Dernier_-_H._Pussey_Grand_Etteilla_Tarot_Deck.jpg",
+   "meaning": {
+    "context": "An angel sounds a trumpet and people rise. This card comes from a later-colored copy of the pack.",
+    "keywordsUp": [
+     "awakening",
+     "decision"
+    ],
+    "keywordsRev": [
+     "second call"
+    ],
+    "upright": "Answer the call.",
+    "reversed": "Do not delay your verdict."
+   }
+  },
+  {
+   "id": "et-17",
+   "name": "Mortality",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/et-17.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:17_La_Mort-_H._Pussey_Grand_Etteilla_Tarot_Deck.jpg",
+   "meaning": {
+    "context": "A skeleton strides with a scythe past ruins. The word below is neant, nothingness.",
+    "keywordsUp": [
+     "ending",
+     "change"
+    ],
+    "keywordsRev": [
+     "emptiness"
+    ],
+    "upright": "Let it finish.",
+    "reversed": "Fill the gap with care."
+   }
+  },
+  {
+   "id": "et-18",
+   "name": "The Traitor",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/et-18.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(031_of_166).jpg",
+   "meaning": {
+    "context": "A robed man lifts a lantern in daylight. Tarots call him the Hermit, and Etteilla read him far more darkly.",
+    "keywordsUp": [
+     "deceit",
+     "caution"
+    ],
+    "keywordsRev": [
+     "betrayal"
+    ],
+    "upright": "Check who you confide in.",
+    "reversed": "A false face is showing."
+   }
+  },
+  {
+   "id": "et-19",
+   "name": "Misery",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/et-19.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(033_of_166).jpg",
+   "meaning": {
+    "context": "Lightning strikes a round temple. This is the Tower, and the lower word is prison.",
+    "keywordsUp": [
+     "hardship",
+     "collapse"
+    ],
+    "keywordsRev": [
+     "confinement"
+    ],
+    "upright": "Get clear of the fall.",
+    "reversed": "You may feel shut in."
+   }
+  },
+  {
+   "id": "et-20",
+   "name": "Fortune",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/et-20.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(035_of_166).jpg",
+   "meaning": {
+    "context": "A crowned monkey sits above a turning wheel. The reversed word promises increase.",
+    "keywordsUp": [
+     "luck",
+     "turn"
+    ],
+    "keywordsRev": [
+     "growth"
+    ],
+    "upright": "Ride the turn.",
+    "reversed": "Gains can follow."
+   }
+  },
+  {
+   "id": "et-21",
+   "name": "Dissension",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/et-21.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(037_of_166).jpg",
+   "meaning": {
+    "context": "A ruler drives two horses that pull apart. Elsewhere this card is the Chariot of victory.",
+    "keywordsUp": [
+     "discord",
+     "strain"
+    ],
+    "keywordsRev": [
+     "quarrel"
+    ],
+    "upright": "Get both horses facing one way.",
+    "reversed": "Do not feed the argument."
+   }
+  },
+  {
+   "id": "et-22",
+   "name": "Man of the Land",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 1,
+   "shortLabel": "22",
+   "image": "cards/et-22.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(039_of_166).jpg",
+   "meaning": {
+    "context": "A king holds a long staff. Reversed he is a good and strict man.",
+    "keywordsUp": [
+     "steady man",
+     "honesty"
+    ],
+    "keywordsRev": [
+     "stern"
+    ],
+    "upright": "Trust plain dealing.",
+    "reversed": "Good intentions can be rigid."
+   }
+  },
+  {
+   "id": "et-23",
+   "name": "Woman of the Land",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 2,
+   "shortLabel": "23",
+   "image": "cards/et-23.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(041_of_166).jpg",
+   "meaning": {
+    "context": "A queen sits with her staff. Reversed she is simply a good woman.",
+    "keywordsUp": [
+     "capable woman",
+     "home"
+    ],
+    "keywordsRev": [
+     "kindness"
+    ],
+    "upright": "Manage with warmth.",
+    "reversed": "Accept well meant help."
+   }
+  },
+  {
+   "id": "et-24",
+   "name": "Departure",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 3,
+   "shortLabel": "24",
+   "image": "cards/et-24.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(043_of_166).jpg",
+   "meaning": {
+    "context": "A rider sets off with staff in hand. The other end of the card says separation.",
+    "keywordsUp": [
+     "leaving",
+     "start"
+    ],
+    "keywordsRev": [
+     "parting"
+    ],
+    "upright": "Go.",
+    "reversed": "Mind who gets left behind."
+   }
+  },
+  {
+   "id": "et-25",
+   "name": "The Stranger",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 4,
+   "shortLabel": "25",
+   "image": "cards/et-25.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(045_of_166).jpg",
+   "meaning": {
+    "context": "A figure with a staff looks through a doorway. Reversed, news arrives.",
+    "keywordsUp": [
+     "outsider",
+     "newness"
+    ],
+    "keywordsRev": [
+     "news"
+    ],
+    "upright": "Meet what is unfamiliar.",
+    "reversed": "Word is coming in."
+   }
+  },
+  {
+   "id": "et-26",
+   "name": "Treachery",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 5,
+   "shortLabel": "26",
+   "image": "cards/et-26.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(047_of_166).jpg",
+   "meaning": {
+    "context": "Ten staves hang above a T built of nails. The reversed word is obstacle.",
+    "keywordsUp": [
+     "broken trust"
+    ],
+    "keywordsRev": [
+     "blockage"
+    ],
+    "upright": "Guard your plans.",
+    "reversed": "Find the way round."
+   }
+  },
+  {
+   "id": "et-27",
+   "name": "Delay",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 6,
+   "shortLabel": "27",
+   "image": "cards/et-27.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(049_of_166).jpg",
+   "meaning": {
+    "context": "Nine staves stand above three nails. The card calls the snags traverses, things that cross your path.",
+    "keywordsUp": [
+     "slowness"
+    ],
+    "keywordsRev": [
+     "setbacks"
+    ],
+    "upright": "Allow more time.",
+    "reversed": "Deal with one snag at a time."
+   }
+  },
+  {
+   "id": "et-28",
+   "name": "The Countryside",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 7,
+   "shortLabel": "28",
+   "image": "cards/et-28.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(051_of_166).jpg",
+   "meaning": {
+    "context": "Eight staves stand over a shape like a window. Reversed it warns of quarrels within the house.",
+    "keywordsUp": [
+     "open air",
+     "quiet"
+    ],
+    "keywordsRev": [
+     "family quarrel"
+    ],
+    "upright": "Seek room to breathe.",
+    "reversed": "Settle it at home."
+   }
+  },
+  {
+   "id": "et-29",
+   "name": "Talks",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 8,
+   "shortLabel": "29",
+   "image": "cards/et-29.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(053_of_166).jpg",
+   "meaning": {
+    "context": "Seven staves stand above a ladder of nails. Pourparlers are the talks held before a deal.",
+    "keywordsUp": [
+     "negotiation"
+    ],
+    "keywordsRev": [
+     "indecision"
+    ],
+    "upright": "Discuss terms.",
+    "reversed": "Make up your mind."
+   }
+  },
+  {
+   "id": "et-30",
+   "name": "Household Help",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 9,
+   "shortLabel": "30",
+   "image": "cards/et-30.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(055_of_166).jpg",
+   "meaning": {
+    "context": "Six staves stand over two nails. In the old sense a domestique was anyone serving in the house.",
+    "keywordsUp": [
+     "service",
+     "help"
+    ],
+    "keywordsRev": [
+     "waiting"
+    ],
+    "upright": "Get a hand with it.",
+    "reversed": "Patience for now."
+   }
+  },
+  {
+   "id": "et-31",
+   "name": "Gold",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 10,
+   "shortLabel": "31",
+   "image": "cards/et-31.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(057_of_166).jpg",
+   "meaning": {
+    "context": "Five staves cross above a plus sign of nails. The other end of the card warns of a lawsuit.",
+    "keywordsUp": [
+     "wealth",
+     "value"
+    ],
+    "keywordsRev": [
+     "lawsuit"
+    ],
+    "upright": "Value what you have.",
+    "reversed": "Keep the papers straight."
+   }
+  },
+  {
+   "id": "et-32",
+   "name": "Society",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 11,
+   "shortLabel": "32",
+   "image": "cards/et-32.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(059_of_166).jpg",
+   "meaning": {
+    "context": "Four staves stand above a square. A square was an old emblem of something firmly built.",
+    "keywordsUp": [
+     "community",
+     "company"
+    ],
+    "keywordsRev": [
+     "prosperity"
+    ],
+    "upright": "Join in.",
+    "reversed": "Good fortune among friends."
+   }
+  },
+  {
+   "id": "et-33",
+   "name": "Undertakings",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 12,
+   "shortLabel": "33",
+   "image": "cards/et-33.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(061_of_166).jpg",
+   "meaning": {
+    "context": "Three staves stand above a letter A made of nails. Reversed, troubles are nearly over.",
+    "keywordsUp": [
+     "venture",
+     "enterprise"
+    ],
+    "keywordsRev": [
+     "relief"
+    ],
+    "upright": "Begin the project.",
+    "reversed": "The hard part is ending."
+   }
+  },
+  {
+   "id": "et-34",
+   "name": "Sorrow",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 13,
+   "shortLabel": "34",
+   "image": "cards/et-34.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(063_of_166).jpg",
+   "meaning": {
+    "context": "Two staves cross against a brown hill. Flip it and you get surprise.",
+    "keywordsUp": [
+     "grief",
+     "regret"
+    ],
+    "keywordsRev": [
+     "surprise"
+    ],
+    "upright": "Let yourself feel it.",
+    "reversed": "Something unlooked for lifts or jolts."
+   }
+  },
+  {
+   "id": "et-35",
+   "name": "Birth",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 14,
+   "shortLabel": "35",
+   "image": "cards/et-35.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(065_of_166).jpg",
+   "meaning": {
+    "context": "A hand holds up a single living branch. The reversed word is fall.",
+    "keywordsUp": [
+     "beginning",
+     "birth"
+    ],
+    "keywordsRev": [
+     "downfall"
+    ],
+    "upright": "Plant it.",
+    "reversed": "Shore up what is new."
+   }
+  },
+  {
+   "id": "et-36",
+   "name": "Fair-Haired Man",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 1,
+   "shortLabel": "36",
+   "image": "cards/et-36.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(067_of_166).jpg",
+   "meaning": {
+    "context": "A king sits holding a cup. Reversed he is a man of position.",
+    "keywordsUp": [
+     "generous man"
+    ],
+    "keywordsRev": [
+     "official"
+    ],
+    "upright": "Look to a kindly ally.",
+    "reversed": "Deal with the office properly."
+   }
+  },
+  {
+   "id": "et-37",
+   "name": "Fair-Haired Woman",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 2,
+   "shortLabel": "37",
+   "image": "cards/et-37.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(069_of_166).jpg",
+   "meaning": {
+    "context": "A queen holds a covered cup. Reversed she is a woman of standing.",
+    "keywordsUp": [
+     "caring woman"
+    ],
+    "keywordsRev": [
+     "influence"
+    ],
+    "upright": "Follow a gentle lead.",
+    "reversed": "Influence is at work."
+   }
+  },
+  {
+   "id": "et-38",
+   "name": "Arrival",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 3,
+   "shortLabel": "38",
+   "image": "cards/et-38.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(071_of_166).jpg",
+   "meaning": {
+    "context": "A young rider brings a cup. Reversed the word is trickery.",
+    "keywordsUp": [
+     "arrival",
+     "offer"
+    ],
+    "keywordsRev": [
+     "trickery"
+    ],
+    "upright": "Welcome what arrives.",
+    "reversed": "Check the offer twice."
+   }
+  },
+  {
+   "id": "et-39",
+   "name": "Fair-Haired Youth",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 4,
+   "shortLabel": "39",
+   "image": "cards/et-39.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(073_of_166).jpg",
+   "meaning": {
+    "context": "A young man offers a cup draped in blue cloth. The reversed word is a leaning or fondness.",
+    "keywordsUp": [
+     "young person",
+     "study"
+    ],
+    "keywordsRev": [
+     "inclination"
+    ],
+    "upright": "Help the young.",
+    "reversed": "Follow where you are drawn."
+   }
+  },
+  {
+   "id": "et-40",
+   "name": "The City",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 5,
+   "shortLabel": "40",
+   "image": "cards/et-40.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(075_of_166).jpg",
+   "meaning": {
+    "context": "Ten cups form a pyramid. Its other face is anger.",
+    "keywordsUp": [
+     "town",
+     "public life"
+    ],
+    "keywordsRev": [
+     "anger"
+    ],
+    "upright": "Go where people are.",
+    "reversed": "Cool off before answering."
+   }
+  },
+  {
+   "id": "et-41",
+   "name": "Victory",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 6,
+   "shortLabel": "41",
+   "image": "cards/et-41.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(077_of_166).jpg",
+   "meaning": {
+    "context": "Nine cups stand in three rows. Turned over it says sincerity.",
+    "keywordsUp": [
+     "success"
+    ],
+    "keywordsRev": [
+     "candor"
+    ],
+    "upright": "Enjoy the win.",
+    "reversed": "Tell it straight."
+   }
+  },
+  {
+   "id": "et-42",
+   "name": "Fair-Haired Girl",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 7,
+   "shortLabel": "42",
+   "image": "cards/et-42.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(079_of_166).jpg",
+   "meaning": {
+    "context": "Eight cups frame an open center. Reversed it means satisfaction.",
+    "keywordsUp": [
+     "a young woman",
+     "sweetness"
+    ],
+    "keywordsRev": [
+     "contentment"
+    ],
+    "upright": "Be gentle.",
+    "reversed": "Take quiet pleasure."
+   }
+  },
+  {
+   "id": "et-43",
+   "name": "Thought",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 8,
+   "shortLabel": "43",
+   "image": "cards/et-43.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(081_of_166).jpg",
+   "meaning": {
+    "context": "Seven cups gather close. The lower word turns thinking into projects.",
+    "keywordsUp": [
+     "reflection"
+    ],
+    "keywordsRev": [
+     "plans"
+    ],
+    "upright": "Think it through.",
+    "reversed": "Draw up the plan."
+   }
+  },
+  {
+   "id": "et-44",
+   "name": "The Past",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 9,
+   "shortLabel": "44",
+   "image": "cards/et-44.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(083_of_166).jpg",
+   "meaning": {
+    "context": "Six cups stand in pairs. Flip it for the future.",
+    "keywordsUp": [
+     "memory",
+     "history"
+    ],
+    "keywordsRev": [
+     "future"
+    ],
+    "upright": "Learn from before.",
+    "reversed": "Face forward."
+   }
+  },
+  {
+   "id": "et-45",
+   "name": "Inheritance",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 10,
+   "shortLabel": "45",
+   "image": "cards/et-45.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(085_of_166).jpg",
+   "meaning": {
+    "context": "Five cups hold the middle. The reversed word is relative.",
+    "keywordsUp": [
+     "legacy"
+    ],
+    "keywordsRev": [
+     "family"
+    ],
+    "upright": "Claim what was passed down.",
+    "reversed": "A relative enters the matter."
+   }
+  },
+  {
+   "id": "et-46",
+   "name": "Weariness",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 11,
+   "shortLabel": "46",
+   "image": "cards/et-46.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(087_of_166).jpg",
+   "meaning": {
+    "context": "Four cups sit apart. Ennui was a favorite French word for a dull spirit.",
+    "keywordsUp": [
+     "boredom"
+    ],
+    "keywordsRev": [
+     "new faces"
+    ],
+    "upright": "Admit you are restless.",
+    "reversed": "Meet someone new."
+   }
+  },
+  {
+   "id": "et-47",
+   "name": "Success",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 12,
+   "shortLabel": "47",
+   "image": "cards/et-47.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(089_of_166).jpg",
+   "meaning": {
+    "context": "Three cups sit in a stack. Its reverse is an expedition, a setting out.",
+    "keywordsUp": [
+     "good outcome"
+    ],
+    "keywordsRev": [
+     "venture"
+    ],
+    "upright": "Carry it through.",
+    "reversed": "Send it on its way."
+   }
+  },
+  {
+   "id": "et-48",
+   "name": "Love",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 13,
+   "shortLabel": "48",
+   "image": "cards/et-48.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(091_of_166).jpg",
+   "meaning": {
+    "context": "Two cups flank a flask wound with serpents and flame. Two snakes round a stem recall the staff of Mercury.",
+    "keywordsUp": [
+     "love",
+     "bond"
+    ],
+    "keywordsRev": [
+     "desire"
+    ],
+    "upright": "Give your heart room.",
+    "reversed": "Know want from love."
+   }
+  },
+  {
+   "id": "et-49",
+   "name": "Man of the Robe",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 1,
+   "shortLabel": "49",
+   "image": "cards/et-49.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(093_of_166).jpg",
+   "meaning": {
+    "context": "A king sits with a sword. Men of the robe were the judges and lawyers of old France.",
+    "keywordsUp": [
+     "magistrate",
+     "rigor"
+    ],
+    "keywordsRev": [
+     "harsh man"
+    ],
+    "upright": "Consult an expert.",
+    "reversed": "Beware a hard heart."
+   }
+  },
+  {
+   "id": "et-50",
+   "name": "Widowhood",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 2,
+   "shortLabel": "50",
+   "image": "cards/et-50.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(095_of_166).jpg",
+   "meaning": {
+    "context": "A queen sits holding a blade. Reversed the card names a spiteful woman.",
+    "keywordsUp": [
+     "loss",
+     "solitude"
+    ],
+    "keywordsRev": [
+     "spite"
+    ],
+    "upright": "Honor what was lost.",
+    "reversed": "Do not answer malice in kind."
+   }
+  },
+  {
+   "id": "et-51",
+   "name": "The Soldier",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 3,
+   "shortLabel": "51",
+   "image": "cards/et-51.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(097_of_166).jpg",
+   "meaning": {
+    "context": "A rider carries a sword. Its other side is ignorance.",
+    "keywordsUp": [
+     "action",
+     "defense"
+    ],
+    "keywordsRev": [
+     "not knowing"
+    ],
+    "upright": "Move with discipline.",
+    "reversed": "Learn before charging."
+   }
+  },
+  {
+   "id": "et-52",
+   "name": "The Spy",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 4,
+   "shortLabel": "52",
+   "image": "cards/et-52.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(099_of_166).jpg",
+   "meaning": {
+    "context": "A man in a wide hat watches from a doorway. Reversed, the unforeseen arrives.",
+    "keywordsUp": [
+     "watchfulness"
+    ],
+    "keywordsRev": [
+     "the unexpected"
+    ],
+    "upright": "Observe first.",
+    "reversed": "Be ready for a surprise."
+   }
+  },
+  {
+   "id": "et-53",
+   "name": "Tears",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 5,
+   "shortLabel": "53",
+   "image": "cards/et-53.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(101_of_166).jpg",
+   "meaning": {
+    "context": "Ten swords stand in ranks. The reverse offers an advantage.",
+    "keywordsUp": [
+     "sorrow"
+    ],
+    "keywordsRev": [
+     "gain"
+    ],
+    "upright": "Grieve openly.",
+    "reversed": "Something can be salvaged."
+   }
+  },
+  {
+   "id": "et-54",
+   "name": "The Clergyman",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 6,
+   "shortLabel": "54",
+   "image": "cards/et-54.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(103_of_166).jpg",
+   "meaning": {
+    "context": "Nine swords lean in threes. Turned, it speaks of well founded distrust.",
+    "keywordsUp": [
+     "faith",
+     "vocation"
+    ],
+    "keywordsRev": [
+     "fair doubt"
+    ],
+    "upright": "Seek moral counsel.",
+    "reversed": "Your suspicion may be sound."
+   }
+  },
+  {
+   "id": "et-55",
+   "name": "Criticism",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 7,
+   "shortLabel": "55",
+   "image": "cards/et-55.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(105_of_166).jpg",
+   "meaning": {
+    "context": "Eight swords cluster. The lower word is incident.",
+    "keywordsUp": [
+     "judgment"
+    ],
+    "keywordsRev": [
+     "mishap"
+    ],
+    "upright": "Take the useful part.",
+    "reversed": "Handle the small accident."
+   }
+  },
+  {
+   "id": "et-56",
+   "name": "Hope",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 8,
+   "shortLabel": "56",
+   "image": "cards/et-56.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(107_of_166).jpg",
+   "meaning": {
+    "context": "Seven swords angle upward. Reversed it gives wise advice.",
+    "keywordsUp": [
+     "hope"
+    ],
+    "keywordsRev": [
+     "good counsel"
+    ],
+    "upright": "Keep expecting good.",
+    "reversed": "Listen to sense."
+   }
+  },
+  {
+   "id": "et-57",
+   "name": "The Road",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 9,
+   "shortLabel": "57",
+   "image": "cards/et-57.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(109_of_166).jpg",
+   "meaning": {
+    "context": "Six swords point one way. Flip it and you have a declaration.",
+    "keywordsUp": [
+     "path",
+     "travel"
+    ],
+    "keywordsRev": [
+     "statement"
+    ],
+    "upright": "Follow the road.",
+    "reversed": "Say it out loud."
+   }
+  },
+  {
+   "id": "et-58",
+   "name": "Loss",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 10,
+   "shortLabel": "58",
+   "image": "cards/et-58.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(111_of_166).jpg",
+   "meaning": {
+    "context": "Five swords spread apart. The other end says mourning.",
+    "keywordsUp": [
+     "loss"
+    ],
+    "keywordsRev": [
+     "mourning"
+    ],
+    "upright": "Count what remains.",
+    "reversed": "Give grief its time."
+   }
+  },
+  {
+   "id": "et-59",
+   "name": "Solitude",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 11,
+   "shortLabel": "59",
+   "image": "cards/et-59.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(113_of_166).jpg",
+   "meaning": {
+    "context": "Four swords keep their distance. Reversed it counsels economy.",
+    "keywordsUp": [
+     "aloneness"
+    ],
+    "keywordsRev": [
+     "thrift"
+    ],
+    "upright": "Take time alone.",
+    "reversed": "Spend with care."
+   }
+  },
+  {
+   "id": "et-60",
+   "name": "Distance",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 12,
+   "shortLabel": "60",
+   "image": "cards/et-60.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(115_of_166).jpg",
+   "meaning": {
+    "context": "Three swords stand separate. The reverse is going astray.",
+    "keywordsUp": [
+     "separation"
+    ],
+    "keywordsRev": [
+     "confusion"
+    ],
+    "upright": "Step back.",
+    "reversed": "Find your bearings."
+   }
+  },
+  {
+   "id": "et-61",
+   "name": "Friendship",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 13,
+   "shortLabel": "61",
+   "image": "cards/et-61.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(117_of_166).jpg",
+   "meaning": {
+    "context": "Two swords cross under an open sky. The reverse word is false.",
+    "keywordsUp": [
+     "friendship"
+    ],
+    "keywordsRev": [
+     "falseness"
+    ],
+    "upright": "Trust a proven friend.",
+    "reversed": "Test a smooth promise."
+   }
+  },
+  {
+   "id": "et-62",
+   "name": "Dark-Haired Man",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 1,
+   "shortLabel": "62",
+   "image": "cards/et-62.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(119_of_166).jpg",
+   "meaning": {
+    "context": "A king holds a coin marked with a cross. Reversed he is a man of bad habits.",
+    "keywordsUp": [
+     "solid man",
+     "business"
+    ],
+    "keywordsRev": [
+     "vice"
+    ],
+    "upright": "Work with a practical partner.",
+    "reversed": "Watch for greed."
+   }
+  },
+  {
+   "id": "et-63",
+   "name": "Dark-Haired Woman",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 2,
+   "shortLabel": "63",
+   "image": "cards/et-63.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(121_of_166).jpg",
+   "meaning": {
+    "context": "A queen rests a coin on her knee. The reverse word means unsure ground.",
+    "keywordsUp": [
+     "resourceful woman"
+    ],
+    "keywordsRev": [
+     "uncertainty"
+    ],
+    "upright": "Trust sound management.",
+    "reversed": "Confirm before relying."
+   }
+  },
+  {
+   "id": "et-64",
+   "name": "Usefulness",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 3,
+   "shortLabel": "64",
+   "image": "cards/et-64.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(123_of_166).jpg",
+   "meaning": {
+    "context": "A rider holds a coin. Its opposite is inaction.",
+    "keywordsUp": [
+     "use",
+     "service"
+    ],
+    "keywordsRev": [
+     "idleness"
+    ],
+    "upright": "Make it useful.",
+    "reversed": "Get moving."
+   }
+  },
+  {
+   "id": "et-65",
+   "name": "Dark-Haired Youth",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 4,
+   "shortLabel": "65",
+   "image": "cards/et-65.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(125_of_166).jpg",
+   "meaning": {
+    "context": "A young man studies a coin in a doorway. Reversed, money flies.",
+    "keywordsUp": [
+     "diligent youth"
+    ],
+    "keywordsRev": [
+     "extravagance"
+    ],
+    "upright": "Learn the trade.",
+    "reversed": "Curb the spending."
+   }
+  },
+  {
+   "id": "et-66",
+   "name": "The House",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 5,
+   "shortLabel": "66",
+   "image": "cards/et-66.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(127_of_166).jpg",
+   "meaning": {
+    "context": "Ten coins pile over a diagram of sun and moon. The reverse is a lottery.",
+    "keywordsUp": [
+     "home",
+     "household"
+    ],
+    "keywordsRev": [
+     "gamble"
+    ],
+    "upright": "Build the home.",
+    "reversed": "Do not bet what shelters you."
+   }
+  },
+  {
+   "id": "et-67",
+   "name": "Effect",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 6,
+   "shortLabel": "67",
+   "image": "cards/et-67.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(129_of_166).jpg",
+   "meaning": {
+    "context": "Nine coins carry an old sign of the lunar node. Reversed it warns of being duped.",
+    "keywordsUp": [
+     "result"
+    ],
+    "keywordsRev": [
+     "deception"
+    ],
+    "upright": "See what follows.",
+    "reversed": "Look for the trick."
+   }
+  },
+  {
+   "id": "et-68",
+   "name": "Dark-Haired Girl",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 7,
+   "shortLabel": "68",
+   "image": "cards/et-68.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(131_of_166).jpg",
+   "meaning": {
+    "context": "Eight coins carry another node sign. The reverse word is more.",
+    "keywordsUp": [
+     "a young woman",
+     "growth"
+    ],
+    "keywordsRev": [
+     "addition"
+    ],
+    "upright": "Tend it steadily.",
+    "reversed": "Ask what enough means."
+   }
+  },
+  {
+   "id": "et-69",
+   "name": "Silver",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 8,
+   "shortLabel": "69",
+   "image": "cards/et-69.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(133_of_166).jpg",
+   "meaning": {
+    "context": "Seven coins bear the sign of Saturn above his statue. Alchemists gave each planet a metal.",
+    "keywordsUp": [
+     "money"
+    ],
+    "keywordsRev": [
+     "worry"
+    ],
+    "upright": "Manage the money.",
+    "reversed": "Name the worry."
+   }
+  },
+  {
+   "id": "et-70",
+   "name": "The Present Time",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 9,
+   "shortLabel": "70",
+   "image": "cards/et-70.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(135_of_166).jpg",
+   "meaning": {
+    "context": "Six coins bear the sign of Jupiter. Reversed, ambition stirs.",
+    "keywordsUp": [
+     "now"
+    ],
+    "keywordsRev": [
+     "ambition"
+    ],
+    "upright": "Deal with today.",
+    "reversed": "Aim higher with care."
+   }
+  },
+  {
+   "id": "et-71",
+   "name": "Lovers",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 10,
+   "shortLabel": "71",
+   "image": "cards/et-71.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(137_of_166).jpg",
+   "meaning": {
+    "context": "Five coins bear the sign of Mars. Mars stands armed below a card about love.",
+    "keywordsUp": [
+     "sweetheart"
+    ],
+    "keywordsRev": [
+     "disorder"
+    ],
+    "upright": "Let affection show.",
+    "reversed": "Put things in order."
+   }
+  },
+  {
+   "id": "et-72",
+   "name": "A Gift",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 11,
+   "shortLabel": "72",
+   "image": "cards/et-72.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(139_of_166).jpg",
+   "meaning": {
+    "context": "Four coins bear the crescent of the Moon. The reverse is an enclosure.",
+    "keywordsUp": [
+     "present",
+     "gift"
+    ],
+    "keywordsRev": [
+     "closing off"
+    ],
+    "upright": "Accept the gift.",
+    "reversed": "A door is shutting."
+   }
+  },
+  {
+   "id": "et-73",
+   "name": "Nobility",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 12,
+   "shortLabel": "73",
+   "image": "cards/et-73.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(141_of_166).jpg",
+   "meaning": {
+    "context": "Three coins bear the sign of Venus. Reversed the card means a child.",
+    "keywordsUp": [
+     "dignity",
+     "rank"
+    ],
+    "keywordsRev": [
+     "a child"
+    ],
+    "upright": "Act generously.",
+    "reversed": "Something young needs you."
+   }
+  },
+  {
+   "id": "et-74",
+   "name": "Embarrassment",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 13,
+   "shortLabel": "74",
+   "image": "cards/et-74.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(143_of_166).jpg",
+   "meaning": {
+    "context": "Two coins marked for Mercury sit in flames, with the god below. The reverse brings a letter.",
+    "keywordsUp": [
+     "tangle",
+     "difficulty"
+    ],
+    "keywordsRev": [
+     "letter"
+    ],
+    "upright": "Untangle one thread.",
+    "reversed": "Read the message."
+   }
+  },
+  {
+   "id": "et-75",
+   "name": "Perfect Contentment",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 14,
+   "shortLabel": "75",
+   "image": "cards/et-75.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(145_of_166).jpg",
+   "meaning": {
+    "context": "A hand holds up a small figure. Turned over, it becomes a purse of money.",
+    "keywordsUp": [
+     "fulfillment"
+    ],
+    "keywordsRev": [
+     "a full purse"
+    ],
+    "upright": "Enjoy what is whole.",
+    "reversed": "Gain is at hand."
+   }
+  },
+  {
+   "id": "et-76",
+   "name": "Folly",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 22,
+   "shortLabel": "76",
+   "image": "cards/et-76.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:00_La_Folie_-_Grimaud_Grand_Etteilla_Tarot_Deck.jpg",
+   "meaning": {
+    "context": "A traveller with a bundle walks on as a dog tugs at him. This card carries the number 78, the last in the pack.",
+    "keywordsUp": [
+     "impulse",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "rashness"
+    ],
+    "upright": "Try the unplanned thing.",
+    "reversed": "Stop before the edge."
+   }
+  }
+ ]
+}

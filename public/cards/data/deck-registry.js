@@ -461,6 +461,18 @@ export const DECK_CATALOG = [
     edgeColor: '#1f3a5f',
   },
   {
+    id: 'etteilla',
+    label: 'Etteilla',
+    shortLabel: 'Etteilla',
+    subtitle: 'Paris · 19th century · 76 cards',
+    fullName: 'The Etteilla Tarot',
+    manifestUrl: `${DECKS_ROOT}etteilla/manifest.json`,
+    baseUrl: `${DECKS_ROOT}etteilla/`,
+    thumbUrl: `${DECKS_ROOT}etteilla/back-v1.webp`,
+    aspect: 500 / 876,
+    edgeColor: '#2f5d50',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

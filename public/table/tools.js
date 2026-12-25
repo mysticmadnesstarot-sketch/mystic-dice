@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=153';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=154';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -468,6 +468,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 99, depth: 17 },
     thumbUrl: '/cards/decks/grand-lenormand/back-v1.webp',
     edgeColor: '#1f3a5f',
+    shopId: null,
+  },
+  {
+    id: 'etteilla',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Etteilla',
+    shortLabel: 'Etteilla',
+    subtitle: 'Fortune tarot · 19th century',
+    dimensionsMm: { width: 62, height: 109, depth: 17 },
+    thumbUrl: '/cards/decks/etteilla/back-v1.webp',
+    edgeColor: '#2f5d50',
     shopId: null,
   },
   {

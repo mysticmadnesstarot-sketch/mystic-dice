@@ -223,5 +223,9 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/grand-lenormand/cards/gl-47.webp": "/table/previews/grand-lenormand/gl-47.0823c9080520bf2f.webp",
   "/cards/decks/grand-lenormand/cards/gl-32.webp": "/table/previews/grand-lenormand/gl-32.4def6b609a9061e4.webp",
   "/cards/decks/grand-lenormand/cards/gl-14.webp": "/table/previews/grand-lenormand/gl-14.902bc50de4e0a949.webp",
-  "/cards/decks/grand-lenormand/back-v1.webp": "/table/previews/grand-lenormand/back-v1.e2bf57149fd7765a.webp"
+  "/cards/decks/grand-lenormand/back-v1.webp": "/table/previews/grand-lenormand/back-v1.e2bf57149fd7765a.webp",
+  "/cards/decks/etteilla/cards/et-48.webp": "/table/previews/etteilla/et-48.21437d1f36f76efd.webp",
+  "/cards/decks/etteilla/cards/et-02.webp": "/table/previews/etteilla/et-02.5137cd29fbcaec53.webp",
+  "/cards/decks/etteilla/cards/et-05.webp": "/table/previews/etteilla/et-05.7d0edbdd9a8e71a8.webp",
+  "/cards/decks/etteilla/back-v1.webp": "/table/previews/etteilla/back-v1.dcdbc8a78e5ec8e4.webp"
 };
