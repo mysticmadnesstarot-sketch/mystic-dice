@@ -25,10 +25,32 @@ const ORACLE_IDS = new Set(['petit-sorcier', 'livre-du-destin', 'lenormand-reutl
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
-export const CATEGORIES = [['favorites', 'Favorites'], ['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
+// Mock-up of deck shelves (system tabs, filter chips, years, search). Test and local builds only for now.
+const SHELVES = typeof location !== 'undefined' && /test-preview|^localhost$|^127\./.test(location.hostname);
+const LENORMAND = new Set(['game-of-hope-1799', 'grand-lenormand', 'lenormand-reutlingen', 'lenormand-dondorf']);
+const FORTUNE = new Set(['french-bonne-aventure', 'sibylle-salons', 'etteilla', 'ladies-oracle', 'petit-sorcier', 'livre-du-destin', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'oracle-des-dames', 'falconnier-1896']);
+const CHIPS = {
+  tarot: [['Mystic Madness', new Set(['jtow-pocket', 'jtow-2e'])], ['Historical', null]],
+  oracle: [
+    ['Sacred', new Set(['splendor-solis', 'blake-job', 'lambspring', 'atalanta-fugiens', 'iching', 'ogham', 'geomancy', 'egyptian-pantheon', 'caraglio-gods', 'mantegna-tarocchi', 'dore-comedy'])],
+    ['Sky', new Set(['hevelius-sky', 'urania-mirror', 'cellarius-harmonia'])],
+    ['Nature', new Set(['haeckel-forms', 'temple-flora', 'redoute-roses', 'audubon-birds', 'merian-insects', 'koson-animals', 'grandville-flowers', 'hokusai-fuji', 'hiroshige-provinces'])],
+    ['Art & story', new Set(['mucha-panels', 'beardsley-line', 'dulac-tales', 'rackham-tales', 'aesop-fables', 'bauer-folklore', 'kuniyoshi-heroes', 'yoshitoshi-ghosts', 'yoshitoshi-moon', 'hofamterspiel-1455', 'cloisters-1475'])],
+  ],
+};
+// Years for decks whose name and subtitle do not give one.
+const YEARS = { 'rws-1909': 1909, 'wirth-1889': 1889, 'papus-1909': 1909, 'minchiate-baragioli': 1860, 'cellarius-harmonia': 1660, 'atalanta-fugiens': 1617, 'grand-lenormand': 1845, etteilla: 1850, minchiate: 1850, 'rackham-tales': 1910, 'splendor-solis': 1582 };
+const yearOf = item => YEARS[item.id] || Number(`${item.shortLabel} ${item.subtitle}`.match(/1[4-9]\d\d|20[0-2]\d/)?.[0]) || 9999;
+const oursFirst = item => CHIPS.tarot[0][1].has(item.id) ? 0 : yearOf(item);
+const byYear = list => [...list].sort((a, b) => oursFirst(a) - oursFirst(b));
+const DECK_TABS = ['tarot', 'lenormand', 'fortune', 'oracle'];
+export const CATEGORIES = [['favorites', 'Favorites'], ['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'],
+  ...(SHELVES ? [['lenormand', 'Lenormand'], ['fortune', 'Fortune']] : []), ['oracle', 'Oracle']];
 // How much larger than shelf scale the two showcase pieces stand.
 const SHOWCASE = 1;
-export const categoryOf = item => item.id === 'orrery' ? 'sky' : item.kind !== 'deck' || item.pile ? 'other' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
+export const categoryOf = item => item.id === 'orrery' ? 'sky' : item.kind !== 'deck' || item.pile ? 'other'
+  : SHELVES && LENORMAND.has(item.id) ? 'lenormand' : SHELVES && FORTUNE.has(item.id) ? 'fortune' : SHELVES && item.id === 'minchiate' ? 'tarot'
+  : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
 
 const widthMm = item => (item.kind === 'deck' ? 70 : item.kind === 'ritual' ? item.dimensionsMm.width : 160);
 
@@ -50,7 +72,8 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   };
   const library = category => {
     const list = items.filter(item => categoryOf(item) === category)
-      .sort((a, b) => shelfOrder(a) - shelfOrder(b)); // Objects: candles and coins, then dice boxes, then tile piles
+      .sort((a, b) => shelfOrder(a) - shelfOrder(b) // Objects: candles and coins, then dice boxes, then tile piles
+        || (SHELVES && category !== 'other' ? oursFirst(a) - oursFirst(b) : 0));
     return list.length ? [page(category, category === 'other' ? fit(list, 5, desktop ? 620 : 480) : fit(list))] : [];
   };
   const featured = byId.get(todayId) || null;
@@ -61,7 +84,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const today = page('today', starred.length ? fit(shown) : fit(shown).slice(0, 1));
   today.featured = featured;
   today.label = starred.length ? 'Favorites' : 'Start here';
-  return [...library('sky'), today, ...library('other'), ...library('tarot'), ...library('oracle')];
+  return [...library('sky'), today, ...library('other'), ...library('tarot'), ...library('lenormand'), ...library('fortune'), ...library('oracle')];
 }
 
 // The drawer shows no deck taller than a standard tarot card. A few old decks are far
@@ -350,6 +373,7 @@ export class TableDrawerController {
             <div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'}${item.pile ? ' is-pile' : ''}${item.kind === 'ritual' ? ' is-prop' : ''}" style="--deck-edge:${item.edgeColor || '#6b4524'}"></div>
           </div>
           <div class="drawer-item-title">${item.shortLabel || item.label}</div>
+          ${SHELVES && DECK_TABS.includes(rows.category) && yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? `<div class="drawer-item-year">${yearOf(item)}</div>` : ''}
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
         const tool = tile.querySelector('.cubby-tool');
         tool.appendChild(this._toolFace(item, w, h));
@@ -388,7 +412,7 @@ export class TableDrawerController {
         hint.textContent = 'Tap a deck’s star and your favorites land here.';
         pageEl.appendChild(hint);
       }
-      for (const row of rows) {
+      const addRow = (row, home) => {
         const rowEl = document.createElement('div');
         rowEl.className = 'drawer-row';
         rowEl.dataset.row = row[0].row;
@@ -404,8 +428,10 @@ export class TableDrawerController {
           const tile = makeTile(item);
           rowEl.appendChild(tile);
         }
-        rowHome.appendChild(rowEl);
-      }
+        home.appendChild(rowEl);
+      };
+      if (SHELVES && DECK_TABS.includes(rows.category)) this._shelfFilters(pageEl, rows, addRow);
+      else for (const row of rows) addRow(row, rowHome);
       this.trackEl.appendChild(pageEl);
     }
     // One shelf edge for the whole drawer, at the height Today needs; it stays put while the sections slide.
@@ -422,7 +448,7 @@ export class TableDrawerController {
     }
     // Named tabs stand where the page dots were.
     this.pipsEl = document.createElement('div');
-    this.pipsEl.className = 'drawer-tabs';
+    this.pipsEl.className = SHELVES ? 'drawer-tabs is-scrolling' : 'drawer-tabs';
     this.pipsEl.setAttribute('role', 'group');
     this.pipsEl.setAttribute('aria-label', 'Choose a drawer section');
     for (const [category, name] of CATEGORIES) {
@@ -453,6 +479,56 @@ export class TableDrawerController {
     });
     this._goToPage(this._homeIndex());
     this.setOnTable([...this.onTable]);
+  }
+
+  // Search box and chips above a deck shelf. Searching looks through every deck, whichever tab is open.
+  _shelfFilters(pageEl, rows, addRow) {
+    const own = rows.flat();
+    const all = this.pages.filter(page => DECK_TABS.includes(page.category)).flatMap(page => page.flat());
+    const bar = document.createElement('div');
+    bar.className = 'drawer-filters';
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.className = 'drawer-search';
+    search.placeholder = 'Search all decks';
+    search.setAttribute('aria-label', 'Search all decks');
+    search.addEventListener('keydown', e => e.stopPropagation());
+    const chips = document.createElement('div');
+    chips.className = 'drawer-chips';
+    const home = document.createElement('div');
+    home.className = 'drawer-page-body';
+    const listed = (CHIPS[rows.category] || []).map(([name, ids]) =>
+      // "Historical" is everything that is not one of our own decks.
+      [name, own.filter(item => ids ? ids.has(item.id) : !CHIPS.tarot[0][1].has(item.id))]).filter(([, list]) => list.length);
+    let chosen = null;
+    const show = () => {
+      const words = search.value.trim().toLowerCase();
+      const list = words
+        ? byYear(all.filter(item => `${item.label} ${item.shortLabel} ${item.subtitle}`.toLowerCase().includes(words)))
+        : chosen ? chosen[1] : own;
+      this.cancelPreviewGesture?.();
+      this._dismissPreview();
+      this.facePreview.remove?.();
+      home.innerHTML = '';
+      const most = this.desktopMedia?.matches ? 7 : 5;
+      for (let i = 0; i < list.length; i += most) addRow(list.slice(i, i + most), home);
+      if (!list.length) home.innerHTML = '<p class="drawer-empty">No deck matches that.</p>';
+      for (const button of chips.children) button.setAttribute('aria-pressed', String(!words && button.chip === chosen));
+      this.setOnTable([...this.onTable]);
+    };
+    for (const chip of listed.length ? [null, ...listed] : []) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'drawer-chip';
+      button.textContent = chip ? chip[0] : 'All';
+      button.chip = chip;
+      button.addEventListener('click', () => { chosen = chip; search.value = ''; show(); });
+      chips.appendChild(button);
+    }
+    search.addEventListener('input', show);
+    bar.append(search, chips);
+    pageEl.append(bar, home);
+    show();
   }
 
   _sizeCarousel() {
@@ -533,6 +609,9 @@ export class TableDrawerController {
     const category = this.pages[this.pageIndex].category;
     this.shelfEl.classList.toggle('is-today', category === 'today');
     this.pipEls.forEach(tab => tab.setAttribute('aria-current', tab.tabCategory === category ? 'true' : 'false'));
+    // With the extra shelves the names no longer all fit on a phone: keep the current one in view.
+    const current = this.pipEls.find(tab => tab.tabCategory === category);
+    if (SHELVES && current && this.pipsEl) this.pipsEl.scrollLeft = current.offsetLeft - (this.pipsEl.clientWidth - current.offsetWidth) / 2;
     if (this.navButtons) {
       this.navButtons[0].disabled = this.pageIndex === 0;
       this.navButtons[1].disabled = this.pageIndex === this.pages.length - 1;
@@ -551,7 +630,7 @@ export class TableDrawerController {
     };
     this.drawerEl.addEventListener('pointerdown', e => {
       if (!this.isOpen || e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)
-          || e.target.closest('button, .drawer-bottom-grip')) return;
+          || e.target.closest('button, input, .drawer-bottom-grip')) return;
       globalThis.cancelAnimationFrame?.(coasting);
       const page = this.pageEls[this.pageIndex];
       swipe = { id:e.pointerId, x:e.clientX, y:e.clientY, axis:null, time:performance.now(), page, top: page?.scrollTop || 0,

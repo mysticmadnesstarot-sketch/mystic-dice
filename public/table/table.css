@@ -1463,3 +1463,16 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .drawer-item.cubby[data-deck-id="orrery"] .cubby-tool { position: relative; isolation: isolate; }
 .drawer-item.cubby[data-deck-id="orrery"] .cubby-tool::before { content: ''; position: absolute; z-index: -1; left: -7.12%; top: -5.38%; width: 114.25%; height: 110.77%; background: url(/sky/orrery-slot.webp?v=1) center / 100% 100% no-repeat; pointer-events: none; }
 .drawer-item.cubby[data-deck-id="orrery"].is-out .cubby-tool::before { display: block; }
+
+/* Deck shelves mock-up: search, filter chips, years and a tab row that scrolls. */
+.drawer-bottom-grip .drawer-tabs.is-scrolling { justify-content: safe center; gap: 2px; overflow-x: auto; scrollbar-width: none; max-width: 100vw; }
+.drawer-tabs.is-scrolling::-webkit-scrollbar { display: none; }
+.drawer-tabs.is-scrolling .drawer-tab { flex: 0 0 auto; }
+.drawer-filters { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 2px 0 4px; }
+.drawer-search { width: min(180px, 100%); height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(0,0,0,.35); color: #fff; font: inherit; font-size: 16px; }
+.drawer-search::placeholder { color: rgba(255,255,255,.6); font-size: 13px; }
+.drawer-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.drawer-chip { border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(0,0,0,.25); color: #fff; font: 600 11px/1 inherit; font-family: inherit; padding: 7px 10px; cursor: pointer; }
+.drawer-chip[aria-pressed="true"] { background: #fff; color: #1d120b; }
+.drawer-item-year { font-size: 9.5px; line-height: 1.1; color: rgba(255,255,255,.65); text-align: center; }
+.drawer-item:has(.drawer-item-year) .drawer-item-title { height: auto; }
