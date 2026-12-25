@@ -1512,3 +1512,6 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 @media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
   .is-cards .drawer-page-body .drawer-page-label { width: 100%; max-width: var(--drawer-column, 100%); margin-inline: auto; }
 }
+
+/* Altar mats sit in the drawer as folded squares of cloth. */
+.cubby-tool.is-prop img[src*="/table/mats/"] { object-fit: cover; border-radius: 3px; }

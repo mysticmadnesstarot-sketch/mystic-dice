@@ -1848,6 +1848,30 @@ export class WebGLDeckRenderer {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 
+  // Helpers for things that lie flat on the cloth (render/table-mats.js).
+  flatMatrix(x, y, w, h, rot) {
+    return buildBoxModelMatrix(x, y, 0, 0, 0, rot, w, h, 0.004, this._flatMat || (this._flatMat = new Float32Array(16))) || this._flatMat;
+  }
+  useFlat() {
+    const gl = this.gl;
+    gl.useProgram(this.cardProg);
+    this._bindCardAttributes(this.boxVbo);
+    gl.uniform1f(this.cardLocs.uLinen, 0);
+    gl.uniform1f(this.cardLocs.uUseTex, 1);
+    gl.uniform1f(this.cardLocs.uSpecStrength, 0.03);
+    gl.uniform1f(this.cardLocs.uHighlight, 0);
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  flatShadow(x, y, w, h, rot, opacity) {
+    const gl = this.gl;
+    gl.useProgram(this.shadowProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
+    gl.enableVertexAttribArray(this.shadowLocs.aPos);
+    gl.vertexAttribPointer(this.shadowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.uniformMatrix4fv(this.shadowLocs.uViewProj, false, this.viewProj);
+    this._drawShadowQuad(x, y - 0.02, 0.08, rot, w * 1.03, h * 1.03, opacity);
+  }
+
   _drawShadowQuad(x, y, zHeight, rotZ, scaleX, scaleY, opacity, planeZ = 0.002) {
     const gl = this.gl;
     const hAbovePlane = Math.max(0.01, zHeight - planeZ);
@@ -1948,6 +1972,7 @@ export class WebGLDeckRenderer {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     this.clearedFrame = !!this.clearTable;
     if (this.clearTable) return; // a box in focus: just the cloth behind it
+    if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
     if (this.candle) this.candleProp.drawBody(this.candle);
 
     // No live deck out: still draw the table props (boxes, resting decks) with their shadows

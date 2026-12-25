@@ -1,0 +1,143 @@
+// The working area: an altar mat lying turned as a diamond, and the active spread's own mat squared on top of it.
+// Both lie flat on the cloth and everything else is drawn over them.
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=83';
+
+export const MAT_SIDE = 6.1; // 12 inches at the table's scale
+const CENTER = { x: 0, y: 0.1 };
+// Each altar mat brings a spread mat that sits well on it: ground, line.
+const PAIRS = {
+  moon: ['#39466f', '#e4e8f6'], sun: ['#4a2418', '#f3d59a'], garden: ['#46664f', '#eef0d8'],
+  stars: ['#553667', '#eedcb2'], linen: ['#6d5a45', '#f1e6d0'], none: ['#3a3048', '#ded6ea'],
+};
+const ease = (k) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
+
+/** The spread mat's rectangle in table units: every slot, with room around it. */
+export function spreadMatBox(slots, w = CARD_W, h = CARD_H) {
+  let l = Infinity, r = -Infinity, b = Infinity, t = -Infinity;
+  for (const s of slots) {
+    const c = Math.abs(Math.cos(s.rot || 0)), n = Math.abs(Math.sin(s.rot || 0));
+    const hw = (w * c + h * n) / 2, hh = (w * n + h * c) / 2;
+    l = Math.min(l, s.x - hw); r = Math.max(r, s.x + hw); b = Math.min(b, s.y - hh); t = Math.max(t, s.y + hh);
+  }
+  const pad = 0.42;
+  return { x: (l + r) / 2, y: (b + t) / 2, w: r - l + pad * 2, h: t - b + pad * 2 };
+}
+
+// Fine irregular threads, so the cloth reads as woven without a visible grid.
+function weave(g, w, h) {
+  const n = 160, tile = document.createElement('canvas'); tile.width = tile.height = n;
+  const t = tile.getContext('2d'), rnd = (k) => Math.abs((Math.sin(k * 12.9898) * 43758.5453) % 1);
+  for (let k = 0; k < 900; k++) {
+    t.fillStyle = `rgba(${k % 2 ? '255,255,255' : '0,0,0'},${(0.03 + rnd(k) * 0.05).toFixed(3)})`;
+    const x = rnd(k + 1000) * n, y = rnd(k + 2000) * n, len = 6 + rnd(k + 3000) * 26;
+    if (k % 4 < 2) t.fillRect(x, y, len, 1); else t.fillRect(x, y, 1, len);
+  }
+  g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, w, h);
+}
+
+export function paintSpreadMat(slots, box, [ground, ink], w = CARD_W, h = CARD_H) {
+  const px = Math.min(150, 1900 / Math.max(box.w, box.h));
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(box.w * px); cv.height = Math.round(box.h * px);
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height, u = px / 100;
+  const round = (x, y, ww, hh, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, ww, hh, r) : g.rect(x, y, ww, hh); };
+  round(3, 3, W - 6, H - 6, 10 * u); g.fillStyle = ground; g.fill();
+  g.save(); g.clip(); weave(g, W, H); g.restore();
+  g.strokeStyle = ink; g.fillStyle = ink;
+  g.globalAlpha = 0.55; g.lineWidth = 1.6 * u; g.setLineDash([7 * u, 5 * u]); round(9 * u, 9 * u, W - 18 * u, H - 18 * u, 7 * u); g.stroke(); g.setLineDash([]);
+  g.globalAlpha = 0.95; g.lineWidth = 2.4 * u; round(17 * u, 17 * u, W - 34 * u, H - 34 * u, 5 * u); g.stroke();
+  // A small four-point star in each corner
+  for (const [x, y] of [[29, 29], [W / u - 29, 29], [29, H / u - 29], [W / u - 29, H / u - 29]]) {
+    g.beginPath();
+    for (let i = 0; i < 8; i++) { const r = (i % 2 ? 2.4 : 8) * u, a = i * Math.PI / 4; g.lineTo(x * u + r * Math.sin(a), y * u - r * Math.cos(a)); }
+    g.closePath(); g.fill();
+  }
+  for (const s of slots) {
+    g.save();
+    g.translate((s.x - box.x + box.w / 2) * px, H - (s.y - box.y + box.h / 2) * px); g.rotate(-(s.rot || 0));
+    const cw = w * 1.1 * px, ch = h * 1.07 * px;
+    g.globalAlpha = 0.8; g.lineWidth = 2 * u; round(-cw / 2, -ch / 2, cw, ch, 9 * u); g.stroke();
+    const crossing = Math.abs(Math.sin(s.rot || 0)) > 0.5;
+    if (s.label) {
+      let size = h * px * 0.082; g.font = `600 ${size}px Figtree, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const most = crossing ? cw * 0.86 : cw * 0.84, wide = g.measureText(s.label).width;
+      if (wide > most) { size *= most / wide; g.font = `600 ${size}px Figtree, system-ui, sans-serif`; }
+      g.globalAlpha = 0.95; g.fillText(s.label, 0, (crossing ? 1 : -1) * (ch / 2 - h * px * 0.085));
+    }
+    g.restore();
+  }
+  return cv;
+}
+
+export class TableMats {
+  constructor(renderer) { this.r = renderer; this.tex = new Map(); this.altar = null; this.leaving = null; this.since = 0; this.spread = null; }
+
+  setAltar(id, animate = true) {
+    if (id === this.altar) return;
+    this.leaving = this.altar; this.altar = id; this.since = animate ? performance.now() : 0; this.spread = null;
+  }
+
+  _texture(key, make) {
+    let e = this.tex.get(key);
+    if (e) return e;
+    const gl = this.r.gl;
+    e = { tex: gl.createTexture(), ready: false, at: 0 };
+    this.tex.set(key, e);
+    const load = (source) => {
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, e.tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      const pot = (n) => (n & (n - 1)) === 0, size = source.naturalWidth || source.width, tall = source.naturalHeight || source.height;
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      if (pot(size) && pot(tall)) { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); } else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      e.ready = true; e.at = performance.now();
+    };
+    make(load);
+    return e;
+  }
+
+  _altarTexture(id) {
+    return this._texture('altar:' + id, (load) => { const img = new Image(); img.onload = () => load(img); img.src = `/table/mats/${id}.webp`; });
+  }
+
+  _quad(tex, x, y, w, h, rot, alpha) {
+    const { gl, cardLocs: loc } = this.r;
+    gl.uniform4f(loc.uColor, 1, 1, 1, alpha);
+    gl.uniformMatrix4fv(loc.uModel, false, this.r.flatMatrix(x, y, w, h, rot));
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.drawArrays(gl.TRIANGLES, this.r.boxLidOffset, this.r.boxLidCount);
+  }
+
+  /** Called right after the cloth is drawn, with the card program still bound. */
+  draw(slots) {
+    const r = this.r, gl = r.gl, now = performance.now(), still = r.sim?.reducedMotion;
+    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length)) return;
+    const k = still ? 1 : ease((now - this.since) / 380);
+    if (k >= 1) this.leaving = null;
+    const list = [];
+    const next = this.altar && this._altarTexture(this.altar);
+    if (this.leaving) { const old = this._altarTexture(this.leaving); if (old.ready) list.push([old.tex, CENTER.x, CENTER.y, MAT_SIDE, MAT_SIDE, -Math.PI / 4, next && !next.ready ? 1 : 1 - k]); }
+    if (next?.ready) { const s = MAT_SIDE * (0.94 + 0.06 * k); list.push([next.tex, CENTER.x, CENTER.y, s, s, -Math.PI / 4, Math.min(k, still ? 1 : ease((now - next.at) / 380))]); }
+    if (slots?.length) {
+      const w = r.sim.cardW || CARD_W, h = r.sim.cardH || CARD_H;
+      const key = `spread:${this.altar || 'none'}:${w.toFixed(2)}x${h.toFixed(2)}:${slots.map((s) => [s.x, s.y, s.rot || 0, s.label].join()).join('|')}`;
+      if (this.spread?.key !== key) {
+        const fresh = this.spread?.slots !== slots.length;
+        if (this.spread) { const old = this.tex.get(this.spread.key); if (old) gl.deleteTexture(old.tex); this.tex.delete(this.spread.key); }
+        this.spread = { key, slots: slots.length, box: spreadMatBox(slots, w, h), at: fresh ? now : 0 };
+      }
+      const { box, at } = this.spread, e = this._texture(key, (load) => load(paintSpreadMat(slots, box, PAIRS[this.altar || 'none'] || PAIRS.none, w, h)));
+      const open = still ? 1 : ease((now - at) / 420); // it unrolls from the top edge
+      list.push([e.tex, box.x, box.y + box.h * (1 - open) / 2, box.w, box.h * open, 0, 1, true]);
+    } else this.spread = null;
+    if (!list.length) return;
+    gl.disable(gl.DEPTH_TEST);
+    for (const [tex, x, y, w, h, rot, alpha, lifted] of list) {
+      r.flatShadow(x, y, w, h, rot, (lifted ? 0.4 : 0.34) * alpha);
+      r.useFlat();
+      this._quad(tex, x, y, w, h, rot, alpha);
+    }
+    gl.uniform4f(r.cardLocs.uColor, 1, 1, 1, 1);
+    gl.enable(gl.DEPTH_TEST);
+  }
+}

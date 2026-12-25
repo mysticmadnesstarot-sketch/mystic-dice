@@ -6,20 +6,21 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=62';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=83';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=62';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=98';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=99';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=35';
-import { TableDrawerController } from '../table/drawer.js?v=236';
+import { TableDrawerController } from '../table/drawer.js?v=237';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=45';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=46';
-import { TABLE_TOOLS } from '../table/tools.js?v=200';
+import { TABLE_TOOLS } from '../table/tools.js?v=201';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=2';
+import { TableMats } from './render/table-mats.js?v=2';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=200';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=201';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2098,7 +2099,7 @@ async function initTarotCards() {
     }
     syncResting();
     renderer.setProps(ONE_TOOL ? [] : tableTools.filter((t) => !parked.has(t.id)).map(propFor));
-    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? [candleToolId()] : []), ...(coinsApi?.state ? ['iching-coins'] : []), ...(window.__MM_ORRERY__?.state ? ['orrery'] : [])]);
+    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? [candleToolId()] : []), ...(coinsApi?.state ? ['iching-coins'] : []), ...(window.__MM_ORRERY__?.state ? ['orrery'] : []), ...(altarMat ? ['mat-' + altarMat] : [])]);
     // Header button names the tool in use
     const label = document.getElementById('drawer-handle-label');
     if (label) {
@@ -2230,7 +2231,19 @@ async function initTarotCards() {
     const spot = findOpenTableSpot(id, occupied(), area, sim.tableSurface);
     return clampToCloth(id, spot.x, spot.y);
   }
+  // One altar mat is always somewhere: on the table, or in its own place in the drawer. The Moon mat is out to begin with.
+  const MAT_KEY = 'mm_altar_mat';
+  var altarMat = null; // var: the drawer can ask what is out before this line runs
+  renderer.mats = new TableMats(renderer);
+  function setAltarMat(id, animate = true) {
+    altarMat = getToolById('mat-' + id)?.mat || null;
+    renderer.mats.setAltar(altarMat, animate);
+    try { window.localStorage.setItem(MAT_KEY, altarMat || 'none'); } catch (_) {}
+  }
+  try { setAltarMat(window.localStorage.getItem(MAT_KEY) || 'moon', false); } catch (_) { setAltarMat('moon', false); }
+
   function isOut(id) {
+    if (getToolById(id)?.mat) return getToolById(id).mat === altarMat;
     if (id === 'intention-candle' || id === 'candle-clarity') return Boolean(candleApi?.state) && candleToolId() === id;
     if (id === 'iching-coins') return Boolean(coinsApi?.state);
     if (id === 'orrery') return Boolean(window.__MM_ORRERY__?.state);
@@ -2332,6 +2345,13 @@ async function initTarotCards() {
   });
   window.addEventListener('mm:tools', () => syncProps());
   function placeTool(id, opts) {
+    // An altar mat takes the place of the one that is out. The drawer stays open, so several can be tried.
+    if (getToolById(id)?.mat) {
+      setAltarMat(getToolById(id).mat);
+      audio.playWoodSet(false);
+      syncProps();
+      return;
+    }
     // Rituals open in their own room; nothing is set down on the table.
     if (getToolById(id)?.kind === 'ritual') {
       recordRecent(id, TABLE_TOOLS);
@@ -2393,6 +2413,12 @@ async function initTarotCards() {
   }
 
   function putAwayTool(id) {
+    if (getToolById(id)?.mat) {
+      setAltarMat(null);
+      audio.playWoodSet(false);
+      syncProps();
+      return;
+    }
     if (id === dailyId) finishDaily();
     if (id === 'intention-candle' || id === 'candle-clarity') {
       candleApi?.remove();

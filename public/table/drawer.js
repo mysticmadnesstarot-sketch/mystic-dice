@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=200';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=201';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=162';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=47';
@@ -73,7 +73,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
     const rows = [];
     let row = [], used = 0;
     for (const item of list) {
-      if (row.length && (row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
+      if (row.length && (Boolean(item.mat) !== Boolean(row[0].mat) || row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
       row.push(item);
       used += widthMm(item);
     }
@@ -105,7 +105,7 @@ export function shelfSize({ width, height }) {
   return { width: width * k, height: height * k };
 }
 
-const shelfOrder = item => item.kind === 'ritual' ? 0 : item.kind === 'dice-box' ? 1 : 2;
+const shelfOrder = item => item.mat ? -1 : item.kind === 'ritual' ? 0 : item.kind === 'dice-box' ? 1 : 2;
 function ritualSize({ width, height }, most) {
   const k = Math.min(1, most / height);
   return { width: width * k, height: height * k };
