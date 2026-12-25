@@ -772,7 +772,9 @@ export class TableDrawerController {
       fan.appendChild(img);
     }
     fan.addEventListener('click', () => {
-      if (this.isOpen && !this.onTable.has(item.id)) this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
+      if (!this.isOpen) return;
+      if (this.onTable.has(item.id)) return this.close(); // already out: just show the table
+      this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
     });
     const name = document.createElement('div');
     name.className = 'drawer-featured-name';

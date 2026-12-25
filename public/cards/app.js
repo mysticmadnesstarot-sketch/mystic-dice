@@ -11,7 +11,7 @@ import { DeckGestureController } from './input/gesture-controller.js?v=94';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=44';
-import { TableDrawerController } from '../table/drawer.js?v=249';
+import { TableDrawerController } from '../table/drawer.js?v=250';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=54';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=55';
@@ -2465,8 +2465,9 @@ async function initTarotCards() {
         if (isOut(id)) { putAwayTool(id); return; }
         if (placeTool(id, opts && (opts.via === 'drag' || opts.focus) ? opts : null) === false) return false;
         showDrawerTipOnce();
-        // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open.
-        if (ONE_TOOL && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
+        // One tool at a time: picking closes the drawer. Multi-tool mode keeps it open,
+        // except for the featured deck, which opens in focus on the table.
+        if ((ONE_TOOL || opts?.focus) && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
       },
       // Tapping the orrery's empty cubby goes to it; it is put away by dragging it off the table.
       onPutAwayTool: id => {
