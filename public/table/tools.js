@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=167';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=168';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -744,6 +744,54 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 75, height: 95, depth: 17 },
     thumbUrl: '/cards/decks/bamberg-apocalypse/back-v1.webp',
     edgeColor: '#7c2f2f',
+    shopId: null,
+  },
+  {
+    id: 'infernal-dictionary',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Infernal Dictionary',
+    shortLabel: 'Infernal',
+    subtitle: 'Paris, 1863',
+    dimensionsMm: { width: 70, height: 84, depth: 17 },
+    thumbUrl: '/cards/decks/infernal-dictionary/back-v1.webp',
+    edgeColor: '#5a1f1c',
+    shopId: null,
+  },
+  {
+    id: 'dance-of-death',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Dance of Death',
+    shortLabel: 'Dance of Death',
+    subtitle: 'Holbein, 1538',
+    dimensionsMm: { width: 70, height: 98, depth: 17 },
+    thumbUrl: '/cards/decks/dance-of-death/back-v1.webp',
+    edgeColor: '#2b2622',
+    shopId: null,
+  },
+  {
+    id: 'night-parade',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Night Parade of Yokai',
+    shortLabel: 'Night Parade',
+    subtitle: 'Edo, 1776',
+    dimensionsMm: { width: 70, height: 95, depth: 17 },
+    thumbUrl: '/cards/decks/night-parade/back-v1.webp',
+    edgeColor: '#2b2522',
+    shopId: null,
+  },
+  {
+    id: 'fearsome-creatures',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Fearsome Creatures',
+    shortLabel: 'Fearsome Beasts',
+    subtitle: 'Washington, 1910',
+    dimensionsMm: { width: 80, height: 94, depth: 17 },
+    thumbUrl: '/cards/decks/fearsome-creatures/back-v1.webp',
+    edgeColor: '#3b2f22',
     shopId: null,
   },
   {

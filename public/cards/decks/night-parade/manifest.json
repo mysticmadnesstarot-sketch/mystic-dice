@@ -1,0 +1,1408 @@
+{
+ "schemaVersion": 1,
+ "id": "night-parade",
+ "name": "Night Parade of Yokai",
+ "subtitle": "Edo (Tokyo) · 1776 · 51 cards · 51 cards",
+ "creator": "Toriyama Sekien",
+ "description": "Fifty-one river imps, talking cats, house rattlers and wandering ghosts from a famous printed book of 1776.",
+ "cardCount": 51,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 95,
+  "thickness": 0.5
+ },
+ "edgeColor": "#2b2522",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Toriyama Sekien, woodblock illustrations for Gazu Hyakki Yagyo, 1776. Public domain, via Wikimedia Commons. Scan shadows evened out, gray and white scans brought to one paper tone, page edges trimmed, and a plain ink border drawn around each picture.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Toriyama Sekien · Edo, 1776",
+  "history": [
+   "Everyone in old Japan knew the night parade. On certain nights, people said, demons and spirits filled the streets, and sensible folk stayed indoors. In 1776 an Edo artist named Toriyama Sekien put the marchers into a printed book, one creature to a page, each with its name beside it. He was playing at making an encyclopedia, the serious illustrated kind, about things that slip away when you look at them.",
+   "Some of these yokai, the strange beings of Japanese folklore, came to him from old tales and painted scrolls. For others he left a name, a picture and no explanation, and storytellers have been filling in the blanks ever since. The book did well enough that three more followed. This deck keeps the three parts he gave this one: Yin, Yang and Wind.",
+   "The pictures were made for reading by lamplight, so the divination meanings are ours. People who lived with yokai learned what each one wanted: a bow, a bath scrubbed clean, a name remembered, a shout given back. When used for divination, ask which one has turned up at your door, and what good manners would be."
+  ]
+ },
+ "cards": [
+  {
+   "id": "np-01",
+   "name": "Kodama, the Tree Spirit",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/np-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienKodama.jpg",
+   "meaning": {
+    "context": "Sekien writes that a tree a hundred years old has a god in it, and that the god shows itself. An old couple steps out of this pine with broom and rake. Woodcutters blamed bad luck on felling such trees, and many shrines still rope off their eldest ones.",
+    "keywordsUp": [
+     "age",
+     "patience",
+     "presence"
+    ],
+    "keywordsRev": [
+     "haste",
+     "disrespect",
+     "forgetting"
+    ],
+    "upright": "Something old and steady is on your side. Slow down enough to notice it, and ask before you take.",
+    "reversed": "You may be cutting down in a day what took years to grow. Check what lives there first."
+   }
+  },
+  {
+   "id": "np-02",
+   "name": "Tengu, the Mountain Goblin",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/np-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienTengu.jpg",
+   "meaning": {
+    "context": "Before tengu had long red noses they had beaks, and Sekien keeps the hawk. They were said to snatch people away and to train warriors in secret. In Japanese, to \"become a tengu\" still means to get conceited, because the proudest monks were said to turn into them.",
+    "keywordsUp": [
+     "skill",
+     "discipline",
+     "high ground"
+    ],
+    "keywordsRev": [
+     "pride",
+     "showing off",
+     "isolation"
+    ],
+    "upright": "Your ability is real, so put it through hard practice. A tough teacher may be worth climbing to.",
+    "reversed": "Praise has gone to someone's head, possibly yours. Come down and be a beginner at something this week."
+   }
+  },
+  {
+   "id": "np-03",
+   "name": "Yamabiko, the Echo",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/np-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienYamabiko.jpg",
+   "meaning": {
+    "context": "Call across a valley and something calls back. In old Japan that could be a small beast sitting on a far peak, answering word for word. The characters Sekien uses say \"the sound of a deep valley,\" and he gives that sound two paws and a grin.",
+    "keywordsUp": [
+     "reply",
+     "resonance",
+     "tone"
+    ],
+    "keywordsRev": [
+     "mimicry",
+     "empty words",
+     "misheard"
+    ],
+    "upright": "What you send out is on its way back to you. Choose the words you would like to hear.",
+    "reversed": "You may be hearing only your own opinion returned. Find a voice that does not agree with you by habit."
+   }
+  },
+  {
+   "id": "np-04",
+   "name": "Yamauba, the Mountain Crone",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/np-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienYamauba.jpg",
+   "meaning": {
+    "context": "Some tales make her a hag who eats travelers. Others make her the foster mother of Kintaro, the strong boy who wrestled bears. In the old Noh play about her, she carries firewood for tired woodcutters and helps village weavers through the night, and nobody ever sees who did it.",
+    "keywordsUp": [
+     "hidden help",
+     "wildness",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "suspicion",
+     "loneliness",
+     "hunger"
+    ],
+    "upright": "Help may come from someone other people warned you about. Judge by what they do.",
+    "reversed": "You have been carrying everyone's wood unseen. Let one person know you are tired."
+   }
+  },
+  {
+   "id": "np-05",
+   "name": "Yamawaro, the Mountain Child",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/np-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienYamawarawa.jpg",
+   "meaning": {
+    "context": "On Kyushu, woodcutters could hire a yamawaro to haul logs for rice balls. The rules were strict: pay exactly what you promised, and only after the work was done. In some villages these were river kappa who had moved up to the mountains for the winter.",
+    "keywordsUp": [
+     "fair pay",
+     "teamwork",
+     "seasons"
+    ],
+    "keywordsRev": [
+     "broken deals",
+     "shortcuts",
+     "resentment"
+    ],
+    "upright": "A plain bargain, honestly kept, gets heavy things moved. Say the terms out loud before anyone lifts.",
+    "reversed": "Someone feels shorted, or was paid before the job was done. Settle it now, while it is still small."
+   }
+  },
+  {
+   "id": "np-06",
+   "name": "Inugami, the Dog Spirit",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/np-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienInugami.jpg",
+   "meaning": {
+    "context": "In western Japan, above all on Shikoku, a run of luck or illness might be blamed on a family's inugami, a dog spirit said to pass down the household line. The rumor alone could spoil a marriage. Sekien dresses his dog as a courtier, teaching a pale child called Shirachigo.",
+    "keywordsUp": [
+     "loyalty",
+     "inheritance",
+     "manners"
+    ],
+    "keywordsRev": [
+     "rumor",
+     "blame",
+     "prejudice"
+    ],
+    "upright": "You inherited something powerful. You get to choose how it is trained and what it serves.",
+    "reversed": "A story is being told about someone that they cannot easily disprove. Do not pass it on."
+   }
+  },
+  {
+   "id": "np-07",
+   "name": "Nekomata, the Forked-Tail Cat",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/np-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienNekomata.jpg",
+   "meaning": {
+    "context": "Cats that lived long enough were said to split their tails, stand up and talk. A priest in a fourteenth-century essay had heard all about them. Walking home one night, something leapt on him, and he fell in a stream screaming \"Nekomata!\" It was his own dog, pleased to see him.",
+    "keywordsUp": [
+     "wit",
+     "independence",
+     "second life"
+    ],
+    "keywordsRev": [
+     "jumpiness",
+     "gossip",
+     "false alarm"
+    ],
+    "upright": "Age has given you a new trick. Stand up on your hind legs and try it.",
+    "reversed": "Look again at what scared you. It may be something that loves you, running up in the dark."
+   }
+  },
+  {
+   "id": "np-08",
+   "name": "Kappa, the River Child",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/np-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kappa_jap_myth.jpg",
+   "meaning": {
+    "context": "A kappa is strong enough to drag a horse into a river, but its power sits in a dish of water on its head, and it is very polite. Bow, and it bows back and spills. People also bought peace with its favorite food, cucumbers, so cucumber sushi is called kappamaki.",
+    "keywordsUp": [
+     "courtesy",
+     "cleverness",
+     "respect"
+    ],
+    "keywordsRev": [
+     "undertow",
+     "trickery",
+     "carelessness"
+    ],
+    "upright": "Good manners will do here what force cannot. Bow first and see what happens.",
+    "reversed": "The water is deeper than it looks. Know where the edge is before you play near it."
+   }
+  },
+  {
+   "id": "np-09",
+   "name": "Kawauso, the River Otter",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/np-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienKawauso.jpg",
+   "meaning": {
+    "context": "Otters were said to put on a straw hat and a borrowed shape, then stop you on the road and answer your questions slightly wrong. It was a good joke to share with a neighbor. Japan's river otter was last reliably seen in 1979 and was declared extinct in 2012.",
+    "keywordsUp": [
+     "play",
+     "disguise",
+     "small mischief"
+    ],
+    "keywordsRev": [
+     "half-answers",
+     "being fooled",
+     "loss"
+    ],
+    "upright": "Let the evening be a little silly. A joke shared on a dark road makes it shorter.",
+    "reversed": "An answer you were given does not quite fit. Ask again, and look after what you would miss."
+   }
+  },
+  {
+   "id": "np-10",
+   "name": "Akaname, the Filth Licker",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/np-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienAkaname.jpg",
+   "meaning": {
+    "context": "This one comes at night to lick the scum off the bathtub. It was never very dangerous. Before running water, wooden tubs grew slimy quickly, and a long-tongued guest was a fine reason to scrub. Its name can also be heard as \"red-licker,\" so later artists painted it red.",
+    "keywordsUp": [
+     "upkeep",
+     "honesty",
+     "small chores"
+    ],
+    "keywordsRev": [
+     "neglect",
+     "avoidance",
+     "shame"
+    ],
+    "upright": "Clean one thing properly today. The mood of the whole house changes with it.",
+    "reversed": "What you keep putting off is starting to attract company. No shame, just a brush."
+   }
+  },
+  {
+   "id": "np-11",
+   "name": "Tanuki, the Raccoon Dog",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/np-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienTanuki.jpg",
+   "meaning": {
+    "context": "On autumn nights people heard drumming with no drummer and said the tanuki were slapping their round bellies. At Shojoji, a temple in Kisarazu, the priest is said to have joined the band. Sekien's tanuki stands in the moonlight by a fence, exactly like somebody waiting for a friend.",
+    "keywordsUp": [
+     "good humor",
+     "appetite",
+     "music"
+    ],
+    "keywordsRev": [
+     "laziness",
+     "bluffing",
+     "excess"
+    ],
+    "upright": "Join in. You do not have to play well to be good company.",
+    "reversed": "The act is wearing thin. Drop it before the moon goes in, and be liked as you are."
+   }
+  },
+  {
+   "id": "np-12",
+   "name": "Kamaitachi, the Sickle Weasel",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/np-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienKamaitachi.jpg",
+   "meaning": {
+    "context": "In snow country a sudden wind could leave a clean cut that did not hurt at first. One account from the Hida mountains explains it with three weasels in a whirlwind: the first knocks you down, the second cuts, and the third rubs in medicine and is gone.",
+    "keywordsUp": [
+     "speed",
+     "sharpness",
+     "quick healing"
+    ],
+    "keywordsRev": [
+     "careless words",
+     "stinging",
+     "haste"
+    ],
+    "upright": "It happened fast and it will heal fast. Look for whoever is holding the ointment.",
+    "reversed": "Something you said cut deeper than you felt. Go back and be the third weasel."
+   }
+  },
+  {
+   "id": "np-13",
+   "name": "Amikiri, the Net Cutter",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/np-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienAmikiri.jpg",
+   "meaning": {
+    "context": "No older story of this creature is known. Sekien simply hangs a clawed, segmented thing by a veranda on a summer night, over a dropped fan. Its name means \"net cutter,\" and later writers had it snipping mosquito nets and fishing nets, two things a household could hardly afford to lose.",
+    "keywordsUp": [
+     "opening",
+     "release",
+     "cutting free"
+    ],
+    "keywordsRev": [
+     "sabotage",
+     "small losses",
+     "irritation"
+    ],
+    "upright": "A net that once protected you may now be holding you in. You are allowed to cut it.",
+    "reversed": "Little holes are costing you more than one big one would. Mend them tonight."
+   }
+  },
+  {
+   "id": "np-14",
+   "name": "Kitsunebi, the Fox Fire",
+   "arcana": "oracle",
+   "suit": "yin",
+   "suitName": "Yin",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/np-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienKitsunebi.jpg",
+   "meaning": {
+    "context": "On New Year's Eve the foxes of the Kanto plain were said to gather near the Oji Inari shrine in Edo, each with its own light. Farmers counted and watched the flames to guess the coming harvest. Sekien's foxes carry theirs the older way, with a bone close by.",
+    "keywordsUp": [
+     "signs",
+     "gathering",
+     "guidance"
+    ],
+    "keywordsRev": [
+     "distraction",
+     "false lights",
+     "wandering"
+    ],
+    "upright": "Small lights are showing up together. Watch the pattern before you decide what the year will bring.",
+    "reversed": "A pretty light can lead you off the path. Stop walking and find your own feet."
+   }
+  },
+  {
+   "id": "np-15",
+   "name": "Jorogumo, the Spider Woman",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 1,
+   "shortLabel": "15",
+   "image": "cards/np-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienJorogumo.jpg",
+   "meaning": {
+    "context": "At the Joren Falls in Izu, a woodcutter felt threads being looped around his foot. He quietly moved them to a tree stump, and the stump was pulled into the pool. The jorogumo weaves, waits and looks like a beautiful woman. The one who noticed the thread walked home.",
+    "keywordsUp": [
+     "weaving",
+     "patience",
+     "allure"
+    ],
+    "keywordsRev": [
+     "entanglement",
+     "hidden strings",
+     "traps"
+    ],
+    "upright": "You have more patience and craft than people see. Spin the plan slowly and let it hold.",
+    "reversed": "Notice the first thread, while it is thin. Move it to a stump and keep walking."
+   }
+  },
+  {
+   "id": "np-16",
+   "name": "Ten, the Marten",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 2,
+   "shortLabel": "16",
+   "image": "cards/np-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ten-Japanese-Marten-from-Gazu-Hyakki-Yagyo-by-Sekien.png",
+   "meaning": {
+    "context": "When weasels and martens piled up on one another at night, people said they became a pillar of fire. Wherever the column leaned, a house was expected to burn. In a city of paper and wood like Edo, that was a warning to check every hearth twice.",
+    "keywordsUp": [
+     "teamwork",
+     "energy",
+     "readiness"
+    ],
+    "keywordsRev": [
+     "flare-ups",
+     "crowding",
+     "warning"
+    ],
+    "upright": "Together you can stand taller than any of you alone. Agree on who holds the bottom.",
+    "reversed": "Tempers are stacking up. Cool one of them before the whole pile catches."
+   }
+  },
+  {
+   "id": "np-17",
+   "name": "Sogenbi, the Monk's Flame",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 3,
+   "shortLabel": "17",
+   "image": "cards/np-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienSogenbi.jpg",
+   "meaning": {
+    "context": "Sekien places this fire south of the Saiin, near the temple of Mibu in Kyoto. The story says a monk called Sogen stole from the temple's lamp oil and offerings. Now his face burns in a flame of its own, giving back light for all the light he took.",
+    "keywordsUp": [
+     "amends",
+     "conscience",
+     "repayment"
+    ],
+    "keywordsRev": [
+     "guilt",
+     "pilfering",
+     "excuses"
+    ],
+    "upright": "It is not too late to put back what was taken. Start with a small, exact amount.",
+    "reversed": "Nobody noticed, but you did. That is reason enough to make it right."
+   }
+  },
+  {
+   "id": "np-18",
+   "name": "Tsurubebi, the Well-Bucket Fire",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 4,
+   "shortLabel": "18",
+   "image": "cards/np-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienTsurubebi.jpg",
+   "meaning": {
+    "context": "A tsurube is the bucket that drops down a well on its rope. This fire was said to fall out of a big tree in the same way, bob up, and drop again. Oddly, it never burned the tree, and sometimes a face could be seen looking out of it.",
+    "keywordsUp": [
+     "rhythm",
+     "return",
+     "harmless awe"
+    ],
+    "keywordsRev": [
+     "ups and downs",
+     "startle",
+     "repetition"
+    ],
+    "upright": "Your energy drops and rises, and that is how a bucket gets filled. Trust the next pull.",
+    "reversed": "The same worry keeps falling out of the same tree. It is loud, and it has not burned you yet."
+   }
+  },
+  {
+   "id": "np-19",
+   "name": "Furaribi, the Aimless Flame",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 5,
+   "shortLabel": "19",
+   "image": "cards/np-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienFuraribi.jpg",
+   "meaning": {
+    "context": "Furari means to wander along with nowhere in particular to be. Sekien draws a bird with a dog-like face inside a drifting fire, and tells us nothing more. People understood such lights as the souls of the dead whom nobody was praying for any longer.",
+    "keywordsUp": [
+     "wandering",
+     "freedom",
+     "remembrance"
+    ],
+    "keywordsRev": [
+     "drifting",
+     "no anchor",
+     "forgotten"
+    ],
+    "upright": "A walk with no purpose is allowed. Something may find you that you would never have looked for.",
+    "reversed": "You have drifted for a while now. Say one name you miss, and let it give you a direction."
+   }
+  },
+  {
+   "id": "np-20",
+   "name": "Ubagabi, the Old Woman's Fire",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 6,
+   "shortLabel": "20",
+   "image": "cards/np-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sekien_Ubagabi.jpg",
+   "meaning": {
+    "context": "In Kawachi, people said, a poor old woman stole oil from the lamps of Hiraoka Shrine and became a ball of fire on rainy nights. The storyteller Saikaku knew the cure. Shout \"Oil thief!\" or, in his version, \"Oil can!\" and it vanished, apparently from embarrassment.",
+    "keywordsUp": [
+     "humility",
+     "need",
+     "plain speaking"
+    ],
+    "keywordsRev": [
+     "embarrassment",
+     "desperation",
+     "exposure"
+    ],
+    "upright": "Name the thing out loud and watch it shrink. A little humor will help.",
+    "reversed": "Before you judge a theft, ask how poor the thief was. That includes the times it was you."
+   }
+  },
+  {
+   "id": "np-21",
+   "name": "Kasha, the Corpse Thief",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 7,
+   "shortLabel": "21",
+   "image": "cards/np-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienKasha.jpg",
+   "meaning": {
+    "context": "A sudden storm at a funeral meant the kasha was coming for the coffin. Its name means \"fire cart,\" the cart that hauled sinners to hell, though by Sekien's day it was a monstrous cat. Some villages held an extra funeral first, with a rock in the coffin, to waste its trip.",
+    "keywordsUp": [
+     "protection",
+     "loyalty",
+     "foresight"
+    ],
+    "keywordsRev": [
+     "storm",
+     "grasping",
+     "old debts"
+    ],
+    "upright": "Stand guard over someone who can't defend themselves. Being ready is a kind of love.",
+    "reversed": "Trouble likes to arrive when you are already sad. Let a friend hold the door."
+   }
+  },
+  {
+   "id": "np-22",
+   "name": "Yanari, the House Rattlers",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 8,
+   "shortLabel": "22",
+   "image": "cards/np-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienYanari.jpg",
+   "meaning": {
+    "context": "Every wooden house talks at night. Here is who is doing it: a gang of tiny demons, up on the porch and down underneath, shaking the place with sticks and hammers. The word yanari is still used in Japanese for the creaks and groans a house makes in the dark.",
+    "keywordsUp": [
+     "settling",
+     "noise",
+     "liveliness"
+    ],
+    "keywordsRev": [
+     "nerves",
+     "neglected repairs",
+     "sleeplessness"
+    ],
+    "upright": "A house that creaks is a house that is settling. So are you, and it will pass.",
+    "reversed": "One of those noises really is a loose board. Get up in daylight and look."
+   }
+  },
+  {
+   "id": "np-23",
+   "name": "Ubume, the Mother in the Rain",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 9,
+   "shortLabel": "23",
+   "image": "cards/np-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Toriyama_Ubume.jpg",
+   "meaning": {
+    "context": "She died in childbirth and walks in the rain, asking strangers to hold her baby. Kyoto tells of a ghost mother who came each night to buy sweets for the child born in her grave. The baby was found alive, and a Kyoto shop still sells the candy.",
+    "keywordsUp": [
+     "devotion",
+     "care",
+     "being trusted"
+    ],
+    "keywordsRev": [
+     "grief",
+     "exhaustion",
+     "unheard need"
+    ],
+    "upright": "Someone is handing you what matters most to them. Hold it for a minute, even if it is heavy.",
+    "reversed": "A tired caretaker needs rest, and may not ask twice. If it is you, ask once more."
+   }
+  },
+  {
+   "id": "np-24",
+   "name": "Umizato, the Blind Man of the Sea",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 10,
+   "shortLabel": "24",
+   "image": "cards/np-24.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienUmizato.jpg",
+   "meaning": {
+    "context": "Zato was a rank in the guild of blind musicians, who traveled Japan singing old war tales to the lute. Sekien stands one on the open sea, lute on his back, tapping the waves with his cane. No legend explains him. Perhaps he is simply on tour.",
+    "keywordsUp": [
+     "trust",
+     "inner sense",
+     "artistry"
+    ],
+    "keywordsRev": [
+     "uncertain ground",
+     "solitude",
+     "bravado"
+    ],
+    "upright": "You can cross this without seeing the far shore. Tap ahead and take the next step.",
+    "reversed": "Nobody is meant to walk on water all the time. Accept the boat that is right beside you."
+   }
+  },
+  {
+   "id": "np-25",
+   "name": "Noderabo, the Monk of the Lost Temple",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 11,
+   "shortLabel": "25",
+   "image": "cards/np-25.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienNoderabo.jpg",
+   "meaning": {
+    "context": "A ragged figure stands by a great bell with ivy growing over it. Sekien wrote only a name: the monk of the temple in the fields. When a temple lost its patrons, the bell that had told a village the time went silent. Somebody, it seems, stayed with it.",
+    "keywordsUp": [
+     "faithfulness",
+     "memory",
+     "quiet duty"
+    ],
+    "keywordsRev": [
+     "abandonment",
+     "clinging",
+     "silence"
+    ],
+    "upright": "You kept faith with something others left. Ring it once and see who still comes.",
+    "reversed": "The post you are guarding may have closed. You can honor it and still go home."
+   }
+  },
+  {
+   "id": "np-26",
+   "name": "Takaonna, the Tall Woman",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 12,
+   "shortLabel": "26",
+   "image": "cards/np-26.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienTakajo.jpg",
+   "meaning": {
+    "context": "Her body stretches until she can look straight in at an upstairs window. No old story comes with her. The upper floors of pleasure houses were a favorite subject for the artists and poets of Sekien's Edo, and many readers think he was teasing someone who peeps at them.",
+    "keywordsUp": [
+     "reach",
+     "curiosity",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "envy",
+     "prying",
+     "overstretching"
+    ],
+    "upright": "Stretch. There is something worth seeing one floor above where you normally look.",
+    "reversed": "Watching other people's windows is making you miserable. Come back down to your own height."
+   }
+  },
+  {
+   "id": "np-27",
+   "name": "Tenome, the Hand-Eyes",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 13,
+   "shortLabel": "27",
+   "image": "cards/np-27.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienTenome.jpg",
+   "meaning": {
+    "context": "A blind man walks through the pampas grass with an eye open in each palm. A ghost story printed a century before Sekien told of such an old man meeting a youth out on a dare by the Kyoto riverbank. He learned to see with what he had.",
+    "keywordsUp": [
+     "touch",
+     "adaptation",
+     "hands-on knowing"
+    ],
+    "keywordsRev": [
+     "groping",
+     "suspicion",
+     "dares"
+    ],
+    "upright": "Your hands understand this better than your head does. Pick the thing up and work it.",
+    "reversed": "Somebody dared you, and that is the only reason you are out here. You can go home."
+   }
+  },
+  {
+   "id": "np-28",
+   "name": "Tesso, the Iron Rat",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 14,
+   "shortLabel": "28",
+   "image": "cards/np-28.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienTesso.jpg",
+   "meaning": {
+    "context": "Sekien notes that everyone knows how the priest Raigo's spirit turned into rats. What drove him was a rivalry between two great Buddhist temples, Mii-dera and Enryaku-ji, over who could ordain monks. In the tale the rats go straight for the enemy's library, so scholars felt it most.",
+    "keywordsUp": [
+     "determination",
+     "grievance",
+     "small teeth"
+    ],
+    "keywordsRev": [
+     "spite",
+     "gnawing",
+     "wasted learning"
+    ],
+    "upright": "Small steady bites get through very large obstacles. Aim them at what is actually in your way.",
+    "reversed": "A justified complaint has started eating the good books too. Stop and save some pages."
+   }
+  },
+  {
+   "id": "np-29",
+   "name": "Kurozuka, the Hag of Adachi Moor",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 15,
+   "shortLabel": "29",
+   "image": "cards/np-29.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienKurozuka.jpg",
+   "meaning": {
+    "context": "A wandering monk asks an old woman for shelter. She agrees, goes out for firewood and begs him not to look in the back room. He looks. Sekien points out that a Heian poem already joked about demons living at Adachigahara, and a grave there is still shown as hers.",
+    "keywordsUp": [
+     "boundaries",
+     "hospitality",
+     "candor"
+    ],
+    "keywordsRev": [
+     "broken trust",
+     "secrets",
+     "snooping"
+    ],
+    "upright": "Tell a guest honestly which door stays closed. That is a boundary, and a fair one.",
+    "reversed": "You looked, and now you know. Decide what you will do about it before you start running."
+   }
+  },
+  {
+   "id": "np-30",
+   "name": "Rokurokubi, the Long-Necked Woman",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 16,
+   "shortLabel": "30",
+   "image": "cards/np-30.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienRokurokubi.jpg",
+   "meaning": {
+    "context": "By day she is an ordinary woman. At night, while she sleeps, her neck slides out and her head goes roaming over the screen. In many tales she has no idea. Sekien labels her with characters for the \"flying heads\" of old Chinese books, whose heads came right off.",
+    "keywordsUp": [
+     "dreams",
+     "wandering mind",
+     "two lives"
+    ],
+    "keywordsRev": [
+     "restlessness",
+     "sleepwalking",
+     "unawareness"
+    ],
+    "upright": "Let your mind wander tonight and write down what it saw. It has been going places without you.",
+    "reversed": "Part of you is out late every night, and you wake up tired. Call your head home earlier."
+   }
+  },
+  {
+   "id": "np-31",
+   "name": "Sakabashira, the Upside-Down Pillar",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 17,
+   "shortLabel": "31",
+   "image": "cards/np-31.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sakabashira.jpg",
+   "meaning": {
+    "context": "Set a post with its root end up and, carpenters warned, the house would groan and its luck would fail. Yet at Nikko's Toshogu shrine one pillar on the great gate has its pattern upside down on purpose. A finished thing can only decline, so they left it unfinished.",
+    "keywordsUp": [
+     "imperfection",
+     "humility",
+     "foundations"
+    ],
+    "keywordsRev": [
+     "wrong way up",
+     "perfectionism",
+     "creaking"
+    ],
+    "upright": "Leave one thing deliberately undone. It keeps the door open for more good to come.",
+    "reversed": "Something at the base was put in backwards. Fixing it now is a nuisance, and later it is a rebuild."
+   }
+  },
+  {
+   "id": "np-32",
+   "name": "Makuragaeshi, the Pillow Turner",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 18,
+   "shortLabel": "32",
+   "image": "cards/np-32.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienMakuragaeshi.jpg",
+   "meaning": {
+    "context": "You go to sleep facing one way and wake up facing the other. Someone moved the pillow. It was no small prank, since a sleeper's soul was thought to travel in dreams, with the pillow as its way back. A little guardian demon hovers here, busy at it.",
+    "keywordsUp": [
+     "dreams",
+     "change of view",
+     "waking"
+    ],
+    "keywordsRev": [
+     "disorientation",
+     "disturbed rest",
+     "upheaval"
+    ],
+    "upright": "Turn around and look at it from the foot of the bed. The answer may be plain from there.",
+    "reversed": "You have lost your bearings, and rest is the first step to finding them. Put the pillow back."
+   }
+  },
+  {
+   "id": "np-33",
+   "name": "Yuki-onna, the Snow Woman",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 19,
+   "shortLabel": "33",
+   "image": "cards/np-33.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienYukionna.jpg",
+   "meaning": {
+    "context": "In one northern story a couple takes in a lovely stranger on a freezing night and, wanting to be kind, insist that she have a hot bath. She does not want one. When they look in, there is nothing left but water and a few thin icicles.",
+    "keywordsUp": [
+     "stillness",
+     "beauty",
+     "mystery"
+    ],
+    "keywordsRev": [
+     "coldness",
+     "misplaced kindness",
+     "distance"
+    ],
+    "upright": "Let the quiet be quiet. Some things are beautiful because they keep their own temperature.",
+    "reversed": "Your help is melting someone. Ask what they need before you warm the water."
+   }
+  },
+  {
+   "id": "np-34",
+   "name": "Ikiryo, the Living Ghost",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 20,
+   "shortLabel": "34",
+   "image": "cards/np-34.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienIkiryo.jpg",
+   "meaning": {
+    "context": "You did not have to be dead to haunt somebody. In The Tale of Genji, Lady Rokujo's jealousy leaves her body while she sleeps and sickens a rival. She only learns of it when she smells the exorcist's incense, poppy seed, in her own hair, and she is horrified.",
+    "keywordsUp": [
+     "strong feeling",
+     "influence",
+     "self-knowledge"
+    ],
+    "keywordsRev": [
+     "jealousy",
+     "resentment",
+     "leaking anger"
+    ],
+    "upright": "Your feelings reach people even when you say nothing. Send something kind across the room.",
+    "reversed": "Part of you is still in that argument. Call yourself back, wash your hair and sleep."
+   }
+  },
+  {
+   "id": "np-35",
+   "name": "Shiryo, the Spirit of the Dead",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 21,
+   "shortLabel": "35",
+   "image": "cards/np-35.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienShiryo.jpg",
+   "meaning": {
+    "context": "Edo readers sorted their ghosts: one kind came from the living, and shiryo came from the dead. This one creeps to the edge of a mosquito net, near the sutra box. In some northern villages, people told of hearing a dying neighbor arrive at the temple hours ahead of the news.",
+    "keywordsUp": [
+     "farewell",
+     "unfinished talk",
+     "closeness"
+    ],
+    "keywordsRev": [
+     "haunting",
+     "dread",
+     "avoidance"
+    ],
+    "upright": "Somebody you miss feels near. Say what you would have said, in ordinary words.",
+    "reversed": "You have been pretending not to notice this sadness. Lift the net and sit with it a while."
+   }
+  },
+  {
+   "id": "np-36",
+   "name": "Yurei, the Ghost",
+   "arcana": "oracle",
+   "suit": "yang",
+   "suitName": "Yang",
+   "rank": 22,
+   "shortLabel": "36",
+   "image": "cards/np-36.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienYurei.jpg",
+   "meaning": {
+    "context": "The white robe and the pointed cloth on her brow were how families dressed the dead for the journey. A yurei is someone still dressed to leave who has not gone. What people offered her was a proper farewell: her name, a prayer, incense, and a meal every summer at Obon.",
+    "keywordsUp": [
+     "remembrance",
+     "unfinished business",
+     "welcome"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "regret",
+     "lingering"
+    ],
+    "upright": "Set a place for someone who is gone. Remembering is allowed to be ordinary and warm.",
+    "reversed": "What is keeping this here? Finish the small thing, and let both of you travel on."
+   }
+  },
+  {
+   "id": "np-37",
+   "name": "Mikoshi, the Looming Monk",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 1,
+   "shortLabel": "37",
+   "image": "cards/np-37.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienMikoshi.jpg",
+   "meaning": {
+    "context": "You meet a monk at the top of a slope at night. You look up, and he grows. You look further up, and he grows again. The cure was to look down instead, or to call out \"I've seen past you!\" Then the giant shrank away to nothing.",
+    "keywordsUp": [
+     "perspective",
+     "nerve",
+     "plain sight"
+    ],
+    "keywordsRev": [
+     "intimidation",
+     "dread",
+     "escalation"
+    ],
+    "upright": "Fear grows when you keep looking up at it. Bring your eyes back to the road at your feet.",
+    "reversed": "You are feeding it with attention. Say \"I've seen past you,\" and mean it."
+   }
+  },
+  {
+   "id": "np-38",
+   "name": "Shokera, the Skylight Watcher",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 2,
+   "shortLabel": "38",
+   "image": "cards/np-38.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienShoukera.jpg",
+   "meaning": {
+    "context": "Every sixty days came Koshin night, when three worms in the body were said to climb to heaven and report your sins as you slept. So people sat up together, eating and talking until morning. Sekien's shokera peers through the skylight, seemingly to check who has nodded off.",
+    "keywordsUp": [
+     "vigil",
+     "company",
+     "accountability"
+    ],
+    "keywordsRev": [
+     "surveillance",
+     "guilt",
+     "exhaustion"
+    ],
+    "upright": "Good company makes a long night short. Stay up with somebody who needs it.",
+    "reversed": "You are being watched mainly by yourself. Nobody else is keeping a list this long."
+   }
+  },
+  {
+   "id": "np-39",
+   "name": "Hyosube, the Hairy River Imp",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 3,
+   "shortLabel": "39",
+   "image": "cards/np-39.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienHyousube.jpg",
+   "meaning": {
+    "context": "This hairy cousin of the kappa belongs to Kyushu. He laughs, and it is unwise to laugh along. He also likes to slip into people's baths and leave them full of hair. Farmers were said to offer him the first eggplants of the year, to keep him off the rest.",
+    "keywordsUp": [
+     "sharing",
+     "laughter",
+     "first fruits"
+    ],
+    "keywordsRev": [
+     "bad guests",
+     "mess",
+     "contagion"
+    ],
+    "upright": "Give the first and best of it away, cheerfully. The rest tends to go better after that.",
+    "reversed": "Not every laugh deserves an answer. Let this one pass and clean the tub."
+   }
+  },
+  {
+   "id": "np-40",
+   "name": "Waira, the One-Clawed Crawler",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 4,
+   "shortLabel": "40",
+   "image": "cards/np-40.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienWaira.jpg",
+   "meaning": {
+    "context": "Old scrolls show it, always from the front, always half hidden, with a single hooked claw on each foreleg. None says what it does. Some scholars suspect a word game: waira and its partner otoroshi sit side by side, and their names sound like old words for \"scary.\"",
+    "keywordsUp": [
+     "caution",
+     "hidden strength",
+     "patience"
+    ],
+    "keywordsRev": [
+     "vague fear",
+     "hiding",
+     "unfinished picture"
+    ],
+    "upright": "You can see half of it. Wait for the rest to come out before you decide what it is.",
+    "reversed": "This worry has a claw and a name but no story. Notice how much of it you filled in."
+   }
+  },
+  {
+   "id": "np-41",
+   "name": "Otoroshi, the Gate Guardian",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 5,
+   "shortLabel": "41",
+   "image": "cards/np-41.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienOtoroshi.jpg",
+   "meaning": {
+    "context": "All hair and bulk, it crouches on top of a shrine gate with a bird in its grip. The older scrolls gave only the name, a dialect way of saying \"frightening.\" Because of where Sekien sat it, people came to say that it drops on anyone who enters without respect.",
+    "keywordsUp": [
+     "reverence",
+     "thresholds",
+     "protection"
+    ],
+    "keywordsRev": [
+     "irreverence",
+     "barging in",
+     "heaviness"
+    ],
+    "upright": "Pause at the gate. A small bow changes how you walk into the room.",
+    "reversed": "You came in too fast, or someone did that to you. Go back out and enter again."
+   }
+  },
+  {
+   "id": "np-42",
+   "name": "Nuribotoke, the Lacquered Buddha",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 6,
+   "shortLabel": "42",
+   "image": "cards/np-42.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienNuribotoke.jpg",
+   "meaning": {
+    "context": "The family altar has been left open, and something dark climbs out of it, pointing at itself. A household's butsudan holds its ancestors' memorial tablets, and it wants daily attention: rice, water, a word, doors closed at night. Many read this one as a reminder to anyone who forgot.",
+    "keywordsUp": [
+     "daily devotion",
+     "family",
+     "tidying"
+    ],
+    "keywordsRev": [
+     "neglect",
+     "reproach",
+     "slipping habits"
+    ],
+    "upright": "Light the candle, change the water, say good morning. The small habit is the whole thing.",
+    "reversed": "Something at home has been waiting for attention. It isn't angry. It is pointing."
+   }
+  },
+  {
+   "id": "np-43",
+   "name": "Nure-onna, the Wet Woman",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 7,
+   "shortLabel": "43",
+   "image": "cards/np-43.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienNureonna.jpg",
+   "meaning": {
+    "context": "On the coast of Iwami a dripping woman asks you to hold her baby. Take it and it turns heavy as stone, sticks to your arms, and the ox demon comes out of the sea. Locals gave good advice: put on gloves first, then drop baby, gloves and all.",
+    "keywordsUp": [
+     "discernment",
+     "careful kindness",
+     "preparation"
+    ],
+    "keywordsRev": [
+     "manipulation",
+     "burden",
+     "stuck fast"
+    ],
+    "upright": "Be kind, and wear gloves. You can help without giving away your hands.",
+    "reversed": "This was light when you took it. You are allowed to slip the gloves off and go."
+   }
+  },
+  {
+   "id": "np-44",
+   "name": "Nurarihyon, the Slippery Old Man",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 8,
+   "shortLabel": "44",
+   "image": "cards/np-44.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienNurarihyon.jpg",
+   "meaning": {
+    "context": "He steps from a palanquin and walks in as though the house were his. The sound of his name suggests something slick that will not be held. The idea that he sips your tea and commands all the other yokai is from the twentieth century. He would have let you believe it.",
+    "keywordsUp": [
+     "poise",
+     "confidence",
+     "elusiveness"
+    ],
+    "keywordsRev": [
+     "freeloading",
+     "evasion",
+     "false authority"
+    ],
+    "upright": "Walk in as if you belong, and you will be surprised how often you do.",
+    "reversed": "Someone is sitting in the good chair with no right to it. Ask politely who invited them."
+   }
+  },
+  {
+   "id": "np-45",
+   "name": "Gagoze, the Demon of Gango-ji",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 9,
+   "shortLabel": "45",
+   "image": "cards/np-45.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienGagoze.jpg",
+   "meaning": {
+    "context": "A demon was killing the bell ringers at Gango-ji, a temple in Nara. A boy of uncommon strength waited for it in the dark, took hold of its hair and hung on until dawn. It tore loose and left the hair behind. Parents went on saying \"gagoze!\" to scare children.",
+    "keywordsUp": [
+     "courage",
+     "holding on",
+     "daybreak"
+    ],
+    "keywordsRev": [
+     "bullying",
+     "old threats",
+     "exhaustion"
+    ],
+    "upright": "Hold on until it gets light. You don't have to defeat it, only to not let go.",
+    "reversed": "A scare from childhood still works on you. Look at it now, at your present size."
+   }
+  },
+  {
+   "id": "np-46",
+   "name": "Ouni, the Hemp-Haired Hag",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 10,
+   "shortLabel": "46",
+   "image": "cards/np-46.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienOuni.jpg",
+   "meaning": {
+    "context": "She looks like a heap of raw hemp, the fiber village women twisted into thread on winter evenings. One tale has a mountain hag walk in on such a gathering, spin a whole basketful at impossible speed and leave. When they ran out after her, she was gone.",
+    "keywordsUp": [
+     "industry",
+     "many hands",
+     "surprise help"
+    ],
+    "keywordsRev": [
+     "overwork",
+     "tangles",
+     "piling up"
+    ],
+    "upright": "A great deal can get done this evening. Accept the odd stranger who sits down to help.",
+    "reversed": "That pile did not appear overnight and will not go overnight. Pull out one thread."
+   }
+  },
+  {
+   "id": "np-47",
+   "name": "Aobozu, the Blue Monk",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 11,
+   "shortLabel": "47",
+   "image": "cards/np-47.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienAobouzu.jpg",
+   "meaning": {
+    "context": "He has one eye and a teahouse behind him, and Sekien leaves it at that. The word ao, blue or green, also means unripe, as with fruit, so the name may be a jab at half-trained priests. In several regions he was the one who caught children still outside at dusk.",
+    "keywordsUp": [
+     "humility",
+     "learning",
+     "curfew"
+    ],
+    "keywordsRev": [
+     "inexperience",
+     "pretending",
+     "staying out late"
+    ],
+    "upright": "You are still green, and green things grow. Ask the question that shows it.",
+    "reversed": "The robe came before the wisdom. Take one seat lower and listen for a while."
+   }
+  },
+  {
+   "id": "np-48",
+   "name": "Akashita, the Red Tongue",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 12,
+   "shortLabel": "48",
+   "image": "cards/np-48.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienAkashita.jpg",
+   "meaning": {
+    "context": "A great hairy face opens its mouth above a sluice gate, the wooden door that lets river water into the rice fields. The old calendar had days called Red Tongue, bad for lawsuits and bargains. People have guessed ever since whether this is their demon, or a comment on fights over water.",
+    "keywordsUp": [
+     "speaking up",
+     "flow",
+     "timing"
+    ],
+    "keywordsRev": [
+     "shouting",
+     "hoarding",
+     "bad timing"
+    ],
+    "upright": "Open the gate and let some through. There is enough if it moves.",
+    "reversed": "Today is a poor day to argue it out. Keep your tongue in, and try again tomorrow."
+   }
+  },
+  {
+   "id": "np-49",
+   "name": "Nuppeppo, the Lump of Flesh",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 13,
+   "shortLabel": "49",
+   "image": "cards/np-49.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienNuppeppo.jpg",
+   "meaning": {
+    "context": "It has no face to speak of, just folds, and it wanders past temples after dark. An old anecdote says a thing like it once turned up in the garden of Sunpu Castle. The guards carried it off to the hills, and a scholar later scolded them: eating it gave enormous strength.",
+    "keywordsUp": [
+     "softness",
+     "acceptance",
+     "odd gifts"
+    ],
+    "keywordsRev": [
+     "shapelessness",
+     "squeamishness",
+     "missed chance"
+    ],
+    "upright": "It is not pretty, and it may be just what you need. Take a second look.",
+    "reversed": "You threw it out because it looked strange. See if it is still at the end of the garden."
+   }
+  },
+  {
+   "id": "np-50",
+   "name": "Ushi-oni, the Ox Demon",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 14,
+   "shortLabel": "50",
+   "image": "cards/np-50.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienUshioni.jpg",
+   "meaning": {
+    "context": "Fishermen along western Japan dreaded it: an ox's head, a taste for people and a beach at night. In Uwajima the same monster is a festival favorite. A huge ushi-oni with a long neck is carried through the summer streets to push its head into doorways and chase out evil.",
+    "keywordsUp": [
+     "protection",
+     "brute strength",
+     "turnaround"
+    ],
+    "keywordsRev": [
+     "rage",
+     "stubbornness",
+     "ambush"
+    ],
+    "upright": "What once frightened you can be put to work at the front door. Give it a job and a parade.",
+    "reversed": "The horns are down. Step out of the way first, and talk about it later."
+   }
+  },
+  {
+   "id": "np-51",
+   "name": "Uwan, the One Who Shouts",
+   "arcana": "oracle",
+   "suit": "wind",
+   "suitName": "Wind",
+   "rank": 15,
+   "shortLabel": "51",
+   "image": "cards/np-51.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:SekienUwan.jpg",
+   "meaning": {
+    "context": "Behind a crumbling wall, a figure with blackened teeth throws up its hands and yells \"Uwan!\" That is all anybody knew. Later tellers added a rule: shout \"Uwan!\" straight back at it or be carried away. Blackened teeth were ordinary then, and fashionable among married women and nobles.",
+    "keywordsUp": [
+     "voice",
+     "boldness",
+     "standing ground"
+    ],
+    "keywordsRev": [
+     "startle",
+     "bluster",
+     "freezing up"
+    ],
+    "upright": "Say it back, just as loud. You will both feel better.",
+    "reversed": "It made a big noise from behind a wall. Wait and see whether anything follows the noise."
+   }
+  }
+ ]
+}

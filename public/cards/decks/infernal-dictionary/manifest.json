@@ -1,0 +1,1678 @@
+{
+ "schemaVersion": 1,
+ "id": "infernal-dictionary",
+ "name": "The Infernal Dictionary",
+ "subtitle": "Paris · 1863 · 61 cards · 61 cards",
+ "creator": "Louis Le Breton and fellow illustrators, for Jacques Collin de Plancy",
+ "description": "The strange, funny demons of an 1863 French dictionary, read as human habits you can notice and handle.",
+ "cardCount": 61,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 84,
+  "thickness": 0.5
+ },
+ "edgeColor": "#5a1f1c",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Illustrations from J. Collin de Plancy, Dictionnaire infernal, sixth edition, Paris, 1863. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Dictionnaire infernal · Paris, 1863",
+  "history": [
+   "Jacques Collin de Plancy first published his Infernal Dictionary in 1818 as a young skeptic amused by superstition. Over the years he became a devout Catholic, and the famous edition of 1863 speaks of demons as real. Its pictures, most of them by Louis Le Breton, kept the sense of humor.",
+   "Many of these “demons” began as something else. Baal, Astarte and Milcom were gods with temples and families who loved them, until rival faiths turned their names into monsters. Others come from magicians’ handbooks, and a few are household sprites. The cards tell you which is which. We left out living Hindu and Buddhist figures the book had filed under demons, because they don’t belong there.",
+   "When used for divination, each one stands for a very human tendency: the grudge, the bluster, the hoarding, the 3 a.m. thinking. The readings are ours, written for this deck. Upright, the figure lends you its better talent. Reversed, it is getting the upper hand. Greet it by name, laugh if you can, and choose what to do next."
+  ]
+ },
+ "cards": [
+  {
+   "id": "di-01",
+   "name": "Bael",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/di-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ba%C3%ABl.png",
+   "meaning": {
+    "context": "Baal simply meant “lord” in the languages of ancient Canaan, and storm gods carried the title proudly for centuries. The grimoires shrank him into Bael, a hoarse king who teaches invisibility. Le Breton added the spider legs himself, a flourish that stuck.",
+    "keywordsUp": [
+     "authority",
+     "presence",
+     "reputation"
+    ],
+    "keywordsRev": [
+     "bluster",
+     "splitting yourself",
+     "hiding"
+    ],
+    "upright": "You have more authority here than you think. Pick one face to wear and speak plainly.",
+    "reversed": "Three heads, three opinions, no decision. Stop performing for every audience and settle on what you mean."
+   }
+  },
+  {
+   "id": "di-02",
+   "name": "Beelzebub",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/di-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0103-89_belzebuth.jpg",
+   "meaning": {
+    "context": "Baal-Zebub, “Lord of the Flies,” was the god of Ekron, a Philistine city, and an Israelite king once sent to him for medical advice. Many scholars think the name was a rude pun on Baal-Zebul, “Lord Prince.” The insult outlived the god’s temple.",
+    "keywordsUp": [
+     "irritation",
+     "persistence",
+     "small things"
+    ],
+    "keywordsRev": [
+     "nagging",
+     "gossip",
+     "swarming"
+    ],
+    "upright": "Something small keeps buzzing. Open the window and deal with it before it brings its friends.",
+    "reversed": "You may be feeding what bothers you. Clear away the crumbs: the grudge, the feed, the retelling."
+   }
+  },
+  {
+   "id": "di-03",
+   "name": "Astaroth",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/di-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Astaroth_(DI).png",
+   "meaning": {
+    "context": "Before he was a duke of Hell he was a goddess. Astarte was loved in Phoenician ports from Lebanon to Spain as a power of love and war. Hebrew scribes wrote her as Ashtoreth, medieval magicians read a plural as a name, and she changed sex on the way.",
+    "keywordsUp": [
+     "cleverness",
+     "reinvention",
+     "knowledge"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "bad breath",
+     "excuses"
+    ],
+    "upright": "Someone once wrote you down wrong. You are allowed to correct the record.",
+    "reversed": "Clever reasons are still excuses. Magicians were told to hold a silver ring to the nose near him; notice what smells off."
+   }
+  },
+  {
+   "id": "di-04",
+   "name": "Moloch",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/di-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0486_moloch.jpg",
+   "meaning": {
+    "context": "The Bible condemns offerings to Molech, and the Dictionary draws him as a crowned calf in ermine. Scholars still argue over the word. Stones from Carthage suggest that “molk” may have named a kind of sacrifice first, so a demon king may have begun as a ritual term.",
+    "keywordsUp": [
+     "cost",
+     "priorities",
+     "protection"
+    ],
+    "keywordsRev": [
+     "overwork",
+     "false bargains",
+     "sacrifice"
+    ],
+    "upright": "Ask what this ambition eats. Keep the people you love off the menu.",
+    "reversed": "A demand has started to sound like a law. It isn’t one, and you may refuse it."
+   }
+  },
+  {
+   "id": "di-05",
+   "name": "Melchom",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/di-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0469_melchom.jpg",
+   "meaning": {
+    "context": "Milcom was the national god of the Ammonites, whose capital lies under modern Amman, Jordan. Solomon is said to have built him a shrine. Hell gave him an office job: in the Dictionary he is paymaster, keeping the purse for its civil servants.",
+    "keywordsUp": [
+     "payment",
+     "fairness",
+     "bookkeeping"
+    ],
+    "keywordsRev": [
+     "pettiness",
+     "debt",
+     "tallying"
+    ],
+    "upright": "Settle the account, whether it is money, thanks or an overdue reply.",
+    "reversed": "Keeping score is wearing you out. Decide which debts are real and let the rest go unpaid."
+   }
+  },
+  {
+   "id": "di-06",
+   "name": "Adramelech",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/di-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Adramelech_(DI).png",
+   "meaning": {
+    "context": "The settlers of Sepharvaim brought a god named Adrammelech into Samaria, says the Second Book of Kings, and little else is known of him. The Dictionary made him Hell’s chancellor and keeper of the Devil’s wardrobe. The peacock tail seems to come with the job.",
+    "keywordsUp": [
+     "style",
+     "pride",
+     "display"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "costume",
+     "comparison"
+    ],
+    "upright": "Dress for it. A little splendor can be good manners toward your own life.",
+    "reversed": "Check who the outfit is for. Admiration makes a poor substitute for being known."
+   }
+  },
+  {
+   "id": "di-07",
+   "name": "Belphegor",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/di-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0103-89_belphegor.jpg",
+   "meaning": {
+    "context": "Baal-Peor was worshiped on a Moabite mountain. Rabbis later joked that his rites took place on the toilet, which explains the seat. Machiavelli sent the demon to earth to find out whether marriage was as bad as husbands claimed; he ran back to Hell from his wife.",
+    "keywordsUp": [
+     "patience",
+     "invention",
+     "sitting with it"
+    ],
+    "keywordsRev": [
+     "sloth",
+     "stalling",
+     "shortcuts"
+    ],
+    "upright": "Good ideas do arrive in undignified places. Give this one time and don’t strain.",
+    "reversed": "You have been sitting on this long enough. Get up, wash your hands and begin."
+   }
+  },
+  {
+   "id": "di-08",
+   "name": "Berith",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/di-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0110-94_berith.jpg",
+   "meaning": {
+    "context": "At Shechem, in the hills of Canaan, people kept a temple to Baal-Berith, “Lord of the Covenant.” Centuries on, alchemists were told that a red horseman of nearly the same name could turn metal into gold. The guardian of promises had become a famous liar.",
+    "keywordsUp": [
+     "promises",
+     "contracts",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "fine print",
+     "false gold",
+     "broken word"
+    ],
+    "upright": "Make the promise clear and small enough to keep. Then keep it.",
+    "reversed": "If it glitters this much, read it again. An honest offer survives questions."
+   }
+  },
+  {
+   "id": "di-09",
+   "name": "Behemoth",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/di-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0100-86_behemoth.jpg",
+   "meaning": {
+    "context": "In the Book of Job, God shows off Behemoth with real delight: bones like bronze, a taste for grass, no fear of any river. Many readers have seen a hippopotamus. Le Breton gave him an elephant’s head and a belly to hold with both hands.",
+    "keywordsUp": [
+     "appetite",
+     "comfort",
+     "strength"
+    ],
+    "keywordsRev": [
+     "excess",
+     "heaviness",
+     "numbness"
+    ],
+    "upright": "Enjoy what is on the table. Pleasure, properly tasted, usually knows when to stop.",
+    "reversed": "You’re full, and still reaching. Ask what the hunger is really about."
+   }
+  },
+  {
+   "id": "di-10",
+   "name": "Asmodeus",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/di-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Asmodaeus.png",
+   "meaning": {
+    "context": "His name likely goes back to Aeshma, the spirit of wrath in Zoroastrian Iran. In the Book of Tobit he kills seven bridegrooms, then flees to Egypt because of the smell of burning fish. In Jewish legend he also helps Solomon raise the Temple.",
+    "keywordsUp": [
+     "desire",
+     "heat",
+     "drive"
+    ],
+    "keywordsRev": [
+     "jealousy",
+     "gambling",
+     "temper"
+    ],
+    "upright": "Strong feeling can build a temple if you put it to work. Give yours a job.",
+    "reversed": "Jealousy is choosing your words today. Cool down first; burning fish is optional."
+   }
+  },
+  {
+   "id": "di-11",
+   "name": "Azazel",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/di-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Azazel_(DI).png",
+   "meaning": {
+    "context": "On the Day of Atonement, two goats stood before the Temple’s high priest. One was offered to God. The other, bearing the people’s wrongs, was sent into the wilderness “for Azazel.” The word may name a spirit or a place; from this rite we get “scapegoat.”",
+    "keywordsUp": [
+     "accountability",
+     "release",
+     "honesty"
+    ],
+    "keywordsRev": [
+     "blame",
+     "scapegoating",
+     "avoidance"
+    ],
+    "upright": "Name your share of what went wrong, then let it walk off into the desert.",
+    "reversed": "Someone is carrying a load that isn’t theirs. Check whether you tied it on."
+   }
+  },
+  {
+   "id": "di-12",
+   "name": "Abraxas",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/di-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Abraxas.png",
+   "meaning": {
+    "context": "Early in the second century, Basilides taught in Alexandria about a great power named Abrasax, ruler of 365 heavens. Read as Greek numerals, the letters add up to 365 as well. People wore the name on carved gems for protection long before anyone filed it under demons.",
+    "keywordsUp": [
+     "wholeness",
+     "cycles",
+     "the long year"
+    ],
+    "keywordsRev": [
+     "superstition",
+     "overthinking",
+     "patterns"
+    ],
+    "upright": "Every day of the year belongs to the same year. Hold the good and the hard ones together.",
+    "reversed": "You can make any numbers add up. Look up from the pattern and check the facts."
+   }
+  },
+  {
+   "id": "di-13",
+   "name": "Eurynome",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/di-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0270-254_eurynome_demon.jpg",
+   "meaning": {
+    "context": "A traveler named Pausanias, visiting Delphi, described a painting of Eurynomos: skin blue-black like a meat fly, teeth bared, seated on a vulture’s hide. His guides said he ate the flesh of the dead. No other surviving ancient author seems to know him.",
+    "keywordsUp": [
+     "endings",
+     "honesty",
+     "clearing out"
+    ],
+    "keywordsRev": [
+     "gnawing",
+     "dwelling",
+     "picking at bones"
+    ],
+    "upright": "Something is finished. Take what still nourishes you and leave the bones clean.",
+    "reversed": "You’re chewing on an old story again. There is no meat left on it."
+   }
+  },
+  {
+   "id": "di-14",
+   "name": "Alastor",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/di-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alastor_(Dictionnaire_Infernal).png",
+   "meaning": {
+    "context": "For the Greeks an alastor was a spirit of vengeance that settled on a family and passed its crime from parent to child. Zeus himself bore the title as the one who remembers wrongs. The Dictionary makes him Hell’s executioner, at a brisk run.",
+    "keywordsUp": [
+     "justice",
+     "memory",
+     "consequences"
+    ],
+    "keywordsRev": [
+     "revenge",
+     "inherited grudges",
+     "haste"
+    ],
+    "upright": "You can be the generation that stops this. Tell the truth about it and set it down.",
+    "reversed": "Revenge is in running shoes. Let it get tired before you follow."
+   }
+  },
+  {
+   "id": "di-15",
+   "name": "Arioch",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/di-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Arioch.png",
+   "meaning": {
+    "context": "Genesis has a King Arioch who marches to war beside three others, and Daniel has an Arioch who commands the king’s guard. Milton liked the sound and gave the name to a fallen angel in Paradise Lost. A respectable man’s name was drafted into Hell.",
+    "keywordsUp": [
+     "anger",
+     "power",
+     "a clear target"
+    ],
+    "keywordsRev": [
+     "overkill",
+     "scorched earth",
+     "outbursts"
+    ],
+    "upright": "Your anger has a point. Aim it at the problem and spare the village.",
+    "reversed": "You are breathing fire on people who only brought you the news. Close your mouth and count."
+   }
+  },
+  {
+   "id": "di-16",
+   "name": "Nickar",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/di-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Nickar.png",
+   "meaning": {
+    "context": "Hnikarr is one of the many names Odin gives himself in Old Norse poetry. Northern water spirits have names that sound close, such as the nix and the nøkk, and later writers stirred them together. The result is this cat-faced fellow, making weather for sailors.",
+    "keywordsUp": [
+     "moods",
+     "weather",
+     "depth"
+    ],
+    "keywordsRev": [
+     "storminess",
+     "sulking",
+     "capsizing"
+    ],
+    "upright": "A strong mood is passing through. Reef the sails and let it blow over.",
+    "reversed": "You are making waves so someone will notice the water. Try telling them."
+   }
+  },
+  {
+   "id": "di-17",
+   "name": "Picollus",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/di-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0555_picolus.jpg",
+   "meaning": {
+    "context": "Before their conversion, the Baltic Prussians honored a power of the dead whom chroniclers called Patollo or Pikullos. Simon Grunau, writing in 1529, drew him as a bearded elder, though scholars trust little of Grunau. The ruff and the nose are pure Paris.",
+    "keywordsUp": [
+     "elders",
+     "mourning",
+     "respect"
+    ],
+    "keywordsRev": [
+     "dread",
+     "neglect",
+     "caricature"
+    ],
+    "upright": "Honor someone who came before you. Say the name, cook the dish, tell the story.",
+    "reversed": "You may be laughing at something that deserves a moment’s quiet. Ask what it meant to them."
+   }
+  },
+  {
+   "id": "di-18",
+   "name": "Nybbas",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/di-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Nybbas.png",
+   "meaning": {
+    "context": "Hell keeps an entertainer. The Dictionary gives Nybbas charge of dreams and visions, and little respect for the work. One guess links him to Nibhaz, a god brought to Samaria in the Second Book of Kings, but nobody has proved it. Buffoons rarely keep good records.",
+    "keywordsUp": [
+     "play",
+     "dreams",
+     "showmanship"
+    ],
+    "keywordsRev": [
+     "clowning",
+     "distraction",
+     "empty promises"
+    ],
+    "upright": "Put on the show. A joke can carry something true past a locked door.",
+    "reversed": "You’re being funny so nobody asks. Let one person backstage."
+   }
+  },
+  {
+   "id": "di-19",
+   "name": "Bifrons",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/di-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0114-98_bifrons.jpg",
+   "meaning": {
+    "context": "Romans called Janus “bifrons,” two-faced, and meant it as praise: the god of doorways could see both coming and going. The grimoires kept the epithet, dropped the god, and gave the new demon a night job moving corpses and lighting candles on tombs.",
+    "keywordsUp": [
+     "thresholds",
+     "hindsight",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "two-facedness",
+     "dithering",
+     "mixed messages"
+    ],
+    "upright": "Look back once, look ahead once, then go through the door.",
+    "reversed": "You’ve told two people two different things. Pick the true one before they meet."
+   }
+  },
+  {
+   "id": "di-20",
+   "name": "Cerberus",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/di-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0165-149_cerbere.jpg",
+   "meaning": {
+    "context": "He guarded the gate of the Greek underworld, wagging at the newly dead and biting anyone who tried to leave. Heroes slipped by with honey cakes or music. Demon lists turned him into Naberius, a hoarse marquis who teaches manners and fine speaking.",
+    "keywordsUp": [
+     "loyalty",
+     "boundaries",
+     "courtesy"
+    ],
+    "keywordsRev": [
+     "gatekeeping",
+     "growling",
+     "suspicion"
+    ],
+    "upright": "Guard your door and stay polite about it. A good boundary can wag its tail.",
+    "reversed": "Three heads are barking and nobody has come to rob you. Accept the cake."
+   }
+  },
+  {
+   "id": "di-21",
+   "name": "Mammon",
+   "arcana": "oracle",
+   "suit": "gods",
+   "suitName": "Old Gods and Scripture",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/di-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0455_mammon.jpg",
+   "meaning": {
+    "context": "“Mammon” was an ordinary Aramaic word for wealth. Jesus said that no one can serve both God and mammon, Greek scribes left the word untranslated, and later readers took it for somebody’s name. A bank balance became a demon who sits on his own strongbox.",
+    "keywordsUp": [
+     "money",
+     "saving",
+     "enough"
+    ],
+    "keywordsRev": [
+     "hoarding",
+     "worry",
+     "clutching"
+    ],
+    "upright": "Look at the actual figure. Money frightens people most when it stays a vague shape.",
+    "reversed": "You’re guarding the box so well that you never sit anywhere else. Spend a little on being alive."
+   }
+  },
+  {
+   "id": "di-22",
+   "name": "Abigor",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 1,
+   "shortLabel": "22",
+   "image": "cards/di-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Abigor_(DI).png",
+   "meaning": {
+    "context": "A handsome horseman with a lance and banner, Abigor appears in the grimoires as Eligor or Eligos. He knows how wars go and how officers win their soldiers’ love. Most spirits in these lists are terrible to look at, so the good looks were worth noting.",
+    "keywordsUp": [
+     "strategy",
+     "leadership",
+     "readiness"
+    ],
+    "keywordsRev": [
+     "picking fights",
+     "charm",
+     "swagger"
+    ],
+    "upright": "Think two moves ahead and look after your people. That is most of leadership.",
+    "reversed": "You’ve polished the armor and forgotten the reason. Is there truly a battle here?"
+   }
+  },
+  {
+   "id": "di-23",
+   "name": "Agares",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 2,
+   "shortLabel": "23",
+   "image": "cards/di-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aguar%C3%A8s.png",
+   "meaning": {
+    "context": "An old man rides a crocodile with a hawk on his fist. Magicians called on Agares to bring back runaways, make a standing army bolt, and teach any language in a hurry. He is listed second in the oldest printed roll of these spirits, from 1577.",
+    "keywordsUp": [
+     "learning",
+     "calling back",
+     "slow strength"
+    ],
+    "keywordsRev": [
+     "running off",
+     "restlessness",
+     "scattering"
+    ],
+    "upright": "Turn around and face the thing you ran from. It moves at a crocodile’s pace on land.",
+    "reversed": "Everyone is rushing because someone else is. Stand still long enough to ask why."
+   }
+  },
+  {
+   "id": "di-24",
+   "name": "Amon",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 3,
+   "shortLabel": "24",
+   "image": "cards/di-24.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amon.png",
+   "meaning": {
+    "context": "Egypt’s Amun, “the hidden one,” was king of the gods at Thebes, and this demon may have borrowed his name. The grimoires made him an owl-headed wolf with a serpent for a tail. His kindest talent is patching up quarrels between friends.",
+    "keywordsUp": [
+     "making peace",
+     "insight",
+     "apology"
+    ],
+    "keywordsRev": [
+     "coldness",
+     "old quarrels",
+     "sulking"
+    ],
+    "upright": "Send the message first. A friendship is worth more than winning the last word.",
+    "reversed": "You both remember it differently. Being right won’t warm the room."
+   }
+  },
+  {
+   "id": "di-25",
+   "name": "Alocer",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 4,
+   "shortLabel": "25",
+   "image": "cards/di-25.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Alocer_01.png",
+   "meaning": {
+    "context": "Alocer comes to the magician as a heavy knight with a lion’s face, on a horse to match. For all the armor he is a teacher, offering astronomy and the liberal arts, the seven subjects every medieval student had to climb through.",
+    "keywordsUp": [
+     "study",
+     "discipline",
+     "teaching"
+    ],
+    "keywordsRev": [
+     "intimidation",
+     "showing off",
+     "noise"
+    ],
+    "upright": "Do the plain lesson today. Mastery is mostly turning up with a sharp pencil.",
+    "reversed": "You know plenty; you may be wearing it like armor. Explain it kindly instead."
+   }
+  },
+  {
+   "id": "di-26",
+   "name": "Amduscias",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 5,
+   "shortLabel": "26",
+   "image": "cards/di-26.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Amduscias_(Dictionnaire_infernal).png",
+   "meaning": {
+    "context": "Need a concert? Amduscias has the head of a unicorn and supplies invisible music, with trumpets and all sorts of instruments, though no musicians can be seen. Trees are said to bend at his voice. Le Breton gave him clawed hands, awkward for the trumpet.",
+    "keywordsUp": [
+     "music",
+     "voice",
+     "influence"
+    ],
+    "keywordsRev": [
+     "noise",
+     "drowning out",
+     "stage fright"
+    ],
+    "upright": "Make your noise. Someone who needs it will hear it through the wall.",
+    "reversed": "The volume is up so you can’t hear yourself. Turn it down for an hour."
+   }
+  },
+  {
+   "id": "di-27",
+   "name": "Andras",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 6,
+   "shortLabel": "27",
+   "image": "cards/di-27.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Andras.png",
+   "meaning": {
+    "context": "An owl’s head, a naked angel’s body, a wolf to ride and a gift for starting quarrels. The grimoires warned that Andras could turn on the magician himself, assistants included. Even in a book of demons he was known as difficult company.",
+    "keywordsUp": [
+     "candor",
+     "tension",
+     "clearing the air"
+    ],
+    "keywordsRev": [
+     "stirring trouble",
+     "taking sides",
+     "spite"
+    ],
+    "upright": "A disagreement handled early stays small. Say the awkward thing gently, today.",
+    "reversed": "You passed the remark along because it was juicy. Stop carrying the match."
+   }
+  },
+  {
+   "id": "di-28",
+   "name": "Balan",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 7,
+   "shortLabel": "28",
+   "image": "cards/di-28.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Balan_(Demon).png",
+   "meaning": {
+    "context": "Balan, or Balam, may owe his name to Balaam, the Bible’s prophet for hire, whose donkey saw the angel before he did. The grimoires give him three heads, bull, man and ram; Le Breton kept the horns and one head. The hawk rides on his fist.",
+    "keywordsUp": [
+     "wit",
+     "foresight",
+     "listening"
+    ],
+    "keywordsRev": [
+     "missing the obvious",
+     "cynicism",
+     "stubbornness"
+    ],
+    "upright": "Good judgment is near, and it may come from someone you don’t usually ask.",
+    "reversed": "The donkey has stopped three times. Perhaps look at the road."
+   }
+  },
+  {
+   "id": "di-29",
+   "name": "Barbatos",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 8,
+   "shortLabel": "29",
+   "image": "cards/di-29.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0093-79_barbatos.jpg",
+   "meaning": {
+    "context": "His name probably means “the bearded one.” Barbatos comes as an archer or woodsman with hunting horns, and he understands birdsong, barking and the lowing of cattle. He also knows where treasure lies hidden, though the old lists care more about the gold than the birds.",
+    "keywordsUp": [
+     "listening",
+     "nature",
+     "noticing"
+    ],
+    "keywordsRev": [
+     "chasing",
+     "tuning out",
+     "trophies"
+    ],
+    "upright": "Go outside and pay attention. The answer may be fairly quiet.",
+    "reversed": "You are hunting so hard that everything has gone silent. Sit down and let it come back."
+   }
+  },
+  {
+   "id": "di-30",
+   "name": "Buer",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 9,
+   "shortLabel": "30",
+   "image": "cards/di-30.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0139-123_buer.jpg",
+   "meaning": {
+    "context": "Five goat legs around a lion’s face: Buer cannot fall over, he only rolls. The odd shape is Le Breton’s, for the old lists never describe it. They call him a teacher of philosophy and herbs, able to cure every illness.",
+    "keywordsUp": [
+     "healing",
+     "momentum",
+     "good sense"
+    ],
+    "keywordsRev": [
+     "going in circles",
+     "quick cures",
+     "fuss"
+    ],
+    "upright": "Take the boring remedy: water, sleep, a walk, the appointment you keep postponing.",
+    "reversed": "You are moving constantly and arriving nowhere. Put one hoof down."
+   }
+  },
+  {
+   "id": "di-31",
+   "name": "Byleth",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 10,
+   "shortLabel": "31",
+   "image": "cards/di-31.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Byleth.png",
+   "meaning": {
+    "context": "King Byleth arrives furious, with a musical parade marching ahead of him. The magician was told to keep a silver ring on his hand, stay courteous and wait for the temper to pass. The Dictionary’s picture gives the music to a horn-blowing cat.",
+    "keywordsUp": [
+     "temper",
+     "dignity",
+     "composure"
+    ],
+    "keywordsRev": [
+     "tantrums",
+     "grand entrances",
+     "sulks"
+    ],
+    "upright": "Someone is making a loud entrance. Stay courteous and let the band finish.",
+    "reversed": "If you are the parade, check whether anyone asked for one."
+   }
+  },
+  {
+   "id": "di-32",
+   "name": "Caacrinolaas",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 11,
+   "shortLabel": "32",
+   "image": "cards/di-32.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Caacrinolaas.png",
+   "meaning": {
+    "context": "Also spelled Glasya-Labolas, he is a dog with the wings of a griffin, that lion-and-eagle guardian of old treasure tales. The lists blame him for bloodshed and credit him with teaching the arts and sciences in an instant. Scribes clearly struggled with his name.",
+    "keywordsUp": [
+     "quick learning",
+     "instinct",
+     "energy"
+    ],
+    "keywordsRev": [
+     "rashness",
+     "biting",
+     "mangled words"
+    ],
+    "upright": "You can pick this up faster than you fear. Fetch the basics and start.",
+    "reversed": "You snapped before you thought. A short apology, spelled correctly, will do."
+   }
+  },
+  {
+   "id": "di-33",
+   "name": "Caym",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 12,
+   "shortLabel": "33",
+   "image": "cards/di-33.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0163-147_caym_1.jpg",
+   "meaning": {
+    "context": "Caym takes the shape of a thrush, sword at his hip. He is counted among Hell’s cleverest arguers and explains the speech of birds, dogs and water. It suits him: a song thrush repeats each phrase two or three times, like a lawyer making sure.",
+    "keywordsUp": [
+     "debate",
+     "wit",
+     "translation"
+    ],
+    "keywordsRev": [
+     "quibbling",
+     "repeating yourself",
+     "point scoring"
+    ],
+    "upright": "Make your case once, well, and then listen to the reply.",
+    "reversed": "You have won the argument three times now. The other person left after the first."
+   }
+  },
+  {
+   "id": "di-34",
+   "name": "Flauros",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 13,
+   "shortLabel": "34",
+   "image": "cards/di-34.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0294-278_flauros_demon.jpg",
+   "meaning": {
+    "context": "A leopard with terrible claws, Flauros answers truthfully only when he is kept inside a drawn triangle. Outside it he lies about everything. One copyist’s slip also gave him a second career, as the demon Haures.",
+    "keywordsUp": [
+     "limits",
+     "focus",
+     "truth under rules"
+    ],
+    "keywordsRev": [
+     "evasion",
+     "half-truths",
+     "lashing out"
+    ],
+    "upright": "Set the terms before the talk begins. Clear limits help everyone be honest.",
+    "reversed": "Ask the same question a second time, calmly. The first answer had spots on it."
+   }
+  },
+  {
+   "id": "di-35",
+   "name": "Forcas",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 14,
+   "shortLabel": "35",
+   "image": "cards/di-35.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0296-280_forcas_demon.jpg",
+   "meaning": {
+    "context": "Old and white-haired, on a tall horse, Forcas looks tired and knows everything useful: herbs, stones, logic, fire reading and palmistry. While most spirits hold noble titles by the dozen, the old lists make him the only plain knight in the company.",
+    "keywordsUp": [
+     "experience",
+     "practical skill",
+     "modesty"
+    ],
+    "keywordsRev": [
+     "crankiness",
+     "old ways",
+     "lecturing"
+    ],
+    "upright": "Ask the person who has done it forty times. Bring them coffee.",
+    "reversed": "Knowing better doesn’t require saying so at once. Let them try it badly first."
+   }
+  },
+  {
+   "id": "di-36",
+   "name": "Furfur",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 15,
+   "shortLabel": "36",
+   "image": "cards/di-36.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0306-290_furfur_demon.jpg",
+   "meaning": {
+    "context": "Is he a winged stag, or a joke? Furfur is Latin for “bran,” though the name may come from furcifer, “scoundrel.” He stirs thunder and marital affection, and lies about everything unless he stands in a triangle.",
+    "keywordsUp": [
+     "romance",
+     "honesty",
+     "spark"
+    ],
+    "keywordsRev": [
+     "bluffing",
+     "drama",
+     "sweet talk"
+    ],
+    "upright": "Say the warm thing, and mean it. Thunder is optional.",
+    "reversed": "A beautiful line is still a line. Watch what happens after the storm."
+   }
+  },
+  {
+   "id": "di-37",
+   "name": "Gaap",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 16,
+   "shortLabel": "37",
+   "image": "cards/di-37.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Gaap.jpg",
+   "meaning": {
+    "context": "Gaap’s specialty was transport. He could whisk a person from one kingdom to another in no time, and steal a familiar spirit from a rival magician. He also stirred love or hatred to order, so he was presumably good at parties, and at leaving them.",
+    "keywordsUp": [
+     "movement",
+     "change of scene",
+     "liberty"
+    ],
+    "keywordsRev": [
+     "escape",
+     "restlessness",
+     "meddling"
+    ],
+    "upright": "A change of place would do you good, even if it is only the other side of town.",
+    "reversed": "You can be somewhere else by tonight and still have packed the problem."
+   }
+  },
+  {
+   "id": "di-38",
+   "name": "Gomory",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 17,
+   "shortLabel": "38",
+   "image": "cards/di-38.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0323-307_gomory_demon.jpg",
+   "meaning": {
+    "context": "Nearly every spirit in the grimoires is male. Gomory, also called Gremory, wears a duchess’s crown and rides a camel across the desert. She knows the past, the future and where treasure is buried, and is asked mostly about love. She has opinions.",
+    "keywordsUp": [
+     "grace",
+     "love",
+     "confidence"
+    ],
+    "keywordsRev": [
+     "wanting approval",
+     "waiting",
+     "being underrated"
+    ],
+    "upright": "Ride in as yourself. What you’re after responds well to composure.",
+    "reversed": "They keep asking you about one thing. Remind them what else you know."
+   }
+  },
+  {
+   "id": "di-39",
+   "name": "Haborym",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 18,
+   "shortLabel": "39",
+   "image": "cards/di-39.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0333-317_haborym_demon.jpg",
+   "meaning": {
+    "context": "Haborym, or Aim, rides a viper with a torch in his hand and has three heads: a man, a cat and a snake. The Dictionary puts him in charge of fires. Europe’s crowded timber towns feared fire above nearly everything, and London lost thousands of houses in 1666.",
+    "keywordsUp": [
+     "passion",
+     "warmth",
+     "spark"
+    ],
+    "keywordsRev": [
+     "burnout",
+     "recklessness",
+     "spreading fire"
+    ],
+    "upright": "There’s real heat in this idea. Build a hearth around it so it can last.",
+    "reversed": "You are burning from three heads at once. Put one torch down tonight."
+   }
+  },
+  {
+   "id": "di-40",
+   "name": "Malphas",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 19,
+   "shortLabel": "40",
+   "image": "cards/di-40.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0455_malphas.jpg",
+   "meaning": {
+    "context": "This raven builds. Malphas raises towers at speed, knocks down his enemies’ walls, and accepts any sacrifice with thanks, then cheats the person who made it. Ravens were already known as clever thieves, and he has a crow’s hoarse voice even in human form.",
+    "keywordsUp": [
+     "building",
+     "craft",
+     "cleverness"
+    ],
+    "keywordsRev": [
+     "shaky foundations",
+     "flattery",
+     "cheating"
+    ],
+    "upright": "Lay today’s bricks properly. The tower can wait until the ground floor is dry.",
+    "reversed": "He took the gift and smiled. Check the work before you pay for it."
+   }
+  },
+  {
+   "id": "di-41",
+   "name": "Marchocias",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 20,
+   "shortLabel": "41",
+   "image": "cards/di-41.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0461_marchocias.jpg",
+   "meaning": {
+    "context": "A wolf with griffin wings, breathing fire, Marchocias is loyal and strong in a fight. He once told Solomon he hoped to return to heaven after twelve hundred years. Even the magicians who copied that line noted that he was mistaken.",
+    "keywordsUp": [
+     "hope",
+     "loyalty",
+     "courage"
+    ],
+    "keywordsRev": [
+     "false hope",
+     "homesickness",
+     "regret"
+    ],
+    "upright": "Keep faith with the people beside you. Loyalty is its own way home.",
+    "reversed": "You’re waiting for one door to reopen. Look around; you have been living here for years."
+   }
+  },
+  {
+   "id": "di-42",
+   "name": "Paymon",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 21,
+   "shortLabel": "42",
+   "image": "cards/di-42.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0537_paymon.jpg",
+   "meaning": {
+    "context": "King Paymon comes on a dromedary with a band of musicians ahead of him, so loud that the magician must ask him to speak clearly. He commands two hundred legions and teaches arts, sciences and secrets. The oldest list tells callers to face northwest.",
+    "keywordsUp": [
+     "knowledge",
+     "ceremony",
+     "patience"
+    ],
+    "keywordsRev": [
+     "noise",
+     "status",
+     "being unclear"
+    ],
+    "upright": "Ask the simple question: “Could you say that again, plainly?” It is a strong one.",
+    "reversed": "The trumpets are covering a thin message, perhaps your own. Cut it to one sentence."
+   }
+  },
+  {
+   "id": "di-43",
+   "name": "Pursan",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 22,
+   "shortLabel": "43",
+   "image": "cards/di-43.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0578_pruflas.jpg",
+   "meaning": {
+    "context": "A lion-faced man rides a bear to the sound of trumpets, just as the old lists describe Pursan, also called Curson. He knows hidden treasure, and good familiar spirits are said to come from him. A lion on a bear is a lot of confidence in one picture.",
+    "keywordsUp": [
+     "courage",
+     "announcement",
+     "good company"
+    ],
+    "keywordsRev": [
+     "boasting",
+     "overconfidence",
+     "false starts"
+    ],
+    "upright": "Blow your own trumpet, once, in tune. People can’t help with what they haven’t heard.",
+    "reversed": "You announced the treasure before digging. Fetch a shovel and go quiet for a while."
+   }
+  },
+  {
+   "id": "di-44",
+   "name": "Ronwe",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 23,
+   "shortLabel": "44",
+   "image": "cards/di-44.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0600_ronwe.jpg",
+   "meaning": {
+    "context": "Ronwe teaches languages and wins people goodwill, which often comes to the same thing. The grimoires, which spell him Ronove, call him merely a monster and leave it there. Le Breton had to invent the rest: a peering creature with a tail and a stick.",
+    "keywordsUp": [
+     "language",
+     "goodwill",
+     "curiosity"
+    ],
+    "keywordsRev": [
+     "squinting",
+     "misreading",
+     "small talk"
+    ],
+    "upright": "Learn how the other person says it. Even one word of their language opens a door.",
+    "reversed": "You’ve misread the tone. Ask before you answer the version in your head."
+   }
+  },
+  {
+   "id": "di-45",
+   "name": "Scox",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 24,
+   "shortLabel": "45",
+   "image": "cards/di-45.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0617_scox.jpg",
+   "meaning": {
+    "context": "Scox, or Shax, is a hoarse stork who steals: money from kings, horses from anyone, sight and hearing if he likes. The lists add that he returns the money after twelve hundred years. As repayment plans go, it lacks urgency.",
+    "keywordsUp": [
+     "recovery",
+     "attention",
+     "looking after things"
+    ],
+    "keywordsRev": [
+     "distraction",
+     "theft of time",
+     "vague promises"
+    ],
+    "upright": "Find out where your hours are going. Something with long legs has been carrying them off.",
+    "reversed": "“I’ll pay you back” needs a date. Ask for one, or give one."
+   }
+  },
+  {
+   "id": "di-46",
+   "name": "Stolas",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 25,
+   "shortLabel": "46",
+   "image": "cards/di-46.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0651_stolas.jpg",
+   "meaning": {
+    "context": "On stilt legs and under a crown, this owl teaches astronomy, plants and precious stones. Of all the Dictionary’s crowd, Stolas may be the one you’d most like as a neighbor. The owl was the bird of Athena, Greek goddess of wisdom, long before he borrowed one.",
+    "keywordsUp": [
+     "study",
+     "wonder",
+     "night thoughts"
+    ],
+    "keywordsRev": [
+     "insomnia",
+     "know-it-all",
+     "aloofness"
+    ],
+    "upright": "Look up tonight, or down at one plant. Learn a single name.",
+    "reversed": "Your mind is brightest at 3 a.m. and no use to anyone. Write it down and sleep."
+   }
+  },
+  {
+   "id": "di-47",
+   "name": "Ipes",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 26,
+   "shortLabel": "47",
+   "image": "cards/di-47.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ip%C3%A8s.png",
+   "meaning": {
+    "context": "Somebody in the workshop had fun. The lists give Ipes, or Ipos, an angel’s body, a lion’s head, a goose’s feet and a hare’s tail. Le Breton turned the recipe over and put the goose on top. The spirit’s gift is making people witty and brave.",
+    "keywordsUp": [
+     "boldness",
+     "wit",
+     "being odd"
+    ],
+    "keywordsRev": [
+     "mixed signals",
+     "nerves",
+     "clumsiness"
+    ],
+    "upright": "You are an unusual mixture. That’s what makes you good at this.",
+    "reversed": "Half of you is a lion and half wants to honk and leave. Breathe, then choose a half."
+   }
+  },
+  {
+   "id": "di-48",
+   "name": "Orobas",
+   "arcana": "oracle",
+   "suit": "grimoire",
+   "suitName": "Spirits of the Grimoires",
+   "rank": 27,
+   "shortLabel": "48",
+   "image": "cards/di-48.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Orobas.png",
+   "meaning": {
+    "context": "Among all these liars, one honest horse. Orobas tells the truth about the past, present and future, stays loyal to the person who called him, and won’t let other spirits trouble them. The lists say so plainly, as if surprised.",
+    "keywordsUp": [
+     "honesty",
+     "trust",
+     "steadiness"
+    ],
+    "keywordsRev": [
+     "bluntness",
+     "misplaced trust",
+     "gullibility"
+    ],
+    "upright": "You can rely on someone here. Tell them so while they’re standing in front of you.",
+    "reversed": "Truth without kindness still kicks. Slow it to a walk."
+   }
+  },
+  {
+   "id": "di-49",
+   "name": "Anarazel",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 1,
+   "shortLabel": "49",
+   "image": "cards/di-49.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Anarazel.png",
+   "meaning": {
+    "context": "With two companions, Gaziel and Fécor, Anarazel guards buried treasure and moves it whenever people dig too close. The three also shake houses, raise storms and ring bells at midnight. Treasure hunting was a real trade in old Europe, and failed diggers needed someone to blame.",
+    "keywordsUp": [
+     "guarding",
+     "saving",
+     "secrets"
+    ],
+    "keywordsRev": [
+     "secrecy",
+     "moving goalposts",
+     "hoarding"
+    ],
+    "upright": "Protect what matters, and let one trusted person know where it is.",
+    "reversed": "You keep moving the finish line so nobody finds you there. Let it be found."
+   }
+  },
+  {
+   "id": "di-50",
+   "name": "Cacodemon",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 2,
+   "shortLabel": "50",
+   "image": "cards/di-50.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0144-128_cacodemon.jpg",
+   "meaning": {
+    "context": "Greek had a good spirit, the agathodaimon, and a bad one, the kakodaimon. Early astrologers named the twelfth house of a birth chart after the bad one and filed enemies, prisons and secret troubles there. The word simply means “evil spirit.”",
+    "keywordsUp": [
+     "facing trouble",
+     "naming",
+     "strength"
+    ],
+    "keywordsRev": [
+     "bullying",
+     "dread",
+     "exaggeration"
+    ],
+    "upright": "Call the trouble by its proper name. It is usually smaller than its shadow.",
+    "reversed": "Something is throwing its weight about. You can put them down now, or be put down."
+   }
+  },
+  {
+   "id": "di-51",
+   "name": "Cobales",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 3,
+   "shortLabel": "51",
+   "image": "cards/di-51.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0191-175_cobales.jpg",
+   "meaning": {
+    "context": "Little tricksters called kobaloi ran with the Greek god Dionysus and once robbed Heracles in his sleep. Their name probably traveled through Latin and French to become our “goblin.” This one is only peeking over a wall, which is how it starts.",
+    "keywordsUp": [
+     "mischief",
+     "peeking",
+     "playfulness"
+    ],
+    "keywordsRev": [
+     "pranks",
+     "pilfering",
+     "sneaking"
+    ],
+    "upright": "A small harmless prank would improve the day. Aim it at someone who will laugh.",
+    "reversed": "Things go missing when nobody owns up. Put it back."
+   }
+  },
+  {
+   "id": "di-52",
+   "name": "Ephialtes",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 4,
+   "shortLabel": "52",
+   "image": "cards/di-52.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0257-241_ephialtes.jpg",
+   "meaning": {
+    "context": "Ephialtes, “the one who leaps on,” was the Greek name for the thing that sits on a sleeper’s chest. Doctors now call it sleep paralysis, and people on every continent have described a visitor. Fuseli painted the most famous one in 1781.",
+    "keywordsUp": [
+     "rest",
+     "release",
+     "breath"
+    ],
+    "keywordsRev": [
+     "pressure",
+     "worry",
+     "a heavy night"
+    ],
+    "upright": "The weight is lifting. Wiggle one finger, then one small part of the problem.",
+    "reversed": "Something is sitting on you, and naming it helps. Talk to someone in daylight."
+   }
+  },
+  {
+   "id": "di-53",
+   "name": "Flaga",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 5,
+   "shortLabel": "53",
+   "image": "cards/di-53.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0291-275_flaga.jpg",
+   "meaning": {
+    "context": "The Dictionary calls Flaga a Scandinavian fairy, then adds that some thought her only a magician who traveled by eagle. “Only” is a fine word there. Norse poets told of Freyja, whose falcon-feather cloak let its wearer fly, so the north knew the idea well.",
+    "keywordsUp": [
+     "perspective",
+     "freedom",
+     "skill"
+    ],
+    "keywordsRev": [
+     "flightiness",
+     "distance",
+     "looking down"
+    ],
+    "upright": "Get some height. From up there the problem has edges.",
+    "reversed": "You have been above it all for a while. Land somewhere and say hello."
+   }
+  },
+  {
+   "id": "di-54",
+   "name": "Kobold",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 6,
+   "shortLabel": "54",
+   "image": "cards/di-54.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Kobold.png",
+   "meaning": {
+    "context": "German households once set out food for the kobold, a spirit who did chores by night and sulked if forgotten. Miners blamed his cousins for a sly ore that looked like silver and poisoned the air. Chemists later named a metal after him: cobalt.",
+    "keywordsUp": [
+     "home",
+     "chores",
+     "gratitude"
+    ],
+    "keywordsRev": [
+     "sulking",
+     "resentment",
+     "unthanked work"
+    ],
+    "upright": "Thank whoever keeps the place running, even if it’s you. A snack is traditional.",
+    "reversed": "You’re banging pots so someone will notice. Tell them you’re tired."
+   }
+  },
+  {
+   "id": "di-55",
+   "name": "Lechies",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 7,
+   "shortLabel": "55",
+   "image": "cards/di-55.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0419_lechies.jpg",
+   "meaning": {
+    "context": "Deep in the Slavic forest lives the leshy, who may stand as tall as the trees or as low as the grass. He leads walkers in circles and mimics voices they know. The cure is to turn your clothes inside out and swap your shoes.",
+    "keywordsUp": [
+     "wandering",
+     "wildness",
+     "respect"
+    ],
+    "keywordsRev": [
+     "lost",
+     "stubborn direction",
+     "tricks"
+    ],
+    "upright": "Lose the path a little. The forest, or the afternoon, has something to show you.",
+    "reversed": "You’ve passed that stump before. Change something, even your shoes, and try another way."
+   }
+  },
+  {
+   "id": "di-56",
+   "name": "Leonard",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 8,
+   "shortLabel": "56",
+   "image": "cards/di-56.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0420_leonard.jpg",
+   "meaning": {
+    "context": "French witch trials filled the night sabbath with offices and ranks, and the Dictionary makes Leonard its grand master. By day, it says, he is sad and awkward. The accused gave such details under threat or torture; the party existed mostly in the judges’ minds.",
+    "keywordsUp": [
+     "gatherings",
+     "hosting",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "performance",
+     "rumor",
+     "social dread"
+    ],
+    "upright": "Host something small. Someone is waiting to be asked.",
+    "reversed": "The story about that group may be made of fear. Meet one of them before you believe it."
+   }
+  },
+  {
+   "id": "di-57",
+   "name": "Luricaunes",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 9,
+   "shortLabel": "57",
+   "image": "cards/di-57.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0436_luricaunes.jpg",
+   "meaning": {
+    "context": "Ireland’s leprechaun has a cousin, or possibly an evening mood: the clurichaun, who haunts wine cellars and gallops about by night on whatever is handy. Here it’s a patient hound. Folklorists still disagree about whether the two are one fellow before and after a drink.",
+    "keywordsUp": [
+     "merriment",
+     "luck",
+     "late nights"
+    ],
+    "keywordsRev": [
+     "overindulgence",
+     "borrowed rides",
+     "hangovers"
+    ],
+    "upright": "Have the fun. Be kind to whoever carries you home.",
+    "reversed": "One more is not going to fix it. Give the dog a rest and drink some water."
+   }
+  },
+  {
+   "id": "di-58",
+   "name": "Puck",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 10,
+   "shortLabel": "58",
+   "image": "cards/di-58.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0579_puck.jpg",
+   "meaning": {
+    "context": "English speakers know Puck from Shakespeare. German legend tells of another, who served the monks of Schwerin as a monkey for thirty years, turning the spit and drawing wine. His wages were two brass pots and a coat of many colors with bells.",
+    "keywordsUp": [
+     "usefulness",
+     "humor",
+     "making things"
+    ],
+    "keywordsRev": [
+     "goofing off",
+     "imitation",
+     "half-finished work"
+    ],
+    "upright": "Do the job with a bit of nonsense in it. Bells are allowed.",
+    "reversed": "You have copied the masters long enough. Sign something of your own."
+   }
+  },
+  {
+   "id": "di-59",
+   "name": "Rahouart",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 11,
+   "shortLabel": "59",
+   "image": "cards/di-59.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0585_rahouart.jpg",
+   "meaning": {
+    "context": "He creeps up on misers and drops their souls in the basket on his back. Collin de Plancy says he found Rahouart in a morality play, the kind of drama where sins walked about on legs. The basket is an old joke: finally, someone collects the collectors.",
+    "keywordsUp": [
+     "generosity",
+     "lightening",
+     "giving"
+    ],
+    "keywordsRev": [
+     "stinginess",
+     "dragging",
+     "hoarding"
+    ],
+    "upright": "Give something away before it becomes luggage.",
+    "reversed": "Check the basket. Half of what you’re carrying was never yours to keep."
+   }
+  },
+  {
+   "id": "di-60",
+   "name": "Ribesal",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 12,
+   "shortLabel": "60",
+   "image": "cards/di-60.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Ill_dict_infernal_p0598_rhibesal.jpg",
+   "meaning": {
+    "context": "Silesians and Bohemians call him Rübezahl or Krakonoš, the giant of the mountains between them. He sends sudden storms, humbles the greedy and helps the poor. Folk etymology makes the name “turnip counter,” after a princess who had him count turnips while she escaped. He dislikes it.",
+    "keywordsUp": [
+     "weather",
+     "fairness",
+     "rough kindness"
+    ],
+    "keywordsRev": [
+     "touchiness",
+     "nicknames",
+     "grumbling"
+    ],
+    "upright": "Help someone gruffly and leave before they thank you.",
+    "reversed": "A tease has found your sore spot. You may simply say you don’t like it."
+   }
+  },
+  {
+   "id": "di-61",
+   "name": "Ukobach",
+   "arcana": "oracle",
+   "suit": "folk",
+   "suitName": "Sprites and Folk",
+   "rank": 13,
+   "shortLabel": "61",
+   "image": "cards/di-61.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Dictionnaire_Infernal_-_Ukobach.jpg",
+   "meaning": {
+    "context": "Someone has to do the catering. Ukobach, a lesser demon with a body always alight, keeps the oil hot in Hell’s boilers. The Dictionary credits him with inventing fireworks and fried food, which is more than most of its dukes can say.",
+    "keywordsUp": [
+     "service",
+     "cooking",
+     "craft"
+    ],
+    "keywordsRev": [
+     "thankless jobs",
+     "overheating",
+     "spillage"
+    ],
+    "upright": "Feed people. It’s an unglamorous power and everyone remembers it.",
+    "reversed": "You have been tending everybody’s fire. Hand over the ladle and sit down."
+   }
+  }
+ ]
+}

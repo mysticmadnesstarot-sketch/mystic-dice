@@ -1,0 +1,401 @@
+[
+ {
+  "id": "lw-01",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 14 crop).jpg",
+  "suit": "camp",
+  "name": "The Hugag",
+  "meaning": {
+   "context": "The hugag has no knees and cannot lie down, so it leans on trees to sleep, which is why your cabin is crooked. Hunters saw a tree partway through and wait. Julius Caesar told the same tale about elk in the German forests, so lumberjacks were in distinguished company.",
+   "keywordsUp": [
+    "steadiness",
+    "support",
+    "rest"
+   ],
+   "keywordsRev": [
+    "leaning too hard",
+    "stiffness",
+    "bad props"
+   ],
+   "upright": "Find something solid and lean on it. Sleeping upright is still sleeping.",
+   "reversed": "Check whatever you are leaning on for saw marks. Then see if anyone is quietly leaning on you."
+  }
+ },
+ {
+  "id": "lw-02",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 16 crop).jpg",
+  "suit": "coast",
+  "name": "The Gumberoo",
+  "meaning": {
+   "context": "It lives in burned-out cedar stumps, eats anything, and has a hide so springy that bullets come straight back. Only fire harms it, and then it explodes with a smell of burnt rubber. Fire was the part nobody joked about: author and artist were both foresters who worked to prevent it.",
+   "keywordsUp": [
+    "resilience",
+    "bounce",
+    "thick skin"
+   ],
+   "keywordsRev": [
+    "backfire",
+    "overeating",
+    "one weak spot"
+   ],
+   "upright": "Let it bounce off. Very little of what gets thrown at you today has to go in.",
+   "reversed": "Mind what you shoot at, since it may come right back. And keep your one weak spot away from matches."
+  }
+ },
+ {
+  "id": "lw-03",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 18 crop).jpg",
+  "suit": "wild",
+  "name": "The Roperite",
+  "meaning": {
+   "context": "Nobody agrees whether the roperite is born, hatched or simply occurs. It lassoes you with its own beak and drags you through the thorn brush, rattling cheerfully. Its true home is the Sierra Nevada foothills, among gray pines that carry cones heavy enough to end an argument.",
+   "keywordsUp": [
+    "pursuit",
+    "speed",
+    "a good throw"
+   ],
+   "keywordsRev": [
+    "caught",
+    "dragged along",
+    "tangled"
+   ],
+   "upright": "Go after it with everything you have, beak included. You are faster than you think.",
+   "reversed": "You have been roped into something. Dig your heels in before the thorn bushes, not after."
+  }
+ },
+ {
+  "id": "lw-04",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 22 crop).jpg",
+  "suit": "camp",
+  "name": "The Leprocaun",
+  "meaning": {
+   "context": "Harmless in Ireland, the leprocaun was brought over young to a camp on Canada's Madawaska River, escaped, and turned mean. It now jumps out at teamsters on swamp roads. Many loggers in those valleys really were Irish, and they had brought the small fellow over in the usual luggage, which is talk.",
+   "keywordsUp": [
+    "new country",
+    "spirit",
+    "mischief"
+   ],
+   "keywordsRev": [
+    "homesickness",
+    "bad temper",
+    "ambush"
+   ],
+   "upright": "You can carry an old joke into a new country. Let the place change you a little.",
+   "reversed": "A long move can sour anybody. Before you jump out at someone, consider that you may just miss home."
+  }
+ },
+ {
+  "id": "lw-05",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 24 crop).jpg",
+  "suit": "wild",
+  "name": "The Funeral Mountain Terrashot",
+  "meaning": {
+   "context": "Shaped like a coffin and built to wobble, terrashots march out of the mountains in procession, reach the hot sand, swell up and burst, each leaving a neat grave. The Funeral Mountains are quite real. They stand along the edge of Death Valley, whose sense of humor is similar.",
+   "keywordsUp": [
+    "procession",
+    "letting go",
+    "dry wit"
+   ],
+   "keywordsRev": [
+    "overheating",
+    "following the crowd",
+    "pressure"
+   ],
+   "upright": "Let the solemn thing be a little funny. It can wobble and still get where it is going.",
+   "reversed": "Everyone ahead of you in this line has exploded. You are free to turn around and go back to the meadow."
+  }
+ },
+ {
+  "id": "lw-06",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 26 crop).jpg",
+  "suit": "wild",
+  "name": "The Slide-Rock Bolter",
+  "meaning": {
+   "context": "A land whale hooks its tail over a Colorado ridge, waits for tourists, and lets go. A ranger once baited one with a dummy tourist full of explosives, which settled the bolter and flattened half of Rico. Rico is a real silver-mining town, high in the San Juan Mountains.",
+   "keywordsUp": [
+    "patience",
+    "timing",
+    "momentum"
+   ],
+   "keywordsRev": [
+    "slippery slope",
+    "overkill",
+    "easy prey"
+   ],
+   "upright": "Wait on the ridge until the moment is right, then commit. Gravity will do most of the work.",
+   "reversed": "It is steeper than it looks and something is smiling at the bottom. Also, use less dynamite."
+  }
+ },
+ {
+  "id": "lw-07",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 28 crop).jpg",
+  "suit": "camp",
+  "name": "The Tote-Road Shagamaw",
+  "meaning": {
+   "context": "Its tracks are a bear's for a quarter mile, then a moose's for the next, because it walks on one pair of feet and then flips over. It can count only to 440, one step for each yard. A tote road was the rough track that carried a camp's flour, beans and mail.",
+   "keywordsUp": [
+    "method",
+    "pacing",
+    "changing gait"
+   ],
+   "keywordsRev": [
+    "false tracks",
+    "rigid habit",
+    "losing count"
+   ],
+   "upright": "Change feet. The same road is easier with the other pair.",
+   "reversed": "The signs do not match because somebody is walking them upside down. Stop tracking and look up."
+  }
+ },
+ {
+  "id": "lw-08",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 30 crop).jpg",
+  "suit": "coast",
+  "name": "The Wapaloosie",
+  "meaning": {
+   "context": "It is the size of a dachshund and climbs like an inchworm, right to the top, for shelf fungus. A logger on the Humptulips River made mittens of one, and they climbed off up his ax handle. The river is real, off the rainy side of Washington's Olympic Mountains.",
+   "keywordsUp": [
+    "climbing",
+    "persistence",
+    "small steps"
+   ],
+   "keywordsRev": [
+    "cannot stop",
+    "wandering off",
+    "restless hands"
+   ],
+   "upright": "Hunch, stretch, repeat. That is how short legs reach the top of a tall tree.",
+   "reversed": "Your hands keep starting climbs that your head never agreed to. Set the ax down for a day."
+  }
+ },
+ {
+  "id": "lw-09",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 32 crop).jpg",
+  "suit": "wild",
+  "name": "The Cactus Cat",
+  "meaning": {
+   "context": "It slashes giant cacti by night, comes back when the sap has turned to drink, and waltzes off shrieking in the moonlight. Desert people knew better uses. The Tohono O'odham gather saguaro fruit each summer and ferment the syrup into wine for a ceremony that calls the rain.",
+   "keywordsUp": [
+    "celebration",
+    "timing",
+    "night music"
+   ],
+   "keywordsRev": [
+    "excess",
+    "thorny mood",
+    "regret"
+   ],
+   "upright": "You did the work some nights ago, and now it is ready. Go and dance about it.",
+   "reversed": "You have been around this cactus twice already. Drink some water and be kind to tomorrow."
+  }
+ },
+ {
+  "id": "lw-10",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 34 crop).jpg",
+  "suit": "camp",
+  "name": "The Hodag",
+  "meaning": {
+   "context": "This one is hairless, checkered and as big as a rhinoceros, with a spade on its nose, so it can see only straight up. That is where the porcupines are. The famous horned hodag was a hoax: Eugene Shepard showed his at a Wisconsin fair in 1896, and worked it with wires.",
+   "keywordsUp": [
+    "showmanship",
+    "single focus",
+    "digging"
+   ],
+   "keywordsRev": [
+    "tunnel vision",
+    "hoax",
+    "uprooting"
+   ],
+   "upright": "Dig at the root and dinner comes down to you. Being a little ridiculous is no obstacle.",
+   "reversed": "You can see only one direction. Before you topple the tree, ask someone what is standing beside it."
+  }
+ },
+ {
+  "id": "lw-11",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 36 crop).jpg",
+  "suit": "camp",
+  "name": "The Squonk",
+  "meaning": {
+   "context": "The squonk is so ashamed of its warty, ill-fitting skin that it weeps all night through the Pennsylvania hemlocks. A Mr. Wentling once bagged one. The sack went light, and he found only tears and bubbles. Those hemlocks were real, and vanishing too, stripped of their bark for the leather tanneries.",
+   "keywordsUp": [
+    "tenderness",
+    "honest tears",
+    "being seen"
+   ],
+   "keywordsRev": [
+    "shame",
+    "hiding",
+    "dissolving"
+   ],
+   "upright": "Have the cry. You will be surprised how much lighter the sack is afterwards.",
+   "reversed": "You look better than you think, and you are easier to follow than you hoped. Let a friend catch up."
+  }
+ },
+ {
+  "id": "lw-12",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 38 crop).jpg",
+  "suit": "camp",
+  "name": "The Whirling Whimpus",
+  "meaning": {
+   "context": "It stands at a bend in the trail and spins until it cannot be seen, only heard, a pleasant droning up in the trees. Those who stop to look up become a sort of varnish. The story was mostly for new men, who then had to walk to work past every bend.",
+   "keywordsUp": [
+    "alertness",
+    "momentum",
+    "listening"
+   ],
+   "keywordsRev": [
+    "spinning",
+    "distraction",
+    "sticky ends"
+   ],
+   "upright": "Something is humming just ahead. Listen well, keep your wits, and take the wide side of the bend.",
+   "reversed": "You are going around so fast that no one can see you. Slow down before you hit somebody."
+  }
+ },
+ {
+  "id": "lw-13",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 40 crop).jpg",
+  "suit": "camp",
+  "name": "The Agropelter",
+  "meaning": {
+   "context": "It hates loggers and throws dead limbs at them, with excellent aim. Big Ole Kittleson lived to describe one only because the branch was rotten. Loggers had a plainer name for loose limbs hanging overhead, \"widowmakers,\" and the men who laughed at the agropelter still looked up first.",
+   "keywordsUp": [
+    "awareness",
+    "defending home",
+    "good aim"
+   ],
+   "keywordsRev": [
+    "grudges",
+    "falling trouble",
+    "low blows"
+   ],
+   "upright": "Look up before you start swinging. Ten seconds of care is the oldest tool in the woods.",
+   "reversed": "You are throwing things because someone came too near your tree. Try shouting first."
+  }
+ },
+ {
+  "id": "lw-14",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 42 crop).jpg",
+  "suit": "camp",
+  "name": "The Splinter Cat",
+  "meaning": {
+   "context": "On stormy nights it smashes trees open with its face, hunting for raccoons and honey. It never can tell which trunk is hollow, so it tries them all. A wood full of shattered trees looks just like wind or lightning damage, and loggers did hate to blame the weather.",
+   "keywordsUp": [
+    "boldness",
+    "breakthrough",
+    "appetite"
+   ],
+   "keywordsRev": [
+    "headache",
+    "brute force",
+    "wreckage"
+   ],
+   "upright": "Go straight at it. The next trunk may be the one with the honey in it.",
+   "reversed": "You are hitting solid trees with your face. Knock first, and listen for a hollow sound."
+  }
+ },
+ {
+  "id": "lw-15",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 44 crop).jpg",
+  "suit": "camp",
+  "name": "The Snow Wasset",
+  "meaning": {
+   "context": "All summer it creeps about on short legs. At the first good snow it sheds them and dives in, and even wolves are pulled under. Loggers understood that. In the northern woods winter was the working season, when huge loads of logs could glide out on sleds over iced roads.",
+   "keywordsUp": [
+    "adapting",
+    "winter strength",
+    "surprise"
+   ],
+   "keywordsRev": [
+    "buried trouble",
+    "cold feet",
+    "ambush"
+   ],
+   "upright": "Your season has come. Drop what only helped you on dry ground, and swim.",
+   "reversed": "Something is moving under a smooth surface. Go around, and ask about it when it thaws."
+  }
+ },
+ {
+  "id": "lw-16",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 46 crop).jpg",
+  "suit": "wild",
+  "name": "The Whintosser",
+  "meaning": {
+   "context": "It has a head that swivels, a tail that spins, and three sets of legs, so however it lands it is standing. It turned up in California's Coast Ranges in the spring of 1906. That was the spring of the San Francisco earthquake, when three sets of legs would have been handy.",
+   "keywordsUp": [
+    "landing on your feet",
+    "toughness",
+    "readiness"
+   ],
+   "keywordsRev": [
+    "topsy-turvy",
+    "stubbornness",
+    "shaky ground"
+   ],
+   "upright": "Let it all roll over. You have spare legs for exactly this.",
+   "reversed": "You are fighting because every side of you is up. Sit still until the ground does."
+  }
+ },
+ {
+  "id": "lw-17",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 48 crop).jpg",
+  "suit": "camp",
+  "name": "The Billdad",
+  "meaning": {
+   "context": "It lives only at Boundary Pond, Maine, leaps sixty yards and slaps trout senseless with its tail. Bill Murphy tasted billdad stew, sprang fifty yards into the lake and sank. In real camps the cook ruled the table, and in many of them talking during meals was forbidden.",
+   "keywordsUp": [
+    "leaping",
+    "precision",
+    "supper"
+   ],
+   "keywordsRev": [
+    "bad recipe",
+    "overreach",
+    "sinking"
+   ],
+   "upright": "Crouch, wait for the ripple, then jump past it. You are aiming at where the fish will be.",
+   "reversed": "Not everything that can be cooked should be eaten. Let somebody else take the first bite."
+  }
+ },
+ {
+  "id": "lw-18",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 50 crop).jpg",
+  "suit": "coast",
+  "name": "The Tripodero",
+  "meaning": {
+   "context": "Its legs telescope. It rises above the California brush, takes aim down its own snout, and fires a pellet of dried clay from a supply in its cheek. Anyone who had watched a survey crew set up knew the model: three-legged instruments were sprouting all over the hills ahead of the railroads.",
+   "keywordsUp": [
+    "higher view",
+    "aim",
+    "preparation"
+   ],
+   "keywordsRev": [
+    "distance",
+    "cheap shots",
+    "shaky stand"
+   ],
+   "upright": "Get above the brush before you decide anything. Then one small, well-aimed effort will do.",
+   "reversed": "You have been firing from a great height. Fold your legs down and talk at eye level."
+  }
+ },
+ {
+  "id": "lw-19",
+  "title": "File:Fearsome Creatures of the Lumberwoods, with a Few Desert and Mountain Beasts (page 52 crop).jpg",
+  "suit": "coast",
+  "name": "The Hyampom Hog Bear",
+  "meaning": {
+   "context": "Around Christmas, hogs fat on acorns come rolling down the mountain like barrels, and this curly little bear takes one bite from each as it passes. Hyampom is a real settlement in the Trinity County hills of California. Turning pigs out to fatten on acorns is a real and very old custom.",
+   "keywordsUp": [
+    "plenty",
+    "moderation",
+    "right place"
+   ],
+   "keywordsRev": [
+    "nibbling",
+    "waste",
+    "half-finished"
+   ],
+   "upright": "Stand where good things roll by, and take one bite of each. There is another coming.",
+   "reversed": "There is a bite out of everything and nothing is finished. Pick one hog."
+  }
+ }
+]

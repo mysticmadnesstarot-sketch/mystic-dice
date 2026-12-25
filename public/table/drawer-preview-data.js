@@ -816,6 +816,54 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/bamberg-apocalypse/cards/ba-37.webp"
     ]
   },
+  "infernal-dictionary": {
+    "label": "Infernal",
+    "aspect": 0.8333,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/infernal-dictionary/cards/di-46.webp",
+      "/cards/decks/infernal-dictionary/cards/di-30.webp",
+      "/cards/decks/infernal-dictionary/cards/di-06.webp",
+      "/cards/decks/infernal-dictionary/cards/di-01.webp",
+      "/cards/decks/infernal-dictionary/cards/di-09.webp"
+    ]
+  },
+  "dance-of-death": {
+    "label": "Dance of Death",
+    "aspect": 0.7143,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/dance-of-death/cards/dd-25.webp",
+      "/cards/decks/dance-of-death/cards/dd-08.webp",
+      "/cards/decks/dance-of-death/cards/dd-30.webp",
+      "/cards/decks/dance-of-death/cards/dd-27.webp",
+      "/cards/decks/dance-of-death/cards/dd-04.webp"
+    ]
+  },
+  "night-parade": {
+    "label": "Night Parade",
+    "aspect": 0.7353,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/night-parade/cards/np-08.webp",
+      "/cards/decks/night-parade/cards/np-07.webp",
+      "/cards/decks/night-parade/cards/np-30.webp",
+      "/cards/decks/night-parade/cards/np-41.webp",
+      "/cards/decks/night-parade/cards/np-02.webp"
+    ]
+  },
+  "fearsome-creatures": {
+    "label": "Fearsome Beasts",
+    "aspect": 0.8503,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/fearsome-creatures/cards/lw-01.webp",
+      "/cards/decks/fearsome-creatures/cards/lw-06.webp",
+      "/cards/decks/fearsome-creatures/cards/lw-11.webp",
+      "/cards/decks/fearsome-creatures/cards/lw-14.webp",
+      "/cards/decks/fearsome-creatures/cards/lw-18.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

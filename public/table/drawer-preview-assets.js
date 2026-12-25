@@ -318,5 +318,21 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/bamberg-apocalypse/cards/ba-37.webp": "/table/previews/bamberg-apocalypse/ba-37.4a2aed04d3560fce.webp",
   "/cards/decks/bamberg-apocalypse/cards/ba-25.webp": "/table/previews/bamberg-apocalypse/ba-25.7154c2378dcfc021.webp",
   "/cards/decks/bamberg-apocalypse/back-v1.webp": "/table/previews/bamberg-apocalypse/back-v1.7751686d9a3c50ae.webp",
-  "/cards/decks/leiden-aratea/back-v1.webp": "/table/previews/leiden-aratea/back-v1.6830c749da19ae05.webp"
+  "/cards/decks/leiden-aratea/back-v1.webp": "/table/previews/leiden-aratea/back-v1.6830c749da19ae05.webp",
+  "/cards/decks/infernal-dictionary/cards/di-06.webp": "/table/previews/infernal-dictionary/di-06.7bcf9a15115dbf28.webp",
+  "/cards/decks/infernal-dictionary/cards/di-09.webp": "/table/previews/infernal-dictionary/di-09.a08ee2bcdf44e89d.webp",
+  "/cards/decks/infernal-dictionary/cards/di-46.webp": "/table/previews/infernal-dictionary/di-46.620a9d285a33c945.webp",
+  "/cards/decks/dance-of-death/cards/dd-30.webp": "/table/previews/dance-of-death/dd-30.5f818b04f42e5466.webp",
+  "/cards/decks/dance-of-death/cards/dd-04.webp": "/table/previews/dance-of-death/dd-04.24e63abbbf020659.webp",
+  "/cards/decks/dance-of-death/cards/dd-25.webp": "/table/previews/dance-of-death/dd-25.7534e1cd0a8d3c5a.webp",
+  "/cards/decks/night-parade/cards/np-30.webp": "/table/previews/night-parade/np-30.298e499ebdd8d8ec.webp",
+  "/cards/decks/night-parade/cards/np-02.webp": "/table/previews/night-parade/np-02.172ebd0add3cb64e.webp",
+  "/cards/decks/night-parade/cards/np-08.webp": "/table/previews/night-parade/np-08.bf939f9998c82d71.webp",
+  "/cards/decks/fearsome-creatures/cards/lw-11.webp": "/table/previews/fearsome-creatures/lw-11.5fcaab844389072e.webp",
+  "/cards/decks/fearsome-creatures/cards/lw-18.webp": "/table/previews/fearsome-creatures/lw-18.8ab8d2283c532345.webp",
+  "/cards/decks/fearsome-creatures/cards/lw-01.webp": "/table/previews/fearsome-creatures/lw-01.6be52c0da58e0df8.webp",
+  "/cards/decks/dance-of-death/back-v1.webp": "/table/previews/dance-of-death/back-v1.7d6a961610789249.webp",
+  "/cards/decks/fearsome-creatures/back-v1.webp": "/table/previews/fearsome-creatures/back-v1.59b55e81c4563f5b.webp",
+  "/cards/decks/infernal-dictionary/back-v1.webp": "/table/previews/infernal-dictionary/back-v1.2df28790bb3a9a23.webp",
+  "/cards/decks/night-parade/back-v1.webp": "/table/previews/night-parade/back-v1.b299596327bd96d5.webp"
 };
