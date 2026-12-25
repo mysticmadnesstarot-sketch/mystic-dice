@@ -32,6 +32,13 @@ const BELLS = {
   off: ['Silent', []],
 };
 const BELL_KEY = 'mm_candle_bell_v1';
+// The strip remembers: every match you strike leaves its scrape, [x, y, length, slope] as shares of the strip.
+const SCRAPE_KEY = 'mm_match_scrapes_v1', WORN = [[.16, .34, .3, -.05], [.38, .62, .38, .03], [.58, .28, .26, -.03], [.3, .8, .22, .04]];
+const readScrapes = () => { try { const v = JSON.parse(localStorage.getItem(SCRAPE_KEY)); return Array.isArray(v) ? v.filter((m) => Array.isArray(m) && m.length === 4 && m.every(Number.isFinite)).slice(-14) : []; } catch (_) { return []; } };
+const scrapes = () => [...WORN, ...readScrapes()].map(([x, y, l, q], i) => {
+  const at = (dx, dy) => `${((x + dx) * 400).toFixed(1)} ${(y * 64 + dx * q * 400 + dy).toFixed(1)}`;
+  return `<path d="M${at(0, 0)}Q${at(l / 2, i % 2 ? 1.6 : -1.6)} ${at(l, 0)}" stroke-width="${2.2 + (i % 3) * .7}"/><path d="M${at(l * .08, 2.6)}L${at(l * .9, 2.2)}" stroke-width=".8"/>`;
+}).join('');
 const KEY = 'mm_candle_v1';
 const CATCH_MS = 1500; // how long the match has to stay on the wick
 
@@ -48,7 +55,7 @@ export function initTableCandle({ renderer, drawer }) {
   if (candle && candle.lit && candle.endsAt && candle.endsAt <= Date.now()) candle.lit = false;
 
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=5', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=6', import.meta.url);
   document.head.appendChild(css);
 
   const show = () => { renderer.setCandle(candle); write(); changed?.(); };
@@ -71,10 +78,19 @@ export function initTableCandle({ renderer, drawer }) {
   const actx = () => { if (bell === 'off') return null; try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); return audio; } catch (_) { return null; } };
   function scratch() {
     const a = actx(); if (!a) return;
-    const n = Math.floor(a.sampleRate * .5), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (i < n * .18 ? .8 : .35 * (1 - i / n));
+    // the head drags over the grit, catches, and settles into a small hiss
+    const rate = a.sampleRate, n = Math.floor(rate * 1.5), buf = a.createBuffer(1, n, rate), d = buf.getChannelData(0);
+    let low = 0, grit = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / rate, white = Math.random() * 2 - 1;
+      if (Math.random() < .004) grit = .5 + Math.random() * .7;
+      grit *= .9975; low += (white - low) * .09;
+      const drag = t < .17 ? Math.min(1, t / .02) * (.28 + grit) * (.7 + .3 * Math.sin(t * 430)) : 0;
+      const flare = t > .14 ? Math.min(1, (t - .14) / .05) * Math.exp(-(t - .14) * 5.5) : 0;
+      d[i] = white * drag * .55 + low * flare * 2.6 + white * flare * .22 + (t > .3 && Math.random() < .0006 ? white * .5 * (1.5 - t) : 0);
+    }
     const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-    f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .7; g.gain.value = .35;
+    f.type = 'highpass'; f.frequency.value = 240; g.gain.value = .5;
     src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start();
   }
   function ring() {
@@ -162,7 +178,7 @@ export function initTableCandle({ renderer, drawer }) {
           ${chips('How long', [[5, '5 min'], [10, '10 min'], [20, '20 min'], [0, 'No timer']].map(([m, t]) => ['min', m, t, m === candle.minutes]))}
           <div class="cr-end"><p class="cr-label">When your time is up</p>
           ${chips('Sound when your time is up', Object.keys(BELLS).map((b) => ['bell', b, BELLS[b][0], b === bell]))}</div>
-          <button type="button" class="cr-strip" aria-label="Striking strip. Swipe along it to strike a match, or press Enter to light the candle"><span>Swipe to strike a match</span></button>`}
+          <button type="button" class="cr-strip" aria-label="Striking strip. Swipe along it to strike a match, or press Enter to light the candle"><span class="cr-cover"><b>Swipe to strike a match</b></span><span class="cr-grit"><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">${scrapes()}</svg></span></button>`}
         <div class="cr-more"><div>
           <ol class="cr-steps">${it.steps.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ol>
           <p class="cr-creed">It’s your dedication and intent that activates the magic.</p>
@@ -212,7 +228,7 @@ export function initTableCandle({ renderer, drawer }) {
   // flame to the wick and hold it until the candle catches. Let go too soon and the card comes back.
   let dropMatch = () => {};
   function striker(strip) {
-    const label = strip.querySelector('span'), card = sheet;
+    const label = strip.querySelector('b'), card = sheet;
     let from = null, match = null, hint = null, at = null, held = 0, frame = 0, pid = null;
     const say = (text) => { if (hint) hint.textContent = text; };
     const catching = () => {
@@ -236,9 +252,15 @@ export function initTableCandle({ renderer, drawer }) {
       card.classList.remove('is-struck');
       removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
     };
+    const scrape = (x, y) => {
+      const r = strip.querySelector('.cr-grit').getBoundingClientRect(), a = Math.min(from.x, x), len = Math.max(.08, Math.abs(x - from.x) / r.width);
+      const row = Math.max(.12, Math.min(.88, (from.y - r.top) / r.height)), slope = x === from.x ? 0 : Math.max(-.12, Math.min(.12, (y - from.y) / (x - from.x) * .3));
+      try { localStorage.setItem(SCRAPE_KEY, JSON.stringify([...readScrapes(), [(a - r.left) / r.width, row, len, slope].map((v) => Number(v.toFixed(3)))].slice(-14))); } catch (_) {}
+      strip.querySelector('svg').innerHTML = scrapes();
+    };
     const strike = (x, y) => {
-      scratch(); buzz(25);
-      match = document.createElement('div'); match.className = 'cr-match'; match.innerHTML = '<i></i>';
+      scrape(x, y + 44); scratch(); buzz(25);
+      match = document.createElement('div'); match.className = 'cr-match'; match.innerHTML = '<i></i><u></u><u></u><u></u><u></u><u></u>';
       hint = document.createElement('p'); hint.className = 'cr-hint'; hint.setAttribute('aria-live', 'polite');
       document.body.append(match, hint);
       card.classList.add('is-struck');
