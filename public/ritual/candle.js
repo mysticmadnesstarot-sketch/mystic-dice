@@ -159,6 +159,13 @@ export function initTableCandle({ renderer, drawer }) {
   }
   function remove() { dropMatch(); closeSheet(); clearInterval(timer); candle = null; show(); }
 
+  // A fresh candle stands up before anyone reaches for it, never at the moment the flame arrives.
+  // A Moon candle keeps what it has burned: it is one candle until that Moon.
+  function renew(below = 1) {
+    if (!candle || candle.lit || candle.rite || heightOf(candle) >= below) return;
+    candle.height = 1; show();
+  }
+
   // Each pour has its own place in the drawer.
   const toolId = () => (candle?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle');
 
@@ -174,6 +181,7 @@ export function initTableCandle({ renderer, drawer }) {
   function open(note = '') {
     closeSheet();
     if (!candle) return;
+    if (!note) renew(0.001); // picked up again after burning down
     const it = KINDS[candle.kind];
     sheet = document.createElement('div');
     sheet.className = 'candle-sheet';
@@ -217,7 +225,7 @@ export function initTableCandle({ renderer, drawer }) {
     sheet.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
       const mark = () => b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      if (b.dataset.min !== undefined) { candle.minutes = Number(b.dataset.min); mark(); timed(); write(); }
+      if (b.dataset.min !== undefined) { candle.minutes = Number(b.dataset.min); mark(); timed(); renew(); write(); }
       if (b.dataset.bell) { bell = b.dataset.bell; mark(); try { localStorage.setItem(BELL_KEY, bell); } catch (_) {} ring(); }
       if (b.classList.contains('cr-handle') && !pulled) setTall(!tall);
       if (b.classList.contains('cr-close')) closeSheet();
@@ -277,6 +285,7 @@ export function initTableCandle({ renderer, drawer }) {
     };
     const strike = (x, y) => {
       scrape(x, y + 44); scratch(); buzz(25);
+      renew(0.001); // before the match gets to the wick
       match = document.createElement('div'); match.className = 'cr-match'; match.innerHTML = '<i></i><u></u><u></u><u></u><u></u><u></u>';
       hint = document.createElement('p'); hint.className = 'cr-hint'; hint.setAttribute('aria-live', 'polite');
       document.body.append(match, hint);
