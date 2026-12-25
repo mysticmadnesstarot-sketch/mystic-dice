@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=159';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=160';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -162,7 +162,7 @@ export const TABLE_TOOLS = [
     kind: 'deck',
     row: 'vintage',
     label: 'Minchiate Fiorentine',
-    shortLabel: 'Minchiate',
+    shortLabel: 'Baragioli',
     subtitle: '97 cards · c. 1860–1890',
     dimensionsMm: { width: 57, height: 97, depth: 34.92 },
     thumbUrl: '/cards/decks/minchiate-baragioli/back.webp',

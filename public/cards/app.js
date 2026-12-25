@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=159';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=160';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -11,15 +11,15 @@ import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=34';
-import { TableDrawerController } from '../table/drawer.js?v=234';
+import { TableDrawerController } from '../table/drawer.js?v=235';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=44';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=44';
-import { TABLE_TOOLS } from '../table/tools.js?v=197';
+import { TABLE_TOOLS } from '../table/tools.js?v=198';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=2';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=197';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=198';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)

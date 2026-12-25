@@ -1,4 +1,5 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=197';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=198';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=160';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=46';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=45';
@@ -47,6 +48,10 @@ const THEMES = [
 ];
 // Years for decks whose name and subtitle do not give one.
 const YEARS = { 'rws-1909': 1909, 'wirth-1889': 1889, 'papus-1909': 1909, 'minchiate-baragioli': 1860, 'cellarius-harmonia': 1660, 'atalanta-fugiens': 1617, 'grand-lenormand': 1845, etteilla: 1850, minchiate: 1850, 'rackham-tales': 1910, 'splendor-solis': 1582 };
+// Search reads past accents, curly quotes and capitals, and knows a deck's full name too.
+const plain = text => String(text).normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g, "'").toLowerCase();
+const FULL_NAMES = new Map(DECK_CATALOG.map(d => [d.id, d.fullName]));
+const searchText = item => plain([item.label, item.shortLabel, item.subtitle, FULL_NAMES.get(item.id) || '', yearOf(item)].join(' '));
 const yearOf = item => YEARS[item.id] || Number(`${item.shortLabel} ${item.subtitle}`.match(/1[4-9]\d\d|20[0-2]\d/)?.[0]) || 9999;
 const oursFirst = item => MMTC.has(item.id) ? 0 : yearOf(item);
 const byYear = list => [...list].sort((a, b) => oursFirst(a) - oursFirst(b));
@@ -489,6 +494,8 @@ export class TableDrawerController {
   // Search box and pills above the cards. All shows the decks under a heading for each kind.
   _shelfFilters(pageEl, rows, addRow) {
     const all = rows.flat();
+    // Runes and tiles live under Objects, but someone searching for them here should find them.
+    const searchable = [...all, ...this.items.filter(item => item.pile)];
     pageEl.classList.add('is-cards');
     const bar = document.createElement('div');
     bar.className = 'drawer-filters';
@@ -509,12 +516,12 @@ export class TableDrawerController {
     const most = this.desktopMedia?.matches ? 7 : 5;
     const lay = list => { for (let i = 0; i < list.length; i += most) addRow(list.slice(i, i + most), home); };
     const show = () => {
-      const words = search.value.trim().toLowerCase();
+      const words = plain(search.value.trim());
       this.cancelPreviewGesture?.();
       this._dismissPreview();
       this.facePreview.remove?.();
       home.innerHTML = '';
-      const found = words ? all.filter(item => `${item.label} ${item.shortLabel} ${item.subtitle} ${yearOf(item)}`.toLowerCase().includes(words)) : chosen ? all.filter(chosen[1]) : null;
+      const found = words ? searchable.filter(item => words.split(/\s+/).every(word => searchText(item).includes(word))) : chosen ? all.filter(chosen[1]) : null;
       if (found) lay(found);
       else for (const [name, fits] of KINDS) {
         const label = document.createElement('div');

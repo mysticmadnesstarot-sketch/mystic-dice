@@ -1508,3 +1508,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .lens.is-complete ~ .reading-chart, .reading-chart:has(~ .lens.is-complete), .reading-chart:has(~ .lens.is-loading) { display: none; }
 .sky .sky-card .meaning-copy, .sky .sky-card .meaning-guidance { white-space: pre-line; }
 .sky .sky-me { flex-wrap: wrap; }
+
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+  .is-cards .drawer-page-body .drawer-page-label { width: 100%; max-width: var(--drawer-column, 100%); margin-inline: auto; }
+}

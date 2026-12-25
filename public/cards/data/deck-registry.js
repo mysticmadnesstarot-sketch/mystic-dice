@@ -151,7 +151,7 @@ export const DECK_CATALOG = [
   {
     id: 'minchiate-baragioli',
     label: 'Minchiate Fiorentine',
-    shortLabel: 'Minchiate',
+    shortLabel: 'Baragioli',
     subtitle: '97 cards · c. 1860–1890',
     fullName: 'Minchiate Fiorentine (Baragioli, c. 1860–1890)',
     manifestUrl: `${DECKS_ROOT}minchiate-baragioli/manifest.json`,
