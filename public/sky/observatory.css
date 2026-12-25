@@ -32,3 +32,20 @@
 .sky .sky-birth button { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); }
 .sky .sky-birth .sky-main { background: #f4f1ff; color: #14121f; font-weight: 600; }
 .sky-error:empty { display: none; }
+/* the date the planets show */
+.sky-top { pointer-events: none; }
+.sky-top > * { pointer-events: auto; }
+.sky-back { min-height: 40px; }
+.sky-date { align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: calc(100% - 16px); }
+.sky-date[hidden] { display: none; }
+.sky .sky-date button, .sky-date input { box-sizing: border-box; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(20,18,34,.7); color: #f4f1ff; font: 600 14px Inter, system-ui, sans-serif; }
+.sky .sky-date button[data-step] { padding: 0; font-size: 22px; line-height: 1; }
+.sky-date input { min-width: 150px; font-size: 16px; color-scheme: dark; user-select: text; -webkit-user-select: text; }
+.sky .sky-date button[aria-disabled="true"] { opacity: .4; cursor: default; }
+.sky .sky-date button[aria-pressed="true"] { background: #f4f1ff; color: #14121f; }
+.sky button:focus-visible, .sky input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sky-date-note { flex-basis: 100%; margin: 0; text-align: center; font-size: 13px; text-shadow: 0 1px 4px #000; }
+.sky-date-note:empty { display: none; }
+.sky-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sky .sky-me button { min-height: 40px; }
+@media (min-width: 760px) { .sky-date { position: absolute; top: 0; left: 50%; transform: translateX(-50%); } }
