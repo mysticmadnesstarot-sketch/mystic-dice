@@ -389,6 +389,18 @@ export const DECK_CATALOG = [
     edgeColor: '#60402a',
   },
   {
+    id: 'ogham',
+    label: 'Ogham',
+    shortLabel: 'Ogham',
+    subtitle: 'Irish tree letters · oracle',
+    fullName: 'Ogham (the Irish tree letters)',
+    manifestUrl: `${DECKS_ROOT}ogham/manifest.json`,
+    baseUrl: `${DECKS_ROOT}ogham/`,
+    thumbUrl: `${DECKS_ROOT}ogham/back-v1.webp`,
+    aspect: 500 / 800,
+    edgeColor: '#2c3c2c',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

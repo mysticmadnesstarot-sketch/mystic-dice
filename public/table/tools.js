@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=147';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=148';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -395,6 +395,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 112, depth: 17 },
     thumbUrl: '/cards/decks/geomancy/back-v1.webp',
     edgeColor: '#60402a',
+    shopId: null,
+  },
+  {
+    id: 'ogham',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Ogham',
+    shortLabel: 'Ogham',
+    subtitle: 'Oracle · 20 letters',
+    dimensionsMm: { width: 70, height: 112, depth: 17 },
+    thumbUrl: '/cards/decks/ogham/back-v1.webp',
+    edgeColor: '#2c3c2c',
     shopId: null,
   },
   {

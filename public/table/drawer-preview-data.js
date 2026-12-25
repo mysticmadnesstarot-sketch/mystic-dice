@@ -468,6 +468,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/geomancy/cards/caput-draconis.webp"
     ]
   },
+  "ogham": {
+    "label": "Ogham",
+    "aspect": 0.625,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/ogham/cards/beith.webp",
+      "/cards/decks/ogham/cards/dair.webp",
+      "/cards/decks/ogham/cards/coll.webp",
+      "/cards/decks/ogham/cards/muin.webp",
+      "/cards/decks/ogham/cards/ailm.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

@@ -198,5 +198,9 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/geomancy/cards/acquisitio.webp": "/table/previews/geomancy/acquisitio.01743fbd92fc74fe.webp",
   "/cards/decks/geomancy/cards/caput-draconis.webp": "/table/previews/geomancy/caput-draconis.fa5af2e9d3208a63.webp",
   "/cards/decks/geomancy/cards/via.webp": "/table/previews/geomancy/via.475b6a88cb5a4781.webp",
-  "/cards/decks/geomancy/back-v1.webp": "/table/previews/geomancy/back-v1.278eb16ec233fa55.webp"
+  "/cards/decks/geomancy/back-v1.webp": "/table/previews/geomancy/back-v1.278eb16ec233fa55.webp",
+  "/cards/decks/ogham/cards/coll.webp": "/table/previews/ogham/coll.59b67743a427eec1.webp",
+  "/cards/decks/ogham/cards/ailm.webp": "/table/previews/ogham/ailm.1f67138f93085c6a.webp",
+  "/cards/decks/ogham/cards/beith.webp": "/table/previews/ogham/beith.3eb14d8f151ef285.webp",
+  "/cards/decks/ogham/back-v1.webp": "/table/previews/ogham/back-v1.3189fa903ff65c44.webp"
 };
