@@ -1590,3 +1590,9 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 @media (prefers-reduced-motion: reduce) { .journal, .journal .glass-sheet { animation: none; } }
 /* Candles stand taller than a drawer row: give theirs the height it needs, clear of the labels above. */
 .drawer-shelf .drawer-carousel-page:not(.is-today) > .drawer-row:has([data-deck-id="intention-candle"], [data-deck-id="candle-clarity"]) { height: auto; padding-top: 14px; }
+
+/* Today: the featured deck leads, the daily pull sits at the right, and favorites run the same width. */
+/* The daily tray fills its column, so both outer edges line up with the favorites below. */
+.drawer-today-daily { order: 2; }
+.drawer-today-daily .drawer-daycard-slot { display: flex; justify-content: center; align-self: stretch; box-sizing: border-box; }
+.drawer-carousel-page.is-today .drawer-today-recent > .drawer-row { justify-content: space-between; }
