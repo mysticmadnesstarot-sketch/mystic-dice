@@ -93,3 +93,7 @@
 - Deck `sascha-schneider` (29). Plain emblem back. One plate left out (a figure that may be an adolescent); keep it out.
 - Owner to decide before release: adult nudity vs. Google Play rating and public library pages; the "Two Men, Two Paths" cover (swordsman beside Jesus unidentified; reconsider if he turns out to be the Prophet Muhammad).
 - Image rights not checked file by file; keep Pinterest off.
+
+## 2026-12-25, Egyptian Pantheon 9 → 83 (test only)
+- Built from the public-domain ebook plates. The 9 old ids/names kept; `06-neith` now uses a different plate (the old one is really a three-headed Mut, now card 19).
+- Min (plate 11) held out as explicit; owner's call. Several identities uncertain: see /tmp notes summarised in DECK-STATUS. Faces are 500x685, not printable.
