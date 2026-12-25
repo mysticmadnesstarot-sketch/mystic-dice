@@ -485,6 +485,18 @@ export const DECK_CATALOG = [
     edgeColor: '#8e2f22',
   },
   {
+    id: 'ladies-oracle',
+    label: 'The Ladies’ Oracle',
+    shortLabel: 'Ladies’ Oracle',
+    subtitle: 'Paris · 1807 · 25 cards',
+    fullName: 'Le Petit Oracle des dames',
+    manifestUrl: `${DECKS_ROOT}ladies-oracle/manifest.json`,
+    baseUrl: `${DECKS_ROOT}ladies-oracle/`,
+    thumbUrl: `${DECKS_ROOT}ladies-oracle/back-v1.webp`,
+    aspect: 500 / 773,
+    edgeColor: '#4b5c7a',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

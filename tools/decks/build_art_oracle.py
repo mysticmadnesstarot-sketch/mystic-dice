@@ -96,6 +96,15 @@ DECKS = {
         byline='Minchiate · Florence',
         history=['Minchiate grew out of the tarot in Florence in the 1500s and was played there for centuries. Its makers swelled the pack to 97 cards, adding the zodiac signs, the four elements and more virtues.',
                  'It was made for a trick-taking game, and this hand-colored printing comes from the game’s later years. When used for divination, the extra trumps give you a wide vocabulary of signs, seasons and temperaments.']),
+    'ladies-oracle': dict(
+        name='The Ladies’ Little Oracle', subtitle='Paris · 1807', creator='Published by the widow Gueffier, Paris',
+        description='Hand-colored cards with one meaning upright and another upside down.', size=(500, 773), mm=(62, 96), edge='#4b5c7a', mat=(238, 236, 228),
+        suits={'oracle': 'Oracle'},
+        rights='Public domain French engravings, 1807; scans via Wikimedia Commons.',
+        credit='Le Petit Oracle des dames, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.',
+        byline='Le Petit Oracle des dames · Paris, 1807',
+        history=['Le Petit Oracle des dames was sold in Paris in 1807 as a pastime for the curious, with a booklet explaining each picture. Many of its figures borrow from Etteilla’s fortune tarot.',
+                 'Most cards are two pictures joined head to foot, each with a small playing card. This set has 25 of the cards. When used for divination, read the end that lands upright.']),
     'rackham-tales': dict(
         name='Rackham’s Storybook', subtitle='Arthur Rackham · 1901 to 1920', creator='Arthur Rackham',
         description='A story oracle of fables, fairy tales and old northern myths.', size=(500, 700), mm=(72, 101), edge='#22301f', mat=(236, 226, 201),

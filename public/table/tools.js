@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=155';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=156';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -492,6 +492,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 58, height: 96, depth: 17 },
     thumbUrl: '/cards/decks/minchiate/back-v1.webp',
     edgeColor: '#8e2f22',
+    shopId: null,
+  },
+  {
+    id: 'ladies-oracle',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Ladies’ Oracle',
+    shortLabel: 'Ladies’ Oracle',
+    subtitle: 'Fortune cards · 1807',
+    dimensionsMm: { width: 62, height: 96, depth: 17 },
+    thumbUrl: '/cards/decks/ladies-oracle/back-v1.webp',
+    edgeColor: '#4b5c7a',
     shopId: null,
   },
   {

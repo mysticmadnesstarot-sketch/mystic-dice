@@ -1,0 +1,619 @@
+{
+ "schemaVersion": 1,
+ "id": "ladies-oracle",
+ "name": "The Ladies’ Little Oracle",
+ "subtitle": "Paris · 1807 · 25 cards",
+ "creator": "Published by the widow Gueffier, Paris",
+ "description": "Hand-colored cards with one meaning upright and another upside down.",
+ "cardCount": 25,
+ "dimensionsMm": {
+  "width": 62,
+  "height": 96,
+  "thickness": 0.5
+ },
+ "edgeColor": "#4b5c7a",
+ "artworkLicense": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+ "credit": "Le Petit Oracle des dames, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Le Petit Oracle des dames · Paris, 1807",
+  "history": [
+   "Le Petit Oracle des dames was sold in Paris in 1807 as a pastime for the curious, with a booklet explaining each picture. Many of its figures borrow from Etteilla’s fortune tarot.",
+   "Most cards are two pictures joined head to foot, each with a small playing card. This set has 25 of the cards. When used for divination, read the end that lands upright."
+  ]
+ },
+ "cards": [
+  {
+   "id": "lo-01",
+   "name": "The Voyage",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/lo-01.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(001_of_152).jpg",
+   "meaning": {
+    "context": "A figure stands in a serpent ring, with an eagle, bull and lion about. The bottom word names the element earth.",
+    "keywordsUp": [
+     "journey",
+     "completion"
+    ],
+    "keywordsRev": [
+     "grounded"
+    ],
+    "upright": "Set out.",
+    "reversed": "Stay and tend your ground."
+   }
+  },
+  {
+   "id": "lo-02",
+   "name": "Enlightenment",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/lo-02.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(003_of_152).jpg",
+   "meaning": {
+    "context": "A shining sun tops the card and a crowned winged woman holds a wreath below. The wreath is how the ancients marked a winner.",
+    "keywordsUp": [
+     "clarity",
+     "fire"
+    ],
+    "keywordsRev": [
+     "victory"
+    ],
+    "upright": "Light is falling on it.",
+    "reversed": "You come out ahead."
+   }
+  },
+  {
+   "id": "lo-03",
+   "name": "Conversation",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/lo-03.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(005_of_152).jpg",
+   "meaning": {
+    "context": "Two towers and two dogs sit under a rainbow. The lower word names water.",
+    "keywordsUp": [
+     "talk",
+     "proposal"
+    ],
+    "keywordsRev": [
+     "feeling"
+    ],
+    "upright": "Open the subject.",
+    "reversed": "Let the feeling speak."
+   }
+  },
+  {
+   "id": "lo-04",
+   "name": "Bright Stars",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/lo-04.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(007_of_152).jpg",
+   "meaning": {
+    "context": "A woman pours two jugs under seven planets. The bottom word is air.",
+    "keywordsUp": [
+     "hope",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "fresh air"
+    ],
+    "upright": "Trust the clear sky.",
+    "reversed": "Give yourself room."
+   }
+  },
+  {
+   "id": "lo-05",
+   "name": "Creation",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/lo-05.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(009_of_152).jpg",
+   "meaning": {
+    "context": "Light breaks from a cloud over the first man and woman. The other end reads generation.",
+    "keywordsUp": [
+     "beginning"
+    ],
+    "keywordsRev": [
+     "offspring"
+    ],
+    "upright": "Something new is being made.",
+    "reversed": "Think of what it will produce."
+   }
+  },
+  {
+   "id": "lo-06",
+   "name": "Greater Force",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/lo-06.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(013_of_152).jpg",
+   "meaning": {
+    "context": "A winged, horned figure stands on a pedestal with two chained below. Flipped, the card speaks of an enterprise.",
+    "keywordsUp": [
+     "the unavoidable"
+    ],
+    "keywordsRev": [
+     "undertaking"
+    ],
+    "upright": "Bend where you must.",
+    "reversed": "Start the venture with open eyes."
+   }
+  },
+  {
+   "id": "lo-07",
+   "name": "Strength",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/lo-07.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(015_of_152).jpg",
+   "meaning": {
+    "context": "A woman opens the jaws of a lion. Turned over, a figure slumps in weariness and disgust.",
+    "keywordsUp": [
+     "courage"
+    ],
+    "keywordsRev": [
+     "weariness"
+    ],
+    "upright": "Gentle firmness wins.",
+    "reversed": "You have had enough of this."
+   }
+  },
+  {
+   "id": "lo-08",
+   "name": "Prudence",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/lo-08.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(017_of_152).jpg",
+   "meaning": {
+    "context": "A woman steps over a snake and holds a winged staff. The bottom words name the people.",
+    "keywordsUp": [
+     "foresight"
+    ],
+    "keywordsRev": [
+     "public opinion"
+    ],
+    "upright": "Watch your step.",
+    "reversed": "Consider what others will say."
+   }
+  },
+  {
+   "id": "lo-09",
+   "name": "Temperance",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/lo-09.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(019_of_152).jpg",
+   "meaning": {
+    "context": "A winged woman pours from one vessel to another. The reverse shows the sun sinking into night.",
+    "keywordsUp": [
+     "moderation"
+    ],
+    "keywordsRev": [
+     "night"
+    ],
+    "upright": "Measure it out.",
+    "reversed": "Sleep on it."
+   }
+  },
+  {
+   "id": "lo-10",
+   "name": "The Rich Tempter",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/lo-10.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(021_of_152).jpg",
+   "meaning": {
+    "context": "A wealthy man dangles a purse before a young woman. The other end names Themis, Greek goddess of right order.",
+    "keywordsUp": [
+     "bribe",
+     "temptation"
+    ],
+    "keywordsRev": [
+     "justice"
+    ],
+    "upright": "Ask what the gift will cost.",
+    "reversed": "Fairness can still be had."
+   }
+  },
+  {
+   "id": "lo-11",
+   "name": "Sorrow",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/lo-11.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(025_of_152).jpg",
+   "meaning": {
+    "context": "A veiled woman kneels by a funeral urn under a willow. The weeping willow was the mourning tree of the time.",
+    "keywordsUp": [
+     "grief"
+    ],
+    "keywordsRev": [
+     "ending"
+    ],
+    "upright": "Let yourself mourn.",
+    "reversed": "Something is truly over."
+   }
+  },
+  {
+   "id": "lo-12",
+   "name": "Faithfulness",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/lo-12.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(027_of_152).jpg",
+   "meaning": {
+    "context": "A woman sits with a dog and holds a key. The reverse shows a sage with a staff.",
+    "keywordsUp": [
+     "loyalty",
+     "trust"
+    ],
+    "keywordsRev": [
+     "wisdom"
+    ],
+    "upright": "Trust the faithful one.",
+    "reversed": "Seek an older head."
+   }
+  },
+  {
+   "id": "lo-13",
+   "name": "Bellona",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/lo-13.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(029_of_152).jpg",
+   "meaning": {
+    "context": "An armed goddess strides across a battlefield. Bellona was the Roman goddess of war.",
+    "keywordsUp": [
+     "conflict",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "dissension"
+    ],
+    "upright": "Stand your ground.",
+    "reversed": "A quarrel is splitting things."
+   }
+  },
+  {
+   "id": "lo-14",
+   "name": "Treachery",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/lo-14.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(031_of_152).jpg",
+   "meaning": {
+    "context": "A dark-cloaked man creeps with a lantern. Flipped, a man stands pulled between vice and virtue.",
+    "keywordsUp": [
+     "deceit"
+    ],
+    "keywordsRev": [
+     "hard choice"
+    ],
+    "upright": "Watch who moves quietly.",
+    "reversed": "You know which way is right."
+   }
+  },
+  {
+   "id": "lo-15",
+   "name": "Jupiter",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/lo-15.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(035_of_152).jpg",
+   "meaning": {
+    "context": "The king of the gods raises his thunderbolt beside his eagle. The bottom word is protector.",
+    "keywordsUp": [
+     "power",
+     "favor"
+    ],
+    "keywordsRev": [
+     "protection"
+    ],
+    "upright": "Aim high.",
+    "reversed": "Someone strong has your back."
+   }
+  },
+  {
+   "id": "lo-16",
+   "name": "The Seeker",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/lo-16.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(043_of_152).jpg",
+   "meaning": {
+    "context": "A woman sits in a leafy garden. The other end names the man who asks, so the card fits either reader.",
+    "keywordsUp": [
+     "the one asking"
+    ],
+    "keywordsRev": [
+     "the other party"
+    ],
+    "upright": "Put yourself in the question.",
+    "reversed": "Look at who else is involved."
+   }
+  },
+  {
+   "id": "lo-17",
+   "name": "Departure",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/lo-17.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(047_of_152).jpg",
+   "meaning": {
+    "context": "A rider takes leave of a woman by a house. Turned over, Hymen, god of weddings, rides the clouds with his torch.",
+    "keywordsUp": [
+     "parting"
+    ],
+    "keywordsRev": [
+     "marriage"
+    ],
+    "upright": "Say goodbye well.",
+    "reversed": "A union is being lit."
+   }
+  },
+  {
+   "id": "lo-18",
+   "name": "Lawsuit",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/lo-18.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(053_of_152).jpg",
+   "meaning": {
+    "context": "Two men in black gowns argue and point. The other end shows two friends clasping hands in good faith.",
+    "keywordsUp": [
+     "dispute"
+    ],
+    "keywordsRev": [
+     "good faith",
+     "success"
+    ],
+    "upright": "Get your facts in order.",
+    "reversed": "An honest handshake settles it."
+   }
+  },
+  {
+   "id": "lo-19",
+   "name": "Obstacle",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/lo-19.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(055_of_152).jpg",
+   "meaning": {
+    "context": "A lame beggar and a child stand by a marker post. Below, Fame flies with her trumpet.",
+    "keywordsUp": [
+     "hindrance"
+    ],
+    "keywordsRev": [
+     "renown"
+    ],
+    "upright": "Go around it.",
+    "reversed": "Word of you is spreading."
+   }
+  },
+  {
+   "id": "lo-20",
+   "name": "Jealousy",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/lo-20.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(061_of_152).jpg",
+   "meaning": {
+    "context": "A couple embrace while a man peers from behind a curtain. The reverse sets a merry dinner table.",
+    "keywordsUp": [
+     "envy",
+     "intrigue"
+    ],
+    "keywordsRev": [
+     "home",
+     "feasting"
+    ],
+    "upright": "Check who is watching.",
+    "reversed": "Gather your people to eat."
+   }
+  },
+  {
+   "id": "lo-21",
+   "name": "The Dandy",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/lo-21.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(065_of_152).jpg",
+   "meaning": {
+    "context": "A showy young man throws up his hands between two women. The bottom words are letter and love note.",
+    "keywordsUp": [
+     "vanity",
+     "awkwardness"
+    ],
+    "keywordsRev": [
+     "a message"
+    ],
+    "upright": "Drop the performance.",
+    "reversed": "Word is on its way."
+   }
+  },
+  {
+   "id": "lo-22",
+   "name": "The Hypocrite",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/lo-22.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(069_of_152).jpg",
+   "meaning": {
+    "context": "A man in black hands a coin to a woman with a child. Flipped, chairs fly in a brawl.",
+    "keywordsUp": [
+     "false virtue"
+    ],
+    "keywordsRev": [
+     "uproar"
+    ],
+    "upright": "Judge by deeds over time.",
+    "reversed": "Stay out of the fray."
+   }
+  },
+  {
+   "id": "lo-23",
+   "name": "The Elder",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/lo-23.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(071_of_152).jpg",
+   "meaning": {
+    "context": "Children gather round an old man in his chair. The other end names company and ill-natured chatter.",
+    "keywordsUp": [
+     "family",
+     "wisdom"
+    ],
+    "keywordsRev": [
+     "gossip"
+    ],
+    "upright": "Honor the elders.",
+    "reversed": "Mind what you repeat."
+   }
+  },
+  {
+   "id": "lo-24",
+   "name": "Charity",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/lo-24.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(073_of_152).jpg",
+   "meaning": {
+    "context": "A woman tends children and an old man by a prison grille. Turned over, the card warns of a false woman.",
+    "keywordsUp": [
+     "kindness",
+     "frankness"
+    ],
+    "keywordsRev": [
+     "betrayal"
+    ],
+    "upright": "Give openly.",
+    "reversed": "Be careful whom you confide in."
+   }
+  },
+  {
+   "id": "lo-25",
+   "name": "The Dark-Haired Man",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/lo-25.webp",
+   "rights": "Public domain French engravings, 1807; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Petit_Oracle_des_dames_ou_R%C3%A9cr%C3%A9ation_des_curieux_-_jeu_de_cartes,_estampe_-_btv1b10520841s_(075_of_152).jpg",
+   "meaning": {
+    "context": "A man hands a purse to a kneeling woman. The reverse names a generous fair-haired man.",
+    "keywordsUp": [
+     "wholehearted help"
+    ],
+    "keywordsRev": [
+     "a kind benefactor"
+    ],
+    "upright": "Accept sincere help.",
+    "reversed": "Another friend is ready to give."
+   }
+  }
+ ]
+}

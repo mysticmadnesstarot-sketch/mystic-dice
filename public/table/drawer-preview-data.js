@@ -564,6 +564,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/minchiate/cards/mi-53.webp"
     ]
   },
+  "ladies-oracle": {
+    "label": "Ladies’ Oracle",
+    "aspect": 0.6468,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/ladies-oracle/cards/lo-01.webp",
+      "/cards/decks/ladies-oracle/cards/lo-02.webp",
+      "/cards/decks/ladies-oracle/cards/lo-15.webp",
+      "/cards/decks/ladies-oracle/cards/lo-13.webp",
+      "/cards/decks/ladies-oracle/cards/lo-12.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

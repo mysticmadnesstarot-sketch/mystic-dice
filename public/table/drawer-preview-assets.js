@@ -231,5 +231,9 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/minchiate/cards/mi-33.webp": "/table/previews/minchiate/mi-33.5df9dbff8f5126d7.webp",
   "/cards/decks/minchiate/cards/mi-53.webp": "/table/previews/minchiate/mi-53.9c981d5a416826f1.webp",
   "/cards/decks/minchiate/cards/mi-41.webp": "/table/previews/minchiate/mi-41.95be39f913f056d3.webp",
-  "/cards/decks/minchiate/back-v1.webp": "/table/previews/minchiate/back-v1.921fe6135d3fed98.webp"
+  "/cards/decks/minchiate/back-v1.webp": "/table/previews/minchiate/back-v1.921fe6135d3fed98.webp",
+  "/cards/decks/ladies-oracle/cards/lo-15.webp": "/table/previews/ladies-oracle/lo-15.28558f04c376d690.webp",
+  "/cards/decks/ladies-oracle/cards/lo-12.webp": "/table/previews/ladies-oracle/lo-12.19f29397059c2e15.webp",
+  "/cards/decks/ladies-oracle/cards/lo-01.webp": "/table/previews/ladies-oracle/lo-01.0f4aa28d6a9e5e8b.webp",
+  "/cards/decks/ladies-oracle/back-v1.webp": "/table/previews/ladies-oracle/back-v1.10904dd2e91a3714.webp"
 };
