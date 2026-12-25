@@ -1,0 +1,1192 @@
+{
+ "schemaVersion": 1,
+ "id": "bamberg-apocalypse",
+ "name": "The Bamberg Apocalypse",
+ "subtitle": "Reichenau · about 1000–1020 · 43 cards · 43 cards",
+ "creator": "Monastic painters of Reichenau Abbey",
+ "description": "The visions of John, painted on gold a thousand years ago as a book of endurance and hope.",
+ "cardCount": 43,
+ "dimensionsMm": {
+  "width": 75,
+  "height": 95,
+  "thickness": 0.5
+ },
+ "edgeColor": "#7c2f2f",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Bamberg Apocalypse, Reichenau, about 1000–1020. Staatsbibliothek Bamberg, Msc. Bibl. 140. Public domain, images via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Painters of Reichenau Abbey · Lake Constance, about 1000–1020",
+  "history": [
+   "On an island in Lake Constance, the monks of Reichenau ran one of the great painting workshops of their age. Around the year 1000 they made this copy of the Book of Revelation, probably for Emperor Otto III, who died young in 1002. His successor, Henry II, and Henry’s wife, Cunigunde, gave it to the church of St. Stephen in Bamberg in 1020. It is still in that city, and UNESCO lists it among the memory of the world.",
+   "Revelation is a letter in pictures, sent by a man named John, in exile on the island of Patmos, to seven small Christian communities. An apocalypse is an uncovering. His visions of beasts and trumpets told people under pressure to see power for what it was, to hold on, and to trust that the story ends in a city with open gates. The painters set those scenes against sheets of gold, with huge eyes and hands that do most of the talking.",
+   "The book is still sacred scripture to Christians, read in worship and at funerals. John wrote it for people who needed courage, and the cards follow his order from the first letter to the river of life. The readings are ours. They leave prediction aside and ask what the book asked: what are you seeing clearly, what can you endure, and what are you hoping for?"
+  ]
+ },
+ "cards": [
+  {
+   "id": "ba-01",
+   "name": "John Receives the Book",
+   "arcana": "oracle",
+   "suit": "letters",
+   "suitName": "Letters",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ba-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio001rJohnReceivesRevelation.jpg",
+   "meaning": {
+    "context": "At a medieval court you took a gift from the emperor with your hands covered. John does the same here, catching the book in the folds of his cloak. His Revelation opens with a blessing on whoever reads it aloud and whoever listens, since most people would hear it.",
+    "keywordsUp": [
+     "receiving",
+     "reverence",
+     "message"
+    ],
+    "keywordsRev": [
+     "unready hands",
+     "doubt",
+     "missed word"
+    ],
+    "upright": "Something is being handed to you. Receive it with care before you try to explain it.",
+    "reversed": "You may be too busy to notice what is offered. Free your hands first."
+   }
+  },
+  {
+   "id": "ba-02",
+   "name": "Among the Seven Lamps",
+   "arcana": "oracle",
+   "suit": "letters",
+   "suitName": "Letters",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ba-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio003rAngelWith7Candlesticks.JPG",
+   "meaning": {
+    "context": "John shades his eyes. The figure among the lampstands has a sword at his mouth, a picture of speech that cuts to the truth. Each lamp stands for a struggling congregation, and he is walking among them. For readers under pressure, that nearness was the point.",
+    "keywordsUp": [
+     "presence",
+     "clarity",
+     "honest words"
+    ],
+    "keywordsRev": [
+     "glare",
+     "harsh speech",
+     "fear"
+    ],
+    "upright": "You are not left alone with this. Say the true thing plainly and let it do its work.",
+    "reversed": "The light feels too strong just now. Shade your eyes and look again in a moment."
+   }
+  },
+  {
+   "id": "ba-03",
+   "name": "Letters to Ephesus and Smyrna",
+   "arcana": "oracle",
+   "suit": "letters",
+   "suitName": "Letters",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ba-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio004vJohnWritesToEphesusAndSmyrna.JPG",
+   "meaning": {
+    "context": "Ephesus is praised for its hard work, then told it has lost the love it started with. Poor, threatened Smyrna hears no blame at all. Its bishop Polycarp, later ordered to curse Christ or die, answered that in eighty-six years Christ had never done him wrong.",
+    "keywordsUp": [
+     "first love",
+     "faithfulness",
+     "courage"
+    ],
+    "keywordsRev": [
+     "burnout",
+     "duty without heart",
+     "strain"
+    ],
+    "upright": "Go back to what you did at first, when you did it for love. The spark remembers you.",
+    "reversed": "Being busy has replaced being close. Do one small thing the old way."
+   }
+  },
+  {
+   "id": "ba-04",
+   "name": "Letters to Pergamon and Thyatira",
+   "arcana": "oracle",
+   "suit": "letters",
+   "suitName": "Letters",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ba-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bamberg_Apocalypse_-_To_the_Church_in_Pergamum_and_Thyatira.jpg",
+   "meaning": {
+    "context": "Pergamon gave its name to parchment, the treated skin this very book is made of. Its people are promised a white stone with a new name on it, known only to the one who receives it. Thyatira is told simply to hold on to what it has.",
+    "keywordsUp": [
+     "identity",
+     "integrity",
+     "holding on"
+    ],
+    "keywordsRev": [
+     "compromise",
+     "false teacher",
+     "doubt"
+    ],
+    "upright": "There is a name for you that no crowd can give or take. Live up to that one.",
+    "reversed": "You have agreed to something that sits badly. You can still take your yes back."
+   }
+  },
+  {
+   "id": "ba-05",
+   "name": "Letters to Sardis and Philadelphia",
+   "arcana": "oracle",
+   "suit": "letters",
+   "suitName": "Letters",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ba-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio008rJohnWritesToSardisAndPhiladelphia.JPG",
+   "meaning": {
+    "context": "Sardis sat on a cliff thought too steep to climb, and was captured twice because nobody watched that side. So its letter says: wake up. Philadelphia, a small town shaken by earthquakes, is given a door that no one can shut.",
+    "keywordsUp": [
+     "wakefulness",
+     "open door",
+     "small strength"
+    ],
+    "keywordsRev": [
+     "complacency",
+     "blind side",
+     "sleepwalking"
+    ],
+    "upright": "A door stands open for you. You need only a little strength to walk through it.",
+    "reversed": "Check the wall you never bother to check. A short look now saves a long repair."
+   }
+  },
+  {
+   "id": "ba-06",
+   "name": "Letter to Laodicea",
+   "arcana": "oracle",
+   "suit": "letters",
+   "suitName": "Letters",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ba-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio009rJohnWritesToLaodicea.JPG",
+   "meaning": {
+    "context": "Laodicea was rich enough to refuse Rome’s help after an earthquake, and its water is often said to have arrived lukewarm. The letter calls the town lukewarm too. Then comes one of the gentlest lines in the book: I stand at the door and knock.",
+    "keywordsUp": [
+     "invitation",
+     "sincerity",
+     "warmth"
+    ],
+    "keywordsRev": [
+     "indifference",
+     "self-sufficiency",
+     "closed door"
+    ],
+    "upright": "Someone is knocking, politely. Open up and set another place at the table.",
+    "reversed": "Saying you need nothing has kept people out. Admit to one need."
+   }
+  },
+  {
+   "id": "ba-07",
+   "name": "The Throne in Heaven",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 1,
+   "shortLabel": "7",
+   "image": "cards/ba-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bamberger_apokalypse_010v.jpg",
+   "meaning": {
+    "context": "A man, a lion, an ox and an eagle surround the throne. Christians came to read them as Matthew, Mark, Luke and John. In the vision they never stop singing Holy, holy, holy, and the monks who used this book sang those same words at every Mass.",
+    "keywordsUp": [
+     "awe",
+     "order",
+     "praise"
+    ],
+    "keywordsRev": [
+     "distance",
+     "noise",
+     "lost center"
+    ],
+    "upright": "Let something larger than your worries take the middle for a while. Things settle around it.",
+    "reversed": "Too many things are asking to be the center. Give the place to one that deserves it."
+   }
+  },
+  {
+   "id": "ba-08",
+   "name": "The Elders Lay Down Their Crowns",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 2,
+   "shortLabel": "8",
+   "image": "cards/ba-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bamberg_Apocalypse_-_Huldigung_der_%C3%84ltesten.jpg",
+   "meaning": {
+    "context": "Conquered cities once sent gold crowns to Roman emperors as a sign of loyalty. The elders do it freely, and only before God. The painter turned their crowns into a shower of little crescents, falling from their hands like coins.",
+    "keywordsUp": [
+     "humility",
+     "tribute",
+     "letting go"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "status",
+     "false honor"
+    ],
+    "upright": "Put the title down for an hour. You will feel how heavy it was.",
+    "reversed": "You are guarding a rank more than the work it stands for. Loosen your grip."
+   }
+  },
+  {
+   "id": "ba-09",
+   "name": "The Lamb Opens the Book",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 3,
+   "shortLabel": "9",
+   "image": "cards/ba-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio013vLambAndBookWith7Seals.JPG",
+   "meaning": {
+    "context": "John is told to look for a lion, and when he turns around he sees a lamb, wounded and standing. It alone can open the seven-sealed book. For Christians that surprise is the heart of the story: gentleness that has suffered turns out to be the strongest thing there.",
+    "keywordsUp": [
+     "gentle strength",
+     "worthiness",
+     "revealing"
+    ],
+    "keywordsRev": [
+     "sealed matter",
+     "wrong hero",
+     "impatience"
+    ],
+    "upright": "The answer comes in a softer shape than you expected. Let it speak.",
+    "reversed": "You have been waiting for a lion. Look at who has been quietly standing there."
+   }
+  },
+  {
+   "id": "ba-10",
+   "name": "The First Rider",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 1,
+   "shortLabel": "10",
+   "image": "cards/ba-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio014rFirstHorseman.JPG",
+   "meaning": {
+    "context": "The text says the horse is white, but these painters did not lay white over a whole surface, so it came out warm ochre. Many early Christians took this rider, with his bow and crown, for good news racing out into the world. Others saw conquest.",
+    "keywordsUp": [
+     "momentum",
+     "news",
+     "purpose"
+    ],
+    "keywordsRev": [
+     "conquest",
+     "haste",
+     "mixed motives"
+    ],
+    "upright": "Something has been set moving. Ride along with it and keep asking what it is for.",
+    "reversed": "Winning has begun to matter more than arriving. Check the direction."
+   }
+  },
+  {
+   "id": "ba-11",
+   "name": "The Second Rider",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 2,
+   "shortLabel": "11",
+   "image": "cards/ba-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio014vSecondHorseman.JPG",
+   "meaning": {
+    "context": "The red horse’s rider is allowed to take peace away, and people turn on each other. The vision names war as something let loose for a time. In the corner the Lamb still watches, holding the book, so the violence never gets to be the whole picture.",
+    "keywordsUp": [
+     "standing firm",
+     "courage",
+     "protection"
+    ],
+    "keywordsRev": [
+     "conflict",
+     "anger",
+     "broken peace"
+    ],
+    "upright": "Tempers are up. You can hold your ground without drawing the sword.",
+    "reversed": "A quarrel is feeding on itself. Be the one who puts it down first."
+   }
+  },
+  {
+   "id": "ba-12",
+   "name": "The Third Rider",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/ba-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio015rThirdHorseman.JPG",
+   "meaning": {
+    "context": "The scales weigh out bread in a hungry year. A voice calls the price: a day’s pay for one day’s wheat, while the oil and wine go untouched. Early readers knew how that went. In a famine, the poor count grains and the rich keep their cellars.",
+    "keywordsUp": [
+     "fairness",
+     "thrift",
+     "provision"
+    ],
+    "keywordsRev": [
+     "scarcity",
+     "unequal shares",
+     "worry"
+    ],
+    "upright": "Weigh things honestly and share by need. There is more to go around than fear says.",
+    "reversed": "You are counting every grain. Ask for help, or notice who has less."
+   }
+  },
+  {
+   "id": "ba-13",
+   "name": "The Fourth Rider",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 4,
+   "shortLabel": "13",
+   "image": "cards/ba-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio016rForthHorseman.JPG",
+   "meaning": {
+    "context": "John’s Greek calls this horse chloros, the green of new leaves and also of a sick face. Its rider is named Death. The painter gives him no skeleton and no scythe, just a young man on a thin horse. The vision sets a limit to what he may take.",
+    "keywordsUp": [
+     "honesty",
+     "endings",
+     "what matters"
+    ],
+    "keywordsRev": [
+     "dread",
+     "avoidance",
+     "weariness"
+    ],
+    "upright": "Look the ending in the face and it gets smaller. Spend today on what matters.",
+    "reversed": "Fear has been riding ahead of you. Come back to this hour and what it needs."
+   }
+  },
+  {
+   "id": "ba-14",
+   "name": "The Souls Beneath the Altar",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 4,
+   "shortLabel": "14",
+   "image": "cards/ba-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio016vSoulsMartyrsUnderAltar.JPG",
+   "meaning": {
+    "context": "How long? they ask. It is the cry of people killed for their faith, and the vision lets them say it out loud. Each is given a white robe and told to rest a little longer. Churches still placed the relics of martyrs inside their altars.",
+    "keywordsUp": [
+     "patience",
+     "justice",
+     "being heard"
+    ],
+    "keywordsRev": [
+     "grief",
+     "waiting",
+     "old wrong"
+    ],
+    "upright": "Ask your hard question out loud. It is allowed here, and it has been heard.",
+    "reversed": "You are tired of waiting for things to be put right. Rest is part of the waiting."
+   }
+  },
+  {
+   "id": "ba-15",
+   "name": "Four Angels Hold the Winds",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 5,
+   "shortLabel": "15",
+   "image": "cards/ba-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio017vAngelsHold4Winds.JPG",
+   "meaning": {
+    "context": "Blue horned heads puff from the corners, as winds do in old Roman art. Four angels hold up their hands and the air goes still. Nothing may be harmed, the text says, until everyone who needs protecting has been marked as safe.",
+    "keywordsUp": [
+     "pause",
+     "protection",
+     "stillness"
+    ],
+    "keywordsRev": [
+     "delay",
+     "held breath",
+     "gathering storm"
+    ],
+    "upright": "You have been given a pause. Use it to look after whoever needs it most.",
+    "reversed": "You feel the wind pressing at the door. Finish the necessary thing and leave the rest."
+   }
+  },
+  {
+   "id": "ba-16",
+   "name": "The Multitude with Palms",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 6,
+   "shortLabel": "16",
+   "image": "cards/ba-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio018vHomageToLamb.JPG",
+   "meaning": {
+    "context": "Romans carried palm branches for a victory. This crowd comes from every nation and language, more people than anyone could count, and what they have won is an end to hunger, thirst and tears. The passage has long been read aloud on All Saints’ Day.",
+    "keywordsUp": [
+     "victory",
+     "belonging",
+     "comfort"
+    ],
+    "keywordsRev": [
+     "exhaustion",
+     "loneliness",
+     "old tears"
+    ],
+    "upright": "You came through it. Stand with the others and wave your branch.",
+    "reversed": "You think you are the only one who struggled. Look along the row."
+   }
+  },
+  {
+   "id": "ba-17",
+   "name": "Seven Trumpets and the Censer",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 7,
+   "shortLabel": "17",
+   "image": "cards/ba-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio019v7AngelsWith7TrumpetsAnd1WithCenser.JPG",
+   "meaning": {
+    "context": "Before the trumpets sound, heaven falls silent for about half an hour. An angel uses that quiet to lift up everybody’s prayers with the smoke of incense. In the monks’ church the same smoke rose from the same kind of swinging burner.",
+    "keywordsUp": [
+     "prayer",
+     "silence",
+     "readiness"
+    ],
+    "keywordsRev": [
+     "noise",
+     "impatience",
+     "unspoken wish"
+    ],
+    "upright": "Make a little silence before the next loud thing. What you ask in it counts.",
+    "reversed": "Too many trumpets at once. Pick the prayer underneath and say only that."
+   }
+  },
+  {
+   "id": "ba-18",
+   "name": "The First Trumpet",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 5,
+   "shortLabel": "18",
+   "image": "cards/ba-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio020rFirstTrumpet.JPG",
+   "meaning": {
+    "context": "Hail and fire fall, and a third of the trees burn. Listeners would have caught the echo of Egypt’s plagues, which came before a people walked free. Notice the sum as well: two thirds still stand. The trumpet is an alarm, and an alarm supposes you can act.",
+    "keywordsUp": [
+     "alarm",
+     "waking up",
+     "what remains"
+    ],
+    "keywordsRev": [
+     "damage",
+     "shock",
+     "ignored warning"
+    ],
+    "upright": "Heed the alarm, then count what is still standing. It is more than you feared.",
+    "reversed": "You have heard this warning before. Answer it now, while it is small."
+   }
+  },
+  {
+   "id": "ba-19",
+   "name": "The Fifth Trumpet",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 6,
+   "shortLabel": "19",
+   "image": "cards/ba-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio023rFifthTrumpet.JPG",
+   "meaning": {
+    "context": "A star falls, a pit opens, and out climb locusts with human faces, women’s hair and gold crowns. They are the strangest creatures in the book, and they work under strict orders: no killing, and five months at most. Even a nightmare is given a date to end.",
+    "keywordsUp": [
+     "limits",
+     "survival",
+     "naming fears"
+    ],
+    "keywordsRev": [
+     "swarming thoughts",
+     "torment",
+     "exaggeration"
+    ],
+    "upright": "Give the fear its proper size and an end date. Then plan for the day after.",
+    "reversed": "Your worries have grown crowns and wings. Describe one plainly to somebody you trust."
+   }
+  },
+  {
+   "id": "ba-20",
+   "name": "The Sixth Trumpet",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 7,
+   "shortLabel": "20",
+   "image": "cards/ba-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio024vSixthTrumpet.JPG",
+   "meaning": {
+    "context": "Four angels are untied at the Euphrates, and riders sweep across. For Romans that river was the nervous edge of the map, with the feared cavalry of Parthia on the far side. Every age has its own Euphrates, the direction trouble is supposed to come from.",
+    "keywordsUp": [
+     "vigilance",
+     "facing fear",
+     "release"
+    ],
+    "keywordsRev": [
+     "panic",
+     "enemy-making",
+     "pressure"
+    ],
+    "upright": "Something long held back is moving. Meet it awake and with friends beside you.",
+    "reversed": "You have been watching one border so hard that you missed your own kitchen. Turn around."
+   }
+  },
+  {
+   "id": "ba-21",
+   "name": "The Angel with the Little Book",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 8,
+   "shortLabel": "21",
+   "image": "cards/ba-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio025vAngelWithLittleBook.JPG",
+   "meaning": {
+    "context": "The angel plants one foot on the sea and one on dry land. Seven thunders speak, John picks up his pen, and a voice tells him not to write it down. We never learn what they said. The little book in the angel’s hand, though, lies open.",
+    "keywordsUp": [
+     "discretion",
+     "broad footing",
+     "open page"
+    ],
+    "keywordsRev": [
+     "secrets",
+     "overtelling",
+     "divided stance"
+    ],
+    "upright": "Read what is open and let the rest stay sealed. You have enough to go on.",
+    "reversed": "Think before you repeat it. Some things are told to you for keeping."
+   }
+  },
+  {
+   "id": "ba-22",
+   "name": "John Eats the Book",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 9,
+   "shortLabel": "22",
+   "image": "cards/ba-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio026vJohnWithBookAndRod.JPG",
+   "meaning": {
+    "context": "John is told to eat the book, and he does. It tastes as sweet as honey and then turns his stomach. The prophet Ezekiel was once fed a scroll too. Next comes a measuring rod for the temple: having swallowed the words, he must now work out what to protect.",
+    "keywordsUp": [
+     "absorbing",
+     "truth",
+     "measuring"
+    ],
+    "keywordsRev": [
+     "hard to digest",
+     "bitterness",
+     "mixed feelings"
+    ],
+    "upright": "Take the lesson all the way in. Sweet and bitter can both be good for you.",
+    "reversed": "This will need time to digest. Do not promise anything on a full stomach."
+   }
+  },
+  {
+   "id": "ba-23",
+   "name": "The Two Witnesses",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 8,
+   "shortLabel": "23",
+   "image": "cards/ba-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio027v2ProphetsAndBeastFromAbyss.JPG",
+   "meaning": {
+    "context": "Two men in rough sackcloth speak up, and a beast from the pit silences them. After three and a half days they are on their feet again. Many Christians took them for Enoch and Elijah, who in scripture never died. The painter shows them before, during and after.",
+    "keywordsUp": [
+     "testimony",
+     "resilience",
+     "rising again"
+    ],
+    "keywordsRev": [
+     "silenced",
+     "exposure",
+     "discouragement"
+    ],
+    "upright": "Say what you saw. A voice that has been put down can get up again.",
+    "reversed": "You have gone quiet after a blow. Rest, then speak to one safe person."
+   }
+  },
+  {
+   "id": "ba-24",
+   "name": "The Seventh Trumpet",
+   "arcana": "oracle",
+   "suit": "throne",
+   "suitName": "The Throne",
+   "rank": 10,
+   "shortLabel": "24",
+   "image": "cards/ba-24.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypse_-_Blasen_der_siebten_Posaune.jpg",
+   "meaning": {
+    "context": "The last trumpet brings no disaster. Voices announce that the kingdom of this world now belongs to God, and that he shall reign for ever and ever. Seven centuries after this painting, Handel set those very words in his Hallelujah chorus.",
+    "keywordsUp": [
+     "good news",
+     "completion",
+     "joy"
+    ],
+    "keywordsRev": [
+     "bracing for the worst",
+     "disbelief",
+     "delay"
+    ],
+    "upright": "You were braced for a blow and it is a song. Unclench and listen.",
+    "reversed": "Good news is hard to take in after a long alarm. Let it be true for a minute."
+   }
+  },
+  {
+   "id": "ba-25",
+   "name": "The Woman Clothed with the Sun",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 1,
+   "shortLabel": "25",
+   "image": "cards/ba-25.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio029vWomanAndDragon.JPG",
+   "meaning": {
+    "context": "A woman in labor wears the sun, with the moon at her feet and a dragon waiting. Christians have seen in her the people of God, and Mary too, which is why so many statues show Mary standing on a crescent. Her child is kept from harm.",
+    "keywordsUp": [
+     "new life",
+     "radiance",
+     "protection"
+    ],
+    "keywordsRev": [
+     "threat",
+     "vulnerability",
+     "vigilance"
+    ],
+    "upright": "What you are bringing into the world is guarded. Keep going.",
+    "reversed": "Something looms over a tender beginning. Tell fewer people and keep better company."
+   }
+  },
+  {
+   "id": "ba-26",
+   "name": "War in Heaven",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 2,
+   "shortLabel": "26",
+   "image": "cards/ba-26.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio030vStMichaelFightsDragon.JPG",
+   "meaning": {
+    "context": "Two angels with shields drive the dragon down, spears tipped with crosses. The text credits the archangel Michael and his host. Emperor Otto III, who may have ordered this book, went as a pilgrim to Michael’s cave shrine at Monte Gargano in 999.",
+    "keywordsUp": [
+     "defense",
+     "courage",
+     "expulsion"
+    ],
+    "keywordsRev": [
+     "struggle",
+     "accusation",
+     "exhaustion"
+    ],
+    "upright": "Stand up for what is good. You have more on your side than you can see.",
+    "reversed": "The accuser in your head has lost its place. Stop giving it a chair."
+   }
+  },
+  {
+   "id": "ba-27",
+   "name": "The Woman Given Wings",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 3,
+   "shortLabel": "27",
+   "image": "cards/ba-27.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio031vDragonPursuingWomanInWilderness.JPG",
+   "meaning": {
+    "context": "Pursued into the desert, the woman is given the two wings of a great eagle. The dragon spits a river after her, and then the earth itself opens its mouth and drinks the river up. Help comes from the ground she is flying over.",
+    "keywordsUp": [
+     "escape",
+     "unexpected help",
+     "refuge"
+    ],
+    "keywordsRev": [
+     "pursuit",
+     "flood",
+     "flight"
+    ],
+    "upright": "Go. Help will come from a place you had not thought to ask.",
+    "reversed": "Something keeps following you. Find dry ground and stay there until you are strong."
+   }
+  },
+  {
+   "id": "ba-28",
+   "name": "The Beast from the Sea",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 9,
+   "shortLabel": "28",
+   "image": "cards/ba-28.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio032vBeastFromSeaWith7Heads.JPG",
+   "meaning": {
+    "context": "Centuries earlier the prophet Daniel dreamed of a lion, a bear, a leopard and a ten-horned thing, each one an empire. John folds them into a single beast. To people living under Rome it said aloud what was dangerous to say: power without conscience is an animal.",
+    "keywordsUp": [
+     "discernment",
+     "courage",
+     "naming power"
+    ],
+    "keywordsRev": [
+     "intimidation",
+     "spectacle",
+     "false awe"
+    ],
+    "upright": "See the thing for what it is. Size and noise are no reason to bow.",
+    "reversed": "You have been dazzled into silence. Notice who gains from your being impressed."
+   }
+  },
+  {
+   "id": "ba-29",
+   "name": "The Beast from the Earth",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 10,
+   "shortLabel": "29",
+   "image": "cards/ba-29.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bamberger_Apokalypse_-_Book_with_7_Seals_-_The_Second_Beast.JPG",
+   "meaning": {
+    "context": "This second beast has horns like a lamb and a voice like a dragon, and nobody may buy or sell without its mark. Its number is 666. Many scholars read it as a cipher for the emperor Nero, whose name adds up to that in Hebrew letters.",
+    "keywordsUp": [
+     "discernment",
+     "conscience",
+     "independence"
+    ],
+    "keywordsRev": [
+     "false gentleness",
+     "pressure",
+     "going along"
+    ],
+    "upright": "Listen to the voice as well as looking at the horns. You can say no politely.",
+    "reversed": "Everyone seems to be signing. Read it first, and ask what it will cost to belong."
+   }
+  },
+  {
+   "id": "ba-30",
+   "name": "The Lamb on Mount Zion",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 4,
+   "shortLabel": "30",
+   "image": "cards/ba-30.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio034vLambOnMtSion.JPG",
+   "meaning": {
+    "context": "A hundred and forty-four thousand stand with the Lamb. The number is twelve times twelve times a thousand, often read as a way of saying everyone, with no one missing. They sing a new song that only they can learn, because it is made from what they came through.",
+    "keywordsUp": [
+     "company",
+     "wholeness",
+     "new song"
+    ],
+    "keywordsRev": [
+     "exclusion",
+     "homesickness",
+     "old tune"
+    ],
+    "upright": "What you have lived through has taught you a song. Find the others who know it.",
+    "reversed": "You feel left off the list. The count was never meant to keep you out."
+   }
+  },
+  {
+   "id": "ba-31",
+   "name": "Three Angels in Flight",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 5,
+   "shortLabel": "31",
+   "image": "cards/ba-31.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio035vThreeAngelsFlying.JPG",
+   "meaning": {
+    "context": "One angel carries good news for every people. One cries that the great city has fallen. One warns against bowing to the beast. Just after them comes a line still read at funerals: blessed are the dead who die in the Lord; they rest from their labors, and their works follow them.",
+    "keywordsUp": [
+     "good news",
+     "warning",
+     "rest"
+    ],
+    "keywordsRev": [
+     "mixed messages",
+     "urgency",
+     "fatigue"
+    ],
+    "upright": "Three messages have arrived. Take the hopeful one first, then act on the warning.",
+    "reversed": "You have done enough for today. What you did will keep going without you."
+   }
+  },
+  {
+   "id": "ba-32",
+   "name": "The Harvest of the Earth",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 6,
+   "shortLabel": "32",
+   "image": "cards/ba-32.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio037rMessageHarvestVintage.JPG",
+   "meaning": {
+    "context": "The crowned figure on the cloud holds a sickle over ripe wheat, while an angel below cuts grapes. The vintage in this passage, trodden in the winepress of God’s wrath, gave Julia Ward Howe her grapes of wrath, and John Steinbeck his title.",
+    "keywordsUp": [
+     "ripeness",
+     "reaping",
+     "accountability"
+    ],
+    "keywordsRev": [
+     "overripe matter",
+     "consequences",
+     "reluctance"
+    ],
+    "upright": "It is ready. Gather in what you planted and give thanks for the rain.",
+    "reversed": "A harvest you would rather not see is coming in. Meet it honestly and sow better."
+   }
+  },
+  {
+   "id": "ba-33",
+   "name": "Harps on the Sea of Glass",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 7,
+   "shortLabel": "33",
+   "image": "cards/ba-33.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio038vAngelWith7Plagues.JPG",
+   "meaning": {
+    "context": "Seven angels hold the last bowls, but below them people are playing harps. They stand on a sea like glass and sing the song of Moses, first sung on the far shore of the Red Sea. The music comes before the trouble ends.",
+    "keywordsUp": [
+     "song",
+     "deliverance",
+     "composure"
+    ],
+    "keywordsRev": [
+     "foreboding",
+     "trembling",
+     "unsung"
+    ],
+    "upright": "Sing now, before everything is settled. It steadies the hands.",
+    "reversed": "You are staring at the bowls. Look down: you are standing on the sea, and it holds."
+   }
+  },
+  {
+   "id": "ba-34",
+   "name": "The Fourth, Fifth and Sixth Bowls",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 11,
+   "shortLabel": "34",
+   "image": "cards/ba-34.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio040vFourthToSixthVial.JPG",
+   "meaning": {
+    "context": "The sun scorches, darkness falls, the Euphrates runs dry. Then three frogs hop out of three great mouths. The text calls them lying spirits who talk kings into war at a place called Armageddon. Propaganda has seldom been drawn so well.",
+    "keywordsUp": [
+     "clear thinking",
+     "patience",
+     "discernment"
+    ],
+    "keywordsRev": [
+     "lies",
+     "heat",
+     "stubbornness"
+    ],
+    "upright": "Watch what leaps out of loud mouths. Wait before you pass it on.",
+    "reversed": "You are overheated. Get into the shade and out of the argument."
+   }
+  },
+  {
+   "id": "ba-35",
+   "name": "The Woman on the Beast",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 12,
+   "shortLabel": "35",
+   "image": "cards/ba-35.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio043WhoreOfBabylon.JPG",
+   "meaning": {
+    "context": "John’s first readers could decode this one. She is Babylon, meaning Rome, dressed in purple and seated on seven heads that stand for seven hills. The prophets often pictured whole cities as women. Her cup is gold outside and foul within.",
+    "keywordsUp": [
+     "seeing through",
+     "restraint",
+     "temperance"
+    ],
+    "keywordsRev": [
+     "glamour",
+     "corruption",
+     "intoxication"
+    ],
+    "upright": "Look into the cup before you drink. Real worth does not mind being examined.",
+    "reversed": "Something shiny is carrying you where you did not mean to go. You may get down."
+   }
+  },
+  {
+   "id": "ba-36",
+   "name": "The Fall of Babylon",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 13,
+   "shortLabel": "36",
+   "image": "cards/ba-36.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio045rFallOfBabylon.JPG",
+   "meaning": {
+    "context": "Merchants weep because nobody buys their cargo now. John lists it: gold, silk, cinnamon, wine, horses, and at the very end, human lives. An early Christian book here points to the slave trade and calls it what it was. Come out of her, my people, says a voice.",
+    "keywordsUp": [
+     "leaving",
+     "conscience",
+     "clean break"
+    ],
+    "keywordsRev": [
+     "collapse",
+     "complicity",
+     "regret"
+    ],
+    "upright": "You can walk out of a thing before it falls. Take the people with you.",
+    "reversed": "A comfort of yours costs somebody dearly. Find out who, and change one thing."
+   }
+  },
+  {
+   "id": "ba-37",
+   "name": "The Angel with the Millstone",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 14,
+   "shortLabel": "37",
+   "image": "cards/ba-37.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio046rAngelWithMillstone.JPG",
+   "meaning": {
+    "context": "An angel drops a millstone into the sea to show how the great city will go down. The gesture has a history: Jeremiah had a scroll against Babylon tied to a stone and thrown into the Euphrates. In the painting the angel does it almost gently.",
+    "keywordsUp": [
+     "release",
+     "finality",
+     "relief"
+    ],
+    "keywordsRev": [
+     "heavy burden",
+     "sinking",
+     "hard goodbye"
+    ],
+    "upright": "Let the heavy thing go under. You do not have to dive in after it.",
+    "reversed": "You keep hauling it back up. Open your hand."
+   }
+  },
+  {
+   "id": "ba-38",
+   "name": "The Great Hallelujah",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 8,
+   "shortLabel": "38",
+   "image": "cards/ba-38.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio047vJubilationOverFallOfBabylon.JPG",
+   "meaning": {
+    "context": "Hallelujah is Hebrew for praise the Lord, and this chapter is the only place the word appears in the New Testament. John is so overcome that he falls at the angel’s feet. The angel reaches down to him: get up, I am a servant just like you.",
+    "keywordsUp": [
+     "joy",
+     "equality",
+     "gratitude"
+    ],
+    "keywordsRev": [
+     "misplaced worship",
+     "flattery",
+     "excess"
+    ],
+    "upright": "Celebrate properly. Then help up anyone who is kneeling to the wrong person.",
+    "reversed": "You have put somebody on a pedestal. They would probably rather sit next to you."
+   }
+  },
+  {
+   "id": "ba-39",
+   "name": "The Beast Is Taken",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 9,
+   "shortLabel": "39",
+   "image": "cards/ba-39.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio049vTakingOfBeast.JPG",
+   "meaning": {
+    "context": "The great battle ends almost as soon as it starts. In the text the winning sword comes from the rider’s mouth, so the victory belongs to a word. Below, spears hold the beast down in a dark cave with fire at its edges.",
+    "keywordsUp": [
+     "resolution",
+     "truth",
+     "decisive word"
+    ],
+    "keywordsRev": [
+     "lingering fight",
+     "defensiveness",
+     "grudge"
+    ],
+    "upright": "The right sentence can finish this. Say it once and put your spear away.",
+    "reversed": "You are fighting on after the end. Look around: the field is quiet."
+   }
+  },
+  {
+   "id": "ba-40",
+   "name": "The Dragon Bound",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 10,
+   "shortLabel": "40",
+   "image": "cards/ba-40.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio051rBindingAndLoosingOfBeast.JPG",
+   "meaning": {
+    "context": "Painted twice, the same prisoner is chained by an angel above and let loose below. The text gives his captivity a thousand years and his freedom only a little while. For the book’s first readers that was the arithmetic of hope: evil is on a short lease.",
+    "keywordsUp": [
+     "restraint",
+     "boundaries",
+     "long view"
+    ],
+    "keywordsRev": [
+     "relapse",
+     "old habit",
+     "loosened chain"
+    ],
+    "upright": "A firm boundary is doing its work. Keep the key somewhere sensible.",
+    "reversed": "An old trouble has slipped its chain. You have tied it up before and know the knots."
+   }
+  },
+  {
+   "id": "ba-41",
+   "name": "The Last Judgment",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 11,
+   "shortLabel": "41",
+   "image": "cards/ba-41.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio053rLastJudgement.JPG",
+   "meaning": {
+    "context": "The angels’ scrolls quote Matthew’s Gospel: come, you who are blessed; depart from me. In that passage the test is whether you fed the hungry and visited the sick. The painter was fair about it. A robed churchman stands in each crowd.",
+    "keywordsUp": [
+     "accountability",
+     "mercy",
+     "plain dealing"
+    ],
+    "keywordsRev": [
+     "guilt",
+     "self-judgment",
+     "avoidance"
+    ],
+    "upright": "You will be known by ordinary kindnesses. Do one before supper.",
+    "reversed": "You are judging yourself without mercy. Mend what can be mended and get up."
+   }
+  },
+  {
+   "id": "ba-42",
+   "name": "The New Jerusalem",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 12,
+   "shortLabel": "42",
+   "image": "cards/ba-42.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio055rNew_Jerusalem.JPG",
+   "meaning": {
+    "context": "An angel holds a measuring rod in one hand and leads John with the other. The city he shows him has twelve gates, three on each side, and they are never shut. It has no temple and needs no lamp, because the Lamb is its light.",
+    "keywordsUp": [
+     "homecoming",
+     "open gates",
+     "vision"
+    ],
+    "keywordsRev": [
+     "exile",
+     "locked door",
+     "longing"
+    ],
+    "upright": "The place you hope for has a gate on your side too. Walk toward it.",
+    "reversed": "It feels far away. Take the hand held out and measure only the next step."
+   }
+  },
+  {
+   "id": "ba-43",
+   "name": "The River of Life",
+   "arcana": "oracle",
+   "suit": "promise",
+   "suitName": "The Promise",
+   "rank": 13,
+   "shortLabel": "43",
+   "image": "cards/ba-43.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:BambergApocalypseFolio057rRiverOfLife.JPG",
+   "meaning": {
+    "context": "The Bible begins in a garden with one forbidden tree. It ends beside a river where the tree of life bears fruit every month and its leaves are for the healing of the nations. John kneels again, and the last invitation goes to anyone who is thirsty.",
+    "keywordsUp": [
+     "healing",
+     "renewal",
+     "refreshment"
+    ],
+    "keywordsRev": [
+     "thirst",
+     "slow recovery",
+     "dryness"
+    ],
+    "upright": "Come and drink. What was closed to you once is open, and there is plenty.",
+    "reversed": "Healing is leaf by leaf. Rest on the bank and let the water do some of it."
+   }
+  }
+ ]
+}

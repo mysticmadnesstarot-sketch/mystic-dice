@@ -307,5 +307,16 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/dore-bible/cards/db-28.webp": "/table/previews/dore-bible/db-28.745649ae8ff8d9a4.webp",
   "/cards/decks/dore-bible/cards/db-68.webp": "/table/previews/dore-bible/db-68.97160e3cb7614809.webp",
   "/cards/decks/dore-bible/cards/db-01.webp": "/table/previews/dore-bible/db-01.8cb42e0ed5352f77.webp",
-  "/cards/decks/dore-bible/back-v1.webp": "/table/previews/dore-bible/back-v1.d2b7f04ae616cb7e.webp"
+  "/cards/decks/dore-bible/back-v1.webp": "/table/previews/dore-bible/back-v1.d2b7f04ae616cb7e.webp",
+  "/cards/decks/pairraud/cards/pr-13.webp": "/table/previews/pairraud/pr-13.d61903d76b5ba8c1.webp",
+  "/cards/decks/pairraud/cards/pr-53.webp": "/table/previews/pairraud/pr-53.61d6fa08e5316afc.webp",
+  "/cards/decks/pairraud/cards/pr-09.webp": "/table/previews/pairraud/pr-09.73cd2052da258243.webp",
+  "/cards/decks/leiden-aratea/cards/la-08.webp": "/table/previews/leiden-aratea/la-08.f01f2474f51bedee.webp",
+  "/cards/decks/leiden-aratea/cards/la-05.webp": "/table/previews/leiden-aratea/la-05.729d39c21771e3a0.webp",
+  "/cards/decks/leiden-aratea/cards/la-12.webp": "/table/previews/leiden-aratea/la-12.175a510a7b772a01.webp",
+  "/cards/decks/bamberg-apocalypse/cards/ba-27.webp": "/table/previews/bamberg-apocalypse/ba-27.7ddd9fc756ddaa14.webp",
+  "/cards/decks/bamberg-apocalypse/cards/ba-37.webp": "/table/previews/bamberg-apocalypse/ba-37.4a2aed04d3560fce.webp",
+  "/cards/decks/bamberg-apocalypse/cards/ba-25.webp": "/table/previews/bamberg-apocalypse/ba-25.7154c2378dcfc021.webp",
+  "/cards/decks/bamberg-apocalypse/back-v1.webp": "/table/previews/bamberg-apocalypse/back-v1.7751686d9a3c50ae.webp",
+  "/cards/decks/leiden-aratea/back-v1.webp": "/table/previews/leiden-aratea/back-v1.6e978c96a7a21707.webp"
 };

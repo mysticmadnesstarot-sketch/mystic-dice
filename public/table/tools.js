@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=163';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=164';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -720,6 +720,30 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 78, height: 98, depth: 17 },
     thumbUrl: '/cards/decks/dore-bible/back-v1.webp',
     edgeColor: '#24211e',
+    shopId: null,
+  },
+  {
+    id: 'leiden-aratea',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Leiden Aratea',
+    shortLabel: 'Leiden Aratea',
+    subtitle: 'Carolingian, 800s',
+    dimensionsMm: { width: 78, height: 90, depth: 17 },
+    thumbUrl: '/cards/decks/leiden-aratea/back-v1.webp',
+    edgeColor: '#c4532a',
+    shopId: null,
+  },
+  {
+    id: 'bamberg-apocalypse',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Bamberg Apocalypse',
+    shortLabel: 'Bamberg',
+    subtitle: 'Reichenau, 1000s',
+    dimensionsMm: { width: 75, height: 95, depth: 17 },
+    thumbUrl: '/cards/decks/bamberg-apocalypse/back-v1.webp',
+    edgeColor: '#7c2f2f',
     shopId: null,
   },
   {

@@ -1,0 +1,652 @@
+{
+ "schemaVersion": 1,
+ "id": "leiden-aratea",
+ "name": "The Leiden Aratea",
+ "subtitle": "Lotharingia · about 816–840 · 23 cards · 23 cards",
+ "creator": "Unknown court painters of Lotharingia",
+ "description": "Ancient star figures painted on deep blue in a Carolingian book of the sky.",
+ "cardCount": 23,
+ "dimensionsMm": {
+  "width": 78,
+  "height": 90,
+  "thickness": 0.5
+ },
+ "edgeColor": "#c4532a",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Leiden Aratea, Lotharingia, about 816–840. Leiden University Library, Voss. lat. Q 79. Public domain, images via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Unknown Carolingian painters · Lotharingia, about 816–840",
+  "history": [
+   "Around 276 BC a poet named Aratus, a guest of the king of Macedon, turned the night sky into verse: which stars rise with which, when to plow, when to stay in port. Romans loved the poem and kept translating it. The Latin in this book is mostly by Germanicus, a prince of the first imperial family.",
+   "Some eight hundred years after Germanicus, painters in Lotharingia, the borderland between today’s France and Germany, copied an ancient picture book of the poem, now lost. The work is linked to the court of Emperor Louis the Pious and his wife, Judith. They kept the Roman faces and sandals, set the stars in gold, and gave each figure a square of night framed in orange. The stars don’t match their real places. This was a book for wonder and learning, and it reached Leiden’s library in 1690.",
+   "A few pages have been lost over the centuries, including the Virgin and the Centaur. The figures gathered here still do what they did for farmers and sailors: mark a season, warn of weather, point the way. When used for divination, ask what time it is in your own year and which figure is rising. The readings are ours; the stories are theirs."
+  ]
+ },
+ "cards": [
+  {
+   "id": "la-01",
+   "name": "The Dragon and the Bears",
+   "arcana": "oracle",
+   "suit": "guides",
+   "suitName": "Guides",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/la-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_3v.jpg",
+   "meaning": {
+    "context": "Greek sailors found north by the Great Bear, big and easy to spot. Phoenician sailors trusted the Little Bear, dimmer but closer to the still point of the sky, and held a truer course. The poet Aratus knew both habits and set them down in verse.",
+    "keywordsUp": [
+     "direction",
+     "steadiness",
+     "orientation"
+    ],
+    "keywordsRev": [
+     "drift",
+     "wrong guide",
+     "circling"
+    ],
+    "upright": "Pick one fixed point and steer by it. The quieter guide may be the more exact one.",
+    "reversed": "You may be following what shines brightest. Check it against something that stays put."
+   }
+  },
+  {
+   "id": "la-02",
+   "name": "Hercules",
+   "arcana": "oracle",
+   "suit": "heroes",
+   "suitName": "Heroes",
+   "rank": 1,
+   "shortLabel": "2",
+   "image": "cards/la-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_6v.jpg",
+   "meaning": {
+    "context": "A teacher named Prodicus told how young Hercules sat down where two roads met. Pleasure promised him an easy life; Virtue promised labor and a good name. He took the second road. In the sky he was so mysterious that Greek stargazers called him just the Kneeler.",
+    "keywordsUp": [
+     "choice",
+     "effort",
+     "character"
+    ],
+    "keywordsRev": [
+     "shortcut",
+     "indecision",
+     "strain"
+    ],
+    "upright": "Two roads are open. Choose the one you would be proud to describe years from now.",
+    "reversed": "Hard is no proof of right. Ask who set you this labor and whether you still agree to it."
+   }
+  },
+  {
+   "id": "la-03",
+   "name": "The Serpent Bearer and the Scorpion",
+   "arcana": "oracle",
+   "suit": "heroes",
+   "suitName": "Heroes",
+   "rank": 2,
+   "shortLabel": "3",
+   "image": "cards/la-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_10v.jpg",
+   "meaning": {
+    "context": "One Greek tale says a healer killed a snake, then watched a second snake arrive with a leaf in its mouth and wake the first. He used the same herb to revive a dead boy. In the sky he stands planted on the Scorpion, snake in hand.",
+    "keywordsUp": [
+     "healing",
+     "observation",
+     "courage"
+    ],
+    "keywordsRev": [
+     "old sting",
+     "recklessness",
+     "denial"
+    ],
+    "upright": "The remedy may be near the thing that frightened you. Watch closely before you act.",
+    "reversed": "Take a wound seriously while it is small. Asking for skilled help is a strength."
+   }
+  },
+  {
+   "id": "la-04",
+   "name": "The Herdsman",
+   "arcana": "oracle",
+   "suit": "guides",
+   "suitName": "Guides",
+   "rank": 2,
+   "shortLabel": "4",
+   "image": "cards/la-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_12v.jpg",
+   "meaning": {
+    "context": "When Arcturus, his brightest star, rose just before dawn, the poet Hesiod told farmers to cut their grapes. One myth fits the season: he is Icarius, who learned winemaking from the god Dionysus and poured the first cup for shepherds. They mistook drunkenness for poison and killed him.",
+    "keywordsUp": [
+     "harvest",
+     "sharing",
+     "right timing"
+    ],
+    "keywordsRev": [
+     "misunderstanding",
+     "haste",
+     "excess"
+    ],
+    "upright": "What you have tended is ripe. Bring it in and share it with people who will know what it is.",
+    "reversed": "A good gift can land badly without a word of explanation. Say what it is first."
+   }
+  },
+  {
+   "id": "la-05",
+   "name": "The Charioteer",
+   "arcana": "oracle",
+   "suit": "heroes",
+   "suitName": "Heroes",
+   "rank": 3,
+   "shortLabel": "5",
+   "image": "cards/la-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_22v.jpg",
+   "meaning": {
+    "context": "He should be holding reins. The painter gave him a crown of rays, a flying cloak and three little goats instead. Greek sailors watched those goats closely, because the Kids’ stars rose and set in the stormy part of the year. Seeing them meant staying near harbor.",
+    "keywordsUp": [
+     "care",
+     "readiness",
+     "responsibility"
+    ],
+    "keywordsRev": [
+     "overload",
+     "storm warning",
+     "rushing"
+    ],
+    "upright": "You can move fast and still protect what is small. Keep the tender things close.",
+    "reversed": "The weather is turning. Slow down, or put something down, before you go farther."
+   }
+  },
+  {
+   "id": "la-06",
+   "name": "The King with Open Arms",
+   "arcana": "oracle",
+   "suit": "heroes",
+   "suitName": "Heroes",
+   "rank": 4,
+   "shortLabel": "6",
+   "image": "cards/la-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cepheus_Leiden_Aratea.jpg",
+   "meaning": {
+    "context": "Cepheus ruled Ethiopia in Greek legend and lost his peace over a boast his wife made. Euripides put the family on stage in 412 BC. Lucian joked that one town caught such a fever for the play that people wandered about reciting it until the winter frost.",
+    "keywordsUp": [
+     "openness",
+     "leadership",
+     "humility"
+    ],
+    "keywordsRev": [
+     "helplessness",
+     "blame",
+     "drama"
+    ],
+    "upright": "Open hands calm a room. Admit what you cannot fix and people will help with what you can.",
+    "reversed": "A family’s trouble is growing louder with retelling. Speak to the person it concerns."
+   }
+  },
+  {
+   "id": "la-07",
+   "name": "Andromeda",
+   "arcana": "oracle",
+   "suit": "heroes",
+   "suitName": "Heroes",
+   "rank": 5,
+   "shortLabel": "7",
+   "image": "cards/la-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_30v.jpg",
+   "meaning": {
+    "context": "Her mother made the boast, and she was the one chained between the rocks. After the rescue came a long afterlife: the Greek historian Herodotus wrote that the Persians, rulers of the largest empire he knew, took their name from Perses, her son with Perseus.",
+    "keywordsUp": [
+     "endurance",
+     "dignity",
+     "release"
+    ],
+    "keywordsRev": [
+     "paying for others",
+     "stuck",
+     "waiting"
+    ],
+    "upright": "You may be paying for something you did not do. It is one chapter, and help with the first knot is close.",
+    "reversed": "Look at which chains are still fastened. You may have more room to move than you had last year."
+   }
+  },
+  {
+   "id": "la-08",
+   "name": "The Winged Horse",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 1,
+   "shortLabel": "8",
+   "image": "cards/la-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_32v.jpg",
+   "meaning": {
+    "context": "Only his front half ever made it into the sky. Bellerophon tamed him with a golden bridle and won every fight, then tried to ride up to the home of the gods. Zeus sent a gadfly. The horse bucked, the hero fell, and Pegasus flew on alone.",
+    "keywordsUp": [
+     "inspiration",
+     "lift",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "overreach",
+     "unfinished",
+     "pride"
+    ],
+    "upright": "A lift is coming. Ride it as far as the work needs and be glad of the view.",
+    "reversed": "Success is urging you higher than you meant to go. Decide where enough is."
+   }
+  },
+  {
+   "id": "la-09",
+   "name": "The Ram",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 1,
+   "shortLabel": "9",
+   "image": "cards/la-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_34v.jpg",
+   "meaning": {
+    "context": "The hoop he leaps through probably stands for the celestial equator, the great circle dividing the sky in half. Two thousand years ago the Sun crossed it in the Ram at the start of spring, when day and night are equal. Astrologers still begin the zodiac here.",
+    "keywordsUp": [
+     "beginning",
+     "balance",
+     "spring"
+    ],
+    "keywordsRev": [
+     "false start",
+     "impatience",
+     "hesitation"
+    ],
+    "upright": "This is the crossing point. Jump while the light is on your side.",
+    "reversed": "You keep backing up for a better run. Take the small hop and see where you land."
+   }
+  },
+  {
+   "id": "la-10",
+   "name": "The Two Fish",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 2,
+   "shortLabel": "10",
+   "image": "cards/la-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea.jpg",
+   "meaning": {
+    "context": "A Syrian tale, retold in Latin, says fish found a huge egg in the Euphrates and rolled it to the bank. Doves warmed it, and out came the goddess the Romans called Venus. Her Syrian worshippers honored fish and doves and would not eat them.",
+    "keywordsUp": [
+     "connection",
+     "tenderness",
+     "trust"
+    ],
+    "keywordsRev": [
+     "pulling apart",
+     "confusion",
+     "tangled ties"
+    ],
+    "upright": "Something precious needs more than one helper. Do your part and pass it on gently.",
+    "reversed": "You are swimming two ways on one cord. Name the pull before it tires you both."
+   }
+  },
+  {
+   "id": "la-11",
+   "name": "Perseus",
+   "arcana": "oracle",
+   "suit": "heroes",
+   "suitName": "Heroes",
+   "rank": 6,
+   "shortLabel": "11",
+   "image": "cards/la-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_40v.jpg",
+   "meaning": {
+    "context": "Almost everything he carries is on loan. Winged sandals, a cap that hides its wearer, a bag strong enough for Medusa’s head: nymphs and gods lent them all. When the job was done he handed everything back and gave the head to Athena, who wore it on her armor.",
+    "keywordsUp": [
+     "help",
+     "courage",
+     "gratitude"
+    ],
+    "keywordsRev": [
+     "unpaid favors",
+     "bravado",
+     "haste"
+    ],
+    "upright": "Ask to borrow what you lack. Brave people have always had well-stocked friends.",
+    "reversed": "Return what was lent, including the credit. It clears the way for the next errand."
+   }
+  },
+  {
+   "id": "la-12",
+   "name": "The Seven Sisters",
+   "arcana": "oracle",
+   "suit": "guides",
+   "suitName": "Guides",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/la-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_42v.jpg",
+   "meaning": {
+    "context": "Hesiod’s farm calendar hung on these stars: harvest when they rise at dawn, plow when they set. Seven were named but most people count six. One tale says Merope hides her face because she alone married a mortal. Here one sister wears a veil.",
+    "keywordsUp": [
+     "sisterhood",
+     "seasons",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "hidden grief",
+     "shame",
+     "missing one"
+    ],
+    "upright": "Your people are your calendar. Gather them and begin the season’s work together.",
+    "reversed": "Someone has gone quiet. Notice who is veiled, and save them a place without asking why."
+   }
+  },
+  {
+   "id": "la-13",
+   "name": "The Twins",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 3,
+   "shortLabel": "13",
+   "image": "cards/la-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_16v.jpg",
+   "meaning": {
+    "context": "Some ancient writers called this pair Hercules and Apollo, a strongman and a musician, which would explain the club and the lyre. Yet the egg-shaped caps belong to Castor and Pollux, brothers said to have hatched from a swan’s egg. The picture keeps both answers.",
+    "keywordsUp": [
+     "partnership",
+     "different gifts",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "rivalry",
+     "comparison",
+     "lopsided load"
+    ],
+    "upright": "Two people can love the same thing in opposite ways. Let the other work as they work best.",
+    "reversed": "You are measuring your gift against someone else’s. Put both to use and see what they make together."
+   }
+  },
+  {
+   "id": "la-14",
+   "name": "The Crab",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 4,
+   "shortLabel": "14",
+   "image": "cards/la-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_18v.jpg",
+   "meaning": {
+    "context": "Inside this crab lies a smudge of faint stars the Greeks called the Manger, with a donkey on either side. Aratus treated it as a weather gauge. If the Manger vanished on a clear night, rain was on its way. Thin, high haze hides faint stars first.",
+    "keywordsUp": [
+     "sensitivity",
+     "early signs",
+     "shelter"
+    ],
+    "keywordsRev": [
+     "moodiness",
+     "retreat",
+     "ignored hints"
+    ],
+    "upright": "You sense the change before others do. Trust the small sign and bring in the washing.",
+    "reversed": "A shell is good in a storm. Check whether the storm has already passed."
+   }
+  },
+  {
+   "id": "la-15",
+   "name": "The Swan",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 2,
+   "shortLabel": "15",
+   "image": "cards/la-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_46v.jpg",
+   "meaning": {
+    "context": "Cycnus loved Phaethon, the boy who fell from the Sun’s chariot into the river Eridanus. He grieved along the bank, singing among the poplars, until his hair turned to white feathers. Ovid says swans stay close to the water because they still distrust the fiery sky.",
+    "keywordsUp": [
+     "devotion",
+     "song",
+     "transformation"
+    ],
+    "keywordsRev": [
+     "grief",
+     "wariness",
+     "lingering"
+    ],
+    "upright": "Love has changed you into something new. Let it have a voice.",
+    "reversed": "You are still circling the place where it happened. Stay as long as you need, and eat something."
+   }
+  },
+  {
+   "id": "la-16",
+   "name": "The Sea Goat",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 5,
+   "shortLabel": "16",
+   "image": "cards/la-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_50v.jpg",
+   "meaning": {
+    "context": "Augustus, the first Roman emperor, stamped this creature on his coins. The poem in this book was put into Latin by his own family’s Germanicus, who wrote that Capricorn carried Augustus up to the stars. For sailors the sign meant midwinter: long nights and hard southern gales.",
+    "keywordsUp": [
+     "ambition",
+     "patience",
+     "turning point"
+    ],
+    "keywordsRev": [
+     "coldness",
+     "status",
+     "hard season"
+    ],
+    "upright": "The longest night is also when the light turns. Climb slowly and keep your footing.",
+    "reversed": "Rank will not keep you warm. Wait out the gale somewhere with company."
+   }
+  },
+  {
+   "id": "la-17",
+   "name": "The Archer",
+   "arcana": "oracle",
+   "suit": "zodiac",
+   "suitName": "Zodiac",
+   "rank": 6,
+   "shortLabel": "17",
+   "image": "cards/la-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_52v.jpg",
+   "meaning": {
+    "context": "Some Greeks said this was Crotus, who grew up with the Muses, goddesses of the arts. He loved their singing so much that he beat his hands together, and that, they said, was the first applause. The Muses asked Zeus to give him a place in the sky.",
+    "keywordsUp": [
+     "enthusiasm",
+     "aim",
+     "appreciation"
+    ],
+    "keywordsRev": [
+     "scattered shots",
+     "restlessness",
+     "thanklessness"
+    ],
+    "upright": "Aim at what delights you. Then clap loudly for someone who does it well.",
+    "reversed": "You have many arrows and no target. Choose one and let the rest stay in the quiver."
+   }
+  },
+  {
+   "id": "la-18",
+   "name": "The Eagle and the Arrow",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 3,
+   "shortLabel": "18",
+   "image": "cards/la-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_54v_and_55r.jpg",
+   "meaning": {
+    "context": "The Latin verse beside this picture admits that nobody knows whose bow shot the arrow. Jupiter’s eagle simply guards it. Romans gave the eagle solemn work on earth too: at an emperor’s funeral one was released above the pyre to carry his soul to the gods.",
+    "keywordsUp": [
+     "perspective",
+     "guardianship",
+     "height"
+    ],
+    "keywordsRev": [
+     "unanswered question",
+     "aloofness",
+     "sharp words"
+    ],
+    "upright": "You do not need the whole story to guard something well. Rise a little and look again.",
+    "reversed": "An arrow has already flown. Leave the blame a while and tend to where it landed."
+   }
+  },
+  {
+   "id": "la-19",
+   "name": "The Dolphin",
+   "arcana": "oracle",
+   "suit": "creatures",
+   "suitName": "Creatures",
+   "rank": 4,
+   "shortLabel": "19",
+   "image": "cards/la-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_56v.JPG",
+   "meaning": {
+    "context": "Sailors robbed the singer Arion and ordered him overboard. He asked to perform one last song, sang it in full costume, and leapt. A dolphin that had come to listen carried him ashore. Herodotus tells the story and says a bronze statue of the rescue stood at Taenarum.",
+    "keywordsUp": [
+     "rescue",
+     "music",
+     "goodwill"
+    ],
+    "keywordsRev": [
+     "risky waters",
+     "false friends",
+     "silence"
+    ],
+    "upright": "Use your voice even now. Someone is listening who can carry you.",
+    "reversed": "Check who else is aboard. Keep your valuables and your plans to yourself for a bit."
+   }
+  },
+  {
+   "id": "la-20",
+   "name": "Orion",
+   "arcana": "oracle",
+   "suit": "heroes",
+   "suitName": "Heroes",
+   "rank": 7,
+   "shortLabel": "20",
+   "image": "cards/la-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_58v.jpg",
+   "meaning": {
+    "context": "Blinded by a king he had wronged on Chios, the giant did something odd. He lifted a boy named Cedalion onto his shoulders as a guide and walked toward the sunrise until its rays gave him back his sight. A hare, his endless quarry, darts between his feet.",
+    "keywordsUp": [
+     "recovery",
+     "guidance",
+     "dawn"
+    ],
+    "keywordsRev": [
+     "blind spot",
+     "pursuit",
+     "pride"
+    ],
+    "upright": "Walk toward the light and accept a guide. Strength and sight can come from different people.",
+    "reversed": "You are chasing something small with great force. Rest your eyes first."
+   }
+  },
+  {
+   "id": "la-21",
+   "name": "The Ship Argo",
+   "arcana": "oracle",
+   "suit": "guides",
+   "suitName": "Guides",
+   "rank": 4,
+   "shortLabel": "21",
+   "image": "cards/la-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_64v.jpg",
+   "meaning": {
+    "context": "Argo is only half a ship in the sky, sailing stern first like a boat being backed ashore. The Roman writer Hyginus says the gods left her broken there on purpose, so that sailors who saw her would not lose heart when their own ships were wrecked.",
+    "keywordsUp": [
+     "voyage",
+     "crew",
+     "homecoming"
+    ],
+    "keywordsRev": [
+     "backward motion",
+     "unfinished plans",
+     "doubt"
+    ],
+    "upright": "Get aboard with good company. The whole route does not have to be visible.",
+    "reversed": "Going backward can be how you land. Bring the boat in and see what needs mending."
+   }
+  },
+  {
+   "id": "la-22",
+   "name": "The Altar of Night",
+   "arcana": "oracle",
+   "suit": "guides",
+   "suitName": "Guides",
+   "rank": 5,
+   "shortLabel": "22",
+   "image": "cards/la-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_72v.jpg",
+   "meaning": {
+    "context": "Low in the south stood a warning light. Aratus says ancient Night, sorry for sailors, set the Altar there: if it burned clear while clouds covered everything else, expect a gale from the south. Crews who believed her shortened sail and tied things down.",
+    "keywordsUp": [
+     "warning",
+     "reverence",
+     "preparation"
+    ],
+    "keywordsRev": [
+     "false calm",
+     "neglect",
+     "alarm"
+    ],
+    "upright": "A kind warning has been left for you. Tie things down and you can ride this out.",
+    "reversed": "Every alarm is sounding at once. Look for the one steady flame and act on that."
+   }
+  },
+  {
+   "id": "la-23",
+   "name": "The Wandering Stars",
+   "arcana": "oracle",
+   "suit": "guides",
+   "suitName": "Guides",
+   "rank": 6,
+   "shortLabel": "23",
+   "image": "cards/la-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aratea_93v.jpg",
+   "meaning": {
+    "context": "Aratus refused to write about the planets; their paths, he said, were beyond him. The makers of this book tried anyway. Earth sits at the center, but look at the small circles: Mercury and Venus travel around the Sun, an idea the Middle Ages found in Roman writers.",
+    "keywordsUp": [
+     "pattern",
+     "curiosity",
+     "larger view"
+    ],
+    "keywordsRev": [
+     "complexity",
+     "false center",
+     "overwhelm"
+    ],
+    "upright": "Step back until the loops make sense. What looked like wandering has a rhythm.",
+    "reversed": "Too much seems to revolve around one worry. Try drawing the map with something else in the middle."
+   }
+  }
+ ]
+}
