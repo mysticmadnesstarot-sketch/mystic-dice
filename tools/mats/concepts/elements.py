@@ -1,13 +1,43 @@
-# Four elements: layered cut paper. Each suit sits in front of its own element; soft shadows, no linework.
+# Four elements: a patchwork quilt. Each suit is appliqued over its own element, topstitched, on a quilted ground.
 from paint import *
 FOREST, PINE, MOSS, CREAM = rgb(33, 56, 47), rgb(47, 78, 64), rgb(112, 139, 104), rgb(238, 228, 202)
 CLAY, RUST, OCHRE, TEAL, SLATE, MIST = rgb(197, 104, 70), rgb(154, 68, 48), rgb(222, 165, 85), rgb(72, 128, 130), rgb(120, 140, 158), rgb(196, 205, 204)
 ground(FOREST)
+def stitches(paths, col, w=6, dash=22, gap=15, a=1.0):
+    """running stitch along each path, each with the small dimple it pulls into the cloth"""
+    m = np.zeros((S, S), np.uint8)
+    for P in paths:
+        P = np.asarray(P, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        if d[-1] < 3*dash: continue
+        n = int(round(d[-1]/(dash+gap))); step = d[-1]/max(n, 1)
+        for i in range(n):
+            t = np.linspace(i*step, i*step+step*dash/(dash+gap), 5)
+            cv2.polylines(m, [px(np.c_[np.interp(t, d, P[:, 0]), np.interp(t, d, P[:, 1])])], False, 255, w, cv2.LINE_AA, 4)
+    paint(cv2.warpAffine(m, np.float32([[1, 0, 1], [0, 1, 4]]), (S, S)), rgb(8, 14, 12), .5*a); paint(m, col, a)
+# patchwork: squares set square to the mat's edges, two greens turn about, seamed and quilted
+P0 = 1448/6
+def uv(u, v): return ((u-v)*.7071, (u+v)*.7071)
+step = P0/1.4142*1.4142
+for i in range(-6, 6):
+    for j in range(-6, 6):
+        sq = [uv(i*step, j*step), uv((i+1)*step, j*step), uv((i+1)*step, (j+1)*step), uv(i*step, (j+1)*step)]
+        if (i+j) % 2: fill(sq, rgb(40, 67, 56))
+seams = []
+for k in range(-6, 7):
+    for a, b in ((uv(k*step, -1500), uv(k*step, 1500)), (uv(-1500, k*step), uv(1500, k*step))):
+        seams.append(np.linspace(a, b, 400))
+        line(seams[-1], 3, rgb(20, 36, 30), .8)
+for off in (-17, 17):
+    stitches([P+np.array((off, 0)) for P in seams], rgb(150, 170, 140), 4, 18, 14, .6)
 def cut(P, col, depth=18):
     """a piece of paper laid on the pile, with its shadow"""
     m = mask(P); M = np.float32([[1, 0, 0], [0, 1, depth]])
     sh = cv2.resize(cv2.GaussianBlur(cv2.resize(cv2.warpAffine(m, M, (S, S)), (S//4, S//4)), (0, 0), depth/5), (S, S))
     paint(sh, rgb(8, 14, 12), .42); paint(m, col)
+    inner = cv2.erode(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))
+    cs, _ = cv2.findContours((inner > 127).astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+    thread = RUST if col.sum() > 560 else CREAM
+    stitches([np.vstack([c[:, 0], c[:1, 0]])-O for c in cs], thread, 5, 17, 12, .85)
 def petal(x, y, a, l, w):
     u = np.array((math.cos(a), math.sin(a))); n = np.array((-u[1], u[0])); t = np.linspace(0, 1, 30); mid = np.array((x, y))+np.outer(t*l, u); wd = w*np.sin(math.pi*t**.8)
     return np.vstack([mid+np.outer(wd, n), (mid-np.outer(wd, n))[::-1]])
@@ -49,6 +79,9 @@ x = 790; cut(circle(x, 0, 205), MOSS)
 for a in np.arange(8)*math.pi/4+math.pi/8: cut(petal(x+120*math.cos(a), 120*math.sin(a), a, 115, 36), PINE, 8)
 cut(circle(x, 0, 148), OCHRE, 16); cut(circle(x, 0, 122), CREAM, 8)
 a = -math.pi/2+np.arange(5)*4*math.pi/5; pts = np.c_[x+106*np.cos(a), 106*np.sin(a)]
-line(pts, 17, RUST, closed=True)
+line(pts, 17, RUST, closed=True); stitches([np.vstack([pts, pts[:1]])], CREAM, 4, 14, 11)
 for d, w, col in ((20, 44, CLAY), (66, 12, CREAM)): line(dia(d), w, col, closed=True)
+ring = lambda d: np.vstack([dia(d), dia(d)[:1]])
+stitches([ring(12), ring(30)], CREAM, 6, 26, 18); stitches([ring(88)], CREAM, 5, 22, 16, .9)
+stitches([circle(0, 0, r, 500) for r in (600, 500, 390, 270, 150)], rgb(150, 170, 140), 4, 18, 14, .6)
 finish('elements', (197, 104, 70), 5, 4)

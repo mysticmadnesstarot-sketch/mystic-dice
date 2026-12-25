@@ -114,5 +114,5 @@
 
 ## 2026-12-25 — four new altar mats (test only)
 Matthew wants each mat in its own style, as options for different tastes, all calm and balanced top to bottom.
-Third Eye (crow.py): litho tattoo, white ink on black, approved direction ("Much better"). Astrology: night-sky atlas. Four Elements: layered cut paper. Still Water: ink wash with two koi.
+Third Eye (crow.py): litho tattoo, white ink on black, approved direction ("Much better"). Astrology: night-sky atlas. Four Elements: patchwork quilt with stitching (he likes this look). Still Water: ink wash with two koi.
 Redraw: `cd tools/mats/concepts && python3 <name>.py` (shared brush in paint.py), copy /tmp/br/mats2/<name>.svg to tools/mats/art/ (make /tmp/br/mats2 first), then tools/mats/make_mats.py <name>. The SVGs hold a raster.
