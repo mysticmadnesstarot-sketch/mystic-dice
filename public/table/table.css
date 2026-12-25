@@ -1513,8 +1513,8 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
   .is-cards .drawer-page-body .drawer-page-label { width: 100%; max-width: var(--drawer-column, 100%); margin-inline: auto; }
 }
 
-/* Altar mats sit in the drawer as folded squares of cloth. */
-.cubby-tool.is-prop img[src*="/table/mats/"] { object-fit: cover; border-radius: 3px; }
+/* Altar mats sit in the drawer folded in quarters; the shape of the stack casts its own shadow. */
+.cubby-tool.is-prop img[src*="/table/mats/"] { object-fit: contain; }
 /* Share this spread: the button in the reading sheet, and the preview of exactly what goes out. */
 .share-spread-open { margin: 0 0 14px; }
 .share-spread-open[hidden], .lens.is-loading ~ .share-spread-open, .share-spread [hidden] { display: none; }

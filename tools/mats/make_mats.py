@@ -98,6 +98,30 @@ def svg(draw, ground, ink):
 <rect x="18" y="18" width="{N-36}" height="{N-36}" rx="7" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="9 7" opacity=".6"/>
 <rect x="6" y="6" width="{N-12}" height="{N-12}" rx="10" filter="url(#weave)" opacity=".5"/></svg>'''
 
+def folded(im):
+    """The mat folded in quarters, as it sits in the drawer: one quarter showing, the layers stacked under its two folds."""
+    from PIL import ImageDraw, ImageEnhance, ImageFilter
+    S, D, L = 400, 13, 4  # top face, depth of a layer, number of layers
+    out = Image.new('RGBA', (S + 24, S + D * L + 16), (0, 0, 0, 0))
+    face = im.crop((6, 6, 512, 512)).resize((S, S), Image.LANCZOS)
+    flat = im.crop((60, 60, 200, 200)).resize((S, S), Image.LANCZOS)
+    mask = Image.new('L', (S * 2, S * 2), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, S * 2 - 1, S * 2 - 1), 44, fill=255); mask = mask.resize((S, S), Image.LANCZOS)
+    for n in range(L, 0, -1):  # lower layers peek out below, each fold rounded and a little out of line
+        dx = 8 + (3 if n % 2 else -2)
+        layer = ImageEnhance.Brightness(Image.new('RGBA', (S, S), flat.getpixel((S // 2, S // 2)))).enhance(.62 + .1 * (n % 2))
+        out.paste(layer, (dx, n * D), mask)
+        edge = Image.new('RGBA', out.size, (0, 0, 0, 0)); d = ImageDraw.Draw(edge)
+        d.line((dx + 16, n * D + S - 4, dx + S - 16, n * D + S - 4), fill=(255, 255, 255, 46), width=3); d.line((dx + 16, n * D + S - 11, dx + S - 16, n * D + S - 11), fill=(0, 0, 0, 80), width=3)
+        out = Image.alpha_composite(out, edge)
+    top = face.copy(); shade = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(shade)
+    for i in range(34):  # the cloth rolls over at its two folded sides
+        k = int(120 * (1 - i / 34) ** 2); d.line((S - 1 - i, 0, S - 1 - i, S), fill=(0, 0, 0, k)); d.line((0, S - 1 - i, S, S - 1 - i), fill=(0, 0, 0, k))
+    d.line((S - 40, 8, S - 40, S - 40), fill=(255, 255, 255, 30), width=4); d.line((8, S - 40, S - 40, S - 40), fill=(255, 255, 255, 30), width=4)
+    top = Image.alpha_composite(top.convert('RGBA'), shade.filter(ImageFilter.GaussianBlur(2)))
+    under = Image.new('RGBA', (S, S), flat.getpixel((S // 2, S // 2))); under.alpha_composite(top)
+    out.paste(under, (8, 0), mask)
+    return out.resize((out.width * 5 // 8, out.height * 5 // 8), Image.LANCZOS)
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
@@ -107,5 +131,5 @@ if __name__ == '__main__':
             s = svg(draw, ground, ink); (OUT / f'{k}.svg').write_text(s)
             pg.set_content(f'<body style="margin:0;background:transparent">{s}</body>'); pg.screenshot(path='/tmp/mat.png', omit_background=True)
             im = Image.open('/tmp/mat.png').convert('RGBA'); im.save(OUT / f'{k}.webp', 'WEBP', quality=86)
-            im.resize((256, 256), Image.LANCZOS).save(OUT / f'{k}-thumb.webp', 'WEBP', quality=86)
+            folded(im).save(OUT / f'{k}-folded.webp', 'WEBP', quality=88)
         b.close()
