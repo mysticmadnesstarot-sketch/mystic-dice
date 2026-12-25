@@ -528,6 +528,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/sibylle-salons/cards/ss-12.webp"
     ]
   },
+  "grand-lenormand": {
+    "label": "Grand Jeu",
+    "aspect": 0.7062,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/grand-lenormand/cards/gl-14.webp",
+      "/cards/decks/grand-lenormand/cards/gl-42.webp",
+      "/cards/decks/grand-lenormand/cards/gl-47.webp",
+      "/cards/decks/grand-lenormand/cards/gl-44.webp",
+      "/cards/decks/grand-lenormand/cards/gl-32.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

@@ -449,6 +449,18 @@ export const DECK_CATALOG = [
     edgeColor: '#6b2f3a',
   },
   {
+    id: 'grand-lenormand',
+    label: 'Grand Jeu Lenormand',
+    shortLabel: 'Grand Lenormand',
+    subtitle: 'Paris · 19th century · 53 cards',
+    fullName: 'Grand Jeu de Mlle Lenormand',
+    manifestUrl: `${DECKS_ROOT}grand-lenormand/manifest.json`,
+    baseUrl: `${DECKS_ROOT}grand-lenormand/`,
+    thumbUrl: `${DECKS_ROOT}grand-lenormand/back-v1.webp`,
+    aspect: 500 / 708,
+    edgeColor: '#1f3a5f',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

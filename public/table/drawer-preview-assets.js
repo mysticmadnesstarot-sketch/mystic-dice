@@ -219,5 +219,9 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/sibylle-salons/cards/ss-41.webp": "/table/previews/sibylle-salons/ss-41.edbfc582db8cb15d.webp",
   "/cards/decks/sibylle-salons/cards/ss-12.webp": "/table/previews/sibylle-salons/ss-12.d9aa50cd80f606a1.webp",
   "/cards/decks/sibylle-salons/cards/ss-02.webp": "/table/previews/sibylle-salons/ss-02.14f8e6573bce2af3.webp",
-  "/cards/decks/sibylle-salons/back-v1.webp": "/table/previews/sibylle-salons/back-v1.40b1c30c827c6725.webp"
+  "/cards/decks/sibylle-salons/back-v1.webp": "/table/previews/sibylle-salons/back-v1.40b1c30c827c6725.webp",
+  "/cards/decks/grand-lenormand/cards/gl-47.webp": "/table/previews/grand-lenormand/gl-47.0823c9080520bf2f.webp",
+  "/cards/decks/grand-lenormand/cards/gl-32.webp": "/table/previews/grand-lenormand/gl-32.4def6b609a9061e4.webp",
+  "/cards/decks/grand-lenormand/cards/gl-14.webp": "/table/previews/grand-lenormand/gl-14.902bc50de4e0a949.webp",
+  "/cards/decks/grand-lenormand/back-v1.webp": "/table/previews/grand-lenormand/back-v1.e2bf57149fd7765a.webp"
 };

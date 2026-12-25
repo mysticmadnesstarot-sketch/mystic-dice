@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'sibylle-salons': 'back-v1', 'french-bonne-aventure': 'back-v1', 'falconnier-1896': 'back-v1', 'atalanta-fugiens': 'back-v1', 'cellarius-harmonia': 'back-v1', 'rackham-tales': 'back-v1', 'dulac-tales': 'back-v1', 'grandville-flowers': 'back-v1', 'lambspring': 'back-v1', 'temple-flora': 'back-v1', 'beardsley-line': 'back-v1', 'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
+BACKS = {'grand-lenormand': 'back-v1', 'sibylle-salons': 'back-v1', 'french-bonne-aventure': 'back-v1', 'falconnier-1896': 'back-v1', 'atalanta-fugiens': 'back-v1', 'cellarius-harmonia': 'back-v1', 'rackham-tales': 'back-v1', 'dulac-tales': 'back-v1', 'grandville-flowers': 'back-v1', 'lambspring': 'back-v1', 'temple-flora': 'back-v1', 'beardsley-line': 'back-v1', 'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -418,6 +418,25 @@ def salon_back():
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="740"><rect width="500" height="740" fill="{ground}"/>{s}</svg>'
 
 
+def starchart():
+    """Deep blue sky with mirrored constellations round an eight-point star."""
+    ground, gold, cream, faint = '#1f3a5f', '#cfa96a', '#f0e5cb', '#4a6a92'
+    s = f'<rect x="24" y="24" width="452" height="660" rx="16" fill="none" stroke="{gold}" stroke-width="6"/>'
+    stars = [(70, 80), (140, 130), (215, 95), (300, 150), (405, 90), (425, 210), (330, 240), (110, 250), (75, 190), (190, 205)]
+    for a, b in ((0,1),(1,2),(2,3),(3,4),(4,5),(5,6),(6,9),(9,7),(7,8),(8,0),(1,9),(3,6)):
+        for flip in (False, True):
+            pa, pb = stars[a], stars[b]
+            if flip:
+                pa, pb = (500 - pa[0], 708 - pa[1]), (500 - pb[0], 708 - pb[1])
+            s += L(f'M{pa[0]} {pa[1]} L{pb[0]} {pb[1]}', faint, 3)
+    for x, y in stars:
+        for px, py in ((x, y), (500 - x, 708 - y)):
+            s += C(px, py, 8, cream, 0, cream) + C(px, py, 3, gold, 0, gold)
+    pts = ' '.join(f'{250 + (95 if i % 2 == 0 else 34) * __import__("math").sin(i * 0.3927):.1f},{354 - (95 if i % 2 == 0 else 34) * __import__("math").cos(i * 0.3927):.1f}' for i in range(16))
+    s += C(250, 354, 112, gold, 4, 'none') + f'<polygon points="{pts}" fill="{gold}"/>' + C(250, 354, 22, ground, 0, ground) + C(250, 354, 9, cream, 0, cream)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="708"><rect width="500" height="708" fill="{ground}"/>{s}</svg>'
+
+
 def retort():
     """Sun and shadow facing across a flame-red ring, turned end for end."""
     ground, deep, gold, paper, red = '#4a2a1c', '#321b12', '#d4ab5c', '#ebddba', '#a3452c'
@@ -707,7 +726,7 @@ def biscia():
 
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('sibylle-salons', salon_back()), ('french-bonne-aventure', parlor()), ('falconnier-1896', nile()), ('atalanta-fugiens', retort()), ('cellarius-harmonia', orrery_back()), ('rackham-tales', bramble()), ('dulac-tales', lattice()), ('grandville-flowers', posy()), ('lambspring', ouroboros()), ('temple-flora', glasshouse()), ('beardsley-line', masks()), ('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
+    jobs = [('grand-lenormand', starchart()), ('sibylle-salons', salon_back()), ('french-bonne-aventure', parlor()), ('falconnier-1896', nile()), ('atalanta-fugiens', retort()), ('cellarius-harmonia', orrery_back()), ('rackham-tales', bramble()), ('dulac-tales', lattice()), ('grandville-flowers', posy()), ('lambspring', ouroboros()), ('temple-flora', glasshouse()), ('beardsley-line', masks()), ('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

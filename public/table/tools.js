@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=152';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=153';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -456,6 +456,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 68, height: 101, depth: 17 },
     thumbUrl: '/cards/decks/sibylle-salons/back-v1.webp',
     edgeColor: '#6b2f3a',
+    shopId: null,
+  },
+  {
+    id: 'grand-lenormand',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Grand Jeu Lenormand',
+    shortLabel: 'Grand Lenormand',
+    subtitle: 'Myth & stars · 19th century',
+    dimensionsMm: { width: 70, height: 99, depth: 17 },
+    thumbUrl: '/cards/decks/grand-lenormand/back-v1.webp',
+    edgeColor: '#1f3a5f',
     shopId: null,
   },
   {

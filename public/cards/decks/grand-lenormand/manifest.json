@@ -1,0 +1,1302 @@
+{
+ "schemaVersion": 1,
+ "id": "grand-lenormand",
+ "name": "Grand Jeu Lenormand",
+ "subtitle": "Paris · 19th century · 53 cards",
+ "creator": "Published in Paris under the name of Mlle Lenormand",
+ "description": "Myths, alchemy, flowers and star charts, several stories on every card.",
+ "cardCount": 53,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 99,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1f3a5f",
+ "artworkLicense": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+ "credit": "Grand jeu de Mlle Lenormand, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Grand Jeu Lenormand · Paris",
+  "history": [
+   "Marie-Anne Lenormand (1772 to 1843) was the most talked-about card reader in Paris. Publishers put her name on packs after her death, and this large one is among them.",
+   "Each card stacks a playing card, a star chart, a scene from myth or the alchemist’s workshop, and small pictures with flowers. This set has 53 of the 54 cards; the queen of diamonds is missing. When used for divination, read the large scene first, then let the small ones add detail."
+  ]
+ },
+ "cards": [
+  {
+   "id": "gl-01",
+   "name": "Before Minerva",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/gl-01.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(001_of_108).jpg",
+   "meaning": {
+    "context": "A helmeted goddess receives a vessel from a visitor. Minerva, Rome’s Athena, looked after wisdom and skilled craft.",
+    "keywordsUp": [
+     "wise patron",
+     "merit"
+    ],
+    "keywordsRev": [
+     "refused offer"
+    ],
+    "upright": "Bring your best work.",
+    "reversed": "Rethink what you are offering."
+   }
+  },
+  {
+   "id": "gl-02",
+   "name": "At Court",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/gl-02.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(005_of_108).jpg",
+   "meaning": {
+    "context": "A gathering waits below a seated queen. At court, who stood where told everyone who mattered.",
+    "keywordsUp": [
+     "status",
+     "introduction"
+    ],
+    "keywordsRev": [
+     "overlooked"
+    ],
+    "upright": "Present yourself well.",
+    "reversed": "Do not wait to be noticed."
+   }
+  },
+  {
+   "id": "gl-03",
+   "name": "Mercury’s Gift",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/gl-03.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(007_of_108).jpg",
+   "meaning": {
+    "context": "The winged messenger hands something to a seated man. Mercury guarded travelers and traders, and carried the gods’ words.",
+    "keywordsUp": [
+     "news",
+     "deal"
+    ],
+    "keywordsRev": [
+     "mixed message"
+    ],
+    "upright": "Take the offer to talk.",
+    "reversed": "Read the fine print."
+   }
+  },
+  {
+   "id": "gl-04",
+   "name": "The Child on the Goat",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/gl-04.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(009_of_108).jpg",
+   "meaning": {
+    "context": "A small child rides a goat beneath a leaning tree. It brings to mind Amalthea, the goat that nursed the infant Jupiter.",
+    "keywordsUp": [
+     "fresh start",
+     "nurture"
+    ],
+    "keywordsRev": [
+     "shaky seat"
+    ],
+    "upright": "Accept being looked after.",
+    "reversed": "Find steadier footing."
+   }
+  },
+  {
+   "id": "gl-05",
+   "name": "The Twins",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/gl-05.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(011_of_108).jpg",
+   "meaning": {
+    "context": "Two helmeted youths stand hand in hand. Castor and Pollux shared one immortality and became the Gemini stars.",
+    "keywordsUp": [
+     "partnership",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "out of step"
+    ],
+    "upright": "Do this as a pair.",
+    "reversed": "Talk about what each of you needs."
+   }
+  },
+  {
+   "id": "gl-06",
+   "name": "An Offer at Table",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/gl-06.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(013_of_108).jpg",
+   "meaning": {
+    "context": "A man holds something out to a seated woman under a curtain. Sharing food and drink long sealed a welcome.",
+    "keywordsUp": [
+     "offer",
+     "courtship"
+    ],
+    "keywordsRev": [
+     "hesitation"
+    ],
+    "upright": "Consider it warmly.",
+    "reversed": "You may say no."
+   }
+  },
+  {
+   "id": "gl-07",
+   "name": "The Sky Chariot",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/gl-07.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(015_of_108).jpg",
+   "meaning": {
+    "context": "A figure drives four horses over the clouds. Painters gave the dawn goddess Aurora such a chariot.",
+    "keywordsUp": [
+     "momentum",
+     "new day"
+    ],
+    "keywordsRev": [
+     "runaway"
+    ],
+    "upright": "Take the reins.",
+    "reversed": "Slow the horses."
+   }
+  },
+  {
+   "id": "gl-08",
+   "name": "The Crocodile",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/gl-08.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(017_of_108).jpg",
+   "meaning": {
+    "context": "A crocodile lies by the water under a palm. Its fake tears gave English and French a phrase for false grief.",
+    "keywordsUp": [
+     "hidden danger",
+     "caution"
+    ],
+    "keywordsRev": [
+     "threat passing"
+    ],
+    "upright": "Watch still water.",
+    "reversed": "The jaws are closing on nothing."
+   }
+  },
+  {
+   "id": "gl-09",
+   "name": "The Enchanted Table",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/gl-09.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(019_of_108).jpg",
+   "meaning": {
+    "context": "A woman in red works at a table as little figures dance in the air. The scene is pure stage magic.",
+    "keywordsUp": [
+     "imagination",
+     "influence"
+    ],
+    "keywordsRev": [
+     "illusion"
+    ],
+    "upright": "Try the inventive way.",
+    "reversed": "See who is pulling strings."
+   }
+  },
+  {
+   "id": "gl-10",
+   "name": "Feast of the Gods",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/gl-10.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(021_of_108).jpg",
+   "meaning": {
+    "context": "The gods gather on a cloud with cups raised. Their nectar and ambrosia were said to keep them deathless.",
+    "keywordsUp": [
+     "abundance",
+     "good company"
+    ],
+    "keywordsRev": [
+     "envy at table"
+    ],
+    "upright": "Enjoy the plenty.",
+    "reversed": "Someone feels left out."
+   }
+  },
+  {
+   "id": "gl-11",
+   "name": "The Argo",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/gl-11.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(023_of_108).jpg",
+   "meaning": {
+    "context": "Warriors gather beside a ship full of companions. Jason sailed the Argo with a crew of heroes to win the Golden Fleece.",
+    "keywordsUp": [
+     "venture",
+     "departure"
+    ],
+    "keywordsRev": [
+     "delayed launch"
+    ],
+    "upright": "Pick your crew and sail.",
+    "reversed": "Check the ship first."
+   }
+  },
+  {
+   "id": "gl-12",
+   "name": "The Private Word",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/gl-12.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(025_of_108).jpg",
+   "meaning": {
+    "context": "A young man speaks with a seated figure behind drawn curtains. Lower down, another draws plans with a compass.",
+    "keywordsUp": [
+     "confidence",
+     "planning"
+    ],
+    "keywordsRev": [
+     "secrets"
+    ],
+    "upright": "Speak privately.",
+    "reversed": "What is hidden is doing harm."
+   }
+  },
+  {
+   "id": "gl-13",
+   "name": "Phineus and the Harpies",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 1,
+   "shortLabel": "13",
+   "image": "cards/gl-13.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(027_of_108).jpg",
+   "meaning": {
+    "context": "Winged women snatch food from a blind king’s table. The Argonauts drove the Harpies off, and Phineus repaid them with directions.",
+    "keywordsUp": [
+     "relief",
+     "help in trouble"
+    ],
+    "keywordsRev": [
+     "pestering"
+    ],
+    "upright": "Accept help and give something back.",
+    "reversed": "The nuisance keeps returning."
+   }
+  },
+  {
+   "id": "gl-14",
+   "name": "Golden Apples",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 2,
+   "shortLabel": "14",
+   "image": "cards/gl-14.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(029_of_108).jpg",
+   "meaning": {
+    "context": "Women wait in an orchard of bright fruit. The Hesperides guarded golden apples at the western edge of the Greek world.",
+    "keywordsUp": [
+     "reward",
+     "treasure"
+    ],
+    "keywordsRev": [
+     "out of reach"
+    ],
+    "upright": "The prize is worth the trip.",
+    "reversed": "Do not grab what is not ripe."
+   }
+  },
+  {
+   "id": "gl-15",
+   "name": "The Apple Race",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 3,
+   "shortLabel": "15",
+   "image": "cards/gl-15.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(031_of_108).jpg",
+   "meaning": {
+    "context": "A runner pulls ahead while the other stoops to the ground. Hippomenes beat Atalanta by dropping golden apples in her path.",
+    "keywordsUp": [
+     "clever win",
+     "speed"
+    ],
+    "keywordsRev": [
+     "distraction"
+    ],
+    "upright": "Use your wits to get ahead.",
+    "reversed": "Something shiny is slowing you."
+   }
+  },
+  {
+   "id": "gl-16",
+   "name": "Warriors in the Grove",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/gl-16.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(033_of_108).jpg",
+   "meaning": {
+    "context": "Armed men gather among old trees. Greek heroes often met their tests in a sacred grove.",
+    "keywordsUp": [
+     "courage",
+     "joint effort"
+    ],
+    "keywordsRev": [
+     "quarrel in the ranks"
+    ],
+    "upright": "Go in together.",
+    "reversed": "Agree on the aim first."
+   }
+  },
+  {
+   "id": "gl-17",
+   "name": "Nymphs at the Water",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 5,
+   "shortLabel": "17",
+   "image": "cards/gl-17.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(035_of_108).jpg",
+   "meaning": {
+    "context": "Women rest and bathe by a river. The Greeks gave springs and streams their own spirits, the nymphs.",
+    "keywordsUp": [
+     "ease",
+     "company"
+    ],
+    "keywordsRev": [
+     "drifting"
+    ],
+    "upright": "Refresh yourself.",
+    "reversed": "Rest has become drifting."
+   }
+  },
+  {
+   "id": "gl-18",
+   "name": "The Alchemist Kneels",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 6,
+   "shortLabel": "18",
+   "image": "cards/gl-18.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(037_of_108).jpg",
+   "meaning": {
+    "context": "A man kneels beside his flask over the furnace. Alchemists often paired lab work with prayer.",
+    "keywordsUp": [
+     "devotion",
+     "patience"
+    ],
+    "keywordsRev": [
+     "blind faith"
+    ],
+    "upright": "Give the work your care.",
+    "reversed": "Check what the flask actually shows."
+   }
+  },
+  {
+   "id": "gl-19",
+   "name": "The Watched Flask",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 7,
+   "shortLabel": "19",
+   "image": "cards/gl-19.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(039_of_108).jpg",
+   "meaning": {
+    "context": "A man bends close to a purple growth in his flask. Heating one thing for weeks was ordinary practice for alchemists.",
+    "keywordsUp": [
+     "attention",
+     "progress"
+    ],
+    "keywordsRev": [
+     "fussing"
+    ],
+    "upright": "Watch for small changes.",
+    "reversed": "Looking harder will not speed it."
+   }
+  },
+  {
+   "id": "gl-20",
+   "name": "Led Away",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 8,
+   "shortLabel": "20",
+   "image": "cards/gl-20.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(041_of_108).jpg",
+   "meaning": {
+    "context": "A soldier guides a veiled woman from a colonnade. It recalls Paris leading Helen off, the act that began the Trojan War.",
+    "keywordsUp": [
+     "passion",
+     "bold step"
+    ],
+    "keywordsRev": [
+     "trouble follows"
+    ],
+    "upright": "Know what your choice sets off.",
+    "reversed": "Turn back while you can."
+   }
+  },
+  {
+   "id": "gl-21",
+   "name": "The Oath Before Battle",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 9,
+   "shortLabel": "21",
+   "image": "cards/gl-21.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(043_of_108).jpg",
+   "meaning": {
+    "context": "Two champions meet between armies as a priest stands by. In the Iliad, Paris and Menelaus swear to settle the war by single combat.",
+    "keywordsUp": [
+     "agreement",
+     "contest"
+    ],
+    "keywordsRev": [
+     "broken word"
+    ],
+    "upright": "Set the terms first.",
+    "reversed": "Watch for someone breaking them."
+   }
+  },
+  {
+   "id": "gl-22",
+   "name": "The Climb",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 10,
+   "shortLabel": "22",
+   "image": "cards/gl-22.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(045_of_108).jpg",
+   "meaning": {
+    "context": "A man hauls himself up a rocky peak toward a ram in the clouds. Lower down, a furnace burns.",
+    "keywordsUp": [
+     "ambition",
+     "effort"
+    ],
+    "keywordsRev": [
+     "slipping"
+    ],
+    "upright": "Keep climbing.",
+    "reversed": "Find a firmer hold."
+   }
+  },
+  {
+   "id": "gl-23",
+   "name": "The Two Vessels",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 11,
+   "shortLabel": "23",
+   "image": "cards/gl-23.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(047_of_108).jpg",
+   "meaning": {
+    "context": "An alchemist stands between two heated flasks. Comparing trials side by side is still how experiments work.",
+    "keywordsUp": [
+     "choice",
+     "comparison"
+    ],
+    "keywordsRev": [
+     "divided effort"
+    ],
+    "upright": "Test both.",
+    "reversed": "Pick one and finish it."
+   }
+  },
+  {
+   "id": "gl-24",
+   "name": "Hercules and the Hydra",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 12,
+   "shortLabel": "24",
+   "image": "cards/gl-24.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(049_of_108).jpg",
+   "meaning": {
+    "context": "A hero fights a serpent with many heads. Each head cut off grew two more until the necks were seared.",
+    "keywordsUp": [
+     "hard problem",
+     "persistence"
+    ],
+    "keywordsRev": [
+     "multiplying trouble"
+    ],
+    "upright": "Go after the root.",
+    "reversed": "Quick fixes are making more."
+   }
+  },
+  {
+   "id": "gl-25",
+   "name": "The White Horse",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 13,
+   "shortLabel": "25",
+   "image": "cards/gl-25.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(051_of_108).jpg",
+   "meaning": {
+    "context": "Two soldiers lead off a white horse past a fallen man. It recalls Odysseus and Diomedes taking the horses of King Rhesus by night.",
+    "keywordsUp": [
+     "seizing a chance",
+     "stealth"
+    ],
+    "keywordsRev": [
+     "reckless raid"
+    ],
+    "upright": "Act while the way is clear.",
+    "reversed": "Check the cost of taking it."
+   }
+  },
+  {
+   "id": "gl-26",
+   "name": "The Lawgiver",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 1,
+   "shortLabel": "26",
+   "image": "cards/gl-26.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(053_of_108).jpg",
+   "meaning": {
+    "context": "An old man writes among his books, with the laws of Solon below. Solon of Athens cancelled crushing debts around 594 BC.",
+    "keywordsUp": [
+     "wisdom",
+     "fairness"
+    ],
+    "keywordsRev": [
+     "rigid rules"
+    ],
+    "upright": "Seek a fair mind.",
+    "reversed": "The rule may need mercy."
+   }
+  },
+  {
+   "id": "gl-27",
+   "name": "A Plea to Jupiter",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 2,
+   "shortLabel": "27",
+   "image": "cards/gl-27.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(055_of_108).jpg",
+   "meaning": {
+    "context": "A haloed woman speaks to the king of the gods in the clouds. His eagle rests at his feet.",
+    "keywordsUp": [
+     "appeal",
+     "grace"
+    ],
+    "keywordsRev": [
+     "unheard"
+    ],
+    "upright": "Ask higher up.",
+    "reversed": "Try another door."
+   }
+  },
+  {
+   "id": "gl-28",
+   "name": "The Eagle and the Vine",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 3,
+   "shortLabel": "28",
+   "image": "cards/gl-28.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(057_of_108).jpg",
+   "meaning": {
+    "context": "A youth with a leafy staff meets a figure beside an eagle in the sky. The staff is the thyrsus of Bacchus, god of wine.",
+    "keywordsUp": [
+     "celebration",
+     "invitation"
+    ],
+    "keywordsRev": [
+     "too much"
+    ],
+    "upright": "Say yes to the gathering.",
+    "reversed": "Know when to go home."
+   }
+  },
+  {
+   "id": "gl-29",
+   "name": "The Crowded Court",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 4,
+   "shortLabel": "29",
+   "image": "cards/gl-29.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(059_of_108).jpg",
+   "meaning": {
+    "context": "A bearded elder sits ringed by many women. The scene is all voices and one seat to hear them.",
+    "keywordsUp": [
+     "community",
+     "counsel"
+    ],
+    "keywordsRev": [
+     "too many opinions"
+    ],
+    "upright": "Gather the views.",
+    "reversed": "Decide for yourself."
+   }
+  },
+  {
+   "id": "gl-30",
+   "name": "The Dog in the Meadow",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 5,
+   "shortLabel": "30",
+   "image": "cards/gl-30.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(061_of_108).jpg",
+   "meaning": {
+    "context": "A dog crosses open ground under a broad tree. Below, someone shelters and a fountain plays.",
+    "keywordsUp": [
+     "loyalty",
+     "peace"
+    ],
+    "keywordsRev": [
+     "loneliness"
+    ],
+    "upright": "Stay near faithful company.",
+    "reversed": "Reach out before you withdraw."
+   }
+  },
+  {
+   "id": "gl-31",
+   "name": "The Wise Ape",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 6,
+   "shortLabel": "31",
+   "image": "cards/gl-31.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(063_of_108).jpg",
+   "meaning": {
+    "context": "An ape walks with a staff, a scroll under its arm. Egypt gave Thoth, god of writing, the baboon as one of his forms.",
+    "keywordsUp": [
+     "learning",
+     "mimicry"
+    ],
+    "keywordsRev": [
+     "imitation"
+    ],
+    "upright": "Study those who know.",
+    "reversed": "Copying is not understanding."
+   }
+  },
+  {
+   "id": "gl-32",
+   "name": "Riding the Dolphins",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 7,
+   "shortLabel": "32",
+   "image": "cards/gl-32.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(065_of_108).jpg",
+   "meaning": {
+    "context": "A woman and a winged child cross the waves on dolphins. Venus, born from the sea, travels with Cupid.",
+    "keywordsUp": [
+     "love on the way",
+     "grace"
+    ],
+    "keywordsRev": [
+     "choppy water"
+    ],
+    "upright": "Let feeling carry you.",
+    "reversed": "Hold on through the swell."
+   }
+  },
+  {
+   "id": "gl-33",
+   "name": "The Envoys",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 8,
+   "shortLabel": "33",
+   "image": "cards/gl-33.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(067_of_108).jpg",
+   "meaning": {
+    "context": "Three richly dressed men meet in a hall. Embassies were once judged by their manners as much as their message.",
+    "keywordsUp": [
+     "meeting",
+     "diplomacy"
+    ],
+    "keywordsRev": [
+     "stiff talks"
+    ],
+    "upright": "Bring courtesy.",
+    "reversed": "Say what you actually want."
+   }
+  },
+  {
+   "id": "gl-34",
+   "name": "The Red Stone",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 9,
+   "shortLabel": "34",
+   "image": "cards/gl-34.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(069_of_108).jpg",
+   "meaning": {
+    "context": "A man muses before a flask holding a red diamond shape. Alchemists pictured the finished philosopher’s stone as red.",
+    "keywordsUp": [
+     "completion",
+     "reward"
+    ],
+    "keywordsRev": [
+     "near miss"
+    ],
+    "upright": "The work is close to done.",
+    "reversed": "One more step remains."
+   }
+  },
+  {
+   "id": "gl-35",
+   "name": "The Careful Hand",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 10,
+   "shortLabel": "35",
+   "image": "cards/gl-35.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(071_of_108).jpg",
+   "meaning": {
+    "context": "An alchemist lifts an instrument over his vessel. A small slip could spoil months of work.",
+    "keywordsUp": [
+     "precision",
+     "care"
+    ],
+    "keywordsRev": [
+     "clumsy haste"
+    ],
+    "upright": "Measure twice.",
+    "reversed": "Slow your hand."
+   }
+  },
+  {
+   "id": "gl-36",
+   "name": "The Eagle’s Catch",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 11,
+   "shortLabel": "36",
+   "image": "cards/gl-36.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(073_of_108).jpg",
+   "meaning": {
+    "context": "An eagle rises from the water with its prey. Romans carried the eagle as the standard of their legions.",
+    "keywordsUp": [
+     "opportunity",
+     "strength"
+    ],
+    "keywordsRev": [
+     "grasping"
+    ],
+    "upright": "Swoop when you see it.",
+    "reversed": "Loosen your grip."
+   }
+  },
+  {
+   "id": "gl-37",
+   "name": "Hercules and the Lion",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 12,
+   "shortLabel": "37",
+   "image": "cards/gl-37.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(075_of_108).jpg",
+   "meaning": {
+    "context": "A hero wrestles a lion outside its den. No blade could cut the Nemean lion, so Hercules used his arms.",
+    "keywordsUp": [
+     "strength",
+     "nerve"
+    ],
+    "keywordsRev": [
+     "brute force"
+    ],
+    "upright": "Find your own way through.",
+    "reversed": "Force is not working here."
+   }
+  },
+  {
+   "id": "gl-38",
+   "name": "The Long Wait",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 13,
+   "shortLabel": "38",
+   "image": "cards/gl-38.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(077_of_108).jpg",
+   "meaning": {
+    "context": "An alchemist folds his arms beside the furnace. Much of the art was keeping a fire steady and waiting.",
+    "keywordsUp": [
+     "patience",
+     "trust"
+    ],
+    "keywordsRev": [
+     "idle waiting"
+    ],
+    "upright": "Let it cook.",
+    "reversed": "Stoke the fire."
+   }
+  },
+  {
+   "id": "gl-39",
+   "name": "The Tribunal",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 1,
+   "shortLabel": "39",
+   "image": "cards/gl-39.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(079_of_108).jpg",
+   "meaning": {
+    "context": "Judges sit over an open book while parties stand below. The lower scenes add a cell behind bars.",
+    "keywordsUp": [
+     "judgment",
+     "law"
+    ],
+    "keywordsRev": [
+     "unfair ruling"
+    ],
+    "upright": "State your case plainly.",
+    "reversed": "The verdict may not be the last word."
+   }
+  },
+  {
+   "id": "gl-40",
+   "name": "Daphne’s Leaves",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 2,
+   "shortLabel": "40",
+   "image": "cards/gl-40.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(081_of_108).jpg",
+   "meaning": {
+    "context": "A woman spreads her arms as a tree grows around her. Daphne became a laurel to escape Apollo, and he wore its leaves after.",
+    "keywordsUp": [
+     "escape",
+     "transformation"
+    ],
+    "keywordsRev": [
+     "rooted too deep"
+    ],
+    "upright": "Change your shape if you must.",
+    "reversed": "You can step back out."
+   }
+  },
+  {
+   "id": "gl-41",
+   "name": "The Scholar’s Scales",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 3,
+   "shortLabel": "41",
+   "image": "cards/gl-41.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(083_of_108).jpg",
+   "meaning": {
+    "context": "A scholar studies by his scales, books and globe. Fine balances were the tool that slowly turned alchemy into chemistry.",
+    "keywordsUp": [
+     "study",
+     "measure"
+    ],
+    "keywordsRev": [
+     "overthinking"
+    ],
+    "upright": "Weigh it before judging.",
+    "reversed": "Put the glass down and choose."
+   }
+  },
+  {
+   "id": "gl-42",
+   "name": "Europa and the Bull",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 4,
+   "shortLabel": "42",
+   "image": "cards/gl-42.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(085_of_108).jpg",
+   "meaning": {
+    "context": "A young woman rides a bull out to sea. Zeus took this shape to carry off Europa, whose name a continent bears.",
+    "keywordsUp": [
+     "bold move",
+     "attraction"
+    ],
+    "keywordsRev": [
+     "carried away"
+    ],
+    "upright": "Go, with your eyes open.",
+    "reversed": "Something is sweeping you off."
+   }
+  },
+  {
+   "id": "gl-43",
+   "name": "The Rite at the Cave",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 5,
+   "shortLabel": "43",
+   "image": "cards/gl-43.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(087_of_108).jpg",
+   "meaning": {
+    "context": "Soldiers wait while a robed priest tends an altar by a cave. Ancient armies often sought a sign before acting.",
+    "keywordsUp": [
+     "consultation",
+     "ritual"
+    ],
+    "keywordsRev": [
+     "empty form"
+    ],
+    "upright": "Ask before you act.",
+    "reversed": "Going through motions is not an answer."
+   }
+  },
+  {
+   "id": "gl-44",
+   "name": "The Three Fates",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 6,
+   "shortLabel": "44",
+   "image": "cards/gl-44.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(089_of_108).jpg",
+   "meaning": {
+    "context": "Three women handle a thread among the clouds. One spins it, one measures it and one cuts it.",
+    "keywordsUp": [
+     "turning point",
+     "destiny"
+    ],
+    "keywordsRev": [
+     "tangled thread"
+    ],
+    "upright": "A chapter is being measured out.",
+    "reversed": "You have more slack than you think."
+   }
+  },
+  {
+   "id": "gl-45",
+   "name": "The Bedside Visit",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 7,
+   "shortLabel": "45",
+   "image": "cards/gl-45.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(091_of_108).jpg",
+   "meaning": {
+    "context": "A young man rises from bed as a man in a red robe attends him. Doctors and scholars long wore such gowns.",
+    "keywordsUp": [
+     "advice",
+     "recovery"
+    ],
+    "keywordsRev": [
+     "ignored advice"
+    ],
+    "upright": "Hear the expert out.",
+    "reversed": "Get a second opinion."
+   }
+  },
+  {
+   "id": "gl-46",
+   "name": "Under the Rainbow",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 8,
+   "shortLabel": "46",
+   "image": "cards/gl-46.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(093_of_108).jpg",
+   "meaning": {
+    "context": "A figure lies face down by a stream as a rainbow opens. The Greeks made the rainbow a goddess, Iris, who carried messages.",
+    "keywordsUp": [
+     "exhaustion",
+     "hope"
+    ],
+    "keywordsRev": [
+     "staying down"
+    ],
+    "upright": "Rest, then look up.",
+    "reversed": "It is time to rise."
+   }
+  },
+  {
+   "id": "gl-47",
+   "name": "The Wooden Horse",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 9,
+   "shortLabel": "47",
+   "image": "cards/gl-47.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(095_of_108).jpg",
+   "meaning": {
+    "context": "Soldiers bring a great horse to the gates. The Greeks hid inside it, and the Trojans pulled their own defeat indoors.",
+    "keywordsUp": [
+     "hidden motive",
+     "caution"
+    ],
+    "keywordsRev": [
+     "plot exposed"
+    ],
+    "upright": "Look inside the gift.",
+    "reversed": "The trick is losing its cover."
+   }
+  },
+  {
+   "id": "gl-48",
+   "name": "The Blackening",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 10,
+   "shortLabel": "48",
+   "image": "cards/gl-48.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(097_of_108).jpg",
+   "meaning": {
+    "context": "An alchemist watches dark matter in a flask. Alchemists called the first stage of their work nigredo, the blackening.",
+    "keywordsUp": [
+     "breaking down",
+     "start"
+    ],
+    "keywordsRev": [
+     "stuck in the dark"
+    ],
+    "upright": "Let the old form fall apart.",
+    "reversed": "Move on to the next stage."
+   }
+  },
+  {
+   "id": "gl-49",
+   "name": "The Chariot at the Walls",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 11,
+   "shortLabel": "49",
+   "image": "cards/gl-49.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(099_of_108).jpg",
+   "meaning": {
+    "context": "Achilles drags the body of Hector before Troy. In the Iliad he later relents and gives it back to Hector’s father.",
+    "keywordsUp": [
+     "fury",
+     "ending"
+    ],
+    "keywordsRev": [
+     "relenting"
+    ],
+    "upright": "Win without cruelty.",
+    "reversed": "Anger is ready to soften."
+   }
+  },
+  {
+   "id": "gl-50",
+   "name": "The Weaving Circle",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 12,
+   "shortLabel": "50",
+   "image": "cards/gl-50.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(101_of_108).jpg",
+   "meaning": {
+    "context": "Women gather round a fine piece of needlework. In Homer, Penelope held off her suitors by unweaving each night what she wove.",
+    "keywordsUp": [
+     "craft",
+     "company"
+    ],
+    "keywordsRev": [
+     "stalling"
+    ],
+    "upright": "Work at it together.",
+    "reversed": "Delay has run its course."
+   }
+  },
+  {
+   "id": "gl-51",
+   "name": "Circe and the Swine",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 13,
+   "shortLabel": "51",
+   "image": "cards/gl-51.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(103_of_108).jpg",
+   "meaning": {
+    "context": "A woman in red stands among pigs in the woods. The enchantress Circe turned the sailors of Odysseus into swine.",
+    "keywordsUp": [
+     "temptation",
+     "appetite"
+    ],
+    "keywordsRev": [
+     "spell broken"
+    ],
+    "upright": "Keep your wits at the table.",
+    "reversed": "You are yourself again."
+   }
+  },
+  {
+   "id": "gl-52",
+   "name": "The Gentleman",
+   "arcana": "oracle",
+   "suit": "significators",
+   "suitName": "The Askers",
+   "rank": 1,
+   "shortLabel": "52",
+   "image": "cards/gl-52.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(105_of_108).jpg",
+   "meaning": {
+    "context": "A man in an old-style ruff and cape stands by his writing table. This card stands for a man at the center of the reading.",
+    "keywordsUp": [
+     "the man",
+     "presence"
+    ],
+    "keywordsRev": [
+     "self-importance"
+    ],
+    "upright": "Place him first and read around him.",
+    "reversed": "Look at his part honestly."
+   }
+  },
+  {
+   "id": "gl-53",
+   "name": "The Lady",
+   "arcana": "oracle",
+   "suit": "significators",
+   "suitName": "The Askers",
+   "rank": 2,
+   "shortLabel": "53",
+   "image": "cards/gl-53.webp",
+   "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Grand_jeu_de_soci%C3%A9t%C3%A9_de_Melle_Lenormand_-_jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543195n_(107_of_108).jpg",
+   "meaning": {
+    "context": "A woman in a lace collar sits by a jewel box. This card stands for a woman at the center of the reading.",
+    "keywordsUp": [
+     "the woman",
+     "presence"
+    ],
+    "keywordsRev": [
+     "reserve"
+    ],
+    "upright": "Place her first and read around her.",
+    "reversed": "Look at her part honestly."
+   }
+  }
+ ]
+}

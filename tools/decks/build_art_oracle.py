@@ -69,6 +69,15 @@ DECKS = {
         byline='La Sibylle des salons · Paris',
         history=['La Sibylle des salons, the parlor sibyl, was made in Paris for fortune telling as an evening entertainment. A sibyl was a prophetess of the ancient world, and the name lent a game some mystery.',
                  'Each card shows a person or scene from the life of the day with a word beneath. This set has 47 of the cards. When used for divination, start with the card for the person asking and read what falls around it.']),
+    'grand-lenormand': dict(
+        name='Grand Jeu Lenormand', subtitle='Paris · 19th century', creator='Published in Paris under the name of Mlle Lenormand',
+        description='Myths, alchemy, flowers and star charts, several stories on every card.', size=(500, 708), mm=(70, 99), edge='#1f3a5f', mat=(238, 228, 204),
+        suits={'diamonds': 'Diamonds', 'clubs': 'Clubs', 'hearts': 'Hearts', 'spades': 'Spades', 'significators': 'The Askers'},
+        rights='Public domain French prints, 19th century; scans via Wikimedia Commons.',
+        credit='Grand jeu de Mlle Lenormand, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.',
+        byline='Grand Jeu Lenormand · Paris',
+        history=['Marie-Anne Lenormand (1772 to 1843) was the most talked-about card reader in Paris. Publishers put her name on packs after her death, and this large one is among them.',
+                 'Each card stacks a playing card, a star chart, a scene from myth or the alchemist’s workshop, and small pictures with flowers. This set has 53 of the 54 cards; the queen of diamonds is missing. When used for divination, read the large scene first, then let the small ones add detail.']),
     'rackham-tales': dict(
         name='Rackham’s Storybook', subtitle='Arthur Rackham · 1901 to 1920', creator='Arthur Rackham',
         description='A story oracle of fables, fairy tales and old northern myths.', size=(500, 700), mm=(72, 101), edge='#22301f', mat=(236, 226, 201),
