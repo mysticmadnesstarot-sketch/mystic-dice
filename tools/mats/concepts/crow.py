@@ -71,12 +71,12 @@ def quill(x, y, a, l, w, fill=INK, shaft=True, light=False):
 
 # ---- sky: fine rings of dots behind, the calm moon in the middle
 m = mask_of([(0, -1448), (1448, 0), (0, 1448), (-1448, 0)])
-dots(m, lambda x, y, iy, ix: .08+.5*np.clip((np.hypot(x, y-40)-560)/700, 0, 1)*0+.55*np.exp(-((np.hypot(x, y-40)-585)/130)**2), r=3.1)
-for r in (640, 690): line(np.vstack([disc_pts(0, 40, r, 240), disc_pts(0, 40, r, 240)[:2]]), 3)
-disc(0, 40, 530, outline=11, rim=.75, rimw=110)
-line(np.vstack([disc_pts(0, 40, 556, 240), disc_pts(0, 40, 556, 240)[:2]]), 4)
+dots(m, lambda x, y, iy, ix: .08+.5*np.clip((np.hypot(x, y)-560)/700, 0, 1)*0+.55*np.exp(-((np.hypot(x, y)-585)/130)**2), r=3.1)
+for r in (640, 690): line(np.vstack([disc_pts(0, 0, r, 240), disc_pts(0, 0, r, 240)[:2]]), 3)
+disc(0, 0, 530, outline=11, rim=.75, rimw=170)
+line(np.vstack([disc_pts(0, 0, 556, 240), disc_pts(0, 0, 556, 240)[:2]]), 4)
 for x, y, r in ((-250, -150, 80), (-160, -90, 46), (230, 280, 98), (320, 180, 40), (-80, 360, 34)):
-    mm = mask_of(disc_pts(x, y+40, r)); dist = cv2.distanceTransform((mm > 127).astype(np.uint8), cv2.DIST_L2, 3)
+    mm = mask_of(disc_pts(x, y, r)); dist = cv2.distanceTransform((mm > 127).astype(np.uint8), cv2.DIST_L2, 3)
     dots(mm, lambda X, Y, iy, ix: .34*np.clip(1-dist[iy, ix]/(r*.8), 0, 1)+.04, r=2.4)
 
 # ---- leaf boughs
@@ -98,6 +98,7 @@ for s in (-1, 1):
     bough(X([(1180, -240), (900, -400), (700, -500), (560, -480), (470, -400)]), 26, 140)
     bough(X([(1150, -180), (990, -180), (880, -70), (860, 80)]), 18, 118)
     bough(X([(860, -500), (740, -660), (590, -730), (440, -700)]), 16, 100)
+    bough(X([(860, 500), (740, 660), (590, 730), (440, 700)]), 16, 100)
 
 # ---- the third eye with a fine sunburst
 ey = -880
@@ -129,14 +130,14 @@ def crow(s):
     body = S_(M([(425, -250), (500, -285), (580, -250), (625, -150), (720, -40), (790, 110), (810, 290), (740, 420), (620, 440), (505, 345), (432, 190), (420, 30), (450, -80), (415, -160)]))
     shape(body, PAPER, 11)
     mb = mask_of(body)   # breast: pale dots lifting off the black, then short hackle strokes
-    dots(mb, lambda x, y, iy, ix: .75*np.exp(-(((s*x-462)/70)**2+((y-60)/230)**2)), INK, sp=10, r=2.6)
+    dots(mb, lambda x, y, iy, ix: .16+.75*np.exp(-(((s*x-462)/70)**2+((y-60)/230)**2)), INK, sp=10, r=2.6)
     for row in range(8):
         for k in range(3):
             x, y = 455+k*26+(row % 2)*13, -70+row*46+k*16
             line(smooth(M([(x, y), (x+2, y+24), (x+16, y+46)]), 8), 6, INK, (.2, .8))
     for row, (n, x0, y0, dx, dy, l) in enumerate(((5, 555, 160, 44, 26, 280), (6, 535, 55, 42, 33, 170), (5, 540, -30, 34, 32, 115), (4, 545, -85, 28, 30, 82))):
         for k in range(n-1, -1, -1):
-            fan(x0+k*dx, y0+k*dy, 1.0-k*.015, l, 30 if row else 34, shaft=row < 2, light=(row == 1 and k % 2 == 0))
+            fan(x0+k*dx, y0+k*dy, 1.0-k*.015, l, 30 if row else 34, shaft=row < 2, light=(row == 1 or (row == 2 and k % 2 == 0)))
     head = S_(M([(410, -232), (452, -290), (530, -300), (594, -250), (592, -176), (520, -140), (440, -158)]))
     shape(head, PAPER, 10)
     top = S_(M([(432, -262), (352, -254), (270, -216), (228, -164), (262, -180), (330, -198), (436, -196)]), 10)
@@ -157,18 +158,15 @@ def crow(s):
             line(smooth(M([(x, 494), (x+dx*.75, 502+dy*.25), (x+dx, 512+dy)]), 10), 24, INK, (0, .75))
 for s in (-1, 1): crow(s)
 
-# ---- phases, candles
-for i, k in enumerate((-2, -1, 0, 1, 2)):
-    x, y, r = k*152, 705-k*k*22, 62 if k == 0 else 46
-    disc(x, y, r+17, outline=4)
-    if k == 0: disc(x, y, r, outline=9, rim=.8, rimw=34)
-    else:
-        full = mask_of(disc_pts(x, y, r)); cut = mask_of(disc_pts(x-math.copysign(r*(.6 if abs(k) == 1 else 1.05), k), y, r))
-        paint(full, PAPER); paint(np.minimum(full, cut), INK)
-        dots(np.minimum(full, cut), lambda X, Y, iy, ix: np.full(len(X), .12), PAPER, r=2.2)
-        line(np.vstack([disc_pts(x, y, r), disc_pts(x, y, r)[:2]]), 8)
+# ---- the candle medallion, twin to the eye
+by = 880
+for i in range(64):
+    a = i*2*math.pi/64 + math.pi/2; L = (390 if i % 4 == 0 else 345) if i % 2 == 0 else 305
+    line(np.linspace((250*math.cos(a), by+250*math.sin(a)), (L*math.cos(a), by+L*math.sin(a)), 12), 12 if i % 4 == 0 else 7, INK, (0, .95))
+disc(0, by, 245, outline=11, rim=.9, rimw=85)
+line(np.vstack([disc_pts(0, by, 268), disc_pts(0, by, 268)[:2]]), 4)
 def candle(x, top, w):
-    base = 1125
+    base = by+130
     shape(S_([(x-w, top), (x, top+14), (x+w, top+4), (x+w*1.02, base), (x, base+14), (x-w*1.02, base)], 8), PAPER, 9, grad=((x-w*.2, top), (x+w, top), 0, .95))
     shape(S_([(x-w*1.05, top), (x-w*.3, top+22), (x-w*.5, top+74), (x-w*.8, top+52)], 8), PAPER, 6)
     line([(x, top+8), (x+4, top-26)], 8)
@@ -176,21 +174,21 @@ def candle(x, top, w):
     for i in range(12):
         a = i*math.pi/6; line([(x+50*math.cos(a), top-72+78*math.sin(a)), (x+68*math.cos(a), top-72+104*math.sin(a))], 5, INK, (0, .9))
     shape(flame, PAPER, 9, grad=((x, top-140), (x, top-24), 0, .8))
-candle(-165, 945, 38); candle(165, 945, 38); candle(0, 890, 48)
-for y, w in ((1165, 300), (1196, 205), (1224, 115)): line(np.c_[np.linspace(-w, w, 60), np.full(60, y)], 9, INK, (.45, .45))
+candle(-108, by+5, 32); candle(108, by+5, 32); candle(0, by-45, 42)
+for y, w in ((by+160, 150), (by+188, 90)): line(np.c_[np.linspace(-w, w, 60), np.full(60, y)], 9, INK, (.45, .45))
 
 # ---- stars, border
 def star(x, y, r):
     a = np.arange(8)*math.pi/4-math.pi/2; rr = np.where(np.arange(8) % 2 == 0, r, r*.18)
     shape(np.c_[x+rr*np.cos(a), y+rr*np.sin(a)], INK, 0)
-for x, y, q in ((880, -30, 44), (975, 180, 24), (800, -190, 22), (905, 315, 18), (330, -1005, 22)):
+for x, y, q in ((900, 0, 44), (930, 205, 22), (930, -205, 22)):
     for s in (-1, 1): disc(s*x, y, q*1.1, outline=0); star(s*x, y, q)
 def dia(m_): d = O-m_*1.41421; return np.array([(0, -d), (d, 0), (0, d), (-d, 0)], float)
-ring = np.minimum(mask_of(dia(0)), 255-mask_of(dia(96))); paint(ring, INK)
-for d_, w, col in ((34, 9, PAPER), (72, 4, PAPER), (118, 11, INK), (136, 3, INK)): line(np.vstack([dia(d_), dia(d_)[:2]]), w, col)
+ring = np.minimum(mask_of(dia(0)), 255-mask_of(dia(112))); paint(ring, PAPER)
+for d_, w in ((22, 16), (50, 4), (100, 4), (118, 9)): line(np.vstack([dia(d_), dia(d_)[:2]]), w, INK)
 for k in range(4):
-    a0, a1 = dia(53)[k], dia(53)[(k+1) % 4]
-    for t_ in np.linspace(.03, .97, 27): disc(*(a0+(a1-a0)*t_), 9, outline=0)
+    a0, a1 = dia(75)[k], dia(75)[(k+1) % 4]
+    for t_ in np.linspace(.03, .97, 27): disc(*(a0+(a1-a0)*t_), 9, fill=INK, outline=0)
 
 # ---- litho grain, turn to lie as the mat lies, and wrap for the renderer
 grain = cv2.GaussianBlur(rng.normal(0, 1, (S, S)).astype(np.float32), (0, 0), 1.1)
