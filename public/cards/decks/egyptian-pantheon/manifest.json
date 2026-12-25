@@ -1,31 +1,29 @@
 {
  "schemaVersion": 1,
  "id": "egyptian-pantheon",
- "pinterest": false,
  "name": "Egyptian Pantheon",
- "subtitle": "1820s · 9 cards",
+ "subtitle": "Paris · from 1823 · 83 cards",
  "creator": "Jean-François Champollion and Léon-Jean-Joseph Dubois",
- "description": "Champollion’s Panthéon égyptien introduced European readers to Egyptian religious imagery through colored plates by Dubois.",
- "cardCount": 9,
+ "description": "Eighty-three gods, goddesses and sacred animals from Champollion’s illustrated guide to Egyptian religion.",
+ "cardCount": 83,
  "dimensionsMm": {
   "width": 73,
   "height": 100,
-  "thickness": 0.35
+  "thickness": 0.5
  },
  "edgeColor": "#d8c9a9",
- "artworkLicense": "Brooklyn Museum · no known copyright restrictions (historical plates)",
- "credit": "Jean-François Champollion and Léon-Jean-Joseph Dubois · 1820s. Individual source links and rights labels on each card.",
- "numbering": "modern-oracle",
+ "artworkLicense": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+ "credit": "Plates by Léon-Jean-Joseph Dubois for Jean-François Champollion, Panthéon égyptien, Paris, Firmin Didot, from 1823. Public domain. Images from the Bibliothèque nationale de France copy.",
  "back": {
   "image": "back-motif.webp",
   "rights": "Original MMTC card back inspired by motifs in this collection, not a historical artifact."
  },
  "about": {
-  "byline": "Jean-François Champollion and Léon-Jean-Joseph Dubois · Paris · 1823–1825",
+  "byline": "Jean-François Champollion and Léon-Jean-Joseph Dubois · Paris, from 1823",
   "history": [
-   "In 1822 Jean-François Champollion worked out how to read Egyptian hieroglyphs, silent for some fourteen centuries. The next year he began publishing Panthéon égyptien, a guide to the gods issued in parts, with color plates by the artist Léon-Jean-Joseph Dubois. For the first time in ages, Egypt’s gods could be introduced by their own written names.",
-   "It was a beginning, and scholars have since corrected some of its names and identifications.",
-   "Egyptians did bring their questions to the gods, sometimes to a divine statue carried in procession, whose movements gave the answer. When used for divination, these nine plates invite you to do the same: bring one clear question and consider what this god was trusted to look after. The readings and reversals are our own."
+   "In 1822 Jean-François Champollion worked out how to read Egyptian hieroglyphs, silent for some fourteen centuries. The next year he began publishing Panthéon égyptien, a guide to the gods issued in parts, with color plates by the artist Léon-Jean-Joseph Dubois. They copied coffins, papyri, painted stones and temple walls, many of them newly arrived in Paris and Turin. He planned two hundred plates. Ninety were made before he died in 1832, at forty-one.",
+   "He was reading names nobody had read in ages, and he sometimes chose the wrong one. His Neith is often Mut, his Satis is Maat, his Egyptian Hercules is Shu. These cards use the names scholars give the figures today, and tell you when his was different. The five groups are ours.",
+   "Egyptians did bring their questions to the gods, sometimes to a divine statue carried in procession, whose movements gave the answer. When used for divination, these eighty-three plates let you do the same: bring one clear question and consider what this god was trusted to look after. The readings and reversals are our own."
   ]
  },
  "cards": [
@@ -33,15 +31,15 @@
    "id": "01-amun-ra",
    "name": "Amun-Ra",
    "arcana": "oracle",
-   "suit": null,
-   "suitName": "Oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
    "rank": 1,
    "shortLabel": "1",
    "image": "cards/01-amun-ra.webp",
-   "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Amon-Ra_(l%27esprit_des_quatre_elements,_lame_du_monde_mat%C3%A9rial),N372.2.jpg",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
-    "context": "Amun began as a god whose very name suggests \"hidden\", a power like unseen wind. Thebes rose to rule Egypt and joined him with Ra, the sun, so one god was both concealed and blazing. In this 1820s plate Champollion, who had just cracked hieroglyphs, shows him ram-headed. The ram was one of Amun's animals.",
+    "context": "Amun began as a god whose very name suggests \"hidden\", a power like unseen wind. Thebes rose to rule Egypt and joined him with Ra, the sun, so one god was both concealed and blazing. In this 1820s plate Champollion, who had just cracked hieroglyphs, gives him a ram's whole body, one of Amun's animals, under a blazing disk.",
     "keywordsUp": [
      "vitality",
      "presence",
@@ -62,13 +60,13 @@
    "id": "02-apis",
    "name": "Apis",
    "arcana": "oracle",
-   "suit": null,
-   "suitName": "Oracle",
-   "rank": 2,
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 1,
    "shortLabel": "2",
    "image": "cards/02-apis.webp",
-   "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Api_or_Hapi_(Apis,_Taureau_Consacr%C3%A9_a_la_Lune),_N372.2.jpg",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
     "context": "At Memphis one living bull was chosen as Apis, known by special markings, and linked with the god Ptah. He lived in his own quarters, and when he died he was embalmed and buried with great ceremony while the search began for the next. The plate shows him richly decorated.",
     "keywordsUp": [
@@ -91,13 +89,13 @@
    "id": "03-khnum-and-the-nile",
    "name": "Khnum and the Nile",
    "arcana": "oracle",
-   "suit": null,
-   "suitName": "Oracle",
-   "rank": 3,
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 2,
    "shortLabel": "3",
    "image": "cards/03-khnum-and-the-nile.webp",
-   "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Cnouphis-Nilus_(Jupiter-Nilus,_Dieu_Nil),_N372.2.jpg",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
     "context": "Khnum, a ram-headed god of the river's source region near Elephantine, was said to shape children on a potter's wheel together with their life force. Egypt's fields depended on the yearly flood leaving fresh dark silt. Maker and river belong together: both give something to build with.",
     "keywordsUp": [
@@ -120,13 +118,13 @@
    "id": "04-hathor",
    "name": "Hathor",
    "arcana": "oracle",
-   "suit": null,
-   "suitName": "Oracle",
-   "rank": 4,
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 1,
    "shortLabel": "4",
    "image": "cards/04-hathor.webp",
-   "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Hath%C3%B4r_ou_Aht%C3%B4r_(Atar,_Athyr,_Aphrodite,_V%C3%A9nus),_N372.2.jpg",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
     "context": "Hathor was goddess of love, music, dancing and drink, often shown as a cow or wearing cow's horns around the sun disk. One story tells how the sun god's fierce eye was calmed with beer dyed red, and the fury turned to gladness. Joy was taken seriously as something that heals.",
     "keywordsUp": [
@@ -149,13 +147,13 @@
    "id": "05-anuket",
    "name": "Anuket",
    "arcana": "oracle",
-   "suit": null,
-   "suitName": "Oracle",
-   "rank": 5,
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 3,
    "shortLabel": "5",
    "image": "cards/05-anuket.webp",
-   "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:N372.2d.jpg",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
     "context": "Anuket was worshipped near the first cataract of the Nile, where the river rushes through rock, and wears a tall crown of plumes. Her name is linked with embracing, the way floodwater gathers in the fields. She completed a local family of gods with Khnum and Satet.",
     "keywordsUp": [
@@ -178,15 +176,15 @@
    "id": "06-neith",
    "name": "Neith",
    "arcana": "oracle",
-   "suit": null,
-   "suitName": "Oracle",
-   "rank": 6,
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 2,
    "shortLabel": "6",
    "image": "cards/06-neith.webp",
-   "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Neith_G%C3%A9n%C3%A9ratrice_(Ath%C3%A9n%C3%A8,_Physis,_Minerve),_N372.2_C35.jpg",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
-    "context": "Neith of Sais was among the oldest goddesses, shown with crossed arrows and a shield, or wearing the red crown of the north. Hunting, war and, in later accounts, weaving and creation were linked to her. In one tale the quarrelling gods write to her for a judgement.",
+    "context": "Neith of Sais was among the oldest Egyptian goddesses, a hunter and warrior who wears the red crown of the north. Small amulets show her nursing two crocodiles, one of them perhaps her son Sobek. In one tale the quarrelling gods write to her for a judgement.",
     "keywordsUp": [
      "wisdom",
      "protection",
@@ -207,13 +205,13 @@
    "id": "07-iah",
    "name": "Iah",
    "arcana": "oracle",
-   "suit": null,
-   "suitName": "Oracle",
-   "rank": 7,
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 1,
    "shortLabel": "7",
    "image": "cards/07-iah.webp",
-   "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Pooh,_Phoh,_Loh_(Lunus,_le_dieu-Lune,_S%C3%A9l%C3%A8ne),_N372.2.jpg",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
     "context": "Iah is the Egyptian word for the moon and the name of its god. In a story retold by the Greek writer Plutarch, a game of draughts with the moon won enough extra light to make five new days, on which important gods could be born. Time itself could be gained by play.",
     "keywordsUp": [
@@ -236,13 +234,13 @@
    "id": "08-sobek",
    "name": "Sobek",
    "arcana": "oracle",
-   "suit": null,
-   "suitName": "Oracle",
-   "rank": 8,
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 4,
    "shortLabel": "8",
    "image": "cards/08-sobek.webp",
-   "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Sovk_(Suchus,_Cronos,_Satrune),_N372.2.jpg",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
     "context": "Sobek was the crocodile god, feared and prayed to in a land where crocodiles were a daily danger. In the Faiyum, at the town the Greeks called Crocodile City, a living sacred crocodile was fed and adorned. Respect for a dangerous power could win its protection.",
     "keywordsUp": [
@@ -265,13 +263,13 @@
    "id": "09-thoth",
    "name": "Thoth",
    "arcana": "oracle",
-   "suit": null,
-   "suitName": "Oracle",
-   "rank": 9,
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 2,
    "shortLabel": "9",
    "image": "cards/09-thoth.webp",
-   "rights": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Thoout,_Thoth_Deux_fois_Grand,_le_Second_Herm%C3%A9s,_N372.2A.jpg",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
     "context": "Thoth, shown with the head of an ibis, was god of writing, counting, the moon and wise judgement. At the weighing of the heart after death he stands by the scales and records the result. Scribes treated him as their patron, and careful words were a sacred matter.",
     "keywordsUp": [
@@ -289,6 +287,2006 @@
     "upright": "Write it down exactly. Weigh both sides, check the numbers, and choose words you would be willing to have kept.",
     "reversed": "A sharp mind can argue itself into anything. Stop polishing the case and ask what is simply true."
    }
+  },
+  {
+   "id": "10-amun",
+   "name": "Amun",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 2,
+   "shortLabel": "10",
+   "image": "cards/10-amun.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "At the back of his great temple at Karnak, where ordinary people could not enter, a chapel was set in the outer wall for Amun Who Hears Prayers. The god of kings kept a door open for everyone else. Blue skin suits a power as wide as the sky.",
+    "keywordsUp": [
+     "listening",
+     "trust",
+     "scope"
+    ],
+    "keywordsRev": [
+     "silence",
+     "distance",
+     "pride"
+    ],
+    "upright": "Ask plainly for what you need. Something larger than you can handle hearing it, and so can the right person.",
+    "reversed": "You may be waiting for an answer in one particular voice. Listen for it from another side."
+   }
+  },
+  {
+   "id": "11-ram-headed-amun",
+   "name": "Ram-Headed Amun",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/11-ram-headed-amun.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The Greek writer Herodotus heard a story at Thebes to explain this head. A hero begged to see the god's face, and the god, unwilling, held a ram's head before him and wore its fleece. The visitor met the divine and still saw a mask.",
+    "keywordsUp": [
+     "discretion",
+     "awe",
+     "boundaries"
+    ],
+    "keywordsRev": [
+     "evasion",
+     "disguise",
+     "pressure"
+    ],
+    "upright": "You can meet someone warmly without showing everything. Choose what to reveal, and let the rest wait.",
+    "reversed": "A mask has stayed on too long, or you are tugging at someone else's. Ask one honest question and leave room for no."
+   }
+  },
+  {
+   "id": "12-the-ram-of-amun",
+   "name": "The Ram of Amun",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 4,
+   "shortLabel": "12",
+   "image": "cards/12-the-ram-of-amun.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Avenues of stone rams guarded the approach to Karnak, each sheltering a small figure of the king between its forelegs. For temple people the animal was a place where the god could dwell and be looked after, so this one stands in its own shrine, shaded by a fan.",
+    "keywordsUp": [
+     "shelter",
+     "honor",
+     "patience"
+    ],
+    "keywordsRev": [
+     "neglect",
+     "showiness",
+     "stubbornness"
+    ],
+    "upright": "Give the thing you value a proper place to live. A shelf, an hour or a closed door may be enough.",
+    "reversed": "The shrine may be getting more care than what is inside it. Go back to feeding the ram."
+   }
+  },
+  {
+   "id": "13-amun-ra-of-four-heads",
+   "name": "Amun-Ra of Four Heads",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 5,
+   "shortLabel": "13",
+   "image": "cards/13-amun-ra-of-four-heads.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Four ram heads stood for the four bas of the sun god, a ba being a soul or active power. In Egyptian the word also sounded like the one for ram, so the picture is a pun with a theology inside it. Champollion found the figure on a mummy case in Turin.",
+    "keywordsUp": [
+     "perspective",
+     "wholeness",
+     "reach"
+    ],
+    "keywordsRev": [
+     "scattering",
+     "contradiction",
+     "overload"
+    ],
+    "upright": "Look at the question from four sides before you move. The views can disagree and still belong to one truth.",
+    "reversed": "Facing every way at once is tiring. Pick the direction that matters today and turn your whole body toward it."
+   }
+  },
+  {
+   "id": "14-khnum",
+   "name": "Khnum",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 6,
+   "shortLabel": "14",
+   "image": "cards/14-khnum.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A rock on Sehel island tells of seven hungry years, until Khnum came to King Djoser in a dream and promised to release the river again. The inscription was carved some two thousand years after Djoser lived, by priests with land to defend, yet the hope in it is real.",
+    "keywordsUp": [
+     "relief",
+     "promise",
+     "shaping"
+    ],
+    "keywordsRev": [
+     "scarcity",
+     "doubt",
+     "delay"
+    ],
+    "upright": "A dry spell is ending. Get the ground ready now so you can use what comes.",
+    "reversed": "Worry may be stretching the shortage. Count what is actually in the store before you ration everything."
+   }
+  },
+  {
+   "id": "15-the-walking-serpent",
+   "name": "The Walking Serpent",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 7,
+   "shortLabel": "15",
+   "image": "cards/15-the-walking-serpent.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Egyptian funerary books give certain snakes a pair of human legs. One is Sata, son of the earth, who sleeps and is reborn each day, and the dead could ask to become him. Another is the helper Nehebkau. Champollion called this one the Good Spirit. We cannot say which it is.",
+    "keywordsUp": [
+     "renewal",
+     "surprise",
+     "vitality"
+    ],
+    "keywordsRev": [
+     "unease",
+     "restlessness",
+     "suspicion"
+    ],
+    "upright": "Something odd may turn out to be on your side. Let it take a few steps before you judge it.",
+    "reversed": "You could be alarmed by the shape of a thing and missing what it does. Look at its behavior."
+   }
+  },
+  {
+   "id": "16-the-ram-headed-scarab",
+   "name": "The Ram-Headed Scarab",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 8,
+   "shortLabel": "16",
+   "image": "cards/16-the-ram-headed-scarab.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Egyptians pictured the sun with a ram's head by night and as a scarab at dawn. Put together, they catch the hour when one becomes the other. Champollion took the winged figure as a sign of the Nile spirit, but its red disk and beetle belong to the rising sun.",
+    "keywordsUp": [
+     "transition",
+     "lift",
+     "promise"
+    ],
+    "keywordsRev": [
+     "limbo",
+     "hesitation",
+     "haste"
+    ],
+    "upright": "You are between two versions of yourself, and both are real. Let the new one open its wings slowly.",
+    "reversed": "Being halfway can feel like being nowhere. Name one thing that has already changed."
+   }
+  },
+  {
+   "id": "17-amun-ra-of-many-forms",
+   "name": "Amun-Ra of Many Forms",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 9,
+   "shortLabel": "17",
+   "image": "cards/17-amun-ra-of-many-forms.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Late in Egypt's long history, protective pictures began combining gods: one body with a beetle's back, lion's feet, many wings and extra heads, ringed here by darts of flame. Many powers in one image meant many kinds of help. This one was copied from writing on cloth.",
+    "keywordsUp": [
+     "protection",
+     "resourcefulness",
+     "abundance"
+    ],
+    "keywordsRev": [
+     "excess",
+     "confusion",
+     "strain"
+    ],
+    "upright": "Gather every kind of help you have: skill, friends, prayer, sleep. They can work together.",
+    "reversed": "You might be trying to be everything for everyone. Put down two of the wings."
+   }
+  },
+  {
+   "id": "18-mut",
+   "name": "Mut",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 3,
+   "shortLabel": "18",
+   "image": "cards/18-mut.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Mut's name was written with a vulture and sounded like the word for mother. South of Amun's temple at Karnak she had her own, wrapped by a crescent-shaped lake. Champollion believed he was looking at Neith here; the signs beside her say Mut, lady of heaven.",
+    "keywordsUp": [
+     "care",
+     "authority",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "smothering",
+     "distance",
+     "control"
+    ],
+    "upright": "Care for people from a position of strength. You can be tender and still be the one in charge.",
+    "reversed": "Mothering may have turned into managing, or you are the one who needs it. Say which."
+   }
+  },
+  {
+   "id": "19-mut-of-three-heads",
+   "name": "Mut of Three Heads",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 4,
+   "shortLabel": "19",
+   "image": "cards/19-mut-of-three-heads.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Spell 164 of the Book of the Dead asks for this very figure: Mut with a lioness's head, a woman's and a vulture's, with wings, a phallus and lion's feet. Words spoken over it kept a body whole after death. Champollion labelled her Neith, mother of everything.",
+    "keywordsUp": [
+     "wholeness",
+     "power",
+     "protection"
+    ],
+    "keywordsRev": [
+     "division",
+     "intimidation",
+     "overreach"
+    ],
+    "upright": "You do not have to choose between fierce, wise and nurturing. Bring all of it to the thing you are protecting.",
+    "reversed": "Parts of you may be pulling apart. Let each one speak once, then act as one person."
+   }
+  },
+  {
+   "id": "20-the-ram-headed-goddess",
+   "name": "The Ram-Headed Goddess",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 5,
+   "shortLabel": "20",
+   "image": "cards/20-the-ram-headed-goddess.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "This figure comes from the temple of Kalabsha in Nubia, copied by a traveler who left out her name. Champollion supplied one from another text and made her a female Amun. Ram-headed goddesses are rare, and who she was to the people who carved her remains an open question.",
+    "keywordsUp": [
+     "mystery",
+     "dignity",
+     "presence"
+    ],
+    "keywordsRev": [
+     "mislabeling",
+     "assumption",
+     "obscurity"
+    ],
+    "upright": "You can honor something before you can name it. Stay curious a little longer.",
+    "reversed": "Someone may have put the wrong label on you, or you on them. Take it off and look again."
+   }
+  },
+  {
+   "id": "21-the-vulture-of-mut",
+   "name": "The Vulture of Mut",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 6,
+   "shortLabel": "21",
+   "image": "cards/21-the-vulture-of-mut.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Look up in an Egyptian temple and you may find vultures painted along the ceiling, wings wide over the path of the king. In their claws they hold shen rings, loops of rope without an end, for lasting protection. The signs above this bird spell Mut.",
+    "keywordsUp": [
+     "guardianship",
+     "constancy",
+     "overview"
+    ],
+    "keywordsRev": [
+     "hovering",
+     "vigilance",
+     "dread"
+    ],
+    "upright": "You are covered from above more than you realize. Walk on through the doorway.",
+    "reversed": "Watching over someone can become watching them. Give a little height, and trust them with the path."
+   }
+  },
+  {
+   "id": "22-sekhmet",
+   "name": "Sekhmet",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 7,
+   "shortLabel": "22",
+   "image": "cards/22-sekhmet.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Her name means the powerful one. She could send plague, and her priests were called on as healers, since whoever sends a sickness can also take it back. King Amenhotep III filled temples at Thebes with hundreds of her statues in dark stone.",
+    "keywordsUp": [
+     "strength",
+     "healing",
+     "courage"
+    ],
+    "keywordsRev": [
+     "rage",
+     "burnout",
+     "harm"
+    ],
+    "upright": "Your heat can mend as well as burn. Aim it at the cause and be careful with the people nearby.",
+    "reversed": "Anger is running hot in the body. Cool down first, with water, food and sleep, then decide."
+   }
+  },
+  {
+   "id": "23-sekhmet-and-the-crocodile",
+   "name": "Sekhmet and the Crocodile",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 8,
+   "shortLabel": "23",
+   "image": "cards/23-sekhmet-and-the-crocodile.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A crocodile rises from the back of this lioness, inside a shrine ringed with cobras. It was painted on a coffin now in Turin. For someone facing the dangers of the next world, a frightening guardian was a comfort: anything meant to harm them would meet her first.",
+    "keywordsUp": [
+     "defense",
+     "watchfulness",
+     "boldness"
+    ],
+    "keywordsRev": [
+     "overprotection",
+     "menace",
+     "mistrust"
+    ],
+    "upright": "Let your guard face outward. You have earned a protector with teeth, even if it is your own firm no.",
+    "reversed": "Defenses at your back can scare off friends too. Check who is really at the door."
+   }
+  },
+  {
+   "id": "24-sekhmet-eye-of-ra",
+   "name": "Sekhmet, Eye of Ra",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 9,
+   "shortLabel": "24",
+   "image": "cards/24-sekhmet-eye-of-ra.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The Eye was the sun god's own fierce power, sent out as a daughter. In myth she once went so far in punishing humankind that the gods had to trick her into stopping. Here she grips a huge serpent, and the text calls her mistress of strength.",
+    "keywordsUp": [
+     "command",
+     "justice",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "severity",
+     "revenge",
+     "escalation"
+    ],
+    "upright": "Take hold of the problem with both hands. You are able to end this firmly.",
+    "reversed": "The point has been made. Ask what would count as enough, and stop there."
+   }
+  },
+  {
+   "id": "25-maat",
+   "name": "Maat",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 10,
+   "shortLabel": "25",
+   "image": "cards/25-maat.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Maat is truth, fairness and the right order of things, and also the goddess who wears its feather. Kings offered her tiny figure to the gods as if to say: this is what I have kept. Champollion read the feather as the sign of another goddess, Satis.",
+    "keywordsUp": [
+     "truth",
+     "balance",
+     "fairness"
+    ],
+    "keywordsRev": [
+     "imbalance",
+     "excuses",
+     "disorder"
+    ],
+    "upright": "Do the fair thing, even in the small matter nobody will check. Order grows from there.",
+    "reversed": "Something is out of true. Correct the measure before you defend the result."
+   }
+  },
+  {
+   "id": "26-maat-with-open-wings",
+   "name": "Maat with Open Wings",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 11,
+   "shortLabel": "26",
+   "image": "cards/26-maat-with-open-wings.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Near the entrance of royal tombs in the Valley of the Kings, Maat kneels with wings spread to receive the dead ruler. Whatever a king had been, he walked in under the wings of truth. This plate copies one from the tomb of a king named Ramesses.",
+    "keywordsUp": [
+     "welcome",
+     "honesty",
+     "shelter"
+    ],
+    "keywordsRev": [
+     "avoidance",
+     "shame",
+     "exposure"
+    ],
+    "upright": "Truth can hold you as well as judge you. Come in under it and rest.",
+    "reversed": "You may be bracing for a verdict nobody has given. Say the honest thing and see how it is received."
+   }
+  },
+  {
+   "id": "27-wadjet",
+   "name": "Wadjet",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 12,
+   "shortLabel": "27",
+   "image": "cards/27-wadjet.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The cobra goddess of the Delta reared on the brow of every king, ready to spit fire at his enemies. Here Wadjet wears the red crown of the north above a stand of papyrus, her country in one plant. Champollion thought her an emblem of Satis.",
+    "keywordsUp": [
+     "sovereignty",
+     "alertness",
+     "protection"
+    ],
+    "keywordsRev": [
+     "defensiveness",
+     "venom",
+     "tension"
+    ],
+    "upright": "Hold your head up and hold your ground. A calm warning is often all that is needed.",
+    "reversed": "Not every rustle in the reeds is a threat. Lower the hood and look."
+   }
+  },
+  {
+   "id": "28-ptah",
+   "name": "Ptah",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 10,
+   "shortLabel": "28",
+   "image": "cards/28-ptah.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A stone in the British Museum preserves a Memphis teaching in which Ptah thinks the world in his heart and speaks it with his tongue. He was also the craftsmen's god, and his high priest bore the title Greatest of Those Who Direct Craftsmen. Thought, word, then work.",
+    "keywordsUp": [
+     "making",
+     "clarity",
+     "skill"
+    ],
+    "keywordsRev": [
+     "abstraction",
+     "blockage",
+     "carelessness"
+    ],
+    "upright": "Say what you intend to make, out loud, and then pick up the tool.",
+    "reversed": "The idea is polished and the bench is empty. Make a rough one today."
+   }
+  },
+  {
+   "id": "29-ptah-sokar",
+   "name": "Ptah-Sokar",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 11,
+   "shortLabel": "29",
+   "image": "cards/29-ptah-sokar.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Sokar, a falcon god of the burial grounds near Memphis, came to be joined with Ptah. At his winter festival his boat was hauled in procession, and people wore strings of onions, a plant tied to renewed life. Maker and grave shared a single god.",
+    "keywordsUp": [
+     "endings",
+     "patience",
+     "regrowth"
+    ],
+    "keywordsRev": [
+     "stagnation",
+     "gloom",
+     "refusal"
+    ],
+    "upright": "Something is working underground. Keep the festival anyway, and give it time.",
+    "reversed": "You might be tending a grave that is asking to be a garden. Turn the soil."
+   }
+  },
+  {
+   "id": "30-ptah-sokar-lord-of-crowns",
+   "name": "Ptah-Sokar, Lord of Crowns",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 12,
+   "shortLabel": "30",
+   "image": "cards/30-ptah-sokar-lord-of-crowns.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "What the god holds up can be read. The basket is the sign for lord and the crown stands for the north, so his hand spells out a title. Egyptian pictures and writing were never fully separate, which is part of what Champollion taught Europe to see.",
+    "keywordsUp": [
+     "meaning",
+     "responsibility",
+     "offering"
+    ],
+    "keywordsRev": [
+     "entitlement",
+     "misreading",
+     "burden"
+    ],
+    "upright": "Look at what you are holding and say what it means. Then carry it well.",
+    "reversed": "A title is not the same as the work. Put the crown down for an hour and do the job."
+   }
+  },
+  {
+   "id": "31-khepri",
+   "name": "Khepri",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 13,
+   "shortLabel": "31",
+   "image": "cards/31-khepri.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A beetle rolls a ball of dung, and later young beetles climb out of the earth. Egyptians saw the sun in it, rolled up over the horizon each day and made anew. Khepri's name comes from the word for becoming. This figure was painted in the tomb of Seti I.",
+    "keywordsUp": [
+     "becoming",
+     "initiative",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "stalling",
+     "repetition",
+     "false start"
+    ],
+    "upright": "Begin with what is lying around, however humble. Push it a little further each morning.",
+    "reversed": "You keep rolling the same ball in the same circle. Change the slope."
+   }
+  },
+  {
+   "id": "32-khepri-in-his-boat",
+   "name": "Khepri in His Boat",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 14,
+   "shortLabel": "32",
+   "image": "cards/32-khepri-in-his-boat.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The sun crossed the sky by water, as any sensible Egyptian traveled. In one story the sun god lists his names through the day: Khepri in the morning, Ra at noon, Atum in the evening. This is the early boat, with the steering oar already down.",
+    "keywordsUp": [
+     "departure",
+     "direction",
+     "freshness"
+    ],
+    "keywordsRev": [
+     "drifting",
+     "delay",
+     "poor timing"
+    ],
+    "upright": "Set out while it is early. You need a heading more than you need a full map.",
+    "reversed": "You are on board and not steering. Take the oar, or choose to stay in port."
+   }
+  },
+  {
+   "id": "33-the-moon-in-his-boat",
+   "name": "The Moon in His Boat",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 3,
+   "shortLabel": "33",
+   "image": "cards/33-the-moon-in-his-boat.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Baboons chatter loudly around daybreak, and Egyptians heard worship in it. Their raised arms usually greet the rising sun. Here a crescent lies under the red disk, and Champollion read the scene as moonrise. Either way, the animals have noticed the light first.",
+    "keywordsUp": [
+     "greeting",
+     "wonder",
+     "attention"
+    ],
+    "keywordsRev": [
+     "noise",
+     "distraction",
+     "missed signs"
+    ],
+    "upright": "Something is coming up over the edge. Stop and greet it properly.",
+    "reversed": "There is a lot of chatter around you. Look at the sky and judge for yourself."
+   }
+  },
+  {
+   "id": "34-raising-the-disk",
+   "name": "Raising the Disk",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 1,
+   "shortLabel": "34",
+   "image": "cards/34-raising-the-disk.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Spell 16 of the Book of the Dead has no words at all, only a picture of sunrise. This scene is close to it: arms lift the disk while baboons and human-headed ba birds, the mobile souls of the dead, lift their praise. Champollion saw the moon in it.",
+    "keywordsUp": [
+     "uplift",
+     "praise",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "weariness",
+     "burden",
+     "dimness"
+    ],
+    "upright": "Lift what you can and let others cheer. Morning is a shared job.",
+    "reversed": "Your arms are tired from holding up the light. Ask who else can take a turn."
+   }
+  },
+  {
+   "id": "35-khonsu",
+   "name": "Khonsu",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 4,
+   "shortLabel": "35",
+   "image": "cards/35-khonsu.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Khonsu means traveler, a good name for a moon that sleeps in a different place each night. The son of Amun and Mut, he often wears the sidelock of a child. Champollion's drawing follows a small painted stela in Turin, though he read the name as a phase of the moon.",
+    "keywordsUp": [
+     "journey",
+     "youth",
+     "change"
+    ],
+    "keywordsRev": [
+     "wandering",
+     "inconstancy",
+     "homesickness"
+    ],
+    "upright": "Keep moving at your own pace. You can be young at something and still find the way.",
+    "reversed": "Changing course every night will wear you out. Choose a place to rest until the light grows."
+   }
+  },
+  {
+   "id": "36-the-boats-of-the-moon",
+   "name": "The Boats of the Moon",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 5,
+   "shortLabel": "36",
+   "image": "cards/36-the-boats-of-the-moon.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "These two boats come from small stelae, carved stones that private people set up as acts of devotion. The names written beside them join the moon to Thoth, god of reckoning. Egypt's religious months followed the moon, so to watch it was to know when the feast was due.",
+    "keywordsUp": [
+     "rhythm",
+     "devotion",
+     "counting"
+    ],
+    "keywordsRev": [
+     "irregularity",
+     "impatience",
+     "forgetting"
+    ],
+    "upright": "Return to a small practice on a set day. Repetition will carry you like a hull.",
+    "reversed": "You have lost count, and that is all. Start again from tonight."
+   }
+  },
+  {
+   "id": "37-the-moon-baboon",
+   "name": "The Moon Baboon",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 6,
+   "shortLabel": "37",
+   "image": "cards/37-the-moon-baboon.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Thoth could sit as a baboon as well as an ibis. His city, Khemenu, once had colossal quartzite baboons set up by Amenhotep III. This painted stone was dedicated by a man named Ramose, who had a table laid before the god with bread, jars and lotus, as for an honored guest.",
+    "keywordsUp": [
+     "hospitality",
+     "intelligence",
+     "reverence"
+    ],
+    "keywordsRev": [
+     "mischief",
+     "flattery",
+     "distraction"
+    ],
+    "upright": "Bring a gift when you come for advice. Attention is a good one.",
+    "reversed": "Cleverness is being mistaken for wisdom. Notice who is only performing."
+   }
+  },
+  {
+   "id": "38-the-oryx-offering",
+   "name": "The Oryx Offering",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 7,
+   "shortLabel": "38",
+   "image": "cards/38-the-oryx-offering.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "On a wall at Edfu, Ptolemy VIII sacrifices an oryx before a falcon-headed moon god. The desert antelope was linked with Seth and blamed for harming the moon's eye, so its death stood for the light made safe. A real animal carried the weight of that idea.",
+    "keywordsUp": [
+     "sacrifice",
+     "resolve",
+     "restoration"
+    ],
+    "keywordsRev": [
+     "scapegoating",
+     "cruelty",
+     "guilt"
+    ],
+    "upright": "Something must be given up for the light to come back. Know its cost, and thank it.",
+    "reversed": "Be careful who is being made to pay. The one on the altar may not be the one at fault."
+   }
+  },
+  {
+   "id": "39-khonsu-the-falcon",
+   "name": "Khonsu the Falcon",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 8,
+   "shortLabel": "39",
+   "image": "cards/39-khonsu-the-falcon.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A stela from Thebes tells how a statue of Khonsu was sent to the far land of Bekhten to heal a princess, Bentresh. It worked so well that her father kept it for years, until he dreamed of a golden falcon flying home to Egypt.",
+    "keywordsUp": [
+     "healing",
+     "travel",
+     "return"
+    ],
+    "keywordsRev": [
+     "clinging",
+     "homesickness",
+     "overstaying"
+    ],
+    "upright": "Help can come from far away. Receive it gladly, and let it go when its work is done.",
+    "reversed": "You might be holding on to something that was lent. Open the window."
+   }
+  },
+  {
+   "id": "40-khonsu-of-four-wings",
+   "name": "Khonsu of Four Wings",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 9,
+   "shortLabel": "40",
+   "image": "cards/40-khonsu-of-four-wings.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "In a late form Khonsu has two falcon heads, one for the sun and one for the moon, and stands on crocodiles to show danger mastered. This figure was cut into a statue covered with gods, where each added image was one more protection.",
+    "keywordsUp": [
+     "mastery",
+     "readiness",
+     "balance"
+    ],
+    "keywordsRev": [
+     "domination",
+     "divided focus",
+     "strain"
+    ],
+    "upright": "You can stand steady on what used to frighten you. Keep one eye on the day and one on the night.",
+    "reversed": "Holding everything down takes all your strength. Decide which danger is still alive."
+   }
+  },
+  {
+   "id": "41-horus-of-behdet",
+   "name": "Horus of Behdet",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 2,
+   "shortLabel": "41",
+   "image": "cards/41-horus-of-behdet.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Before a king entered the holiest rooms, Horus and Thoth were shown pouring water over him from tall jars. Champollion thought this falcon was an older Thoth, the first Hermes. The inscription names Behdet, home of the Horus worshipped at Edfu.",
+    "keywordsUp": [
+     "cleansing",
+     "blessing",
+     "preparation"
+    ],
+    "keywordsRev": [
+     "residue",
+     "guilt",
+     "rushing"
+    ],
+    "upright": "Wash your hands of yesterday before you walk in. A simple act done with care is enough.",
+    "reversed": "You may be scrubbing at something already clean. Accept the blessing and go through the door."
+   }
+  },
+  {
+   "id": "42-the-winged-sun",
+   "name": "The Winged Sun",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 3,
+   "shortLabel": "42",
+   "image": "cards/42-the-winged-sun.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The Edfu temple tells how Horus of Behdet flew up as a winged disk and scattered the sun god's enemies. Ra then had Thoth place the sign in every temple, the legend says, and so it spreads above their doorways. Two cobras wear the crowns of north and south.",
+    "keywordsUp": [
+     "protection",
+     "victory",
+     "threshold"
+    ],
+    "keywordsRev": [
+     "exposure",
+     "bluster",
+     "blocked entry"
+    ],
+    "upright": "Go through the door. What spreads over it is on your side.",
+    "reversed": "You keep looking up at the sign and missing the step. Watch your feet, then enter."
+   }
+  },
+  {
+   "id": "43-the-falcon-of-behdet",
+   "name": "The Falcon of Behdet",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 4,
+   "shortLabel": "43",
+   "image": "cards/43-the-falcon-of-behdet.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "At Edfu a living falcon was crowned in the temple, in a rite that joined the bird, the god Horus and the reigning king. For that hour the kingdom sat on a perch. The ring in this falcon's grasp is the shen, sign of what has no end.",
+    "keywordsUp": [
+     "leadership",
+     "honor",
+     "vision"
+    ],
+    "keywordsRev": [
+     "pressure",
+     "vanity",
+     "captivity"
+    ],
+    "upright": "You have been picked for something. Wear it lightly and see far.",
+    "reversed": "The honor may feel like a cage. Ask what part of the job you can refuse."
+   }
+  },
+  {
+   "id": "44-the-djed-pillar",
+   "name": "The Djed Pillar",
+   "arcana": "oracle",
+   "suit": "makers",
+   "suitName": "The Makers",
+   "rank": 15,
+   "shortLabel": "44",
+   "image": "cards/44-the-djed-pillar.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The djed pillar was the sign for stability, later explained as the backbone of Osiris, the god who was killed and restored. In a yearly rite a great djed was pulled upright with ropes. Champollion guessed it was a gauge for measuring the Nile.",
+    "keywordsUp": [
+     "stability",
+     "endurance",
+     "recovery"
+    ],
+    "keywordsRev": [
+     "rigidity",
+     "collapse",
+     "fatigue"
+    ],
+    "upright": "Straighten up, one bone at a time. You can be raised again, with help on the ropes.",
+    "reversed": "Standing firm has become standing stiff. Bend before something cracks."
+   }
+  },
+  {
+   "id": "45-hathor-house-of-horus",
+   "name": "Hathor, House of Horus",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 13,
+   "shortLabel": "45",
+   "image": "cards/45-hathor-house-of-horus.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Hathor's name means House of Horus, and scribes wrote it that way: a falcon inside a square. On this plate the falcon has moved onto her head. Champollion supposed the looped ribbons in her hands were love knots, borrowing the idea from a late Greek source.",
+    "keywordsUp": [
+     "home",
+     "affection",
+     "connection"
+    ],
+    "keywordsRev": [
+     "entanglement",
+     "emptiness",
+     "neediness"
+    ],
+    "upright": "Be a place where someone can land. Leave the door open and the light on.",
+    "reversed": "A ribbon can tie as well as adorn. Loosen the knot and see who stays."
+   }
+  },
+  {
+   "id": "46-hathor-of-the-sistrum",
+   "name": "Hathor of the Sistrum",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 14,
+   "shortLabel": "46",
+   "image": "cards/46-hathor-of-the-sistrum.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The sistrum is a rattle whose sound was compared to wind in papyrus stems, and priestesses shook it to please the goddess and calm her anger. Its handle often bears Hathor's face with cow's ears. Here the little shrine-shaped rattle has become her crown.",
+    "keywordsUp": [
+     "music",
+     "soothing",
+     "celebration"
+    ],
+    "keywordsRev": [
+     "discord",
+     "irritability",
+     "clamor"
+    ],
+    "upright": "Change the sound of the room. A song may do what an argument cannot.",
+    "reversed": "The noise is covering a mood. Put the rattle down and ask what is wrong."
+   }
+  },
+  {
+   "id": "47-hathor-of-philae",
+   "name": "Hathor of Philae",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 15,
+   "shortLabel": "47",
+   "image": "cards/47-hathor-of-philae.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "This Hathor was copied at Philae, the island temple of Isis near Egypt's southern edge. The last dated inscription in hieroglyphs was carved there in 394 CE. For more than fourteen centuries after, nobody could read a goddess's name until Champollion worked out how.",
+    "keywordsUp": [
+     "memory",
+     "grace",
+     "continuity"
+    ],
+    "keywordsRev": [
+     "loss",
+     "nostalgia",
+     "fading"
+    ],
+    "upright": "Keep the old song going. Someone later will be glad you wrote it down.",
+    "reversed": "You are guarding a memory and forgetting to live in it. Bring one piece of it into today."
+   }
+  },
+  {
+   "id": "48-taweret",
+   "name": "Taweret",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 16,
+   "shortLabel": "48",
+   "image": "cards/48-taweret.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Her name means the great one. A hippo mother is among the most dangerous animals on the river, which made Taweret a trusted guardian of pregnant women, babies and beds. She usually has a hippo's head; this rare version, from chapels at Gebel el-Silsila, gives her a woman's.",
+    "keywordsUp": [
+     "protection",
+     "birth",
+     "comfort"
+    ],
+    "keywordsRev": [
+     "overbearing",
+     "fear",
+     "vulnerability"
+    ],
+    "upright": "Protect the new thing fiercely while it is small. Ask for help with the night watch.",
+    "reversed": "You are guarding so hard that nothing can grow. Let a little air in."
+   }
+  },
+  {
+   "id": "49-hathor-the-cow",
+   "name": "Hathor the Cow",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 17,
+   "shortLabel": "49",
+   "image": "cards/49-hathor-the-cow.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A cow warns the herd, licks her calf clean and feeds it, and Egyptians found the divine in that. In a chapel at Deir el-Bahri, Hathor stands as a life-size cow while a king drinks her milk. No king was too grand to be her calf.",
+    "keywordsUp": [
+     "nourishment",
+     "tenderness",
+     "patience"
+    ],
+    "keywordsRev": [
+     "depletion",
+     "dependence",
+     "neglect"
+    ],
+    "upright": "Feed what depends on you, and let yourself be fed. Both are honorable.",
+    "reversed": "The pail is empty and you are still giving. Graze first."
+   }
+  },
+  {
+   "id": "50-the-emblems-of-hathor",
+   "name": "The Emblems of Hathor",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 18,
+   "shortLabel": "50",
+   "image": "cards/50-the-emblems-of-hathor.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A worshipper dedicated this scene on a painted stela now in Turin. One stand holds a sistrum head, the other a menat, a heavy bead necklace with a long counterweight. Shaken, the beads made a soft rustle. To offer someone the menat was to offer them the goddess's favor.",
+    "keywordsUp": [
+     "blessing",
+     "ornament",
+     "gratitude"
+    ],
+    "keywordsRev": [
+     "display",
+     "withholding",
+     "clutter"
+    ],
+    "upright": "Give the beautiful thing now, and say why. A gift is a kind of prayer.",
+    "reversed": "The objects have outgrown the feeling. Keep the one that still makes music."
+   }
+  },
+  {
+   "id": "51-satet",
+   "name": "Satet",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 5,
+   "shortLabel": "51",
+   "image": "cards/51-satet.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "On Elephantine island, Satet's first shrine was tucked into a cleft between granite boulders, and later kings kept rebuilding on that same spot for centuries. She wears the white crown of the south between antelope horns, a guardian of the river's gateway.",
+    "keywordsUp": [
+     "foundation",
+     "guardianship",
+     "constancy"
+    ],
+    "keywordsRev": [
+     "entrenchment",
+     "isolation",
+     "wear"
+    ],
+    "upright": "Build on the old rock. What began small and well placed can hold a great deal.",
+    "reversed": "You might be defending a spot out of habit. Check that the river still passes here."
+   }
+  },
+  {
+   "id": "52-satet-of-the-cataract",
+   "name": "Satet of the Cataract",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 6,
+   "shortLabel": "52",
+   "image": "cards/52-satet-of-the-cataract.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Satet's name comes from a word for shooting or pouring, and it suits both an arrow and a river in flood. She guarded the southern border and sent the water north. A Greek inscription from these islands matched her with Hera, which helped Champollion place her.",
+    "keywordsUp": [
+     "aim",
+     "release",
+     "momentum"
+    ],
+    "keywordsRev": [
+     "scatter",
+     "impatience",
+     "misfire"
+    ],
+    "upright": "Draw, aim and let go. The current will carry it further than you can.",
+    "reversed": "You released too soon or gripped too long. Take one breath and aim again."
+   }
+  },
+  {
+   "id": "53-anuket-enthroned",
+   "name": "Anuket Enthroned",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 7,
+   "shortLabel": "53",
+   "image": "cards/53-anuket-enthroned.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Anuket's high crown of plumes is unlike most Egyptian headdresses. Her island was Sehel, among the rapids, where travelers and officials cut hundreds of inscriptions into the boulders. The gazelle, quick and at home near water, was her animal.",
+    "keywordsUp": [
+     "grace",
+     "quickness",
+     "confidence"
+    ],
+    "keywordsRev": [
+     "flightiness",
+     "aloofness",
+     "nerves"
+    ],
+    "upright": "Sit in your own style, even if no one else dresses that way. Then move fast when the moment opens.",
+    "reversed": "You are poised to bolt. Drink first, and see whether you still want to run."
+   }
+  },
+  {
+   "id": "54-the-arch-of-the-sky",
+   "name": "The Arch of the Sky",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 19,
+   "shortLabel": "54",
+   "image": "cards/54-the-arch-of-the-sky.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Temple and tomb ceilings turn the sky into a goddess bent over the world, fingers and toes on the horizon. Nut swallowed the sun each evening and gave birth to it each dawn, so night was a passage through her body. Three ceilings are gathered on this plate.",
+    "keywordsUp": [
+     "vastness",
+     "shelter",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "smallness",
+     "overwhelm",
+     "distance"
+    ],
+    "upright": "Look up. You are under something far larger than this worry, and it has held every night so far.",
+    "reversed": "You may be bending over everyone at once. Straighten your back and let one thing stand by itself."
+   }
+  },
+  {
+   "id": "55-nut-and-the-sun-boats",
+   "name": "Nut and the Sun Boats",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 20,
+   "shortLabel": "55",
+   "image": "cards/55-nut-and-the-sun-boats.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "In this papyrus the sky goddess is sprinkled with stars while boats of gods sail along her body. Egyptians drew the unseen as places with banks, boats and crews. A person buried with such a picture had something like a chart for the way ahead.",
+    "keywordsUp": [
+     "passage",
+     "guidance",
+     "trust"
+    ],
+    "keywordsRev": [
+     "disorientation",
+     "dread",
+     "drifting"
+    ],
+    "upright": "You are being carried through this. Find your crew and keep to the current.",
+    "reversed": "A map only helps if you unroll it. Ask someone who has crossed before."
+   }
+  },
+  {
+   "id": "56-sobek-in-human-form",
+   "name": "Sobek in Human Form",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 8,
+   "shortLabel": "56",
+   "image": "cards/56-sobek-in-human-form.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Rulers of the Twelfth Dynasty favored Sobek, and one of the first women known to reign as king of Egypt took his name: Sobekneferu, Beauty of Sobek. In this plate the crocodile is gone and only his tall crown tells you who stands there.",
+    "keywordsUp": [
+     "composure",
+     "authority",
+     "restraint"
+    ],
+    "keywordsRev": [
+     "concealment",
+     "threat",
+     "stiffness"
+    ],
+    "upright": "People will sense your strength without a display. Offer a hand and keep the teeth in reserve.",
+    "reversed": "A polite face may be hiding a bite, yours or another's. Say the difficult thing kindly and early."
+   }
+  },
+  {
+   "id": "57-neith-mother-of-the-sun",
+   "name": "Neith, Mother of the Sun",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 21,
+   "shortLabel": "57",
+   "image": "cards/57-neith-mother-of-the-sun.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "At the temple of Esna a text tells how Neith, alone in the first waters, thought of the gods and named them, and seven utterances left her mouth and became gods. The signs by this figure name her the great mother who bore Ra. Champollion took her for Buto.",
+    "keywordsUp": [
+     "origin",
+     "speech",
+     "independence"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "silence",
+     "control"
+    ],
+    "upright": "Seven words may be enough to start it. Choose them, and say them first to yourself.",
+    "reversed": "You have waited for someone else to begin the world. Speak."
+   }
+  },
+  {
+   "id": "58-the-cow-who-bore-the-sun",
+   "name": "The Cow Who Bore the Sun",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 9,
+   "shortLabel": "58",
+   "image": "cards/58-the-cow-who-bore-the-sun.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The Ihet cow once protected Ra as he went down into the night. Spell 162 of the Book of the Dead calls on her to put a flame beneath the head of the dead, so they would keep warm. Disks showing her were placed under mummies' heads.",
+    "keywordsUp": [
+     "warmth",
+     "care",
+     "safekeeping"
+    ],
+    "keywordsRev": [
+     "coldness",
+     "neglect",
+     "exhaustion"
+    ],
+    "upright": "Keep someone warm tonight, in the plainest way: soup, a blanket, a message.",
+    "reversed": "Your own fire is low. See to it before you carry coals to anyone else."
+   }
+  },
+  {
+   "id": "59-the-cow-on-the-serpent",
+   "name": "The Cow on the Serpent",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 10,
+   "shortLabel": "59",
+   "image": "cards/59-the-cow-on-the-serpent.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A cow stands inside a winged serpent that has a lion's head at one end and a ram's at the other, with a small ram on her back. It was carved on a figure covered in protective gods. Champollion declined to explain it, saying guesses here led to grave errors.",
+    "keywordsUp": [
+     "mystery",
+     "humility",
+     "steadiness"
+    ],
+    "keywordsRev": [
+     "overthinking",
+     "bafflement",
+     "guesswork"
+    ],
+    "upright": "You can carry something without understanding it yet. Say so, and keep walking.",
+    "reversed": "An answer made up in a hurry will cost you. Leave the question open one more night."
+   }
+  },
+  {
+   "id": "60-ra",
+   "name": "Ra",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 5,
+   "shortLabel": "60",
+   "image": "cards/60-ra.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Ra ruled on earth until he grew old, one Egyptian story says, and then withdrew to the sky on a cow's back. Kings called themselves Son of Ra. In the Litany of Ra, a text in royal tombs, he is praised under seventy-five names.",
+    "keywordsUp": [
+     "vitality",
+     "authority",
+     "generosity"
+    ],
+    "keywordsRev": [
+     "glare",
+     "exhaustion",
+     "pride"
+    ],
+    "upright": "Shine evenly. People are planning their day around you, so be on time and be warm.",
+    "reversed": "Even the sun steps back. Hand over one duty and rest your eyes."
+   }
+  },
+  {
+   "id": "61-the-falcon-of-ra",
+   "name": "The Falcon of Ra",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 6,
+   "shortLabel": "61",
+   "image": "cards/61-the-falcon-of-ra.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Falcons climb until they vanish in the light, and Egyptians drew the sun with their wings. Painters set birds like this across the chest of a mummy case, wings open above the heart. This one was copied from a mummy's inner covering in a Paris collection.",
+    "keywordsUp": [
+     "ascent",
+     "freedom",
+     "protection"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "overreach",
+     "restlessness"
+    ],
+    "upright": "Rise until you can see the whole field. The answer is easier to spot from there.",
+    "reversed": "You have been circling. Come down, land and deal with one thing."
+   }
+  },
+  {
+   "id": "62-the-sphinx-of-ra",
+   "name": "The Sphinx of Ra",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 7,
+   "shortLabel": "62",
+   "image": "cards/62-the-sphinx-of-ra.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Between the paws of the Great Sphinx a stone tells how a young prince, Thutmose, slept in its shade and dreamed the sun god promised him the throne if he cleared away the sand. In this coffin painting the sphinx holds a tiny figure of Maat, truth.",
+    "keywordsUp": [
+     "strength",
+     "wisdom",
+     "guardianship"
+    ],
+    "keywordsRev": [
+     "riddles",
+     "neglect",
+     "inertia"
+    ],
+    "upright": "Dig out what has been buried. The effort is part of the promise.",
+    "reversed": "Sand has crept up while you rested. Begin with one shovelful."
+   }
+  },
+  {
+   "id": "63-shu",
+   "name": "Shu",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 8,
+   "shortLabel": "63",
+   "image": "cards/63-shu.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Shu is air and light. He lifted the sky off the earth and stands holding them apart, and in the space between, everything lives. The feather on his head also writes his name. Champollion took his strength for that of an Egyptian Hercules.",
+    "keywordsUp": [
+     "space",
+     "breath",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "suffocation",
+     "separation",
+     "emptiness"
+    ],
+    "upright": "Make some room. An hour, an empty chair or a deep breath will let things live.",
+    "reversed": "The distance has grown too wide, or there is none at all. Adjust it by an arm's length."
+   }
+  },
+  {
+   "id": "64-onuris-shu",
+   "name": "Onuris-Shu",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 9,
+   "shortLabel": "64",
+   "image": "cards/64-onuris-shu.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "When the sun's daughter stormed off to Nubia, someone had to go and bring her home. Onuris, whose name means he who brings back the distant one, did it, and he was joined with Shu, who shares his feathers. Persuasion, stories say, did more than force.",
+    "keywordsUp": [
+     "reconciliation",
+     "courage",
+     "patience"
+    ],
+    "keywordsRev": [
+     "estrangement",
+     "pursuit",
+     "stubbornness"
+    ],
+    "upright": "Go after the one who left, gently. Bring news from home and leave your pride behind.",
+    "reversed": "Chasing will push them further. Stay where they can find you and keep the lamp lit."
+   }
+  },
+  {
+   "id": "65-ra-atum-and-maat",
+   "name": "Ra-Atum and Maat",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 10,
+   "shortLabel": "65",
+   "image": "cards/65-ra-atum-and-maat.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Maat was called daughter of the sun, and here she stands behind his throne and wraps him in her wings. Even the creator needed truth at his back. Champollion was reminded of the winged cherubim that shelter the ark in the Bible.",
+    "keywordsUp": [
+     "support",
+     "integrity",
+     "partnership"
+    ],
+    "keywordsRev": [
+     "corruption",
+     "isolation",
+     "unfairness"
+    ],
+    "upright": "Good judgement has someone standing behind it. Let the truthful friend stay close.",
+    "reversed": "Power has slipped out from under its wing. Ask who is allowed to tell you no."
+   }
+  },
+  {
+   "id": "66-atum",
+   "name": "Atum",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 11,
+   "shortLabel": "66",
+   "image": "cards/66-atum.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Before anything, there was dark water, and Atum came into being by himself on the first dry mound. His name carries the ideas of being complete and of coming to an end. He is the sun at evening, wearing both of Egypt's crowns.",
+    "keywordsUp": [
+     "completion",
+     "solitude",
+     "wholeness"
+    ],
+    "keywordsRev": [
+     "incompleteness",
+     "loneliness",
+     "dissolving"
+    ],
+    "upright": "Finish it and let it be whole. The day is allowed to end.",
+    "reversed": "One loose thread is keeping the whole thing open. Tie it, or decide it can hang."
+   }
+  },
+  {
+   "id": "67-the-evening-sun",
+   "name": "The Evening Sun",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 12,
+   "shortLabel": "67",
+   "image": "cards/67-the-evening-sun.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Wrapped like a mummy, the falcon sun sits under the arch of the sky with a lotus before him. The two poles bear the signs for west and east, where he sets and where he will rise. The picture is painted on a wooden panel in Turin.",
+    "keywordsUp": [
+     "rest",
+     "acceptance",
+     "faith"
+    ],
+    "keywordsRev": [
+     "resistance",
+     "fear",
+     "sleeplessness"
+    ],
+    "upright": "Lie down with the work unfinished. The east is already marked.",
+    "reversed": "You are fighting the evening. Put the light out and let the night do its part."
+   }
+  },
+  {
+   "id": "68-montu",
+   "name": "Montu",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 13,
+   "shortLabel": "68",
+   "image": "cards/68-montu.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Montu was the war god of the Theban region, a falcon with the sun and two tall plumes. Poets praising Ramesses II in battle compared him to Montu. Champollion linked him with Mandulis, a Nubian god worshipped at Kalabsha, who is now known to be someone else.",
+    "keywordsUp": [
+     "courage",
+     "drive",
+     "focus"
+    ],
+    "keywordsRev": [
+     "aggression",
+     "recklessness",
+     "burnout"
+    ],
+    "upright": "Pick the fight that matters and give it your full heat. Leave the rest alone.",
+    "reversed": "You are in battle dress at the dinner table. Take off the plumes."
+   }
+  },
+  {
+   "id": "69-geb",
+   "name": "Geb",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 11,
+   "shortLabel": "69",
+   "image": "cards/69-geb.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Geb is the earth, lying under the sky he loves and was parted from. Barley grew on him, snakes lived in his care, and each king sat on the Throne of Geb. Egypt's earth is a he and its sky a she, the reverse of many other mythologies.",
+    "keywordsUp": [
+     "groundedness",
+     "inheritance",
+     "patience"
+    ],
+    "keywordsRev": [
+     "heaviness",
+     "separation",
+     "stubbornness"
+    ],
+    "upright": "Put your feet flat on the floor. You have more to stand on than you thought.",
+    "reversed": "You could be buried in the practical. Look up at what you love, even from here."
+   }
+  },
+  {
+   "id": "70-nekhbet",
+   "name": "Nekhbet",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 22,
+   "shortLabel": "70",
+   "image": "cards/70-nekhbet.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Nekhbet belonged to the southern town of Nekheb, today's el-Kab, and with Wadjet of the north she made up the Two Ladies who guarded every king. Greeks called her Eileithyia, their goddess of childbirth. Champollion worked from that clue and had her nearly right.",
+    "keywordsUp": [
+     "protection",
+     "loyalty",
+     "partnership"
+    ],
+    "keywordsRev": [
+     "partiality",
+     "rivalry",
+     "hovering"
+    ],
+    "upright": "You have two guardians and so does the other side. Look for the title you share.",
+    "reversed": "Loyalty to one half is starving the other. Visit the side you have neglected."
+   }
+  },
+  {
+   "id": "71-nekhbet-with-the-bow",
+   "name": "Nekhbet with the Bow",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 23,
+   "shortLabel": "71",
+   "image": "cards/71-nekhbet-with-the-bow.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A vulture's head and a bow are an unusual pair. The figure was cut among dozens of others on the robe of a statue in Turin. Champollion, seeing the arrow, thought at once of Artemis, who was both a huntress and a helper of women in labor.",
+    "keywordsUp": [
+     "precision",
+     "defense",
+     "readiness"
+    ],
+    "keywordsRev": [
+     "hostility",
+     "hesitation",
+     "overreaction"
+    ],
+    "upright": "Protect with accuracy. One well-placed arrow is kinder than a storm of them.",
+    "reversed": "You are drawing on a shadow. Lower the bow and ask who goes there."
+   }
+  },
+  {
+   "id": "72-nekhbet-the-guardian",
+   "name": "Nekhbet the Guardian",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 24,
+   "shortLabel": "72",
+   "image": "cards/72-nekhbet-the-guardian.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Vultures shade their nests with open wings, and Egyptians made the bird a sign of motherhood. This Nekhbet was painted for a coffin, arms stretched forward in the gesture that sends protection toward someone. Her skin is green, the color of growing things.",
+    "keywordsUp": [
+     "blessing",
+     "shelter",
+     "outreach"
+    ],
+    "keywordsRev": [
+     "helplessness",
+     "withdrawal",
+     "worry"
+    ],
+    "upright": "Hold out your hands to someone who cannot ask. They will feel it.",
+    "reversed": "You cannot shade everyone. Turn toward the one in front of you."
+   }
+  },
+  {
+   "id": "73-thoth-of-the-moon",
+   "name": "Thoth of the Moon",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 10,
+   "shortLabel": "73",
+   "image": "cards/73-thoth-of-the-moon.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The ibis has a curved beak like a crescent and feathers both dark and white, and Egyptians placed it with the moon. As the moon's keeper Thoth reckoned the days, months and years, and he recorded the length of each king's reign on the leaves of a sacred tree.",
+    "keywordsUp": [
+     "timing",
+     "measure",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "miscounting",
+     "anxiety",
+     "haste"
+    ],
+    "upright": "Check the calendar before you judge the progress. You are at the right phase.",
+    "reversed": "You are measuring by someone else's clock. Set your own and begin counting again."
+   }
+  },
+  {
+   "id": "74-thoth-and-the-west",
+   "name": "Thoth and the West",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 11,
+   "shortLabel": "74",
+   "image": "cards/74-thoth-and-the-west.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "A feather on a standard writes the word West, the side where the sun sets and where Egyptians looked for their dead. Thoth carries the sign as a guide would. Champollion saw that he had charge of souls here, and compared him to Hermes, who led them for the Greeks.",
+    "keywordsUp": [
+     "guidance",
+     "crossing",
+     "companionship"
+    ],
+    "keywordsRev": [
+     "reluctance",
+     "grief",
+     "getting lost"
+    ],
+    "upright": "Walk with someone to the edge of what you know. Company is most of the help.",
+    "reversed": "You are trying to skip the farewell. Say it, then go on."
+   }
+  },
+  {
+   "id": "75-thoth-the-scribe",
+   "name": "Thoth the Scribe",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 12,
+   "shortLabel": "75",
+   "image": "cards/75-thoth-the-scribe.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Schoolboys learning to write copied out a prayer that begins by calling Thoth to come and make them skilled. The god holds the same tools they used, a palette and a reed pen. Champollion thought him busy here with the judgement of souls, noting the result.",
+    "keywordsUp": [
+     "writing",
+     "precision",
+     "learning"
+    ],
+    "keywordsRev": [
+     "carelessness",
+     "distortion",
+     "blankness"
+    ],
+    "upright": "Put it in writing. Ask for help with the first line, then fill the page.",
+    "reversed": "A mistake has been copied forward. Go back to the source and correct it."
+   }
+  },
+  {
+   "id": "76-the-sacred-ibis",
+   "name": "The Sacred Ibis",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 13,
+   "shortLabel": "76",
+   "image": "cards/76-the-sacred-ibis.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Egyptians left ibis mummies for Thoth in staggering numbers, whole galleries of them at Saqqara and Tuna el-Gebel. When French scholars brought some home, the naturalist Georges Cuvier compared the bones with living birds and argued that species do not change. An offering had become evidence.",
+    "keywordsUp": [
+     "curiosity",
+     "devotion",
+     "observation"
+    ],
+    "keywordsRev": [
+     "excess",
+     "fixed ideas",
+     "waste"
+    ],
+    "upright": "Look closely at a small thing. It may be holding an answer to a larger question.",
+    "reversed": "You are citing the evidence and missing the bird. Look again without the argument."
+   }
+  },
+  {
+   "id": "77-tentamun-and-the-baboon",
+   "name": "Tentamun and the Baboon",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 14,
+   "shortLabel": "77",
+   "image": "cards/77-tentamun-and-the-baboon.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "We know her name because it was written beside her: Tentamun, whose funerary papyrus is in Paris. She raises her hands to Thoth in his baboon form, seated on a chest marked with signs of stability and protection. Her prayer has kept its place for some three thousand years.",
+    "keywordsUp": [
+     "prayer",
+     "recognition",
+     "sincerity"
+    ],
+    "keywordsRev": [
+     "formality",
+     "doubt",
+     "invisibility"
+    ],
+    "upright": "Say who you are and what you hope for. You are allowed to stand here.",
+    "reversed": "You may be going through the motions. Drop the script and use your own words."
+   }
+  },
+  {
+   "id": "78-the-healed-eye",
+   "name": "The Healed Eye",
+   "arcana": "oracle",
+   "suit": "moon",
+   "suitName": "The Moon and the Word",
+   "rank": 15,
+   "shortLabel": "78",
+   "image": "cards/78-the-healed-eye.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "The moon was an eye that was wounded and mended every month. A baboon holds that eye, called wedjat, the sound one, out to the ibis-headed moon in his boat. The scene heads a stela on which three members of one family kneel in prayer.",
+    "keywordsUp": [
+     "healing",
+     "restoration",
+     "wholeness"
+    ],
+    "keywordsRev": [
+     "reinjury",
+     "impatience",
+     "blind spots"
+    ],
+    "upright": "What was damaged is filling in. Keep offering it the light.",
+    "reversed": "You are checking the wound too often. Leave it covered and count the days."
+   }
+  },
+  {
+   "id": "79-nut",
+   "name": "Nut",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 25,
+   "shortLabel": "79",
+   "image": "cards/79-nut.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Many coffins had Nut painted inside the lid, so the dead lay face to face with the sky, as if held by their mother. In old texts she is asked to spread herself over a person so they will not die. Champollion matched her with Rhea, mother of the Greek gods.",
+    "keywordsUp": [
+     "embrace",
+     "comfort",
+     "rest"
+    ],
+    "keywordsRev": [
+     "insecurity",
+     "grief",
+     "isolation"
+    ],
+    "upright": "Let yourself be held, by a person, a bed or the night sky. You can put everything down.",
+    "reversed": "You are lying awake alone with it. Tell someone before morning."
+   }
+  },
+  {
+   "id": "80-mnevis",
+   "name": "Mnevis",
+   "arcana": "oracle",
+   "suit": "river",
+   "suitName": "River and Earth",
+   "rank": 12,
+   "shortLabel": "80",
+   "image": "cards/80-mnevis.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "At Heliopolis, city of the sun, one bull at a time lived as Mnevis, herald and living image of Ra. When Akhenaten closed the old temples he still promised this bull a tomb. Mnevis was usually black, though the coffin copied here paints him pale beside a black Apis.",
+    "keywordsUp": [
+     "steadiness",
+     "favor",
+     "vitality"
+    ],
+    "keywordsRev": [
+     "burden",
+     "stubbornness",
+     "eclipse"
+    ],
+    "upright": "Show up in your full strength. Reliability is a kind of light.",
+    "reversed": "You are comparing yourself with the more famous bull. Go back to your own field."
+   }
+  },
+  {
+   "id": "81-horus-the-elder",
+   "name": "Horus the Elder",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 14,
+   "shortLabel": "81",
+   "image": "cards/81-horus-the-elder.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Kom Ombo is a temple with everything in pairs: two entrances, two sanctuaries, one half for Sobek and the other for Haroeris, Horus the Elder. Falcon and crocodile shared a roof. Greeks matched this Horus with Apollo, and their inscription in the temple helped Champollion find his name.",
+    "keywordsUp": [
+     "clarity",
+     "coexistence",
+     "protection"
+    ],
+    "keywordsRev": [
+     "rivalry",
+     "blind spots",
+     "division"
+    ],
+    "upright": "You can share a house with someone very different. Agree on the walls and keep the doors open.",
+    "reversed": "Both sides are sure they own the temple. Walk around to the other entrance and look in."
+   }
+  },
+  {
+   "id": "82-the-falcon-sphinx",
+   "name": "The Falcon Sphinx",
+   "arcana": "oracle",
+   "suit": "sun",
+   "suitName": "The Sun and Air",
+   "rank": 15,
+   "shortLabel": "82",
+   "image": "cards/82-the-falcon-sphinx.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Lion's body, falcon's head and both crowns of Egypt: Champollion found this form of Horus the Elder on columns at Kom Ombo. It gave him the idea that the griffin, the beast the Greeks associated with Apollo, had been Egyptian all along.",
+    "keywordsUp": [
+     "vigilance",
+     "majesty",
+     "fusion"
+    ],
+    "keywordsRev": [
+     "arrogance",
+     "stillness",
+     "intimidation"
+    ],
+    "upright": "Let your eyes and your strength work together. Watch first, then spring.",
+    "reversed": "You have sat so long on the pedestal that people think you are stone. Move."
+   }
+  },
+  {
+   "id": "83-tasenetnofret",
+   "name": "Tasenetnofret",
+   "arcana": "oracle",
+   "suit": "goddesses",
+   "suitName": "The Goddesses",
+   "rank": 26,
+   "shortLabel": "83",
+   "image": "cards/83-tasenetnofret.webp",
+   "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
+   "source": "https://www.gutenberg.org/ebooks/74228",
+   "meaning": {
+    "context": "Her name simply means the good, or beautiful, sister. She was worshipped at Kom Ombo with Horus the Elder and their son Panebtawy, Lord of the Two Lands, and joined with the sun's daughter Tefnut. Few people outside that town would have known her name.",
+    "keywordsUp": [
+     "kinship",
+     "loyalty",
+     "quiet worth"
+    ],
+    "keywordsRev": [
+     "overlooked",
+     "comparison",
+     "obligation"
+    ],
+    "upright": "Be good to the people who are actually near you. It is enough to be known by a few.",
+    "reversed": "You are always described by your relation to someone else. Say your own name first."
+   }
   }
- ]
+ ],
+ "pinterest": false,
+ "numbering": "modern-oracle"
 }

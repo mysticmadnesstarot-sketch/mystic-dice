@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=170';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=171';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -1028,8 +1028,8 @@ export const TABLE_TOOLS = [
     row: 'vintage',
     label: "Egyptian Pantheon",
     shortLabel: "Egyptian Gods",
-    subtitle: "1820s · 9 cards",
-    dimensionsMm: { width: 73, height: 100, depth: 3.15 },
+    subtitle: "Paris · from 1823 · 83 cards",
+    dimensionsMm: { width: 73, height: 100, depth: 29 },
     thumbUrl: '/cards/decks/egyptian-pantheon/back-motif.webp',
     edgeColor: '#d8c9a9',
     shopId: null,

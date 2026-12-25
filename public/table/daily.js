@@ -123,7 +123,7 @@ export const BLURBS = {
   'iching': 'Sixty-four hexagrams from the Book of Changes, one of the oldest books still consulted.',
   'urania-mirror': 'Hand-colored constellation cards from 1824, each sky figure with its old story.',
   'caraglio-gods': 'Classical gods posed in stone niches with their attributes, engraved in 1526 by Caraglio after Rosso Fiorentino.',
-  'egyptian-pantheon': 'Nine colored plates of Egyptian deities from Champollion’s 1820s Panthéon, drawn by Dubois for European readers.',
+  'egyptian-pantheon': 'Meet the Egyptian god, goddess or sacred animal keeping you company today.',
   'yoshitoshi-moon': 'Moonlit scenes from Japanese and Chinese story, poetry and history, from Yoshitoshi’s woodblocks of 1885 to 1892.',
   'aesop-fables': 'Milo Winter’s 1919 pictures of Aesop’s animals: old stories on pride, patience and cleverness, retold for centuries.',
   'bauer-folklore': 'Shadowy forests, trolls and tiny human figures from John Bauer’s Swedish fairy-tale pictures, painted 1907 to 1915.',

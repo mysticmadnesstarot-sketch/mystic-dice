@@ -205,14 +205,14 @@ export const DRAWER_PREVIEWS = {
     ]
   },
   "egyptian-pantheon": {
-    "label": "Egyptian Pantheon · 1820s",
+    "label": "Egyptian Pantheon · from 1823",
     "aspect": 0.73,
     "tiles": false,
     "faces": [
       "/cards/decks/egyptian-pantheon/cards/01-amun-ra.webp",
-      "/cards/decks/egyptian-pantheon/cards/02-apis.webp",
+      "/cards/decks/egyptian-pantheon/cards/42-the-winged-sun.webp",
       "/cards/decks/egyptian-pantheon/cards/04-hathor.webp",
-      "/cards/decks/egyptian-pantheon/cards/07-iah.webp",
+      "/cards/decks/egyptian-pantheon/cards/40-khonsu-of-four-wings.webp",
       "/cards/decks/egyptian-pantheon/cards/09-thoth.webp"
     ]
   },

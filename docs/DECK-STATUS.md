@@ -12,7 +12,7 @@ Updated 2026-12-21 (ChatGPT). Internal coordination only. Every playable deck/ti
 | `yoshitoshi-moon` | 41 | Expandable: 59 of original 100 remain unrepresented; source rights/duplicates individually, assess coherent independent themes before exceeding 78. | Count current; deeper overview of moon-viewing and prints pending. | 11 newest sourced to new standard; first 30 review. | Vector back done | Off |
 | `bauer-folklore` | 37 | Expandable: more related fairy-tale illustrations exist; eligible distinct set/count not established. Catalog originals and sources before committing. | Count current; review Swedish fairy-tale tradition. | 37 earlier notes present; review. | Vector back done | Off |
 | `caraglio-gods` | 19 | Blocked for final original plate: 19 of 20; Ariadne missing rights-cleared image. Alternate period copy would require explicit attribution and a rights check. | Count current; update on completion; cultural review. | 19 earlier notes present; review. | Motif done | Off |
-| `egyptian-pantheon` | 9 | Expandable but blocked on source: more historical plates exist; verify specific edition/scan provenance and commercial reuse rights. Brooklyn 9 in app; unidentified CC0 Archive upload not sufficient on its own. | Count current; review Egyptian religious context and the European publication's framing. | 9 earlier notes present; review. | Motif done | Off |
+| `egyptian-pantheon` | 83 | Champollion/Dubois Panthéon égyptien, 1823 on (BnF copy via public-domain ebook; PD confirmed for the USA only). Test only. | Present, researched. | 83 written 2026-12-25 (Opus); several identities uncertain, see notes. Min plate held (explicit). | Motif done | Off |
 
 ## Historical decks and card systems
 

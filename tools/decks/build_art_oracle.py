@@ -463,6 +463,21 @@ DECKS = {
         credit='Sascha Schneider (1870–1927), paintings, drawings, prints and covers for the works of Karl May. Public domain, via Wikimedia Commons.',
         byline='Paintings, drawings and Karl May covers · 1891–1923',
         history=['Sascha Schneider was born in St. Petersburg in 1870, lost his father young and grew up partly in Dresden. A childhood back injury left him small and in lasting pain. He made his name in the 1890s with enormous pictures of ideas: Mammon, the Prince of Darkness, a man with a bomb. In 1903 he met Karl May, one of the most widely read German authors, and from 1904 he drew symbolic covers for May’s adventure novels. Fourteen of the cards here come from those books.', 'Schneider was gay at a time when German law made sex between men a crime. In May 1904 he told Karl May so in a letter. May wrote back that he thought no less of him. That same year Schneider became a professor in Weimar, where he lived with the painter Hellmuth Jahn. Jahn later blackmailed him, and in 1908 Schneider gave up his post and left for Italy. He came home when war broke out in 1914, helped found a school for training and art in Dresden, and died in 1927, ill with diabetes, on a boat trip on the Baltic. He was largely forgotten until collectors and museums brought him back.', 'One early reviewer of the May pictures saw a single theme in them: the struggle of good against evil, with good winning in the end. When used for divination, the deck moves from Shadow through Trial and Strength into Light. Upright, meet the figure and take what it offers. Reversed, look for the place where you have stopped short. The readings are ours, written for this deck.']),
+    'egyptian-pantheon': dict(
+        name='Egyptian Pantheon',
+        subtitle='Paris · from 1823',
+        creator='Jean-François Champollion and Léon-Jean-Joseph Dubois',
+        description='Eighty-three gods, goddesses and sacred animals from Champollion’s illustrated guide to Egyptian religion.',
+        size=(500, 685),
+        mm=(73, 100),
+        edge='#d8c9a9',
+        suits={'makers': 'The Makers', 'sun': 'The Sun and Air', 'moon': 'The Moon and the Word', 'goddesses': 'The Goddesses', 'river': 'River and Earth'},
+        rights='Public domain historical plates (Champollion died 1832, Dubois 1846).',
+        credit='Plates by Léon-Jean-Joseph Dubois for Jean-François Champollion, Panthéon égyptien, Paris, Firmin Didot, from 1823. Public domain. Images from the Bibliothèque nationale de France copy.',
+        byline='Jean-François Champollion and Léon-Jean-Joseph Dubois · Paris, from 1823',
+        history=['In 1822 Jean-François Champollion worked out how to read Egyptian hieroglyphs, silent for some fourteen centuries. The next year he began publishing Panthéon égyptien, a guide to the gods issued in parts, with color plates by the artist Léon-Jean-Joseph Dubois. They copied coffins, papyri, painted stones and temple walls, many of them newly arrived in Paris and Turin. He planned two hundred plates. Ninety were made before he died in 1832, at forty-one.', 'He was reading names nobody had read in ages, and he sometimes chose the wrong one. His Neith is often Mut, his Satis is Maat, his Egyptian Hercules is Shu. These cards use the names scholars give the figures today, and tell you when his was different. The five groups are ours.', 'Egyptians did bring their questions to the gods, sometimes to a divine statue carried in procession, whose movements gave the answer. When used for divination, these eighty-three plates let you do the same: bring one clear question and consider what this god was trusted to look after. The readings and reversals are our own.'],
+        back={'image': 'back-motif.webp', 'rights': 'Original MMTC card back inspired by motifs in this collection, not a historical artifact.'},
+        extra={'pinterest': False, 'numbering': 'modern-oracle'}),
     'rackham-tales': dict(
         name='Rackham’s Storybook', subtitle='Arthur Rackham · 1901 to 1920', creator='Arthur Rackham',
         description='A story oracle of fables, fairy tales and old northern myths.', size=(500, 700), mm=(72, 101), edge='#22301f', mat=(236, 226, 201),
@@ -703,8 +718,9 @@ def main(did, src):
     manifest = dict(schemaVersion=1, id=did, name=d['name'], subtitle=f"{d['subtitle']} · {len(cards)} cards", creator=d['creator'],
                     description=d['description'], cardCount=len(cards), dimensionsMm=dict(width=d['mm'][0], height=d['mm'][1], thickness=.5),
                     edgeColor=d['edge'], artworkLicense=d['rights'], credit=d['credit'],
-                    back=dict(image='back-v1.webp', rights='Original MMTC design, not an archival back'),
+                    back=d.get('back') or dict(image='back-v1.webp', rights='Original MMTC design, not an archival back'),
                     about=dict(byline=d['byline'], history=d['history']), cards=cards)
+    manifest.update(d.get('extra', {}))
     (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     print(did, len(cards))
 
