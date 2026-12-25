@@ -88,3 +88,8 @@
 - Poe/Clarke deck skipped (too thin); a wider "Harry Clarke's Tales" deck is possible.
 - docs/FACT-CHECK.md now lists unverified points for all eight test decks.
 - public/deck-fetch-12.html (queer love art) is test only, like deck-fetch-11: remove both before any main push.
+
+## 2026-12-25, Sascha Schneider (test only)
+- Deck `sascha-schneider` (29). Plain emblem back. One plate left out (a figure that may be an adolescent); keep it out.
+- Owner to decide before release: adult nudity vs. Google Play rating and public library pages; the "Two Men, Two Paths" cover (swordsman beside Jesus unidentified; reconsider if he turns out to be the Prophet Muhammad).
+- Image rights not checked file by file; keep Pinterest off.
