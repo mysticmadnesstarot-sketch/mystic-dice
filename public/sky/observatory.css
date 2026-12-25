@@ -49,3 +49,10 @@
 .sky-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sky .sky-me button { min-height: 40px; }
 @media (min-width: 760px) { .sky-date { position: absolute; top: 0; left: 50%; transform: translateX(-50%); } }
+/* comparing two charts */
+.sky .sky-me { flex-wrap: wrap; gap: 8px 4px; padding-left: 8px; padding-right: 8px; }
+.sky .sky-me button { padding: 0 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sky .sky-card .meaning-copy, .sky .sky-card .meaning-guidance, .sky .sky-card .meaning-context { white-space: pre-line; }
+.sky .sky-birth:focus { outline: none; }
+.sky-birth h2, .sky-birth p { flex: none; }
+.sky .sky-birth [data-x] { min-width: 40px; }
