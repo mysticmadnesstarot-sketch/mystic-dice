@@ -179,6 +179,21 @@ function paintCloth(g) {
 
 const rounded = (g, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(-w / 2, -h / 2, w, h, r); else g.rect(-w / 2, -h / 2, w, h); };
 
+/** The altar mat on the table, turned as it lies there and kept quiet enough to read words over. */
+async function paintAltarMat(g) {
+  let id = 'moon';
+  try { id = localStorage.getItem('mm_altar_mat') || id; } catch { /* the usual mat */ }
+  if (!['moon', 'sun', 'garden', 'stars', 'linen'].includes(id)) return;
+  const img = await loadPicture(`/table/mats/${id}.webp`);
+  if (!img) return;
+  const side = W * 0.98;
+  g.save();
+  g.globalAlpha = id === 'linen' ? 0.2 : 0.5;
+  g.translate(W / 2, H * 0.44); g.rotate(Math.PI / 4);
+  g.drawImage(img, -side / 2, -side / 2, side, side);
+  g.restore();
+}
+
 function paintCard(g, { card, x, y, w, h }) {
   g.save();
   g.translate(x, y);
@@ -237,6 +252,7 @@ async function drawSpread({ entries, spread, question, summary }) {
     return y + lead * lines.length;
   };
   paintCloth(g);
+  await paintAltarMat(g);
 
   // Foot: decks, their makers, and where this was drawn
   const inner = W - EDGE * 2;

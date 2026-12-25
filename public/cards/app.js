@@ -18,7 +18,7 @@ import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../
 import { TABLE_TOOLS } from '../table/tools.js?v=201';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=3';
 import { TableMats } from './render/table-mats.js?v=2';
-import { initShareSpread } from './share-spread.js?v=1';
+import { initShareSpread } from './share-spread.js?v=2';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=201';
