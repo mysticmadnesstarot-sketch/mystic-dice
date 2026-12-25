@@ -82,7 +82,7 @@ export const BLURBS = {
   'etteilla': 'The French fortune tarot with a word at each end.',
   'minchiate': 'The 97-card tarot of Florence, zodiac and all.',
   'ladies-oracle': 'An 1807 French oracle, two meanings to a card.',
-  'petit-sorcier': 'A Paris parlor oracle from the 1880s.',
+  'petit-sorcier': 'A Paris parlor oracle from the 1870s.',
   'livre-du-destin': 'A bilingual French fortune pack from Grimaud.',
   'lenormand-reutlingen': 'A German Lenormand carrying a famous Paris name.',
   'lenormand-dondorf': 'A finely printed Lenormand from Frankfurt.',

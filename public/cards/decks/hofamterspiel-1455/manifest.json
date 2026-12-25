@@ -461,7 +461,7 @@
   },
   {
    "id": "hof-germany-05",
-   "name": "Cupbearer of Germany",
+   "name": "Cellar Master of Germany",
    "arcana": "oracle",
    "suit": "germany",
    "suitName": "Germany",
@@ -471,19 +471,19 @@
    "rights": "Historical artwork (c. 1455) and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hof%C3%A4mterspiel_-_Deutschland_-_V_Kellner.png",
    "meaning": {
-    "context": "The card calls him Kellner, the man of the cellar, and he hurries along with a jug in his hand. Today the same word is German for waiter. Good service starts below stairs, long before the glass is filled.",
+    "context": "The card calls him Kellner, the man of the cellar. He hurries along with a jug in one hand and the cellar keys swinging at his belt. Today the same word is German for waiter. Good service starts below stairs, long before the glass is filled.",
     "keywordsUp": [
-     "hospitality",
-     "trust",
-     "vigilance"
+     "ripeness",
+     "enjoyment",
+     "reserves"
     ],
     "keywordsRev": [
-     "excess",
-     "suspicion",
-     "poor boundaries"
+     "overindulgence",
+     "hoarding",
+     "spoilage"
     ],
-    "upright": "Offer welcome, and pay attention to what you're served.",
-    "reversed": "Notice what's being poured for you, and how much."
+    "upright": "Some things are ready now. Open one and share it.",
+    "reversed": "Check your reserves. Keeping it forever wastes it too."
    }
   },
   {
@@ -515,7 +515,7 @@
   },
   {
    "id": "hof-germany-07",
-   "name": "Carver of Germany",
+   "name": "Dish-Bearer of Germany",
    "arcana": "oracle",
    "suit": "germany",
    "suitName": "Germany",
@@ -527,17 +527,17 @@
    "meaning": {
     "context": "The card calls him Truchsess, the officer who carried the dishes to his lord’s table and oversaw how they were served. At an emperor’s coronation a great prince did this job for a day. Serving can be an honor.",
     "keywordsUp": [
-     "sharing",
-     "precision",
+     "service",
+     "care",
      "provision"
     ],
     "keywordsRev": [
-     "unfair shares",
+     "overload",
      "scarcity",
      "fussiness"
     ],
-    "upright": "Divide it thoughtfully. There may be more to go around than you think.",
-    "reversed": "Look again at who got the smaller portion, including you."
+    "upright": "Carry it to the table with care. How you serve is part of what you give.",
+    "reversed": "Your arms are full. Set something down before you drop the stack."
    }
   },
   {
@@ -839,7 +839,7 @@
   },
   {
    "id": "hof-france-07",
-   "name": "Cellar Master of France",
+   "name": "Cupbearer of France",
    "arcana": "oracle",
    "suit": "france",
    "suitName": "France",
@@ -851,17 +851,17 @@
    "meaning": {
     "context": "The card names him Schenck, the cupbearer, and he lifts a golden goblet. Only someone trusted with a ruler’s life could pour his wine. Some things need the right hands as well as the right moment.",
     "keywordsUp": [
-     "ripeness",
-     "enjoyment",
-     "reserves"
+     "hospitality",
+     "trust",
+     "vigilance"
     ],
     "keywordsRev": [
-     "overindulgence",
-     "hoarding",
-     "spoilage"
+     "excess",
+     "suspicion",
+     "poor boundaries"
     ],
-    "upright": "Some things are ready now. Open one and share it.",
-    "reversed": "Check your reserves. Keeping it forever wastes it too."
+    "upright": "Offer welcome, and pay attention to what you're served.",
+    "reversed": "Notice what's being poured for you, and how much."
    }
   },
   {
