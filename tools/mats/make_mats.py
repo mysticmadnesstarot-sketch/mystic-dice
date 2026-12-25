@@ -99,28 +99,61 @@ def svg(draw, ground, ink):
 <rect x="6" y="6" width="{N-12}" height="{N-12}" rx="10" filter="url(#weave)" opacity=".5"/></svg>'''
 
 def folded(im):
-    """The mat folded in quarters, as it sits in the drawer: one quarter showing, the layers stacked under its two folds."""
-    from PIL import ImageDraw, ImageEnhance, ImageFilter
-    S, D, L = 400, 13, 4  # top face, depth of a layer, number of layers
-    out = Image.new('RGBA', (S + 24, S + D * L + 16), (0, 0, 0, 0))
-    face = im.crop((6, 6, 512, 512)).resize((S, S), Image.LANCZOS)
-    flat = im.crop((60, 60, 200, 200)).resize((S, S), Image.LANCZOS)
-    mask = Image.new('L', (S * 2, S * 2), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, S * 2 - 1, S * 2 - 1), 44, fill=255); mask = mask.resize((S, S), Image.LANCZOS)
-    for n in range(L, 0, -1):  # lower layers peek out below, each fold rounded and a little out of line
-        dx = 8 + (3 if n % 2 else -2)
-        layer = ImageEnhance.Brightness(Image.new('RGBA', (S, S), flat.getpixel((S // 2, S // 2)))).enhance(.62 + .1 * (n % 2))
-        out.paste(layer, (dx, n * D), mask)
-        edge = Image.new('RGBA', out.size, (0, 0, 0, 0)); d = ImageDraw.Draw(edge)
-        d.line((dx + 16, n * D + S - 4, dx + S - 16, n * D + S - 4), fill=(255, 255, 255, 46), width=3); d.line((dx + 16, n * D + S - 11, dx + S - 16, n * D + S - 11), fill=(0, 0, 0, 80), width=3)
-        out = Image.alpha_composite(out, edge)
-    top = face.copy(); shade = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(shade)
-    for i in range(34):  # the cloth rolls over at its two folded sides
-        k = int(120 * (1 - i / 34) ** 2); d.line((S - 1 - i, 0, S - 1 - i, S), fill=(0, 0, 0, k)); d.line((0, S - 1 - i, S, S - 1 - i), fill=(0, 0, 0, k))
-    d.line((S - 40, 8, S - 40, S - 40), fill=(255, 255, 255, 30), width=4); d.line((8, S - 40, S - 40, S - 40), fill=(255, 255, 255, 30), width=4)
-    top = Image.alpha_composite(top.convert('RGBA'), shade.filter(ImageFilter.GaussianBlur(2)))
-    under = Image.new('RGBA', (S, S), flat.getpixel((S // 2, S // 2))); under.alpha_composite(top)
-    out.paste(under, (8, 0), mask)
-    return out.resize((out.width * 5 // 8, out.height * 5 // 8), Image.LANCZOS)
+    """The mat folded corner to corner like a cloth napkin, as it lies in the drawer: the fold along the bottom, soft
+    creases, and the under layer slipping out along one side. The art stands the way it does on the table."""
+    import numpy as np
+    from PIL import ImageFilter
+    W, H, K = 1120, 640, 2  # drawn large, saved at half
+    turned = im.rotate(-45, resample=Image.BICUBIC, expand=True); T = turned.width
+    src = np.asarray(turned.convert('RGB'), float); ground = np.array(im.convert('RGB').resize((1, 1), Image.BOX, box=(60, 60, 200, 200)).getpixel((0, 0)), float)
+    Y, X = np.mgrid[0:H, 0:W].astype(float)
+    ax, ay, by, half = 560., 46., 566., 512.  # apex, fold line, half the width of the fold
+    seg = lambda x0, y0, x1, y1, w, a: a * np.exp(-((((X - x0) * (y1 - y0) - (Y - y0) * (x1 - x0)) / np.hypot(x1 - x0, y1 - y0)) / w) ** 2)
+    def layer(dx, dy, turn, seed):
+        t = np.radians(turn)
+        x, y = X - ax - dx, Y - by - dy
+        x, y = x * np.cos(t) + y * np.sin(t), -x * np.sin(t) + y * np.cos(t)
+        y = y - 9 * np.cos(x / half * 1.4) + 3 * np.sin(x / 90 + seed)                 # the fold sags a little in the middle
+        u = np.abs(x) + 4 * np.sin(y / 58 + seed * 2) + 2.5 * np.sin(y / 23 + seed)      # and the sides are never quite straight
+        up = -y / (by - ay)                                                        # 0 at the fold, 1 at the point
+        side = ((1 - up) * half - u) * (by - ay) / np.hypot(half, by - ay)
+        soft = 16.  # corners of cloth are round
+        d = -np.logaddexp(-side / soft, -(up * (by - ay)) / soft) * soft
+        cover = np.clip(d + .5, 0, 1)
+        return x, y, up, side, d, cover
+    def light(d, side, up, seed, creases):
+        h = 13 * (1 - np.exp(-np.clip(up * (by - ay), 0, None) / 15)) + 5 * (1 - np.exp(-np.clip(side, 0, None) / 7))
+        for c in creases: h = h + seg(*c)
+        n = np.random.default_rng(seed).normal(0, 1, (H // 40 + 2, W // 40 + 2))
+        soft = np.asarray(Image.fromarray(n.astype('float32')).resize((W, H), Image.BICUBIC), float)
+        h = h + soft * 2.4
+        gy, gx = np.gradient(h); return np.clip(1 + .62 * (gy * .9 + gx * .5) - .10 * np.exp(-np.clip(up * (by - ay), 0, None) / 26), .34, 1.32)
+    out = np.zeros((H, W, 3)); alpha = np.zeros((H, W))
+    def put(rgb, cover, d, shadow):
+        nonlocal out, alpha
+        if shadow is not None: out *= (1 - .55 * shadow * alpha)[..., None]
+        out = out * (1 - cover[..., None]) + rgb * cover[..., None]; alpha = alpha + cover * (1 - alpha)
+    blur = lambda a, r, dx=0, dy=0: np.roll(np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r)), float) / 255, (dy, dx), (0, 1))
+    thread = np.sin(X * 1.9 + Y * .5) * np.sin(Y * 1.9 - X * .5) * 3.5
+    # what lies under: the thick roll of the fold, then the back half of the cloth, seen from its paler wrong side
+    back = ground * .72 + np.array([150., 140, 128]) * .28
+    for dx, dy, turn, seed, tone in ((6, 19, .3, 5, .62), (-3, 10, -.2, 7, .84), (17, -3, 2.1, 3, 1.)):
+        x, y, up, side, d, cover = layer(dx, dy, turn, seed)
+        hem = np.exp(-((side - 17) / 2.2) ** 2) * .28 + np.exp(-((side - 9) / 9) ** 2) * .06
+        rgb = (back if seed == 3 else ground)[None, None] * (tone * (light(d, side, up, seed, ()) if seed == 3 else np.clip(1.02 + .03 * (up * (by - ay) + 6), .72, 1.1)) * (1 - hem))[..., None] + thread[..., None]
+        put(rgb, cover, d, blur(cover, 7, 2, 4) if seed != 5 else None)
+    x, y, up, side, d, cover = layer(0, 0, 0, 1)
+    m = (T / 2 - 10) / half  # the upper half of the turned mat, point to point
+    mx = np.clip(T / 2 + x * m, 0, T - 1.01); my = np.clip(T / 2 + y * (T / 2 - 10) / (by - ay), 0, T - 1.01)
+    x0, y0 = mx.astype(int), my.astype(int); fx, fy = (mx - x0)[..., None], (my - y0)[..., None]
+    rgb = (src[y0, x0] * (1 - fx) + src[y0, x0 + 1] * fx) * (1 - fy) + (src[y0 + 1, x0] * (1 - fx) + src[y0 + 1, x0 + 1] * fx) * fy
+    outside = np.clip(1 - side / 6, 0, 1)[..., None]; rgb = rgb * (1 - outside) + ground * outside
+    creases = [(ax, ay, ax - 24, by, 20, 7), (ax - half, by, ax + 40, by - 250, 26, 6), (ax + half, by, ax - 90, by - 170, 24, 5), (ax + 150, by, ax + 60, ay + 60, 30, -5), (ax - 210, by, ax - 60, ay + 90, 34, -4)]
+    rgb = rgb * light(d, side, up, 1, creases)[..., None] + thread[..., None]
+    put(rgb, cover, d, blur(cover, 9, 3, 5))
+    a = np.dstack([np.clip(out / np.maximum(alpha, 1e-3)[..., None], 0, 255), alpha * 255]).astype('uint8')
+    im2 = Image.fromarray(a, 'RGBA'); im2 = im2.crop(im2.getbbox())
+    return im2.resize((im2.width // K, im2.height // K), Image.LANCZOS)
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)

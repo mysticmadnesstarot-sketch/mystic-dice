@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=164';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=165';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -10,18 +10,18 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=100';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
-import { initAccount } from '../table/account.js?v=37';
-import { TableDrawerController } from '../table/drawer.js?v=240';
+import { initAccount } from '../table/account.js?v=38';
+import { TableDrawerController } from '../table/drawer.js?v=241';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=47';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=48';
-import { TABLE_TOOLS } from '../table/tools.js?v=204';
+import { recordRecent } from '../table/recents.js?v=48';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=49';
+import { TABLE_TOOLS } from '../table/tools.js?v=205';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=3';
 import { TableMats } from './render/table-mats.js?v=3';
 import { initShareSpread } from './share-spread.js?v=2';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=204';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=205';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2331,7 +2331,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=14').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=15').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();

@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=204';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=164';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=205';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=165';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=49';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=48';
-import { readRecents } from './recents.js?v=47';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=48';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=50';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=49';
+import { readRecents } from './recents.js?v=48';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=49';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
@@ -73,7 +73,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
     const rows = [];
     let row = [], used = 0;
     for (const item of list) {
-      if (row.length && (Boolean(item.mat) !== Boolean(row[0].mat) || row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
+      if (row.length && (apart(item) !== apart(row[0]) || row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
       row.push(item);
       used += widthMm(item);
     }
@@ -82,7 +82,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   };
   const library = category => {
     const list = items.filter(item => categoryOf(item) === category)
-      .sort((a, b) => shelfOrder(a) - shelfOrder(b) // Objects: candles and coins, then dice boxes, then tile piles
+      .sort((a, b) => shelfOrder(a) - shelfOrder(b) // Objects: dice boxes, then candles and coins, then tile piles, then altar mats
         || (SHELVES && category !== 'other' ? oursFirst(a) - oursFirst(b) : 0));
     return list.length ? [page(category, category === 'other' ? fit(list, 5, desktop ? 620 : 480) : fit(list))] : [];
   };
@@ -105,7 +105,9 @@ export function shelfSize({ width, height }) {
   return { width: width * k, height: height * k };
 }
 
-const shelfOrder = item => item.mat ? -1 : item.kind === 'ritual' ? 0 : item.kind === 'dice-box' ? 1 : 2;
+const shelfOrder = item => item.mat ? 3 : item.kind === 'dice-box' ? 0 : item.kind === 'ritual' ? 1 : 2;
+// Dice boxes and altar mats each keep rows of their own.
+const apart = item => item.mat ? 'mat' : item.kind === 'dice-box' ? 'box' : '';
 function ritualSize({ width, height }, most) {
   const k = Math.min(1, most / height);
   return { width: width * k, height: height * k };
