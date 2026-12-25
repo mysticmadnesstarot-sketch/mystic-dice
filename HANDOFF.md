@@ -33,7 +33,7 @@
 - Egyptian: ~90 more plates on Commons (rawpixel) are tagged CC BY-SA 4.0; not imported, needs Matthew's call.
 - 12-24 11:00 (Claude): I Ching coin casting built (drawer > Objects > I Ching). Dev only, not phone-tested. Next: the 24 art zips Matthew uploaded 12-24 (some repeat earlier ones).
 
-- public/deck-fetch.html and deck-fetch-2.html are temporary dev-only art download pages: REMOVE them (and deck-fetch-3.html) before any main push.
+- public/deck-fetch.html and deck-fetch-2.html are temporary dev-only art download pages: REMOVE them (and deck-fetch-3.html, deck-fetch-4.html) before any main push.
 
 ## Watch out
 - Email records are also in D1 (`emails:` / `preview-emails:` keys). Any expired-row cleanup must keep them. Not yet checked on the real dev site.
@@ -49,3 +49,4 @@
 - 2026-12-24 pm (Claude): added koson-animals, hiroshige-provinces, kuniyoshi-heroes (test only; names/stories need review). Sky card follows the centred planet; orrery drawn on the table's frame. Next zips: salome, hevelius, mucha, temple, edo, lambspring, grandville; nielsen/dulac/rackham need pre-1931 date check.
 - 2026-12-24 evening (Claude, test only): 45 decks. Added hevelius, mucha, beardsley, lambspring, temple-flora, grandville, dulac, rackham-tales, cellarius-harmonia, atalanta (all need names/stories review). Dice box in focus now clears the table (cloth stays). Uploaded art is nearly used up: Nielsen held (UK/EU protected to 2028, Matthew to decide); bilibin, sibilla, lenormand, oz, edo, egypt are too small. 60 needs new art.
 - 12-24 17:00 (test only): I Ching coins are flicked upward to toss; record is brushed on a paper slip, with the second figure when lines change. Drawer card backs use small thumbnails. Not phone-tested.
+- 2026-12-24 evening (Claude): added geomancy, ogham and Elder Futhark (48 decks), all MMTC-drawn (tools/decks/build_sign_sets.py, build_runes.py); claude/runes-draft is superseded. Meanings written from general knowledge, not source-checked. deck-fetch-4.html (dev only) gathers historical fortune-telling decks; check rights per scan before building any.
