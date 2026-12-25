@@ -6,8 +6,8 @@ export const MAT_SIDE = 6.1; // 12 inches at the table's scale
 const CENTER = { x: 0, y: 0.1 };
 // Each altar mat brings a spread mat that sits well on it: ground, line.
 const PAIRS = {
-  moon: ['#39466f', '#e4e8f6'], sun: ['#4a2418', '#f3d59a'], garden: ['#46664f', '#eef0d8'],
-  stars: ['#553667', '#eedcb2'], linen: ['#6d5a45', '#f1e6d0'], none: ['#3a3048', '#ded6ea'],
+  circle: ['#3a1c2b', '#ecd6a4'], sunmoon: ['#2b2721', '#eee2c6'], deep: ['#1f4a52', '#e6efe4'],
+  palm: ['#5e1f17', '#f3deb4'], sky: ['#22335f', '#e3e7f2'], none: ['#3a3048', '#ded6ea'],
 };
 const ease = (k) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
 

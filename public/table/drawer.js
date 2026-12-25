@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=205';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=166';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=207';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=167';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=50';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=49';
-import { readRecents } from './recents.js?v=48';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=49';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=51';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=50';
+import { readRecents } from './recents.js?v=49';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=50';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
@@ -27,7 +27,7 @@ const ORACLE_IDS = new Set(['petit-sorcier', 'livre-du-destin', 'lenormand-reutl
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
 // Mock-up of deck shelves (system tabs, filter chips, years, search). Test and local builds only for now.
-const SHELVES = typeof location !== 'undefined' && /test-preview|^localhost$|^127\./.test(location.hostname);
+const SHELVES = true;
 const LENORMAND = new Set(['lenormand-daveluy', 'game-of-hope-1799', 'grand-lenormand', 'lenormand-reutlingen', 'lenormand-dondorf']);
 const FORTUNE = new Set(['pairraud', 'french-bonne-aventure', 'sibylle-salons', 'etteilla', 'ladies-oracle', 'petit-sorcier', 'livre-du-destin', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'oracle-des-dames', 'falconnier-1896']);
 const MMTC = new Set(['jtow-pocket', 'jtow-2e']);

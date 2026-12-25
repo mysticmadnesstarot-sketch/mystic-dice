@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=166';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=167';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -10,20 +10,20 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=103';
 import { DeckGestureController } from './input/gesture-controller.js?v=94';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
-import { initAccount } from '../table/account.js?v=38';
-import { TableDrawerController } from '../table/drawer.js?v=242';
+import { initAccount } from '../table/account.js?v=39';
+import { TableDrawerController } from '../table/drawer.js?v=244';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=48';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=49';
-import { TABLE_TOOLS } from '../table/tools.js?v=205';
+import { recordRecent } from '../table/recents.js?v=49';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=50';
+import { TABLE_TOOLS } from '../table/tools.js?v=207';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=5';
-import { initShareSpread } from './share-spread.js?v=3';
+import { TableMats } from './render/table-mats.js?v=6';
+import { initShareSpread } from './share-spread.js?v=4';
 import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initMoonRitual } from '../ritual/moon.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=205';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=207';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2239,7 +2239,7 @@ async function initTarotCards() {
     const spot = findOpenTableSpot(id, occupied(), area, sim.tableSurface);
     return clampToCloth(id, spot.x, spot.y);
   }
-  // One altar mat is always somewhere: on the table, or in its own place in the drawer. The Moon mat is out to begin with.
+  // One altar mat is always somewhere: on the table, or in its own place in the drawer. The séance mat is out to begin with.
   const MAT_KEY = 'mm_altar_mat';
   var altarMat = null; // var: the drawer can ask what is out before this line runs
   renderer.mats = new TableMats(renderer);
@@ -2248,7 +2248,9 @@ async function initTarotCards() {
     renderer.mats.setAltar(altarMat, animate);
     try { window.localStorage.setItem(MAT_KEY, altarMat || 'none'); } catch (_) {}
   }
-  try { setAltarMat(window.localStorage.getItem(MAT_KEY) || 'moon', false); } catch (_) { setAltarMat('moon', false); }
+  let savedMat = null;
+  try { savedMat = window.localStorage.getItem(MAT_KEY); } catch (_) {}
+  setAltarMat(savedMat === 'none' || getToolById('mat-' + savedMat)?.mat ? savedMat : 'circle', false);
 
   function isOut(id) {
     if (getToolById(id)?.mat) return getToolById(id).mat === altarMat;

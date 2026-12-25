@@ -884,6 +884,9 @@ def main():
             kw['executable_path'] = exe
         browser = p.chromium.launch(**kw)
         for did, svg in jobs:
+            own = pathlib.Path(__file__).parent / 'backs' / f'{did}.svg'  # a finished drawing wins; made at 700 px wide by hand
+            if own.exists():
+                continue
             d = ROOT / did; d.mkdir(parents=True, exist_ok=True)
             (d / f'{BACKS[did]}.svg').write_text(svg)
             w, h = (int(svg.split(f'{k}="')[1].split('"')[0]) for k in ('width', 'height'))

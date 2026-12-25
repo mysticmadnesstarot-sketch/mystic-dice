@@ -274,7 +274,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/tsakli/cards/tk-10.webp": "/table/previews/tsakli/tk-10.55d4eb87c97a45ef.webp",
   "/cards/decks/tsakli/cards/tk-20.webp": "/table/previews/tsakli/tk-20.f6af92737b0b9248.webp",
   "/cards/decks/tsakli/cards/tk-01.webp": "/table/previews/tsakli/tk-01.abc521f504cdd6b4.webp",
-  "/cards/decks/borbonicus/back-v1.webp": "/table/previews/borbonicus/back-v1.32ee8f6f17afc825.webp",
+  "/cards/decks/borbonicus/back-v1.webp": "/table/previews/borbonicus/back-v1.812a3286ff83f75a.webp",
   "/cards/decks/tsakli/back-v1.webp": "/table/previews/tsakli/back-v1.22b915015ae3dfe5.webp",
   "/cards/decks/ravi-varma/cards/rv-08.webp": "/table/previews/ravi-varma/rv-08.eccac2afa26a1e98.webp",
   "/cards/decks/ravi-varma/cards/rv-41.webp": "/table/previews/ravi-varma/rv-41.a99e14f737f0bf03.webp",
@@ -295,7 +295,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/book-of-wonders/back-v1.webp": "/table/previews/book-of-wonders/back-v1.5210280f365646ca.webp",
   "/cards/decks/prophets-sibyls/back-v1.webp": "/table/previews/prophets-sibyls/back-v1.853b420cc5024541.webp",
   "/cards/decks/ravi-varma/back-v1.webp": "/table/previews/ravi-varma/back-v1.591632651ac761c7.webp",
-  "/cards/decks/tres-riches-heures/back-v1.webp": "/table/previews/tres-riches-heures/back-v1.ac420cd3ce945078.webp",
+  "/cards/decks/tres-riches-heures/back-v1.webp": "/table/previews/tres-riches-heures/back-v1.da14d82cf1dcdff7.webp",
   "/cards/decks/lenormand-daveluy/cards/lb-17.webp": "/table/previews/lenormand-daveluy/lb-17.71b167d8e7e8e363.webp",
   "/cards/decks/lenormand-daveluy/cards/lb-31.webp": "/table/previews/lenormand-daveluy/lb-31.585f82e83ba7b1b4.webp",
   "/cards/decks/lenormand-daveluy/cards/lb-03.webp": "/table/previews/lenormand-daveluy/lb-03.53ab118e9373fc2f.webp",
@@ -307,7 +307,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/dore-bible/cards/db-28.webp": "/table/previews/dore-bible/db-28.745649ae8ff8d9a4.webp",
   "/cards/decks/dore-bible/cards/db-68.webp": "/table/previews/dore-bible/db-68.97160e3cb7614809.webp",
   "/cards/decks/dore-bible/cards/db-01.webp": "/table/previews/dore-bible/db-01.8cb42e0ed5352f77.webp",
-  "/cards/decks/dore-bible/back-v1.webp": "/table/previews/dore-bible/back-v1.d2b7f04ae616cb7e.webp",
+  "/cards/decks/dore-bible/back-v1.webp": "/table/previews/dore-bible/back-v1.da04ea7607212830.webp",
   "/cards/decks/pairraud/cards/pr-13.webp": "/table/previews/pairraud/pr-13.d61903d76b5ba8c1.webp",
   "/cards/decks/pairraud/cards/pr-53.webp": "/table/previews/pairraud/pr-53.61d6fa08e5316afc.webp",
   "/cards/decks/pairraud/cards/pr-09.webp": "/table/previews/pairraud/pr-09.73cd2052da258243.webp",
@@ -318,5 +318,5 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/bamberg-apocalypse/cards/ba-37.webp": "/table/previews/bamberg-apocalypse/ba-37.4a2aed04d3560fce.webp",
   "/cards/decks/bamberg-apocalypse/cards/ba-25.webp": "/table/previews/bamberg-apocalypse/ba-25.7154c2378dcfc021.webp",
   "/cards/decks/bamberg-apocalypse/back-v1.webp": "/table/previews/bamberg-apocalypse/back-v1.7751686d9a3c50ae.webp",
-  "/cards/decks/leiden-aratea/back-v1.webp": "/table/previews/leiden-aratea/back-v1.6e978c96a7a21707.webp"
+  "/cards/decks/leiden-aratea/back-v1.webp": "/table/previews/leiden-aratea/back-v1.6830c749da19ae05.webp"
 };

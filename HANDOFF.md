@@ -4,7 +4,7 @@
 - 12-24 ~02:40 (Claude): on dev, intention candle (public/ritual/, Objects tab, kind 'ritual') and Beta tag. Not phone-tested.
 - 12-24 09:10 (Claude), Matthew approved the look: candle is now a petal-rolled taper in a black holder (rose; Clarity = cornflower, pairing unconfirmed), put away by dragging to the drawer like a deck. Fixed tap/match target offset. Dev only, not phone-tested.
 - 12-24 09:30 (Claude), Matthew asked: candle sheet matches the meaning sheet, shop listing under it, Balance removed. Sky v0 (public/sky/): armillary peeks top-left, tap tilts up to today's planets; uses /astronomy-engine.js. Unreviewed by him; NOT for main without his ok. Next: reuse library chart explorer for birth details (needs privacy page).
-## Dec 24, 2026, late evening (Claude) — on test only, live main still 045aefe7
+## Dec 24, 2026, late evening (Claude) — released to main late Dec 24 on Matthew’s “push all to prod”
 - Candle card: no Release/Clarity picker (the drawer item decides). Folded card: intention, time, end sound (Bell, Singing bowl, Chimes, Silent), and a full-width matchbook strip you swipe. Pull up for the ritual steps, taken from the printed candle cards. The strip keeps your scratches (`mm_match_scrapes_v1`).
 - Drawer, Objects: dice boxes first, altar mats last, folded as cloth (`folded()` in tools/mats/make_mats.py). Print files for the mats: tools/mats/print_mats.py.
 - Private reading journal: public/journal/ (device only, never sent).
@@ -12,7 +12,7 @@
 - Decks: Doré Bible, Leiden Aratea and Bamberg Apocalypse added; Bordeaux complete at 54; sharper art for Très Riches Heures, Prophets and Sibyls, and Borbonicus.
 - Before any push to main: remove public/deck-fetch*.html, do a real phone pass, and get Matthew's say on the BnF decks and on turning `SHELVES` on.
 - Moon ritual merged: public/ritual/moon*.js, burn.js, sky/look-up.js. Shows in the 24 hours before each exact new and full Moon. Try it on test with ?moon=full or ?moon=new. The words stay in memory only. Not tried on a real phone.
-- In progress: new altar mat designs (/tmp/br/mats2, not in the repo). Print rights by deck: docs/PRINT-RIGHTS.md.
+- Altar mats are now five engraved designs: tools/mats/art (sources), tools/mats/concepts (drawing scripts). tools/mats/print_mats.py still draws the OLD designs; do not use it. Redrawn backs: tools/decks/backs. The new drawer is on for everyone. Print rights by deck: docs/PRINT-RIGHTS.md.
 
 ## Done (dev only: test-preview and ag/unified-table; main untouched)
 - 2026-12-24 ~21:00 (Claude): 63 decks + lamps + brass dot pushed LIVE (main 045aefe7). Test only after that: orrery recess shaped to its outline (public/sky/orrery-slot.webp), download page deck-fetch-7 (8 new BnF leads).

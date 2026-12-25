@@ -98,14 +98,14 @@ def svg(draw, ground, ink):
 <rect x="18" y="18" width="{N-36}" height="{N-36}" rx="7" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="9 7" opacity=".6"/>
 <rect x="6" y="6" width="{N-12}" height="{N-12}" rx="10" filter="url(#weave)" opacity=".5"/></svg>'''
 
-def folded(im):
+def folded(im, ground):
     """The mat folded corner to corner like a cloth napkin, as it lies in the drawer: the fold along the bottom, soft
     creases, and the under layer slipping out along one side. The art stands the way it does on the table."""
     import numpy as np
     from PIL import ImageFilter
     W, H, K = 1120, 640, 2  # drawn large, saved at half
     turned = im.rotate(-45, resample=Image.BICUBIC, expand=True); T = turned.width
-    src = np.asarray(turned.convert('RGB'), float); ground = np.array(im.convert('RGB').resize((1, 1), Image.BOX, box=(60, 60, 200, 200)).getpixel((0, 0)), float)
+    src = np.asarray(turned.convert('RGB'), float); ground = np.array(ground, float)
     Y, X = np.mgrid[0:H, 0:W].astype(float)
     ax, ay, by, half = 560., 46., 566., 512.  # apex, fold line, half the width of the fold
     seg = lambda x0, y0, x1, y1, w, a: a * np.exp(-((((X - x0) * (y1 - y0) - (Y - y0) * (x1 - x0)) / np.hypot(x1 - x0, y1 - y0)) / w) ** 2)
@@ -155,14 +155,16 @@ def folded(im):
     im2 = Image.fromarray(a, 'RGBA'); im2 = im2.crop(im2.getbbox())
     return im2.resize((im2.width // K, im2.height // K), Image.LANCZOS)
 
+ART = pathlib.Path(__file__).parent / 'art'  # the mats in the app; the drawing scripts are in concepts/
+GROUNDS = {'circle': (46, 24, 34), 'sunmoon': (222, 209, 180), 'deep': (132, 178, 174), 'palm': (126, 44, 30), 'sky': (34, 50, 96)}
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         b = pw.chromium.launch(**({'executable_path': os.environ['CHROMIUM']} if os.environ.get('CHROMIUM') else {}))
-        pg = b.new_page(viewport={'width': N, 'height': N})
-        for k, (draw, ground, ink) in MATS.items():
-            s = svg(draw, ground, ink); (OUT / f'{k}.svg').write_text(s)
-            pg.set_content(f'<body style="margin:0;background:transparent">{s}</body>'); pg.screenshot(path='/tmp/mat.png', omit_background=True)
-            im = Image.open('/tmp/mat.png').convert('RGBA'); im.save(OUT / f'{k}.webp', 'WEBP', quality=86)
-            folded(im).save(OUT / f'{k}-folded.webp', 'WEBP', quality=88)
+        pg = b.new_page(viewport={'width': 2048, 'height': 2048})
+        for k in GROUNDS:
+            pg.set_content(f'<body style="margin:0;background:transparent">{(ART / f"{k}.svg").read_text()}</body>'); pg.screenshot(path='/tmp/mat.png', omit_background=True)
+            im = Image.open('/tmp/mat.png').convert('RGBA').resize((1200, 1200), Image.LANCZOS); im.save(OUT / f'{k}.webp', 'WEBP', quality=74, method=6)
+            folded(im, GROUNDS[k]).save(OUT / f'{k}-folded.webp', 'WEBP', quality=88)
         b.close()
