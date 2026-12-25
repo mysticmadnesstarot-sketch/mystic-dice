@@ -2604,10 +2604,15 @@ async function initTarotCards() {
       boxView.id = 'box-view';
       boxView.innerHTML = '<iframe title="Casting box" allow="camera; microphone; clipboard-write; web-share"></iframe>' +
         '<button type="button" class="box-view-close" aria-label="Close the box and go back to the table">' +
-        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Table</button>';
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Table</button>' +
+        '<button type="button" class="box-view-fav" aria-pressed="false" aria-label="Favorite this dice box">' +
+        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z"/></svg></button>';
       document.body.appendChild(boxView);
       boxFrame = boxView.querySelector('iframe');
       boxView.querySelector('.box-view-close').addEventListener('click', closeBox);
+      boxView.querySelector('.box-view-fav').addEventListener('click', (e) => {
+        if (boxViewId) e.currentTarget.setAttribute('aria-pressed', String(toggleFavorite(boxViewId)));
+      });
     }
     // Launch mode: a box out of the drawer goes straight to casting, no table step in between.
     // (openBox/closeBox with the camera glide stay for when several tools share the table.)
@@ -2640,8 +2645,10 @@ async function initTarotCards() {
       }
     };
     setTimeout(() => afterSync(), 0);
+    const paintBoxFav = (id) => boxView.querySelector('.box-view-fav').setAttribute('aria-pressed', String(isFavorite(id)));
     function showBoxDirect(id) {
       ensureBoxView();
+      paintBoxFav(id);
       boxView.classList.add('is-direct');
       document.body.classList.add('box-open');
       const token = ++swapToken;
@@ -2668,6 +2675,7 @@ async function initTarotCards() {
     function openBox(t) {
       if (BOX_DIRECT) return showBoxDirect(t.id);
       ensureBoxView();
+      paintBoxFav(t.id);
       document.body.classList.add('box-open'); // the card controls step away while the box is in focus
       const cam = renderer.camera;
       camBefore = { z: cam.targetZoom, x: cam.targetPanX, y: cam.targetPanY };

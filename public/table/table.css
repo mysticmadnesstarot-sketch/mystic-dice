@@ -598,6 +598,9 @@
   #box-view { transition: opacity 0.2s ease; transform: none; }
 }
 #box-view.is-direct .box-view-close { display: none; }
+.box-view-fav { position: absolute; right: 10px; top: 10px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 99px; border: 1px solid rgba(241, 230, 211, 0.35); background: rgba(20, 12, 6, 0.78); color: #f1e6d3; cursor: pointer; }
+.box-view-fav svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.box-view-fav[aria-pressed="true"] svg { fill: currentColor; }
 #box-view.is-direct { transition: opacity 0.3s ease; transform: none; }
 .drawer-handle-row #drawer-handle-label { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* An open box is see-through: the velvet table shows behind it, the card controls don't */
