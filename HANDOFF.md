@@ -11,7 +11,8 @@
 - Launch review merged: texture memory, mat retries, saved table kept when a deck fails to load, faster first load. The birth form in the orrery no longer pre-ticks "Use my chart in my card readings".
 - Decks: Doré Bible, Leiden Aratea and Bamberg Apocalypse added; Bordeaux complete at 54; sharper art for Très Riches Heures, Prophets and Sibyls, and Borbonicus.
 - Before any push to main: remove public/deck-fetch*.html, do a real phone pass, and get Matthew's say on the BnF decks and on turning `SHELVES` on.
-- Still in progress: Moon ritual (branch wt/moon).
+- Moon ritual merged: public/ritual/moon*.js, burn.js, sky/look-up.js. Shows in the 24 hours before each exact new and full Moon. Try it on test with ?moon=full or ?moon=new. The words stay in memory only. Not tried on a real phone.
+- In progress: new altar mat designs (/tmp/br/mats2, not in the repo). Print rights by deck: docs/PRINT-RIGHTS.md.
 
 ## Done (dev only: test-preview and ag/unified-table; main untouched)
 - 2026-12-24 ~21:00 (Claude): 63 decks + lamps + brass dot pushed LIVE (main 045aefe7). Test only after that: orrery recess shaped to its outline (public/sky/orrery-slot.webp), download page deck-fetch-7 (8 new BnF leads).
