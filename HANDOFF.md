@@ -56,4 +56,4 @@
 - 2026-12-24: added The Parlor Sibyl (47), Grand Jeu Lenormand (53), Etteilla (76), Minchiate (97) on test; 54 decks. Meanings unchecked against sources. Missing cards noted in docs/DECK-STATUS.md / deck history.
 - deck-fetch-5.html (hanafuda full-size sheets) added; remove it too before any main push.
 - deck-fetch-6.html (more divination sets) added; remove with the others before any main push. Rights flag: BnF says commercial use of its images needs permission; raised with Matthew 2026-12-24.
-- 2026-12-24 night (Claude): drawer shelves mock-up is gated to test/local hosts (SHELVES in table/drawer.js). public/deck-fetch-8.html added (test only): remove all deck-fetch*.html before any main push.
+- 2026-12-24 night (Claude): drawer shelves mock-up is gated to test/local hosts (SHELVES in table/drawer.js). public/deck-fetch-8.html and -9.html added (test only): remove all deck-fetch*.html before any main push.
