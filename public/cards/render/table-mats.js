@@ -8,7 +8,7 @@ const CENTER = { x: 0, y: 0.1 };
 const PAIRS = {
   circle: ['#3a1c2b', '#ecd6a4'], sunmoon: ['#2b2721', '#eee2c6'], deep: ['#1f4a52', '#e6efe4'],
   palm: ['#5e1f17', '#f3deb4'], sky: ['#22335f', '#e3e7f2'],
-  astrology: ['#431521', '#f7e9c6'], elements: ['#1d2a23', '#f2e5c8'], crow: ['#4a1c18', '#f6e3ba'], flame: ['#260d2c', '#ffefd4'], water: ['#0d2b2c', '#f3eacc'],
+  astrology: ['#431521', '#f7e9c6'], elements: ['#1d2a23', '#f2e5c8'], crow: ['#1d1d22', '#f1eff0'], water: ['#0d2b2c', '#f3eacc'],
  none: ['#3a3048', '#ded6ea'],
 };
 const ease = (k) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;

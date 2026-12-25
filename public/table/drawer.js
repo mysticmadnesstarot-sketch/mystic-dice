@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=215';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=216';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=172';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=56';
