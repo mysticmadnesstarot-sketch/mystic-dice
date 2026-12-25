@@ -112,6 +112,6 @@
 ## 2026-12-25 ~2:40 AM: timed candle melts (test only)
 - A candle lit with a timer burns from full to a stub over that time; blowing it out keeps its height; lighting a stub gives a fresh one. "No timer" does not burn down.
 
-## 2026-12-25 — eight new altar mats (test only)
-Astrology, Green Witch, Four Elements, Third Eye, Violet Flame, Still Water, High Wind, Deep Root. Cool colours, roughly 60-30-10 (ground, second, accent).
-Drawn by tools/mats/concepts/{four,themed}.py, coloured by recolor.py, rendered by `make_mats.py <ids>`. Free, not locked.
+## 2026-12-25 — five new altar mats (test only)
+Astrology, Four Elements, Third Eye, Violet Flame, Still Water (Matthew cut the other three). Cool colours, roughly 60-30-10. Free, not locked.
+One script each in tools/mats/concepts/ (astrology, elements, crow, flame, water) writes /tmp/br/mats2/<id>.svg; copy to tools/mats/art/, then `make_mats.py <ids>`.

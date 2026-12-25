@@ -157,8 +157,7 @@ def folded(im, ground):
 
 ART = pathlib.Path(__file__).parent / 'art'  # the mats in the app; the drawing scripts are in concepts/
 GROUNDS = {'circle': (46, 24, 34), 'sunmoon': (222, 209, 180), 'deep': (132, 178, 174), 'palm': (126, 44, 30), 'sky': (34, 50, 96),
-           'astrology': (70, 57, 138), 'greenwitch': (45, 96, 80), 'elements': (45, 93, 115), 'crow': (66, 72, 132),
-           'flame': (93, 55, 135), 'water': (34, 97, 106), 'wind': (51, 74, 154), 'root': (48, 96, 72)}
+           'astrology': (35, 26, 72), 'elements': (21, 32, 63), 'crow': (86, 103, 159), 'flame': (29, 17, 56), 'water': (16, 31, 58)}
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
