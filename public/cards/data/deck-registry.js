@@ -437,6 +437,18 @@ export const DECK_CATALOG = [
     edgeColor: '#2b2b2b',
   },
   {
+    id: 'sibylle-salons',
+    label: 'The Parlor Sibyl',
+    shortLabel: 'Parlor Sibyl',
+    subtitle: 'Paris · about 1830 · 47 cards',
+    fullName: 'The Parlor Sibyl (La Sibylle des salons)',
+    manifestUrl: `${DECKS_ROOT}sibylle-salons/manifest.json`,
+    baseUrl: `${DECKS_ROOT}sibylle-salons/`,
+    thumbUrl: `${DECKS_ROOT}sibylle-salons/back-v1.webp`,
+    aspect: 500 / 740,
+    edgeColor: '#6b2f3a',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

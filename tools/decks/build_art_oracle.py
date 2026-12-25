@@ -60,6 +60,15 @@ DECKS = {
         byline='Paris · 1896',
         history=['In 1896 R. Falconnier, an actor at the Comédie-Française, published 22 arcana drawn by M. O. Wegener. They follow descriptions by the occult writer Paul Christian.',
                  'French occultists of the time believed tarot came from Egypt. History does not bear that out, but the idea shaped many later decks. When used for divination, each card gives one strong theme to weigh against your question.']),
+    'sibylle-salons': dict(
+        name='The Parlor Sibyl', subtitle='Paris · about 1830', creator='Published by Mansion, Paris',
+        description='A French parlor fortune deck: everyday people, each with one plain word.', size=(500, 740), mm=(68, 101), edge='#6b2f3a', mat=(238, 228, 204),
+        suits={'clubs': 'Clubs', 'diamonds': 'Diamonds', 'spades': 'Spades', 'hearts': 'Hearts'},
+        rights='Public domain French prints, about 1830; scans via Wikimedia Commons.',
+        credit='La Sibylle des salons, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.',
+        byline='La Sibylle des salons · Paris',
+        history=['La Sibylle des salons, the parlor sibyl, was made in Paris for fortune telling as an evening entertainment. A sibyl was a prophetess of the ancient world, and the name lent a game some mystery.',
+                 'Each card shows a person or scene from the life of the day with a word beneath. This set has 47 of the cards. When used for divination, start with the card for the person asking and read what falls around it.']),
     'rackham-tales': dict(
         name='Rackham’s Storybook', subtitle='Arthur Rackham · 1901 to 1920', creator='Arthur Rackham',
         description='A story oracle of fables, fairy tales and old northern myths.', size=(500, 700), mm=(72, 101), edge='#22301f', mat=(236, 226, 201),

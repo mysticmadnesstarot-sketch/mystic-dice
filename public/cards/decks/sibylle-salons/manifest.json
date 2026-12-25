@@ -1,0 +1,1158 @@
+{
+ "schemaVersion": 1,
+ "id": "sibylle-salons",
+ "name": "The Parlor Sibyl",
+ "subtitle": "Paris · about 1830 · 47 cards",
+ "creator": "Published by Mansion, Paris",
+ "description": "A French parlor fortune deck: everyday people, each with one plain word.",
+ "cardCount": 47,
+ "dimensionsMm": {
+  "width": 68,
+  "height": 101,
+  "thickness": 0.5
+ },
+ "edgeColor": "#6b2f3a",
+ "artworkLicense": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+ "credit": "La Sibylle des salons, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "La Sibylle des salons · Paris",
+  "history": [
+   "La Sibylle des salons, the parlor sibyl, was made in Paris for fortune telling as an evening entertainment. A sibyl was a prophetess of the ancient world, and the name lent a game some mystery.",
+   "Each card shows a person or scene from the life of the day with a word beneath. This set has 47 of the cards. When used for divination, start with the card for the person asking and read what falls around it."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ss-01",
+   "name": "Faithfulness",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ss-01.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(003_of_106).jpg",
+   "meaning": {
+    "context": "A young woman sits with ivy trailing round her and a dog at her side. Ivy clings and the dog waits: two old emblems of loyalty.",
+    "keywordsUp": [
+     "loyalty",
+     "attachment"
+    ],
+    "keywordsRev": [
+     "clinging"
+    ],
+    "upright": "Stay with what you have chosen.",
+    "reversed": "Loyalty is turning into holding on."
+   }
+  },
+  {
+   "id": "ss-02",
+   "name": "Hope",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ss-02.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(005_of_106).jpg",
+   "meaning": {
+    "context": "A woman in green sits on a rock with an anchor in the sea behind. Painters gave Hope an anchor and often dressed her in green.",
+    "keywordsUp": [
+     "hope",
+     "patience"
+    ],
+    "keywordsRev": [
+     "waiting too long"
+    ],
+    "upright": "Keep your anchor down and wait.",
+    "reversed": "Hoping is standing in for doing."
+   }
+  },
+  {
+   "id": "ss-03",
+   "name": "Country Outing",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ss-03.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(007_of_106).jpg",
+   "meaning": {
+    "context": "A couple rides donkeys down a country lane. Donkey rides were a favorite holiday treat for Parisians escaping the city.",
+    "keywordsUp": [
+     "outing",
+     "leisure"
+    ],
+    "keywordsRev": [
+     "dawdling"
+    ],
+    "upright": "Get out of town, even for an afternoon.",
+    "reversed": "The break has become a delay."
+   }
+  },
+  {
+   "id": "ss-04",
+   "name": "Victory",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ss-04.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(009_of_106).jpg",
+   "meaning": {
+    "context": "A winged woman in laurel lifts a palm. Nike for the Greeks, Victoria for the Romans, she was carried on coins for centuries.",
+    "keywordsUp": [
+     "win",
+     "triumph"
+    ],
+    "keywordsRev": [
+     "short glory"
+    ],
+    "upright": "Claim it.",
+    "reversed": "Do not stop at the first win."
+   }
+  },
+  {
+   "id": "ss-05",
+   "name": "A Little Money",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ss-05.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(013_of_106).jpg",
+   "meaning": {
+    "context": "A man with his purse stands before baskets of bread and greens. The sum is enough for market day.",
+    "keywordsUp": [
+     "small funds",
+     "budget"
+    ],
+    "keywordsRev": [
+     "scrimping"
+    ],
+    "upright": "Spend on what feeds you.",
+    "reversed": "Counting pennies is costing more."
+   }
+  },
+  {
+   "id": "ss-06",
+   "name": "Pique",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ss-06.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(015_of_106).jpg",
+   "meaning": {
+    "context": "A woman in a great feathered hat looks sidelong, lips tight. “Dépit” is the sting of hurt pride.",
+    "keywordsUp": [
+     "resentment",
+     "pride"
+    ],
+    "keywordsRev": [
+     "letting it go"
+    ],
+    "upright": "Admit what stung.",
+    "reversed": "The sulk is passing."
+   }
+  },
+  {
+   "id": "ss-07",
+   "name": "Gifts",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/ss-07.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(017_of_106).jpg",
+   "meaning": {
+    "context": "Two men carry parcels, one a clock under a glass dome. Such domed mantel clocks were a proud thing to give a French household.",
+    "keywordsUp": [
+     "gift",
+     "offer"
+    ],
+    "keywordsRev": [
+     "costly favor"
+    ],
+    "upright": "Accept graciously.",
+    "reversed": "A present may expect a return."
+   }
+  },
+  {
+   "id": "ss-08",
+   "name": "Success",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/ss-08.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(019_of_106).jpg",
+   "meaning": {
+    "context": "Two hands lower a laurel crown over a young man with a book. Universities once crowned scholars with laurel, the root of the word laureate.",
+    "keywordsUp": [
+     "achievement",
+     "honor"
+    ],
+    "keywordsRev": [
+     "resting on laurels"
+    ],
+    "upright": "Your work is being seen.",
+    "reversed": "Praise is not the next step."
+   }
+  },
+  {
+   "id": "ss-09",
+   "name": "The Flatterer",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/ss-09.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(021_of_106).jpg",
+   "meaning": {
+    "context": "A man bows low to an officer in a sash, a paper marked “pensions” in his pocket. He wants money from the powerful.",
+    "keywordsUp": [
+     "charm",
+     "petition"
+    ],
+    "keywordsRev": [
+     "flattery"
+    ],
+    "upright": "Ask plainly for what you want.",
+    "reversed": "Someone is buttering you up."
+   }
+  },
+  {
+   "id": "ss-10",
+   "name": "Sincere Friend",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/ss-10.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(023_of_106).jpg",
+   "meaning": {
+    "context": "A woman in a veiled hat holds out her gloved hand. Of all the figures she comes forward most openly.",
+    "keywordsUp": [
+     "friendship",
+     "honesty"
+    ],
+    "keywordsRev": [
+     "one-sided trust"
+    ],
+    "upright": "Lean on a true friend.",
+    "reversed": "Check who has really shown up."
+   }
+  },
+  {
+   "id": "ss-11",
+   "name": "The Protector",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/ss-11.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(025_of_106).jpg",
+   "meaning": {
+    "context": "A well-fed gentleman opens his hand. Under the old patronage custom, a “protecteur” used his means to help another rise.",
+    "keywordsUp": [
+     "support",
+     "patronage"
+    ],
+    "keywordsRev": [
+     "strings"
+    ],
+    "upright": "Accept a helping hand.",
+    "reversed": "Help with a price is control."
+   }
+  },
+  {
+   "id": "ss-12",
+   "name": "A Letter",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 1,
+   "shortLabel": "12",
+   "image": "cards/ss-12.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(027_of_106).jpg",
+   "meaning": {
+    "context": "A postman in uniform hands a letter through a doorway. Paris carriers walked their rounds several times a day.",
+    "keywordsUp": [
+     "news",
+     "message"
+    ],
+    "keywordsRev": [
+     "delay in word"
+    ],
+    "upright": "Watch for it and reply.",
+    "reversed": "Word is stuck along the way."
+   }
+  },
+  {
+   "id": "ss-13",
+   "name": "Amusements",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 2,
+   "shortLabel": "13",
+   "image": "cards/ss-13.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(029_of_106).jpg",
+   "meaning": {
+    "context": "A woman with a glass dances past a Harlequin in his diamond patches. Harlequin came from Italian comedy to rule the masked balls of Paris.",
+    "keywordsUp": [
+     "fun",
+     "festivity"
+    ],
+    "keywordsRev": [
+     "excess"
+    ],
+    "upright": "Join the party.",
+    "reversed": "The morning after is coming."
+   }
+  },
+  {
+   "id": "ss-14",
+   "name": "The Man Who Asks",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 3,
+   "shortLabel": "14",
+   "image": "cards/ss-14.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(031_of_106).jpg",
+   "meaning": {
+    "context": "A man sits with his back half turned, pipe in hand. This blank card stands for the man the cards are being read for.",
+    "keywordsUp": [
+     "the seeker",
+     "self"
+    ],
+    "keywordsRev": [
+     "self-absorption"
+    ],
+    "upright": "Put yourself in the middle of the question.",
+    "reversed": "Look at your own part."
+   }
+  },
+  {
+   "id": "ss-15",
+   "name": "Important Revelation",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 4,
+   "shortLabel": "15",
+   "image": "cards/ss-15.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(033_of_106).jpg",
+   "meaning": {
+    "context": "An official takes down the words of an old woman in an armchair. Testimony written and signed can change an inheritance.",
+    "keywordsUp": [
+     "truth",
+     "disclosure"
+    ],
+    "keywordsRev": [
+     "half told"
+    ],
+    "upright": "Get it in writing.",
+    "reversed": "Something is still unsaid."
+   }
+  },
+  {
+   "id": "ss-16",
+   "name": "Reconciliation",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 5,
+   "shortLabel": "16",
+   "image": "cards/ss-16.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(035_of_106).jpg",
+   "meaning": {
+    "context": "Two men who have laid down their swords clasp hands. A duel called off this way settled honor without blood.",
+    "keywordsUp": [
+     "peace",
+     "truce"
+    ],
+    "keywordsRev": [
+     "uneasy truce"
+    ],
+    "upright": "Offer your hand.",
+    "reversed": "The swords are only set down."
+   }
+  },
+  {
+   "id": "ss-17",
+   "name": "Absence",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 6,
+   "shortLabel": "17",
+   "image": "cards/ss-17.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(037_of_106).jpg",
+   "meaning": {
+    "context": "A woman holds a small keepsake to her heart. Miniature portraits were carried to keep a distant face near.",
+    "keywordsUp": [
+     "distance",
+     "longing"
+    ],
+    "keywordsRev": [
+     "drifting"
+    ],
+    "upright": "Keep the connection alive.",
+    "reversed": "The gap is widening."
+   }
+  },
+  {
+   "id": "ss-18",
+   "name": "Gossip",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 7,
+   "shortLabel": "18",
+   "image": "cards/ss-18.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(039_of_106).jpg",
+   "meaning": {
+    "context": "Two old women talk under a caged parrot, one leaning on her broom. The bird is the artist’s joke about repeating things.",
+    "keywordsUp": [
+     "talk",
+     "rumor"
+    ],
+    "keywordsRev": [
+     "slander"
+    ],
+    "upright": "Hear it, then weigh it.",
+    "reversed": "Do not pass it on."
+   }
+  },
+  {
+   "id": "ss-19",
+   "name": "Vexation",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 8,
+   "shortLabel": "19",
+   "image": "cards/ss-19.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(043_of_106).jpg",
+   "meaning": {
+    "context": "A couple in their best stand by a theater notice reading “Relâche,” no performance tonight. A spoiled evening is written on their faces.",
+    "keywordsUp": [
+     "setback",
+     "annoyance"
+    ],
+    "keywordsRev": [
+     "overreaction"
+    ],
+    "upright": "Make another plan.",
+    "reversed": "The mood is bigger than the problem."
+   }
+  },
+  {
+   "id": "ss-20",
+   "name": "Journey",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 9,
+   "shortLabel": "20",
+   "image": "cards/ss-20.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(045_of_106).jpg",
+   "meaning": {
+    "context": "Two travelers set out on foot with a coach behind, one brandishing his pipe. Most ordinary trips still began by walking.",
+    "keywordsUp": [
+     "travel",
+     "movement"
+    ],
+    "keywordsRev": [
+     "stalled trip"
+    ],
+    "upright": "Pack and go.",
+    "reversed": "Check the road before leaving."
+   }
+  },
+  {
+   "id": "ss-21",
+   "name": "The Thief",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 10,
+   "shortLabel": "21",
+   "image": "cards/ss-21.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(047_of_106).jpg",
+   "meaning": {
+    "context": "A ragged man with a sack creeps up a step, cudgel in hand. The card warns of loss by someone else’s design.",
+    "keywordsUp": [
+     "caution",
+     "loss"
+    ],
+    "keywordsRev": [
+     "caught out"
+    ],
+    "upright": "Lock up what matters.",
+    "reversed": "What was taken can be traced."
+   }
+  },
+  {
+   "id": "ss-22",
+   "name": "The Spiteful Woman",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 11,
+   "shortLabel": "22",
+   "image": "cards/ss-22.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(049_of_106).jpg",
+   "meaning": {
+    "context": "A woman stalks past an overturned chair. The artist shows temper by the wreckage left behind.",
+    "keywordsUp": [
+     "malice",
+     "warning"
+    ],
+    "keywordsRev": [
+     "temper cooling"
+    ],
+    "upright": "Keep your distance.",
+    "reversed": "The storm is losing force."
+   }
+  },
+  {
+   "id": "ss-23",
+   "name": "The Soldier",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 12,
+   "shortLabel": "23",
+   "image": "cards/ss-23.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(051_of_106).jpg",
+   "meaning": {
+    "context": "A grenadier stands with arms folded in tall boots. His high fur cap was meant to make soldiers look larger.",
+    "keywordsUp": [
+     "discipline",
+     "defense"
+    ],
+    "keywordsRev": [
+     "stiffness"
+    ],
+    "upright": "Stand firm.",
+    "reversed": "Unfold your arms."
+   }
+  },
+  {
+   "id": "ss-24",
+   "name": "Delay",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 1,
+   "shortLabel": "24",
+   "image": "cards/ss-24.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(053_of_106).jpg",
+   "meaning": {
+    "context": "A woman stoops for fallen balls while another runs ahead. It recalls Atalanta, who lost her race by stopping for golden apples.",
+    "keywordsUp": [
+     "delay",
+     "distraction"
+    ],
+    "keywordsRev": [
+     "catching up"
+    ],
+    "upright": "Keep your eyes on the finish.",
+    "reversed": "You can still make up the ground."
+   }
+  },
+  {
+   "id": "ss-25",
+   "name": "Gamblers",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 2,
+   "shortLabel": "25",
+   "image": "cards/ss-25.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(055_of_106).jpg",
+   "meaning": {
+    "context": "Men crowd a lamp-lit green table with coins and cards. France shut its licensed gaming houses in 1838, not long after such scenes were drawn.",
+    "keywordsUp": [
+     "risk",
+     "stakes"
+    ],
+    "keywordsRev": [
+     "loss at play"
+    ],
+    "upright": "Know what you can afford.",
+    "reversed": "Leave the table."
+   }
+  },
+  {
+   "id": "ss-26",
+   "name": "Traps",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 3,
+   "shortLabel": "26",
+   "image": "cards/ss-26.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(057_of_106).jpg",
+   "meaning": {
+    "context": "A birdcatcher sits by his net and little cage, watching the sky. The net is laid flat and pulled shut by a cord.",
+    "keywordsUp": [
+     "snare",
+     "patience"
+    ],
+    "keywordsRev": [
+     "escape"
+    ],
+    "upright": "Look before you land.",
+    "reversed": "The catch can still slip free."
+   }
+  },
+  {
+   "id": "ss-27",
+   "name": "A Dark-Haired Woman",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 4,
+   "shortLabel": "27",
+   "image": "cards/ss-27.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(059_of_106).jpg",
+   "meaning": {
+    "context": "A woman holds a sheet of music by a small piano. Parlor playing was a prized accomplishment.",
+    "keywordsUp": [
+     "a woman in the matter",
+     "poise"
+    ],
+    "keywordsRev": [
+     "performance"
+    ],
+    "upright": "Watch for someone composed and capable.",
+    "reversed": "Polish may hide the feeling."
+   }
+  },
+  {
+   "id": "ss-28",
+   "name": "Money Lost",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 5,
+   "shortLabel": "28",
+   "image": "cards/ss-28.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(061_of_106).jpg",
+   "meaning": {
+    "context": "A woman stoops with a lantern, searching the ground. Before banks and streetlights served everyone, a dropped purse could be gone for good.",
+    "keywordsUp": [
+     "loss",
+     "search"
+    ],
+    "keywordsRev": [
+     "recovery"
+    ],
+    "upright": "Retrace your steps.",
+    "reversed": "It may yet turn up."
+   }
+  },
+  {
+   "id": "ss-29",
+   "name": "Inconstancy",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 6,
+   "shortLabel": "29",
+   "image": "cards/ss-29.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(063_of_106).jpg",
+   "meaning": {
+    "context": "Letters lie around a woman while butterflies flit above her vase. The butterfly, going flower to flower, was the emblem of a fickle heart.",
+    "keywordsUp": [
+     "changeability",
+     "restlessness"
+    ],
+    "keywordsRev": [
+     "settling"
+    ],
+    "upright": "Decide what you actually want.",
+    "reversed": "The flitting is slowing."
+   }
+  },
+  {
+   "id": "ss-30",
+   "name": "Quarrel",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 7,
+   "shortLabel": "30",
+   "image": "cards/ss-30.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(065_of_106).jpg",
+   "meaning": {
+    "context": "Two street sellers grapple, one with a tall drink can on his back. Paris vendors sold licorice water this way and competed for corners.",
+    "keywordsUp": [
+     "conflict",
+     "rivalry"
+    ],
+    "keywordsRev": [
+     "making up"
+    ],
+    "upright": "Step between before it breaks.",
+    "reversed": "The heat is going out of it."
+   }
+  },
+  {
+   "id": "ss-31",
+   "name": "Illness",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 8,
+   "shortLabel": "31",
+   "image": "cards/ss-31.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(067_of_106).jpg",
+   "meaning": {
+    "context": "A woman in a tall Normandy cap brings broth to a man with a bandaged head. Broth was the standard sickroom food.",
+    "keywordsUp": [
+     "rest",
+     "care"
+    ],
+    "keywordsRev": [
+     "recovery"
+    ],
+    "upright": "Let yourself be looked after.",
+    "reversed": "Strength is coming back."
+   }
+  },
+  {
+   "id": "ss-32",
+   "name": "Sorrow and Tears",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 9,
+   "shortLabel": "32",
+   "image": "cards/ss-32.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(071_of_106).jpg",
+   "meaning": {
+    "context": "A girl weeps beside her dog, lying still on the ground. It is one of the plainest griefs in the pack.",
+    "keywordsUp": [
+     "grief",
+     "loss"
+    ],
+    "keywordsRev": [
+     "consolation"
+    ],
+    "upright": "Let it be sad.",
+    "reversed": "Comfort is within reach."
+   }
+  },
+  {
+   "id": "ss-33",
+   "name": "A Dark-Haired Young Man",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 10,
+   "shortLabel": "33",
+   "image": "cards/ss-33.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(073_of_106).jpg",
+   "meaning": {
+    "context": "A dandy leans on a chair with a riding crop. His high collar and fitted coat were the height of fashion.",
+    "keywordsUp": [
+     "a young man in the matter",
+     "style"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Someone new is taking notice.",
+    "reversed": "Look past the tailoring."
+   }
+  },
+  {
+   "id": "ss-34",
+   "name": "A Widow",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 11,
+   "shortLabel": "34",
+   "image": "cards/ss-34.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(075_of_106).jpg",
+   "meaning": {
+    "context": "A woman sits by a mirror with a soldier’s drum at her feet. The drum hints at whom she lost.",
+    "keywordsUp": [
+     "memory",
+     "resilience"
+    ],
+    "keywordsRev": [
+     "lingering"
+    ],
+    "upright": "Honor what you carried.",
+    "reversed": "The room can open to new things."
+   }
+  },
+  {
+   "id": "ss-35",
+   "name": "Man of Law",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 12,
+   "shortLabel": "35",
+   "image": "cards/ss-35.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(077_of_106).jpg",
+   "meaning": {
+    "context": "A lawyer in a long gown holds his papers. French advocates still wear a black robe with a white bib.",
+    "keywordsUp": [
+     "law",
+     "judgment"
+    ],
+    "keywordsRev": [
+     "quibbling"
+    ],
+    "upright": "Get advice before signing.",
+    "reversed": "Words are being used to stall."
+   }
+  },
+  {
+   "id": "ss-36",
+   "name": "Love Letter",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 1,
+   "shortLabel": "36",
+   "image": "cards/ss-36.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(079_of_106).jpg",
+   "meaning": {
+    "context": "A woman sits back from a table with quill and notes. “Billet doux” means a sweet little note.",
+    "keywordsUp": [
+     "affection",
+     "message"
+    ],
+    "keywordsRev": [
+     "unsent words"
+    ],
+    "upright": "Write it.",
+    "reversed": "Someone is waiting to hear."
+   }
+  },
+  {
+   "id": "ss-37",
+   "name": "Country House",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 2,
+   "shortLabel": "37",
+   "image": "cards/ss-37.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(081_of_106).jpg",
+   "meaning": {
+    "context": "A couple walks up to an iron gate and a house among poplars. A place outside town was the dream of many city families.",
+    "keywordsUp": [
+     "retreat",
+     "comfort"
+    ],
+    "keywordsRev": [
+     "far off dream"
+    ],
+    "upright": "Seek space and quiet.",
+    "reversed": "The gate is not yet open to you."
+   }
+  },
+  {
+   "id": "ss-38",
+   "name": "The Woman Who Asks",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 3,
+   "shortLabel": "38",
+   "image": "cards/ss-38.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(083_of_106).jpg",
+   "meaning": {
+    "context": "A woman holds a few cards, watching. This card stands for the woman the reading is for.",
+    "keywordsUp": [
+     "the seeker",
+     "self"
+    ],
+    "keywordsRev": [
+     "doubting yourself"
+    ],
+    "upright": "Put yourself in the middle of the question.",
+    "reversed": "Trust your own reading."
+   }
+  },
+  {
+   "id": "ss-39",
+   "name": "Town House",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 4,
+   "shortLabel": "39",
+   "image": "cards/ss-39.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(085_of_106).jpg",
+   "meaning": {
+    "context": "A tall apartment building rises over a cab and passersby. In Paris the floor you lived on often showed your means.",
+    "keywordsUp": [
+     "home",
+     "neighbors"
+    ],
+    "keywordsRev": [
+     "crowding"
+    ],
+    "upright": "Look close to home.",
+    "reversed": "Too many people are in your business."
+   }
+  },
+  {
+   "id": "ss-40",
+   "name": "Marriage",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 5,
+   "shortLabel": "40",
+   "image": "cards/ss-40.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(087_of_106).jpg",
+   "meaning": {
+    "context": "A bride is dressed by a kneeling woman. A white gown was becoming the fashion, well before Queen Victoria made it famous in 1840.",
+    "keywordsUp": [
+     "union",
+     "commitment"
+    ],
+    "keywordsRev": [
+     "cold feet"
+    ],
+    "upright": "Make the promise you mean.",
+    "reversed": "Pause before binding yourself."
+   }
+  },
+  {
+   "id": "ss-41",
+   "name": "Love",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 6,
+   "shortLabel": "41",
+   "image": "cards/ss-41.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(089_of_106).jpg",
+   "meaning": {
+    "context": "Cupid takes aim from a cloud. The Romans gave him a bow to explain how love strikes without asking.",
+    "keywordsUp": [
+     "love",
+     "attraction"
+    ],
+    "keywordsRev": [
+     "infatuation"
+    ],
+    "upright": "Let yourself be struck.",
+    "reversed": "The arrow may be a passing one."
+   }
+  },
+  {
+   "id": "ss-42",
+   "name": "Thought",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 7,
+   "shortLabel": "42",
+   "image": "cards/ss-42.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(091_of_106).jpg",
+   "meaning": {
+    "context": "A woman muses beside a pot of pansies. In French the flower is pensée, the same word as thought.",
+    "keywordsUp": [
+     "remembrance",
+     "reflection"
+    ],
+    "keywordsRev": [
+     "brooding"
+    ],
+    "upright": "Sit with it a while.",
+    "reversed": "Thought has turned to worry."
+   }
+  },
+  {
+   "id": "ss-43",
+   "name": "A Fair-Haired Woman",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 8,
+   "shortLabel": "43",
+   "image": "cards/ss-43.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(093_of_106).jpg",
+   "meaning": {
+    "context": "A young woman in blue lifts her skirt and a flower, with a cross at her neck. She marks a particular woman in the story.",
+    "keywordsUp": [
+     "a woman in the matter",
+     "sweetness"
+    ],
+    "keywordsRev": [
+     "shyness"
+    ],
+    "upright": "Watch for gentle help.",
+    "reversed": "Sweetness may avoid the truth."
+   }
+  },
+  {
+   "id": "ss-44",
+   "name": "Surprise",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 9,
+   "shortLabel": "44",
+   "image": "cards/ss-44.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(095_of_106).jpg",
+   "meaning": {
+    "context": "A girl starts at an empty birdcage with its door open. The bird has flown.",
+    "keywordsUp": [
+     "surprise",
+     "sudden change"
+    ],
+    "keywordsRev": [
+     "shock"
+    ],
+    "upright": "Expect the unexpected.",
+    "reversed": "Close the doors you meant to close."
+   }
+  },
+  {
+   "id": "ss-45",
+   "name": "Waiting",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 10,
+   "shortLabel": "45",
+   "image": "cards/ss-45.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(097_of_106).jpg",
+   "meaning": {
+    "context": "A woman leans by a stone post while a figure comes up the lane behind. She has not turned to see.",
+    "keywordsUp": [
+     "waiting",
+     "anticipation"
+    ],
+    "keywordsRev": [
+     "impatience"
+    ],
+    "upright": "They are nearer than you think.",
+    "reversed": "Stop watching the wrong road."
+   }
+  },
+  {
+   "id": "ss-46",
+   "name": "Visit",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 11,
+   "shortLabel": "46",
+   "image": "cards/ss-46.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(099_of_106).jpg",
+   "meaning": {
+    "context": "An old man offers a chair to a lady in a green shawl. Calling on people at home had its own careful manners.",
+    "keywordsUp": [
+     "visit",
+     "welcome"
+    ],
+    "keywordsRev": [
+     "unwanted guest"
+    ],
+    "upright": "Open the door.",
+    "reversed": "You may set a limit."
+   }
+  },
+  {
+   "id": "ss-47",
+   "name": "Man of Means",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 12,
+   "shortLabel": "47",
+   "image": "cards/ss-47.webp",
+   "rights": "Public domain French prints, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:La_Sibylle_des_Salons_-_jeu_divinatoire_-_estampe_-_Mansion_-_btv1b10543182w_(103_of_106).jpg",
+   "meaning": {
+    "context": "A plump gentleman strolls with his dog, umbrella under his arm. A “rentier” lived on income from property or bonds.",
+    "keywordsUp": [
+     "security",
+     "ease"
+    ],
+    "keywordsRev": [
+     "complacency"
+    ],
+    "upright": "Enjoy what is steady.",
+    "reversed": "Comfort is making you slow."
+   }
+  }
+ ]
+}

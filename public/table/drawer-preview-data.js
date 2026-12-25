@@ -516,6 +516,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/falconnier-1896/cards/fa-19.webp"
     ]
   },
+  "sibylle-salons": {
+    "label": "Parlor Sibyl",
+    "aspect": 0.6757,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/sibylle-salons/cards/ss-02.webp",
+      "/cards/decks/sibylle-salons/cards/ss-04.webp",
+      "/cards/decks/sibylle-salons/cards/ss-41.webp",
+      "/cards/decks/sibylle-salons/cards/ss-37.webp",
+      "/cards/decks/sibylle-salons/cards/ss-12.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

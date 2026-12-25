@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=151';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=152';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -444,6 +444,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 62, height: 114, depth: 17 },
     thumbUrl: '/cards/decks/falconnier-1896/back-v1.webp',
     edgeColor: '#2b2b2b',
+    shopId: null,
+  },
+  {
+    id: 'sibylle-salons',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Parlor Sibyl',
+    shortLabel: 'Parlor Sibyl',
+    subtitle: 'Fortune cards · about 1830',
+    dimensionsMm: { width: 68, height: 101, depth: 17 },
+    thumbUrl: '/cards/decks/sibylle-salons/back-v1.webp',
+    edgeColor: '#6b2f3a',
     shopId: null,
   },
   {
