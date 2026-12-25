@@ -1,0 +1,667 @@
+[
+ {
+  "id": "po-01",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (01 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Voyage",
+  "meaning": {
+   "context": "The figure in a ring with eagle, bull and lion names the element Earth below.",
+   "keywordsUp": [
+    "journey",
+    "ground"
+   ],
+   "keywordsRev": [
+    "delay"
+   ],
+   "upright": "Set out from solid footing.",
+   "reversed": "Stay and tend your ground."
+  }
+ },
+ {
+  "id": "po-02",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (03 of 83).jpg",
+  "suit": "oracle",
+  "name": "Clearing Up",
+  "meaning": {
+   "context": "A sun breaks over a seated woman holding a wreath; the foot reads Victory.",
+   "keywordsUp": [
+    "clarity",
+    "victory"
+   ],
+   "keywordsRev": [
+    "clouded"
+   ],
+   "upright": "Light breaks your way.",
+   "reversed": "Wait for it to clear."
+  }
+ },
+ {
+  "id": "po-03",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (05 of 83).jpg",
+  "suit": "oracle",
+  "name": "Conversation",
+  "meaning": {
+   "context": "A rainbow spans two towers, with Water named beneath.",
+   "keywordsUp": [
+    "talk",
+    "bridge"
+   ],
+   "keywordsRev": [
+    "rumor"
+   ],
+   "upright": "Speak across the gap.",
+   "reversed": "Words are getting soaked in doubt."
+  }
+ },
+ {
+  "id": "po-04",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (07 of 83).jpg",
+  "suit": "oracle",
+  "name": "Bright Stars",
+  "meaning": {
+   "context": "A kneeling figure pours water under a starry sky, much like the Star of tarot.",
+   "keywordsUp": [
+    "hope",
+    "air"
+   ],
+   "keywordsRev": [
+    "faint hope"
+   ],
+   "upright": "Follow the bright point.",
+   "reversed": "Breathe and look again."
+  }
+ },
+ {
+  "id": "po-05",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (09 of 83).jpg",
+  "suit": "oracle",
+  "name": "Creation",
+  "meaning": {
+   "context": "Two first people wake in a garden; the foot reads Generation.",
+   "keywordsUp": [
+    "beginning",
+    "birth"
+   ],
+   "keywordsRev": [
+    "stalled start"
+   ],
+   "upright": "Something new takes life.",
+   "reversed": "Not yet ready to grow."
+  }
+ },
+ {
+  "id": "po-06",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (11 of 83).jpg",
+  "suit": "oracle",
+  "name": "Force Majeure",
+  "meaning": {
+   "context": "Force majeure is still the legal term for events nobody can control.",
+   "keywordsUp": [
+    "great force",
+    "enterprise"
+   ],
+   "keywordsRev": [
+    "bondage easing"
+   ],
+   "upright": "Work with what you cannot change.",
+   "reversed": "The grip loosens."
+  }
+ },
+ {
+  "id": "po-07",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (13 of 83).jpg",
+  "suit": "oracle",
+  "name": "Strength Card",
+  "meaning": {
+   "context": "A woman masters a lion; the other end reads Enemy Subdued.",
+   "keywordsUp": [
+    "courage",
+    "mastery"
+   ],
+   "keywordsRev": [
+    "temper"
+   ],
+   "upright": "Calm wins.",
+   "reversed": "Anger is running you."
+  }
+ },
+ {
+  "id": "po-08",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (15 of 83).jpg",
+  "suit": "oracle",
+  "name": "Prudence Card",
+  "meaning": {
+   "context": "She holds the winged staff of Mercury over a serpent; the foot says The People.",
+   "keywordsUp": [
+    "prudence",
+    "tact"
+   ],
+   "keywordsRev": [
+    "public mood"
+   ],
+   "upright": "Move wisely.",
+   "reversed": "Mind what others are saying."
+  }
+ },
+ {
+  "id": "po-09",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (17 of 83).jpg",
+  "suit": "oracle",
+  "name": "Temperance Card",
+  "meaning": {
+   "context": "A winged figure pours in measure; turned over, the sun gives way to Night.",
+   "keywordsUp": [
+    "balance",
+    "patience"
+   ],
+   "keywordsRev": [
+    "obscurity"
+   ],
+   "upright": "Mix gently.",
+   "reversed": "Sleep on it."
+  }
+ },
+ {
+  "id": "po-10",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (19 of 83).jpg",
+  "suit": "oracle",
+  "name": "Themis",
+  "meaning": {
+   "context": "Themis was the Greek Titan of right order, whose scales courthouses still show.",
+   "keywordsUp": [
+    "justice",
+    "verdict"
+   ],
+   "keywordsRev": [
+    "corruption"
+   ],
+   "upright": "A fair ruling.",
+   "reversed": "Someone rich is leaning on the scale."
+  }
+ },
+ {
+  "id": "po-11",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (21 of 83).jpg",
+  "suit": "oracle",
+  "name": "Fortune",
+  "meaning": {
+   "context": "She balances on a globe, hard to catch and quick to roll away.",
+   "keywordsUp": [
+    "luck",
+    "increase"
+   ],
+   "keywordsRev": [
+    "misfortune"
+   ],
+   "upright": "Your share grows.",
+   "reversed": "The wheel dips."
+  }
+ },
+ {
+  "id": "po-12",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (23 of 83).jpg",
+  "suit": "oracle",
+  "name": "Grief and Mourning",
+  "meaning": {
+   "context": "A veiled mourner leans on an urn under a willow, the period's picture of loss.",
+   "keywordsUp": [
+    "mourning",
+    "care"
+   ],
+   "keywordsRev": [
+    "mortality"
+   ],
+   "upright": "Give grief its time.",
+   "reversed": "Something is truly over."
+  }
+ },
+ {
+  "id": "po-13",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (27 of 83).jpg",
+  "suit": "oracle",
+  "name": "Dissension",
+  "meaning": {
+   "context": "A war chariot charges; the other end names Bellona, Rome's goddess of war.",
+   "keywordsUp": [
+    "quarrel",
+    "conflict"
+   ],
+   "keywordsRev": [
+    "war cooling"
+   ],
+   "upright": "Choose your battle.",
+   "reversed": "Step back from the fight."
+  }
+ },
+ {
+  "id": "po-14",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (29 of 83).jpg",
+  "suit": "oracle",
+  "name": "Between Vice and Virtue",
+  "meaning": {
+   "context": "A man is pulled between two women, the old choice of Hercules.",
+   "keywordsUp": [
+    "choice",
+    "conscience"
+   ],
+   "keywordsRev": [
+    "betrayal"
+   ],
+   "upright": "Choose what you can stand behind.",
+   "reversed": "Trust has been broken."
+  }
+ },
+ {
+  "id": "po-15",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (31 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Wedding",
+  "meaning": {
+   "context": "Cupid stands between bride and groom under an arch.",
+   "keywordsUp": [
+    "marriage",
+    "union"
+   ],
+   "keywordsRev": [
+    "disunion"
+   ],
+   "upright": "Two join.",
+   "reversed": "Mend the alliance."
+  }
+ },
+ {
+  "id": "po-16",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (37 of 83).jpg",
+  "suit": "oracle",
+  "name": "Juno",
+  "meaning": {
+   "context": "Juno, queen of the Roman gods, keeps her peacock and watched over marriages.",
+   "keywordsUp": [
+    "protection",
+    "patronage"
+   ],
+   "keywordsRev": [
+    "pride"
+   ],
+   "upright": "A protector stands by you.",
+   "reversed": "Don't lean on rank."
+  }
+ },
+ {
+  "id": "po-17",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (39 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Fool",
+  "meaning": {
+   "context": "A wanderer with a bundle is nipped by an animal; the other end shows a conjurer.",
+   "keywordsUp": [
+    "leap",
+    "freedom"
+   ],
+   "keywordsRev": [
+    "sleight of hand"
+   ],
+   "upright": "Try the open road.",
+   "reversed": "Watch the quick hands."
+  }
+ },
+ {
+  "id": "po-18",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (41 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Questioner",
+  "meaning": {
+   "context": "A woman sits in a grove; the foot reads Confidant, the one you tell.",
+   "keywordsUp": [
+    "the asker",
+    "reflection"
+   ],
+   "keywordsRev": [
+    "confidence"
+   ],
+   "upright": "Listen to yourself.",
+   "reversed": "Share it with one trusted person."
+  }
+ },
+ {
+  "id": "po-19",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (45 of 83).jpg",
+  "suit": "oracle",
+  "name": "Departure",
+  "meaning": {
+   "context": "A rider takes leave; the card also reads abandonment.",
+   "keywordsUp": [
+    "leaving",
+    "change"
+   ],
+   "keywordsRev": [
+    "abandonment"
+   ],
+   "upright": "Go when it's time.",
+   "reversed": "Someone is being left behind."
+  }
+ },
+ {
+  "id": "po-20",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (47 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Single Life",
+  "meaning": {
+   "context": "A man sits alone with his bottle, labeled indecision.",
+   "keywordsUp": [
+    "independence",
+    "pause"
+   ],
+   "keywordsRev": [
+    "indecision"
+   ],
+   "upright": "Your own company serves.",
+   "reversed": "Make up your mind."
+  }
+ },
+ {
+  "id": "po-21",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (49 of 83).jpg",
+  "suit": "oracle",
+  "name": "Abundance",
+  "meaning": {
+   "context": "A woman with a horn of plenty; the foot reads Hope.",
+   "keywordsUp": [
+    "plenty",
+    "hope"
+   ],
+   "keywordsRev": [
+    "waiting"
+   ],
+   "upright": "There is enough to share.",
+   "reversed": "Keep faith a while."
+  }
+ },
+ {
+  "id": "po-22",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (51 of 83).jpg",
+  "suit": "oracle",
+  "name": "Good Faith",
+  "meaning": {
+   "context": "Two men clasp hands: friendship and success, or a lawsuit if reversed.",
+   "keywordsUp": [
+    "friendship",
+    "success"
+   ],
+   "keywordsRev": [
+    "dispute"
+   ],
+   "upright": "Deal in good faith.",
+   "reversed": "A quarrel over terms."
+  }
+ },
+ {
+  "id": "po-23",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (53 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Obstacle",
+  "meaning": {
+   "context": "A man and child meet a milestone; the other end shows Fame with her trumpet.",
+   "keywordsUp": [
+    "obstacle",
+    "effort"
+   ],
+   "keywordsRev": [
+    "reputation"
+   ],
+   "upright": "Get past it step by step.",
+   "reversed": "People are talking about you."
+  }
+ },
+ {
+  "id": "po-24",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (55 of 83).jpg",
+  "suit": "oracle",
+  "name": "Prison",
+  "meaning": {
+   "context": "Bars and stairs above, a shipwreck below.",
+   "keywordsUp": [
+    "confinement",
+    "limit"
+   ],
+   "keywordsRev": [
+    "great setback"
+   ],
+   "upright": "Find what keeps you in.",
+   "reversed": "Protect yourself and ask for help."
+  }
+ },
+ {
+  "id": "po-25",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (57 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Patrol",
+  "meaning": {
+   "context": "The night watch passes a sentry box; the other end warns of thieves.",
+   "keywordsUp": [
+    "safety",
+    "sudden visit"
+   ],
+   "keywordsRev": [
+    "theft"
+   ],
+   "upright": "You are watched over.",
+   "reversed": "Lock up and check accounts."
+  }
+ },
+ {
+  "id": "po-26",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (59 of 83).jpg",
+  "suit": "oracle",
+  "name": "House and Table",
+  "meaning": {
+   "context": "Friends feast together; the other end names a courtier.",
+   "keywordsUp": [
+    "hospitality",
+    "feast"
+   ],
+   "keywordsRev": [
+    "false politeness"
+   ],
+   "upright": "Gather people in.",
+   "reversed": "Charm may be for show."
+  }
+ },
+ {
+  "id": "po-27",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (61 of 83).jpg",
+  "suit": "oracle",
+  "name": "The City",
+  "meaning": {
+   "context": "A walled town across the river; reversed, a ship wishes you a good voyage.",
+   "keywordsUp": [
+    "city",
+    "community"
+   ],
+   "keywordsRev": [
+    "sea voyage"
+   ],
+   "upright": "Go where the people are.",
+   "reversed": "Cast off."
+  }
+ },
+ {
+  "id": "po-28",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (63 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Dandy",
+  "meaning": {
+   "context": "The petit-maître was the foppish young man Paris loved to mock.",
+   "keywordsUp": [
+    "awkwardness",
+    "charm"
+   ],
+   "keywordsRev": [
+    "letter",
+    "note"
+   ],
+   "upright": "Handle a sticky moment lightly.",
+   "reversed": "A note settles it."
+  }
+ },
+ {
+  "id": "po-29",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (65 of 83).jpg",
+  "suit": "oracle",
+  "name": "Thrift",
+  "meaning": {
+   "context": "A man weighs his purse; turned over, solitude and rest.",
+   "keywordsUp": [
+    "savings",
+    "care"
+   ],
+   "keywordsRev": [
+    "rest"
+   ],
+   "upright": "Save some back.",
+   "reversed": "Take quiet time."
+  }
+ },
+ {
+  "id": "po-30",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (67 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Brawl",
+  "meaning": {
+   "context": "A rowdy scene of drink and blows; the other end reads rupture.",
+   "keywordsUp": [
+    "dispute",
+    "noise"
+   ],
+   "keywordsRev": [
+    "breakup"
+   ],
+   "upright": "Keep your head.",
+   "reversed": "Something splits for good."
+  }
+ },
+ {
+  "id": "po-31",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (69 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Father of the Family",
+  "meaning": {
+   "context": "An old man is tended by his household.",
+   "keywordsUp": [
+    "elder",
+    "family"
+   ],
+   "keywordsRev": [
+    "flattery"
+   ],
+   "upright": "An elder's wisdom helps.",
+   "reversed": "Sweet talk hides a motive."
+  }
+ },
+ {
+  "id": "po-32",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (71 of 83).jpg",
+  "suit": "oracle",
+  "name": "Charity",
+  "meaning": {
+   "context": "Charity is drawn as a mother with children, as painters had shown her for centuries.",
+   "keywordsUp": [
+    "kindness",
+    "candor"
+   ],
+   "keywordsRev": [
+    "false friend"
+   ],
+   "upright": "Give plainly.",
+   "reversed": "Be wary of one who smiles and schemes."
+  }
+ },
+ {
+  "id": "po-33",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (73 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Dark Man",
+  "meaning": {
+   "context": "He offers a hand, described as wholehearted.",
+   "keywordsUp": [
+    "sincere man"
+   ],
+   "keywordsRev": [
+    "well-off man"
+   ],
+   "upright": "Someone means what he says.",
+   "reversed": "Money enters the picture."
+  }
+ },
+ {
+  "id": "po-34",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (75 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Good Woman",
+  "meaning": {
+   "context": "A woman minds a child at her table.",
+   "keywordsUp": [
+    "kind woman",
+    "care"
+   ],
+   "keywordsRev": [
+    "fair woman"
+   ],
+   "upright": "Practical care is offered.",
+   "reversed": "A second woman has a say."
+  }
+ },
+ {
+  "id": "po-35",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (77 of 83).jpg",
+  "suit": "oracle",
+  "name": "The Dark Youth",
+  "meaning": {
+   "context": "A young man lounges in the foreground, the card's plain type for a suitor or son.",
+   "keywordsUp": [
+    "young man"
+   ],
+   "keywordsRev": [
+    "fair youth"
+   ],
+   "upright": "A young person brings something.",
+   "reversed": "Another takes his place."
+  }
+ },
+ {
+  "id": "po-36",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (79 of 83).jpg",
+  "suit": "oracle",
+  "name": "Two Maidens",
+  "meaning": {
+   "context": "Fair and dark young women stand together, the two ends naming each.",
+   "keywordsUp": [
+    "friendship",
+    "youth"
+   ],
+   "keywordsRev": [
+    "rivalry"
+   ],
+   "upright": "A young woman helps.",
+   "reversed": "Comparison stirs envy."
+  }
+ },
+ {
+  "id": "po-37",
+  "title": "File:Jeu du Petit Oracle - jeu de cartes, estampe - btv1b10509180t (81 of 83).jpg",
+  "suit": "oracle",
+  "name": "News from a Stranger",
+  "meaning": {
+   "context": "A traveler with a staff; reversed, a man from the country.",
+   "keywordsUp": [
+    "news",
+    "visitor"
+   ],
+   "keywordsRev": [
+    "rustic advice"
+   ],
+   "upright": "Word arrives from outside.",
+   "reversed": "Plain advice is best."
+  }
+ }
+]

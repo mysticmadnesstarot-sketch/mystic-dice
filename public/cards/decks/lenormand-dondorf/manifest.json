@@ -1,0 +1,900 @@
+{
+ "schemaVersion": 1,
+ "id": "lenormand-dondorf",
+ "name": "Frankfurt Lenormand",
+ "subtitle": "Frankfurt · mid 1800s · 35 cards",
+ "creator": "B. Dondorf, Frankfurt",
+ "description": "Finely printed Lenormand cards from a celebrated Frankfurt card house.",
+ "cardCount": 35,
+ "dimensionsMm": {
+  "width": 58,
+  "height": 92,
+  "thickness": 0.5
+ },
+ "edgeColor": "#7a3b32",
+ "artworkLicense": "Public domain historical cards; scans via Wikimedia Commons.",
+ "credit": "Jeu de cartomancie, B. Dondorf, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "B. Dondorf · Frankfurt",
+  "history": [
+   "B. Dondorf of Frankfurt was known for some of the finest color printing on any playing cards in the nineteenth century.",
+   "This is their Lenormand, with a small playing card above each scene. The scan we have is missing card 32, the Moon. When used for divination, read the cards together as a sentence."
+  ]
+ },
+ "cards": [
+  {
+   "id": "dl-01",
+   "name": "The Horseman",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/dl-01.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(01_of_70).jpg",
+   "meaning": {
+    "context": "The small card inset shows the nine of hearts, so players could also read it as a playing card.",
+    "keywordsUp": [
+     "news",
+     "arrival"
+    ],
+    "keywordsRev": [
+     "delay",
+     "haste"
+    ],
+    "upright": "Someone or something arrives.",
+    "reversed": "The news is late."
+   }
+  },
+  {
+   "id": "dl-02",
+   "name": "The Clover Sprig",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/dl-02.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(03_of_70).jpg",
+   "meaning": {
+    "context": "Two round clover heads and leaves: a meadow plant farmers prized.",
+    "keywordsUp": [
+     "luck",
+     "chance"
+    ],
+    "keywordsRev": [
+     "missed luck"
+    ],
+    "upright": "Take the small opening.",
+    "reversed": "The chance passes if you wait."
+   }
+  },
+  {
+   "id": "dl-03",
+   "name": "The Sailing Ship",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/dl-03.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(05_of_70).jpg",
+   "meaning": {
+    "context": "A German printer in Frankfurt drew this ship for a public dreaming of passage abroad.",
+    "keywordsUp": [
+     "journey",
+     "trade"
+    ],
+    "keywordsRev": [
+     "postponement",
+     "longing"
+    ],
+    "upright": "Look beyond home.",
+    "reversed": "Stay in harbor for now."
+   }
+  },
+  {
+   "id": "dl-04",
+   "name": "The Villa",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/dl-04.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(07_of_70).jpg",
+   "meaning": {
+    "context": "The king of hearts presides over a tidy white house.",
+    "keywordsUp": [
+     "home",
+     "family"
+    ],
+    "keywordsRev": [
+     "disorder",
+     "moving"
+    ],
+    "upright": "Home is sound.",
+    "reversed": "Household matters wobble."
+   }
+  },
+  {
+   "id": "dl-05",
+   "name": "The Oak",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/dl-05.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(09_of_70).jpg",
+   "meaning": {
+    "context": "A broad old tree is read for health, since it grows slowly and lasts.",
+    "keywordsUp": [
+     "health",
+     "roots"
+    ],
+    "keywordsRev": [
+     "weariness",
+     "stagnation"
+    ],
+    "upright": "Build patiently.",
+    "reversed": "Rest and recover."
+   }
+  },
+  {
+   "id": "dl-06",
+   "name": "The Storm Clouds",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/dl-06.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(11_of_70).jpg",
+   "meaning": {
+    "context": "A king of clubs sits against a blue bank of cloud over a hill.",
+    "keywordsUp": [
+     "confusion",
+     "trouble"
+    ],
+    "keywordsRev": [
+     "clearing",
+     "clarity"
+    ],
+    "upright": "Things are unclear; wait.",
+    "reversed": "The sky is opening."
+   }
+  },
+  {
+   "id": "dl-07",
+   "name": "The Coiled Snake",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/dl-07.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(13_of_70).jpg",
+   "meaning": {
+    "context": "The queen of clubs sits above a snake wound round a dead branch.",
+    "keywordsUp": [
+     "complication",
+     "cunning"
+    ],
+    "keywordsRev": [
+     "danger passed"
+    ],
+    "upright": "A twisty path or person.",
+    "reversed": "The knot loosens."
+   }
+  },
+  {
+   "id": "dl-08",
+   "name": "The Coffin",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/dl-08.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(15_of_70).jpg",
+   "meaning": {
+    "context": "A draped coffin says ending plainly; readers usually mean a change, not a death.",
+    "keywordsUp": [
+     "ending",
+     "closure"
+    ],
+    "keywordsRev": [
+     "revival",
+     "release"
+    ],
+    "upright": "Let it finish.",
+    "reversed": "Something returns to life."
+   }
+  },
+  {
+   "id": "dl-09",
+   "name": "The Bouquet",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/dl-09.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(17_of_70).jpg",
+   "meaning": {
+    "context": "A ribboned nosegay was the polite gift of the age, each flower with its own meaning.",
+    "keywordsUp": [
+     "gift",
+     "joy"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "wilting"
+    ],
+    "upright": "A kind surprise.",
+    "reversed": "Pleasure fades quickly."
+   }
+  },
+  {
+   "id": "dl-10",
+   "name": "The Reaped Sheaf",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/dl-10.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(19_of_70).jpg",
+   "meaning": {
+    "context": "A sickle rests on tied wheat at harvest's end.",
+    "keywordsUp": [
+     "harvest",
+     "decision"
+    ],
+    "keywordsRev": [
+     "abrupt loss",
+     "hesitation"
+    ],
+    "upright": "Gather what's ripe.",
+    "reversed": "Handle the cut with care."
+   }
+  },
+  {
+   "id": "dl-11",
+   "name": "The Birch Rod",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/dl-11.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(21_of_70).jpg",
+   "meaning": {
+    "context": "A broom of twigs and a knotted lash were tools of chores and punishment alike.",
+    "keywordsUp": [
+     "effort",
+     "dispute"
+    ],
+    "keywordsRev": [
+     "peace",
+     "habit broken"
+    ],
+    "upright": "Work it through, even if it's sharp.",
+    "reversed": "Stop the repeating quarrel."
+   }
+  },
+  {
+   "id": "dl-12",
+   "name": "The Nesting Birds",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/dl-12.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(23_of_70).jpg",
+   "meaning": {
+    "context": "One bird sits the nest while its mate flies in.",
+    "keywordsUp": [
+     "conversation",
+     "partnership"
+    ],
+    "keywordsRev": [
+     "worry",
+     "chatter"
+    ],
+    "upright": "Talk it over.",
+    "reversed": "Nerves are talking."
+   }
+  },
+  {
+   "id": "dl-13",
+   "name": "The Child with a Hoop",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/dl-13.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(25_of_70).jpg",
+   "meaning": {
+    "context": "Rolling a hoop with a stick was a favorite street game for centuries.",
+    "keywordsUp": [
+     "innocence",
+     "beginning"
+    ],
+    "keywordsRev": [
+     "childishness"
+    ],
+    "upright": "Try it fresh.",
+    "reversed": "Take more care."
+   }
+  },
+  {
+   "id": "dl-14",
+   "name": "The Fox with Prey",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/dl-14.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(27_of_70).jpg",
+   "meaning": {
+    "context": "The fox rests in its den with a bird it has caught.",
+    "keywordsUp": [
+     "shrewdness",
+     "work"
+    ],
+    "keywordsRev": [
+     "trickery",
+     "mistrust"
+    ],
+    "upright": "Use your wits.",
+    "reversed": "Watch who is hunting."
+   }
+  },
+  {
+   "id": "dl-15",
+   "name": "The Mountain Bear",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/dl-15.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(29_of_70).jpg",
+   "meaning": {
+    "context": "A heavy bear on the rocks, the strongest animal most Europeans knew.",
+    "keywordsUp": [
+     "power",
+     "protector"
+    ],
+    "keywordsRev": [
+     "envy",
+     "bullying"
+    ],
+    "upright": "Strength is with you.",
+    "reversed": "Someone throws weight around."
+   }
+  },
+  {
+   "id": "dl-16",
+   "name": "The Stars over Water",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/dl-16.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(31_of_70).jpg",
+   "meaning": {
+    "context": "Sailors steered by these long before this card was printed.",
+    "keywordsUp": [
+     "hope",
+     "direction"
+    ],
+    "keywordsRev": [
+     "drifting",
+     "doubt"
+    ],
+    "upright": "You can find your bearing.",
+    "reversed": "Recheck your course."
+   }
+  },
+  {
+   "id": "dl-17",
+   "name": "The Wading Stork",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/dl-17.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(33_of_70).jpg",
+   "meaning": {
+    "context": "The queen of hearts watches a stork in the reeds.",
+    "keywordsUp": [
+     "change",
+     "move"
+    ],
+    "keywordsRev": [
+     "stuck",
+     "unsettled"
+    ],
+    "upright": "A change for the better.",
+    "reversed": "The move waits."
+   }
+  },
+  {
+   "id": "dl-18",
+   "name": "The Faithful Dog",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/dl-18.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(35_of_70).jpg",
+   "meaning": {
+    "context": "A dog waits by its kennel, a slipper at its paws.",
+    "keywordsUp": [
+     "loyalty",
+     "friendship"
+    ],
+    "keywordsRev": [
+     "neglect",
+     "false friend"
+    ],
+    "upright": "A friend can be trusted.",
+    "reversed": "Give loyalty some care."
+   }
+  },
+  {
+   "id": "dl-19",
+   "name": "The Watchtower",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/dl-19.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(37_of_70).jpg",
+   "meaning": {
+    "context": "A flag flies above the crag where a lookout could see for miles.",
+    "keywordsUp": [
+     "overview",
+     "authority"
+    ],
+    "keywordsRev": [
+     "loneliness",
+     "pride"
+    ],
+    "upright": "Step back and see it whole.",
+    "reversed": "Don't wall yourself in."
+   }
+  },
+  {
+   "id": "dl-20",
+   "name": "The Fountain Garden",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/dl-20.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(39_of_70).jpg",
+   "meaning": {
+    "context": "Public fountains made gardens the place to meet.",
+    "keywordsUp": [
+     "community",
+     "events"
+    ],
+    "keywordsRev": [
+     "crowding",
+     "gossip"
+    ],
+    "upright": "Go where people gather.",
+    "reversed": "Guard your privacy."
+   }
+  },
+  {
+   "id": "dl-21",
+   "name": "The Cliff",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/dl-21.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(41_of_70).jpg",
+   "meaning": {
+    "context": "A sheer rock face fills the card.",
+    "keywordsUp": [
+     "obstacle",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "way around",
+     "breakthrough"
+    ],
+    "upright": "A real hurdle: plan the climb.",
+    "reversed": "The block gives way."
+   }
+  },
+  {
+   "id": "dl-22",
+   "name": "The Forked Paths",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/dl-22.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(43_of_70).jpg",
+   "meaning": {
+    "context": "A wayside cross marks where the paths divide, a common sight in Catholic country.",
+    "keywordsUp": [
+     "choice",
+     "direction"
+    ],
+    "keywordsRev": [
+     "hesitation",
+     "wrong turn"
+    ],
+    "upright": "Choose and walk.",
+    "reversed": "Pause before committing."
+   }
+  },
+  {
+   "id": "dl-23",
+   "name": "The Mice",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/dl-23.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(45_of_70).jpg",
+   "meaning": {
+    "context": "Mice sharing a stolen loaf show small losses that add up.",
+    "keywordsUp": [
+     "drain",
+     "anxiety"
+    ],
+    "keywordsRev": [
+     "recovery",
+     "find"
+    ],
+    "upright": "Stop the small leaks.",
+    "reversed": "What was lost may turn up."
+   }
+  },
+  {
+   "id": "dl-24",
+   "name": "The Heart in Roses",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/dl-24.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(47_of_70).jpg",
+   "meaning": {
+    "context": "A red heart sits in a ring of roses beneath the jack of hearts.",
+    "keywordsUp": [
+     "love",
+     "warmth"
+    ],
+    "keywordsRev": [
+     "heartache",
+     "coolness"
+    ],
+    "upright": "Lead with the heart.",
+    "reversed": "Be gentle with it."
+   }
+  },
+  {
+   "id": "dl-25",
+   "name": "The Gold Ring",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/dl-25.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(49_of_70).jpg",
+   "meaning": {
+    "context": "The ace of clubs carries a single ornate ring.",
+    "keywordsUp": [
+     "promise",
+     "agreement"
+    ],
+    "keywordsRev": [
+     "broken bond"
+    ],
+    "upright": "A commitment takes shape.",
+    "reversed": "Don't sign yet."
+   }
+  },
+  {
+   "id": "dl-26",
+   "name": "The Locked Book",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 26,
+   "shortLabel": "26",
+   "image": "cards/dl-26.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(51_of_70).jpg",
+   "meaning": {
+    "context": "A clasped volume with a ribbon keeps its contents private.",
+    "keywordsUp": [
+     "knowledge",
+     "secret"
+    ],
+    "keywordsRev": [
+     "revelation",
+     "gaps"
+    ],
+    "upright": "Study before you speak.",
+    "reversed": "The hidden part comes out."
+   }
+  },
+  {
+   "id": "dl-27",
+   "name": "The Sealed Letter",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 27,
+   "shortLabel": "27",
+   "image": "cards/dl-27.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(53_of_70).jpg",
+   "meaning": {
+    "context": "A wax-sealed note waits on a tray, the way post was presented in a proper house.",
+    "keywordsUp": [
+     "message",
+     "document"
+    ],
+    "keywordsRev": [
+     "unread",
+     "delay"
+    ],
+    "upright": "Watch for writing.",
+    "reversed": "Something has not been said."
+   }
+  },
+  {
+   "id": "dl-28",
+   "name": "The Gentleman at the Rail",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 28,
+   "shortLabel": "28",
+   "image": "cards/dl-28.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(55_of_70).jpg",
+   "meaning": {
+    "context": "This card stands for a man asking the question, or the man most involved.",
+    "keywordsUp": [
+     "the asker",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "distance",
+     "pride"
+    ],
+    "upright": "His view, or yours, matters.",
+    "reversed": "He looks away."
+   }
+  },
+  {
+   "id": "dl-29",
+   "name": "The Lady at the Rail",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 29,
+   "shortLabel": "29",
+   "image": "cards/dl-29.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(57_of_70).jpg",
+   "meaning": {
+    "context": "Placed face to face with the gentleman, the two show whether people turn toward each other.",
+    "keywordsUp": [
+     "the asker",
+     "poise"
+    ],
+    "keywordsRev": [
+     "reserve",
+     "doubt"
+    ],
+    "upright": "Her view, or yours, matters.",
+    "reversed": "She holds back."
+   }
+  },
+  {
+   "id": "dl-30",
+   "name": "The Lily",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 30,
+   "shortLabel": "30",
+   "image": "cards/dl-30.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(59_of_70).jpg",
+   "meaning": {
+    "context": "A white lily has long stood for purity, and in these decks for mature calm.",
+    "keywordsUp": [
+     "peace",
+     "maturity"
+    ],
+    "keywordsRev": [
+     "coldness",
+     "discord"
+    ],
+    "upright": "Act with patience.",
+    "reversed": "Calm is wearing thin."
+   }
+  },
+  {
+   "id": "dl-31",
+   "name": "The Rising Sun",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 31,
+   "shortLabel": "31",
+   "image": "cards/dl-31.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(61_of_70).jpg",
+   "meaning": {
+    "context": "The ace of diamonds hangs over dawn behind the hills.",
+    "keywordsUp": [
+     "success",
+     "energy"
+    ],
+    "keywordsRev": [
+     "fatigue",
+     "delay"
+    ],
+    "upright": "A bright outcome.",
+    "reversed": "The dawn comes slower."
+   }
+  },
+  {
+   "id": "dl-32",
+   "name": "The Iron Key",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 32,
+   "shortLabel": "32",
+   "image": "cards/dl-32.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(63_of_70).jpg",
+   "meaning": {
+    "context": "An ornate key on a gold sky, with the eight of diamonds above.",
+    "keywordsUp": [
+     "certainty",
+     "solution"
+    ],
+    "keywordsRev": [
+     "locked out"
+    ],
+    "upright": "The door opens.",
+    "reversed": "You need a different key."
+   }
+  },
+  {
+   "id": "dl-33",
+   "name": "The Leaping Fish",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 33,
+   "shortLabel": "33",
+   "image": "cards/dl-33.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(65_of_70).jpg",
+   "meaning": {
+    "context": "The king of diamonds reigns over fish in a lively sea.",
+    "keywordsUp": [
+     "money",
+     "abundance"
+    ],
+    "keywordsRev": [
+     "loss",
+     "overflow"
+    ],
+    "upright": "Trade and money flow.",
+    "reversed": "Spend with care."
+   }
+  },
+  {
+   "id": "dl-34",
+   "name": "The Beached Anchor",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 34,
+   "shortLabel": "34",
+   "image": "cards/dl-34.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(67_of_70).jpg",
+   "meaning": {
+    "context": "The anchor on the sand shows a ship safely in.",
+    "keywordsUp": [
+     "security",
+     "work"
+    ],
+    "keywordsRev": [
+     "restlessness",
+     "drift"
+    ],
+    "upright": "You've landed somewhere solid.",
+    "reversed": "Holding on is holding you back."
+   }
+  },
+  {
+   "id": "dl-35",
+   "name": "The Cross",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 35,
+   "shortLabel": "35",
+   "image": "cards/dl-35.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(69_of_70).jpg",
+   "meaning": {
+    "context": "A gilded cross closes the deck; readers take it for burdens that matter.",
+    "keywordsUp": [
+     "duty",
+     "trial"
+    ],
+    "keywordsRev": [
+     "relief",
+     "release"
+    ],
+    "upright": "Carry what is truly yours.",
+    "reversed": "The weight lifts."
+   }
+  }
+ ]
+}

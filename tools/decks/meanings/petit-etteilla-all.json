@@ -1,0 +1,548 @@
+[
+ {
+  "id": "pe-01",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (01 of 67).jpg",
+  "suit": "clubs",
+  "name": "The Dark Man",
+  "meaning": {
+   "context": "The card names a dark-haired man and prints Faith among its reversed words. It is numbered 23. Each half of the card prints its own meaning, so the way it lands decides.",
+   "keywordsUp": [
+    "less",
+    "husband"
+   ],
+   "keywordsRev": [
+    "faith",
+    "enmity"
+   ],
+   "upright": "Read it for less and husband.",
+   "reversed": "Turned about, read faith and enmity."
+  }
+ },
+ {
+  "id": "pe-02",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (07 of 67).jpg",
+  "suit": "clubs",
+  "name": "The House",
+  "meaning": {
+   "context": "Maison is the house; the court card of a family was often traced through genealogy. It is numbered 27.",
+   "keywordsUp": [
+    "the future",
+    "pastime"
+   ],
+   "keywordsRev": [
+    "genealogy",
+    "greatness"
+   ],
+   "upright": "Read it for the future and pastime.",
+   "reversed": "Turned about, read genealogy and greatness."
+  }
+ },
+ {
+  "id": "pe-03",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (09 of 67).jpg",
+  "suit": "clubs",
+  "name": "Effects",
+  "meaning": {
+   "context": "Effets means belongings or effects, and its other end speaks of gifts and play. It is numbered 28.",
+   "keywordsUp": [
+    "indiscretion",
+    "gambling"
+   ],
+   "keywordsRev": [
+    "an unusual life",
+    "ingratitude"
+   ],
+   "upright": "Read it for indiscretion and gambling.",
+   "reversed": "Turned about, read an unusual life and ingratitude."
+  }
+ },
+ {
+  "id": "pe-04",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (11 of 67).jpg",
+  "suit": "clubs",
+  "name": "The Fair Maiden",
+  "meaning": {
+   "context": "The two ends name a fair young woman and a dark one. It is numbered 29.",
+   "keywordsUp": [
+    "art",
+    "distance"
+   ],
+   "keywordsRev": [
+    "thief",
+    "ignorance"
+   ],
+   "upright": "Read it for art and distance.",
+   "reversed": "Turned about, read thief and ignorance."
+  }
+ },
+ {
+  "id": "pe-05",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (13 of 67).jpg",
+  "suit": "clubs",
+  "name": "Money",
+  "meaning": {
+   "context": "Argent means both money and silver, the metal of most everyday coin. It is numbered 30. Each half of the card prints its own meaning, so the way it lands decides.",
+   "keywordsUp": [
+    "hatred",
+    "the earth"
+   ],
+   "keywordsRev": [
+    "birth outside marriage",
+    "imagination"
+   ],
+   "upright": "Read it for hatred and the earth.",
+   "reversed": "Turned about, read birth outside marriage and imagination."
+  }
+ },
+ {
+  "id": "pe-06",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (15 of 67).jpg",
+  "suit": "clubs",
+  "name": "Nobility",
+  "meaning": {
+   "context": "The single club does double duty: rank at one end, a purse of money at the other. It is numbered 26.",
+   "keywordsUp": [
+    "grudge",
+    "orphan"
+   ],
+   "keywordsRev": [
+    "bad",
+    "prison"
+   ],
+   "upright": "Read it for grudge and orphan.",
+   "reversed": "Turned about, read bad and prison."
+  }
+ },
+ {
+  "id": "pe-07",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (17 of 67).jpg",
+  "suit": "hearts",
+  "name": "The Fair Man",
+  "meaning": {
+   "context": "The king of hearts holds sceptre and orb, the signs of rule. It is numbered 20.",
+   "keywordsUp": [
+    "remarkable",
+    "a wrestler"
+   ],
+   "keywordsRev": [
+    "abuse",
+    "cloister"
+   ],
+   "upright": "Read it for remarkable and a wrestler.",
+   "reversed": "Turned about, read abuse and cloister."
+  }
+ },
+ {
+  "id": "pe-08",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (19 of 67).jpg",
+  "suit": "hearts",
+  "name": "The Fair Woman",
+  "meaning": {
+   "context": "The queen carries a flower; the margin adds what pairs or trios of queens mean. It is numbered 11.",
+   "keywordsUp": [
+    "inconstancy",
+    "mother-in-law"
+   ],
+   "keywordsRev": [
+    "outrage",
+    "more"
+   ],
+   "upright": "Read it for inconstancy and mother-in-law.",
+   "reversed": "Turned about, read outrage and more."
+  }
+ },
+ {
+  "id": "pe-09",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (21 of 67).jpg",
+  "suit": "hearts",
+  "name": "The Fair Boy",
+  "meaning": {
+   "context": "French court cards call the jack valet, a young attendant. It is numbered 12. Each half of the card prints its own meaning, so the way it lands decides.",
+   "keywordsUp": [
+    "generosity",
+    "children"
+   ],
+   "keywordsRev": [
+    "politics",
+    "superstition"
+   ],
+   "upright": "Read it for generosity and children.",
+   "reversed": "Turned about, read politics and superstition."
+  }
+ },
+ {
+  "id": "pe-10",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (23 of 67).jpg",
+  "suit": "hearts",
+  "name": "The Town",
+  "meaning": {
+   "context": "Ville means town, and the lower end reads Inheritance. It is numbered 13.",
+   "keywordsUp": [
+    "envy",
+    "forced marriage"
+   ],
+   "keywordsRev": [
+    "drunkenness",
+    "sincerity"
+   ],
+   "upright": "Read it for envy and forced marriage.",
+   "reversed": "Turned about, read drunkenness and sincerity."
+  }
+ },
+ {
+  "id": "pe-11",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (25 of 67).jpg",
+  "suit": "hearts",
+  "name": "Victory",
+  "meaning": {
+   "context": "Victory at one end, boredom at the other: the deck likes its opposites. It is numbered 14.",
+   "keywordsUp": [
+    "curiosity",
+    "hindrance"
+   ],
+   "keywordsRev": [
+    "irreligion",
+    "despair"
+   ],
+   "upright": "Read it for curiosity and hindrance.",
+   "reversed": "Turned about, read irreligion and despair."
+  }
+ },
+ {
+  "id": "pe-12",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (27 of 67).jpg",
+  "suit": "hearts",
+  "name": "Success",
+  "meaning": {
+   "context": "Eight hearts carry success, one way, and a sister the other. It is numbered 15.",
+   "keywordsUp": [
+    "success",
+    "sister"
+   ],
+   "keywordsRev": [
+    "peace",
+    "what is owed"
+   ],
+   "upright": "Read it for success and sister.",
+   "reversed": "Turned about, read peace and what is owed."
+  }
+ },
+ {
+  "id": "pe-13",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (29 of 67).jpg",
+  "suit": "hearts",
+  "name": "The Thought",
+  "meaning": {
+   "context": "Pensée is a thought; its other end names money owed. It is numbered 16. Each half of the card prints its own meaning, so the way it lands decides.",
+   "keywordsUp": [
+    "heart",
+    "hypocrisy"
+   ],
+   "keywordsRev": [
+    "peace",
+    "debts"
+   ],
+   "upright": "Read it for heart and hypocrisy.",
+   "reversed": "Turned about, read peace and debts."
+  }
+ },
+ {
+  "id": "pe-14",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (31 of 67).jpg",
+  "suit": "hearts",
+  "name": "The Present",
+  "meaning": {
+   "context": "This card also names the month of March and an extraordinary story.",
+   "keywordsUp": [
+    "March",
+    "a fable"
+   ],
+   "keywordsRev": [
+    "mistrust"
+   ],
+   "upright": "Read it for March and a fable.",
+   "reversed": "Turned about, read mistrust."
+  }
+ },
+ {
+  "id": "pe-15",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (33 of 67).jpg",
+  "suit": "spades",
+  "name": "The Man of Law",
+  "meaning": {
+   "context": "Homme de robe means a man of the gown, a lawyer or scholar. It is numbered 17.",
+   "keywordsUp": [
+    "science",
+    "widower"
+   ],
+   "keywordsRev": [
+    "irreligion",
+    "innocent in chains"
+   ],
+   "upright": "Read it for science and widower.",
+   "reversed": "Turned about, read irreligion and innocent in chains."
+  }
+ },
+ {
+  "id": "pe-16",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (35 of 67).jpg",
+  "suit": "spades",
+  "name": "The Widow",
+  "meaning": {
+   "context": "The queen of spades has stood for widowhood in French card lore for centuries. It is numbered 16.",
+   "keywordsUp": [
+    "life",
+    "avarice"
+   ],
+   "keywordsRev": [
+    "drunkenness",
+    "betrayal"
+   ],
+   "upright": "Read it for life and avarice.",
+   "reversed": "Turned about, read drunkenness and betrayal."
+  }
+ },
+ {
+  "id": "pe-17",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (37 of 67).jpg",
+  "suit": "spades",
+  "name": "The Envoy",
+  "meaning": {
+   "context": "The messenger can be a companion at one end and a spy at the other. It is numbered 19. Each half of the card prints its own meaning, so the way it lands decides.",
+   "keywordsUp": [
+    "company",
+    "spy"
+   ],
+   "keywordsRev": [
+    "politics",
+    "double marriage"
+   ],
+   "upright": "Read it for company and spy.",
+   "reversed": "Turned about, read politics and double marriage."
+  }
+ },
+ {
+  "id": "pe-18",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (39 of 67).jpg",
+  "suit": "spades",
+  "name": "Tears",
+  "meaning": {
+   "context": "Pleurs means weeping; the lower end reads Pearls. It is numbered 20.",
+   "keywordsUp": [
+    "jealousy",
+    "fire"
+   ],
+   "keywordsRev": [
+    "outrage",
+    "humanity"
+   ],
+   "upright": "Read it for jealousy and fire.",
+   "reversed": "Turned about, read outrage and humanity."
+  }
+ },
+ {
+  "id": "pe-19",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (41 of 67).jpg",
+  "suit": "spades",
+  "name": "The Priest",
+  "meaning": {
+   "context": "Saturn was the planet old astrologers blamed for heaviness.",
+   "keywordsUp": [
+    "sorrow",
+    "Saturn"
+   ],
+   "keywordsRev": [
+    "humanity"
+   ],
+   "upright": "Read it for sorrow and Saturn.",
+   "reversed": "Turned about, read humanity."
+  }
+ },
+ {
+  "id": "pe-20",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (43 of 67).jpg",
+  "suit": "spades",
+  "name": "Illness",
+  "meaning": {
+   "context": "One end names sickness and the other a nun. It is numbered 21.",
+   "keywordsUp": [
+    "prudence",
+    "ambition"
+   ],
+   "keywordsRev": [
+    "abuse",
+    "the single life"
+   ],
+   "upright": "Read it for prudence and ambition.",
+   "reversed": "Turned about, read abuse and the single life."
+  }
+ },
+ {
+  "id": "pe-21",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (45 of 67).jpg",
+  "suit": "spades",
+  "name": "Hope",
+  "meaning": {
+   "context": "Hope and friendship share this card. It is numbered 22. Each half of the card prints its own meaning, so the way it lands decides.",
+   "keywordsUp": [
+    "strength",
+    "indecision"
+   ],
+   "keywordsRev": [
+    "time",
+    "a lawsuit"
+   ],
+   "upright": "Read it for strength and indecision.",
+   "reversed": "Turned about, read time and a lawsuit."
+  }
+ },
+ {
+  "id": "pe-22",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (47 of 67).jpg",
+  "suit": "spades",
+  "name": "The Trifle",
+  "meaning": {
+   "context": "Venus, planet and goddess of love, rules this one.",
+   "keywordsUp": [
+    "Venus",
+    "pregnancy"
+   ],
+   "keywordsRev": [
+    "abandonment"
+   ],
+   "upright": "Read it for Venus and pregnancy.",
+   "reversed": "Turned about, read abandonment."
+  }
+ },
+ {
+  "id": "pe-23",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (49 of 67).jpg",
+  "suit": "diamonds",
+  "name": "A Man",
+  "meaning": {
+   "context": "The king of diamonds stands for a man or a father. It is numbered 2.",
+   "keywordsUp": [
+    "fidelity",
+    "father"
+   ],
+   "keywordsRev": [
+    "thief",
+    "gold about you"
+   ],
+   "upright": "Read it for fidelity and father.",
+   "reversed": "Turned about, read thief and gold about you."
+  }
+ },
+ {
+  "id": "pe-24",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (51 of 67).jpg",
+  "suit": "diamonds",
+  "name": "A Woman",
+  "meaning": {
+   "context": "The queen of diamonds stands for a woman or a mother. It is numbered 3.",
+   "keywordsUp": [
+    "air",
+    "mother"
+   ],
+   "keywordsRev": [
+    "an unusual life",
+    "character"
+   ],
+   "upright": "Read it for air and mother.",
+   "reversed": "Turned about, read an unusual life and character."
+  }
+ },
+ {
+  "id": "pe-25",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (53 of 67).jpg",
+  "suit": "diamonds",
+  "name": "The Soldier",
+  "meaning": {
+   "context": "The jack doubles as soldier and household servant. It is numbered 4. Each half of the card prints its own meaning, so the way it lands decides.",
+   "keywordsUp": [
+    "pride",
+    "a relative"
+   ],
+   "keywordsRev": [
+    "genealogy",
+    "we are expected"
+   ],
+   "upright": "Read it for pride and a relative.",
+   "reversed": "Turned about, read genealogy and we are expected."
+  }
+ },
+ {
+  "id": "pe-26",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (57 of 67).jpg",
+  "suit": "diamonds",
+  "name": "The Enterprise",
+  "meaning": {
+   "context": "An undertaking, with lateness at the other end. It is numbered 7.",
+   "keywordsUp": [
+    "advantage",
+    "delay"
+   ],
+   "keywordsRev": [
+    "parting",
+    "chastity"
+   ],
+   "upright": "Read it for advantage and delay.",
+   "reversed": "Turned about, read parting and chastity."
+  }
+ },
+ {
+  "id": "pe-27",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (59 of 67).jpg",
+  "suit": "diamonds",
+  "name": "Sorrow",
+  "meaning": {
+   "context": "Chagrin turns over into idle chatter on this card. It is numbered 8.",
+   "keywordsUp": [
+    "an ending",
+    "riches"
+   ],
+   "keywordsRev": [
+    "faith",
+    "wisdom"
+   ],
+   "upright": "Read it for an ending and riches.",
+   "reversed": "Turned about, read faith and wisdom."
+  }
+ },
+ {
+  "id": "pe-28",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (63 of 67).jpg",
+  "suit": "diamonds",
+  "name": "Letters",
+  "meaning": {
+   "context": "Letters at one end, a short note at the other. It is numbered 5.",
+   "keywordsUp": [
+    "solitude",
+    "father-in-law"
+   ],
+   "keywordsRev": [
+    "bad",
+    "urgent need"
+   ],
+   "upright": "Read it for solitude and father-in-law.",
+   "reversed": "Turned about, read bad and urgent need."
+  }
+ },
+ {
+  "id": "pe-29",
+  "title": "File:Jeu de cartomancie dit \"Petit Etteilla\" - jeu divinatoire - jeu de cartes, estampe - btv1b105101445 (65 of 67).jpg",
+  "suit": "key",
+  "name": "Etteilla, the Asker",
+  "meaning": {
+   "context": "Etteilla was the pen name of Jean-Baptiste Alliette, who published how to tell fortunes with cards in 1770. Each half of the card prints its own meaning, so the way it lands decides.",
+   "keywordsUp": [
+    "the asker"
+   ],
+   "keywordsRev": [
+    "the question"
+   ],
+   "upright": "Read it for the asker.",
+   "reversed": "Turned about, read the question."
+  }
+ }
+]

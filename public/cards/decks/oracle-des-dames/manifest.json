@@ -1,0 +1,1890 @@
+{
+ "schemaVersion": 1,
+ "id": "oracle-des-dames",
+ "name": "The Ladies’ Grand Oracle",
+ "subtitle": "France · 1867 · 78 cards",
+ "creator": "Mlle Lemarchand",
+ "description": "A full 78-card French fortune tarot in crisp black and white.",
+ "cardCount": 78,
+ "dimensionsMm": {
+  "width": 57,
+  "height": 117,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1f1f22",
+ "artworkLicense": "Public domain historical cards; scans via Wikimedia Commons.",
+ "credit": "Récréations de la cartomancie, Mlle Lemarchand, 1867, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Mlle Lemarchand · 1867",
+  "history": [
+   "Mlle Lemarchand printed these cards in 1867 in a book on the pastimes of card reading.",
+   "The pictures rework the Etteilla tradition, starting with Chaos and the days of creation before moving through virtues and fortunes to four full suits. When used for divination, it reads as a complete tarot."
+  ]
+ },
+ "cards": [
+  {
+   "id": "od-01",
+   "name": "Chaos",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/od-01.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_01_Le_Chaos.jpg",
+   "meaning": {
+    "context": "Rings around a dark core picture the world before it was sorted out, which is where this pack begins.",
+    "keywordsUp": [
+     "potential",
+     "the asker"
+    ],
+    "keywordsRev": [
+     "muddle"
+    ],
+    "upright": "Start from what you actually have.",
+    "reversed": "Sort one thing before the rest."
+   }
+  },
+  {
+   "id": "od-02",
+   "name": "Light",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/od-02.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_02_La_Lumi%C3%A8re.jpg",
+   "meaning": {
+    "context": "A sun with a human face: in Genesis light is the first thing called into being.",
+    "keywordsUp": [
+     "clarity",
+     "truth"
+    ],
+    "keywordsRev": [
+     "glare",
+     "pride"
+    ],
+    "upright": "The matter becomes clear.",
+    "reversed": "You may be dazzled."
+   }
+  },
+  {
+   "id": "od-03",
+   "name": "The Waters and Plants",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/od-03.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_03_Les_Plantes.jpg",
+   "meaning": {
+    "context": "A moon looks down on water plants; old readers tied the moon to tides and growth.",
+    "keywordsUp": [
+     "growth",
+     "talk"
+    ],
+    "keywordsRev": [
+     "stagnation"
+    ],
+    "upright": "Let it grow.",
+    "reversed": "Stir what has gone still."
+   }
+  },
+  {
+   "id": "od-04",
+   "name": "The Sky",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/od-04.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_04_Le_Ciel.jpg",
+   "meaning": {
+    "context": "Nested circles show the heavens as spheres, the model astronomers used for well over a thousand years.",
+    "keywordsUp": [
+     "order",
+     "scope"
+    ],
+    "keywordsRev": [
+     "confinement"
+    ],
+    "upright": "See the larger pattern.",
+    "reversed": "You are circling."
+   }
+  },
+  {
+   "id": "od-05",
+   "name": "Humanity and the Beasts",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/od-05.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_05_L%27Homme_et_les_Quadrup%C3%A8des.jpg",
+   "meaning": {
+    "context": "A man stands in a serpent biting its tail, an old emblem of eternity called the ouroboros.",
+    "keywordsUp": [
+     "voyage",
+     "earth"
+    ],
+    "keywordsRev": [
+     "restlessness"
+    ],
+    "upright": "Move with the cycle.",
+    "reversed": "Break the loop."
+   }
+  },
+  {
+   "id": "od-06",
+   "name": "The Stars",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/od-06.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_06_Les_Astres.jpg",
+   "meaning": {
+    "context": "Ringed circles carry the stars around the center.",
+    "keywordsUp": [
+     "night",
+     "patience"
+    ],
+    "keywordsRev": [
+     "confusion"
+    ],
+    "upright": "Wait for your bearings.",
+    "reversed": "Daylight will help."
+   }
+  },
+  {
+   "id": "od-07",
+   "name": "Birds and Fish",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/od-07.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_07_Les_Oiseaux_et_les_Poissons.jpg",
+   "meaning": {
+    "context": "Air and water creatures share the scene, two of the four old elements.",
+    "keywordsUp": [
+     "support",
+     "abundance"
+    ],
+    "keywordsRev": [
+     "scattered aid"
+    ],
+    "upright": "Help comes from several sides.",
+    "reversed": "Gather your supporters."
+   }
+  },
+  {
+   "id": "od-08",
+   "name": "Eve",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/od-08.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_08_Repos.jpg",
+   "meaning": {
+    "context": "She stands by the tree with the serpent, the moment of choosing to know.",
+    "keywordsUp": [
+     "curiosity",
+     "choice"
+    ],
+    "keywordsRev": [
+     "temptation"
+    ],
+    "upright": "Ask the honest question.",
+    "reversed": "Think past the first bite."
+   }
+  },
+  {
+   "id": "od-09",
+   "name": "Justice",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/od-09.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_09_La_Justice.jpg",
+   "meaning": {
+    "context": "Scales weigh the case and the sword carries out the ruling.",
+    "keywordsUp": [
+     "fairness",
+     "law"
+    ],
+    "keywordsRev": [
+     "bias"
+    ],
+    "upright": "Deal evenly.",
+    "reversed": "Something is tilted."
+   }
+  },
+  {
+   "id": "od-10",
+   "name": "Temperance",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/od-10.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_10_La_Temp%C3%A9rance.jpg",
+   "meaning": {
+    "context": "Her name means mixing in due measure, one of the four cardinal virtues.",
+    "keywordsUp": [
+     "moderation",
+     "balance"
+    ],
+    "keywordsRev": [
+     "excess"
+    ],
+    "upright": "Blend and pace yourself.",
+    "reversed": "Too much of one thing."
+   }
+  },
+  {
+   "id": "od-11",
+   "name": "Strength",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/od-11.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_11_La_Force.jpg",
+   "meaning": {
+    "context": "A woman sits at ease with a lion at her feet: strength here is composure.",
+    "keywordsUp": [
+     "courage",
+     "self-command"
+    ],
+    "keywordsRev": [
+     "abuse of force"
+    ],
+    "upright": "Calm handles it.",
+    "reversed": "Force is backfiring."
+   }
+  },
+  {
+   "id": "od-12",
+   "name": "Prudence",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/od-12.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_12_La_Prudence.jpg",
+   "meaning": {
+    "context": "She checks a mirror, the classic sign of knowing yourself before acting.",
+    "keywordsUp": [
+     "foresight",
+     "care"
+    ],
+    "keywordsRev": [
+     "timidity"
+    ],
+    "upright": "Look first.",
+    "reversed": "Caution has become stalling."
+   }
+  },
+  {
+   "id": "od-13",
+   "name": "Marriage",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/od-13.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_13_Le_Grand_Pr%C3%AAtre.jpg",
+   "meaning": {
+    "context": "A priest joins two hands under an arcade.",
+    "keywordsUp": [
+     "union",
+     "alliance"
+    ],
+    "keywordsRev": [
+     "mismatch"
+    ],
+    "upright": "Join forces.",
+    "reversed": "Talk terms again."
+   }
+  },
+  {
+   "id": "od-14",
+   "name": "The Devil",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/od-14.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_14_Le_Diable.jpg",
+   "meaning": {
+    "context": "A horned, winged figure crouches on a rock, borrowed from medieval woodcut demons.",
+    "keywordsUp": [
+     "compulsion",
+     "force"
+    ],
+    "keywordsRev": [
+     "release"
+    ],
+    "upright": "Name what has a grip on you.",
+    "reversed": "You can slip the hold."
+   }
+  },
+  {
+   "id": "od-15",
+   "name": "The Magician",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/od-15.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_15_Le_Magicien.jpg",
+   "meaning": {
+    "context": "He works at a table covered in signs, a scholar of secrets more than a street conjurer.",
+    "keywordsUp": [
+     "skill",
+     "initiative"
+    ],
+    "keywordsRev": [
+     "trickery"
+    ],
+    "upright": "Use what you know.",
+    "reversed": "Check the sleeves."
+   }
+  },
+  {
+   "id": "od-16",
+   "name": "The Judgment",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/od-16.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_16_Le_Jugement_Dernier.jpg",
+   "meaning": {
+    "context": "An angel blows the trumpet and people rise, from Christian pictures of the Last Day.",
+    "keywordsUp": [
+     "call",
+     "verdict"
+    ],
+    "keywordsRev": [
+     "doubt",
+     "delay"
+    ],
+    "upright": "Answer the call.",
+    "reversed": "You are not ready to decide."
+   }
+  },
+  {
+   "id": "od-17",
+   "name": "Death",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/od-17.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_17_La_Mort.jpg",
+   "meaning": {
+    "context": "The dancing skeleton comes from the late medieval Dance of Death, where everyone joins in.",
+    "keywordsUp": [
+     "ending",
+     "change"
+    ],
+    "keywordsRev": [
+     "stalling"
+    ],
+    "upright": "Clear the way for the new.",
+    "reversed": "Holding on prolongs it."
+   }
+  },
+  {
+   "id": "od-18",
+   "name": "The Friar",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/od-18.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_18_Le_Capucin.jpg",
+   "meaning": {
+    "context": "A hooded religious walks with staff and dog past a church.",
+    "keywordsUp": [
+     "solitude",
+     "counsel"
+    ],
+    "keywordsRev": [
+     "hypocrisy"
+    ],
+    "upright": "Step aside and think.",
+    "reversed": "Someone preaches more than they practice."
+   }
+  },
+  {
+   "id": "od-19",
+   "name": "The Struck Temple",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/od-19.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_19_Le_Temple_foudroy%C3%A9.jpg",
+   "meaning": {
+    "context": "Fire falls on a fortress and its tower breaks, the card usually called the Tower.",
+    "keywordsUp": [
+     "upheaval",
+     "truth"
+    ],
+    "keywordsRev": [
+     "near miss"
+    ],
+    "upright": "What was shaky comes down.",
+    "reversed": "Repair while you can."
+   }
+  },
+  {
+   "id": "od-20",
+   "name": "The Wheel",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/od-20.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_20_La_Roue_de_Fortune.jpg",
+   "meaning": {
+    "context": "Fortune stands blindfolded on her wheel, a figure Romans and medieval artists both loved.",
+    "keywordsUp": [
+     "turn of luck",
+     "chance"
+    ],
+    "keywordsRev": [
+     "setback"
+    ],
+    "upright": "Ride the turn.",
+    "reversed": "It will come round again."
+   }
+  },
+  {
+   "id": "od-21",
+   "name": "The Chariot",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/od-21.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_21_Le_Despote.jpg",
+   "meaning": {
+    "context": "The driver holds two horses at once, the old picture of ruling two impulses.",
+    "keywordsUp": [
+     "drive",
+     "victory"
+    ],
+    "keywordsRev": [
+     "runaway"
+    ],
+    "upright": "Take the reins.",
+    "reversed": "Slow before you overturn."
+   }
+  },
+  {
+   "id": "od-22",
+   "name": "King of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 14,
+   "shortLabel": "22",
+   "image": "cards/od-22.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_22_Le_Roi_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "The king of sceptres is drawn with the suit’s sceptre against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "country gentleman"
+    ],
+    "keywordsRev": [
+     "meddling advice"
+    ],
+    "upright": "Country gentleman: honest advice.",
+    "reversed": "Meddling advice."
+   }
+  },
+  {
+   "id": "od-23",
+   "name": "Queen of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 13,
+   "shortLabel": "23",
+   "image": "cards/od-23.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_23_La_Reine_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "The queen of sceptres is drawn with the suit’s sceptre against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "capable country woman"
+    ],
+    "keywordsRev": [
+     "controlling"
+    ],
+    "upright": "Capable country woman: thrift.",
+    "reversed": "Controlling."
+   }
+  },
+  {
+   "id": "od-24",
+   "name": "Knight of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 12,
+   "shortLabel": "24",
+   "image": "cards/od-24.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_24_Le_Chevalier_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "The knight of sceptres is drawn with the suit’s sceptre against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "departure or move"
+    ],
+    "keywordsRev": [
+     "break",
+     "interruption"
+    ],
+    "upright": "Departure or move.",
+    "reversed": "Break, interruption."
+   }
+  },
+  {
+   "id": "od-25",
+   "name": "Page of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 11,
+   "shortLabel": "25",
+   "image": "cards/od-25.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_25_Le_Valet_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "The page of sceptres is drawn with the suit’s sceptre against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "stranger with good news"
+    ],
+    "keywordsRev": [
+     "bad news",
+     "delay"
+    ],
+    "upright": "Stranger with good news.",
+    "reversed": "Bad news, delay."
+   }
+  },
+  {
+   "id": "od-26",
+   "name": "Ten of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 10,
+   "shortLabel": "26",
+   "image": "cards/od-26.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_26_Le_Dix_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds ten sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "treachery watched"
+    ],
+    "keywordsRev": [
+     "obstacles"
+    ],
+    "upright": "Treachery watched.",
+    "reversed": "Obstacles."
+   }
+  },
+  {
+   "id": "od-27",
+   "name": "Nine of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 9,
+   "shortLabel": "27",
+   "image": "cards/od-27.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_27_Le_Neuf_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds nine sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "delay",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "setback"
+    ],
+    "upright": "Delay, endurance.",
+    "reversed": "Setback."
+   }
+  },
+  {
+   "id": "od-28",
+   "name": "Eight of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 8,
+   "shortLabel": "28",
+   "image": "cards/od-28.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_28_Le_Huit_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds eight sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "country outing",
+     "news"
+    ],
+    "keywordsRev": [
+     "quarrel"
+    ],
+    "upright": "Country outing, news.",
+    "reversed": "Quarrel."
+   }
+  },
+  {
+   "id": "od-29",
+   "name": "Seven of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 7,
+   "shortLabel": "29",
+   "image": "cards/od-29.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_29_Le_Sept_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds seven sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "talks",
+     "words"
+    ],
+    "keywordsRev": [
+     "indecision"
+    ],
+    "upright": "Talks, words.",
+    "reversed": "Indecision."
+   }
+  },
+  {
+   "id": "od-30",
+   "name": "Six of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 6,
+   "shortLabel": "30",
+   "image": "cards/od-30.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_30_Le_Six_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds six sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "domestic help",
+     "hopes"
+    ],
+    "keywordsRev": [
+     "waiting"
+    ],
+    "upright": "Domestic help, hopes.",
+    "reversed": "Waiting."
+   }
+  },
+  {
+   "id": "od-31",
+   "name": "Five of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 5,
+   "shortLabel": "31",
+   "image": "cards/od-31.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_31_Le_Cinq_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds five sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "gold",
+     "gain"
+    ],
+    "keywordsRev": [
+     "legal tangle"
+    ],
+    "upright": "Gold, gain.",
+    "reversed": "Legal tangle."
+   }
+  },
+  {
+   "id": "od-32",
+   "name": "Four of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 4,
+   "shortLabel": "32",
+   "image": "cards/od-32.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_32_Le_Quatre_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds four sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "fellowship",
+     "rest"
+    ],
+    "keywordsRev": [
+     "prosperity grows"
+    ],
+    "upright": "Fellowship, rest.",
+    "reversed": "Prosperity grows."
+   }
+  },
+  {
+   "id": "od-33",
+   "name": "Three of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 3,
+   "shortLabel": "33",
+   "image": "cards/od-33.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_33_Le_Trois_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds three sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "enterprise underway"
+    ],
+    "keywordsRev": [
+     "effort eases"
+    ],
+    "upright": "Enterprise underway.",
+    "reversed": "Effort eases."
+   }
+  },
+  {
+   "id": "od-34",
+   "name": "Two of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 2,
+   "shortLabel": "34",
+   "image": "cards/od-34.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_34_Le_Deux_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds two sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "riches with worry"
+    ],
+    "keywordsRev": [
+     "surprise"
+    ],
+    "upright": "Riches with worry.",
+    "reversed": "Surprise."
+   }
+  },
+  {
+   "id": "od-35",
+   "name": "Ace of Sceptres",
+   "arcana": "minor",
+   "suit": "wands",
+   "suitName": "Sceptres",
+   "rank": 1,
+   "shortLabel": "35",
+   "image": "cards/od-35.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_35_L%27As_de_B%C3%A2ton.jpg",
+   "meaning": {
+    "context": "A shield holds one sceptre inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "keywordsUp": [
+     "birth of a venture"
+    ],
+    "keywordsRev": [
+     "false start"
+    ],
+    "upright": "Birth of a venture.",
+    "reversed": "False start."
+   }
+  },
+  {
+   "id": "od-36",
+   "name": "King of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 14,
+   "shortLabel": "36",
+   "image": "cards/od-36.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_36_Le_Roi_de_Coupe.jpg",
+   "meaning": {
+    "context": "The king of cups is drawn with the suit’s cup against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "a fair",
+     "generous man"
+    ],
+    "keywordsRev": [
+     "a man who bends the truth"
+    ],
+    "upright": "A fair, generous man.",
+    "reversed": "A man who bends the truth."
+   }
+  },
+  {
+   "id": "od-37",
+   "name": "Queen of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 13,
+   "shortLabel": "37",
+   "image": "cards/od-37.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_37_La_Reine_de_Coupe.jpg",
+   "meaning": {
+    "context": "The queen of cups is drawn with the suit’s cup against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "a warm",
+     "devoted woman"
+    ],
+    "keywordsRev": [
+     "unsteady affections"
+    ],
+    "upright": "A warm, devoted woman.",
+    "reversed": "Unsteady affections."
+   }
+  },
+  {
+   "id": "od-38",
+   "name": "Knight of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 12,
+   "shortLabel": "38",
+   "image": "cards/od-38.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_38_Le_Chevalier_de_Coupe.jpg",
+   "meaning": {
+    "context": "The knight of cups is drawn with the suit’s cup against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "arrival",
+     "an offer"
+    ],
+    "keywordsRev": [
+     "trickery in the offer"
+    ],
+    "upright": "Arrival, an offer.",
+    "reversed": "Trickery in the offer."
+   }
+  },
+  {
+   "id": "od-39",
+   "name": "Page of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 11,
+   "shortLabel": "39",
+   "image": "cards/od-39.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_39_Le_Valet_de_Coupe.jpg",
+   "meaning": {
+    "context": "The page of cups is drawn with the suit’s cup against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "a studious youth",
+     "a message of feeling"
+    ],
+    "keywordsRev": [
+     "flattery"
+    ],
+    "upright": "A studious youth, a message of feeling.",
+    "reversed": "Flattery."
+   }
+  },
+  {
+   "id": "od-40",
+   "name": "Ten of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 10,
+   "shortLabel": "40",
+   "image": "cards/od-40.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_40_Le_Dix_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds ten cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "the town",
+     "the home circle"
+    ],
+    "keywordsRev": [
+     "indignation"
+    ],
+    "upright": "The town, the home circle.",
+    "reversed": "Indignation."
+   }
+  },
+  {
+   "id": "od-41",
+   "name": "Nine of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 9,
+   "shortLabel": "41",
+   "image": "cards/od-41.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_41_Le_Neuf_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds nine cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "victory",
+     "contentment"
+    ],
+    "keywordsRev": [
+     "sincerity tested"
+    ],
+    "upright": "Victory, contentment.",
+    "reversed": "Sincerity tested."
+   }
+  },
+  {
+   "id": "od-42",
+   "name": "Eight of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 8,
+   "shortLabel": "42",
+   "image": "cards/od-42.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_42_Le_Huit_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds eight cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "a fair young woman",
+     "warmth"
+    ],
+    "keywordsRev": [
+     "joy",
+     "festivity"
+    ],
+    "upright": "A fair young woman, warmth.",
+    "reversed": "Joy, festivity."
+   }
+  },
+  {
+   "id": "od-43",
+   "name": "Seven of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 7,
+   "shortLabel": "43",
+   "image": "cards/od-43.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_43_Le_Sept_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds seven cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "thought",
+     "imagination"
+    ],
+    "keywordsRev": [
+     "a plan"
+    ],
+    "upright": "Thought, imagination.",
+    "reversed": "A plan."
+   }
+  },
+  {
+   "id": "od-44",
+   "name": "Six of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 6,
+   "shortLabel": "44",
+   "image": "cards/od-44.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_44_Le_Six_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds six cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "the past",
+     "memories"
+    ],
+    "keywordsRev": [
+     "what is coming"
+    ],
+    "upright": "The past, memories.",
+    "reversed": "What is coming."
+   }
+  },
+  {
+   "id": "od-45",
+   "name": "Five of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 5,
+   "shortLabel": "45",
+   "image": "cards/od-45.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_45_Le_Cinq_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds five cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "inheritance",
+     "legacy"
+    ],
+    "keywordsRev": [
+     "family news"
+    ],
+    "upright": "Inheritance, legacy.",
+    "reversed": "Family news."
+   }
+  },
+  {
+   "id": "od-46",
+   "name": "Four of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 4,
+   "shortLabel": "46",
+   "image": "cards/od-46.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_46_Le_Quatre_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds four cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "weariness",
+     "boredom"
+    ],
+    "keywordsRev": [
+     "a new acquaintance"
+    ],
+    "upright": "Weariness, boredom.",
+    "reversed": "A new acquaintance."
+   }
+  },
+  {
+   "id": "od-47",
+   "name": "Three of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 3,
+   "shortLabel": "47",
+   "image": "cards/od-47.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_47_Le_Trois_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds three cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "a happy outcome"
+    ],
+    "keywordsRev": [
+     "haste to finish"
+    ],
+    "upright": "A happy outcome.",
+    "reversed": "Haste to finish."
+   }
+  },
+  {
+   "id": "od-48",
+   "name": "Two of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 2,
+   "shortLabel": "48",
+   "image": "cards/od-48.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_48_Le_Deux_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds two cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "love",
+     "attachment"
+    ],
+    "keywordsRev": [
+     "desire",
+     "mismatch"
+    ],
+    "upright": "Love, attachment.",
+    "reversed": "Desire, mismatch."
+   }
+  },
+  {
+   "id": "od-49",
+   "name": "Ace of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 1,
+   "shortLabel": "49",
+   "image": "cards/od-49.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_49_L%27As_de_Coupe.jpg",
+   "meaning": {
+    "context": "A shield holds one cup inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "keywordsUp": [
+     "the table",
+     "plenty"
+    ],
+    "keywordsRev": [
+     "change"
+    ],
+    "upright": "The table, plenty.",
+    "reversed": "Change."
+   }
+  },
+  {
+   "id": "od-50",
+   "name": "King of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 14,
+   "shortLabel": "50",
+   "image": "cards/od-50.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_50_Le_Roi_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "The king of swords is drawn with the suit’s sword against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "a man of law and judgment"
+    ],
+    "keywordsRev": [
+     "harsh or unfair"
+    ],
+    "upright": "A man of law and judgment.",
+    "reversed": "Harsh or unfair."
+   }
+  },
+  {
+   "id": "od-51",
+   "name": "Queen of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 13,
+   "shortLabel": "51",
+   "image": "cards/od-51.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_51_La_Reine_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "The queen of swords is drawn with the suit’s sword against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "widowhood or a woman alone"
+    ],
+    "keywordsRev": [
+     "sharp tongue"
+    ],
+    "upright": "Widowhood or a woman alone.",
+    "reversed": "Sharp tongue."
+   }
+  },
+  {
+   "id": "od-52",
+   "name": "Knight of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 12,
+   "shortLabel": "52",
+   "image": "cards/od-52.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_52_Le_Chevalier_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "The knight of swords is drawn with the suit’s sword against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "soldier"
+    ],
+    "keywordsRev": [
+     "clumsiness",
+     "boasting"
+    ],
+    "upright": "Soldier: action, conflict.",
+    "reversed": "Clumsiness, boasting."
+   }
+  },
+  {
+   "id": "od-53",
+   "name": "Page of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 11,
+   "shortLabel": "53",
+   "image": "cards/od-53.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_53_Le_Valet_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "The page of swords is drawn with the suit’s sword against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "a watcher",
+     "news gathered"
+    ],
+    "keywordsRev": [
+     "spying",
+     "surprise"
+    ],
+    "upright": "A watcher, news gathered.",
+    "reversed": "Spying, surprise."
+   }
+  },
+  {
+   "id": "od-54",
+   "name": "Ten of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 10,
+   "shortLabel": "54",
+   "image": "cards/od-54.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_54_Le_Dix_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds ten swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "tears",
+     "sorrow"
+    ],
+    "keywordsRev": [
+     "passing relief"
+    ],
+    "upright": "Tears, sorrow.",
+    "reversed": "Passing relief."
+   }
+  },
+  {
+   "id": "od-55",
+   "name": "Nine of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 9,
+   "shortLabel": "55",
+   "image": "cards/od-55.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_55_Le_Neuf_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds nine swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "a religious person",
+     "solitude"
+    ],
+    "keywordsRev": [
+     "rightful mistrust"
+    ],
+    "upright": "A religious person, solitude.",
+    "reversed": "Rightful mistrust."
+   }
+  },
+  {
+   "id": "od-56",
+   "name": "Eight of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 8,
+   "shortLabel": "56",
+   "image": "cards/od-56.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_56_Le_Huit_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds eight swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "illness",
+     "criticism"
+    ],
+    "keywordsRev": [
+     "past trouble"
+    ],
+    "upright": "Illness, criticism.",
+    "reversed": "Past trouble."
+   }
+  },
+  {
+   "id": "od-57",
+   "name": "Seven of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 7,
+   "shortLabel": "57",
+   "image": "cards/od-57.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_57_Le_Sept_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds seven swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "hope"
+    ],
+    "keywordsRev": [
+     "wise advice"
+    ],
+    "upright": "Hope.",
+    "reversed": "Wise advice."
+   }
+  },
+  {
+   "id": "od-58",
+   "name": "Six of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 6,
+   "shortLabel": "58",
+   "image": "cards/od-58.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_58_Le_Six_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds six swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "a route",
+     "an errand"
+    ],
+    "keywordsRev": [
+     "a declaration"
+    ],
+    "upright": "A route, an errand.",
+    "reversed": "A declaration."
+   }
+  },
+  {
+   "id": "od-59",
+   "name": "Five of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 5,
+   "shortLabel": "59",
+   "image": "cards/od-59.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_59_Le_Cinq_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds five swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "loss",
+     "mourning"
+    ],
+    "keywordsRev": [
+     "regret"
+    ],
+    "upright": "Loss, mourning.",
+    "reversed": "Regret."
+   }
+  },
+  {
+   "id": "od-60",
+   "name": "Four of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 4,
+   "shortLabel": "60",
+   "image": "cards/od-60.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_60_Le_Quatre_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds four swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "retreat",
+     "solitude"
+    ],
+    "keywordsRev": [
+     "careful economy"
+    ],
+    "upright": "Retreat, solitude.",
+    "reversed": "Careful economy."
+   }
+  },
+  {
+   "id": "od-61",
+   "name": "Three of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 3,
+   "shortLabel": "61",
+   "image": "cards/od-61.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_61_Le_Trois_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds three swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "separation"
+    ],
+    "keywordsRev": [
+     "confusion"
+    ],
+    "upright": "Separation.",
+    "reversed": "Confusion."
+   }
+  },
+  {
+   "id": "od-62",
+   "name": "Two of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 2,
+   "shortLabel": "62",
+   "image": "cards/od-62.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_62_Le_Deux_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds two swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "friendship",
+     "truce"
+    ],
+    "keywordsRev": [
+     "false friends"
+    ],
+    "upright": "Friendship, truce.",
+    "reversed": "False friends."
+   }
+  },
+  {
+   "id": "od-63",
+   "name": "Ace of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 1,
+   "shortLabel": "63",
+   "image": "cards/od-63.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_63_L%27As_d%27%C3%89p%C3%A9e.jpg",
+   "meaning": {
+    "context": "A shield holds one sword inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "keywordsUp": [
+     "extreme force",
+     "great love or hate"
+    ],
+    "keywordsRev": [
+     "growth"
+    ],
+    "upright": "Extreme force, great love or hate.",
+    "reversed": "Growth."
+   }
+  },
+  {
+   "id": "od-64",
+   "name": "King of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 14,
+   "shortLabel": "64",
+   "image": "cards/od-64.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_64_Le_Roi_de_Denier.jpg",
+   "meaning": {
+    "context": "The king of coins is drawn with the suit’s coin against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "a dark",
+     "practical man of means"
+    ],
+    "keywordsRev": [
+     "greed"
+    ],
+    "upright": "A dark, practical man of means.",
+    "reversed": "Greed."
+   }
+  },
+  {
+   "id": "od-65",
+   "name": "Queen of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 13,
+   "shortLabel": "65",
+   "image": "cards/od-65.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_65_La_Dame_de_Denier.jpg",
+   "meaning": {
+    "context": "The queen of coins is drawn with the suit’s coin against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "a generous woman of means"
+    ],
+    "keywordsRev": [
+     "suspicion"
+    ],
+    "upright": "A generous woman of means.",
+    "reversed": "Suspicion."
+   }
+  },
+  {
+   "id": "od-66",
+   "name": "Knight of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 12,
+   "shortLabel": "66",
+   "image": "cards/od-66.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_66_Le_Chevalier_de_Denier.jpg",
+   "meaning": {
+    "context": "The knight of coins is drawn with the suit’s coin against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "useful work",
+     "profit"
+    ],
+    "keywordsRev": [
+     "idleness"
+    ],
+    "upright": "Useful work, profit.",
+    "reversed": "Idleness."
+   }
+  },
+  {
+   "id": "od-67",
+   "name": "Page of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 11,
+   "shortLabel": "67",
+   "image": "cards/od-67.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_67_Le_Valet_de_Denier.jpg",
+   "meaning": {
+    "context": "The page of coins is drawn with the suit’s coin against a dark ground. Court cards often stand for a particular person.",
+    "keywordsUp": [
+     "student"
+    ],
+    "keywordsRev": [
+     "waste"
+    ],
+    "upright": "Student: care with money.",
+    "reversed": "Waste."
+   }
+  },
+  {
+   "id": "od-68",
+   "name": "Ten of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 10,
+   "shortLabel": "68",
+   "image": "cards/od-68.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_68_Le_Dix_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds ten coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "the house"
+    ],
+    "keywordsRev": [
+     "gamble"
+    ],
+    "upright": "The house.",
+    "reversed": "Gamble."
+   }
+  },
+  {
+   "id": "od-69",
+   "name": "Nine of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 9,
+   "shortLabel": "69",
+   "image": "cards/od-69.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_69_Le_Neuf_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds nine coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "effect",
+     "result"
+    ],
+    "keywordsRev": [
+     "deception"
+    ],
+    "upright": "Effect, result.",
+    "reversed": "Deception."
+   }
+  },
+  {
+   "id": "od-70",
+   "name": "Eight of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 8,
+   "shortLabel": "70",
+   "image": "cards/od-70.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_70_Le_Huit_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds eight coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "a dark young woman",
+     "modesty"
+    ],
+    "keywordsRev": [
+     "greed"
+    ],
+    "upright": "A dark young woman, modesty.",
+    "reversed": "Greed."
+   }
+  },
+  {
+   "id": "od-71",
+   "name": "Seven of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 7,
+   "shortLabel": "71",
+   "image": "cards/od-71.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_71_Le_Sept_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds seven coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "money in hand"
+    ],
+    "keywordsRev": [
+     "unease about money"
+    ],
+    "upright": "Money in hand.",
+    "reversed": "Unease about money."
+   }
+  },
+  {
+   "id": "od-72",
+   "name": "Six of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 6,
+   "shortLabel": "72",
+   "image": "cards/od-72.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_72_Le_Six_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds six coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "the present moment"
+    ],
+    "keywordsRev": [
+     "ambition"
+    ],
+    "upright": "The present moment.",
+    "reversed": "Ambition."
+   }
+  },
+  {
+   "id": "od-73",
+   "name": "Five of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 5,
+   "shortLabel": "73",
+   "image": "cards/od-73.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_73_Le_Cinq_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds five coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "a lover"
+    ],
+    "keywordsRev": [
+     "disorder in love"
+    ],
+    "upright": "A lover.",
+    "reversed": "Disorder in love."
+   }
+  },
+  {
+   "id": "od-74",
+   "name": "Four of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 4,
+   "shortLabel": "74",
+   "image": "cards/od-74.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_74_Le_Quatre_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds four coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "a gift",
+     "social standing"
+    ],
+    "keywordsRev": [
+     "holding tight"
+    ],
+    "upright": "A gift, social standing.",
+    "reversed": "Holding tight."
+   }
+  },
+  {
+   "id": "od-75",
+   "name": "Three of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 3,
+   "shortLabel": "75",
+   "image": "cards/od-75.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_75_Le_Trois_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds three coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "nobility",
+     "importance"
+    ],
+    "keywordsRev": [
+     "small-mindedness"
+    ],
+    "upright": "Nobility, importance.",
+    "reversed": "Small-mindedness."
+   }
+  },
+  {
+   "id": "od-76",
+   "name": "Two of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 2,
+   "shortLabel": "76",
+   "image": "cards/od-76.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_76_Le_Deux_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds two coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "difficulty",
+     "confusion"
+    ],
+    "keywordsRev": [
+     "a note",
+     "a letter"
+    ],
+    "upright": "Difficulty, confusion.",
+    "reversed": "A note, a letter."
+   }
+  },
+  {
+   "id": "od-77",
+   "name": "Ace of Coins",
+   "arcana": "minor",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 1,
+   "shortLabel": "77",
+   "image": "cards/od-77.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_77_L%27As_de_Denier.jpg",
+   "meaning": {
+    "context": "A shield holds one coin inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "keywordsUp": [
+     "perfect contentment"
+    ],
+    "keywordsRev": [
+     "a purse of gold"
+    ],
+    "upright": "Perfect contentment.",
+    "reversed": "A purse of gold."
+   }
+  },
+  {
+   "id": "od-78",
+   "name": "Folly",
+   "arcana": "major",
+   "suit": "major",
+   "suitName": "Major Arcana",
+   "rank": 0,
+   "shortLabel": "78",
+   "image": "cards/od-78.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_78_Le_Fou.jpg",
+   "meaning": {
+    "context": "A figure in a jester’s cap covers his eyes. The court fool could say what nobody else dared.",
+    "keywordsUp": [
+     "folly",
+     "leap"
+    ],
+    "keywordsRev": [
+     "carelessness"
+    ],
+    "upright": "Admit what you don’t know.",
+    "reversed": "Open your eyes before stepping."
+   }
+  }
+ ]
+}

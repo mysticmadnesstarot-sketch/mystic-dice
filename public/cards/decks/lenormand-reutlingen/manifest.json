@@ -1,0 +1,929 @@
+{
+ "schemaVersion": 1,
+ "id": "lenormand-reutlingen",
+ "name": "Reutlingen Lenormand",
+ "subtitle": "Germany · late 1800s · 36 cards",
+ "creator": "Ensslin & Laiblin, Reutlingen",
+ "description": "A German Lenormand with a letter sign above each picture.",
+ "cardCount": 36,
+ "dimensionsMm": {
+  "width": 58,
+  "height": 87,
+  "thickness": 0.5
+ },
+ "edgeColor": "#4f6b45",
+ "artworkLicense": "Public domain historical cards; scans via Wikimedia Commons.",
+ "credit": "Die achten Wahrsagekarten der Mlle Lenormand, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Ensslin & Laiblin · Reutlingen",
+  "history": [
+   "Marie-Anne Lenormand was a famous Paris fortune teller. These cards borrowed her name after her death, as many publishers did.",
+   "This printing from Reutlingen calls itself the genuine article. When used for divination, its 36 plain pictures are read in pairs and rows."
+  ]
+ },
+ "cards": [
+  {
+   "id": "rl-01",
+   "name": "The Sun",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/rl-01.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(01_of_74).jpg",
+   "meaning": {
+    "context": "A smiling sun rises over a town. Almanacs long gave the sun a face.",
+    "keywordsUp": [
+     "joy",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "burnout",
+     "glare"
+    ],
+    "upright": "Things brighten.",
+    "reversed": "Too much heat; find shade."
+   }
+  },
+  {
+   "id": "rl-02",
+   "name": "The Crescent Moon",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/rl-02.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(03_of_74).jpg",
+   "meaning": {
+    "context": "The profile moon is the old printer's way of showing the man in the moon.",
+    "keywordsUp": [
+     "intuition",
+     "reputation"
+    ],
+    "keywordsRev": [
+     "moodiness",
+     "illusion"
+    ],
+    "upright": "Trust your feeling and mind your name.",
+    "reversed": "Don't decide by a passing mood."
+   }
+  },
+  {
+   "id": "rl-03",
+   "name": "The Great House",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/rl-03.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(05_of_74).jpg",
+   "meaning": {
+    "context": "A square town mansion with a gated yard stands for household and standing.",
+    "keywordsUp": [
+     "home",
+     "security"
+    ],
+    "keywordsRev": [
+     "upheaval",
+     "confinement"
+    ],
+    "upright": "Home is your base.",
+    "reversed": "Something at home needs shoring up."
+   }
+  },
+  {
+   "id": "rl-04",
+   "name": "The Key",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/rl-04.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(07_of_74).jpg",
+   "meaning": {
+    "context": "The gilded bow of the key is worked like a jeweler's piece.",
+    "keywordsUp": [
+     "solution",
+     "access"
+    ],
+    "keywordsRev": [
+     "locked",
+     "lost"
+    ],
+    "upright": "The answer opens.",
+    "reversed": "Try another door."
+   }
+  },
+  {
+   "id": "rl-05",
+   "name": "The Great Tree",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/rl-05.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(09_of_74).jpg",
+   "meaning": {
+    "context": "Family trees are called trees for a reason; this card is often read for health and roots.",
+    "keywordsUp": [
+     "health",
+     "roots"
+    ],
+    "keywordsRev": [
+     "fatigue",
+     "stagnation"
+    ],
+    "upright": "Growth is slow and sound.",
+    "reversed": "Tend your strength."
+   }
+  },
+  {
+   "id": "rl-06",
+   "name": "The Funeral Palm",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/rl-06.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(11_of_74).jpg",
+   "meaning": {
+    "context": "A draped bier with a palm frond: the palm stood for victory over death.",
+    "keywordsUp": [
+     "ending",
+     "rest"
+    ],
+    "keywordsRev": [
+     "renewal",
+     "recovery"
+    ],
+    "upright": "A chapter closes.",
+    "reversed": "What seemed finished stirs again."
+   }
+  },
+  {
+   "id": "rl-07",
+   "name": "The Flower Lady",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/rl-07.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(13_of_74).jpg",
+   "meaning": {
+    "context": "A lady in a horned headdress sits above a loose wild bouquet.",
+    "keywordsUp": [
+     "delight",
+     "gift"
+    ],
+    "keywordsRev": [
+     "empty charm",
+     "fading"
+    ],
+    "upright": "A pleasant offer or visit.",
+    "reversed": "The bloom is brief."
+   }
+  },
+  {
+   "id": "rl-08",
+   "name": "The Scythe",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/rl-08.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(15_of_74).jpg",
+   "meaning": {
+    "context": "A scythe lies across cut grain. Mowing was quick work and could not be undone.",
+    "keywordsUp": [
+     "sharp decision",
+     "harvest"
+    ],
+    "keywordsRev": [
+     "hesitation",
+     "accident"
+    ],
+    "upright": "Cut cleanly.",
+    "reversed": "Slow down with sharp things and words."
+   }
+  },
+  {
+   "id": "rl-09",
+   "name": "The Songbirds",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/rl-09.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(17_of_74).jpg",
+   "meaning": {
+    "context": "A crowd of small birds chatters in the branches.",
+    "keywordsUp": [
+     "talk",
+     "small excitement"
+    ],
+    "keywordsRev": [
+     "nerves",
+     "noise"
+    ],
+    "upright": "Conversations matter today.",
+    "reversed": "Too many voices; choose one."
+   }
+  },
+  {
+   "id": "rl-10",
+   "name": "The Bear",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/rl-10.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(19_of_74).jpg",
+   "meaning": {
+    "context": "Bears were powerful, protective and dangerous to cross, all of which readers keep.",
+    "keywordsUp": [
+     "strength",
+     "patron"
+    ],
+    "keywordsRev": [
+     "jealousy",
+     "domination"
+    ],
+    "upright": "A strong ally or your own strength.",
+    "reversed": "Power is leaning too hard."
+   }
+  },
+  {
+   "id": "rl-11",
+   "name": "The Fox",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/rl-11.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(21_of_74).jpg",
+   "meaning": {
+    "context": "The fox eyes a rooster, as in the medieval tales of Reynard the trickster.",
+    "keywordsUp": [
+     "cleverness",
+     "strategy"
+    ],
+    "keywordsRev": [
+     "deceit",
+     "self-interest"
+    ],
+    "upright": "Be shrewd.",
+    "reversed": "Someone is playing a game."
+   }
+  },
+  {
+   "id": "rl-12",
+   "name": "The Children",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/rl-12.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(23_of_74).jpg",
+   "meaning": {
+    "context": "A man in a feathered hat watches over children at play.",
+    "keywordsUp": [
+     "beginnings",
+     "play"
+    ],
+    "keywordsRev": [
+     "immaturity",
+     "carelessness"
+    ],
+    "upright": "Start small and curious.",
+    "reversed": "Grown-up care is needed."
+   }
+  },
+  {
+   "id": "rl-13",
+   "name": "The Serpent",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/rl-13.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(25_of_74).jpg",
+   "meaning": {
+    "context": "A lady in a blue cap sits above a coiled snake.",
+    "keywordsUp": [
+     "wisdom",
+     "detour"
+    ],
+    "keywordsRev": [
+     "betrayal",
+     "envy"
+    ],
+    "upright": "Move carefully; there is a bend ahead.",
+    "reversed": "A hidden rival shows."
+   }
+  },
+  {
+   "id": "rl-14",
+   "name": "The Rider",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/rl-14.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(27_of_74).jpg",
+   "meaning": {
+    "context": "A messenger on a galloping red horse brings word.",
+    "keywordsUp": [
+     "news",
+     "arrival"
+    ],
+    "keywordsRev": [
+     "delay",
+     "bad report"
+    ],
+    "upright": "News is coming fast.",
+    "reversed": "The message stalls."
+   }
+  },
+  {
+   "id": "rl-15",
+   "name": "The Dove Post",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/rl-15.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(29_of_74).jpg",
+   "meaning": {
+    "context": "A white bird carries a sealed letter. Carrier pigeons still flew real messages in the 1800s.",
+    "keywordsUp": [
+     "letter",
+     "invitation"
+    ],
+    "keywordsRev": [
+     "silence",
+     "miswording"
+    ],
+    "upright": "Written word reaches you.",
+    "reversed": "Reread before you send."
+   }
+  },
+  {
+   "id": "rl-16",
+   "name": "The Ship",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/rl-16.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(31_of_74).jpg",
+   "meaning": {
+    "context": "A full-rigged ship meant trade, travel and relatives far away.",
+    "keywordsUp": [
+     "voyage",
+     "commerce"
+    ],
+    "keywordsRev": [
+     "stalled",
+     "homesick"
+    ],
+    "upright": "Set out or look farther.",
+    "reversed": "The wind drops for now."
+   }
+  },
+  {
+   "id": "rl-17",
+   "name": "The Fishes",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/rl-17.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(33_of_74).jpg",
+   "meaning": {
+    "context": "A falconer sits above a shoal. Fish stand for plenty, having so many young.",
+    "keywordsUp": [
+     "money",
+     "flow"
+    ],
+    "keywordsRev": [
+     "loss",
+     "excess"
+    ],
+    "upright": "Resources move your way.",
+    "reversed": "Watch the outflow."
+   }
+  },
+  {
+   "id": "rl-18",
+   "name": "The Lady",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/rl-18.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(35_of_74).jpg",
+   "meaning": {
+    "context": "In this kind of deck the lady stands for the woman asking, or the woman most concerned.",
+    "keywordsUp": [
+     "the asker",
+     "grace"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "self-doubt"
+    ],
+    "upright": "This is yours to shape.",
+    "reversed": "Get honest with yourself."
+   }
+  },
+  {
+   "id": "rl-19",
+   "name": "The Gentleman",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/rl-19.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(37_of_74).jpg",
+   "meaning": {
+    "context": "His red coat and the garden stair mark a man of the house.",
+    "keywordsUp": [
+     "the asker",
+     "initiative"
+    ],
+    "keywordsRev": [
+     "pride",
+     "absence"
+    ],
+    "upright": "A key man, or your own action.",
+    "reversed": "He holds back."
+   }
+  },
+  {
+   "id": "rl-20",
+   "name": "The Garden",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/rl-20.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(39_of_74).jpg",
+   "meaning": {
+    "context": "A public garden was where people went to be seen.",
+    "keywordsUp": [
+     "society",
+     "gathering"
+    ],
+    "keywordsRev": [
+     "gossip",
+     "isolation"
+    ],
+    "upright": "Join the company.",
+    "reversed": "Choose your circle."
+   }
+  },
+  {
+   "id": "rl-21",
+   "name": "The Stork",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/rl-21.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(41_of_74).jpg",
+   "meaning": {
+    "context": "Storks return to the same nests each spring, so they came to mean change and new arrivals.",
+    "keywordsUp": [
+     "change",
+     "arrival"
+    ],
+    "keywordsRev": [
+     "restlessness",
+     "delay"
+    ],
+    "upright": "A welcome change.",
+    "reversed": "Change waits its season."
+   }
+  },
+  {
+   "id": "rl-22",
+   "name": "The Book",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/rl-22.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(43_of_74).jpg",
+   "meaning": {
+    "context": "A clasped red binding keeps its pages shut.",
+    "keywordsUp": [
+     "study",
+     "secret"
+    ],
+    "keywordsRev": [
+     "exposure",
+     "ignorance"
+    ],
+    "upright": "There is more to learn.",
+    "reversed": "A secret slips out."
+   }
+  },
+  {
+   "id": "rl-23",
+   "name": "The Ring",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/rl-23.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(45_of_74).jpg",
+   "meaning": {
+    "context": "A single set ring stands for any promise that binds.",
+    "keywordsUp": [
+     "commitment",
+     "contract"
+    ],
+    "keywordsRev": [
+     "broken word",
+     "cycle"
+    ],
+    "upright": "A bond is offered or renewed.",
+    "reversed": "Question the terms."
+   }
+  },
+  {
+   "id": "rl-24",
+   "name": "The Handshake",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/rl-24.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(47_of_74).jpg",
+   "meaning": {
+    "context": "Clasped hands with lace and blue cuffs seal an agreement.",
+    "keywordsUp": [
+     "union",
+     "trust"
+    ],
+    "keywordsRev": [
+     "disagreement",
+     "distance"
+    ],
+    "upright": "You reach terms.",
+    "reversed": "Trust needs rebuilding."
+   }
+  },
+  {
+   "id": "rl-25",
+   "name": "The Cloud Peak",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/rl-25.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(49_of_74).jpg",
+   "meaning": {
+    "context": "A man with a sword looks over a mountain wrapped in storm cloud.",
+    "keywordsUp": [
+     "challenge",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "blockage",
+     "gloom"
+    ],
+    "upright": "Face the climb.",
+    "reversed": "Wait for the cloud to lift."
+   }
+  },
+  {
+   "id": "rl-26",
+   "name": "The Park Manor",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 26,
+   "shortLabel": "26",
+   "image": "cards/rl-26.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(51_of_74).jpg",
+   "meaning": {
+    "context": "A fountain and great house behind trees: an ornamental park was a sign of settled wealth.",
+    "keywordsUp": [
+     "comfort",
+     "institution"
+    ],
+    "keywordsRev": [
+     "formality",
+     "exclusion"
+    ],
+    "upright": "A larger organization helps.",
+    "reversed": "Appearances hide something."
+   }
+  },
+  {
+   "id": "rl-27",
+   "name": "The Dog",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 27,
+   "shortLabel": "27",
+   "image": "cards/rl-27.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(53_of_74).jpg",
+   "meaning": {
+    "context": "A red dog stands guard by the fence, the old emblem of fidelity.",
+    "keywordsUp": [
+     "loyalty",
+     "friend"
+    ],
+    "keywordsRev": [
+     "doubt",
+     "dependence"
+    ],
+    "upright": "A friend proves true.",
+    "reversed": "Check who is really loyal."
+   }
+  },
+  {
+   "id": "rl-28",
+   "name": "The Anchor",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 28,
+   "shortLabel": "28",
+   "image": "cards/rl-28.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(55_of_74).jpg",
+   "meaning": {
+    "context": "Anchor, rake and basket on the shore picture work safely brought in.",
+    "keywordsUp": [
+     "steadiness",
+     "work"
+    ],
+    "keywordsRev": [
+     "stuck",
+     "instability"
+    ],
+    "upright": "Stay the course.",
+    "reversed": "Haul up and move."
+   }
+  },
+  {
+   "id": "rl-29",
+   "name": "The Rats",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 29,
+   "shortLabel": "29",
+   "image": "cards/rl-29.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(57_of_74).jpg",
+   "meaning": {
+    "context": "Rats at the stores were a real household loss before sealed tins.",
+    "keywordsUp": [
+     "erosion",
+     "worry"
+    ],
+    "keywordsRev": [
+     "recovery",
+     "pests found"
+    ],
+    "upright": "Something is nibbling at you.",
+    "reversed": "You find the leak."
+   }
+  },
+  {
+   "id": "rl-30",
+   "name": "The Whip",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 30,
+   "shortLabel": "30",
+   "image": "cards/rl-30.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(59_of_74).jpg",
+   "meaning": {
+    "context": "A man toasts above a bundle of rods and a lash.",
+    "keywordsUp": [
+     "discipline",
+     "argument"
+    ],
+    "keywordsRev": [
+     "peace",
+     "restraint"
+    ],
+    "upright": "Effort and hard talk.",
+    "reversed": "Lay the quarrel down."
+   }
+  },
+  {
+   "id": "rl-31",
+   "name": "The Crossroads",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 31,
+   "shortLabel": "31",
+   "image": "cards/rl-31.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(61_of_74).jpg",
+   "meaning": {
+    "context": "A signpost and a traveler: parish signs were often all the map a walker had.",
+    "keywordsUp": [
+     "choice",
+     "options"
+    ],
+    "keywordsRev": [
+     "indecision",
+     "lost"
+    ],
+    "upright": "Pick your road.",
+    "reversed": "Ask the way before going farther."
+   }
+  },
+  {
+   "id": "rl-32",
+   "name": "The Castle",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 32,
+   "shortLabel": "32",
+   "image": "cards/rl-32.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(63_of_74).jpg",
+   "meaning": {
+    "context": "A hilltop castle looks down the valley.",
+    "keywordsUp": [
+     "goal",
+     "stronghold"
+    ],
+    "keywordsRev": [
+     "out of reach",
+     "defensiveness"
+    ],
+    "upright": "Aim high and hold firm.",
+    "reversed": "The walls keep help out too."
+   }
+  },
+  {
+   "id": "rl-33",
+   "name": "The Clover",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 33,
+   "shortLabel": "33",
+   "image": "cards/rl-33.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(65_of_74).jpg",
+   "meaning": {
+    "context": "A plain trefoil, Ireland's shamrock and a farmer's good forage.",
+    "keywordsUp": [
+     "small luck",
+     "ease"
+    ],
+    "keywordsRev": [
+     "missed chance"
+    ],
+    "upright": "A lucky little break.",
+    "reversed": "Don't wait on luck."
+   }
+  },
+  {
+   "id": "rl-34",
+   "name": "The Star",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 34,
+   "shortLabel": "34",
+   "image": "cards/rl-34.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(67_of_74).jpg",
+   "meaning": {
+    "context": "A six-pointed star shines below a lady trimming herself with flowers.",
+    "keywordsUp": [
+     "guidance",
+     "wish"
+    ],
+    "keywordsRev": [
+     "false hope",
+     "dimness"
+    ],
+    "upright": "Follow what guides you.",
+    "reversed": "Adjust the wish."
+   }
+  },
+  {
+   "id": "rl-35",
+   "name": "The Tower",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 35,
+   "shortLabel": "35",
+   "image": "cards/rl-35.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(69_of_74).jpg",
+   "meaning": {
+    "context": "Watchtowers along German rivers once collected tolls and watched for trouble.",
+    "keywordsUp": [
+     "authority",
+     "perspective"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "rigidity"
+    ],
+    "upright": "Take the long view.",
+    "reversed": "Come down and talk."
+   }
+  },
+  {
+   "id": "rl-36",
+   "name": "The Cat",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 36,
+   "shortLabel": "36",
+   "image": "cards/rl-36.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(71_of_74).jpg",
+   "meaning": {
+    "context": "The maker's name, Ensslin and Laiblin of Reutlingen, is printed beneath this wary cat.",
+    "keywordsUp": [
+     "independence",
+     "watchfulness"
+    ],
+    "keywordsRev": [
+     "slyness",
+     "scratch"
+    ],
+    "upright": "Keep your own counsel.",
+    "reversed": "Watch for claws."
+   }
+  }
+ ]
+}

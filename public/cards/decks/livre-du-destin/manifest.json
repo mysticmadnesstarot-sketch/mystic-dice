@@ -1,0 +1,828 @@
+{
+ "schemaVersion": 1,
+ "id": "livre-du-destin",
+ "name": "The Book of Fate",
+ "subtitle": "Paris · about 1870 · 32 cards",
+ "creator": "Published by B. P. Grimaud, Paris",
+ "description": "Thirty-two fortune cards with French and English titles.",
+ "cardCount": 32,
+ "dimensionsMm": {
+  "width": 54,
+  "height": 82,
+  "thickness": 0.5
+ },
+ "edgeColor": "#2f4a5c",
+ "artworkLicense": "Public domain historical cards; scans via Wikimedia Commons.",
+ "credit": "Le Livre du destin, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Le Livre du destin · Grimaud, Paris",
+  "history": [
+   "Grimaud, one of the great French card makers, printed this pack with titles in French and English so it could travel.",
+   "Its people, houses and journeys follow the 32-card piquet deck French fortune tellers already knew. When used for divination, it reads like a small novel of daily life."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ld-01",
+   "name": "A Man of Law",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ld-01.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(01_of_88).jpg",
+   "meaning": {
+    "context": "He wears the French advocate's black gown and cap; Justice stands behind him with her scales.",
+    "keywordsUp": [
+     "advice",
+     "fairness"
+    ],
+    "keywordsRev": [
+     "dispute",
+     "delay"
+    ],
+    "upright": "Seek sound advice and deal fairly.",
+    "reversed": "A legal or official matter tangles."
+   }
+  },
+  {
+   "id": "ld-02",
+   "name": "The Chamberlain",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 1,
+   "shortLabel": "2",
+   "image": "cards/ld-02.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(03_of_88).jpg",
+   "meaning": {
+    "context": "A chamberlain ran a royal household, so the English caption means a man at court.",
+    "keywordsUp": [
+     "influence",
+     "connection"
+    ],
+    "keywordsRev": [
+     "intrigue",
+     "favor-seeking"
+    ],
+    "upright": "A well-placed person can open a door.",
+    "reversed": "Office politics are at work."
+   }
+  },
+  {
+   "id": "ld-03",
+   "name": "The Widower",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 1,
+   "shortLabel": "3",
+   "image": "cards/ld-03.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(05_of_88).jpg",
+   "meaning": {
+    "context": "A dark coat and a churchyard path set him apart as a man in mourning.",
+    "keywordsUp": [
+     "reflection",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "loneliness",
+     "new start"
+    ],
+    "upright": "Honor what came before.",
+    "reversed": "He is ready to live again, or you are."
+   }
+  },
+  {
+   "id": "ld-04",
+   "name": "The Man with Brown Hair",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 1,
+   "shortLabel": "4",
+   "image": "cards/ld-04.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(07_of_88).jpg",
+   "meaning": {
+    "context": "Fortune decks named people by coloring so readers could match a card to someone they knew.",
+    "keywordsUp": [
+     "dependable man",
+     "friend"
+    ],
+    "keywordsRev": [
+     "unreliability",
+     "distance"
+    ],
+    "upright": "A steady man figures in this.",
+    "reversed": "Don't count on him just yet."
+   }
+  },
+  {
+   "id": "ld-05",
+   "name": "The Fair Lady",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 2,
+   "shortLabel": "5",
+   "image": "cards/ld-05.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(09_of_88).jpg",
+   "meaning": {
+    "context": "Her great sleeves and wide skirt are the height of fashion around 1830.",
+    "keywordsUp": [
+     "warmth",
+     "kind woman"
+    ],
+    "keywordsRev": [
+     "jealousy",
+     "reserve"
+    ],
+    "upright": "A kind woman is on your side.",
+    "reversed": "Affection is guarded."
+   }
+  },
+  {
+   "id": "ld-06",
+   "name": "Hope",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 2,
+   "shortLabel": "6",
+   "image": "cards/ld-06.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(11_of_88).jpg",
+   "meaning": {
+    "context": "The figure by the sea rests on an anchor, and a ship waits on the horizon.",
+    "keywordsUp": [
+     "hope",
+     "good prospects"
+    ],
+    "keywordsRev": [
+     "doubt",
+     "waiting"
+    ],
+    "upright": "Your ship may well come in.",
+    "reversed": "Keep a second plan."
+   }
+  },
+  {
+   "id": "ld-07",
+   "name": "The Widow Veiled",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 2,
+   "shortLabel": "7",
+   "image": "cards/ld-07.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(13_of_88).jpg",
+   "meaning": {
+    "context": "The long black veil was the mark of deep mourning in France.",
+    "keywordsUp": [
+     "wisdom",
+     "solitude"
+    ],
+    "keywordsRev": [
+     "release",
+     "return"
+    ],
+    "upright": "Let experience speak.",
+    "reversed": "Mourning gives way to company."
+   }
+  },
+  {
+   "id": "ld-08",
+   "name": "The Dark Lady",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 2,
+   "shortLabel": "8",
+   "image": "cards/ld-08.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(15_of_88).jpg",
+   "meaning": {
+    "context": "A plumed bonnet and patterned gown mark a lady of means out walking.",
+    "keywordsUp": [
+     "capable woman",
+     "counsel"
+    ],
+    "keywordsRev": [
+     "rivalry",
+     "pride"
+    ],
+    "upright": "A capable woman can help.",
+    "reversed": "Pride is getting between you."
+   }
+  },
+  {
+   "id": "ld-09",
+   "name": "The Fair Young Man",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 3,
+   "shortLabel": "9",
+   "image": "cards/ld-09.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(17_of_88).jpg",
+   "meaning": {
+    "context": "A walking cane was a gentleman's accessory, carried for style more than need.",
+    "keywordsUp": [
+     "suitor",
+     "fresh energy"
+    ],
+    "keywordsRev": [
+     "fickleness",
+     "vanity"
+    ],
+    "upright": "Someone young and bright enters.",
+    "reversed": "Charm without follow-through."
+   }
+  },
+  {
+   "id": "ld-10",
+   "name": "The Soldier",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 3,
+   "shortLabel": "10",
+   "image": "cards/ld-10.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(19_of_88).jpg",
+   "meaning": {
+    "context": "He carves at a tree in full uniform, the old lover's habit of leaving initials in bark.",
+    "keywordsUp": [
+     "loyalty",
+     "courage"
+    ],
+    "keywordsRev": [
+     "absence",
+     "conflict"
+    ],
+    "upright": "Courage and loyalty serve you.",
+    "reversed": "Distance or quarrel strains things."
+   }
+  },
+  {
+   "id": "ld-11",
+   "name": "The Countryman",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/ld-11.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(21_of_88).jpg",
+   "meaning": {
+    "context": "His loose shirt and flowers mark rural life, which city printers liked to paint as honest and plain.",
+    "keywordsUp": [
+     "honesty",
+     "simple living"
+    ],
+    "keywordsRev": [
+     "bluntness",
+     "naivety"
+    ],
+    "upright": "A straightforward approach works.",
+    "reversed": "Plain speech is turning rough."
+   }
+  },
+  {
+   "id": "ld-12",
+   "name": "The Dark Young Man",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/ld-12.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(23_of_88).jpg",
+   "meaning": {
+    "context": "A frogged military-style coat was worn by students and young men about town.",
+    "keywordsUp": [
+     "ambition",
+     "newcomer"
+    ],
+    "keywordsRev": [
+     "impatience",
+     "rivalry"
+    ],
+    "upright": "A keen newcomer arrives.",
+    "reversed": "Ambition is outrunning sense."
+   }
+  },
+  {
+   "id": "ld-13",
+   "name": "The House",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 4,
+   "shortLabel": "13",
+   "image": "cards/ld-13.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(25_of_88).jpg",
+   "meaning": {
+    "context": "The gate stands open onto a garden, and the English caption simply says The House.",
+    "keywordsUp": [
+     "home",
+     "welcome"
+    ],
+    "keywordsRev": [
+     "closed door",
+     "upheaval"
+    ],
+    "upright": "Home welcomes you.",
+    "reversed": "Domestic matters need mending."
+   }
+  },
+  {
+   "id": "ld-14",
+   "name": "A Business Letter",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 4,
+   "shortLabel": "14",
+   "image": "cards/ld-14.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(27_of_88).jpg",
+   "meaning": {
+    "context": "He points to a sealed paper; an affair letter in French meant business, not romance.",
+    "keywordsUp": [
+     "contract",
+     "news"
+    ],
+    "keywordsRev": [
+     "error",
+     "delay"
+    ],
+    "upright": "Paperwork moves your matter on.",
+    "reversed": "Recheck the document."
+   }
+  },
+  {
+   "id": "ld-15",
+   "name": "Love",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 4,
+   "shortLabel": "15",
+   "image": "cards/ld-15.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(29_of_88).jpg",
+   "meaning": {
+    "context": "A winged Cupid rides a cloud with his bow, the Roman god of desire.",
+    "keywordsUp": [
+     "love",
+     "attraction"
+    ],
+    "keywordsRev": [
+     "infatuation",
+     "coolness"
+    ],
+    "upright": "Love is in play.",
+    "reversed": "Make sure it is more than a spark."
+   }
+  },
+  {
+   "id": "ld-16",
+   "name": "Money",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/ld-16.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(31_of_88).jpg",
+   "meaning": {
+    "context": "An old man bends over his coin chest, the classic picture of the miser.",
+    "keywordsUp": [
+     "wealth",
+     "savings"
+    ],
+    "keywordsRev": [
+     "hoarding",
+     "worry"
+    ],
+    "upright": "Resources are there.",
+    "reversed": "Holding too tight costs you."
+   }
+  },
+  {
+   "id": "ld-17",
+   "name": "Marriage",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 5,
+   "shortLabel": "17",
+   "image": "cards/ld-17.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(33_of_88).jpg",
+   "meaning": {
+    "context": "The cushions set on the floor are kneeling cushions for the ceremony.",
+    "keywordsUp": [
+     "union",
+     "commitment"
+    ],
+    "keywordsRev": [
+     "postponement",
+     "mismatch"
+    ],
+    "upright": "A bond is made formal.",
+    "reversed": "Talk before you promise."
+   }
+  },
+  {
+   "id": "ld-18",
+   "name": "Trap or Treachery",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 5,
+   "shortLabel": "18",
+   "image": "cards/ld-18.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(35_of_88).jpg",
+   "meaning": {
+    "context": "A net is strung beside a flowering bush to catch the birds drawn to it.",
+    "keywordsUp": [
+     "caution",
+     "hidden risk"
+    ],
+    "keywordsRev": [
+     "danger passed"
+    ],
+    "upright": "Something pretty may be bait.",
+    "reversed": "The net has been seen."
+   }
+  },
+  {
+   "id": "ld-19",
+   "name": "Prudence, or Night",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 5,
+   "shortLabel": "19",
+   "image": "cards/ld-19.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(37_of_88).jpg",
+   "meaning": {
+    "context": "An owl watches from a ruin; the bird of Athena came to stand for watchful wisdom.",
+    "keywordsUp": [
+     "caution",
+     "insight"
+    ],
+    "keywordsRev": [
+     "fear",
+     "confusion"
+    ],
+    "upright": "Look before moving.",
+    "reversed": "Daylight is coming."
+   }
+  },
+  {
+   "id": "ld-20",
+   "name": "The Merchant",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 5,
+   "shortLabel": "20",
+   "image": "cards/ld-20.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(39_of_88).jpg",
+   "meaning": {
+    "context": "He works his ledger among bales and boxes, where trade was won on careful books.",
+    "keywordsUp": [
+     "commerce",
+     "profit"
+    ],
+    "keywordsRev": [
+     "overreach",
+     "debt"
+    ],
+    "upright": "Business goes well with care.",
+    "reversed": "Balance the books first."
+   }
+  },
+  {
+   "id": "ld-21",
+   "name": "Success",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 6,
+   "shortLabel": "21",
+   "image": "cards/ld-21.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(41_of_88).jpg",
+   "meaning": {
+    "context": "A trophy of horns, flags and a wreath hangs under a flying figure of Fame.",
+    "keywordsUp": [
+     "success",
+     "renown"
+    ],
+    "keywordsRev": [
+     "setback",
+     "boasting"
+    ],
+    "upright": "The effort pays off.",
+    "reversed": "Not yet; keep at it."
+   }
+  },
+  {
+   "id": "ld-22",
+   "name": "The Journey",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 6,
+   "shortLabel": "22",
+   "image": "cards/ld-22.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(43_of_88).jpg",
+   "meaning": {
+    "context": "A stagecoach is loading; it was how most people covered long distances before trains.",
+    "keywordsUp": [
+     "travel",
+     "change"
+    ],
+    "keywordsRev": [
+     "delay",
+     "homesickness"
+    ],
+    "upright": "A trip or move is near.",
+    "reversed": "Plans shift or stall."
+   }
+  },
+  {
+   "id": "ld-23",
+   "name": "Illness",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 6,
+   "shortLabel": "23",
+   "image": "cards/ld-23.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(45_of_88).jpg",
+   "meaning": {
+    "context": "A canopied bed with a nurse at hand shows sickness tended at home.",
+    "keywordsUp": [
+     "rest",
+     "care"
+    ],
+    "keywordsRev": [
+     "recovery",
+     "relief"
+    ],
+    "upright": "Slow down and tend your health.",
+    "reversed": "Strength is returning."
+   }
+  },
+  {
+   "id": "ld-24",
+   "name": "Gift or Surprise",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 6,
+   "shortLabel": "24",
+   "image": "cards/ld-24.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(47_of_88).jpg",
+   "meaning": {
+    "context": "He carries a basket of flowers to present, the polite offering of a caller.",
+    "keywordsUp": [
+     "surprise",
+     "kindness"
+    ],
+    "keywordsRev": [
+     "disappointment",
+     "bribe"
+    ],
+    "upright": "Something unexpected pleases you.",
+    "reversed": "Look past the wrapping."
+   }
+  },
+  {
+   "id": "ld-25",
+   "name": "The Fair-Haired Girl",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 7,
+   "shortLabel": "25",
+   "image": "cards/ld-25.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(49_of_88).jpg",
+   "meaning": {
+    "context": "She walks among tall hollyhocks, a cottage flower tied to ambition and plenty in flower lore.",
+    "keywordsUp": [
+     "youth",
+     "sweetness"
+    ],
+    "keywordsRev": [
+     "naivety",
+     "shyness"
+    ],
+    "upright": "A young, hopeful presence helps.",
+    "reversed": "Innocence needs protecting."
+   }
+  },
+  {
+   "id": "ld-26",
+   "name": "A Novelty",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 7,
+   "shortLabel": "26",
+   "image": "cards/ld-26.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(51_of_88).jpg",
+   "meaning": {
+    "context": "He raises his hands at what he reads; nouvelle means both new and news.",
+    "keywordsUp": [
+     "news",
+     "discovery"
+    ],
+    "keywordsRev": [
+     "rumor",
+     "shock"
+    ],
+    "upright": "Fresh news changes the picture.",
+    "reversed": "Confirm it before you react."
+   }
+  },
+  {
+   "id": "ld-27",
+   "name": "Melancholy",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 7,
+   "shortLabel": "27",
+   "image": "cards/ld-27.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(53_of_88).jpg",
+   "meaning": {
+    "context": "The weeping willow became the fashionable emblem of mourning in this very period.",
+    "keywordsUp": [
+     "sadness",
+     "trouble"
+    ],
+    "keywordsRev": [
+     "consolation",
+     "lifting"
+    ],
+    "upright": "A low mood asks for company.",
+    "reversed": "Light is getting back in."
+   }
+  },
+  {
+   "id": "ld-28",
+   "name": "The Dark Maiden",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 7,
+   "shortLabel": "28",
+   "image": "cards/ld-28.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(55_of_88).jpg",
+   "meaning": {
+    "context": "A small child trails behind her on the path.",
+    "keywordsUp": [
+     "young woman",
+     "promise"
+    ],
+    "keywordsRev": [
+     "hesitation",
+     "rumor"
+    ],
+    "upright": "A young woman has a part to play.",
+    "reversed": "She is unsure of her next step."
+   }
+  },
+  {
+   "id": "ld-29",
+   "name": "Expecting",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 8,
+   "shortLabel": "29",
+   "image": "cards/ld-29.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(57_of_88).jpg",
+   "meaning": {
+    "context": "The caption says With Child. Readers also take it for any plan that is quietly growing.",
+    "keywordsUp": [
+     "new life",
+     "gestation"
+    ],
+    "keywordsRev": [
+     "delay",
+     "worry"
+    ],
+    "upright": "Something is on the way.",
+    "reversed": "Give it more time."
+   }
+  },
+  {
+   "id": "ld-30",
+   "name": "Gossip",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 8,
+   "shortLabel": "30",
+   "image": "cards/ld-30.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(59_of_88).jpg",
+   "meaning": {
+    "context": "A woman pauses at the porter's lodge; Parisian concierges were famous for knowing everything.",
+    "keywordsUp": [
+     "talk",
+     "rumor"
+    ],
+    "keywordsRev": [
+     "discretion",
+     "truth"
+    ],
+    "upright": "Tongues are wagging.",
+    "reversed": "The talk dies down."
+   }
+  },
+  {
+   "id": "ld-31",
+   "name": "Faithlessness",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 8,
+   "shortLabel": "31",
+   "image": "cards/ld-31.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(61_of_88).jpg",
+   "meaning": {
+    "context": "Butterflies flit from bloom to bloom, the old image of a roving heart.",
+    "keywordsUp": [
+     "inconstancy",
+     "change"
+    ],
+    "keywordsRev": [
+     "constancy regained"
+    ],
+    "upright": "Feelings may wander.",
+    "reversed": "Someone settles and stays."
+   }
+  },
+  {
+   "id": "ld-32",
+   "name": "The Love Letter",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 8,
+   "shortLabel": "32",
+   "image": "cards/ld-32.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Le_Livre_du_destin_-_jeu_divinatoire_-_jeu_de_cartes,_estampe_-_btv1b10543191v_(63_of_88).jpg",
+   "meaning": {
+    "context": "A dog trots home with a note in its mouth, faithful carrier of a billet doux, a sweet note.",
+    "keywordsUp": [
+     "love note",
+     "affection"
+    ],
+    "keywordsRev": [
+     "mixed signals",
+     "silence"
+    ],
+    "upright": "A tender message arrives.",
+    "reversed": "Words left unsent."
+   }
+  }
+ ]
+}

@@ -1,0 +1,685 @@
+[
+ {
+  "id": "rl-01",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (01 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Sun",
+  "meaning": {
+   "context": "A smiling sun rises over a town. Almanacs long gave the sun a face.",
+   "keywordsUp": [
+    "joy",
+    "clarity"
+   ],
+   "keywordsRev": [
+    "burnout",
+    "glare"
+   ],
+   "upright": "Things brighten.",
+   "reversed": "Too much heat; find shade."
+  }
+ },
+ {
+  "id": "rl-02",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (03 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Crescent Moon",
+  "meaning": {
+   "context": "The profile moon is the old printer's way of showing the man in the moon.",
+   "keywordsUp": [
+    "intuition",
+    "reputation"
+   ],
+   "keywordsRev": [
+    "moodiness",
+    "illusion"
+   ],
+   "upright": "Trust your feeling and mind your name.",
+   "reversed": "Don't decide by a passing mood."
+  }
+ },
+ {
+  "id": "rl-03",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (05 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Great House",
+  "meaning": {
+   "context": "A square town mansion with a gated yard stands for household and standing.",
+   "keywordsUp": [
+    "home",
+    "security"
+   ],
+   "keywordsRev": [
+    "upheaval",
+    "confinement"
+   ],
+   "upright": "Home is your base.",
+   "reversed": "Something at home needs shoring up."
+  }
+ },
+ {
+  "id": "rl-04",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (07 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Key",
+  "meaning": {
+   "context": "The gilded bow of the key is worked like a jeweler's piece.",
+   "keywordsUp": [
+    "solution",
+    "access"
+   ],
+   "keywordsRev": [
+    "locked",
+    "lost"
+   ],
+   "upright": "The answer opens.",
+   "reversed": "Try another door."
+  }
+ },
+ {
+  "id": "rl-05",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (09 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Great Tree",
+  "meaning": {
+   "context": "Family trees are called trees for a reason; this card is often read for health and roots.",
+   "keywordsUp": [
+    "health",
+    "roots"
+   ],
+   "keywordsRev": [
+    "fatigue",
+    "stagnation"
+   ],
+   "upright": "Growth is slow and sound.",
+   "reversed": "Tend your strength."
+  }
+ },
+ {
+  "id": "rl-06",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (11 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Funeral Palm",
+  "meaning": {
+   "context": "A draped bier with a palm frond: the palm stood for victory over death.",
+   "keywordsUp": [
+    "ending",
+    "rest"
+   ],
+   "keywordsRev": [
+    "renewal",
+    "recovery"
+   ],
+   "upright": "A chapter closes.",
+   "reversed": "What seemed finished stirs again."
+  }
+ },
+ {
+  "id": "rl-07",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (13 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Flower Lady",
+  "meaning": {
+   "context": "A lady in a horned headdress sits above a loose wild bouquet.",
+   "keywordsUp": [
+    "delight",
+    "gift"
+   ],
+   "keywordsRev": [
+    "empty charm",
+    "fading"
+   ],
+   "upright": "A pleasant offer or visit.",
+   "reversed": "The bloom is brief."
+  }
+ },
+ {
+  "id": "rl-08",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (15 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Scythe",
+  "meaning": {
+   "context": "A scythe lies across cut grain. Mowing was quick work and could not be undone.",
+   "keywordsUp": [
+    "sharp decision",
+    "harvest"
+   ],
+   "keywordsRev": [
+    "hesitation",
+    "accident"
+   ],
+   "upright": "Cut cleanly.",
+   "reversed": "Slow down with sharp things and words."
+  }
+ },
+ {
+  "id": "rl-09",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (17 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Songbirds",
+  "meaning": {
+   "context": "A crowd of small birds chatters in the branches.",
+   "keywordsUp": [
+    "talk",
+    "small excitement"
+   ],
+   "keywordsRev": [
+    "nerves",
+    "noise"
+   ],
+   "upright": "Conversations matter today.",
+   "reversed": "Too many voices; choose one."
+  }
+ },
+ {
+  "id": "rl-10",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (19 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Bear",
+  "meaning": {
+   "context": "Bears were powerful, protective and dangerous to cross, all of which readers keep.",
+   "keywordsUp": [
+    "strength",
+    "patron"
+   ],
+   "keywordsRev": [
+    "jealousy",
+    "domination"
+   ],
+   "upright": "A strong ally or your own strength.",
+   "reversed": "Power is leaning too hard."
+  }
+ },
+ {
+  "id": "rl-11",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (21 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Fox",
+  "meaning": {
+   "context": "The fox eyes a rooster, as in the medieval tales of Reynard the trickster.",
+   "keywordsUp": [
+    "cleverness",
+    "strategy"
+   ],
+   "keywordsRev": [
+    "deceit",
+    "self-interest"
+   ],
+   "upright": "Be shrewd.",
+   "reversed": "Someone is playing a game."
+  }
+ },
+ {
+  "id": "rl-12",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (23 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Children",
+  "meaning": {
+   "context": "A man in a feathered hat watches over children at play.",
+   "keywordsUp": [
+    "beginnings",
+    "play"
+   ],
+   "keywordsRev": [
+    "immaturity",
+    "carelessness"
+   ],
+   "upright": "Start small and curious.",
+   "reversed": "Grown-up care is needed."
+  }
+ },
+ {
+  "id": "rl-13",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (25 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Serpent",
+  "meaning": {
+   "context": "A lady in a blue cap sits above a coiled snake.",
+   "keywordsUp": [
+    "wisdom",
+    "detour"
+   ],
+   "keywordsRev": [
+    "betrayal",
+    "envy"
+   ],
+   "upright": "Move carefully; there is a bend ahead.",
+   "reversed": "A hidden rival shows."
+  }
+ },
+ {
+  "id": "rl-14",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (27 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Rider",
+  "meaning": {
+   "context": "A messenger on a galloping red horse brings word.",
+   "keywordsUp": [
+    "news",
+    "arrival"
+   ],
+   "keywordsRev": [
+    "delay",
+    "bad report"
+   ],
+   "upright": "News is coming fast.",
+   "reversed": "The message stalls."
+  }
+ },
+ {
+  "id": "rl-15",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (29 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Dove Post",
+  "meaning": {
+   "context": "A white bird carries a sealed letter. Carrier pigeons still flew real messages in the 1800s.",
+   "keywordsUp": [
+    "letter",
+    "invitation"
+   ],
+   "keywordsRev": [
+    "silence",
+    "miswording"
+   ],
+   "upright": "Written word reaches you.",
+   "reversed": "Reread before you send."
+  }
+ },
+ {
+  "id": "rl-16",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (31 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Ship",
+  "meaning": {
+   "context": "A full-rigged ship meant trade, travel and relatives far away.",
+   "keywordsUp": [
+    "voyage",
+    "commerce"
+   ],
+   "keywordsRev": [
+    "stalled",
+    "homesick"
+   ],
+   "upright": "Set out or look farther.",
+   "reversed": "The wind drops for now."
+  }
+ },
+ {
+  "id": "rl-17",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (33 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Fishes",
+  "meaning": {
+   "context": "A falconer sits above a shoal. Fish stand for plenty, having so many young.",
+   "keywordsUp": [
+    "money",
+    "flow"
+   ],
+   "keywordsRev": [
+    "loss",
+    "excess"
+   ],
+   "upright": "Resources move your way.",
+   "reversed": "Watch the outflow."
+  }
+ },
+ {
+  "id": "rl-18",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (35 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Lady",
+  "meaning": {
+   "context": "In this kind of deck the lady stands for the woman asking, or the woman most concerned.",
+   "keywordsUp": [
+    "the asker",
+    "grace"
+   ],
+   "keywordsRev": [
+    "vanity",
+    "self-doubt"
+   ],
+   "upright": "This is yours to shape.",
+   "reversed": "Get honest with yourself."
+  }
+ },
+ {
+  "id": "rl-19",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (37 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Gentleman",
+  "meaning": {
+   "context": "His red coat and the garden stair mark a man of the house.",
+   "keywordsUp": [
+    "the asker",
+    "initiative"
+   ],
+   "keywordsRev": [
+    "pride",
+    "absence"
+   ],
+   "upright": "A key man, or your own action.",
+   "reversed": "He holds back."
+  }
+ },
+ {
+  "id": "rl-20",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (39 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Garden",
+  "meaning": {
+   "context": "A public garden was where people went to be seen.",
+   "keywordsUp": [
+    "society",
+    "gathering"
+   ],
+   "keywordsRev": [
+    "gossip",
+    "isolation"
+   ],
+   "upright": "Join the company.",
+   "reversed": "Choose your circle."
+  }
+ },
+ {
+  "id": "rl-21",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (41 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Stork",
+  "meaning": {
+   "context": "Storks return to the same nests each spring, so they came to mean change and new arrivals.",
+   "keywordsUp": [
+    "change",
+    "arrival"
+   ],
+   "keywordsRev": [
+    "restlessness",
+    "delay"
+   ],
+   "upright": "A welcome change.",
+   "reversed": "Change waits its season."
+  }
+ },
+ {
+  "id": "rl-22",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (43 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Book",
+  "meaning": {
+   "context": "A clasped red binding keeps its pages shut.",
+   "keywordsUp": [
+    "study",
+    "secret"
+   ],
+   "keywordsRev": [
+    "exposure",
+    "ignorance"
+   ],
+   "upright": "There is more to learn.",
+   "reversed": "A secret slips out."
+  }
+ },
+ {
+  "id": "rl-23",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (45 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Ring",
+  "meaning": {
+   "context": "A single set ring stands for any promise that binds.",
+   "keywordsUp": [
+    "commitment",
+    "contract"
+   ],
+   "keywordsRev": [
+    "broken word",
+    "cycle"
+   ],
+   "upright": "A bond is offered or renewed.",
+   "reversed": "Question the terms."
+  }
+ },
+ {
+  "id": "rl-24",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (47 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Handshake",
+  "meaning": {
+   "context": "Clasped hands with lace and blue cuffs seal an agreement.",
+   "keywordsUp": [
+    "union",
+    "trust"
+   ],
+   "keywordsRev": [
+    "disagreement",
+    "distance"
+   ],
+   "upright": "You reach terms.",
+   "reversed": "Trust needs rebuilding."
+  }
+ },
+ {
+  "id": "rl-25",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (49 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Cloud Peak",
+  "meaning": {
+   "context": "A man with a sword looks over a mountain wrapped in storm cloud.",
+   "keywordsUp": [
+    "challenge",
+    "resolve"
+   ],
+   "keywordsRev": [
+    "blockage",
+    "gloom"
+   ],
+   "upright": "Face the climb.",
+   "reversed": "Wait for the cloud to lift."
+  }
+ },
+ {
+  "id": "rl-26",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (51 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Park Manor",
+  "meaning": {
+   "context": "A fountain and great house behind trees: an ornamental park was a sign of settled wealth.",
+   "keywordsUp": [
+    "comfort",
+    "institution"
+   ],
+   "keywordsRev": [
+    "formality",
+    "exclusion"
+   ],
+   "upright": "A larger organization helps.",
+   "reversed": "Appearances hide something."
+  }
+ },
+ {
+  "id": "rl-27",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (53 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Dog",
+  "meaning": {
+   "context": "A red dog stands guard by the fence, the old emblem of fidelity.",
+   "keywordsUp": [
+    "loyalty",
+    "friend"
+   ],
+   "keywordsRev": [
+    "doubt",
+    "dependence"
+   ],
+   "upright": "A friend proves true.",
+   "reversed": "Check who is really loyal."
+  }
+ },
+ {
+  "id": "rl-28",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (55 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Anchor",
+  "meaning": {
+   "context": "Anchor, rake and basket on the shore picture work safely brought in.",
+   "keywordsUp": [
+    "steadiness",
+    "work"
+   ],
+   "keywordsRev": [
+    "stuck",
+    "instability"
+   ],
+   "upright": "Stay the course.",
+   "reversed": "Haul up and move."
+  }
+ },
+ {
+  "id": "rl-29",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (57 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Rats",
+  "meaning": {
+   "context": "Rats at the stores were a real household loss before sealed tins.",
+   "keywordsUp": [
+    "erosion",
+    "worry"
+   ],
+   "keywordsRev": [
+    "recovery",
+    "pests found"
+   ],
+   "upright": "Something is nibbling at you.",
+   "reversed": "You find the leak."
+  }
+ },
+ {
+  "id": "rl-30",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (59 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Whip",
+  "meaning": {
+   "context": "A man toasts above a bundle of rods and a lash.",
+   "keywordsUp": [
+    "discipline",
+    "argument"
+   ],
+   "keywordsRev": [
+    "peace",
+    "restraint"
+   ],
+   "upright": "Effort and hard talk.",
+   "reversed": "Lay the quarrel down."
+  }
+ },
+ {
+  "id": "rl-31",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (61 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Crossroads",
+  "meaning": {
+   "context": "A signpost and a traveler: parish signs were often all the map a walker had.",
+   "keywordsUp": [
+    "choice",
+    "options"
+   ],
+   "keywordsRev": [
+    "indecision",
+    "lost"
+   ],
+   "upright": "Pick your road.",
+   "reversed": "Ask the way before going farther."
+  }
+ },
+ {
+  "id": "rl-32",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (63 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Castle",
+  "meaning": {
+   "context": "A hilltop castle looks down the valley.",
+   "keywordsUp": [
+    "goal",
+    "stronghold"
+   ],
+   "keywordsRev": [
+    "out of reach",
+    "defensiveness"
+   ],
+   "upright": "Aim high and hold firm.",
+   "reversed": "The walls keep help out too."
+  }
+ },
+ {
+  "id": "rl-33",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (65 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Clover",
+  "meaning": {
+   "context": "A plain trefoil, Ireland's shamrock and a farmer's good forage.",
+   "keywordsUp": [
+    "small luck",
+    "ease"
+   ],
+   "keywordsRev": [
+    "missed chance"
+   ],
+   "upright": "A lucky little break.",
+   "reversed": "Don't wait on luck."
+  }
+ },
+ {
+  "id": "rl-34",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (67 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Star",
+  "meaning": {
+   "context": "A six-pointed star shines below a lady trimming herself with flowers.",
+   "keywordsUp": [
+    "guidance",
+    "wish"
+   ],
+   "keywordsRev": [
+    "false hope",
+    "dimness"
+   ],
+   "upright": "Follow what guides you.",
+   "reversed": "Adjust the wish."
+  }
+ },
+ {
+  "id": "rl-35",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (69 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Tower",
+  "meaning": {
+   "context": "Watchtowers along German rivers once collected tolls and watched for trouble.",
+   "keywordsUp": [
+    "authority",
+    "perspective"
+   ],
+   "keywordsRev": [
+    "isolation",
+    "rigidity"
+   ],
+   "upright": "Take the long view.",
+   "reversed": "Come down and talk."
+  }
+ },
+ {
+  "id": "rl-36",
+  "title": "File:Die achten Wahrsagekarten des Kartenschlägerin Melle Lenormand in Paris - jeu divinatoire - estampe - Melle Lenormand - btv1b105433047 (71 of 74).jpg",
+  "suit": "lenormand",
+  "name": "The Cat",
+  "meaning": {
+   "context": "The maker's name, Ensslin and Laiblin of Reutlingen, is printed beneath this wary cat.",
+   "keywordsUp": [
+    "independence",
+    "watchfulness"
+   ],
+   "keywordsRev": [
+    "slyness",
+    "scratch"
+   ],
+   "upright": "Keep your own counsel.",
+   "reversed": "Watch for claws."
+  }
+ }
+]

@@ -1,0 +1,917 @@
+{
+ "schemaVersion": 1,
+ "id": "petit-oracle",
+ "name": "The Little Oracle",
+ "subtitle": "Paris · 1790s · 37 cards",
+ "creator": "Unknown French printmaker",
+ "description": "Hand-colored oracle cards with a scene at each end, printed just after the Revolution.",
+ "cardCount": 37,
+ "dimensionsMm": {
+  "width": 56,
+  "height": 87,
+  "thickness": 0.5
+ },
+ "edgeColor": "#5a4a2a",
+ "artworkLicense": "Public domain historical cards; scans via Wikimedia Commons.",
+ "credit": "Jeu du Petit Oracle, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Jeu du Petit Oracle · Paris, 1795 to 1799",
+  "history": [
+   "This little pack was etched and colored in the years just after the French Revolution.",
+   "Gods, virtues and street scenes share the cards, many with a second meaning at the other end. This set has most of the numbered cards. When used for divination, read the end that lands upright."
+  ]
+ },
+ "cards": [
+  {
+   "id": "po-01",
+   "name": "The Voyage",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/po-01.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(01_of_83).jpg",
+   "meaning": {
+    "context": "The figure in a ring with eagle, bull and lion names the element Earth below.",
+    "keywordsUp": [
+     "journey",
+     "ground"
+    ],
+    "keywordsRev": [
+     "delay"
+    ],
+    "upright": "Set out from solid footing.",
+    "reversed": "Stay and tend your ground."
+   }
+  },
+  {
+   "id": "po-02",
+   "name": "Clearing Up",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/po-02.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(03_of_83).jpg",
+   "meaning": {
+    "context": "A sun breaks over a seated woman holding a wreath; the foot reads Victory.",
+    "keywordsUp": [
+     "clarity",
+     "victory"
+    ],
+    "keywordsRev": [
+     "clouded"
+    ],
+    "upright": "Light breaks your way.",
+    "reversed": "Wait for it to clear."
+   }
+  },
+  {
+   "id": "po-03",
+   "name": "Conversation",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/po-03.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(05_of_83).jpg",
+   "meaning": {
+    "context": "A rainbow spans two towers, with Water named beneath.",
+    "keywordsUp": [
+     "talk",
+     "bridge"
+    ],
+    "keywordsRev": [
+     "rumor"
+    ],
+    "upright": "Speak across the gap.",
+    "reversed": "Words are getting soaked in doubt."
+   }
+  },
+  {
+   "id": "po-04",
+   "name": "Bright Stars",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/po-04.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(07_of_83).jpg",
+   "meaning": {
+    "context": "A kneeling figure pours water under a starry sky, much like the Star of tarot.",
+    "keywordsUp": [
+     "hope",
+     "air"
+    ],
+    "keywordsRev": [
+     "faint hope"
+    ],
+    "upright": "Follow the bright point.",
+    "reversed": "Breathe and look again."
+   }
+  },
+  {
+   "id": "po-05",
+   "name": "Creation",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/po-05.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(09_of_83).jpg",
+   "meaning": {
+    "context": "Two first people wake in a garden; the foot reads Generation.",
+    "keywordsUp": [
+     "beginning",
+     "birth"
+    ],
+    "keywordsRev": [
+     "stalled start"
+    ],
+    "upright": "Something new takes life.",
+    "reversed": "Not yet ready to grow."
+   }
+  },
+  {
+   "id": "po-06",
+   "name": "Force Majeure",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/po-06.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(11_of_83).jpg",
+   "meaning": {
+    "context": "Force majeure is still the legal term for events nobody can control.",
+    "keywordsUp": [
+     "great force",
+     "enterprise"
+    ],
+    "keywordsRev": [
+     "bondage easing"
+    ],
+    "upright": "Work with what you cannot change.",
+    "reversed": "The grip loosens."
+   }
+  },
+  {
+   "id": "po-07",
+   "name": "Strength Card",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/po-07.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(13_of_83).jpg",
+   "meaning": {
+    "context": "A woman masters a lion; the other end reads Enemy Subdued.",
+    "keywordsUp": [
+     "courage",
+     "mastery"
+    ],
+    "keywordsRev": [
+     "temper"
+    ],
+    "upright": "Calm wins.",
+    "reversed": "Anger is running you."
+   }
+  },
+  {
+   "id": "po-08",
+   "name": "Prudence Card",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/po-08.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(15_of_83).jpg",
+   "meaning": {
+    "context": "She holds the winged staff of Mercury over a serpent; the foot says The People.",
+    "keywordsUp": [
+     "prudence",
+     "tact"
+    ],
+    "keywordsRev": [
+     "public mood"
+    ],
+    "upright": "Move wisely.",
+    "reversed": "Mind what others are saying."
+   }
+  },
+  {
+   "id": "po-09",
+   "name": "Temperance Card",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/po-09.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(17_of_83).jpg",
+   "meaning": {
+    "context": "A winged figure pours in measure; turned over, the sun gives way to Night.",
+    "keywordsUp": [
+     "balance",
+     "patience"
+    ],
+    "keywordsRev": [
+     "obscurity"
+    ],
+    "upright": "Mix gently.",
+    "reversed": "Sleep on it."
+   }
+  },
+  {
+   "id": "po-10",
+   "name": "Themis",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/po-10.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(19_of_83).jpg",
+   "meaning": {
+    "context": "Themis was the Greek Titan of right order, whose scales courthouses still show.",
+    "keywordsUp": [
+     "justice",
+     "verdict"
+    ],
+    "keywordsRev": [
+     "corruption"
+    ],
+    "upright": "A fair ruling.",
+    "reversed": "Someone rich is leaning on the scale."
+   }
+  },
+  {
+   "id": "po-11",
+   "name": "Fortune",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/po-11.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(21_of_83).jpg",
+   "meaning": {
+    "context": "She balances on a globe, hard to catch and quick to roll away.",
+    "keywordsUp": [
+     "luck",
+     "increase"
+    ],
+    "keywordsRev": [
+     "misfortune"
+    ],
+    "upright": "Your share grows.",
+    "reversed": "The wheel dips."
+   }
+  },
+  {
+   "id": "po-12",
+   "name": "Grief and Mourning",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/po-12.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(23_of_83).jpg",
+   "meaning": {
+    "context": "A veiled mourner leans on an urn under a willow, the period's picture of loss.",
+    "keywordsUp": [
+     "mourning",
+     "care"
+    ],
+    "keywordsRev": [
+     "mortality"
+    ],
+    "upright": "Give grief its time.",
+    "reversed": "Something is truly over."
+   }
+  },
+  {
+   "id": "po-13",
+   "name": "Dissension",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/po-13.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(27_of_83).jpg",
+   "meaning": {
+    "context": "A war chariot charges; the other end names Bellona, Rome's goddess of war.",
+    "keywordsUp": [
+     "quarrel",
+     "conflict"
+    ],
+    "keywordsRev": [
+     "war cooling"
+    ],
+    "upright": "Choose your battle.",
+    "reversed": "Step back from the fight."
+   }
+  },
+  {
+   "id": "po-14",
+   "name": "Between Vice and Virtue",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/po-14.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(29_of_83).jpg",
+   "meaning": {
+    "context": "A man is pulled between two women, the old choice of Hercules.",
+    "keywordsUp": [
+     "choice",
+     "conscience"
+    ],
+    "keywordsRev": [
+     "betrayal"
+    ],
+    "upright": "Choose what you can stand behind.",
+    "reversed": "Trust has been broken."
+   }
+  },
+  {
+   "id": "po-15",
+   "name": "The Wedding",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/po-15.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(31_of_83).jpg",
+   "meaning": {
+    "context": "Cupid stands between bride and groom under an arch.",
+    "keywordsUp": [
+     "marriage",
+     "union"
+    ],
+    "keywordsRev": [
+     "disunion"
+    ],
+    "upright": "Two join.",
+    "reversed": "Mend the alliance."
+   }
+  },
+  {
+   "id": "po-16",
+   "name": "Juno",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/po-16.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(37_of_83).jpg",
+   "meaning": {
+    "context": "Juno, queen of the Roman gods, keeps her peacock and watched over marriages.",
+    "keywordsUp": [
+     "protection",
+     "patronage"
+    ],
+    "keywordsRev": [
+     "pride"
+    ],
+    "upright": "A protector stands by you.",
+    "reversed": "Don't lean on rank."
+   }
+  },
+  {
+   "id": "po-17",
+   "name": "The Fool",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/po-17.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(39_of_83).jpg",
+   "meaning": {
+    "context": "A wanderer with a bundle is nipped by an animal; the other end shows a conjurer.",
+    "keywordsUp": [
+     "leap",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "sleight of hand"
+    ],
+    "upright": "Try the open road.",
+    "reversed": "Watch the quick hands."
+   }
+  },
+  {
+   "id": "po-18",
+   "name": "The Questioner",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/po-18.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(41_of_83).jpg",
+   "meaning": {
+    "context": "A woman sits in a grove; the foot reads Confidant, the one you tell.",
+    "keywordsUp": [
+     "the asker",
+     "reflection"
+    ],
+    "keywordsRev": [
+     "confidence"
+    ],
+    "upright": "Listen to yourself.",
+    "reversed": "Share it with one trusted person."
+   }
+  },
+  {
+   "id": "po-19",
+   "name": "Departure",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/po-19.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(45_of_83).jpg",
+   "meaning": {
+    "context": "A rider takes leave; the card also reads abandonment.",
+    "keywordsUp": [
+     "leaving",
+     "change"
+    ],
+    "keywordsRev": [
+     "abandonment"
+    ],
+    "upright": "Go when it's time.",
+    "reversed": "Someone is being left behind."
+   }
+  },
+  {
+   "id": "po-20",
+   "name": "The Single Life",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/po-20.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(47_of_83).jpg",
+   "meaning": {
+    "context": "A man sits alone with his bottle, labeled indecision.",
+    "keywordsUp": [
+     "independence",
+     "pause"
+    ],
+    "keywordsRev": [
+     "indecision"
+    ],
+    "upright": "Your own company serves.",
+    "reversed": "Make up your mind."
+   }
+  },
+  {
+   "id": "po-21",
+   "name": "Abundance",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/po-21.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(49_of_83).jpg",
+   "meaning": {
+    "context": "A woman with a horn of plenty; the foot reads Hope.",
+    "keywordsUp": [
+     "plenty",
+     "hope"
+    ],
+    "keywordsRev": [
+     "waiting"
+    ],
+    "upright": "There is enough to share.",
+    "reversed": "Keep faith a while."
+   }
+  },
+  {
+   "id": "po-22",
+   "name": "Good Faith",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/po-22.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(51_of_83).jpg",
+   "meaning": {
+    "context": "Two men clasp hands: friendship and success, or a lawsuit if reversed.",
+    "keywordsUp": [
+     "friendship",
+     "success"
+    ],
+    "keywordsRev": [
+     "dispute"
+    ],
+    "upright": "Deal in good faith.",
+    "reversed": "A quarrel over terms."
+   }
+  },
+  {
+   "id": "po-23",
+   "name": "The Obstacle",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/po-23.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(53_of_83).jpg",
+   "meaning": {
+    "context": "A man and child meet a milestone; the other end shows Fame with her trumpet.",
+    "keywordsUp": [
+     "obstacle",
+     "effort"
+    ],
+    "keywordsRev": [
+     "reputation"
+    ],
+    "upright": "Get past it step by step.",
+    "reversed": "People are talking about you."
+   }
+  },
+  {
+   "id": "po-24",
+   "name": "Prison",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/po-24.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(55_of_83).jpg",
+   "meaning": {
+    "context": "Bars and stairs above, a shipwreck below.",
+    "keywordsUp": [
+     "confinement",
+     "limit"
+    ],
+    "keywordsRev": [
+     "great setback"
+    ],
+    "upright": "Find what keeps you in.",
+    "reversed": "Protect yourself and ask for help."
+   }
+  },
+  {
+   "id": "po-25",
+   "name": "The Patrol",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/po-25.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(57_of_83).jpg",
+   "meaning": {
+    "context": "The night watch passes a sentry box; the other end warns of thieves.",
+    "keywordsUp": [
+     "safety",
+     "sudden visit"
+    ],
+    "keywordsRev": [
+     "theft"
+    ],
+    "upright": "You are watched over.",
+    "reversed": "Lock up and check accounts."
+   }
+  },
+  {
+   "id": "po-26",
+   "name": "House and Table",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 26,
+   "shortLabel": "26",
+   "image": "cards/po-26.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(59_of_83).jpg",
+   "meaning": {
+    "context": "Friends feast together; the other end names a courtier.",
+    "keywordsUp": [
+     "hospitality",
+     "feast"
+    ],
+    "keywordsRev": [
+     "false politeness"
+    ],
+    "upright": "Gather people in.",
+    "reversed": "Charm may be for show."
+   }
+  },
+  {
+   "id": "po-27",
+   "name": "The City",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 27,
+   "shortLabel": "27",
+   "image": "cards/po-27.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(61_of_83).jpg",
+   "meaning": {
+    "context": "A walled town across the river; reversed, a ship wishes you a good voyage.",
+    "keywordsUp": [
+     "city",
+     "community"
+    ],
+    "keywordsRev": [
+     "sea voyage"
+    ],
+    "upright": "Go where the people are.",
+    "reversed": "Cast off."
+   }
+  },
+  {
+   "id": "po-28",
+   "name": "The Dandy",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 28,
+   "shortLabel": "28",
+   "image": "cards/po-28.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(63_of_83).jpg",
+   "meaning": {
+    "context": "The petit-maître was the foppish young man Paris loved to mock.",
+    "keywordsUp": [
+     "awkwardness",
+     "charm"
+    ],
+    "keywordsRev": [
+     "letter",
+     "note"
+    ],
+    "upright": "Handle a sticky moment lightly.",
+    "reversed": "A note settles it."
+   }
+  },
+  {
+   "id": "po-29",
+   "name": "Thrift",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 29,
+   "shortLabel": "29",
+   "image": "cards/po-29.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(65_of_83).jpg",
+   "meaning": {
+    "context": "A man weighs his purse; turned over, solitude and rest.",
+    "keywordsUp": [
+     "savings",
+     "care"
+    ],
+    "keywordsRev": [
+     "rest"
+    ],
+    "upright": "Save some back.",
+    "reversed": "Take quiet time."
+   }
+  },
+  {
+   "id": "po-30",
+   "name": "The Brawl",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 30,
+   "shortLabel": "30",
+   "image": "cards/po-30.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(67_of_83).jpg",
+   "meaning": {
+    "context": "A rowdy scene of drink and blows; the other end reads rupture.",
+    "keywordsUp": [
+     "dispute",
+     "noise"
+    ],
+    "keywordsRev": [
+     "breakup"
+    ],
+    "upright": "Keep your head.",
+    "reversed": "Something splits for good."
+   }
+  },
+  {
+   "id": "po-31",
+   "name": "The Father of the Family",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 31,
+   "shortLabel": "31",
+   "image": "cards/po-31.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(69_of_83).jpg",
+   "meaning": {
+    "context": "An old man is tended by his household.",
+    "keywordsUp": [
+     "elder",
+     "family"
+    ],
+    "keywordsRev": [
+     "flattery"
+    ],
+    "upright": "An elder's wisdom helps.",
+    "reversed": "Sweet talk hides a motive."
+   }
+  },
+  {
+   "id": "po-32",
+   "name": "Charity",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 32,
+   "shortLabel": "32",
+   "image": "cards/po-32.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(71_of_83).jpg",
+   "meaning": {
+    "context": "Charity is drawn as a mother with children, as painters had shown her for centuries.",
+    "keywordsUp": [
+     "kindness",
+     "candor"
+    ],
+    "keywordsRev": [
+     "false friend"
+    ],
+    "upright": "Give plainly.",
+    "reversed": "Be wary of one who smiles and schemes."
+   }
+  },
+  {
+   "id": "po-33",
+   "name": "The Dark Man",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 33,
+   "shortLabel": "33",
+   "image": "cards/po-33.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(73_of_83).jpg",
+   "meaning": {
+    "context": "He offers a hand, described as wholehearted.",
+    "keywordsUp": [
+     "sincere man"
+    ],
+    "keywordsRev": [
+     "well-off man"
+    ],
+    "upright": "Someone means what he says.",
+    "reversed": "Money enters the picture."
+   }
+  },
+  {
+   "id": "po-34",
+   "name": "The Good Woman",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 34,
+   "shortLabel": "34",
+   "image": "cards/po-34.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(75_of_83).jpg",
+   "meaning": {
+    "context": "A woman minds a child at her table.",
+    "keywordsUp": [
+     "kind woman",
+     "care"
+    ],
+    "keywordsRev": [
+     "fair woman"
+    ],
+    "upright": "Practical care is offered.",
+    "reversed": "A second woman has a say."
+   }
+  },
+  {
+   "id": "po-35",
+   "name": "The Dark Youth",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 35,
+   "shortLabel": "35",
+   "image": "cards/po-35.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(77_of_83).jpg",
+   "meaning": {
+    "context": "A young man lounges in the foreground, the card's plain type for a suitor or son.",
+    "keywordsUp": [
+     "young man"
+    ],
+    "keywordsRev": [
+     "fair youth"
+    ],
+    "upright": "A young person brings something.",
+    "reversed": "Another takes his place."
+   }
+  },
+  {
+   "id": "po-36",
+   "name": "Two Maidens",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 36,
+   "shortLabel": "36",
+   "image": "cards/po-36.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(79_of_83).jpg",
+   "meaning": {
+    "context": "Fair and dark young women stand together, the two ends naming each.",
+    "keywordsUp": [
+     "friendship",
+     "youth"
+    ],
+    "keywordsRev": [
+     "rivalry"
+    ],
+    "upright": "A young woman helps.",
+    "reversed": "Comparison stirs envy."
+   }
+  },
+  {
+   "id": "po-37",
+   "name": "News from a Stranger",
+   "arcana": "oracle",
+   "suit": "oracle",
+   "suitName": "Oracle",
+   "rank": 37,
+   "shortLabel": "37",
+   "image": "cards/po-37.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Oracle_-_jeu_de_cartes,_estampe_-_btv1b10509180t_(81_of_83).jpg",
+   "meaning": {
+    "context": "A traveler with a staff; reversed, a man from the country.",
+    "keywordsUp": [
+     "news",
+     "visitor"
+    ],
+    "keywordsRev": [
+     "rustic advice"
+    ],
+    "upright": "Word arrives from outside.",
+    "reversed": "Plain advice is best."
+   }
+  }
+ ]
+}

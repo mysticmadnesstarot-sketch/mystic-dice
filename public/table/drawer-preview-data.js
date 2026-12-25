@@ -576,6 +576,102 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/ladies-oracle/cards/lo-12.webp"
     ]
   },
+  "petit-sorcier": {
+    "label": "Little Sorcerer",
+    "aspect": 0.6527,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/petit-sorcier/cards/ps-01.webp",
+      "/cards/decks/petit-sorcier/cards/ps-05.webp",
+      "/cards/decks/petit-sorcier/cards/ps-27.webp",
+      "/cards/decks/petit-sorcier/cards/ps-30.webp",
+      "/cards/decks/petit-sorcier/cards/ps-32.webp"
+    ]
+  },
+  "livre-du-destin": {
+    "label": "Book of Fate",
+    "aspect": 0.6605,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/livre-du-destin/cards/ld-01.webp",
+      "/cards/decks/livre-du-destin/cards/ld-08.webp",
+      "/cards/decks/livre-du-destin/cards/ld-17.webp",
+      "/cards/decks/livre-du-destin/cards/ld-21.webp",
+      "/cards/decks/livre-du-destin/cards/ld-29.webp"
+    ]
+  },
+  "lenormand-reutlingen": {
+    "label": "Reutlingen",
+    "aspect": 0.6667,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/lenormand-reutlingen/cards/rl-01.webp",
+      "/cards/decks/lenormand-reutlingen/cards/rl-05.webp",
+      "/cards/decks/lenormand-reutlingen/cards/rl-27.webp",
+      "/cards/decks/lenormand-reutlingen/cards/rl-32.webp",
+      "/cards/decks/lenormand-reutlingen/cards/rl-09.webp"
+    ]
+  },
+  "lenormand-dondorf": {
+    "label": "Dondorf",
+    "aspect": 0.6289,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/lenormand-dondorf/cards/dl-01.webp",
+      "/cards/decks/lenormand-dondorf/cards/dl-09.webp",
+      "/cards/decks/lenormand-dondorf/cards/dl-16.webp",
+      "/cards/decks/lenormand-dondorf/cards/dl-24.webp",
+      "/cards/decks/lenormand-dondorf/cards/dl-31.webp"
+    ]
+  },
+  "oracle-des-dames": {
+    "label": "Grand Oracle",
+    "aspect": 0.4854,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/oracle-des-dames/cards/od-01.webp",
+      "/cards/decks/oracle-des-dames/cards/od-15.webp",
+      "/cards/decks/oracle-des-dames/cards/od-20.webp",
+      "/cards/decks/oracle-des-dames/cards/od-02.webp",
+      "/cards/decks/oracle-des-dames/cards/od-78.webp"
+    ]
+  },
+  "petit-oracle": {
+    "label": "Little Oracle",
+    "aspect": 0.6443,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/petit-oracle/cards/po-01.webp",
+      "/cards/decks/petit-oracle/cards/po-02.webp",
+      "/cards/decks/petit-oracle/cards/po-09.webp",
+      "/cards/decks/petit-oracle/cards/po-11.webp",
+      "/cards/decks/petit-oracle/cards/po-17.webp"
+    ]
+  },
+  "petit-etteilla": {
+    "label": "Little Etteilla",
+    "aspect": 0.6562,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/petit-etteilla/cards/pe-02.webp",
+      "/cards/decks/petit-etteilla/cards/pe-07.webp",
+      "/cards/decks/petit-etteilla/cards/pe-23.webp",
+      "/cards/decks/petit-etteilla/cards/pe-25.webp",
+      "/cards/decks/petit-etteilla/cards/pe-29.webp"
+    ]
+  },
+  "jeu-de-la-main": {
+    "label": "The Hand",
+    "aspect": 0.5605,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/jeu-de-la-main/cards/gm-01.webp",
+      "/cards/decks/jeu-de-la-main/cards/gm-09.webp",
+      "/cards/decks/jeu-de-la-main/cards/gm-17.webp",
+      "/cards/decks/jeu-de-la-main/cards/gm-33.webp",
+      "/cards/decks/jeu-de-la-main/cards/gm-50.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

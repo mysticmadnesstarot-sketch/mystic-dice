@@ -1,0 +1,829 @@
+{
+ "schemaVersion": 1,
+ "id": "petit-sorcier",
+ "name": "The Little Sorcerer",
+ "subtitle": "Paris · 1880s · 32 cards",
+ "creator": "Published by Lequart et Mignot, Paris",
+ "description": "A small French fortune pack with its titles printed on every card.",
+ "cardCount": 32,
+ "dimensionsMm": {
+  "width": 54,
+  "height": 83,
+  "thickness": 0.5
+ },
+ "edgeColor": "#6d2f2a",
+ "artworkLicense": "Public domain historical cards; scans via Wikimedia Commons.",
+ "credit": "Jeu du Petit Sorcier, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Jeu du Petit Sorcier · Paris, 1880s",
+  "history": [
+   "Card makers in Paris sold the Petit Sorcier in the 1880s as a parlor fortune game, boxed with an instruction booklet.",
+   "Each card pairs a playing card with a hand-colored scene and a French title. When used for divination, it gives short, direct answers about home, money and the heart."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ps-01",
+   "name": "The Man of Means",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ps-01.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(01_of_95).jpg",
+   "meaning": {
+    "context": "A rentier lived on income from property or bonds. Nineteenth-century French novels are full of them, strolling while their money worked.",
+    "keywordsUp": [
+     "security",
+     "income"
+    ],
+    "keywordsRev": [
+     "idleness",
+     "stinginess"
+    ],
+    "upright": "Steady money or a steady man backs you.",
+    "reversed": "Comfort may be making you sit still."
+   }
+  },
+  {
+   "id": "ps-02",
+   "name": "Love of Money",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ps-02.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(03_of_95).jpg",
+   "meaning": {
+    "context": "She counts coins at a green cloth, the color French gaming tables were covered in.",
+    "keywordsUp": [
+     "thrift",
+     "care"
+    ],
+    "keywordsRev": [
+     "greed",
+     "coldness"
+    ],
+    "upright": "Mind your money closely.",
+    "reversed": "Don't let the count matter more than the people."
+   }
+  },
+  {
+   "id": "ps-03",
+   "name": "The Flatterer",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ps-03.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(05_of_95).jpg",
+   "meaning": {
+    "context": "He bows to a little gilded idol. French fables warn that every flatterer lives off whoever listens.",
+    "keywordsUp": [
+     "charm",
+     "favor"
+    ],
+    "keywordsRev": [
+     "flattery",
+     "self-interest"
+    ],
+    "upright": "Kind words are coming; enjoy them lightly.",
+    "reversed": "Ask what the praise is meant to buy."
+   }
+  },
+  {
+   "id": "ps-04",
+   "name": "The Full Purse",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ps-04.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(07_of_95).jpg",
+   "meaning": {
+    "context": "A drawstring purse was how coin traveled before wallets held paper notes.",
+    "keywordsUp": [
+     "fortune",
+     "gain"
+    ],
+    "keywordsRev": [
+     "leak",
+     "waste"
+    ],
+    "upright": "Money arrives or is safe.",
+    "reversed": "Check where it is slipping out."
+   }
+  },
+  {
+   "id": "ps-05",
+   "name": "The House",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ps-05.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(09_of_95).jpg",
+   "meaning": {
+    "context": "The French card reads Maison, and card readers often mean the household as much as the building.",
+    "keywordsUp": [
+     "home",
+     "stability"
+    ],
+    "keywordsRev": [
+     "unrest",
+     "repairs"
+    ],
+    "upright": "Home matters are solid.",
+    "reversed": "Something under your roof wants attention."
+   }
+  },
+  {
+   "id": "ps-06",
+   "name": "A Little Money",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ps-06.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(11_of_95).jpg",
+   "meaning": {
+    "context": "A soldier counts out a small stack. A private's daily pay was famously tiny.",
+    "keywordsUp": [
+     "small gain",
+     "payment"
+    ],
+    "keywordsRev": [
+     "shortfall",
+     "delay"
+    ],
+    "upright": "A modest sum comes your way.",
+    "reversed": "Expect less, or later."
+   }
+  },
+  {
+   "id": "ps-07",
+   "name": "The Hindrance",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/ps-07.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(13_of_95).jpg",
+   "meaning": {
+    "context": "A carriage wheel and shafts lie in the way. A broken wheel could strand a traveler for days.",
+    "keywordsUp": [
+     "obstacle",
+     "pause"
+    ],
+    "keywordsRev": [
+     "obstacle clearing",
+     "patience"
+    ],
+    "upright": "Something blocks the road for now.",
+    "reversed": "The way is opening again."
+   }
+  },
+  {
+   "id": "ps-08",
+   "name": "Money That Brings Trouble",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/ps-08.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(15_of_95).jpg",
+   "meaning": {
+    "context": "A juggler keeps his gains in the air, and readers of this card expect some of them to drop.",
+    "keywordsUp": [
+     "risky money",
+     "caution"
+    ],
+    "keywordsRev": [
+     "lesson learned",
+     "recovery"
+    ],
+    "upright": "Look hard at easy money.",
+    "reversed": "You can step back from a bad bargain."
+   }
+  },
+  {
+   "id": "ps-09",
+   "name": "The Merchant",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 1,
+   "shortLabel": "9",
+   "image": "cards/ps-09.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(17_of_95).jpg",
+   "meaning": {
+    "context": "Bales and a sail behind him show trade by sea, where one ship could make or ruin a house.",
+    "keywordsUp": [
+     "business",
+     "dealing"
+    ],
+    "keywordsRev": [
+     "sharp practice",
+     "loss"
+    ],
+    "upright": "A deal or a dealer can help.",
+    "reversed": "Read the terms twice."
+   }
+  },
+  {
+   "id": "ps-10",
+   "name": "The Sharp Tongue",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 2,
+   "shortLabel": "10",
+   "image": "cards/ps-10.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(19_of_95).jpg",
+   "meaning": {
+    "context": "The card names her a mean woman. Old decks sort people into types; read the behavior, not the person.",
+    "keywordsUp": [
+     "gossip",
+     "rivalry"
+    ],
+    "keywordsRev": [
+     "spite fading",
+     "truth out"
+    ],
+    "upright": "Watch for unkind talk.",
+    "reversed": "The sting is losing its force."
+   }
+  },
+  {
+   "id": "ps-11",
+   "name": "The Soldier",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/ps-11.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(21_of_95).jpg",
+   "meaning": {
+    "context": "A bright uniform and tall cap were the dress of the French infantry soldiers these players knew.",
+    "keywordsUp": [
+     "duty",
+     "discipline"
+    ],
+    "keywordsRev": [
+     "hot temper",
+     "absence"
+    ],
+    "upright": "Act with discipline.",
+    "reversed": "Stand down before it becomes a fight."
+   }
+  },
+  {
+   "id": "ps-12",
+   "name": "The Letter",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 4,
+   "shortLabel": "12",
+   "image": "cards/ps-12.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(23_of_95).jpg",
+   "meaning": {
+    "context": "The card is addressed to Paris and the departments, the French name for its regions.",
+    "keywordsUp": [
+     "news",
+     "message"
+    ],
+    "keywordsRev": [
+     "delay",
+     "misreading"
+    ],
+    "upright": "News is on its way.",
+    "reversed": "A message is late or misunderstood."
+   }
+  },
+  {
+   "id": "ps-13",
+   "name": "Snare and Betrayal",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 5,
+   "shortLabel": "13",
+   "image": "cards/ps-13.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(25_of_95).jpg",
+   "meaning": {
+    "context": "A baited trap sits waiting. Traps and snares were a common printer's picture for treachery.",
+    "keywordsUp": [
+     "warning",
+     "trickery"
+    ],
+    "keywordsRev": [
+     "trap seen",
+     "escape"
+    ],
+    "upright": "Step carefully around this offer.",
+    "reversed": "You have spotted it in time."
+   }
+  },
+  {
+   "id": "ps-14",
+   "name": "The Delay",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 6,
+   "shortLabel": "14",
+   "image": "cards/ps-14.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(27_of_95).jpg",
+   "meaning": {
+    "context": "Father Time with his scythe leans over the globe, an image Europe borrowed from the Greek and Roman Saturn.",
+    "keywordsUp": [
+     "waiting",
+     "slowness"
+    ],
+    "keywordsRev": [
+     "movement resumes"
+    ],
+    "upright": "It will take longer than hoped.",
+    "reversed": "The wait is nearly over."
+   }
+  },
+  {
+   "id": "ps-15",
+   "name": "Vexation",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 7,
+   "shortLabel": "15",
+   "image": "cards/ps-15.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(29_of_95).jpg",
+   "meaning": {
+    "context": "She turns away under her parasol, a fashionable way to end a conversation.",
+    "keywordsUp": [
+     "annoyance",
+     "upset"
+    ],
+    "keywordsRev": [
+     "relief",
+     "making up"
+    ],
+    "upright": "A small upset is likely.",
+    "reversed": "The mood is lifting."
+   }
+  },
+  {
+   "id": "ps-16",
+   "name": "Chatter",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 8,
+   "shortLabel": "16",
+   "image": "cards/ps-16.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(31_of_95).jpg",
+   "meaning": {
+    "context": "A woman with a broom and a caged parrot: two old French shorthands for talk that goes round.",
+    "keywordsUp": [
+     "talk",
+     "rumor"
+    ],
+    "keywordsRev": [
+     "quiet",
+     "discretion"
+    ],
+    "upright": "Word is getting around.",
+    "reversed": "Keep this one to yourself."
+   }
+  },
+  {
+   "id": "ps-17",
+   "name": "The Man of the Robe",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 1,
+   "shortLabel": "17",
+   "image": "cards/ps-17.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(33_of_95).jpg",
+   "meaning": {
+    "context": "Homme de robe meant a lawyer or magistrate, named for the gown of office.",
+    "keywordsUp": [
+     "law",
+     "advice"
+    ],
+    "keywordsRev": [
+     "red tape",
+     "judgment"
+    ],
+    "upright": "Get qualified advice.",
+    "reversed": "The process drags or feels unfair."
+   }
+  },
+  {
+   "id": "ps-18",
+   "name": "The Widow",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 2,
+   "shortLabel": "18",
+   "image": "cards/ps-18.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(35_of_95).jpg",
+   "meaning": {
+    "context": "Black dress was expected for a year or more of mourning in nineteenth-century France.",
+    "keywordsUp": [
+     "memory",
+     "experience"
+    ],
+    "keywordsRev": [
+     "moving on",
+     "comfort"
+    ],
+    "upright": "Someone who has known loss has wisdom here.",
+    "reversed": "Color is returning."
+   }
+  },
+  {
+   "id": "ps-19",
+   "name": "The Messenger",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 3,
+   "shortLabel": "19",
+   "image": "cards/ps-19.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(37_of_95).jpg",
+   "meaning": {
+    "context": "A rider on a white horse carries word, the fastest post there was before the railway.",
+    "keywordsUp": [
+     "message",
+     "arrival"
+    ],
+    "keywordsRev": [
+     "bad timing",
+     "false report"
+    ],
+    "upright": "Someone brings news in person.",
+    "reversed": "Check the report before acting."
+   }
+  },
+  {
+   "id": "ps-20",
+   "name": "Pleasure and Amusement",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 4,
+   "shortLabel": "20",
+   "image": "cards/ps-20.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(39_of_95).jpg",
+   "meaning": {
+    "context": "A violin, a bottle and a statue gather the pleasures of a Parisian evening.",
+    "keywordsUp": [
+     "fun",
+     "leisure"
+    ],
+    "keywordsRev": [
+     "excess",
+     "distraction"
+    ],
+    "upright": "Make room to enjoy yourself.",
+    "reversed": "The party is running long."
+   }
+  },
+  {
+   "id": "ps-21",
+   "name": "Tears",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 5,
+   "shortLabel": "21",
+   "image": "cards/ps-21.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(41_of_95).jpg",
+   "meaning": {
+    "context": "Loose hair over a bowed face is one of art's oldest signs of grief.",
+    "keywordsUp": [
+     "sorrow",
+     "release"
+    ],
+    "keywordsRev": [
+     "comfort",
+     "recovery"
+    ],
+    "upright": "Let the sadness be felt.",
+    "reversed": "The worst of it is passing."
+   }
+  },
+  {
+   "id": "ps-22",
+   "name": "People of the Church",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 6,
+   "shortLabel": "22",
+   "image": "cards/ps-22.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(43_of_95).jpg",
+   "meaning": {
+    "context": "A pink cassock and tall hat mark a churchman, who once kept a town's records of births and marriages.",
+    "keywordsUp": [
+     "counsel",
+     "ritual"
+    ],
+    "keywordsRev": [
+     "hypocrisy",
+     "rules"
+    ],
+    "upright": "A trusted elder or a formal step helps.",
+    "reversed": "Rules are being put before kindness."
+   }
+  },
+  {
+   "id": "ps-23",
+   "name": "Illness",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 7,
+   "shortLabel": "23",
+   "image": "cards/ps-23.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(45_of_95).jpg",
+   "meaning": {
+    "context": "The nightcap and sickbed drink were the standard picture of a patient at home.",
+    "keywordsUp": [
+     "rest",
+     "care"
+    ],
+    "keywordsRev": [
+     "mending",
+     "strength"
+    ],
+    "upright": "Look after your health; see a doctor if something is wrong.",
+    "reversed": "Recovery is under way."
+   }
+  },
+  {
+   "id": "ps-24",
+   "name": "Hope",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 8,
+   "shortLabel": "24",
+   "image": "cards/ps-24.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(47_of_95).jpg",
+   "meaning": {
+    "context": "The anchor has stood for hope since early Christians borrowed a line from the letter to the Hebrews.",
+    "keywordsUp": [
+     "hope",
+     "steadiness"
+    ],
+    "keywordsRev": [
+     "doubt",
+     "drifting"
+    ],
+    "upright": "Hold on; your footing is good.",
+    "reversed": "Renew the hope or change the harbor."
+   }
+  },
+  {
+   "id": "ps-25",
+   "name": "Great Honor",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 1,
+   "shortLabel": "25",
+   "image": "cards/ps-25.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(49_of_95).jpg",
+   "meaning": {
+    "context": "A crossed sceptre and wreath are the trappings of rank and public reward.",
+    "keywordsUp": [
+     "recognition",
+     "honor"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "missed credit"
+    ],
+    "upright": "Your work gets noticed.",
+    "reversed": "Don't chase the applause."
+   }
+  },
+  {
+   "id": "ps-26",
+   "name": "Tenderness",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 2,
+   "shortLabel": "26",
+   "image": "cards/ps-26.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(51_of_95).jpg",
+   "meaning": {
+    "context": "Two doves in a ring of roses: both birds and flowers belonged to Venus.",
+    "keywordsUp": [
+     "affection",
+     "gentleness"
+    ],
+    "keywordsRev": [
+     "coolness",
+     "neglect"
+    ],
+    "upright": "Be soft with each other.",
+    "reversed": "Warmth needs tending."
+   }
+  },
+  {
+   "id": "ps-27",
+   "name": "Generosity",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 3,
+   "shortLabel": "27",
+   "image": "cards/ps-27.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(53_of_95).jpg",
+   "meaning": {
+    "context": "Coins fall into a waiting hat, the old street way of asking and giving.",
+    "keywordsUp": [
+     "giving",
+     "help"
+    ],
+    "keywordsRev": [
+     "strings attached",
+     "excess"
+    ],
+    "upright": "Give or accept help freely.",
+    "reversed": "Know what you can afford to give."
+   }
+  },
+  {
+   "id": "ps-28",
+   "name": "The Present",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 4,
+   "shortLabel": "28",
+   "image": "cards/ps-28.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(55_of_95).jpg",
+   "meaning": {
+    "context": "A footed silver dish was a proper wedding or christening gift.",
+    "keywordsUp": [
+     "gift",
+     "surprise"
+    ],
+    "keywordsRev": [
+     "obligation",
+     "empty gesture"
+    ],
+    "upright": "Something kind is offered.",
+    "reversed": "The gift may carry expectations."
+   }
+  },
+  {
+   "id": "ps-29",
+   "name": "Waiting",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 5,
+   "shortLabel": "29",
+   "image": "cards/ps-29.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(57_of_95).jpg",
+   "meaning": {
+    "context": "She sits on a stone, chin lifted, watching for someone.",
+    "keywordsUp": [
+     "patience",
+     "expectation"
+    ],
+    "keywordsRev": [
+     "restlessness",
+     "letting go"
+    ],
+    "upright": "Wait with an open heart.",
+    "reversed": "Stop waiting and ask."
+   }
+  },
+  {
+   "id": "ps-30",
+   "name": "Victory",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 6,
+   "shortLabel": "30",
+   "image": "cards/ps-30.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(59_of_95).jpg",
+   "meaning": {
+    "context": "A winged figure with trumpet and laurel is Fame and Victory in one, announcing the winner.",
+    "keywordsUp": [
+     "triumph",
+     "success"
+    ],
+    "keywordsRev": [
+     "hollow win",
+     "delay"
+    ],
+    "upright": "You come out ahead.",
+    "reversed": "Check what the win cost."
+   }
+  },
+  {
+   "id": "ps-31",
+   "name": "Success",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 7,
+   "shortLabel": "31",
+   "image": "cards/ps-31.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(61_of_95).jpg",
+   "meaning": {
+    "context": "Clapping hands reach up toward a laurel; in Rome the wreath crowned generals and poets.",
+    "keywordsUp": [
+     "approval",
+     "achievement"
+    ],
+    "keywordsRev": [
+     "mixed reviews",
+     "effort needed"
+    ],
+    "upright": "People cheer what you've done.",
+    "reversed": "Refine it before you present it."
+   }
+  },
+  {
+   "id": "ps-32",
+   "name": "A Thought of You",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 8,
+   "shortLabel": "32",
+   "image": "cards/ps-32.webp",
+   "rights": "Public domain historical cards; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_du_Petit_Sorcier_-_jeu_de_cartes,_estampe_-_btv1b10510154k_(63_of_95).jpg",
+   "meaning": {
+    "context": "Pensée means both a thought and a pansy in French, so the flower carries the message.",
+    "keywordsUp": [
+     "remembrance",
+     "affection"
+    ],
+    "keywordsRev": [
+     "forgetfulness",
+     "distance"
+    ],
+    "upright": "You are on someone's mind.",
+    "reversed": "Reach out before the thread frays."
+   }
+  }
+ ]
+}
