@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=162';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=163';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -708,6 +708,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 57, height: 87, depth: 17 },
     thumbUrl: '/cards/decks/pairraud/back-v1.webp',
     edgeColor: '#6f97a8',
+    shopId: null,
+  },
+  {
+    id: 'dore-bible',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Doré’s Bible',
+    shortLabel: 'Doré’s Bible',
+    subtitle: 'Tours, 1866',
+    dimensionsMm: { width: 78, height: 98, depth: 17 },
+    thumbUrl: '/cards/decks/dore-bible/back-v1.webp',
+    edgeColor: '#24211e',
     shopId: null,
   },
   {

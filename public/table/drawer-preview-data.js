@@ -780,6 +780,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/pairraud/cards/pr-47.webp"
     ]
   },
+  "dore-bible": {
+    "label": "Doré’s Bible",
+    "aspect": 0.7962,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/dore-bible/cards/db-01.webp",
+      "/cards/decks/dore-bible/cards/db-18.webp",
+      "/cards/decks/dore-bible/cards/db-28.webp",
+      "/cards/decks/dore-bible/cards/db-60.webp",
+      "/cards/decks/dore-bible/cards/db-68.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

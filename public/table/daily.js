@@ -99,6 +99,7 @@ export const BLURBS = {
   'prophets-sibyls': 'Ask one of the old seers what she sees.',
   'lenormand-daveluy': 'A Belgian card with its fortune printed on it.',
   'pairraud': 'Two captions, two fortunes, one French card.',
+  'dore-bible': 'Open the old book and see whose story meets you today.',
   'koson-animals': 'Koson’s animals and birds, each with the story Japan tells about it.',
   'hokusai-fuji': 'Hokusai’s views of Mount Fuji, with people working, traveling and resting beneath it.',
   'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',

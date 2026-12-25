@@ -303,5 +303,9 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/pairraud/cards/pr-47.webp": "/table/previews/pairraud/pr-47.61d6fa08e5316afc.webp",
   "/cards/decks/pairraud/cards/pr-08.webp": "/table/previews/pairraud/pr-08.73cd2052da258243.webp",
   "/cards/decks/lenormand-daveluy/back-v1.webp": "/table/previews/lenormand-daveluy/back-v1.bf4909660b7540a9.webp",
-  "/cards/decks/pairraud/back-v1.webp": "/table/previews/pairraud/back-v1.52db7c25a68c0b3a.webp"
+  "/cards/decks/pairraud/back-v1.webp": "/table/previews/pairraud/back-v1.52db7c25a68c0b3a.webp",
+  "/cards/decks/dore-bible/cards/db-28.webp": "/table/previews/dore-bible/db-28.745649ae8ff8d9a4.webp",
+  "/cards/decks/dore-bible/cards/db-68.webp": "/table/previews/dore-bible/db-68.97160e3cb7614809.webp",
+  "/cards/decks/dore-bible/cards/db-01.webp": "/table/previews/dore-bible/db-01.8cb42e0ed5352f77.webp",
+  "/cards/decks/dore-bible/back-v1.webp": "/table/previews/dore-bible/back-v1.d2b7f04ae616cb7e.webp"
 };

@@ -701,6 +701,18 @@ export const DECK_CATALOG = [
     edgeColor: '#6f97a8',
   },
   {
+    id: 'dore-bible',
+    label: 'Doré’s Bible',
+    shortLabel: 'Doré’s Bible',
+    subtitle: 'Tours and London · 1866 · 71 cards',
+    fullName: 'Doré’s Bible: Seventy-One Scenes from the Hebrew Bible and Apocrypha',
+    manifestUrl: `${DECKS_ROOT}dore-bible/manifest.json`,
+    baseUrl: `${DECKS_ROOT}dore-bible/`,
+    thumbUrl: `${DECKS_ROOT}dore-bible/back-v1.webp`,
+    aspect: 500 / 628,
+    edgeColor: '#24211e',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

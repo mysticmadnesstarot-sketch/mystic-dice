@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=202';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=162';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=203';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=163';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=47';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=46';
-import { readRecents } from './recents.js?v=45';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=46';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=48';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=47';
+import { readRecents } from './recents.js?v=46';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=47';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
@@ -22,7 +22,7 @@ import { getDiceBoxCanvases } from './wood.js?v=76';
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
 // Decks that are not tarot. Everything else that is a deck files under Tarot; boxes and tile piles are Objects.
-const ORACLE_IDS = new Set(['petit-sorcier', 'livre-du-destin', 'lenormand-reutlingen', 'lenormand-dondorf', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'iching', 'urania-mirror', 'blake-job', 'hokusai-fuji', 'koson-animals', 'pairraud', 'lenormand-daveluy', 'prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'jeu-de-la-main', 'petit-etteilla', 'petit-oracle', 'oracle-des-dames', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'petit-sorcier', 'ladies-oracle', 'minchiate', 'etteilla', 'grand-lenormand', 'sibylle-salons', 'falconnier-1896', 'french-bonne-aventure', 'elder-futhark', 'ogham', 'geomancy', 'atalanta-fugiens', 'cellarius-harmonia', 'rackham-tales', 'dulac-tales', 'grandville-flowers', 'temple-flora', 'lambspring', 'beardsley-line', 'mucha-panels', 'hevelius-sky', 'kuniyoshi-heroes', 'hiroshige-provinces', 'yoshitoshi-ghosts', 'redoute-roses', 'audubon-birds', 'merian-insects', 'dore-comedy', 'mantegna-tarocchi', 'caraglio-gods',
+const ORACLE_IDS = new Set(['petit-sorcier', 'livre-du-destin', 'lenormand-reutlingen', 'lenormand-dondorf', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'iching', 'urania-mirror', 'blake-job', 'hokusai-fuji', 'koson-animals', 'dore-bible', 'pairraud', 'lenormand-daveluy', 'prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'jeu-de-la-main', 'petit-etteilla', 'petit-oracle', 'oracle-des-dames', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'petit-sorcier', 'ladies-oracle', 'minchiate', 'etteilla', 'grand-lenormand', 'sibylle-salons', 'falconnier-1896', 'french-bonne-aventure', 'elder-futhark', 'ogham', 'geomancy', 'atalanta-fugiens', 'cellarius-harmonia', 'rackham-tales', 'dulac-tales', 'grandville-flowers', 'temple-flora', 'lambspring', 'beardsley-line', 'mucha-panels', 'hevelius-sky', 'kuniyoshi-heroes', 'hiroshige-provinces', 'yoshitoshi-ghosts', 'redoute-roses', 'audubon-birds', 'merian-insects', 'dore-comedy', 'mantegna-tarocchi', 'caraglio-gods',
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
@@ -40,10 +40,10 @@ const KINDS = [
 ];
 const themed = (...ids) => { const set = new Set(ids); return (i) => set.has(i.id); };
 const THEMES = [
-  ['Sacred', themed('prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'splendor-solis', 'blake-job', 'lambspring', 'atalanta-fugiens', 'iching', 'ogham', 'geomancy', 'egyptian-pantheon', 'caraglio-gods', 'mantegna-tarocchi', 'dore-comedy')],
+  ['Sacred', themed('dore-bible', 'prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'splendor-solis', 'blake-job', 'lambspring', 'atalanta-fugiens', 'iching', 'ogham', 'geomancy', 'egyptian-pantheon', 'caraglio-gods', 'mantegna-tarocchi', 'dore-comedy')],
   ['Sky', themed('aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'borbonicus', 'hevelius-sky', 'urania-mirror', 'cellarius-harmonia')],
   ['Nature', themed('haeckel-forms', 'temple-flora', 'redoute-roses', 'audubon-birds', 'merian-insects', 'koson-animals', 'grandville-flowers', 'hokusai-fuji', 'hiroshige-provinces')],
-  ['Art & story', themed('mucha-panels', 'beardsley-line', 'dulac-tales', 'rackham-tales', 'aesop-fables', 'bauer-folklore', 'kuniyoshi-heroes', 'yoshitoshi-ghosts', 'yoshitoshi-moon', 'hofamterspiel-1455', 'cloisters-1475')],
+  ['Art & story', themed('dore-bible', 'mucha-panels', 'beardsley-line', 'dulac-tales', 'rackham-tales', 'aesop-fables', 'bauer-folklore', 'kuniyoshi-heroes', 'yoshitoshi-ghosts', 'yoshitoshi-moon', 'hofamterspiel-1455', 'cloisters-1475')],
   ['Mystic Madness', (i) => MMTC.has(i.id)],
 ];
 // Years for decks whose name and subtitle do not give one.
