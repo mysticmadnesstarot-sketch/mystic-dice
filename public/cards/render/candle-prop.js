@@ -1,7 +1,7 @@
 // The intention candle as a real object on the cloth, modelled on MMTC's petal-rolled tapers
 // in a black holder: turned surfaces, so it holds up from whatever angle the table is viewed.
 // 1 drawing unit is about 1mm of the real candle.
-import { heightOf } from '../../ritual/burn.js?v=1';
+import { heightOf } from '../../ritual/burn.js?v=2';
 const U = 0.0145;
 export const CANDLE = { r: 42 * U, h: 289 * U };
 const SHRINK = 158; // how much wax a ritual candle loses by the end, leaving a stub

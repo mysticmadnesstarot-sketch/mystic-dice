@@ -1,7 +1,7 @@
 // Intention candle: it stands on the cloth beside the deck. Tap it, strike a match, carry the flame to the wick.
 // MMTC's own practice, not a historical custom. The intention stays on this device.
-import { CANDLE, flameZ } from '../cards/render/candle-prop.js?v=6';
-import { heightOf, endFor, spent, wake, leftWords } from './burn.js?v=1';
+import { CANDLE, flameZ } from '../cards/render/candle-prop.js?v=7';
+import { heightOf, endFor, spent, wake, leftWords } from './burn.js?v=2';
 import { renderDeckShop } from '../cards/data/shop.js?v=65';
 // The two intentions we pour. The steps are the ones on the card that comes with each candle.
 const steps = (prepare, focus, say, activity, often, use) => [
@@ -140,8 +140,11 @@ export function initTableCandle({ renderer, drawer }) {
     if (!candle || candle.lit || spent(candle)) return;
     fade(1, ms);
     candle.lit = true;
-    candle.endsAt = candle.minutes ? Date.now() + candle.minutes * 60000 : 0;
-    if (candle.rite) { candle.litAt = Date.now(); candle.endsAt = endFor(candle.rite.peak); }
+    // A candle burnt to its stub by a timer is swapped for a fresh one
+    if (!candle.rite && heightOf(candle) <= 0.001) candle.height = 1;
+    candle.litAt = Date.now();
+    candle.endsAt = candle.minutes ? candle.litAt + candle.minutes * 60000 : 0;
+    if (candle.rite) candle.endsAt = endFor(candle.rite.peak);
     buzz(15); closeSheet(); show(); run();
     window.mmTrack?.('ritual', 'candle');
   }
@@ -149,7 +152,8 @@ export function initTableCandle({ renderer, drawer }) {
     if (!candle) return;
     fade(0, 1600);
     if (candle.lit) dispatchEvent(new CustomEvent('mm:candle-out', { detail: { x: candle.x, y: candle.y, z: flameZ(candle) } }));
-    if (candle.rite) { const left = heightOf(candle); candle.height = left; candle.rite.peak = Math.max(candle.rite.peak, left ? 0 : candle.endsAt); }
+    const left = heightOf(candle); candle.height = left; // what has burnt stays burnt
+    if (candle.rite) candle.rite.peak = Math.max(candle.rite.peak, left ? 0 : candle.endsAt);
     candle.lit = false; candle.endsAt = 0;
     clearInterval(timer); timer = 0; show();
   }

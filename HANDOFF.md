@@ -108,3 +108,6 @@
 ## 2026-12-25 ~2:15 AM: Doré Divine Comedy (test only)
 - Card faces cropped edge to edge from the matted cards (six wide prints keep the whole picture on cream paper above and below: 5, 7, 8, 11, 12, 19). Re-running build_art_oracle for dore-comedy would bring the cream paper back.
 - New back: tools/decks/backs/dore-comedy.svg (white rose inside nine spheres).
+
+## 2026-12-25 ~2:40 AM: timed candle melts (test only)
+- A candle lit with a timer burns from full to a stub over that time; blowing it out keeps its height; lighting a stub gives a fresh one. "No timer" does not burn down.

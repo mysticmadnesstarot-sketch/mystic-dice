@@ -1,5 +1,5 @@
 // The burning bowl for the Moon ritual: a small turned bowl of dark stoneware, lit like everything else on the cloth.
-import { lathe } from './candle-prop.js?v=6';
+import { lathe } from './candle-prop.js?v=7';
 const U = 0.0145;
 export const BOWL = { r: 58 * U, h: 37 * U, floor: 10 * U, floorR: 30 * U };
 const PROFILE = [[0,0],[27,0],[29,2],[28,5],[39,11],[50,21],[56,32],[58,37],[57,39.5],[54.5,39],[52,33],[45,22],[34,13.5],[20,10.5],[0,10]];

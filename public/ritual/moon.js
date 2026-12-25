@@ -3,7 +3,7 @@
 // lifts to the sky the way the orrery does; the matching intention candle can be brought back down to the table.
 // It gives way to everything else on the cloth and is painted under the cards. Nothing leaves the device.
 import { nearMoon, moonFor, previewTime, exactLine, previewHost, WORDS, ourRitual, HOUSES, pickSpot, isClear } from './moon-days.js?v=1';
-import { initMoonRite } from './moon-rite.js?v=1';
+import { initMoonRite } from './moon-rite.js?v=2';
 import { loadNatal, chartFor, houseOf } from '../sky/natal.js?v=5';
 import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from '../sky/look-up.js?v=1';
 

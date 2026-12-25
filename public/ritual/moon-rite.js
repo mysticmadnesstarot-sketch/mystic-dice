@@ -1,9 +1,9 @@
 // The Moon ritual on the table: a slip of paper and a stoneware bowl beside the intention candle. Write on the paper,
 // light the candle, let the paper catch in its flame and set it down in the bowl. MMTC's own practice.
 // The words live in one variable here until they burn. They are never stored, sent, or handed to anything else.
-import { createBowlProp, BOWL } from '../cards/render/bowl-prop.js?v=1';
-import { flameZ } from '../cards/render/candle-prop.js?v=6';
-import { spent } from './burn.js?v=1';
+import { createBowlProp, BOWL } from '../cards/render/bowl-prop.js?v=2';
+import { flameZ } from '../cards/render/candle-prop.js?v=7';
+import { spent } from './burn.js?v=2';
 import { WORDS, isClear } from './moon-days.js?v=1';
 import { clamp, smooth, mix } from '../sky/look-up.js?v=1';
 
