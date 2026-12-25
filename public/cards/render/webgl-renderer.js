@@ -507,6 +507,8 @@ function linkProgram(gl, vSrc, fSrc) {
   return prog;
 }
 
+const OUT_OF_DECK = new Set(['on-table', 'held', 'jumper-air']);
+
 export class WebGLDeckRenderer {
   constructor(canvas, deckModel, physicsSim) {
     this.canvas = canvas;
@@ -783,8 +785,10 @@ export class WebGLDeckRenderer {
         gl.uniform1f(this.cardLocs.uSpecStrength, 0.12);
         gl.bindTexture(gl.TEXTURE_2D, bundle.backTex);
         gl.drawArrays(gl.TRIANGLES, bundle.backVertOffset, bundle.backVertCount);
+        // Fetch the face while the card still lies face down, so it is there when it turns
+        const front = card.faceUp || OUT_OF_DECK.has(card.zone) ? this._getBundleFrontTexture(bundle, card) : null;
         if (card.faceUp) {
-          gl.bindTexture(gl.TEXTURE_2D, this._getBundleFrontTexture(bundle, card));
+          gl.bindTexture(gl.TEXTURE_2D, front);
         } else {
           gl.uniform1f(this.cardLocs.uUseTex, 0);
           gl.uniform4f(this.cardLocs.uColor, 0.92, 0.87, 0.76, 1);
@@ -872,10 +876,15 @@ export class WebGLDeckRenderer {
     return bundle;
   }
 
+  /** Plain card stock while a picture is on its way. A drawn design here flashed like another deck's face. */
+  _createStandInFace(card) {
+    return card.imageUrl ? this._createSolid1x1Texture(236, 226, 204, 255) : this._createTextureFromCanvas(createCardFrontCanvas(card));
+  }
+
   _getBundleFrontTexture(bundle, card) {
     let tex = bundle.frontTextures.get(card.id);
     if (!tex) {
-      tex = this._createTextureFromCanvas(createCardFrontCanvas(card));
+      tex = this._createStandInFace(card);
       bundle.frontTextures.set(card.id, tex);
     }
     if (card.imageUrl && !bundle.frontLoading.has(card.id)) {
@@ -885,6 +894,10 @@ export class WebGLDeckRenderer {
       img.onload = () => {
         const targetTex = bundle.frontTextures.get(card.id);
         if (targetTex) this._uploadImageToTexture(targetTex, img);
+      };
+      img.onerror = () => {
+        const targetTex = bundle.frontTextures.get(card.id);
+        if (targetTex) this._uploadImageToTexture(targetTex, createCardFrontCanvas(card)); // no picture: draw one
       };
       img.src = card.imageUrl;
     }
@@ -1162,8 +1175,7 @@ export class WebGLDeckRenderer {
   _getFrontTexture(card) {
     let tex = this.frontTextures.get(card.id);
     if (!tex) {
-      // Render instant warm placeholder first so there's zero blank flash during async WebP decode
-      tex = this._createTextureFromCanvas(createCardFrontCanvas(card));
+      tex = this._createStandInFace(card);
       this.frontTextures.set(card.id, tex);
     }
 
@@ -1178,6 +1190,10 @@ export class WebGLDeckRenderer {
         if (targetTex) {
           this._uploadImageToTexture(targetTex, img);
         }
+      };
+      img.onerror = () => {
+        const targetTex = epoch === this.deckEpoch && this.frontTextures.get(card.id);
+        if (targetTex) this._uploadImageToTexture(targetTex, createCardFrontCanvas(card)); // no picture: draw one
       };
       img.src = card.imageUrl;
     }
@@ -2139,6 +2155,13 @@ export class WebGLDeckRenderer {
       .forEach((b, i) => zRank.set(b.id, i));
     gl.enable(gl.POLYGON_OFFSET_FILL);
 
+    // Cards out of the deck fetch their faces now, so the picture is there when they turn over
+    gl.activeTexture(gl.TEXTURE3);
+    for (const body of this.sim.bodies.values()) {
+      const card = this.model.getCard(body.id);
+      if (card && !card.faceUp && OUT_OF_DECK.has(card.zone)) this._getFrontTexture(card);
+    }
+    gl.activeTexture(gl.TEXTURE0);
     const linenOn = !!(this.model.manifest && this.model.manifest.cardStock === 'linen');
     gl.uniform1f(this.cardLocs.uLinen, linenOn ? 1 : 0);
     let linenThreads = 0;
