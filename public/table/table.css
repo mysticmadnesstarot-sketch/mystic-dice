@@ -1595,3 +1595,5 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 /* The daily tray fills its column, so its left edge lines up with the favorites below. */
 .drawer-today-daily .drawer-daycard-slot { display: flex; justify-content: center; align-self: stretch; box-sizing: border-box; }
 .drawer-carousel-page.is-today .drawer-today-recent > .drawer-row { justify-content: space-between; }
+/* "Daily pull" starts on the same line as "Favorites". */
+.drawer-today-daily .drawer-page-label { align-self: stretch; text-align: left; }
