@@ -2316,7 +2316,7 @@ async function initTarotCards() {
     return candleApi;
   });
   var coinsApi = null;
-  var tableCoins = import('../ritual/coins.js?v=3').then((m) => {
+  var tableCoins = import('../ritual/coins.js?v=6').then((m) => {
     coinsApi = m.initTableCoins({ renderer, drawer: () => tableDrawer, audio });
     coinsApi.onChange(syncProps);
     syncProps();

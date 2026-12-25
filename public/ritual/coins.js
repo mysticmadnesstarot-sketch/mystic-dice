@@ -1,7 +1,7 @@
 // The I Ching, cast with three coins on the reading table. Six tosses build the hexagram from the bottom up.
 const KEY = 'mm_coins_v1';
 const R = 0.42; // coin radius, in table units
-const SEATS = [[-0.62, 0.12], [0.62, 0.2], [0.02, -0.5]];
+const SEATS = [[-0.62, 0.27], [0.62, 0.35], [0.02, -0.32]];
 const TOSS_MS = 900;
 const FLICK_MS = 450; // an upward swipe quicker than this tosses; anything slower drags the set
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +19,7 @@ export function initTableCoins({ renderer, drawer, audio }) {
   const prompt = document.createElement('button');
   prompt.type = 'button'; prompt.className = 'coin-prompt'; prompt.hidden = true; document.body.appendChild(prompt);
 
-  let state = null, changed = null, toss = null, press = null, card = null, drawn = '', book = null;
+  let needsFit = 90, inkAt = -1e9, state = null, changed = null, toss = null, press = null, card = null, drawn = '', book = null;
   try { state = JSON.parse(localStorage.getItem(KEY)); } catch { /* a fresh table */ }
   const write = () => { try { state ? localStorage.setItem(KEY, JSON.stringify(state)) : localStorage.removeItem(KEY); } catch { /* stays for this visit */ } };
   const done = () => state?.throws.length === 6;
@@ -46,6 +46,7 @@ export function initTableCoins({ renderer, drawer, audio }) {
     [0, 0.07, 0.16].forEach((when) => audio?.playCoin(1, when));
     state.angles = state.angles.map((a, i) => a + toss.spin[i]);
     state.throws.push(toss.faces.reduce((a, b) => a + b, 0));
+    inkAt = performance.now();
     toss = null; write(); navigator.vibrate?.(18);
     if (done()) setTimeout(read, 500);
   }
@@ -112,25 +113,76 @@ export function initTableCoins({ renderer, drawer, audio }) {
       g.fillText('開', 0, -57); g.fillText('元', 0, 60); g.fillText('通', 58, 2); g.fillText('寶', -58, 2);
     }
   }
+  // The record, as a diviner would keep it: a paper slip, each line brushed in ink from the bottom up.
+  const wobble = (n) => { const v = Math.sin(n * 91.7) * 43758.5453; return v - Math.floor(v) - 0.5; };
+  function stroke(g, from, to, seed, shown = 1) {
+    const end = from + (to - from) * shown, n = 14;
+    const edge = (k, side) => {
+      const x = from + (end - from) * k;
+      // the brush lands heavy, thins along the way and presses again as it lifts
+      const half = 0.052 * (1.12 - 0.42 * Math.sin(k * Math.PI)) + wobble(seed * 17 + k * 9 + side) * 0.012;
+      return [x, side * half + Math.sin(k * 2.6 + seed) * 0.008];
+    };
+    g.beginPath();
+    for (let i = 0; i <= n; i++) g.lineTo(...edge(i / n, 1));
+    for (let i = n; i >= 0; i--) g.lineTo(...edge(i / n, -1));
+    g.closePath(); g.fill();
+  }
+  function figure(g, dpr, cx, ly, half, sum, seed, shown, marked) {
+    flat(g, dpr, cx, ly);
+    g.fillStyle = '#211a14';
+    if (yang(sum)) stroke(g, -half, half, seed, shown);
+    else {
+      stroke(g, -half, -half * 0.2, seed, Math.min(1, shown * 2));
+      if (shown > 0.5) stroke(g, half * 0.2, half, seed + 3, shown * 2 - 1);
+    }
+    if (marked && changing(sum) && shown === 1) { // old lines are marked: a circle on yang, a cross on yin
+      const at = half + 0.14;
+      g.strokeStyle = '#8c2f1f'; g.lineWidth = 0.03; g.lineCap = 'round'; g.beginPath();
+      if (sum === 9) g.arc(at, 0, 0.068, 0.3, 6.5); else { g.moveTo(at - 0.06, -0.06); g.lineTo(at + 0.06, 0.06); g.moveTo(at - 0.05, 0.065); g.lineTo(at + 0.06, -0.055); }
+      g.stroke();
+    }
+  }
+  function record(g, dpr, now) {
+    const { x, y } = state;
+    const moved = done() && state.throws.some(changing);
+    const sheet = (dx, dy) => {
+      flat(g, dpr, x + dx, y - 1.58 + dy); // its own centre, so perspective keeps the lines on it
+      g.beginPath();
+      const w = 1.02, lo = -0.7, hi = 0.68;
+      for (let i = 0; i <= 10; i++) g.lineTo(-w + (2 * w * i) / 10, hi + wobble(i + 1) * 0.022);
+      for (let i = 0; i <= 8; i++) g.lineTo(w + wobble(i + 20) * 0.022, hi + ((lo - hi) * i) / 8);
+      for (let i = 0; i <= 10; i++) g.lineTo(w - (2 * w * i) / 10, lo + wobble(i + 40) * 0.022);
+      for (let i = 0; i <= 8; i++) g.lineTo(-w + wobble(i + 60) * 0.022, lo + ((hi - lo) * i) / 8);
+      g.closePath();
+    };
+    sheet(0.05, -0.05); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill();
+    sheet(0, 0);
+    const tone = g.createLinearGradient(-1, 0.68, 1, -0.7);
+    tone.addColorStop(0, '#efe3c4'); tone.addColorStop(1, '#d9c79e');
+    g.fillStyle = tone; g.fill();
+    g.strokeStyle = 'rgba(120,92,52,.22)'; g.lineWidth = 0.008; // paper fibres
+    for (let i = 0; i < 60; i++) {
+      const fx = wobble(i + 80) * 1.9, fy = wobble(i + 160) * 1.26;
+      g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + wobble(i + 240) * 0.14, fy + wobble(i + 320) * 0.05); g.stroke();
+    }
+    g.fillStyle = 'rgba(150,40,26,.82)'; g.fillRect(0.8, -0.62, 0.14, 0.14); // the diviner's seal
+    const fresh = still ? 1 : Math.min(1, (now - inkAt) / 380);
+    state.throws.forEach((sum, i) => {
+      const ly = y - 2.06 + i * 0.19;
+      const shown = i === state.throws.length - 1 ? fresh : 1;
+      figure(g, dpr, x - (moved ? 0.46 : 0), ly, moved ? 0.31 : 0.58, sum, i + 1, shown, true);
+      // the second figure: where the changing lines are heading
+      if (moved) figure(g, dpr, x + 0.5, ly, 0.31, yang(sum) !== changing(sum) ? 7 : 8, i + 11, 1, false);
+    });
+  }
   function paint(now) {
     const dpr = Math.min(2, devicePixelRatio || 1);
     if (layer.width !== Math.round(innerWidth * dpr) || layer.height !== Math.round(innerHeight * dpr)) { layer.width = Math.round(innerWidth * dpr); layer.height = Math.round(innerHeight * dpr); }
     const g = layer.getContext('2d');
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, layer.width, layer.height);
     const { x, y } = state, lift = press?.moving ? 0.18 : 0;
-    // the hexagram, line one nearest you
-    for (let i = 0; i < 6; i++) {
-      const s = state.throws[i], ly = y - 2.05 + i * 0.19;
-      flat(g, dpr, x, ly);
-      g.fillStyle = s ? '#e9cf94' : 'rgba(255,255,255,.1)';
-      const bar = (from, to) => { g.fillRect(from, -0.055, to - from, 0.11); };
-      if (!s || yang(s)) bar(-0.95, 0.95); else { bar(-0.95, -0.18); bar(0.18, 0.95); }
-      if (s && changing(s)) { // old lines are marked: a ring on yang, a cross on yin
-        g.strokeStyle = '#e9cf94'; g.lineWidth = 0.035; g.beginPath();
-        if (s === 9) g.arc(1.14, 0, 0.08, 0, 7); else { g.moveTo(1.07, -0.07); g.lineTo(1.21, 0.07); g.moveTo(1.07, 0.07); g.lineTo(1.21, -0.07); }
-        g.stroke();
-      }
-    }
+    record(g, dpr, now);
     const k = toss ? Math.min(1, (now - toss.start) / (still ? 1 : TOSS_MS)) : 0;
     seats().forEach((seat, i) => {
       let [dx, dy] = seat;
@@ -168,19 +220,23 @@ export function initTableCoins({ renderer, drawer, audio }) {
     const show = state && renderer.viewProj && !busy();
     layer.hidden = !show; prompt.hidden = !show || Boolean(card);
     if (!show) { drawn = ''; return; }
-    const at = renderer.projectWorldToScreen(state.x, state.y + 1.05, 0);
+    if (needsFit > 0) { // on a short screen, slide the set up until the slip clears the buttons
+      needsFit--;
+      if (!press && renderer.projectWorldToScreen(state.x, state.y - 2.3, 0).y > innerHeight - 118) { state.y += 0.1; drawn = ''; write(); }
+    }
+    const at = renderer.projectWorldToScreen(state.x, state.y + 1.2, 0);
     prompt.style.left = `${at.x}px`; prompt.style.top = `${at.y}px`;
     const text = toss ? '…' : done() ? 'Read your hexagram' : `Flick the coins up to toss · ${state.throws.length + 1} of 6`;
     if (prompt.textContent !== text) prompt.textContent = text;
     const key = [at.x, at.y, state.throws.length, innerWidth, innerHeight, Boolean(press?.moving), Boolean(press?.flick)].join();
-    if (key === drawn && !toss) return;
+    if (key === drawn && !toss && now - inkAt > 500) return;
     drawn = key;
     paint(now);
   }
 
   const hit = (cx, cy) => {
     const p = state && !layer.hidden && renderer.screenToTable(cx, cy, 0);
-    return Boolean(p) && Math.abs(p.x - state.x) < 1.25 && p.y - state.y < 0.75 && p.y - state.y > -2.45;
+    return Boolean(p) && Math.abs(p.x - state.x) < 1.25 && p.y - state.y < 0.9 && p.y - state.y > -2.45;
   };
   addEventListener('pointerdown', (e) => {
     if (e.target !== canvas || !e.isPrimary || !hit(e.clientX, e.clientY)) return;
@@ -228,7 +284,7 @@ export function initTableCoins({ renderer, drawer, audio }) {
   return {
     place(x, y) {
       if (!state) { state = { x, y, throws: [], faces: [2, 2, 3], angles: [0.2, -0.35, 0.1] }; write(); }
-      drawn = ''; hexagrams().catch(() => {}); changed?.();
+      needsFit = 90; drawn = ''; hexagrams().catch(() => {}); changed?.();
     },
     remove,
     onChange(fn) { changed = fn; },
