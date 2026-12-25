@@ -184,7 +184,7 @@ const rounded = (g, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(-w
 async function paintAltarMat(g) {
   let id = 'circle';
   try { id = localStorage.getItem('mm_altar_mat') || id; } catch { /* the usual mat */ }
-  if (!['circle', 'sunmoon', 'deep', 'palm', 'sky'].includes(id)) return;
+  if (!['circle', 'sunmoon', 'deep', 'palm', 'sky', 'astrology', 'greenwitch', 'elements', 'crow', 'flame', 'water', 'wind', 'root'].includes(id)) return;
   const img = await loadPicture(`/table/mats/${id}.webp`);
   if (!img) return;
   const side = W * 0.98;

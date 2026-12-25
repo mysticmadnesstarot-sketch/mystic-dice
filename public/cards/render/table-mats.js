@@ -7,7 +7,9 @@ const CENTER = { x: 0, y: 0.1 };
 // Each altar mat brings a spread mat that sits well on it: ground, line.
 const PAIRS = {
   circle: ['#3a1c2b', '#ecd6a4'], sunmoon: ['#2b2721', '#eee2c6'], deep: ['#1f4a52', '#e6efe4'],
-  palm: ['#5e1f17', '#f3deb4'], sky: ['#22335f', '#e3e7f2'], none: ['#3a3048', '#ded6ea'],
+  palm: ['#5e1f17', '#f3deb4'], sky: ['#22335f', '#e3e7f2'],
+  astrology: ['#2b2460', '#e6deff'], greenwitch: ['#1c3f33', '#dcebd2'], elements: ['#213f52', '#e8f0f2'], crow: ['#2c3058', '#dcdff6'],
+  flame: ['#3f2360', '#f2dcef'], water: ['#164248', '#dff0ea'], wind: ['#23306c', '#e6edfb'], root: ['#1d4232', '#e4ecd4'], none: ['#3a3048', '#ded6ea'],
 };
 const ease = (k) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
 

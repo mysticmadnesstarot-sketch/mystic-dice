@@ -1,6 +1,6 @@
 """Original MMTC altar mats: square cloths that lie turned as a diamond, so every motif is drawn turned to stand upright.
 Run: CHROMIUM=<path> python3 tools/mats/make_mats.py  ->  public/table/mats/<id>.svg, .webp and -thumb.webp"""
-import math, os, pathlib
+import math, os, pathlib, sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
 OUT = pathlib.Path(__file__).resolve().parents[2] / 'public/table/mats'
@@ -156,14 +156,16 @@ def folded(im, ground):
     return im2.resize((im2.width // K, im2.height // K), Image.LANCZOS)
 
 ART = pathlib.Path(__file__).parent / 'art'  # the mats in the app; the drawing scripts are in concepts/
-GROUNDS = {'circle': (46, 24, 34), 'sunmoon': (222, 209, 180), 'deep': (132, 178, 174), 'palm': (126, 44, 30), 'sky': (34, 50, 96)}
+GROUNDS = {'circle': (46, 24, 34), 'sunmoon': (222, 209, 180), 'deep': (132, 178, 174), 'palm': (126, 44, 30), 'sky': (34, 50, 96),
+           'astrology': (70, 57, 138), 'greenwitch': (45, 96, 80), 'elements': (45, 93, 115), 'crow': (66, 72, 132),
+           'flame': (93, 55, 135), 'water': (34, 97, 106), 'wind': (51, 74, 154), 'root': (48, 96, 72)}
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         b = pw.chromium.launch(**({'executable_path': os.environ['CHROMIUM']} if os.environ.get('CHROMIUM') else {}))
         pg = b.new_page(viewport={'width': 2048, 'height': 2048})
-        for k in GROUNDS:
+        for k in (sys.argv[1:] or GROUNDS):
             pg.set_content(f'<body style="margin:0;background:transparent">{(ART / f"{k}.svg").read_text()}</body>'); pg.screenshot(path='/tmp/mat.png', omit_background=True)
             im = Image.open('/tmp/mat.png').convert('RGBA').resize((1200, 1200), Image.LANCZOS); im.save(OUT / f'{k}.webp', 'WEBP', quality=74, method=6)
             folded(im, GROUNDS[k]).save(OUT / f'{k}-folded.webp', 'WEBP', quality=88)
