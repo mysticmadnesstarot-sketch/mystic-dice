@@ -11,19 +11,19 @@ import { DeckGestureController } from './input/gesture-controller.js?v=94';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=44';
-import { TableDrawerController } from '../table/drawer.js?v=252';
+import { TableDrawerController } from '../table/drawer.js?v=253';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=54';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=55';
-import { TABLE_TOOLS } from '../table/tools.js?v=214';
+import { TABLE_TOOLS } from '../table/tools.js?v=215';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=8';
+import { TableMats } from './render/table-mats.js?v=9';
 import { initShareSpread } from './share-spread.js?v=7';
 import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=214';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=215';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
