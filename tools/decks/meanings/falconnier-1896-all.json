@@ -1,0 +1,398 @@
+[
+ {
+  "id": "fa-01",
+  "title": "File:Egyptian Tarot (Falconnier) 01.png",
+  "suit": "major",
+  "name": "The Magus",
+  "meaning": {
+   "context": "The magician stands before a table with his tools. French occultists read this first figure as will put into action, and tied it to the Hebrew letter aleph printed below.",
+   "keywordsUp": [
+    "will",
+    "skill"
+   ],
+   "keywordsRev": [
+    "trickery"
+   ],
+   "upright": "Use what is already on the table.",
+   "reversed": "Talent is being spent on show."
+  }
+ },
+ {
+  "id": "fa-02",
+  "title": "File:Egyptian Tarot (Falconnier) 02.png",
+  "suit": "major",
+  "name": "The Gate of the Sanctuary",
+  "meaning": {
+   "context": "A crowned woman sits between pillars with a crescent above. She guards knowledge that is not handed over at once.",
+   "keywordsUp": [
+    "intuition",
+    "study"
+   ],
+   "keywordsRev": [
+    "secrets"
+   ],
+   "upright": "Wait and learn before speaking.",
+   "reversed": "Something is being withheld."
+  }
+ },
+ {
+  "id": "fa-03",
+  "title": "File:Egyptian Tarot (Falconnier) 03.png",
+  "suit": "major",
+  "name": "Isis-Urania",
+  "meaning": {
+   "context": "A woman sits in a burst of rays. The name joins Isis, the great Egyptian mother goddess, with Urania, the Greek muse of astronomy.",
+   "keywordsUp": [
+    "fertility",
+    "insight"
+   ],
+   "keywordsRev": [
+    "barren spell"
+   ],
+   "upright": "Let the idea grow in the light.",
+   "reversed": "Care is not reaching what needs it."
+  }
+ },
+ {
+  "id": "fa-04",
+  "title": "File:Egyptian Tarot (Falconnier) 04.png",
+  "suit": "major",
+  "name": "The Cubic Stone",
+  "meaning": {
+   "context": "A ruler sits on a squared block. In Masonic and occult symbols the finished cube stands for work made solid.",
+   "keywordsUp": [
+    "structure",
+    "authority"
+   ],
+   "keywordsRev": [
+    "rigidity"
+   ],
+   "upright": "Build on a square base.",
+   "reversed": "Control has hardened."
+  }
+ },
+ {
+  "id": "fa-05",
+  "title": "File:Egyptian Tarot (Falconnier) 05.png",
+  "suit": "major",
+  "name": "The Master of the Arcana",
+  "meaning": {
+   "context": "A seated teacher holds a three-barred staff, with followers at his feet. He passes on what the gate kept hidden.",
+   "keywordsUp": [
+    "teaching",
+    "counsel"
+   ],
+   "keywordsRev": [
+    "dogma"
+   ],
+   "upright": "Find a good teacher or be one.",
+   "reversed": "Question advice given from on high."
+  }
+ },
+ {
+  "id": "fa-06",
+  "title": "File:Egyptian Tarot (Falconnier) 06.png",
+  "suit": "major",
+  "name": "The Two Roads",
+  "meaning": {
+   "context": "A man stands between two women while an archer aims overhead. The idea echoes the Greek tale of Heracles choosing between Virtue and Vice.",
+   "keywordsUp": [
+    "choice",
+    "love"
+   ],
+   "keywordsRev": [
+    "wavering"
+   ],
+   "upright": "Pick the road you can respect.",
+   "reversed": "Not choosing is choosing."
+  }
+ },
+ {
+  "id": "fa-07",
+  "title": "File:Egyptian Tarot (Falconnier) 07.png",
+  "suit": "major",
+  "name": "The Chariot of Osiris",
+  "meaning": {
+   "context": "A crowned driver rides behind two sphinxes. Sphinxes replace horses here, a change made popular by Éliphas Lévi’s drawing of the card.",
+   "keywordsUp": [
+    "victory",
+    "direction"
+   ],
+   "keywordsRev": [
+    "scattered force"
+   ],
+   "upright": "Hold both reins.",
+   "reversed": "The team is pulling apart."
+  }
+ },
+ {
+  "id": "fa-08",
+  "title": "File:Egyptian Tarot (Falconnier) 08.png",
+  "suit": "major",
+  "name": "Themis",
+  "meaning": {
+   "context": "A figure with scales sits beside a great solar disk. Themis was the Greek goddess of right order, an odd and telling guest in an Egyptian deck.",
+   "keywordsUp": [
+    "justice",
+    "balance"
+   ],
+   "keywordsRev": [
+    "bias"
+   ],
+   "upright": "Weigh it honestly.",
+   "reversed": "One pan of the scale is being pressed."
+  }
+ },
+ {
+  "id": "fa-09",
+  "title": "File:Egyptian Tarot (Falconnier) 09.png",
+  "suit": "major",
+  "name": "The Veiled Lamp",
+  "meaning": {
+   "context": "A walker shields a lamp under a cloak. The light is carried, not flaunted.",
+   "keywordsUp": [
+    "prudence",
+    "search"
+   ],
+   "keywordsRev": [
+    "isolation"
+   ],
+   "upright": "Go quietly and look closely.",
+   "reversed": "Come back and share what you found."
+  }
+ },
+ {
+  "id": "fa-10",
+  "title": "File:Egyptian Tarot (Falconnier) 10.png",
+  "suit": "major",
+  "name": "The Sphinx",
+  "meaning": {
+   "context": "A sphinx perches above a turning wheel. The Greek riddle of the Sphinx made her the keeper of questions about human life.",
+   "keywordsUp": [
+    "change",
+    "fortune"
+   ],
+   "keywordsRev": [
+    "resistance"
+   ],
+   "upright": "Ride the turn.",
+   "reversed": "You keep meeting the same riddle."
+  }
+ },
+ {
+  "id": "fa-11",
+  "title": "File:Egyptian Tarot (Falconnier) 11.png",
+  "suit": "major",
+  "name": "The Tamed Lion",
+  "meaning": {
+   "context": "A woman opens a lion’s jaws with bare hands. Strength here is calm, not force.",
+   "keywordsUp": [
+    "courage",
+    "gentleness"
+   ],
+   "keywordsRev": [
+    "temper"
+   ],
+   "upright": "Lead the beast kindly.",
+   "reversed": "Force is making it bite."
+  }
+ },
+ {
+  "id": "fa-12",
+  "title": "File:Egyptian Tarot (Falconnier) 12.png",
+  "suit": "major",
+  "name": "The Sacrifice",
+  "meaning": {
+   "context": "A man hangs by one foot between two trimmed trunks. In Italy this pose once shamed traitors; occultists reread it as willing surrender.",
+   "keywordsUp": [
+    "surrender",
+    "new view"
+   ],
+   "keywordsRev": [
+    "martyrdom"
+   ],
+   "upright": "Pause and see it upside down.",
+   "reversed": "Suffering is not the point."
+  }
+ },
+ {
+  "id": "fa-13",
+  "title": "File:Egyptian Tarot (Falconnier) 13.png",
+  "suit": "major",
+  "name": "The Scythe",
+  "meaning": {
+   "context": "A skeleton reaps beside a wheel. Falconnier’s arcanum thirteen keeps the old European reaper inside an Egyptian frame.",
+   "keywordsUp": [
+    "ending",
+    "renewal"
+   ],
+   "keywordsRev": [
+    "clinging"
+   ],
+   "upright": "Cut what is finished.",
+   "reversed": "The harvest is overdue."
+  }
+ },
+ {
+  "id": "fa-14",
+  "title": "File:Egyptian Tarot (Falconnier) 14.png",
+  "suit": "major",
+  "name": "The Two Urns",
+  "meaning": {
+   "context": "A winged figure pours from one vessel into another under a sun. Mixing water into wine was once the everyday picture of temperance.",
+   "keywordsUp": [
+    "temperance",
+    "blending"
+   ],
+   "keywordsRev": [
+    "excess"
+   ],
+   "upright": "Mix slowly and taste.",
+   "reversed": "The measures are off."
+  }
+ },
+ {
+  "id": "fa-15",
+  "title": "File:Egyptian Tarot (Falconnier) 15.png",
+  "suit": "major",
+  "name": "Typhon",
+  "meaning": {
+   "context": "A winged monster rears over small figures. Typhon was the Greek name given to Set, the Egyptian god of storm and disorder.",
+   "keywordsUp": [
+    "raw power",
+    "appetite"
+   ],
+   "keywordsRev": [
+    "bondage"
+   ],
+   "upright": "Name what has hold of you.",
+   "reversed": "The grip is loosening."
+  }
+ },
+ {
+  "id": "fa-16",
+  "title": "File:Egyptian Tarot (Falconnier) 16.png",
+  "suit": "major",
+  "name": "The Struck Tower",
+  "meaning": {
+   "context": "Lightning breaks a pyramid and two figures fall. The older European card shows a tower; Falconnier swaps in an Egyptian shape.",
+   "keywordsUp": [
+    "upheaval",
+    "truth"
+   ],
+   "keywordsRev": [
+    "near miss"
+   ],
+   "upright": "Let the false structure fall.",
+   "reversed": "Repairs will not hold this one."
+  }
+ },
+ {
+  "id": "fa-17",
+  "title": "File:Egyptian Tarot (Falconnier) 17.png",
+  "suit": "major",
+  "name": "The Star of the Magi",
+  "meaning": {
+   "context": "A kneeling woman rests beneath a great eight-pointed star. A butterfly on a flower hints at the soul, as the Greek word psyche does.",
+   "keywordsUp": [
+    "hope",
+    "renewal"
+   ],
+   "keywordsRev": [
+    "doubt"
+   ],
+   "upright": "Trust the clear night.",
+   "reversed": "Look up again."
+  }
+ },
+ {
+  "id": "fa-18",
+  "title": "File:Egyptian Tarot (Falconnier) 18.png",
+  "suit": "major",
+  "name": "Twilight",
+  "meaning": {
+   "context": "Two dogs watch the sky by pyramids while a scorpion waits below. It is the hour when shapes are easy to mistake.",
+   "keywordsUp": [
+    "dreams",
+    "caution"
+   ],
+   "keywordsRev": [
+    "clearing fog"
+   ],
+   "upright": "Move slowly in half light.",
+   "reversed": "The confusion is starting to lift."
+  }
+ },
+ {
+  "id": "fa-19",
+  "title": "File:Egyptian Tarot (Falconnier) 19.png",
+  "suit": "major",
+  "name": "The Blazing Light",
+  "meaning": {
+   "context": "A man and woman hold hands under a huge sun. Egypt honored the sun as Ra, its daily journey renewing the world.",
+   "keywordsUp": [
+    "joy",
+    "union"
+   ],
+   "keywordsRev": [
+    "dimmed cheer"
+   ],
+   "upright": "Be open and warm.",
+   "reversed": "Let someone into the light."
+  }
+ },
+ {
+  "id": "fa-20",
+  "title": "File:Egyptian Tarot (Falconnier) 20.png",
+  "suit": "major",
+  "name": "The Awakening",
+  "meaning": {
+   "context": "A winged trumpeter sounds over mummies rising. The trumpet is Christian Judgement imagery set among Egyptian dead.",
+   "keywordsUp": [
+    "calling",
+    "renewal"
+   ],
+   "keywordsRev": [
+    "hesitation"
+   ],
+   "upright": "Answer the call.",
+   "reversed": "You keep pressing snooze on your life."
+  }
+ },
+ {
+  "id": "fa-21",
+  "title": "File:Egyptian Tarot (Falconnier) 21.png",
+  "suit": "major",
+  "name": "The Crown of the Magi",
+  "meaning": {
+   "context": "A ring of flowers encloses a bird in flight, with a harpist below. It closes the series as mastery and reward.",
+   "keywordsUp": [
+    "completion",
+    "mastery"
+   ],
+   "keywordsRev": [
+    "unfinished work"
+   ],
+   "upright": "Accept the crown and begin again.",
+   "reversed": "One petal is still missing."
+  }
+ },
+ {
+  "id": "fa-22",
+  "title": "File:Egyptian Tarot (Falconnier) 22.png",
+  "suit": "major",
+  "name": "The Crocodile",
+  "meaning": {
+   "context": "A man walks without looking toward a waiting crocodile. Egyptians feared and also worshipped the Nile crocodile as the god Sobek.",
+   "keywordsUp": [
+    "leap",
+    "innocence"
+   ],
+   "keywordsRev": [
+    "folly"
+   ],
+   "upright": "Step out, eyes open.",
+   "reversed": "Stop and look down."
+  }
+ }
+]

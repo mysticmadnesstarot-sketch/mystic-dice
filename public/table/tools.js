@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=149';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=151';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -420,6 +420,30 @@ export const TABLE_TOOLS = [
     thumbUrl: '/cards/decks/elder-futhark/pile4.webp',
     pile: true,
     edgeColor: '#4a4544',
+    shopId: null,
+  },
+  {
+    id: 'french-bonne-aventure',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'French Fortune Cards',
+    shortLabel: 'French Fortune',
+    subtitle: 'Fortune cards · about 1830',
+    dimensionsMm: { width: 62, height: 105, depth: 17 },
+    thumbUrl: '/cards/decks/french-bonne-aventure/back-v1.webp',
+    edgeColor: '#1f5b55',
+    shopId: null,
+  },
+  {
+    id: 'falconnier-1896',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Falconnier’s Egyptian Arcana',
+    shortLabel: 'Falconnier',
+    subtitle: 'Fortune cards · 1896',
+    dimensionsMm: { width: 62, height: 114, depth: 17 },
+    thumbUrl: '/cards/decks/falconnier-1896/back-v1.webp',
+    edgeColor: '#2b2b2b',
     shopId: null,
   },
   {

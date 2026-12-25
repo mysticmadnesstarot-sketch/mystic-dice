@@ -492,6 +492,30 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/elder-futhark/cards/dagaz.webp"
     ]
   },
+  "french-bonne-aventure": {
+    "label": "French Fortune",
+    "aspect": 0.5882,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/french-bonne-aventure/cards/fc-01.webp",
+      "/cards/decks/french-bonne-aventure/cards/fc-13.webp",
+      "/cards/decks/french-bonne-aventure/cards/fc-07.webp",
+      "/cards/decks/french-bonne-aventure/cards/fc-17.webp",
+      "/cards/decks/french-bonne-aventure/cards/fc-26.webp"
+    ]
+  },
+  "falconnier-1896": {
+    "label": "Falconnier",
+    "aspect": 0.5435,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/falconnier-1896/cards/fa-01.webp",
+      "/cards/decks/falconnier-1896/cards/fa-07.webp",
+      "/cards/decks/falconnier-1896/cards/fa-10.webp",
+      "/cards/decks/falconnier-1896/cards/fa-17.webp",
+      "/cards/decks/falconnier-1896/cards/fa-19.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

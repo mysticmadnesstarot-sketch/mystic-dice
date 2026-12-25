@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'atalanta-fugiens': 'back-v1', 'cellarius-harmonia': 'back-v1', 'rackham-tales': 'back-v1', 'dulac-tales': 'back-v1', 'grandville-flowers': 'back-v1', 'lambspring': 'back-v1', 'temple-flora': 'back-v1', 'beardsley-line': 'back-v1', 'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
+BACKS = {'french-bonne-aventure': 'back-v1', 'falconnier-1896': 'back-v1', 'atalanta-fugiens': 'back-v1', 'cellarius-harmonia': 'back-v1', 'rackham-tales': 'back-v1', 'dulac-tales': 'back-v1', 'grandville-flowers': 'back-v1', 'lambspring': 'back-v1', 'temple-flora': 'back-v1', 'beardsley-line': 'back-v1', 'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -369,6 +369,37 @@ def orrery_back():
     return card(500, 420, ground, s, gold, over=over)
 
 
+def parlor():
+    """Teal salon paper with the four suit marks, turned end for end."""
+    ground, deep, cream, red, gold = '#1f5b55', '#143f3b', '#efe6cd', '#b8433a', '#d2b06a'
+    def pip(x, y, k, col, size=34):
+        return f'<text x="{x}" y="{y}" font-family="DejaVu Serif" font-size="{size}" text-anchor="middle" fill="{col}">{k}</text>'
+    half = ''.join(pip(70 + i * 90 + (45 if j % 2 else 0), 90 + j * 75, '\u2666\u2660\u2665\u2663'[(i + j) % 4], deep, 30) for i in range(4) for j in range(5))
+    half += f'<path d="M70 180 Q250 40 430 180" fill="none" stroke="{gold}" stroke-width="5"/>'
+    half += pip(250, 250, '\u2660', cream, 92) + pip(150, 320, '\u2665', red, 58) + pip(350, 320, '\u2666', red, 58)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="850"><rect width="500" height="850" fill="{ground}"/>'
+            f'<g>{half}</g><g transform="rotate(180 250 425)">{half}</g>'
+            f'<circle cx="250" cy="425" r="46" fill="{deep}" stroke="{gold}" stroke-width="5"/>' + pip(250, 443, '\u2663', cream, 52) +
+            f'<rect x="24" y="24" width="452" height="802" rx="14" fill="none" stroke="{gold}" stroke-width="4"/></svg>')
+
+
+def nile():
+    """A winged sun over reeds, turned end for end, ink on papyrus."""
+    ground, ink, red, blue = '#e6d5ab', '#2a241c', '#9b3b2a', '#27506b'
+    half = f'<circle cx="250" cy="250" r="42" fill="{red}" stroke="{ink}" stroke-width="4"/>'
+    for side in (-1, 1):
+        for i in range(7):
+            half += f'<path d="M{250 + side * 46} {236 + i * 7} q{side * 90} {-44 + i * 6} {side * (190 - i * 20)} {-20 + i * 9}" fill="none" stroke="{blue if i % 2 else ink}" stroke-width="6" stroke-linecap="round"/>'
+    for i in range(9):
+        x = 90 + i * 40
+        half += f'<path d="M{x} 160 L{x} 70 M{x} 92 q-18 -10 -16 -32 M{x} 92 q18 -10 16 -32" fill="none" stroke="{ink}" stroke-width="3"/>'
+    half += f'<path d="M60 340 l38 -20 38 20 38 -20 38 20 38 -20 38 20 38 -20 38 20 38 -20 38 20" fill="none" stroke="{blue}" stroke-width="5"/>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="920"><rect width="500" height="920" fill="{ground}"/>'
+            f'<g>{half}</g><g transform="rotate(180 250 460)">{half}</g>'
+            f'<path d="M250 400 L310 460 L250 520 L190 460 Z" fill="{ink}"/><circle cx="250" cy="460" r="20" fill="{ground}"/>'
+            f'<rect x="24" y="24" width="452" height="872" rx="18" fill="none" stroke="{ink}" stroke-width="5"/></svg>')
+
+
 def retort():
     """Sun and shadow facing across a flame-red ring, turned end for end."""
     ground, deep, gold, paper, red = '#4a2a1c', '#321b12', '#d4ab5c', '#ebddba', '#a3452c'
@@ -658,7 +689,7 @@ def biscia():
 
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('atalanta-fugiens', retort()), ('cellarius-harmonia', orrery_back()), ('rackham-tales', bramble()), ('dulac-tales', lattice()), ('grandville-flowers', posy()), ('lambspring', ouroboros()), ('temple-flora', glasshouse()), ('beardsley-line', masks()), ('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
+    jobs = [('french-bonne-aventure', parlor()), ('falconnier-1896', nile()), ('atalanta-fugiens', retort()), ('cellarius-harmonia', orrery_back()), ('rackham-tales', bramble()), ('dulac-tales', lattice()), ('grandville-flowers', posy()), ('lambspring', ouroboros()), ('temple-flora', glasshouse()), ('beardsley-line', masks()), ('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

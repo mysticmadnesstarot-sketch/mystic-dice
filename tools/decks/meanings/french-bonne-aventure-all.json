@@ -1,0 +1,541 @@
+[
+ {
+  "id": "fc-01",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (01 of 60).jpg",
+  "suit": "diamonds",
+  "name": "The Merchant",
+  "meaning": {
+   "context": "A king sits on bales of goods beside a ship’s rigging. In old French cartomancy, this “man of commerce” often stood for a real person with money or trade on his mind.",
+   "keywordsUp": [
+    "trade",
+    "enterprise"
+   ],
+   "keywordsRev": [
+    "hard bargain"
+   ],
+   "upright": "Deal with someone who knows the market.",
+   "reversed": "Check who profits from the deal."
+  }
+ },
+ {
+  "id": "fc-02",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (03 of 60).jpg",
+  "suit": "diamonds",
+  "name": "The Sharp Woman",
+  "meaning": {
+   "context": "The queen is joined to a woman raising a glass to her eye. “Méchante femme” warned of spiteful talk, a stock figure in parlor fortunes.",
+   "keywordsUp": [
+    "sharp eye",
+    "candor"
+   ],
+   "keywordsRev": [
+    "spite"
+   ],
+   "upright": "Look closely before you trust the gossip.",
+   "reversed": "Unkindness is doing the talking."
+  }
+ },
+ {
+  "id": "fc-03",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (05 of 60).jpg",
+  "suit": "diamonds",
+  "name": "The Soldier",
+  "meaning": {
+   "context": "A jack’s body runs on into a uniform and plumed hat. France was full of soldiers and veterans after Napoleon, so the figure was familiar at any table.",
+   "keywordsUp": [
+    "discipline",
+    "action"
+   ],
+   "keywordsRev": [
+    "aggression"
+   ],
+   "upright": "Meet this with a clear order of march.",
+   "reversed": "Stand down before you make an enemy."
+  }
+ },
+ {
+  "id": "fc-04",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (07 of 60).jpg",
+  "suit": "diamonds",
+  "name": "The Letter",
+  "meaning": {
+   "context": "The envelope reads “for Paris and the departments,” the sorting line between the capital and the rest of France. News is on the road.",
+   "keywordsUp": [
+    "news",
+    "message"
+   ],
+   "keywordsRev": [
+    "lost word"
+   ],
+   "upright": "Open what arrives and answer it.",
+   "reversed": "Something was sent and not received."
+  }
+ },
+ {
+  "id": "fc-05",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (09 of 60).jpg",
+  "suit": "diamonds",
+  "name": "Chatter",
+  "meaning": {
+   "context": "An old woman with a broom shares the card with a caged parrot, a bird famous for repeating whatever it hears.",
+   "keywordsUp": [
+    "talk",
+    "news of the street"
+   ],
+   "keywordsRev": [
+    "rumor"
+   ],
+   "upright": "Listen, then check the source.",
+   "reversed": "Do not be the parrot."
+  }
+ },
+ {
+  "id": "fc-06",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (11 of 60).jpg",
+  "suit": "diamonds",
+  "name": "Annoyance",
+  "meaning": {
+   "context": "Only a skirt, a parasol and a turned back show behind the pips. The French words mean displeasure and vexation, the small kind that spoils a day.",
+   "keywordsUp": [
+    "irritation",
+    "honest no"
+   ],
+   "keywordsRev": [
+    "sulking"
+   ],
+   "upright": "Name what bothers you while it is small.",
+   "reversed": "A minor slight is growing."
+  }
+ },
+ {
+  "id": "fc-07",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (13 of 60).jpg",
+  "suit": "diamonds",
+  "name": "Delay",
+  "meaning": {
+   "context": "Time sits on the globe with his scythe. Old pictures gave Time a blade because he cuts everything down in the end.",
+   "keywordsUp": [
+    "waiting",
+    "timing"
+   ],
+   "keywordsRev": [
+    "stalling"
+   ],
+   "upright": "Allow more time than you planned.",
+   "reversed": "Waiting has become an excuse."
+  }
+ },
+ {
+  "id": "fc-08",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (15 of 60).jpg",
+  "suit": "diamonds",
+  "name": "Snare",
+  "meaning": {
+   "context": "Legs tumble into a trap beside a fallen quiver. “Piège et trahison” means trap and betrayal.",
+   "keywordsUp": [
+    "caution",
+    "watchfulness"
+   ],
+   "keywordsRev": [
+    "betrayal"
+   ],
+   "upright": "Look where you step before agreeing.",
+   "reversed": "A promise may have a catch."
+  }
+ },
+ {
+  "id": "fc-09",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (17 of 60).jpg",
+  "suit": "spades",
+  "name": "The Man of the Robe",
+  "meaning": {
+   "context": "A lawyer in black gown and cap raises his hand. “Men of the robe” was the French phrase for judges and lawyers.",
+   "keywordsUp": [
+    "law",
+    "counsel"
+   ],
+   "keywordsRev": [
+    "red tape"
+   ],
+   "upright": "Get proper advice.",
+   "reversed": "Argument is replacing fairness."
+  }
+ },
+ {
+  "id": "fc-10",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (19 of 60).jpg",
+  "suit": "spades",
+  "name": "The Widow",
+  "meaning": {
+   "context": "A woman in black stands with the queen. Black mourning dress carried strict customs, and widows often managed homes and businesses on their own.",
+   "keywordsUp": [
+    "self-reliance",
+    "memory"
+   ],
+   "keywordsRev": [
+    "lingering grief"
+   ],
+   "upright": "Honor what was and run your own house.",
+   "reversed": "The past is keeping the door shut."
+  }
+ },
+ {
+  "id": "fc-11",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (21 of 60).jpg",
+  "suit": "spades",
+  "name": "The Messenger",
+  "meaning": {
+   "context": "A jack rides off on a white horse. Before the telegraph spread, urgent news in France could travel no faster than rider or signal tower.",
+   "keywordsUp": [
+    "speed",
+    "errand"
+   ],
+   "keywordsRev": [
+    "hasty news"
+   ],
+   "upright": "Send it now.",
+   "reversed": "Slow down and get the whole story."
+  }
+ },
+ {
+  "id": "fc-12",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (23 of 60).jpg",
+  "suit": "spades",
+  "name": "Pleasure",
+  "meaning": {
+   "context": "Bottle, glasses, fiddle and a little Cupid fill the table. The deck gives spades a party, though later readers often made them the gloomy suit.",
+   "keywordsUp": [
+    "fun",
+    "rest"
+   ],
+   "keywordsRev": [
+    "excess"
+   ],
+   "upright": "Accept the invitation.",
+   "reversed": "The amusement is covering something."
+  }
+ },
+ {
+  "id": "fc-13",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (25 of 60).jpg",
+  "suit": "spades",
+  "name": "Hope",
+  "meaning": {
+   "context": "A large anchor stands alone. The anchor has meant hope since early Christian times, drawing on a line in the letter to the Hebrews.",
+   "keywordsUp": [
+    "hope",
+    "steadiness"
+   ],
+   "keywordsRev": [
+    "stuck fast"
+   ],
+   "upright": "Hold on; you are secured.",
+   "reversed": "Ask whether the anchor is now holding you back."
+  }
+ },
+ {
+  "id": "fc-14",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (27 of 60).jpg",
+  "suit": "spades",
+  "name": "Illness",
+  "meaning": {
+   "context": "A patient in a nightcap sips from a feeding cup, the spouted kind made for the bedridden.",
+   "keywordsUp": [
+    "rest",
+    "recovery"
+   ],
+   "keywordsRev": [
+    "neglect of self"
+   ],
+   "upright": "Slow down and let someone care for you.",
+   "reversed": "You are pushing through when you should not."
+  }
+ },
+ {
+  "id": "fc-15",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (29 of 60).jpg",
+  "suit": "spades",
+  "name": "Church People",
+  "meaning": {
+   "context": "A red churchman’s robe doubles as a kettle shape, a sly joke in a country that had fought bitterly over the church’s power.",
+   "keywordsUp": [
+    "faith",
+    "guidance"
+   ],
+   "keywordsRev": [
+    "pious show"
+   ],
+   "upright": "Seek counsel you respect.",
+   "reversed": "Look past the robes to the deeds."
+  }
+ },
+ {
+  "id": "fc-16",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (31 of 60).jpg",
+  "suit": "spades",
+  "name": "Tears",
+  "meaning": {
+   "context": "A face with loose hair weeps beside the pips. Unbound hair was an old artists’ sign of mourning.",
+   "keywordsUp": [
+    "release",
+    "feeling"
+   ],
+   "keywordsRev": [
+    "self-pity"
+   ],
+   "upright": "Let yourself cry and be done when done.",
+   "reversed": "Sorrow is asking for company."
+  }
+ },
+ {
+  "id": "fc-17",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (33 of 60).jpg",
+  "suit": "hearts",
+  "name": "Great Honor",
+  "meaning": {
+   "context": "The king of hearts gets a wreath, scepter and medal. France’s Legion of Honor, founded in 1802, made decorations a prize people dreamed of.",
+   "keywordsUp": [
+    "recognition",
+    "merit"
+   ],
+   "keywordsRev": [
+    "vanity"
+   ],
+   "upright": "Accept the credit you earned.",
+   "reversed": "The medal is not the work."
+  }
+ },
+ {
+  "id": "fc-18",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (35 of 60).jpg",
+  "suit": "hearts",
+  "name": "Generosity",
+  "meaning": {
+   "context": "A hand drops coins into a hat held out below. Giving to someone on the street is the plainest picture of generosity.",
+   "keywordsUp": [
+    "giving",
+    "kindness"
+   ],
+   "keywordsRev": [
+    "show of giving"
+   ],
+   "upright": "Help without keeping score.",
+   "reversed": "Give only what you can."
+  }
+ },
+ {
+  "id": "fc-19",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (37 of 60).jpg",
+  "suit": "hearts",
+  "name": "The Gift",
+  "meaning": {
+   "context": "A blue and gold bowl heaped with offerings stands for a present. Ornate pieces like this were typical wedding and ceremony gifts.",
+   "keywordsUp": [
+    "gift",
+    "goodwill"
+   ],
+   "keywordsRev": [
+    "strings attached"
+   ],
+   "upright": "Receive it gladly.",
+   "reversed": "Ask what the gift expects back."
+  }
+ },
+ {
+  "id": "fc-20",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (39 of 60).jpg",
+  "suit": "hearts",
+  "name": "Thought",
+  "meaning": {
+   "context": "Pansies sit under the red pips. The flower’s French name, pensée, is the same word as “thought,” so it sent a silent message.",
+   "keywordsUp": [
+    "remembrance",
+    "care"
+   ],
+   "keywordsRev": [
+    "brooding"
+   ],
+   "upright": "Tell them you were thinking of them.",
+   "reversed": "A thought is going round and round."
+  }
+ },
+ {
+  "id": "fc-21",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (41 of 60).jpg",
+  "suit": "hearts",
+  "name": "Success",
+  "meaning": {
+   "context": "Hands reach up toward a green palm branch. Palms were carried for victors in ancient Rome.",
+   "keywordsUp": [
+    "success",
+    "applause"
+   ],
+   "keywordsRev": [
+    "chasing approval"
+   ],
+   "upright": "Take your bow.",
+   "reversed": "Crowds move on; know why you did it."
+  }
+ },
+ {
+  "id": "fc-22",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (43 of 60).jpg",
+  "suit": "hearts",
+  "name": "Victory",
+  "meaning": {
+   "context": "A winged figure lifts a laurel crown, with a trumpet below. She is the old goddess Victory, and her trumpet is how word spread.",
+   "keywordsUp": [
+    "victory",
+    "good news"
+   ],
+   "keywordsRev": [
+    "hollow win"
+   ],
+   "upright": "Finish strong and share the news.",
+   "reversed": "Check what the win cost."
+  }
+ },
+ {
+  "id": "fc-23",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (45 of 60).jpg",
+  "suit": "clubs",
+  "name": "The Man of Means",
+  "meaning": {
+   "context": "A gentleman with an umbrella lives as a “rentier,” on income from property or bonds and not from a job.",
+   "keywordsUp": [
+    "steady income",
+    "ease"
+   ],
+   "keywordsRev": [
+    "idleness"
+   ],
+   "upright": "Let what you built support you.",
+   "reversed": "Comfort has dulled your effort."
+  }
+ },
+ {
+  "id": "fc-24",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (47 of 60).jpg",
+  "suit": "clubs",
+  "name": "Love of Money",
+  "meaning": {
+   "context": "A woman bends over a heap of coins on a green table. The title is blunt: “love of money.”",
+   "keywordsUp": [
+    "thrift",
+    "focus"
+   ],
+   "keywordsRev": [
+    "greed"
+   ],
+   "upright": "Count it and mind it.",
+   "reversed": "The counting has replaced the living."
+  }
+ },
+ {
+  "id": "fc-25",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (49 of 60).jpg",
+  "suit": "clubs",
+  "name": "The Flatterer",
+  "meaning": {
+   "context": "A jack’s partner licks his lips before a gilded ornament. La Fontaine’s fox, who praised a crow to get its cheese, is the French schoolroom warning.",
+   "keywordsUp": [
+    "charm",
+    "praise"
+   ],
+   "keywordsRev": [
+    "flattery"
+   ],
+   "upright": "Praise what you truly mean.",
+   "reversed": "Sweet talk wants something."
+  }
+ },
+ {
+  "id": "fc-26",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (51 of 60).jpg",
+  "suit": "clubs",
+  "name": "The Full Purse",
+  "meaning": {
+   "context": "A bulging red purse spills gold. Before banks served ordinary people, a household’s wealth might sit in a bag like this.",
+   "keywordsUp": [
+    "fortune",
+    "plenty"
+   ],
+   "keywordsRev": [
+    "hoarding"
+   ],
+   "upright": "There is enough. Use it well.",
+   "reversed": "A full bag can be a heavy one."
+  }
+ },
+ {
+  "id": "fc-27",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (53 of 60).jpg",
+  "suit": "clubs",
+  "name": "Unlucky Money",
+  "meaning": {
+   "context": "A green imp swoops at a man clutching a sack of money. The card warns that some gains bring trouble with them.",
+   "keywordsUp": [
+    "caution with gain"
+   ],
+   "keywordsRev": [
+    "ill-gotten money"
+   ],
+   "upright": "Ask where the money comes from.",
+   "reversed": "Let go of what costs you sleep."
+  }
+ },
+ {
+  "id": "fc-28",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (55 of 60).jpg",
+  "suit": "clubs",
+  "name": "Setback",
+  "meaning": {
+   "context": "A broken plough and a loose wheel stop the work. For a farming country, a damaged plough at sowing time was a real crisis.",
+   "keywordsUp": [
+    "obstacle",
+    "repair"
+   ],
+   "keywordsRev": [
+    "giving up"
+   ],
+   "upright": "Mend the tool before pushing on.",
+   "reversed": "The blockage is bigger than you admit."
+  }
+ },
+ {
+  "id": "fc-29",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (57 of 60).jpg",
+  "suit": "clubs",
+  "name": "A Little Money",
+  "meaning": {
+   "context": "A young man in a paper-style soldier’s cap sorts small things at a little table. The card promises a modest sum.",
+   "keywordsUp": [
+    "small gain",
+    "thrift"
+   ],
+   "keywordsRev": [
+    "pennywise worry"
+   ],
+   "upright": "Small money still counts.",
+   "reversed": "Do not spend it before it arrives."
+  }
+ },
+ {
+  "id": "fc-30",
+  "title": "File:Cartes d'un jeu de bonne aventure - jeu de cartes, estampe - btv1b105295856 (59 of 60).jpg",
+  "suit": "clubs",
+  "name": "The House",
+  "meaning": {
+   "context": "A tall plain house with an arched green door stands for home. French townhouses often held several households behind one such door.",
+   "keywordsUp": [
+    "home",
+    "shelter"
+   ],
+   "keywordsRev": [
+    "closed door"
+   ],
+   "upright": "Tend the place you live.",
+   "reversed": "Something at home wants attention."
+  }
+ }
+]

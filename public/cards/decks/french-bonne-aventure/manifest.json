@@ -1,0 +1,749 @@
+{
+ "schemaVersion": 1,
+ "id": "french-bonne-aventure",
+ "name": "French Fortune Cards",
+ "subtitle": "Paris style · about 1830 · 30 cards",
+ "creator": "Unknown French maker",
+ "description": "Thirty picture cards for telling fortunes, each with a playing-card suit and a French word.",
+ "cardCount": 30,
+ "dimensionsMm": {
+  "width": 62,
+  "height": 105,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1f5b55",
+ "artworkLicense": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+ "credit": "Cartes d’un jeu de bonne aventure, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "French cartomancy · about 1830",
+  "history": [
+   "After the Revolution, card reading became a popular trade and pastime in Paris, and publishers sold packs made for it. Each of these joins a playing card to a small scene and a French word.",
+   "This set has thirty of the cards; the queen and ten of hearts are not in it. When used for divination, lay a few side by side and read the people, news and troubles as one little story."
+  ]
+ },
+ "cards": [
+  {
+   "id": "fc-01",
+   "name": "The Merchant",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/fc-01.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(01_of_60).jpg",
+   "meaning": {
+    "context": "A king sits on bales of goods beside a ship’s rigging. In old French cartomancy, this “man of commerce” often stood for a real person with money or trade on his mind.",
+    "keywordsUp": [
+     "trade",
+     "enterprise"
+    ],
+    "keywordsRev": [
+     "hard bargain"
+    ],
+    "upright": "Deal with someone who knows the market.",
+    "reversed": "Check who profits from the deal."
+   }
+  },
+  {
+   "id": "fc-02",
+   "name": "The Sharp Woman",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/fc-02.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(03_of_60).jpg",
+   "meaning": {
+    "context": "The queen is joined to a woman raising a glass to her eye. “Méchante femme” warned of spiteful talk, a stock figure in parlor fortunes.",
+    "keywordsUp": [
+     "sharp eye",
+     "candor"
+    ],
+    "keywordsRev": [
+     "spite"
+    ],
+    "upright": "Look closely before you trust the gossip.",
+    "reversed": "Unkindness is doing the talking."
+   }
+  },
+  {
+   "id": "fc-03",
+   "name": "The Soldier",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/fc-03.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(05_of_60).jpg",
+   "meaning": {
+    "context": "A jack’s body runs on into a uniform and plumed hat. France was full of soldiers and veterans after Napoleon, so the figure was familiar at any table.",
+    "keywordsUp": [
+     "discipline",
+     "action"
+    ],
+    "keywordsRev": [
+     "aggression"
+    ],
+    "upright": "Meet this with a clear order of march.",
+    "reversed": "Stand down before you make an enemy."
+   }
+  },
+  {
+   "id": "fc-04",
+   "name": "The Letter",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/fc-04.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(07_of_60).jpg",
+   "meaning": {
+    "context": "The envelope reads “for Paris and the departments,” the sorting line between the capital and the rest of France. News is on the road.",
+    "keywordsUp": [
+     "news",
+     "message"
+    ],
+    "keywordsRev": [
+     "lost word"
+    ],
+    "upright": "Open what arrives and answer it.",
+    "reversed": "Something was sent and not received."
+   }
+  },
+  {
+   "id": "fc-05",
+   "name": "Chatter",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/fc-05.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(09_of_60).jpg",
+   "meaning": {
+    "context": "An old woman with a broom shares the card with a caged parrot, a bird famous for repeating whatever it hears.",
+    "keywordsUp": [
+     "talk",
+     "news of the street"
+    ],
+    "keywordsRev": [
+     "rumor"
+    ],
+    "upright": "Listen, then check the source.",
+    "reversed": "Do not be the parrot."
+   }
+  },
+  {
+   "id": "fc-06",
+   "name": "Annoyance",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/fc-06.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(11_of_60).jpg",
+   "meaning": {
+    "context": "Only a skirt, a parasol and a turned back show behind the pips. The French words mean displeasure and vexation, the small kind that spoils a day.",
+    "keywordsUp": [
+     "irritation",
+     "honest no"
+    ],
+    "keywordsRev": [
+     "sulking"
+    ],
+    "upright": "Name what bothers you while it is small.",
+    "reversed": "A minor slight is growing."
+   }
+  },
+  {
+   "id": "fc-07",
+   "name": "Delay",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/fc-07.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(13_of_60).jpg",
+   "meaning": {
+    "context": "Time sits on the globe with his scythe. Old pictures gave Time a blade because he cuts everything down in the end.",
+    "keywordsUp": [
+     "waiting",
+     "timing"
+    ],
+    "keywordsRev": [
+     "stalling"
+    ],
+    "upright": "Allow more time than you planned.",
+    "reversed": "Waiting has become an excuse."
+   }
+  },
+  {
+   "id": "fc-08",
+   "name": "Snare",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/fc-08.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(15_of_60).jpg",
+   "meaning": {
+    "context": "Legs tumble into a trap beside a fallen quiver. “Piège et trahison” means trap and betrayal.",
+    "keywordsUp": [
+     "caution",
+     "watchfulness"
+    ],
+    "keywordsRev": [
+     "betrayal"
+    ],
+    "upright": "Look where you step before agreeing.",
+    "reversed": "A promise may have a catch."
+   }
+  },
+  {
+   "id": "fc-09",
+   "name": "The Man of the Robe",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 1,
+   "shortLabel": "9",
+   "image": "cards/fc-09.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(17_of_60).jpg",
+   "meaning": {
+    "context": "A lawyer in black gown and cap raises his hand. “Men of the robe” was the French phrase for judges and lawyers.",
+    "keywordsUp": [
+     "law",
+     "counsel"
+    ],
+    "keywordsRev": [
+     "red tape"
+    ],
+    "upright": "Get proper advice.",
+    "reversed": "Argument is replacing fairness."
+   }
+  },
+  {
+   "id": "fc-10",
+   "name": "The Widow",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 2,
+   "shortLabel": "10",
+   "image": "cards/fc-10.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(19_of_60).jpg",
+   "meaning": {
+    "context": "A woman in black stands with the queen. Black mourning dress carried strict customs, and widows often managed homes and businesses on their own.",
+    "keywordsUp": [
+     "self-reliance",
+     "memory"
+    ],
+    "keywordsRev": [
+     "lingering grief"
+    ],
+    "upright": "Honor what was and run your own house.",
+    "reversed": "The past is keeping the door shut."
+   }
+  },
+  {
+   "id": "fc-11",
+   "name": "The Messenger",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/fc-11.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(21_of_60).jpg",
+   "meaning": {
+    "context": "A jack rides off on a white horse. Before the telegraph spread, urgent news in France could travel no faster than rider or signal tower.",
+    "keywordsUp": [
+     "speed",
+     "errand"
+    ],
+    "keywordsRev": [
+     "hasty news"
+    ],
+    "upright": "Send it now.",
+    "reversed": "Slow down and get the whole story."
+   }
+  },
+  {
+   "id": "fc-12",
+   "name": "Pleasure",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 4,
+   "shortLabel": "12",
+   "image": "cards/fc-12.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(23_of_60).jpg",
+   "meaning": {
+    "context": "Bottle, glasses, fiddle and a little Cupid fill the table. The deck gives spades a party, though later readers often made them the gloomy suit.",
+    "keywordsUp": [
+     "fun",
+     "rest"
+    ],
+    "keywordsRev": [
+     "excess"
+    ],
+    "upright": "Accept the invitation.",
+    "reversed": "The amusement is covering something."
+   }
+  },
+  {
+   "id": "fc-13",
+   "name": "Hope",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 5,
+   "shortLabel": "13",
+   "image": "cards/fc-13.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(25_of_60).jpg",
+   "meaning": {
+    "context": "A large anchor stands alone. The anchor has meant hope since early Christian times, drawing on a line in the letter to the Hebrews.",
+    "keywordsUp": [
+     "hope",
+     "steadiness"
+    ],
+    "keywordsRev": [
+     "stuck fast"
+    ],
+    "upright": "Hold on; you are secured.",
+    "reversed": "Ask whether the anchor is now holding you back."
+   }
+  },
+  {
+   "id": "fc-14",
+   "name": "Illness",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 6,
+   "shortLabel": "14",
+   "image": "cards/fc-14.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(27_of_60).jpg",
+   "meaning": {
+    "context": "A patient in a nightcap sips from a feeding cup, the spouted kind made for the bedridden.",
+    "keywordsUp": [
+     "rest",
+     "recovery"
+    ],
+    "keywordsRev": [
+     "neglect of self"
+    ],
+    "upright": "Slow down and let someone care for you.",
+    "reversed": "You are pushing through when you should not."
+   }
+  },
+  {
+   "id": "fc-15",
+   "name": "Church People",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 7,
+   "shortLabel": "15",
+   "image": "cards/fc-15.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(29_of_60).jpg",
+   "meaning": {
+    "context": "A red churchman’s robe doubles as a kettle shape, a sly joke in a country that had fought bitterly over the church’s power.",
+    "keywordsUp": [
+     "faith",
+     "guidance"
+    ],
+    "keywordsRev": [
+     "pious show"
+    ],
+    "upright": "Seek counsel you respect.",
+    "reversed": "Look past the robes to the deeds."
+   }
+  },
+  {
+   "id": "fc-16",
+   "name": "Tears",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 8,
+   "shortLabel": "16",
+   "image": "cards/fc-16.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(31_of_60).jpg",
+   "meaning": {
+    "context": "A face with loose hair weeps beside the pips. Unbound hair was an old artists’ sign of mourning.",
+    "keywordsUp": [
+     "release",
+     "feeling"
+    ],
+    "keywordsRev": [
+     "self-pity"
+    ],
+    "upright": "Let yourself cry and be done when done.",
+    "reversed": "Sorrow is asking for company."
+   }
+  },
+  {
+   "id": "fc-17",
+   "name": "Great Honor",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 1,
+   "shortLabel": "17",
+   "image": "cards/fc-17.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(33_of_60).jpg",
+   "meaning": {
+    "context": "The king of hearts gets a wreath, scepter and medal. France’s Legion of Honor, founded in 1802, made decorations a prize people dreamed of.",
+    "keywordsUp": [
+     "recognition",
+     "merit"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Accept the credit you earned.",
+    "reversed": "The medal is not the work."
+   }
+  },
+  {
+   "id": "fc-18",
+   "name": "Generosity",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 2,
+   "shortLabel": "18",
+   "image": "cards/fc-18.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(35_of_60).jpg",
+   "meaning": {
+    "context": "A hand drops coins into a hat held out below. Giving to someone on the street is the plainest picture of generosity.",
+    "keywordsUp": [
+     "giving",
+     "kindness"
+    ],
+    "keywordsRev": [
+     "show of giving"
+    ],
+    "upright": "Help without keeping score.",
+    "reversed": "Give only what you can."
+   }
+  },
+  {
+   "id": "fc-19",
+   "name": "The Gift",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 3,
+   "shortLabel": "19",
+   "image": "cards/fc-19.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(37_of_60).jpg",
+   "meaning": {
+    "context": "A blue and gold bowl heaped with offerings stands for a present. Ornate pieces like this were typical wedding and ceremony gifts.",
+    "keywordsUp": [
+     "gift",
+     "goodwill"
+    ],
+    "keywordsRev": [
+     "strings attached"
+    ],
+    "upright": "Receive it gladly.",
+    "reversed": "Ask what the gift expects back."
+   }
+  },
+  {
+   "id": "fc-20",
+   "name": "Thought",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 4,
+   "shortLabel": "20",
+   "image": "cards/fc-20.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(39_of_60).jpg",
+   "meaning": {
+    "context": "Pansies sit under the red pips. The flower’s French name, pensée, is the same word as “thought,” so it sent a silent message.",
+    "keywordsUp": [
+     "remembrance",
+     "care"
+    ],
+    "keywordsRev": [
+     "brooding"
+    ],
+    "upright": "Tell them you were thinking of them.",
+    "reversed": "A thought is going round and round."
+   }
+  },
+  {
+   "id": "fc-21",
+   "name": "Success",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 5,
+   "shortLabel": "21",
+   "image": "cards/fc-21.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(41_of_60).jpg",
+   "meaning": {
+    "context": "Hands reach up toward a green palm branch. Palms were carried for victors in ancient Rome.",
+    "keywordsUp": [
+     "success",
+     "applause"
+    ],
+    "keywordsRev": [
+     "chasing approval"
+    ],
+    "upright": "Take your bow.",
+    "reversed": "Crowds move on; know why you did it."
+   }
+  },
+  {
+   "id": "fc-22",
+   "name": "Victory",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 6,
+   "shortLabel": "22",
+   "image": "cards/fc-22.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(43_of_60).jpg",
+   "meaning": {
+    "context": "A winged figure lifts a laurel crown, with a trumpet below. She is the old goddess Victory, and her trumpet is how word spread.",
+    "keywordsUp": [
+     "victory",
+     "good news"
+    ],
+    "keywordsRev": [
+     "hollow win"
+    ],
+    "upright": "Finish strong and share the news.",
+    "reversed": "Check what the win cost."
+   }
+  },
+  {
+   "id": "fc-23",
+   "name": "The Man of Means",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 1,
+   "shortLabel": "23",
+   "image": "cards/fc-23.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(45_of_60).jpg",
+   "meaning": {
+    "context": "A gentleman with an umbrella lives as a “rentier,” on income from property or bonds and not from a job.",
+    "keywordsUp": [
+     "steady income",
+     "ease"
+    ],
+    "keywordsRev": [
+     "idleness"
+    ],
+    "upright": "Let what you built support you.",
+    "reversed": "Comfort has dulled your effort."
+   }
+  },
+  {
+   "id": "fc-24",
+   "name": "Love of Money",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 2,
+   "shortLabel": "24",
+   "image": "cards/fc-24.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(47_of_60).jpg",
+   "meaning": {
+    "context": "A woman bends over a heap of coins on a green table. The title is blunt: “love of money.”",
+    "keywordsUp": [
+     "thrift",
+     "focus"
+    ],
+    "keywordsRev": [
+     "greed"
+    ],
+    "upright": "Count it and mind it.",
+    "reversed": "The counting has replaced the living."
+   }
+  },
+  {
+   "id": "fc-25",
+   "name": "The Flatterer",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 3,
+   "shortLabel": "25",
+   "image": "cards/fc-25.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(49_of_60).jpg",
+   "meaning": {
+    "context": "A jack’s partner licks his lips before a gilded ornament. La Fontaine’s fox, who praised a crow to get its cheese, is the French schoolroom warning.",
+    "keywordsUp": [
+     "charm",
+     "praise"
+    ],
+    "keywordsRev": [
+     "flattery"
+    ],
+    "upright": "Praise what you truly mean.",
+    "reversed": "Sweet talk wants something."
+   }
+  },
+  {
+   "id": "fc-26",
+   "name": "The Full Purse",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 4,
+   "shortLabel": "26",
+   "image": "cards/fc-26.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(51_of_60).jpg",
+   "meaning": {
+    "context": "A bulging red purse spills gold. Before banks served ordinary people, a household’s wealth might sit in a bag like this.",
+    "keywordsUp": [
+     "fortune",
+     "plenty"
+    ],
+    "keywordsRev": [
+     "hoarding"
+    ],
+    "upright": "There is enough. Use it well.",
+    "reversed": "A full bag can be a heavy one."
+   }
+  },
+  {
+   "id": "fc-27",
+   "name": "Unlucky Money",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 5,
+   "shortLabel": "27",
+   "image": "cards/fc-27.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(53_of_60).jpg",
+   "meaning": {
+    "context": "A green imp swoops at a man clutching a sack of money. The card warns that some gains bring trouble with them.",
+    "keywordsUp": [
+     "caution with gain"
+    ],
+    "keywordsRev": [
+     "ill-gotten money"
+    ],
+    "upright": "Ask where the money comes from.",
+    "reversed": "Let go of what costs you sleep."
+   }
+  },
+  {
+   "id": "fc-28",
+   "name": "Setback",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 6,
+   "shortLabel": "28",
+   "image": "cards/fc-28.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(55_of_60).jpg",
+   "meaning": {
+    "context": "A broken plough and a loose wheel stop the work. For a farming country, a damaged plough at sowing time was a real crisis.",
+    "keywordsUp": [
+     "obstacle",
+     "repair"
+    ],
+    "keywordsRev": [
+     "giving up"
+    ],
+    "upright": "Mend the tool before pushing on.",
+    "reversed": "The blockage is bigger than you admit."
+   }
+  },
+  {
+   "id": "fc-29",
+   "name": "A Little Money",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 7,
+   "shortLabel": "29",
+   "image": "cards/fc-29.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(57_of_60).jpg",
+   "meaning": {
+    "context": "A young man in a paper-style soldier’s cap sorts small things at a little table. The card promises a modest sum.",
+    "keywordsUp": [
+     "small gain",
+     "thrift"
+    ],
+    "keywordsRev": [
+     "pennywise worry"
+    ],
+    "upright": "Small money still counts.",
+    "reversed": "Do not spend it before it arrives."
+   }
+  },
+  {
+   "id": "fc-30",
+   "name": "The House",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 8,
+   "shortLabel": "30",
+   "image": "cards/fc-30.webp",
+   "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(59_of_60).jpg",
+   "meaning": {
+    "context": "A tall plain house with an arched green door stands for home. French townhouses often held several households behind one such door.",
+    "keywordsUp": [
+     "home",
+     "shelter"
+    ],
+    "keywordsRev": [
+     "closed door"
+    ],
+    "upright": "Tend the place you live.",
+    "reversed": "Something at home wants attention."
+   }
+  }
+ ]
+}

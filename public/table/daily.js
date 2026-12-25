@@ -75,6 +75,8 @@ export const BLURBS = {
   'geomancy': 'Sixteen figures of dots, once marked in sand.',
   'ogham': 'The early Irish letters and the trees tradition gives them.',
   'elder-futhark': 'Twenty-four rune stones and what the old poems say of their names.',
+  'french-bonne-aventure': 'Old French picture cards for telling fortunes.',
+  'falconnier-1896': 'Twenty-two arcana as 1890s Paris imagined Egypt.',
   'koson-animals': 'Koson’s animals and birds, each with the story Japan tells about it.',
   'hokusai-fuji': 'Hokusai’s views of Mount Fuji, with people working, traveling and resting beneath it.',
   'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',
