@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=148';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=149';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -407,6 +407,19 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 112, depth: 17 },
     thumbUrl: '/cards/decks/ogham/back-v1.webp',
     edgeColor: '#2c3c2c',
+    shopId: null,
+  },
+  {
+    id: 'elder-futhark',
+    kind: 'deck',
+    row: 'decks',
+    label: 'Elder Futhark Runes',
+    shortLabel: 'Runes',
+    subtitle: '24 rune stones',
+    dimensionsMm: { width: 60, height: 110, depth: 30 },
+    thumbUrl: '/cards/decks/elder-futhark/pile4.webp',
+    pile: true,
+    edgeColor: '#4a4544',
     shopId: null,
   },
   {

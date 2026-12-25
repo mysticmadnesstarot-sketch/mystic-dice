@@ -401,6 +401,18 @@ export const DECK_CATALOG = [
     edgeColor: '#2c3c2c',
   },
   {
+    id: 'elder-futhark',
+    label: 'Elder Futhark Runes',
+    shortLabel: 'Runes',
+    subtitle: '24 rune stones',
+    fullName: 'Elder Futhark Runes',
+    manifestUrl: `${DECKS_ROOT}elder-futhark/manifest.json`,
+    baseUrl: `${DECKS_ROOT}elder-futhark/`,
+    thumbUrl: `${DECKS_ROOT}elder-futhark/back-v1.webp`,
+    aspect: 436 / 600,
+    edgeColor: '#4a4544',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

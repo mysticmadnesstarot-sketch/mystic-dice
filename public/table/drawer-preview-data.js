@@ -480,6 +480,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/ogham/cards/ailm.webp"
     ]
   },
+  "elder-futhark": {
+    "label": "Runes",
+    "aspect": 0.7267,
+    "tiles": true,
+    "faces": [
+      "/cards/decks/elder-futhark/cards/fehu.webp",
+      "/cards/decks/elder-futhark/cards/ansuz.webp",
+      "/cards/decks/elder-futhark/cards/raidho.webp",
+      "/cards/decks/elder-futhark/cards/algiz.webp",
+      "/cards/decks/elder-futhark/cards/dagaz.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

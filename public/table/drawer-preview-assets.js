@@ -202,5 +202,10 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/ogham/cards/coll.webp": "/table/previews/ogham/coll.59b67743a427eec1.webp",
   "/cards/decks/ogham/cards/ailm.webp": "/table/previews/ogham/ailm.1f67138f93085c6a.webp",
   "/cards/decks/ogham/cards/beith.webp": "/table/previews/ogham/beith.3eb14d8f151ef285.webp",
-  "/cards/decks/ogham/back-v1.webp": "/table/previews/ogham/back-v1.3189fa903ff65c44.webp"
+  "/cards/decks/ogham/back-v1.webp": "/table/previews/ogham/back-v1.3189fa903ff65c44.webp",
+  "/cards/decks/elder-futhark/cards/fehu.webp": "/table/previews/elder-futhark/fehu.a3ef49ed5db052f4.webp",
+  "/cards/decks/elder-futhark/cards/ansuz.webp": "/table/previews/elder-futhark/ansuz.219e3b3d9f76f55c.webp",
+  "/cards/decks/elder-futhark/cards/raidho.webp": "/table/previews/elder-futhark/raidho.9df1f7c261ce4af6.webp",
+  "/cards/decks/elder-futhark/cards/algiz.webp": "/table/previews/elder-futhark/algiz.6129854de20fce47.webp",
+  "/cards/decks/elder-futhark/pile4.webp": "/table/previews/elder-futhark/pile4.623f4fb1a124ad5f.webp"
 };
