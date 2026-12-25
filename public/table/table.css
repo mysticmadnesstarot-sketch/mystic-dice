@@ -1477,7 +1477,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .drawer-chips { box-sizing: border-box; display: flex; gap: 6px; max-width: 100%; padding: 0 12px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain; }
 .drawer-chips::-webkit-scrollbar { display: none; }
 .drawer-chip { border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(0,0,0,.25); color: #fff; flex: none; font: 600 12px/1 inherit; font-family: inherit; padding: 9px 12px; cursor: pointer; }
-.drawer-chip[aria-pressed="true"] { background: #fff; color: #1d120b; }
+.drawer-chip[aria-current="true"] { background: #fff; color: #1d120b; }
 .drawer-item-year { font-size: 9.5px; line-height: 1.1; color: rgba(255,255,255,.65); text-align: center; }
 .drawer-item:has(.drawer-item-year) .drawer-item-title { height: auto; }
 

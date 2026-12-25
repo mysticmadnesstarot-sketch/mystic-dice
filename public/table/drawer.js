@@ -31,20 +31,12 @@ const SHELVES = true;
 const LENORMAND = new Set(['lenormand-daveluy', 'game-of-hope-1799', 'grand-lenormand', 'lenormand-reutlingen', 'lenormand-dondorf']);
 const FORTUNE = new Set(['pairraud', 'french-bonne-aventure', 'sibylle-salons', 'etteilla', 'ladies-oracle', 'petit-sorcier', 'livre-du-destin', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'oracle-des-dames', 'falconnier-1896']);
 const MMTC = new Set(['jtow-pocket', 'jtow-2e']);
-// Kinds of deck come first and are the headings under All; the rest are themes, and a deck can be in several.
+// Every deck is in exactly one kind; these are the headings in the Cards list.
 const KINDS = [
   ['Tarot', (i) => i.id === 'minchiate' || !ORACLE_IDS.has(i.id)],
   ['Lenormand', (i) => LENORMAND.has(i.id)],
   ['Fortune telling', (i) => FORTUNE.has(i.id)],
   ['Oracle', (i) => ORACLE_IDS.has(i.id) && i.id !== 'minchiate' && !LENORMAND.has(i.id) && !FORTUNE.has(i.id)],
-];
-const themed = (...ids) => { const set = new Set(ids); return (i) => set.has(i.id); };
-const THEMES = [
-  ['Sacred', themed('thought-forms', 'infernal-dictionary', 'bamberg-apocalypse', 'leiden-aratea', 'dore-bible', 'prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'splendor-solis', 'blake-job', 'lambspring', 'atalanta-fugiens', 'iching', 'ogham', 'geomancy', 'egyptian-pantheon', 'caraglio-gods', 'mantegna-tarocchi', 'dore-comedy')],
-  ['Sky', themed('leiden-aratea', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'borbonicus', 'hevelius-sky', 'urania-mirror', 'cellarius-harmonia')],
-  ['Nature', themed('fearsome-creatures', 'haeckel-forms', 'temple-flora', 'redoute-roses', 'audubon-birds', 'merian-insects', 'koson-animals', 'grandville-flowers', 'hokusai-fuji', 'hiroshige-provinces')],
-  ['Art & story', themed('sascha-schneider', 'halloween-cards', 'christmas-carol', 'spirit-photographs', 'night-parade', 'dance-of-death', 'dore-bible', 'mucha-panels', 'beardsley-line', 'dulac-tales', 'rackham-tales', 'aesop-fables', 'bauer-folklore', 'kuniyoshi-heroes', 'yoshitoshi-ghosts', 'yoshitoshi-moon', 'hofamterspiel-1455', 'cloisters-1475')],
-  ['Mystic Madness', (i) => MMTC.has(i.id)],
 ];
 // Years for decks whose name and subtitle do not give one.
 const YEARS = { 'rws-1909': 1909, 'wirth-1889': 1889, 'papus-1909': 1909, 'minchiate-baragioli': 1860, 'cellarius-harmonia': 1660, 'atalanta-fugiens': 1617, 'grand-lenormand': 1845, etteilla: 1850, minchiate: 1850, 'rackham-tales': 1910, 'splendor-solis': 1582 };
@@ -494,7 +486,8 @@ export class TableDrawerController {
     this.setOnTable([...this.onTable]);
   }
 
-  // Search box and pills above the cards. All shows the decks under a heading for each kind.
+  // Search box and section names above the cards. The decks run in one list under a heading for each kind;
+  // a name scrolls to its heading, and you can carry on browsing from there.
   _shelfFilters(pageEl, rows, addRow) {
     const all = rows.flat();
     // Runes and tiles live under Objects, but someone searching for them here should find them.
@@ -511,47 +504,64 @@ export class TableDrawerController {
     const chips = document.createElement('div');
     chips.className = 'drawer-chips';
     chips.setAttribute('role', 'group');
-    chips.setAttribute('aria-label', 'Filter decks');
+    chips.setAttribute('aria-label', 'Jump to a kind of deck');
     const home = document.createElement('div');
     home.className = 'drawer-page-body';
-    pageEl.scroller = home; // search and pills stay put while the decks scroll
-    let chosen = null;
+    pageEl.scroller = home; // search and section names stay put while the decks scroll
     const most = this.desktopMedia?.matches ? 7 : 5;
     const lay = list => { for (let i = 0; i < list.length; i += most) addRow(list.slice(i, i + most), home); };
+    const headings = [];
+    // How far the list must scroll to put a heading at the top
+    const offsetOf = label => label.getBoundingClientRect().top - home.getBoundingClientRect().top + home.scrollTop;
+    let current = null;
+    const mark = () => {
+      let at = headings.length ? 0 : -1;
+      if (home.clientHeight) headings.forEach((label, i) => { if (offsetOf(label) <= home.scrollTop + 40) at = i; }); // not laid out yet: the top
+      if (at >= 0 && home.scrollTop > 0 && home.scrollTop + home.clientHeight >= home.scrollHeight - 2) at = headings.length - 1;
+      const button = chips.children[at] || null;
+      if (button === current) return;
+      current = button;
+      for (const other of chips.children) other.setAttribute('aria-current', String(other === button));
+      if (button) chips.scrollTo?.({ left: button.offsetLeft - (chips.clientWidth - button.offsetWidth) / 2, behavior: 'smooth' });
+    };
     const show = () => {
       const words = plain(search.value.trim());
       this.cancelPreviewGesture?.();
       this._dismissPreview();
       this.facePreview.remove?.();
       home.innerHTML = '';
-      const found = words ? searchable.filter(item => words.split(/\s+/).every(word => searchText(item).includes(word))) : chosen ? all.filter(chosen[1]) : null;
+      headings.length = 0;
+      const found = words ? searchable.filter(item => words.split(/\s+/).every(word => searchText(item).includes(word))) : null;
       if (found) lay(found);
       else for (const [name, fits] of KINDS) {
         const label = document.createElement('div');
         label.className = 'drawer-page-label';
         label.textContent = name;
+        headings.push(label);
         home.appendChild(label);
         lay(all.filter(fits));
       }
       if (found && !found.length) home.innerHTML = '<p class="drawer-empty">No deck matches that.</p>';
-      for (const button of chips.children) button.setAttribute('aria-pressed', String(!words && button.chip === chosen));
       home.scrollTop = 0;
+      current = undefined;
+      mark();
       this.setOnTable([...this.onTable]);
     };
-    for (const chip of [null, ...KINDS, ...THEMES]) {
+    KINDS.forEach(([name], i) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'drawer-chip';
-      button.textContent = chip ? chip[0] : 'All';
-      button.chip = chip;
+      button.textContent = name;
       button.addEventListener('click', () => {
-        chosen = chip;
-        search.value = '';
-        show();
-        chips.scrollTo?.({ left: button.offsetLeft - (chips.clientWidth - button.offsetWidth) / 2, behavior: 'smooth' });
+        if (search.value) { search.value = ''; show(); }
+        this.cancelPreviewGesture?.();
+        this._dismissPreview();
+        const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        home.scrollTo({ top: i ? offsetOf(headings[i]) : 0, behavior: calm ? 'auto' : 'smooth' });
       });
       chips.appendChild(button);
-    }
+    });
+    home.addEventListener('scroll', mark, { passive: true });
     search.addEventListener('input', show);
     bar.append(search, chips);
     pageEl.append(bar, home);
