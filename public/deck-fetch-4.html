@@ -33,6 +33,7 @@ for(const p of q.pages||[]){const f=p.imageinfo&&p.imageinfo[0];if(!f||!/image\/
 if(!/public domain|^pd|cc0/i.test(lic))continue;out.push({title:p.title,url:f.thumburl||f.url,page:f.descriptionurl,license:lic,artist:text(m.Artist),date:text(m.DateTimeOriginal),credit:text(m.Credit)});}}
 return out.sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true})).slice(0,CAP);}
 let queue=Promise.resolve();
+const want=new URLSearchParams(location.search).get('only');if(want)SETS.splice(0,SETS.length,...SETS.filter(x=>want.split(',').includes(x[0])));
 const rows=SETS.map(([id,label,cats,term,only])=>{const row=document.createElement('div');row.className='row';
 const b=document.createElement('button'),s=document.createElement('p');b.textContent=label;row.append(b,s);document.getElementById('list').append(row);
 let busy=false,done=false,items=null;const got=new Map(),say=t=>s.textContent=t;
