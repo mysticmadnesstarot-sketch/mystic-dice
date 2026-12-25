@@ -833,6 +833,18 @@ export const DECK_CATALOG = [
     edgeColor: '#3a2416',
   },
   {
+    id: 'sascha-schneider',
+    label: 'Sascha Schneider',
+    shortLabel: 'Schneider',
+    subtitle: 'Germany · 1891–1923 · 29 cards',
+    fullName: 'Light and Shadow: The Pictures of Sascha Schneider',
+    manifestUrl: `${DECKS_ROOT}sascha-schneider/manifest.json`,
+    baseUrl: `${DECKS_ROOT}sascha-schneider/`,
+    thumbUrl: `${DECKS_ROOT}sascha-schneider/back-v1.webp`,
+    aspect: 500 / 800,
+    edgeColor: '#24363a',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',

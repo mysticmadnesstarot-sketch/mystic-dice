@@ -1,0 +1,814 @@
+{
+ "schemaVersion": 1,
+ "id": "sascha-schneider",
+ "name": "Sascha Schneider",
+ "subtitle": "Germany · 1891–1923 · 29 cards · 29 cards",
+ "creator": "Sascha Schneider (1870–1927)",
+ "description": "Angels, monsters and book covers by a German Symbolist who painted the soul’s hard fights and its mornings after.",
+ "cardCount": 29,
+ "dimensionsMm": {
+  "width": 65,
+  "height": 104,
+  "thickness": 0.5
+ },
+ "edgeColor": "#24363a",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Sascha Schneider (1870–1927), paintings, drawings, prints and covers for the works of Karl May. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Paintings, drawings and Karl May covers · 1891–1923",
+  "history": [
+   "Sascha Schneider was born in St. Petersburg in 1870, lost his father young and grew up partly in Dresden. A childhood back injury left him small and in lasting pain. He made his name in the 1890s with enormous pictures of ideas: Mammon, the Prince of Darkness, a man with a bomb. In 1903 he met Karl May, one of the most widely read German authors, and from 1904 he drew symbolic covers for May’s adventure novels. Fourteen of the cards here come from those books.",
+   "Schneider was gay at a time when German law made sex between men a crime. In May 1904 he told Karl May so in a letter. May wrote back that he thought no less of him. That same year Schneider became a professor in Weimar, where he lived with the painter Hellmuth Jahn. Jahn later blackmailed him, and in 1908 Schneider gave up his post and left for Italy. He came home when war broke out in 1914, helped found a school for training and art in Dresden, and died in 1927, ill with diabetes, on a boat trip on the Baltic. He was largely forgotten until collectors and museums brought him back.",
+   "One early reviewer of the May pictures saw a single theme in them: the struggle of good against evil, with good winning in the end. When used for divination, the deck moves from Shadow through Trial and Strength into Light. Upright, meet the figure and take what it offers. Reversed, look for the place where you have stopped short. The readings are ours, written for this deck."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ss-01",
+   "name": "Mammon and His Slave",
+   "arcana": "oracle",
+   "suit": "shadow",
+   "suitName": "Shadow",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ss-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Der_Mammon_und_sein_Sklave.jpg",
+   "meaning": {
+    "context": "Mammon is an old Aramaic word for wealth, and the Gospel of Matthew speaks of it as a master: nobody can serve both God and Mammon. Schneider gave the master a bird’s head around 1896. He holds one end of the chain, and the man bowed to the ground wears the other.",
+    "keywordsUp": [
+     "money",
+     "honesty",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "debt",
+     "greed",
+     "fear of lack"
+    ],
+    "upright": "Look at what you serve for money and what it costs you. Name one link you could undo.",
+    "reversed": "You may be bowing out of habit. Check whether the chain is still locked."
+   }
+  },
+  {
+   "id": "ss-02",
+   "name": "Triumph of Darkness",
+   "arcana": "oracle",
+   "suit": "shadow",
+   "suitName": "Shadow",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ss-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATriumph_of_Darkness.jpg",
+   "meaning": {
+    "context": "A winged lord stands over the dead Christ, spear in hand, sure that he has won. The huge picture of 1896, almost nine feet wide, was also called The Prince of the Damned. For Christians this is Holy Saturday, the silent day between the cross and Easter.",
+    "keywordsUp": [
+     "endurance",
+     "waiting",
+     "faith"
+    ],
+    "keywordsRev": [
+     "despair",
+     "gloating",
+     "giving up"
+    ],
+    "upright": "This is the middle of the story, and it feels like the end. Stay near what you love.",
+    "reversed": "The dark is talking as though it had the last word. Rest before you believe it."
+   }
+  },
+  {
+   "id": "ss-03",
+   "name": "The Horned Traveler",
+   "arcana": "oracle",
+   "suit": "shadow",
+   "suitName": "Shadow",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ss-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Empor_zum_Licht_21_Im_Reiche_des_Silbernen_L%C3%B6wen_I.jpg",
+   "meaning": {
+    "context": "A cloaked figure with a skull’s face pauses above the mountains like a landlord looking over his property. The novel behind this cover, In the Realm of the Silver Lion, is named for Persia. A lion with the sun behind it was the emblem of the Persian state.",
+    "keywordsUp": [
+     "caution",
+     "patience",
+     "clear sight"
+    ],
+    "keywordsRev": [
+     "intimidation",
+     "dread",
+     "false authority"
+    ],
+    "upright": "Something grim is passing through. See it clearly, and you need not follow it.",
+    "reversed": "A costume and a tall staff can look like power. Ask what this fear can really do."
+   }
+  },
+  {
+   "id": "ss-04",
+   "name": "Under Dark Wings",
+   "arcana": "oracle",
+   "suit": "shadow",
+   "suitName": "Shadow",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ss-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3AKarl_May_Von_Bagdad_nach_Stambul_Schneider_001.jpg",
+   "meaning": {
+    "context": "Skull-faced birds sweep down, and two men answer in two ways. One prays and one hides his eyes. In Karl May’s novel From Baghdad to Stamboul, the narrator and his friend Halef fall ill with plague on the road, and each keeps the other alive.",
+    "keywordsUp": [
+     "friendship",
+     "prayer",
+     "holding on"
+    ],
+    "keywordsRev": [
+     "panic",
+     "isolation",
+     "overwhelm"
+    ],
+    "upright": "Fear takes people differently. Stand by someone without correcting how they cope.",
+    "reversed": "You have been facing this with your eyes covered. Let one person sit with you."
+   }
+  },
+  {
+   "id": "ss-05",
+   "name": "The Pointing Hand",
+   "arcana": "oracle",
+   "suit": "shadow",
+   "suitName": "Shadow",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ss-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Empor_zum_Licht_14_Im_Lande_des_Mahdi_I.jpg",
+   "meaning": {
+    "context": "A horned woman walks out under a sky full of stars and points the way for a brood of blind, open-mouthed worms. May’s Mahdi novels follow people fighting the slave trade along the Nile. Schneider drew one woman across all three covers, and this is her first appearance.",
+    "keywordsUp": [
+     "warning",
+     "attention",
+     "conscience"
+    ],
+    "keywordsRev": [
+     "appetite",
+     "orders",
+     "looking away"
+    ],
+    "upright": "Notice who is pointing, and who is being sent. You can decline to go.",
+    "reversed": "Something hungry is choosing your direction. Stop long enough to choose it yourself."
+   }
+  },
+  {
+   "id": "ss-06",
+   "name": "The Chain Held High",
+   "arcana": "oracle",
+   "suit": "shadow",
+   "suitName": "Shadow",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ss-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Empor_zum_Licht_15_Im_Lande_des_Mahdi_II.jpg",
+   "meaning": {
+    "context": "On the second Mahdi cover the horned woman holds a chain across the sky, and people lie heaped beneath it. Slavery was no legend to May’s first readers. Brazil ended it by law only in 1888, three years before this story began appearing in a magazine.",
+    "keywordsUp": [
+     "truth",
+     "solidarity",
+     "refusal"
+    ],
+    "keywordsRev": [
+     "cruelty",
+     "numbness",
+     "control"
+    ],
+    "upright": "Look straight at a harm others step around. Then do one useful thing about it.",
+    "reversed": "You have grown used to a weight that was never yours. Say aloud that it is heavy."
+   }
+  },
+  {
+   "id": "ss-07",
+   "name": "Death and the Warrior",
+   "arcana": "oracle",
+   "suit": "shadow",
+   "suitName": "Shadow",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/ss-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Tod_und_Krieger_1922.jpg",
+   "meaning": {
+    "context": "Death wears the crown here, with long gray hair and rings on his bony fingers. The soldier looks him in the face like a man meeting a colleague. Schneider signed it in 1922, four years after a war that had killed about two million German soldiers.",
+    "keywordsUp": [
+     "courage",
+     "memory",
+     "reckoning"
+    ],
+    "keywordsRev": [
+     "old wounds",
+     "bravado",
+     "haunting"
+    ],
+    "upright": "Meet the hard fact eye to eye. It may ask less of you than avoiding it has.",
+    "reversed": "You are still standing guard over something finished. Let yourself be relieved."
+   }
+  },
+  {
+   "id": "ss-08",
+   "name": "The Anarchist",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "Trial",
+   "rank": 1,
+   "shortLabel": "8",
+   "image": "cards/ss-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnarchist_%28Schneider%29.jpg",
+   "meaning": {
+    "context": "A man lifts a lit bomb before the stone kings of Assyria. When Schneider made this in 1894, newspapers were full of anarchist attacks. The winter before, Auguste Vaillant had thrown a bomb into the French parliament. The statues had already outlasted their empire by some 2,500 years.",
+    "keywordsUp": [
+     "protest",
+     "conviction",
+     "consequence"
+    ],
+    "keywordsRev": [
+     "rage",
+     "destruction",
+     "impatience"
+    ],
+    "upright": "Your anger has a reason. Give it a form that leaves people standing.",
+    "reversed": "The fuse is lit and you are holding it. Put it down first, then speak."
+   }
+  },
+  {
+   "id": "ss-09",
+   "name": "Siegfried and Hagen",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "Trial",
+   "rank": 2,
+   "shortLabel": "9",
+   "image": "cards/ss-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Siegfried_und_Hagen_1891.jpg",
+   "meaning": {
+    "context": "In the medieval Song of the Nibelungs, the hero Siegfried races two companions to a spring. They strip to their shirts; he runs in full gear and still wins. Then Hagen kills him with his own spear. Schneider dated this drawing February 1891, when he was twenty.",
+    "keywordsUp": [
+     "generosity",
+     "talent",
+     "awareness"
+    ],
+    "keywordsRev": [
+     "envy",
+     "betrayal",
+     "showing off"
+    ],
+    "upright": "Run your best race, and notice who grows quiet when you win.",
+    "reversed": "Envy is running just behind, perhaps yours. Admit it before it picks up a spear."
+   }
+  },
+  {
+   "id": "ss-10",
+   "name": "The Many-Headed Snake",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "Trial",
+   "rank": 3,
+   "shortLabel": "10",
+   "image": "cards/ss-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3AKarl_May_In_den_Schluchten_des_Balkan_Schneider_001.jpg",
+   "meaning": {
+    "context": "He swings his club at a snake with too many heads, much as Hercules once fought the Hydra. In the Greek story each head he cut off grew back double, until his nephew Iolaus sealed the stumps with fire. It was a two-person job.",
+    "keywordsUp": [
+     "persistence",
+     "teamwork",
+     "method"
+    ],
+    "keywordsRev": [
+     "repeating",
+     "exhaustion",
+     "tangles"
+    ],
+    "upright": "If the problem keeps growing back, change the method. Ask for your Iolaus.",
+    "reversed": "You have swung harder at the same head all week. Set the club down and look for the root."
+   }
+  },
+  {
+   "id": "ss-11",
+   "name": "Hand in the Monster’s Mouth",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "Trial",
+   "rank": 4,
+   "shortLabel": "11",
+   "image": "cards/ss-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Empor_zum_Licht_22_Im_Reiche_des_Silbernen_L%C3%B6wen_II.jpg",
+   "meaning": {
+    "context": "On this second Silver Lion cover, a man seizes a horned monster by the jaw. The book is set partly in Persia. At Persepolis, the old Persian capital, stone doorways show a royal hero gripping a horned beast in nearly the same way, perfectly calm.",
+    "keywordsUp": [
+     "nerve",
+     "directness",
+     "mastery"
+    ],
+    "keywordsRev": [
+     "hesitation",
+     "bluff",
+     "old fears"
+    ],
+    "upright": "Take hold of the thing that has been snapping at you. Up close it has edges and limits.",
+    "reversed": "You are wrestling a mask. Find out what is underneath before you spend more strength."
+   }
+  },
+  {
+   "id": "ss-12",
+   "name": "Satan and Iscariot",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "Trial",
+   "rank": 5,
+   "shortLabel": "12",
+   "image": "cards/ss-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Empor_zum_Licht_17_Satan_und_Isharioth.jpg",
+   "meaning": {
+    "context": "Judas Iscariot sold Jesus for thirty pieces of silver, and Matthew’s Gospel says he tried to give the money back. He sits here beside the devil with his purse on the ground. Behind them an angel lifts a sword and a cross, two objects with the same outline.",
+    "keywordsUp": [
+     "remorse",
+     "choice",
+     "repair"
+    ],
+    "keywordsRev": [
+     "guilt",
+     "temptation",
+     "bad bargains"
+    ],
+    "upright": "A wrong turn can still be faced. Return what you can, starting today.",
+    "reversed": "Shame says the seat beside the devil is all you deserve. Turn around."
+   }
+  },
+  {
+   "id": "ss-13",
+   "name": "Achilles and Hercules",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "Trial",
+   "rank": 6,
+   "shortLabel": "13",
+   "image": "cards/ss-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASchneider_achilles-and-hercules.jpg",
+   "meaning": {
+    "context": "These two never met in Greek myth. Hercules belonged to the generation before the Trojan War, and one story has him sacking Troy long before Achilles arrived. Schneider gave them their impossible match in 1923, below a city wall lined with spectators.",
+    "keywordsUp": [
+     "excellence",
+     "rivalry",
+     "respect"
+    ],
+    "keywordsRev": [
+     "comparison",
+     "ego",
+     "pointless contest"
+    ],
+    "upright": "A worthy opponent shows you your own strength. Thank them for it.",
+    "reversed": "You are competing with someone from another story altogether. Return to your own."
+   }
+  },
+  {
+   "id": "ss-14",
+   "name": "War Cry",
+   "arcana": "oracle",
+   "suit": "trial",
+   "suitName": "Trial",
+   "rank": 7,
+   "shortLabel": "14",
+   "image": "cards/ss-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWar_Cry.jpg",
+   "meaning": {
+    "context": "A lone figure strides past, blowing a horn that curls right over his own head. Schneider signed the drawing in 1915. The painter Robert Spies, his friend and traveling companion, had been killed in the first days of the war.",
+    "keywordsUp": [
+     "alarm",
+     "voice",
+     "urgency"
+    ],
+    "keywordsRev": [
+     "noise",
+     "false alarm",
+     "rushing"
+    ],
+    "upright": "Something needs saying loudly. Be sure of the message, then sound it.",
+    "reversed": "Everybody is marching to a horn. Step out of line and listen for your own mind."
+   }
+  },
+  {
+   "id": "ss-15",
+   "name": "The Patriarch",
+   "arcana": "oracle",
+   "suit": "strength",
+   "suitName": "Strength",
+   "rank": 1,
+   "shortLabel": "15",
+   "image": "cards/ss-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3APatriarch_%28Schneider%29.jpg",
+   "meaning": {
+    "context": "He fills his stone seat from end to end, arms spread along the back. Patriarch comes from Greek words for the rule of a family’s father, and Bible readers use it for Abraham, Isaac and Jacob. Schneider was about twenty-five when he painted this.",
+    "keywordsUp": [
+     "authority",
+     "stability",
+     "responsibility"
+    ],
+    "keywordsRev": [
+     "domination",
+     "rigidity",
+     "loneliness"
+    ],
+    "upright": "People are leaning on your steadiness. Leave room for them on the bench.",
+    "reversed": "You are taking up the whole seat. Move over and hear someone out."
+   }
+  },
+  {
+   "id": "ss-16",
+   "name": "The Athlete",
+   "arcana": "oracle",
+   "suit": "strength",
+   "suitName": "Strength",
+   "rank": 2,
+   "shortLabel": "16",
+   "image": "cards/ss-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAthlete_in_Basic_Position.jpg",
+   "meaning": {
+    "context": "This chalk drawing from Dresden, 1907, stands almost seven feet tall. Its German title simply means the basic stance. A childhood back injury had left Schneider small and often in pain. After the First World War he helped found a school there for physical training and art.",
+    "keywordsUp": [
+     "foundation",
+     "discipline",
+     "care of the body"
+    ],
+    "keywordsRev": [
+     "strain",
+     "self-criticism",
+     "neglect"
+    ],
+    "upright": "Begin with the basics: feet, breath, food, sleep. Strength starts at the stance.",
+    "reversed": "You are measuring yourself against somebody else’s body. Be good to the one you have."
+   }
+  },
+  {
+   "id": "ss-17",
+   "name": "The Temple Guard",
+   "arcana": "oracle",
+   "suit": "strength",
+   "suitName": "Strength",
+   "rank": 3,
+   "shortLabel": "17",
+   "image": "cards/ss-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_%C3%84gyptischer_Tempelw%C3%A4chter_1918.jpg",
+   "meaning": {
+    "context": "Certain Egyptian priests wore a leopard skin, a sign of renewal, especially when serving the dead. By Roman times it was often linen painted with spots; one such robe survives in the Metropolitan Museum in New York. Schneider painted this torchbearer in 1918, with S.S. at his heel.",
+    "keywordsUp": [
+     "devotion",
+     "watchfulness",
+     "routine"
+    ],
+    "keywordsRev": [
+     "weariness",
+     "empty ritual",
+     "stiffness"
+    ],
+    "upright": "Keep the small flame going. A faithful daily act is a kind of temple.",
+    "reversed": "You have guarded this door so long that you forgot what is inside. Go in and look."
+   }
+  },
+  {
+   "id": "ss-18",
+   "name": "The Shaman",
+   "arcana": "oracle",
+   "suit": "strength",
+   "suitName": "Strength",
+   "rank": 4,
+   "shortLabel": "18",
+   "image": "cards/ss-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Alexander_Schneider_Der_Schamane_1901.jpg",
+   "meaning": {
+    "context": "The word shaman reached Europe through Russian, from the Tungusic languages of Siberia. There it names a person who goes between their people and the spirits, often with a drum. Schneider’s crowned figure of 1901 is a painter’s fantasy, and no real community’s dress.",
+    "keywordsUp": [
+     "mystery",
+     "imagination",
+     "respect"
+    ],
+    "keywordsRev": [
+     "spectacle",
+     "borrowed power",
+     "pretending"
+    ],
+    "upright": "Let the strange have its place. Ask who a tradition belongs to, and learn from them.",
+    "reversed": "The costume has run ahead of the understanding. Take it off and be a student."
+   }
+  },
+  {
+   "id": "ss-19",
+   "name": "The Scales",
+   "arcana": "oracle",
+   "suit": "strength",
+   "suitName": "Strength",
+   "rank": 5,
+   "shortLabel": "19",
+   "image": "cards/ss-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3AKarl_May_Durch_das_Land_der_Skipetaren_Schneider_001.jpg",
+   "meaning": {
+    "context": "Skipetaren is an old German spelling of Shqiptarë, the Albanians’ own name for themselves. The veiled judge on this cover floats over the fallen with a pair of scales. In both Christian and Muslim belief, deeds are weighed at the end of days.",
+    "keywordsUp": [
+     "fairness",
+     "balance",
+     "accountability"
+    ],
+    "keywordsRev": [
+     "harsh judgment",
+     "bias",
+     "delay"
+    ],
+    "upright": "Weigh it honestly, both pans, including the side that favors you.",
+    "reversed": "You passed sentence before hearing the case. Reopen it, especially if the accused is you."
+   }
+  },
+  {
+   "id": "ss-20",
+   "name": "High Thoughts",
+   "arcana": "oracle",
+   "suit": "strength",
+   "suitName": "Strength",
+   "rank": 6,
+   "shortLabel": "20",
+   "image": "cards/ss-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_-_Hohes_Sinnen.jpg",
+   "meaning": {
+    "context": "The title, Hohes Sinnen, means something like lofty reflection. The man gazes out to sea while small dark figures strain to hold up his balcony. The Stoic emperor Marcus Aurelius advised looking at human affairs from above, so that they shrink to their true size.",
+    "keywordsUp": [
+     "perspective",
+     "calm",
+     "vision"
+    ],
+    "keywordsRev": [
+     "detachment",
+     "pride",
+     "ignoring others"
+    ],
+    "upright": "Climb somewhere high and look again. The worry will be smaller from there.",
+    "reversed": "Your view rests on other people’s backs. Look down and thank them."
+   }
+  },
+  {
+   "id": "ss-21",
+   "name": "Two Men, Two Paths",
+   "arcana": "oracle",
+   "suit": "strength",
+   "suitName": "Strength",
+   "rank": 7,
+   "shortLabel": "21",
+   "image": "cards/ss-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMckmud2.jpg",
+   "meaning": {
+    "context": "Oranges and Dates is Karl May’s story collection set largely in North Africa. On its cover a robed man, clearly Jesus, stands beside a swordsman whose name we are not given. Muslims honor Jesus too, as the prophet Isa. The two share one patch of ground.",
+    "keywordsUp": [
+     "dialogue",
+     "difference",
+     "peace"
+    ],
+    "keywordsRev": [
+     "suspicion",
+     "stubbornness",
+     "division"
+    ],
+    "upright": "Stand next to someone who sees it otherwise. Leave the sword where it is.",
+    "reversed": "Your arms are crossed. Find one thing you both hold dear and begin there."
+   }
+  },
+  {
+   "id": "ss-22",
+   "name": "A Vision",
+   "arcana": "oracle",
+   "suit": "light",
+   "suitName": "Light",
+   "rank": 1,
+   "shortLabel": "22",
+   "image": "cards/ss-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_-_Eine_Vision_%28A_Vision%29.jpg",
+   "meaning": {
+    "context": "A man looks up from his writing as a winged, bull-headed being passes over. It recalls Ezekiel, the Bible’s prophet in exile, who saw living creatures with the faces of a man, a lion, an ox and an eagle. He was told to eat a scroll, and it tasted like honey.",
+    "keywordsUp": [
+     "inspiration",
+     "awe",
+     "listening"
+    ],
+    "keywordsRev": [
+     "distraction",
+     "doubt",
+     "overload"
+    ],
+    "upright": "An idea is passing overhead. Put down what you were writing and look up.",
+    "reversed": "The message is too large for one sitting. Take in a single line of it."
+   }
+  },
+  {
+   "id": "ss-23",
+   "name": "It Is Finished",
+   "arcana": "oracle",
+   "suit": "light",
+   "suitName": "Light",
+   "rank": 2,
+   "shortLabel": "23",
+   "image": "cards/ss-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_-_Es_ist_vollbracht_%281895%29.jpg",
+   "meaning": {
+    "context": "These are the last words of Jesus in the Gospel of John. The Greek is a single word, tetelestai, which can mean completed or accomplished. In Schneider’s picture of 1895 he leaves the ground freely, and his horned enemy staggers back holding an old bone.",
+    "keywordsUp": [
+     "completion",
+     "release",
+     "victory"
+    ],
+    "keywordsRev": [
+     "loose ends",
+     "clinging",
+     "reliving"
+    ],
+    "upright": "It is done, and done well enough. Lift your hands off it.",
+    "reversed": "You keep reopening a finished matter. Mark the ending in some small way."
+   }
+  },
+  {
+   "id": "ss-24",
+   "name": "The Chodem",
+   "arcana": "oracle",
+   "suit": "light",
+   "suitName": "Light",
+   "rank": 3,
+   "shortLabel": "24",
+   "image": "cards/ss-24.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_-_Der_Chodem.jpg",
+   "meaning": {
+    "context": "Karl May ordered this subject from Schneider as a mural in 1903, the year they met. Khodam is Persian for “myself,” and the title seems to come from it. A man in a dark robe recoils from a figure of pure light with his own outstretched arms.",
+    "keywordsUp": [
+     "self-knowledge",
+     "awakening",
+     "honesty"
+    ],
+    "keywordsRev": [
+     "avoidance",
+     "shame",
+     "self-doubt"
+    ],
+    "upright": "The bright one is you as well. Stay in the room with your better self a moment longer.",
+    "reversed": "You are shielding your eyes from your own light. Lower one hand."
+   }
+  },
+  {
+   "id": "ss-25",
+   "name": "After the Chains",
+   "arcana": "oracle",
+   "suit": "light",
+   "suitName": "Light",
+   "rank": 4,
+   "shortLabel": "25",
+   "image": "cards/ss-25.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Empor_zum_Licht_16_Im_Lande_des_Mahdi_3.jpg",
+   "meaning": {
+    "context": "The third Mahdi cover answers the other two. The horned woman lies dead on her heap of withered worms, and behind her a crowd greets the sunrise with raised arms. The three covers tell the story by themselves, with no need to open the books.",
+    "keywordsUp": [
+     "liberation",
+     "relief",
+     "community"
+    ],
+    "keywordsRev": [
+     "aftermath",
+     "disbelief",
+     "unfinished work"
+    ],
+    "upright": "Something that held you is over. Go and stand with the others in the sun.",
+    "reversed": "The danger has passed, but your body has not heard. Tell it gently and often."
+   }
+  },
+  {
+   "id": "ss-26",
+   "name": "Above the Quiet Ocean",
+   "arcana": "oracle",
+   "suit": "light",
+   "suitName": "Light",
+   "rank": 5,
+   "shortLabel": "26",
+   "image": "cards/ss-26.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASchneider_Am_Stillen_Ocean_1904.jpg",
+   "meaning": {
+    "context": "Magellan’s crew reached this ocean in 1520 after a terrible passage and named it the peaceful one. In German it became the Stiller Ozean, the quiet ocean. An angel dives toward the shore where bones lie, one arm reaching down as far as it will go.",
+    "keywordsUp": [
+     "mercy",
+     "rescue",
+     "reach"
+    ],
+    "keywordsRev": [
+     "arriving late",
+     "grief",
+     "helplessness"
+    ],
+    "upright": "Reach down for someone, even if you are not sure it will help.",
+    "reversed": "You came as fast as you could. Let that be enough for today."
+   }
+  },
+  {
+   "id": "ss-27",
+   "name": "Christmas Stars",
+   "arcana": "oracle",
+   "suit": "light",
+   "suitName": "Light",
+   "rank": 6,
+   "shortLabel": "27",
+   "image": "cards/ss-27.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3AKarl_May_Weihnacht_Schneider_001.jpg",
+   "meaning": {
+    "context": "A traveler to Strasbourg in 1605 described fir trees set up indoors and hung with paper roses, apples and wafers. This one, for May’s Christmas novel of 1897, carries stars. Down among its roots a man looks up, with monsters on either side of him.",
+    "keywordsUp": [
+     "hope",
+     "warmth",
+     "childhood joy"
+    ],
+    "keywordsRev": [
+     "holiday sorrow",
+     "loneliness",
+     "nostalgia"
+    ],
+    "upright": "Light one small thing tonight and let somebody see it from outside.",
+    "reversed": "The season is heavy this year. Look up from the roots; the star is still there."
+   }
+  },
+  {
+   "id": "ss-28",
+   "name": "Marah Durimeh",
+   "arcana": "oracle",
+   "suit": "light",
+   "suitName": "Light",
+   "rank": 7,
+   "shortLabel": "28",
+   "image": "cards/ss-28.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASascha_Schneider_Ardistan.jpg",
+   "meaning": {
+    "context": "In Karl May’s novels she is a Kurdish princess more than a hundred years old, who can make warring sides lay down their weapons. He called her the soul of humanity, and said he modeled her on his grandmother, who raised him when he was a small blind child.",
+    "keywordsUp": [
+     "wisdom",
+     "elders",
+     "peacemaking"
+    ],
+    "keywordsRev": [
+     "unheard advice",
+     "coldness",
+     "distance"
+    ],
+    "upright": "Ask the oldest person you trust. Let them finish the story.",
+    "reversed": "You already know what she would say. Sit still until you can bear to hear it."
+   }
+  },
+  {
+   "id": "ss-29",
+   "name": "The Kneeling Man",
+   "arcana": "oracle",
+   "suit": "light",
+   "suitName": "Light",
+   "rank": 8,
+   "shortLabel": "29",
+   "image": "cards/ss-29.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASchneider_Im_Reiche_des_silbernen_Loewen_IV_1904.jpg",
+   "meaning": {
+    "context": "Raising open hands to pray is far older than folding them. Early Christians painted figures in this pose on the walls of the Roman catacombs. Here a man kneels at the edge of the dark, and the light that answers him has a human shape.",
+    "keywordsUp": [
+     "surrender",
+     "gratitude",
+     "trust"
+    ],
+    "keywordsRev": [
+     "pride",
+     "spiritual fatigue",
+     "asking for proof"
+    ],
+    "upright": "Open your hands. You can ask for help before you have found the right words.",
+    "reversed": "You have been gripping hard and calling it strength. Unclench for one minute."
+   }
+  }
+ ]
+}

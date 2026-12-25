@@ -912,6 +912,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/halloween-cards/cards/hw-28.webp"
     ]
   },
+  "sascha-schneider": {
+    "label": "Schneider",
+    "aspect": 0.625,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/sascha-schneider/cards/ss-28.webp",
+      "/cards/decks/sascha-schneider/cards/ss-18.webp",
+      "/cards/decks/sascha-schneider/cards/ss-26.webp",
+      "/cards/decks/sascha-schneider/cards/ss-10.webp",
+      "/cards/decks/sascha-schneider/cards/ss-27.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

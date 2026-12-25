@@ -350,5 +350,9 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/christmas-carol/back-v1.webp": "/table/previews/christmas-carol/back-v1.2cad7a30e7b3f096.webp",
   "/cards/decks/halloween-cards/back-v1.webp": "/table/previews/halloween-cards/back-v1.c2852bba35399e4b.webp",
   "/cards/decks/spirit-photographs/back-v1.webp": "/table/previews/spirit-photographs/back-v1.6104279120046e17.webp",
-  "/cards/decks/thought-forms/back-v1.webp": "/table/previews/thought-forms/back-v1.1560ed264c42c134.webp"
+  "/cards/decks/thought-forms/back-v1.webp": "/table/previews/thought-forms/back-v1.1560ed264c42c134.webp",
+  "/cards/decks/sascha-schneider/cards/ss-26.webp": "/table/previews/sascha-schneider/ss-26.15e5cf79ac91d863.webp",
+  "/cards/decks/sascha-schneider/cards/ss-27.webp": "/table/previews/sascha-schneider/ss-27.9e6317ff6a1f286f.webp",
+  "/cards/decks/sascha-schneider/cards/ss-28.webp": "/table/previews/sascha-schneider/ss-28.bb40838d0fe22517.webp",
+  "/cards/decks/sascha-schneider/back-v1.webp": "/table/previews/sascha-schneider/back-v1.6d6c3762b05cd081.webp"
 };

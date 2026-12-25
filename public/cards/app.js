@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=169';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=170';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -10,12 +10,12 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=103';
 import { DeckGestureController } from './input/gesture-controller.js?v=94';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
-import { initAccount } from '../table/account.js?v=41';
-import { TableDrawerController } from '../table/drawer.js?v=246';
+import { initAccount } from '../table/account.js?v=42';
+import { TableDrawerController } from '../table/drawer.js?v=247';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=51';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=52';
-import { TABLE_TOOLS } from '../table/tools.js?v=209';
+import { recordRecent } from '../table/recents.js?v=52';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=53';
+import { TABLE_TOOLS } from '../table/tools.js?v=210';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
 import { TableMats } from './render/table-mats.js?v=6';
 import { initShareSpread } from './share-spread.js?v=4';
@@ -23,7 +23,7 @@ import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initMoonRitual } from '../ritual/moon.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=209';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=210';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)

@@ -110,6 +110,7 @@ export const BLURBS = {
   'thought-forms': 'What color is your thinking this morning?',
   'christmas-carol': 'It is not too late today. What would you like to do?',
   'halloween-cards': 'Something small and strange may happen today. Let it.',
+  'sascha-schneider': 'What are you facing today, and what light is behind it?',
   'koson-animals': 'Koson’s animals and birds, each with the story Japan tells about it.',
   'hokusai-fuji': 'Hokusai’s views of Mount Fuji, with people working, traveling and resting beneath it.',
   'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',
