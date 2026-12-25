@@ -1,6 +1,6 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=202';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=162';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=203';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=163';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=18';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=47';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=46';
 import { readRecents } from './recents.js?v=45';
@@ -386,7 +386,7 @@ export class TableDrawerController {
           ${rows.category === 'cards' && yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? `<div class="drawer-item-year">${yearOf(item)}</div>` : ''}
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
         const tool = tile.querySelector('.cubby-tool');
-        tool.appendChild(this._toolFace(item, w, h));
+        tool.appendChild(this._toolFace(item, w, h, rows.category !== 'today'));
         this._bindItemInteractions(tile, item);
         return tile;
       };
@@ -828,9 +828,10 @@ export class TableDrawerController {
   }
 
   /** The face you see in the cubby: deck back, or the box lid art. */
-  _toolFace(item, w, h) {
+  _toolFace(item, w, h, lazy = false) {
     if (item.kind === 'deck' || item.kind === 'ritual') {
       const img = document.createElement('img');
+      if (lazy) img.loading = 'lazy'; // decks on the other pages load when they come into view
       img.src = PREVIEW_ASSETS[item.thumbUrl] || item.thumbUrl;
       // A dropped request on a weak signal would leave the cubby blank; ask once or twice more.
       let tries = 0;

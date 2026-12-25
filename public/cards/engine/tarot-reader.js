@@ -1,4 +1,4 @@
-import { getCardMeaning, ELEMENT_DESCRIPTIONS } from '../data/rws-meanings.js';
+import { getCardMeaning, ELEMENT_DESCRIPTIONS } from '../data/rws-meanings.js?v=59';
 
 /**
  * Traditional Rider-Waite-Smith (1910 *Pictorial Key*) card reading structure helper.

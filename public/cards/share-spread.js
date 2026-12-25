@@ -402,6 +402,7 @@ export function initShareSpread({ after, layer, collect, question, summary }) {
       turn++;
       document.removeEventListener('keydown', keys, true);
       sheet.remove(); sheet = null;
+      pictures.clear(); // full-size art; the browser keeps its own copy
       if (url) setTimeout(URL.revokeObjectURL, 30000, url); // a save may still be reading it
       button.focus({ preventScroll: true });
     };
