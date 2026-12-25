@@ -73,3 +73,11 @@
 - 2026-12-24 late (Claude, test only): **chart-aware readings.** public/sky/chart-reading.js works out placements, houses, today's contacts and tarot-to-zodiac links on the device and adds `chart` to the /api/reading request when the reader has it on (localStorage mmtc-chart-reading). netlify/functions/reading.mjs chartFor() tells the model to use only those facts. Birth date, time and town are never sent. Orrery has a "Your chart" view. Next from the astrology plan in PRODUCT-VISION.md: Connection (two charts) and moving the orrery through dates.
 - New decks on test: borbonicus, tsakli, ravi-varma, book-of-wonders, tres-riches-heures, aztec-daysigns, prophets-sibyls.
 - 2026-12-24 late (Claude, test only): **altar mats and spread mats** (Matthew: MMTC will sell both). Art is original, drawn by tools/mats/make_mats.py into public/table/mats/. public/cards/render/table-mats.js lays the altar mat as a diamond and unrolls the active spread's own mat squared on top. Five mats live in Objects (tools.js `mat:`); one is out by default (moon), choosing another swaps it, tapping its empty place puts it away. localStorage mm_altar_mat. No shop links yet.
+
+## 2026-12-25, test only (not on main)
+- On test-preview: decks `infernal-dictionary` (61), `dance-of-death` (30), `night-parade` (51), `fearsome-creatures` (19); new backs for those four plus redrawn `leiden-aratea` and `dore-bible`.
+- Matthew to look. Open: Night Parade back may be too goofy (offered a moodier lantern). Lucifer left out of the Demons deck (boyish nude), owner can revisit.
+- Night Parade scans are ~400 px wide: not printable. 1939 Fearsome Critters drawings unused until US renewal lists are checked.
+- Unverified card facts are listed in each writer's notes (DECK-STATUS has the counts).
+- Idea, not started: a queer love deck (Simeon Solomon, Sascha Schneider); no explicit art, nothing involving youths.
+- public/deck-fetch-11.html is still on test; remove before any push to main.
