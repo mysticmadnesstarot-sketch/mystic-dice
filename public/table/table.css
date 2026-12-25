@@ -1542,6 +1542,7 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .journal-row [hidden] + * { flex: 1; }
 .journal-keep .chart-add:disabled { opacity: 1; border-color: transparent; color: rgba(255,255,255,.8); cursor: default; }
 .journal-status, .journal-about { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.74); }
+.journal-status + .chart-add { margin-top: 10px; }
 .journal-status:empty { display: none; }
 .journal-note { margin-top: 12px; }
 .journal-note label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: #fff; }

@@ -157,6 +157,8 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     const about = el('p', { className: 'journal-about', textContent: 'This journal lives only on this device, in this browser. Clearing your browser data removes it.' });
     const copy = el('p', { className: 'journal-about', textContent: 'Some browsers also clear sites you haven’t opened in a while, so keep a copy now and then. It downloads as one plain text file.' });
     list.append(about, search, repeat, found, months, download, copy);
+    months.append(el('p', { className: 'journal-empty', textContent: 'Opening your journal…' }));
+    search.hidden = download.hidden = copy.hidden = repeat.hidden = true;
     let all = [], confirming = null, pageNote = null, openedFrom = '', scroll = 0;
 
     const row = (e) => {
@@ -185,9 +187,9 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     search.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(paint, 120); });
 
     async function load() {
-      try { all = await journal.all(); paint(); } catch (err) {
+      try { all = await journal.all(); paint(); } catch {
         search.hidden = download.hidden = copy.hidden = repeat.hidden = about.hidden = true;
-        months.replaceChildren(el('p', { className: 'journal-empty', textContent: `Your journal can’t be opened here. ${/quota/i.test(err?.name) ? 'This device is out of space.' : 'This browser isn’t letting Divinary use its storage. Private windows often do this.'}` }));
+        months.replaceChildren(el('p', { className: 'journal-empty', textContent: `Your journal can’t be opened here. This browser isn’t letting Divinary use its storage. Private windows often do this, and so can a full device.` }));
       }
     }
     async function showList(focusRow) {

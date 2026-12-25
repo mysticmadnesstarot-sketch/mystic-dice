@@ -136,7 +136,7 @@ export const fileName = (now = Date.now()) => `divinary-journal-${dayOf(now)}.tx
 /** What to tell the reader when storage says no. */
 export const trouble = (err) => (/quota/i.test(`${err?.name} ${err?.message}`)
   ? 'This device is out of space for Divinary, so it couldn’t be saved.'
-  : 'This browser isn’t letting Divinary save anything. Private windows often do this.');
+  : 'This browser isn’t letting Divinary save anything here. Private windows often do this, and so can a full device.');
 
 // ---------- Storage ----------
 
@@ -144,7 +144,7 @@ let opening = null;
 function open() {
   return (opening ||= new Promise((ok, no) => {
     let late = false;
-    const timer = setTimeout(() => { late = true; no(new Error('storage did not answer')); }, 6000);
+    const timer = setTimeout(() => { late = true; no(new Error('storage did not answer')); }, 20000); // a busy phone can take a while
     const req = indexedDB.open(DB, DB_VERSION); // throws where storage is switched off
     req.onupgradeneeded = (e) => {
       // Each version adds its own step below, so an older journal is carried forward and never replaced
