@@ -207,6 +207,7 @@ export function createCandleProp(renderer) {
   const wick = mesh(lathe(WICK, 289, 303, false));
   const textures = {};
   const waxTexture = (name) => (textures[name] ||= renderer._createTextureFromCanvas(waxCanvas(WAXES[name])));
+  const melt = renderer._createSolid1x1Texture(214, 200, 194, 255);
   const dark = renderer._createSolid1x1Texture(38, 26, 18, 255);
   const drawMesh = (m) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
@@ -248,10 +249,9 @@ export function createCandleProp(renderer) {
       gl.uniform1f(at.uDrop, 0); gl.uniform1f(at.uWide, 1);
       gl.uniform1f(at.uMetal, 1); drawMesh(holder);
       gl.uniform1f(at.uMetal, 0);
-      gl.bindTexture(gl.TEXTURE_2D, waxTexture(c.kind === 'Clarity' ? 'cornflower' : 'rose')); {
-        if (melted > 0.02) { gl.uniform1f(at.uWide, 0.72 + 0.34 * Math.sqrt(melted)); drawMesh(pool); gl.uniform1f(at.uWide, 1); }
-        gl.uniform1f(at.uDrop, drop); drawMesh(wax);
-      }
+      if (melted > 0.02) { gl.bindTexture(gl.TEXTURE_2D, melt); gl.uniform1f(at.uWide, 0.72 + 0.34 * Math.sqrt(melted)); drawMesh(pool); gl.uniform1f(at.uWide, 1); }
+      gl.bindTexture(gl.TEXTURE_2D, waxTexture(c.kind === 'Clarity' ? 'cornflower' : 'rose'));
+      gl.uniform1f(at.uDrop, drop); drawMesh(wax);
       gl.uniform3f(at.uAt, c.x, c.y, (c.lift || 0) - drop); gl.uniform1f(at.uDrop, 0); // the wick comes down whole
       gl.bindTexture(gl.TEXTURE_2D, dark); drawMesh(wick);
       gl.useProgram(renderer.cardProg);

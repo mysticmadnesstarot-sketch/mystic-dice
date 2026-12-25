@@ -22,8 +22,8 @@ const loadLib = () => (window.Astronomy ? Promise.resolve(window.Astronomy) : (l
 })));
 
 // The near side: the dark plains and brightest craters roughly where they are. x to the right, y up, in Moon radii.
-const SEAS = [[-0.3, 0.52, 0.3, 0.26], [0.28, 0.44, 0.19, 0.17], [0.46, 0.14, 0.24, 0.17], [0.8, 0.28, 0.08, 0.11], [0.74, -0.08, 0.12, 0.19],
-  [0.53, -0.26, 0.1, 0.1], [-0.68, 0.22, 0.2, 0.42], [-0.45, 0.02, 0.24, 0.18], [-0.22, -0.34, 0.2, 0.17], [-0.6, -0.4, 0.11, 0.11], [0.02, 0.82, 0.4, 0.05], [0.05, 0.05, 0.1, 0.08]];
+const SEAS = [[-0.3, 0.52, 0.32, 0.28], [0.28, 0.44, 0.19, 0.17], [0.46, 0.14, 0.24, 0.17], [0.8, 0.28, 0.08, 0.11], [0.74, -0.08, 0.12, 0.19],
+  [0.53, -0.26, 0.1, 0.1], [-0.68, 0.22, 0.2, 0.42], [-0.45, 0.02, 0.24, 0.18], [-0.22, -0.34, 0.2, 0.17], [-0.6, -0.4, 0.11, 0.11], [0.05, 0.05, 0.1, 0.08]];
 const CRATERS = [[-0.12, -0.68, 0.05, 0.55], [-0.33, 0.17, 0.045, 0.2], [-0.6, 0.14, 0.03, 0.13], [-0.67, 0.4, 0.025, 0.06]];
 function surface(n) {
   const c = document.createElement('canvas'); c.width = c.height = n;
@@ -41,9 +41,9 @@ function surface(n) {
     blot(x, y, rx * 1.25, ry * 1.25, '104,108,120', 0.5);
     for (let i = 0; i < 9; i++) blot(x + (rnd() - 0.5) * rx * 1.5, y + (rnd() - 0.5) * ry * 1.5, rx * (0.25 + rnd() * 0.4), ry * (0.25 + rnd() * 0.4), '92,96,110', 0.22);
   }
-  for (let i = 0; i < 420; i++) { // the old, crowded highlands
+  for (let i = 0; i < 260; i++) { // the old, crowded highlands
     const x = rnd() * 2 - 1, y = rnd() * 2 - 1, r = 0.006 + rnd() ** 3 * 0.035;
-    blot(x, y, r, r, '110,110,116', 0.3); blot(x - r * 0.4, y + r * 0.4, r * 0.7, r * 0.7, '250,250,248', 0.28);
+    blot(x, y, r, r, '120,120,126', 0.2); blot(x - r * 0.4, y + r * 0.4, r * 0.7, r * 0.7, '250,250,248', 0.18);
   }
   for (const [x, y, r, ray] of CRATERS) {
     const [px, py] = at(x, y);
@@ -297,7 +297,7 @@ export function initMoonRitual({ renderer, read, reducedMotion, candleApi, drawe
       const bend = mix(from.flat, 1, smooth(go * 1.6)), real = smooth(state.t / 0.45);
       g.save(); g.translate(at.x, at.y); g.scale(1, bend);
       if (real < 1) { g.globalAlpha = real > 0.5 ? 2 - real * 2 : 1; const s = at.r * SIZE / HALF / 2; g.drawImage(little, -s, -s, s * 2, s * 2); }
-      if (real > 0) { const s = at.r * mix(174 / 256 * SIZE / HALF / 2, 1, real); g.globalAlpha = Math.min(1, real * 2); g.beginPath(); g.arc(0, 0, s, 0, 7); g.fillStyle = '#080a16'; g.fill(); g.drawImage(disc, -s, -s, s * 2, s * 2); }
+      if (real > 0) { const s = at.r * mix(174 / 256 * SIZE / HALF / 2, 1, real); g.globalAlpha = Math.min(1, real * 2); g.beginPath(); g.arc(0, 0, s * 0.985, 0, 7); g.fillStyle = '#080a16'; g.fill(); g.drawImage(disc, -s, -s, s * 2, s * 2); }
       g.restore();
       const shown = smooth((state.t - 0.74) / 0.26);
       q('.sky-top').style.opacity = String(tilt); words.style.opacity = String(shown); words.style.visibility = shown > 0.02 ? 'visible' : 'hidden';

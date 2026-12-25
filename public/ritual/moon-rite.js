@@ -189,6 +189,7 @@ export function initMoonRite({ renderer, candle, drawer, reducedMotion, read, bu
     }
     sheetPx = { small, s, src: s.getImageData(0, 0, NX, NY), out: s.createImageData(NX, NY), map };
     burn = { ...at, p: 0, where: 'hand', since: performance.now() };
+    drawer()?.updatePutAwayDropZone(false);
     navigator.vibrate?.(15); say('Now carry it to the bowl.');
   }
   function burntPaper(p) {
@@ -232,7 +233,7 @@ export function initMoonRite({ renderer, candle, drawer, reducedMotion, read, bu
         if (!paper) return;
         held ||= { w: unit(paper) * PW, hot: 0 }; held.x = x; held.y = y;
       } else { const p = renderer.screenToTable(x, y, 0); if (p && bowl) { bowl.x = p.x; bowl.y = p.y; bowl.lift = 0.12; } }
-      drawer()?.updatePutAwayDropZone(true, e.clientY, 'intention-candle');
+      drawer()?.updatePutAwayDropZone(name === 'bowl' || e.clientY < 170, e.clientY, 'intention-candle'); // the flame is up there too, so the paper only sees it close by
     });
     const up = (e) => {
       if (!press || e.pointerId !== press.id) return;
