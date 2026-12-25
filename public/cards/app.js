@@ -19,6 +19,7 @@ import { TABLE_TOOLS } from '../table/tools.js?v=202';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=3';
 import { TableMats } from './render/table-mats.js?v=3';
 import { initShareSpread } from './share-spread.js?v=2';
+import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=202';
@@ -3972,6 +3973,17 @@ async function initTarotCards() {
     summary: () => (readingLensEl.classList.contains('is-complete') ? mOutEl.textContent.trim() : ''),
   });
 
+  // Private, on this device only (public/journal/)
+  const readingJournal = initJournal({
+    after: readingLensEl,
+    layer: readingBackdrop,
+    question: qIn,
+    collect: collectTableEntriesForReading,
+    hasDeck: (id) => DECK_CATALOG.some((d) => d.id === id),
+    findImage: async (deckId, cardId) => (await loadDeckManifest(deckId)).cards.find((c) => c.id === cardId)?.imageUrl || '',
+    openers: [document.getElementById('btn-journal')],
+  });
+
   function syncReadingSheetControls() {
     const { entries, spread } = collectTableEntriesForReading();
     const isSpread = Boolean(spread && spread.id !== 'free' && spread.slots.length > 0);
@@ -3990,6 +4002,7 @@ async function initTarotCards() {
     }
 
     shareSpread.sync(entries);
+    readingJournal.sync();
     syncReadButton();
   }
 
@@ -4109,6 +4122,7 @@ async function initTarotCards() {
         })
         .filter(Boolean)
         .join('');
+      readingJournal.readingDone(entries, { title: built.title, summary, sections: built.payload.sections, texts: secMap, chart: built.payload.chart, question: built.payload.q });
 
       [meaningSummaryBox, storyBodyEl].forEach((el) => {
         el.classList.remove('fadein');

@@ -1,0 +1,184 @@
+// The reading journal's rules and its storage. Entries live in this browser's IndexedDB and nowhere else:
+// nothing in this folder makes a request with them.
+
+const DB = 'divinary-journal', DB_VERSION = 1, STORE = 'entries';
+export const ENTRY_VERSION = 1;
+
+// ---------- Rules (no page, no storage) ----------
+
+const clean = (s) => String(s || '').trim();
+const drawKey = (c) => `${c.deck}/${c.id}/${c.drawn || 0}`;
+const dayOf = (at) => { const d = new Date(at); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const monthOf = (at) => dayOf(at).slice(0, 7);
+export const longDate = (at) => new Date(at).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+export const shortDate = (at) => new Date(at).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+export const clock = (at) => new Date(at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+export const deckNames = (entry) => entry.decks.map((d) => d.name).join(' and ');
+
+/** A finished AI reading as the journal keeps it. The chart's own line of placements is left behind. */
+export function readingFrom({ title, summary, sections = [], texts = {}, chart, question }) {
+  return {
+    title: clean(title), summary: clean(summary), question: clean(question), chart: Boolean(chart),
+    sections: sections.map((s) => ({ title: s.title, cards: s.id === 'chart' ? '' : clean(s.plain), text: clean(texts[s.id]) })).filter((s) => s.text),
+  };
+}
+
+/** Turns what is on the table into an entry. Only face-up cards go in. */
+export function makeEntry({ entries, spread, question, reading = null, now = Date.now(), id = '', imageOf = (c) => c.imageUrl || '' }) {
+  const up = entries.filter((e) => e.faceUp);
+  const { question: asked, ...kept } = reading || {};
+  return {
+    v: ENTRY_VERSION, id, at: now,
+    spread: { id: spread?.id || 'free', name: spread?.name || 'Free Table' },
+    decks: [...new Map(up.map((e) => [e.manifest.id, { id: e.manifest.id, name: e.manifest.name }])).values()],
+    cards: up.map((e) => ({
+      deck: e.manifest.id, id: e.card.id, name: e.card.name, position: e.slotLabel || '',
+      reversed: Boolean(e.reversed), drawn: e.card.drawnAt || 0, image: imageOf(e.card),
+    })),
+    question: clean(reading ? asked : question), reading: reading ? kept : null, note: '',
+  };
+}
+
+/** Which cards, which way up: tells whether a reading on screen still belongs to the table. */
+export const tableKey = (entries) => entries.filter((e) => e.faceUp).map((e) => `${e.manifest.id}/${e.card.id}/${e.card.drawnAt || 0}/${Boolean(e.reversed)}/${e.slotLabel || ''}`).sort().join('|');
+
+/** Adds what is new on the table to an entry already kept. The note and the first date stay. */
+export function mergeEntry(old, draft) {
+  return { ...old, spread: draft.spread, decks: draft.decks, cards: draft.cards, question: draft.question || old.question, reading: draft.reading || old.reading };
+}
+const gist = (e) => JSON.stringify([e.spread.id, e.cards.map((c) => [drawKey(c), c.reversed, c.position]).sort(), e.question, e.reading]);
+
+/**
+ * Finds the entry this same draw was already kept in, so keeping twice doesn't make two.
+ * A second question or a second reading of the same cards is its own entry.
+ */
+export function findKept(all, draft) {
+  const have = new Set(draft.cards.map(drawKey));
+  const entry = [...all].sort((a, b) => b.at - a.at).find((e) => e.cards.length && e.spread.id === draft.spread.id
+    && e.cards.every((c) => have.has(drawKey(c)))
+    && (e.cards.length === draft.cards.length || dayOf(e.at) === dayOf(draft.at)) // more cards laid the same day join in
+    && !(e.question && draft.question && e.question !== draft.question)
+    && !(e.reading && draft.reading && JSON.stringify(e.reading) !== JSON.stringify(draft.reading)));
+  return entry ? { entry, news: gist(mergeEntry(entry, draft)) !== gist(entry) } : null;
+}
+
+export function groupByMonth(entries) {
+  const months = new Map();
+  for (const e of [...entries].sort((a, b) => b.at - a.at)) {
+    const k = monthOf(e.at);
+    if (!months.has(k)) months.set(k, { key: k, label: new Date(e.at).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }), entries: [] });
+    months.get(k).entries.push(e);
+  }
+  return [...months.values()];
+}
+
+const plain = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'").toLowerCase();
+/** Every word has to appear somewhere in the entry: a card, a deck, the spread, the question, the reading, the note or the date. */
+export function searchEntries(entries, text) {
+  const words = plain(text).split(/\s+/).filter(Boolean);
+  if (!words.length) return entries;
+  return entries.filter((e) => {
+    const r = e.reading, hay = plain([
+      ...e.cards.flatMap((c) => [c.name, c.position, c.reversed ? 'reversed' : '']), ...e.decks.map((d) => d.name), e.spread.name, e.question, e.note, longDate(e.at),
+      ...(r ? [r.title, r.summary, ...r.sections.flatMap((s) => [s.title, s.text])] : []),
+    ].join('\n'));
+    return words.every((w) => hay.includes(w));
+  });
+}
+
+/** "The Tower has come up 3 times this month", or '' when nothing has. A count, and nothing about what it means. */
+export function repeatLine(entries, now = Date.now(), atLeast = 3) {
+  const newest = [...entries].sort((a, b) => b.at - a.at), names = new Map();
+  for (const e of newest) for (const c of e.cards) if (!names.has(`${c.deck}/${c.id}`)) names.set(`${c.deck}/${c.id}`, c.name); // the latest name wins
+  const top = (inside) => {
+    const seen = new Set(), counts = new Map();
+    for (const e of newest.filter(inside)) for (const c of e.cards) {
+      const draw = c.drawn ? drawKey(c) : `${e.id}/${c.deck}/${c.id}`;
+      if (seen.has(draw)) continue; // one draw kept in two entries came up once
+      seen.add(draw);
+      const name = names.get(`${c.deck}/${c.id}`), k = plain(name);
+      counts.set(k, { name, n: (counts.get(k)?.n || 0) + 1 });
+    }
+    const n = Math.max(0, ...[...counts.values()].map((c) => c.n));
+    return n >= atLeast ? { n, names: [...counts.values()].filter((c) => c.n === n).map((c) => c.name).slice(0, 3) } : null;
+  };
+  const say = (t, when) => `${t.names.length > 1 ? `${t.names.slice(0, -1).join(', ')} and ${t.names.at(-1)} have each` : `${t.names[0]} has`} come up ${t.n} times ${when}`;
+  const month = top((e) => monthOf(e.at) === monthOf(now) && e.at <= now);
+  if (month) return say(month, 'this month');
+  const lately = top((e) => e.at <= now && e.at > now - 30 * 864e5);
+  return lately ? say(lately, 'in the last 30 days') : '';
+}
+
+/** One entry, or the whole journal, as words anyone can read without this app. */
+export function entryText(e) {
+  const r = e.reading, out = [`${longDate(e.at)}, ${clock(e.at)}`, `${e.spread.name} · ${deckNames(e)}`];
+  if (e.question) out.push('', `Question: ${e.question}`);
+  out.push('', 'Cards');
+  for (const c of e.cards) {
+    const deck = e.decks.length > 1 ? ` (${e.decks.find((d) => d.id === c.deck)?.name || c.deck})` : '';
+    out.push(`- ${c.position ? `${c.position}: ` : ''}${c.name}${c.reversed ? ', reversed' : ''}${deck}`);
+  }
+  if (r) {
+    out.push('', 'Reading');
+    if (r.summary) out.push(r.summary);
+    for (const s of r.sections) out.push('', `${s.title}${s.cards && s.cards !== s.title ? ` (${s.cards})` : ''}`, s.text);
+    if (r.chart) out.push('', 'This reading drew on your birth chart.');
+  }
+  if (e.note) out.push('', 'Your note', e.note);
+  return out.join('\n');
+}
+export function journalText(entries, now = Date.now()) {
+  const list = [...entries].sort((a, b) => b.at - a.at);
+  return `Divinary reading journal\nSaved ${longDate(now)} · ${list.length} ${list.length === 1 ? 'entry' : 'entries'}, newest first\n\n${list.map((e) => `${'='.repeat(48)}\n${entryText(e)}\n`).join('\n')}`;
+}
+export const fileName = (now = Date.now()) => `divinary-journal-${dayOf(now)}.txt`;
+
+/** What to tell the reader when storage says no. */
+export const trouble = (err) => (/quota/i.test(`${err?.name} ${err?.message}`)
+  ? 'This device is out of space for Divinary, so it couldn’t be saved.'
+  : 'This browser isn’t letting Divinary save anything. Private windows often do this.');
+
+// ---------- Storage ----------
+
+let opening = null;
+function open() {
+  return (opening ||= new Promise((ok, no) => {
+    let late = false;
+    const timer = setTimeout(() => { late = true; no(new Error('storage did not answer')); }, 6000);
+    const req = indexedDB.open(DB, DB_VERSION); // throws where storage is switched off
+    req.onupgradeneeded = (e) => {
+      // Each version adds its own step below, so an older journal is carried forward and never replaced
+      if (e.oldVersion < 1) req.result.createObjectStore(STORE, { keyPath: 'id' }).createIndex('at', 'at');
+    };
+    req.onsuccess = () => {
+      clearTimeout(timer);
+      const db = req.result;
+      if (late) { db.close(); return; }
+      db.onversionchange = () => { db.close(); opening = null; };
+      db.onclose = () => { opening = null; };
+      ok(db);
+    };
+    req.onerror = () => { clearTimeout(timer); no(req.error); };
+  }).catch((err) => { opening = null; throw err; }));
+}
+
+/** Runs one transaction and answers only once it is really written. */
+async function run(mode, work) {
+  const db = await open();
+  return new Promise((ok, no) => {
+    const tx = db.transaction(STORE, mode), box = {};
+    tx.oncomplete = () => ok(box.value);
+    tx.onabort = tx.onerror = () => no(tx.error || new Error('not saved'));
+    work(tx.objectStore(STORE), box);
+  });
+}
+
+export const journal = {
+  all: () => run('readonly', (s, box) => { s.index('at').getAll().onsuccess = (e) => { box.value = e.target.result.reverse(); }; }),
+  add: (entry) => run('readwrite', (s, box) => { s.add(entry); box.value = entry; }),
+  /** Changes one entry in place. Answers null when it is gone, so a deleted entry never comes back. */
+  change: (id, fn) => run('readwrite', (s, box) => {
+    s.get(id).onsuccess = (e) => { const old = e.target.result; box.value = old ? fn(old) : null; if (old) s.put(box.value); };
+  }),
+  remove: (id) => run('readwrite', (s) => { s.delete(id); }),
+};

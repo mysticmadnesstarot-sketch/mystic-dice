@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=95" />
-    <link rel="stylesheet" href="/table/table.css?v=fold1" />
+    <link rel="stylesheet" href="/table/table.css?v=journal1" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -226,6 +226,10 @@
           <div class="settings-row" data-home-add hidden>
             <span class="settings-label">Home Screen</span>
             <button type="button" class="util-btn" data-home-add-btn>Add</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Journal</span>
+            <button type="button" class="util-btn" id="btn-journal" aria-haspopup="dialog" aria-label="Open your journal">Open</button>
           </div>
           <div class="settings-row">
             <span class="settings-label">Card Sounds</span>
@@ -697,7 +701,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9404"></script>
+    <script type="module" src="/cards/app.js?v=9405"></script>
     <script type="module">import { initObservatory } from "/sky/observatory.js?v=pair1"; initObservatory();</script>
     <script src="/track.js" defer></script>
   </body>
