@@ -41,7 +41,7 @@
   "suit": "worlds",
   "name": "The Still Earth",
   "meaning": {
-   "context": "Here Earth sits motionless while the zodiac band wheels around it. For many centuries this matched what everyone felt underfoot.",
+   "context": "Here Earth sits motionless while the zodiac wheels around it. It is what everyone still feels underfoot, and why we go on saying that the sun rises.",
    "keywordsUp": [
     "stability",
     "center"
@@ -149,7 +149,7 @@
   "suit": "worlds",
   "name": "The Great and the Small",
   "meaning": {
-   "context": "Heavenly bodies are nested by size in one huge stack, the Sun dwarfing the rest. Comparing them was half the fun.",
+   "context": "The heavenly bodies are stacked by size, with the Sun dwarfing the rest. Ancient astronomers already knew the Sun was larger than the Earth; the Greeks worked it out from eclipses.",
    "keywordsUp": [
     "proportion"
    ],
@@ -202,7 +202,7 @@
   "suit": "motions",
   "name": "The Woven Orbits",
   "meaning": {
-   "context": "Ribbon-like paths loop around one another, one for each wanderer. Drawing the sky from Earth takes a lot of curves.",
+   "context": "Follow Venus against the stars for eight years and her path makes five looping petals. This plate’s ribbons come from watching a dance while standing on the floor.",
    "keywordsUp": [
     "complex pattern"
    ],
@@ -273,7 +273,7 @@
   "suit": "motions",
   "name": "The Five Wanderers",
   "meaning": {
-   "context": "Mercury, Venus, Mars, Jupiter and Saturn are the planets seen with bare eyes. Their names still label days in several languages.",
+   "context": "Mercury, Venus, Mars, Jupiter and Saturn can be seen with bare eyes. French still keeps them in the week: mardi for Mars, mercredi for Mercury, jeudi for Jupiter, vendredi for Venus.",
    "keywordsUp": [
     "variety",
     "five strengths"
@@ -345,7 +345,7 @@
   "suit": "motions",
   "name": "The Grid of Stars",
   "meaning": {
-   "context": "A spare chart of lines lets a star be given a position, much as latitude and longitude do for a town.",
+   "context": "The Greek astronomer Hipparchus is said to have mapped the stars after a new one appeared, so that later watchers could tell if anything changed. A grid like this makes that possible.",
    "keywordsUp": [
     "precision",
     "locating"
@@ -397,7 +397,7 @@
   "suit": "skies",
   "name": "The Old Constellations",
   "meaning": {
-   "context": "The northern stars appear as bears, heroes and a queen in her chair. Many of these figures come down from Greek and earlier sky lore.",
+   "context": "The northern stars appear as bears, heroes and a queen in her chair. Most come from a list of 48 constellations set down by Ptolemy in Egypt in the second century.",
    "keywordsUp": [
     "inherited stories",
     "guidance"

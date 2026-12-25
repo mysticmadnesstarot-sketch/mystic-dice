@@ -1,6 +1,6 @@
 {
   "pentacles-01-ace": {
-    "context": "The ace's large shield-like centerpiece is surrounded by an inscription and winged children; its motto is part of the deck's unusual emblematic design.",
+    "context": "The motto runs around the shield in old Italian: whoever keeps on serving wins in the end. A second line on the ribbon answers it: “I am drawn by the fates.” Effort and destiny share one card.",
     "keywordsUp": [
       "Opportunity",
       "Value",
@@ -15,7 +15,7 @@
     "reversed": "An opportunity can sit untouched if you're waiting for something bigger to arrive."
   },
   "pentacles-02-two": {
-    "context": "The two coin signs are treated as portrait medallions framed by wreaths, recalling the ancient coins that Renaissance collectors prized.",
+    "context": "One of these two profiles has been identified as Ercole d’Este, duke of Ferrara, whose court was mad about both cards and portrait medals. A medal was a Renaissance calling card, cast in bronze.",
     "keywordsUp": [
       "Balance",
       "Exchange",
@@ -30,7 +30,7 @@
     "reversed": "You can change your priorities without abandoning either part of your life."
   },
   "pentacles-03-three": {
-    "context": "A small winged figure supports three ornamental discs above its head, mixing the numeral suit sign with the classical putto motif.",
+    "context": "A child carries the great urn on his back with straps, like a porter in the market. Venice ran on such men, who hauled the wealth of three continents over its bridges.",
     "keywordsUp": [
       "Cooperation",
       "Skill",
@@ -45,7 +45,7 @@
     "reversed": "A project can become stronger when you ask for another pair of hands."
   },
   "pentacles-04-four": {
-    "context": "A youthful figure bears three coins in a vessel and holds another, anticipating the possession-oriented imagery Smith would use in the Waite-Smith Four of Pentacles.",
+    "context": "She balances a basket on her shoulder and keeps one coin at her hip. Money in the 1490s was metal, and a serious sum was a serious weight to carry.",
     "keywordsUp": [
       "Security",
       "Stewardship",
@@ -60,7 +60,7 @@
     "reversed": "Protecting resources is useful; protecting them at the expense of living is something else."
   },
   "pentacles-05-five": {
-    "context": "The winged figure and suspended discs combine coins with the fantastic imagery of Renaissance engravings, rather than a conventional scene of poverty.",
+    "context": "A bent figure works under a cloak of long red feathers. The coin cards seem to follow metal through a workshop, and many read that as alchemy, the art of ripening base metal into gold.",
     "keywordsUp": [
       "Resourcefulness",
       "Adjustment",
@@ -75,7 +75,7 @@
     "reversed": "If you feel unsupported, try asking for assistance rather than assuming it isn't available."
   },
   "pentacles-06-six": {
-    "context": "Coins are stacked above a kneeling figure at a work surface, a picture of practical activity rare among early tarot numeral cards.",
+    "context": "This man is making money, literally. A blank was laid on a carved die and struck by hand with a hammer, one blow after another. Venice’s mint turned out millions of coins this way.",
     "keywordsUp": [
       "Effort",
       "Exchange",
@@ -90,7 +90,7 @@
     "reversed": "Consider whether the effort you're putting in is being reciprocated or taken for granted."
   },
   "pentacles-07-seven": {
-    "context": "The seven coins are arranged within a large ornamented vessel while a figure works at its base; the bird echoes the deck's recurring fantastic accents.",
+    "context": "The worker rests his head while the coins sit in their great dish. Alchemists wrote that the long wait beside the vessel was the hardest stage. A hawk keeps watch for him.",
     "keywordsUp": [
       "Patience",
       "Investment",
@@ -105,7 +105,7 @@
     "reversed": "There's no need to keep investing in something merely because you've spent time on it already."
   },
   "pentacles-08-eight": {
-    "context": "The tightly woven basket of discs is set beside a skull, recalling the Renaissance juxtaposition of material goods and reminders of mortality.",
+    "context": "A basket of coins hangs in a dead tree above a skull. Memento mori, remember that you must die, was a phrase to live by, kept on desks and rings to put money in its place.",
     "keywordsUp": [
       "Craft",
       "Consistency",
@@ -120,7 +120,7 @@
     "reversed": "Don't let the pursuit of doing more take away the pleasure of doing it well."
   },
   "pentacles-09-nine": {
-    "context": "A vessel of coins appears surrounded by flames, an evocative composition often considered alongside the deck's possible alchemical themes, whose exact program remains debated.",
+    "context": "The coins are in the fire. Goldsmiths tested metal by melting it, since true gold comes out as heavy as it went in. The Bible borrowed the image for people under trial.",
     "keywordsUp": [
       "Achievement",
       "Independence",
@@ -135,7 +135,7 @@
     "reversed": "If maintaining an achievement consumes all your energy, it may be worth changing your expectations."
   },
   "pentacles-10-ten": {
-    "context": "The open chest of coins and winged child recall Renaissance imagery of treasure and abundance, here organized as the highest numeral card of the suit.",
+    "context": "A strongbox stands open with the last coin going in and an animal curled beside it. Merchants kept chests like this at the foot of the bed, and slept lightly.",
     "keywordsUp": [
       "Legacy",
       "Abundance",
@@ -150,7 +150,7 @@
     "reversed": "A legacy can include knowledge, care and time, not only material belongings."
   },
   "pentacles-11-page": {
-    "context": "The Page holds a bird and points toward a coin; a larger tethered bird above appears in the uncolored British Museum impression as well, recalling the courtly pursuit of falconry.",
+    "context": "A hawk sits tethered on its stand while the page holds a bird in his hand. Falconry was the sport of courts, and training one took weeks of sleepless patience on both sides.",
     "keywordsUp": [
       "Learning",
       "Opportunity",
@@ -165,7 +165,7 @@
     "reversed": "You don't need to pursue every possibility at once to make something of the one you have."
   },
   "pentacles-12-knight": {
-    "context": "Sarafino is depicted on horseback with a shield and a disc resting below, a composition also known from an uncolored surviving engraving.",
+    "context": "His name, Sarafino, comes from the seraphim, the angels nearest to God, whose Hebrew name means the burning ones. His horse has thrown its head to the sky.",
     "keywordsUp": [
       "Commitment",
       "Steadiness",
@@ -180,7 +180,7 @@
     "reversed": "Before changing your pace, check whether you're still heading toward the right goal."
   },
   "pentacles-13-queen": {
-    "context": "Elena evokes Helen of classical myth; her crown and decorated seat present her as a Renaissance courtly interpretation of an ancient woman.",
+    "context": "Elena is Helen, whose face was said to have launched a thousand ships against Troy. She sits with a round mirror in her hand, looking at the thing that caused all the trouble.",
     "keywordsUp": [
       "Care",
       "Resources",
@@ -195,7 +195,7 @@
     "reversed": "You can share your resources without giving away everything that makes you feel supported."
   },
   "pentacles-14-king": {
-    "context": "The inscription names King Filipo, evoking Philip, a name associated with Macedonian royalty; the ornate shield and disc echo antique medal designs.",
+    "context": "Philip of Macedon, father of Alexander, paid for his armies with gold mines and boasted that no fortress was safe from a donkey loaded with gold. His flag reads PAX, peace.",
     "keywordsUp": [
       "Stewardship",
       "Security",

@@ -340,7 +340,7 @@ export function initObservatory() {
     table.camera.targetPanX = anchor.x;
     table.camera.targetPanY = anchor.y - table.baseTargetY + 1.1;
   };
-  window.__MM_ORRERY__ = { place: bring, remove, get state() { return Boolean(anchor); } };
+  window.__MM_ORRERY__ = { place: bring, remove, get state() { return Boolean(anchor); }, get spot() { return view ? null : anchor; }, slideTo(x, y) { if (anchor && !moving) anchor = { x, y }; } };
 
   const tableSpot = () => {
     const table = window.__CARD_ENGINE__?.renderer;

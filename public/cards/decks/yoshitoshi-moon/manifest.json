@@ -23,9 +23,8 @@
   "about": {
     "byline": "Tsukioka Yoshitoshi · 1885–1892",
     "history": [
-      "Yoshitoshi’s woodblock series draws together Japanese and Chinese stories, poetry, history and moonlit encounters.",
-      "This edition contains 41 selected illustrations from the original hundred prints.",
-      "This is a modern Divinary oracle, not a historical divination deck. The interpretations and optional reversals are original reflective prompts, and the card frames and backs are new."
+      "Tsukioka Yoshitoshi was one of the last great masters of the Japanese woodblock print, working while his country rushed to modernize. In these prints he gathered up the old stories: poets, warriors, ghosts, lovers and thieves, all caught under the same moon. They came out a few at a time from 1885, and buyers lined up before dawn for new ones. The hundredth appeared in 1892, shortly before he died.",
+      "This edition holds 41 of the hundred. The moon is always there, sometimes huge, sometimes only a reflection or a hint of light. When used for divination, look at who is standing in the moonlight and what they can suddenly see. The readings, frames and backs were made for Divinary."
     ]
   },
   "cards": [
@@ -41,7 +40,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_10.jpg",
       "meaning": {
-        "context": "Yoshitoshi depicted the story of a woman at the Asano River in his lunar woodblock series. Its snow and water set a stark emotional tone.",
+        "context": "Chikako’s father, the merchant Zeniya Gohei, was thrown in prison in the 1850s after his plan to turn a lake into rice fields made him enemies. Hoping her death might free him, she leapt into the wintry Asano River. It did not. People remembered her as the filial daughter.",
         "keywordsUp": [
           "reflection",
           "grief",
@@ -68,7 +67,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_17.jpg",
       "meaning": {
-        "context": "The moonlit shore is one of Yoshitoshi's explorations of place and atmosphere in his 1885–1892 series.",
+        "context": "An old couple sweep pine needles by the sea. In the Noh play Takasago they turn out to be the spirits of two pine trees, married for ages though they grow on distant shores. Verses from the play are still chanted at Japanese weddings.",
         "keywordsUp": [
           "ebb",
           "flow",
@@ -95,7 +94,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_18.jpg",
       "meaning": {
-        "context": "This print depicts the comic supernatural story of a cauldron in Yoshitoshi's series. Japanese tales often gave everyday objects unexpected lives.",
+        "context": "Two thieves creep up on an iron cauldron by moonlight and discover that it is far bigger than they are. Kofuna no Gengo and Koshi Hanzō have brought a saw, a pole and plenty of nerve. Yoshitoshi, who could draw terror better than anyone, lets this one be funny.",
         "keywordsUp": [
           "surprise",
           "curiosity",
@@ -122,7 +121,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_26.jpg",
       "meaning": {
-        "context": "The cassia tree is part of Chinese lunar mythology, which Yoshitoshi drew into his Japanese woodblock series. The enormous moon dominates this scene.",
+        "context": "Wu Gang, a man of Chinese legend, was sent to the moon to cut down its cassia tree as a punishment. Every cut heals as soon as the axe comes out, so he is chopping still. On a clear night, people said, you can make out the tree’s shadow.",
         "keywordsUp": [
           "wonder",
           "aspiration",
@@ -149,7 +148,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_37.jpg",
       "meaning": {
-        "context": "Yoshitoshi used changing viewpoints and partial glimpses of the moon to vary the atmosphere of his prints. This scene frames the moon within a domestic setting.",
+        "context": "Lady Kaoyo has just left her bath, and someone is watching. A powerful lord’s hunger for her, and her refusal, ruins her husband’s house. Kabuki audiences knew her from Chūshingura, the great play of revenge, where all the trouble begins with that wanting.",
         "keywordsUp": [
           "attention",
           "insight",
@@ -176,7 +175,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_41.jpg",
       "meaning": {
-        "context": "Mio's pine forest appears in Japanese legend and literature, notably the Noh play Hagoromo. Yoshitoshi's moon series draws on those theatrical traditions.",
+        "context": "The warlord Takeda Shingen, wrapped in red with a white mane on his helmet, pauses during an invasion to look at Mount Fuji. In his poem he wishes the sky had a barrier gate, like those on the roads, so that he could stop the moon from leaving.",
         "keywordsUp": [
           "wonder",
           "belonging",
@@ -203,7 +202,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_44.jpg",
       "meaning": {
-        "context": "Akazome Emon was a poet of Japan's Heian period. Yoshitoshi brings literary memory into the Moon series by depicting her viewing it from her chambers.",
+        "context": "He said he would come. She sat up, watching the moon cross the sky until it sank, and then wrote that she might as well have gone to bed. Akazome Emon’s thousand-year-old complaint is in the Hundred Poets, a collection Japanese families still play as a card game at New Year.",
         "keywordsUp": [
           "patience",
           "poetry",
@@ -230,7 +229,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_53.jpg",
       "meaning": {
-        "context": "Sumiyoshi is a place associated with classical Japanese poetry and devotion. Yoshitoshi brings its literary associations into a supernatural moonlit scene.",
+        "context": "The poet Fujiwara no Teika has fallen asleep on the steps of Sumiyoshi Shrine, and its god has come to him as an old man in white. Sumiyoshi watches over both sailors and poets. The full moon of the title is nowhere to be seen, only its light on the god’s robe.",
         "keywordsUp": [
           "memory",
           "creativity",
@@ -257,7 +256,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_68.jpg",
       "meaning": {
-        "context": "The Southern Sea moon depicts the bodhisattva of compassion amid the waves, with a luminous halo. Yoshitoshi incorporated Buddhist subjects alongside literary and historical scenes in his series.",
+        "context": "Kannon, the bodhisattva of compassion, rests on a rock in the southern sea. A bodhisattva is one who could leave the suffering world and stays to help. Her name means the one who hears the cries of the world, and the moon behind her serves as a halo.",
         "keywordsUp": [
           "compassion",
           "calm",
@@ -284,7 +283,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_74.jpg",
       "meaning": {
-        "context": "The 1889 print pairs a broken bucket and spilled water with a poem about the moon losing its reflection. The identity of the poet associated with the image has been interpreted in different ways.",
+        "context": "A woman carries water home and the bottom drops out of her bucket. With no water, says the poem, there is no home for the moon. An old Zen story gives the moment to the nun Chiyono, who had struggled for years, and says she woke up right then.",
         "keywordsUp": [
           "small wonders",
           "kindness",
@@ -311,7 +310,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_82.jpg",
       "meaning": {
-        "context": "Uesugi Kenshin was a sixteenth-century Japanese warlord; the print's moonlit geese offer a quieter way to remember a figure known for warfare.",
+        "context": "On the eve of battle the warlord Uesugi Kenshin sat in a frosty camp and wrote a poem in Chinese about wild geese crossing the midnight moon. Educated generals were expected to handle a brush as well as a sword. This is the hour he is remembered for here.",
         "keywordsUp": [
           "observation",
           "contemplation",
@@ -338,7 +337,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_93.jpg",
       "meaning": {
-        "context": "Yoshitoshi combines the East Asian lunar cassia legend with a Buddhist monk in this print. The image brings mythology and religious storytelling into conversation.",
+        "context": "The moon’s cassia tree drops its seeds on quiet nights, and whoever catches one may live forever. This monk is a rakan, a disciple of the Buddha who has already reached enlightenment. He holds up his begging bowl, as calmly as if it were alms.",
         "keywordsUp": [
           "receptivity",
           "learning",
@@ -365,7 +364,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_94.jpg",
       "meaning": {
-        "context": "The Sumida River was a familiar setting in Japanese prints of urban life. Yoshitoshi's late nineteenth-century series incorporates real places alongside older legends.",
+        "context": "Mizuki Tatsunosuke was a man famous for playing women on the kabuki stage around 1700. Actors like him wore their roles off stage too, so that audiences would believe in them. He walks under the cherry trees of the Sumida River and writes a poem about the moon.",
         "keywordsUp": [
           "transition",
           "presence",
@@ -392,7 +391,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_95.jpg",
       "meaning": {
-        "context": "In this 1891 print, a man bends to examine the crescent reflected in water while holding a crescent-topped pole. The print's title also names Hōzō temple.",
+        "context": "The monk In’ei of Hōzō-in, a temple in Nara, saw the crescent moon reflected beside his spear and had an idea: a spear with a crossed, curved blade that could hook as well as thrust. His temple’s school of spear fighting is still practiced in Japan.",
         "keywordsUp": [
           "invention",
           "curiosity",
@@ -419,7 +418,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_1.jpg",
       "meaning": {
-        "context": "Yoshitoshi's portrait of Takao places the moon beside a solitary figure in an elaborately patterned kimono. Poetry and portrayed figures from the past are recurring subjects of the series.",
+        "context": "Takao was a name passed down among the most celebrated courtesans of Edo’s pleasure quarter. At dawn her lover has gone. She hears a cuckoo, the bird of longing, and writes that he must be near Komakata by now, halfway home along the river.",
         "keywordsUp": [
           "longing",
           "presence",
@@ -446,7 +445,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_4.jpg",
       "meaning": {
-        "context": "Yoshitoshi's title locates this moonlit figure in Kyoto's Gion district, a setting tied to the city's historic entertainment culture. His series combines everyday urban life with older tales.",
+        "context": "The boy at the gate is Rikiya, carrying a secret letter to his father in a Kyoto teahouse. His father is pretending to be a drunk so that nobody will suspect him of planning revenge. This is the seventh act of Chūshingura, the play of the forty-seven masterless samurai.",
         "keywordsUp": [
           "presence",
           "poise",
@@ -473,7 +472,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_11.jpg",
       "meaning": {
-        "context": "The seated figure watches the moon from a bench, recalling the Japanese tradition of appreciating cool summer evenings by the water.",
+        "context": "Kyoto sits in a bowl of hills and its summers are fierce. For centuries people have cooled off at Shijō by sitting out over the Kamo River on benches and platforms. Restaurants there still build wooden decks above the water every year.",
         "keywordsUp": [
           "rest",
           "ease",
@@ -500,7 +499,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_19.jpg",
       "meaning": {
-        "context": "The title names a place in Yamashiro, the historic province around Kyoto. In the nighttime scene, Yoshitoshi sets the figure's restless movement against a still moon.",
+        "context": "In 1582 the general Akechi Mitsuhide turned on his lord, Oda Nobunaga, and ruled for less than two weeks. Fleeing after defeat, he rode through a bamboo grove at Ogurusu, where a peasant waited with a sharpened bamboo spear. The hunter in this print has no famous name.",
         "keywordsUp": [
           "alertness",
           "movement",
@@ -527,7 +526,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_27.jpg",
       "meaning": {
-        "context": "The print portrays Kagekado using a helmet as a decoy in a story from Japan's medieval warrior tradition. The shadow behind the screen becomes part of the visual drama.",
+        "context": "Katō Kagekado puts his helmet on the end of his weapon and pokes it around the screen. The enemy strikes at it and leaves himself open. This night attack in 1180 helped open the war that gave Japan its first shogun.",
         "keywordsUp": [
           "strategy",
           "perception",
@@ -554,7 +553,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_28.jpg",
       "meaning": {
-        "context": "The print identifies the warrior and musician Tsunemasa at Chikubushima, an island with a long history of sacred associations. Yoshitoshi shows him seated near a shrine gate.",
+        "context": "On his way to war, the young noble Taira no Tsunemasa crossed to Chikubu Island and played his lute at the shrine of Benzaiten, goddess of music. The Tale of the Heike says she answered by appearing as a white dragon. He was dead within a year or so, but the song is remembered.",
         "keywordsUp": [
           "devotion",
           "art",
@@ -581,7 +580,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_31.jpg",
       "meaning": {
-        "context": "The mountain's name refers to a Chinese setting, one of several that Yoshitoshi brought into this Japanese woodblock series. The lone figure and wind-swept clothing carry the scene's sense of movement.",
+        "context": "The Chinese strategist Zhang Liang climbed a hill above the enemy camp and played the songs of their homeland on his flute. The soldiers grew so homesick that many slipped away before dawn. He won much of the battle without drawing a sword.",
         "keywordsUp": [
           "resolve",
           "perspective",
@@ -608,7 +607,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_35.jpg",
       "meaning": {
-        "context": "This scene draws on the Noh play Tamura, in which a man sweeping cherry blossoms is revealed as the spirit of a renowned warrior. The priestly setting connects service, memory and the sacred.",
+        "context": "A traveling priest meets a boy sweeping fallen cherry blossoms at Kiyomizu temple in Kyoto. Later the sweeper returns in his true form, the great general Sakanoue no Tamuramaro, whose support helped found the temple. The Noh play Tamura tells it under a spring moon.",
         "keywordsUp": [
           "service",
           "transformation",
@@ -635,7 +634,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_36.jpg",
       "meaning": {
-        "context": "Two figures occupy different positions beneath a flowering branch and a full moon. Yoshitoshi repeatedly used moonlit encounters to evoke the emotional atmosphere of historic and literary stories.",
+        "context": "In 1180 Prince Mochihito escaped arrest dressed as a woman, veiled beneath a wide hat. His retainer Hasebe Nobutsura kneels and watches him go, then turns back to hold the house alone. Captured and tortured, Nobutsura never told where the prince had gone.",
         "keywordsUp": [
           "encounter",
           "possibility",
@@ -662,7 +661,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_43.jpg",
       "meaning": {
-        "context": "Yoshitoshi depicts a figure in a patterned robe with the theater district behind her and a pale moon overhead. Scenes of theater and its surroundings also belong to this wide-ranging print series.",
+        "context": "Kabuki in old Edo began at daybreak and ran until dusk, so going to the theater meant dressing in the dark. The towers behind her carried the drums that called the crowd. The moon is going out just as the show is about to start.",
         "keywordsUp": [
           "transition",
           "expression",
@@ -689,7 +688,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_51.jpg",
       "meaning": {
-        "context": "The named courtly figure appears among richly patterned robes and winter branches. Yoshitoshi's series often revisited stories of Japan's historical court culture.",
+        "context": "Two courtiers follow the sound of a koto, a long zither, to a ruined house. The player was once a brilliant lady of the court and is now a nun living alone. Her music makes them weep, for her and for the world she used to belong to.",
         "keywordsUp": [
           "companionship",
           "grace",
@@ -716,7 +715,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_70.jpg",
       "meaning": {
-        "context": "The dramatic diagonal tree trunk and mountain silhouette dominate this scene, part of a series that takes its settings from places in Japanese and Chinese stories.",
+        "context": "Riding north to join his brother’s war, Minamoto no Yoshimitsu stopped on Mount Ashigara. His late teacher’s son was with him, and only Yoshimitsu knew the family’s secret melodies for the shō, a bamboo mouth organ. He taught them by moonlight, in case he never came back.",
         "keywordsUp": [
           "scale",
           "grounding",
@@ -743,7 +742,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_84.jpg",
       "meaning": {
-        "context": "This scene of cloth work recalls the importance of everyday labor as a subject of moon poetry. Yoshitoshi places the figures beside an opening onto the night.",
+        "context": "A wife has waited three years for her husband to return from the capital. She beats cloth on a block, the old way to soften and smooth it, hoping the sound will reach him on the wind. In the Noh play Kinuta she dies of waiting, and her spirit goes on listening.",
         "keywordsUp": [
           "rhythm",
           "tending",
@@ -770,7 +769,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_86.jpg",
       "meaning": {
-        "context": "The title frames the figure's moonlit meeting as a private encounter, with the architecture and garden creating a sense of separation from the world outside.",
+        "context": "A courtier waits outside a lady’s house and flicks open his fan to let her know he is there. The poem says that insects in the grass cry their love aloud, while his own stays silent. In the old court romances men came by night, and left before the dawn could tell on them.",
         "keywordsUp": [
           "intimacy",
           "anticipation",
@@ -797,7 +796,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_92.jpg",
       "meaning": {
-        "context": "The title refers to sarugaku, a performance tradition that helped shape Noh theater. Yoshitoshi's theatrical subject reflects the role of historic performance in his wider series.",
+        "context": "On special days the shogun opened the grounds of Edo Castle and let ordinary townspeople in to watch Noh, an art usually kept for the powerful. Noh grew out of sarugaku, literally “monkey music,” a lively mix of acrobatics, comedy and song.",
         "keywordsUp": [
           "play",
           "craft",
@@ -824,7 +823,7 @@
       "rights": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_96.jpg",
       "meaning": {
-        "context": "Yoshitoshi shows two rural figures working cloth near the water and a thatched building. The quiet moonlit scene makes everyday labor part of the same series as famous legends.",
+        "context": "Chōfu, a village on the Tama River, owes its name to cloth paid as tax. Families pounded and bleached it by the water, and the thud of the mallets on a moonlit autumn night became one of the loneliest sounds in Japanese poetry.",
         "keywordsUp": [
           "cooperation",
           "simplicity",

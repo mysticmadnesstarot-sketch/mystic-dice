@@ -21,11 +21,11 @@
   "rights": "Original MMTC design drawn from the deck’s own motifs, the same either way up. Not a historical back."
  },
  "about": {
-  "byline": "Regamey Delarue design · c. 1865–1870",
+  "byline": "G. Regamey for Delarue · Paris · c. 1865–1870",
   "history": [
-   "The Grand Jeu de l'Oracle des Dames belongs to the third major Etteilla tradition, a nineteenth-century French redesign associated with Regamey and Delarue and dated around 1865–1870. It retains Etteilla's numbering and divinatory words but gives the deck a very different visual treatment, with medieval-inspired figures, ornate foliage and bold colors.",
-   "Compare the rings of Chaos or the human-faced sun of Light to the early Basan engraving: this is a new visual interpretation of the same historical sequence. The number cards feature repeating suit emblems in decorative fields, with meanings printed on opposite ends of the card.",
-   "Our interpretations preserve the historical upright and reversed terms while leaving the reader free to decide how they apply."
+   "Eighty years after Etteilla designed the first tarot made for fortune telling, the Paris publisher Delarue gave it a new wardrobe. The artist G. Regamey redrew it for color lithography as the Grand Jeu de l’Oracle des Dames, the Ladies’ Oracle, with medieval costumes, bright foliage and portrait coins. Dates given for it run from the 1850s to about 1870.",
+   "Etteilla’s order stayed the same. The cards open with the making of the world, pass through the virtues and the trials of life, and end with Folly at number 78. Each one is labeled with a word at the top and another at the foot.",
+   "When used for divination, start with the word that lands upright and let the picture color it. Turn the card around and the second word answers the first."
   ]
  },
  "cards": [
@@ -53,7 +53,7 @@
     ],
     "upright": "Before you look for answers, decide what you're really asking. The card puts the person reading at the center, not fate.",
     "reversed": "Let the question change if it no longer fits. You don't need perfect clarity to begin.",
-    "context": "Etteilla gives the opening card to the questioner, before the days of creation. Concentric rings replace the clouds."
+    "context": "In the beginning, says the Greek poet Hesiod, there was Chaos, which meant a gaping space more than a mess. Etteilla opens with it and gives the card to the person asking, because a question also starts as open space."
    }
   },
   {
@@ -80,7 +80,7 @@
     ],
     "upright": "Something is becoming easier to see. Use that light to make a choice rather than waiting for another sign.",
     "reversed": "Fire can warm or overwhelm; give your intentions a direction before acting.",
-    "context": "This first day of creation is labeled enlightenment and fire, not simply the Marseille Sun. The light becomes a radiant human-faced sun."
+    "context": "“Let there be light” comes before the sun in Genesis, a puzzle that kept theologians busy for centuries. Etteilla made it his first day of creation and called the card Éclaircissement: a clearing up, of weather or of a mystery."
    }
   },
   {
@@ -107,7 +107,7 @@
     ],
     "upright": "What needs saying? Exchange ideas without treating everybody else's opinions as instructions.",
     "reversed": "Let feelings move before deciding which ones deserve action.",
-    "context": "Etteilla associates his third card with water, land and vegetation; its upright keyword concerns speech. Plants beneath a luminous moon take center stage."
+    "context": "Under the moon, seeds come up. Country people across Europe planted by its phases, sowing leafy crops as it waxed, and French gardening calendars still print them. Etteilla’s word here is Propos, talk: another thing that grows in the dark."
    }
   },
   {
@@ -134,7 +134,7 @@
     ],
     "upright": "Consider what you can put down to make room for something more useful. Loss doesn't have to define the space it leaves.",
     "reversed": "Step back and give your thoughts room to breathe.",
-    "context": "The sky card belongs to the creation series; later printings pair deprivation with air. Celestial rings replace the pouring figure."
+    "context": "For most of history Europeans pictured the sky as rings within rings, each carrying a planet around the earth. Etteilla’s word for this card is Dépouillement, a stripping away. Climb high enough and you leave a great deal behind."
    }
   },
   {
@@ -161,7 +161,7 @@
     ],
     "upright": "There is energy in moving beyond your familiar territory. Decide what you want to discover, not just what you want to escape.",
     "reversed": "Check your foundations. Sometimes the most useful journey begins where your feet already are.",
-    "context": "Etteilla reworks the World into a creation card pairing travel with earth and animal life. A figure within a circle is framed by animal heads."
+    "context": "Travel is the word here, and earth is its element. The animals at the corners come from the old tarot World, where lion, bull, eagle and angel stood for the four Gospel writers. An elephant has wandered into the company, a sign of wider horizons."
    }
   },
   {
@@ -188,7 +188,7 @@
     ],
     "upright": "Not everything needs to be solved in daylight. Give quieter instincts a chance to speak before deciding.",
     "reversed": "Bring something into the open when you're ready to act.",
-    "context": "The creation of the heavenly lights becomes a literal night/day pairing in Etteilla's system. The luminaries are arranged inside celestial rings."
+    "context": "Day and night share one card, each waiting at the other’s feet. In Genesis the sun and moon are made on the fourth day “for signs and for seasons,” a line astrologers were always happy to quote."
    }
   },
   {
@@ -215,7 +215,7 @@
     ],
     "upright": "Look around for the structures and people that help you stay afloat. You can ask for help without giving up your independence.",
     "reversed": "Protect what matters without shutting everyone out.",
-    "context": "Etteilla assigns birds and sea creatures to a creation-day card associated with practical support. Birds perch in a tree beside water."
+    "context": "Birds and fish were made on the same day in Genesis, so medieval artists painted them together, one crowd above and one below. Etteilla heard help in it: Appui, support, answered at the other end by Protection."
    }
   },
   {
@@ -242,7 +242,7 @@
     ],
     "upright": "Take a breath and come back to yourself. Rest is part of the reading, not a prize to earn after it.",
     "reversed": "Ask what your own intuition has been trying to tell you.",
-    "context": "The seventh day's rest doubles as a second questioner card in Etteilla's historically gendered system. The figure stands beside a fruit-bearing tree instead."
+    "context": "God rested on the seventh day, and Etteilla let the woman who asks the question rest there too. The artist has made her Eve in the garden, beside the tree, in the last quiet moment before the story begins."
    }
   },
   {
@@ -269,7 +269,7 @@
     ],
     "upright": "Weigh the consequences with an honest heart. What would a fair choice look like for everybody involved?",
     "reversed": "Question whether the rule being applied is actually fair.",
-    "context": "Justice begins Etteilla's block of four cardinal virtues, rather than taking the Marseille number VIII. The seated figure keeps the traditional sword and scales."
+    "context": "The scales are older than the lady. Egyptians pictured a heart being weighed after death, and the Greeks gave the balance to the goddess of justice. Below stands le légiste, the jurist, who must turn the ideal into rules."
    }
   },
   {
@@ -296,7 +296,7 @@
     ],
     "upright": "Find a pace that lets the different parts of your life work together. More isn't necessarily better.",
     "reversed": "Consider whose guidance you trust and why, then choose your own balance.",
-    "context": "Temperance follows Justice in the four-virtue sequence; later Etteilla cards connect its reversal with clergy. A standing figure holds a vessel and reins or straps."
+    "context": "The bridle in her hand is an old attribute of Temperance: she knows how to steer a strong appetite without killing the horse. With a cup in the other hand, she became the patron of measured drinking."
    }
   },
   {
@@ -323,7 +323,7 @@
     ],
     "upright": "Strength can be gentle. Use your energy deliberately rather than proving you can overpower something.",
     "reversed": "Notice who holds authority and how they use it, including you.",
-    "context": "Etteilla retains Fortitude among the cardinal virtues, but the traditional lion is already at ease beside the figure. A seated woman accompanies a resting lion."
+    "context": "The lion lies down like a house cat. Medieval bestiaries, the picture books of animals and their morals, taught that a lion spares whoever bows before him, so real strength was shown by what it chose not to do."
    }
   },
   {
@@ -350,7 +350,7 @@
     ],
     "upright": "Look before you leap. A little care now can save you from a very awkward conversation later.",
     "reversed": "Consider the people affected by your decisions rather than treating caution as a solitary exercise.",
-    "context": "Prudence completes Etteilla's group of four virtues, unlike decks which place the Hanged Man in this slot. A crowned woman holds a mirror and book."
+    "context": "Prudence carries a mirror so she can see behind her as well as ahead. She was the first of the four cardinal virtues, yet ordinary tarot packs leave her out. Etteilla brought her back."
    }
   },
   {
@@ -377,7 +377,7 @@
     ],
     "upright": "A commitment deserves intention, whether romantic or otherwise. Choose what you are actually willing to promise.",
     "reversed": "Find out whether everyone wants the same kind of togetherness.",
-    "context": "Etteilla makes the old Lovers image an explicit wedding ceremony; the later cards name marriage and union. An officiant joins two figures beneath vaulted architecture."
+    "context": "By the time this deck was printed, a French couple had to marry at the town hall before any church ceremony; the Revolution had made marriage a civil contract. The card keeps the older dream, with vows under a stone arch."
    }
   },
   {
@@ -404,7 +404,7 @@
     ],
     "upright": "Some forces are bigger than your immediate control. Focus your energy on what you can influence without blaming yourself.",
     "reversed": "Look for the smaller pressure points where you can still make a choice.",
-    "context": "The Devil is read through major and minor forces, not a simple good-versus-evil story. A winged creature stands alone on a rocky outcrop."
+    "context": "Force majeure is still a phrase in contracts, meaning a power nobody could have prevented: flood, war, lightning. Etteilla gave it to his Devil. Turned over, the words become force mineure, the smaller push you can resist."
    }
   },
   {
@@ -431,7 +431,7 @@
     ],
     "upright": "Notice where your energy needs tending rather than demanding another performance from yourself. This card doesn't diagnose anything.",
     "reversed": "Give yourself permission to seek support and change your pace.",
-    "context": "The Marseille Juggler becomes an occult practitioner; Etteilla's illness keyword appears in both directions. A practitioner stands behind a cloth marked with characters."
+    "context": "In a pointed hat and robe, he looks like everyone’s idea of a wizard. The older tarot called him le Bateleur, a street conjurer with cups and balls. Etteilla linked him to illness, perhaps fitting for a world where healers and showmen shared the fairground."
    }
   },
   {
@@ -458,7 +458,7 @@
     ],
     "upright": "A decision is asking for your attention. Hear the call, then decide what deserves a response.",
     "reversed": "Revisit your verdict instead of assuming the first one was final.",
-    "context": "The Last Judgment retains the Christian resurrection imagery familiar from earlier tarot; both directions share its name. An angel appears above a gathered crowd."
+    "context": "Medieval churches often painted this scene over the west door, facing the sunset, so the last thing people saw on leaving was the last day of all. Both ends of the card say the same word: judgment comes either way up."
    }
   },
   {
@@ -485,7 +485,7 @@
     ],
     "upright": "Something has a limit, and recognizing it can change your priorities. This is a prompt to reflect on endings, not a prediction of death.",
     "reversed": "Let an empty space exist without rushing to replace what has ended.",
-    "context": "Etteilla explicitly names mortality, unlike the often-unnamed Death trump in older Marseille patterns. A draped skeleton gestures without the scythe."
+    "context": "Look, no scythe. This skeleton seems to dance, and Europe had a long tradition of it: in the Danse Macabre, Death led pope, king and plowman away in a single line, whatever their rank."
    }
   },
   {
@@ -512,7 +512,7 @@
     ],
     "upright": "Pay attention when words and behavior don't match. Check the evidence before deciding what the mismatch means.",
     "reversed": "Ask whether a display of virtue is covering up a lack of accountability.",
-    "context": "The Hermit becomes a friar and a warning against betrayal and false piety. A robed friar stands near a church."
+    "context": "The Capuchins were barefoot, bearded friars named for their pointed hood, and they gave their name to a monkey and to cappuccino. The old tarot’s wise hermit turns suspect here, a man whose robe may be a costume."
    }
   },
   {
@@ -539,7 +539,7 @@
     ],
     "upright": "When a structure fails, decide what actually needs rebuilding. You don't have to face hardship alone.",
     "reversed": "Identify which restrictions are real and which can be negotiated.",
-    "context": "Etteilla calls the Tower a struck temple; the later cards connect hardship with imprisonment. Flames and lightning overtake buildings."
+    "context": "Before Benjamin Franklin’s lightning rod, the tallest building in town was the likeliest to burn, and that was usually the church. Bell ringers sometimes died trying to drive storms off with noise. High places take the first blow."
    }
   },
   {
@@ -566,7 +566,7 @@
     ],
     "upright": "Circumstances can turn in unexpected ways. Use an opening when it serves your intentions rather than chasing every lucky break.",
     "reversed": "Ask what deserves to grow and what would simply become more demanding.",
-    "context": "The older Wheel of Fortune survives, with the explicitly positive reversal of increase in later Etteilla printings. A blindfolded figure stands on a wheel."
+    "context": "The Romans called her Fortuna and pictured her on a rolling ball or wheel. Her blindfold says her gifts are not rewards. Etteilla was an optimist about her: turn the card and it reads Augmentation, increase."
    }
   },
   {
@@ -593,7 +593,7 @@
     ],
     "upright": "A difference of direction needs addressing. You can stand your ground without making everybody else surrender.",
     "reversed": "Notice whether pride is turning a disagreement into a power contest.",
-    "context": "The Chariot is recast as a warning about conflict; its historical racialized title reflects European stereotypes, not a reading about ethnicity. An elaborately dressed ruler sits on horseback."
+    "context": "The victorious chariot of tarot becomes a tyrant’s ride. Its French title, “African despot,” is a European stereotype of its day and has no place in the reading. What remains useful is the warning about power that listens to nobody."
    }
   },
   {
@@ -620,7 +620,7 @@
     ],
     "upright": "Look to someone with grounded experience, or become that person yourself. Value consistent action over an impressive speech.",
     "reversed": "A firm boundary can be kind, but check whether firmness has turned into unnecessary harshness.",
-    "context": "The historical country gentleman is a social type rather than a prediction about gender or residence. The standing king carries an ornamental staff."
+    "context": "Etteilla gave the suit of batons to country people, since a staff was the farmer’s and shepherd’s tool. Its king is a landowner: good, says the reverse of the card, and strict."
    }
   },
   {
@@ -647,7 +647,7 @@
     ],
     "upright": "Offer care that actually helps. A grounded person may know what needs doing without creating a whole production around it.",
     "reversed": "Trust kind actions more than flattering promises.",
-    "context": "The country woman and good woman labels reflect eighteenth-century social categories; they need not determine anyone's gender. The standing queen holds an ornate staff."
+    "context": "The lady of a country house ran a small economy of dairy, linen, poultry, accounts and medicines for the neighbors. When the card calls her a good woman, it means one whose door people knew to knock on."
    }
   },
   {
@@ -674,7 +674,7 @@
     ],
     "upright": "Something is ready to move on. Choose a direction before momentum chooses one for you.",
     "reversed": "Address a separation honestly rather than forcing everyone to travel together.",
-    "context": "The mounted court card represents departure and disunion in the Etteilla tradition. An ornate staff accompanies a mounted figure."
+    "context": "Saying goodbye once took planning. Before railways a traveler might make a will before a long journey, and letters were the only proof of arrival. So the rider is Departure one way up and separation the other."
    }
   },
   {
@@ -701,7 +701,7 @@
     ],
     "upright": "Someone unfamiliar may have something useful to offer. Stay curious without handing over your trust immediately.",
     "reversed": "Listen for new information and decide what deserves a response.",
-    "context": "Etteilla's valet is a stranger or bearer of news, not the modern Page's youthful fire archetype. A standing valet holds a decorated staff."
+    "context": "Bon étranger, says the card: a good stranger. In Greek stories Zeus himself protected travelers, and any beggar at the door might be a god in disguise. This one has news."
    }
   },
   {
@@ -728,7 +728,7 @@
     ],
     "upright": "Check whether an agreement has actually been honored. Protect your interests without inventing a villain.",
     "reversed": "Work out what's blocking progress and whether another route makes sense.",
-    "context": "The ten of batons signifies treachery, not the burden familiar from RWS. Ten decorative staffs fill the central panel."
+    "context": "Ten is a crowd, and in a crowd a betrayer can hide. France remembered such things: the word trahison carried a charge few others could match, and a rumor of it could empty a room."
    }
   },
   {
@@ -755,7 +755,7 @@
     ],
     "upright": "The timetable may need room to breathe. Decide which parts you can advance while waiting.",
     "reversed": "When interruptions pile up, adjust the route rather than blaming yourself for the delay.",
-    "context": "Delay and impediments distinguish this nine from the later wounded-guard scene. Nine ornate staffs are arranged in two rows."
+    "context": "The word at the foot is traverses, things lying across your path. It became the French for the crossbeams under a railway track, so the same word names what blocks a road and what holds it up."
    }
   },
   {
@@ -782,7 +782,7 @@
     ],
     "upright": "Make room for a change of scene. A little time outside the routine may shift your perspective.",
     "reversed": "Attend to disagreements within your circle before planning another shared adventure.",
-    "context": "Etteilla's countryside outing contrasts with the modern association of eight wands with rapid movement. Eight ornate staffs appear in two rows."
+    "context": "By the 1860s Sunday trains carried Parisians to the riverbanks to eat, row and dance, and the painters followed. This card is that outing, a partie de campagne. The quarrel at its other end is the ride home."
    }
   },
   {
@@ -809,7 +809,7 @@
     ],
     "upright": "Talk things through before committing. What could you agree on without giving up what matters?",
     "reversed": "Notice when collecting more opinions is keeping you from deciding.",
-    "context": "The seven of batons concerns talks and indecision rather than the later defensive stance. Seven ornate staffs fill two unequal rows."
+    "context": "Pourparlers comes from an old verb meaning to talk something through. French diplomats and shopkeepers used it alike for the stage when everything is discussed and nothing is signed. The card ends in indecision, as such talks often do."
    }
   },
   {
@@ -836,7 +836,7 @@
     ],
     "upright": "Recognize the work that makes daily life possible. Ask for help when you need it and value the people offering it.",
     "reversed": "Decide how long you're willing to wait before following up.",
-    "context": "The servant label reflects historic household labor; the reversal concerns waiting. Six ornamented staffs form two rows."
+    "context": "Domestique comes from domus, the Latin for house, and it once covered everyone who served in one, from stable boy to steward. Reversed, the card says waiting, which was a good part of the work."
    }
   },
   {
@@ -863,7 +863,7 @@
     ],
     "upright": "Consider what an opportunity is actually worth. Your time and energy count as resources too.",
     "reversed": "Get the terms straight before a disagreement becomes more costly than the issue.",
-    "context": "The five of batons is linked to gold and disputes in Etteilla, not sparring figures. Five ornate staffs alternate direction."
+    "context": "Gold and lawsuits share this card, and French readers would have smiled. Balzac filled novels with families ruined by the fight over a fortune. The reversal, procès, means a trial."
    }
   },
   {
@@ -890,7 +890,7 @@
     ],
     "upright": "Spend time with people who share something meaningful with you. Community doesn't require everyone to be identical.",
     "reversed": "Look for forms of prosperity that can be shared and sustained.",
-    "context": "Society and prosperity make the four a social card in the French tradition. Four decorated staffs alternate direction."
+    "context": "In French a société is a company of friends and also a company in business. Clubs, choirs and mutual aid societies flourished in the 1800s, and workers paid in weekly coins so none would face sickness alone."
    }
   },
   {
@@ -917,7 +917,7 @@
     ],
     "upright": "An undertaking needs your participation, not just your enthusiasm. Choose a first useful step.",
     "reversed": "Notice which difficulties are finally ending and make room to move forward.",
-    "context": "Etteilla's three of batons names a project or enterprise; reversal anticipates the end of troubles. Three ornate staffs alternate orientation."
+    "context": "To undertake something is to take it in hand, exactly what entreprendre says in French, and from it comes entrepreneur. The reverse offers comfort to anyone in the middle of it: troubles nearing their end."
    }
   },
   {
@@ -944,7 +944,7 @@
     ],
     "upright": "Disappointment deserves some attention. Let yourself feel it before deciding what to do next.",
     "reversed": "Stay open to a surprise without demanding that it fix everything.",
-    "context": "The two of batons is paired with sadness and surprise, quite different from the modern planning card. Two upright ornate staffs replace the crossed landscape."
+    "context": "Chagrin names a sorrow and also a rough leather, the skin of a donkey or a shark. Balzac played on both in a novel about a magic hide that grants wishes and shrinks with every one. Turned, the card says surprise."
    }
   },
   {
@@ -971,7 +971,7 @@
     ],
     "upright": "Something may have lost momentum. Separate a temporary setback from a verdict about your abilities.",
     "reversed": "A beginning can follow a fall. Choose what deserves fresh energy.",
-    "context": "The ace reverses from fall to birth in Etteilla's distinctive system. One decorated staff stands amid scrollwork."
+    "context": "Fall on one end, birth on the other. Gardeners would understand it: a branch cut in winter and set in the ground may root by spring. In this order the hard word comes first and the living one waits below."
    }
   },
   {
@@ -998,7 +998,7 @@
     ],
     "upright": "Look for someone whose support is steady rather than theatrical. You can also embody that steadiness.",
     "reversed": "Ask how someone's position affects your choices and what they do with their influence.",
-    "context": "The old fair-haired man label is a convention of French fortune-telling, not a requirement for appearance. A standing king holds a chalice and scepter."
+    "context": "Blond meant a suit before it meant a person. Card readers gave hearts and cups to fair people so a client could recognize somebody in the spread. He is also a man in office, someone whose signature matters."
    }
   },
   {
@@ -1025,7 +1025,7 @@
     ],
     "upright": "Notice who brings warmth and care into your life. Offer that kindness to yourself as well.",
     "reversed": "Consider how social connections affect your choices without reducing anyone to a partner's status.",
-    "context": "The original fair-haired woman and wife of an officeholder labels reflect period social conventions. A standing queen lifts a chalice."
+    "context": "Queens on cards were matchmaking material. A fair-haired woman in the spread sent the listener searching through friends and rivals, and the reader watched her face. Reversed, she is well placed in society."
    }
   },
   {
@@ -1052,7 +1052,7 @@
     ],
     "upright": "Something or someone is coming into your awareness. Meet it with curiosity and decide what to welcome.",
     "reversed": "Check whether an approaching offer is as sincere as it seems.",
-    "context": "Etteilla pairs the mounted cup-bearer with arrival and roguery. A rider raises a chalice."
+    "context": "A guest arrives with a cup raised, and the word on the other end is friponnerie, roguery. Molière’s stage was full of such charming fripons, servants who cheated everyone and had the audience on their side."
    }
   },
   {
@@ -1079,7 +1079,7 @@
     ],
     "upright": "Meet a new connection with curiosity. You don't need to decide its significance before getting to know it.",
     "reversed": "Notice what you're drawn toward and decide whether that pull serves you.",
-    "context": "The fair-haired youth is a traditional person-card, while its reversal concerns an inclination. A standing valet carries a cup."
+    "context": "Penchant, on the reverse, literally means a leaning, like a tree on a slope. English borrowed it for a liking you cannot quite justify. A young man leaning toward somebody is the start of many stories."
    }
   },
   {
@@ -1106,7 +1106,7 @@
     ],
     "upright": "Look beyond your immediate circle and notice what your community has to offer. Choose where you want to participate.",
     "reversed": "Give frustration a constructive outlet before carrying it into every interaction.",
-    "context": "Etteilla's ten cups names the city, rather than the family scene of RWS. Ten ornate chalices fill a decorative panel."
+    "context": "Paris was being torn up as this deck went on sale: Baron Haussmann was driving broad boulevards through its medieval streets. The city card has courroux, wrath, on its reverse. Many Parisians would have agreed."
    }
   },
   {
@@ -1133,7 +1133,7 @@
     ],
     "upright": "Recognize a win without rushing to the next challenge. What made this success meaningful to you?",
     "reversed": "Be honest about what you actually want, not just what looks like success.",
-    "context": "Victory and sincerity are the later printed Etteilla keywords. Nine chalices form a three-by-three grid."
+    "context": "Nike, the Greek spirit of victory, was sometimes shown without wings so she could never fly away from Athens. Etteilla’s other word is sincerity. Winning honestly is the only kind that stays."
    }
   },
   {
@@ -1160,7 +1160,7 @@
     ],
     "upright": "Notice a fresh presence or possibility without rushing to label it. Let your curiosity develop naturally.",
     "reversed": "Enjoy what satisfies you instead of assuming the next thing will be better.",
-    "context": "The fair-haired girl designation reflects a historical person-reading convention, with satisfaction reversed. Eight ornate chalices appear in staggered rows."
+    "context": "In a fortune-teller’s parlor this card meant a girl the client knew, a daughter, a sister, a friend. French called unmarried women filles at almost any age. The satisfaction promised on the reverse is hers too."
    }
   },
   {
@@ -1187,7 +1187,7 @@
     ],
     "upright": "Give a thought enough time to become clear. Decide whether it's an idea worth pursuing or just passing mental weather.",
     "reversed": "Turn a worthwhile idea into a plan with a real next step.",
-    "context": "Etteilla reads seven cups as thought and projects, not the later vision of tempting choices. Seven ornate cups fill a central panel."
+    "context": "“I think, therefore I am,” wrote Descartes, and he wrote it first in French so ordinary readers could follow. Etteilla joins thought to projets, plans. A thought becomes real when it is thrown forward, which is what project means."
    }
   },
   {
@@ -1214,7 +1214,7 @@
     ],
     "upright": "What has your past taught you that could actually be useful now? You can remember something without recreating it.",
     "reversed": "Consider the future as a possibility you help shape, not a fixed outcome.",
-    "context": "The traditional upright/reversed pairing is literally past and future. Six chalices form three pairs."
+    "context": "Turn this card and the past becomes the future. The Romans had a god for that hinge: Janus, whose two faces look back and ahead, and whose name still opens the year in January."
    }
   },
   {
@@ -1241,7 +1241,7 @@
     ],
     "upright": "Consider what you've inherited, whether resources, habits or stories. Keep what serves you and question what doesn't.",
     "reversed": "Family bonds may deserve attention; you get to decide how to honor them.",
-    "context": "Etteilla links five cups with inheritance and kinship instead of the modern spilled-cups imagery. Five golden chalices surround a central cup."
+    "context": "What you inherit is seldom only money. The reverse of this card is parents, which in French means relatives of every degree, and a notary reading a will had to gather them all into one room."
    }
   },
   {
@@ -1268,7 +1268,7 @@
     ],
     "upright": "Notice whether you're bored because you need rest or because your routine needs a little change. Either answer is useful.",
     "reversed": "Make room for meeting unfamiliar people or ideas.",
-    "context": "Boredom and new acquaintances are paired in the Etteilla tradition. Four ornate chalices fill a square arrangement."
+    "context": "The poet Baudelaire opened The Flowers of Evil, his 1857 book, by naming the worst of all monsters: Ennui, the boredom that would swallow the world in a yawn. The card’s remedy is simple. Meet somebody new."
    }
   },
   {
@@ -1295,7 +1295,7 @@
     ],
     "upright": "Something is working. Take stock of what helped you get here and decide how to build on it.",
     "reversed": "Finish the practical business still open instead of letting a success become unfinished work.",
-    "context": "The three cups names successful outcomes and the dispatch of affairs in Etteilla. Three ornate chalices form a triangle."
+    "context": "The reverse here is expédition d’affaires, getting business dispatched. In a French office an expédition was the official copy of a deed, the version that finally left the building. Success is a thing completed and sent."
    }
   },
   {
@@ -1322,7 +1322,7 @@
     ],
     "upright": "Let affection be something you participate in, not something you wait to receive. What kind of connection feels mutual?",
     "reversed": "Notice your desire without assuming the other person shares it.",
-    "context": "Love and desire are Etteilla's two cup keywords; the early design already uses a paired-serpent emblem. Two chalices stand alone in the decorative panel."
+    "context": "Plato’s guests in the Symposium drink to love and take turns explaining it. One says each of us is half of a whole, looking for the other half. Two cups on one card make the same argument."
    }
   },
   {
@@ -1349,7 +1349,7 @@
     ],
     "upright": "Make space for nourishment and companionship. A shared meal or a conversation may be just what you need.",
     "reversed": "Change how you tend to your needs if the old routine no longer feels supportive.",
-    "context": "The ace of cups refers to the table in Etteilla, rooted in everyday life rather than the later spiritual chalice. One ornate chalice stands in a field of scrollwork."
+    "context": "The ace of cups is a table laid for guests. Brillat-Savarin, the French judge who made eating a philosophy, wrote in 1825: tell me what you eat and I will tell you what you are. The reverse is change."
    }
   },
   {
@@ -1376,7 +1376,7 @@
     ],
     "upright": "Seek informed advice when a decision has serious consequences. You still get to ask questions and weigh the options.",
     "reversed": "Pay attention when authority is used to intimidate rather than inform.",
-    "context": "The historical man of the robe denotes a legal or official profession, not gender as destiny. An armored standing king holds a sword."
+    "context": "“Man of the robe” was a real rank in old France. Judges and high officials gained nobility through office, and the older warrior families looked down on them for it. Here the artist has put the robe’s king in full armor."
    }
   },
   {
@@ -1403,7 +1403,7 @@
     ],
     "upright": "Recognize how a significant absence can change your relationship with yourself. Make room for independence and support alike.",
     "reversed": "Protect yourself without letting old hurt decide how you treat everyone else.",
-    "context": "Etteilla assigns widowhood to this queen; its harsh reversal reflects historical gender stereotypes, not an inevitable character judgment. A standing queen holds her sword upright."
+    "context": "Widows of the time wore black for a year or more, with rules for when gray and lilac might return. Behind the veil stood someone newly in charge of her own affairs, and the spiteful reverse shows how that could be resented."
    }
   },
   {
@@ -1430,7 +1430,7 @@
     ],
     "upright": "Approach the task with preparation and discipline. Being decisive doesn't require ignoring other perspectives.",
     "reversed": "Admit what you don't know before acting on incomplete information.",
-    "context": "The knight signifies a military person in the older occupational reading system. A mounted figure holds a sword upright."
+    "context": "Knights began as men who could afford a horse. By the 1860s cavalry was still the glamorous part of an army, just as rifles were making the charge a kind of suicide. Ignorance, says the other end."
    }
   },
   {
@@ -1457,7 +1457,7 @@
     ],
     "upright": "Pay attention to what is happening around you without assuming every detail is suspicious. Check facts before acting.",
     "reversed": "Slow down before revealing information or making a hasty choice.",
-    "context": "Etteilla's valet is a spy or observer; its reversal warns of lack of foresight. A standing valet rests a sword upright."
+    "context": "Every fortune-telling pack kept a place for the spy. In a city of thin walls, concierges knew who came home late. The reverse, imprévoyance, scolds the person who never thought of being seen."
    }
   },
   {
@@ -1484,7 +1484,7 @@
     ],
     "upright": "Let yourself acknowledge what hurts. Tears aren't evidence that you've failed at handling a situation.",
     "reversed": "Look for a helpful opening without pretending hardship was necessary or deserved.",
-    "context": "The ten swords pairs tears with advantage, not the later image of a defeated body. Ten swords fill two rows."
+    "context": "Weeping has had its defenders. Saint Ignatius of Loyola, founder of the Jesuits, prayed for the gift of tears and noted in his diary the days they came. Etteilla would have understood: he sets advantage on the reverse of this card."
    }
   },
   {
@@ -1511,7 +1511,7 @@
     ],
     "upright": "Ask whether a spiritual or ethical tradition offers a perspective that feels useful. You decide what resonates.",
     "reversed": "Reasonable doubt can protect your energy; seek evidence before accepting a claim.",
-    "context": "The ecclesiastical label identifies clergy in historical French cartomancy. Nine swords form two rows."
+    "context": "The country priest kept the registers, taught letters and heard everyone’s secrets, which gave him more influence than his plain house suggested. Juste défiance, a well-founded distrust, balances the card at its foot."
    }
   },
   {
@@ -1538,7 +1538,7 @@
     ],
     "upright": "Separate criticism that helps you grow from criticism that merely hurts. Keep what is useful.",
     "reversed": "An unexpected event may change the conversation; respond to what happened rather than your first assumption.",
-    "context": "The later cards print criticism and incident rather than depicting imprisonment. Eight swords form a regular panel."
+    "context": "Criticism comes from the Greek for sifting and judging. Nineteenth-century Paris made it a profession, and a newspaper notice on Monday could empty a theater by Tuesday. The reverse calls it what it often is, an incident."
    }
   },
   {
@@ -1565,7 +1565,7 @@
     ],
     "upright": "Give hope a practical place in your plans. Optimism can support action without guaranteeing an outcome.",
     "reversed": "Consider sound advice, then choose the parts that fit your situation.",
-    "context": "Etteilla's seven swords means hope and wise counsel, not theft. Seven swords are arranged in two rows."
+    "context": "Hope was the one thing left in Pandora’s jar after all the troubles flew out. The Greeks never quite agreed whether that was a mercy or a last trick. Etteilla sides with mercy and adds wise counsel."
    }
   },
   {
@@ -1592,7 +1592,7 @@
     ],
     "upright": "Choose a direction and take a practical step. The road matters as much as the destination.",
     "reversed": "Say clearly what you intend rather than expecting others to read your mind.",
-    "context": "The legacy road and declaration pair offers a notably direct travel interpretation. Six swords form two even rows."
+    "context": "Napoleon planted plane trees along French roads, people say, to shade his marching armies; the custom is in fact older. Route also gave English the word routine, a road so often walked you no longer notice it."
    }
   },
   {
@@ -1619,7 +1619,7 @@
     ],
     "upright": "Acknowledge what you've lost without making that loss your whole identity. Decide what support would help.",
     "reversed": "Give grief space and time without requiring yourself to meet somebody else's timetable.",
-    "context": "Loss and mourning were explicit divinatory topics in the older system. Five swords alternate direction."
+    "context": "Mourning clothes were a business. Paris had whole shops devoted to black cloth, crape and jet, open to families who suddenly needed everything by morning. Loss has always had practical work attached, and sometimes the work is what helps."
    }
   },
   {
@@ -1646,7 +1646,7 @@
     ],
     "upright": "Time alone can help you hear your own thoughts. Choose solitude that nourishes you rather than isolation that drains you.",
     "reversed": "Conserve time, effort or resources where doing so will make life easier.",
-    "context": "Solitude and economy are distinct Etteilla labels, rather than a scene of a resting knight. Four swords alternate direction."
+    "context": "The early Christian hermits of Egypt were called monks from monos, the Greek for alone. They lived on very little, and people crossed the desert to ask them things. Solitude and economy are old companions."
    }
   },
   {
@@ -1673,7 +1673,7 @@
     ],
     "upright": "A little distance may help you see what closeness has obscured. Decide which connections you still want to maintain.",
     "reversed": "If you feel lost, pause and choose a new reference point.",
-    "context": "Etteilla names distance rather than the pierced heart made famous by RWS. Three swords alternate direction."
+    "context": "Distance in French is éloignement, a making-far. The reverse, égarement, means losing the path, or your head. Between them lies a familiar story: someone steps back for a while, then forgets the way home."
    }
   },
   {
@@ -1700,7 +1700,7 @@
     ],
     "upright": "Value friendship built on mutual respect. Ask what you can do to sustain a connection you cherish.",
     "reversed": "Check a story before accepting it, especially where trust is involved.",
-    "context": "Friendship and falseness are the printed Etteilla pair, unlike modern indecision readings. Two parallel swords flank a small emblem."
+    "context": "Montaigne, the great French essayist, tried to explain why he loved his friend La Boétie and gave up beautifully: “Because it was he, because it was I.” The reverse warns of the counterfeit kind."
    }
   },
   {
@@ -1727,7 +1727,7 @@
     ],
     "upright": "Notice where intensity is affecting your judgment. Choose how far you're willing to go before crossing your own limits.",
     "reversed": "Something may be developing; give it time and care. A card cannot determine pregnancy.",
-    "context": "The reversal literally refers to pregnancy, an old fortune-telling convention that need not be read as a medical claim. A single sword stands against delicate ornament."
+    "context": "This ace says extreme on one end and pregnancy on the other. It belongs to an old fortune-teller’s vocabulary, in which clients asked about babies more than about destiny. Today, take it as something new, intensely on its way."
    }
   },
   {
@@ -1754,7 +1754,7 @@
     ],
     "upright": "Consider how resources are managed and who benefits. Lead with practical integrity instead of assuming wealth equals wisdom.",
     "reversed": "Notice where appetites or habits are undermining your values.",
-    "context": "The dark-haired man label is a traditional person-category, not a statement about appearance or character. A standing ruler displays a portrait coin."
+    "context": "The dark-haired king holds his own kind of portrait: a face on a coin. Rulers had been putting themselves on money since the successors of Alexander the Great, so that power passed from hand to hand in every market."
    }
   },
   {
@@ -1781,7 +1781,7 @@
     ],
     "upright": "Pay attention to the practical care that keeps you steady. You deserve resources and support too.",
     "reversed": "Consider what feels precarious and take a realistic step toward stability.",
-    "context": "The dark-haired woman label is a historical convention, while the reversal points toward uncertain trouble. A standing queen displays a portrait coin."
+    "context": "Mal certain, reads the reverse, trouble that is sure. Dark-haired queens drew the stormier fortunes in European cards and stories, for no better reason than fashion. Her steady hold on the coin says more about her."
    }
   },
   {
@@ -1808,7 +1808,7 @@
     ],
     "upright": "Ask what will actually help rather than what will simply keep you busy. Put your skills to work where they're needed.",
     "reversed": "If you're stuck, choose one small useful action rather than waiting for ideal conditions.",
-    "context": "The mounted coin-bearer signifies usefulness and inaction in Etteilla. A mounted figure displays a portrait coin."
+    "context": "Usefulness was a cause in the 1800s. Reformers believed knowledge should help people, and Paris filled with evening courses for workers. Inaction, the word on the other end, is a horse standing still."
    }
   },
   {
@@ -1835,7 +1835,7 @@
     ],
     "upright": "Practice making thoughtful use of what you have. Small opportunities can teach you a lot.",
     "reversed": "Notice where generosity or spending has exceeded what you intended to give.",
-    "context": "The dark-haired youth is another period person-card; reversed prodigality concerns spending, not identity. A standing valet displays a large portrait coin."
+    "context": "The Prodigal Son of the Gospel spent his inheritance and came home hungry, and his father ran out to meet him. Prodigality is this young man’s reverse. The story holds the door open for him."
    }
   },
   {
@@ -1862,7 +1862,7 @@
     ],
     "upright": "Consider what makes a home feel steady and welcoming. Invest your attention in the foundations you actually value.",
     "reversed": "Distinguish a calculated risk from a roll of the dice before committing resources.",
-    "context": "Home and games of chance are the later Etteilla keywords, linking the suit to everyday material life. Ten portrait coins fill the decorative field."
+    "context": "The house stands on one end, games of chance on the other. Paris had closed its legal gaming houses at the end of 1837, so the card tables moved into private homes, and some homes were lost at them."
    }
   },
   {
@@ -1889,7 +1889,7 @@
     ],
     "upright": "Look at the result of an action and what it teaches you. You can adjust your next step based on what happened.",
     "reversed": "Check the terms and evidence before trusting an appealing outcome.",
-    "context": "Etteilla pairs effect with deceit rather than the modern independent pleasure garden. Nine portrait coins form a grid."
+    "context": "Effet can be a result, an impression made on others, or a bill promising to pay. Duperie, the reverse, comes from dupe, which may go back to huppe, the hoopoe, a showy bird thought to be foolish."
    }
   },
   {
@@ -1916,7 +1916,7 @@
     ],
     "upright": "A new person or practical possibility deserves a thoughtful look. Let character matter more than appearances.",
     "reversed": "Question an arrangement that demands too much in return.",
-    "context": "The original dark-haired girl label is a period person-card, and usury is its explicitly financial reversal. Eight portrait coins frame an empty center area."
+    "context": "Usury on the reverse of a young girl’s card sounds odd until you remember the pawnshop. In Paris the public one was nicknamed ma tante, “my aunt,” the relative who would always lend you something for your watch."
    }
   },
   {
@@ -1943,7 +1943,7 @@
     ],
     "upright": "Look honestly at the resources available to you. Decide what is worth your time without equating your worth with money.",
     "reversed": "Give financial worries a concrete next step instead of letting them occupy every thought.",
-    "context": "The seven coins means money itself rather than the later harvest scene. Seven portrait coins fill two rows and a center."
+    "context": "The French for money is argent, silver. It was the metal in which most people were paid, while gold belonged to other lives. The reverse is inquiétude, unrest, the state of a person with too little of it or too much."
    }
   },
   {
@@ -1970,7 +1970,7 @@
     ],
     "upright": "Come back to what's happening now. Notice the practical choice you can make today.",
     "reversed": "Give your ambition a purpose and check whose expectations are driving it.",
-    "context": "The six coins names the present, paired with ambition rather than the later charity scene. Six portrait coins form three pairs."
+    "context": "Le présent is both “now” and “a gift,” the same happy accident as in English. Etteilla uses the first sense here and saves the second for the four of coins. Reversed, ambition is already looking past today."
    }
   },
   {
@@ -1997,7 +1997,7 @@
     ],
     "upright": "Consider what you value in a romantic or affectionate connection. Make room for reciprocity rather than proving your devotion.",
     "reversed": "If a relationship feels disordered, ask what boundaries or agreements might restore clarity.",
-    "context": "Etteilla links five coins to a lover and disorder, not the later poverty scene. Five portrait coins form a quincunx."
+    "context": "Balzac, Dumas and the opera taught Paris that a lover is a complication. The reverse of this card says manque d’ordre, lack of order. Coins roll where the heart does."
    }
   },
   {
@@ -2024,7 +2024,7 @@
     ],
     "upright": "A gift can be an invitation to connection without creating a debt. Decide what you're comfortable giving or receiving.",
     "reversed": "Consider where an ending or a firm boundary would protect your resources.",
-    "context": "The four coins names a present and enclosure, distinctive older meanings. Four portrait coins form a square."
+    "context": "Un présent is a gift in the hand. The reverse, clôture, is an enclosure: a fence, a closed account, or the part of a convent no visitor may enter. Generosity and walls make sense of one another."
    }
   },
   {
@@ -2051,7 +2051,7 @@
     ],
     "upright": "Act in a way that reflects the qualities you respect. Status need not define your worth.",
     "reversed": "Give a new responsibility or vulnerable beginning the care it needs.",
-    "context": "The noble and child labels reflect a period interest in status and household relationships. Three portrait coins form a triangle."
+    "context": "Noble began as a Latin word for well known. By this deck’s time France had abolished its nobility twice and restored it twice, so new titles stood beside ancient ones. The child on the reverse starts with no title at all."
    }
   },
   {
@@ -2078,7 +2078,7 @@
     ],
     "upright": "When something gets complicated, name the actual difficulty rather than trying to hide it. What's one piece you can untangle?",
     "reversed": "A message or written agreement may help clarify what's going on.",
-    "context": "The two coins is paired with embarrassment and a letter, rather than the later juggling scene. Two portrait coins stand one above the other."
+    "context": "The seventeenth-century poet Boileau wrote a famous satire on the embarras de Paris, by which he meant traffic: carts, dogs, a funeral, a stuck coach. Embarrassment is a blockage. The letter on the reverse gets through."
    }
   },
   {
@@ -2105,7 +2105,7 @@
     ],
     "upright": "Recognize what is already enough. Contentment doesn't prevent you from wanting to build something new.",
     "reversed": "Give your resources a purpose that reflects what matters to you.",
-    "context": "Perfect contentment and a purse of money are the historic ace of coins keywords. One large figure-bearing coin fills the ornate field."
+    "context": "Perfect contentment, a purse of money at the other end. Solon, the wise man of Athens, told the fabulously rich King Croesus to call nobody happy until the end. Croesus thought him a fool, then lost his kingdom."
    }
   },
   {
@@ -2132,7 +2132,7 @@
     ],
     "upright": "Experimentation can be freeing when you recognize the risks. Decide what adventure is worth the leap.",
     "reversed": "Pause and ask whether curiosity has turned into carelessness. You're allowed to change direction.",
-    "context": "Etteilla places the Fool at 78 and reads folly in both orientations, not as a numbered first step. A brightly dressed jester shields the face."
+    "context": "Fool or alchemist? The card offers both names. An alchemist could spend a lifetime and a fortune over a furnace, sure that gold was one step away. Court jesters, meanwhile, were allowed to tell the king the truth."
    }
   }
  ]

@@ -21,8 +21,8 @@
  "about": {
   "byline": "Lambspring · printed 1678",
   "history": [
-   "Lambspring is the name on a small German book of alchemy, told as fifteen pictures with verses. Alchemists sought the philosophers’ stone, and many also read their work as a change in the person doing it.",
-   "The pictures move from two fish to a throne and a family reunited. When used for divination, ask which two things in your question want to become one."
+   "Lambspring is the name attached to a German alchemical poem about a noble old philosopher and his secret. It was printed in 1599 without pictures; the 1625 edition gave it fifteen engravings, and these pages come from the Musaeum Hermeticum of 1678. Alchemists sought the philosophers’ stone, and many read the work as a change in the person doing it.",
+   "The pictures start with two fish in one sea and end with a father, a son and a winged guide on one throne. When used for divination, ask which two things in your question want to become one."
   ]
  },
  "cards": [
@@ -62,7 +62,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_12).jpg",
    "meaning": {
-    "context": "A knight fights a dragon in the forest. The page calls the stage putrefaction, the breaking down that alchemists said must come first.",
+    "context": "A knight attacks a black dragon in the forest. Cut off its head, says the poem, and the black turns white. The page names the stage putrefactio, rotting, which alchemists said must come first.",
     "keywordsUp": [
      "facing decay",
      "courage"
@@ -86,7 +86,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_35).jpg",
    "meaning": {
-    "context": "Stag and unicorn meet in one wood, standing for soul and spirit. The wise man, says the text, keeps them in the body.",
+    "context": "Stag and unicorn meet in one wood. The forest is the body, says the text, the unicorn is spirit and the stag is soul. Whoever can lead both out together deserves the name of master.",
     "keywordsUp": [
      "soul and spirit",
      "meeting"
@@ -110,7 +110,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_44).jpg",
    "meaning": {
-    "context": "A lion and lioness walk together, a rare thing to see. They stand for spirit and soul joined and returned to the body.",
+    "context": "A lion and lioness walk side by side, strong and hard to catch. The wise man must snare them, bind them and bring them back to the wood: spirit and soul returned to the body.",
     "keywordsUp": [
      "partnership",
      "strength"
@@ -134,7 +134,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_62).jpg",
    "meaning": {
-    "context": "Two beasts from the same house turn savage and then become one. Their poison and their cure come from each other.",
+    "context": "A wolf from the east and a dog from the west meet and bite in rage. They kill each other and rise again as one, and their poison turns into the medicine.",
     "keywordsUp": [
      "taming",
      "medicine from conflict"
@@ -158,7 +158,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_36).jpg",
    "meaning": {
-    "context": "A dragon swallows its own tail, the ouroboros. It is among the oldest signs of a cycle that feeds itself.",
+    "context": "A dragon swallows its own tail, the ouroboros. Its poison is so strong, the verse says, that it cures: the greatest medicine lies inside the venom. The same circle appears in Egypt in the tomb of Tutankhamun.",
     "keywordsUp": [
      "cycle",
      "self-renewal"
@@ -182,7 +182,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_29).jpg",
    "meaning": {
-    "context": "Two birds in a nest, one trying to fly while the other holds it. In alchemy this is the volatile and the fixed.",
+    "context": "One bird sits in the nest, another strains to fly, and a snail crawls below. For alchemists, flying meant turning to vapor. The work was to raise it again and again until it chose to stay.",
     "keywordsUp": [
      "balance of flight and home"
     ],
@@ -205,7 +205,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_19).jpg",
    "meaning": {
-    "context": "Two birds tear at each other until both change. The text presents this struggle as a stage of the stone.",
+    "context": "Two noble birds fight until one consumes the other. The poem says they turn into white doves, and from the doves a phoenix is born, the bird that rises from its own ashes.",
     "keywordsUp": [
      "transformation through struggle"
     ],
@@ -228,7 +228,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_51).jpg",
    "meaning": {
-    "context": "A crowned figure sits above all his kingdoms, having gained the power of the stone. Mercury lies under his feet.",
+    "context": "The Lord of the Forests sits high above his city and tells his own story: he began at the bottom and now rules the top. The page quotes a Roman joke that fortune can turn a teacher into a consul, and back again.",
     "keywordsUp": [
      "mastery",
      "order"
@@ -252,7 +252,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_55).jpg",
    "meaning": {
-    "context": "The salamander was believed to live in fire. Here it is pierced and gives up its color, the reddening that ends the Work.",
+    "context": "People believed the salamander could live in flames. Here a man turns one on a long fork over the fire, and it gives up its color and its blood, which the poem calls the most precious medicine on earth.",
     "keywordsUp": [
      "endurance",
      "ripening"
@@ -276,7 +276,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_26).jpg",
    "meaning": {
-    "context": "A father and son, with a guide between them, stand for body, spirit and soul. A journey is about to start.",
+    "context": "An old king, his son in the middle and a winged guide take hands before a journey. They stand for body, soul and spirit, and the father has to let his son go.",
     "keywordsUp": [
      "guidance",
      "trust"
@@ -300,7 +300,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_58).jpg",
    "meaning": {
-    "context": "The guide leads the son up a high mountain to see the sky and sea below. From there he longs for home.",
+    "context": "The guide brings the son to the top of a mountain in India, with the sun and moon both in the sky. He sees all of creation, and what he asks for is to go home to his father.",
     "keywordsUp": [
      "vision",
      "perspective"
@@ -325,7 +325,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_17).jpg",
    "meaning": {
-    "context": "Back at home the father waits and calls for the son. The separation has made him ready to receive what returns.",
+    "context": "The son comes back, and the father is so glad that he opens his mouth and swallows him. It is the strangest hug in alchemy: what was sent away is taken back into the body.",
     "keywordsUp": [
      "yearning",
      "return"
@@ -349,7 +349,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_41).jpg",
    "meaning": {
-    "context": "The father, having taken the son back into himself, sweats in bed. Alchemists read this as long gentle heat that transforms.",
+    "context": "The father lies sweating in a great bed and prays for his son’s return. Rain falls like silver, and he dissolves. Alchemists meant long, gentle heat, the kind that softens without burning.",
     "keywordsUp": [
      "incubation",
      "patience"
@@ -374,7 +374,7 @@
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_30).jpg",
    "meaning": {
-    "context": "Father, son and guide sit as one, never to be parted. It is the last figure: the Work complete.",
+    "context": "Father and son sit enthroned, made new, with the winged guide between them. They will never be parted again, says the verse. Body, soul and spirit are one, and the Work is done.",
     "keywordsUp": [
      "completion",
      "harmony"

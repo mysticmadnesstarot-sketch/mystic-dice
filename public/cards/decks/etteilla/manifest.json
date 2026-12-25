@@ -19,10 +19,10 @@
   "rights": "Original MMTC design, not an archival back"
  },
  "about": {
-  "byline": "Etteilla · Paris",
+  "byline": "Etteilla · Paris · first published 1789",
   "history": [
-   "Jean-Baptiste Alliette (1738 to 1791), who spelled his surname backwards as Etteilla, was a Paris teacher of card reading. In the late 1780s he reshaped the tarot around fortune telling and linked it to ancient Egypt, a story popular at the time.",
-   "His pack stayed in print long after him. Each card has one word at the top and another, upside down, at the bottom. This set has 76 of the 78 cards; the ace of cups and ace of swords are missing. When used for divination, read whichever word comes up on top."
+   "Jean-Baptiste Alliette, once a seed merchant, spelled his surname backwards and became Etteilla, the best-known card reader in Paris. In 1789, months before the Bastille fell, he published the first tarot designed for divination. He believed the cards preserved a lost Egyptian Book of Thoth, an idea fashionable at the time, and he reordered them to begin with the creation of the world.",
+   "Printers kept his pack alive for more than a century. Each card has one word at the top and another, upside down, at the bottom, so the deck almost speaks for itself. This set has 76 of the 78 cards; the ace of cups and ace of swords are missing. When used for divination, begin with whichever word comes up on top."
   ]
  },
  "cards": [
@@ -38,7 +38,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(001_of_166).jpg",
    "meaning": {
-    "context": "A sun breaks through cloud under the sign of Aries. Etteilla set this card apart to stand for a man seeking the reading.",
+    "context": "One card had to be you. Etteilla wrote his own name on this one and set it aside for the man asking the question. Wherever it falls, the cards around it describe his life. The rest of the deck waits for him to arrive.",
     "keywordsUp": [
      "the seeker",
      "clarity"
@@ -62,7 +62,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(003_of_166).jpg",
    "meaning": {
-    "context": "Two children embrace below a red star and a brick furnace, tagged with the element fire. The corner notes count the days of creation.",
+    "context": "The tiny notes in the corners are Etteilla’s calendar of creation: this is the first day, and its element is fire. He believed the tarot was an Egyptian book about how the world began, shuffled out of order over the centuries.",
     "keywordsUp": [
      "understanding",
      "fire"
@@ -87,7 +87,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(005_of_166).jpg",
    "meaning": {
-    "context": "Two towers, a dog and a lion sit under a pale disc, tagged with water. The scene is close kin to the old tarot Moon.",
+    "context": "You may know this scene as the Moon, with its dog and its two towers. Etteilla moved it to the third day of creation, gave it to water and labeled it Propos, which means talk, remarks, what people are saying.",
     "keywordsUp": [
      "talk",
      "proposal"
@@ -111,7 +111,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(007_of_166).jpg",
    "meaning": {
-    "context": "A woman pours two jugs beneath the planets, tagged with air. Older tarots call this figure the Star.",
+    "context": "Older tarots call her the Star. Etteilla’s word is Dépouillement, which the French used for emptying a house, skinning an animal and, today, counting votes. She pours out everything she carries, and the sky above her is full.",
     "keywordsUp": [
      "letting go",
      "air"
@@ -135,7 +135,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(009_of_166).jpg",
    "meaning": {
-    "context": "A woman stands in a serpent ring with an angel, eagle, bull and lion around. The four creatures come from the vision of Ezekiel.",
+    "context": "The snake biting its own tail is the ouroboros, a sign of endless return that really does appear in ancient Egypt, in the tomb of Tutankhamun. Nobody in Etteilla’s Paris knew that yet. The creatures around it come from Ezekiel’s vision in the Bible.",
     "keywordsUp": [
      "journey",
      "completion"
@@ -160,7 +160,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(011_of_166).jpg",
    "meaning": {
-    "context": "A great light and a small one fill the sky. The reversed word is simply its partner, day.",
+    "context": "Light fills a card named Night. Etteilla printed Jour, day, at the opposite end, so turning the card is all it takes for morning to come. In 1789 a city street after dark was lit by a few oil lanterns on ropes.",
     "keywordsUp": [
      "mystery",
      "rest"
@@ -184,7 +184,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(013_of_166).jpg",
    "meaning": {
-    "context": "Birds fly over a sea where creatures lurk. The word below, protection, completes the thought.",
+    "context": "On the fifth day of Genesis the waters swarm and the birds take wing. Etteilla’s words are support and protection. The largest birds here fly above a sea of creatures with teeth, and that distance is the point.",
     "keywordsUp": [
      "backing",
      "help"
@@ -208,7 +208,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(015_of_166).jpg",
    "meaning": {
-    "context": "A woman stands ringed by lines beside a windblown tree. Etteilla gave this card to a woman seeking the reading.",
+    "context": "Etteilla made a second self card, for the woman who asks, and he was wise to: many of his clients were women. The rings around her keep the space clear while she thinks of her question.",
     "keywordsUp": [
      "the seeker",
      "self"
@@ -232,7 +232,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(017_of_166).jpg",
    "meaning": {
-    "context": "A crowned woman holds a sword. The lower word, legiste, means a man of law.",
+    "context": "France in 1789 had hundreds of overlapping local laws; Voltaire joked that a traveler changed laws as often as he changed horses. The jurist named on the reverse was the person paid to know which one applied.",
     "keywordsUp": [
      "fairness",
      "verdict"
@@ -256,7 +256,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(019_of_166).jpg",
    "meaning": {
-    "context": "A winged figure pours from a golden vessel with one foot on a block. The lower word names a priest.",
+    "context": "In Latin, temperare means to mix in the right proportion, like tin into bronze or water into wine. That is why she carries vessels. The priest on her reverse still does it at the altar, adding a drop of water to the wine.",
     "keywordsUp": [
      "balance",
      "measure"
@@ -280,7 +280,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(021_of_166).jpg",
    "meaning": {
-    "context": "A crowned woman rests her hand on a lion. The lower word is sovereign, the one who rules.",
+    "context": "Notice who sits on the throne: strength, with a lion at her knee and le souverain, the sovereign, at her feet when the card turns. In the summer this deck was new, France began arguing over who the sovereign truly was.",
     "keywordsUp": [
      "courage",
      "command"
@@ -304,7 +304,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(023_of_166).jpg",
    "meaning": {
-    "context": "A woman steps over a snake holding a winged staff. Tarots usually lack this fourth virtue, and Etteilla gave it a card.",
+    "context": "“Be wise as serpents,” says the Gospel of Matthew, which is why the snake keeps Prudence company in old art. The reverse of her card is le peuple, the people. She watches her step on behalf of many.",
     "keywordsUp": [
      "foresight",
      "care"
@@ -328,7 +328,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(025_of_166).jpg",
    "meaning": {
-    "context": "A man in a tall cap joins a couple beneath a garland. Both halves of the card say the same thing: join.",
+    "context": "In old France the priest did not marry a couple. By church teaching the two married each other, with their own words, and he stood as witness. The card says it twice, mariage and union.",
     "keywordsUp": [
      "marriage",
      "pact"
@@ -352,7 +352,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(027_of_166).jpg",
    "meaning": {
-    "context": "A winged figure stands on a pillar with two chained below. This is the old Devil card, renamed for what cannot be resisted.",
+    "context": "This is the tarot’s Devil, with his two captives chained to the block. Etteilla renamed him Force Majeure, a power beyond anyone’s control. The change takes away the blame and leaves the honest question of what can be loosened.",
     "keywordsUp": [
      "the unavoidable",
      "power"
@@ -376,7 +376,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(029_of_166).jpg",
    "meaning": {
-    "context": "A man in a tall cap works at an altar with a wand. This card descends from the tarot Magician.",
+    "context": "A magician’s table has become an altar, and his card means illness from either end. In Etteilla’s Paris the most talked-about healer had been Franz Mesmer, who treated the rich with “animal magnetism” until a royal commission examined him in 1784.",
     "keywordsUp": [
      "health",
      "care"
@@ -400,7 +400,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:16_Le_Judement_Dernier_-_H._Pussey_Grand_Etteilla_Tarot_Deck.jpg",
    "meaning": {
-    "context": "An angel sounds a trumpet and people rise. This card comes from a later-colored copy of the pack.",
+    "context": "The dead have heard the trumpet and are getting up. Christians expected this scene in earnest; churchyards buried people facing east so they would rise toward the dawn. This card was colored later than most of the set, and its yellow sky shows it.",
     "keywordsUp": [
      "awakening",
      "decision"
@@ -424,7 +424,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:17_La_Mort-_H._Pussey_Grand_Etteilla_Tarot_Deck.jpg",
    "meaning": {
-    "context": "A skeleton strides with a scythe past ruins. The word below is neant, nothingness.",
+    "context": "Néant, says the foot of the card: nothingness. Paris was emptying its overfull Holy Innocents cemetery in the late 1780s, carting centuries of bones at night to old quarries that became the Catacombs. Death was visibly on the move.",
     "keywordsUp": [
      "ending",
      "change"
@@ -448,7 +448,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(031_of_166).jpg",
    "meaning": {
-    "context": "A robed man lifts a lantern in daylight. Tarots call him the Hermit, and Etteilla read him far more darkly.",
+    "context": "A lantern in broad daylight was the trick of Diogenes, the Greek philosopher who said he was looking for an honest man. In the old tarot this figure is a wise hermit. Etteilla suspected the man holding the lamp, and wrote Traitor.",
     "keywordsUp": [
      "deceit",
      "caution"
@@ -472,7 +472,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(033_of_166).jpg",
    "meaning": {
-    "context": "Lightning strikes a round temple. This is the Tower, and the lower word is prison.",
+    "context": "Prison, says the reverse of this storm-struck building. The Bastille was the most hated prison in France when the deck came out. Within months a crowd had taken it, and people were selling its stones as souvenirs.",
     "keywordsUp": [
      "hardship",
      "collapse"
@@ -496,7 +496,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(035_of_166).jpg",
    "meaning": {
-    "context": "A crowned monkey sits above a turning wheel. The reversed word promises increase.",
+    "context": "A crowned monkey sits where a sphinx or king should be. Monkeys aping their betters were a favorite joke of French painting, a style called singerie. Fortune’s favorites, the card suggests, may look a little like this.",
     "keywordsUp": [
      "luck",
      "turn"
@@ -520,7 +520,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(037_of_166).jpg",
    "meaning": {
-    "context": "A ruler drives two horses that pull apart. Elsewhere this card is the Chariot of victory.",
+    "context": "In Plato’s dialogue the Phaedrus, the soul is a charioteer with two horses, one noble and one wild, and the work of a life is to drive them together. Etteilla stops at the hard moment and calls it Dissension.",
     "keywordsUp": [
      "discord",
      "strain"
@@ -544,7 +544,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(039_of_166).jpg",
    "meaning": {
-    "context": "A king holds a long staff. Reversed he is a good and strict man.",
+    "context": "Batons are the country suit, and this king rules a working estate. Reversed he is good and strict, a phrase French tenants would have understood at once: fair in his dealings, exact about the rent.",
     "keywordsUp": [
      "steady man",
      "honesty"
@@ -568,7 +568,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(041_of_166).jpg",
    "meaning": {
-    "context": "A queen sits with her staff. Reversed she is simply a good woman.",
+    "context": "Women did much of the selling in rural France, carrying eggs, butter and cheese to market and bringing home the coins. The card turns her into a bonne femme, a good woman, a friendly name for somebody’s capable neighbor.",
     "keywordsUp": [
      "capable woman",
      "home"
@@ -592,7 +592,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(043_of_166).jpg",
    "meaning": {
-    "context": "A rider sets off with staff in hand. The other end of the card says separation.",
+    "context": "Fast new royal coaches had cut the ride from Paris to the south by days in the 1770s, and still a journey was a parting. Désunion on the reverse is what the ones left behind felt first.",
     "keywordsUp": [
      "leaving",
      "start"
@@ -616,7 +616,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(045_of_166).jpg",
    "meaning": {
-    "context": "A figure with a staff looks through a doorway. Reversed, news arrives.",
+    "context": "In a village an étranger could simply be a person from two valleys over. He was watched, questioned and usually fed, because he carried the one thing nobody there could make: news.",
     "keywordsUp": [
      "outsider",
      "newness"
@@ -640,7 +640,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(047_of_166).jpg",
    "meaning": {
-    "context": "Ten staves hang above a T built of nails. The reversed word is obstacle.",
+    "context": "Look below the staves. Iron nails spell out a shape, a pattern Etteilla ran through his whole suit of batons. Here they make a T with a ring. The word is treachery, and turned over it is only an obstacle.",
     "keywordsUp": [
      "broken trust"
     ],
@@ -663,7 +663,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(049_of_166).jpg",
    "meaning": {
-    "context": "Nine staves stand above three nails. The card calls the snags traverses, things that cross your path.",
+    "context": "Three nails lie across the panel like bars across a road. The reverse calls them traverses. French also speaks of a chemin de traverse, a shortcut over the fields, for travelers who tire of waiting.",
     "keywordsUp": [
      "slowness"
     ],
@@ -686,7 +686,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(051_of_166).jpg",
    "meaning": {
-    "context": "Eight staves stand over a shape like a window. Reversed it warns of quarrels within the house.",
+    "context": "The philosopher Rousseau had made the countryside fashionable, and Queen Marie Antoinette built herself a pretend village at Versailles with real cows. The card knows what the visitors missed: family quarrels go to the country too.",
     "keywordsUp": [
      "open air",
      "quiet"
@@ -710,7 +710,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(053_of_166).jpg",
    "meaning": {
-    "context": "Seven staves stand above a ladder of nails. Pourparlers are the talks held before a deal.",
+    "context": "Pour parler, in order to talk. In May 1789, weeks after this deck appeared, the king called the Estates General to Versailles, and its members argued for a month about how to count the votes. Indecision is on the reverse.",
     "keywordsUp": [
      "negotiation"
     ],
@@ -733,7 +733,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(055_of_166).jpg",
    "meaning": {
-    "context": "Six staves stand over two nails. In the old sense a domestique was anyone serving in the house.",
+    "context": "Servants were everywhere in Etteilla’s Paris, many of them young people from the provinces saving for a wedding. The card calls them domestiques, people of the house. The reverse is attente, waiting, which they knew from both sides.",
     "keywordsUp": [
      "service",
      "help"
@@ -757,7 +757,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(057_of_166).jpg",
    "meaning": {
-    "context": "Five staves cross above a plus sign of nails. The other end of the card warns of a lawsuit.",
+    "context": "The French once carried their wealth in louis d’or, gold coins bearing the king’s head, and hid them in stoves, mattresses and gardens. Etteilla’s reverse is a lawsuit: gold that is found usually finds a second owner.",
     "keywordsUp": [
      "wealth",
      "value"
@@ -781,7 +781,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(059_of_166).jpg",
    "meaning": {
-    "context": "Four staves stand above a square. A square was an old emblem of something firmly built.",
+    "context": "Four nails close into a square, the plainest building a person can make. In the coffeehouses of Paris, société was being built the same way, four people to a table, talking about everything. The other end promises prosperity.",
     "keywordsUp": [
      "community",
      "company"
@@ -805,7 +805,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(061_of_166).jpg",
    "meaning": {
-    "context": "Three staves stand above a letter A made of nails. Reversed, troubles are nearly over.",
+    "context": "Three nails form a capital A, the letter that starts the alphabet. The word is Entreprises, plans put in motion. Its long reverse is one of the kindest lines in the deck: troubles tending toward their end.",
     "keywordsUp": [
      "venture",
      "enterprise"
@@ -829,7 +829,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(063_of_166).jpg",
    "meaning": {
-    "context": "Two staves cross against a brown hill. Flip it and you get surprise.",
+    "context": "The oldest French sense of chagrin is a mood, a gnawing one. Molière’s Alceste, the misanthrope, wears it like a coat. Etteilla sets surprise on the other side, because a gloomy person never sees good news coming.",
     "keywordsUp": [
      "grief",
      "regret"
@@ -853,7 +853,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(065_of_166).jpg",
    "meaning": {
-    "context": "A hand holds up a single living branch. The reversed word is fall.",
+    "context": "A cut branch puts out leaves in this hand. The Bible tells of Aaron, whose dry staff flowered overnight as a sign that he was chosen. The words run from birth to fall, the whole span of a living thing.",
     "keywordsUp": [
      "beginning",
      "birth"
@@ -877,7 +877,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(067_of_166).jpg",
    "meaning": {
-    "context": "A king sits holding a cup. Reversed he is a man of position.",
+    "context": "Card readers sorted people by hair, fair for one suit and dark for another, so a client could spot somebody she knew. He is also un homme en place, a man with a post, in a country where posts were bought and sold.",
     "keywordsUp": [
      "generous man"
     ],
@@ -900,7 +900,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(069_of_166).jpg",
    "meaning": {
-    "context": "A queen holds a covered cup. Reversed she is a woman of standing.",
+    "context": "Her cup has a lid, as precious cups did when nobles worried about poison and dust. Reversed she is a woman of position. In the Paris of 1789, a hostess with the right guests could steer a ministry.",
     "keywordsUp": [
      "caring woman"
     ],
@@ -923,7 +923,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(071_of_166).jpg",
    "meaning": {
-    "context": "A young rider brings a cup. Reversed the word is trickery.",
+    "context": "A fripon began as a greedy fellow who snatched food, and grew into the charming rogue of French comedy. So friponnerie, on the reverse, is trickery with good manners. An arrival brings its gift in one hand. Pour him a drink, and count the spoons.",
     "keywordsUp": [
      "arrival",
      "offer"
@@ -947,7 +947,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(073_of_166).jpg",
    "meaning": {
-    "context": "A young man offers a cup draped in blue cloth. The reversed word is a leaning or fondness.",
+    "context": "The cloth over his arm belongs to service at table, where well-born boys once learned manners by carrying the wine. His reverse is penchant, a leaning of the heart, the sort a page might feel and never mention.",
     "keywordsUp": [
      "young person",
      "study"
@@ -971,7 +971,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(075_of_166).jpg",
    "meaning": {
-    "context": "Ten cups form a pyramid. Its other face is anger.",
+    "context": "Paris had some six hundred thousand people in 1789, and bread could cost a laborer more than half his pay. City, says the card. Turn it over and there is courroux, an old, grand word for wrath.",
     "keywordsUp": [
      "town",
      "public life"
@@ -995,7 +995,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(077_of_166).jpg",
    "meaning": {
-    "context": "Nine cups stand in three rows. Turned over it says sincerity.",
+    "context": "French sincérité comes from the Latin for clean and unmixed. The popular tale that it meant “without wax,” for honest statues, is a legend, though a good one. Etteilla puts it behind victory, where it can be tested.",
     "keywordsUp": [
      "success"
     ],
@@ -1018,7 +1018,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(079_of_166).jpg",
    "meaning": {
-    "context": "Eight cups frame an open center. Reversed it means satisfaction.",
+    "context": "Eight cups leave an empty place in the middle, like a round dance waiting for its dancer. Etteilla gives it to a fair-haired girl. In village songs from France she is always about to be asked.",
     "keywordsUp": [
      "a young woman",
      "sweetness"
@@ -1042,7 +1042,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(081_of_166).jpg",
    "meaning": {
-    "context": "Seven cups gather close. The lower word turns thinking into projects.",
+    "context": "The sculptor Rodin’s Thinker was still a century away, and thought already had a pose: chin on hand, from ancient images of melancholy. Etteilla prefers it active. Turn thought over and you get projets, plans.",
     "keywordsUp": [
      "reflection"
     ],
@@ -1065,7 +1065,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(083_of_166).jpg",
    "meaning": {
-    "context": "Six cups stand in pairs. Flip it for the future.",
+    "context": "Past on one end, future on the other, and six cups that look the same either way. Etteilla’s readers dealt cards in rows for past, present and future, so this one tells you which way the row is running.",
     "keywordsUp": [
      "memory",
      "history"
@@ -1089,7 +1089,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(085_of_166).jpg",
    "meaning": {
-    "context": "Five cups hold the middle. The reversed word is relative.",
+    "context": "In much of old France the eldest son took nearly everything, while Paris custom divided more evenly. So an inheritance could make a family or split it. The word on the reverse, parent, means any relative at all.",
     "keywordsUp": [
      "legacy"
     ],
@@ -1112,7 +1112,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(087_of_166).jpg",
    "meaning": {
-    "context": "Four cups sit apart. Ennui was a favorite French word for a dull spirit.",
+    "context": "Ennui once meant real torment; it comes from a Latin phrase for “hateful to me.” The French court refined it into an art. Etteilla’s cure is printed on the reverse, new acquaintances, and it is still good medicine.",
     "keywordsUp": [
      "boredom"
     ],
@@ -1135,7 +1135,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(089_of_166).jpg",
    "meaning": {
-    "context": "Three cups sit in a stack. Its reverse is an expedition, a setting out.",
+    "context": "Réussite is success, and it is also a French name for solitaire, the game where you lay out cards alone and see if they come right. When they do, the card turns over and says expédition: off you go.",
     "keywordsUp": [
      "good outcome"
     ],
@@ -1158,7 +1158,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(091_of_166).jpg",
    "meaning": {
-    "context": "Two cups flank a flask wound with serpents and flame. Two snakes round a stem recall the staff of Mercury.",
+    "context": "Two snakes twine around a flask with a flame on top. Alchemists called the joining of opposites a chemical wedding, done over a low and patient fire. Etteilla, who also wrote on alchemy, put it on the card of love.",
     "keywordsUp": [
      "love",
      "bond"
@@ -1182,7 +1182,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(093_of_166).jpg",
    "meaning": {
-    "context": "A king sits with a sword. Men of the robe were the judges and lawyers of old France.",
+    "context": "Lawyers and judges in long gowns, the noblesse de robe, ran the courts of old France, and seats were often passed from father to son. The gown gave them their name. The reverse warns that it could also hide a wicked man.",
     "keywordsUp": [
      "magistrate",
      "rigor"
@@ -1206,7 +1206,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(095_of_166).jpg",
    "meaning": {
-    "context": "A queen sits holding a blade. Reversed the card names a spiteful woman.",
+    "context": "In the Paris trades a master’s widow could keep the shop open under her own name. Printers called Veuve, widow, sold many books, including one of the fortune-telling packs that borrowed Etteilla’s name in 1807.",
     "keywordsUp": [
      "loss",
      "solitude"
@@ -1230,7 +1230,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(097_of_166).jpg",
    "meaning": {
-    "context": "A rider carries a sword. Its other side is ignorance.",
+    "context": "French barracks had only recently replaced the custom of lodging soldiers in people’s homes, eating their bread by the fire. Civilians had long memories. The card gives the soldier a horse, a sword and, on the reverse, ignorance.",
     "keywordsUp": [
      "action",
      "defense"
@@ -1254,7 +1254,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(099_of_166).jpg",
    "meaning": {
-    "context": "A man in a wide hat watches from a doorway. Reversed, the unforeseen arrives.",
+    "context": "Paris police kept paid informers known as mouches, flies, because they settled anywhere and nobody noticed. This one lingers in a doorway with his hat pulled low. The reverse is the unforeseen, a spy’s one real enemy.",
     "keywordsUp": [
      "watchfulness"
     ],
@@ -1277,7 +1277,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(101_of_166).jpg",
    "meaning": {
-    "context": "Ten swords stand in ranks. The reverse offers an advantage.",
+    "context": "Crying was in style. In the 1700s French audiences wept openly at plays, and letters boasted of tears shed over a novel. Etteilla puts advantage on the back of the card: something gets washed clear.",
     "keywordsUp": [
      "sorrow"
     ],
@@ -1300,7 +1300,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(103_of_166).jpg",
    "meaning": {
-    "context": "Nine swords lean in threes. Turned, it speaks of well founded distrust.",
+    "context": "In 1789 the clergy was the First Estate of the realm, set above nobles and everyone else, and it owned roughly a tenth of the land. By November all of it had been claimed for the nation. Just mistrust, says the reverse.",
     "keywordsUp": [
      "faith",
      "vocation"
@@ -1324,7 +1324,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(105_of_166).jpg",
    "meaning": {
-    "context": "Eight swords cluster. The lower word is incident.",
+    "context": "The Paris Salon, the great public exhibition of painting, brought crowds and then pamphlets tearing the pictures to pieces. Diderot turned those reviews into literature. Etteilla’s reverse shrugs: an incident, no more.",
     "keywordsUp": [
      "judgment"
     ],
@@ -1347,7 +1347,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(107_of_166).jpg",
    "meaning": {
-    "context": "Seven swords angle upward. Reversed it gives wise advice.",
+    "context": "Seven blades, and the word is hope. In Christian art Hope leans on an anchor, one of three sisters with Faith and Charity. Etteilla gives her a companion on the reverse: sages avis, wise advice.",
     "keywordsUp": [
      "hope"
     ],
@@ -1370,7 +1370,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(109_of_166).jpg",
    "meaning": {
-    "context": "Six swords point one way. Flip it and you have a declaration.",
+    "context": "All the great roads of France were measured from a point in front of Notre-Dame cathedral, and stones marked the leagues. This one leads to a declaration. In August 1789 France made its most famous, on the Rights of Man.",
     "keywordsUp": [
      "path",
      "travel"
@@ -1394,7 +1394,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(111_of_166).jpg",
    "meaning": {
-    "context": "Five swords spread apart. The other end says mourning.",
+    "context": "Court mourning was so frequent under the old kings that Parisians complained of living in black for distant royal cousins. Private grief had no calendar. Loss stands at one end of the card and deuil, mourning, at the other.",
     "keywordsUp": [
      "loss"
     ],
@@ -1417,7 +1417,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(113_of_166).jpg",
    "meaning": {
-    "context": "Four swords keep their distance. Reversed it counsels economy.",
+    "context": "In the 1600s a few brilliant Parisians gave up their careers to live quietly beside the convent of Port-Royal, and everyone called them the Solitaires. They gardened, taught and wrote. Economy, on the reverse, first meant the good running of a household.",
     "keywordsUp": [
      "aloneness"
     ],
@@ -1440,7 +1440,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(115_of_166).jpg",
    "meaning": {
-    "context": "Three swords stand separate. The reverse is going astray.",
+    "context": "A popular novel of the 1730s was titled Les Égarements du cœur et de l’esprit, the wanderings of the heart and mind. That is the word on the reverse: straying. Three swords keep the distance.",
     "keywordsUp": [
      "separation"
     ],
@@ -1463,7 +1463,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(117_of_166).jpg",
    "meaning": {
-    "context": "Two swords cross under an open sky. The reverse word is false.",
+    "context": "Crossed swords could mean a duel, and Etteilla calls them friendship. Two fighters who salute before a match must trust each other completely. Turn the card and the word is faux, false.",
     "keywordsUp": [
      "friendship"
     ],
@@ -1486,7 +1486,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(119_of_166).jpg",
    "meaning": {
-    "context": "A king holds a coin marked with a cross. Reversed he is a man of bad habits.",
+    "context": "The cross-marked coin he holds repeats a sign found on the ten of coins too, part of the astronomy Etteilla drew into this suit. His reverse is homme vicieux, a man of bad habits. Vice, in French, can also mean a flaw in a contract.",
     "keywordsUp": [
      "solid man",
      "business"
@@ -1510,7 +1510,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(121_of_166).jpg",
    "meaning": {
-    "context": "A queen rests a coin on her knee. The reverse word means unsure ground.",
+    "context": "Brunette and blonde were the two leading ladies of any fortune-teller’s spread, and rivals by habit. A reader never had to accuse anyone; she turned up a dark queen and let the client supply the name.",
     "keywordsUp": [
      "resourceful woman"
     ],
@@ -1533,7 +1533,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(123_of_166).jpg",
    "meaning": {
-    "context": "A rider holds a coin. Its opposite is inaction.",
+    "context": "Utility was a new ideal. The great Encyclopédie of Diderot had given pages of handsome engravings to glassblowers, bakers and nailmakers, as worthy of study as kings. The reverse is inaction, the tool left on the wall.",
     "keywordsUp": [
      "use",
      "service"
@@ -1557,7 +1557,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(125_of_166).jpg",
    "meaning": {
-    "context": "A young man studies a coin in a doorway. Reversed, money flies.",
+    "context": "A boy with one coin can become a miser or a spendthrift, and Etteilla has chosen: prodigality. The Paris of his day had tempted many with the Palais-Royal, whose arcades offered cafés, shops, wax figures and gambling under one roof.",
     "keywordsUp": [
      "diligent youth"
     ],
@@ -1580,7 +1580,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(127_of_166).jpg",
    "meaning": {
-    "context": "Ten coins pile over a diagram of sun and moon. The reverse is a lottery.",
+    "context": "The royal lottery was popular enough to pay for public buildings, and Etteilla himself wrote booklets on a game of lotto. He put a lottery on the back of the house. The diagram below shows an instrument for measuring the sun and moon.",
     "keywordsUp": [
      "home",
      "household"
@@ -1604,7 +1604,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(129_of_166).jpg",
    "meaning": {
-    "context": "Nine coins carry an old sign of the lunar node. Reversed it warns of being duped.",
+    "context": "The horseshoe sign on these coins marks a lunar node, a point where the moon’s path crosses the sun’s and eclipses can happen. Astronomers once pictured a dragon there, eating the light. Something large may be hiding behind an effect.",
     "keywordsUp": [
      "result"
     ],
@@ -1627,7 +1627,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(131_of_166).jpg",
    "meaning": {
-    "context": "Eight coins carry another node sign. The reverse word is more.",
+    "context": "The partner of the nine of coins, with the lunar node turned the other way: one is the dragon’s head, the other its tail. The dark-haired girl’s reverse is simply plus, more.",
     "keywordsUp": [
      "a young woman",
      "growth"
@@ -1651,7 +1651,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(133_of_166).jpg",
    "meaning": {
-    "context": "Seven coins bear the sign of Saturn above his statue. Alchemists gave each planet a metal.",
+    "context": "These coins carry the sign of Saturn, whose metal was lead, on a card named for silver. An alchemist would have enjoyed that, since turning the one into the other was his whole ambition. The reverse is unease.",
     "keywordsUp": [
      "money"
     ],
@@ -1674,7 +1674,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(135_of_166).jpg",
    "meaning": {
-    "context": "Six coins bear the sign of Jupiter. Reversed, ambition stirs.",
+    "context": "Jupiter’s sign marks the coins and the god himself stands below. Ancient Romans swore by him, and an oath belongs to the present: it only counts once you say it aloud. Ambition waits on the reverse.",
     "keywordsUp": [
      "now"
     ],
@@ -1697,7 +1697,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(137_of_166).jpg",
    "meaning": {
-    "context": "Five coins bear the sign of Mars. Mars stands armed below a card about love.",
+    "context": "Mars, god of war, stands guard under a card for lovers. The Romans told of his affair with Venus, caught in a net of fine bronze by her husband Vulcan while the other gods laughed. Disorder, says the reverse.",
     "keywordsUp": [
      "sweetheart"
     ],
@@ -1720,7 +1720,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(139_of_166).jpg",
    "meaning": {
-    "context": "Four coins bear the crescent of the Moon. The reverse is an enclosure.",
+    "context": "The moon lends all her light, having none of her own, and here she marks the card of gifts. At New Year the French gave étrennes, presents to children, servants and tradesmen. The reverse, clôture, is a door closing.",
     "keywordsUp": [
      "present",
      "gift"
@@ -1744,7 +1744,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(141_of_166).jpg",
    "meaning": {
-    "context": "Three coins bear the sign of Venus. Reversed the card means a child.",
+    "context": "Venus holds the card of the nobility, and its other word is child. Her own family tree was a boast: Julius Caesar claimed descent from her through Aeneas, a hero of Troy. Every noble line begins with somebody’s baby.",
     "keywordsUp": [
      "dignity",
      "rank"
@@ -1768,7 +1768,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(143_of_166).jpg",
    "meaning": {
-    "context": "Two coins marked for Mercury sit in flames, with the god below. The reverse brings a letter.",
+    "context": "Mercury’s two coins sit in the fire. His metal, quicksilver, runs from the fingers and boils away when heated, and it gave alchemists endless trouble. He is also the messenger, so the reverse of this embarrassment is a letter.",
     "keywordsUp": [
      "tangle",
      "difficulty"
@@ -1792,7 +1792,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(145_of_166).jpg",
    "meaning": {
-    "context": "A hand holds up a small figure. Turned over, it becomes a purse of money.",
+    "context": "Etteilla called it perfect contentment and put a purse on the other side. The philosopher Epicurus taught that a contented person needs little: bread, water, friends. A purse is useful, and it closes with a string.",
     "keywordsUp": [
      "fulfillment"
     ],
@@ -1815,7 +1815,7 @@
    "rights": "Public domain French prints, 19th century; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:00_La_Folie_-_Grimaud_Grand_Etteilla_Tarot_Deck.jpg",
    "meaning": {
-    "context": "A traveller with a bundle walks on as a dog tugs at him. This card carries the number 78, the last in the pack.",
+    "context": "Most tarots leave the Fool without a number. Etteilla gave him the last one, 78, after all the wisdom has been spoken. The animal at his heels keeps pulling at him, and he keeps walking.",
     "keywordsUp": [
      "impulse",
      "freedom"

@@ -5,7 +5,7 @@
   "suit": "clubs",
   "name": "The Dark Man",
   "meaning": {
-   "context": "The card names a dark-haired man and prints Faith among its reversed words. It is numbered 23. Each half of the card prints its own meaning, so the way it lands decides.",
+   "context": "Homme brun, a dark-haired man. French card readers sorted people by hair: clubs were brown, hearts were blond. Turned over he is chestnut-haired, and a husband.",
    "keywordsUp": [
     "less",
     "husband"
@@ -24,7 +24,7 @@
   "suit": "clubs",
   "name": "The House",
   "meaning": {
-   "context": "Maison is the house; the court card of a family was often traced through genealogy. It is numbered 27.",
+   "context": "Maison, the house, promises the future. Turn it over and the heading is Amant, the lover, with pastimes below. One card holds the home and the reason to sneak out of it.",
    "keywordsUp": [
     "the future",
     "pastime"
@@ -43,7 +43,7 @@
   "suit": "clubs",
   "name": "Effects",
   "meaning": {
-   "context": "Effets means belongings or effects, and its other end speaks of gifts and play. It is numbered 28.",
+   "context": "Effets are your belongings, the things in your trunk. The other end offers un présent, a gift, and warns of gambling and ingratitude in the same breath.",
    "keywordsUp": [
     "indiscretion",
     "gambling"
@@ -62,7 +62,7 @@
   "suit": "clubs",
   "name": "The Fair Maiden",
   "meaning": {
-   "context": "The two ends name a fair young woman and a dark one. It is numbered 29.",
+   "context": "Fille blonde stands at one end and a brown-haired girl at the other. Art sits beside the first; the second is matched with distance.",
    "keywordsUp": [
     "art",
     "distance"
@@ -81,7 +81,7 @@
   "suit": "clubs",
   "name": "Money",
   "meaning": {
-   "context": "Argent means both money and silver, the metal of most everyday coin. It is numbered 30. Each half of the card prints its own meaning, so the way it lands decides.",
+   "context": "Argent is both money and silver in French, because coins were silver. The other end reads embarras, the tight spot you reach when the coins run out.",
    "keywordsUp": [
     "hatred",
     "the earth"
@@ -100,7 +100,7 @@
   "suit": "clubs",
   "name": "Nobility",
   "meaning": {
-   "context": "The single club does double duty: rank at one end, a purse of money at the other. It is numbered 26.",
+   "context": "Noblesse shares its card with a bourse d’argent, a purse of money. In France before the Revolution the two did meet: rich commoners could buy an office that made them noble.",
    "keywordsUp": [
     "grudge",
     "orphan"
@@ -119,7 +119,7 @@
   "suit": "hearts",
   "name": "The Fair Man",
   "meaning": {
-   "context": "The king of hearts holds sceptre and orb, the signs of rule. It is numbered 20.",
+   "context": "Homme blond, the fair man, is the king of hearts. Upside down he is only slightly darker, and the word changes from “remarkable” to “fighter.”",
    "keywordsUp": [
     "remarkable",
     "a wrestler"
@@ -138,7 +138,7 @@
   "suit": "hearts",
   "name": "The Fair Woman",
   "meaning": {
-   "context": "The queen carries a flower; the margin adds what pairs or trios of queens mean. It is numbered 11.",
+   "context": "The fair woman carries a flower and the word inconstancy. Turned over she becomes the belle-mère, a word French uses for both mother-in-law and stepmother.",
    "keywordsUp": [
     "inconstancy",
     "mother-in-law"
@@ -157,7 +157,7 @@
   "suit": "hearts",
   "name": "The Fair Boy",
   "meaning": {
-   "context": "French court cards call the jack valet, a young attendant. It is numbered 12. Each half of the card prints its own meaning, so the way it lands decides.",
+   "context": "The jack was called valet, a young attendant. This fair boy brings generosity, and his other end brings children.",
    "keywordsUp": [
     "generosity",
     "children"
@@ -176,7 +176,7 @@
   "suit": "hearts",
   "name": "The Town",
   "meaning": {
-   "context": "Ville means town, and the lower end reads Inheritance. It is numbered 13.",
+   "context": "Ville means the town. In the old French system a town had rights and walls that a village lacked. Turn it over and you find héritage, an inheritance.",
    "keywordsUp": [
     "envy",
     "forced marriage"
@@ -195,7 +195,7 @@
   "suit": "hearts",
   "name": "Victory",
   "meaning": {
-   "context": "Victory at one end, boredom at the other: the deck likes its opposites. It is numbered 14.",
+   "context": "Victoire at one end, ennui at the other. The same nine hearts give you the win and the flat feeling the morning after.",
    "keywordsUp": [
     "curiosity",
     "hindrance"
@@ -214,7 +214,7 @@
   "suit": "hearts",
   "name": "Success",
   "meaning": {
-   "context": "Eight hearts carry success, one way, and a sister the other. It is numbered 15.",
+   "context": "Eight hearts bring a fair girl and success. The reversed end names a sister, and both ends carry peace in smaller letters.",
    "keywordsUp": [
     "success",
     "sister"
@@ -233,7 +233,7 @@
   "suit": "hearts",
   "name": "The Thought",
   "meaning": {
-   "context": "Pensée is a thought; its other end names money owed. It is numbered 16. Each half of the card prints its own meaning, so the way it lands decides.",
+   "context": "La Pensée means thought, and it is also the pansy, the flower lovers sent to say “think of me.” Its other end is désirs.",
    "keywordsUp": [
     "heart",
     "hypocrisy"
@@ -252,15 +252,15 @@
   "suit": "hearts",
   "name": "The Present",
   "meaning": {
-   "context": "This card also names the month of March and an extraordinary story.",
+   "context": "A gift under the sign of Mars, the planet of heat and quarrels. Turned over it promises gain and a “table extraordinaire,” a remarkable dinner.",
    "keywordsUp": [
-    "March",
-    "a fable"
+    "Mars",
+    "a fine table"
    ],
    "keywordsRev": [
     "mistrust"
    ],
-   "upright": "Read it for March and a fable.",
+   "upright": "Read it for Mars and a fine table.",
    "reversed": "Turned about, read mistrust."
   }
  },
@@ -270,7 +270,7 @@
   "suit": "spades",
   "name": "The Man of Law",
   "meaning": {
-   "context": "Homme de robe means a man of the gown, a lawyer or scholar. It is numbered 17.",
+   "context": "Homme de robe, a man of the gown, meant a judge or lawyer. The long robe set his class apart from the nobility of the sword. Turned over, he is a widower.",
    "keywordsUp": [
     "science",
     "widower"
@@ -289,7 +289,7 @@
   "suit": "spades",
   "name": "The Widow",
   "meaning": {
-   "context": "The queen of spades has stood for widowhood in French card lore for centuries. It is numbered 16.",
+   "context": "The queen of spades is the widow. In old French law a widow could run a business and sign her own contracts, which many wives could not. Turned over, she is a woman of the world.",
    "keywordsUp": [
     "life",
     "avarice"
@@ -308,7 +308,7 @@
   "suit": "spades",
   "name": "The Envoy",
   "meaning": {
-   "context": "The messenger can be a companion at one end and a spy at the other. It is numbered 19. Each half of the card prints its own meaning, so the way it lands decides.",
+   "context": "Envoyé, the messenger, turns over into espion, the spy. An ambassador’s letters often did both jobs at once.",
    "keywordsUp": [
     "company",
     "spy"
@@ -327,7 +327,7 @@
   "suit": "spades",
   "name": "Tears",
   "meaning": {
-   "context": "Pleurs means weeping; the lower end reads Pearls. It is numbered 20.",
+   "context": "Pleurs, tears, sit above ten spades. Turned over, the word is pertes, losses. Even humanity flips here, into inhumanity.",
    "keywordsUp": [
     "jealousy",
     "fire"
@@ -346,7 +346,7 @@
   "suit": "spades",
   "name": "The Priest",
   "meaning": {
-   "context": "Saturn was the planet old astrologers blamed for heaviness.",
+   "context": "A priest and a sorrow share the top; illness and Saturn wait below. Old astrology blamed Saturn, the slow and distant planet, for heavy moods.",
    "keywordsUp": [
     "sorrow",
     "Saturn"
@@ -364,7 +364,7 @@
   "suit": "spades",
   "name": "Illness",
   "meaning": {
-   "context": "One end names sickness and the other a nun. It is numbered 21.",
+   "context": "Maladie, illness, turns over into religieuse, a nun. The pairing was close to life: nuns nursed the sick in French hospitals for centuries.",
    "keywordsUp": [
     "prudence",
     "ambition"
@@ -383,7 +383,7 @@
   "suit": "spades",
   "name": "Hope",
   "meaning": {
-   "context": "Hope and friendship share this card. It is numbered 22. Each half of the card prints its own meaning, so the way it lands decides.",
+   "context": "Espérance is hope, here with the word strength beside it. Its other end is amie, a woman friend. Hope often arrives as a person.",
    "keywordsUp": [
     "strength",
     "indecision"
@@ -402,7 +402,7 @@
   "suit": "spades",
   "name": "The Trifle",
   "meaning": {
-   "context": "Venus, planet and goddess of love, rules this one.",
+   "context": "Bagatelle, a trifle, stands under Venus, the planet of love. Turned over it reads jouissance and grossesse, pleasure and pregnancy. Some trifles last.",
    "keywordsUp": [
     "Venus",
     "pregnancy"
@@ -420,7 +420,7 @@
   "suit": "diamonds",
   "name": "A Man",
   "meaning": {
-   "context": "The king of diamonds stands for a man or a father. It is numbered 2.",
+   "context": "The king of diamonds is simply Un Homme, a man, with fidelity as his gift. His other end calls him a father.",
    "keywordsUp": [
     "fidelity",
     "father"
@@ -439,7 +439,7 @@
   "suit": "diamonds",
   "name": "A Woman",
   "meaning": {
-   "context": "The queen of diamonds stands for a woman or a mother. It is numbered 3.",
+   "context": "The queen of diamonds is Une Femme, a woman, and air is her element. Her other end calls her a mother.",
    "keywordsUp": [
     "air",
     "mother"
@@ -458,7 +458,7 @@
   "suit": "diamonds",
   "name": "The Soldier",
   "meaning": {
-   "context": "The jack doubles as soldier and household servant. It is numbered 4. Each half of the card prints its own meaning, so the way it lands decides.",
+   "context": "Militaire, a soldier, turns over into domestique, a servant. An officer’s valet might well be both: he polished the boots and followed his master to war.",
    "keywordsUp": [
     "pride",
     "a relative"
@@ -477,7 +477,7 @@
   "suit": "diamonds",
   "name": "The Enterprise",
   "meaning": {
-   "context": "An undertaking, with lateness at the other end. It is numbered 7.",
+   "context": "Entreprise is an undertaking, with the word advantage. Turn it over and you get retard, delay. Every plan carries both ends in its pocket.",
    "keywordsUp": [
     "advantage",
     "delay"
@@ -496,7 +496,7 @@
   "suit": "diamonds",
   "name": "Sorrow",
   "meaning": {
-   "context": "Chagrin turns over into idle chatter on this card. It is numbered 8.",
+   "context": "Chagrin, sorrow, announces an ending. Turned over, the same card sends you to the campagne, the countryside, with riches beside it.",
    "keywordsUp": [
     "an ending",
     "riches"
@@ -515,7 +515,7 @@
   "suit": "diamonds",
   "name": "Letters",
   "meaning": {
-   "context": "Letters at one end, a short note at the other. It is numbered 5.",
+   "context": "Lettres turns over into billet, a short note. A billet doux, a “sweet note,” was a love letter folded small enough to hide in a glove.",
    "keywordsUp": [
     "solitude",
     "father-in-law"
@@ -534,7 +534,7 @@
   "suit": "key",
   "name": "Etteilla, the Asker",
   "meaning": {
-   "context": "Etteilla was the pen name of Jean-Baptiste Alliette, who published how to tell fortunes with cards in 1770. Each half of the card prints its own meaning, so the way it lands decides.",
+   "context": "“Etteilla, or the Questioner,” says this card. It stands for you, and the cards that fall beside it do the talking. The frame also advertises the Paris shop that sold every kind of fortune-telling game.",
    "keywordsUp": [
     "the asker"
    ],

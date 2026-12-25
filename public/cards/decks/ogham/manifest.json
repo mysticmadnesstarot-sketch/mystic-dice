@@ -21,8 +21,9 @@
  "about": {
   "byline": "Ireland · from about the 4th century",
   "history": [
-   "Ogham is an early Irish alphabet of strokes cut across a line, often along the edge of a standing stone. Most surviving inscriptions are names.",
-   "Medieval scholars gave the letters meanings, many of them trees. Using them for divination is largely a modern practice, so take each one as a prompt."
+   "Run your thumb down the edge of a standing stone in the southwest of Ireland and you may be reading. Ogham is an alphabet of notches and strokes cut along a corner, used from about the 4th century to write the earliest Irish we have. Some four hundred stones survive, and most of them simply give a name.",
+   "Later scholars in Irish monasteries loved it as a puzzle. They gave each letter a set of word-oghams, tiny riddling poems such as “oldest tree” or “sweetest grass,” and tied many letters to trees.",
+   "When used for divination, these twenty letters work the way the riddles do: one short image that opens as you turn it over. Reading them this way is largely a modern practice, and it suits an alphabet you can read by touch."
   ]
  },
  "cards": [
@@ -37,7 +38,7 @@
    "image": "cards/beith.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "The first letter. Birch is one of the first trees to take open ground, which made it a natural opening.",
+    "context": "The first letter, and the birch. Birch seeds blow into burnt or empty ground and grow before anything else, so the forest starts here too.",
     "keywordsUp": [
      "fresh start"
     ],
@@ -59,7 +60,7 @@
    "image": "cards/luis.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Linked with rowan, long hung by doors in Ireland and Scotland against harm. The old word may also mean flame.",
+    "context": "The old riddle calls it “friend of cattle.” Later tradition gives it the rowan, whose branches were tied up in Irish and Scottish barns to keep the herd from harm.",
     "keywordsUp": [
      "protection",
      "spark"
@@ -82,7 +83,7 @@
    "image": "cards/fearn.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Alder grows with its feet in water and its timber lasts when wet, so it served for piles and foundations.",
+    "context": "“Vanguard of warriors,” says the riddle: alder made good shields. The wood also lasts for centuries under water, which is why builders sank it for foundations.",
     "keywordsUp": [
      "steadiness"
     ],
@@ -104,7 +105,7 @@
    "image": "cards/sail.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Willow bends readily and is woven into baskets. Its bark was also chewed for pain.",
+    "context": "“Sustenance of bees.” Willow is among the first trees to flower, and its catkins feed the hives when almost nothing else is open.",
     "keywordsUp": [
      "flexibility",
      "relief"
@@ -127,7 +128,7 @@
    "image": "cards/nin.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "The name may mean a fork or loft; later tradition connects it with ash, the wood of spear shafts.",
+    "context": "The name may mean a forked branch. One riddle calls it “establishing of peace,” another “boast of women,” and many think both describe a weaver’s loom.",
     "keywordsUp": [
      "connection",
      "reach"
@@ -150,7 +151,7 @@
    "image": "cards/uath.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "The word means fear or terror. Hawthorn, its usual tree, is still left standing in Irish fields as a fairy tree.",
+    "context": "The word means fear, “blanching of faces.” Its tree is the hawthorn, and Irish farmers still plow around a lone one, since it may belong to the fairies.",
     "keywordsUp": [
      "caution",
      "respect"
@@ -173,7 +174,7 @@
    "image": "cards/dair.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Oak. Irish place names with daire remember old oak woods, and the tree stood for strength and kingship.",
+    "context": "Oak. Derry takes its name from an oak wood, and Kildare from the church of the oak. The riddle calls this letter “handicraft of a craftsman.”",
     "keywordsUp": [
      "strength",
      "endurance"
@@ -196,7 +197,7 @@
    "image": "cards/tinne.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Often read as holly; the word may also mean a bar of metal. Holly stays green and prickled all winter.",
+    "context": "The word means a bar of metal, and the riddle calls it “one of three parts of a weapon.” Later lists give it holly, which burns hot and keeps its spikes all winter.",
     "keywordsUp": [
      "resilience",
      "challenge"
@@ -219,7 +220,7 @@
    "image": "cards/coll.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Hazel. In Irish story, nuts from nine hazels fall into a well and give wisdom to the salmon.",
+    "context": "Hazel, “fairest tree.” In Irish legend nine hazels drop their nuts into a well, a salmon eats them, and whoever tastes the salmon knows everything.",
     "keywordsUp": [
      "wisdom",
      "insight"
@@ -242,7 +243,7 @@
    "image": "cards/ceirt.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Usually glossed as apple, though it may mean a bush or a rag. Irish tales send heroes to an isle of apple trees.",
+    "context": "The name may mean a rag, and the riddle says “dregs of clothing.” Later tradition turned it into the apple, the fruit of Ireland’s islands of the blessed.",
     "keywordsUp": [
      "beauty",
      "choice"
@@ -265,7 +266,7 @@
    "image": "cards/muin.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "The word can mean neck, trick or love. Tradition reads it as a vine or thicket that climbs and binds.",
+    "context": "One small word for neck, trick and love. The riddle offers “path of the voice,” which is the neck, and leaves the other two for you to work out.",
     "keywordsUp": [
      "affection",
      "weaving"
@@ -288,7 +289,7 @@
    "image": "cards/gort.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Gort is a tilled field; later lists give it ivy, which climbs anything it can reach.",
+    "context": "A tilled field, “sweetest grass,” “sating of multitudes.” Ivy was attached to it later. The older picture is a green field that means everyone will eat.",
     "keywordsUp": [
      "growth",
      "persistence"
@@ -311,7 +312,7 @@
    "image": "cards/ngetal.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Read as reed or broom. Reeds thatched roofs and bowed in wind without falling.",
+    "context": "The old name is linked with slaying, and yet the riddle adds “raiment of physicians.” The wound and the healer share a letter.",
     "keywordsUp": [
      "healing",
      "shelter"
@@ -334,7 +335,7 @@
    "image": "cards/straif.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Blackthorn flowers white before its leaves and bears sour sloes on fierce thorns.",
+    "context": "An old word for sulfur, “seeking of clouds.” Its tree is blackthorn, which blooms white on bare thorns in the last cold of spring, still called a blackthorn winter.",
     "keywordsUp": [
      "hard truth"
     ],
@@ -356,7 +357,7 @@
    "image": "cards/ruis.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "The word suggests redness, such as a blush. Elder is its tree, with white flowers and dark berries.",
+    "context": "Red, “glow of anger” and “most intense blushing.” Elder joined it later, a tree whose dark berries stain everything that touches them.",
     "keywordsUp": [
      "change",
      "maturity"
@@ -379,7 +380,7 @@
    "image": "cards/ailm.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Taken as pine or fir, tall enough to see from far off. It is the first of the vowels.",
+    "context": "The riddles hear a sound in it: “loudest groan,” “beginning of an answer.” It is the letter A, the cry that opens every mouth. Pine is its later tree.",
     "keywordsUp": [
      "perspective"
     ],
@@ -401,7 +402,7 @@
    "image": "cards/onn.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Gorse or furze, which blooms in yellow through much of the year on poor ground.",
+    "context": "The riddle says “wounder of horses.” The old word meant ash, the wood of spears; the tree lists later gave it gorse, which scratches just as well and blooms almost all year.",
     "keywordsUp": [
      "hope",
      "plenty"
@@ -424,7 +425,7 @@
    "image": "cards/ur.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "The word means earth or soil, and can mean fresh. Heather covers the upland with it.",
+    "context": "Earth, or soil. It is called both “propagation of plants” and “shroud of a lifeless one,” since the same ground does both jobs.",
     "keywordsUp": [
      "grounding",
      "renewal"
@@ -447,7 +448,7 @@
    "image": "cards/edad.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "Aspen leaves tremble in the least wind. The letter name itself is obscure.",
+    "context": "Nobody is sure what the name meant. One riddle calls it “exchange of friends.” Its tree is the aspen, whose leaves tremble when no other leaf is moving.",
     "keywordsUp": [
      "sensitivity",
      "courage"
@@ -470,7 +471,7 @@
    "image": "cards/idad.webp",
    "rights": "Original MMTC drawing of the ogham letters.",
    "meaning": {
-    "context": "The last letter, read as yew: evergreen, very long lived and planted by churches.",
+    "context": "The last letter, “oldest tree.” Some Irish and British yews were already ancient when the churchyards around them were laid out.",
     "keywordsUp": [
      "endings",
      "memory"

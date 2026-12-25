@@ -22,9 +22,9 @@
  "about": {
   "byline": "Johann Kaspar Hechtel · design c. 1799",
   "history": [
-   "The Game of Hope (Das Spiel der Hoffnung) was a 36-card race game devised by Johann Kaspar Hechtel around 1799. Its numbered cards, arranged in a six-by-six grid, are the ancestors of the familiar Petit Lenormand deck. The original cards show two playing-card suit systems above each emblem.",
-   "The anchor was the winning square in the board game. The deck also came with instructions for fortune-telling. This edition preserves the historic faces; the patterned back is an original MMTC design inspired by the period, not a historical scan.",
-   "Lenormand is usually read through combinations of cards, with their positions and neighbors making a difference. Reversals are not conventional; our optional reversed meanings give you a second angle when you want one."
+   "Before it was a fortune-telling deck, it was a party game. Johann Kaspar Hechtel of Nuremberg devised Das Spiel der Hoffnung, the Game of Hope, around 1799. Players laid the 36 cards in a square of six by six, threw dice and moved along the pictures, paying fines, winning coins and hoping to land on the Anchor at 35.",
+   "The booklet also explained how to tell a fortune with the same cards, dealing them in rows and spinning a story around the Lady or the Gentleman. Decades later publishers took over the 36 pictures and sold them as Lenormand cards.",
+   "When used for divination, read the cards together, letting neighbors change each other’s meaning. Lenormand readers traditionally skip reversals; ours are there when you want a second angle. The patterned back is an original MMTC design inspired by the period."
   ]
  },
  "cards": [
@@ -94,7 +94,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A sailing ship rides the water. A voyage depended on wind, and families might wait months for word. Set your sail, and allow for weather.",
+    "context": "Land on the Ship in Hechtel’s board game and it carried you all the way to number 12, which the rules call the Canary Islands. A good wind can skip you past a lot of road.",
     "keywordsUp": [
      "travel",
      "distance",
@@ -121,7 +121,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A red-roofed house stands alone. In a game of chance played around a parlor table, home was where the players already sat. Look at your own foundations.",
+    "context": "In the game, stopping at the House cost you two coins for the doorkeeper. A tip opened many doors in 1799. Look at what your own comfort costs, and pay it gladly.",
     "keywordsUp": [
      "home",
      "security",
@@ -148,7 +148,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A small grove grows here, not the lone tree of later decks. Trees are planted for people not yet born. Think in long seasons.",
+    "context": "A small grove grows here, and later decks would shrink it to a single tree. In the game this is the wood where the Fox at 14 sends you, lost. Take your time finding the path.",
     "keywordsUp": [
      "growth",
      "roots",
@@ -175,7 +175,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "Only weather fills the card, with no face or figure. Farmers and sailors read clouds because they had to. Watch the direction things are moving before you judge them.",
+    "context": "Only weather fills the card. In the game the thundercloud drove you back to number 2, almost to the start. Storms pass, and the ground you covered is still known to you.",
     "keywordsUp": [
      "uncertainty",
      "confusion",
@@ -202,7 +202,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A snake winds round a stump. Aesop tells of a farmer who warmed a frozen snake and was bitten when it woke. Be kind, and keep your eyes open.",
+    "context": "A snake winds round a stump. Players paid three coins to be spared its bite, the steepest fine on the board. Some trouble is worth paying to avoid.",
     "keywordsUp": [
      "complexity",
      "strategy",
@@ -229,7 +229,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A plain closed coffin sits on the card. Households then often washed and laid out their own dead, so endings were handled by hand. Close something with care.",
+    "context": "Land on the Coffin and you were dead, out of play until another player arrived or you threw a double. Even here the game left a way back. Close something with care.",
     "keywordsUp": [
      "closure",
      "rest",
@@ -310,7 +310,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A bundle of rods rests on a block. Such rods were used for punishment in schools and homes of the time. Look at where you are being harsh, including with yourself.",
+    "context": "A bundle of rods rests on a block. The rules gave you a choice: pay two coins to escape a whipping, or move ahead two cards to the child. Look at where you are being harsh.",
     "keywordsUp": [
      "repetition",
      "tension",
@@ -391,7 +391,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A fox creeps toward a bird. In old fables the fox wins by flattery, coaxing a crow to sing and drop its cheese. Enjoy praise, and hold on to your cheese.",
+    "context": "The fox leads you astray, said the rules, and sent players back to the wood at number 5. In old fables he wins by flattery, coaxing a crow to sing and drop its cheese. Hold on to yours.",
     "keywordsUp": [
      "resourcefulness",
      "caution",
@@ -445,7 +445,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "One geometric star shines. Before satellites, travellers and sailors took bearings from the sky at night. Choose a fixed point to steer by.",
+    "context": "One bright star paid its visitor six coins, the best prize on the board short of winning. Before satellites, sailors took their bearings from the sky. Choose a fixed point to steer by.",
     "keywordsUp": [
      "direction",
      "hope",
@@ -526,7 +526,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A tall tower rises from a hill. Watchmen lived in such towers to spot fire and strangers. Climb up for the long view, and come down again.",
+    "context": "You paid two coins at the Tower for the pleasure of the view. Watchmen lived in towers like this to spot fire and strangers. Climb up for the long view, and come down again.",
     "keywordsUp": [
      "structure",
      "distance",
@@ -580,7 +580,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "Rugged peaks bar the way. Crossing the Alps meant passes, guides and waiting for the thaw. Respect the climb and plan the route.",
+    "context": "These are the Alps, says the rule book, and you stayed stuck there until someone relieved you or you threw a double. Crossing them really did mean guides and waiting for the thaw. Plan the route.",
     "keywordsUp": [
      "obstacle",
      "patience",
@@ -607,7 +607,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "Paths branch across open country. Signposts were scarce, so travellers asked the way. You may choose, and you may ask.",
+    "context": "Paths branch across open country. In the game this one curls back to the Garden at number 20. A road that turns around is still a road. You may choose, and you may ask.",
     "keywordsUp": [
      "choice",
      "options",
@@ -661,7 +661,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A plain red heart sits beside its playing card. Hearts are one of the French suits that share these cards. Say what you care about.",
+    "context": "The Heart hurried players along to their match: women moved to the Gentleman, men to the Lady. A parlor game was a rare chance to flirt under everyone’s eyes. Say what you care about.",
     "keywordsUp": [
      "love",
      "warmth",
@@ -688,7 +688,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A small ornamented ring is shown. A ring has no break in it, which is one reason it has long sealed promises. Look at what you are bound to.",
+    "context": "Whoever finds the Ring, said the rules, wins three coins. A ring has no break in it, which is one reason it has long sealed promises. Look at what you are bound to.",
     "keywordsUp": [
      "commitment",
      "agreement",
@@ -715,7 +715,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A closed book lies on the card. In a time of growing literacy, a book was a valued household possession. Some answers need reading first.",
+    "context": "This is a book of magic. The rules call it a grimoire, and anyone who opened it was bewitched straight back to the Garden. Know what you are reading before you say it aloud.",
     "keywordsUp": [
      "learning",
      "secrets",
@@ -742,7 +742,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A folded letter carries a red wax seal. The unbroken seal showed no one else had opened it. Say it in writing, or open what is waiting.",
+    "context": "A folded letter carries a red wax seal. In the game you paid the messenger two coins, and in life too the person who received a letter often paid for it. Open what is waiting.",
     "keywordsUp": [
      "message",
      "documentation",
@@ -769,7 +769,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A man in period dress stands ready. Later readers used this card to stand for a man in the question, or for the asker. Put yourself in the picture.",
+    "context": "The rules send the Gentleman on to the sun of hope at 31, a leap of three cards. For fortunes he had another job: when a man asked, the story began from him. Put yourself in the picture.",
     "keywordsUp": [
      "person",
      "identity",
@@ -796,7 +796,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A woman in period dress stands alone. Like the Gentleman, she is a marker card for a person in the reading. Decide whose story this is.",
+    "context": "For fortune-telling, the booklet says to begin with the Lady when a woman asks and build the tale from the cards around her. She has held that place ever since. Decide whose story this is.",
     "keywordsUp": [
      "person",
      "identity",
@@ -850,7 +850,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A sun shines without a face. Daylight set working hours for most people before cheap lamps. Use the bright hours.",
+    "context": "The booklet calls this the Sun of Hope, and the Gentleman’s luck leads here, four steps short of the winning card. Daylight set most people’s working hours. Use the bright ones.",
     "keywordsUp": [
      "vitality",
      "clarity",
@@ -904,7 +904,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A sturdy key waits for its lock. Whoever carried a household's keys was trusted with its stores. You may already hold what opens this.",
+    "context": "The Key paid its finder two coins. Whoever carried a household’s keys was trusted with its stores. You may already hold what opens this.",
     "keywordsUp": [
      "access",
      "solution",
@@ -931,7 +931,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "Fish swim together. They fed many towns on meatless church days. Provide, trade and share the catch.",
+    "context": "One step from winning, the Fish cost you two coins. Fish fed many towns on meatless church days. Provide, trade and share the catch.",
     "keywordsUp": [
      "resources",
      "flow",
@@ -958,7 +958,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "In Hechtel's race, the winner was whoever landed here, on card 35. An anchor had long been a sign of hope. Hold fast to the good you reached.",
+    "context": "This is the winning card. Whoever landed here, on Hope herself, took the whole cash box. The anchor has meant hope since early Christian times. Hold fast to the good you reached.",
     "keywordsUp": [
      "stability",
      "hope",
@@ -985,7 +985,7 @@
    "rights": "Historical artwork and faithful reproduction marked public domain on Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Das_Spiel_der_Hofnung_(The_Game_of_Hope).png",
    "meaning": {
-    "context": "A plain cross sits one step past the goal, so a player who overshot had to deal with it. Carry what is yours to carry, and set down the rest.",
+    "context": "One step past the prize stands the Cross, and there you stayed until another player lifted the burden from you or you threw a double. Carry what is yours, and let someone help with the rest.",
     "keywordsUp": [
      "burden",
      "faith",

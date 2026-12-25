@@ -1,0 +1,96 @@
+/**
+ * Things on the cloth make room for each other. Whatever was just set down stays where it was put;
+ * anything it landed on slides to the nearest open cloth.
+ *
+ * An item is { id, x, y, box: { l, r, b, t } }: how far it reaches left, right, toward the reader
+ * and away from the reader, measured from its own position.
+ */
+const GAP = 0.14;
+const MOVED = 0.06; // smaller than this is settling, not a move
+
+function overlap(a, ax, ay, b, bx, by, gap = GAP) {
+  const w = Math.min(ax + a.r, bx + b.r) - Math.max(ax - a.l, bx - b.l) + gap;
+  const h = Math.min(ay + a.t, by + b.t) - Math.max(ay - a.b, by - b.b) + gap;
+  return w > 0 && h > 0 ? w * h : 0;
+}
+const outside = (box, x, y, v) => Math.max(0, v.minX - (x - box.l)) + Math.max(0, x + box.r - v.maxX)
+  + Math.max(0, v.minY - (y - box.b)) + Math.max(0, y + box.t - v.maxY);
+
+/** Where each item should go. Returns only the ones that have to move. */
+export function planRoom(items, movedIds, { surface, view = surface, keepClear = [] }) {
+  const moved = new Set(movedIds);
+  const order = [...items.filter((i) => moved.has(i.id)), ...items.filter((i) => !moved.has(i.id))];
+  const settled = [], moves = [];
+  order.forEach((item, n) => {
+    const later = order.slice(n + 1);
+    const hits = (x, y) => settled.reduce((sum, o) => sum + overlap(item.box, x, y, o.box, o.x, o.y), 0);
+    let at = { x: item.x, y: item.y };
+    if (hits(at.x, at.y) > 0.02) {
+      let best = null;
+      const { l, r, b, t } = item.box;
+      const x0 = surface.minX + l, x1 = surface.maxX - r, y0 = surface.minY + b, y1 = surface.maxY - t;
+      const cols = Math.max(1, Math.round((x1 - x0) / 0.15)), rows = Math.max(1, Math.round((y1 - y0) / 0.15));
+      for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) {
+        const x = x0 + (x1 - x0) * i / cols, y = y0 + (y1 - y0) * j / rows;
+        let cost = Math.hypot(x - item.x, y - item.y) + 6 * outside(item.box, x, y, view);
+        if (best && cost >= best.cost) continue;
+        cost += 100 * hits(x, y); // never on top of something already in its place, if there is any other cloth
+        for (const o of later) cost += 2 * overlap(item.box, x, y, o.box, o.x, o.y);
+        for (const c of keepClear) cost += 1.5 * overlap(item.box, x, y, c.box, c.x, c.y, 0);
+        if (!best || cost < best.cost) best = { x, y, cost };
+      }
+      if (best) {
+        at = { x: best.x, y: best.y };
+        moves.push({ id: item.id, x: at.x, y: at.y });
+      }
+    }
+    settled.push({ ...item, ...at });
+  });
+  return moves;
+}
+
+/**
+ * Watches the table and slides things apart once a hand is off it.
+ * `read()` returns { items, surface, view, keepClear }, or null while the table is busy.
+ */
+export function initMakeRoom({ read, move, done, reducedMotion = () => false }) {
+  let last = new Map(), sliding = null, down = 0, next = 0;
+  const pointers = new Set();
+  const finish = () => {
+    if (!sliding) return;
+    for (const s of sliding.items) move(s.id, s.to.x, s.to.y);
+    sliding = null;
+    done?.();
+    last = null; // read the resting places afresh
+  };
+  addEventListener('pointerdown', (e) => { pointers.add(e.pointerId); finish(); }, true);
+  const lift = (e) => { pointers.delete(e.pointerId); down = performance.now(); };
+  addEventListener('pointerup', lift, true);
+  addEventListener('pointercancel', lift, true);
+  addEventListener('blur', () => pointers.clear());
+
+  return function step(now) {
+    if (sliding) {
+      const k = Math.min(1, Math.max(0, (now - sliding.start) / 340)), e = 1 - (1 - k) ** 3;
+      if (k >= 1) { finish(); return; }
+      for (const s of sliding.items) move(s.id, s.from.x + (s.to.x - s.from.x) * e, s.from.y + (s.to.y - s.from.y) * e);
+      return;
+    }
+    if (pointers.size || now < next || now - down < 60) return;
+    next = now + 90;
+    const table = read();
+    if (!table) return;
+    const spots = new Map(table.items.map((i) => [i.id, i]));
+    if (!last) { last = spots; return; }
+    const movedIds = table.items.filter((i) => {
+      const was = last.get(i.id);
+      return !was || Math.hypot(was.x - i.x, was.y - i.y) > MOVED;
+    }).map((i) => i.id);
+    last = spots;
+    if (!movedIds.length) return;
+    const moves = planRoom(table.items, movedIds, table);
+    if (!moves.length) return;
+    sliding = { start: now, items: moves.map((m) => ({ id: m.id, from: { x: spots.get(m.id).x, y: spots.get(m.id).y }, to: { x: m.x, y: m.y } })) };
+    if (reducedMotion()) finish();
+  };
+}

@@ -198,7 +198,7 @@
   "suit": "trumps",
   "name": "Time",
   "meaning": {
-   "context": "A bearded man on crutches passes an hourglass pierced by an arrow. Older tarots turned this figure into the Hermit.",
+   "context": "An old man on crutches passes an hourglass pierced by an arrow. He is Time himself; later French packs swapped the hourglass for a lantern and made him the Hermit.",
    "keywordsUp": [
     "patience",
     "age"
@@ -391,7 +391,7 @@
   "suit": "trumps",
   "name": "Earth",
   "meaning": {
-   "context": "A tree stands between castles with water spouting below. Land here means settled country.",
+   "context": "A tree stands between castles with water spouting below. The Greek thinker Empedocles named earth, air, fire and water the four roots of everything.",
    "keywordsUp": [
     "grounding"
    ],
@@ -408,7 +408,7 @@
   "suit": "trumps",
   "name": "Air",
   "meaning": {
-   "context": "Birds and stars fill bands of cloud above a resting animal. Everything here is up and open.",
+   "context": "Birds and stars fill bands of cloud above a resting animal. Old astronomy put air just above our heads and the spheres of the planets beyond it.",
    "keywordsUp": [
     "ideas",
     "news"
@@ -426,7 +426,7 @@
   "suit": "trumps",
   "name": "Libra",
   "meaning": {
-   "context": "A fox sits atop a pair of scales over a porcupine. A stamp between the pans recalls that card makers paid duty.",
+   "context": "A fox sits atop a pair of scales over a porcupine. The stamp between the pans shows that tax was paid: governments taxed playing cards for centuries.",
    "keywordsUp": [
     "balance",
     "accord"
@@ -514,7 +514,7 @@
   "suit": "trumps",
   "name": "Sagittarius",
   "meaning": {
-   "context": "A centaur draws a bow with a boar at his feet. The archer aims far beyond the card.",
+   "context": "A centaur draws a bow with a boar at his feet. Mesopotamian stargazers already saw an archer, half man and half beast, in these stars.",
    "keywordsUp": [
     "aim",
     "adventure"
@@ -532,7 +532,7 @@
   "suit": "trumps",
   "name": "Cancer",
   "meaning": {
-   "context": "A crab spreads its legs across the card. A crab carries its house with it.",
+   "context": "A crab spreads its legs across the card. The sun reaches Cancer at midsummer, then starts to slip back toward winter, sideways and slowly.",
    "keywordsUp": [
     "home",
     "protection"
@@ -586,7 +586,7 @@
   "suit": "trumps",
   "name": "Leo",
   "meaning": {
-   "context": "A lion rears against a red sky. The last trumps and the airs share this red ground.",
+   "context": "A lion rears against a red sky. The Romans watched the sun enter Leo in the hottest weeks of the year, the season of the dog days.",
    "keywordsUp": [
     "pride",
     "courage"
@@ -674,7 +674,7 @@
   "suit": "trumps",
   "name": "The Sun",
   "meaning": {
-   "context": "A couple rest together under a smiling sun. A tower stands behind them.",
+   "context": "A couple rest together under a smiling sun. The game’s top five trumps, from the Star to the Trumpet, were called arie, and every one scored ten points.",
    "keywordsUp": [
     "joy",
     "warmth"
@@ -782,7 +782,7 @@
   "suit": "batons",
   "name": "Four of Batons",
   "meaning": {
-   "context": "Four staves cross in a lattice. Turned on a lathe, they look more like ceremonial rods than branches.",
+   "context": "Four staves cross in a lattice. Minchiate was usually a game for four, two against two, with partners facing each other over the table.",
    "keywordsUp": [
     "structure",
     "rest"
@@ -800,7 +800,7 @@
   "suit": "batons",
   "name": "Five of Batons",
   "meaning": {
-   "context": "Five staves meet at one point. Card players had to count the crossings at a glance.",
+   "context": "Five staves meet at one point. Arabs brought cards to Europe with a suit of polo sticks; Italians, who had no polo, turned them into batons.",
    "keywordsUp": [
     "contest",
     "energy"
@@ -818,7 +818,7 @@
   "suit": "batons",
   "name": "Six of Batons",
   "meaning": {
-   "context": "Six staves weave into a tight pattern. Woodblocks printed the lines, and the color went on afterward.",
+   "context": "Six staves weave into a tight pattern. Woodblocks printed the lines, and the color went on afterward, often brushed through a stencil.",
    "keywordsUp": [
     "progress",
     "order"
@@ -836,7 +836,7 @@
   "suit": "batons",
   "name": "Seven of Batons",
   "meaning": {
-   "context": "Seven staves fan across the card with one upright. The odd one holds the middle.",
+   "context": "Seven staves fan across the card with one upright. The number cards were worth nothing in points, yet a long run of them could wear down an opponent.",
    "keywordsUp": [
     "holding ground"
    ],
@@ -853,7 +853,7 @@
   "suit": "batons",
   "name": "Eight of Batons",
   "meaning": {
-   "context": "Eight staves cross thickly. The pattern reads as motion all at once.",
+   "context": "Eight staves cross thickly. In batons and swords the higher number wins; in cups and coins the order flips, and a two beats a nine.",
    "keywordsUp": [
     "speed",
     "busyness"
@@ -871,7 +871,7 @@
   "suit": "batons",
   "name": "Nine of Batons",
   "meaning": {
-   "context": "Nine staves lock together. The single upright keeps the bundle in order.",
+   "context": "Nine staves lock together around a single upright. Bound rods were the badge of Roman magistrates, whose guards carried them through the streets.",
    "keywordsUp": [
     "endurance"
    ],
@@ -888,7 +888,7 @@
   "suit": "batons",
   "name": "Ten of Batons",
   "meaning": {
-   "context": "Ten staves fill the frame, one lying across. It is the heaviest load in the suit.",
+   "context": "Ten staves fill the frame, one lying across. A long suit was a burden and a comfort: heavy in the hand, safe when others ran out.",
    "keywordsUp": [
     "burden",
     "completion"
@@ -941,7 +941,7 @@
   "suit": "batons",
   "name": "Queen of Batons",
   "meaning": {
-   "context": "A crowned woman rests a baton on her shoulder. She sits at ease with her authority.",
+   "context": "A crowned woman rests a baton on her shoulder. The queen came into cards in Europe; the older Islamic packs had only a king and his deputies.",
    "keywordsUp": [
     "warm authority"
    ],
@@ -958,7 +958,7 @@
   "suit": "batons",
   "name": "King of Batons",
   "meaning": {
-   "context": "A crowned man sits holding his staff like a sceptre. The baton here has become a sign of rule.",
+   "context": "A crowned man holds his staff like a sceptre. Kings were prize cards in minchiate, worth five points each to whoever captured them.",
    "keywordsUp": [
     "leadership"
    ],
@@ -1011,7 +1011,7 @@
   "suit": "coins",
   "name": "Three of Coins",
   "meaning": {
-   "context": "Three portraits, one helmeted, fill the coins. Each face was cut separately into the block.",
+   "context": "Three portraits, one helmeted, fill the coins. Collecting ancient coins with their emperors’ heads was a passion among Florentine gentlemen, the Medici included.",
    "keywordsUp": [
     "skill",
     "teamwork"
@@ -1047,7 +1047,7 @@
   "suit": "coins",
   "name": "Five of Coins",
   "meaning": {
-   "context": "Five heads look out, no two alike. The card is a little crowd of strangers.",
+   "context": "Five heads look out, no two alike. Florence built its fortune on a coin, the gold florin, which merchants trusted from London to Cairo.",
    "keywordsUp": [
     "need",
     "company"
@@ -1065,7 +1065,7 @@
   "suit": "coins",
   "name": "Six of Coins",
   "meaning": {
-   "context": "Six profiles face one another in pairs. They seem to be in conversation.",
+   "context": "Six profiles face one another in pairs. Profile was the old way to picture power, borrowed straight from Roman coins.",
    "keywordsUp": [
     "sharing",
     "giving"
@@ -1083,7 +1083,7 @@
   "suit": "coins",
   "name": "Seven of Coins",
   "meaning": {
-   "context": "Seven portraits form a diamond. Patient counting is half of this suit.",
+   "context": "Seven portraits form a diamond. Italian packs call this suit denari, from the Roman denarius, the same word that gives Spain its dinero.",
    "keywordsUp": [
     "patience",
     "assessment"
@@ -1118,7 +1118,7 @@
   "suit": "coins",
   "name": "Nine of Coins",
   "meaning": {
-   "context": "Here birds replace the portraits, each posed differently. It is the liveliest card in the suit.",
+   "context": "Here birds replace the portraits, each posed differently. The Etruscans and Romans read the will of the gods in how birds flew and fed.",
    "keywordsUp": [
     "enjoyment",
     "freedom"
@@ -1136,7 +1136,7 @@
   "suit": "coins",
   "name": "Ten of Coins",
   "meaning": {
-   "context": "Ten profiles gather like a family tree of faces. Wealth here looks like people.",
+   "context": "Ten profiles gather like a family tree of faces. In Florence money was a family affair: the great banks bore the names of households.",
    "keywordsUp": [
     "legacy",
     "household"
@@ -1154,7 +1154,7 @@
   "suit": "coins",
   "name": "Page of Coins",
   "meaning": {
-   "context": "A young woman with leaves in her hair carries a coin. She walks as though bringing it to someone.",
+   "context": "A young woman with leaves in her hair carries a coin. Minchiate gave cups and coins maids where other packs had pages, an unusual touch.",
    "keywordsUp": [
     "student",
     "offer"
@@ -1189,7 +1189,7 @@
   "suit": "coins",
   "name": "Queen of Coins",
   "meaning": {
-   "context": "A queen rests a coin on a pedestal carved with a bow. She presents it as something to keep safe.",
+   "context": "A queen rests a coin on a pedestal. Florentine brides brought their dowry in coin, and the city even ran a public fund where fathers could save for it.",
    "keywordsUp": [
     "prudent care"
    ],
@@ -1206,7 +1206,7 @@
   "suit": "coins",
   "name": "King of Coins",
   "meaning": {
-   "context": "A seated king weighs a coin in his hand. Its portrait looks back at him.",
+   "context": "A seated king weighs a coin in his hand. Money changers did the same, since a clipped or worn coin was worth less than its face.",
    "keywordsUp": [
     "mastery",
     "means"
@@ -1295,7 +1295,7 @@
   "suit": "cups",
   "name": "Five of Cups",
   "meaning": {
-   "context": "Five urns stand in two pairs around one. The middle one draws the eye.",
+   "context": "Five urns stand in two pairs around one. Tuscany’s painted pharmacy jars had this same shape and held syrups, spices and cures.",
    "keywordsUp": [
     "regret",
     "focus"
@@ -1313,7 +1313,7 @@
   "suit": "cups",
   "name": "Six of Cups",
   "meaning": {
-   "context": "Six urns face each other in two columns. They have the order of a shelf at home.",
+   "context": "Six urns face each other in two columns. In churches this suit’s cup is the chalice, and old writers linked the suit with the clergy.",
    "keywordsUp": [
     "memory",
     "kindness"
@@ -1331,7 +1331,7 @@
   "suit": "cups",
   "name": "Seven of Cups",
   "meaning": {
-   "context": "Seven urns crowd the frame around one in the middle. Choice is easy to lose in a row of lookalikes.",
+   "context": "Seven urns crowd the frame around one in the middle. In cups the low card is the strong one, so a seven is weaker than it looks.",
    "keywordsUp": [
     "many options"
    ],
@@ -1348,7 +1348,7 @@
   "suit": "cups",
   "name": "Eight of Cups",
   "meaning": {
-   "context": "Eight urns are filled partway with red. The painter shows the level in each.",
+   "context": "Eight urns are filled partway with red. Tuscan peasants shared their harvest half and half with the landowner, wine included.",
    "keywordsUp": [
     "leaving",
     "measure"
@@ -1383,7 +1383,7 @@
   "suit": "cups",
   "name": "Ten of Cups",
   "meaning": {
-   "context": "Ten urns fill the card to the edges. The suit can hold no more.",
+   "context": "Ten urns fill the card to the edges. In this suit the order runs backward, so the fullest card is the weakest of all.",
    "keywordsUp": [
     "joy",
     "family"
@@ -1401,7 +1401,7 @@
   "suit": "cups",
   "name": "Page of Cups",
   "meaning": {
-   "context": "A woman in a red headdress raises a cup. She holds it up as if for a toast.",
+   "context": "A woman in a red headdress raises a cup. She is a fantina, a maid, where most tarots would give you a young man.",
    "keywordsUp": [
     "tender news"
    ],
@@ -1418,7 +1418,7 @@
   "suit": "cups",
   "name": "Knight of Cups",
   "meaning": {
-   "context": "A man with wings and a beast’s tail points to his cup. This knight is the strangest of the four.",
+   "context": "A man with wings and a beast’s tail points to his cup. Florence loved such hybrids: painters covered walls with them after finding Nero’s buried palace in Rome.",
    "keywordsUp": [
     "invitation",
     "imagination"
@@ -1454,7 +1454,7 @@
   "suit": "cups",
   "name": "King of Cups",
   "meaning": {
-   "context": "A seated king lifts a small cup. His sceptre rests in the other hand.",
+   "context": "A seated king lifts a small cup, his sceptre in the other hand. A king’s first toast opened the feast, and nobody drank before him.",
    "keywordsUp": [
     "calm counsel"
    ],
@@ -1542,7 +1542,7 @@
   "suit": "swords",
   "name": "Five of Swords",
   "meaning": {
-   "context": "A dog looks from its kennel while birds feed outside. Five blades hang over the quiet yard.",
+   "context": "A dog looks from its kennel while birds feed outside. Medieval books gave dogs the virtue of memory: they always know the way home.",
    "keywordsUp": [
     "guard",
     "rivalry"
@@ -1560,7 +1560,7 @@
   "suit": "swords",
   "name": "Six of Swords",
   "meaning": {
-   "context": "A cat crouches under six blades and a banded ball. Its eyes are on something off the card.",
+   "context": "A cat crouches under six blades and a banded ball. Cats earned their keep in Italian kitchens and granaries, and still had a name for keeping their own counsel.",
    "keywordsUp": [
     "transition",
     "alertness"
@@ -1578,7 +1578,7 @@
   "suit": "swords",
   "name": "Seven of Swords",
   "meaning": {
-   "context": "Seven blades cross with nothing else to distract. Strategy is all there is here.",
+   "context": "Seven blades cross. A good player counted every trump as it fell and kept the count in his head until the last trick.",
    "keywordsUp": [
     "strategy"
    ],
@@ -1595,7 +1595,7 @@
   "suit": "swords",
   "name": "Eight of Swords",
   "meaning": {
-   "context": "A tiny figure sits above, and a bristly creature hides below. Eight blades stand between them.",
+   "context": "A tiny figure sits above, and a bristly creature hides below. An old proverb says the fox knows many tricks, the hedgehog only one, and it is a good one.",
    "keywordsUp": [
     "restriction",
     "caution"
@@ -1613,7 +1613,7 @@
   "suit": "swords",
   "name": "Nine of Swords",
   "meaning": {
-   "context": "Nine blades make a dense net. The eye has to work to separate them.",
+   "context": "Nine blades make a dense net. Swords as a suit came to Europe with Islamic packs, whose soldiers’ emblem was the curved scimitar; Florence made it straight.",
    "keywordsUp": [
     "worry"
    ],
@@ -1630,7 +1630,7 @@
   "suit": "swords",
   "name": "Ten of Swords",
   "meaning": {
-   "context": "Nine upright blades are crossed by a tenth. That last one closes the pattern.",
+   "context": "Nine blades are crossed by a tenth. In swords the ten outranks every other number and bows only to the court.",
    "keywordsUp": [
     "ending",
     "overload"
@@ -1648,7 +1648,7 @@
   "suit": "swords",
   "name": "Page of Swords",
   "meaning": {
-   "context": "A soldier swings a sword from behind his shield. His crest streams with the motion.",
+   "context": "A soldier swings a sword from behind his shield. Florence often hired its armies, and a paid captain could be as worrying as the enemy.",
    "keywordsUp": [
     "vigilance"
    ],
@@ -1699,7 +1699,7 @@
   "suit": "swords",
   "name": "King of Swords",
   "meaning": {
-   "context": "A king sits with a tall blade. He looks straight out at you.",
+   "context": "A king sits with a tall blade. The sword was carried upright before a ruler as a sign that he could give judgment in matters of life and death.",
    "keywordsUp": [
     "authority",
     "reason"

@@ -21,8 +21,8 @@
  "about": {
   "byline": "Robert John Thornton · 1799 to 1807",
   "history": [
-   "Thornton, a London doctor, set out to make the grandest flower book ever printed, with each plant posed in its own dramatic landscape. The project ruined him.",
-   "The flowers stand like characters in a play. When used for divination, ask what is blooming for you and what conditions it needs."
+   "Robert John Thornton, a London doctor with an inherited fortune, set out to make the grandest flower book ever printed. He hired painters and engravers and gave each plant its own stage: thunderclouds for one, moonlight and a ruined tower for another. The fortune ran out before the plates did. In 1811 he tried to save himself with a public lottery, and even that failed.",
+   "What survives is a theater of flowers, each with a mood and a temperament. When used for divination, ask what is trying to bloom in you and what conditions it needs."
   ]
  },
  "cards": [
@@ -38,7 +38,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Sacred_Egyptian_Beane_-_132036.jpeg",
    "meaning": {
-    "context": "Thornton calls it the Egyptian bean. Across Asia the lotus rises clean from mud, so it became a sign of awakening.",
+    "context": "Thornton calls it the Egyptian bean, the old Greek name. Across Asia the lotus rises clean from muddy water, which made it a Buddhist sign of awakening.",
     "keywordsUp": [
      "rising clear",
      "grace"
@@ -62,7 +62,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Blue_Egyptian_Water_Lily,_from_%22The_Temple_of_Flora,_or_Garden_of_Nature%22_MET_DP861134.jpg",
    "meaning": {
-    "context": "Ancient Egyptians painted this lily again and again. It opens with the morning and closes later in the day, like the sun’s own cycle.",
+    "context": "Egyptians laid garlands of this lily on their dead, Tutankhamun among them. It opens in the morning and closes later each day, like a small sun.",
     "keywordsUp": [
      "daily renewal",
      "clarity"
@@ -109,7 +109,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_Indian_Reed_-_132001.jpeg",
    "meaning": {
-    "context": "The canna, with seeds so hard they have been strung as beads and used in rattles. Europeans grew it as a warm-country marvel.",
+    "context": "The canna’s seeds are so hard and round that people string them as beads and shake them in rattles. Another of its names is Indian shot.",
     "keywordsUp": [
      "vivid expression",
      "resilience"
@@ -157,7 +157,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Night_Blooming_Cereus_-_132007.jpeg",
    "meaning": {
-    "context": "A cactus flower that opens after dark and is wilted by morning. People still stay up to watch it.",
+    "context": "It opens after dark and is wilted by morning. Thornton moved this Caribbean cactus to an English churchyard and put a clock tower behind it to mark the hour.",
     "keywordsUp": [
      "rare moment",
      "attention"
@@ -181,7 +181,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Dragon_Arum_-_132008.jpeg",
    "meaning": {
-    "context": "It smells of rotting meat to draw flies. Thornton painted it looming under a stormy sky, like a villain on stage.",
+    "context": "It smells of rotting meat, and flies adore it. Thornton called it as poisonous as it is foul, and his artist gave it a stormy sky with a volcano.",
     "keywordsUp": [
      "strange power",
      "honesty"
@@ -229,7 +229,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_American_Cowslip_-_132004.jpeg",
    "meaning": {
-    "context": "Now often called shooting star for its swept-back petals. Linnaeus named the group after the twelve gods.",
+    "context": "Now often called shooting star for its swept-back petals. Linnaeus named it Dodecatheon, twelve gods, a grand title for a small wildflower.",
     "keywordsUp": [
      "wish",
      "direction"
@@ -253,7 +253,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_China_Limodoron_-_132003.jpeg",
    "meaning": {
-    "context": "An orchid brought from China, when such plants were prized rarities in English glasshouses. Keeping one alive took skill.",
+    "context": "Carried from China in 1778, this was the first tropical orchid to flower in England. It was named for Lady Tankerville, whose greenhouse it bloomed in.",
     "keywordsUp": [
      "refinement",
      "care"
@@ -277,7 +277,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Large_flowering_sensitive_plant_(Mimosa_grandiflora)_-_New_illustration_of_the_Sexual_System_of_Carolus_von_Linnaeus_(1807)_-_BL.jpg",
    "meaning": {
-    "context": "A tropical relative of the mimosa, shown with hummingbirds. Sensitive plants fascinated people by seeming to respond like animals.",
+    "context": "Touch a sensitive plant and its leaves fold as if offended. Philosophers of the day wondered whether plants could feel. Hummingbirds visit this one.",
     "keywordsUp": [
      "sensitivity",
      "responsiveness"
@@ -325,7 +325,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Quadrangular_Passion-Flower_-_132002.jpeg",
    "meaning": {
-    "context": "A passion flower whose large fruit is eaten in the tropics. Beauty here comes with supper.",
+    "context": "The largest of the passion flowers, grown in the tropics for fruit the size of a melon. Cooks also use the thick rind. Beauty here comes with supper.",
     "keywordsUp": [
      "sweet result",
      "climbing"
@@ -349,7 +349,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Winged_Passion_Flower_-_132042.jpeg",
    "meaning": {
-    "context": "Named for its winged stems, it climbs by tendrils. Thornton set it against a plank wall.",
+    "context": "It climbs by tendrils, slim green springs that feel around for something to hold and then coil tight. The name comes from the wings along its stem.",
     "keywordsUp": [
      "finding support",
      "reach"
@@ -373,7 +373,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_A_Group_of_Auriculas_-_132038.jpeg",
    "meaning": {
-    "context": "English gardeners held competitions for auriculas and displayed them in little theaters. Weavers and other workers bred fine ones.",
+    "context": "Weavers bred fine auriculas beside their looms and showed them in little wooden theaters, tier on tier, with black cloth behind to set off the powdered petals.",
     "keywordsUp": [
      "pride in craft"
     ],
@@ -419,7 +419,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Temple_of_Flora,_Carnations.jpg",
    "meaning": {
-    "context": "Florists bred striped and flecked carnations to strict standards. A single bloom could be judged petal by petal.",
+    "context": "Florists sorted striped carnations by strict rules: flakes had one color on white, bizarres had two or more. A single flower could make a grower’s name.",
     "keywordsUp": [
      "variety",
      "discernment"
@@ -491,7 +491,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Pontic_Rhododendron_-_132039.jpeg",
    "meaning": {
-    "context": "Its name points to the Black Sea coast. An ancient army is said to have been sickened by honey made from such flowers.",
+    "context": "Its home includes the Black Sea coast. The Greek soldier Xenophon described an army there laid flat by wild honey, probably made from flowers like these.",
     "keywordsUp": [
      "abundance",
      "spread"
@@ -515,7 +515,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Persian_Cyclamen_-_132040.jpeg",
    "meaning": {
-    "context": "It flowers in the cool months and rests underground through summer heat. Its petals sweep back like ears.",
+    "context": "It flowers in the cool months and sleeps underground through summer. After flowering, many cyclamens coil their stems like springs and draw the seeds down to the soil.",
     "keywordsUp": [
      "quiet endurance"
     ],
@@ -538,7 +538,7 @@
    "rights": "Public domain plate from The Temple of Flora; reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_The_Snowdrop_-_132037.jpeg",
    "meaning": {
-    "context": "Among the first flowers of the English year, pushing through snow. Thornton gave it a wintry village behind.",
+    "context": "The first flower of the English year. Its sap holds a natural antifreeze, so on a hard morning it lies flat, then stands up again when the sun arrives.",
     "keywordsUp": [
      "hope",
      "first sign"

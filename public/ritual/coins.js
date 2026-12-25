@@ -295,6 +295,8 @@ export function initTableCoins({ renderer, drawer, audio }) {
       needsFit = 90; drawn = ''; hexagrams().catch(() => {}); changed?.();
     },
     remove,
+    slideTo(x, y) { if (state && !press) { state.x = x; state.y = y; } },
+    save: () => write(),
     onChange(fn) { changed = fn; },
     get state() { return state; },
   };

@@ -6,7 +6,7 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=83';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=97';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=98';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
@@ -16,6 +16,7 @@ import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=42';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=42';
 import { TABLE_TOOLS } from '../table/tools.js?v=195';
+import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=195';
 
@@ -1171,7 +1172,8 @@ async function initTarotCards() {
       activeMeaningCardId = inspected.id;
       meaningStandalone = false;
       meaningGuideNoteEl.hidden = true;
-      renderCardMeaningView();
+      if (switchedCard) deckDetour = false;
+      if (!deckDetour) renderCardMeaningView();
       if (meaningState === 'hidden' || switchedCard) {
         applyMeaningState('peek');
       } else {
@@ -2157,12 +2159,16 @@ async function initTarotCards() {
     updateHud();
   }
 
+  // The buttons under the table wait for the table itself, so all of them arrive at once.
+  function showTableButtons() { updateHud(); fabCluster.classList.remove('is-loading'); }
+
   async function startMixTable() {
     let data = null;
     try { data = JSON.parse(window.localStorage.getItem(MIX_TABLE_KEY) || 'null'); } catch (_) {}
     // the first-visit guide keeps its own table
     if (data && Array.isArray(data.decks) && data.decks.length && !isGuideActive()) await restoreMixTable(data);
     mixReady = true;
+    showTableButtons();
     setInterval(saveMixTable, 1500);
     window.addEventListener('pagehide', saveMixTable);
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveMixTable(); });
@@ -2310,14 +2316,14 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=13').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=14').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
     return candleApi;
   });
   var coinsApi = null;
-  var tableCoins = import('../ritual/coins.js?v=7').then((m) => {
+  var tableCoins = import('../ritual/coins.js?v=8').then((m) => {
     coinsApi = m.initTableCoins({ renderer, drawer: () => tableDrawer, audio });
     coinsApi.onChange(syncProps);
     syncProps();
@@ -3048,6 +3054,7 @@ async function initTarotCards() {
   });
 
   // ---------- Tactile Peeking Meaning Card (free, no AI, no limit) ----------
+  var deckDetour = false; // reading about the deck, by way of the link on a card's meaning (var: the HUD can update before this line)
   let sheetMode = 'card'; // 'card' meaning, or 'deck' info while the deck is held
   function measureMeaningOffsets() {
     const sheetH = meaningSheetEl.offsetHeight || 320;
@@ -3058,6 +3065,8 @@ async function initTarotCards() {
   }
 
   function applyMeaningState(nextState) {
+    // Folding the sheet away ends the look at the deck: what peeks is the card again.
+    if (deckDetour && nextState !== 'expanded') { deckDetour = false; renderCardMeaningView(); }
     meaningState = nextState;
     const deckPeek = sheetMode === 'deck' && nextState !== 'hidden';
     stageEl.classList.toggle('deck-info-peek', deckPeek);
@@ -3094,11 +3103,37 @@ async function initTarotCards() {
   for (const type of ['pointerdown', 'keydown']) meaningFavBtn.addEventListener(type, (e) => e.stopPropagation());
   meaningFavBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFavorite(activeDeckId); paintFavorite(); });
 
+  // From a card's meaning to its deck's info card and back, on the same open sheet.
+  const meaningBackBtn = document.getElementById('meaning-back');
+  let cardScroll = 0;
+  function openDeckFromCard() {
+    cardScroll = meaningBodyEl.scrollTop;
+    if (!renderDeckInfoView()) return;
+    sheetMode = 'card'; // the deck is not in hand; only the sheet's text has changed
+    deckDetour = true;
+    meaningBackBtn.hidden = false;
+    applyMeaningState('expanded');
+    meaningBodyEl.scrollTop = 0;
+    meaningBackBtn.focus({ preventScroll: true });
+  }
+  function backToCard() {
+    if (!deckDetour) return;
+    deckDetour = false;
+    renderCardMeaningView();
+    applyMeaningState('expanded');
+    meaningBodyEl.scrollTop = cardScroll;
+    meaningSubtitleEl.querySelector('.meaning-deck-link')?.focus({ preventScroll: true });
+  }
+  for (const type of ['pointerdown', 'keydown']) meaningBackBtn.addEventListener(type, (e) => e.stopPropagation());
+  meaningBackBtn.addEventListener('click', (e) => { e.stopPropagation(); backToCard(); });
+
   // The same bottom sheet doubles as the deck's own info card while the deck is held.
   function renderDeckInfoView() {
     const about = deckManifest && deckManifest.about;
     if (!about) return false;
     sheetMode = 'deck';
+    deckDetour = false;
+    meaningBackBtn.hidden = true;
     meaningFavBtn.hidden = false;
     paintFavorite();
     meaningTitleEl.textContent = deckManifest.name || 'This deck';
@@ -3123,6 +3158,7 @@ async function initTarotCards() {
 
   function renderCardMeaningView() {
     sheetMode = 'card';
+    meaningBackBtn.hidden = true;
     meaningFavBtn.hidden = true;
     meaningTextEl.classList.remove('is-deck-history');
     const card = activeMeaningCardId ? model.getCard(activeMeaningCardId) : null;
@@ -3179,14 +3215,23 @@ async function initTarotCards() {
     }
     metaParts.push(arcanaLabel);
     if (meaning.element) metaParts.push(meaning.element);
-    metaParts.push(deckLabel);
-    meaningSubtitleEl.textContent = metaParts.join(' · ');
+    meaningSubtitleEl.textContent = metaParts.filter(Boolean).join(' · ') + ' · ';
+    if (deckManifest?.about) {
+      const link = document.createElement('button');
+      link.type = 'button';
+      link.className = 'meaning-deck-link';
+      link.textContent = deckLabel;
+      link.setAttribute('aria-label', `About this deck: ${deckLabel}`);
+      link.addEventListener('click', openDeckFromCard);
+      meaningSubtitleEl.append(link);
+    } else meaningSubtitleEl.append(deckLabel);
   }
 
   function openCardMeaning(cardId, { showGuideNote = false } = {}) {
     const card = model.getCard(cardId);
     if (!card || !getCardMeaning(card)) return;
     activeMeaningCardId = cardId;
+    deckDetour = false;
     meaningStandalone = !(sim.isInspectingCard && sim.inspectedCardId === cardId);
     meaningGuideNoteEl.hidden = !showGuideNote;
 
@@ -4159,9 +4204,51 @@ async function initTarotCards() {
 
   updateHud();
   if (MIXED) setTimeout(startMixTable, 0);
+  else showTableButtons();
+  setTimeout(showTableButtons, 6000); // whatever happens to a saved table, never leave them hidden
 
   let lastTs = performance.now();
   let lastJumperAirCount = 0;
+
+  // Nothing on the table sits on top of anything else: what is already there slides aside.
+  const upright = (x, y, z) => { // how far up the cloth something this tall reaches, seen from here
+    const s = renderer.projectWorldToScreen(x, y, z);
+    const p = renderer.screenToTable(s.x, s.y, 0);
+    return p ? Math.max(0, p.y - y) : 0;
+  };
+  const makeRoom = initMakeRoom({
+    reducedMotion: () => reducedMotion,
+    read() {
+      if (!MIXED || guideStep !== 'done' || deckLoading || sim.isInHand || document.body.classList.contains('box-open')) return null;
+      const items = occupied().map(({ id, x, y }) => {
+        const sz = getToolWorldSize(getToolById(id));
+        return { id, x, y, box: { l: sz.w / 2, r: sz.w / 2, b: sz.h / 2 + 0.35, t: sz.h / 2 } }; // the stack's near edge shows below its top card
+      });
+      const candle = candleApi?.state, coins = coinsApi?.state, orrery = window.__MM_ORRERY__?.spot;
+      if (candle) items.push({ id: 'candle', x: candle.x, y: candle.y, box: { l: 0.7, r: 0.7, b: 0.7, t: 0.9 } });
+      if (coins) items.push({ id: 'coins', x: coins.x, y: coins.y, box: { l: 1.25, r: 1.25, b: 1.3, t: 0.9 } });
+      if (orrery) items.push({ id: 'orrery', x: orrery.x, y: orrery.y, box: { l: 1.7, r: 1.7, b: 0.75, t: Math.min(4, upright(orrery.x, orrery.y, 2.6)) } });
+      const bd = sim.bounds;
+      const card = { l: sim.cardW / 2, r: sim.cardW / 2, b: sim.cardH / 2, t: sim.cardH / 2 };
+      const keepClear = allDecks().flatMap((d) => d.model.tableIds.map((c) => d.sim.bodies.get(c)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY, box: card })));
+      for (const slot of sim.activeSpread?.slots || []) keepClear.push({ x: slot.x, y: slot.y, box: card });
+      return { items, keepClear, surface: sim.tableSurface, view: { minX: -bd.halfW, maxX: bd.halfW, minY: bd.minY, maxY: bd.maxY } };
+    },
+    move(id, x, y) {
+      if (id === 'candle') candleApi?.slideTo(x, y);
+      else if (id === 'coins') coinsApi?.slideTo(x, y);
+      else if (id === 'orrery') window.__MM_ORRERY__?.slideTo(x, y);
+      else if (deckOnTable && id === activeDeckId) sim.setDeckHome(x, y, true);
+      else {
+        const t = tableTools.find((o) => o.id === id);
+        if (!t) return;
+        t.x = x; t.y = y;
+        if (parked.has(id)) parked.get(id).sim.setDeckHome(x, y, true);
+        else syncProps();
+      }
+    },
+    done() { syncProps(); saveTools(); candleApi?.save(); coinsApi?.save(); },
+  });
 
   let boxOpenSince = 0;
   function frame(now) {
@@ -4182,6 +4269,7 @@ async function initTarotCards() {
 
     sim.step(dt);
     renderer.stepCamera(dt);
+    makeRoom(now);
     btnGatherAll.hidden = true; // Gather itself takes back every deck now
     if (now < restingSettleUntil) for (const d of parked.values()) d.sim.step(Math.min(dt, 1 / 30));
     renderer.render();

@@ -5,7 +5,7 @@
   "suit": "oracle",
   "name": "The Voyage",
   "meaning": {
-   "context": "The figure in a ring with eagle, bull and lion names the element Earth below.",
+   "context": "The angel, eagle, bull and lion are the old signs of the four Gospel writers. Tarot’s World card gathers them the same way, around a figure in a ring.",
    "keywordsUp": [
     "journey",
     "ground"
@@ -23,7 +23,7 @@
   "suit": "oracle",
   "name": "Clearing Up",
   "meaning": {
-   "context": "A sun breaks over a seated woman holding a wreath; the foot reads Victory.",
+   "context": "Victory is the figure below, holding out a wreath. Greek and Roman winners took home leaves, and the honor was worth more than gold.",
    "keywordsUp": [
     "clarity",
     "victory"
@@ -41,7 +41,7 @@
   "suit": "oracle",
   "name": "Conversation",
   "meaning": {
-   "context": "A rainbow spans two towers, with Water named beneath.",
+   "context": "Two towers and two dogs come straight from tarot’s Moon. The rainbow is new: in Genesis it seals a promise, the first long talk after the flood.",
    "keywordsUp": [
     "talk",
     "bridge"
@@ -59,7 +59,7 @@
   "suit": "oracle",
   "name": "Bright Stars",
   "meaning": {
-   "context": "A kneeling figure pours water under a starry sky, much like the Star of tarot.",
+   "context": "The signs in the sky are the planets, written in astrologers’ shorthand. The kneeling woman with her two jugs is borrowed from tarot’s Star.",
    "keywordsUp": [
     "hope",
     "air"
@@ -77,7 +77,7 @@
   "suit": "oracle",
   "name": "Creation",
   "meaning": {
-   "context": "Two first people wake in a garden; the foot reads Generation.",
+   "context": "Etteilla rebuilt the start of tarot around the Bible’s days of Creation. This card follows him, with the first two people waking in a garden.",
    "keywordsUp": [
     "beginning",
     "birth"
@@ -95,7 +95,7 @@
   "suit": "oracle",
   "name": "Force Majeure",
   "meaning": {
-   "context": "Force majeure is still the legal term for events nobody can control.",
+   "context": "The figure is tarot’s Devil under a lawyer’s name. Force majeure is still the term in contracts for events nobody could prevent.",
    "keywordsUp": [
     "great force",
     "enterprise"
@@ -113,16 +113,16 @@
   "suit": "oracle",
   "name": "Strength Card",
   "meaning": {
-   "context": "A woman masters a lion; the other end reads Enemy Subdued.",
+   "context": "A woman calms a lion with her bare hands. Turned over, the caption reads boredom and disgust, the slump that follows when courage runs out.",
    "keywordsUp": [
     "courage",
     "mastery"
    ],
    "keywordsRev": [
-    "temper"
+    "weariness"
    ],
    "upright": "Calm wins.",
-   "reversed": "Anger is running you."
+   "reversed": "You have had enough. Rest before you push again."
   }
  },
  {
@@ -131,7 +131,7 @@
   "suit": "oracle",
   "name": "Prudence Card",
   "meaning": {
-   "context": "She holds the winged staff of Mercury over a serpent; the foot says The People.",
+   "context": "“Be wise as serpents,” says the Gospel of Matthew, which is why painters gave Prudence a snake. She carries the staff of Mercury, god of messages.",
    "keywordsUp": [
     "prudence",
     "tact"
@@ -149,7 +149,7 @@
   "suit": "oracle",
   "name": "Temperance Card",
   "meaning": {
-   "context": "A winged figure pours in measure; turned over, the sun gives way to Night.",
+   "context": "Temperance is mixing her drink. Greeks and Romans added water to wine, and taking it neat was thought the mark of a barbarian.",
    "keywordsUp": [
     "balance",
     "patience"
@@ -167,7 +167,7 @@
   "suit": "oracle",
   "name": "Themis",
   "meaning": {
-   "context": "Themis was the Greek Titan of right order, whose scales courthouses still show.",
+   "context": "Themis was the Greek Titan of right order. Turn her over and a rich man dangles his purse: the pack knew what could tip a scale.",
    "keywordsUp": [
     "justice",
     "verdict"
@@ -185,7 +185,7 @@
   "suit": "oracle",
   "name": "Fortune",
   "meaning": {
-   "context": "She balances on a globe, hard to catch and quick to roll away.",
+   "context": "Romans set Fortune on a ball because she never stands still. The other end shows a turning ring and promises an increase.",
    "keywordsUp": [
     "luck",
     "increase"
@@ -203,7 +203,7 @@
   "suit": "oracle",
   "name": "Grief and Mourning",
   "meaning": {
-   "context": "A veiled mourner leans on an urn under a willow, the period's picture of loss.",
+   "context": "Urns and willows filled the mourning pictures of the 1790s, a fashion taken from ancient tombs. An owl keeps the widow company.",
    "keywordsUp": [
     "mourning",
     "care"
@@ -221,7 +221,7 @@
   "suit": "oracle",
   "name": "Dissension",
   "meaning": {
-   "context": "A war chariot charges; the other end names Bellona, Rome's goddess of war.",
+   "context": "The other end names Bellona, the Roman war goddess. At her temple a priest declared war by hurling a spear over a column into land called the enemy’s.",
    "keywordsUp": [
     "quarrel",
     "conflict"
@@ -239,7 +239,7 @@
   "suit": "oracle",
   "name": "Between Vice and Virtue",
   "meaning": {
-   "context": "A man is pulled between two women, the old choice of Hercules.",
+   "context": "In a Greek tale young Hercules meets two women at a crossroads. One offers ease, the other hard work and honor. He takes the harder road.",
    "keywordsUp": [
     "choice",
     "conscience"
@@ -257,7 +257,7 @@
   "suit": "oracle",
   "name": "The Wedding",
   "meaning": {
-   "context": "Cupid stands between bride and groom under an arch.",
+   "context": "In 1792 France made marriage a civil contract and allowed divorce in the same stroke. This couple stands before a classical arch, with no priest in sight.",
    "keywordsUp": [
     "marriage",
     "union"
@@ -275,7 +275,7 @@
   "suit": "oracle",
   "name": "Juno",
   "meaning": {
-   "context": "Juno, queen of the Roman gods, keeps her peacock and watched over marriages.",
+   "context": "The eyes on the peacock’s tail belonged to Argus, Juno’s hundred-eyed watchman. When he was killed, she set them in her bird’s feathers.",
    "keywordsUp": [
     "protection",
     "patronage"
@@ -293,7 +293,7 @@
   "suit": "oracle",
   "name": "The Fool",
   "meaning": {
-   "context": "A wanderer with a bundle is nipped by an animal; the other end shows a conjurer.",
+   "context": "The Fool walks on while an animal tears at his leg, just as in tarot. The other end holds the conjurer, so one card deals both the fooled and the fooler.",
    "keywordsUp": [
     "leap",
     "freedom"
@@ -311,16 +311,16 @@
   "suit": "oracle",
   "name": "The Questioner",
   "meaning": {
-   "context": "A woman sits in a grove; the foot reads Confidant, the one you tell.",
+   "context": "Consultante is the woman who has come to ask. The other end reads consultant, the man who asks, and shows only a gap in the clouds.",
    "keywordsUp": [
     "the asker",
     "reflection"
    ],
    "keywordsRev": [
-    "confidence"
+    "the other person"
    ],
    "upright": "Listen to yourself.",
-   "reversed": "Share it with one trusted person."
+   "reversed": "Look at it from the other person’s side."
   }
  },
  {
@@ -329,7 +329,7 @@
   "suit": "oracle",
   "name": "Departure",
   "meaning": {
-   "context": "A rider takes leave; the card also reads abandonment.",
+   "context": "One end is a goodbye on horseback. The other is Hymen, the Greek god of weddings, flying in with his torch.",
    "keywordsUp": [
     "leaving",
     "change"
@@ -347,16 +347,17 @@
   "suit": "oracle",
   "name": "The Single Life",
   "meaning": {
-   "context": "A man sits alone with his bottle, labeled indecision.",
+   "context": "A bachelor smokes over his bottle, unable to decide. His card turns over to Lucina, the Roman goddess who brought babies into the light.",
    "keywordsUp": [
     "independence",
     "pause"
    ],
    "keywordsRev": [
-    "indecision"
+    "fertility",
+    "new life"
    ],
    "upright": "Your own company serves.",
-   "reversed": "Make up your mind."
+   "reversed": "Something is ready to be born."
   }
  },
  {
@@ -365,7 +366,7 @@
   "suit": "oracle",
   "name": "Abundance",
   "meaning": {
-   "context": "A woman with a horn of plenty; the foot reads Hope.",
+   "context": "Her crown is a city wall, the sign of an ancient goddess who kept a town fed. The horn of plenty once belonged to the goat that nursed baby Jupiter.",
    "keywordsUp": [
     "plenty",
     "hope"
@@ -383,7 +384,7 @@
   "suit": "oracle",
   "name": "Good Faith",
   "meaning": {
-   "context": "Two men clasp hands: friendship and success, or a lawsuit if reversed.",
+   "context": "Good faith was a goddess in Rome, Fides, and clasped right hands were her sign. Turned over, the same two parties meet in court.",
    "keywordsUp": [
     "friendship",
     "success"
@@ -401,7 +402,7 @@
   "suit": "oracle",
   "name": "The Obstacle",
   "meaning": {
-   "context": "A man and child meet a milestone; the other end shows Fame with her trumpet.",
+   "context": "A marker stone blocks the way. On the other end flies Fame, whom the poet Virgil described as covered in eyes and tongues, repeating true and false alike.",
    "keywordsUp": [
     "obstacle",
     "effort"
@@ -419,7 +420,7 @@
   "suit": "oracle",
   "name": "Prison",
   "meaning": {
-   "context": "Bars and stairs above, a shipwreck below.",
+   "context": "Paris had torn down the Bastille, its most hated prison, only a few years before. The far end is a shipwreck: two ways to lose your freedom.",
    "keywordsUp": [
     "confinement",
     "limit"
@@ -437,7 +438,7 @@
   "suit": "oracle",
   "name": "The Patrol",
   "meaning": {
-   "context": "The night watch passes a sentry box; the other end warns of thieves.",
+   "context": "The caption promises safety and a sudden pursuit. Flip it and thieves have a traveler in hand, a real fear on dark roads and unlit streets.",
    "keywordsUp": [
     "safety",
     "sudden visit"
@@ -455,7 +456,7 @@
   "suit": "oracle",
   "name": "House and Table",
   "meaning": {
-   "context": "Friends feast together; the other end names a courtier.",
+   "context": "Four friends lift their glasses at the table. The other end shows a couple embracing and someone jealous behind the curtain.",
    "keywordsUp": [
     "hospitality",
     "feast"
@@ -473,7 +474,7 @@
   "suit": "oracle",
   "name": "The City",
   "meaning": {
-   "context": "A walled town across the river; reversed, a ship wishes you a good voyage.",
+   "context": "Paris had a wall too, built to tax goods at the gates. Crowds burned its tollhouses in July 1789, days before the Bastille fell.",
    "keywordsUp": [
     "city",
     "community"
@@ -491,7 +492,7 @@
   "suit": "oracle",
   "name": "The Dandy",
   "meaning": {
-   "context": "The petit-maître was the foppish young man Paris loved to mock.",
+   "context": "A petit-maître was a young man of studied elegance, forever mocked on the stage. He throws up his hands, and the other end slips him a love letter.",
    "keywordsUp": [
     "awkwardness",
     "charm"
@@ -510,7 +511,7 @@
   "suit": "oracle",
   "name": "Thrift",
   "meaning": {
-   "context": "A man weighs his purse; turned over, solitude and rest.",
+   "context": "The Revolution’s paper money lost nearly all its value by 1796. A man who kept coins locked in a chest had reason to look pleased.",
    "keywordsUp": [
     "savings",
     "care"
@@ -528,16 +529,16 @@
   "suit": "oracle",
   "name": "The Brawl",
   "meaning": {
-   "context": "A rowdy scene of drink and blows; the other end reads rupture.",
+   "context": "Batterie, bacchanal, dispute: the caption tells the evening in three words. The other end is a hypocrite in black, and he may be the worse company.",
    "keywordsUp": [
     "dispute",
     "noise"
    ],
    "keywordsRev": [
-    "breakup"
+    "hypocrisy"
    ],
    "upright": "Keep your head.",
-   "reversed": "Something splits for good."
+   "reversed": "Someone calm and pious may not mean well."
   }
  },
  {
@@ -546,16 +547,17 @@
   "suit": "oracle",
   "name": "The Father of the Family",
   "meaning": {
-   "context": "An old man is tended by his household.",
+   "context": "Festivals of the 1790s honored old age as a civic virtue, and fathers were seated in places of respect. The other end warns of idle, ill-natured talk.",
    "keywordsUp": [
     "elder",
     "family"
    ],
    "keywordsRev": [
-    "flattery"
+    "company",
+    "gossip"
    ],
    "upright": "An elder's wisdom helps.",
-   "reversed": "Sweet talk hides a motive."
+   "reversed": "Enjoy the company. Doubt the chatter."
   }
  },
  {
@@ -564,7 +566,7 @@
   "suit": "oracle",
   "name": "Charity",
   "meaning": {
-   "context": "Charity is drawn as a mother with children, as painters had shown her for centuries.",
+   "context": "The barred window tells the tale. In a Roman story a daughter kept her starving father alive in prison with her own milk, and her jailers let him go.",
    "keywordsUp": [
     "kindness",
     "candor"
@@ -582,7 +584,7 @@
   "suit": "oracle",
   "name": "The Dark Man",
   "meaning": {
-   "context": "He offers a hand, described as wholehearted.",
+   "context": "Both ends are generous men, one dark, one fair. The dark one is de tout cœur, wholehearted, and puts his gift straight into the woman’s hand.",
    "keywordsUp": [
     "sincere man"
    ],
@@ -599,7 +601,7 @@
   "suit": "oracle",
   "name": "The Good Woman",
   "meaning": {
-   "context": "A woman minds a child at her table.",
+   "context": "Two good women share this card, a dark one and a fair one. Each is the queen of a suit, so a reader could seat a real neighbor at the table.",
    "keywordsUp": [
     "kind woman",
     "care"
@@ -617,7 +619,7 @@
   "suit": "oracle",
   "name": "The Dark Youth",
   "meaning": {
-   "context": "A young man lounges in the foreground, the card's plain type for a suitor or son.",
+   "context": "He sprawls in a chair in the pose of a man with nowhere to be. Old packs made the knaves into suitors, sons and younger brothers.",
    "keywordsUp": [
     "young man"
    ],
@@ -634,7 +636,7 @@
   "suit": "oracle",
   "name": "Two Maidens",
   "meaning": {
-   "context": "Fair and dark young women stand together, the two ends naming each.",
+   "context": "Their high white dresses copied Greek statues, the great fashion of the 1790s. The two ends sort four girls by the exact shade of their hair.",
    "keywordsUp": [
     "friendship",
     "youth"
@@ -652,7 +654,7 @@
   "suit": "oracle",
   "name": "News from a Stranger",
   "meaning": {
-   "context": "A traveler with a staff; reversed, a man from the country.",
+   "context": "News often traveled on someone’s back. Peddlers walked from village to village with almanacs, ribbons and stories from the last town.",
    "keywordsUp": [
     "news",
     "visitor"

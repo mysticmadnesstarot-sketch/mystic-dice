@@ -19,10 +19,10 @@
   "rights": "Original MMTC design, not an archival back"
  },
  "about": {
-  "byline": "B. Dondorf · Frankfurt",
+  "byline": "B. Dondorf · Frankfurt · c. 1878–1910",
   "history": [
-   "B. Dondorf of Frankfurt was known for some of the finest color printing on any playing cards in the nineteenth century.",
-   "This is their Lenormand, with a small playing card above each scene. The scan we have is missing card 32, the Moon. When used for divination, read the cards together as a sentence."
+   "Before these pictures told fortunes, they were a board game. In 1799 Johann Kaspar Hechtel of Nuremberg published the Game of Hope: 36 numbered cards laid in a square, two dice, and a race to the Anchor. After the death of Mademoiselle Lenormand, the most famous fortune-teller in Paris, German publishers put her name on the same 36 images, and a new way of reading cards was born.",
+   "Bernhard Dondorf’s firm in Frankfurt was admired for its fine color printing, and it kept the old playing card at the top of each scene. This set has 35 of the 36 cards; number 32, the Moon, is missing. When used for divination, lay the cards side by side and read them like words in a sentence: ship and letter, news from far away."
   ]
  },
  "cards": [
@@ -38,7 +38,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(01_of_70).jpg",
    "meaning": {
-    "context": "The small card inset shows the nine of hearts, so players could also read it as a playing card.",
+    "context": "Before the telegraph, the fastest news arrived at the speed of a horse. A rider at the gate might bring a birth, a debt or a proposal, and the whole house stopped to hear which. That is why this deck begins with him.",
     "keywordsUp": [
      "news",
      "arrival"
@@ -63,7 +63,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(03_of_70).jpg",
    "meaning": {
-    "context": "Two round clover heads and leaves: a meadow plant farmers prized.",
+    "context": "European folklore gave a leaf of clover small, everyday powers: tucked in a shoe or a prayer book, it brought luck to whoever had found it by chance. Farmers knew a plainer blessing, since clover feeds both cattle and soil.",
     "keywordsUp": [
      "luck",
      "chance"
@@ -87,7 +87,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(05_of_70).jpg",
    "meaning": {
-    "context": "A German printer in Frankfurt drew this ship for a public dreaming of passage abroad.",
+    "context": "In the 1800s millions of Germans boarded ships like this one, most of them bound for America. Behind every sail was a kitchen table where someone had decided to go. The ship came to mean distance, trade and hope with a ticket in its hand.",
     "keywordsUp": [
      "journey",
      "trade"
@@ -112,7 +112,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(07_of_70).jpg",
    "meaning": {
-    "context": "The king of hearts presides over a tidy white house.",
+    "context": "In the board game that gave us these pictures, a player who landed on the House had to pay to get in. Home has always had its costs. This one is a proper villa, the dream of a prospering German family.",
     "keywordsUp": [
      "home",
      "family"
@@ -137,7 +137,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(09_of_70).jpg",
    "meaning": {
-    "context": "A broad old tree is read for health, since it grows slowly and lasts.",
+    "context": "German villages often grew up around one great tree, where neighbors danced, traded and sometimes held court. It outlived everyone who sat beneath it, so readers turn to the tree for health, family and anything that needs decades.",
     "keywordsUp": [
      "health",
      "roots"
@@ -162,7 +162,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(11_of_70).jpg",
    "meaning": {
-    "context": "A king of clubs sits against a blue bank of cloud over a hill.",
+    "context": "Landing on the Clouds in the old Game of Hope sent you back four spaces. Many readers still check which edge of this card is dark and which is light: trouble lies on one side, clearing weather on the other.",
     "keywordsUp": [
      "confusion",
      "trouble"
@@ -187,7 +187,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(13_of_70).jpg",
    "meaning": {
-    "context": "The queen of clubs sits above a snake wound round a dead branch.",
+    "context": "A snake cost three counters in the board game behind this deck. European tales made it a creature of clever speech and hidden motives, yet it was also the healer’s emblem, coiled around the staff of the Greek god Asclepius.",
     "keywordsUp": [
      "complication",
      "cunning"
@@ -211,7 +211,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(15_of_70).jpg",
    "meaning": {
-    "context": "A draped coffin says ending plainly; readers usually mean a change, not a death.",
+    "context": "In the original game the Coffin did not end your turn at the table. You waited there until you rolled a double or another player took your place. Readers keep that sense: something stops, and then life moves on.",
     "keywordsUp": [
      "ending",
      "closure"
@@ -236,7 +236,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(17_of_70).jpg",
    "meaning": {
-    "context": "A ribboned nosegay was the polite gift of the age, each flower with its own meaning.",
+    "context": "Nineteenth-century books taught readers to send messages in flowers, a rose for love, a violet for modesty. The dictionaries often disagreed, so a bouquet could say more than its giver intended. The kindness, at least, was always clear.",
     "keywordsUp": [
      "gift",
      "joy"
@@ -261,7 +261,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(19_of_70).jpg",
    "meaning": {
-    "context": "A sickle rests on tied wheat at harvest's end.",
+    "context": "Harvest was the hinge of the farming year. In parts of Germany the last sheaf was dressed, named and carried home with ceremony, because the spirit of the grain was thought to live in it. The blade is quick; what it cuts took all summer.",
     "keywordsUp": [
      "harvest",
      "decision"
@@ -286,7 +286,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(21_of_70).jpg",
    "meaning": {
-    "context": "A broom of twigs and a knotted lash were tools of chores and punishment alike.",
+    "context": "A bundle of birch twigs swept the floor, beat the carpet and, in harsher households, punished the children. Germany’s Saint Nicholas even had a companion who carried one. The same tool cleans and stings, which is how readers take this card.",
     "keywordsUp": [
      "effort",
      "dispute"
@@ -311,7 +311,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(23_of_70).jpg",
    "meaning": {
-    "context": "One bird sits the nest while its mate flies in.",
+    "context": "In the Game of Hope, a player on the Ship sailed straight to the Birds. Readers hear them as talk: two voices on one branch, the gossip, worry and tenderness that keep a pair in step.",
     "keywordsUp": [
      "conversation",
      "partnership"
@@ -336,7 +336,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(25_of_70).jpg",
    "meaning": {
-    "context": "Rolling a hoop with a stick was a favorite street game for centuries.",
+    "context": "Hoop rolling was old even in ancient Greece, where vases show youths driving hoops with a stick. The trick is to keep running, since a hoop stays up only while it moves. Children understand beginnings that way.",
     "keywordsUp": [
      "innocence",
      "beginning"
@@ -360,7 +360,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(27_of_70).jpg",
    "meaning": {
-    "context": "The fox rests in its den with a bird it has caught.",
+    "context": "Medieval Europe had its favorite rogue in Reynard, a fox who talked his way out of every trial. German readers knew him through Goethe, who retold his story in 1794. A fox like this never wins by strength, so listen closely to what he says.",
     "keywordsUp": [
      "shrewdness",
      "work"
@@ -385,7 +385,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(29_of_70).jpg",
    "meaning": {
-    "context": "A heavy bear on the rocks, the strongest animal most Europeans knew.",
+    "context": "The word bear in English and German comes from an old word for “the brown one.” Many scholars think northern hunters avoided the animal’s true name in case it heard them. Power like that is worth addressing with respect.",
     "keywordsUp": [
      "power",
      "protector"
@@ -410,7 +410,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(31_of_70).jpg",
    "meaning": {
-    "context": "Sailors steered by these long before this card was printed.",
+    "context": "The Stars were the luckiest stop on the old game board, worth six counters. Sailors had better reasons to love them: by the height of the North Star a navigator could tell how far north he had come, even with no land in sight.",
     "keywordsUp": [
      "hope",
      "direction"
@@ -435,7 +435,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(33_of_70).jpg",
    "meaning": {
-    "context": "The queen of hearts watches a stork in the reeds.",
+    "context": "German families loved to have storks nest on the roof; some set out a cartwheel to tempt them. The birds left for Africa and came back each spring, and children were told they brought the babies. So the stork means change with a homecoming in it.",
     "keywordsUp": [
      "change",
      "move"
@@ -460,7 +460,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(35_of_70).jpg",
    "meaning": {
-    "context": "A dog waits by its kennel, a slipper at its paws.",
+    "context": "Argos, the old dog of Odysseus, waited twenty years and knew his master through a beggar’s disguise when no one else did. Fido, the classic dog’s name, comes from the Latin for “I trust.” This card asks for that kind of friend.",
     "keywordsUp": [
      "loyalty",
      "friendship"
@@ -485,7 +485,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(37_of_70).jpg",
    "meaning": {
-    "context": "A flag flies above the crag where a lookout could see for miles.",
+    "context": "German towns kept a watchman in the tower, day and night, to ring for fire and blow a horn for the hours. He saw everything and spoke to almost no one. The view is wide up here, and a little lonely.",
     "keywordsUp": [
      "overview",
      "authority"
@@ -510,7 +510,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(39_of_70).jpg",
    "meaning": {
-    "context": "Public fountains made gardens the place to meet.",
+    "context": "When royal gardens opened to the public, ordinary people gained a place to stroll, flirt and be seen. In the old game two different cards sent players here, as if every road led to company in the end.",
     "keywordsUp": [
      "community",
      "events"
@@ -535,7 +535,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(41_of_70).jpg",
    "meaning": {
-    "context": "A sheer rock face fills the card.",
+    "context": "The Mountain held a player fast in the Game of Hope until a double was rolled or someone else arrived. Travelers of the time knew the feeling. Before tunnels, one bad pass could stop a journey for a season.",
     "keywordsUp": [
      "obstacle",
      "endurance"
@@ -560,7 +560,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(43_of_70).jpg",
    "meaning": {
-    "context": "A wayside cross marks where the paths divide, a common sight in Catholic country.",
+    "context": "Crosses and small shrines stood at country crossroads so travelers could pray before choosing, and folklore made the spot uncanny: a place where spirits and bargains met. The decision itself has always felt a little haunted.",
     "keywordsUp": [
      "choice",
      "direction"
@@ -585,7 +585,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(45_of_70).jpg",
    "meaning": {
-    "context": "Mice sharing a stolen loaf show small losses that add up.",
+    "context": "One mouse eats very little. A family of them could ruin a winter’s grain, which is why a good cat was worth real money on a farm. Readers use this card for what disappears in crumbs.",
     "keywordsUp": [
      "drain",
      "anxiety"
@@ -610,7 +610,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(47_of_70).jpg",
    "meaning": {
-    "context": "A red heart sits in a ring of roses beneath the jack of hearts.",
+    "context": "A player who landed on the Heart was sent across the board to the Gentleman or the Lady. The familiar heart shape had already been on playing cards for some three hundred years by then, and it still knew exactly where to go.",
     "keywordsUp": [
      "love",
      "warmth"
@@ -635,7 +635,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(49_of_70).jpg",
    "meaning": {
-    "context": "The ace of clubs carries a single ornate ring.",
+    "context": "The Ring earned three counters in the old game, a good find. Romans exchanged rings at betrothal, and a circle has no loose end, so it came to stand for promises of every sort: marriage, contracts, partnerships.",
     "keywordsUp": [
      "promise",
      "agreement"
@@ -659,7 +659,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(51_of_70).jpg",
    "meaning": {
-    "context": "A clasped volume with a ribbon keeps its contents private.",
+    "context": "Many German homes owned one great book with metal clasps, and families wrote their births and deaths inside its cover. Some secrets are hidden. Others are kept safely, waiting for someone entitled to open them.",
     "keywordsUp": [
      "knowledge",
      "secret"
@@ -684,7 +684,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(53_of_70).jpg",
    "meaning": {
-    "context": "A wax-sealed note waits on a tray, the way post was presented in a proper house.",
+    "context": "A seal told you two things before you read a word: who had written, and whether anyone had peeked. Pressed into hot wax with a ring or stamp, it could not be opened without breaking. This letter is still intact.",
     "keywordsUp": [
      "message",
      "document"
@@ -709,7 +709,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(55_of_70).jpg",
    "meaning": {
-    "context": "This card stands for a man asking the question, or the man most involved.",
+    "context": "In a Lenormand reading this figure stands for the person asking or the man who matters most, and everything around him describes his life. The old game sent him to the Sun, so he begins with good prospects.",
     "keywordsUp": [
      "the asker",
      "clarity"
@@ -734,7 +734,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(57_of_70).jpg",
    "meaning": {
-    "context": "Placed face to face with the gentleman, the two show whether people turn toward each other.",
+    "context": "Readers place the Lady and then study what lies before and behind her: the future where she looks, the past at her back. In the old game she was sent to the Moon, the one card missing from this set.",
     "keywordsUp": [
      "the asker",
      "poise"
@@ -759,7 +759,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(59_of_70).jpg",
    "meaning": {
-    "context": "A white lily has long stood for purity, and in these decks for mature calm.",
+    "context": "The white lily belongs to the Virgin Mary in Christian art, where the angel Gabriel often carries one to her. Lenormand readers added a second meaning, the calm of later life. It is a flower for people who no longer need to hurry.",
     "keywordsUp": [
      "peace",
      "maturity"
@@ -784,7 +784,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(61_of_70).jpg",
    "meaning": {
-    "context": "The ace of diamonds hangs over dawn behind the hills.",
+    "context": "Older German calls the sun Frau Sonne, a lady, and in Norse myth she drives her chariot just ahead of a hungry wolf. Every dawn was a race she had won again. Few cards in this deck are more welcome.",
     "keywordsUp": [
      "success",
      "energy"
@@ -809,7 +809,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(63_of_70).jpg",
    "meaning": {
-    "context": "An ornate key on a gold sky, with the eight of diamonds above.",
+    "context": "The mistress of a large household wore her keys at the waist, and everyone could hear her authority coming. In some regions a bride received them when she took charge of the home. A key means access, and also responsibility.",
     "keywordsUp": [
      "certainty",
      "solution"
@@ -833,7 +833,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(65_of_70).jpg",
    "meaning": {
-    "context": "The king of diamonds reigns over fish in a lively sea.",
+    "context": "Fish meant money long before this card. Herring built the wealth of the Hanseatic League, the medieval trading towns of the German coast, and barrels of salted fish passed almost like coin. Readers still see business in this water.",
     "keywordsUp": [
      "money",
      "abundance"
@@ -858,7 +858,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(67_of_70).jpg",
    "meaning": {
-    "context": "The anchor on the sand shows a ship safely in.",
+    "context": "This is the winning square. In the Game of Hope the first player to land on the Anchor took the prize, because the anchor was the Christian sign of hope, “sure and steadfast.” You have thrown the dice; now you hold.",
     "keywordsUp": [
      "security",
      "work"
@@ -883,7 +883,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b105431980_(69_of_70).jpg",
    "meaning": {
-    "context": "A gilded cross closes the deck; readers take it for burdens that matter.",
+    "context": "One step beyond the Anchor lay the Cross, where a player who overshot was stuck. It is the last card of the 36, and readers give it weight: a burden, a duty, or a faith strong enough to carry both.",
     "keywordsUp": [
      "duty",
      "trial"

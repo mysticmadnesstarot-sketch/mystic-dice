@@ -1476,3 +1476,14 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .drawer-chip[aria-pressed="true"] { background: #fff; color: #1d120b; }
 .drawer-item-year { font-size: 9.5px; line-height: 1.1; color: rgba(255,255,255,.65); text-align: center; }
 .drawer-item:has(.drawer-item-year) .drawer-item-title { height: auto; }
+
+/* A card's meaning links to its deck's info card, with an arrow back. */
+.meaning-back { flex: none; width: 40px; height: 40px; margin: 0 -4px 0 -10px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; }
+.meaning-back[hidden] { display: none; }
+.meaning-back svg { width: 22px; height: 22px; }
+.meaning-back:not([hidden]) + .meaning-title-row { margin-right: auto; }
+.meaning-deck-link { padding: 8px 0; margin: -8px 0; border: 0; background: none; color: #fff; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* The table's buttons fade in together once the deck is ready. */
+.fab-cluster { transition: opacity .25s ease; }
+.fab-cluster.is-loading { opacity: 0; visibility: hidden; }

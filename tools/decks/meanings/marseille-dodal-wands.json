@@ -1,6 +1,6 @@
 {
   "wands-01-ace": {
-    "context": "Unlike the regimented red batons on Dodal's numbered cards, this ace resembles a living branch, a striking example of the elaborate single suit signs in early playing cards.",
+    "context": "A hand reaches out of a cloud, gripping a rough-cut branch. Medieval artists used that same cloud and hand to show heaven taking part in human business, and the cardmakers borrowed it for their aces.",
     "keywordsUp": [
       "Spark",
       "Initiative",
@@ -15,7 +15,7 @@
     "reversed": "Are you waiting for a perfect moment or spending all your energy on getting ready?"
   },
   "wands-02-two": {
-    "context": "The crossed batons distinguish this two from Dodal's uncrossed coins and cups, while mirrored plant ornaments fill the remaining space.",
+    "context": "These crossed rods may have begun as polo sticks. Playing cards reached Europe from the Islamic world in the 1300s, and the sticks on Egyptian packs seem to have puzzled Italians, who had never seen the game. They drew batons.",
     "keywordsUp": [
       "Choice",
       "Partnership",
@@ -30,7 +30,7 @@
     "reversed": "If two desires keep pulling you apart, pick the one that's truly yours."
   },
   "wands-03-three": {
-    "context": "Dodal's odd-numbered batons introduce a straight central stick among the crossed pairs, an economical way to keep closely related game cards recognizable.",
+    "context": "In the shortened French game written down in 1637, the ones, twos and threes of Batons were taken out before the deal. A three sat out the evening in the box while its larger brothers went to work.",
     "keywordsUp": [
       "Momentum",
       "Experiment",
@@ -45,7 +45,7 @@
     "reversed": "Maybe you're adding more plans when what you need is one next step."
   },
   "wands-04-four": {
-    "context": "The open ends of the four batons leave room for colorful plant ornament; this is decoration on a game card rather than a depicted celebration.",
+    "context": "With the lowest cards removed, the four was the weakest Baton left in the French game of 1637. It still had a use. A humble card thrown away at the right moment protects a good one.",
     "keywordsUp": [
       "Foundation",
       "Cooperation",
@@ -60,7 +60,7 @@
     "reversed": "A foundation that only works when you're exhausted is worth rebuilding."
   },
   "wands-05-five": {
-    "context": "As on the three, the fifth baton runs through crossed pairs; the added rank tightens the center of the woodcut design.",
+    "context": "Players in France called the trumps triomphes, triumphs. Any one of them, even the lowest, could beat the best of the Batons, so a player holding five sticks in a row still had to watch the table.",
     "keywordsUp": [
       "Challenge",
       "Friction",
@@ -75,7 +75,7 @@
     "reversed": "Not every disagreement needs a winner, and not every obstacle is a challenge to take on."
   },
   "wands-06-six": {
-    "context": "Dodal's six uses paired bundles and ornamental flowers rather than the famous mounted victor familiar from much later illustrated tarot decks.",
+    "context": "Many readers picture a rider in a laurel wreath when they hear Six of Wands. He arrived in 1909 with the artist Pamela Colman Smith. Dodal’s six keeps to flowers and crossed rods, and leaves the parade to you.",
     "keywordsUp": [
       "Progress",
       "Support",
@@ -90,7 +90,7 @@
     "reversed": "If your sense of progress depends on applause, revisit what success means to you."
   },
   "wands-07-seven": {
-    "context": "The seven retains the central baton of Dodal's other odd batons, framed by increasingly crowded crossed bundles.",
+    "context": "Dodal’s cards were printed from carved wood. The cutter removed everything that should stay white and left the lines standing, working in mirror image so that letters and numbers would read correctly on paper.",
     "keywordsUp": [
       "Conviction",
       "Boundaries",
@@ -105,7 +105,7 @@
     "reversed": "Holding your ground isn't the same as refusing to move; check whether this stance still serves you."
   },
   "wands-08-eight": {
-    "context": "In the eight, the dense blue and white weave dominates the center while small blossoms occupy the exposed ends, typical of the increasingly packed Marseille batons.",
+    "context": "The red and blue were brushed on through stencils, one sheet cut for each color. A worker could color a whole sheet of cards in a few sweeps, which is why the paint so often strays over the edge.",
     "keywordsUp": [
       "Speed",
       "Alignment",
@@ -120,7 +120,7 @@
     "reversed": "If everything is happening at once, slow down enough to notice where you're going."
   },
   "wands-09-nine": {
-    "context": "Dodal keeps the central vertical baton visible even among the thick crossing of eight others, making the odd rank recognizable.",
+    "context": "Look at the number: VIIII, four strokes after the five. We are taught to write IX, but cardmakers liked the long way. It could be counted at a glance across a dim room.",
     "keywordsUp": [
       "Resilience",
       "Focus",
@@ -135,7 +135,7 @@
     "reversed": "You can protect your energy by resting, too."
   },
   "wands-10-ten": {
-    "context": "The ten is the highest numeral card in this suit of the historical game, its tight interlacing filling much of the printed surface.",
+    "context": "The ten beats every other numbered Baton. In Cups and Coins the order flips and the ten comes last. Tarot players had to carry both rules in their heads, a good reminder that more means different things in different places.",
     "keywordsUp": [
       "Responsibility",
       "Completion",
@@ -150,7 +150,7 @@
     "reversed": "You don't have to carry everything just because you've managed it so far."
   },
   "wands-11-page": {
-    "context": "The standing Page is the lowest of the four court ranks; the inscription down the side identifies this as one of Dodal's cards made for export.",
+    "context": "The French title for a page was valet, a young man in service. The letters down his side, F.P. LE TRANGE, are usually read as “made for abroad,” so this servant was packed and sent over the border.",
     "keywordsUp": [
       "Curiosity",
       "Learning",
@@ -165,7 +165,7 @@
     "reversed": "Curiosity is useful, but collecting possibilities isn't quite the same as exploring one."
   },
   "wands-12-knight": {
-    "context": "The mounted Knight ranks between the Page and Queen, a court rank that distinguishes tarot from the familiar three court ranks of many modern playing cards.",
+    "context": "Most French packs had three court cards, king, queen and valet. Tarot kept a fourth. The mounted knight ranks above the page and below the queen, and scored three points to the page’s two.",
     "keywordsUp": [
       "Adventure",
       "Drive",
@@ -180,7 +180,7 @@
     "reversed": "An exciting direction isn't automatically a good one; give your enthusiasm a little guidance."
   },
   "wands-13-queen": {
-    "context": "The crowned Queen holds a branching club like a staff of office, presenting the same suit sign as the lower courts in a different social rank.",
+    "context": "Packs from Spain gave their courts to men alone: king, knight and page. Tarot made room for a queen, and in the French game she was worth four points, more than the knight who rode in front of her.",
     "keywordsUp": [
       "Confidence",
       "Warmth",
@@ -195,7 +195,7 @@
     "reversed": "If your fire is going out, ask what feeds it rather than trying to burn brighter for others."
   },
   "wands-14-king": {
-    "context": "Dodal's King carries a simple green club alongside extravagant royal dress, one of four seated kings at the top of the ordinary court ranks.",
+    "context": "In the French game of 1637 a king was worth five points, as much as the World itself. Win the very last trick with him and everyone at the table paid you. Lose it, and you paid them.",
     "keywordsUp": [
       "Leadership",
       "Vision",

@@ -21,8 +21,8 @@
  "about": {
   "byline": "Mlle Lemarchand · 1867",
   "history": [
-   "Mlle Lemarchand printed these cards in 1867 in a book on the pastimes of card reading.",
-   "The pictures rework the Etteilla tradition, starting with Chaos and the days of creation before moving through virtues and fortunes to four full suits. When used for divination, it reads as a complete tarot."
+   "In 1867 Mlle Lemarchand published a guide to card reading in Paris with a whole oracle inside it: 78 pictures, each described so that readers could learn to combine them and speak about past, present and future.",
+   "Her cards follow Etteilla, the Paris fortune-teller who in the 1780s rebuilt the tarot around the story of creation. The deck opens in Chaos, passes through the days of Genesis, the virtues and the turns of fate, then settles into four suits of everyday life. When used for divination, it moves easily from the largest questions to the smallest: a journey, a legacy, a dinner table."
   ]
  },
  "cards": [
@@ -38,7 +38,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_01_Le_Chaos.jpg",
    "meaning": {
-    "context": "Rings around a dark core picture the world before it was sorted out, which is where this pack begins.",
+    "context": "Etteilla gave his first card to the person asking the question. So the reading begins where Genesis does, in the dark before anything has been sorted out.",
     "keywordsUp": [
      "potential",
      "the asker"
@@ -62,7 +62,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_02_La_Lumi%C3%A8re.jpg",
    "meaning": {
-    "context": "A sun with a human face: in Genesis light is the first thing called into being.",
+    "context": "In Genesis light arrives on the first day, before there is a sun to make it. The artist gave it a sun’s face anyway, wide awake.",
     "keywordsUp": [
      "clarity",
      "truth"
@@ -87,7 +87,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_03_Les_Plantes.jpg",
    "meaning": {
-    "context": "A moon looks down on water plants; old readers tied the moon to tides and growth.",
+    "context": "Etteilla tied this day of creation, when plants first covered the ground, to talk and conversation. Words, like seedlings, start small and spread.",
     "keywordsUp": [
      "growth",
      "talk"
@@ -111,7 +111,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_04_Le_Ciel.jpg",
    "meaning": {
-    "context": "Nested circles show the heavens as spheres, the model astronomers used for well over a thousand years.",
+    "context": "For well over a thousand years astronomers pictured the sky as clear spheres nested one inside another, turning around the Earth. These circles are that sky.",
     "keywordsUp": [
      "order",
      "scope"
@@ -135,7 +135,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_05_L%27Homme_et_les_Quadrup%C3%A8des.jpg",
    "meaning": {
-    "context": "A man stands in a serpent biting its tail, an old emblem of eternity called the ouroboros.",
+    "context": "The snake biting its own tail is the ouroboros, an emblem of endless return known in ancient Egypt. Here it circles the first human and Etteilla’s card of travel.",
     "keywordsUp": [
      "voyage",
      "earth"
@@ -159,7 +159,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_06_Les_Astres.jpg",
    "meaning": {
-    "context": "Ringed circles carry the stars around the center.",
+    "context": "On the fourth day of Genesis the stars are hung to mark seasons and years. Etteilla read this card as night and day, one always on its way to the other.",
     "keywordsUp": [
      "night",
      "patience"
@@ -183,7 +183,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_07_Les_Oiseaux_et_les_Poissons.jpg",
    "meaning": {
-    "context": "Air and water creatures share the scene, two of the four old elements.",
+    "context": "Birds and fish are made on the same day in Genesis, the fifth, and are the first creatures told to multiply. Etteilla saw support in all that company.",
     "keywordsUp": [
      "support",
      "abundance"
@@ -207,7 +207,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_08_Repos.jpg",
    "meaning": {
-    "context": "She stands by the tree with the serpent, the moment of choosing to know.",
+    "context": "Genesis never names the fruit. Latin helped make it an apple, since malum can mean both apple and evil. Eve holds it at the moment before knowing.",
     "keywordsUp": [
      "curiosity",
      "choice"
@@ -231,7 +231,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_09_La_Justice.jpg",
    "meaning": {
-    "context": "Scales weigh the case and the sword carries out the ruling.",
+    "context": "Justice opens Etteilla’s run of four cardinal virtues, the qualities ancient philosophers thought a good life hinged on. Cardinal comes from the Latin for hinge.",
     "keywordsUp": [
      "fairness",
      "law"
@@ -255,7 +255,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_10_La_Temp%C3%A9rance.jpg",
    "meaning": {
-    "context": "Her name means mixing in due measure, one of the four cardinal virtues.",
+    "context": "Her name comes from the Latin for mixing in due measure. Ancient hosts tempered strong wine with water, and nobody thought the party worse for it.",
     "keywordsUp": [
      "moderation",
      "balance"
@@ -279,7 +279,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_11_La_Force.jpg",
    "meaning": {
-    "context": "A woman sits at ease with a lion at her feet: strength here is composure.",
+    "context": "In early Italian tarot, strength could be a man clubbing a lion. Here a woman sits at ease with the animal at her feet, and the fight is long over.",
     "keywordsUp": [
      "courage",
      "self-command"
@@ -303,7 +303,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_12_La_Prudence.jpg",
    "meaning": {
-    "context": "She checks a mirror, the classic sign of knowing yourself before acting.",
+    "context": "Many tarot packs leave out Prudence, though she is one of the four cardinal virtues. Etteilla gave her a place, with the mirror that shows what is behind you.",
     "keywordsUp": [
      "foresight",
      "care"
@@ -327,7 +327,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_13_Le_Grand_Pr%C3%AAtre.jpg",
    "meaning": {
-    "context": "A priest joins two hands under an arcade.",
+    "context": "The old Lovers card becomes a wedding, with a priest joining two hands. French couples of 1867 needed a second ceremony too: the legal one, at the town hall.",
     "keywordsUp": [
      "union",
      "alliance"
@@ -351,7 +351,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_14_Le_Diable.jpg",
    "meaning": {
-    "context": "A horned, winged figure crouches on a rock, borrowed from medieval woodcut demons.",
+    "context": "Medieval artists built their devils from spare parts, with horns, wings and claws. Etteilla read this one as sheer force, the kind that carries you off.",
     "keywordsUp": [
      "compulsion",
      "force"
@@ -375,7 +375,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_15_Le_Magicien.jpg",
    "meaning": {
-    "context": "He works at a table covered in signs, a scholar of secrets more than a street conjurer.",
+    "context": "The street juggler of older tarot has become a scholar of secrets in a pointed hat, his table covered in signs. Paris was fascinated by magic in the 1860s.",
     "keywordsUp": [
      "skill",
      "initiative"
@@ -399,7 +399,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_16_Le_Jugement_Dernier.jpg",
    "meaning": {
-    "context": "An angel blows the trumpet and people rise, from Christian pictures of the Last Day.",
+    "context": "An angel’s trumpet wakes the dead for the Last Day, a scene carved over many a French church door so nobody could walk in without passing beneath it.",
     "keywordsUp": [
      "call",
      "verdict"
@@ -424,7 +424,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_17_La_Mort.jpg",
    "meaning": {
-    "context": "The dancing skeleton comes from the late medieval Dance of Death, where everyone joins in.",
+    "context": "In 1424 a Paris cemetery wall was painted with skeletons leading pope, king and laborer in one long dance. The Dance of Death spread across Europe from there.",
     "keywordsUp": [
      "ending",
      "change"
@@ -448,7 +448,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_18_Le_Capucin.jpg",
    "meaning": {
-    "context": "A hooded religious walks with staff and dog past a church.",
+    "context": "The Hermit has become a Capuchin, a friar named for his pointed hood. Cappuccino is named for the same brown robe. Etteilla warned that a habit can hide a hypocrite.",
     "keywordsUp": [
      "solitude",
      "counsel"
@@ -472,7 +472,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_19_Le_Temple_foudroy%C3%A9.jpg",
    "meaning": {
-    "context": "Fire falls on a fortress and its tower breaks, the card usually called the Tower.",
+    "context": "Older French tarot calls this card the House of God. Etteilla’s followers called it the temple struck by lightning, and here the fire comes down on a whole fortress.",
     "keywordsUp": [
      "upheaval",
      "truth"
@@ -496,7 +496,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_20_La_Roue_de_Fortune.jpg",
    "meaning": {
-    "context": "Fortune stands blindfolded on her wheel, a figure Romans and medieval artists both loved.",
+    "context": "Romans gave the goddess Fortuna a wheel, and medieval artists set kings on its rim, one rising as another fell. The blindfold means she plays no favorites.",
     "keywordsUp": [
      "turn of luck",
      "chance"
@@ -520,7 +520,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_21_Le_Despote.jpg",
    "meaning": {
-    "context": "The driver holds two horses at once, the old picture of ruling two impulses.",
+    "context": "A driver holding two horses is an image as old as Plato, who compared the soul to a charioteer with one willing horse and one wild one.",
     "keywordsUp": [
      "drive",
      "victory"
@@ -544,7 +544,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_22_Le_Roi_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "The king of sceptres is drawn with the suit’s sceptre against a dark ground. Court cards often stand for a particular person.",
+    "context": "Etteilla called him the country gentleman. In old France, land gave a family its income, its standing and often its name.",
     "keywordsUp": [
      "country gentleman"
     ],
@@ -567,7 +567,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_23_La_Reine_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "The queen of sceptres is drawn with the suit’s sceptre against a dark ground. Court cards often stand for a particular person.",
+    "context": "She is the country woman who runs the estate from the inside: dairy, poultry yard, linen, accounts. A household that size was a business.",
     "keywordsUp": [
      "capable country woman"
     ],
@@ -590,7 +590,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_24_Le_Chevalier_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "The knight of sceptres is drawn with the suit’s sceptre against a dark ground. Court cards often stand for a particular person.",
+    "context": "The keyword here is departure. A horse at the door was how most journeys began, and a rider could cover in a day what took a walker several.",
     "keywordsUp": [
      "departure or move"
     ],
@@ -614,7 +614,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_25_Le_Valet_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "The page of sceptres is drawn with the suit’s sceptre against a dark ground. Court cards often stand for a particular person.",
+    "context": "Etteilla named him the stranger. In a village without newspapers, the unknown traveler on the road was also the news.",
     "keywordsUp": [
      "stranger with good news"
     ],
@@ -638,7 +638,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_26_Le_Dix_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds ten sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "Etteilla’s word is treachery. The sceptre stands for rightful authority, which is exactly what a traitor pretends to serve.",
     "keywordsUp": [
      "treachery watched"
     ],
@@ -661,7 +661,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_27_Le_Neuf_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds nine sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "Delay is the old keyword. On French roads before the railway, mud and a lame horse could turn two days into five, and all you could do was rest the team.",
     "keywordsUp": [
      "delay",
      "endurance"
@@ -685,7 +685,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_28_Le_Huit_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds eight sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "A day in the country! Parisians spent Sundays at guinguettes, open-air taverns beyond the city’s tax wall, where the wine was cheaper and there was dancing.",
     "keywordsUp": [
      "country outing",
      "news"
@@ -709,7 +709,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_29_Le_Sept_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds seven sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "The French word is pourparlers, literally “for talking”: the careful conversations that come before a treaty or a deal. Diplomats still use it.",
     "keywordsUp": [
      "talks",
      "words"
@@ -733,7 +733,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_30_Le_Six_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds six sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "This is the card of the household and its servants. In nineteenth-century Paris the maid often slept under the roof and knew every secret below it.",
     "keywordsUp": [
      "domestic help",
      "hopes"
@@ -757,7 +757,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_31_Le_Cinq_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds five sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "Gold is the keyword. In 1867 it had a familiar face: the twenty-franc piece with Emperor Napoleon III, still nicknamed a napoleon.",
     "keywordsUp": [
      "gold",
      "gain"
@@ -781,7 +781,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_32_Le_Quatre_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds four sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "Société means society, but also good company and a business partnership. The French word trusts that people who eat together can build something together.",
     "keywordsUp": [
      "fellowship",
      "rest"
@@ -805,7 +805,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_33_Le_Trois_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds three sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "Entreprise simply means something undertaken. English borrowed entrepreneur from the same French root: the one who takes the thing on.",
     "keywordsUp": [
      "enterprise underway"
     ],
@@ -828,7 +828,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_34_Le_Deux_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds two sceptres inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "Etteilla’s word is chagrin. In Balzac’s novel The Skin of Chagrin, a magic hide grants every wish and shrinks each time, taking the owner’s life with it.",
     "keywordsUp": [
      "riches with worry"
     ],
@@ -851,7 +851,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_35_L%27As_de_B%C3%A2ton.jpg",
    "meaning": {
-    "context": "A shield holds one sceptre inside leafy scrollwork. Sceptres here stand for work and enterprise; the flowered tips recall the fleur-de-lis of French kings.",
+    "context": "A birth. French kings touched people and proclaimed laws with sceptre in hand, so a single one, held upright, says that something now has the right to begin.",
     "keywordsUp": [
      "birth of a venture"
     ],
@@ -874,7 +874,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_36_Le_Roi_de_Coupe.jpg",
    "meaning": {
-    "context": "The king of cups is drawn with the suit’s cup against a dark ground. Court cards often stand for a particular person.",
+    "context": "Fortune-tellers sorted the court cards by coloring, and cups stood for fair-haired people. He is a type to recognize, whatever the hair: open-handed and even-tempered.",
     "keywordsUp": [
      "a fair",
      "generous man"
@@ -898,7 +898,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_37_La_Reine_de_Coupe.jpg",
    "meaning": {
-    "context": "The queen of cups is drawn with the suit’s cup against a dark ground. Court cards often stand for a particular person.",
+    "context": "She is the fair-haired woman of the old French system. Readers let the suit describe temperament too, and cups meant affection.",
     "keywordsUp": [
      "a warm",
      "devoted woman"
@@ -922,7 +922,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_38_Le_Chevalier_de_Coupe.jpg",
    "meaning": {
-    "context": "The knight of cups is drawn with the suit’s cup against a dark ground. Court cards often stand for a particular person.",
+    "context": "His keyword is arrival. He carries the cup like a toast, and a guest who came on horseback expected wine before questions.",
     "keywordsUp": [
      "arrival",
      "an offer"
@@ -946,7 +946,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_39_Le_Valet_de_Coupe.jpg",
    "meaning": {
-    "context": "The page of cups is drawn with the suit’s cup against a dark ground. Court cards often stand for a particular person.",
+    "context": "The fair-haired boy bears the cup. Serving at table was a well-born page’s real training, where he learned to watch faces and keep quiet.",
     "keywordsUp": [
      "a studious youth",
      "a message of feeling"
@@ -970,7 +970,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_40_Le_Dix_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds ten cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "The town. In 1867 Paris was half demolished and half new, as Baron Haussmann drove his boulevards through it, and visitors poured in for the World’s Fair.",
     "keywordsUp": [
      "the town",
      "the home circle"
@@ -994,7 +994,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_41_Le_Neuf_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds nine cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "Victory is the keyword. Greek winners took home a crown of leaves that wilted in days, and their cities remembered them for generations.",
     "keywordsUp": [
      "victory",
      "contentment"
@@ -1018,7 +1018,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_42_Le_Huit_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds eight cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "She is the fair-haired girl of the old card readers. Turned over, the card becomes joy and festivity, as if someone had asked her to dance.",
     "keywordsUp": [
      "a fair young woman",
      "warmth"
@@ -1043,7 +1043,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_43_Le_Sept_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds seven cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "La pensée, thought. Pascal’s famous Pensées were found after his death as bundles of scraps, brilliant and unfinished. Turned over, this card asks for a plan.",
     "keywordsUp": [
      "thought",
      "imagination"
@@ -1067,7 +1067,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_44_Le_Six_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds six cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "Etteilla made this pair wonderfully simple: the past one way up, the future the other. Turning the card is all it takes to look the other way.",
     "keywordsUp": [
      "the past",
      "memories"
@@ -1091,7 +1091,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_45_Le_Cinq_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds five cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "Inheritance. After Napoleon’s Civil Code of 1804, French parents could no longer leave everything to one child. Every heir had a share, and an opinion.",
     "keywordsUp": [
      "inheritance",
      "legacy"
@@ -1115,7 +1115,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_46_Le_Quatre_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds four cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "Ennui, the great French boredom. Baudelaire opened The Flowers of Evil in 1857 by naming it the ugliest of all the vices.",
     "keywordsUp": [
      "weariness",
      "boredom"
@@ -1139,7 +1139,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_47_Le_Trois_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds three cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "Réussite, success. It is also a French name for solitaire, the game where you lay out the cards alone and hope that everything comes out.",
     "keywordsUp": [
      "a happy outcome"
     ],
@@ -1162,7 +1162,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_48_Le_Deux_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds two cups inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "Love, pure and simple. The two-handled cup shared by a couple goes back to antiquity, and French weddings still have one, called the coupe de mariage.",
     "keywordsUp": [
      "love",
      "attachment"
@@ -1187,7 +1187,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_49_L%27As_de_Coupe.jpg",
    "meaning": {
-    "context": "A shield holds one cup inside leafy scrollwork. The studded goblets copy old drinking glasses; this suit speaks for feelings.",
+    "context": "The table. The French writer Brillat-Savarin put it best in 1825: tell me what you eat, and I will tell you what you are.",
     "keywordsUp": [
      "the table",
      "plenty"
@@ -1211,7 +1211,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_50_Le_Roi_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "The king of swords is drawn with the suit’s sword against a dark ground. Court cards often stand for a particular person.",
+    "context": "He is the man of the robe. In old France a legal office could make a family noble, so judges rose beside the men who had won their rank with swords.",
     "keywordsUp": [
      "a man of law and judgment"
     ],
@@ -1234,7 +1234,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_51_La_Reine_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "The queen of swords is drawn with the suit’s sword against a dark ground. Court cards often stand for a particular person.",
+    "context": "Widowhood is her word. Under the Civil Code a wife needed her husband’s consent for most legal acts. A widow signed for herself.",
     "keywordsUp": [
      "widowhood or a woman alone"
     ],
@@ -1257,7 +1257,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_52_Le_Chevalier_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "The knight of swords is drawn with the suit’s sword against a dark ground. Court cards often stand for a particular person.",
+    "context": "The soldier. Young Frenchmen of the time drew numbered lots to learn whether they would serve, and a bad number could cost years.",
     "keywordsUp": [
      "soldier"
     ],
@@ -1281,7 +1281,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_53_Le_Valet_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "The page of swords is drawn with the suit’s sword against a dark ground. Court cards often stand for a particular person.",
+    "context": "Etteilla called him the spy. Paris police relied on paid informers known as mouchards, a word linked to mouche, the fly that settles everywhere.",
     "keywordsUp": [
      "a watcher",
      "news gathered"
@@ -1306,7 +1306,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_54_Le_Dix_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds ten swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "Tears. French romantics were proud of theirs, and readers wept openly over novels. Turned over, the card promises that some good comes of it.",
     "keywordsUp": [
      "tears",
      "sorrow"
@@ -1330,7 +1330,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_55_Le_Neuf_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds nine swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "The churchman. In 1867 French priests were paid by the state under an agreement Napoleon had made with the pope, so the parish had two masters.",
     "keywordsUp": [
      "a religious person",
      "solitude"
@@ -1354,7 +1354,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_56_Le_Huit_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds eight swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "Criticism. Paris papers printed reviews along the bottom of the front page, in a strip called the feuilleton, where a reputation could be cut down by breakfast.",
     "keywordsUp": [
      "illness",
      "criticism"
@@ -1378,7 +1378,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_57_Le_Sept_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds seven swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "Hope, in the suit of trouble. In the Greek myth, when every misery has flown from Pandora’s jar, hope is the one thing left inside.",
     "keywordsUp": [
      "hope"
     ],
@@ -1401,7 +1401,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_58_Le_Six_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds six swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "The road. Distances on French highways are measured from a point in front of Notre-Dame, so in a sense every route begins at the same church door.",
     "keywordsUp": [
      "a route",
      "an errand"
@@ -1425,7 +1425,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_59_Le_Cinq_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds five swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "Loss. Nineteenth-century mourning came in stages, from dull black to gray and lilac, so that grief had a calendar and neighbors could read it.",
     "keywordsUp": [
      "loss",
      "mourning"
@@ -1449,7 +1449,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_60_Le_Quatre_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds four swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "Solitude. A retreat was a military word and a religious one: soldiers withdrew to survive, and believers withdrew to a convent to hear themselves think.",
     "keywordsUp": [
      "retreat",
      "solitude"
@@ -1473,7 +1473,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_61_Le_Trois_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds three swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "The old word is éloignement, a growing distance. It can be miles, or it can be two people at the same table.",
     "keywordsUp": [
      "separation"
     ],
@@ -1496,7 +1496,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_62_Le_Deux_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds two swords inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "Friendship. Asked why he loved his friend La Boétie, the essayist Montaigne could only answer: because it was he, because it was I.",
     "keywordsUp": [
      "friendship",
      "truce"
@@ -1520,7 +1520,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_63_L%27As_d%27%C3%89p%C3%A9e.jpg",
    "meaning": {
-    "context": "A shield holds one sword inside leafy scrollwork. Swords are the suit of trouble and of clear thinking.",
+    "context": "Etteilla’s word is extreme. One sword, one edge, no middle: great love and great hatred share this card.",
     "keywordsUp": [
      "extreme force",
      "great love or hate"
@@ -1544,7 +1544,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_64_Le_Roi_de_Denier.jpg",
    "meaning": {
-    "context": "The king of coins is drawn with the suit’s coin against a dark ground. Court cards often stand for a particular person.",
+    "context": "In the old system coins stood for dark-haired people. He is the man of business, whose word was good at the bank.",
     "keywordsUp": [
      "a dark",
      "practical man of means"
@@ -1568,7 +1568,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_65_La_Dame_de_Denier.jpg",
    "meaning": {
-    "context": "The queen of coins is drawn with the suit’s coin against a dark ground. Court cards often stand for a particular person.",
+    "context": "The dark-haired woman of means. In French shops the wife often kept the till and the books, and everyone knew who really ran the place.",
     "keywordsUp": [
      "a generous woman of means"
     ],
@@ -1591,7 +1591,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_66_Le_Chevalier_de_Denier.jpg",
    "meaning": {
-    "context": "The knight of coins is drawn with the suit’s coin against a dark ground. Court cards often stand for a particular person.",
+    "context": "Usefulness is his keyword, an odd one for a knight. By 1867 the horse that mattered most was pulling a plow, a cart or an omnibus.",
     "keywordsUp": [
      "useful work",
      "profit"
@@ -1615,7 +1615,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_67_Le_Valet_de_Denier.jpg",
    "meaning": {
-    "context": "The page of coins is drawn with the suit’s coin against a dark ground. Court cards often stand for a particular person.",
+    "context": "The dark-haired youth is a student. Paris students crowded the Latin Quarter, named for the language their medieval forerunners had to speak in class.",
     "keywordsUp": [
      "student"
     ],
@@ -1638,7 +1638,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_68_Le_Dix_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds ten coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "The house, with a gamble on the other side. France had shut down its state lottery in 1836, after watching too many homes disappear into it.",
     "keywordsUp": [
      "the house"
     ],
@@ -1661,7 +1661,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_69_Le_Neuf_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds nine coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "Effet means effect. It is also the French word for a bill or promissory note: something signed today that comes due later.",
     "keywordsUp": [
      "effect",
      "result"
@@ -1685,7 +1685,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_70_Le_Huit_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds eight coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "She is the dark-haired girl, modest and careful with money. Turned over the card names usury, lending that quietly eats the borrower.",
     "keywordsUp": [
      "a dark young woman",
      "modesty"
@@ -1709,7 +1709,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_71_Le_Sept_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds seven coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "Argent is French for both silver and money. The metal was the coin for so long that nobody needed a second word.",
     "keywordsUp": [
      "money in hand"
     ],
@@ -1732,7 +1732,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_72_Le_Six_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds six coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "The present. Etteilla put past and future on the six of cups, and saved this six for today.",
     "keywordsUp": [
      "the present moment"
     ],
@@ -1755,7 +1755,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_73_Le_Cinq_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds five coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "The lover, among coins. Under the Second Empire a kept woman of fashion could make or break a banker, and Paris gossip kept the score.",
     "keywordsUp": [
      "a lover"
     ],
@@ -1778,7 +1778,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_74_Le_Quatre_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds four coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "A gift. In France the great day for presents was New Year, when children, servants and the postman all expected their étrennes.",
     "keywordsUp": [
      "a gift",
      "social standing"
@@ -1802,7 +1802,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_75_Le_Trois_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds three coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "Nobility. France abolished titles in the Revolution, and Napoleon invented new ones. A coat of arms could be older than the cathedral or younger than its owner.",
     "keywordsUp": [
      "nobility",
      "importance"
@@ -1826,7 +1826,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_76_Le_Deux_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds two coins inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "Embarras, a tangle. The French speak of an embarras de richesses, too much of a good thing, a phrase made famous by a comedy of the 1720s.",
     "keywordsUp": [
      "difficulty",
      "confusion"
@@ -1851,7 +1851,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_77_L%27As_de_Denier.jpg",
    "meaning": {
-    "context": "A shield holds one coin inside leafy scrollwork. The coins are drawn as ancient portrait medals, the sort collectors kept in cabinets.",
+    "context": "Perfect contentment: the happiest words in the pack, given to one large gold coin. Etteilla’s followers linked it with the sun, gold’s old partner.",
     "keywordsUp": [
      "perfect contentment"
     ],
@@ -1874,7 +1874,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Carte_Grand_Jeu_Oracle_des_Dames_(R%C3%A9cr%C3%A9ations_de_la_cartomancie)_-_78_Le_Fou.jpg",
    "meaning": {
-    "context": "A figure in a jester’s cap covers his eyes. The court fool could say what nobody else dared.",
+    "context": "The court fool could tell a king the truth and be laughed at instead of punished. Here he covers his own eyes, which leaves the looking to you.",
     "keywordsUp": [
      "folly",
      "leap"

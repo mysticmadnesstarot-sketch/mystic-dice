@@ -5,7 +5,7 @@
   "suit": "diamonds",
   "name": "The Merchant",
   "meaning": {
-   "context": "A king sits on bales of goods beside a ship’s rigging. In old French cartomancy, this “man of commerce” often stood for a real person with money or trade on his mind.",
+   "context": "Behind the king lie roped bales and a ship’s sail. In old French cartomancy this “man of commerce” often stood for a real person with money or trade on his mind.",
    "keywordsUp": [
     "trade",
     "enterprise"
@@ -23,7 +23,7 @@
   "suit": "diamonds",
   "name": "The Sharp Woman",
   "meaning": {
-   "context": "The queen is joined to a woman raising a glass to her eye. “Méchante femme” warned of spiteful talk, a stock figure in parlor fortunes.",
+   "context": "Behind the smiling queen another woman lifts a dagger. “Méchante femme,” the spiteful woman, was a stock figure of the stage melodramas Paris was mad about in these years.",
    "keywordsUp": [
     "sharp eye",
     "candor"
@@ -239,7 +239,7 @@
   "suit": "spades",
   "name": "Illness",
   "meaning": {
-   "context": "A patient in a nightcap sips from a feeding cup, the spouted kind made for the bedridden.",
+   "context": "A patient in a nightcap sips from a bowl, his face covered in spots. Smallpox was still a fear in 1830, though France had been vaccinating for a generation.",
    "keywordsUp": [
     "rest",
     "recovery"
@@ -311,7 +311,7 @@
   "suit": "hearts",
   "name": "Generosity",
   "meaning": {
-   "context": "A hand drops coins into a hat held out below. Giving to someone on the street is the plainest picture of generosity.",
+   "context": "A hand drops coins into a hat held out below. The hat is the oldest collecting plate there is; street singers still pass it round.",
    "keywordsUp": [
     "giving",
     "kindness"
@@ -419,7 +419,7 @@
   "suit": "clubs",
   "name": "Love of Money",
   "meaning": {
-   "context": "A woman bends over a heap of coins on a green table. The title is blunt: “love of money.”",
+   "context": "A woman bends over gold on a green table. Green cloth meant gambling, and the Palais-Royal in Paris had licensed gaming rooms until they were shut at the end of 1837.",
    "keywordsUp": [
     "thrift",
     "focus"
@@ -490,7 +490,7 @@
   "suit": "clubs",
   "name": "Setback",
   "meaning": {
-   "context": "A broken plough and a loose wheel stop the work. For a farming country, a damaged plough at sowing time was a real crisis.",
+   "context": "A wheel lies flat on the road while two hands grip the shafts. A coach journey across France took days, and a broken wheel left you at the mercy of the nearest village smith.",
    "keywordsUp": [
     "obstacle",
     "repair"
@@ -508,7 +508,7 @@
   "suit": "clubs",
   "name": "A Little Money",
   "meaning": {
-   "context": "A young man in a paper-style soldier’s cap sorts small things at a little table. The card promises a modest sum.",
+   "context": "A young soldier in a tall shako leans over a table of colored balls, hoping for small winnings. Conscripts were paid a few coins a day, so a little money was the usual kind.",
    "keywordsUp": [
     "small gain",
     "thrift"

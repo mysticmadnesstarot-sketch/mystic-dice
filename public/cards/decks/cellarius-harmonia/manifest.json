@@ -21,8 +21,8 @@
  "about": {
   "byline": "Andreas Cellarius · 1660",
   "history": [
-   "Andreas Cellarius, a schoolmaster in the Netherlands, compiled this atlas for the Amsterdam publisher Johannes Janssonius. It sets rival plans of the universe side by side, those of Ptolemy, Tycho Brahe and Copernicus, with lavish constellation charts.",
-   "Each plate is one way of arranging the heavens. When used for divination, ask what sits at the center of your question."
+   "In 1660 nobody had settled how the universe was arranged, so Andreas Cellarius, a schoolmaster in the Dutch town of Hoorn, put the rival answers in one magnificent atlas. Ptolemy’s Earth sits at the center of one plate, Copernicus’s Sun at the center of another, and Tycho Brahe’s compromise has its turn too. The Amsterdam publisher Johannes Janssonius brought it out with cherubs, clouds and scholars crowding the corners.",
+   "Each plate is a different way of putting the heavens in order. When used for divination, ask what sits at the center of your question, and what changes if you move it."
   ]
  },
  "cards": [
@@ -86,7 +86,7 @@
    "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_mundani_Ptolemaici.jpg",
    "meaning": {
-    "context": "Here Earth sits motionless while the zodiac band wheels around it. For many centuries this matched what everyone felt underfoot.",
+    "context": "Here Earth sits motionless while the zodiac wheels around it. It is what everyone still feels underfoot, and why we go on saying that the sun rises.",
     "keywordsUp": [
      "stability",
      "center"
@@ -230,7 +230,7 @@
    "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atlas-coelestis-harmonia-macrocosmica-facsimile-edition-01.jpg",
    "meaning": {
-    "context": "Heavenly bodies are nested by size in one huge stack, the Sun dwarfing the rest. Comparing them was half the fun.",
+    "context": "The heavenly bodies are stacked by size, with the Sun dwarfing the rest. Ancient astronomers already knew the Sun was larger than the Earth; the Greeks worked it out from eclipses.",
     "keywordsUp": [
      "proportion"
     ],
@@ -301,7 +301,7 @@
    "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atlas_Coelestis._Harmonia_Macrocosmica_seu_Atlas.jpg",
    "meaning": {
-    "context": "Ribbon-like paths loop around one another, one for each wanderer. Drawing the sky from Earth takes a lot of curves.",
+    "context": "Follow Venus against the stars for eight years and her path makes five looping petals. This plate’s ribbons come from watching a dance while standing on the floor.",
     "keywordsUp": [
      "complex pattern"
     ],
@@ -396,7 +396,7 @@
    "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Theoria_Trium_Superiorum_Planetarum.jpg",
    "meaning": {
-    "context": "Mercury, Venus, Mars, Jupiter and Saturn are the planets seen with bare eyes. Their names still label days in several languages.",
+    "context": "Mercury, Venus, Mars, Jupiter and Saturn can be seen with bare eyes. French still keeps them in the week: mardi for Mars, mercredi for Mercury, jeudi for Jupiter, vendredi for Venus.",
     "keywordsUp": [
      "variety",
      "five strengths"
@@ -492,7 +492,7 @@
    "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaeria_Sphaerarum_Rectae_et_Obliquae.jpg",
    "meaning": {
-    "context": "A spare chart of lines lets a star be given a position, much as latitude and longitude do for a town.",
+    "context": "The Greek astronomer Hipparchus is said to have mapped the stars after a new one appeared, so that later watchers could tell if anything changed. A grid like this makes that possible.",
     "keywordsUp": [
      "precision",
      "locating"
@@ -562,7 +562,7 @@
    "rights": "Public domain engraving, Harmonia Macrocosmica (Amsterdam, 1660); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Haemisphaerium_Stellatum_Boreale_cum_Subjecto_Haemisphaerio_Terrestri.jpg",
    "meaning": {
-    "context": "The northern stars appear as bears, heroes and a queen in her chair. Many of these figures come down from Greek and earlier sky lore.",
+    "context": "The northern stars appear as bears, heroes and a queen in her chair. Most come from a list of 48 constellations set down by Ptolemy in Egypt in the second century.",
     "keywordsUp": [
      "inherited stories",
      "guidance"

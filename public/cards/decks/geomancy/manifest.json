@@ -21,8 +21,8 @@
  "about": {
   "byline": "Arab, African and European tradition",
   "history": [
-   "Geomancy, divination by the earth, began with marks or dots made in sand. It was practiced in the Arab world by the Middle Ages, spread into Europe in the twelfth century and has relatives in Africa.",
-   "Each figure is four rows of one or two dots, giving sixteen in all. When used for divination, draw one and ask how it bears on your question."
+   "Press a row of dots into sand without counting, then see whether the number is odd or even. Do it four times and you have a figure. Arabic writers called this the science of the sand. Translators carried it into Latin Europe in the twelfth century, where it was read beside astrology, and related arts flourish in West Africa.",
+   "Four rows of one or two dots can make exactly sixteen figures, and every answer comes from them. When used for divination, draw one and ask how it bears on your question."
   ]
  },
  "cards": [
@@ -37,7 +37,7 @@
    "image": "cards/via.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "Four single dots make a road. Geomancers linked it with the Moon and with anything on the move.",
+    "context": "Four single dots make a road. Geomancers gave it to the Moon, the fastest traveler in the sky, and were glad to see it when the question was about a journey.",
     "keywordsUp": [
      "movement",
      "a path"
@@ -60,7 +60,7 @@
    "image": "cards/populus.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "Eight dots, the fullest figure: a crowd. It takes its color from whatever stands around it.",
+    "context": "Eight dots, the most any figure can hold: a crowd. Like the Moon that rules it, a crowd has no light of its own and takes its color from whatever stands nearby.",
     "keywordsUp": [
      "community",
      "gathering"
@@ -83,7 +83,7 @@
    "image": "cards/conjunctio.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "The shape narrows to meet in the middle, like two roads crossing. It was tied to Mercury, patron of go-betweens.",
+    "context": "Two roads narrow, meet and part again. It belongs to Mercury, the god of messengers, merchants and matchmakers, and was welcomed for marriages, contracts and finding lost things.",
     "keywordsUp": [
      "meeting",
      "agreement"
@@ -106,7 +106,7 @@
    "image": "cards/carcer.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "Single dots close off both ends, making a cell. It could also mean something kept safe.",
+    "context": "Single dots shut both ends and leave a room in the middle. The name means prison, but old diviners knew that walls also guard. It was good for keeping a secret or a treasure.",
     "keywordsUp": [
      "structure",
      "commitment"
@@ -129,7 +129,7 @@
    "image": "cards/fortuna-major.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "Read as lasting success that starts hard and ends well. It belongs to the Sun.",
+    "context": "In Dante’s Purgatorio, geomancers look east before dawn and see their Greater Fortune in the stars. It is the Sun still climbing: a hard start, and success that lasts.",
     "keywordsUp": [
      "lasting success"
     ],
@@ -151,7 +151,7 @@
    "image": "cards/fortuna-minor.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "Quick luck, often with outside help, that may not stay. It is the other face of the Sun.",
+    "context": "The Sun again, this time going down. The light is real but it will not wait, so geomancers liked this figure for quick business and for help from a friend.",
     "keywordsUp": [
      "quick help"
     ],
@@ -173,7 +173,7 @@
    "image": "cards/acquisitio.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "The figure looks like two cups held upright, ready to fill. It was given to Jupiter.",
+    "context": "Read the dots as two cups standing upright, ready to be filled. This is gain, the gift of Jupiter, the planet astrologers called the Greater Fortune.",
     "keywordsUp": [
      "gain",
      "increase"
@@ -196,7 +196,7 @@
    "image": "cards/amissio.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "The same cups turned over. Loss is bad for money and good for a fever or a grudge.",
+    "context": "Tip the two cups over and everything runs out. Loss was bad news for money, and very good news for anyone with a fever, a debt or a grudge.",
     "keywordsUp": [
      "letting go"
     ],
@@ -218,7 +218,7 @@
    "image": "cards/laetitia.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "One dot above a broad base, like a tower or a lifted head. It is Jupiter in a generous mood.",
+    "context": "One dot stands above a broad base like a lifted head, or a tower with a flag on it. The name is Latin for joy, and Jupiter is in his most generous mood here.",
     "keywordsUp": [
      "joy",
      "rising"
@@ -241,7 +241,7 @@
    "image": "cards/tristitia.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "A stake driven into the ground. Heavy for journeys, it was thought good for building and burying roots.",
+    "context": "Turn joy upside down and you get sorrow, a stake driven into the ground. Saturn rules it. Heavy for travelers, it was a fine sign for laying foundations and planting.",
     "keywordsUp": [
      "depth",
      "staying put"
@@ -264,7 +264,7 @@
    "image": "cards/puella.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "A figure of charm and balance given to Venus. Traditional readers said its answers could be changeable.",
+    "context": "The girl, given to Venus. Chaucer names her in The Knight’s Tale, shining among the stars painted in the temple of Mars. Her figure promises charm, peace and a changeable heart.",
     "keywordsUp": [
      "grace",
      "harmony"
@@ -287,7 +287,7 @@
    "image": "cards/puer.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "Drawn like a raised sword and linked with Mars: bold, young and rash.",
+    "context": "The boy, drawn like a raised sword and given to Mars. He is brave, beardless and in a hurry. Geomancers feared him in most questions and welcomed him in love and war.",
     "keywordsUp": [
      "courage",
      "drive"
@@ -310,7 +310,7 @@
    "image": "cards/albus.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "White for clear thought and a cool head. It was a Mercury figure, slow and wise.",
+    "context": "White, for a clear head. It belongs to Mercury, the planet of scholars and scribes, and it favors writing, study and anything better done slowly than loudly.",
     "keywordsUp": [
      "clarity",
      "patience"
@@ -333,7 +333,7 @@
    "image": "cards/rubeus.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "Red for heat and upheaval. Some geomancers would stop a reading if it came first.",
+    "context": "Red, for blood and temper. Some geomancers who drew it as the first figure stopped the reading then and there, taking it as a sign that the question was not honest.",
     "keywordsUp": [
      "passion",
      "warning"
@@ -356,7 +356,7 @@
    "image": "cards/caput-draconis.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "Named for the point where the Moon crosses the Sun’s path going north. A way in.",
+    "context": "The Dragon’s Head is the point where the Moon crosses the Sun’s path going north. Ancient sky watchers imagined a dragon there, swallowing the light at eclipses. A way in.",
     "keywordsUp": [
      "beginning",
      "entrance"
@@ -379,7 +379,7 @@
    "image": "cards/cauda-draconis.webp",
    "rights": "Original MMTC drawing of the traditional figures.",
    "meaning": {
-    "context": "The southern crossing of the Moon, where eclipses can also fall. A way out.",
+    "context": "The Dragon’s Tail is the Moon’s southern crossing, the other place eclipses happen. It was feared for beginnings and trusted for endings. A way out.",
     "keywordsUp": [
      "ending",
      "exit"

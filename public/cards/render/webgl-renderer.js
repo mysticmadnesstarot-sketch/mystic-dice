@@ -713,6 +713,18 @@ export class WebGLDeckRenderer {
     this.restingDecks = entries || [];
   }
 
+  _bridgeOrder(model, sim) {
+    const now = performance.now(), shuffle = sim.shuffleAnim;
+    if (shuffle?.active && shuffle.mode === 'bridge') sim._bridgeUntil = now + 260;
+    return now < (sim._bridgeUntil || 0) ? new Map(model.deckIds.map((id, i) => [id, i])) : null;
+  }
+
+  _depthSlice(order, id) {
+    const n = order.size, i = order.get(id);
+    if (i === undefined) this.gl.depthRange(0, 1);
+    else this.gl.depthRange((n - 1 - i) / n * 0.5, (n - i) / n * 0.5);
+  }
+
   _drawRestingDecks() {
     const gl = this.gl;
     for (const entry of this.restingDecks || []) {
@@ -741,9 +753,11 @@ export class WebGLDeckRenderer {
       gl.uniformMatrix4fv(this.cardLocs.uViewProj, false, this.viewProj);
       for (const name of ['uLinen', 'uBend', 'uBendX', 'uTwist', 'uHasFoil', 'uHasSpotUv', 'uHighlight']) gl.uniform1f(this.cardLocs[name], 0);
       gl.activeTexture(gl.TEXTURE0);
+      const order = this._bridgeOrder(model, sim);
       for (const body of sim.bodies.values()) {
         const card = model.getCard(body.id);
         if (!card) continue;
+        if (order) this._depthSlice(order, body.id);
         gl.uniformMatrix4fv(this.cardLocs.uModel, false, buildCardModelMatrixFromBody(body, this.tempModelMat));
         gl.uniform4f(this.cardLocs.uColor, 1, 1, 1, 1);
         gl.uniform1f(this.cardLocs.uUseTex, 1);
@@ -761,6 +775,7 @@ export class WebGLDeckRenderer {
         gl.uniform4f(this.cardLocs.uColor, bundle.edgeRgb[0] * 0.92, bundle.edgeRgb[1] * 0.92, bundle.edgeRgb[2] * 0.92, 1);
         gl.drawArrays(gl.TRIANGLES, bundle.edgeVertOffset, bundle.edgeVertCount);
       }
+      if (order) gl.depthRange(0, 1);
     }
   }
 
@@ -2101,12 +2116,20 @@ export class WebGLDeckRenderer {
       focalPx = this.canvas.height / (2 * Math.tan(this.fovRad * 0.5));
     }
 
+    // In a bridge shuffle neighbouring cards curve closer together than they are thick, so height alone
+    // lets a lower one poke through. Give each deck card its own slice of depth, in deck order, until it settles.
+    const bridgeOrder = this._bridgeOrder(this.model, this.sim);
+
     let cardIndex = 0;
     for (const body of this.sim.bodies.values()) {
       cardIndex += 1;
       const card = this.model.getCard(body.id);
       if (!card) continue;
       gl.polygonOffset(-1, -4 * (zRank.get(body.id) || 0));
+      if (bridgeOrder) {
+        if (bridgeOrder.has(body.id)) gl.polygonOffset(0, 0);
+        this._depthSlice(bridgeOrder, body.id);
+      }
       if (linenOn) {
         // Only show the fine weave when each thread spans a few pixels; otherwise it shimmers.
         const dist = Math.hypot(this.eyePos[0] - body.x, this.eyePos[1] - body.y, this.eyePos[2] - (body.z || 0)) || 1;
@@ -2198,6 +2221,7 @@ export class WebGLDeckRenderer {
       gl.uniform1f(this.cardLocs.uSpecStrength, this.foilConfig ? 0.56 : 0.34);
       gl.drawArrays(gl.TRIANGLES, this.edgeVertOffset, this.edgeVertCount);
     }
+    if (bridgeOrder) gl.depthRange(0, 1);
     gl.disable(gl.POLYGON_OFFSET_FILL);
     gl.polygonOffset(0, 0);
     gl.disable(gl.POLYGON_OFFSET_FILL);

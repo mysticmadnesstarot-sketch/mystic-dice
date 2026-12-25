@@ -21,9 +21,9 @@
  "about": {
   "byline": "China · Zhou dynasty and after",
   "history": [
-   "The I Ching, or Book of Changes, began as a diviner’s manual in China about three thousand years ago. Later commentaries made it one of the classics of Chinese thought.",
-   "Each hexagram is six lines, solid or broken, built from two groups of three called trigrams. The order here is the traditional one credited to King Wen.",
-   "People traditionally cast a hexagram with yarrow stalks or three coins. Drawing a card is a simpler modern way in, and the upright and turned readings are our own short notes, not a translation."
+   "The I Ching, or Book of Changes, began as a diviner’s manual in China about three thousand years ago. Kings and officials asked it about harvests, marriages and war. Later thinkers wrote commentaries around its terse old lines, and a book of omens became one of the great classics of Chinese thought.",
+   "Each hexagram is a stack of six lines, solid for yang or broken for yin, read from the bottom up. It is built from two three-line figures called trigrams, whose images are heaven, earth, thunder, water, mountain, wind, fire and lake. The order here is the traditional one, credited to King Wen of Zhou.",
+   "The old ways of casting use yarrow stalks or three coins. Here you draw a card, and our own short notes give each hexagram’s counsel. When used for divination, it shows you what kind of moment you are in, and how that moment tends to change."
   ]
  },
  "cards": [
@@ -882,7 +882,7 @@
    "character": "離",
    "pinyin": "Lí",
    "meaning": {
-    "context": "Fire doubled. Fire doubled, brightness that needs something to burn. The name means to cling or depend. The text suggests tending a cow, a patient animal, to keep such brightness from flaring out.",
+    "context": "Fire doubled, a brightness that needs something to burn. The name means to cling or depend. The text suggests tending a cow, a patient animal, to keep such brightness from flaring out.",
     "keywordsUp": [
      "clarity",
      "attachment",
@@ -1491,7 +1491,7 @@
    "character": "震",
    "pinyin": "Zhèn",
    "meaning": {
-    "context": "Thunder doubled. Thunder doubled. The text describes a shock that terrifies for a hundred miles, then laughter afterward, while the one holding the ritual ladle does not spill. Composure is the lesson.",
+    "context": "Thunder doubled. The text describes a shock that terrifies for a hundred miles, then laughter afterward, while the one holding the ritual ladle does not spill a drop. Composure is the lesson.",
     "keywordsUp": [
      "shock",
      "awakening",

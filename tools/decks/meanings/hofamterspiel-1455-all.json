@@ -17,7 +17,7 @@
  },
  "hof-bohemia-02": {
   "name": "Potter",
-  "context": "A potter works for Bohemia's court. A pot cracks in the kiln if the clay holds hidden air, so potters knead it out first. Do the unseen preparation before you apply heat.",
+  "context": "The potter is a woman, and the card names her: Hefneryn. She works barefoot at her wheel. A pot cracks in the kiln if the clay holds hidden air, so potters knead it out first. Do the unseen preparation.",
   "keywordsUp": [
    "craft",
    "patience",
@@ -209,7 +209,7 @@
  },
  "hof-germany-02": {
   "name": "Messenger",
-  "context": "A messenger carries letters on foot. Messengers often wore a small box bearing their lord's arms, which showed whose errand it was. Deliver what you were given, unchanged.",
+  "context": "Bott, the messenger, crosses the land on foot with a sealed letter. City messengers often wore a small badge with their master’s arms, which showed whose errand it was. Deliver what you were given, unchanged.",
   "keywordsUp": [
    "news",
    "delivery",
@@ -225,7 +225,7 @@
  },
  "hof-germany-03": {
   "name": "Runner",
-  "context": "A runner dashes on urgent business. Some courts employed runners to go beside or ahead of a lord's coach to clear the way. Speed helps most when the road is chosen.",
+  "context": "Renner means a fast rider, and this one gallops with a crossbow. Light horsemen rode ahead of an army or a convoy to see what waited on the road. Speed helps most when someone has scouted the way.",
   "keywordsUp": [
    "speed",
    "initiative",
@@ -257,7 +257,7 @@
  },
  "hof-germany-05": {
   "name": "Cupbearer",
-  "context": "The cupbearer offers the drink. He might taste it first, because poison was a real fear at great tables. Care sometimes means checking before you pass something on.",
+  "context": "The card calls him Kellner, the man of the cellar, and he hurries along with a jug in his hand. Today the same word is German for waiter. Good service starts below stairs, long before the glass is filled.",
   "keywordsUp": [
    "hospitality",
    "trust",
@@ -289,7 +289,7 @@
  },
  "hof-germany-07": {
   "name": "Carver",
-  "context": "The carver serves the table. Carving before a lord was an honour with its own rules, and each bird had a special word for cutting it. Divide things with skill and fairness.",
+  "context": "The card calls him Truchsess, the officer who carried the dishes to his lord’s table and oversaw how they were served. At an emperor’s coronation a great prince did this job for a day. Serving can be an honor.",
   "keywordsUp": [
    "sharing",
    "precision",
@@ -385,7 +385,7 @@
  },
  "hof-france-01": {
   "name": "Fool",
-  "context": "A fool wanders through France's court. French kings kept fools, and one, Triboulet, became legendary for his quick tongue. Say the surprising thing, kindly.",
+  "context": "The fool of France is a woman; the card calls her Nerryn, the feminine of fool. Queens and princesses kept female jesters, and Mathurine at the French court later became famous for her tongue. Say the surprising thing, kindly.",
   "keywordsUp": [
    "spontaneity",
    "wonder",
@@ -481,7 +481,7 @@
  },
  "hof-france-07": {
   "name": "Cellar Master",
-  "context": "The cellar master looks after the wine. Our word butler comes from the French for the officer in charge of bottles. Some things only need the right place and time.",
+  "context": "The card names him Schenck, the cupbearer, and he lifts a golden goblet. Only someone trusted with a ruler’s life could pour his wine. Some things need the right hands as well as the right moment.",
   "keywordsUp": [
    "ripeness",
    "enjoyment",
@@ -577,7 +577,7 @@
  },
  "hof-hungary-01": {
   "name": "Fool",
-  "context": "Hungary's fool brings music to the hall. Fools often doubled as musicians and tumblers, earning their place by skill. Delight is real work.",
+  "context": "Hungary’s fool is a woman, barefoot in a loose yellow robe. Yellow often marked people outside respectable society in medieval towns, and it became a jester’s color too. Freedom sometimes begins where good manners stop.",
   "keywordsUp": [
    "joy",
    "irreverence",
@@ -641,7 +641,7 @@
  },
  "hof-hungary-05": {
   "name": "Guard Archer",
-  "context": "An archer keeps guard. Hungarian mounted archers were famous for shooting accurately from the saddle. Keep your aim while the ground moves.",
+  "context": "Schütz means shooter, and this guard raises a crossbow to his eye. A crossbow could be learned in weeks, while a longbow took years, so towns formed crossbow clubs that held festivals and prizes. Practice in company.",
   "keywordsUp": [
    "aim",
    "defense",

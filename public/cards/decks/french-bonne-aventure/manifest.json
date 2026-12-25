@@ -21,8 +21,8 @@
  "about": {
   "byline": "French cartomancy · about 1830",
   "history": [
-   "After the Revolution, card reading became a popular trade and pastime in Paris, and publishers sold packs made for it. Each of these joins a playing card to a small scene and a French word.",
-   "This set has thirty of the cards; the queen and ten of hearts are not in it. When used for divination, lay a few side by side and read the people, news and troubles as one little story."
+   "After the Revolution, card reading became a trade and a pastime in Paris, and publishers sold packs made for it. This one, from about 1830, plays a visual trick: a small playing card lies over each picture, so you see only the part of the scene that sticks out from behind it.",
+   "A French word below gives the answer away. This set has thirty of the cards; the queen and ten of hearts are missing. When used for divination, lay a few side by side and read the people, news and troubles as one little story."
   ]
  },
  "cards": [
@@ -38,7 +38,7 @@
    "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(01_of_60).jpg",
    "meaning": {
-    "context": "A king sits on bales of goods beside a ship’s rigging. In old French cartomancy, this “man of commerce” often stood for a real person with money or trade on his mind.",
+    "context": "Behind the king lie roped bales and a ship’s sail. In old French cartomancy this “man of commerce” often stood for a real person with money or trade on his mind.",
     "keywordsUp": [
      "trade",
      "enterprise"
@@ -62,7 +62,7 @@
    "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(03_of_60).jpg",
    "meaning": {
-    "context": "The queen is joined to a woman raising a glass to her eye. “Méchante femme” warned of spiteful talk, a stock figure in parlor fortunes.",
+    "context": "Behind the smiling queen another woman lifts a dagger. “Méchante femme,” the spiteful woman, was a stock figure of the stage melodramas Paris was mad about in these years.",
     "keywordsUp": [
      "sharp eye",
      "candor"
@@ -350,7 +350,7 @@
    "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(27_of_60).jpg",
    "meaning": {
-    "context": "A patient in a nightcap sips from a feeding cup, the spouted kind made for the bedridden.",
+    "context": "A patient in a nightcap sips from a bowl, his face covered in spots. Smallpox was still a fear in 1830, though France had been vaccinating for a generation.",
     "keywordsUp": [
      "rest",
      "recovery"
@@ -446,7 +446,7 @@
    "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(35_of_60).jpg",
    "meaning": {
-    "context": "A hand drops coins into a hat held out below. Giving to someone on the street is the plainest picture of generosity.",
+    "context": "A hand drops coins into a hat held out below. The hat is the oldest collecting plate there is; street singers still pass it round.",
     "keywordsUp": [
      "giving",
      "kindness"
@@ -590,7 +590,7 @@
    "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(47_of_60).jpg",
    "meaning": {
-    "context": "A woman bends over a heap of coins on a green table. The title is blunt: “love of money.”",
+    "context": "A woman bends over gold on a green table. Green cloth meant gambling, and the Palais-Royal in Paris had licensed gaming rooms until they were shut at the end of 1837.",
     "keywordsUp": [
      "thrift",
      "focus"
@@ -685,7 +685,7 @@
    "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(55_of_60).jpg",
    "meaning": {
-    "context": "A broken plough and a loose wheel stop the work. For a farming country, a damaged plough at sowing time was a real crisis.",
+    "context": "A wheel lies flat on the road while two hands grip the shafts. A coach journey across France took days, and a broken wheel left you at the mercy of the nearest village smith.",
     "keywordsUp": [
      "obstacle",
      "repair"
@@ -709,7 +709,7 @@
    "rights": "Public domain French cards, about 1830; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cartes_d%27un_jeu_de_bonne_aventure_-_jeu_de_cartes,_estampe_-_btv1b105295856_(57_of_60).jpg",
    "meaning": {
-    "context": "A young man in a paper-style soldier’s cap sorts small things at a little table. The card promises a modest sum.",
+    "context": "A young soldier in a tall shako leans over a table of colored balls, hoping for small winnings. Conscripts were paid a few coins a day, so a little money was the usual kind.",
     "keywordsUp": [
      "small gain",
      "thrift"

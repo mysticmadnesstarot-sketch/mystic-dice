@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=95" />
-    <link rel="stylesheet" href="/table/table.css?v=shelf1" />
+    <link rel="stylesheet" href="/table/table.css?v=load1" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -378,6 +378,9 @@
         >
           <div class="sheet-handle" aria-hidden="true"></div>
           <div class="meaning-card-head">
+            <button type="button" class="meaning-back" id="meaning-back" hidden aria-label="Back to the card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
             <div class="meaning-title-row">
               <h2 class="meaning-card-title" id="meaning-title">The Fool</h2>
               <span class="meaning-tag" id="meaning-orient-tag" hidden>Reversed</span>
@@ -492,7 +495,7 @@
         </section>
       </div>
 
-      <nav class="fab-cluster" id="fab-cluster" aria-label="Deck actions">
+      <nav class="fab-cluster is-loading" id="fab-cluster" aria-label="Deck actions">
         <button
           type="button"
           class="spread-active-pill"
@@ -692,8 +695,8 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9321"></script>
-    <script type="module">import { initObservatory } from "/sky/observatory.js?v=lean1"; initObservatory();</script>
+    <script type="module" src="/cards/app.js?v=9325"></script>
+    <script type="module">import { initObservatory } from "/sky/observatory.js?v=room1"; initObservatory();</script>
     <script src="/track.js" defer></script>
   </body>
 </html>

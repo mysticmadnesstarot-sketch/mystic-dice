@@ -23,9 +23,10 @@
  "about": {
   "byline": "A. Baragioli edition · c. 1860–1890",
   "history": [
-   "Minchiate was a Florentine expansion of tarot made for a partnership card game, not originally a book of divination. Its 97 cards comprise 40 ranked trumps, the separate unnumbered Fool, and 56 suited cards. The seven virtues, four elements and twelve zodiac signs make this system especially rich in symbolic imagery.",
-   "The five highest trumps are unnumbered; their conventional ranks 36–40 are shown for reference. In the game, Cups and Coins run from ace to ten in descending numeral strength, while Batons and Swords run the other way. The round suits use Maids instead of Jacks, and the Knights are fantastic hybrids.",
-   "This nineteenth-century woodcut edition, attributed to A. Baragioli as editor, survives in the collection of the Bibliothèque nationale de France. The original patterned back has been preserved. Our meanings are modern reflective interpretations, not claims about how Florentine players divined."
+   "Florence liked tarot so much that it made the game bigger. Minchiate, already in play by the 1500s, grew to 97 cards by adding the virtues, the four elements and all twelve signs of the zodiac to the usual trumps. It was a fast, clever game for two pairs of partners, and Florentines played it for some three hundred years.",
+   "The pack holds forty ranked trumps, the Fool, and 56 suited cards. The five highest trumps were so well known that nobody bothered to number them; we show their ranks, 36 to 40, for reference. Knights are half man and half beast, Cups and Coins have maids where you expect jacks, and in those two suits the ace is high and the ten is low.",
+   "This edition was published in Florence by A. Baragioli between 1860 and 1890, when the game was fading. It was cut in wood and colored by hand through stencils, and the original patterned back is preserved here.",
+   "When used for divination, Minchiate gives you a whole Renaissance sky to read by. A zodiac sign can set the season, an element the mood, and a virtue the answer. Our meanings are modern reflections on the old images."
   ]
  },
  "cards": [
@@ -53,7 +54,7 @@
     ],
     "upright": "You don't have to play by the expected rules just because everyone else does. Give yourself room to explore without pretending there are no consequences.",
     "reversed": "Are you choosing freedom or just dodging an uncomfortable choice?",
-    "context": "Il Matto has a special job in the old game: it can excuse a player from following suit and does not win the trick. The Fool is accompanied by children, not the lone traveler and dog of the later Waite-Smith deck."
+    "context": "Il Matto, the madman, can be thrown onto almost any trick to dodge the rules. He never wins and he is never captured; his side just hands over another card and takes him home. Two children tease him as he goes."
    }
   },
   {
@@ -80,7 +81,7 @@
     ],
     "upright": "Work with what is in front of you. Skill grows from doing, not from waiting to feel ready.",
     "reversed": "Put one trick away and focus on the one that actually helps.",
-    "context": "The conjurer starts the five Papi, literally called popes in the game despite the absence of an actual pope. A table and cups place the juggler in the tradition of the Bateleur rather than the later ritual magician."
+    "context": "The conjurer is the weakest trump, yet he is worth five points, so whole hands were spent getting him home safely or catching him out. Florentines gave him pet names: Papino, the little pope, and Ganellino."
    }
   },
   {
@@ -107,7 +108,7 @@
     ],
     "upright": "Authority is an invitation to take responsibility, not to get your way. Decide what you want to protect and nurture.",
     "reversed": "Notice whether you are asking someone else to grant permission you can give yourself.",
-    "context": "The second of the five Papi takes the place occupied by a different royal figure in the ordinary tarot tradition. The crowned figure with orb and sceptre shares royal regalia with the next two cards."
+    "context": "From 1569 Tuscany was ruled by grand dukes, first the Medici and later the house of Lorraine. In their capital, the card that other tarots gave to a popess became a crowned prince with an orb."
    }
   },
   {
@@ -134,7 +135,7 @@
     ],
     "upright": "Build a structure that helps your energy go somewhere useful. Good leadership makes room for other people too.",
     "reversed": "A boundary can be firm without becoming a wall.",
-    "context": "The third trump is traditionally associated with the Emperor; in Minchiate the Papi form their own scoring sequence. The eagle on the ruler’s orb is a familiar emblem of imperial authority."
+    "context": "The eagle was the badge of the Holy Roman Emperor, who claimed the throne of ancient Rome from the German lands. Here it perches on his globe like a trained hawk."
    }
   },
   {
@@ -161,7 +162,7 @@
     ],
     "upright": "Your principles are worth examining, not merely defending. Seek counsel without surrendering your judgment.",
     "reversed": "Ask whether an inherited rule still serves the person you are now.",
-    "context": "The fourth trump belongs to the trio of courtly rulers that replaces the more familiar papal and imperial arrangement of ordinary tarot. The sceptre and orb emphasize worldly rather than papal authority."
+    "context": "The East once had its own Roman emperor, in Constantinople. One of the last, John VIII, came to Florence in person in 1439, and his robes and pointed hat had painters staring for years."
    }
   },
   {
@@ -188,7 +189,7 @@
     ],
     "upright": "Choose a connection with your eyes open. Affection means more when it leaves everyone free to choose.",
     "reversed": "Don't mistake being chosen for being understood.",
-    "context": "Love is V in Minchiate rather than VI in Marseille; it closes the low sequence of five Papi. Cupid flies above the couple, a classical emblem of love."
+    "context": "Cupid takes aim while a woman lowers a crown onto the man kneeling before her. This is the last of the five Papi, the little popes, which scored extra when a player held three or more in a row."
    }
   },
   {
@@ -215,7 +216,7 @@
     ],
     "upright": "Mix things at a pace that feels sustainable. You can make an adjustment without throwing the whole recipe out.",
     "reversed": "Notice what needs a little less, and what has been going without.",
-    "context": "Temperance is VI here, much earlier in the sequence than in ordinary tarot, and one of the seven virtues represented in Minchiate. The paired vessels are the traditional visual language of moderation."
+    "context": "Her two jugs are for mixing water into wine, the ordinary way to drink in the ancient world. A guest who took it straight had missed the point of the evening."
    }
   },
   {
@@ -242,7 +243,7 @@
     ],
     "upright": "Real strength need not make a scene. Direct your energy where it helps rather than spending it proving something.",
     "reversed": "You can set down a struggle that is draining you.",
-    "context": "Strength appears at VII, beside Temperance and Justice in the Florentine order. The column is an older attribute of fortitude; there is no lion to tame in this version."
+    "context": "The column is an old badge of strength, recalling Samson, the Bible’s strong man, who pulled down the pillars of a temple. This woman simply sits beside hers and has nothing to prove."
    }
   },
   {
@@ -269,7 +270,7 @@
     ],
     "upright": "Look at what happened, not just what you wanted to happen. Choose the response that reflects your values.",
     "reversed": "Own your piece without accepting responsibility for everyone else's.",
-    "context": "Justice is VIII in Minchiate, retaining the place familiar from many Marseille packs. The sword and balance are the traditional emblems of judgment and fairness."
+    "context": "Florence put this lady in the middle of town. Grand Duke Cosimo I set a statue of Justice on a huge Roman column in Piazza Santa Trinita, where people walk beneath her scales today."
    }
   },
   {
@@ -296,7 +297,7 @@
     ],
     "upright": "Not every change is yours to control. Work with the part of the cycle where your choices matter.",
     "reversed": "A familiar pattern is not necessarily a permanent one.",
-    "context": "The Wheel is IX here; the changing fortunes of the wheel are a much older European allegory than tarot divination. Figures rise and fall around the wheel, the familiar medieval image of Fortune’s changing favor."
+    "context": "The king at the top has the head of a beast. Satirists loved the joke that Fortune will crown any fool who happens to be on the way up, and the man below lies flat with his book."
    }
   },
   {
@@ -323,7 +324,7 @@
     ],
     "upright": "Give your energy a direction and decide what deserves momentum. You don't have to race anyone else.",
     "reversed": "Steering matters more than going fast.",
-    "context": "The Chariot is X, moved from its usual place near the beginning of the standard tarot sequence. The winged vehicle and animals belong to the allegorical triumph tradition, rather than a military scene."
+    "context": "Italian cities staged triumphs, parades of decorated floats modeled on the victory marches of Rome. Tarot’s first name, trionfi, came from them, and this rider still waves her banner to the crowd."
    }
   },
   {
@@ -350,7 +351,7 @@
     ],
     "upright": "Experience is useful when you give yourself time to hear it. Pause and consider what you already know.",
     "reversed": "Don't confuse taking time alone with having to do everything alone.",
-    "context": "Il Gobbo is XI; Minchiate keeps the old-age figure rather than the later conventional name of the Hermit. The hourglass above the old man is a reminder of passing time."
+    "context": "Il Gobbo, the hunchback, leans on two crutches beneath an hourglass shot through by an arrow. Time flies, quite literally. Players also called the card Il Tempo, Time."
    }
   },
   {
@@ -377,7 +378,7 @@
     ],
     "upright": "Try looking at the situation from an angle you usually avoid. A pause can create room for a better choice.",
     "reversed": "If waiting isn't revealing anything new, consider what you can change.",
-    "context": "The upside-down figure belongs to an older Italian tradition of shaming traitors in public imagery. The inverted figure holds bags, consistent with the older association with betrayal."
+    "context": "Italian cities shamed traitors by painting them upside down on public walls; Botticelli was paid for some in Florence. This one grips two bags, which point to Judas and his silver."
    }
   },
   {
@@ -404,7 +405,7 @@
     ],
     "upright": "Let an ending be an ending instead of making it audition for another season. Make room for what you decide to carry forward.",
     "reversed": "You do not have to erase the past in order to move on.",
-    "context": "Death is XIII, a position it shares with many standard tarot packs; mortality was a familiar subject in European allegorical art. The mounted skeleton carries a scythe, a traditional image of mortality."
+    "context": "After the Black Death of 1348 killed perhaps half of Florence, Italian painters gave Death a horse and sent him galloping. In the game he pays five points to whoever takes him."
    }
   },
   {
@@ -431,7 +432,7 @@
     ],
     "upright": "Notice what has a stronger hold on your attention than you intended. Naming the pull gives you options.",
     "reversed": "Release a habit or expectation a little at a time, on your terms.",
-    "context": "The Devil is XIV here, immediately before the House of the Devil, rather than XV as in Marseille. The horned figure carries a fork, rather than standing over chained lovers as in Marseille."
+    "context": "Snakes for a belt, bat wings, a fork: this is the devil of church walls and street plays, more stage villain than tempter. Nobody is chained to him."
    }
   },
   {
@@ -458,7 +459,7 @@
     ],
     "upright": "When something stops holding together, you get to ask whether it was worth preserving. Rebuild around what actually supports you.",
     "reversed": "Don't wait for a dramatic collapse to make a small necessary repair.",
-    "context": "La Casa del Diavolo is XV, the Florentine counterpart often compared with the Tower in ordinary tarot. The flames and monstrous doorway connect the scene to older images of hell rather than the lightning-struck tower."
+    "context": "A naked woman is dragged through a burning doorway. Religious plays of the Middle Ages built such gates for real, with smoke and fireworks, so the crowd could see the way in."
    }
   },
   {
@@ -485,7 +486,7 @@
     ],
     "upright": "Hope isn't a promise that everything will work out. It is permission to imagine a possibility and take one useful step toward it.",
     "reversed": "Make the next step small enough that you can take it even on a difficult day.",
-    "context": "Hope is XVI, one of the extra virtues that makes Minchiate unlike ordinary tarot. The floating crown above the kneeling figure is a departure from a standard Marseille trump sequence."
+    "context": "She kneels and looks up at a crown she cannot reach yet. The New Testament promises a “crown of life” to those who endure, and Italian painters often hung it just out of a virtue’s grasp."
    }
   },
   {
@@ -512,7 +513,7 @@
     ],
     "upright": "Think about the ripple effects before you spend your energy. A thoughtful choice can still be bold.",
     "reversed": "Preparation helps until it becomes an excuse to avoid choosing.",
-    "context": "Prudence completes the four cardinal virtues alongside Justice, Strength and Temperance, and has its own trump here. The mirror is a traditional attribute of Prudence, suggesting self-examination."
+    "context": "The mirror lets Prudence see what is behind her. The snake comes from the Gospel of Matthew: be wise as serpents. Tarot lost this virtue, and Minchiate kept her."
    }
   },
   {
@@ -539,7 +540,7 @@
     ],
     "upright": "What do you willingly put your trust in? Let your spiritual practice reflect what you believe, rather than what someone demands.",
     "reversed": "Questioning a belief doesn't make your practice less meaningful.",
-    "context": "Faith, Hope and Charity were the three theological virtues of Christian tradition, all present as Minchiate trumps. The book and pointed staff distinguish Faith from the other added virtues."
+    "context": "Saint Paul listed three virtues that last: faith, hope and love. Florence gave each a card. Faith holds the tablets of scripture and sits very straight."
    }
   },
   {
@@ -566,7 +567,7 @@
     ],
     "upright": "Offer what you can without emptying yourself. Care is meaningful when it is freely given, including care for yourself.",
     "reversed": "Check whether giving is becoming a way to earn your place.",
-    "context": "Charity is XIX, the last of the added virtues before the four elements begin. The flame in her hand is an image of ardor, rather than the more familiar mother-and-children Charity motif."
+    "context": "Her flame is caritas, love that burns outward. Florence took the idea to work: its Misericordia, a brotherhood carrying the sick since the Middle Ages, still runs ambulances."
    }
   },
   {
@@ -593,7 +594,7 @@
     ],
     "upright": "Give your passion an intention. A little fire can warm a whole room without burning everything in it.",
     "reversed": "Slow down before intensity becomes the only measure of your commitment.",
-    "context": "Fire opens the four-element sequence at XX; these elements were central to classical accounts of nature long before tarot. The isolated flames make Fire a subject in its own right."
+    "context": "Look into the flames and small animals look back. They are salamanders, which ancient writers swore could live in fire and even put it out with their cold bodies."
    }
   },
   {
@@ -620,7 +621,7 @@
     ],
     "upright": "Let feelings give you information without handing them the steering wheel. Find a way for that energy to move.",
     "reversed": "If emotion is building up, give it an outlet that respects your boundaries.",
-    "context": "Water is XXI, placed between Fire and Earth in the Florentine elemental sequence. A sailing vessel makes the element visible through the way people travel across it."
+    "context": "Water gets a ship under sail. Tuscany’s sea gate was Livorno, a port the Medici built up and opened to merchants of every nation and faith."
    }
   },
   {
@@ -647,7 +648,7 @@
     ],
     "upright": "Bring the question down to something you can touch, tend or change. The practical step matters as much as the intention.",
     "reversed": "Stability is useful, but holding still is not the same as being grounded.",
-    "context": "Earth is XXII, one of four elements given separate trumps in Minchiate rather than assigned to suits. A landscape with a prominent tree and buildings represents the inhabited earth."
+    "context": "A tree, two towers and a fountain running into a stream: Earth is shown as land someone lives on. The four elements were the building blocks of the world for two thousand years."
    }
   },
   {
@@ -674,7 +675,7 @@
     ],
     "upright": "Give your thoughts some space. An honest conversation or a fresh question may change the energy around a problem.",
     "reversed": "Take a breath before turning every thought into a decision.",
-    "context": "Air closes the elemental group at XXIII, just before the first zodiac sign Libra. Clouds, stars and birds occupy the sky, distinguishing Air from the landscapes of Earth and Water."
+    "context": "Clouds, stars and birds make sense for Air. The beast lying beneath, nose to the sky, is likely the chameleon, which the Roman writer Pliny believed lived on nothing but air."
    }
   },
   {
@@ -701,7 +702,7 @@
     ],
     "upright": "Look for an arrangement that treats everyone fairly, including you. Balance doesn't require you to please both sides.",
     "reversed": "An honest disagreement may serve you better than an artificial peace.",
-    "context": "Libra opens the zodiac sequence at XXIV, not Aries as in the familiar calendar order. The scales are joined by a rhinoceros and a porcupine, a distinctive flourish of this historical deck."
+    "context": "A fox balances on the beam and a porcupine waits below. The round stamp is real government ink: Tuscany taxed playing cards, and this was the card that carried the proof of payment."
    }
   },
   {
@@ -728,7 +729,7 @@
     ],
     "upright": "Notice what can be made clearer or more useful. Small details matter, but they don't need to become your whole world.",
     "reversed": "Let good enough be a deliberate choice, not a defeat.",
-    "context": "Virgo is XXV, the second of twelve zodiac trumps; Minchiate's sequence is not calendar order. The winged maiden is a variation on the ancient personification of the Virgin."
+    "context": "Greek myth makes Virgo the goddess Astraea, Justice herself, the last immortal to live among people. When they grew cruel she flew up to the stars, wings and all."
    }
   },
   {
@@ -755,7 +756,7 @@
     ],
     "upright": "You can look beneath the surface without making everything a mystery. Consider what you are ready to release or understand.",
     "reversed": "Don't keep returning to a wound just because it feels familiar.",
-    "context": "Scorpio is XXVI, one of the zodiac signs represented as its own card instead of an occult correspondence. The oversized scorpion draws on the familiar zodiac animal."
+    "context": "The giant hunter Orion boasted he could kill every beast on earth, so the earth sent a scorpion. Both became stars, set so far apart that one sinks as the other rises."
    }
   },
   {
@@ -782,7 +783,7 @@
     ],
     "upright": "Take a first step because you choose it, not because you need to prove something. Let courage be practical.",
     "reversed": "Pause long enough to see whether action is actually needed.",
-    "context": "Aries appears fourth in this zodiac run at XXVII, despite its familiar position at the beginning of the zodiac calendar. The ram is the traditional zodiac emblem of Aries."
+    "context": "This is the ram with the golden fleece. He carried two children through the air away from a murderous stepmother, and his fleece later sent Jason and the Argonauts to sea."
    }
   },
   {
@@ -809,7 +810,7 @@
     ],
     "upright": "Choose a goal your daily choices can support. Consistency can be quiet and still get you somewhere.",
     "reversed": "A goal isn't worth sacrificing every part of yourself to reach.",
-    "context": "Capricorn is XXVIII, part of the full zodiac that distinguishes Minchiate from a standard tarot pack. The curling fish tail gives the goat its traditional sea-goat form."
+    "context": "The god Pan dived into a river to escape a monster and changed shape too soon, goat above, fish below. Cosimo I de’ Medici took Capricorn as his emblem and put it all over Florence."
    }
   },
   {
@@ -836,7 +837,7 @@
     ],
     "upright": "Explore a new perspective without needing it to become your entire philosophy. Keep what rings true and leave the rest.",
     "reversed": "Freedom needs a little direction if it is going to take you anywhere.",
-    "context": "Sagittarius follows Capricorn at XXIX rather than preceding it, another reminder that this is a gaming order. The centaur archer draws on classical zodiac imagery."
+    "context": "The archer is a poor catch. He is worth nothing on his own while his neighbors score five, but slot him into a run of trumps and he pays like the rest."
    }
   },
   {
@@ -863,7 +864,7 @@
     ],
     "upright": "What makes you feel safe enough to be yourself? Protect that energy while leaving room for connection.",
     "reversed": "A protective shell is helpful until it prevents you from receiving support.",
-    "context": "Cancer is XXX; its place in the zodiac group is fixed by the game rather than the calendar. The crab is a longstanding emblem of Cancer."
+    "context": "While Hercules fought the many-headed Hydra, a crab crept up and nipped his foot. He crushed it. The goddess Hera, who had been cheering for the crab, put it among the stars."
    }
   },
   {
@@ -890,7 +891,7 @@
     ],
     "upright": "Let imagination offer a different way to see things. Intuition can be meaningful without every feeling becoming a fact.",
     "reversed": "Check your boundaries and give your ideas a little grounding.",
-    "context": "Pisces occupies XXXI in the zodiac run, not its conventional final place in the calendar. The two fish are the traditional emblem of Pisces."
+    "context": "Fleeing a monster, Venus and Cupid leapt into the river and became fish. They tied themselves together so as not to be lost, and the cord is still there on the card."
    }
   },
   {
@@ -917,7 +918,7 @@
     ],
     "upright": "Experiment with a different way of doing things. Your ideas can serve the community without making you surrender your individuality.",
     "reversed": "Notice whether being different has become more important than being yourself.",
-    "context": "Aquarius is XXXII, immediately before Leo in Minchiate's distinctive sign order. The water bearer pours from a vessel, the conventional image of Aquarius."
+    "context": "Greek myth sees Ganymede here, the boy who poured wine for the gods. The Florentine cutter has made him a gardener in a straw hat, watering the flowers."
    }
   },
   {
@@ -944,7 +945,7 @@
     ],
     "upright": "Take up space with warmth rather than demanding the spotlight. Let your creativity come from pleasure as well as purpose.",
     "reversed": "You do not need applause for your expression to be valid.",
-    "context": "Leo is XXXIII, part of the final stretch of twelve zodiac trumps. The lion stands against a red field, also used for the remaining high-ranking cards."
+    "context": "Florence loved lions. The city kept live ones behind the town hall for centuries, and its emblem, the Marzocco, is a stone lion with a paw on the city’s shield."
    }
   },
   {
@@ -971,7 +972,7 @@
     ],
     "upright": "Build a little comfort into your life without losing sight of what matters. Slow, steady care can be powerful.",
     "reversed": "Ask whether the thing you are holding onto still nourishes you.",
-    "context": "Taurus is XXXIV, the penultimate numbered zodiac card. The bull shares the red field of the highest portion of the deck."
+    "context": "Jupiter turned himself into a white bull so gentle that the princess Europa climbed on his back. He walked into the sea and swam away with her, and a continent took her name."
    }
   },
   {
@@ -998,7 +999,7 @@
     ],
     "upright": "Give both sides of a question a fair hearing. You can be curious without needing to hold every possible opinion.",
     "reversed": "Choose which conversation deserves your attention today.",
-    "context": "Gemini is XXXV, the last numbered trump before the five unnumbered Arie. Two figures stand together against the red field, the traditional image of the Twins."
+    "context": "Castor was mortal, Pollux was not. When Castor died his brother gave up half his own immortality so they could stay together. The game’s old name, Germini, comes from this card."
    }
   },
   {
@@ -1025,7 +1026,7 @@
     ],
     "upright": "Let a quiet point of hope guide your next step rather than trying to see the whole road. You can start again.",
     "reversed": "A little rest may help you hear your own hopes more clearly.",
-    "context": "The Star begins the five highest trumps, called Arie; they are recognizable by their images rather than printed numbers. A mounted figure beneath a star differs sharply from the familiar bathing figure of Marseille."
+    "context": "A crowned rider lifts a golden cup beneath a star, much like one of the Magi. Florence held great costumed processions of the three kings, with the Medici among the riders."
    }
   },
   {
@@ -1052,7 +1053,7 @@
     ],
     "upright": "Give the unknown some room without letting it take over the story. Your feelings and your observations can both inform you.",
     "reversed": "Look for the difference between an intuition and an assumption.",
-    "context": "The Moon is the second of the five unnumbered Arie, ranked 37 for reference. A figure holding a compass beside a large circle suggests the study of the heavens, not the Marseille dogs and crayfish."
+    "context": "An astronomer measures the Moon with compasses. Florence has a claim on it: Galileo mapped its mountains through his telescope in 1609, and he is buried in the city."
    }
   },
   {
@@ -1079,7 +1080,7 @@
     ],
     "upright": "Make room for something that genuinely lights you up. Joy doesn't have to be earned by doing everything right.",
     "reversed": "Let yourself enjoy small things without expecting constant brightness.",
-    "context": "The Sun is the third of the Arie, ranked 38, among the most powerful cards in the old game. The human-faced sun shines above two figures, a familiar motif in historic tarot."
+    "context": "Two lovers rest on the grass while the Sun looks straight at us. It belongs to the Arie, the five top trumps, each worth ten points and too famous to need a number."
    }
   },
   {
@@ -1106,7 +1107,7 @@
     ],
     "upright": "Take a moment to see how all the pieces fit together. Completion can be an invitation to begin differently.",
     "reversed": "Identify the loose end that matters rather than trying to tie every single one.",
-    "context": "The World ranks 39 in Minchiate, second only to the Trumpets, rather than taking the highest place as in many tarot packs. The winged figure stands above a globe, a different composition from the Marseille wreath."
+    "context": "The globe is labeled Europa, and the four faces around it are the winds, puffing from each corner. A winged figure stands on top holding out a crown."
    }
   },
   {
@@ -1133,7 +1134,7 @@
     ],
     "upright": "Something is asking for your attention. Decide how you want to respond rather than assuming the call is a command.",
     "reversed": "Give yourself permission to answer when you're ready, not just when someone expects it.",
-    "context": "Le Trombe is the highest card in Minchiate's trick-taking hierarchy, above the World; it is one of the unnumbered Arie. The winged trumpet-player flies above a city, recalling Christian imagery of heavenly announcement."
+    "context": "Nothing beats this card. An angel blows two trumpets over Florence, its cathedral dome plain on the skyline, and the line below reads FAMA VOLAT: fame flies."
    }
   },
   {
@@ -1160,7 +1161,7 @@
     ],
     "upright": "Give one promising idea some attention. The first step is yours to choose.",
     "reversed": "Rest if the spark needs fuel rather than pressure.",
-    "context": "The crowned baton is held upright. In Minchiate the ace is the lowest numeral of the long suit."
+    "context": "The ribbon and crown dress it like royalty, but this is the lowest number in its suit. Batons and Swords count upward, so the plain ten beats the splendid ace."
    }
   },
   {
@@ -1187,7 +1188,7 @@
     ],
     "upright": "Consider two ways to put your energy to work. Pick the direction worth exploring.",
     "reversed": "You can change course without treating it as a failure.",
-    "context": "Two crossed batons frame small figures and animals, an unusual decorative feature. The long suits ranked upward from ace to ten in the original game."
+    "context": "One of Aesop’s fables hides at the bottom. A fox had served a crane soup in a flat dish; now the crane serves dinner in a tall narrow jar, and the fox goes hungry."
    }
   },
   {
@@ -1214,7 +1215,7 @@
     ],
     "upright": "Bring a few pieces together and see what they can do. Build on the energy that's already moving.",
     "reversed": "Don't rush a project that needs coordination.",
-    "context": "A central baton joins the crossed pair, with a blue ribbon at the intersection. The long suits ranked upward from ace to ten in the original game."
+    "context": "A ribbon ties three rods at the center. Rome’s magistrates were escorted by men carrying bound rods, the fasces, a sign that sticks tied together are hard to break."
    }
   },
   {
@@ -1241,7 +1242,7 @@
     ],
     "upright": "Make a little space to celebrate what you've built. A reliable foundation can support more adventure.",
     "reversed": "Check what needs stabilizing before adding another responsibility.",
-    "context": "Four batons form a crossed lattice. The long suits ranked upward from ace to ten in the original game."
+    "context": "Batons began as polo sticks. The Mamluks of Egypt had them on their cards, and Europeans who had never seen the game turned them into staves."
    }
   },
   {
@@ -1268,7 +1269,7 @@
     ],
     "upright": "A little friction can sharpen an idea, but not every disagreement deserves your energy. Choose your battles.",
     "reversed": "Step out of a contest that has stopped being useful.",
-    "context": "Five batons make a lattice around a central upright. The long suits ranked upward from ace to ten in the original game."
+    "context": "The lattice helped a player count without seeing the whole card. Odd numbers have an upright through the middle; even numbers leave it out."
    }
   },
   {
@@ -1295,7 +1296,7 @@
     ],
     "upright": "Notice a win, even a quiet one. Let it encourage your next effort rather than define your worth.",
     "reversed": "Give yourself credit without waiting for an audience.",
-    "context": "Six batons interlace into a colored lattice. The long suits ranked upward from ace to ten in the original game."
+    "context": "A hand of Minchiate was twenty-one cards, so players held them in a tight fan. Six crossed staves had to be readable from a sliver of the edge."
    }
   },
   {
@@ -1322,7 +1323,7 @@
     ],
     "upright": "Protect the work that matters to you. A boundary is a choice, not a demand for agreement.",
     "reversed": "You don't have to defend every position just because you once held it.",
-    "context": "Seven batons add a central upright to the trellis. The long suits ranked upward from ace to ten in the original game."
+    "context": "The colors went on through stencils, one after another: red, yellow, blue. Look closely and they miss the lines a little, the mark of a quick and practiced hand."
    }
   },
   {
@@ -1349,7 +1350,7 @@
     ],
     "upright": "Things may be moving quickly. Give your energy a direction so you can enjoy the momentum.",
     "reversed": "Slow down enough to see what deserves a response.",
-    "context": "Eight batons make two densely crossed groups. The long suits ranked upward from ace to ten in the original game."
+    "context": "Minchiate was played by partners seated across from each other. An eight wins few tricks on its own, but it can tell a sharp partner what you are holding."
    }
   },
   {
@@ -1376,7 +1377,7 @@
     ],
     "upright": "You've learned from the work already done. Use that experience to decide where to keep investing.",
     "reversed": "Rest is also a strategy.",
-    "context": "Nine batons add an upright to the crossed design. The long suits ranked upward from ace to ten in the original game."
+    "context": "Nine staves scored no points in the count. Players still watched for them, since a high card in a long suit could pull trumps out of a rival’s hand."
    }
   },
   {
@@ -1403,7 +1404,7 @@
     ],
     "upright": "Take stock of all the effort you've put into this. Carry only what still belongs to you.",
     "reversed": "Set down one duty that has become unnecessary.",
-    "context": "Ten batons crowd the field with a colored trellis. Unlike the round suits, the ten is the highest numeral here."
+    "context": "One staff lies flat to hold the rest. In this suit the ten outranks every other number, and only the court can beat it."
    }
   },
   {
@@ -1430,7 +1431,7 @@
     ],
     "upright": "Try something with beginner's energy. You don't need a perfect plan to explore.",
     "reversed": "Keep experiments small enough to enjoy.",
-    "context": "The lowest court is a standing soldier, the Jack of a long suit. This is a hallmark of traditional Minchiate courts."
+    "context": "He wears the armor of an ancient Roman as the 1800s imagined it. Italian calls him fante, a foot soldier, the same root that gives us infantry."
    }
   },
   {
@@ -1457,7 +1458,7 @@
     ],
     "upright": "Put your courage in motion and choose where to direct it. Speed alone is not progress.",
     "reversed": "Give an exciting idea a little more thought before charging ahead.",
-    "context": "The Knight is represented as a human-animal hybrid, one of the distinctive features of the Minchiate courts. In the game it ranks between the Jack and the Queen."
+    "context": "Most decks put this man on a horse. Florence made him half beast, a bearded warrior with a lion’s body, and gave each suit a different creature."
    }
   },
   {
@@ -1484,7 +1485,7 @@
     ],
     "upright": "Give your creative energy room to breathe. Confidence can be generous rather than competitive.",
     "reversed": "Protect your own warmth instead of spending it trying to impress.",
-    "context": "The crowned ruler with the batons emblem is the Queen, the second-highest court rank in the game."
+    "context": "She holds her staff like a scepter. Queens came late to cards: the oldest packs in Europe had a king and two male officers."
    }
   },
   {
@@ -1511,7 +1512,7 @@
     ],
     "upright": "Take responsibility for what you are making. Inspire others without demanding they follow your path.",
     "reversed": "Leading doesn't mean doing or directing everything yourself.",
-    "context": "The bearded, crowned ruler holds the batons emblem. The King is the highest card of its suit in Minchiate."
+    "context": "Kings were the only suit cards that scored, five points each. Hold three of them and they made a versicola, a set that paid all over again."
    }
   },
   {
@@ -1538,7 +1539,7 @@
     ],
     "upright": "Make room for a feeling that deserves attention. Let it guide a choice without defining you.",
     "reversed": "Protect your emotional energy if you're running low.",
-    "context": "A crown floats above a lidded cup. In Minchiate the ace is the highest numeral of the round suit."
+    "context": "In this suit the lowest number is the strongest, so the ace outranks the ten. The upside-down order is one of the oldest habits in European card games."
    }
   },
   {
@@ -1565,7 +1566,7 @@
     ],
     "upright": "Choose a connection where care can move both ways. Make room for an honest exchange.",
     "reversed": "Check whether what you give and receive feels fair.",
-    "context": "Two lidded cups sit one above the other. The round suits ranked downward from ace to ten in the original game."
+    "context": "The handles are snakes. Vessels like these copied vases dug up at Pompeii and in Etruscan tombs, which set the taste of Italian homes for a century."
    }
   },
   {
@@ -1592,7 +1593,7 @@
     ],
     "upright": "Share something that fills your cup. Small celebrations can be a form of care.",
     "reversed": "You don't have to join every gathering to belong.",
-    "context": "A small animal occupies the space between the three cups. The round suits ranked downward from ace to ten in the original game."
+    "context": "A shaggy beast walks between the cups. Animals have wandered through the low numbers of this pack since early editions, a small zoo to look at while you wait your turn."
    }
   },
   {
@@ -1619,7 +1620,7 @@
     ],
     "upright": "Notice where your attention has gone quiet. Make room to consider what you actually want.",
     "reversed": "A new perspective may be more helpful than another distraction.",
-    "context": "A seated animal appears between the four cups. The round suits ranked downward from ace to ten in the original game."
+    "context": "A monkey studies itself in a hand mirror. In European art the ape stands for people copying their betters, and the mirror for vanity, so the joke lands twice."
    }
   },
   {
@@ -1646,7 +1647,7 @@
     ],
     "upright": "Give yourself room to feel a disappointment. It doesn't have to determine what happens next.",
     "reversed": "When you're ready, look for something worth tending again.",
-    "context": "Five cups form a quincunx. The round suits ranked downward from ace to ten in the original game."
+    "context": "The lids matter. Until recent centuries a lidded cup at table marked an important guest, and kept out dust, flies and the occasional poison."
    }
   },
   {
@@ -1673,7 +1674,7 @@
     ],
     "upright": "Let a warm memory remind you of what you value. Bring a little of that care into today.",
     "reversed": "The past doesn't need to be recreated to be honored.",
-    "context": "Six cups are arranged in paired rows. The round suits ranked downward from ace to ten in the original game."
+    "context": "Cups began on the cards of Mamluk Egypt, where officers of the court included a cupbearer. Tending the ruler’s drink was a post of high trust."
    }
   },
   {
@@ -1700,7 +1701,7 @@
     ],
     "upright": "Explore different possibilities without promising yourself all of them. Choose the one that feels worth your attention.",
     "reversed": "Narrow the question until you can hear your own answer.",
-    "context": "Seven cups are arranged around a single central cup. The round suits ranked downward from ace to ten in the original game."
+    "context": "The players’ own cup was never far away. In 1466 the poet Luigi Pulci mentions minchiate in a letter to Lorenzo de’ Medici, the earliest notice of the game we have."
    }
   },
   {
@@ -1727,7 +1728,7 @@
     ],
     "upright": "Consider which emotional investment no longer serves you. Leaving something can be a thoughtful decision.",
     "reversed": "Don't leave solely to avoid a conversation that needs to happen.",
-    "context": "Eight cups form alternating rows of two and three. The round suits ranked downward from ace to ten in the original game."
+    "context": "Eight is a weak card here, since cups rank downward from the ace. A careful player throws it away early and says nothing."
    }
   },
   {
@@ -1754,7 +1755,7 @@
     ],
     "upright": "Enjoy what feels genuinely satisfying to you. Your pleasure need not be justified to anyone.",
     "reversed": "Check whether you are chasing someone else's idea of happiness.",
-    "context": "Nine cups form a three-by-three pattern. The round suits ranked downward from ace to ten in the original game."
+    "context": "After the deal thirteen cards were left over. Players called them the fola, and a dull nine like this was often what they hoped to leave there."
    }
   },
   {
@@ -1781,7 +1782,7 @@
     ],
     "upright": "Consider what a fulfilling connection looks like in your real life. Make room for imperfect but sincere care.",
     "reversed": "Let go of an ideal picture if it prevents you seeing the people in front of you.",
-    "context": "Ten cups are grouped into rows rather than a narrative scene.Unlike the long suits, the ten is the lowest numeral here."
+    "context": "The fullest table is the poorest card. In Cups the ten is the lowest of all the numbers, so plenty for the eye is nothing in the trick."
    }
   },
   {
@@ -1808,7 +1809,7 @@
     ],
     "upright": "Approach a feeling with curiosity rather than judgment. You can be open without being unguarded.",
     "reversed": "Give yourself a safe place to sort out your emotions.",
-    "context": "The lowest court of this round suit is a woman, the Maid, rather than a male Jack. This is a hallmark of traditional Minchiate courts."
+    "context": "The round suits have a fantina, a maid, where the long suits have a soldier. That gave Minchiate two women serving in its courts beside the four queens."
    }
   },
   {
@@ -1835,7 +1836,7 @@
     ],
     "upright": "Offer an honest gesture if it feels right. A lovely idea means more when your actions support it.",
     "reversed": "Check that your hopes are not replacing the actual conversation.",
-    "context": "The Knight is represented as a human-animal hybrid, one of the distinctive features of the Minchiate courts. In the game it ranks between the Maid and the Queen."
+    "context": "This rider has become his own mount: a man’s chest, a lion’s paws, wings and a coiling tail. He points at the cup as if it needs explaining."
    }
   },
   {
@@ -1862,7 +1863,7 @@
     ],
     "upright": "Trust that sensitivity can be a strength. Care for yourself as attentively as you care for others.",
     "reversed": "Notice when compassion starts costing you your own boundaries.",
-    "context": "The crowned ruler with the cups emblem is the Queen, the second-highest court rank in the game."
+    "context": "She stands in the draped gown and long cloak of ancient Rome, revived as high fashion around 1800. The pack’s designer dressed everyone in the same dream."
    }
   },
   {
@@ -1889,7 +1890,7 @@
     ],
     "upright": "Make space for feelings without letting them control every response. Choose a steady, kind way forward.",
     "reversed": "Being composed doesn't mean pretending you don't feel anything.",
-    "context": "The bearded, crowned ruler holds the cups emblem. The King is the highest card of its suit in Minchiate."
+    "context": "Kings of the round suits were prized like the others, at five points apiece. This one compares his cup and his scepter, as rulers must."
    }
   },
   {
@@ -1916,7 +1917,7 @@
     ],
     "upright": "Name the question as simply as you can. A clear thought can help you choose your next move.",
     "reversed": "Wait for clarity rather than letting frustration speak for you.",
-    "context": "A hand presents the crowned sword. In Minchiate the ace is the lowest numeral of the long suit."
+    "context": "A crowned sword held up by a hand from the clouds or the margin is an old sign of power granted from above. As a card it is humbler: any other sword beats it."
    }
   },
   {
@@ -1943,7 +1944,7 @@
     ],
     "upright": "Two options deserve a fair look. Give yourself time without letting the choice disappear.",
     "reversed": "Decide what information you need and what you already know.",
-    "context": "A deer appears beneath the crossed swords. The long suits ranked upward from ace to ten in the original game."
+    "context": "A stag rests beneath the blades. Because it sheds its antlers and grows them again each year, Christian Europe made it a sign of renewal."
    }
   },
   {
@@ -1970,7 +1971,7 @@
     ],
     "upright": "A painful realization can still be useful. Be honest with yourself without using the truth as a weapon.",
     "reversed": "You don't have to keep reopening an old hurt to learn from it.",
-    "context": "An animal rests beneath three swords and two stars. The long suits ranked upward from ace to ten in the original game."
+    "context": "The she-wolf nurses the twins Romulus and Remus, the founders of Rome. She is also the badge of Siena, the old rival Florence finally swallowed in 1555."
    }
   },
   {
@@ -1997,7 +1998,7 @@
     ],
     "upright": "Let your mind settle before taking up another problem. A pause can be a deliberate action.",
     "reversed": "Notice whether rest has turned into avoidance, or whether you need more of it.",
-    "context": "Animals occupy the gaps between the crossed swords. The long suits ranked upward from ace to ten in the original game."
+    "context": "A unicorn lies below and a monkey sits above, peering at something in its hand. Kings paid fortunes for “unicorn horn,” sure it could detect poison. It came from the narwhal, an Arctic whale."
    }
   },
   {
@@ -2024,7 +2025,7 @@
     ],
     "upright": "Ask what winning would actually accomplish. You can choose clarity over a clever comeback.",
     "reversed": "Consider which disagreement needs repair and which needs distance.",
-    "context": "The five crossed blades frame small animals. The long suits ranked upward from ace to ten in the original game."
+    "context": "Something with sharp ears watches three birds from the door of its little house. Every Tuscan farm child knew how that story usually ends."
    }
   },
   {
@@ -2051,7 +2052,7 @@
     ],
     "upright": "Move away from a thought pattern that has stopped helping. Take what you've learned with you.",
     "reversed": "Change may be easier if you stop demanding that it happen all at once.",
-    "context": "An animal appears below six blades, with an orb above. The long suits ranked upward from ace to ten in the original game."
+    "context": "A cat sits beneath a banded globe. It is a small armillary sphere, the hoops astronomers used to model the turning sky, and the cat is unimpressed."
    }
   },
   {
@@ -2078,7 +2079,7 @@
     ],
     "upright": "Think carefully about what deserves your attention and what should remain private. Choose honesty with yourself first.",
     "reversed": "Check whether a strategy has become an excuse not to be direct.",
-    "context": "Seven straight swords fill the field in a trellis. The long suits ranked upward from ace to ten in the original game."
+    "context": "Spanish and Italian packs both have swords, and you can tell them apart. Italy’s cross and interlace; Spain’s lie apart, short and stout."
    }
   },
   {
@@ -2105,7 +2106,7 @@
     ],
     "upright": "Separate the limits you can change from those you can't. One small choice might be available even now.",
     "reversed": "Challenge an assumption that's been making the options look smaller.",
-    "context": "A small figure and an animal appear above and below the eight crossed swords. The long suits ranked upward from ace to ten in the original game."
+    "context": "The spiny ball at the bottom has a face. An ancient Greek poet wrote that the fox knows many things, but the hedgehog knows one big thing."
    }
   },
   {
@@ -2132,7 +2133,7 @@
     ],
     "upright": "A thought isn't a prophecy. Give yourself room to consider what is actually happening rather than every possibility.",
     "reversed": "Name a worry and put one realistic next step beside it.",
-    "context": "Nine straight blades fill the field with a central upright. The long suits ranked upward from ace to ten in the original game."
+    "context": "Fencing was a science in Italy. Masters published illustrated manuals from the 1400s on, and gentlemen across Europe traveled here to be taught."
    }
   },
   {
@@ -2159,7 +2160,7 @@
     ],
     "upright": "Recognize when a line of thinking has run its course. You can stop carrying an argument that is already over.",
     "reversed": "Give yourself permission to recover instead of revisiting the whole conflict.",
-    "context": "Ten straight blades form a dense trellis. Unlike the round suits, the ten is the highest numeral here."
+    "context": "One sword crosses the rest like a bolt on a door. The ten tops the numbers in Swords, a prize until a trump lands on it."
    }
   },
   {
@@ -2186,7 +2187,7 @@
     ],
     "upright": "Ask a good question before reaching a conclusion. Curiosity can be sharper than certainty.",
     "reversed": "Don't turn incomplete information into a story about someone else.",
-    "context": "The lowest court is a standing soldier, the Jack of a long suit. This is a hallmark of traditional Minchiate courts."
+    "context": "He guards himself with a round shield and swings from above. Under the borrowed Roman armor he is a fante, an ordinary infantryman, the man who does the work."
    }
   },
   {
@@ -2213,7 +2214,7 @@
     ],
     "upright": "Speak or act with a clear intention. Directness works best when it leaves space for a response.",
     "reversed": "Pause before charging into an argument you might not need to have.",
-    "context": "The Knight is represented as a human-animal hybrid, one of the distinctive features of the Minchiate courts. In the game it ranks between the Jack and the Queen."
+    "context": "This one is a true centaur. The Greeks thought them wild and quarrelsome, with one famous exception: Chiron, the wise teacher who raised Achilles."
    }
   },
   {
@@ -2240,7 +2241,7 @@
     ],
     "upright": "Say what you mean with care. An honest boundary can make space for a healthier relationship.",
     "reversed": "Let clarity soften into compassion where it can.",
-    "context": "The crowned ruler with the swords emblem is the Queen, the second-highest court rank in the game."
+    "context": "Her fur collar is ermine, white winter stoat with black tail tips. It was so tied to royalty that laws in many countries said who could wear it."
    }
   },
   {
@@ -2267,7 +2268,7 @@
     ],
     "upright": "Use your understanding to make a fair decision. Reason and compassion can share the same table.",
     "reversed": "Don't mistake authority or certainty for accuracy.",
-    "context": "The bearded, crowned ruler holds the swords emblem. The King is the highest card of its suit in Minchiate."
+    "context": "He faces us head on, blade upright, the pose painters gave to judges. A sword in a ruler’s hand meant the law as much as war."
    }
   },
   {
@@ -2294,7 +2295,7 @@
     ],
     "upright": "Start with one tangible thing worth tending. Give your intention a practical place to live.",
     "reversed": "Check the resources you actually have rather than the ones you wish you had.",
-    "context": "The single coin carries a fleur-de-lis motif below a crown. In Minchiate the ace is the highest numeral of the round suit."
+    "context": "Two animals rest under a tree on the great coin. Florence knew coins: its gold florin, first struck in 1252, was trusted from London to the Levant."
    }
   },
   {
@@ -2321,7 +2322,7 @@
     ],
     "upright": "Move your resources between priorities with care. Flexibility can be more useful than a perfect schedule.",
     "reversed": "Choose what can wait so everything doesn't need your attention at once.",
-    "context": "Two coins carry portrait heads rather than pentagrams. The round suits ranked downward from ace to ten in the original game."
+    "context": "A bearded man above, a lady below, each in profile like a ruler on a coin. Romans put faces on money so that people who never met the emperor would know him."
    }
   },
   {
@@ -2348,7 +2349,7 @@
     ],
     "upright": "Bring your skills together with someone else's. Take pride in making something that works.",
     "reversed": "Ask what needs better coordination before blaming the people involved.",
-    "context": "Three portrait coins are arranged vertically. The round suits ranked downward from ace to ten in the original game."
+    "context": "The three heads wear a helmet, a turban and a hairnet: soldier, Easterner, lady. The world came to Florence to do business."
    }
   },
   {
@@ -2375,7 +2376,7 @@
     ],
     "upright": "Decide what deserves protecting and what can circulate. Resources can serve you without owning you.",
     "reversed": "Make room for a little generosity without ignoring your needs.",
-    "context": "An elephant and rider occupy the center between four coins. The round suits ranked downward from ace to ten in the original game."
+    "context": "An elephant charges through with an archer on its back. Italians never forgot Hannibal, who marched war elephants over the Alps against Rome in 218 BC."
    }
   },
   {
@@ -2402,7 +2403,7 @@
     ],
     "upright": "A difficult patch doesn't define your worth. Look for a practical source of support or relief.",
     "reversed": "Consider accepting help without treating it as a personal defeat.",
-    "context": "Five portrait coins form a quincunx. The round suits ranked downward from ace to ten in the original game."
+    "context": "Renaissance Italians collected ancient coins the way later people collected stamps, matching each worn profile to a name in the history books."
    }
   },
   {
@@ -2429,7 +2430,7 @@
     ],
     "upright": "Notice how resources move between you and others. Choose an exchange that feels respectful.",
     "reversed": "Give freely where you can, and ask clearly for what you need.",
-    "context": "Six portrait coins sit in two columns. The round suits ranked downward from ace to ten in the original game."
+    "context": "Banking words are Italian for a reason. Banca was the money changer’s bench, and bancarotta, bankrupt, is said to come from breaking it."
    }
   },
   {
@@ -2456,7 +2457,7 @@
     ],
     "upright": "Look at what your effort has produced so far. Decide whether it deserves more time and care.",
     "reversed": "Changing a plan is not the same as wasting every bit of effort already spent.",
-    "context": "Seven coins make a symmetrical arrangement of portrait heads. The round suits ranked downward from ace to ten in the original game."
+    "context": "Card players won and lost real coins like these. Florence banned gambling again and again, and games of skill such as Minchiate were often let off."
    }
   },
   {
@@ -2483,7 +2484,7 @@
     ],
     "upright": "Work on one thing with attention and care. Let practice sharpen your skills instead of proving your worth.",
     "reversed": "Take a break or change your method if repetition stops teaching you.",
-    "context": "Eight portrait coins alternate in paired and single rows. The round suits ranked downward from ace to ten in the original game."
+    "context": "One face here wears a laurel wreath. Caesar was said to be especially fond of his, since it hid his thinning hair."
    }
   },
   {
@@ -2510,7 +2511,7 @@
     ],
     "upright": "Enjoy a practical result you helped build. Enough can be a satisfying place to stand.",
     "reversed": "You don't have to earn every moment of comfort.",
-    "context": "Nine portrait coins form a compact repeated pattern. The round suits ranked downward from ace to ten in the original game."
+    "context": "The portraits have flown. Every coin on this card holds a bird, each one different, perched or stretching or bending to feed."
    }
   },
   {
@@ -2537,7 +2538,7 @@
     ],
     "upright": "Think about what you want to build that can support more than today. Your definition of abundance is yours.",
     "reversed": "Check whether inherited expectations are crowding out your own priorities.",
-    "context": "Ten coins are arranged as a field of portrait heads.Unlike the long suits, the ten is the lowest numeral here."
+    "context": "Ten coins sound like riches, but in this suit the ten is the lowest number. The card makes its own quiet comment on money."
    }
   },
   {
@@ -2564,7 +2565,7 @@
     ],
     "upright": "Try a hands-on way to explore a new skill or opportunity. The first effort doesn't need to be impressive.",
     "reversed": "Make your next step small, concrete and doable.",
-    "context": "The lowest court of this round suit is a woman, the Maid, rather than a male Jack. This is a hallmark of traditional Minchiate courts."
+    "context": "She carries a single coin in both hands and has leaves in her hair. Beside the armored jacks of the long suits, she is one of only two maids in the pack."
    }
   },
   {
@@ -2591,7 +2592,7 @@
     ],
     "upright": "Keep showing up for the work that matters to you. Small steady steps are still movement.",
     "reversed": "Change the routine if it's no longer taking you in the direction you want.",
-    "context": "The Knight is represented as a human-animal hybrid, one of the distinctive features of the Minchiate courts. In the game it ranks between the Maid and the Queen."
+    "context": "Leaves circle his waist where the man ends and the lion begins. He holds the coin over his shoulder like a discus thrower."
    }
   },
   {
@@ -2618,7 +2619,7 @@
     ],
     "upright": "Care for the resources and people in your life, including yourself. Make your surroundings support your energy.",
     "reversed": "Notice where caring has become exhausting rather than replenishing.",
-    "context": "The crowned ruler with the coins emblem is the Queen, the second-highest court rank in the game."
+    "context": "A bow and arrow are carved on the pedestal where she rests her coin. They are Cupid’s tools, and money and love share the stone."
    }
   },
   {
@@ -2645,7 +2646,7 @@
     ],
     "upright": "Use what you have built to create something reliable. Good stewardship supports others without controlling them.",
     "reversed": "Don't let protecting what you have become the only purpose of having it.",
-    "context": "The bearded, crowned ruler holds the coins emblem. The King is the highest card of its suit in Minchiate."
+    "context": "He looks at the head on his coin and the head looks away. A king’s face on money was a promise that the metal inside was honest."
    }
   }
  ]

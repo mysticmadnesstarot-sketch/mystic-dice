@@ -21,8 +21,8 @@
  "about": {
   "byline": "Johannes Hevelius · published 1690",
   "history": [
-   "Hevelius was a brewer in Gdańsk who built an observatory across his rooftops. His wife Elisabeth observed beside him, and after his death she saw the atlas into print in 1690. Many figures appear mirrored, as if the sky were a globe seen from outside.",
-   "He drew old myths and added new figures of his own to fill the gaps. When used for divination, ask what story you are standing under and where it points."
+   "Johannes Hevelius was a brewer in Gdańsk who built one of Europe’s finest observatories across the rooftops of his houses. In 1679 fire destroyed it, and he began again. His wife Elisabeth, an astronomer herself, observed beside him, and after his death she saw this star atlas into print.",
+   "He drew the constellations as if the sky were a globe seen from outside, so they appear mirrored to anyone looking up. Ancient heroes and monsters share the page with animals he added himself, including a lynx, a lizard and a pair of hunting dogs. When used for divination, ask which story you are standing under and where it points."
   ]
  },
  "cards": [
@@ -370,7 +370,7 @@
    "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_N_-_Cassiopeia.jpg",
    "meaning": {
-    "context": "Cassiopeia boasted of beauty beyond the sea nymphs. She circles the pole on her throne, sometimes upside down, as the price.",
+    "context": "Queen Cassiopeia boasted of a beauty beyond the sea nymphs, and the sea god took offense. She circles the pole on her throne, half the time upside down, as the price.",
     "keywordsUp": [
      "confidence",
      "self worth"
@@ -395,7 +395,7 @@
    "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cepheus_Hevelius_2.jpg",
    "meaning": {
-    "context": "Cepheus, king of Ethiopia in Greek myth, faced the choice of offering his daughter to save his land. He is a quiet, faint figure.",
+    "context": "Cepheus, king of Ethiopia in Greek myth, was told to give his daughter to a sea monster to save his land. He chained her to the rock. He is a faint figure, and stands beside her still.",
     "keywordsUp": [
      "duty",
      "hard choices"
@@ -565,7 +565,7 @@
    "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Centaurus_hevelius.png",
    "meaning": {
-    "context": "Identified with a centaur, half horse and half human. It holds Alpha Centauri, the nearest star system to our Sun.",
+    "context": "Often said to be Chiron, the wise centaur who taught Achilles and other heroes. One foot is marked by Alpha Centauri, the nearest star system to our Sun.",
     "keywordsUp": [
      "instinct and learning"
     ],
@@ -951,7 +951,7 @@
    "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Johannes_Hevelius_-_Prodromus_Astronomia_-_Volume_III_%22Firmamentum_Sobiescianum,_sive_uranographia%22_-_Tavola_RR_-_Monoceros.jpg",
    "meaning": {
-    "context": "Added in the early 1600s in the faint space beside Orion. Few bright stars mark it, yet it holds rich nebulae.",
+    "context": "Added in the early 1600s in the dim space beside Orion. Powdered unicorn horn, really narwhal tusk, was sold as a cure for poison in Hevelius’s day.",
     "keywordsUp": [
      "hidden wonder"
     ],
@@ -1022,7 +1022,7 @@
    "rights": "Public domain engraving from Johannes Hevelius’s star atlas (1690); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Lacerta_Hevelius.jpg",
    "meaning": {
-    "context": "A small figure Hevelius slipped between older neighbors. It has no myth of its own.",
+    "context": "A small figure Hevelius slipped between older neighbors. It also went by Stellio, after a Mediterranean lizard with starlike spots on its back.",
     "keywordsUp": [
      "small niche",
      "fresh start"

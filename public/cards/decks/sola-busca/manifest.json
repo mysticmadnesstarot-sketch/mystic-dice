@@ -21,9 +21,9 @@
  "about": {
   "byline": "Engraved in northern Italy · c. 1491",
   "history": [
-   "The Sola Busca is the oldest tarot deck to survive complete: all 78 cards, engraved on copper around 1491 and later colored by hand. It is named for the Sola Busca family of Milan, who owned it before it went to the Pinacoteca di Brera in 2009.",
-   "It was the first deck to give every Minor Arcana card a full scene. Pamela Colman Smith saw photographs of it at the British Museum in 1907, and its echoes run through her 1909 deck: compare this Three of Swords, a heart pierced by blades, with hers.",
-   "Its trumps are not the familiar Magician and Empress but named heroes of ancient Rome and the Bible, from Mato the fool to Nebuchadnezzar. They are numbered like the usual trumps, and the meanings shown here follow those numbers."
+   "In the 1490s someone in northern Italy engraved 78 copper plates and invented the picture tarot. This is the oldest complete tarot known to survive, and the first in which nearly every number card has a scene: a laborer bent under swords, a mint worker striking coins, a merman roping cups together. The engraving is often credited to Nicola di maestro Antonio, a painter from Ancona, and this set was painted by hand, probably in Venice in 1491.",
+   "The trumps are warriors with names, drawn from Roman history and the Bible, and the courts gather the family of Alexander the Great. Many scholars see alchemy in it, the art of turning base metal to gold; what the whole puzzle meant is still argued over. The Sola and Busca families gave the deck its name, and Italy bought it in 2009 for the Brera gallery in Milan.",
+   "Photographs of the cards reached the British Museum in 1907, two years before Pamela Colman Smith drew her famous tarot. Set her Three of Swords beside this one and the kinship is plain. When used for divination, treat each figure as a character with a past, and ask which part of the story you have walked into. The meanings here follow the numbers on the cards."
   ]
  },
  "cards": [
@@ -51,7 +51,7 @@
     ],
     "upright": "He plays the bagpipes as he walks over rocky ground, a crow riding on his shoulder. Make your own music on the way, stay curious about what tags along, and keep an eye on where your feet land.",
     "reversed": "A new direction is exciting, but you don't need to ignore everything behind you.",
-    "context": "Mato, numbered zero, is an early example of the numbered Fool; the unusual bird and jester-like costume belong to the Renaissance deck's distinctive imagery."
+    "context": "Bagpipes, feathers and a raven: Mato is the madman of village festivals. In Renaissance art the bagpipe was the fool’s own instrument, a bag of wind that makes a great deal of noise."
    }
   },
   {
@@ -78,7 +78,7 @@
     ],
     "upright": "The figure looks away with shield ready and sword at his side. Decide what you want to do with your resources before you spend all your energy preparing for it.",
     "reversed": "Preparation is useful, but it can become another way of putting off a choice.",
-    "context": "Panfilio is the first named trump in a sequence of armored figures drawn in the antique-inspired style fashionable in fifteenth-century Italy, rather than a traditional magician."
+    "context": "Nobody has pinned down who Panfilio was. The name comes from Greek and means friend of all, a good name for the first man in line. He points ahead and leans out from behind his great shield."
    }
   },
   {
@@ -105,7 +105,7 @@
     ],
     "upright": "He's turned away, holding both sword and shield while looking toward the distance. You can protect your private thoughts while taking time to gather more understanding.",
     "reversed": "Keeping something to yourself needn't mean shutting out every other perspective.",
-    "context": "Postumio bears a name written around his shield, possibly evoking the prominent Roman family of the Postumii; the exact individual is uncertain."
+    "context": "A Roman general named Postumius won the battle of Lake Regillus. Legend says two shining horsemen appeared in Rome that evening with the news: Castor and Pollux, the heavenly twins, watering their horses in the Forum."
    }
   },
   {
@@ -132,7 +132,7 @@
     ],
     "upright": "He tends something small near a basin rather than showing off his armor. Give your creative work this kind of attention: what needs tending right now instead of defending?",
     "reversed": "If caring for something is consuming your energy, look for a gentler way to support it.",
-    "context": "Lenpio carries a highly detailed helmet and armor typical of the deck's Renaissance reinvention of antiquity, rather than the seated Empress of other tarot traditions."
+    "context": "Lenpio shades his eyes and throws something on the coals. Romans sent questions up with smoke and read how it rose. Who he was is lost, but his gesture is plain: he wants a sign."
    }
   },
   {
@@ -159,7 +159,7 @@
     ],
     "upright": "The figure has protection at hand and looks over his shoulder. Build the structure you need, but leave enough room to respond to new information.",
     "reversed": "Leadership doesn't have to mean keeping your guard up at all times.",
-    "context": "Mario's name recalls the Roman name Marius, familiar through Renaissance study of ancient history; the heraldic shield and military dress emphasize authority."
+    "context": "Marius was a farmer’s son from a small town who was elected consul of Rome seven times. He opened the army to men with no land, and those soldiers proved loyal to their generals before their city."
    }
   },
   {
@@ -186,7 +186,7 @@
     ],
     "upright": "He seems more concerned with the object before him than the standard he carries. Take an active interest in the beliefs you've inherited and decide what they mean to you.",
     "reversed": "Carrying a tradition isn't the same as understanding it.",
-    "context": "Catulo is one of the deck's Roman-named trumps; the prominent standard and shield suggest the military world of Renaissance portrayals of antiquity."
+    "context": "Catulus shared a great victory with Marius, the man on the card before this one. Years later Marius turned on him, and Catulus chose to die by charcoal fumes in a sealed room. The two old colleagues still stand side by side."
    }
   },
   {
@@ -213,7 +213,7 @@
     ],
     "upright": "Sesto holds a tall red bundle and a shield while he looks off to the side. Consider which direction you want to commit your energy to, rather than merely carrying what you've been handed.",
     "reversed": "A commitment needs to belong to you, not just to the people who expect it of you.",
-    "context": "Sesto is the Italian form of Sextus, a Roman personal name, replacing the usual lover choosing between two figures."
+    "context": "Sesto has wings at his feet, like Mercury, messenger of the gods. The name recalls Sextus Pompey, who lost his father to Caesar’s war, took to the sea with a fleet and called himself the son of Neptune."
    }
   },
   {
@@ -240,7 +240,7 @@
     ],
     "upright": "The rider has a beautifully made vehicle and holds a staff as he looks ahead. Choose your direction before asking how fast you can get there.",
     "reversed": "A vehicle is only useful if you actually know where you intend to go.",
-    "context": "Deo Tauro's elaborate crescent-shaped vehicle makes this one of the few Sola Busca trumps with a clear visual parallel to traditional tarot's Chariot."
+    "context": "Deiotarus, a king in what is now Turkey, never traveled without consulting the birds. Cicero tells how an eagle once made him turn back, and the room where he would have slept collapsed soon after."
    }
   },
   {
@@ -267,7 +267,7 @@
     ],
     "upright": "The figure has enormous power over a much smaller person. Notice where power is unevenly distributed and decide how you can act with fairness rather than simply doing what you're able to do.",
     "reversed": "Look honestly at the impact of your actions, even when you have the authority to excuse them.",
-    "context": "Nerone names the Roman emperor Nero, notorious in historical and Renaissance accounts; the disturbing image is a very different presentation from traditional Justice."
+    "context": "The emperor Nero holds a child over the flames. Later writers made him the model of the unjust ruler, the man who sang while Rome burned in the year 64 and then found someone else to punish for it."
    }
   },
   {
@@ -294,7 +294,7 @@
     ],
     "upright": "He kneels and directs his attention upward. Give a question your full attention before rushing to stand up and act on it.",
     "reversed": "Waiting for an answer doesn't have to mean surrendering your own judgment.",
-    "context": "Falco appears as an armored kneeling figure with a staff, not the later familiar lantern-bearing Hermit; the name itself is a Latin word for falcon as well as a Roman name."
+    "context": "An old king kneels in his armor and looks up, his staff on his shoulder. The name may stand for Flaccus, a common one among Rome’s generals. Whoever he was, he has stopped giving orders and started listening."
    }
   },
   {
@@ -321,7 +321,7 @@
     ],
     "upright": "The figure holds his staff while something small moves near his feet. Pay attention to changes around the edges of your plans and decide how you want to adapt.",
     "reversed": "Beware of clinging to your original approach simply because change feels uncomfortable.",
-    "context": "Venturio bears a name rather than a wheel, showing why the deck's numbered trumps should not simply be treated as illustrations of Marseille titles."
+    "context": "In Italian, ventura is luck, and also whatever is coming to you. It is hard not to hear it in Venturio, the man on card ten, where other tarots put Fortune’s wheel."
    }
   },
   {
@@ -348,7 +348,7 @@
     ],
     "upright": "Tulio carries a flame while looking upward, rather than using his shield as a barrier. You can direct your intensity toward something meaningful without treating it as an enemy.",
     "reversed": "Strength also means knowing when the fire needs tending instead of feeding.",
-    "context": "Tulio recalls the Roman name Tullius; his elaborate armor and flaming torch reflect Renaissance fascination with antique heroes."
+    "context": "Tullius was the family name of Cicero, Rome’s finest speaker. He served as an official reader of bird signs and wrote a whole book on divination, giving one side to a believer and the other to a doubter."
    }
   },
   {
@@ -375,7 +375,7 @@
     ],
     "upright": "He's turned toward a cup and has serpents near his staff, surrounded by several different signs. Give yourself time to consider these competing impressions before deciding what comes next.",
     "reversed": "When your attention is pulled in several directions, stepping back may be more useful than trying to interpret everything.",
-    "context": "Carbone's shield, bearing the abbreviation S.P.Q.R., evokes the Roman state; the crescent and serpents add to the unusual imagery of this numbered trump."
+    "context": "Carbone means coal, and the old man carries a lamp to go with it. A Roman named Carbo held the highest office in the state, lost a civil war, and died begging for a little more time."
    }
   },
   {
@@ -402,7 +402,7 @@
     ],
     "upright": "Catone has finished one encounter but directs his attention to an object in his hands. Consider what has already ended and what deserves your energy now.",
     "reversed": "A past conflict needn't remain the center of your everyday life.",
-    "context": "Catone evokes Cato, a Roman name associated with writers and statesmen known to Renaissance readers; the warrior stands over discarded armor and a fallen figure."
+    "context": "The scroll reads trahor fatis, “I am drawn by the fates.” Cato would have agreed. A follower of the Stoics, who taught calm in the face of fate, he died by his own hand sooner than live under Caesar."
    }
   },
   {
@@ -429,7 +429,7 @@
     ],
     "upright": "He looks upward while holding both flag and shield. Balance your enthusiasm with the support and stability you need to keep going.",
     "reversed": "If everything feels intense, give yourself permission to change the pace.",
-    "context": "Bacho's name resembles Bacchus, the classical deity familiar from Renaissance art, though the armored figure is unlike a conventional depiction of the god."
+    "context": "Look at the second letter: a later hand painted an A over an O. Bocho was Bocchus, a North African king who won Rome’s friendship by handing over his own son-in-law, and the change makes a traitor look like the god of wine."
    }
   },
   {
@@ -456,7 +456,7 @@
     ],
     "upright": "Metelo puts down his shield and directs his attention toward the column. Ask what you've given that much energy to and whether it's a commitment you still choose.",
     "reversed": "Devotion doesn't need to become a demand that consumes your choices.",
-    "context": "Metelo recalls the Roman Metelli; the kneeling soldier before a figure atop a column resembles the antique-inspired devotional imagery found throughout the deck."
+    "context": "When the temple of Vesta caught fire, a Roman named Metellus ran in to save its sacred image and, the story goes, lost his sight for it. This Metelo sits before a tall column with fire burning at the top."
    }
   },
   {
@@ -483,7 +483,7 @@
     ],
     "upright": "The figure looks one way but extends an object in another direction under a brilliant light. Let new information interrupt your routine and consider whether your current approach needs changing.",
     "reversed": "Ignoring what you've noticed won't make it any easier to adjust later.",
-    "context": "Olivo's crown, celestial glow and small animal distinguish XVI from the collapsing tower common to other decks; its personal name comes from the deck's Renaissance sequence."
+    "context": "At his feet crouches a basilisk, king of serpents, said to hatch from a rooster’s egg and to kill with a look. The remedy was a mirror. Olivo looks at the sun and leaves the beast behind him."
    }
   },
   {
@@ -510,7 +510,7 @@
     ],
     "upright": "This robed figure approaches something strange with open hands. Give yourself permission to explore what inspires you, without needing to explain every part of it first.",
     "reversed": "Hope needs space for practical choices as well as daydreams.",
-    "context": "Ipeo has large wings and faces a branch bearing a human-like head, illustrating the fantastic combinations that distinguish this engraved Renaissance deck."
+    "context": "Ipeo prays in a monk’s robe with prayer beads at his belt and wings like a dragon’s. A small winged head looks back at him from a tree. Five centuries on, no one has explained this card."
    }
   },
   {
@@ -537,7 +537,7 @@
     ],
     "upright": "The light stands close enough for Lentulo to examine it carefully. Give your intuitions the same attention, then decide what you know and what remains a possibility.",
     "reversed": "A flicker of uncertainty doesn't have to become a certainty about what's hidden.",
-    "context": "Lentulo stands at a pedestal with a flaming light, recalling ritual imagery; his name evokes the Roman Lentuli, though no specific historical episode is certain."
+    "context": "A Roman senator called Lentulus was told of a prophecy that three men of his clan would rule Rome, and that he was the third. He joined a plot to seize power and was strangled in prison in 63 BC."
    }
   },
   {
@@ -564,7 +564,7 @@
     ],
     "upright": "The crowned figure looks upward with a staff across his body. Let what brings you clarity or joy guide your choices instead of waiting for other people's approval.",
     "reversed": "Confidence doesn't need to become a performance.",
-    "context": "Sabino combines a crowned, armored portrait with finely engraved decorative motifs, reflecting the Renaissance interest in antique-looking rulers."
+    "context": "The Sabines were Rome’s first neighbors and first enemies. When the two armies met, the Sabine women, by then married to Romans, walked between the lines carrying their babies, and the fighting stopped."
    }
   },
   {
@@ -591,7 +591,7 @@
     ],
     "upright": "The figure recoils near a displaced architectural ornament. Notice when consequences ask you to reconsider a choice rather than repeat it.",
     "reversed": "You can acknowledge a mistake without letting it define you.",
-    "context": "Nenbroto invokes Nimrod, the Biblical mighty hunter traditionally associated with Babel, and this trump shows a figure near collapsing architecture."
+    "context": "Nenbroto is Nimrod, the mighty hunter of Genesis. Tradition made him the builder of the Tower of Babel, raised to reach heaven. Fire falls from the sky, stone breaks, and he throws up his arms too late."
    }
   },
   {
@@ -645,7 +645,7 @@
     ],
     "upright": "The vessel is lavishly decorated and the little figures gather around it. Give yourself a welcoming place to hold your feelings rather than demanding that they take a particular shape.",
     "reversed": "Consider whether you're keeping your heart closed to something you actually want to experience.",
-    "context": "The elaborate vessel with winged children draws on the Renaissance revival of antique ornamental art, not the simple chalice typical of many later playing-card patterns."
+    "context": "The words on the great urn are trahor fatis, “I am drawn by the fates.” Three winged children play music on the rim, as if to say you may as well enjoy the ride."
    }
   },
   {
@@ -672,7 +672,7 @@
     ],
     "upright": "Two beautifully different forms sit in a shared design. A connection doesn't require you to become identical; choose what you want to offer each other.",
     "reversed": "If one person's needs always sit on top, reconsider what sharing means.",
-    "context": "The paired vessels, winged head and elaborate curved handles show the engraver's interest in imagined classical metalwork."
+    "context": "Around 1480 Romans broke into the buried palace of Nero and found walls covered in impossible ornament, half plant, half creature. Artists were let down on ropes to copy it, and work like this winged head came of it."
    }
   },
   {
@@ -699,7 +699,7 @@
     ],
     "upright": "The central vessel supports stems that branch toward the other two. Make room for people and experiences that help your joy grow rather than trying to manufacture a perfect occasion.",
     "reversed": "You don't have to fit into a group that leaves you feeling smaller.",
-    "context": "The three vessels are used as the basis of an ornamental plant, a playful departure from the regular rows of suit signs found in other early tarot decks."
+    "context": "The cups grow on a stem like fruit. Goldsmiths of the time really did make vessels this way, with leaves for handles, and engravers often trained in goldsmiths’ shops."
    }
   },
   {
@@ -726,7 +726,7 @@
     ],
     "upright": "Three cups are above the figure, but their attention is directed to the one in hand. Pause and consider what you're already feeling before reaching for another experience.",
     "reversed": "You might miss a useful opportunity if your attention is stuck on only one thing.",
-    "context": "A person handling a pot beneath three vessels turns this numeral card into a little scene of work, unusual among fifteenth-century tarot suits."
+    "context": "A man and a winged child work together at a sack, with three cups shelved above. Most tarots of the 1400s showed four cups and stopped there. This one shows a job being done."
    }
   },
   {
@@ -753,7 +753,7 @@
     ],
     "upright": "The traveler has more than a few things to manage while moving onward. Allow yourself to acknowledge what's weighing on you and decide what is still worth carrying.",
     "reversed": "Leaving something behind may free your attention for what you can actually tend now.",
-    "context": "The five vessels are carried alongside a bundle by a clothed traveler, illustrating the deck's innovative integration of suit signs into human activity."
+    "context": "A traveler goes by with a bundle on his shoulder, cups tied all over him and a small animal at his heels. Peddlers carried their whole shop on their backs, and every step rattled."
    }
   },
   {
@@ -780,7 +780,7 @@
     ],
     "upright": "The figures curl around the vessel as if they belong to its decoration. Reconnect with the things that make you feel playful and cared for without needing to recreate the past exactly.",
     "reversed": "A fond memory can nourish you without becoming a reason to avoid the present.",
-    "context": "Winged and youthful figures mingle with vessels on an ornate vase, a Renaissance decorative motif drawn from classical art."
+    "context": "Children swarm over the urn like climbers on a hill. Italians called them putti, little boys, and copied them from Roman tombs, where they play on as though death were a garden."
    }
   },
   {
@@ -807,7 +807,7 @@
     ],
     "upright": "The cups occupy many different positions around the figure. Explore the possibilities that catch your interest, then choose which ones deserve actual time and energy.",
     "reversed": "A beautiful possibility doesn't necessarily need to become a commitment.",
-    "context": "The seven turns the suit signs into a fanciful fountain-like structure with a youthful figure, a feature of this deck's highly pictorial pips."
+    "context": "The figure stands where the statue on a fountain would be. In Italian cities the public fountain was the household tap, the news exchange and the pride of the square, all in one."
    }
   },
   {
@@ -834,7 +834,7 @@
     ],
     "upright": "The little figure stands above a collection of cups while holding another close. Consider what you'd like to explore beyond the things you've already gathered.",
     "reversed": "Check whether seeking something new is helping you grow or simply avoiding what you have.",
-    "context": "The playful figure among vessels combines cherub-like Renaissance decoration with the numeral rank, centuries before another complete pictorial tarot tradition became familiar."
+    "context": "Two small boys have climbed on the pedestal and are stringing up cups with red ribbon. Garlands went up like this for feast days, and children were always the ones who fit on the ledge."
    }
   },
   {
@@ -861,7 +861,7 @@
     ],
     "upright": "The figure has cups all around, including one clasped close. Notice what brings genuine satisfaction and what you're collecting out of habit.",
     "reversed": "More of something isn't always the same as more joy.",
-    "context": "A figure with wings gathers vessels into a crowded composition, mingling human and ornamental forms in a manner characteristic of Sola Busca."
+    "context": "The man with the cups has a serpent’s tail where his legs should be. He is a triton, a merman of the old sea gods, and he has roped his whole treasure together against the waves."
    }
   },
   {
@@ -888,7 +888,7 @@
     ],
     "upright": "All the vessels frame a single face, as though different experiences contribute to one expression. What connections and feelings help make your life feel whole?",
     "reversed": "Let each feeling have its own place instead of insisting that everything look harmonious.",
-    "context": "The bearded face surrounded by vessels resembles the grotesque decorative masks popular in Renaissance art, where human faces often merge with ornamental designs."
+    "context": "Some scholars see Hermes Trismegistus here, the legendary Egyptian sage whose writings had just been put into Latin in Florence. The red beads look like coral, which Italians hung on children to keep off harm."
    }
   },
   {
@@ -915,7 +915,7 @@
     ],
     "upright": "The figure raises a hand toward the vessel, giving it close attention. Explore the feelings that arise without needing to label every one right away.",
     "reversed": "Being sensitive to an impression doesn't mean you have to act on it immediately.",
-    "context": "The Page stands before an elaborate vessel as a youth in contemporary Renaissance dress, rather than adopting the ancient names of the higher courts."
+    "context": "A young man in two-colored stockings raises a hand toward a covered cup, as if it had spoken. Venice’s young nobles joined clubs that were known by the patterns on their hose."
    }
   },
   {
@@ -942,7 +942,7 @@
     ],
     "upright": "The rider leans forward with a hand near the chest while the cup rests below. Put your feelings into actions that are as considerate as your intentions.",
     "reversed": "An exciting feeling deserves a little reflection before it becomes a promise.",
-    "context": "The named Knight combines an equestrian court card with fantastic wings and an ornate cup, reflecting the deck's blending of classical and imaginative motifs."
+    "context": "Natanabo was Egypt’s last native pharaoh. In a medieval bestseller he is a sorcerer who flees to Macedon, visits the queen disguised as a god, and becomes the secret father of Alexander the Great."
    }
   },
   {
@@ -969,7 +969,7 @@
     ],
     "upright": "The crowned woman studies the vessel near her throne instead of turning her attention outward. Give your own feelings patient attention and choose how much of that care you want to share.",
     "reversed": "Supporting other people doesn't require overlooking what your own heart needs.",
-    "context": "Polisena's name evokes Polyxena, a Trojan princess of classical legend; choosing women from classical stories fits the Renaissance interest in notable ancient figures."
+    "context": "Polyxena, a princess of Troy, was loved by the Greek hero Achilles and sacrificed at his tomb. Here she reaches toward a cup with something alive curling out of the top."
    }
   },
   {
@@ -996,7 +996,7 @@
     ],
     "upright": "He sits beside a large vessel while looking outward. You can hold your own feelings with steadiness and remain attentive to the needs around you.",
     "reversed": "Composure doesn't have to mean keeping every feeling hidden.",
-    "context": "The inscription names the king Lucio Cecilio, a classical-sounding Roman name; the elaborate seat and armor turn a conventional court rank into a named portrait."
+    "context": "Lucius Caecilius belongs to one of Rome’s great plebeian clans, families without noble blood who worked their way to the highest offices. An owl-headed ornament and a bare tree keep him company."
    }
   },
   {
@@ -1023,7 +1023,7 @@
     ],
     "upright": "The little figures give their attention to one substantial centerpiece. Recognize what you have to work with and choose where to invest your time and energy.",
     "reversed": "An opportunity can sit untouched if you're waiting for something bigger to arrive.",
-    "context": "The ace's large shield-like centerpiece is surrounded by an inscription and winged children; its motto is part of the deck's unusual emblematic design."
+    "context": "The motto runs around the shield in old Italian: whoever keeps on serving wins in the end. A second line on the ribbon answers it: “I am drawn by the fates.” Effort and destiny share one card."
    }
   },
   {
@@ -1050,7 +1050,7 @@
     ],
     "upright": "The portraits remain distinct within a connected arrangement. Give different areas of your life their own importance without making them compete for the same attention every moment.",
     "reversed": "You can change your priorities without abandoning either part of your life.",
-    "context": "The two coin signs are treated as portrait medallions framed by wreaths, recalling the ancient coins that Renaissance collectors prized."
+    "context": "One of these two profiles has been identified as Ercole d’Este, duke of Ferrara, whose court was mad about both cards and portrait medals. A medal was a Renaissance calling card, cast in bronze."
    }
   },
   {
@@ -1077,7 +1077,7 @@
     ],
     "upright": "The little figure is supporting a substantial object made of several pieces. Work with your skills and other people's contributions instead of making yourself responsible for everything.",
     "reversed": "A project can become stronger when you ask for another pair of hands.",
-    "context": "A small winged figure supports three ornamental discs above its head, mixing the numeral suit sign with the classical putto motif."
+    "context": "A child carries the great urn on his back with straps, like a porter in the market. Venice ran on such men, who hauled the wealth of three continents over its bridges."
    }
   },
   {
@@ -1104,7 +1104,7 @@
     ],
     "upright": "The figure has gathered the discs into several places and holds one close. Decide what you're keeping for a reason and what you're keeping because you fear letting it go.",
     "reversed": "Protecting resources is useful; protecting them at the expense of living is something else.",
-    "context": "A youthful figure bears three coins in a vessel and holds another, anticipating the possession-oriented imagery Smith would use in the Waite-Smith Four of Pentacles."
+    "context": "She balances a basket on her shoulder and keeps one coin at her hip. Money in the 1490s was metal, and a serious sum was a serious weight to carry."
    }
   },
   {
@@ -1131,7 +1131,7 @@
     ],
     "upright": "The figure is bent toward the ground with resources around them at different levels. Look beyond the obvious place for what might support you right now.",
     "reversed": "If you feel unsupported, try asking for assistance rather than assuming it isn't available.",
-    "context": "The winged figure and suspended discs combine coins with the fantastic imagery of Renaissance engravings, rather than a conventional scene of poverty."
+    "context": "A bent figure works under a cloak of long red feathers. The coin cards seem to follow metal through a workshop, and many read that as alchemy, the art of ripening base metal into gold."
    }
   },
   {
@@ -1158,7 +1158,7 @@
     ],
     "upright": "The person attends to a task beneath a substantial stack of discs. Think about how your work and resources can support a fair exchange without wearing you out.",
     "reversed": "Consider whether the effort you're putting in is being reciprocated or taken for granted.",
-    "context": "Coins are stacked above a kneeling figure at a work surface, a picture of practical activity rare among early tarot numeral cards."
+    "context": "This man is making money, literally. A blank was laid on a carved die and struck by hand with a hammer, one blow after another. Venice’s mint turned out millions of coins this way."
    }
   },
   {
@@ -1185,7 +1185,7 @@
     ],
     "upright": "Someone is tending the structure rather than just admiring the coins it holds. Take time to assess how your investment is developing and whether it still deserves your care.",
     "reversed": "There's no need to keep investing in something merely because you've spent time on it already.",
-    "context": "The seven coins are arranged within a large ornamented vessel while a figure works at its base; the bird echoes the deck's recurring fantastic accents."
+    "context": "The worker rests his head while the coins sit in their great dish. Alchemists wrote that the long wait beside the vessel was the hardest stage. A hawk keeps watch for him."
    }
   },
   {
@@ -1212,7 +1212,7 @@
     ],
     "upright": "The basket holds the product of repeated efforts, but the skull nearby offers a different measure of value. Enjoy the process of making something while remembering your time is valuable too.",
     "reversed": "Don't let the pursuit of doing more take away the pleasure of doing it well.",
-    "context": "The tightly woven basket of discs is set beside a skull, recalling the Renaissance juxtaposition of material goods and reminders of mortality."
+    "context": "A basket of coins hangs in a dead tree above a skull. Memento mori, remember that you must die, was a phrase to live by, kept on desks and rings to put money in its place."
    }
   },
   {
@@ -1239,7 +1239,7 @@
     ],
     "upright": "The coins are gathered inside a sturdy vessel amid powerful energy. Consider what your efforts have created and how you can protect the time and freedom they bring.",
     "reversed": "If maintaining an achievement consumes all your energy, it may be worth changing your expectations.",
-    "context": "A vessel of coins appears surrounded by flames, an evocative composition often considered alongside the deck's possible alchemical themes, whose exact program remains debated."
+    "context": "The coins are in the fire. Goldsmiths tested metal by melting it, since true gold comes out as heavy as it went in. The Bible borrowed the image for people under trial."
    }
   },
   {
@@ -1266,7 +1266,7 @@
     ],
     "upright": "The chest is open, and one coin is being examined above the others. Think about what you want to make available to yourself and future generations rather than simply accumulating more.",
     "reversed": "A legacy can include knowledge, care and time, not only material belongings.",
-    "context": "The open chest of coins and winged child recall Renaissance imagery of treasure and abundance, here organized as the highest numeral card of the suit."
+    "context": "A strongbox stands open with the last coin going in and an animal curled beside it. Merchants kept chests like this at the foot of the bed, and slept lightly."
    }
   },
   {
@@ -1293,7 +1293,7 @@
     ],
     "upright": "The youth has something living in hand and a coin at their feet. Pay attention to both what fascinates you and the practical opportunities close by.",
     "reversed": "You don't need to pursue every possibility at once to make something of the one you have.",
-    "context": "The Page holds a bird and points toward a coin; a larger tethered bird above appears in the uncolored British Museum impression as well, recalling the courtly pursuit of falconry."
+    "context": "A hawk sits tethered on its stand while the page holds a bird in his hand. Falconry was the sport of courts, and training one took weeks of sleepless patience on both sides."
    }
   },
   {
@@ -1320,7 +1320,7 @@
     ],
     "upright": "The horse and rider have the ability to move, but the coin remains close to the ground. Take practical steps toward what matters instead of measuring progress only by speed.",
     "reversed": "Before changing your pace, check whether you're still heading toward the right goal.",
-    "context": "Sarafino is depicted on horseback with a shield and a disc resting below, a composition also known from an uncolored surviving engraving."
+    "context": "His name, Sarafino, comes from the seraphim, the angels nearest to God, whose Hebrew name means the burning ones. His horse has thrown its head to the sky."
    }
   },
   {
@@ -1347,7 +1347,7 @@
     ],
     "upright": "The Queen gives her attention to the disc she holds near her seat. Look after the things that nourish your everyday life and reserve some attention for your own needs.",
     "reversed": "You can share your resources without giving away everything that makes you feel supported.",
-    "context": "Elena evokes Helen of classical myth; her crown and decorated seat present her as a Renaissance courtly interpretation of an ancient woman."
+    "context": "Elena is Helen, whose face was said to have launched a thousand ships against Troy. She sits with a round mirror in her hand, looking at the thing that caused all the trouble."
    }
   },
   {
@@ -1374,7 +1374,7 @@
     ],
     "upright": "The crowned figure holds a large shield with another disc close by. Consider what you can do with your resources to create stability rather than simply protect what you possess.",
     "reversed": "Having enough doesn't obligate you to keep accumulating more.",
-    "context": "The inscription names King Filipo, evoking Philip, a name associated with Macedonian royalty; the ornate shield and disc echo antique medal designs."
+    "context": "Philip of Macedon, father of Alexander, paid for his armies with gold mines and boasted that no fortress was safe from a donkey loaded with gold. His flag reads PAX, peace."
    }
   },
   {
@@ -1401,7 +1401,7 @@
     ],
     "upright": "Two little figures give attention to a single tall club. Take one idea seriously enough to begin working with it, even if it's not fully formed yet.",
     "reversed": "You don't need to surround a simple idea with elaborate preparation before trying it.",
-    "context": "The club above armor and winged children looks like a heraldic trophy, combining the suit sign with Renaissance decorative military motifs."
+    "context": "Two winged boys raise a club above an empty suit of armor. Greeks and Romans hung a beaten enemy’s gear on a post at the spot where he turned to run. They called it a trophy, from the word for turning."
    }
   },
   {
@@ -1428,7 +1428,7 @@
     ],
     "upright": "The person grips both clubs while looking upward. Decide whether your different goals are working together or making it harder to move.",
     "reversed": "Carrying two ambitions doesn't mean you must give them equal energy right now.",
-    "context": "The two substantial clubs fill the scene of a figure walking, quite different from the regular crossed pip designs found in many Italian-suited packs."
+    "context": "Boots, a cap and nothing in between: he has the look of the wild man of Italian carnival, a hairy woodland figure with a club who was hunted through the streets for fun."
    }
   },
   {
@@ -1455,7 +1455,7 @@
     ],
     "upright": "The three clubs radiate around a single centered face. Let one clear intention guide your experiments in several directions.",
     "reversed": "If everything is equally interesting, set aside a little time to decide what matters most.",
-    "context": "The winged face combined with three clubs resembles the fantastic masks and symmetrical grotesques that Renaissance artists adapted from antique ornament."
+    "context": "Three staves run through a winged head and its mouth is stopped with a garland. One reading makes them gold, silver and mercury, the alchemist’s three metals, and the closed mouth a promise of secrecy."
    }
   },
   {
@@ -1482,7 +1482,7 @@
     ],
     "upright": "The bundled batons form part of the figure's extraordinary headgear. Build a stable identity around what supports you instead of what simply looks impressive.",
     "reversed": "A foundation should help you move and grow, not make you feel trapped in a role.",
-    "context": "The four batons are incorporated into a portrait of an elaborately helmeted figure, emphasizing the engraver's freedom to treat suit symbols as attributes."
+    "context": "The staves stand up from a red helmet as if they were plumes. Italian armorers made such headgear for parades, and a good one told the crowd who you were before you reached them."
    }
   },
   {
@@ -1509,7 +1509,7 @@
     ],
     "upright": "The traveler carries crossed batons and a bag while looking back. Decide which challenges are developing your abilities and which are just weighing you down.",
     "reversed": "You can put something down without admitting defeat.",
-    "context": "The burdened figure incorporates the five batons into bodily action, an early example of the dramatic illustrated pips later readers would find so influential."
+    "context": "A laborer walks bent under five staves with a gourd swinging from his hand. Dried gourds were the water bottles of pilgrims and field hands. He has packed for a long day."
    }
   },
   {
@@ -1536,7 +1536,7 @@
     ],
     "upright": "The figure has grouped the rods together and holds a separate light. Bring your efforts into alignment and give yourself a clear way to see the next step.",
     "reversed": "Even a well-organized plan becomes exhausting if you're carrying everything by yourself.",
-    "context": "The bundled rods tied with ribbon and the little lantern-like object illustrate Sola Busca's tendency to combine familiar objects with otherwise abstract suit counts."
+    "context": "He has tied up his load with a ribbon and brought a lantern. City streets were pitch dark after curfew, and many Italian towns fined anyone caught out without a light."
    }
   },
   {
@@ -1563,7 +1563,7 @@
     ],
     "upright": "The figure is low to the ground with the bundle arched above. Consider whether you can adjust the weight you're carrying instead of meeting it with more effort.",
     "reversed": "Protecting your boundaries shouldn't require holding yourself in a painful position forever.",
-    "context": "The seven's tied batons surround a crouching figure, a dramatic compositional use of the numeral suit signs that predates later narrative tarots."
+    "context": "He crouches at the center while the staves rise around him like the poles of a tent. Tying the bundle is his part of the work, and the hardest place to do it is underneath."
    }
   },
   {
@@ -1590,7 +1590,7 @@
     ],
     "upright": "All the batons share a container but spread in different directions. Organize your energy around a common purpose and allow individual ideas room to develop.",
     "reversed": "Too many simultaneous directions can make an otherwise solid plan harder to follow.",
-    "context": "The eight batons fan out of a vessel framed by laurel-like decoration, borrowing the visual language of ceremonial trophies."
+    "context": "Laurel wreaths hold the staves in place. The plant was Apollo’s, given to poets and winning generals, and people also planted it by the house in the belief that lightning would never strike it."
    }
   },
   {
@@ -1617,7 +1617,7 @@
     ],
     "upright": "The person gathers the rods tightly against their body. Check whether your commitment still feels meaningful or has become something you're holding purely out of habit.",
     "reversed": "You can set something down and return to it later if it still matters.",
-    "context": "The figure embracing a mass of crossed clubs is among the Sola Busca pips that anticipate the burden imagery associated with later illustrated tarot."
+    "context": "He stands in the water hugging a great load of staves. Timber came down to Venice by river, rafted from the mountains, and the city itself stands on wooden piles driven into the mud."
    }
   },
   {
@@ -1644,7 +1644,7 @@
     ],
     "upright": "The rods are displayed together rather than carried by one person. Bring your many efforts into a form you can appreciate, share, or leave behind.",
     "reversed": "Remember that an achievement doesn't need to become another permanent obligation.",
-    "context": "The ten clubs become a formal display on an ornate red base, where a classical-style portrait medallion evokes Renaissance trophies and memorial decoration."
+    "context": "The work is finished and the staves stand on a red pedestal with a portrait set into it. Romans raised monuments this way for a victory. Someone wanted this effort remembered."
    }
   },
   {
@@ -1671,7 +1671,7 @@
     ],
     "upright": "The traveler has a large tool and very little else. Follow something you're curious about, giving yourself permission to learn as you go.",
     "reversed": "Waiting until you feel completely capable might mean never giving yourself a chance to practice.",
-    "context": "The unnamed standing Page wears Renaissance clothing and carries a club almost as tall as the figure, as well as a small bag-like object."
+    "context": "The pages are the only court figures without names. This one wears the fashion of the 1490s, short skirts and mismatched hose, a young man of the day standing among ancient kings."
    }
   },
   {
@@ -1698,7 +1698,7 @@
     ],
     "upright": "The rider leans forward with staff ready, and the horse is already moving. Let your enthusiasm carry you toward something you've consciously chosen.",
     "reversed": "Speed is useful only when you've decided where you're headed.",
-    "context": "The Knight is named Apolino, evoking Apollo of classical mythology, and appears on a horse with the club of his court rank."
+    "context": "Apolino carries the name of Apollo, the god who spoke through the oracle at Delphi. “Know thyself” was carved at his temple there, for everyone who arrived in a hurry for answers."
    }
   },
   {
@@ -1725,7 +1725,7 @@
     ],
     "upright": "She holds the club as she gestures outward from her seat. Trust the creative authority you have earned while staying curious about what others bring.",
     "reversed": "You don't need to defend your abilities against every outside opinion.",
-    "context": "The queen's title Palas evokes Pallas Athena, the classical goddess of wisdom; an uncolored impression also survives in the British Museum."
+    "context": "Pallas is Athena, goddess of wisdom and craft. She won the city of Athens with a gift: the sea god offered a spring of salt water, and she offered an olive tree."
    }
   },
   {
@@ -1752,7 +1752,7 @@
     ],
     "upright": "He holds the baton upright while turning his attention elsewhere. Give your vision a firm foundation, but be willing to notice what is outside your original plan.",
     "reversed": "Being the leader doesn't make every impulse a command.",
-    "context": "The seated armored king's antique name and crown connect courtly imagery with Renaissance fascination for rulers of the ancient world."
+    "context": "When a comet crossed the sky in the year 60, Romans whispered that it meant a new emperor, a quiet nobleman named Rubellius Plautus. Nero heard the whispers and sent him away, then sent soldiers after him."
    }
   },
   {
@@ -1779,7 +1779,7 @@
     ],
     "upright": "The figures share a sword but don't share a view. Consider what each perspective reveals before deciding which truth you're ready to act on.",
     "reversed": "A sharp distinction can become an unnecessary division if you stop listening.",
-    "context": "The upright blade separates two figures facing different directions, an unusually narrative ace in the fifteenth-century engraved deck."
+    "context": "Two men stand back to back with one red sword between them. The letters M and S also appear on the ace of batons. One guess is Marin Sanudo, the great diarist of Venice."
    }
   },
   {
@@ -1806,7 +1806,7 @@
     ],
     "upright": "The figures have blades but also turn toward each other. Explore whether a conversation can clarify the choice before you decide the matter must be a confrontation.",
     "reversed": "Silence may protect you for a moment but won't always resolve the underlying difference.",
-    "context": "The two swords are part of a close interaction between two figures rather than an abstract arrangement, a remarkable feature of the deck's pip designs."
+    "context": "One of the pair wears horns, like a satyr, the goat-man of Greek myth who followed the wine god. The two lean on their swords and on each other, closer than enemies usually stand."
    }
   },
   {
@@ -1833,7 +1833,7 @@
     ],
     "upright": "The heart is surrounded by ornamental ribbons but its pain remains impossible to miss. Name what hurts and consider how you want to care for yourself through it.",
     "reversed": "Acknowledging pain is different from continually using it to reopen the same wound.",
-    "context": "Three swords pierce a heart in this fifteenth-century engraving, a striking visual predecessor of Pamela Colman Smith's 1909 Three of Swords."
+    "context": "This heart is five centuries old. When Pamela Colman Smith drew her own Three of Swords in 1909 she kept its three blades and added rain, and it is now the best-known card in the suit."
    }
   },
   {
@@ -1860,7 +1860,7 @@
     ],
     "upright": "The swords are tied into place instead of being wielded. Put down the argument or problem for a while and notice what your mind does with the extra space.",
     "reversed": "A pause needs to leave room for eventual movement, not become a permanent defense.",
-    "context": "The four crossed swords, wreath and animal head form a trophy-like arrangement rather than a picture of a sleeping or resting person."
+    "context": "The bare skull at the bottom is an ox. Romans carved ox skulls and garlands around their altars, to remember the animals offered there. The swords hang with them, their work done."
    }
   },
   {
@@ -1887,7 +1887,7 @@
     ],
     "upright": "The swords occupy one crowded container with their points hidden. Look at the thoughts and tensions you're collecting, and decide which ones you want to bring into a conversation.",
     "reversed": "Not every irritation needs to be stored up for the next argument.",
-    "context": "In this elaborate pip design, five blades emerge from a decorative vessel; the red blades are integrated into an ornamental object."
+    "context": "Five hot-looking blades stand in a jar bound with ribbon. A swordsmith plunged red steel into liquid to harden it, and too fast a chill could crack weeks of work."
    }
   },
   {
@@ -1914,7 +1914,7 @@
     ],
     "upright": "The person moves with a heavy burden across their shoulders. You can make progress while still carrying difficult feelings, but consider which burdens you could leave behind.",
     "reversed": "Moving physically doesn't necessarily mean you've changed what you're carrying mentally.",
-    "context": "The six swords are carried through a scene by a bent figure, illustrating the deck's early use of human actions to organize numbered suit signs."
+    "context": "Porters like this one, stripped down and bent double, moved the goods of every Italian port. Armies marched because someone else carried the swords."
    }
   },
   {
@@ -1941,7 +1941,7 @@
     ],
     "upright": "The figure has blades arranged around them and one in hand. Choose how to use your resources thoughtfully rather than trusting the first strategy that comes to mind.",
     "reversed": "Check whether withholding information is protecting your boundaries or preventing honest cooperation.",
-    "context": "The blue shield bears S.P.Q.R., a traditional abbreviation for the Roman Senate and People, adding an antique reference to an otherwise fantastic scene."
+    "context": "S.P.Q.R. on the fallen shield stands for the Senate and People of Rome. The young man is helping himself from a quiver of swords with his foot on the letters."
    }
   },
   {
@@ -1968,7 +1968,7 @@
     ],
     "upright": "The blades are concentrated in one place while the figure stands beside them. Consider whether the constraints you're feeling surround you or belong to one particular issue you can address.",
     "reversed": "Try one small change before deciding that every possibility is closed.",
-    "context": "The swords rise from an elaborate garlanded vessel, held in place by a figure; ornamental masks and foliage belong to Renaissance decorative vocabulary."
+    "context": "A youth lowers the blades into a great vessel hung with flowers. A garland turned any object into an offering, whether it was a jar, an altar or a door."
    }
   },
   {
@@ -1995,7 +1995,7 @@
     ],
     "upright": "One figure works close to the swords while another looks on. You don't have to handle every troubling thought alone; choose which concerns are worth working through now.",
     "reversed": "Give your mind a break from repeatedly revisiting the same problem.",
-    "context": "A bent figure and winged child attend to a collection of blades and a garland, a decorative scene quite unlike the later image of a person awake in bed."
+    "context": "He leans into the trough up to his elbows to reach the blades, and a winged child watches with a hand to its face. The heavy work of the suit happens here, out of sight of the heroes."
    }
   },
   {
@@ -2022,7 +2022,7 @@
     ],
     "upright": "The many swords overwhelm the space above the figure. Recognize when you've thought something through as far as you can and allow yourself to end the effort for now.",
     "reversed": "A new start can begin before you have a satisfying explanation for everything.",
-    "context": "The ten blades fill the upper part of the composition, behind a figure turned away and bent over, instead of entering a prone person's body as in the later Waite-Smith illustration."
+    "context": "His face is hidden and his arms are full of swords. Many see this man again in Pamela Colman Smith’s Ten of Wands, bent the same way, with staves for blades and a town ahead."
    }
   },
   {
@@ -2049,7 +2049,7 @@
     ],
     "upright": "The youth gives attention to an instrument rather than immediately reaching for the blade. Let curiosity and communication be your first tools when facing a difficult question.",
     "reversed": "Words can bring people together or cut them apart, so consider which effect you're aiming for.",
-    "context": "The Page's musical instrument beside a sword suspended from a tree makes this a notably creative treatment of the conventional court rank."
+    "context": "His sword hangs on a branch and he has picked up a lute. At Italian courts a young man was trained for both, and Venetian makers sent lutes all over Europe."
    }
   },
   {
@@ -2076,7 +2076,7 @@
     ],
     "upright": "The rider raises a blade even as the horse moves. Pause long enough to direct your bravery toward something worth doing rather than reacting to every challenge.",
     "reversed": "Taking quick action doesn't guarantee that you've taken the right action.",
-    "context": "The named Knight Amone rides with an unusually large sword; the British Museum preserves an uncolored impression of this very composition."
+    "context": "Amone is Zeus Ammon, the ram-horned god of an oasis in the Egyptian desert. Alexander the Great rode for weeks across the sand to ask his oracle a question, and never told anyone the answer."
    }
   },
   {
@@ -2103,7 +2103,7 @@
     ],
     "upright": "The crowned woman holds the sword away from her body while sitting calmly. Set clear boundaries and give yourself permission to think independently without turning every conversation into a contest.",
     "reversed": "You can soften your approach without giving up your position.",
-    "context": "Olimpia evokes Olympias, the mother of Alexander the Great, one of the ancient figures whose stories circulated among Renaissance readers."
+    "context": "Olympias, mother of Alexander the Great, was said to keep tame snakes in her rooms. Plutarch reports that her husband once found one stretched out beside her, and was never quite so fond of her again."
    }
   },
   {
@@ -2130,7 +2130,7 @@
     ],
     "upright": "The King has both a blade and an orb, suggesting the capacity to make decisions with a broader view. Weigh the consequences before deciding what must be done.",
     "reversed": "Authority is most useful when it remains open to correction.",
-    "context": "The armored king's orb and sword are traditional signs of rulership; the elaborate animal forms around him create an antique-inspired royal portrait."
+    "context": "Alexander the Great wanted to see the sky. In a favorite medieval tale he harnessed griffins, held meat above their beaks, and flew until the whole world looked like a ball. Venice has the scene carved on Saint Mark’s."
    }
   }
  ]

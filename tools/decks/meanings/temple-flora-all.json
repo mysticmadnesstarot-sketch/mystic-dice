@@ -5,7 +5,7 @@
   "suit": "water",
   "name": "The Sacred Lotus",
   "meaning": {
-   "context": "Thornton calls it the Egyptian bean. Across Asia the lotus rises clean from mud, so it became a sign of awakening.",
+   "context": "Thornton calls it the Egyptian bean, the old Greek name. Across Asia the lotus rises clean from muddy water, which made it a Buddhist sign of awakening.",
    "keywordsUp": [
     "rising clear",
     "grace"
@@ -23,7 +23,7 @@
   "suit": "water",
   "name": "The Blue Water Lily",
   "meaning": {
-   "context": "Ancient Egyptians painted this lily again and again. It opens with the morning and closes later in the day, like the sun’s own cycle.",
+   "context": "Egyptians laid garlands of this lily on their dead, Tutankhamun among them. It opens in the morning and closes later each day, like a small sun.",
    "keywordsUp": [
     "daily renewal",
     "clarity"
@@ -58,7 +58,7 @@
   "suit": "warm",
   "name": "Indian Reed",
   "meaning": {
-   "context": "The canna, with seeds so hard they have been strung as beads and used in rattles. Europeans grew it as a warm-country marvel.",
+   "context": "The canna’s seeds are so hard and round that people string them as beads and shake them in rattles. Another of its names is Indian shot.",
    "keywordsUp": [
     "vivid expression",
     "resilience"
@@ -94,7 +94,7 @@
   "suit": "night",
   "name": "The Night-Blooming Cereus",
   "meaning": {
-   "context": "A cactus flower that opens after dark and is wilted by morning. People still stay up to watch it.",
+   "context": "It opens after dark and is wilted by morning. Thornton moved this Caribbean cactus to an English churchyard and put a clock tower behind it to mark the hour.",
    "keywordsUp": [
     "rare moment",
     "attention"
@@ -112,7 +112,7 @@
   "suit": "night",
   "name": "The Dragon Arum",
   "meaning": {
-   "context": "It smells of rotting meat to draw flies. Thornton painted it looming under a stormy sky, like a villain on stage.",
+   "context": "It smells of rotting meat, and flies adore it. Thornton called it as poisonous as it is foul, and his artist gave it a stormy sky with a volcano.",
    "keywordsUp": [
     "strange power",
     "honesty"
@@ -148,7 +148,7 @@
   "suit": "hill",
   "name": "The American Cowslip",
   "meaning": {
-   "context": "Now often called shooting star for its swept-back petals. Linnaeus named the group after the twelve gods.",
+   "context": "Now often called shooting star for its swept-back petals. Linnaeus named it Dodecatheon, twelve gods, a grand title for a small wildflower.",
    "keywordsUp": [
     "wish",
     "direction"
@@ -166,7 +166,7 @@
   "suit": "hill",
   "name": "The Chinese Orchid",
   "meaning": {
-   "context": "An orchid brought from China, when such plants were prized rarities in English glasshouses. Keeping one alive took skill.",
+   "context": "Carried from China in 1778, this was the first tropical orchid to flower in England. It was named for Lady Tankerville, whose greenhouse it bloomed in.",
    "keywordsUp": [
     "refinement",
     "care"
@@ -184,7 +184,7 @@
   "suit": "warm",
   "name": "The Sensitive Plant",
   "meaning": {
-   "context": "A tropical relative of the mimosa, shown with hummingbirds. Sensitive plants fascinated people by seeming to respond like animals.",
+   "context": "Touch a sensitive plant and its leaves fold as if offended. Philosophers of the day wondered whether plants could feel. Hummingbirds visit this one.",
    "keywordsUp": [
     "sensitivity",
     "responsiveness"
@@ -220,7 +220,7 @@
   "suit": "vine",
   "name": "The Great Granadilla",
   "meaning": {
-   "context": "A passion flower whose large fruit is eaten in the tropics. Beauty here comes with supper.",
+   "context": "The largest of the passion flowers, grown in the tropics for fruit the size of a melon. Cooks also use the thick rind. Beauty here comes with supper.",
    "keywordsUp": [
     "sweet result",
     "climbing"
@@ -238,7 +238,7 @@
   "suit": "vine",
   "name": "The Winged Passion Flower",
   "meaning": {
-   "context": "Named for its winged stems, it climbs by tendrils. Thornton set it against a plank wall.",
+   "context": "It climbs by tendrils, slim green springs that feel around for something to hold and then coil tight. The name comes from the wings along its stem.",
    "keywordsUp": [
     "finding support",
     "reach"
@@ -256,7 +256,7 @@
   "suit": "home",
   "name": "The Auriculas",
   "meaning": {
-   "context": "English gardeners held competitions for auriculas and displayed them in little theaters. Weavers and other workers bred fine ones.",
+   "context": "Weavers bred fine auriculas beside their looms and showed them in little wooden theaters, tier on tier, with black cloth behind to set off the powdered petals.",
    "keywordsUp": [
     "pride in craft"
    ],
@@ -290,7 +290,7 @@
   "suit": "home",
   "name": "The Carnations",
   "meaning": {
-   "context": "Florists bred striped and flecked carnations to strict standards. A single bloom could be judged petal by petal.",
+   "context": "Florists sorted striped carnations by strict rules: flakes had one color on white, bizarres had two or more. A single flower could make a grower’s name.",
    "keywordsUp": [
     "variety",
     "discernment"
@@ -344,7 +344,7 @@
   "suit": "hill",
   "name": "The Pontic Rhododendron",
   "meaning": {
-   "context": "Its name points to the Black Sea coast. An ancient army is said to have been sickened by honey made from such flowers.",
+   "context": "Its home includes the Black Sea coast. The Greek soldier Xenophon described an army there laid flat by wild honey, probably made from flowers like these.",
    "keywordsUp": [
     "abundance",
     "spread"
@@ -362,7 +362,7 @@
   "suit": "winter",
   "name": "The Persian Cyclamen",
   "meaning": {
-   "context": "It flowers in the cool months and rests underground through summer heat. Its petals sweep back like ears.",
+   "context": "It flowers in the cool months and sleeps underground through summer. After flowering, many cyclamens coil their stems like springs and draw the seeds down to the soil.",
    "keywordsUp": [
     "quiet endurance"
    ],
@@ -379,7 +379,7 @@
   "suit": "winter",
   "name": "The Snowdrop",
   "meaning": {
-   "context": "Among the first flowers of the English year, pushing through snow. Thornton gave it a wintry village behind.",
+   "context": "The first flower of the English year. Its sap holds a natural antifreeze, so on a hard morning it lies flat, then stands up again when the sun arrives.",
    "keywordsUp": [
     "hope",
     "first sign"

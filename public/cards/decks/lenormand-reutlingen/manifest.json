@@ -21,8 +21,8 @@
  "about": {
   "byline": "Ensslin & Laiblin · Reutlingen",
   "history": [
-   "Marie-Anne Lenormand was a famous Paris fortune teller. These cards borrowed her name after her death, as many publishers did.",
-   "This printing from Reutlingen calls itself the genuine article. When used for divination, its 36 plain pictures are read in pairs and rows."
+   "When the Paris card reader Marie-Anne Lenormand died in 1843, publishers across Europe raced to put her famous name on their fortune-telling packs. Ensslin & Laiblin of Reutlingen, in southern Germany, issued this one around 1880 and signed it on the last card, beneath the cat.",
+   "Nearly every card pairs a homely picture with either a costumed portrait or a strange, ornate letter sign. When used for divination, its 36 pictures are read in pairs and rows, so that a key beside a letter says something neither would say alone."
   ]
  },
  "cards": [
@@ -38,7 +38,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(01_of_74).jpg",
    "meaning": {
-    "context": "A smiling sun rises over a town. Almanacs long gave the sun a face.",
+    "context": "A smiling sun rises over a town. German speaks of the sun as a she, die Sonne, so this is a woman’s face at the window.",
     "keywordsUp": [
      "joy",
      "clarity"
@@ -63,7 +63,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(03_of_74).jpg",
    "meaning": {
-    "context": "The profile moon is the old printer's way of showing the man in the moon.",
+    "context": "German turns the usual pair around: the moon is a man, der Mond. Here he shows his sharp profile, as he did in countless almanacs.",
     "keywordsUp": [
      "intuition",
      "reputation"
@@ -88,7 +88,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(05_of_74).jpg",
    "meaning": {
-    "context": "A square town mansion with a gated yard stands for household and standing.",
+    "context": "A square town mansion keeps its gate shut. In the German towns of the 1880s a new villa told the whole street that a family had arrived.",
     "keywordsUp": [
      "home",
      "security"
@@ -113,7 +113,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(07_of_74).jpg",
    "meaning": {
-    "context": "The gilded bow of the key is worked like a jeweler's piece.",
+    "context": "A housewife’s keys once hung from her belt as proof that the pantry, the linen and the money chest were hers to run.",
     "keywordsUp": [
      "solution",
      "access"
@@ -138,7 +138,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(09_of_74).jpg",
    "meaning": {
-    "context": "Family trees are called trees for a reason; this card is often read for health and roots.",
+    "context": "German villages gathered under one great linden to dance, gossip and settle disputes. Readers look to the tree for health and roots.",
     "keywordsUp": [
      "health",
      "roots"
@@ -163,7 +163,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(11_of_74).jpg",
    "meaning": {
-    "context": "A draped bier with a palm frond: the palm stood for victory over death.",
+    "context": "Palm fronds lie on a draped coffin. Christians took the palm from Roman victors and laid it beside the dead as a sign of victory over death.",
     "keywordsUp": [
      "ending",
      "rest"
@@ -188,7 +188,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(13_of_74).jpg",
    "meaning": {
-    "context": "A lady in a horned headdress sits above a loose wild bouquet.",
+    "context": "A lady in a horned medieval headdress sits above a loose bouquet. The 1800s loved a nosegay with a message: each flower could stand for a word.",
     "keywordsUp": [
      "delight",
      "gift"
@@ -213,7 +213,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(15_of_74).jpg",
    "meaning": {
-    "context": "A scythe lies across cut grain. Mowing was quick work and could not be undone.",
+    "context": "A lute player sings above the scythe. Mowers worked in a line to a shared rhythm, and one stroke could not be taken back.",
     "keywordsUp": [
      "sharp decision",
      "harvest"
@@ -238,7 +238,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(17_of_74).jpg",
    "meaning": {
-    "context": "A crowd of small birds chatters in the branches.",
+    "context": "Songbirds were the music of ordinary homes. Miners in the Harz mountains bred canaries and trained them to sing.",
     "keywordsUp": [
      "talk",
      "small excitement"
@@ -263,7 +263,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(19_of_74).jpg",
    "meaning": {
-    "context": "Bears were powerful, protective and dangerous to cross, all of which readers keep.",
+    "context": "Old Germanic speakers seem to have avoided the bear’s true name. Our word may come from one that meant simply “the brown one.”",
     "keywordsUp": [
      "strength",
      "patron"
@@ -288,7 +288,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(21_of_74).jpg",
    "meaning": {
-    "context": "The fox eyes a rooster, as in the medieval tales of Reynard the trickster.",
+    "context": "The fox eyes a rooster. In the medieval tales of Reynard he flatters the cock into singing with his eyes shut, then grabs him by the neck.",
     "keywordsUp": [
      "cleverness",
      "strategy"
@@ -313,7 +313,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(23_of_74).jpg",
    "meaning": {
-    "context": "A man in a feathered hat watches over children at play.",
+    "context": "Children play in the grass beneath a grand gentleman’s portrait. Friedrich Fröbel opened the first kindergarten, a “garden of children,” in Germany in 1840.",
     "keywordsUp": [
      "beginnings",
      "play"
@@ -338,7 +338,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(25_of_74).jpg",
    "meaning": {
-    "context": "A lady in a blue cap sits above a coiled snake.",
+    "context": "In German folktales the house snake drinks milk from a child’s bowl, and only a fool harms it. Danger and luck share one skin.",
     "keywordsUp": [
      "wisdom",
      "detour"
@@ -363,7 +363,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(27_of_74).jpg",
    "meaning": {
-    "context": "A messenger on a galloping red horse brings word.",
+    "context": "Before the railway, news moved at the speed of a change of horses. The rider’s arrival could empty a dinner table.",
     "keywordsUp": [
      "news",
      "arrival"
@@ -413,7 +413,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(31_of_74).jpg",
    "meaning": {
-    "context": "A full-rigged ship meant trade, travel and relatives far away.",
+    "context": "This ship carries sails and, it seems, a trail of steam. Millions of Germans crossed the Atlantic in the 1800s, and a ship card meant someone you loved.",
     "keywordsUp": [
      "voyage",
      "commerce"
@@ -438,7 +438,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(33_of_74).jpg",
    "meaning": {
-    "context": "A falconer sits above a shoal. Fish stand for plenty, having so many young.",
+    "context": "A lady with a falcon sits above a shoal. Carp is the German Christmas Eve fish, and some people keep a scale in the purse all year for money luck.",
     "keywordsUp": [
      "money",
      "flow"
@@ -488,7 +488,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(37_of_74).jpg",
    "meaning": {
-    "context": "His red coat and the garden stair mark a man of the house.",
+    "context": "His red coat, knee breeches and garden stair belong to the 1700s, a century before the card. In a reading he stands for a man at its center.",
     "keywordsUp": [
      "the asker",
      "initiative"
@@ -513,7 +513,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(39_of_74).jpg",
    "meaning": {
-    "context": "A public garden was where people went to be seen.",
+    "context": "Garden blossoms crowd the frame. Lenormand readers take the garden as company: the place you go to be seen, and to see who came with whom.",
     "keywordsUp": [
      "society",
      "gathering"
@@ -538,7 +538,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(41_of_74).jpg",
    "meaning": {
-    "context": "Storks return to the same nests each spring, so they came to mean change and new arrivals.",
+    "context": "Families in German villages fixed cartwheels to their roofs to tempt storks to nest. The birds came back each spring, and babies were blamed on them.",
     "keywordsUp": [
      "change",
      "arrival"
@@ -563,7 +563,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(43_of_74).jpg",
    "meaning": {
-    "context": "A clasped red binding keeps its pages shut.",
+    "context": "A red book is shut with a metal clasp. Clasps began as a practical matter: parchment pages swell with damp and need holding flat.",
     "keywordsUp": [
      "study",
      "secret"
@@ -588,7 +588,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(45_of_74).jpg",
    "meaning": {
-    "context": "A single set ring stands for any promise that binds.",
+    "context": "One red stone sits in a plain gold band. A ring has no beginning or end, which is why people have trusted it with promises for so long.",
     "keywordsUp": [
      "commitment",
      "contract"
@@ -613,7 +613,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(47_of_74).jpg",
    "meaning": {
-    "context": "Clasped hands with lace and blue cuffs seal an agreement.",
+    "context": "A red cuff and a blue one meet in a handshake. The Greeks carved the same gesture on their gravestones, where it joined the living and the dead.",
     "keywordsUp": [
      "union",
      "trust"
@@ -638,7 +638,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(49_of_74).jpg",
    "meaning": {
-    "context": "A man with a sword looks over a mountain wrapped in storm cloud.",
+    "context": "Storm cloud wraps a mountain under a swordsman’s gaze. Legend says the emperor Barbarossa sleeps inside the Kyffhäuser mountain until he is needed.",
     "keywordsUp": [
      "challenge",
      "resolve"
@@ -688,7 +688,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(53_of_74).jpg",
    "meaning": {
-    "context": "A red dog stands guard by the fence, the old emblem of fidelity.",
+    "context": "A dog stands by the fence of his own yard. Carved dogs lie at the feet of medieval tomb figures, faithful even there.",
     "keywordsUp": [
      "loyalty",
      "friend"
@@ -713,7 +713,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(55_of_74).jpg",
    "meaning": {
-    "context": "Anchor, rake and basket on the shore picture work safely brought in.",
+    "context": "An anchor rests on the beach among a fisherman’s things. Sailors named their biggest spare the sheet anchor, the one kept for the worst storm.",
     "keywordsUp": [
      "steadiness",
      "work"
@@ -738,7 +738,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(57_of_74).jpg",
    "meaning": {
-    "context": "Rats at the stores were a real household loss before sealed tins.",
+    "context": "Hamelin, a real German town, still tells of the piper who drowned its rats and, when nobody paid him, led away its children.",
     "keywordsUp": [
      "erosion",
      "worry"
@@ -763,7 +763,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(59_of_74).jpg",
    "meaning": {
-    "context": "A man toasts above a bundle of rods and a lash.",
+    "context": "A man raises his glass above a bundle of birch rods. German children knew that bundle well: Saint Nicholas’s rough companion carried one.",
     "keywordsUp": [
      "discipline",
      "argument"
@@ -788,7 +788,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(61_of_74).jpg",
    "meaning": {
-    "context": "A signpost and a traveler: parish signs were often all the map a walker had.",
+    "context": "Look at the signpost. Its boards spell out a sentence in German: so go the ways of fate.",
     "keywordsUp": [
      "choice",
      "options"
@@ -813,7 +813,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(63_of_74).jpg",
    "meaning": {
-    "context": "A hilltop castle looks down the valley.",
+    "context": "By the 1880s most hilltop castles in Germany were ruins or romantic rebuilds. Ludwig II of Bavaria was busy building Neuschwanstein.",
     "keywordsUp": [
      "goal",
      "stronghold"
@@ -838,7 +838,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(65_of_74).jpg",
    "meaning": {
-    "context": "A plain trefoil, Ireland's shamrock and a farmer's good forage.",
+    "context": "This is ordinary three-leaved clover, the farmer’s kind. It feeds cattle and quietly feeds the soil as well.",
     "keywordsUp": [
      "small luck",
      "ease"
@@ -862,7 +862,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(67_of_74).jpg",
    "meaning": {
-    "context": "A six-pointed star shines below a lady trimming herself with flowers.",
+    "context": "A six-pointed star hangs beneath a girl with flowers. Old German breweries put out the same star to say fresh beer was ready.",
     "keywordsUp": [
      "guidance",
      "wish"
@@ -887,7 +887,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(69_of_74).jpg",
    "meaning": {
-    "context": "Watchtowers along German rivers once collected tolls and watched for trouble.",
+    "context": "A tower guards the water. Lords along the Rhine built towers to collect tolls from passing boats, and the river had dozens of them.",
     "keywordsUp": [
      "authority",
      "perspective"
@@ -912,7 +912,7 @@
    "rights": "Public domain historical cards; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Die_achten_Wahrsagekarten_des_Kartenschl%C3%A4gerin_Melle_Lenormand_in_Paris_-_jeu_divinatoire_-_estampe_-_Melle_Lenormand_-_btv1b105433047_(71_of_74).jpg",
    "meaning": {
-    "context": "The maker's name, Ensslin and Laiblin of Reutlingen, is printed beneath this wary cat.",
+    "context": "The last card belongs to a cat, with the printer’s name beneath: Ensslin & Laiblin, Reutlingen. Lenormand decks usually end with the cross.",
     "keywordsUp": [
      "independence",
      "watchfulness"

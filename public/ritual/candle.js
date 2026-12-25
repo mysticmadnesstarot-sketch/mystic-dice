@@ -287,6 +287,8 @@ export function initTableCandle({ renderer, drawer }) {
       open();
     },
     remove,
+    slideTo(x, y) { if (candle && !press) { candle.x = x; candle.y = y; renderer.setCandle(candle); } },
+    save: () => write(),
     onChange(fn) { changed = fn; },
     get state() { return candle; },
   };
