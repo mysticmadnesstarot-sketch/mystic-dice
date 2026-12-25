@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "id": "tsakli",
+  "name": "Tibetan Tsakli Cards",
+  "subtitle": "Tibet · early 1400s · 25 cards · 25 cards",
+  "creator": "Probably a Nepali painter, for a Tibetan patron",
+  "description": "Twenty-five small paintings used by Tibetan Buddhist teachers to introduce students to the deities.",
+  "cardCount": 25,
+  "dimensionsMm": {
+    "width": 100,
+    "height": 111,
+    "thickness": 0.5
+  },
+  "edgeColor": "#a5442f",
+  "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+  "credit": "Initiation Cards (Tsakalis), Tibet, early 15th century. The Metropolitan Museum of Art, New York, Rogers Fund, 2000 (2000.282.1–.25). CC0 and public domain images via Wikimedia Commons.",
+  "back": {
+    "image": "back-v1.webp",
+    "rights": "Original MMTC design, not an archival back"
+  },
+  "about": {
+    "byline": "Tsakli initiation cards · Tibet, early 1400s",
+    "history": [
+      "A tsakli (say “tsa-klee”) is a painting small enough to hold in one hand. Tibetan Buddhist teachers used cards like these in initiations, laying them out or holding them up so a student could see a deity, hear its mantra, and learn to picture it in meditation. This set was painted in opaque watercolor in the early 1400s, probably by a Nepali artist for a patron of the Nyingma, Tibet’s oldest Buddhist school. All 25 cards are here, in their original order.",
+      "Laid out together, they build a mandala, a sacred palace seen from above. Vajrasattva sits at the center, with Buddhas and bodhisattvas, beings devoted to everyone’s awakening, in a square around him. Fierce guardians hold the four gates, and the six realms of rebirth line the base. Notes on the backs of most cards pair each figure with a sense, a feeling or a delusion, and end in mantra. The couples in embrace picture compassion and wisdom as inseparable.",
+      "These are sacred images of a living religion, and they were never fortune cards. Drawing one here is not an initiation, which only a qualified teacher can give. The upright and reversed readings are ours, offered with respect as something to reflect on: a quality to borrow for the day, or a habit of mind to notice."
+    ]
+  },
+  "cards": [
+    {
+      "id": "tk-01",
+      "name": "Vajrasattva",
+      "arcana": "oracle",
+      "suit": "buddhas",
+      "suitName": "Buddhas",
+      "rank": 1,
+      "shortLabel": "1",
+      "image": "cards/tk-01.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP338611_(Akshobya).jpg",
+      "meaning": {
+        "context": "“Diamond Being” sits at the center of the set. Tibetan Buddhists turn to him for purification, reciting his hundred-syllable mantra to clear away harm they have done. His embrace with his consort stands for compassion and wisdom, inseparable.",
+        "keywordsUp": [
+          "purity",
+          "clear mind",
+          "wholeness"
+        ],
+        "keywordsRev": [
+          "guilt",
+          "clouded thinking",
+          "heaviness"
+        ],
+        "upright": "Beneath the mess, your mind is clear. Start fresh from there.",
+        "reversed": "Regret has done its job once it changes what you do. Make the repair, then set the weight down."
+      }
+    },
+    {
+      "id": "tk-02",
+      "name": "Vairochana",
+      "arcana": "oracle",
+      "suit": "buddhas",
+      "suitName": "Buddhas",
+      "rank": 2,
+      "shortLabel": "2",
+      "image": "cards/tk-02.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP165017.jpg",
+      "meaning": {
+        "context": "Vairochana’s name means “the Illuminator.” He holds a wheel, the sign of the Buddha’s teaching set in motion, and it appears again on his throne. The inscription on the back connects him with form, the body and the solid world.",
+        "keywordsUp": [
+          "illumination",
+          "presence",
+          "steadiness"
+        ],
+        "keywordsRev": [
+          "confusion",
+          "distance",
+          "glare"
+        ],
+        "upright": "Turn on the light and see what is really there. Your body and the room around you are good places to begin.",
+        "reversed": "You may be circling an idea of the thing. Come back to what you can touch."
+      }
+    },
+    {
+      "id": "tk-03",
+      "name": "Ratnasambhava",
+      "arcana": "oracle",
+      "suit": "buddhas",
+      "suitName": "Buddhas",
+      "rank": 3,
+      "shortLabel": "3",
+      "image": "cards/tk-03.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339926.jpg",
+      "meaning": {
+        "context": "“Born from the Jewel” is golden like ripe grain and holds a blazing gem that grants wishes. He is the Buddha of generosity, and his wisdom sees every being as equal in worth. The card’s inscription links him with feeling and water.",
+        "keywordsUp": [
+          "generosity",
+          "worth",
+          "richness"
+        ],
+        "keywordsRev": [
+          "pride",
+          "scarcity",
+          "comparison"
+        ],
+        "upright": "You have more to give than you think. Offer it freely, and count yourself among the worthy.",
+        "reversed": "Measuring yourself against others leaves everyone poorer. Give one small thing away today."
+      }
+    },
+    {
+      "id": "tk-04",
+      "name": "Amitabha",
+      "arcana": "oracle",
+      "suit": "buddhas",
+      "suitName": "Buddhas",
+      "rank": 4,
+      "shortLabel": "4",
+      "image": "cards/tk-04.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339968.jpg",
+      "meaning": {
+        "context": "Amitabha means “Boundless Light.” Millions of Buddhists across Asia call his name, hoping for rebirth in Sukhavati, his Pure Land in the west. He is red like the setting sun, holds a lotus, and rides above a pair of peacocks.",
+        "keywordsUp": [
+          "compassion",
+          "warmth",
+          "trust"
+        ],
+        "keywordsRev": [
+          "longing",
+          "grasping",
+          "loneliness"
+        ],
+        "upright": "Let yourself be met with kindness. Warmth is closer than it looks, and you may simply call for it.",
+        "reversed": "Longing can crowd out what is already here. Loosen your grip and see who stays."
+      }
+    },
+    {
+      "id": "tk-05",
+      "name": "Amoghasiddhi",
+      "arcana": "oracle",
+      "suit": "buddhas",
+      "suitName": "Buddhas",
+      "rank": 5,
+      "shortLabel": "5",
+      "image": "cards/tk-05.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339928.jpg",
+      "meaning": {
+        "context": "His name means “Unfailing Success.” Amoghasiddhi, the green Buddha, rules action, and his wisdom turns envy into work that helps others. Winged garudas, the bird enemies of serpents, support his throne. The inscription speaks of virtuous activity.",
+        "keywordsUp": [
+          "action",
+          "fearlessness",
+          "accomplishment"
+        ],
+        "keywordsRev": [
+          "envy",
+          "busyness",
+          "dread"
+        ],
+        "upright": "Do the next useful thing without fear. Work done for others’ good carries itself forward.",
+        "reversed": "Envy points at something you want to do. Borrow its energy and begin your own version."
+      }
+    },
+    {
+      "id": "tk-06",
+      "name": "Bhumigarbha",
+      "arcana": "oracle",
+      "suit": "bodhisattvas",
+      "suitName": "Bodhisattvas",
+      "rank": 1,
+      "shortLabel": "6",
+      "image": "cards/tk-06.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339929.jpg",
+      "meaning": {
+        "context": "“Womb of the Earth,” better known as Kshitigarbha, vowed not to rest until the hells stood empty. In Japan he is Jizo, whose small stone statues watch over roadsides, travelers and lost children. This card’s inscription is about the eye and what it sees.",
+        "keywordsUp": [
+          "patience",
+          "protection",
+          "seeing clearly"
+        ],
+        "keywordsRev": [
+          "weariness",
+          "overlooking",
+          "burden"
+        ],
+        "upright": "Stay with the ones who need you, steady as ground. Your patience is protecting someone.",
+        "reversed": "You cannot carry everyone at once. Look after the one in front of you, and rest too."
+      }
+    },
+    {
+      "id": "tk-07",
+      "name": "Akashagarbha",
+      "arcana": "oracle",
+      "suit": "bodhisattvas",
+      "suitName": "Bodhisattvas",
+      "rank": 2,
+      "shortLabel": "7",
+      "image": "cards/tk-07.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339973.jpg",
+      "meaning": {
+        "context": "“Womb of Space” holds a treasury as vast as the sky. In Japan, the monk Kukai is said to have chanted this bodhisattva’s mantra a million times to gain perfect memory. The Tibetan inscription here pairs him with the nose and smell.",
+        "keywordsUp": [
+          "spaciousness",
+          "memory",
+          "inspiration"
+        ],
+        "keywordsRev": [
+          "clutter",
+          "forgetting",
+          "emptiness"
+        ],
+        "upright": "Give the idea room. What you need to remember will come back once there is space for it.",
+        "reversed": "Too much is packed in. Clear an hour, a shelf or a promise, and breathe."
+      }
+    },
+    {
+      "id": "tk-08",
+      "name": "Avalokiteshvara",
+      "arcana": "oracle",
+      "suit": "bodhisattvas",
+      "suitName": "Bodhisattvas",
+      "rank": 3,
+      "shortLabel": "8",
+      "image": "cards/tk-08.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339931.jpg",
+      "meaning": {
+        "context": "Tibetans call him Chenrezig and hold the Dalai Lamas to be his earthly forms. His mantra, Om mani padme hum, is carved on stones and spun in prayer wheels across the Himalayas. The inscription links this lord of compassion with taste.",
+        "keywordsUp": [
+          "compassion",
+          "listening",
+          "tenderness"
+        ],
+        "keywordsRev": [
+          "compassion fatigue",
+          "numbness",
+          "self-neglect"
+        ],
+        "upright": "Listen first. Someone’s trouble will ease because you truly heard it, and yours may too.",
+        "reversed": "Kindness that leaves you out is only half finished. Turn some of it toward yourself."
+      }
+    },
+    {
+      "id": "tk-09",
+      "name": "Vajrapani",
+      "arcana": "oracle",
+      "suit": "bodhisattvas",
+      "suitName": "Bodhisattvas",
+      "rank": 4,
+      "shortLabel": "9",
+      "image": "cards/tk-09.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339932.jpg",
+      "meaning": {
+        "context": "Vajrapani, “Thunderbolt in Hand,” guards the Buddha and stands for the power of awakening. Ancient sculptors in Gandhara, in today’s Pakistan and Afghanistan, gave him the look of the Greek hero Heracles. This card gives him the realm of sound.",
+        "keywordsUp": [
+          "strength",
+          "protection",
+          "energy"
+        ],
+        "keywordsRev": [
+          "force",
+          "noise",
+          "frustration"
+        ],
+        "upright": "Your strength is needed, so use it to shelter. One clear word will carry further than a shout.",
+        "reversed": "Pushing harder is making more noise than progress. Lower the volume and try the door again."
+      }
+    },
+    {
+      "id": "tk-10",
+      "name": "Maitreya",
+      "arcana": "oracle",
+      "suit": "bodhisattvas",
+      "suitName": "Bodhisattvas",
+      "rank": 5,
+      "shortLabel": "10",
+      "image": "cards/tk-10.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339966.jpg",
+      "meaning": {
+        "context": "Maitreya, whose name comes from the word for loving-kindness, is the Buddha still to come. He waits in the Tushita heaven until the world has forgotten the teachings and needs them again. The card’s inscription is about vision.",
+        "keywordsUp": [
+          "hope",
+          "kindness",
+          "the future"
+        ],
+        "keywordsRev": [
+          "waiting",
+          "impatience",
+          "postponing"
+        ],
+        "upright": "Something good is on its way. Live now as if it had already arrived, and be kind on the road.",
+        "reversed": "Hope can turn into a waiting room. Bring one piece of that future into this week."
+      }
+    },
+    {
+      "id": "tk-11",
+      "name": "Nivarana-Vishkambhin",
+      "arcana": "oracle",
+      "suit": "bodhisattvas",
+      "suitName": "Bodhisattvas",
+      "rank": 6,
+      "shortLabel": "11",
+      "image": "cards/tk-11.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339977.jpg",
+      "meaning": {
+        "context": "His name means “Remover of Hindrances.” Buddhist teachers list five that block a quiet mind: craving, ill will, dullness, restlessness and doubt. The card’s inscription connects him with fire and with discernment, the skill of telling one thing from another.",
+        "keywordsUp": [
+          "clearing obstacles",
+          "discernment",
+          "focus"
+        ],
+        "keywordsRev": [
+          "blockage",
+          "doubt",
+          "restlessness"
+        ],
+        "upright": "The way is opening. Name the one thing in your path, and it loses half its size.",
+        "reversed": "Several small hindrances are posing as one big wall. Take them singly, starting with sleep."
+      }
+    },
+    {
+      "id": "tk-12",
+      "name": "Samantabhadra the Bodhisattva",
+      "arcana": "oracle",
+      "suit": "bodhisattvas",
+      "suitName": "Bodhisattvas",
+      "rank": 7,
+      "shortLabel": "12",
+      "image": "cards/tk-12.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339988.jpg",
+      "meaning": {
+        "context": "“Universally Worthy” is known across Buddhist Asia for ten great vows. They begin with honoring all Buddhas and end with giving away every bit of merit earned. The inscription concerns the tongue, the place where a promise is made.",
+        "keywordsUp": [
+          "commitment",
+          "devotion",
+          "good words"
+        ],
+        "keywordsRev": [
+          "overpromising",
+          "empty talk",
+          "duty"
+        ],
+        "upright": "Make the promise you can keep, then keep it daily. Small faithful acts add up to something wide.",
+        "reversed": "Your word is stretched thin. Take back one promise kindly, and honor the others properly."
+      }
+    },
+    {
+      "id": "tk-13",
+      "name": "Manjushri",
+      "arcana": "oracle",
+      "suit": "bodhisattvas",
+      "suitName": "Bodhisattvas",
+      "rank": 8,
+      "shortLabel": "13",
+      "image": "cards/tk-13.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339979.jpg",
+      "meaning": {
+        "context": "Manjushri is the bodhisattva of wisdom. Nepalis tell how he cut a gorge with his sword to drain a great lake, and so made the Kathmandu Valley. The painter of this set was probably Nepali too. The inscription pairs him with the ear.",
+        "keywordsUp": [
+          "wisdom",
+          "learning",
+          "insight"
+        ],
+        "keywordsRev": [
+          "cleverness",
+          "not listening",
+          "fog"
+        ],
+        "upright": "One clean cut drains the whole lake. Study the problem, find that spot, and act.",
+        "reversed": "You may be answering before the question is finished. Listen once more, all the way through."
+      }
+    },
+    {
+      "id": "tk-14",
+      "name": "Yama",
+      "arcana": "oracle",
+      "suit": "guardians",
+      "suitName": "Guardians",
+      "rank": 1,
+      "shortLabel": "14",
+      "image": "cards/tk-14.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339990.jpg",
+      "meaning": {
+        "context": "Yama, the lord of death, holds the Wheel of Life in his jaws in Tibetan temple paintings. Here he is a guardian, stationed with his consort at an entrance to the sacred space. The inscription turns his fierceness toward touch and the wind.",
+        "keywordsUp": [
+          "boundaries",
+          "facing truth",
+          "limits"
+        ],
+        "keywordsRev": [
+          "fear",
+          "denial",
+          "threat"
+        ],
+        "upright": "Time is limited, and that is clarifying. Guard the door to what matters most.",
+        "reversed": "A fear shrinks once it is looked at squarely. Bring a friend if you need one."
+      }
+    },
+    {
+      "id": "tk-15",
+      "name": "Mahakala",
+      "arcana": "oracle",
+      "suit": "guardians",
+      "suitName": "Guardians",
+      "rank": 2,
+      "shortLabel": "15",
+      "image": "cards/tk-15.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339981.jpg",
+      "meaning": {
+        "context": "Mahakala, “the Great Black One,” is among Tibet’s fiercest protectors, usually painted black or deep blue. This card shows him yellow, a reminder that these images followed a particular teacher’s tradition. His anger is aimed at whatever blocks awakening.",
+        "keywordsUp": [
+          "protection",
+          "fierce care",
+          "resolve"
+        ],
+        "keywordsRev": [
+          "anger",
+          "overreaction",
+          "stubbornness"
+        ],
+        "upright": "Protective anger can be a form of love. Aim it at the problem, never at the person.",
+        "reversed": "Check whether the threat is still there. You may be guarding a gate nobody is storming."
+      }
+    },
+    {
+      "id": "tk-16",
+      "name": "Hayagriva",
+      "arcana": "oracle",
+      "suit": "guardians",
+      "suitName": "Guardians",
+      "rank": 3,
+      "shortLabel": "16",
+      "image": "cards/tk-16.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339992.jpg",
+      "meaning": {
+        "context": "Hayagriva means “Horse Neck.” A small horse’s head usually rises from his hair, and its neigh is said to scatter demons. Many Tibetans know him as compassionate Avalokiteshvara in a furious mood. The back of this card carries no inscription.",
+        "keywordsUp": [
+          "raw energy",
+          "alarm",
+          "courage"
+        ],
+        "keywordsRev": [
+          "panic",
+          "temper",
+          "alarmism"
+        ],
+        "upright": "Make the noise that wakes everyone up. Your urgency is a kindness when the danger is real.",
+        "reversed": "The alarm may be ringing from habit. Take three breaths, then check the door."
+      }
+    },
+    {
+      "id": "tk-17",
+      "name": "The Door Keeper",
+      "arcana": "oracle",
+      "suit": "guardians",
+      "suitName": "Guardians",
+      "rank": 4,
+      "shortLabel": "17",
+      "image": "cards/tk-17.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339983.jpg",
+      "meaning": {
+        "context": "The Met gives this green guardian no name, only a job. A mandala is a palace with four gates, and each one has a fierce keeper. A student had to pass them, in the mind, before meeting the deity at the center.",
+        "keywordsUp": [
+          "threshold",
+          "readiness",
+          "vigilance"
+        ],
+        "keywordsRev": [
+          "barred way",
+          "gatekeeping",
+          "not yet"
+        ],
+        "upright": "You are at a doorway. Pause, gather yourself, and walk in on purpose.",
+        "reversed": "If the way seems shut, ask whether this is the wrong door or only the wrong hour."
+      }
+    },
+    {
+      "id": "tk-18",
+      "name": "Samantabhadra the Primordial Buddha",
+      "arcana": "oracle",
+      "suit": "primordial",
+      "suitName": "Primordial",
+      "rank": 1,
+      "shortLabel": "18",
+      "image": "cards/tk-18.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339994.jpg",
+      "meaning": {
+        "context": "To the Nyingma, Tibet’s oldest Buddhist school, Samantabhadra, “All Good,” was awake before time began. His deep blue is the color of open sky. The inscription says that whatever the mind perceives is itself uncreated mind.",
+        "keywordsUp": [
+          "openness",
+          "basic goodness",
+          "stillness"
+        ],
+        "keywordsRev": [
+          "disconnection",
+          "striving",
+          "doubt"
+        ],
+        "upright": "Nothing needs adding for a moment. Rest, and let the sky of your mind be wide.",
+        "reversed": "You are searching hard for something you never lost. Stop, sit, and look again."
+      }
+    },
+    {
+      "id": "tk-19",
+      "name": "Samantabhadri",
+      "arcana": "oracle",
+      "suit": "primordial",
+      "suitName": "Primordial",
+      "rank": 2,
+      "shortLabel": "19",
+      "image": "cards/tk-19.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339985.jpg",
+      "meaning": {
+        "context": "Samantabhadri, “All-Good Lady,” is Samantabhadra’s consort and the source from which all experience opens. Nyingma teachers describe her as emptiness and him as awareness, never truly two. Here she sits alone, facing us, in the same deep blue.",
+        "keywordsUp": [
+          "receptivity",
+          "potential",
+          "trust"
+        ],
+        "keywordsRev": [
+          "blankness",
+          "fear of emptiness",
+          "withholding"
+        ],
+        "upright": "An empty space is about to be useful. Leave it open a little longer.",
+        "reversed": "A blank page can frighten anyone. Make one small mark, or let it stay blank tonight."
+      }
+    },
+    {
+      "id": "tk-20",
+      "name": "Realm of the Gods",
+      "arcana": "oracle",
+      "suit": "realms",
+      "suitName": "Six Realms",
+      "rank": 1,
+      "shortLabel": "20",
+      "image": "cards/tk-20.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339996.jpg",
+      "meaning": {
+        "context": "The gods live long in such pleasure that they forget it will end. A Buddha visits them with a lute, since music is what they will stop to hear. The inscription names the delusion of this realm: pride.",
+        "keywordsUp": [
+          "joy",
+          "beauty",
+          "gratitude"
+        ],
+        "keywordsRev": [
+          "pride",
+          "complacency",
+          "a rude awakening"
+        ],
+        "upright": "Enjoy the good season fully, and know that it is a season. Gratitude keeps it sweet.",
+        "reversed": "Comfort may have dulled your hearing. Listen for the note that is slightly out of tune."
+      }
+    },
+    {
+      "id": "tk-21",
+      "name": "Realm of the Demigods",
+      "arcana": "oracle",
+      "suit": "realms",
+      "suitName": "Six Realms",
+      "rank": 2,
+      "shortLabel": "21",
+      "image": "cards/tk-21.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339997.jpg",
+      "meaning": {
+        "context": "A wishing tree grows in the demigods’ land, but its fruit ripens above, among the gods. So they are forever at war with heaven. The Buddha who reaches them comes dressed in armor. Their delusion is jealousy.",
+        "keywordsUp": [
+          "drive",
+          "discipline",
+          "fair contest"
+        ],
+        "keywordsRev": [
+          "jealousy",
+          "conflict",
+          "resentment"
+        ],
+        "upright": "Your fighting spirit is a gift. Put it to work on your own craft and your own tree.",
+        "reversed": "Someone else’s fruit is taking up your whole view. Look down at the roots you are already watering."
+      }
+    },
+    {
+      "id": "tk-22",
+      "name": "Realm of the Humans",
+      "arcana": "oracle",
+      "suit": "realms",
+      "suitName": "Six Realms",
+      "rank": 3,
+      "shortLabel": "22",
+      "image": "cards/tk-22.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP340003.jpg",
+      "meaning": {
+        "context": "Buddhists count a human birth as rare luck, with enough pain to wake us and enough ease to practice. The monk in patched robes with an alms bowl is Shakyamuni, the historical Buddha. Desire is the delusion named here.",
+        "keywordsUp": [
+          "opportunity",
+          "learning",
+          "simplicity"
+        ],
+        "keywordsRev": [
+          "craving",
+          "attachment",
+          "wasted time"
+        ],
+        "upright": "This ordinary day is the lucky one. Carry a small bowl, and be glad of what lands in it.",
+        "reversed": "Wanting has started to run the schedule. Ask which wish would still matter in a year."
+      }
+    },
+    {
+      "id": "tk-23",
+      "name": "Realm of the Animals",
+      "arcana": "oracle",
+      "suit": "realms",
+      "suitName": "Six Realms",
+      "rank": 4,
+      "shortLabel": "23",
+      "image": "cards/tk-23.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP339999.jpg",
+      "meaning": {
+        "context": "The animal-headed figure offers a book, because the trouble in this realm is not knowing. Animals live by hunger and fear, with no time to ask why. The inscription calls their delusion closed-mindedness, and learning is the way out.",
+        "keywordsUp": [
+          "curiosity",
+          "study",
+          "instinct"
+        ],
+        "keywordsRev": [
+          "closed mind",
+          "habit",
+          "avoidance"
+        ],
+        "upright": "Open the book, ask the question, take the class. A little learning changes the whole landscape.",
+        "reversed": "A habit is answering for you. Get curious about it before you obey it again."
+      }
+    },
+    {
+      "id": "tk-24",
+      "name": "Realm of the Hungry Ghosts",
+      "arcana": "oracle",
+      "suit": "realms",
+      "suitName": "Six Realms",
+      "rank": 5,
+      "shortLabel": "24",
+      "image": "cards/tk-24.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP340005.jpg",
+      "meaning": {
+        "context": "Hungry ghosts have enormous bellies and throats as thin as needles, so nothing ever fills them. The red Buddha holds out a box of nourishment. The inscription gives the cause as miserliness, which starves giver and receiver alike.",
+        "keywordsUp": [
+          "nourishment",
+          "sharing",
+          "satisfaction"
+        ],
+        "keywordsRev": [
+          "craving",
+          "stinginess",
+          "never enough"
+        ],
+        "upright": "Take in what is offered, slowly, and pass some along. Being fed and feeding others are one motion.",
+        "reversed": "More of the same will not fill this. Ask what the hunger is really for."
+      }
+    },
+    {
+      "id": "tk-25",
+      "name": "Realm of the Hells",
+      "arcana": "oracle",
+      "suit": "realms",
+      "suitName": "Six Realms",
+      "rank": 6,
+      "shortLabel": "25",
+      "image": "cards/tk-25.webp",
+      "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:MET_DP340001.jpg",
+      "meaning": {
+        "context": "Buddhist hells, hot and cold, are terrible but never eternal. Beings leave when the harm that brought them there is spent, and a Buddha walks even here. The inscription names the cause as hatred, and calls it mind like any other.",
+        "keywordsUp": [
+          "mercy",
+          "endurance",
+          "a way out"
+        ],
+        "keywordsRev": [
+          "rage",
+          "bitterness",
+          "self-punishment"
+        ],
+        "upright": "Even this ends. Accept the hand held out to you, and take the first step up.",
+        "reversed": "Anger burns the one who holds it first. Cool down before you speak, and forgive yourself early."
+      }
+    }
+  ]
+}

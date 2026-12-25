@@ -6,7 +6,7 @@ Needs Playwright with Chromium (CHROMIUM=/path/to/chrome to override).
 import math, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks'
 
-BACKS = {'jeu-de-la-main': 'back-v1', 'petit-etteilla': 'back-v1', 'petit-oracle': 'back-v1', 'oracle-des-dames': 'back-v1', 'lenormand-dondorf': 'back-v1', 'lenormand-reutlingen': 'back-v1', 'livre-du-destin': 'back-v1', 'petit-sorcier': 'back-v1', 'ladies-oracle': 'back-v1', 'minchiate': 'back-v1', 'etteilla': 'back-v1', 'grand-lenormand': 'back-v1', 'sibylle-salons': 'back-v1', 'french-bonne-aventure': 'back-v1', 'falconnier-1896': 'back-v1', 'atalanta-fugiens': 'back-v1', 'cellarius-harmonia': 'back-v1', 'rackham-tales': 'back-v1', 'dulac-tales': 'back-v1', 'grandville-flowers': 'back-v1', 'lambspring': 'back-v1', 'temple-flora': 'back-v1', 'beardsley-line': 'back-v1', 'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
+BACKS = {'tsakli': 'back-v1', 'borbonicus': 'back-v1', 'jeu-de-la-main': 'back-v1', 'petit-etteilla': 'back-v1', 'petit-oracle': 'back-v1', 'oracle-des-dames': 'back-v1', 'lenormand-dondorf': 'back-v1', 'lenormand-reutlingen': 'back-v1', 'livre-du-destin': 'back-v1', 'petit-sorcier': 'back-v1', 'ladies-oracle': 'back-v1', 'minchiate': 'back-v1', 'etteilla': 'back-v1', 'grand-lenormand': 'back-v1', 'sibylle-salons': 'back-v1', 'french-bonne-aventure': 'back-v1', 'falconnier-1896': 'back-v1', 'atalanta-fugiens': 'back-v1', 'cellarius-harmonia': 'back-v1', 'rackham-tales': 'back-v1', 'dulac-tales': 'back-v1', 'grandville-flowers': 'back-v1', 'lambspring': 'back-v1', 'temple-flora': 'back-v1', 'beardsley-line': 'back-v1', 'mucha-panels': 'back-v1', 'hevelius-sky': 'back-v1', 'kuniyoshi-heroes': 'back-v1', 'hiroshige-provinces': 'back-v1', 'koson-animals': 'back-v1', 'hokusai-fuji': 'back-v1', 'hofamterspiel-1455': 'back-v8', 'cloisters-1475': 'back-v3', 'haeckel-forms': 'back-v3', 'splendor-solis': 'back-v1', 'blake-job': 'back-v1', 'yoshitoshi-ghosts': 'back-v1', 'redoute-roses': 'back-v1', 'audubon-birds': 'back-v1', 'merian-insects': 'back-v1', 'dore-comedy': 'back-v1', 'visconti-sforza': 'back-v1', 'cary-yale': 'back-v1'}
 
 def bez(p0, p1, p2, p3, t):
     u = 1 - t
@@ -534,6 +534,59 @@ def emblem(kind, ground, deep, gold, paper, h=766):
     return card(500, h, ground, s, gold, over=over)
 
 
+def sacred(kind, ground, deep, gold, paper, h=766):
+    """Backs for the sacred and later French sets: a quiet patterned ground, one motif, turned to read both ways."""
+    cy = h / 2; my = cy * 0.52; r = min(105, cy * 0.31)
+    P2 = lambda a, d, x=250, y=None: (x + d * math.sin(a), (my if y is None else y) - d * math.cos(a))
+    s = ''
+    for j, y in enumerate(range(34, int(cy) - 14, 38)):
+        for x in range(34 + (19 if j % 2 else 0), 480, 38):
+            if kind in ('fret', 'sun'): s += path(f'M{x-9} {y+7} v-5 h4 v-5 h10 v5 h4 v5 Z', deep)
+            elif kind in ('lotus', 'feather'): s += path(f'M{x} {y-10} Q{x+9} {y} {x} {y+10} Q{x-9} {y} {x} {y-10} Z', deep)
+            elif kind in ('book', 'tower'): s += path(star_pts(x, y, 8, 3, 4), deep)
+            elif kind == 'girih': s += L(f'M{x-10} {y} L{x} {y-10} L{x+10} {y} L{x} {y+10} Z', deep, 3)
+            else: s += C(x, y, 5, 'none', 3, deep)
+    s += C(250, my, r * 1.32, ground, 0, ground) + C(250, my, r * 1.32, 'none', 5, gold)
+    if kind == 'fret':  # a stepped temple with the sun above its stair
+        u = r / 5
+        for lv, (w, col) in enumerate(((4.6, gold), (3.5, paper), (2.4, gold))):
+            s += path(f'M{250-u*w:.1f} {my+u*(3.6-lv*1.7):.1f} h{u*w*2:.1f} v{-u*1.45:.1f} h{-u*w*2:.1f} Z', col)
+        s += path(f'M{250-u*.9:.1f} {my+u*3.6:.1f} h{u*1.8:.1f} v{-u*4.85:.1f} h{-u*1.8:.1f} Z', deep)
+        s += C(250, my - u * 3.1, u * 1.25, paper, 4, gold)
+    elif kind == 'lotus':
+        for n, d, w, col in ((8, 1.05, .3, gold), (8, .72, .24, paper)):
+            for k in range(n):
+                a = 2 * math.pi * (k + (.5 if d < 1 else 0)) / n; tip = P2(a, r * d); l = P2(a - w, r * d * .62); q = P2(a + w, r * d * .62)
+                s += path(f'M250 {my:.1f} Q{l[0]:.1f} {l[1]:.1f} {tip[0]:.1f} {tip[1]:.1f} Q{q[0]:.1f} {q[1]:.1f} 250 {my:.1f} Z', col)
+        s += C(250, my, r * .22, deep, 4, gold)
+    elif kind == 'sun':
+        for k in range(8):
+            a = k * math.pi / 4; tip = P2(a, r * 1.12); l = P2(a - .24, r * .66); q = P2(a + .24, r * .66)
+            s += path(f'M{l[0]:.1f} {l[1]:.1f} L{tip[0]:.1f} {tip[1]:.1f} L{q[0]:.1f} {q[1]:.1f} Z', gold if k % 2 == 0 else paper)
+        s += C(250, my, r * .6, deep, 6, gold)
+        for k in range(20): x, y = P2(k * math.pi / 10, r * .45); s += C(x, y, r * .05, paper, 0, paper)
+        s += C(250, my, r * .2, gold, 0, gold)
+    elif kind == 'feather':
+        for d, col in ((1.08, gold), (.82, deep), (.58, paper), (.34, ground)):
+            s += path(f'M250 {my-r*d:.1f} C{250+r*d:.1f} {my-r*d*.5:.1f} {250+r*d*.8:.1f} {my+r*d*.8:.1f} 250 {my+r*d*.8:.1f} C{250-r*d*.8:.1f} {my+r*d*.8:.1f} {250-r*d:.1f} {my-r*d*.5:.1f} 250 {my-r*d:.1f} Z', col)
+    elif kind == 'book':
+        s += path(f'M250 {my-r*.35:.1f} Q{250-r*.5:.1f} {my-r*.75:.1f} {250-r:.1f} {my-r*.4:.1f} V{my+r*.55:.1f} Q{250-r*.5:.1f} {my+r*.2:.1f} 250 {my+r*.6:.1f} Q{250+r*.5:.1f} {my+r*.2:.1f} {250+r:.1f} {my+r*.55:.1f} V{my-r*.4:.1f} Q{250+r*.5:.1f} {my-r*.75:.1f} 250 {my-r*.35:.1f} Z', paper)
+        s += L(f'M250 {my-r*.35:.1f} V{my+r*.6:.1f}', gold, 5) + path(star_pts(250, my - r * .78, r * .24, r * .09), gold)
+    elif kind == 'girih':
+        for rot, col in ((0, gold), (45, paper)):
+            s += f'<g transform="rotate({rot} 250 {my:.1f})">' + L(f'M{250-r*.72:.1f} {my-r*.72:.1f} H{250+r*.72:.1f} V{my+r*.72:.1f} H{250-r*.72:.1f} Z', col, 9) + '</g>'
+        s += path(star_pts(250, my, r * .5, r * .24), gold) + C(250, my, r * .14, deep, 0, deep)
+    elif kind == 'tower':
+        s += path(f'M{250-r*.6:.1f} {my+r*.75:.1f} V{my-r*.1:.1f} H{250-r*.25:.1f} V{my-r*.5:.1f} L250 {my-r:.1f} L{250+r*.25:.1f} {my-r*.5:.1f} V{my-r*.1:.1f} H{250+r*.6:.1f} V{my+r*.75:.1f} Z', paper)
+        s += path(f'M{250-r*.7:.1f} {my-r*.1:.1f} L{250-r*.42:.1f} {my-r*.5:.1f} L{250-r*.14:.1f} {my-r*.1:.1f} Z M{250+r*.7:.1f} {my-r*.1:.1f} L{250+r*.42:.1f} {my-r*.5:.1f} L{250+r*.14:.1f} {my-r*.1:.1f} Z', gold)
+        s += path(f'M{250-r*.16:.1f} {my+r*.75:.1f} V{my+r*.4:.1f} Q250 {my+r*.12:.1f} {250+r*.16:.1f} {my+r*.4:.1f} V{my+r*.75:.1f} Z', ground)
+    elif kind == 'anchor':
+        s += C(250, my - r * .78, r * .16, 'none', 8, gold) + L(f'M250 {my-r*.6:.1f} V{my+r*.8:.1f} M{250-r*.4:.1f} {my-r*.35:.1f} H{250+r*.4:.1f}', gold, 11) + L(f'M{250-r*.75:.1f} {my+r*.2:.1f} Q{250-r*.6:.1f} {my+r*.8:.1f} 250 {my+r*.82:.1f} Q{250+r*.6:.1f} {my+r*.8:.1f} {250+r*.75:.1f} {my+r*.2:.1f}', paper, 11)
+    elif kind == 'heart':
+        s += path(f'M250 {my+r*.85:.1f} C{250-r*1.3:.1f} {my:.1f} {250-r*.7:.1f} {my-r*.95:.1f} 250 {my-r*.3:.1f} C{250+r*.7:.1f} {my-r*.95:.1f} {250+r*1.3:.1f} {my:.1f} 250 {my+r*.85:.1f} Z', paper) + path(star_pts(250, my + r * .08, r * .32, r * .12), gold)
+    return card(500, h, ground, s, gold, over=C(250, cy, 20, deep, 5, gold))
+
+
 def retort():
     """Sun and shadow facing across a flame-red ring, turned end for end."""
     ground, deep, gold, paper, red = '#4a2a1c', '#321b12', '#d4ab5c', '#ebddba', '#a3452c'
@@ -823,7 +876,7 @@ def biscia():
 
 def main():
     from playwright.sync_api import sync_playwright
-    jobs = [('jeu-de-la-main', emblem('hand', '#6a4a3a', '#85614e', '#d7b06a', '#eedfc4', 892)), ('petit-etteilla', emblem('key', '#2c3f7c', '#465b9a', '#d9b76c', '#efe6d0', 762)), ('petit-oracle', emblem('globe', '#5a4a2a', '#76643c', '#d8b76a', '#eee2c2', 776)), ('oracle-des-dames', emblem('eye', '#232326', '#46464c', '#c9c3b4', '#f2efe6', 1030)), ('lenormand-dondorf', emblem('fish', '#7a3b32', '#955247', '#dcb368', '#f2e5c8', 795)), ('lenormand-reutlingen', emblem('clover', '#4f6b45', '#67845c', '#dbbd72', '#f1e7cc', 750)), ('livre-du-destin', emblem('destin', '#2f4a5c', '#466477', '#d5b36c', '#eee3c8', 757)), ('petit-sorcier', emblem('wand', '#6d2f2a', '#8a453c', '#d9b066', '#f0e2c4', 766)), ('ladies-oracle', marbled()), ('minchiate', giglio()), ('etteilla', thoth()), ('grand-lenormand', starchart()), ('sibylle-salons', salon_back()), ('french-bonne-aventure', parlor()), ('falconnier-1896', nile()), ('atalanta-fugiens', retort()), ('cellarius-harmonia', orrery_back()), ('rackham-tales', bramble()), ('dulac-tales', lattice()), ('grandville-flowers', posy()), ('lambspring', ouroboros()), ('temple-flora', glasshouse()), ('beardsley-line', masks()), ('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
+    jobs = [('tsakli', sacred('lotus', '#1f3a5c', '#31527a', '#d9a84f', '#e9dcc0', 555)), ('borbonicus', sacred('fret', '#1f6b6a', '#33827f', '#dcae58', '#f2e6c8', 530)), ('jeu-de-la-main', emblem('hand', '#6a4a3a', '#85614e', '#d7b06a', '#eedfc4', 892)), ('petit-etteilla', emblem('key', '#2c3f7c', '#465b9a', '#d9b76c', '#efe6d0', 762)), ('petit-oracle', emblem('globe', '#5a4a2a', '#76643c', '#d8b76a', '#eee2c2', 776)), ('oracle-des-dames', emblem('eye', '#232326', '#46464c', '#c9c3b4', '#f2efe6', 1030)), ('lenormand-dondorf', emblem('fish', '#7a3b32', '#955247', '#dcb368', '#f2e5c8', 795)), ('lenormand-reutlingen', emblem('clover', '#4f6b45', '#67845c', '#dbbd72', '#f1e7cc', 750)), ('livre-du-destin', emblem('destin', '#2f4a5c', '#466477', '#d5b36c', '#eee3c8', 757)), ('petit-sorcier', emblem('wand', '#6d2f2a', '#8a453c', '#d9b066', '#f0e2c4', 766)), ('ladies-oracle', marbled()), ('minchiate', giglio()), ('etteilla', thoth()), ('grand-lenormand', starchart()), ('sibylle-salons', salon_back()), ('french-bonne-aventure', parlor()), ('falconnier-1896', nile()), ('atalanta-fugiens', retort()), ('cellarius-harmonia', orrery_back()), ('rackham-tales', bramble()), ('dulac-tales', lattice()), ('grandville-flowers', posy()), ('lambspring', ouroboros()), ('temple-flora', glasshouse()), ('beardsley-line', masks()), ('mucha-panels', whiplash()), ('hevelius-sky', star_wheel()), ('kuniyoshi-heroes', heroes()), ('hiroshige-provinces', provinces()), ('koson-animals', creatures()), ('hokusai-fuji', fuji()), ('hofamterspiel-1455', courts()), ('cloisters-1475', cloisters()), ('haeckel-forms', jelly()), ('splendor-solis', solis()), ('blake-job', job()), ('yoshitoshi-ghosts', ghosts()), ('redoute-roses', roses()), ('audubon-birds', birds()), ('merian-insects', moths()), ('dore-comedy', comedy()), ('visconti-sforza', raggiera()), ('cary-yale', biscia())]
     with sync_playwright() as p:
         kw = {}
         exe = os.environ.get('CHROMIUM')

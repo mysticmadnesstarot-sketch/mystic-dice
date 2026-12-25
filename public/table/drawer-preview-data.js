@@ -672,6 +672,30 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/jeu-de-la-main/cards/gm-50.webp"
     ]
   },
+  "borbonicus": {
+    "label": "Borbonicus",
+    "aspect": 0.9434,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/borbonicus/cards/cb-01.webp",
+      "/cards/decks/borbonicus/cards/cb-11.webp",
+      "/cards/decks/borbonicus/cards/cb-12.webp",
+      "/cards/decks/borbonicus/cards/cb-17.webp",
+      "/cards/decks/borbonicus/cards/cb-19.webp"
+    ]
+  },
+  "tsakli": {
+    "label": "Tsakli",
+    "aspect": 0.9009,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/tsakli/cards/tk-01.webp",
+      "/cards/decks/tsakli/cards/tk-03.webp",
+      "/cards/decks/tsakli/cards/tk-10.webp",
+      "/cards/decks/tsakli/cards/tk-16.webp",
+      "/cards/decks/tsakli/cards/tk-20.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

@@ -1,0 +1,571 @@
+{
+ "schemaVersion": 1,
+ "id": "borbonicus",
+ "name": "Codex Borbonicus",
+ "subtitle": "Central Mexico · early 1500s · 20 cards · 20 cards",
+ "creator": "Nahua painter-scribes of central Mexico",
+ "description": "The gods who rule the Aztec sacred calendar, from one of the finest divination books to survive.",
+ "cardCount": 20,
+ "dimensionsMm": {
+  "width": 85,
+  "height": 90,
+  "thickness": 0.5
+ },
+ "edgeColor": "#8f2f27",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Codex Borbonicus, Bibliothèque de l’Assemblée nationale, Paris. Scans of the 1899 Loubat facsimile, public domain, via Wikimedia Commons. Cropped to the deity panels, with scan color corrected.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Codex Borbonicus · Central Mexico, early 1500s",
+  "history": [
+   "Before you named a child or set out on a journey in the Aztec world, you could ask a reader of days. The reader unfolded a painted book of the tonalpohualli, a sacred count of 260 days, and weighed the gods who ruled the moment. The Codex Borbonicus is one of the grandest of these books, painted by Nahua artists on a strip of bark paper about 14 meters long, close to the time of the Spanish invasion. It takes its name from the Palais Bourbon in Paris, where it is kept.",
+   "The count runs in twenty periods of thirteen days, each named for its first day and each given a page. The first two, One Crocodile and One Jaguar, were lost with the opening pages. The other eighteen survive, from One Deer to One Rabbit, and all of them are here. Two more cards come from the pages that follow: the old couple who cast maize for answers, and the two rival gods of the world’s ages.",
+   "Someone in the 1500s added short Spanish notes about the fate of people born in each period, and many of our card stories pass those along. The upright and reversed readings are ours, written for a card draw instead of a birthday. Nahua people and their language are very much alive, and in some Indigenous communities of Mexico daykeepers still count the 260 days."
+  ]
+ },
+ "cards": [
+  {
+   "id": "cb-01",
+   "name": "One Deer",
+   "arcana": "oracle",
+   "suit": "west",
+   "suitName": "West",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/cb-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Borbonicus_Codex_p03_Wiki.png",
+   "meaning": {
+    "context": "Tepeyollotl, “Heart of the Mountain,” is a jaguar whose roar was heard in echoes and earthquakes. He faces Quetzalcoatl, the Feathered Serpent. A colonial note on the page gives the old birth omen for these thirteen days: brave men.",
+    "keywordsUp": [
+     "courage",
+     "instinct",
+     "inner power"
+    ],
+    "keywordsRev": [
+     "bluster",
+     "hiding",
+     "echoes"
+    ],
+    "upright": "Your courage is already awake, somewhere deep. Trust the instinct that rises before the argument does.",
+    "reversed": "A loud reaction may be an echo of something older. Find where the sound first came from."
+   }
+  },
+  {
+   "id": "cb-02",
+   "name": "One Flower",
+   "arcana": "oracle",
+   "suit": "south",
+   "suitName": "South",
+   "rank": 1,
+   "shortLabel": "2",
+   "image": "cards/cb-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Borbonicus_Codex_Wiki_04.png",
+   "meaning": {
+    "context": "Huehuecoyotl, the Old Coyote, rules song, dance and mischief. He dances while a seated singer beats the huehuetl, the upright skin drum whose Nahuatl name musicians in Mexico still use. The page’s note says that people born now become singers.",
+    "keywordsUp": [
+     "music",
+     "play",
+     "self-expression"
+    ],
+    "keywordsRev": [
+     "distraction",
+     "showing off",
+     "silence"
+    ],
+    "upright": "Make the thing, sing the thing, invite people over. Joy shared out loud does real work today.",
+    "reversed": "Either the party has gone on too long or you have skipped it entirely. Find your own rhythm again."
+   }
+  },
+  {
+   "id": "cb-03",
+   "name": "One Reed",
+   "arcana": "oracle",
+   "suit": "east",
+   "suitName": "East",
+   "rank": 1,
+   "shortLabel": "3",
+   "image": "cards/cb-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._5).jpg",
+   "meaning": {
+    "context": "Chalchiuhtlicue, “She of the Jade Skirt,” is the goddess of rivers, lakes and springs. Nahua midwives called on her as they bathed a newborn, asking her water to carry off harm. Here her current sweeps away people and treasure alike.",
+    "keywordsUp": [
+     "flow",
+     "cleansing",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "being swept along",
+     "loss",
+     "clinging"
+    ],
+    "upright": "Let moving water do its work. Something washed away now leaves you lighter.",
+    "reversed": "You may be holding on against a strong current. Get to the bank first, then decide what to save."
+   }
+  },
+  {
+   "id": "cb-04",
+   "name": "One Death",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "North",
+   "rank": 1,
+   "shortLabel": "4",
+   "image": "cards/cb-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._6).jpg",
+   "meaning": {
+    "context": "When the gods needed a new sun, proud Tecciztecatl balked at the fire and humble Nanahuatzin leapt first. Tecciztecatl followed and became the moon. Modern readers see him here facing Tonatiuh, the sun, though some connect the page with Tezcatlipoca.",
+    "keywordsUp": [
+     "second chances",
+     "humility",
+     "transformation"
+    ],
+    "keywordsRev": [
+     "hesitation",
+     "pride",
+     "comparison"
+    ],
+    "upright": "Being second to leap still counts. Take the step you hesitated over, and let it change you.",
+    "reversed": "Fear of looking foolish may be holding you at the edge. Nobody is keeping score as closely as you are."
+   }
+  },
+  {
+   "id": "cb-05",
+   "name": "One Rain",
+   "arcana": "oracle",
+   "suit": "west",
+   "suitName": "West",
+   "rank": 2,
+   "shortLabel": "5",
+   "image": "cards/cb-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._7).jpg",
+   "meaning": {
+    "context": "Tlaloc, the goggle-eyed rain god, pours a river across the page. Faded in the corner stands Chicomecoatl, “Seven Serpent,” goddess of maize, whose own day falls within these thirteen. Rain and corn together explain the page’s promise: wealth.",
+    "keywordsUp": [
+     "abundance",
+     "nourishment",
+     "good timing"
+    ],
+    "keywordsRev": [
+     "drought",
+     "excess",
+     "impatience"
+    ],
+    "upright": "What you planted is getting the water it needs. Expect growth you can actually eat, share or bank.",
+    "reversed": "Too much or too little is falling right now. Adjust the watering before you blame the seed."
+   }
+  },
+  {
+   "id": "cb-06",
+   "name": "One Grass",
+   "arcana": "oracle",
+   "suit": "south",
+   "suitName": "South",
+   "rank": 2,
+   "shortLabel": "6",
+   "image": "cards/cb-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._8).jpg",
+   "meaning": {
+    "context": "Mayahuel is the maguey plant itself, rising from spiny blue leaves. Maguey gave the Aztecs rope, cloth, needles and pulque, a milky fermented drink. The cord in her hand is maguey fiber. The page warns that people born now will drink too much.",
+    "keywordsUp": [
+     "generosity",
+     "comfort",
+     "resourcefulness"
+    ],
+    "keywordsRev": [
+     "excess",
+     "numbing",
+     "dependence"
+    ],
+    "upright": "One plant, a dozen gifts. Look again at what you already have, because it can do more than you think.",
+    "reversed": "A comfort may be asking for more than it gives. Notice how much is enough for you."
+   }
+  },
+  {
+   "id": "cb-07",
+   "name": "One Serpent",
+   "arcana": "oracle",
+   "suit": "east",
+   "suitName": "East",
+   "rank": 2,
+   "shortLabel": "7",
+   "image": "cards/cb-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._9).jpg",
+   "meaning": {
+    "context": "Xiuhtecuhtli, the Turquoise Lord, keeps the fire at the center of every home. Across from him is Tlahuizcalpantecuhtli, the planet Venus as morning star. The page foretells leaders, and merchants favored One Serpent for setting out on the road.",
+    "keywordsUp": [
+     "leadership",
+     "setting out",
+     "first light"
+    ],
+    "keywordsRev": [
+     "delay",
+     "ego",
+     "burnout"
+    ],
+    "upright": "This is a good day to set out. Take responsibility for the fire, and others will gather around it.",
+    "reversed": "Leading does not mean burning alone. Rest the flame, share the load, or wait for clearer light."
+   }
+  },
+  {
+   "id": "cb-08",
+   "name": "One Flint",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "North",
+   "rank": 2,
+   "shortLabel": "8",
+   "image": "cards/cb-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._10).jpg",
+   "meaning": {
+    "context": "Mictlantecuhtli, lord of the dead, is all bone and dark curls, and he faces the sun god Tonatiuh. The dead were said to travel four years before reaching rest in his land. The page’s note is gentle: nobody can hate those born here.",
+    "keywordsUp": [
+     "honesty",
+     "endings",
+     "being well loved"
+    ],
+    "keywordsRev": [
+     "avoidance",
+     "sharp words",
+     "unfinished grief"
+    ],
+    "upright": "Speak plainly about what is ending. Honesty offered with care tends to earn love, not lose it.",
+    "reversed": "A grief or a goodbye has been put off. Give it time and company instead of an edge."
+   }
+  },
+  {
+   "id": "cb-09",
+   "name": "One Monkey",
+   "arcana": "oracle",
+   "suit": "west",
+   "suitName": "West",
+   "rank": 3,
+   "shortLabel": "9",
+   "image": "cards/cb-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._11).jpg",
+   "meaning": {
+    "context": "Patecatl is the god of the roots that gave pulque its strength, and of medicine more widely. Beside him an eagle and a jaguar carry banners, emblems of the two great warrior orders. Healing and battle share a single page.",
+    "keywordsUp": [
+     "healing",
+     "bravery",
+     "teamwork"
+    ],
+    "keywordsRev": [
+     "overexertion",
+     "recklessness",
+     "old wounds"
+    ],
+    "upright": "You have both the medicine and the nerve for this. Use them together, and let your people stand beside you.",
+    "reversed": "Courage without recovery wears through. Tend the wound before the next fight."
+   }
+  },
+  {
+   "id": "cb-10",
+   "name": "One Lizard",
+   "arcana": "oracle",
+   "suit": "south",
+   "suitName": "South",
+   "rank": 3,
+   "shortLabel": "10",
+   "image": "cards/cb-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._12).jpg",
+   "meaning": {
+    "context": "Itztlacoliuhqui, “Curved Obsidian Blade,” is the frost. In one myth the morning star shot an arrow at the sun, and the sun’s answering arrow turned him to cold. The arrow still crosses his headdress. The page warns liars about these days.",
+    "keywordsUp": [
+     "clarity",
+     "restraint",
+     "clearing space"
+    ],
+    "keywordsRev": [
+     "coldness",
+     "dishonesty",
+     "stiffness"
+    ],
+    "upright": "Frost clears a field for next year’s planting. Pause, cut back, and say only what is true.",
+    "reversed": "Something has gone cold because it went unsaid. A small honest word can begin the thaw."
+   }
+  },
+  {
+   "id": "cb-11",
+   "name": "One Movement",
+   "arcana": "oracle",
+   "suit": "east",
+   "suitName": "East",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/cb-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Borbonicus_Codex_p13_Wiki.png",
+   "meaning": {
+    "context": "Tlazolteotl, “Goddess of Filth,” ate people’s wrongdoing. Nahuas could confess to her, usually once, late in life, and be made clean. Patron of birth and spinning too, she is shown giving birth beneath a headdress of raw cotton.",
+    "keywordsUp": [
+     "release",
+     "forgiveness",
+     "new beginnings"
+    ],
+    "keywordsRev": [
+     "shame",
+     "secrecy",
+     "repeating"
+    ],
+    "upright": "Say it, let it go, begin again. What you are ashamed of can become compost.",
+    "reversed": "A secret weighs more each time you move it. Choose one safe person and set it down."
+   }
+  },
+  {
+   "id": "cb-12",
+   "name": "One Dog",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "North",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/cb-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._14).jpg",
+   "meaning": {
+    "context": "Xipe Totec, “Our Lord the Flayed One,” wears another’s skin the way a maize seed wears its husk before sprouting. His springtime feast honored that hard renewal. Opposite rises the Feathered Serpent, and the page promises wealth.",
+    "keywordsUp": [
+     "renewal",
+     "shedding",
+     "growth"
+    ],
+    "keywordsRev": [
+     "outgrown roles",
+     "rawness",
+     "resistance"
+    ],
+    "upright": "You are splitting an old husk. It feels tender because it is new growth.",
+    "reversed": "An outgrown role is still being worn out of habit. Loosen it a little at a time."
+   }
+  },
+  {
+   "id": "cb-13",
+   "name": "One House",
+   "arcana": "oracle",
+   "suit": "west",
+   "suitName": "West",
+   "rank": 4,
+   "shortLabel": "13",
+   "image": "cards/cb-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._15).jpg",
+   "meaning": {
+    "context": "Itzpapalotl, the Obsidian Butterfly, belonged to the paradise of Tamoanchan until its sacred tree was broken. The tree stands snapped in the corner, yet it is still flowering. The page’s note says rich at first, and poor later.",
+    "keywordsUp": [
+     "resilience",
+     "transformation",
+     "humility"
+    ],
+    "keywordsRev": [
+     "ruin",
+     "nostalgia",
+     "brittleness"
+    ],
+    "upright": "Something broke, and it is blooming anyway. Tend the new shoots more than the memory.",
+    "reversed": "Fortune moves. Hold what you have loosely, and keep a little aside for the lean season."
+   }
+  },
+  {
+   "id": "cb-14",
+   "name": "One Vulture",
+   "arcana": "oracle",
+   "suit": "south",
+   "suitName": "South",
+   "rank": 4,
+   "shortLabel": "14",
+   "image": "cards/cb-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._16).jpg",
+   "meaning": {
+    "context": "Xolotl, the dog-headed twin of Quetzalcoatl, follows the sun into the underworld each night. Beside him the sun sinks into the open jaws of the earth. The page’s warning is about gamblers who staked and lost their own freedom.",
+    "keywordsUp": [
+     "loyalty",
+     "night journeys",
+     "guidance"
+    ],
+    "keywordsRev": [
+     "bad bargains",
+     "self-betrayal",
+     "debt"
+    ],
+    "upright": "Even in the dark you have company. Follow the loyal thing, slow and steady, toward morning.",
+    "reversed": "Look closely at what you are trading away. Your time and your freedom belong on the list of costs."
+   }
+  },
+  {
+   "id": "cb-15",
+   "name": "One Water",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "North",
+   "rank": 4,
+   "shortLabel": "15",
+   "image": "cards/cb-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._17).jpg",
+   "meaning": {
+    "context": "Chalchiuhtotolin, the Jade Turkey, is a guise of Tezcatlipoca, the Smoking Mirror. Turkeys were first domesticated in Mexico, and their feathers were prized. Nearby a penitent pierces his ear, giving his own blood to the gods. The page foretells poverty.",
+    "keywordsUp": [
+     "humility",
+     "sincerity",
+     "reflection"
+    ],
+    "keywordsRev": [
+     "scarcity",
+     "vanity",
+     "instability"
+    ],
+    "upright": "Set the fine feathers aside and look in the mirror. Sincerity counts for more than display now.",
+    "reversed": "Ground that shifts like water calls for small, careful steps. Spend less, and ask for help earlier."
+   }
+  },
+  {
+   "id": "cb-16",
+   "name": "One Wind",
+   "arcana": "oracle",
+   "suit": "east",
+   "suitName": "East",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/cb-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._18).jpg",
+   "meaning": {
+    "context": "Chantico, “She in the House,” is the goddess of the hearth fire. One story says she broke a fast with fried fish and was turned into a dog for it. The page’s note is kind: these people will always eat.",
+    "keywordsUp": [
+     "home",
+     "warmth",
+     "provision"
+    ],
+    "keywordsRev": [
+     "temptation",
+     "overheating",
+     "neglect"
+    ],
+    "upright": "Feed the fire at home first. A cooked meal and a warm room are a real kind of wealth.",
+    "reversed": "Hunger makes poor decisions. Pause before you break a promise to yourself, and be gentle if you already did."
+   }
+  },
+  {
+   "id": "cb-17",
+   "name": "One Eagle",
+   "arcana": "oracle",
+   "suit": "west",
+   "suitName": "West",
+   "rank": 5,
+   "shortLabel": "17",
+   "image": "cards/cb-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._19).jpg",
+   "meaning": {
+    "context": "Xochiquetzal, “Flower Quetzal Feather,” is the goddess of love, weaving and fine craft. Around her are a ball court and a patolli board, the cross-shaped game Aztecs bet on heavily. The page says her people will be gamblers.",
+    "keywordsUp": [
+     "love",
+     "artistry",
+     "chance"
+    ],
+    "keywordsRev": [
+     "risk",
+     "flirting with loss",
+     "vanity"
+    ],
+    "upright": "Beauty and luck are both at the table. Make something lovely, and take the small brave chance.",
+    "reversed": "Enjoy the game without staking the house. Know your limit before the beans are thrown."
+   }
+  },
+  {
+   "id": "cb-18",
+   "name": "One Rabbit",
+   "arcana": "oracle",
+   "suit": "south",
+   "suitName": "South",
+   "rank": 5,
+   "shortLabel": "18",
+   "image": "cards/cb-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._20).jpg",
+   "meaning": {
+    "context": "The last of the twenty periods closes with Xiuhtecuhtli, lord of fire, and Itztapaltotec, a god dressed as a giant flint blade, the knife of sacrifice. For all that sharpness, the page’s note is a blessing: these people will grow old and rich.",
+    "keywordsUp": [
+     "completion",
+     "long life",
+     "prosperity"
+    ],
+    "keywordsRev": [
+     "burnout",
+     "impatience",
+     "loose ends"
+    ],
+    "upright": "You have come the whole way around. Light the next fire wiser, with time on your side.",
+    "reversed": "Finish the last small thing before you start the next. A steady fire outlasts a big one."
+   }
+  },
+  {
+   "id": "cb-19",
+   "name": "Oxomoco and Cipactonal",
+   "arcana": "oracle",
+   "suit": "origins",
+   "suitName": "Origins",
+   "rank": 1,
+   "shortLabel": "19",
+   "image": "cards/cb-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._21).jpg",
+   "meaning": {
+    "context": "The first diviners sit together: she casts maize kernels, he offers incense and a bone point. Nahua tradition credits this old couple with working out the 260-day count. Maize is still cast for answers in some Indigenous Mexican communities today.",
+    "keywordsUp": [
+     "wisdom",
+     "partnership",
+     "asking well"
+    ],
+    "keywordsRev": [
+     "overthinking",
+     "poor counsel",
+     "impatience"
+    ],
+    "upright": "Ask an elder, or sit with someone you trust, and look at the pattern together. A good question is half the reading.",
+    "reversed": "Asking again will not change the kernels. Sit with the first answer a while."
+   }
+  },
+  {
+   "id": "cb-20",
+   "name": "Quetzalcoatl and Tezcatlipoca",
+   "arcana": "oracle",
+   "suit": "origins",
+   "suitName": "Origins",
+   "rank": 2,
+   "shortLabel": "20",
+   "image": "cards/cb-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._22).jpg",
+   "meaning": {
+    "context": "Rivals and partners, the Feathered Serpent and the Smoking Mirror made and unmade the world’s ages between them. They dance at the center of a page that counts off the years. Half of a 52-year cycle, the Aztec century, circles this pair.",
+    "keywordsUp": [
+     "balance",
+     "creative tension",
+     "cycles"
+    ],
+    "keywordsRev": [
+     "rivalry",
+     "extremes",
+     "stalemate"
+    ],
+    "upright": "Two opposite forces are building something together. Let them move without forcing one to win.",
+    "reversed": "A rivalry is using up energy that could make something. Look for the step you both know."
+   }
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=157';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=158';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -600,6 +600,30 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 60, height: 107, depth: 17 },
     thumbUrl: '/cards/decks/jeu-de-la-main/back-v1.webp',
     edgeColor: '#6a4a3a',
+    shopId: null,
+  },
+  {
+    id: 'borbonicus',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Codex Borbonicus',
+    shortLabel: 'Borbonicus',
+    subtitle: 'Aztec, 1500s',
+    dimensionsMm: { width: 85, height: 90, depth: 17 },
+    thumbUrl: '/cards/decks/borbonicus/back-v1.webp',
+    edgeColor: '#8f2f27',
+    shopId: null,
+  },
+  {
+    id: 'tsakli',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Tibetan Tsakli Cards',
+    shortLabel: 'Tsakli',
+    subtitle: 'Tibet, 1400s',
+    dimensionsMm: { width: 100, height: 111, depth: 17 },
+    thumbUrl: '/cards/decks/tsakli/back-v1.webp',
+    edgeColor: '#a5442f',
     shopId: null,
   },
   {

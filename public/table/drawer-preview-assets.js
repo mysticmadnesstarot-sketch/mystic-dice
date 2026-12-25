@@ -267,5 +267,13 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/oracle-des-dames/back-v1.webp": "/table/previews/oracle-des-dames/back-v1.eec215763d5ca004.webp",
   "/cards/decks/petit-etteilla/back-v1.webp": "/table/previews/petit-etteilla/back-v1.f57fbf280e50170a.webp",
   "/cards/decks/petit-oracle/back-v1.webp": "/table/previews/petit-oracle/back-v1.7f8e3bba96d51e44.webp",
-  "/cards/decks/petit-sorcier/back-v1.webp": "/table/previews/petit-sorcier/back-v1.8675922a63c9cfe5.webp"
+  "/cards/decks/petit-sorcier/back-v1.webp": "/table/previews/petit-sorcier/back-v1.8675922a63c9cfe5.webp",
+  "/cards/decks/borbonicus/cards/cb-12.webp": "/table/previews/borbonicus/cb-12.f46e4a0e877a7d21.webp",
+  "/cards/decks/borbonicus/cards/cb-19.webp": "/table/previews/borbonicus/cb-19.2d79e50a9e7cdd44.webp",
+  "/cards/decks/borbonicus/cards/cb-01.webp": "/table/previews/borbonicus/cb-01.9c956d09b37529c5.webp",
+  "/cards/decks/tsakli/cards/tk-10.webp": "/table/previews/tsakli/tk-10.55d4eb87c97a45ef.webp",
+  "/cards/decks/tsakli/cards/tk-20.webp": "/table/previews/tsakli/tk-20.f6af92737b0b9248.webp",
+  "/cards/decks/tsakli/cards/tk-01.webp": "/table/previews/tsakli/tk-01.abc521f504cdd6b4.webp",
+  "/cards/decks/borbonicus/back-v1.webp": "/table/previews/borbonicus/back-v1.32ee8f6f17afc825.webp",
+  "/cards/decks/tsakli/back-v1.webp": "/table/previews/tsakli/back-v1.22b915015ae3dfe5.webp"
 };

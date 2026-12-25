@@ -90,6 +90,8 @@ export const BLURBS = {
   'petit-oracle': 'A hand-colored oracle from the 1790s.',
   'petit-etteilla': 'Fortune telling printed right on the cards.',
   'jeu-de-la-main': 'Palmistry and fortune cards in one, 1890.',
+  'borbonicus': 'Meet the god who keeps today.',
+  'tsakli': 'Sit with one image and the quality it holds.',
   'koson-animals': 'Koson’s animals and birds, each with the story Japan tells about it.',
   'hokusai-fuji': 'Hokusai’s views of Mount Fuji, with people working, traveling and resting beneath it.',
   'yoshitoshi-ghosts': 'Yoshitoshi’s last great series: ghosts, fox spirits, demons and the people brave or foolish enough to meet them.',
