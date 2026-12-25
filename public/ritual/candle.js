@@ -33,6 +33,7 @@ export function initTableCandle({ renderer, drawer }) {
   let sheet = null, muted = false, audio = null, timer = 0, press = null;
   if (candle && !KINDS[candle.kind]) candle.kind = 'Release';
   candle = wake(candle);
+  if (!candle) write();
 
   const css = document.createElement('link');
   css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=4', import.meta.url);
