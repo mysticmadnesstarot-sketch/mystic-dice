@@ -1,28 +1,29 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=162';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=166';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=62';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=83';
-import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=62';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=101';
-import { DeckGestureController } from './input/gesture-controller.js?v=92';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=85';
+import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=64';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=103';
+import { DeckGestureController } from './input/gesture-controller.js?v=94';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
-import { initAccount } from '../table/account.js?v=35';
-import { TableDrawerController } from '../table/drawer.js?v=238';
+import { initAccount } from '../table/account.js?v=38';
+import { TableDrawerController } from '../table/drawer.js?v=242';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=45';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=46';
-import { TABLE_TOOLS } from '../table/tools.js?v=202';
-import { addChart, initChartRow } from '../sky/chart-reading.js?v=3';
-import { TableMats } from './render/table-mats.js?v=4';
-import { initShareSpread } from './share-spread.js?v=2';
+import { recordRecent } from '../table/recents.js?v=48';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=49';
+import { TABLE_TOOLS } from '../table/tools.js?v=205';
+import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
+import { TableMats } from './render/table-mats.js?v=5';
+import { initShareSpread } from './share-spread.js?v=3';
+import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initMoonRitual } from '../ritual/moon.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=202';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=205';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2115,8 +2116,10 @@ async function initTarotCards() {
   const MIX_TABLE_KEY = 'mm_mix_table_v1';
   let mixReady = false; // nothing is written until the saved table has been read back
   let mixSaved = '';
+  let mixMissing = false; // a saved deck could not be loaded this time
 
-  function saveMixTable() {
+  // asSaved: take the table as it stands for the saved one, and write nothing until something changes.
+  function saveMixTable(asSaved) {
     if (!MIXED || !mixReady) return;
     const out = [...parked].map(([id, d]) => ({ id, d }));
     if (deckOnTable) out.push({ id: activeDeckId, d: { model, sim } }); // live deck last
@@ -2132,6 +2135,7 @@ async function initTarotCards() {
     });
     if (data === mixSaved) return;
     mixSaved = data;
+    if (asSaved === true) return;
     try { window.localStorage.setItem(MIX_TABLE_KEY, data); } catch (_) {}
   }
 
@@ -2146,7 +2150,8 @@ async function initTarotCards() {
       try {
         tableTools = tableTools.filter((t) => t.id !== saved.id);
         if (!(deckOnTable && activeDeckId === saved.id)) await makeDeckLive(saved.id, saved.home);
-        if (activeDeckId !== saved.id || !model.restore(saved.cards)) continue;
+        if (activeDeckId !== saved.id) { mixMissing = true; continue; }
+        if (!model.restore(saved.cards)) continue;
         sim.setDeckHome(saved.home.x, saved.home.y, true);
         for (const [c, x, y] of saved.at || []) Object.assign(sim.bodies.get(c) || {}, { tableX: x, tableY: y });
         sim.spreadAssignments.clear();
@@ -2156,7 +2161,7 @@ async function initTarotCards() {
           sim.cardSpreadLabels.set(c, sim.activeSpread?.slots[slot]?.label);
         }
         for (let i = 0; i < 180; i++) sim.step(1 / 60); // cards are simply where they were
-      } catch (_) { /* a deck that no longer loads is left off */ }
+      } catch (_) { mixMissing = true; /* a deck that no longer loads is left off */ }
     }
     syncResting();
     syncProps();
@@ -2173,6 +2178,7 @@ async function initTarotCards() {
     if (data && Array.isArray(data.decks) && data.decks.length && !isGuideActive()) await restoreMixTable(data);
     mixReady = true;
     showTableButtons();
+    if (mixMissing) saveMixTable(true); // a deck lost to a bad connection is still there next time
     setInterval(saveMixTable, 1500);
     window.addEventListener('pagehide', saveMixTable);
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveMixTable(); });
@@ -2332,7 +2338,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=15').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=17').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -3973,6 +3979,17 @@ async function initTarotCards() {
     summary: () => (readingLensEl.classList.contains('is-complete') ? mOutEl.textContent.trim() : ''),
   });
 
+  // Private, on this device only (public/journal/)
+  const readingJournal = initJournal({
+    after: readingLensEl,
+    layer: readingBackdrop,
+    question: qIn,
+    collect: collectTableEntriesForReading,
+    hasDeck: (id) => DECK_CATALOG.some((d) => d.id === id),
+    findImage: async (deckId, cardId) => (await loadDeckManifest(deckId)).cards.find((c) => c.id === cardId)?.imageUrl || '',
+    openers: [document.getElementById('btn-journal')],
+  });
+
   function syncReadingSheetControls() {
     const { entries, spread } = collectTableEntriesForReading();
     const isSpread = Boolean(spread && spread.id !== 'free' && spread.slots.length > 0);
@@ -3991,6 +4008,7 @@ async function initTarotCards() {
     }
 
     shareSpread.sync(entries);
+    readingJournal.sync();
     syncReadButton();
   }
 
@@ -4110,6 +4128,7 @@ async function initTarotCards() {
         })
         .filter(Boolean)
         .join('');
+      readingJournal.readingDone(entries, { title: built.title, summary, sections: built.payload.sections, texts: secMap, chart: built.payload.chart, question: built.payload.q });
 
       [meaningSummaryBox, storyBodyEl].forEach((el) => {
         el.classList.remove('fadein');

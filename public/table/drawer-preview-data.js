@@ -773,11 +773,47 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.6536,
     "tiles": false,
     "faces": [
-      "/cards/decks/pairraud/cards/pr-08.webp",
-      "/cards/decks/pairraud/cards/pr-21.webp",
-      "/cards/decks/pairraud/cards/pr-12.webp",
-      "/cards/decks/pairraud/cards/pr-27.webp",
-      "/cards/decks/pairraud/cards/pr-47.webp"
+      "/cards/decks/pairraud/cards/pr-09.webp",
+      "/cards/decks/pairraud/cards/pr-23.webp",
+      "/cards/decks/pairraud/cards/pr-13.webp",
+      "/cards/decks/pairraud/cards/pr-29.webp",
+      "/cards/decks/pairraud/cards/pr-53.webp"
+    ]
+  },
+  "dore-bible": {
+    "label": "Doré’s Bible",
+    "aspect": 0.7962,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/dore-bible/cards/db-01.webp",
+      "/cards/decks/dore-bible/cards/db-18.webp",
+      "/cards/decks/dore-bible/cards/db-28.webp",
+      "/cards/decks/dore-bible/cards/db-60.webp",
+      "/cards/decks/dore-bible/cards/db-68.webp"
+    ]
+  },
+  "leiden-aratea": {
+    "label": "Leiden Aratea",
+    "aspect": 0.8696,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/leiden-aratea/cards/la-12.webp",
+      "/cards/decks/leiden-aratea/cards/la-01.webp",
+      "/cards/decks/leiden-aratea/cards/la-08.webp",
+      "/cards/decks/leiden-aratea/cards/la-20.webp",
+      "/cards/decks/leiden-aratea/cards/la-05.webp"
+    ]
+  },
+  "bamberg-apocalypse": {
+    "label": "Bamberg",
+    "aspect": 0.7874,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/bamberg-apocalypse/cards/ba-25.webp",
+      "/cards/decks/bamberg-apocalypse/cards/ba-07.webp",
+      "/cards/decks/bamberg-apocalypse/cards/ba-27.webp",
+      "/cards/decks/bamberg-apocalypse/cards/ba-42.webp",
+      "/cards/decks/bamberg-apocalypse/cards/ba-37.webp"
     ]
   },
   "koson-animals": {

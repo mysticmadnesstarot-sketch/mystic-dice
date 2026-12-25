@@ -43,6 +43,27 @@
  },
  {
   "id": "pr-03",
+  "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (005 of 112).jpg",
+  "suit": "hearts",
+  "name": "The Birth Fairy",
+  "meaning": {
+   "context": "She wears a crown and leans over the cradle, the good fairy at a birth. French children knew the custom from Charles Perrault, whose Sleeping Beauty of 1697 has seven fairies invited to the christening, each bringing the baby a gift.",
+   "keywordsUp": [
+    "birth",
+    "blessing",
+    "good start"
+   ],
+   "keywordsRev": [
+    "family",
+    "marriage",
+    "shared walk"
+   ],
+   "upright": "Something new arrives with a good sign over it. Welcome it, and name the gift you hope it has.",
+   "reversed": "Happiness is close to home, with a partner or the family you have made. Go for a walk together."
+  }
+ },
+ {
+  "id": "pr-04",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (007 of 112).jpg",
   "suit": "hearts",
   "name": "Joy Among Close Friends",
@@ -63,7 +84,7 @@
   }
  },
  {
-  "id": "pr-04",
+  "id": "pr-05",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (009 of 112).jpg",
   "suit": "hearts",
   "name": "Lucky in Love",
@@ -84,7 +105,7 @@
   }
  },
  {
-  "id": "pr-05",
+  "id": "pr-06",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (011 of 112).jpg",
   "suit": "hearts",
   "name": "A Joyful Gathering",
@@ -105,7 +126,7 @@
   }
  },
  {
-  "id": "pr-06",
+  "id": "pr-07",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (013 of 112).jpg",
   "suit": "hearts",
   "name": "The Gentle Young Woman",
@@ -126,7 +147,7 @@
   }
  },
  {
-  "id": "pr-07",
+  "id": "pr-08",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (015 of 112).jpg",
   "suit": "hearts",
   "name": "Marriage for Love",
@@ -147,7 +168,7 @@
   }
  },
  {
-  "id": "pr-08",
+  "id": "pr-09",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (017 of 112).jpg",
   "suit": "hearts",
   "name": "Love Victorious",
@@ -168,7 +189,7 @@
   }
  },
  {
-  "id": "pr-09",
+  "id": "pr-10",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (019 of 112).jpg",
   "suit": "hearts",
   "name": "Your Own House",
@@ -189,7 +210,7 @@
   }
  },
  {
-  "id": "pr-10",
+  "id": "pr-11",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (021 of 112).jpg",
   "suit": "hearts",
   "name": "The Tender Young Man",
@@ -210,7 +231,7 @@
   }
  },
  {
-  "id": "pr-11",
+  "id": "pr-12",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (023 of 112).jpg",
   "suit": "hearts",
   "name": "The Gentle Woman",
@@ -231,7 +252,7 @@
   }
  },
  {
-  "id": "pr-12",
+  "id": "pr-13",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (025 of 112).jpg",
   "suit": "hearts",
   "name": "The Devoted Friend",
@@ -252,7 +273,7 @@
   }
  },
  {
-  "id": "pr-13",
+  "id": "pr-14",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (029 of 112).jpg",
   "suit": "clubs",
   "name": "Success and Victory",
@@ -273,7 +294,7 @@
   }
  },
  {
-  "id": "pr-14",
+  "id": "pr-15",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (031 of 112).jpg",
   "suit": "clubs",
   "name": "A Wealthy Match",
@@ -294,7 +315,7 @@
   }
  },
  {
-  "id": "pr-15",
+  "id": "pr-16",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (033 of 112).jpg",
   "suit": "clubs",
   "name": "First Success",
@@ -315,7 +336,7 @@
   }
  },
  {
-  "id": "pr-16",
+  "id": "pr-17",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (035 of 112).jpg",
   "suit": "clubs",
   "name": "Comfortably Off",
@@ -336,7 +357,7 @@
   }
  },
  {
-  "id": "pr-17",
+  "id": "pr-18",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (037 of 112).jpg",
   "suit": "clubs",
   "name": "A Lucky Gain",
@@ -357,7 +378,7 @@
   }
  },
  {
-  "id": "pr-18",
+  "id": "pr-19",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (039 of 112).jpg",
   "suit": "clubs",
   "name": "The Feast",
@@ -378,7 +399,28 @@
   }
  },
  {
-  "id": "pr-19",
+  "id": "pr-20",
+  "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (041 of 112).jpg",
+  "suit": "clubs",
+  "name": "The Serious Girl",
+  "meaning": {
+   "context": "The caption calls her young, dark-haired and serious. Below, another girl tries out a pose at her mirror. Coquette comes from coq, the French rooster, for the way he struts across the yard.",
+   "keywordsUp": [
+    "sincerity",
+    "focus",
+    "reserve"
+   ],
+   "keywordsRev": [
+    "flirtation",
+    "mixed signals",
+    "vanity"
+   ],
+   "upright": "Someone thoughtful has more to say than she lets on. Give her time and listen.",
+   "reversed": "Charm is on display, and it may not mean love. Enjoy it, and wait to see what follows."
+  }
+ },
+ {
+  "id": "pr-21",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (043 of 112).jpg",
   "suit": "clubs",
   "name": "Marrying Money",
@@ -399,7 +441,7 @@
   }
  },
  {
-  "id": "pr-20",
+  "id": "pr-22",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (045 of 112).jpg",
   "suit": "clubs",
   "name": "Money Won",
@@ -420,7 +462,7 @@
   }
  },
  {
-  "id": "pr-21",
+  "id": "pr-23",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (047 of 112).jpg",
   "suit": "clubs",
   "name": "The Wheel of Fortune",
@@ -441,7 +483,7 @@
   }
  },
  {
-  "id": "pr-22",
+  "id": "pr-24",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (049 of 112).jpg",
   "suit": "clubs",
   "name": "The Loyal Young Man",
@@ -462,7 +504,7 @@
   }
  },
  {
-  "id": "pr-23",
+  "id": "pr-25",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (051 of 112).jpg",
   "suit": "clubs",
   "name": "The Honest Woman",
@@ -483,7 +525,7 @@
   }
  },
  {
-  "id": "pr-24",
+  "id": "pr-26",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (053 of 112).jpg",
   "suit": "clubs",
   "name": "The Man of Experience",
@@ -504,7 +546,7 @@
   }
  },
  {
-  "id": "pr-25",
+  "id": "pr-27",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (057 of 112).jpg",
   "suit": "diamonds",
   "name": "The Business Letter",
@@ -525,7 +567,7 @@
   }
  },
  {
-  "id": "pr-26",
+  "id": "pr-28",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (059 of 112).jpg",
   "suit": "diamonds",
   "name": "A Deal Agreed",
@@ -546,7 +588,7 @@
   }
  },
  {
-  "id": "pr-27",
+  "id": "pr-29",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (061 of 112).jpg",
   "suit": "diamonds",
   "name": "Hard Going",
@@ -567,7 +609,28 @@
   }
  },
  {
-  "id": "pr-28",
+  "id": "pr-30",
+  "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (063 of 112).jpg",
+  "suit": "diamonds",
+  "name": "A Meeting of Interests",
+  "meaning": {
+   "context": "Two men settle terms across a small table. The success below is a tower topped with a crescent. In 1869 the French-led Suez Canal opened, paid for in part by thousands of ordinary French savers who had bought shares.",
+   "keywordsUp": [
+    "negotiation",
+    "common ground",
+    "terms"
+   ],
+   "keywordsRev": [
+    "success",
+    "completion",
+    "enterprise"
+   ],
+   "upright": "Sit down with the other side. You want more of the same things than you think.",
+   "reversed": "A project is reaching its full height. Stand back and see what you have built."
+  }
+ },
+ {
+  "id": "pr-31",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (065 of 112).jpg",
   "suit": "diamonds",
   "name": "The Helpful Errand",
@@ -588,7 +651,7 @@
   }
  },
  {
-  "id": "pr-29",
+  "id": "pr-32",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (067 of 112).jpg",
   "suit": "diamonds",
   "name": "A Day Out",
@@ -609,7 +672,7 @@
   }
  },
  {
-  "id": "pr-30",
+  "id": "pr-33",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (069 of 112).jpg",
   "suit": "diamonds",
   "name": "The Light-Hearted Girl",
@@ -630,7 +693,7 @@
   }
  },
  {
-  "id": "pr-31",
+  "id": "pr-34",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (071 of 112).jpg",
   "suit": "diamonds",
   "name": "The Open Road",
@@ -651,7 +714,7 @@
   }
  },
  {
-  "id": "pr-32",
+  "id": "pr-35",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (073 of 112).jpg",
   "suit": "diamonds",
   "name": "Packing to Leave",
@@ -672,7 +735,28 @@
   }
  },
  {
-  "id": "pr-33",
+  "id": "pr-36",
+  "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (075 of 112).jpg",
+  "suit": "diamonds",
+  "name": "The House Abroad",
+  "meaning": {
+   "context": "A villa and its fountain wait somewhere else. The ship below is setting out, as ships did from Bordeaux for centuries. Its harbor is called the Port of the Moon, after the crescent the Garonne River makes there.",
+   "keywordsUp": [
+    "new home",
+    "distance",
+    "change of place"
+   ],
+   "keywordsRev": [
+    "voyage",
+    "departure",
+    "horizon"
+   ],
+   "upright": "A place away from home has something for you. Picture yourself there and see how it feels.",
+   "reversed": "A long trip is close. Pack for it, or finish what you need to before you go."
+  }
+ },
+ {
+  "id": "pr-37",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (077 of 112).jpg",
   "suit": "diamonds",
   "name": "The Clever Young Man",
@@ -693,7 +777,7 @@
   }
  },
  {
-  "id": "pr-34",
+  "id": "pr-38",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (079 of 112).jpg",
   "suit": "diamonds",
   "name": "The Gossip",
@@ -714,7 +798,28 @@
   }
  },
  {
-  "id": "pr-35",
+  "id": "pr-39",
+  "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (081 of 112).jpg",
+  "suit": "diamonds",
+  "name": "The Powerful Friend",
+  "meaning": {
+   "context": "The caption promises a strong, good man who will do you favors. French packs give every king a name, and the king of diamonds is César, for Julius Caesar. Here he stands beside a gentleman in a plain dark coat.",
+   "keywordsUp": [
+    "patronage",
+    "help",
+    "influence"
+   ],
+   "keywordsRev": [
+    "country life",
+    "traveler",
+    "plain dealing"
+   ],
+   "upright": "Someone with influence is on your side. Ask clearly for what you need.",
+   "reversed": "Help may come from a traveler, or from someone who lives far from town. Hear them out."
+  }
+ },
+ {
+  "id": "pr-40",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (085 of 112).jpg",
   "suit": "spades",
   "name": "Justice and the Law",
@@ -735,7 +840,7 @@
   }
  },
  {
-  "id": "pr-36",
+  "id": "pr-41",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (087 of 112).jpg",
   "suit": "spades",
   "name": "A Household Quarrel",
@@ -756,7 +861,7 @@
   }
  },
  {
-  "id": "pr-37",
+  "id": "pr-42",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (089 of 112).jpg",
   "suit": "spades",
   "name": "The Obstacle",
@@ -777,7 +882,49 @@
   }
  },
  {
-  "id": "pr-38",
+  "id": "pr-43",
+  "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (091 of 112).jpg",
+  "suit": "spades",
+  "name": "The Sickroom Visit",
+  "meaning": {
+   "context": "A man stands at a bedside, hat off. Judaism, Christianity and Islam all count visiting the sick as a duty, because company is a kind of care. The armed man below warns of ill will.",
+   "keywordsUp": [
+    "care",
+    "sympathy",
+    "hard visit"
+   ],
+   "keywordsRev": [
+    "spite",
+    "plots",
+    "self-defense"
+   ],
+   "upright": "Go and see the person who is having a hard time. You do not need the right words.",
+   "reversed": "Someone may not wish you well. Keep your shield up and your temper down."
+  }
+ },
+ {
+  "id": "pr-44",
+  "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (093 of 112).jpg",
+  "suit": "spades",
+  "name": "The Warning",
+  "meaning": {
+   "context": "A hand with a knife comes out of a cloud. Tarot players knew the image already: in the old Marseille decks, the Ace of Swords is a hand reaching from a cloud with a blade. Here it is a caution.",
+   "keywordsUp": [
+    "caution",
+    "risk",
+    "protection"
+   ],
+   "keywordsRev": [
+    "theft",
+    "trickery",
+    "lost trust"
+   ],
+   "upright": "Slow down and look after what matters: your health, your home, your footing.",
+   "reversed": "Watch your wallet and your trust. If a deal feels wrong, walk away from it."
+  }
+ },
+ {
+  "id": "pr-45",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (095 of 112).jpg",
   "suit": "spades",
   "name": "Trouble at the Gathering",
@@ -798,7 +945,7 @@
   }
  },
  {
-  "id": "pr-39",
+  "id": "pr-46",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (097 of 112).jpg",
   "suit": "spades",
   "name": "The Widow",
@@ -819,7 +966,7 @@
   }
  },
  {
-  "id": "pr-40",
+  "id": "pr-47",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (099 of 112).jpg",
   "suit": "spades",
   "name": "Ruins",
@@ -840,7 +987,7 @@
   }
  },
  {
-  "id": "pr-41",
+  "id": "pr-48",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (101 of 112).jpg",
   "suit": "spades",
   "name": "Mourning",
@@ -861,7 +1008,7 @@
   }
  },
  {
-  "id": "pr-42",
+  "id": "pr-49",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (103 of 112).jpg",
   "suit": "spades",
   "name": "Night and Disappointment",
@@ -882,7 +1029,7 @@
   }
  },
  {
-  "id": "pr-43",
+  "id": "pr-50",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (105 of 112).jpg",
   "suit": "spades",
   "name": "The Troublemaker",
@@ -903,7 +1050,7 @@
   }
  },
  {
-  "id": "pr-44",
+  "id": "pr-51",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (107 of 112).jpg",
   "suit": "spades",
   "name": "The Jealous Woman",
@@ -924,7 +1071,7 @@
   }
  },
  {
-  "id": "pr-45",
+  "id": "pr-52",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (109 of 112).jpg",
   "suit": "spades",
   "name": "The Man of Law",
@@ -945,28 +1092,7 @@
   }
  },
  {
-  "id": "pr-46",
-  "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (111 of 112).jpg",
-  "suit": "asker",
-  "name": "The Gentleman Asking",
-  "meaning": {
-   "context": "The consultant is the client, the man who came to have his cards read. He has no scene and no prophecy. Fortune-tellers read the cards that fell around him, so he is the point from which the story is measured.",
-   "keywordsUp": [
-    "self",
-    "question",
-    "presence"
-   ],
-   "keywordsRev": [
-    "distraction",
-    "distance",
-    "passivity"
-   ],
-   "upright": "This one is about you. Say your question out loud before you look any further.",
-   "reversed": "You may be asking about someone else to avoid asking about yourself. Turn the question round."
-  }
- },
- {
-  "id": "pr-47",
+  "id": "pr-53",
   "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (055 of 112).jpg",
   "suit": "asker",
   "name": "The Lady Asking",
@@ -984,6 +1110,27 @@
    ],
    "upright": "You already know more than you admit. Stand in the middle of the picture and look around.",
    "reversed": "Other people's voices are louder than yours just now. Come back to your own question."
+  }
+ },
+ {
+  "id": "pr-54",
+  "title": "File:Jeu de cartes divinatoire - estampe - btv1b105431929 (111 of 112).jpg",
+  "suit": "asker",
+  "name": "The Gentleman Asking",
+  "meaning": {
+   "context": "The consultant is the client, the man who came to have his cards read. He has no scene and no prophecy. Fortune-tellers read the cards that fell around him, so he is the point from which the story is measured.",
+   "keywordsUp": [
+    "self",
+    "question",
+    "presence"
+   ],
+   "keywordsRev": [
+    "distraction",
+    "distance",
+    "passivity"
+   ],
+   "upright": "This one is about you. Say your question out loud before you look any further.",
+   "reversed": "You may be asking about someone else to avoid asking about yourself. Turn the question round."
   }
  }
 ]

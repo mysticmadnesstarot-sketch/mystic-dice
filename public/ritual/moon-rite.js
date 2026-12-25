@@ -60,7 +60,7 @@ export function initMoonRite({ renderer, candle, drawer, reducedMotion, read, bu
 
   let moon = null, peak = 0, words = '', art = null, version = 0;
   let paper = null, bowl = null, alpha = 0, leaving = false, sheet = null, held = null, burn = null, ash = 0, nudge = 0, puffs = [], hintTimer = 0, wasLit = false;
-  const still = () => reducedMotion(), say = (text, ms = 5200) => { clearTimeout(hintTimer); hint.textContent = text; hint.classList.toggle('is-on', Boolean(text)); if (text) hintTimer = setTimeout(() => { hint.textContent = ''; hint.classList.remove('is-on'); }, ms); };
+  const still = () => reducedMotion(), say = (text, ms = 5200) => { clearTimeout(hintTimer); hint.textContent = text; hint.classList.toggle('is-on', Boolean(text)); if (text) hintTimer = setTimeout(() => { hint.classList.remove('is-on'); hintTimer = setTimeout(() => { hint.textContent = ''; }, 400); }, ms); };
   const flameLit = () => Boolean(candle()?.state?.lit);
   const redraw = () => { art = moon ? { key: `moon-paper:${++version}`, canvas: paperArt(WORDS[moon.name].prompt, words) } : null; label(); };
   const label = () => {
@@ -97,7 +97,9 @@ export function initMoonRite({ renderer, candle, drawer, reducedMotion, read, bu
     const kind = WORDS[moon.name].candle, first = !saved?.paper;
     if (!first) { paper = { ...saved.paper }; bowl = { ...saved.bowl }; }
     else {
-      const at = layout(table, ['candle', 'bowl', 'paper']);
+      // clear of the cloth a spread lies on too, if there is that much room
+      const wide = { ...table, keepClear: table.keepClear.map((k) => ({ ...k, box: { l: k.box.l + 0.4, r: k.box.r + 0.4, b: k.box.b + 0.4, t: k.box.t + 0.4 } })) };
+      const all = ['candle', 'bowl', 'paper'], at = layout(wide, all) || layout(table, all);
       if (!at) return false;
       paper = at.paper; bowl = at.bowl;
       if (!api.state) api.place(at.candle.x, at.candle.y, kind, true);

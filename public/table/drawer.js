@@ -1,10 +1,10 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=202';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=162';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=205';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=166';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=47';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=46';
-import { readRecents } from './recents.js?v=45';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=46';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=50';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=49';
+import { readRecents } from './recents.js?v=48';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=49';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
@@ -22,7 +22,7 @@ import { getDiceBoxCanvases } from './wood.js?v=76';
  * - Tap "Put away" on the active deck tile (or drag resting 3D deck upward into the top zone) -> put away
  */
 // Decks that are not tarot. Everything else that is a deck files under Tarot; boxes and tile piles are Objects.
-const ORACLE_IDS = new Set(['petit-sorcier', 'livre-du-destin', 'lenormand-reutlingen', 'lenormand-dondorf', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'iching', 'urania-mirror', 'blake-job', 'hokusai-fuji', 'koson-animals', 'pairraud', 'lenormand-daveluy', 'prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'jeu-de-la-main', 'petit-etteilla', 'petit-oracle', 'oracle-des-dames', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'petit-sorcier', 'ladies-oracle', 'minchiate', 'etteilla', 'grand-lenormand', 'sibylle-salons', 'falconnier-1896', 'french-bonne-aventure', 'elder-futhark', 'ogham', 'geomancy', 'atalanta-fugiens', 'cellarius-harmonia', 'rackham-tales', 'dulac-tales', 'grandville-flowers', 'temple-flora', 'lambspring', 'beardsley-line', 'mucha-panels', 'hevelius-sky', 'kuniyoshi-heroes', 'hiroshige-provinces', 'yoshitoshi-ghosts', 'redoute-roses', 'audubon-birds', 'merian-insects', 'dore-comedy', 'mantegna-tarocchi', 'caraglio-gods',
+const ORACLE_IDS = new Set(['petit-sorcier', 'livre-du-destin', 'lenormand-reutlingen', 'lenormand-dondorf', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'celestial-tiles', 'game-of-hope-1799', 'hofamterspiel-1455', 'cloisters-1475', 'haeckel-forms', 'splendor-solis', 'iching', 'urania-mirror', 'blake-job', 'hokusai-fuji', 'koson-animals', 'bamberg-apocalypse', 'leiden-aratea', 'dore-bible', 'pairraud', 'lenormand-daveluy', 'prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'jeu-de-la-main', 'petit-etteilla', 'petit-oracle', 'oracle-des-dames', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'petit-sorcier', 'ladies-oracle', 'minchiate', 'etteilla', 'grand-lenormand', 'sibylle-salons', 'falconnier-1896', 'french-bonne-aventure', 'elder-futhark', 'ogham', 'geomancy', 'atalanta-fugiens', 'cellarius-harmonia', 'rackham-tales', 'dulac-tales', 'grandville-flowers', 'temple-flora', 'lambspring', 'beardsley-line', 'mucha-panels', 'hevelius-sky', 'kuniyoshi-heroes', 'hiroshige-provinces', 'yoshitoshi-ghosts', 'redoute-roses', 'audubon-birds', 'merian-insects', 'dore-comedy', 'mantegna-tarocchi', 'caraglio-gods',
   'egyptian-pantheon', 'yoshitoshi-moon', 'aesop-fables', 'bauer-folklore']);
 // Shown under the featured deck to someone with no history yet.
 const STARTER_IDS = ['jtow-pocket', 'rws-1909', 'tarot', 'marseille-dodal'];
@@ -40,10 +40,10 @@ const KINDS = [
 ];
 const themed = (...ids) => { const set = new Set(ids); return (i) => set.has(i.id); };
 const THEMES = [
-  ['Sacred', themed('prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'splendor-solis', 'blake-job', 'lambspring', 'atalanta-fugiens', 'iching', 'ogham', 'geomancy', 'egyptian-pantheon', 'caraglio-gods', 'mantegna-tarocchi', 'dore-comedy')],
-  ['Sky', themed('aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'borbonicus', 'hevelius-sky', 'urania-mirror', 'cellarius-harmonia')],
+  ['Sacred', themed('bamberg-apocalypse', 'leiden-aratea', 'dore-bible', 'prophets-sibyls', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'ravi-varma', 'tsakli', 'borbonicus', 'splendor-solis', 'blake-job', 'lambspring', 'atalanta-fugiens', 'iching', 'ogham', 'geomancy', 'egyptian-pantheon', 'caraglio-gods', 'mantegna-tarocchi', 'dore-comedy')],
+  ['Sky', themed('leiden-aratea', 'aztec-daysigns', 'tres-riches-heures', 'book-of-wonders', 'borbonicus', 'hevelius-sky', 'urania-mirror', 'cellarius-harmonia')],
   ['Nature', themed('haeckel-forms', 'temple-flora', 'redoute-roses', 'audubon-birds', 'merian-insects', 'koson-animals', 'grandville-flowers', 'hokusai-fuji', 'hiroshige-provinces')],
-  ['Art & story', themed('mucha-panels', 'beardsley-line', 'dulac-tales', 'rackham-tales', 'aesop-fables', 'bauer-folklore', 'kuniyoshi-heroes', 'yoshitoshi-ghosts', 'yoshitoshi-moon', 'hofamterspiel-1455', 'cloisters-1475')],
+  ['Art & story', themed('dore-bible', 'mucha-panels', 'beardsley-line', 'dulac-tales', 'rackham-tales', 'aesop-fables', 'bauer-folklore', 'kuniyoshi-heroes', 'yoshitoshi-ghosts', 'yoshitoshi-moon', 'hofamterspiel-1455', 'cloisters-1475')],
   ['Mystic Madness', (i) => MMTC.has(i.id)],
 ];
 // Years for decks whose name and subtitle do not give one.
@@ -73,7 +73,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
     const rows = [];
     let row = [], used = 0;
     for (const item of list) {
-      if (row.length && (Boolean(item.mat) !== Boolean(row[0].mat) || row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
+      if (row.length && (apart(item) !== apart(row[0]) || row.length >= most || used + widthMm(item) > roomMm)) { rows.push(row); row = []; used = 0; }
       row.push(item);
       used += widthMm(item);
     }
@@ -82,7 +82,7 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   };
   const library = category => {
     const list = items.filter(item => categoryOf(item) === category)
-      .sort((a, b) => shelfOrder(a) - shelfOrder(b) // Objects: candles and coins, then dice boxes, then tile piles
+      .sort((a, b) => shelfOrder(a) - shelfOrder(b) // Objects: dice boxes, then candles and coins, then tile piles, then altar mats
         || (SHELVES && category !== 'other' ? oursFirst(a) - oursFirst(b) : 0));
     return list.length ? [page(category, category === 'other' ? fit(list, 5, desktop ? 620 : 480) : fit(list))] : [];
   };
@@ -105,7 +105,9 @@ export function shelfSize({ width, height }) {
   return { width: width * k, height: height * k };
 }
 
-const shelfOrder = item => item.mat ? -1 : item.kind === 'ritual' ? 0 : item.kind === 'dice-box' ? 1 : 2;
+const shelfOrder = item => item.mat ? 3 : item.kind === 'dice-box' ? 0 : item.kind === 'ritual' ? 1 : 2;
+// Dice boxes and altar mats each keep rows of their own.
+const apart = item => item.mat ? 'mat' : item.kind === 'dice-box' ? 'box' : '';
 function ritualSize({ width, height }, most) {
   const k = Math.min(1, most / height);
   return { width: width * k, height: height * k };
@@ -203,9 +205,10 @@ export class TableDrawerController {
 
   _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'today') ?? 0); }
 
+  // The first rows only: touching any other deck starts loading its faces before the tap is done.
   _warmCurrentPage() {
     const page = this.pages?.[this.pageIndex] || [];
-    const ids = [page.featured, ...page.flat().slice(0, 40)].filter(Boolean)
+    const ids = [page.featured, ...page.flat().slice(0, 12)].filter(Boolean)
       .filter(item => !this.onTable.has(item.id)).map(item => item.id);
     this.facePreview.warm?.(ids);
   }
@@ -386,7 +389,7 @@ export class TableDrawerController {
           ${rows.category === 'cards' && yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? `<div class="drawer-item-year">${yearOf(item)}</div>` : ''}
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
         const tool = tile.querySelector('.cubby-tool');
-        tool.appendChild(this._toolFace(item, w, h));
+        tool.appendChild(this._toolFace(item, w, h, rows.category !== 'today'));
         this._bindItemInteractions(tile, item);
         return tile;
       };
@@ -828,9 +831,10 @@ export class TableDrawerController {
   }
 
   /** The face you see in the cubby: deck back, or the box lid art. */
-  _toolFace(item, w, h) {
+  _toolFace(item, w, h, lazy = false) {
     if (item.kind === 'deck' || item.kind === 'ritual') {
       const img = document.createElement('img');
+      if (lazy) img.loading = 'lazy'; // decks on the other pages load when they come into view
       img.src = PREVIEW_ASSETS[item.thumbUrl] || item.thumbUrl;
       // A dropped request on a weak signal would leave the cubby blank; ask once or twice more.
       let tries = 0;

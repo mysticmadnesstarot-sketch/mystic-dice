@@ -4,7 +4,7 @@
 // It gives way to everything else on the cloth and is painted under the cards. Nothing leaves the device.
 import { nearMoon, moonFor, previewTime, exactLine, previewHost, WORDS, ourRitual, HOUSES, pickSpot, isClear } from './moon-days.js?v=1';
 import { initMoonRite } from './moon-rite.js?v=1';
-import { loadNatal, chartFor, houseOf } from '../sky/natal.js?v=3';
+import { loadNatal, chartFor, houseOf } from '../sky/natal.js?v=5';
 import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from '../sky/look-up.js?v=1';
 
 const KEY = 'mm_moon_v1'; // { id, away, done, paper, bowl }: what was put away, and where things lie. Never any words.

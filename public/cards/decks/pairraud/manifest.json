@@ -2,10 +2,10 @@
  "schemaVersion": 1,
  "id": "pairraud",
  "name": "The Bordeaux Fortune Cards",
- "subtitle": "Bordeaux · 1890s · 47 cards · 47 cards",
+ "subtitle": "Bordeaux · 1890s · 54 cards · 54 cards",
  "creator": "Published by Pairraud, Bordeaux",
  "description": "A French fortune pack with one prediction at the top and another when you turn the card over.",
- "cardCount": 47,
+ "cardCount": 54,
  "dimensionsMm": {
   "width": 57,
   "height": 87,
@@ -83,13 +83,40 @@
   },
   {
    "id": "pr-03",
-   "name": "Joy Among Close Friends",
+   "name": "The Birth Fairy",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
    "rank": 3,
    "shortLabel": "3",
    "image": "cards/pr-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(005_of_112).jpg",
+   "meaning": {
+    "context": "She wears a crown and leans over the cradle, the good fairy at a birth. French children knew the custom from Charles Perrault, whose Sleeping Beauty of 1697 has seven fairies invited to the christening, each bringing the baby a gift.",
+    "keywordsUp": [
+     "birth",
+     "blessing",
+     "good start"
+    ],
+    "keywordsRev": [
+     "family",
+     "marriage",
+     "shared walk"
+    ],
+    "upright": "Something new arrives with a good sign over it. Welcome it, and name the gift you hope it has.",
+    "reversed": "Happiness is close to home, with a partner or the family you have made. Go for a walk together."
+   }
+  },
+  {
+   "id": "pr-04",
+   "name": "Joy Among Close Friends",
+   "arcana": "oracle",
+   "suit": "hearts",
+   "suitName": "Hearts",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/pr-04.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(007_of_112).jpg",
    "meaning": {
@@ -109,14 +136,14 @@
    }
   },
   {
-   "id": "pr-04",
+   "id": "pr-05",
    "name": "Lucky in Love",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
-   "rank": 4,
-   "shortLabel": "4",
-   "image": "cards/pr-04.webp",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/pr-05.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(009_of_112).jpg",
    "meaning": {
@@ -136,14 +163,14 @@
    }
   },
   {
-   "id": "pr-05",
+   "id": "pr-06",
    "name": "A Joyful Gathering",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
-   "rank": 5,
-   "shortLabel": "5",
-   "image": "cards/pr-05.webp",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/pr-06.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(011_of_112).jpg",
    "meaning": {
@@ -163,14 +190,14 @@
    }
   },
   {
-   "id": "pr-06",
+   "id": "pr-07",
    "name": "The Gentle Young Woman",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
-   "rank": 6,
-   "shortLabel": "6",
-   "image": "cards/pr-06.webp",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/pr-07.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(013_of_112).jpg",
    "meaning": {
@@ -190,14 +217,14 @@
    }
   },
   {
-   "id": "pr-07",
+   "id": "pr-08",
    "name": "Marriage for Love",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
-   "rank": 7,
-   "shortLabel": "7",
-   "image": "cards/pr-07.webp",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/pr-08.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(015_of_112).jpg",
    "meaning": {
@@ -217,14 +244,14 @@
    }
   },
   {
-   "id": "pr-08",
+   "id": "pr-09",
    "name": "Love Victorious",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
-   "rank": 8,
-   "shortLabel": "8",
-   "image": "cards/pr-08.webp",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/pr-09.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(017_of_112).jpg",
    "meaning": {
@@ -244,14 +271,14 @@
    }
   },
   {
-   "id": "pr-09",
+   "id": "pr-10",
    "name": "Your Own House",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
-   "rank": 9,
-   "shortLabel": "9",
-   "image": "cards/pr-09.webp",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/pr-10.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(019_of_112).jpg",
    "meaning": {
@@ -271,14 +298,14 @@
    }
   },
   {
-   "id": "pr-10",
+   "id": "pr-11",
    "name": "The Tender Young Man",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
-   "rank": 10,
-   "shortLabel": "10",
-   "image": "cards/pr-10.webp",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/pr-11.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(021_of_112).jpg",
    "meaning": {
@@ -298,14 +325,14 @@
    }
   },
   {
-   "id": "pr-11",
+   "id": "pr-12",
    "name": "The Gentle Woman",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
-   "rank": 11,
-   "shortLabel": "11",
-   "image": "cards/pr-11.webp",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/pr-12.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(023_of_112).jpg",
    "meaning": {
@@ -325,14 +352,14 @@
    }
   },
   {
-   "id": "pr-12",
+   "id": "pr-13",
    "name": "The Devoted Friend",
    "arcana": "oracle",
    "suit": "hearts",
    "suitName": "Hearts",
-   "rank": 12,
-   "shortLabel": "12",
-   "image": "cards/pr-12.webp",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/pr-13.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(025_of_112).jpg",
    "meaning": {
@@ -352,14 +379,14 @@
    }
   },
   {
-   "id": "pr-13",
+   "id": "pr-14",
    "name": "Success and Victory",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
    "rank": 1,
-   "shortLabel": "13",
-   "image": "cards/pr-13.webp",
+   "shortLabel": "14",
+   "image": "cards/pr-14.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(029_of_112).jpg",
    "meaning": {
@@ -379,14 +406,14 @@
    }
   },
   {
-   "id": "pr-14",
+   "id": "pr-15",
    "name": "A Wealthy Match",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
    "rank": 2,
-   "shortLabel": "14",
-   "image": "cards/pr-14.webp",
+   "shortLabel": "15",
+   "image": "cards/pr-15.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(031_of_112).jpg",
    "meaning": {
@@ -406,14 +433,14 @@
    }
   },
   {
-   "id": "pr-15",
+   "id": "pr-16",
    "name": "First Success",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
    "rank": 3,
-   "shortLabel": "15",
-   "image": "cards/pr-15.webp",
+   "shortLabel": "16",
+   "image": "cards/pr-16.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(033_of_112).jpg",
    "meaning": {
@@ -433,14 +460,14 @@
    }
   },
   {
-   "id": "pr-16",
+   "id": "pr-17",
    "name": "Comfortably Off",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
    "rank": 4,
-   "shortLabel": "16",
-   "image": "cards/pr-16.webp",
+   "shortLabel": "17",
+   "image": "cards/pr-17.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(035_of_112).jpg",
    "meaning": {
@@ -460,14 +487,14 @@
    }
   },
   {
-   "id": "pr-17",
+   "id": "pr-18",
    "name": "A Lucky Gain",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
    "rank": 5,
-   "shortLabel": "17",
-   "image": "cards/pr-17.webp",
+   "shortLabel": "18",
+   "image": "cards/pr-18.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(037_of_112).jpg",
    "meaning": {
@@ -487,14 +514,14 @@
    }
   },
   {
-   "id": "pr-18",
+   "id": "pr-19",
    "name": "The Feast",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
    "rank": 6,
-   "shortLabel": "18",
-   "image": "cards/pr-18.webp",
+   "shortLabel": "19",
+   "image": "cards/pr-19.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(039_of_112).jpg",
    "meaning": {
@@ -514,14 +541,41 @@
    }
   },
   {
-   "id": "pr-19",
-   "name": "Marrying Money",
+   "id": "pr-20",
+   "name": "The Serious Girl",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
    "rank": 7,
-   "shortLabel": "19",
-   "image": "cards/pr-19.webp",
+   "shortLabel": "20",
+   "image": "cards/pr-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(041_of_112).jpg",
+   "meaning": {
+    "context": "The caption calls her young, dark-haired and serious. Below, another girl tries out a pose at her mirror. Coquette comes from coq, the French rooster, for the way he struts across the yard.",
+    "keywordsUp": [
+     "sincerity",
+     "focus",
+     "reserve"
+    ],
+    "keywordsRev": [
+     "flirtation",
+     "mixed signals",
+     "vanity"
+    ],
+    "upright": "Someone thoughtful has more to say than she lets on. Give her time and listen.",
+    "reversed": "Charm is on display, and it may not mean love. Enjoy it, and wait to see what follows."
+   }
+  },
+  {
+   "id": "pr-21",
+   "name": "Marrying Money",
+   "arcana": "oracle",
+   "suit": "clubs",
+   "suitName": "Clubs",
+   "rank": 8,
+   "shortLabel": "21",
+   "image": "cards/pr-21.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(043_of_112).jpg",
    "meaning": {
@@ -541,14 +595,14 @@
    }
   },
   {
-   "id": "pr-20",
+   "id": "pr-22",
    "name": "Money Won",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
-   "rank": 8,
-   "shortLabel": "20",
-   "image": "cards/pr-20.webp",
+   "rank": 9,
+   "shortLabel": "22",
+   "image": "cards/pr-22.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(045_of_112).jpg",
    "meaning": {
@@ -568,14 +622,14 @@
    }
   },
   {
-   "id": "pr-21",
+   "id": "pr-23",
    "name": "The Wheel of Fortune",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
-   "rank": 9,
-   "shortLabel": "21",
-   "image": "cards/pr-21.webp",
+   "rank": 10,
+   "shortLabel": "23",
+   "image": "cards/pr-23.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(047_of_112).jpg",
    "meaning": {
@@ -595,14 +649,14 @@
    }
   },
   {
-   "id": "pr-22",
+   "id": "pr-24",
    "name": "The Loyal Young Man",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
-   "rank": 10,
-   "shortLabel": "22",
-   "image": "cards/pr-22.webp",
+   "rank": 11,
+   "shortLabel": "24",
+   "image": "cards/pr-24.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(049_of_112).jpg",
    "meaning": {
@@ -622,14 +676,14 @@
    }
   },
   {
-   "id": "pr-23",
+   "id": "pr-25",
    "name": "The Honest Woman",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
-   "rank": 11,
-   "shortLabel": "23",
-   "image": "cards/pr-23.webp",
+   "rank": 12,
+   "shortLabel": "25",
+   "image": "cards/pr-25.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(051_of_112).jpg",
    "meaning": {
@@ -649,14 +703,14 @@
    }
   },
   {
-   "id": "pr-24",
+   "id": "pr-26",
    "name": "The Man of Experience",
    "arcana": "oracle",
    "suit": "clubs",
    "suitName": "Clubs",
-   "rank": 12,
-   "shortLabel": "24",
-   "image": "cards/pr-24.webp",
+   "rank": 13,
+   "shortLabel": "26",
+   "image": "cards/pr-26.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(053_of_112).jpg",
    "meaning": {
@@ -676,14 +730,14 @@
    }
   },
   {
-   "id": "pr-25",
+   "id": "pr-27",
    "name": "The Business Letter",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
    "rank": 1,
-   "shortLabel": "25",
-   "image": "cards/pr-25.webp",
+   "shortLabel": "27",
+   "image": "cards/pr-27.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(057_of_112).jpg",
    "meaning": {
@@ -703,14 +757,14 @@
    }
   },
   {
-   "id": "pr-26",
+   "id": "pr-28",
    "name": "A Deal Agreed",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
    "rank": 2,
-   "shortLabel": "26",
-   "image": "cards/pr-26.webp",
+   "shortLabel": "28",
+   "image": "cards/pr-28.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(059_of_112).jpg",
    "meaning": {
@@ -730,14 +784,14 @@
    }
   },
   {
-   "id": "pr-27",
+   "id": "pr-29",
    "name": "Hard Going",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
    "rank": 3,
-   "shortLabel": "27",
-   "image": "cards/pr-27.webp",
+   "shortLabel": "29",
+   "image": "cards/pr-29.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(061_of_112).jpg",
    "meaning": {
@@ -757,14 +811,41 @@
    }
   },
   {
-   "id": "pr-28",
-   "name": "The Helpful Errand",
+   "id": "pr-30",
+   "name": "A Meeting of Interests",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
    "rank": 4,
-   "shortLabel": "28",
-   "image": "cards/pr-28.webp",
+   "shortLabel": "30",
+   "image": "cards/pr-30.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(063_of_112).jpg",
+   "meaning": {
+    "context": "Two men settle terms across a small table. The success below is a tower topped with a crescent. In 1869 the French-led Suez Canal opened, paid for in part by thousands of ordinary French savers who had bought shares.",
+    "keywordsUp": [
+     "negotiation",
+     "common ground",
+     "terms"
+    ],
+    "keywordsRev": [
+     "success",
+     "completion",
+     "enterprise"
+    ],
+    "upright": "Sit down with the other side. You want more of the same things than you think.",
+    "reversed": "A project is reaching its full height. Stand back and see what you have built."
+   }
+  },
+  {
+   "id": "pr-31",
+   "name": "The Helpful Errand",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 5,
+   "shortLabel": "31",
+   "image": "cards/pr-31.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(065_of_112).jpg",
    "meaning": {
@@ -784,14 +865,14 @@
    }
   },
   {
-   "id": "pr-29",
+   "id": "pr-32",
    "name": "A Day Out",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
-   "rank": 5,
-   "shortLabel": "29",
-   "image": "cards/pr-29.webp",
+   "rank": 6,
+   "shortLabel": "32",
+   "image": "cards/pr-32.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(067_of_112).jpg",
    "meaning": {
@@ -811,14 +892,14 @@
    }
   },
   {
-   "id": "pr-30",
+   "id": "pr-33",
    "name": "The Light-Hearted Girl",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
-   "rank": 6,
-   "shortLabel": "30",
-   "image": "cards/pr-30.webp",
+   "rank": 7,
+   "shortLabel": "33",
+   "image": "cards/pr-33.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(069_of_112).jpg",
    "meaning": {
@@ -838,14 +919,14 @@
    }
   },
   {
-   "id": "pr-31",
+   "id": "pr-34",
    "name": "The Open Road",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
-   "rank": 7,
-   "shortLabel": "31",
-   "image": "cards/pr-31.webp",
+   "rank": 8,
+   "shortLabel": "34",
+   "image": "cards/pr-34.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(071_of_112).jpg",
    "meaning": {
@@ -865,14 +946,14 @@
    }
   },
   {
-   "id": "pr-32",
+   "id": "pr-35",
    "name": "Packing to Leave",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
-   "rank": 8,
-   "shortLabel": "32",
-   "image": "cards/pr-32.webp",
+   "rank": 9,
+   "shortLabel": "35",
+   "image": "cards/pr-35.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(073_of_112).jpg",
    "meaning": {
@@ -892,14 +973,41 @@
    }
   },
   {
-   "id": "pr-33",
+   "id": "pr-36",
+   "name": "The House Abroad",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 10,
+   "shortLabel": "36",
+   "image": "cards/pr-36.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(075_of_112).jpg",
+   "meaning": {
+    "context": "A villa and its fountain wait somewhere else. The ship below is setting out, as ships did from Bordeaux for centuries. Its harbor is called the Port of the Moon, after the crescent the Garonne River makes there.",
+    "keywordsUp": [
+     "new home",
+     "distance",
+     "change of place"
+    ],
+    "keywordsRev": [
+     "voyage",
+     "departure",
+     "horizon"
+    ],
+    "upright": "A place away from home has something for you. Picture yourself there and see how it feels.",
+    "reversed": "A long trip is close. Pack for it, or finish what you need to before you go."
+   }
+  },
+  {
+   "id": "pr-37",
    "name": "The Clever Young Man",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
-   "rank": 9,
-   "shortLabel": "33",
-   "image": "cards/pr-33.webp",
+   "rank": 11,
+   "shortLabel": "37",
+   "image": "cards/pr-37.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(077_of_112).jpg",
    "meaning": {
@@ -919,14 +1027,14 @@
    }
   },
   {
-   "id": "pr-34",
+   "id": "pr-38",
    "name": "The Gossip",
    "arcana": "oracle",
    "suit": "diamonds",
    "suitName": "Diamonds",
-   "rank": 10,
-   "shortLabel": "34",
-   "image": "cards/pr-34.webp",
+   "rank": 12,
+   "shortLabel": "38",
+   "image": "cards/pr-38.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(079_of_112).jpg",
    "meaning": {
@@ -946,14 +1054,41 @@
    }
   },
   {
-   "id": "pr-35",
+   "id": "pr-39",
+   "name": "The Powerful Friend",
+   "arcana": "oracle",
+   "suit": "diamonds",
+   "suitName": "Diamonds",
+   "rank": 13,
+   "shortLabel": "39",
+   "image": "cards/pr-39.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(081_of_112).jpg",
+   "meaning": {
+    "context": "The caption promises a strong, good man who will do you favors. French packs give every king a name, and the king of diamonds is César, for Julius Caesar. Here he stands beside a gentleman in a plain dark coat.",
+    "keywordsUp": [
+     "patronage",
+     "help",
+     "influence"
+    ],
+    "keywordsRev": [
+     "country life",
+     "traveler",
+     "plain dealing"
+    ],
+    "upright": "Someone with influence is on your side. Ask clearly for what you need.",
+    "reversed": "Help may come from a traveler, or from someone who lives far from town. Hear them out."
+   }
+  },
+  {
+   "id": "pr-40",
    "name": "Justice and the Law",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
    "rank": 1,
-   "shortLabel": "35",
-   "image": "cards/pr-35.webp",
+   "shortLabel": "40",
+   "image": "cards/pr-40.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(085_of_112).jpg",
    "meaning": {
@@ -973,14 +1108,14 @@
    }
   },
   {
-   "id": "pr-36",
+   "id": "pr-41",
    "name": "A Household Quarrel",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
    "rank": 2,
-   "shortLabel": "36",
-   "image": "cards/pr-36.webp",
+   "shortLabel": "41",
+   "image": "cards/pr-41.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(087_of_112).jpg",
    "meaning": {
@@ -1000,14 +1135,14 @@
    }
   },
   {
-   "id": "pr-37",
+   "id": "pr-42",
    "name": "The Obstacle",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
    "rank": 3,
-   "shortLabel": "37",
-   "image": "cards/pr-37.webp",
+   "shortLabel": "42",
+   "image": "cards/pr-42.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(089_of_112).jpg",
    "meaning": {
@@ -1027,14 +1162,68 @@
    }
   },
   {
-   "id": "pr-38",
-   "name": "Trouble at the Gathering",
+   "id": "pr-43",
+   "name": "The Sickroom Visit",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
    "rank": 4,
-   "shortLabel": "38",
-   "image": "cards/pr-38.webp",
+   "shortLabel": "43",
+   "image": "cards/pr-43.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(091_of_112).jpg",
+   "meaning": {
+    "context": "A man stands at a bedside, hat off. Judaism, Christianity and Islam all count visiting the sick as a duty, because company is a kind of care. The armed man below warns of ill will.",
+    "keywordsUp": [
+     "care",
+     "sympathy",
+     "hard visit"
+    ],
+    "keywordsRev": [
+     "spite",
+     "plots",
+     "self-defense"
+    ],
+    "upright": "Go and see the person who is having a hard time. You do not need the right words.",
+    "reversed": "Someone may not wish you well. Keep your shield up and your temper down."
+   }
+  },
+  {
+   "id": "pr-44",
+   "name": "The Warning",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 5,
+   "shortLabel": "44",
+   "image": "cards/pr-44.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(093_of_112).jpg",
+   "meaning": {
+    "context": "A hand with a knife comes out of a cloud. Tarot players knew the image already: in the old Marseille decks, the Ace of Swords is a hand reaching from a cloud with a blade. Here it is a caution.",
+    "keywordsUp": [
+     "caution",
+     "risk",
+     "protection"
+    ],
+    "keywordsRev": [
+     "theft",
+     "trickery",
+     "lost trust"
+    ],
+    "upright": "Slow down and look after what matters: your health, your home, your footing.",
+    "reversed": "Watch your wallet and your trust. If a deal feels wrong, walk away from it."
+   }
+  },
+  {
+   "id": "pr-45",
+   "name": "Trouble at the Gathering",
+   "arcana": "oracle",
+   "suit": "spades",
+   "suitName": "Spades",
+   "rank": 6,
+   "shortLabel": "45",
+   "image": "cards/pr-45.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(095_of_112).jpg",
    "meaning": {
@@ -1054,14 +1243,14 @@
    }
   },
   {
-   "id": "pr-39",
+   "id": "pr-46",
    "name": "The Widow",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
-   "rank": 5,
-   "shortLabel": "39",
-   "image": "cards/pr-39.webp",
+   "rank": 7,
+   "shortLabel": "46",
+   "image": "cards/pr-46.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(097_of_112).jpg",
    "meaning": {
@@ -1081,14 +1270,14 @@
    }
   },
   {
-   "id": "pr-40",
+   "id": "pr-47",
    "name": "Ruins",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
-   "rank": 6,
-   "shortLabel": "40",
-   "image": "cards/pr-40.webp",
+   "rank": 8,
+   "shortLabel": "47",
+   "image": "cards/pr-47.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(099_of_112).jpg",
    "meaning": {
@@ -1108,14 +1297,14 @@
    }
   },
   {
-   "id": "pr-41",
+   "id": "pr-48",
    "name": "Mourning",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
-   "rank": 7,
-   "shortLabel": "41",
-   "image": "cards/pr-41.webp",
+   "rank": 9,
+   "shortLabel": "48",
+   "image": "cards/pr-48.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(101_of_112).jpg",
    "meaning": {
@@ -1135,14 +1324,14 @@
    }
   },
   {
-   "id": "pr-42",
+   "id": "pr-49",
    "name": "Night and Disappointment",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
-   "rank": 8,
-   "shortLabel": "42",
-   "image": "cards/pr-42.webp",
+   "rank": 10,
+   "shortLabel": "49",
+   "image": "cards/pr-49.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(103_of_112).jpg",
    "meaning": {
@@ -1162,14 +1351,14 @@
    }
   },
   {
-   "id": "pr-43",
+   "id": "pr-50",
    "name": "The Troublemaker",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
-   "rank": 9,
-   "shortLabel": "43",
-   "image": "cards/pr-43.webp",
+   "rank": 11,
+   "shortLabel": "50",
+   "image": "cards/pr-50.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(105_of_112).jpg",
    "meaning": {
@@ -1189,14 +1378,14 @@
    }
   },
   {
-   "id": "pr-44",
+   "id": "pr-51",
    "name": "The Jealous Woman",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
-   "rank": 10,
-   "shortLabel": "44",
-   "image": "cards/pr-44.webp",
+   "rank": 12,
+   "shortLabel": "51",
+   "image": "cards/pr-51.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(107_of_112).jpg",
    "meaning": {
@@ -1216,14 +1405,14 @@
    }
   },
   {
-   "id": "pr-45",
+   "id": "pr-52",
    "name": "The Man of Law",
    "arcana": "oracle",
    "suit": "spades",
    "suitName": "Spades",
-   "rank": 11,
-   "shortLabel": "45",
-   "image": "cards/pr-45.webp",
+   "rank": 13,
+   "shortLabel": "52",
+   "image": "cards/pr-52.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(109_of_112).jpg",
    "meaning": {
@@ -1243,41 +1432,14 @@
    }
   },
   {
-   "id": "pr-46",
-   "name": "The Gentleman Asking",
-   "arcana": "oracle",
-   "suit": "asker",
-   "suitName": "The One Asking",
-   "rank": 1,
-   "shortLabel": "46",
-   "image": "cards/pr-46.webp",
-   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(111_of_112).jpg",
-   "meaning": {
-    "context": "The consultant is the client, the man who came to have his cards read. He has no scene and no prophecy. Fortune-tellers read the cards that fell around him, so he is the point from which the story is measured.",
-    "keywordsUp": [
-     "self",
-     "question",
-     "presence"
-    ],
-    "keywordsRev": [
-     "distraction",
-     "distance",
-     "passivity"
-    ],
-    "upright": "This one is about you. Say your question out loud before you look any further.",
-    "reversed": "You may be asking about someone else to avoid asking about yourself. Turn the question round."
-   }
-  },
-  {
-   "id": "pr-47",
+   "id": "pr-53",
    "name": "The Lady Asking",
    "arcana": "oracle",
    "suit": "asker",
    "suitName": "The One Asking",
-   "rank": 2,
-   "shortLabel": "47",
-   "image": "cards/pr-47.webp",
+   "rank": 1,
+   "shortLabel": "53",
+   "image": "cards/pr-53.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(055_of_112).jpg",
    "meaning": {
@@ -1294,6 +1456,33 @@
     ],
     "upright": "You already know more than you admit. Stand in the middle of the picture and look around.",
     "reversed": "Other people's voices are louder than yours just now. Come back to your own question."
+   }
+  },
+  {
+   "id": "pr-54",
+   "name": "The Gentleman Asking",
+   "arcana": "oracle",
+   "suit": "asker",
+   "suitName": "The One Asking",
+   "rank": 2,
+   "shortLabel": "54",
+   "image": "cards/pr-54.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_divinatoire_-_estampe_-_btv1b105431929_(111_of_112).jpg",
+   "meaning": {
+    "context": "The consultant is the client, the man who came to have his cards read. He has no scene and no prophecy. Fortune-tellers read the cards that fell around him, so he is the point from which the story is measured.",
+    "keywordsUp": [
+     "self",
+     "question",
+     "presence"
+    ],
+    "keywordsRev": [
+     "distraction",
+     "distance",
+     "passivity"
+    ],
+    "upright": "This one is about you. Say your question out loud before you look any further.",
+    "reversed": "You may be asking about someone else to avoid asking about yourself. Turn the question round."
    }
   }
  ]

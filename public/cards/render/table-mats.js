@@ -1,6 +1,6 @@
 // The working area: an altar mat lying turned as a diamond, and the active spread's own mat squared on top of it.
 // Both lie flat on the cloth and everything else is drawn over them.
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=83';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=85';
 
 export const MAT_SIDE = 6.1; // 12 inches at the table's scale
 const CENTER = { x: 0, y: 0.1 };
@@ -74,8 +74,15 @@ export class TableMats {
 
   setAltar(id, animate = true) {
     if (id === this.altar) return;
-    this.leaving = this.altar; this.altar = id; this.since = animate ? performance.now() : 0; this.spread = null;
+    if (this.leaving && this.leaving !== id) this._drop('altar:' + this.leaving);
+    this.leaving = this.altar; this.altar = id; this.since = animate ? performance.now() : 0; this._dropSpread();
   }
+
+  _drop(key) {
+    const e = this.tex.get(key);
+    if (e) { this.r.gl.deleteTexture(e.tex); e.gone = true; this.tex.delete(key); }
+  }
+  _dropSpread() { if (this.spread) this._drop(this.spread.key); this.spread = null; }
 
   _texture(key, make) {
     let e = this.tex.get(key);
@@ -84,6 +91,7 @@ export class TableMats {
     e = { tex: gl.createTexture(), ready: false, at: 0 };
     this.tex.set(key, e);
     const load = (source) => {
+      if (e.gone) return; // swapped again before it arrived
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, e.tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
       const pot = (n) => (n & (n - 1)) === 0, size = source.naturalWidth || source.width, tall = source.naturalHeight || source.height;
@@ -97,7 +105,12 @@ export class TableMats {
   }
 
   _altarTexture(id) {
-    return this._texture('altar:' + id, (load) => { const img = new Image(); img.onload = () => load(img); img.src = `/table/mats/${id}.webp`; });
+    return this._texture('altar:' + id, (load) => { const img = new Image(); img.onload = () => load(img);
+      // A dropped request would leave the table bare until a reload; ask again a few times.
+      let tries = 0;
+      img.onerror = () => { if (tries++ < 3) setTimeout(() => { img.src = `/table/mats/${id}.webp?retry=${tries}`; }, 1500 * tries); };
+      img.src = `/table/mats/${id}.webp`;
+    });
   }
 
   _quad(tex, x, y, w, h, rot, alpha, light = 1) {
@@ -117,9 +130,10 @@ export class TableMats {
     const r = this.r, gl = r.gl, now = performance.now(), still = r.sim?.reducedMotion;
     if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length && !this.loose.length && !this.slots.size)) return;
     const k = still ? 1 : ease((now - this.since) / 380);
-    if (k >= 1) this.leaving = null;
     const list = [];
     const next = this.altar && this._altarTexture(this.altar);
+    // The old mat stays until the new one has arrived, then its texture is let go.
+    if (this.leaving && k >= 1 && (!next || next.ready)) { if (this.leaving !== this.altar) this._drop('altar:' + this.leaving); this.leaving = null; }
     if (this.leaving) { const old = this._altarTexture(this.leaving); if (old.ready) list.push([old.tex, CENTER.x, CENTER.y, MAT_SIDE, MAT_SIDE, -Math.PI / 4, next && !next.ready ? 1 : 1 - k]); }
     if (next?.ready) { const s = MAT_SIDE * (0.94 + 0.06 * k); list.push([next.tex, CENTER.x, CENTER.y, s, s, -Math.PI / 4, Math.min(k, still ? 1 : ease((now - next.at) / 380))]); }
     if (slots?.length) {
@@ -127,13 +141,13 @@ export class TableMats {
       const key = `spread:${this.altar || 'none'}:${w.toFixed(2)}x${h.toFixed(2)}:${slots.map((s) => [s.x, s.y, s.rot || 0, s.label].join()).join('|')}`;
       if (this.spread?.key !== key) {
         const fresh = this.spread?.slots !== slots.length;
-        if (this.spread) { const old = this.tex.get(this.spread.key); if (old) gl.deleteTexture(old.tex); this.tex.delete(this.spread.key); }
+        this._dropSpread();
         this.spread = { key, slots: slots.length, box: spreadMatBox(slots, w, h), at: fresh ? now : 0 };
       }
       const { box, at } = this.spread, e = this._texture(key, (load) => load(paintSpreadMat(slots, box, PAIRS[this.altar || 'none'] || PAIRS.none, w, h)));
       const open = still ? 1 : ease((now - at) / 420); // it unrolls from the top edge
       list.push([e.tex, box.x, box.y + box.h * (1 - open) / 2, box.w, box.h * open, 0, 1, true]);
-    } else this.spread = null;
+    } else this._dropSpread();
     if (!list.length && !this.loose.length && !this.slots.size) return;
     gl.disable(gl.DEPTH_TEST);
     for (const [tex, x, y, w, h, rot, alpha, lifted] of list) {

@@ -2,8 +2,8 @@
 // and the view travels over and tilts up into today's sky. Positions are real (Astronomy Engine, MIT).
 // The ring of signs is a chart of the zodiac (tropical), not your local horizon; the faint stars are decoration.
 // With your birth details (sky/natal.js) it also marks where each planet stood then and how today meets it.
-import { loadNatal, chartFor, transits, houseOf, birthForm, natalAspects } from './natal.js?v=3';
-import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=1';
+import { loadNatal, chartFor, transits, houseOf, birthForm, natalAspects } from './natal.js?v=5';
+import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
 import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=1';
 import { dateBar, dayKey, momentOf, longDay, nextMoons } from './sky-date.js?v=1';
 const SIGNS = [

@@ -1,4 +1,4 @@
-import { createPlaceholderTarotDeck } from './deck-tarot-78.js';
+import { createPlaceholderTarotDeck } from './deck-tarot-78.js?v=59';
 
 const DECKS_ROOT = new URL('../decks/', import.meta.url).href;
 
@@ -692,13 +692,49 @@ export const DECK_CATALOG = [
     id: 'pairraud',
     label: 'The Bordeaux Fortune Cards',
     shortLabel: 'Bordeaux',
-    subtitle: 'Bordeaux · 1890s · 47 cards',
+    subtitle: 'Bordeaux · 1890s · 54 cards',
     fullName: 'Jeu de cartes divinatoire, Pairraud, Bordeaux',
     manifestUrl: `${DECKS_ROOT}pairraud/manifest.json`,
     baseUrl: `${DECKS_ROOT}pairraud/`,
     thumbUrl: `${DECKS_ROOT}pairraud/back-v1.webp`,
     aspect: 500 / 765,
     edgeColor: '#6f97a8',
+  },
+  {
+    id: 'dore-bible',
+    label: 'Doré’s Bible',
+    shortLabel: 'Doré’s Bible',
+    subtitle: 'Tours and London · 1866 · 71 cards',
+    fullName: 'Doré’s Bible: Seventy-One Scenes from the Hebrew Bible and Apocrypha',
+    manifestUrl: `${DECKS_ROOT}dore-bible/manifest.json`,
+    baseUrl: `${DECKS_ROOT}dore-bible/`,
+    thumbUrl: `${DECKS_ROOT}dore-bible/back-v1.webp`,
+    aspect: 500 / 628,
+    edgeColor: '#24211e',
+  },
+  {
+    id: 'leiden-aratea',
+    label: 'The Leiden Aratea',
+    shortLabel: 'Leiden Aratea',
+    subtitle: 'Lotharingia · about 816–840 · 23 cards',
+    fullName: 'The Constellations of the Leiden Aratea',
+    manifestUrl: `${DECKS_ROOT}leiden-aratea/manifest.json`,
+    baseUrl: `${DECKS_ROOT}leiden-aratea/`,
+    thumbUrl: `${DECKS_ROOT}leiden-aratea/back-v1.webp`,
+    aspect: 500 / 575,
+    edgeColor: '#c4532a',
+  },
+  {
+    id: 'bamberg-apocalypse',
+    label: 'The Bamberg Apocalypse',
+    shortLabel: 'Bamberg',
+    subtitle: 'Reichenau · about 1000–1020 · 43 cards',
+    fullName: 'The Bamberg Apocalypse',
+    manifestUrl: `${DECKS_ROOT}bamberg-apocalypse/manifest.json`,
+    baseUrl: `${DECKS_ROOT}bamberg-apocalypse/`,
+    thumbUrl: `${DECKS_ROOT}bamberg-apocalypse/back-v1.webp`,
+    aspect: 500 / 635,
+    edgeColor: '#7c2f2f',
   },
   {
     id: 'koson-animals',
