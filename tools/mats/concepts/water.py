@@ -64,6 +64,28 @@ def lotus(x, y):
         d = np.array((math.cos(a), math.sin(a))); m = np.array((-d[1], d[0])); p = np.array((x, y)); P = S_([p, p+d*l*.45+m*34, p+d*l, p+d*l*.45-m*34])
         wash(P, PAPER, 1, 4, 0); wash(P, RED, .2, 6, 1.6); brush(open_([p, p+d*l*.45+m*34, p+d*l]), 6, INK, .7, 4); brush(open_([p, p+d*l*.45-m*34, p+d*l]), 6, INK, .7, 4)
     for dx in (-18, 0, 18): dot(x+dx, y-16-(dx == 0)*12, 8, RED)
+def leaflet(x, y, a, l, w, col):
+    d = np.array((math.cos(a), math.sin(a))); m = np.array((-d[1], d[0])); p = np.array((x, y))
+    wash(S_([p, p+d*l*.45+m*w, p+d*l, p+d*l*.45-m*w]), col, .85, 5, .7); brush(open_([p, p+d*l*.45, p+d*l*.85]), 4, INK, .4, 3)
+# a thick bank of growth round the whole pond, beneath everything else
+def bank():
+    cols = (rgb(52, 84, 62), rgb(78, 114, 76), rgb(112, 146, 90), rgb(150, 168, 112), JADE)
+    spots = []
+    while len(spots) < 70:   # half of them; the other half is the same turned round
+        x, y = rng.uniform(-1400, 1400), rng.uniform(-1400, 0)
+        if abs(x)+abs(y) < 1320 and math.hypot(x, y) > 690 and all(math.hypot(x-u, y-v) > 112 for u, v in spots): spots.append((x, y))
+    for i, (x, y) in enumerate(spots):
+        kind = i % 5; col = cols[rng.randint(len(cols))]; r = rng.uniform(52, 82); ang = rng.uniform(0, 6.28)
+        for s_, a_ in ((1, 0), (-1, math.pi)):
+            X, Y = s_*x, s_*y
+            if kind == 0: pad(X, Y, r, ang+a_, col)
+            elif kind < 4:   # a spray of leaves fanning out from the water
+                th = math.atan2(Y, X)
+                for k in (-1.05, -.45, .12, .7, 1.25): leaflet(X-r*.7*math.cos(th), Y-r*.7*math.sin(th), th+k-.1, r*(1.9-abs(k)*.45), r*.34, cols[(i+int(k*3)) % len(cols)])
+            else:            # grasses
+                th = math.atan2(Y, X)
+                for k in (-.6, -.15, .35): brush(open_([(X-70*math.cos(th), Y-70*math.sin(th)), (X+40*math.cos(th+k), Y+40*math.sin(th+k)), (X+125*math.cos(th+k*1.6), Y+125*math.sin(th+k*1.6))], 24), 20, col, .9, 10)
+bank()
 # pads and a flower above and below, answering each other across the pond
 pad(-190, -930, 165, .7); pad(175, -865, 112, 2.6); lotus(20, -850)
 pad(190, 930, 165, 3.84); pad(-175, 865, 112, 5.74); lotus(-20, 990)
@@ -72,9 +94,6 @@ for s in (-1, 1):
     for x, y in ((s*520, -s*520), (s*620, -s*400), (s*440, -s*640)): brush(circle(x, y, 30, 40, .3, 5.6), 7, INK, .45, 4)
 # greenery: drawn for one half, then turned half way round so the pond stays balanced
 MOSS, LEAF, SAGE = rgb(62, 98, 72), rgb(96, 134, 86), rgb(146, 164, 112)
-def leaflet(x, y, a, l, w, col):
-    d = np.array((math.cos(a), math.sin(a))); m = np.array((-d[1], d[0])); p = np.array((x, y))
-    wash(S_([p, p+d*l*.45+m*w, p+d*l, p+d*l*.45-m*w]), col, .85, 5, .7); brush(open_([p, p+d*l*.45, p+d*l*.85]), 4, INK, .4, 3)
 def greenery(flip):
     T = lambda x, y: tuple(turn(np.array([(x, y)]), flip)[0])
     for x, y, r, a, col in ((500, -510, 112, 2.2, LEAF), (625, -420, 70, .4, MOSS), (400, -640, 58, 4.4, SAGE), (-520, -500, 96, 5.3, MOSS),
