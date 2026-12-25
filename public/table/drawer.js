@@ -203,9 +203,10 @@ export class TableDrawerController {
 
   _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'today') ?? 0); }
 
+  // The first rows only: touching any other deck starts loading its faces before the tap is done.
   _warmCurrentPage() {
     const page = this.pages?.[this.pageIndex] || [];
-    const ids = [page.featured, ...page.flat().slice(0, 40)].filter(Boolean)
+    const ids = [page.featured, ...page.flat().slice(0, 12)].filter(Boolean)
       .filter(item => !this.onTable.has(item.id)).map(item => item.id);
     this.facePreview.warm?.(ids);
   }
