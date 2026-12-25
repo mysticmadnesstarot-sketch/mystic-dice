@@ -70,7 +70,7 @@ export function paintSpreadMat(slots, box, [ground, ink], w = CARD_W, h = CARD_H
 }
 
 export class TableMats {
-  constructor(renderer) { this.r = renderer; this.tex = new Map(); this.altar = null; this.leaving = null; this.since = 0; this.spread = null; }
+  constructor(renderer) { this.r = renderer; this.tex = new Map(); this.altar = null; this.leaving = null; this.since = 0; this.spread = null; this.token = null; }
 
   setAltar(id, animate = true) {
     if (id === this.altar) return;
@@ -111,7 +111,7 @@ export class TableMats {
   /** Called right after the cloth is drawn, with the card program still bound. */
   draw(slots) {
     const r = this.r, gl = r.gl, now = performance.now(), still = r.sim?.reducedMotion;
-    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length)) return;
+    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length && !this.token)) return;
     const k = still ? 1 : ease((now - this.since) / 380);
     if (k >= 1) this.leaving = null;
     const list = [];
@@ -130,7 +130,7 @@ export class TableMats {
       const open = still ? 1 : ease((now - at) / 420); // it unrolls from the top edge
       list.push([e.tex, box.x, box.y + box.h * (1 - open) / 2, box.w, box.h * open, 0, 1, true]);
     } else this.spread = null;
-    if (!list.length) return;
+    if (!list.length && !this.token) return;
     gl.disable(gl.DEPTH_TEST);
     for (const [tex, x, y, w, h, rot, alpha, lifted] of list) {
       r.useFlat();
@@ -138,6 +138,12 @@ export class TableMats {
       this._quad(tex, x + 0.012, y - 0.022, w + 0.05, h + 0.05, rot, 0.16 * alpha, 0);
       this._quad(tex, x + 0.008, y - 0.016, w + 0.015, h + 0.015, rot, (lifted ? 0.42 : 0.36) * alpha, 0);
       this._quad(tex, x, y, w, h, rot, alpha);
+    }
+    if (this.token?.alpha > 0) { // one small thing lying loose on the cloth, under every card: { key, canvas, x, y, size, alpha }
+      const { key, canvas, x, y, size, alpha } = this.token;
+      if (this.tokenKey !== key) { const old = this.tex.get(this.tokenKey); if (old) { gl.deleteTexture(old.tex); this.tex.delete(this.tokenKey); } this.tokenKey = key; }
+      r.useFlat();
+      this._quad(this._texture(key, (load) => load(canvas)).tex, x, y, size, size, 0, alpha, 1);
     }
     gl.uniform4f(r.cardLocs.uColor, 1, 1, 1, 1);
     gl.enable(gl.DEPTH_TEST);

@@ -17,9 +17,10 @@ import { recordRecent } from '../table/recents.js?v=45';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=46';
 import { TABLE_TOOLS } from '../table/tools.js?v=202';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=3';
-import { TableMats } from './render/table-mats.js?v=3';
+import { TableMats } from './render/table-mats.js?v=4';
 import { initShareSpread } from './share-spread.js?v=2';
 import { initMakeRoom } from '../table/make-room.js?v=1';
+import { initMoonRitual } from '../ritual/moon.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=202';
 
@@ -4262,7 +4263,7 @@ async function initTarotCards() {
     const p = renderer.screenToTable(s.x, s.y, 0);
     return p ? Math.max(0, p.y - y) : 0;
   };
-  const makeRoom = initMakeRoom({
+  const room = {
     reducedMotion: () => reducedMotion,
     read() {
       if (!MIXED || guideStep !== 'done' || deckLoading || sim.isInHand || document.body.classList.contains('box-open')) return null;
@@ -4294,6 +4295,15 @@ async function initTarotCards() {
       }
     },
     done() { syncProps(); saveTools(); candleApi?.save(); coinsApi?.save(); },
+  };
+  const makeRoom = initMakeRoom(room);
+  // New and full Moon days: a small Moon waits at the edge of the table (ritual/moon.js).
+  initMoonRitual({
+    renderer, read: room.read, reducedMotion: () => reducedMotion,
+    candle: () => candleApi?.state,
+    placeCandle: (kind, at) => { recordRecent(kind === 'Clarity' ? 'candle-clarity' : 'intention-candle', TABLE_TOOLS); tableCandle.then((c) => c.place(at.x, at.y, kind)); },
+    canDraw: () => deckOnTable && !parked.size && !sim.isInHand && model.deckIds.length > 0 && model.tableIds.length < (sim.activeSpread?.slots.length ?? Infinity),
+    draw: () => drawFromEvery(),
   });
 
   let boxOpenSince = 0;

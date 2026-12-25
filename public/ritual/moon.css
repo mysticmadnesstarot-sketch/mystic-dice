@@ -1,0 +1,18 @@
+.moon-token { position: fixed; z-index: 19; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.moon-token[hidden] { display: none; }
+.moon-token:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: 2px; }
+.moon-sky { transition: opacity .35s; }
+.moon-sky.is-faded { opacity: 0; }
+.moon-words { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); box-sizing: border-box; width: min(520px, 100%); max-height: 56dvh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 10px 22px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; text-shadow: 0 1px 6px rgba(5,6,15,.8); }
+.moon-words > * { flex: none; }
+.moon-words h2 { margin: 0; font: 600 1.5rem Cinzel, Georgia, serif; outline: none; }
+.moon-words p { margin: 0; font-size: 15px; line-height: 1.5; max-width: 42ch; }
+.moon-words .moon-when { font-size: 13.5px; opacity: .8; }
+.sky .moon-words button { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); font-size: 15px; }
+.sky .moon-words .moon-main { background: #f4f1ff; color: #14121f; font-weight: 600; text-shadow: none; }
+.sky .moon-words .moon-away { border-color: transparent; background: none; font-size: 13.5px; opacity: .8; }
+.moon-words button:focus-visible, .moon-words summary:focus-visible, .moon-words a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.moon-words summary { min-height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; list-style: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.4); }
+.moon-words summary::-webkit-details-marker { display: none; }
+.moon-words details p { text-align: left; font-size: 14px; margin-bottom: 10px; }
+.moon-words details a { color: inherit; display: inline-block; padding: 6px 0; }
