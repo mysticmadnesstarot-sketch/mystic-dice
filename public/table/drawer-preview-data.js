@@ -756,6 +756,30 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/prophets-sibyls/cards/sy-13.webp"
     ]
   },
+  "lenormand-daveluy": {
+    "label": "Bruges",
+    "aspect": 0.6579,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/lenormand-daveluy/cards/lb-03.webp",
+      "/cards/decks/lenormand-daveluy/cards/lb-16.webp",
+      "/cards/decks/lenormand-daveluy/cards/lb-17.webp",
+      "/cards/decks/lenormand-daveluy/cards/lb-29.webp",
+      "/cards/decks/lenormand-daveluy/cards/lb-31.webp"
+    ]
+  },
+  "pairraud": {
+    "label": "Bordeaux",
+    "aspect": 0.6536,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/pairraud/cards/pr-08.webp",
+      "/cards/decks/pairraud/cards/pr-21.webp",
+      "/cards/decks/pairraud/cards/pr-12.webp",
+      "/cards/decks/pairraud/cards/pr-27.webp",
+      "/cards/decks/pairraud/cards/pr-47.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

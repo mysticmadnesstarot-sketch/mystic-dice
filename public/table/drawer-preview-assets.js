@@ -295,5 +295,13 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/book-of-wonders/back-v1.webp": "/table/previews/book-of-wonders/back-v1.5210280f365646ca.webp",
   "/cards/decks/prophets-sibyls/back-v1.webp": "/table/previews/prophets-sibyls/back-v1.853b420cc5024541.webp",
   "/cards/decks/ravi-varma/back-v1.webp": "/table/previews/ravi-varma/back-v1.591632651ac761c7.webp",
-  "/cards/decks/tres-riches-heures/back-v1.webp": "/table/previews/tres-riches-heures/back-v1.ac420cd3ce945078.webp"
+  "/cards/decks/tres-riches-heures/back-v1.webp": "/table/previews/tres-riches-heures/back-v1.ac420cd3ce945078.webp",
+  "/cards/decks/lenormand-daveluy/cards/lb-17.webp": "/table/previews/lenormand-daveluy/lb-17.71b167d8e7e8e363.webp",
+  "/cards/decks/lenormand-daveluy/cards/lb-31.webp": "/table/previews/lenormand-daveluy/lb-31.585f82e83ba7b1b4.webp",
+  "/cards/decks/lenormand-daveluy/cards/lb-03.webp": "/table/previews/lenormand-daveluy/lb-03.53ab118e9373fc2f.webp",
+  "/cards/decks/pairraud/cards/pr-12.webp": "/table/previews/pairraud/pr-12.d61903d76b5ba8c1.webp",
+  "/cards/decks/pairraud/cards/pr-47.webp": "/table/previews/pairraud/pr-47.61d6fa08e5316afc.webp",
+  "/cards/decks/pairraud/cards/pr-08.webp": "/table/previews/pairraud/pr-08.73cd2052da258243.webp",
+  "/cards/decks/lenormand-daveluy/back-v1.webp": "/table/previews/lenormand-daveluy/back-v1.bf4909660b7540a9.webp",
+  "/cards/decks/pairraud/back-v1.webp": "/table/previews/pairraud/back-v1.52db7c25a68c0b3a.webp"
 };

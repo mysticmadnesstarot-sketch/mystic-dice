@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=161';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=162';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -684,6 +684,30 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 66, height: 110, depth: 17 },
     thumbUrl: '/cards/decks/prophets-sibyls/back-v1.webp',
     edgeColor: '#5a4a3a',
+    shopId: null,
+  },
+  {
+    id: 'lenormand-daveluy',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Bruges Lenormand',
+    shortLabel: 'Bruges',
+    subtitle: 'Lenormand · 1873',
+    dimensionsMm: { width: 57, height: 87, depth: 17 },
+    thumbUrl: '/cards/decks/lenormand-daveluy/back-v1.webp',
+    edgeColor: '#c98b86',
+    shopId: null,
+  },
+  {
+    id: 'pairraud',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'The Bordeaux Fortune Cards',
+    shortLabel: 'Bordeaux',
+    subtitle: 'Fortune cards · 1890s',
+    dimensionsMm: { width: 57, height: 87, depth: 17 },
+    thumbUrl: '/cards/decks/pairraud/back-v1.webp',
+    edgeColor: '#6f97a8',
     shopId: null,
   },
   {

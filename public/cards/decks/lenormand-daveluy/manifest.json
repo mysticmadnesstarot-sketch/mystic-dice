@@ -1,0 +1,1003 @@
+{
+ "schemaVersion": 1,
+ "id": "lenormand-daveluy",
+ "name": "The Bruges Lenormand",
+ "subtitle": "Bruges · 1873 · 36 cards · 36 cards",
+ "creator": "Published by Daveluy, Bruges",
+ "description": "A Belgian Lenormand that prints its fortunes, in French, right on the cards.",
+ "cardCount": 36,
+ "dimensionsMm": {
+  "width": 57,
+  "height": 87,
+  "thickness": 0.5
+ },
+ "edgeColor": "#c98b86",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Jeu de cartomancie, Daveluy (Bruges), Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Daveluy · Bruges, registered 1873",
+  "history": [
+   "Édouard Daveluy opened his press in Bruges in 1835 and later took out a patent for printing playing cards in color lithography. His packs, full of knights and ladies in medieval dress, sold across Europe. In November 1873 he registered this one for telling fortunes.",
+   "It is a Lenormand, one of the 36-card packs named after Marie-Anne Lenormand, the most famous fortune-teller in Paris, though she had died thirty years earlier. Each card has a picture, a small playing card and a few lines of French that tell you what to expect, so nobody needed a booklet.",
+   "Those lines care about distance. A dog lying near you is a faithful friend, and far away he is a false one. Our upright readings draw on the kinder half of each printed text and our reversed readings on the harder half. Where the old words threaten illness or death, we have written something gentler."
+  ]
+ },
+ "cards": [
+  {
+   "id": "lb-01",
+   "name": "The Rider",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/lb-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(01_of_72).jpg",
+   "meaning": {
+    "context": "The card promises good news, perhaps from abroad, unless darker cards crowd round. Belgium had already outpaced the horse: its first railway opened between Brussels and Mechelen in 1835, the year Édouard Daveluy started his Bruges press.",
+    "keywordsUp": [
+     "news",
+     "arrival",
+     "movement"
+    ],
+    "keywordsRev": [
+     "delay",
+     "distraction",
+     "mixed messages"
+    ],
+    "upright": "Good news is on its way, perhaps from farther off than you expect. Be ready to open the door.",
+    "reversed": "Something may be holding the message up. Look at what surrounds it before you judge it."
+   }
+  },
+  {
+   "id": "lb-02",
+   "name": "The Clover",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/lb-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(03_of_72).jpg",
+   "meaning": {
+    "context": "In French, trèfle means both the clover leaf and the suit of clubs. The little pun misses its mark here, since the plant is paired with the six of diamonds. The printed text calls it luck, and says even its sorrows are brief.",
+    "keywordsUp": [
+     "small luck",
+     "cheer",
+     "relief"
+    ],
+    "keywordsRev": [
+     "passing sorrow",
+     "missed chance",
+     "impatience"
+    ],
+    "upright": "A small piece of luck is within reach. Pick it up while it is in front of you.",
+    "reversed": "A disappointment feels large today and will shrink soon. The card itself promises a happy ending."
+   }
+  },
+  {
+   "id": "lb-03",
+   "name": "The Ship",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/lb-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(05_of_72).jpg",
+   "meaning": {
+    "context": "A flag in Belgian black, yellow and red flies at the stern. Bruges grew rich on ships like this until silt choked its channel to the sea and trade moved to Antwerp. The card promises wealth by commerce or inheritance.",
+    "keywordsUp": [
+     "trade",
+     "travel",
+     "inheritance"
+    ],
+    "keywordsRev": [
+     "drift",
+     "homesickness",
+     "slow returns"
+    ],
+    "upright": "Something you send out can come back worth more. A journey may be part of it.",
+    "reversed": "Your channel may be filling with sand. Clear the way before you load the ship."
+   }
+  },
+  {
+   "id": "lb-04",
+   "name": "The House",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/lb-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(07_of_72).jpg",
+   "meaning": {
+    "context": "A maison de maître, the tall town house of a Belgian merchant or doctor, was built to impress the street. The card is kinder than its stiff windows: even someone unhappy now, it says, may look for better days.",
+    "keywordsUp": [
+     "home",
+     "prosperity",
+     "better days"
+    ],
+    "keywordsRev": [
+     "guardedness",
+     "strain",
+     "shaky footing"
+    ],
+    "upright": "What you are building has good foundations. If today is hard, better days can still be expected.",
+    "reversed": "The card's own advice is to stay on your guard. Check who has a key."
+   }
+  },
+  {
+   "id": "lb-05",
+   "name": "The Tree",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/lb-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(09_of_72).jpg",
+   "meaning": {
+    "context": "In the Flemish countryside people nail small shrines to old trees, often limes, and leave flowers there for the Virgin Mary. The card reads trees as health, and says several together leave no doubt that wishes will come true.",
+    "keywordsUp": [
+     "health",
+     "roots",
+     "wishes granted"
+    ],
+    "keywordsRev": [
+     "tiredness",
+     "neglect",
+     "shallow roots"
+    ],
+    "upright": "Your strength is growing quietly. Tend it daily and a long-held wish has room to come true.",
+    "reversed": "You may be living too close to your limits. Rest, eat, and see to the roots first."
+   }
+  },
+  {
+   "id": "lb-06",
+   "name": "The Clouds",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/lb-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(11_of_72).jpg",
+   "meaning": {
+    "context": "Clouds had no agreed names until 1802, when an English chemist, Luke Howard, called them cumulus, stratus and cirrus. This cloud has a light side and a dark one, and the reader checks which of them faces you.",
+    "keywordsUp": [
+     "a clearing",
+     "perspective",
+     "change"
+    ],
+    "keywordsRev": [
+     "confusion",
+     "annoyance",
+     "gloom"
+    ],
+    "upright": "The bright edge is turned your way. What seemed muddled is starting to make sense.",
+    "reversed": "A bit of unpleasantness may be blowing in. Wait for clearer air before deciding."
+   }
+  },
+  {
+   "id": "lb-07",
+   "name": "The Serpent",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/lb-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(13_of_72).jpg",
+   "meaning": {
+    "context": "French speakers still warn against warming a snake at your breast. The phrase comes from Aesop, whose farmer revives a frozen viper inside his shirt and is bitten for it. The card names hypocrisy, betrayal and loss.",
+    "keywordsUp": [
+     "caution",
+     "complexity",
+     "sharp instincts"
+    ],
+    "keywordsRev": [
+     "betrayal",
+     "hypocrisy",
+     "loss"
+    ],
+    "upright": "Notice where the path bends. Your instincts are good, so give them time to speak.",
+    "reversed": "Someone's words and actions may not match. Keep some distance until they do."
+   }
+  },
+  {
+   "id": "lb-08",
+   "name": "The Coffin",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/lb-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(15_of_72).jpg",
+   "meaning": {
+    "context": "The coffin waits on trestles, as it did at home when families sat up with their dead. The printed text is grim: illness, death or ruin, softer when far away. We read it as an ending that deserves proper care.",
+    "keywordsUp": [
+     "ending",
+     "rest",
+     "letting go"
+    ],
+    "keywordsRev": [
+     "refusal",
+     "exhaustion",
+     "lingering grief"
+    ],
+    "upright": "Something has run its course. Give it a decent farewell and let yourself rest.",
+    "reversed": "You may be carrying what is already over. You can set it down in your own time."
+   }
+  },
+  {
+   "id": "lb-09",
+   "name": "The Bouquet",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/lb-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(17_of_72).jpg",
+   "meaning": {
+    "context": "Neighboring Ghent held its first flower show in the early 1800s, with a modest roomful of plants, and grew into a capital of European horticulture. The card is just as generous: much happiness, it says, in every respect.",
+    "keywordsUp": [
+     "happiness",
+     "gift",
+     "invitation"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "missed thanks",
+     "wilting"
+    ],
+    "upright": "Pleasure is being offered freely. Accept it, and pass a flower along.",
+    "reversed": "A kindness may have gone unnoticed. Say thank you before the petals fall."
+   }
+  },
+  {
+   "id": "lb-10",
+   "name": "The Scythe",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/lb-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(25_of_72).jpg",
+   "meaning": {
+    "context": "Flemish harvesters were known for a short scythe swung in one hand while a hook gathered the stalks with the other. Many walked to France each summer for the work. The card warns of great danger that good cards can turn aside.",
+    "keywordsUp": [
+     "decision",
+     "harvest",
+     "clean cut"
+    ],
+    "keywordsRev": [
+     "danger",
+     "haste",
+     "sudden break"
+    ],
+    "upright": "One clean decision will do more than ten small ones. Look where the blade goes, then cut.",
+    "reversed": "There is risk here, and it can be avoided. Slow your hand and clear the space around you."
+   }
+  },
+  {
+   "id": "lb-11",
+   "name": "The Rod",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/lb-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(31_of_72).jpg",
+   "meaning": {
+    "context": "Officers in ancient Rome carried bundles of rods before a magistrate, a plain hint of his power to punish. This bundle lies on a parlor table. The card speaks of family quarrels, trouble between spouses, and fever.",
+    "keywordsUp": [
+     "hard talk",
+     "discipline",
+     "clearing out"
+    ],
+    "keywordsRev": [
+     "quarrel",
+     "harshness",
+     "repetition"
+    ],
+    "upright": "A blunt conversation can sweep the room clean. Say the true thing once, without the sting.",
+    "reversed": "The same argument keeps coming round. Somebody has to put the rods down first."
+   }
+  },
+  {
+   "id": "lb-12",
+   "name": "The Birds",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/lb-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(23_of_72).jpg",
+   "meaning": {
+    "context": "In Flanders finches still compete in singing contests. Their keepers sit in a row beside small boxes and chalk every song on a stick. The card gives birds two voices: short-lived worries near you, a happy journey farther off.",
+    "keywordsUp": [
+     "chatter",
+     "company",
+     "happy travel"
+    ],
+    "keywordsRev": [
+     "worry",
+     "gossip",
+     "nerves"
+    ],
+    "upright": "Talk it over. The trouble is brief, and a pleasant trip may be on the far side of it.",
+    "reversed": "Too many voices are singing at once. Count only the ones that matter."
+   }
+  },
+  {
+   "id": "lb-13",
+   "name": "The Child",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/lb-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(19_of_72).jpg",
+   "meaning": {
+    "context": "This boy has leisure for play. Many Belgian children his age worked in mills and mines, and the law did not bar those under twelve from factories until 1889. The card says you have good friends and a kind heart.",
+    "keywordsUp": [
+     "kindness",
+     "good ties",
+     "beginning"
+    ],
+    "keywordsRev": [
+     "naivety",
+     "dependence",
+     "small worries"
+    ],
+    "upright": "Meet people with an open face. The goodness you show is being returned.",
+    "reversed": "You may be trusting too quickly, or asking someone else to do your part. Learn one thing yourself."
+   }
+  },
+  {
+   "id": "lb-14",
+   "name": "The Fox",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/lb-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(21_of_72).jpg",
+   "meaning": {
+    "context": "The old French word for a fox was goupil. Then the tales of Reynard became so loved that his name, renard, replaced it. Flanders told them too, in a brilliant thirteenth-century Dutch poem. The card warns of people out to fool us.",
+    "keywordsUp": [
+     "cleverness",
+     "alertness",
+     "strategy"
+    ],
+    "keywordsRev": [
+     "trickery",
+     "false friends",
+     "a trap"
+    ],
+    "upright": "Use your wits and read the small print. You can be clever and still be fair.",
+    "reversed": "Someone close to the matter may be playing you. Ask a plain question and watch the answer."
+   }
+  },
+  {
+   "id": "lb-15",
+   "name": "The Bear",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/lb-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(33_of_72).jpg",
+   "meaning": {
+    "context": "A bear holds up the coat of arms of Bruges. Legend says Baldwin Iron Arm, its first count, killed a white bear in the woods nearby. A stone one on the Burghers' Lodge is called the city's oldest citizen.",
+    "keywordsUp": [
+     "strength",
+     "happiness",
+     "protection"
+    ],
+    "keywordsRev": [
+     "envy",
+     "bluster",
+     "possessiveness"
+    ],
+    "upright": "You are stronger than you feel. Enjoy your happiness without parading it.",
+    "reversed": "The card warns against the talk of envious people. Keep your good news among friends."
+   }
+  },
+  {
+   "id": "lb-16",
+   "name": "The Star",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/lb-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(63_of_72).jpg",
+   "meaning": {
+    "context": "Simon Stevin, born in Bruges in 1548, taught Europe to use decimal fractions and wrote a guide to finding harbors at sea. This many-pointed star resembles the rose on a sailor's compass. It confirms happiness in all you undertake.",
+    "keywordsUp": [
+     "guidance",
+     "success",
+     "hope"
+    ],
+    "keywordsRev": [
+     "bad run",
+     "doubt",
+     "lost bearings"
+    ],
+    "upright": "You are pointed the right way. Keep your course and good things will confirm it.",
+    "reversed": "Clouds round this star mean a run of bad luck. Take a new bearing before pushing on."
+   }
+  },
+  {
+   "id": "lb-17",
+   "name": "The Stork",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/lb-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(27_of_72).jpg",
+   "meaning": {
+    "context": "Storks died out as nesting birds in Flanders in 1895. In 1957 Count Léon Lippens began bringing them back at the Zwin, the salt marsh north of Bruges, and they nest there again. The card means a change of home.",
+    "keywordsUp": [
+     "moving",
+     "change",
+     "return"
+    ],
+    "keywordsRev": [
+     "postponement",
+     "restlessness",
+     "stalled plans"
+    ],
+    "upright": "A move or a fresh arrangement is near. Pack lightly and go toward it.",
+    "reversed": "The change is delayed, according to the card. Use the wait to get ready."
+   }
+  },
+  {
+   "id": "lb-18",
+   "name": "The Dog",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/lb-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(35_of_72).jpg",
+   "meaning": {
+    "context": "Belgian dogs worked for a living. Well into the twentieth century they pulled small carts of milk, bread and vegetables through the towns. The card promises a faithful friend when the dog is close, and treachery when he is far.",
+    "keywordsUp": [
+     "loyalty",
+     "friendship",
+     "steady help"
+    ],
+    "keywordsRev": [
+     "distance",
+     "false friend",
+     "misplaced trust"
+    ],
+    "upright": "Someone has proved faithful. Lean on them, and let them know you noticed.",
+    "reversed": "Not everyone who says friend means it. Trust the one who keeps turning up."
+   }
+  },
+  {
+   "id": "lb-19",
+   "name": "The Tower",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/lb-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(37_of_72).jpg",
+   "meaning": {
+    "context": "Bruges is watched over by a belfry 83 meters tall, whose bells once told the city when to work, close its gates or run for a fire. The card promises a long and happy old age.",
+    "keywordsUp": [
+     "long life",
+     "perspective",
+     "steadiness"
+    ],
+    "keywordsRev": [
+     "isolation",
+     "ill health",
+     "rigidity"
+    ],
+    "upright": "Take the long view. What you look after now can last for many good years.",
+    "reversed": "Shut away too long, anyone grows stiff. Come down, see people, and mind your health."
+   }
+  },
+  {
+   "id": "lb-20",
+   "name": "The Garden",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/lb-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(39_of_72).jpg",
+   "meaning": {
+    "context": "Little bells hang from the eaves of the pavilion. Europe's gardeners caught a craze for Chinese-looking towers in the 1700s, and the London pagoda at Kew dates from 1762. The card says you will be welcomed into fine company.",
+    "keywordsUp": [
+     "good company",
+     "invitation",
+     "constant friends"
+    ],
+    "keywordsRev": [
+     "false friends",
+     "showing off",
+     "exposure"
+    ],
+    "upright": "Go where people are gathering. A lasting friendship may start with small talk.",
+    "reversed": "A full garden can hold few friends. Look past the manners before you confide."
+   }
+  },
+  {
+   "id": "lb-21",
+   "name": "The Mountain",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/lb-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(41_of_72).jpg",
+   "meaning": {
+    "context": "Belgium's highest natural point stands 694 meters above the sea. In 1923 a six-meter tower was added so visitors could stand at 700. The card sees a powerful enemy close by, and strong friends when it stands far off.",
+    "keywordsUp": [
+     "challenge",
+     "strong allies",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "blockage",
+     "opposition",
+     "isolation"
+    ],
+    "upright": "The climb is real, and you have strong friends for it. Take the next step only.",
+    "reversed": "Something large stands in the way. Find the path round it instead of pushing."
+   }
+  },
+  {
+   "id": "lb-22",
+   "name": "The Paths",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/lb-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(43_of_72).jpg",
+   "meaning": {
+    "context": "The signpost carries two names, and they seem to read Bruges and Gand, the French for Ghent. Cropped willows line the ditch, as they do across Flanders. The card says there are ways out of danger if we look.",
+    "keywordsUp": [
+     "choice",
+     "way out",
+     "direction"
+    ],
+    "keywordsRev": [
+     "indecision",
+     "wrong turn",
+     "dread"
+    ],
+    "upright": "There is more than one road open to you. Read the signs and pick the one you can walk.",
+    "reversed": "You may be standing too long at the post. Choose a direction; most roads allow a turn."
+   }
+  },
+  {
+   "id": "lb-23",
+   "name": "The Mouse",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/lb-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(45_of_72).jpg",
+   "meaning": {
+    "context": "Latin gave us muscle from musculus, little mouse, because a flexing arm seemed to have one running under its skin. This one eyes the food under a glass cover. The card means theft, with the lost thing recovered if near.",
+    "keywordsUp": [
+     "recovery",
+     "attention",
+     "small repair"
+    ],
+    "keywordsRev": [
+     "theft",
+     "loss",
+     "worry"
+    ],
+    "upright": "What went missing may still be close. Search near home, and mend the hole it slipped through.",
+    "reversed": "Something is being nibbled away: time, money or calm. Name it before it is gone."
+   }
+  },
+  {
+   "id": "lb-24",
+   "name": "The Heart",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/lb-24.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(47_of_72).jpg",
+   "meaning": {
+    "context": "Philip the Handsome, born in Bruges in 1478, died a king in Spain. His body stayed there, and his heart was sent home to lie with his mother, Mary of Burgundy. The card says joy, happiness and harmony.",
+    "keywordsUp": [
+     "love",
+     "joy",
+     "harmony"
+    ],
+    "keywordsRev": [
+     "divided love",
+     "longing",
+     "hurt"
+    ],
+    "upright": "Your heart knows where home is. Give it a clear yes.",
+    "reversed": "Part of you may be living elsewhere. Say what you miss, kindly and out loud."
+   }
+  },
+  {
+   "id": "lb-25",
+   "name": "The Ring",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/lb-25.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(49_of_72).jpg",
+   "meaning": {
+    "context": "On this card a ring to the right of you means a happy marriage with a splendid dowry, the money or goods a bride brought with her. Far off and to the left, it means a broken engagement. Romance came with accounts.",
+    "keywordsUp": [
+     "promise",
+     "marriage",
+     "fair terms"
+    ],
+    "keywordsRev": [
+     "broken promise",
+     "separation",
+     "unequal terms"
+    ],
+    "upright": "A commitment can be happy and practical at once. Talk about both sides of it.",
+    "reversed": "A promise is under strain. Ask whether it can be mended or needs to be ended kindly."
+   }
+  },
+  {
+   "id": "lb-26",
+   "name": "The Book",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 26,
+   "shortLabel": "26",
+   "image": "cards/lb-26.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(55_of_72).jpg",
+   "meaning": {
+    "context": "William Caxton learned the new craft of printing on the Continent and probably issued the first book in English here in Bruges, about 1473. The card holds a secret, and tells you to handle it with care.",
+    "keywordsUp": [
+     "secret",
+     "learning",
+     "discretion"
+    ],
+    "keywordsRev": [
+     "concealment",
+     "ignorance",
+     "indiscretion"
+    ],
+    "upright": "There is something here to learn. Study it quietly before you speak.",
+    "reversed": "Something is being kept from you, or by you. Decide with care who ought to know."
+   }
+  },
+  {
+   "id": "lb-27",
+   "name": "The Letter",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 27,
+   "shortLabel": "27",
+   "image": "cards/lb-27.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(53_of_72).jpg",
+   "meaning": {
+    "context": "Above the envelope is the word déposé, registered, and below it the maker's name: Daveluy, Bruges. He filed the design on 11 November 1873. The card brings happy news from far away, unless clouds gather round.",
+    "keywordsUp": [
+     "good news",
+     "message",
+     "invitation"
+    ],
+    "keywordsRev": [
+     "sad news",
+     "silence",
+     "misunderstanding"
+    ],
+    "upright": "A welcome message comes from a distance. Answer it soon.",
+    "reversed": "The words may bring sorrow, or fail to arrive. Ask directly instead of filling in the blanks."
+   }
+  },
+  {
+   "id": "lb-28",
+   "name": "The Gentleman",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 28,
+   "shortLabel": "28",
+   "image": "cards/lb-28.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(29_of_72).jpg",
+   "meaning": {
+    "context": "The text names this and the Lady as the ruling cards of the deck. A reader finds the one that stands for the person asking, then measures every other card by how near it lies.",
+    "keywordsUp": [
+     "self",
+     "presence",
+     "a man in question"
+    ],
+    "keywordsRev": [
+     "self-absorption",
+     "passivity",
+     "distance"
+    ],
+    "upright": "You are at the center of this. Look at what stands closest, because that is what matters now.",
+    "reversed": "You may be watching your own life from outside. Step back into the picture."
+   }
+  },
+  {
+   "id": "lb-29",
+   "name": "The Lady",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 29,
+   "shortLabel": "29",
+   "image": "cards/lb-29.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(57_of_72).jpg",
+   "meaning": {
+    "context": "She matters as much as the Gentleman, the card says, and all depends on where she lies and on the insight of whoever lays the cards. In French packs the queen is also called la dame.",
+    "keywordsUp": [
+     "self",
+     "insight",
+     "a woman in question"
+    ],
+    "keywordsRev": [
+     "self-doubt",
+     "overlooked signs",
+     "waiting"
+    ],
+    "upright": "Trust your reading of the room. Your own insight is the best card you hold.",
+    "reversed": "You may be waiting for someone else to explain it. Say what you already see."
+   }
+  },
+  {
+   "id": "lb-30",
+   "name": "The Lily",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 30,
+   "shortLabel": "30",
+   "image": "cards/lb-30.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(59_of_72).jpg",
+   "meaning": {
+    "context": "The caption says lily, though the flowers are blue. In a Lenormand spread, height counts: above you, this card is a sign of virtue, and below you it casts doubt on your good name. Either way it foretells a happy life.",
+    "keywordsUp": [
+     "happy life",
+     "virtue",
+     "peace"
+    ],
+    "keywordsRev": [
+     "family sorrow",
+     "doubt",
+     "coldness"
+    ],
+    "upright": "A calm and happy stretch lies ahead. Act in a way you will be glad to remember.",
+    "reversed": "Something in the family needs gentleness. Leave judgment aside and listen first."
+   }
+  },
+  {
+   "id": "lb-31",
+   "name": "The Sun",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 31,
+   "shortLabel": "31",
+   "image": "cards/lb-31.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(61_of_72).jpg",
+   "meaning": {
+    "context": "In Aesop's fable the Wind and the Sun bet on who can strip a traveler of his cloak. Wind makes him clutch it tighter; warmth makes him take it off. Up close, says the card, the sun makes happiness bloom.",
+    "keywordsUp": [
+     "warmth",
+     "success",
+     "happiness"
+    ],
+    "keywordsRev": [
+     "discouragement",
+     "coldness",
+     "burnout"
+    ],
+    "upright": "Warmth will do what force could not. Step into the light and let things open.",
+    "reversed": "You feel far from the fire just now. Move closer to what cheers you before you judge the work."
+   }
+  },
+  {
+   "id": "lb-32",
+   "name": "The Moon",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 32,
+   "shortLabel": "32",
+   "image": "cards/lb-32.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(51_of_72).jpg",
+   "meaning": {
+    "context": "In 1134 a storm tide tore open a channel along this coast, and Bruges had its road to the sea. Tides answer to the moon. Beside you, the card says, she means great honor; far away, misfortune.",
+    "keywordsUp": [
+     "honor",
+     "recognition",
+     "feeling"
+    ],
+    "keywordsRev": [
+     "neglect",
+     "low tide",
+     "moodiness"
+    ],
+    "upright": "You are being seen for what you do. Take the honor gracefully.",
+    "reversed": "Recognition may be slow to come. The tide turns, so keep the boat in good order."
+   }
+  },
+  {
+   "id": "lb-33",
+   "name": "The Key",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 33,
+   "shortLabel": "33",
+   "image": "cards/lb-33.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(65_of_72).jpg",
+   "meaning": {
+    "context": "French spells this word two ways, clé and clef, and musicians kept the second: the clef at the start of a staff tells you how to read every note after it. Close to you, the card promises certain success.",
+    "keywordsUp": [
+     "success",
+     "answer",
+     "access"
+    ],
+    "keywordsRev": [
+     "locked door",
+     "wrong approach",
+     "delay"
+    ],
+    "upright": "The answer is nearer than you think. Try the obvious door first.",
+    "reversed": "This key does not fit this lock. Stop forcing it and look for the right one."
+   }
+  },
+  {
+   "id": "lb-34",
+   "name": "The Fishes",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 34,
+   "shortLabel": "34",
+   "image": "cards/lb-34.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(67_of_72).jpg",
+   "meaning": {
+    "context": "The colonnaded fish market in Bruges opened in 1821 to sell the North Sea catch, and fish is still sold there. The card promises a fortune made by sea and one good venture after another.",
+    "keywordsUp": [
+     "money",
+     "abundance",
+     "enterprise"
+    ],
+    "keywordsRev": [
+     "upset plans",
+     "loss",
+     "overreach"
+    ],
+    "upright": "Resources are moving toward you. Cast more than one line.",
+    "reversed": "Even a fine plan can capsize. Keep something in the boat for a bad day."
+   }
+  },
+  {
+   "id": "lb-35",
+   "name": "The Anchor",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 35,
+   "shortLabel": "35",
+   "image": "cards/lb-35.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(69_of_72).jpg",
+   "meaning": {
+    "context": "Far from you, says the card, the anchor means that love becomes a butterfly. French has a verb for it, papillonner, to flit from one thing to the next. Close by, it means faithful love and good trade.",
+    "keywordsUp": [
+     "faithful love",
+     "security",
+     "good trade"
+    ],
+    "keywordsRev": [
+     "flightiness",
+     "mistaken ideas",
+     "drifting"
+    ],
+    "upright": "You have found something worth staying for. Let it hold you steady.",
+    "reversed": "Restless wings are carrying you off. Decide what you want to keep before you fly."
+   }
+  },
+  {
+   "id": "lb-36",
+   "name": "The Cross",
+   "arcana": "oracle",
+   "suit": "lenormand",
+   "suitName": "Lenormand",
+   "rank": 36,
+   "shortLabel": "36",
+   "image": "cards/lb-36.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartomancie_-_jeu_de_cartes,_estampe_-_btv1b10543184s_(71_of_72).jpg",
+   "meaning": {
+    "context": "Each spring Bruges carries a relic honored as the Blood of Christ through its streets, a procession recorded since about 1300. The card calls the cross a bad sign, then softens: if it lies very near, sorrow will not last long.",
+    "keywordsUp": [
+     "burden",
+     "faith",
+     "short trial"
+    ],
+    "keywordsRev": [
+     "heavy sorrow",
+     "weariness",
+     "lonely load"
+    ],
+    "upright": "This is heavy, and it will pass. Let what you believe in help you carry it.",
+    "reversed": "You may be carrying more than your share. Ask someone to take an end."
+   }
+  }
+ ]
+}
