@@ -1458,3 +1458,8 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .tool-drawer .drawer-shelf { padding-bottom: 0; margin-bottom: 0; }
 /* The orrery has the Astrology shelf to itself and stands two rows tall. */
 .drawer-carousel-page .drawer-row:has([data-deck-id="orrery"]) { justify-content: center; height: auto !important; padding-top: 8px; }
+
+/* The orrery sits in a recess cut to its own outline (Matthew, 12-24). */
+.drawer-item.cubby[data-deck-id="orrery"] .cubby-tool { position: relative; isolation: isolate; }
+.drawer-item.cubby[data-deck-id="orrery"] .cubby-tool::before { content: ''; position: absolute; z-index: -1; left: -7.12%; top: -5.38%; width: 114.25%; height: 110.77%; background: url(/sky/orrery-slot.webp?v=1) center / 100% 100% no-repeat; pointer-events: none; }
+.drawer-item.cubby[data-deck-id="orrery"].is-out .cubby-tool::before { display: block; }
