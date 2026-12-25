@@ -1,0 +1,395 @@
+{
+ "schemaVersion": 1,
+ "id": "geomancy",
+ "name": "Geomancy",
+ "subtitle": "The sixteen figures · 16 cards",
+ "creator": "Cards drawn by MMTC",
+ "description": "Sixteen figures of dots from one of the most widespread old ways of divining.",
+ "cardCount": 16,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 112,
+  "thickness": 0.5
+ },
+ "edgeColor": "#60402a",
+ "artworkLicense": "Original MMTC drawing of the traditional figures.",
+ "credit": "Original MMTC drawing of the traditional figures.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design"
+ },
+ "about": {
+  "byline": "Arab, African and European tradition",
+  "history": [
+   "Geomancy, divination by the earth, began with marks or dots made in sand. It was practiced in the Arab world by the Middle Ages, spread into Europe in the twelfth century and has relatives in Africa.",
+   "Each figure is four rows of one or two dots, giving sixteen in all. When used for divination, draw one and ask how it bears on your question."
+  ]
+ },
+ "cards": [
+  {
+   "id": "via",
+   "name": "Via",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/via.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "Four single dots make a road. Geomancers linked it with the Moon and with anything on the move.",
+    "keywordsUp": [
+     "movement",
+     "a path"
+    ],
+    "keywordsRev": [
+     "drifting"
+    ],
+    "upright": "Get moving. The road is the answer.",
+    "reversed": "You are moving to avoid arriving."
+   }
+  },
+  {
+   "id": "populus",
+   "name": "Populus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/populus.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "Eight dots, the fullest figure: a crowd. It takes its color from whatever stands around it.",
+    "keywordsUp": [
+     "community",
+     "gathering"
+    ],
+    "keywordsRev": [
+     "going along"
+    ],
+    "upright": "Ask the group and listen.",
+    "reversed": "The crowd is deciding for you."
+   }
+  },
+  {
+   "id": "conjunctio",
+   "name": "Conjunctio",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/conjunctio.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "The shape narrows to meet in the middle, like two roads crossing. It was tied to Mercury, patron of go-betweens.",
+    "keywordsUp": [
+     "meeting",
+     "agreement"
+    ],
+    "keywordsRev": [
+     "entanglement"
+    ],
+    "upright": "Bring the two sides together.",
+    "reversed": "Too many threads are knotted."
+   }
+  },
+  {
+   "id": "carcer",
+   "name": "Carcer",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/carcer.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "Single dots close off both ends, making a cell. It could also mean something kept safe.",
+    "keywordsUp": [
+     "structure",
+     "commitment"
+    ],
+    "keywordsRev": [
+     "confinement"
+    ],
+    "upright": "A firm boundary will help.",
+    "reversed": "Check whether the door is really locked."
+   }
+  },
+  {
+   "id": "fortuna-major",
+   "name": "Fortuna Major",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/fortuna-major.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "Read as lasting success that starts hard and ends well. It belongs to the Sun.",
+    "keywordsUp": [
+     "lasting success"
+    ],
+    "keywordsRev": [
+     "slow start"
+    ],
+    "upright": "Your own strength will carry it.",
+    "reversed": "Do not quit during the hard opening."
+   }
+  },
+  {
+   "id": "fortuna-minor",
+   "name": "Fortuna Minor",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/fortuna-minor.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "Quick luck, often with outside help, that may not stay. It is the other face of the Sun.",
+    "keywordsUp": [
+     "quick help"
+    ],
+    "keywordsRev": [
+     "short lived"
+    ],
+    "upright": "Take the opening while it is open.",
+    "reversed": "Do not build on a passing lift."
+   }
+  },
+  {
+   "id": "acquisitio",
+   "name": "Acquisitio",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/acquisitio.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "The figure looks like two cups held upright, ready to fill. It was given to Jupiter.",
+    "keywordsUp": [
+     "gain",
+     "increase"
+    ],
+    "keywordsRev": [
+     "grasping"
+    ],
+    "upright": "Something is coming in. Make room.",
+    "reversed": "More is not solving it."
+   }
+  },
+  {
+   "id": "amissio",
+   "name": "Amissio",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/amissio.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "The same cups turned over. Loss is bad for money and good for a fever or a grudge.",
+    "keywordsUp": [
+     "letting go"
+    ],
+    "keywordsRev": [
+     "draining"
+    ],
+    "upright": "Release what you wanted rid of.",
+    "reversed": "Find where it is leaking."
+   }
+  },
+  {
+   "id": "laetitia",
+   "name": "Laetitia",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/laetitia.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "One dot above a broad base, like a tower or a lifted head. It is Jupiter in a generous mood.",
+    "keywordsUp": [
+     "joy",
+     "rising"
+    ],
+    "keywordsRev": [
+     "giddiness"
+    ],
+    "upright": "Lift your head. Good news suits you.",
+    "reversed": "Celebrate, then check the footing."
+   }
+  },
+  {
+   "id": "tristitia",
+   "name": "Tristitia",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/tristitia.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "A stake driven into the ground. Heavy for journeys, it was thought good for building and burying roots.",
+    "keywordsUp": [
+     "depth",
+     "staying put"
+    ],
+    "keywordsRev": [
+     "gloom"
+    ],
+    "upright": "Go slow and dig a foundation.",
+    "reversed": "Do not set up house in the low mood."
+   }
+  },
+  {
+   "id": "puella",
+   "name": "Puella",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/puella.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "A figure of charm and balance given to Venus. Traditional readers said its answers could be changeable.",
+    "keywordsUp": [
+     "grace",
+     "harmony"
+    ],
+    "keywordsRev": [
+     "fickleness"
+    ],
+    "upright": "Choose the kind and beautiful way.",
+    "reversed": "A pleasant surface is not a promise."
+   }
+  },
+  {
+   "id": "puer",
+   "name": "Puer",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/puer.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "Drawn like a raised sword and linked with Mars: bold, young and rash.",
+    "keywordsUp": [
+     "courage",
+     "drive"
+    ],
+    "keywordsRev": [
+     "rashness"
+    ],
+    "upright": "Act with some daring.",
+    "reversed": "Put the sword down and count to ten."
+   }
+  },
+  {
+   "id": "albus",
+   "name": "Albus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/albus.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "White for clear thought and a cool head. It was a Mercury figure, slow and wise.",
+    "keywordsUp": [
+     "clarity",
+     "patience"
+    ],
+    "keywordsRev": [
+     "coldness"
+    ],
+    "upright": "Think it through quietly.",
+    "reversed": "Thinking has replaced feeling."
+   }
+  },
+  {
+   "id": "rubeus",
+   "name": "Rubeus",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/rubeus.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "Red for heat and upheaval. Some geomancers would stop a reading if it came first.",
+    "keywordsUp": [
+     "passion",
+     "warning"
+    ],
+    "keywordsRev": [
+     "temper"
+    ],
+    "upright": "Notice the heat and name it.",
+    "reversed": "Cool off before you answer."
+   }
+  },
+  {
+   "id": "caput-draconis",
+   "name": "Caput Draconis",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/caput-draconis.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "Named for the point where the Moon crosses the Sun’s path going north. A way in.",
+    "keywordsUp": [
+     "beginning",
+     "entrance"
+    ],
+    "keywordsRev": [
+     "false start"
+    ],
+    "upright": "Begin. A door is opening.",
+    "reversed": "Make sure this is the right door."
+   }
+  },
+  {
+   "id": "cauda-draconis",
+   "name": "Cauda Draconis",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Figures",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/cauda-draconis.webp",
+   "rights": "Original MMTC drawing of the traditional figures.",
+   "meaning": {
+    "context": "The southern crossing of the Moon, where eclipses can also fall. A way out.",
+    "keywordsUp": [
+     "ending",
+     "exit"
+    ],
+    "keywordsRev": [
+     "clinging"
+    ],
+    "upright": "Finish it and walk out.",
+    "reversed": "What is over is still trailing you."
+   }
+  }
+ ]
+}

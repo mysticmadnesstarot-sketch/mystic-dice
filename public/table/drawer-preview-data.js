@@ -456,6 +456,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/atalanta-fugiens/cards/at-14.webp"
     ]
   },
+  "geomancy": {
+    "label": "Geomancy",
+    "aspect": 0.625,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/geomancy/cards/via.webp",
+      "/cards/decks/geomancy/cards/populus.webp",
+      "/cards/decks/geomancy/cards/acquisitio.webp",
+      "/cards/decks/geomancy/cards/laetitia.webp",
+      "/cards/decks/geomancy/cards/caput-draconis.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

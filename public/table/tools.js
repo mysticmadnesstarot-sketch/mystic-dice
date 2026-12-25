@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=146';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=147';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -383,6 +383,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 90, height: 90, depth: 17 },
     thumbUrl: '/cards/decks/atalanta-fugiens/back-v1.webp',
     edgeColor: '#4a2a1c',
+    shopId: null,
+  },
+  {
+    id: 'geomancy',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Geomancy',
+    shortLabel: 'Geomancy',
+    subtitle: 'Oracle · 16 figures',
+    dimensionsMm: { width: 70, height: 112, depth: 17 },
+    thumbUrl: '/cards/decks/geomancy/back-v1.webp',
+    edgeColor: '#60402a',
     shopId: null,
   },
   {

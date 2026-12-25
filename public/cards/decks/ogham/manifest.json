@@ -1,0 +1,486 @@
+{
+ "schemaVersion": 1,
+ "id": "ogham",
+ "name": "Ogham",
+ "subtitle": "Irish tree letters · 20 cards",
+ "creator": "Cards drawn by MMTC",
+ "description": "The twenty letters of the early Irish alphabet and the trees tradition gives them.",
+ "cardCount": 20,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 112,
+  "thickness": 0.5
+ },
+ "edgeColor": "#2c3c2c",
+ "artworkLicense": "Original MMTC drawing of the ogham letters.",
+ "credit": "Original MMTC drawing of the ogham letters.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design"
+ },
+ "about": {
+  "byline": "Ireland · from about the 4th century",
+  "history": [
+   "Ogham is an early Irish alphabet of strokes cut across a line, often along the edge of a standing stone. Most surviving inscriptions are names.",
+   "Medieval scholars gave the letters meanings, many of them trees. Using them for divination is largely a modern practice, so take each one as a prompt."
+  ]
+ },
+ "cards": [
+  {
+   "id": "beith",
+   "name": "Beith",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/beith.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "The first letter. Birch is one of the first trees to take open ground, which made it a natural opening.",
+    "keywordsUp": [
+     "fresh start"
+    ],
+    "keywordsRev": [
+     "hesitation"
+    ],
+    "upright": "Begin lightly and soon.",
+    "reversed": "The ground is clear. What is stopping you?"
+   }
+  },
+  {
+   "id": "luis",
+   "name": "Luis",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/luis.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Linked with rowan, long hung by doors in Ireland and Scotland against harm. The old word may also mean flame.",
+    "keywordsUp": [
+     "protection",
+     "spark"
+    ],
+    "keywordsRev": [
+     "over-guarded"
+    ],
+    "upright": "Guard what matters.",
+    "reversed": "The charm has become a wall."
+   }
+  },
+  {
+   "id": "fearn",
+   "name": "Fearn",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/fearn.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Alder grows with its feet in water and its timber lasts when wet, so it served for piles and foundations.",
+    "keywordsUp": [
+     "steadiness"
+    ],
+    "keywordsRev": [
+     "waterlogged"
+    ],
+    "upright": "You can stand in deep feelings.",
+    "reversed": "Lift your feet out for a while."
+   }
+  },
+  {
+   "id": "sail",
+   "name": "Sail",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/sail.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Willow bends readily and is woven into baskets. Its bark was also chewed for pain.",
+    "keywordsUp": [
+     "flexibility",
+     "relief"
+    ],
+    "keywordsRev": [
+     "bending too far"
+    ],
+    "upright": "Bend and you will not break.",
+    "reversed": "Decide where you stop giving way."
+   }
+  },
+  {
+   "id": "nin",
+   "name": "Nin",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/nin.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "The name may mean a fork or loft; later tradition connects it with ash, the wood of spear shafts.",
+    "keywordsUp": [
+     "connection",
+     "reach"
+    ],
+    "keywordsRev": [
+     "split loyalty"
+    ],
+    "upright": "Join what is high to what is low.",
+    "reversed": "The fork asks you to pick."
+   }
+  },
+  {
+   "id": "uath",
+   "name": "Uath",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/uath.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "The word means fear or terror. Hawthorn, its usual tree, is still left standing in Irish fields as a fairy tree.",
+    "keywordsUp": [
+     "caution",
+     "respect"
+    ],
+    "keywordsRev": [
+     "dread"
+    ],
+    "upright": "Tread carefully here.",
+    "reversed": "Name the fear and it shrinks."
+   }
+  },
+  {
+   "id": "dair",
+   "name": "Dair",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/dair.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Oak. Irish place names with daire remember old oak woods, and the tree stood for strength and kingship.",
+    "keywordsUp": [
+     "strength",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "stubbornness"
+    ],
+    "upright": "Hold your ground.",
+    "reversed": "A stiff trunk catches the whole storm."
+   }
+  },
+  {
+   "id": "tinne",
+   "name": "Tinne",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/tinne.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Often read as holly; the word may also mean a bar of metal. Holly stays green and prickled all winter.",
+    "keywordsUp": [
+     "resilience",
+     "challenge"
+    ],
+    "keywordsRev": [
+     "prickliness"
+    ],
+    "upright": "Keep your color through the cold.",
+    "reversed": "Your defences are scratching friends."
+   }
+  },
+  {
+   "id": "coll",
+   "name": "Coll",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/coll.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Hazel. In Irish story, nuts from nine hazels fall into a well and give wisdom to the salmon.",
+    "keywordsUp": [
+     "wisdom",
+     "insight"
+    ],
+    "keywordsRev": [
+     "cleverness"
+    ],
+    "upright": "Crack the nut: study it.",
+    "reversed": "Knowing is not the same as wise."
+   }
+  },
+  {
+   "id": "ceirt",
+   "name": "Ceirt",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/ceirt.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Usually glossed as apple, though it may mean a bush or a rag. Irish tales send heroes to an isle of apple trees.",
+    "keywordsUp": [
+     "beauty",
+     "choice"
+    ],
+    "keywordsRev": [
+     "temptation"
+    ],
+    "upright": "Choose what truly feeds you.",
+    "reversed": "The shine is doing the choosing."
+   }
+  },
+  {
+   "id": "muin",
+   "name": "Muin",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/muin.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "The word can mean neck, trick or love. Tradition reads it as a vine or thicket that climbs and binds.",
+    "keywordsUp": [
+     "affection",
+     "weaving"
+    ],
+    "keywordsRev": [
+     "tangles"
+    ],
+    "upright": "Let things intertwine.",
+    "reversed": "Something is wound too tight."
+   }
+  },
+  {
+   "id": "gort",
+   "name": "Gort",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/gort.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Gort is a tilled field; later lists give it ivy, which climbs anything it can reach.",
+    "keywordsUp": [
+     "growth",
+     "persistence"
+    ],
+    "keywordsRev": [
+     "overgrowth"
+    ],
+    "upright": "Keep climbing.",
+    "reversed": "Cut back what is smothering."
+   }
+  },
+  {
+   "id": "ngetal",
+   "name": "nGétal",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/ngetal.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Read as reed or broom. Reeds thatched roofs and bowed in wind without falling.",
+    "keywordsUp": [
+     "healing",
+     "shelter"
+    ],
+    "keywordsRev": [
+     "swaying"
+    ],
+    "upright": "Gather what will keep you dry.",
+    "reversed": "Every breeze is moving you."
+   }
+  },
+  {
+   "id": "straif",
+   "name": "Straif",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/straif.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Blackthorn flowers white before its leaves and bears sour sloes on fierce thorns.",
+    "keywordsUp": [
+     "hard truth"
+    ],
+    "keywordsRev": [
+     "bitterness"
+    ],
+    "upright": "Face the sharp part honestly.",
+    "reversed": "Do not nurse the sourness."
+   }
+  },
+  {
+   "id": "ruis",
+   "name": "Ruis",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/ruis.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "The word suggests redness, such as a blush. Elder is its tree, with white flowers and dark berries.",
+    "keywordsUp": [
+     "change",
+     "maturity"
+    ],
+    "keywordsRev": [
+     "shame"
+    ],
+    "upright": "Let one season end.",
+    "reversed": "The blush is telling you something."
+   }
+  },
+  {
+   "id": "ailm",
+   "name": "Ailm",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/ailm.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Taken as pine or fir, tall enough to see from far off. It is the first of the vowels.",
+    "keywordsUp": [
+     "perspective"
+    ],
+    "keywordsRev": [
+     "aloofness"
+    ],
+    "upright": "Climb for the long view.",
+    "reversed": "Come down where people are."
+   }
+  },
+  {
+   "id": "onn",
+   "name": "Onn",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/onn.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Gorse or furze, which blooms in yellow through much of the year on poor ground.",
+    "keywordsUp": [
+     "hope",
+     "plenty"
+    ],
+    "keywordsRev": [
+     "scattered hope"
+    ],
+    "upright": "There is gold on thin soil.",
+    "reversed": "Gather your hopes into one."
+   }
+  },
+  {
+   "id": "ur",
+   "name": "Úr",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/ur.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "The word means earth or soil, and can mean fresh. Heather covers the upland with it.",
+    "keywordsUp": [
+     "grounding",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "burial"
+    ],
+    "upright": "Return to the ground.",
+    "reversed": "You are digging when you should plant."
+   }
+  },
+  {
+   "id": "edad",
+   "name": "Edad",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/edad.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "Aspen leaves tremble in the least wind. The letter name itself is obscure.",
+    "keywordsUp": [
+     "sensitivity",
+     "courage"
+    ],
+    "keywordsRev": [
+     "nerves"
+    ],
+    "upright": "Shake, and do it anyway.",
+    "reversed": "Find shelter before deciding."
+   }
+  },
+  {
+   "id": "idad",
+   "name": "Idad",
+   "arcana": "oracle",
+   "suit": "major",
+   "suitName": "Letters",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/idad.webp",
+   "rights": "Original MMTC drawing of the ogham letters.",
+   "meaning": {
+    "context": "The last letter, read as yew: evergreen, very long lived and planted by churches.",
+    "keywordsUp": [
+     "endings",
+     "memory"
+    ],
+    "keywordsRev": [
+     "stuck in the past"
+    ],
+    "upright": "Honor what has been.",
+    "reversed": "Let the old year close."
+   }
+  }
+ ]
+}

@@ -194,5 +194,9 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/visconti-sforza/back-v1.webp": "/table/previews/visconti-sforza/back-v1.24dc3d807f7f9d27.webp",
   "/cards/decks/wirth-1889/back-v9.webp": "/table/previews/wirth-1889/back-v9.85605c34a904a482.webp",
   "/cards/decks/yoshitoshi-ghosts/back-v1.webp": "/table/previews/yoshitoshi-ghosts/back-v1.c24193b8a77b7a66.webp",
-  "/cards/decks/yoshitoshi-moon/back-vector-emblem5.webp": "/table/previews/yoshitoshi-moon/back-vector-emblem5.e3b3c3cbf0b84e7e.webp"
+  "/cards/decks/yoshitoshi-moon/back-vector-emblem5.webp": "/table/previews/yoshitoshi-moon/back-vector-emblem5.e3b3c3cbf0b84e7e.webp",
+  "/cards/decks/geomancy/cards/acquisitio.webp": "/table/previews/geomancy/acquisitio.01743fbd92fc74fe.webp",
+  "/cards/decks/geomancy/cards/caput-draconis.webp": "/table/previews/geomancy/caput-draconis.fa5af2e9d3208a63.webp",
+  "/cards/decks/geomancy/cards/via.webp": "/table/previews/geomancy/via.475b6a88cb5a4781.webp",
+  "/cards/decks/geomancy/back-v1.webp": "/table/previews/geomancy/back-v1.278eb16ec233fa55.webp"
 };

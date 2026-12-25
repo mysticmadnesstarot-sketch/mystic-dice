@@ -377,6 +377,18 @@ export const DECK_CATALOG = [
     edgeColor: '#4a2a1c',
   },
   {
+    id: 'geomancy',
+    label: 'Geomancy',
+    shortLabel: 'Geomancy',
+    subtitle: 'The sixteen figures · oracle',
+    fullName: 'Geomancy (the sixteen figures)',
+    manifestUrl: `${DECKS_ROOT}geomancy/manifest.json`,
+    baseUrl: `${DECKS_ROOT}geomancy/`,
+    thumbUrl: `${DECKS_ROOT}geomancy/back-v1.webp`,
+    aspect: 500 / 800,
+    edgeColor: '#60402a',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',
