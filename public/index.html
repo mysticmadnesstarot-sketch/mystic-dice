@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=95" />
-    <link rel="stylesheet" href="/table/table.css?v=four3" />
+    <link rel="stylesheet" href="/table/table.css?v=chart1" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -458,6 +458,8 @@
               <button type="button" class="mini-btn" id="btn-reveal-all">Turn cards over</button>
             </div>
 
+            <div class="reading-chart" id="reading-chart" hidden></div>
+
             <div class="lens" id="reading-lens">
               <label for="lensSel" class="lens-picker">Read as</label>
               <div class="lsel lens-picker">
@@ -695,8 +697,8 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9327"></script>
-    <script type="module">import { initObservatory } from "/sky/observatory.js?v=room1"; initObservatory();</script>
+    <script type="module" src="/cards/app.js?v=9329"></script>
+    <script type="module">import { initObservatory } from "/sky/observatory.js?v=chart1"; initObservatory();</script>
     <script src="/track.js" defer></script>
   </body>
 </html>

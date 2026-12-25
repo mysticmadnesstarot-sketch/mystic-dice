@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=158';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=159';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -10,15 +10,16 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=98';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
-import { initAccount } from '../table/account.js?v=33';
-import { TableDrawerController } from '../table/drawer.js?v=233';
+import { initAccount } from '../table/account.js?v=34';
+import { TableDrawerController } from '../table/drawer.js?v=234';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=43';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=43';
-import { TABLE_TOOLS } from '../table/tools.js?v=196';
+import { recordRecent } from '../table/recents.js?v=44';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=44';
+import { TABLE_TOOLS } from '../table/tools.js?v=197';
+import { addChart, initChartRow } from '../sky/chart-reading.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=196';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=197';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -4004,6 +4005,10 @@ async function initTarotCards() {
     readingAbort = new AbortController();
     const sig = readingAbort.signal;
 
+    // Cards by themselves, or with the reader's birth chart if they asked for it
+    built.payload = await addChart(built.payload, entries.filter((e) => e.faceUp).map((e) => e.card));
+    if (sig.aborted) return;
+
     try {
       if (window.mmTrack) window.mmTrack('cardReading', activeDeckId);
       if (window.mmOfferHome) setTimeout(window.mmOfferHome, 2500);
@@ -4082,6 +4087,7 @@ async function initTarotCards() {
     }
   }
 
+  let paintChartRow = null;
   function openTableReading() {
     setOpenTray(null);
     setSettingsOpen(false);
@@ -4094,6 +4100,8 @@ async function initTarotCards() {
     readingBackdrop.hidden = false;
     btnRead.setAttribute('aria-expanded', 'true');
     syncReadingSheetControls();
+    paintChartRow ||= initChartRow(document.getElementById('reading-chart'));
+    paintChartRow();
     refreshBudget();
     updateOnboardingUi();
   }

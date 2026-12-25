@@ -1,7 +1,7 @@
 // Your own chart for the orrery. Same saved record as the chart explorer (mmtc-natal-v1), so details
 // entered in either place work in both. Nothing here leaves the device except the town name you search.
 const KEY = 'mmtc-natal-v1';
-const NAMES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
+const NAMES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
 const RAD = Math.PI / 180, DAY = 864e5;
 const norm = (n) => ((n % 360) + 360) % 360;
 export const signIndex = (lon) => Math.floor(norm(lon) / 30);
@@ -86,16 +86,18 @@ export function birthForm(host, { record, onSave, onForget }) {
   box.className = 'sky-birth';
   box.noValidate = true;
   box.innerHTML = `<div class="sky-birth-head"><h2>Your birth details</h2><button type="button" data-x aria-label="Close">×</button></div>
-    <p>Kept on this device. Only the town name is sent out, to find it on the map.</p>
+    <p>Your birth details stay on this device. Only the town name is sent out, to find it on the map.</p>
     <label>Date<input name="date" type="date" min="1900-01-01" max="2100-12-31"></label>
     <label>Time<input name="time" type="time"></label>
     <label class="sky-check"><input name="unknown" type="checkbox"> I don’t know my birth time</label>
     <label>Town you were born in<span class="sky-find"><input name="town" autocomplete="off" placeholder="City or town"><button type="button" data-find>Find</button></span></label>
     <div class="sky-places"></div>
+    <label class="sky-check"><input name="readings" type="checkbox"> Use my chart in my card readings. Your signs and houses go with the cards, not your birth date, time or town.</label>
     <p class="sky-error" role="alert"></p>
     <button type="submit" class="sky-main">Show my chart</button>
     <button type="button" data-forget hidden>Remove my birth details</button>`;
   host.appendChild(box);
+  try { box.elements.readings.checked = localStorage.getItem('mmtc-chart-reading') !== 'off'; } catch { /* stays as it is */ }
   const f = box.elements, list = box.querySelector('.sky-places'), error = box.querySelector('.sky-error');
   let place = null, request = null;
   const pick = (p) => { place = p; f.town.value = p.name; list.replaceChildren(); error.textContent = ''; };
@@ -138,7 +140,18 @@ export function birthForm(host, { record, onSave, onForget }) {
       const next = { name: record?.name || 'Your chart', place, instant: instantFrom(f.date.value, f.unknown.checked ? '12:00' : f.time.value, place.zone) };
       if (f.unknown.checked) next.timeUnknown = true;
       const kept = saveNatal(next);
+      try { localStorage.setItem('mmtc-chart-reading', f.readings.checked ? 'on' : 'off'); } catch { /* not kept */ }
       box.remove(); onSave(next, kept);
     } catch (err) { error.textContent = err.message; }
   });
+}
+
+// The aspects inside the birth chart itself, closest first.
+export function natalAspects(chart, orb = 5) {
+  const list = chart.bodies.filter((b) => !(b.name === 'Moon' && chart.moonUnsure)), found = [];
+  list.forEach((a, i) => list.slice(i + 1).forEach((b) => {
+    const apart = Math.abs(((a.lon - b.lon + 540) % 360) - 180);
+    for (const [angle, verb, meaning] of ASPECTS) if (Math.abs(apart - angle) <= orb) found.push({ a: a.name, b: b.name, verb, meaning, off: Math.abs(apart - angle) });
+  }));
+  return found.sort((x, y) => x.off - y.off);
 }

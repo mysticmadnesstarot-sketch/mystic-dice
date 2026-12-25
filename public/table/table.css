@@ -1497,3 +1497,14 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .drawer-carousel-page .cubby-tool.is-deck:not(.is-pile) { filter: none; box-shadow: 0 2px 0 var(--deck-edge), 0 3px 0 rgba(0,0,0,.35), 0 5px 10px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.5); }
 .drawer-carousel-page .cubby-tool.is-box:not(.is-prop) { filter: none; box-shadow: 0 3px 0 #3e2612, 0 5px 12px rgba(0,0,0,.6), 0 9px 18px rgba(0,0,0,.5); }
 .drawer-carousel-page .cubby-tool.is-pile, .drawer-carousel-page .cubby-tool.is-prop, .drawer-daycard-face, .drawer-featured-fan img { will-change: transform; }
+
+/* Birth chart row in the reading sheet, and its form when opened from there. */
+.reading-chart { margin: 0 0 12px; }
+.chart-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; color: #fff; cursor: pointer; }
+.chart-switch input { width: 22px; height: 22px; accent-color: #fff; }
+.reading-chart small { display: block; font-size: 12px; line-height: 1.4; color: rgba(255,255,255,.72); }
+.chart-add { width: 100%; min-height: 44px; border: 1px solid rgba(255,255,255,.24); border-radius: 12px; background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.sky.sky-form-host { z-index: 200; background: rgba(8,6,12,.72); }
+.lens.is-complete ~ .reading-chart, .reading-chart:has(~ .lens.is-complete), .reading-chart:has(~ .lens.is-loading) { display: none; }
+.sky .sky-card .meaning-copy, .sky .sky-card .meaning-guidance { white-space: pre-line; }
+.sky .sky-me { flex-wrap: wrap; }

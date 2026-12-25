@@ -1,0 +1,422 @@
+[
+ {
+  "id": "dy-01",
+  "title": "File:Signo Cipactli.png",
+  "suit": "east",
+  "name": "Crocodile",
+  "meaning": {
+   "context": "Cipactli opens the count. In Aztec story the gods made the earth from this toothed sea creature. Tonacatecuhtli, Lord of Sustenance, keeps the day. One Crocodile promised a good life, but Sahagún’s elders warned that careless people could lose it.",
+   "keywordsUp": [
+    "beginnings",
+    "nourishment",
+    "solid ground"
+   ],
+   "keywordsRev": [
+    "carelessness",
+    "hunger",
+    "false start"
+   ],
+   "upright": "You are standing at the first day of something. Feed it early and it will hold your weight.",
+   "reversed": "A good start still needs tending. See what you have let slide and pick it back up."
+  }
+ },
+ {
+  "id": "dy-02",
+  "title": "File:Signo Ehécatl.png",
+  "suit": "north",
+  "name": "Wind",
+  "meaning": {
+   "context": "Ehecatl is Quetzalcoatl, the Feathered Serpent, as the wind that sweeps the road for the rain. His bird-like mask blows. The Florentine Codex says people born on Nine Wind would strive and slip back, their lives like wind.",
+   "keywordsUp": [
+    "breath",
+    "movement",
+    "fresh ideas"
+   ],
+   "keywordsRev": [
+    "scattering",
+    "restlessness",
+    "empty talk"
+   ],
+   "upright": "Let some air in. Say it out loud, change rooms, or let a new idea clear the path.",
+   "reversed": "You may be moving in every direction at once. Pick one road and sweep that."
+  }
+ },
+ {
+  "id": "dy-03",
+  "title": "File:Signo Calli.png",
+  "suit": "west",
+  "name": "House",
+  "meaning": {
+   "context": "Calli’s keeper is Tepeyollotl, Heart of the Mountain, the jaguar who lives inside the earth. The sign shows a roofed building with steps, seen from the side. One House was feared as a day of idlers and gamblers, though midwives held it in devotion.",
+   "keywordsUp": [
+    "home",
+    "rest",
+    "privacy"
+   ],
+   "keywordsRev": [
+    "hiding",
+    "laziness",
+    "clutter"
+   ],
+   "upright": "Go home, in whatever sense you need. Closing the door for a while will do you good.",
+   "reversed": "Shelter may have turned into hiding. Open a window, tidy one corner, or invite somebody in."
+  }
+ },
+ {
+  "id": "dy-04",
+  "title": "File:Signo Cuetzpallin.png",
+  "suit": "south",
+  "name": "Lizard",
+  "meaning": {
+   "context": "Drop a lizard from a height, Nahua elders said, and it runs off unhurt. People born on One Lizard would be the same: wiry, healthy and good at gathering what they need. Huehuecoyotl, the Old Coyote, patron of dance, keeps the day.",
+   "keywordsUp": [
+    "resilience",
+    "health",
+    "play"
+   ],
+   "keywordsRev": [
+    "stiffness",
+    "risk",
+    "overwork"
+   ],
+   "upright": "You can take this fall and keep running. Stay loose and trust your own quickness.",
+   "reversed": "Bouncing back every time gets tiring. Lie in the sun for a while before the next climb."
+  }
+ },
+ {
+  "id": "dy-05",
+  "title": "File:Signo Cóatl.png",
+  "suit": "east",
+  "name": "Serpent",
+  "meaning": {
+   "context": "Merchants waited for One Serpent before leaving on journeys that could last for years. Their elders sent them off with long speeches about hardship and heart. Chalchiuhtlicue, She of the Jade Skirt, goddess of rivers and lakes, keeps this day.",
+   "keywordsUp": [
+    "journeys",
+    "trade",
+    "good timing"
+   ],
+   "keywordsRev": [
+    "laziness",
+    "poor timing",
+    "loose plans"
+   ],
+   "upright": "Set out. The road looks favorable, and what you carry has value to somebody at the other end.",
+   "reversed": "The trip may need another day of packing. Ask someone who has walked it before."
+  }
+ },
+ {
+  "id": "dy-06",
+  "title": "File:Signo Miquiztli.png",
+  "suit": "north",
+  "name": "Death",
+  "meaning": {
+   "context": "On One Death, a day of the great god Tezcatlipoca, slaves were bathed and treated as his honored children, and nobody dared scold them. He could turn any fortune over. Tecciztecatl, the moon god, keeps this sign in the painted books.",
+   "keywordsUp": [
+    "change",
+    "humility",
+    "release"
+   ],
+   "keywordsRev": [
+    "clinging",
+    "fear",
+    "status"
+   ],
+   "upright": "Something is ending, and that levels the ground for everyone. Let it finish and be kind while it does.",
+   "reversed": "You may be holding a position that has already changed. Loosen your grip and see what stays."
+  }
+ },
+ {
+  "id": "dy-07",
+  "title": "File:Signo Mázatl.png",
+  "suit": "west",
+  "name": "Deer",
+  "meaning": {
+   "context": "Deer bolt at thunder, and the Florentine Codex says people born on One Deer would startle just as easily. A commoner’s child, though, might grow into a brave warrior. Tlaloc, the rain god whose thunder does the startling, keeps the day.",
+   "keywordsUp": [
+    "sensitivity",
+    "alertness",
+    "gentle courage"
+   ],
+   "keywordsRev": [
+    "fear",
+    "flight",
+    "overreaction"
+   ],
+   "upright": "Your nerves are picking up something real. Stand still, listen, and move when you are ready.",
+   "reversed": "Not every crack of thunder is meant for you. Breathe, then look for the actual danger."
+  }
+ },
+ {
+  "id": "dy-08",
+  "title": "File:Signo Tochtli.png",
+  "suit": "south",
+  "name": "Rabbit",
+  "meaning": {
+   "context": "“Four hundred rabbits” was a name for pulque, the drink made from maguey sap, because there are countless ways to be drunk. Its goddess Mayahuel keeps this day. One Rabbit was kinder, giving hard workers with full granaries.",
+   "keywordsUp": [
+    "plenty",
+    "fertility",
+    "enjoyment"
+   ],
+   "keywordsRev": [
+    "excess",
+    "escape",
+    "scattered effort"
+   ],
+   "upright": "Plant plenty and enjoy what comes up. Work and pleasure can share the same field.",
+   "reversed": "One more may be one too many. Notice which rabbit you have been chasing."
+  }
+ },
+ {
+  "id": "dy-09",
+  "title": "File:Signo Atl.png",
+  "suit": "east",
+  "name": "Water",
+  "meaning": {
+   "context": "Midwives bathed each newborn in the name of Chalchiuhtlicue, the water goddess, who ruled the thirteen days from One Water. The old books give this day to her opposite, Xiuhtecuhtli, lord of fire. One Water was a mixed day, good and bad by turns.",
+   "keywordsUp": [
+    "cleansing",
+    "emotion",
+    "balance"
+   ],
+   "keywordsRev": [
+    "flood",
+    "mood swings",
+    "being swept off"
+   ],
+   "upright": "Let the feeling move through, then wash your face and start again. Tides turn both ways.",
+   "reversed": "You may be in deeper than you planned. Get to the bank before you make a decision."
+  }
+ },
+ {
+  "id": "dy-10",
+  "title": "File:Signo Itzcuintli.png",
+  "suit": "north",
+  "name": "Dog",
+  "meaning": {
+   "context": "A dog was believed to carry its owner across the river of the dead, and Mictlantecuhtli, lord of that land, keeps this sign. One Dog belonged to the fire god, and newly chosen rulers held their feasts on it.",
+   "keywordsUp": [
+    "loyalty",
+    "guidance",
+    "warmth"
+   ],
+   "keywordsRev": [
+    "dependence",
+    "abandonment",
+    "misplaced trust"
+   ],
+   "upright": "Someone faithful is walking with you. Let them lead for a stretch, and thank them properly.",
+   "reversed": "Loyalty has to run in both directions. Look at who actually turns up."
+  }
+ },
+ {
+  "id": "dy-11",
+  "title": "File:Signo Ozomatli.png",
+  "suit": "west",
+  "name": "Monkey",
+  "meaning": {
+   "context": "Xochipilli, the Flower Prince, god of song and games, keeps this day. The Florentine Codex describes One Monkey people as friendly, musical and clever with their hands. The sign wears a fine ear ornament, dressed for a party.",
+   "keywordsUp": [
+    "humor",
+    "craft",
+    "friendship"
+   ],
+   "keywordsRev": [
+    "distraction",
+    "teasing",
+    "restlessness"
+   ],
+   "upright": "Play is the way in. Make something with your hands, and make somebody laugh.",
+   "reversed": "The joke may be covering a sore spot. Set the act aside with one person you trust."
+  }
+ },
+ {
+  "id": "dy-12",
+  "title": "File:Signo Malinalli.png",
+  "suit": "south",
+  "name": "Grass",
+  "meaning": {
+   "context": "Malinalli means twisted, like grass rolled into rope. The painters draw it as a jawbone with an eye, topped in many books by a tuft of grass. Patecatl, god of medicine and pulque, keeps the day. One Grass was dreaded like a wild beast.",
+   "keywordsUp": [
+    "tenacity",
+    "healing",
+    "regrowth"
+   ],
+   "keywordsRev": [
+    "strain",
+    "tangles",
+    "brittleness"
+   ],
+   "upright": "Grass comes back after fire and feet. So can you, one blade and one twist at a time.",
+   "reversed": "Things have knotted up. Pull one strand loose instead of yanking the whole rope."
+  }
+ },
+ {
+  "id": "dy-13",
+  "title": "File:Signo Ácatl.png",
+  "suit": "east",
+  "name": "Reed",
+  "meaning": {
+   "context": "Reeds became arrows and darts, and this one is pointed and ready to fly. Tezcatlipoca, Smoking Mirror, keeps the day. One Reed belonged to Quetzalcoatl, and lords made offerings to him, though children born then were expected to be gossips.",
+   "keywordsUp": [
+    "direction",
+    "purpose",
+    "leadership"
+   ],
+   "keywordsRev": [
+    "gossip",
+    "hollowness",
+    "missed aim"
+   ],
+   "upright": "Aim before you let go. A slender thing with a clear direction travels far.",
+   "reversed": "Words may be flying without a target. Check the story before you pass it on."
+  }
+ },
+ {
+  "id": "dy-14",
+  "title": "File:Signo Océlotl.png",
+  "suit": "north",
+  "name": "Jaguar",
+  "meaning": {
+   "context": "Aztec jaguar warriors wore the spotted skin into battle. Tlazolteotl, the goddess who took in people’s wrongdoing and cleansed them, keeps this sign. One Jaguar was a hard birthday, and those born on it were told that prayer and discipline could soften their fate.",
+   "keywordsUp": [
+    "courage",
+    "power",
+    "night vision"
+   ],
+   "keywordsRev": [
+    "aggression",
+    "bad habits",
+    "old guilt"
+   ],
+   "upright": "You can see better in the dark than you think. Move quietly and trust your strength.",
+   "reversed": "Power with nowhere to go turns on its owner. Own up to one thing and feel the weight lift."
+  }
+ },
+ {
+  "id": "dy-15",
+  "title": "File:Signo Cuauhtli.png",
+  "suit": "west",
+  "name": "Eagle",
+  "meaning": {
+   "context": "The eagle belongs to the sun, and eagle warriors fought in its name. Xipe Totec, Our Lord the Flayed One, god of spring renewal, keeps the day. People born on One Eagle were expected to be bold and proud, and quick to boast.",
+   "keywordsUp": [
+    "boldness",
+    "vision",
+    "ambition"
+   ],
+   "keywordsRev": [
+    "arrogance",
+    "quarrels",
+    "overreach"
+   ],
+   "upright": "Take the high view, then act on it. A little nerve suits you now.",
+   "reversed": "Pride may be picking fights on your behalf. Come down a branch and hear the other side."
+  }
+ },
+ {
+  "id": "dy-16",
+  "title": "File:Signo Cozcacuauhtli.png",
+  "suit": "south",
+  "name": "Vulture",
+  "meaning": {
+   "context": "One Vulture was the sign of the old. People born on it could hope for a long, contented life, and the bird’s bare head suited the idea. Itzpapalotl, Obsidian Butterfly, keeps the day. The painter gave him an earring and a fine crest.",
+   "keywordsUp": [
+    "long life",
+    "wisdom",
+    "patience"
+   ],
+   "keywordsRev": [
+    "stubbornness",
+    "fatigue",
+    "living in the past"
+   ],
+   "upright": "Take the long view, or ask someone who has one. Nothing here needs to be rushed.",
+   "reversed": "Experience can harden into habit. Let somebody younger show you a different way."
+  }
+ },
+ {
+  "id": "dy-17",
+  "title": "File:Signo Ollin.png",
+  "suit": "east",
+  "name": "Movement",
+  "meaning": {
+   "context": "Ollin means movement, and also earthquake. Aztecs believed that they lived in the age of Four Movement, a sun that earthquakes would one day end. On that day they gave it quail and their own blood. Xolotl, a dog-headed god, keeps the sign.",
+   "keywordsUp": [
+    "change",
+    "momentum",
+    "shake-up"
+   ],
+   "keywordsRev": [
+    "instability",
+    "resistance",
+    "whiplash"
+   ],
+   "upright": "The ground is shifting, and you can shift with it. Bend your knees and keep moving.",
+   "reversed": "Too much is moving at once. Find the still point in the middle and hold it for a day."
+  }
+ },
+ {
+  "id": "dy-18",
+  "title": "File:Signo Técpatl.png",
+  "suit": "north",
+  "name": "Flint",
+  "meaning": {
+   "context": "A flint knife strikes sparks as well as cuts. One Flint was a day of Huitzilopochtli, patron god of the Aztecs, and promised brave men and capable, prosperous women. Chalchiuhtotolin, the Jeweled Turkey, a form of Tezcatlipoca, keeps the sign.",
+   "keywordsUp": [
+    "clarity",
+    "decision",
+    "truth"
+   ],
+   "keywordsRev": [
+    "sharp words",
+    "division",
+    "harshness"
+   ],
+   "upright": "Make the clean cut. A clear yes or no is kinder than a ragged maybe.",
+   "reversed": "You may be sharper than the moment calls for. Put the blade down and say it again."
+  }
+ },
+ {
+  "id": "dy-19",
+  "title": "File:Signo Quiáhuitl.png",
+  "suit": "west",
+  "name": "Rain",
+  "meaning": {
+   "context": "This is the face of Tlaloc, the rain god, with ringed eye and long teeth. The sun, Tonatiuh, keeps his day. On One Rain, the spirits of women who died in childbirth were thought to come down, and parents kept their children indoors.",
+   "keywordsUp": [
+    "nourishment",
+    "release",
+    "growth"
+   ],
+   "keywordsRev": [
+    "storm",
+    "sorrow",
+    "overprotection"
+   ],
+   "upright": "Let it rain. A good cry or a slow afternoon may be what the seeds were waiting for.",
+   "reversed": "You can stay in until the worst passes. Just remember to step outside when it does."
+  }
+ },
+ {
+  "id": "dy-20",
+  "title": "File:Signo Xóchitl.png",
+  "suit": "south",
+  "name": "Flower",
+  "meaning": {
+   "context": "Xochitl closes the count. Xochiquetzal, Flower Feather, goddess of love, beauty and weaving, keeps the day. Painters and weavers honored Seven Flower with fasting and offerings, and nobles danced when One Flower came around.",
+   "keywordsUp": [
+    "beauty",
+    "artistry",
+    "celebration"
+   ],
+   "keywordsRev": [
+    "vanity",
+    "idleness",
+    "fading interest"
+   ],
+   "upright": "Finish it beautifully, then enjoy it with people you love. Your gift grows when you practice it.",
+   "reversed": "A talent left alone starts to wilt. Spend half an hour with it today."
+  }
+ }
+]

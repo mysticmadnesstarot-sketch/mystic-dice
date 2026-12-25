@@ -1,0 +1,1192 @@
+{
+ "schemaVersion": 1,
+ "id": "tres-riches-heures",
+ "name": "Les Très Riches Heures",
+ "subtitle": "France · about 1411–1486 · 43 cards · 43 cards",
+ "creator": "The Limbourg brothers, Jean Colombe and others",
+ "description": "The months, heavens and Bible stories of the most famous prayer book of the Middle Ages.",
+ "cardCount": 43,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 103,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1f3f9e",
+ "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
+ "credit": "Les Très Riches Heures du Duc de Berry, France, about 1411–1486. Musée Condé, Chantilly, MS 65. Public domain, images via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Limbourg brothers, Jean Colombe and others · France, about 1411–1486",
+  "history": [
+   "A book of hours was a prayer book for people who weren’t monks, with prayers for set times of the day. John, Duke of Berry, a son and brother of French kings, collected them the way others collect jewels. Around 1411 he set three brothers from Nijmegen, Herman, Paul and Jean de Limbourg, to work on the richest one yet. In 1416 the duke and all three brothers died, possibly of plague, and the sheets lay unfinished.",
+   "Another painter, often identified as Barthélemy d’Eyck, worked on some of the calendar in the 1440s. In the 1480s the Duke of Savoy hired Jean Colombe of Bourges to complete the book. So three generations painted it, and you can sometimes see two of them on a single page. The Duke of Aumale bought it in 1856 and left it with his castle at Chantilly, where it still is.",
+   "The pictures follow the turning year, the sky, the life of Jesus and the trials people pass through. The book was made for prayer, and its scenes are still sacred to many Christians. The readings here are ours, offered in the spirit of its first use: open to a page, look for a long moment, and let the picture speak to the hour you are in."
+  ]
+ },
+ "cards": [
+  {
+   "id": "th-01",
+   "name": "January",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/th-01.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:006_MS_65_F1_V.jpg",
+   "meaning": {
+    "context": "New Year was the French court’s day for presents. The Duke of Berry, in blue and a fur hat, receives his guests while a voice behind him calls “approach, approach.” One year the Limbourgs gave him a splendid book that was really a painted block of wood.",
+    "keywordsUp": [
+     "generosity",
+     "welcome",
+     "new year"
+    ],
+    "keywordsRev": [
+     "excess",
+     "obligation",
+     "false friends"
+    ],
+    "upright": "Open the door and be glad of who comes. A gift that makes someone laugh counts double.",
+    "reversed": "Look at what your hospitality is costing. You can be kind and still say no."
+   }
+  },
+  {
+   "id": "th-02",
+   "name": "February",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/th-02.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:008_MS_65_F2_V.jpg",
+   "meaning": {
+    "context": "This is one of the first snowy landscapes in European painting. Three people warm themselves at a farmhouse fire, skirts hitched high, while birds peck at spilled grain and the beehives wear caps of snow. The painter noticed even the breath of the man hurrying home.",
+    "keywordsUp": [
+     "warmth",
+     "shelter",
+     "rest"
+    ],
+    "keywordsRev": [
+     "cold",
+     "scarcity",
+     "isolation"
+    ],
+    "upright": "Get close to the fire. You are allowed to do little until the weather turns.",
+    "reversed": "Someone nearby may be out in the cold. Knock, or let them see your light."
+   }
+  },
+  {
+   "id": "th-03",
+   "name": "March",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/th-03.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:010_MS_65_F3_V.jpg",
+   "meaning": {
+    "context": "The golden dragon over the tower is Melusine. The fairy built Lusignan castle for her husband on one condition, that he never look at her on Saturdays. He looked. She flew off, but came back to watch over her descendants. Below, a farmer simply gets on with plowing.",
+    "keywordsUp": [
+     "preparation",
+     "effort",
+     "first steps"
+    ],
+    "keywordsRev": [
+     "broken promise",
+     "delay",
+     "stiff ground"
+    ],
+    "upright": "Turn the first furrow. The field looks less enormous once you have started.",
+    "reversed": "A trust has been tested by curiosity. Say what you saw, and ask what can be mended."
+   }
+  },
+  {
+   "id": "th-04",
+   "name": "April",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/th-04.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:012_MS_65_F4_V.jpg",
+   "meaning": {
+    "context": "A couple exchange rings while two girls gather spring flowers at their feet. Among the nobility an engagement was a treaty as well as a romance, worked out by families. Scholars have linked the scene to the betrothal of the duke’s own daughter, Marie.",
+    "keywordsUp": [
+     "commitment",
+     "tenderness",
+     "agreement"
+    ],
+    "keywordsRev": [
+     "hesitation",
+     "pressure",
+     "unspoken terms"
+    ],
+    "upright": "A promise is ready to be made. Say it plainly, in front of people who love you.",
+    "reversed": "Make sure the choice is yours. A good match can stand a few more questions."
+   }
+  },
+  {
+   "id": "th-05",
+   "name": "May",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/th-05.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:014_MS_65_F5_V.jpg",
+   "meaning": {
+    "context": "On the first of May, courtiers rode out to fetch green branches and came home wearing them. The custom, called “bringing in the May,” had a dress code. Three ladies here have on the bright green gowns handed out for the day, and trumpets lead the way.",
+    "keywordsUp": [
+     "celebration",
+     "romance",
+     "fresh air"
+    ],
+    "keywordsRev": [
+     "showing off",
+     "exclusion",
+     "restlessness"
+    ],
+    "upright": "Go outside and wear something cheerful. Joy is easier to catch in company.",
+    "reversed": "Keeping up with the procession is tiring. Ride at your own speed or go home early."
+   }
+  },
+  {
+   "id": "th-06",
+   "name": "June",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/th-06.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:016_MS_65_F6_V.jpg",
+   "meaning": {
+    "context": "Barefoot haymakers rake a meadow by the Seine, within sight of the king’s palace in Paris. The tall chapel at the right is the Sainte-Chapelle, built to hold the Crown of Thorns. It is still standing, though the hayfield is long gone.",
+    "keywordsUp": [
+     "harvest",
+     "teamwork",
+     "good timing"
+    ],
+    "keywordsRev": [
+     "overwork",
+     "missed weather",
+     "weariness"
+    ],
+    "upright": "Make hay today. Conditions are good and friends are at hand.",
+    "reversed": "You’ve been working in full sun too long. Find some shade before you finish the row."
+   }
+  },
+  {
+   "id": "th-07",
+   "name": "July",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/th-07.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:018_MS_65_F7_V.jpg",
+   "meaning": {
+    "context": "Reapers cut the wheat while two shearers clip sheep in their laps, near the duke’s castle at Poitiers. Look for the swans on the water. Along with the bear, the swan was his personal emblem, and he had both painted into his book again and again.",
+    "keywordsUp": [
+     "abundance",
+     "skill",
+     "simple work"
+    ],
+    "keywordsRev": [
+     "shorn",
+     "stretched thin",
+     "taking stock"
+    ],
+    "upright": "Careful hands bring in more than hurried ones. Enjoy work that you know how to do.",
+    "reversed": "Something has been cut close. It grows back, given time and grass."
+   }
+  },
+  {
+   "id": "th-08",
+   "name": "August",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/th-08.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:020_MS_65_F8_V.jpg",
+   "meaning": {
+    "context": "Falconry had its own etiquette, its own vocabulary and birds worth a fortune. A lord’s party rides out with hawks on their fists. In the river behind them, below the castle of Étampes, the farm workers have taken off their clothes and gone for a swim.",
+    "keywordsUp": [
+     "leisure",
+     "focus",
+     "high summer"
+    ],
+    "keywordsRev": [
+     "idleness",
+     "status",
+     "cooling off"
+    ],
+    "upright": "Take the afternoon. Both the hunt and the swim are good answers to the heat.",
+    "reversed": "You may be watching other people’s pleasures. Find your own river."
+   }
+  },
+  {
+   "id": "th-09",
+   "name": "September",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/th-09.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:022_MS_65_F9_V.jpg",
+   "meaning": {
+    "context": "Grape pickers fill baskets below the castle of Saumur, and one stops to taste the crop. The page took two or more generations. The castle is given to a painter of the 1440s, often identified as Barthélemy d’Eyck, and the harvest to Jean Colombe, some forty years later.",
+    "keywordsUp": [
+     "ripeness",
+     "reward",
+     "shared work"
+    ],
+    "keywordsRev": [
+     "unfinished business",
+     "haste",
+     "sour grapes"
+    ],
+    "upright": "What was planted long ago is ready. Taste it, then share the basket.",
+    "reversed": "You can finish what someone else began. It doesn’t have to match perfectly."
+   }
+  },
+  {
+   "id": "th-10",
+   "name": "October",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/th-10.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:024_MS_65_F10_V.jpg",
+   "meaning": {
+    "context": "The fortress is the Louvre, as it looked when it was a king’s castle and not yet a museum. Across the Seine a man sows winter wheat. Threads hung with rags guard the seed, along with a scarecrow dressed as an archer, and the magpies have found some anyway.",
+    "keywordsUp": [
+     "sowing",
+     "foresight",
+     "investment"
+    ],
+    "keywordsRev": [
+     "loss",
+     "scattered effort",
+     "protection"
+    ],
+    "upright": "Plant now for a season you can’t see yet. Set aside a little for the birds.",
+    "reversed": "Some of the seed is being eaten. Guard the part that matters most."
+   }
+  },
+  {
+   "id": "th-11",
+   "name": "November",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/th-11.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:026_MS_65_F11_V.jpg",
+   "meaning": {
+    "context": "Pigs were driven into the oak woods each autumn to grow fat on acorns, a right called pannage that villagers guarded fiercely. The herdsman throws his stick to knock down more. Jean Colombe painted this month in the 1480s for the Duke of Savoy.",
+    "keywordsUp": [
+     "provision",
+     "thrift",
+     "readiness"
+    ],
+    "keywordsRev": [
+     "hoarding",
+     "hunger",
+     "lean times"
+    ],
+    "upright": "Shake the tree while the acorns are there. Practical steps now will ease the winter.",
+    "reversed": "Enough is a real amount. Work out what yours is before you gather more."
+   }
+  },
+  {
+   "id": "th-12",
+   "name": "December",
+   "arcana": "oracle",
+   "suit": "months",
+   "suitName": "Months",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/th-12.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:028_MS_65_F12_V.jpg",
+   "meaning": {
+    "context": "The hunt is over. Hounds close on a boar while a huntsman sounds his horn, and the dogs will be given their share, as custom demanded. The towers over the forest are Vincennes, where the Duke of Berry was born on the last day of November, 1340.",
+    "keywordsUp": [
+     "conclusion",
+     "courage",
+     "just reward"
+    ],
+    "keywordsRev": [
+     "aggression",
+     "exhaustion",
+     "letting go"
+    ],
+    "upright": "The chase is ending. Bring it to a clean finish and thank everyone who ran with you.",
+    "reversed": "You have run this down far enough. Call off the dogs."
+   }
+  },
+  {
+   "id": "th-13",
+   "name": "The Zodiac Man",
+   "arcana": "oracle",
+   "suit": "heavens",
+   "suitName": "Heavens",
+   "rank": 1,
+   "shortLabel": "13",
+   "image": "cards/th-13.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:032_MS_65_F14_V.jpg",
+   "meaning": {
+    "context": "Aries sits on his head and Pisces lies under his feet. Medieval physicians matched each sign to a part of the body, and they avoided bleeding a patient there while the Moon was passing through it. Scholars know of no other book of hours with a picture like this one.",
+    "keywordsUp": [
+     "body wisdom",
+     "harmony",
+     "timing"
+    ],
+    "keywordsRev": [
+     "imbalance",
+     "ignored signals",
+     "bad timing"
+    ],
+    "upright": "Your body keeps its own calendar. Ask what it wants today and take the answer seriously.",
+    "reversed": "One part of you is carrying the strain for the rest. Attend to it kindly."
+   }
+  },
+  {
+   "id": "th-14",
+   "name": "Saint John on Patmos",
+   "arcana": "oracle",
+   "suit": "heavens",
+   "suitName": "Heavens",
+   "rank": 2,
+   "shortLabel": "14",
+   "image": "cards/th-14.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:037_MS_65_F17.jpg",
+   "meaning": {
+    "context": "Exiled to the Greek island of Patmos, John wrote down his visions of the end of the world. Above him Christ sits among twenty-four elders in white. The eagle, John’s emblem, has a homelier job here. It is holding his pen case and ink.",
+    "keywordsUp": [
+     "inspiration",
+     "solitude",
+     "vision"
+    ],
+    "keywordsRev": [
+     "overwhelm",
+     "distance",
+     "a blank page"
+    ],
+    "upright": "Write it down while you can see it. Quiet has brought you something.",
+    "reversed": "The vision is bigger than you can manage today. Start with a single line."
+   }
+  },
+  {
+   "id": "th-15",
+   "name": "The Fall of the Rebel Angels",
+   "arcana": "oracle",
+   "suit": "heavens",
+   "suitName": "Heavens",
+   "rank": 3,
+   "shortLabel": "15",
+   "image": "cards/th-15.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Fr%C3%A8res_Limbourg_-_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_-_chute_des_anges_rebelles_-_Google_Art_Project.jpg",
+   "meaning": {
+    "context": "Lucifer was the brightest of the angels until he decided he should be first. He falls headlong, still wearing his crown, and his followers stream down behind him like blue and gold sparks. Up above, the seats they left stand empty.",
+    "keywordsUp": [
+     "pride",
+     "consequence",
+     "release"
+    ],
+    "keywordsRev": [
+     "a soft landing",
+     "humility",
+     "starting again"
+    ],
+    "upright": "Something built on being above others is coming down. Let it go without clinging.",
+    "reversed": "You have already hit the ground. From here you can stand up as yourself."
+   }
+  },
+  {
+   "id": "th-16",
+   "name": "The Last Judgment",
+   "arcana": "oracle",
+   "suit": "heavens",
+   "suitName": "Heavens",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/th-16.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_34r_-_The_Last_Judgement.jpg",
+   "meaning": {
+    "context": "Christ sits on a bank of cloud with the world under his feet. Mary and John the Baptist kneel on either side to plead for everyone. At bottom right the way to Hell is an actual mouth, the jaws of a great beast, as it was in medieval plays.",
+    "keywordsUp": [
+     "reckoning",
+     "truth",
+     "mercy"
+    ],
+    "keywordsRev": [
+     "guilt",
+     "harsh judgment",
+     "forgiveness"
+    ],
+    "upright": "It’s time for an honest account. Give yourself the same mercy you would ask for others.",
+    "reversed": "You may be judging too severely. Let someone plead the other side."
+   }
+  },
+  {
+   "id": "th-17",
+   "name": "The Coronation of the Virgin",
+   "arcana": "oracle",
+   "suit": "heavens",
+   "suitName": "Heavens",
+   "rank": 5,
+   "shortLabel": "17",
+   "image": "cards/th-17.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_60v_-_The_Coronation_of_the_Virgin.jpg",
+   "meaning": {
+    "context": "The Bible does not describe Mary being crowned in heaven. The story grew out of legend, prayer and sermons, and by 1400 it was among the best loved images in Europe. Angels lower one crown, and more crowns are stacked above Christ’s throne.",
+    "keywordsUp": [
+     "honor",
+     "grace",
+     "recognition"
+    ],
+    "keywordsRev": [
+     "unseen work",
+     "discomfort with praise",
+     "humility"
+    ],
+    "upright": "You are being thanked. Bow your head and let the crown land.",
+    "reversed": "Much of what you do goes unnoticed. Name it to yourself, and honor someone else’s too."
+   }
+  },
+  {
+   "id": "th-18",
+   "name": "Saint Michael over the Mount",
+   "arcana": "oracle",
+   "suit": "heavens",
+   "suitName": "Heavens",
+   "rank": 6,
+   "shortLabel": "18",
+   "image": "cards/th-18.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_195r_-_The_Mass_of_Saint_Michael.jpg",
+   "meaning": {
+    "context": "The archangel fights a dragon in the air above Mont-Saint-Michel, his abbey on a tidal rock in Normandy. When the tide goes out, the boats are left sitting on the sand. Pilgrims had to cross those flats quickly before the sea returned.",
+    "keywordsUp": [
+     "protection",
+     "courage",
+     "defense"
+    ],
+    "keywordsRev": [
+     "siege",
+     "vigilance",
+     "safe harbor"
+    ],
+    "upright": "You have strong help in this struggle. Look up from the battle and notice it.",
+    "reversed": "Watch the tide as well as the dragon. There is a right time to cross."
+   }
+  },
+  {
+   "id": "th-19",
+   "name": "Christ in Gethsemane",
+   "arcana": "oracle",
+   "suit": "heavens",
+   "suitName": "Heavens",
+   "rank": 7,
+   "shortLabel": "19",
+   "image": "cards/th-19.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_142v_-_Christ_in_Gethsemane.jpg",
+   "meaning": {
+    "context": "Soldiers come at night to arrest Jesus. In John’s Gospel he says, “I am he,” and they fall to the ground. The painter waits for that second. All the armor lies in a dark heap, stars shoot overhead, and the only steady light is around one man.",
+    "keywordsUp": [
+     "presence",
+     "truth",
+     "courage in darkness"
+    ],
+    "keywordsRev": [
+     "dread",
+     "loneliness",
+     "dawn ahead"
+    ],
+    "upright": "You don’t need to raise your voice. Say who you are and stand still.",
+    "reversed": "It is a very dark hour. Find the smallest light in it and stay near."
+   }
+  },
+  {
+   "id": "th-20",
+   "name": "Hell",
+   "arcana": "oracle",
+   "suit": "heavens",
+   "suitName": "Heavens",
+   "rank": 8,
+   "shortLabel": "20",
+   "image": "cards/th-20.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_108r_-_Hell.jpg",
+   "meaning": {
+    "context": "The picture follows a bestseller of the 1100s, the tale of Tundale, an Irish knight whose soul toured the afterlife and came back reformed. Satan lies on a burning grid, breathing out souls and sucking them in again, while devils work the bellows.",
+    "keywordsUp": [
+     "compulsion",
+     "torment",
+     "a warning"
+    ],
+    "keywordsRev": [
+     "a way out",
+     "reform",
+     "breaking the cycle"
+    ],
+    "upright": "Notice what keeps drawing you in and spitting you out. You are free to stop feeding that fire.",
+    "reversed": "Tundale came home and changed his life. So can anyone, starting from here."
+   }
+  },
+  {
+   "id": "th-21",
+   "name": "Purgatory",
+   "arcana": "oracle",
+   "suit": "heavens",
+   "suitName": "Heavens",
+   "rank": 9,
+   "shortLabel": "21",
+   "image": "cards/th-21.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_113v_-_Purgatory.jpg",
+   "meaning": {
+    "context": "Purgatory gave medieval Christians a middle place, between heaven and hell, where souls were made ready. Its fires came to an end, and the prayers of the living were believed to help. Angels lift people out the moment they are done.",
+    "keywordsUp": [
+     "purification",
+     "patience",
+     "hope"
+    ],
+    "keywordsRev": [
+     "impatience",
+     "stuckness",
+     "help arriving"
+    ],
+    "upright": "This hard stretch has an end and a purpose. Keep going through it.",
+    "reversed": "You don’t have to climb out alone. Reach up, or be the hand that reaches down."
+   }
+  },
+  {
+   "id": "th-22",
+   "name": "Gabriel and Zechariah",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 1,
+   "shortLabel": "22",
+   "image": "cards/th-22.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_43v_-_The_Archangel_Gabriel_Appears_to_Zachary.jpg",
+   "meaning": {
+    "context": "The priest Zechariah was old when Gabriel promised him a son. He asked for proof, and the angel took away his voice until the child was born. When the family argued over a name, he wrote “His name is John.” Then he could speak again.",
+    "keywordsUp": [
+     "unexpected news",
+     "promise",
+     "listening"
+    ],
+    "keywordsRev": [
+     "doubt",
+     "silence",
+     "finding your voice"
+    ],
+    "upright": "Good news may come later than you wanted it. Try believing it for a day.",
+    "reversed": "Being quiet for a while could teach you something. You’ll know when to speak."
+   }
+  },
+  {
+   "id": "th-23",
+   "name": "The Annunciation",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 2,
+   "shortLabel": "23",
+   "image": "cards/th-23.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_26r_-_The_Annunciation.jpg",
+   "meaning": {
+    "context": "Mary is reading when the angel interrupts her. Painters gave her a book to show wisdom, and readers of prayer books could see themselves in her. The bears at the bottom carry the shield of the Duke of Berry, who made sure to be present, too.",
+    "keywordsUp": [
+     "invitation",
+     "consent",
+     "new life"
+    ],
+    "keywordsRev": [
+     "hesitation",
+     "interruption",
+     "thinking it over"
+    ],
+    "upright": "You are being asked, and the question deserves your whole attention. Answer when you are ready.",
+    "reversed": "An interruption may matter more than what you were doing. Hear it out first."
+   }
+  },
+  {
+   "id": "th-24",
+   "name": "The Visitation",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 3,
+   "shortLabel": "24",
+   "image": "cards/th-24.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_38v_-_The_Visitation.jpg",
+   "meaning": {
+    "context": "Mary, newly pregnant, goes into the hills to see her cousin Elizabeth, who is expecting as well. Elizabeth’s baby leaps when he hears her voice. Mary answers with the Magnificat, a song still sung every evening in churches around the world.",
+    "keywordsUp": [
+     "friendship",
+     "kinship",
+     "shared joy"
+    ],
+    "keywordsRev": [
+     "distance",
+     "envy",
+     "reaching out"
+    ],
+    "upright": "Go and see the person who will understand. The news gets better when you tell it.",
+    "reversed": "You might be holding your joy or worry too close. Send a message today."
+   }
+  },
+  {
+   "id": "th-25",
+   "name": "The Nativity",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 4,
+   "shortLabel": "25",
+   "image": "cards/th-25.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_44v_-_The_Nativity.jpg",
+   "meaning": {
+    "context": "The child lies on the bare ground, wrapped only in light, and his mother kneels to him. That detail owes much to Bridget of Sweden, whose vision of the birth, from the 1370s, changed how artists painted it. Shepherds look on from the hill.",
+    "keywordsUp": [
+     "birth",
+     "wonder",
+     "humility"
+    ],
+    "keywordsRev": [
+     "vulnerability",
+     "plain beginnings",
+     "quiet"
+    ],
+    "upright": "Something small has arrived. Kneel down and take a proper look.",
+    "reversed": "Conditions aren’t ideal, and they rarely are. Begin with the straw you have."
+   }
+  },
+  {
+   "id": "th-26",
+   "name": "The Annunciation to the Shepherds",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 5,
+   "shortLabel": "26",
+   "image": "cards/th-26.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_48r_-_The_Annunciation_to_the_Shepherds.jpg",
+   "meaning": {
+    "context": "Shepherds worked at night, smelled of sheep and seldom got invited anywhere. In Luke’s Gospel they are the first to be told about Jesus. Angels sing from a scroll overhead, and the men stare up, hands to their brows, while the dog minds the flock.",
+    "keywordsUp": [
+     "good news",
+     "humility",
+     "awe"
+    ],
+    "keywordsRev": [
+     "disbelief",
+     "distraction",
+     "being overlooked"
+    ],
+    "upright": "Word reaches you while you’re doing ordinary work. Look up.",
+    "reversed": "You may think it’s meant for somebody grander. It has your name on it."
+   }
+  },
+  {
+   "id": "th-27",
+   "name": "The Meeting of the Magi",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 6,
+   "shortLabel": "27",
+   "image": "cards/th-27.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_51v_-_The_Meeting_of_the_Magi.jpg",
+   "meaning": {
+    "context": "Three kings ride in from three directions and find each other at a crossroads. The monument between them is like those on the road from Paris to Saint-Denis, and Notre-Dame stands on the horizon. The painters brought the East to their own doorstep.",
+    "keywordsUp": [
+     "convergence",
+     "companions",
+     "the quest"
+    ],
+    "keywordsRev": [
+     "crossed paths",
+     "rivalry",
+     "detour"
+    ],
+    "upright": "Others are following the same star. Join them, and compare what you’ve seen.",
+    "reversed": "You arrived by a different road, and that’s fine. Let go of who got there first."
+   }
+  },
+  {
+   "id": "th-28",
+   "name": "The Adoration of the Magi",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 7,
+   "shortLabel": "28",
+   "image": "cards/th-28.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_52r_-_The_Adoration_of_the_Magi.jpg",
+   "meaning": {
+    "context": "A king lies flat on the grass to kiss a baby’s feet. Tradition made the Magi three, one for each gift: gold for a king, frankincense for God, and myrrh, used in burials, for someone who would die. Their servants crowd in behind to see.",
+    "keywordsUp": [
+     "reverence",
+     "gifts",
+     "arrival"
+    ],
+    "keywordsRev": [
+     "pride",
+     "empty gestures",
+     "simple presence"
+    ],
+    "upright": "You’ve found what you were looking for. Offer it the best of what you carry.",
+    "reversed": "The gift matters less than the kneeling. Put down the display and come close."
+   }
+  },
+  {
+   "id": "th-29",
+   "name": "The Purification of the Virgin",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 8,
+   "shortLabel": "29",
+   "image": "cards/th-29.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_54v_-_The_Purification_of_the_Virgin.jpg",
+   "meaning": {
+    "context": "Forty days after a birth, a mother brought an offering to the Temple. The young woman on the steps carries a candle and a pair of doves, the gift allowed to families who couldn’t afford a lamb. Christians keep the day as Candlemas, on February 2.",
+    "keywordsUp": [
+     "dedication",
+     "light",
+     "return"
+    ],
+    "keywordsRev": [
+     "judgment",
+     "being watched",
+     "modest means"
+    ],
+    "upright": "Climb the steps with what you have. A small, sincere offering is enough.",
+    "reversed": "Everyone seems to be looking at you. Most of them are thinking about their own candle."
+   }
+  },
+  {
+   "id": "th-30",
+   "name": "The Flight into Egypt",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 9,
+   "shortLabel": "30",
+   "image": "cards/th-30.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_57r_-_The_Flight_into_Egypt.jpg",
+   "meaning": {
+    "context": "A legend tells how the Holy Family passed a farmer sowing wheat. By morning it stood ready to cut. When Herod’s soldiers asked, he said truthfully that he had seen them go by at sowing time, so the soldiers gave up. The story is painted along the bottom.",
+    "keywordsUp": [
+     "escape",
+     "protection",
+     "quick decisions"
+    ],
+    "keywordsRev": [
+     "exile",
+     "fear",
+     "a safe place"
+    ],
+    "upright": "Leave in good time, and trust those who help you on the road.",
+    "reversed": "You’ve been on the move a long while. Look for a place where you can put the bags down."
+   }
+  },
+  {
+   "id": "th-31",
+   "name": "The Baptism of Christ",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 10,
+   "shortLabel": "31",
+   "image": "cards/th-31.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_109v_-_The_Baptism_of_Christ.jpg",
+   "meaning": {
+    "context": "John baptized in the Jordan, a river the Israelites had crossed to reach their promised land. Stepping into it meant beginning again. He thinks Jesus should baptize him, and Jesus asks him to go ahead. The dove and the blazing light above are the answer.",
+    "keywordsUp": [
+     "cleansing",
+     "blessing",
+     "beginning"
+    ],
+    "keywordsRev": [
+     "unworthiness",
+     "reluctance",
+     "stale habits"
+    ],
+    "upright": "Step into the water. You can come up lighter than you went in.",
+    "reversed": "Somebody wants your blessing, and you feel unqualified. Give it."
+   }
+  },
+  {
+   "id": "th-32",
+   "name": "The Temptation",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 11,
+   "shortLabel": "32",
+   "image": "cards/th-32.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_161v_-_The_Temptation_of_Christ.jpg",
+   "meaning": {
+    "context": "The devil shows Jesus all the kingdoms of the world, and the painters chose the prettiest one they knew. It is Mehun-sur-Yèvre, the Duke of Berry’s favorite castle. His swans swim in the moat, and his bear has climbed a tree to get away from a lion.",
+    "keywordsUp": [
+     "temptation",
+     "integrity",
+     "choice"
+    ],
+    "keywordsRev": [
+     "vanity",
+     "compromise",
+     "regaining perspective"
+    ],
+    "upright": "A splendid offer is on the table. Read what is written underneath it.",
+    "reversed": "You may already have what the devil is selling. Look at your own walls again."
+   }
+  },
+  {
+   "id": "th-33",
+   "name": "The Feeding of the Multitude",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 12,
+   "shortLabel": "33",
+   "image": "cards/th-33.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_168v_-_The_Feeding_of_the_Multitude.jpg",
+   "meaning": {
+    "context": "All four Gospels tell this one. A crowd of thousands is hungry, far from town, and a boy’s lunch is all there is, five loaves and two fish. Everyone eats, with twelve baskets left. In the border, snails climb among the blue flowers.",
+    "keywordsUp": [
+     "sharing",
+     "sufficiency",
+     "trust"
+    ],
+    "keywordsRev": [
+     "scarcity",
+     "hesitation",
+     "small portions"
+    ],
+    "upright": "Put what you have on the table. It goes further once it starts moving.",
+    "reversed": "You’re counting loaves and losing heart. Pass the basket anyway."
+   }
+  },
+  {
+   "id": "th-34",
+   "name": "The Raising of Lazarus",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 13,
+   "shortLabel": "34",
+   "image": "cards/th-34.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_171r_-_The_Raising_of_Lazarus.jpg",
+   "meaning": {
+    "context": "Before he does anything, Jesus weeps. His friend has been dead four days, and the sisters say he might have come sooner. Then he calls Lazarus out. The painters set the miracle in a ruined church, where broken arches stand open to the sky.",
+    "keywordsUp": [
+     "renewal",
+     "hope",
+     "a second life"
+    ],
+    "keywordsRev": [
+     "grief",
+     "lateness",
+     "slow return"
+    ],
+    "upright": "Something you had buried is stirring. Give it air and help it out of its wrappings.",
+    "reversed": "Cry first. There will be time afterward to roll away the stone."
+   }
+  },
+  {
+   "id": "th-35",
+   "name": "The Entry into Jerusalem",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 14,
+   "shortLabel": "35",
+   "image": "cards/th-35.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_173v_-_The_Entry_into_Jerusalem.jpg",
+   "meaning": {
+    "context": "A conqueror would have ridden a warhorse. Jesus borrowed a donkey, whose foal trots at her side. People spread their coats on the road, and a man up a tree breaks off branches. Palm Sunday processions have repeated the scene ever since.",
+    "keywordsUp": [
+     "welcome",
+     "humility",
+     "triumph"
+    ],
+    "keywordsRev": [
+     "fickle praise",
+     "spectacle",
+     "quiet resolve"
+    ],
+    "upright": "Enjoy your welcome, and stay on the donkey.",
+    "reversed": "Applause comes and goes. Remember why you set out for this gate."
+   }
+  },
+  {
+   "id": "th-36",
+   "name": "Pentecost",
+   "arcana": "oracle",
+   "suit": "devotion",
+   "suitName": "Devotion",
+   "rank": 15,
+   "shortLabel": "36",
+   "image": "cards/th-36.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_79r_-_Pentecostes.jpg",
+   "meaning": {
+    "context": "Fifty days after Easter, the disciples were gathered indoors when wind and fire filled the house. They began to speak, and strangers from many lands each heard their own language. The painter puts Mary at the center, under the dove, with everyone turned toward her.",
+    "keywordsUp": [
+     "spirit",
+     "understanding",
+     "community"
+    ],
+    "keywordsRev": [
+     "crossed wires",
+     "waiting",
+     "dampened fire"
+    ],
+    "upright": "Speak so the other person can hear it in their own language. The words will come.",
+    "reversed": "You’re waiting for a spark. Gather with the others, since it came to a full room."
+   }
+  },
+  {
+   "id": "th-37",
+   "name": "The Garden of Eden",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 1,
+   "shortLabel": "37",
+   "image": "cards/th-37.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_25v_-_The_Garden_of_Eden.jpg",
+   "meaning": {
+    "context": "Eden is a walled island, and the whole story takes place at once. Eve accepts the fruit, offers it to Adam, both answer to God, and they are led out through a golden gate. The leaf was probably made on its own and slipped into the book later.",
+    "keywordsUp": [
+     "choice",
+     "awareness",
+     "leaving home"
+    ],
+    "keywordsRev": [
+     "regret",
+     "blame",
+     "a gate behind you"
+    ],
+    "upright": "You know more than you did. Now decide what to do with it.",
+    "reversed": "You can’t go back in the same way. There is a whole world on this side of the gate."
+   }
+  },
+  {
+   "id": "th-38",
+   "name": "The Fiery Furnace",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 2,
+   "shortLabel": "38",
+   "image": "cards/th-38.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_40v_-_The_Three_Hebrews_Cast_into_the_Fiery_Furnace.jpg",
+   "meaning": {
+    "context": "King Nebuchadnezzar ordered everyone to bow to a golden statue. Three young Hebrews refused, telling him God could save them, and that they wouldn’t bow even if he didn’t. The king had them thrown in the fire. They walked about inside it, unharmed.",
+    "keywordsUp": [
+     "conviction",
+     "endurance",
+     "solidarity"
+    ],
+    "keywordsRev": [
+     "pressure",
+     "conformity",
+     "relief"
+    ],
+    "upright": "Hold your ground, and stand close to your friends.",
+    "reversed": "You may have bowed a little to keep the peace. You can still straighten up."
+   }
+  },
+  {
+   "id": "th-39",
+   "name": "The Presentation of the Virgin",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 3,
+   "shortLabel": "39",
+   "image": "cards/th-39.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_137r_-_The_Presentation_of_the_Virgin.jpg",
+   "meaning": {
+    "context": "An old legend says Mary was three when her parents brought her to the Temple, and that she climbed the steps by herself without looking back. Here the Temple is Bourges Cathedral, in the home city of the painter Jean Colombe, turned a deep red.",
+    "keywordsUp": [
+     "independence",
+     "vocation",
+     "first steps"
+    ],
+    "keywordsRev": [
+     "separation",
+     "smallness",
+     "reassurance"
+    ],
+    "upright": "The door is huge and you are small. Go up anyway.",
+    "reversed": "Those who brought you are still at the bottom of the stairs. You can turn and wave."
+   }
+  },
+  {
+   "id": "th-40",
+   "name": "The Penance of David",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 4,
+   "shortLabel": "40",
+   "image": "cards/th-40.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_100v_-_The_Penance_of_David.jpg",
+   "meaning": {
+    "context": "King David slept with Bathsheba and arranged for her husband to die in battle. The prophet Nathan told him a story about a stolen lamb. David was furious at the thief until Nathan said, “You are the man.” The psalm below him begins, “Have mercy on me.”",
+    "keywordsUp": [
+     "remorse",
+     "honesty",
+     "repair"
+    ],
+    "keywordsRev": [
+     "denial",
+     "shame",
+     "self-forgiveness"
+    ],
+    "upright": "Admit it without excuses. That opens the way to putting it right.",
+    "reversed": "Staying on your knees forever helps nobody. Get up and make amends."
+   }
+  },
+  {
+   "id": "th-41",
+   "name": "Job and His Friends",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 5,
+   "shortLabel": "41",
+   "image": "cards/th-41.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_82r_-_Job_Mocked_by_His_Friends.jpg",
+   "meaning": {
+    "context": "Job loses everything, and his friends explain why it must be his fault. God later says they were wrong. “Placebo,” the first word below them, opens the prayers for the dead. Hired mourners sang it, which led to our word for a sham cure.",
+    "keywordsUp": [
+     "endurance",
+     "honest grief",
+     "faith"
+    ],
+    "keywordsRev": [
+     "blame",
+     "bad advice",
+     "being heard"
+    ],
+    "upright": "You haven’t earned this by failing. You are allowed to say how much it hurts.",
+    "reversed": "Somebody needs your company more than your theory. Sit down beside them."
+   }
+  },
+  {
+   "id": "th-42",
+   "name": "The Horseman and the Dead",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 6,
+   "shortLabel": "42",
+   "image": "cards/th-42.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_90v_-_The_Horseman_of_Death.jpg",
+   "meaning": {
+    "context": "Rows of shrouded dead have climbed from their graves, spears in hand. Soldiers fall back, and a rider with a drawn sword rears up on a white horse. The words on the frame come from Psalm 23, “The Lord is my shepherd, I shall not want.” Comfort sits beside fear.",
+    "keywordsUp": [
+     "mortality",
+     "courage",
+     "urgency"
+    ],
+    "keywordsRev": [
+     "fear",
+     "avoidance",
+     "steadying words"
+    ],
+    "upright": "Time is short for everyone. Do the thing you would hate to leave undone.",
+    "reversed": "Keep one calm sentence by you and say it when you’re afraid."
+   }
+  },
+  {
+   "id": "th-43",
+   "name": "The Finding of the True Cross",
+   "arcana": "oracle",
+   "suit": "trials",
+   "suitName": "Trials",
+   "rank": 7,
+   "shortLabel": "43",
+   "image": "cards/th-43.webp",
+   "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_133v_-_The_Revealing_of_the_True_Cross.jpg",
+   "meaning": {
+    "context": "Helena, mother of the emperor Constantine, went to Jerusalem as an old woman to look for the Cross. She dug up three, the legend says, and no one could tell them apart. When the right one touched a dying woman, she sat up, alive.",
+    "keywordsUp": [
+     "discernment",
+     "discovery",
+     "healing"
+    ],
+    "keywordsRev": [
+     "false leads",
+     "uncertainty",
+     "testing"
+    ],
+    "upright": "Judge it by what it does. The true one brings something to life.",
+    "reversed": "Several answers look the same. Try them gently before you choose."
+   }
+  }
+ ]
+}

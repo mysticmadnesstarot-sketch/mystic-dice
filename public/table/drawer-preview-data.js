@@ -696,6 +696,66 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/tsakli/cards/tk-20.webp"
     ]
   },
+  "ravi-varma": {
+    "label": "Ravi Varma",
+    "aspect": 0.7143,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/ravi-varma/cards/rv-13.webp",
+      "/cards/decks/ravi-varma/cards/rv-02.webp",
+      "/cards/decks/ravi-varma/cards/rv-08.webp",
+      "/cards/decks/ravi-varma/cards/rv-19.webp",
+      "/cards/decks/ravi-varma/cards/rv-41.webp"
+    ]
+  },
+  "book-of-wonders": {
+    "label": "Wonders",
+    "aspect": 0.6402,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/book-of-wonders/cards/bw-03.webp",
+      "/cards/decks/book-of-wonders/cards/bw-02.webp",
+      "/cards/decks/book-of-wonders/cards/bw-09.webp",
+      "/cards/decks/book-of-wonders/cards/bw-11.webp",
+      "/cards/decks/book-of-wonders/cards/bw-19.webp"
+    ]
+  },
+  "tres-riches-heures": {
+    "label": "Riches Heures",
+    "aspect": 0.6803,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/tres-riches-heures/cards/th-13.webp",
+      "/cards/decks/tres-riches-heures/cards/th-05.webp",
+      "/cards/decks/tres-riches-heures/cards/th-10.webp",
+      "/cards/decks/tres-riches-heures/cards/th-15.webp",
+      "/cards/decks/tres-riches-heures/cards/th-27.webp"
+    ]
+  },
+  "aztec-daysigns": {
+    "label": "Day Signs",
+    "aspect": 1.0,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/aztec-daysigns/cards/dy-01.webp",
+      "/cards/decks/aztec-daysigns/cards/dy-02.webp",
+      "/cards/decks/aztec-daysigns/cards/dy-14.webp",
+      "/cards/decks/aztec-daysigns/cards/dy-19.webp",
+      "/cards/decks/aztec-daysigns/cards/dy-20.webp"
+    ]
+  },
+  "prophets-sibyls": {
+    "label": "Sibyls",
+    "aspect": 0.6024,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/prophets-sibyls/cards/sy-02.webp",
+      "/cards/decks/prophets-sibyls/cards/sy-04.webp",
+      "/cards/decks/prophets-sibyls/cards/sy-05.webp",
+      "/cards/decks/prophets-sibyls/cards/sy-08.webp",
+      "/cards/decks/prophets-sibyls/cards/sy-13.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

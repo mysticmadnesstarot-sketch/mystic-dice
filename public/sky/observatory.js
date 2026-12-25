@@ -2,7 +2,7 @@
 // and the view travels over and tilts up into today's sky. Positions are real (Astronomy Engine, MIT).
 // The ring of signs is a chart of the zodiac (tropical), not your local horizon; the faint stars are decoration.
 // With your birth details (sky/natal.js) it also marks where each planet stood then and how today meets it.
-import { loadNatal, chartFor, transits, houseOf, birthForm } from './natal.js?v=1';
+import { loadNatal, chartFor, transits, houseOf, birthForm, natalAspects } from './natal.js?v=2';
 const SIGNS = [
   ['Aries', 'Fire, cardinal', 'beginnings and nerve'], ['Taurus', 'Earth, fixed', 'patience and the senses'],
   ['Gemini', 'Air, mutable', 'curiosity and talk'], ['Cancer', 'Water, cardinal', 'home and care'],
@@ -475,7 +475,7 @@ export function initObservatory() {
     const sign = (lon) => SIGNS[Math.floor(lon / 30) % 12];
     let record = loadNatal(), chart = null, showing = 'sky';
     const me = card.querySelector('.sky-me');
-    const readChart = () => { chart = record && window.Astronomy ? chartFor(window.Astronomy, record) : null; state.natal = chart?.bodies || null; };
+    const readChart = () => { chart = record && window.Astronomy ? chartFor(window.Astronomy, record) : null; state.natal = chart?.bodies.filter((b) => ORDER.includes(b.name)) || null; };
     const button = (text, pressed, go) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = text;
       if (pressed !== null) b.setAttribute('aria-pressed', String(pressed));
@@ -486,6 +486,7 @@ export function initObservatory() {
       if (!chart) { button('Add your birth details', null, editBirth); return; }
       button('The sky', showing === 'sky', () => { setTall(false); showSky(); });
       button('You today', showing === 'you', () => { setTall(false); showYou(); });
+      button('Your chart', showing === 'chart', () => { showChart(); setTall(true); });
       button('Edit', null, editBirth);
     };
     const editBirth = () => {
@@ -497,7 +498,7 @@ export function initObservatory() {
         onForget: () => { record = null; readChart(); showSky(); },
       });
     };
-    const NATAL_THEMES = { Sun: 'your sense of self', Moon: 'your feelings and habits', Mercury: 'how you think and talk', Venus: 'what you love', Mars: 'how you act', Jupiter: 'where you grow', Saturn: 'your commitments' };
+    const NATAL_THEMES = { Sun: 'your sense of self', Moon: 'your feelings and habits', Mercury: 'how you think and talk', Venus: 'what you love', Mars: 'how you act', Jupiter: 'where you grow', Saturn: 'your commitments', Uranus: 'where you break the mold', Neptune: 'what you dream of', Pluto: 'what transforms you' };
     const HOUSE = ['yourself and how you come across', 'money and what you value', 'conversations and your surroundings', 'home and family', 'creativity and pleasure', 'daily work and care', 'partnership', 'what you share with others', 'learning and travel', 'work and reputation', 'friends and hopes', 'rest and what is hidden'];
     const showYou = (warning = '') => {
       showing = 'you';
@@ -516,6 +517,29 @@ export function initObservatory() {
       });
       tabs();
       state.goal = { az: moonNow.lon, up: 0 };
+    };
+    // Every placement in the birth chart, then how the planets in it speak to each other.
+    const showChart = () => {
+      showing = 'chart';
+      const sure = chart.bodies.filter((b) => !(b.name === 'Moon' && chart.moonUnsure));
+      const at = (name) => sure.find((b) => b.name === name);
+      const placed = sure.map((b) => {
+        const house = houseOf(b.lon, chart.asc);
+        return `${b.name} in ${sign(b.lon)[0]} ${Math.floor(b.lon % 30)}°${house ? ` · house ${house}, ${HOUSE[house - 1]}` : ''}`;
+      });
+      if (chart.asc !== null) placed.push(`Rising in ${sign(chart.asc)[0]} ${Math.floor(chart.asc % 30)}° · how you meet the world`);
+      const bonds = natalAspects(chart).slice(0, 5).map((h) => `${h.a} ${h.verb} ${h.b}: ${h.meaning}`);
+      const sun = sign(at('Sun').lon);
+      say({
+        title: 'Your birth chart',
+        keys: [`Sun ${sun[0]}`, at('Moon') ? `Moon ${sign(at('Moon').lon)[0]}` : '', chart.asc === null ? '' : `${sign(chart.asc)[0]} rising`].filter(Boolean).join(' · '),
+        blurb: `The sky as it stood over ${record.place.name} when you were born. Your Sun in ${sun[0]} leans toward ${sun[2]}.`,
+        copy: placed.join('\n'),
+        ask: bonds.length ? `How they speak to each other\n${bonds.join('\n')}` : '',
+        note: [chart.timeUnknown ? 'Add your birth time to see your rising sign and houses.' : '', chart.moonUnsure ? 'The Moon changed signs on your birth day, so it is left out.' : ''].filter(Boolean).join(' '),
+        meta: 'Tropical zodiac, whole sign houses',
+      });
+      tabs();
     };
     const today = new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
     const showSky = () => {
