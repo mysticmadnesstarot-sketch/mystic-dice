@@ -1,4 +1,4 @@
-import { createPlaceholderTarotDeck } from './deck-tarot-78.js';
+import { createPlaceholderTarotDeck } from './deck-tarot-78.js?v=59';
 
 const DECKS_ROOT = new URL('../decks/', import.meta.url).href;
 

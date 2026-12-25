@@ -1,5 +1,5 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=205';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=165';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=166';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=50';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=49';
@@ -205,9 +205,10 @@ export class TableDrawerController {
 
   _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'today') ?? 0); }
 
+  // The first rows only: touching any other deck starts loading its faces before the tap is done.
   _warmCurrentPage() {
     const page = this.pages?.[this.pageIndex] || [];
-    const ids = [page.featured, ...page.flat().slice(0, 40)].filter(Boolean)
+    const ids = [page.featured, ...page.flat().slice(0, 12)].filter(Boolean)
       .filter(item => !this.onTable.has(item.id)).map(item => item.id);
     this.facePreview.warm?.(ids);
   }
@@ -388,7 +389,7 @@ export class TableDrawerController {
           ${rows.category === 'cards' && yearOf(item) < 9999 && !/\d{4}/.test(item.shortLabel) ? `<div class="drawer-item-year">${yearOf(item)}</div>` : ''}
           ${isNewTool(item) ? '<span class="cubby-new">New</span>' : ''}`;
         const tool = tile.querySelector('.cubby-tool');
-        tool.appendChild(this._toolFace(item, w, h));
+        tool.appendChild(this._toolFace(item, w, h, rows.category !== 'today'));
         this._bindItemInteractions(tile, item);
         return tile;
       };
@@ -830,9 +831,10 @@ export class TableDrawerController {
   }
 
   /** The face you see in the cubby: deck back, or the box lid art. */
-  _toolFace(item, w, h) {
+  _toolFace(item, w, h, lazy = false) {
     if (item.kind === 'deck' || item.kind === 'ritual') {
       const img = document.createElement('img');
+      if (lazy) img.loading = 'lazy'; // decks on the other pages load when they come into view
       img.src = PREVIEW_ASSETS[item.thumbUrl] || item.thumbUrl;
       // A dropped request on a weak signal would leave the cubby blank; ask once or twice more.
       let tries = 0;

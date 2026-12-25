@@ -1588,3 +1588,5 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .journal :focus-visible:not(.sheet-title), .journal-keep :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 #btn-journal { min-height: 40px; }
 @media (prefers-reduced-motion: reduce) { .journal, .journal .glass-sheet { animation: none; } }
+/* Candles stand taller than a drawer row: give theirs the height it needs, clear of the labels above. */
+.drawer-shelf .drawer-carousel-page:not(.is-today) > .drawer-row:has([data-deck-id="intention-candle"], [data-deck-id="candle-clarity"]) { height: auto; padding-top: 14px; }

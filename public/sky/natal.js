@@ -82,7 +82,8 @@ export async function searchPlaces(query, signal) {
 
 // The birth details form, laid over the sky. With `other` ({ key, title, intro, submit, forget }) it asks about
 // someone else: it adds a name, saves under that key, and never touches the reader's own details or choices.
-export function birthForm(host, { record, onSave, onForget, other = null }) {
+// The box that adds the chart to readings starts ticked only when the reader came here to do that, or already chose it.
+export function birthForm(host, { record, onSave, onForget, other = null, forReadings = false }) {
   const words = (text) => other ? text.replace(/you were/g, 'they were').replace(/\b(your|my)\b/g, 'their') : text;
   const box = document.createElement('form');
   box.className = 'sky-birth';
@@ -110,7 +111,7 @@ export function birthForm(host, { record, onSave, onForget, other = null }) {
   }
   host.appendChild(box);
   box.focus({ preventScroll: true });
-  if (!other) try { box.elements.readings.checked = localStorage.getItem('mmtc-chart-reading') !== 'off'; } catch { /* stays as it is */ }
+  if (!other) try { box.elements.readings.checked = forReadings || localStorage.getItem('mmtc-chart-reading') === 'on'; } catch { /* stays as it is */ }
   const f = box.elements, list = box.querySelector('.sky-places'), error = box.querySelector('.sky-error');
   let place = null, request = null;
   const pick = (p) => { place = p; f.town.value = p.name; list.replaceChildren(); error.textContent = ''; };

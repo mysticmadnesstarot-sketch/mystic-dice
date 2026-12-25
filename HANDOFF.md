@@ -4,6 +4,15 @@
 - 12-24 ~02:40 (Claude): on dev, intention candle (public/ritual/, Objects tab, kind 'ritual') and Beta tag. Not phone-tested.
 - 12-24 09:10 (Claude), Matthew approved the look: candle is now a petal-rolled taper in a black holder (rose; Clarity = cornflower, pairing unconfirmed), put away by dragging to the drawer like a deck. Fixed tap/match target offset. Dev only, not phone-tested.
 - 12-24 09:30 (Claude), Matthew asked: candle sheet matches the meaning sheet, shop listing under it, Balance removed. Sky v0 (public/sky/): armillary peeks top-left, tap tilts up to today's planets; uses /astronomy-engine.js. Unreviewed by him; NOT for main without his ok. Next: reuse library chart explorer for birth details (needs privacy page).
+## Dec 24, 2026, late evening (Claude) — on test only, live main still 045aefe7
+- Candle card: no Release/Clarity picker (the drawer item decides). Folded card: intention, time, end sound (Bell, Singing bowl, Chimes, Silent), and a full-width matchbook strip you swipe. Pull up for the ritual steps, taken from the printed candle cards. The strip keeps your scratches (`mm_match_scrapes_v1`).
+- Drawer, Objects: dice boxes first, altar mats last, folded as cloth (`folded()` in tools/mats/make_mats.py). Print files for the mats: tools/mats/print_mats.py.
+- Private reading journal: public/journal/ (device only, never sent).
+- Launch review merged: texture memory, mat retries, saved table kept when a deck fails to load, faster first load. The birth form in the orrery no longer pre-ticks "Use my chart in my card readings".
+- Decks: Doré Bible, Leiden Aratea and Bamberg Apocalypse added; Bordeaux complete at 54; sharper art for Très Riches Heures, Prophets and Sibyls, and Borbonicus.
+- Before any push to main: remove public/deck-fetch*.html, do a real phone pass, and get Matthew's say on the BnF decks and on turning `SHELVES` on.
+- Still in progress: Moon ritual (branch wt/moon).
+
 ## Done (dev only: test-preview and ag/unified-table; main untouched)
 - 2026-12-24 ~21:00 (Claude): 63 decks + lamps + brass dot pushed LIVE (main 045aefe7). Test only after that: orrery recess shaped to its outline (public/sky/orrery-slot.webp), download page deck-fetch-7 (8 new BnF leads).
 - 2026-12-24 ~21:00 (Claude, dev only, not on main): restored the lamp spotlights over Daily pull and featured deck (the walnut "flatter finish" had hidden them). Added 8 decks (library 63): petit-sorcier, livre-du-destin, lenormand-reutlingen, lenormand-dondorf (no card 32), oracle-des-dames (78), petit-oracle (37), petit-etteilla (29), jeu-de-la-main (50 of 56). Names checked against the art; lore text from general knowledge, not source-checked. Mostly BnF scans: commercial reuse terms still to confirm.

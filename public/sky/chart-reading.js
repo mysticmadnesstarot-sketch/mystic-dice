@@ -1,6 +1,6 @@
 // Brings the birth chart into a card reading. Everything is worked out here on the device; only the resulting
 // signs and contacts go out with the cards. The birth date, time and town never do.
-import { loadNatal, chartFor, transits, houseOf, signIndex, birthForm } from './natal.js?v=3';
+import { loadNatal, chartFor, transits, houseOf, signIndex, birthForm } from './natal.js?v=5';
 
 const CHOICE = 'mmtc-chart-reading';
 export const SIGN_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
@@ -76,7 +76,9 @@ export async function addChart(payload, cards) {
   const record = loadNatal();
   if (!record || !wantsChart()) return payload;
   try {
-    const f = chartFacts(await loadLib(), record, cards);
+    // A stalled download must not hold the reading up: after a while the cards go by themselves.
+    const A = await Promise.race([loadLib(), new Promise((_, no) => setTimeout(no, 6000, Error('slow')))]);
+    const f = chartFacts(A, record, cards);
     return { ...payload, chart: { placed: f.placed, sky: f.sky, links: f.links }, sections: [...payload.sections, { id: 'chart', title: 'Your birth chart', plain: f.line }] };
   } catch { return payload; }
 }
@@ -107,8 +109,11 @@ export function initChartRow(row) {
     const host = document.createElement('div');
     host.className = 'sky sky-form-host';
     document.body.append(host);
-    const gone = new MutationObserver(() => { if (!host.querySelector('.sky-birth')) { gone.disconnect(); host.remove(); paint(); } });
-    birthForm(host, { record: loadNatal(), onSave: () => {} });
+    // Escape puts away this form, not the reading sheet under it.
+    const keys = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); host.replaceChildren(); } };
+    window.addEventListener('keydown', keys, true);
+    const gone = new MutationObserver(() => { if (!host.querySelector('.sky-birth')) { gone.disconnect(); window.removeEventListener('keydown', keys, true); host.remove(); paint(); } });
+    birthForm(host, { record: loadNatal(), onSave: () => {}, forReadings: true });
     gone.observe(host, { childList: true });
     host.addEventListener('pointerdown', (e) => { if (e.target === host) host.replaceChildren(); });
   };

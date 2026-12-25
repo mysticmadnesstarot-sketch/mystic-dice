@@ -1,11 +1,11 @@
 import { createCandleProp } from './candle-prop.js?v=5';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=83';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=85';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,
   createReadingClothCanvas,
 } from './card-artwork.js';
-import { CARD_ZONES } from '../engine/deck-model.js';
+import { CARD_ZONES } from '../engine/deck-model.js?v=62';
 import { getDiceBoxCanvases } from '../../table/wood.js?v=76';
 
 // ---------- Minimal 4x4 column-major matrix math ----------
@@ -567,6 +567,7 @@ export class WebGLDeckRenderer {
     this.deckEntries = null; // null -> single-deck mode; array -> multi-deck unified table
     this.diceBoxes = [];
     this.diceBoxTextures = new Map();
+    this._freed = new WeakSet();
     this.tiltLight = [0, 0];
     this.targetTiltLight = [0, 0];
     this._initShaders();
@@ -711,6 +712,24 @@ export class WebGLDeckRenderer {
   /** Mixed decks: resting decks keep their stack and laid cards on the cloth (frozen, not stepped). */
   setRestingDecks(entries) {
     this.restingDecks = entries || [];
+    // Decks put away keep their pictures for a quick return, but only the last few: a long evening of
+    // trying decks would otherwise fill a phone's graphics memory.
+    const inUse = new Set(this.restingDecks.concat(this.deckEntries || []).map((e) => e.deckId));
+    for (const id of this.deckBundles.keys()) {
+      if (this.deckBundles.size <= 8) break;
+      if (!inUse.has(id)) this._dropDeckBundle(id);
+    }
+  }
+
+  _dropDeckBundle(id) {
+    const gl = this.gl, b = this.deckBundles.get(id);
+    this.deckBundles.delete(id);
+    for (const tex of [b.backTex, b.backFoilTex, b.backSpotUvTex, ...b.frontTextures.values(), ...b.frontFoilTextures.values()]) {
+      this._freed.add(tex);
+      gl.deleteTexture(tex);
+    }
+    gl.deleteBuffer(b.cardVbo);
+    b.gone = true;
   }
 
   _bridgeOrder(model, sim) {
@@ -1070,6 +1089,7 @@ export class WebGLDeckRenderer {
 
   _uploadImageToTexture(tex, imageSource) {
     const gl = this.gl;
+    if (this._freed.has(tex)) return; // its deck was let go while the picture was on its way
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imageSource);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
