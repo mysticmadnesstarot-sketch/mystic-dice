@@ -104,3 +104,7 @@
 - Oracle decks are no longer read as tarot: the request sends each card's own meaning (`own`, `deckName`); card readings are shorter.
 - Share picture grows taller for crosses and for the summary instead of shrinking the cards.
 - Not checked: a real AI reading (needs the deployed key). Reading model is still the default (`READING_MODEL` unset in code).
+
+## 2026-12-25 ~2:15 AM: Doré Divine Comedy (test only)
+- Card faces cropped edge to edge from the matted cards (six wide prints keep the whole picture over a blurred fill: 5, 7, 8, 11, 12, 19). Re-running build_art_oracle for dore-comedy would bring the cream paper back.
+- New back: tools/decks/backs/dore-comedy.svg (white rose inside nine spheres).
