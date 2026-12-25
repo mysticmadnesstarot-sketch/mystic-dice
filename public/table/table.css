@@ -1487,3 +1487,9 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 /* The table's buttons fade in together once the deck is ready. */
 .fab-cluster { transition: opacity .25s ease; }
 .fab-cluster.is-loading { opacity: 0; visibility: hidden; }
+
+/* iPhone Safari paints a filtered element only as far as it was showing, so decks scrolled into view came up cut
+   in half. Rectangles use plain box shadows; shaped pieces keep the filter on a layer of their own. */
+.drawer-carousel-page .cubby-tool.is-deck:not(.is-pile) { filter: none; box-shadow: 0 2px 0 var(--deck-edge), 0 3px 0 rgba(0,0,0,.35), 0 5px 10px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.5); }
+.drawer-carousel-page .cubby-tool.is-box:not(.is-prop) { filter: none; box-shadow: 0 3px 0 #3e2612, 0 5px 12px rgba(0,0,0,.6), 0 9px 18px rgba(0,0,0,.5); }
+.drawer-carousel-page .cubby-tool.is-pile, .drawer-carousel-page .cubby-tool.is-prop, .drawer-daycard-face, .drawer-featured-fan img { will-change: transform; }
