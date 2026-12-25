@@ -70,7 +70,7 @@ export function paintSpreadMat(slots, box, [ground, ink], w = CARD_W, h = CARD_H
 }
 
 export class TableMats {
-  constructor(renderer) { this.r = renderer; this.tex = new Map(); this.altar = null; this.leaving = null; this.since = 0; this.spread = null; }
+  constructor(renderer) { this.r = renderer; this.tex = new Map(); this.altar = null; this.leaving = null; this.since = 0; this.spread = null; this.loose = []; this.slots = new Map(); this.standing = null; }
 
   setAltar(id, animate = true) {
     if (id === this.altar) return;
@@ -123,8 +123,12 @@ export class TableMats {
 
   /** Called right after the cloth is drawn, with the card program still bound. */
   draw(slots) {
+    this._flats(slots);
+    this.standing?.(); // a small solid thing that brings its own geometry (the ritual bowl)
+  }
+  _flats(slots) {
     const r = this.r, gl = r.gl, now = performance.now(), still = r.sim?.reducedMotion;
-    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length)) return;
+    if (!r.boxVbo || (!this.altar && !this.leaving && !slots?.length && !this.loose.length && !this.slots.size)) return;
     const k = still ? 1 : ease((now - this.since) / 380);
     const list = [];
     const next = this.altar && this._altarTexture(this.altar);
@@ -144,7 +148,7 @@ export class TableMats {
       const open = still ? 1 : ease((now - at) / 420); // it unrolls from the top edge
       list.push([e.tex, box.x, box.y + box.h * (1 - open) / 2, box.w, box.h * open, 0, 1, true]);
     } else this._dropSpread();
-    if (!list.length) return;
+    if (!list.length && !this.loose.length && !this.slots.size) return;
     gl.disable(gl.DEPTH_TEST);
     for (const [tex, x, y, w, h, rot, alpha, lifted] of list) {
       r.useFlat();
@@ -152,6 +156,17 @@ export class TableMats {
       this._quad(tex, x + 0.012, y - 0.022, w + 0.05, h + 0.05, rot, 0.16 * alpha, 0);
       this._quad(tex, x + 0.008, y - 0.016, w + 0.015, h + 0.015, rot, (lifted ? 0.42 : 0.36) * alpha, 0);
       this._quad(tex, x, y, w, h, rot, alpha);
+    }
+    for (const [slot, key] of this.slots) if (!this.loose.some((it) => it.slot === slot)) { const e = this.tex.get(key); if (e) gl.deleteTexture(e.tex); this.tex.delete(key); this.slots.delete(slot); }
+    // Small things lying loose on the cloth, under every card: { slot, key, canvas, x, y, w, h, rot, alpha, thin }
+    for (const it of this.loose) {
+      if (!(it.alpha > 0)) continue;
+      const old = this.slots.get(it.slot);
+      if (old !== it.key) { const e = this.tex.get(old); if (e) { gl.deleteTexture(e.tex); this.tex.delete(old); } this.slots.set(it.slot, it.key); }
+      const { tex } = this._texture(it.key, (load) => load(it.canvas));
+      r.useFlat();
+      if (it.thin) { this._quad(tex, it.x + 0.012, it.y - 0.022, it.w + 0.03, it.h + 0.03, it.rot, 0.18 * it.alpha, 0); this._quad(tex, it.x + 0.007, it.y - 0.012, it.w + 0.01, it.h + 0.01, it.rot, 0.4 * it.alpha, 0); }
+      this._quad(tex, it.x, it.y, it.w, it.h, it.rot || 0, it.alpha);
     }
     gl.uniform4f(r.cardLocs.uColor, 1, 1, 1, 1);
     gl.enable(gl.DEPTH_TEST);

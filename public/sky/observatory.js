@@ -4,6 +4,7 @@
 // With your birth details (sky/natal.js) it also marks where each planet stood then and how today meets it.
 import { loadNatal, chartFor, transits, houseOf, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
+import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=1';
 import { dateBar, dayKey, momentOf, longDay, nextMoons } from './sky-date.js?v=1';
 const SIGNS = [
   ['Aries', 'Fire, cardinal', 'beginnings and nerve'], ['Taurus', 'Earth, fixed', 'patience and the senses'],
@@ -49,11 +50,6 @@ function skyNow(A, date = new Date()) {
   const names = ['New Moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full Moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
   return { bodies, lit, phase: names[Math.floor(((angle + 22.5) % 360) / 45)] };
 }
-
-const rot = (p, ax, a) => {
-  const c = Math.cos(a), s = Math.sin(a), [x, y, z] = p;
-  return ax === 'x' ? [x, y * c - z * s, y * s + z * c] : ax === 'y' ? [x * c + z * s, y, -x * s + z * c] : [x * c - y * s, x * s + y * c, z];
-};
 
 // ---- the great orrery: the close-up instrument. Brass rings seen at a slant, cropped by the screen.
 // Each planet rides its own ring at its real zodiac longitude; ring sizes are for reading, not real distances.
@@ -245,9 +241,6 @@ const QUESTIONS = {
   Mars: 'Where is your energy asking to go?', Jupiter: 'What is ready to grow?', Saturn: 'What is worth sticking with?',
 };
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
-const mix = (a, b, e) => a + (b - a) * e;
-const clamp = (v) => Math.max(0, Math.min(1, v));
-const smooth = (v) => { const c = clamp(v); return c * c * (3 - 2 * c); };
 
 // Shear about the foot, so the foot stays planted and the top follows the table's perspective.
 const leanOver = (g, lean, footY) => g.transform(1, 0, -lean, 1, lean * footY, 0);
@@ -452,7 +445,7 @@ export function initObservatory() {
     document.body.appendChild(el);
     const canvas = el.querySelector('canvas'), g = canvas.getContext('2d');
     const card = el.querySelector('.sky-card'), head = card.querySelector('.meaning-card-top');
-    const length = 1900;
+    const length = LIFT_MS;
     const state = view = { t: 0, start: performance.now(), dir: 1, length, az: az0(), up: 0, goal: null, hits: [], raf: 0, tall: false, day: dayKey(), sky: null, was: null, moved: 0, rise: 0 };
     const close = () => {
       if (state.dir < 0) return;
@@ -685,10 +678,7 @@ export function initObservatory() {
       drag = null;
     });
 
-    const stars = Array.from({ length: 620 }, (_, i) => {
-      const r = (n) => { const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return v - Math.floor(v); };
-      return { az: r(1) * 360, el: r(2) * 95 - 8, size: 0.4 + r(3) ** 4 * 1.8, a: 0.25 + r(4) * 0.6, tw: r(5) * 9 };
-    });
+    const stars = starField();
 
     function frame(now) {
       const W = el.clientWidth, H = el.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
@@ -697,7 +687,7 @@ export function initObservatory() {
       if (state.dir) state.t = still ? (state.dir > 0 ? 1 : 0) : clamp(state.dir > 0 ? (now - state.start) / length : 1 - (now - state.start) / length);
       if (state.dir < 0 && state.t <= 0) return done();
       // first we travel across the table to it, then we lift our eyes to the sky
-      const go = smooth(state.t / 0.75), tilt = smooth((state.t - 0.3) / 0.7);
+      const { go, tilt } = liftStage(state.t);
       if (state.goal) { state.az += wrap(state.goal.az - state.az) * 0.09; state.up += (state.goal.up - state.up) * 0.09; }
       const az = az0() + wrap(state.az - az0()) * go;
       const rise = state.pair ? 0.07 : 0; // lift the rings clear of the taller card when comparing charts
@@ -708,32 +698,19 @@ export function initObservatory() {
       };
       // the real table moves with it, so it never leaves the cloth it stands on
       const s = inst.S / from.S, foot = inst.cy + inst.S * RISE * (1 - go);
-      deck.style.transformOrigin = '0 0';
-      deck.style.transform = `translate(${inst.cx - box.left - s * (from.cx - box.left)}px, ${foot - box.top - s * (from.cy - box.top)}px) scale(${s})`;
+      carryTable(deck, box, { x: from.cx, y: from.cy }, { x: inst.cx, y: foot }, s);
 
-      const pitch = (17 + state.up) * RAD, f = (H / 2) / Math.tan(40 * RAD);
-      const settled = H / 2 + f * Math.tan(pitch), horizon = mix(-4, settled, tilt);
-      const far = (a, elv) => {
-        const c = rot([Math.sin(a * RAD) * Math.cos(elv * RAD), Math.sin(elv * RAD), Math.cos(a * RAD) * Math.cos(elv * RAD)], 'x', pitch);
-        return c[2] > 0.25 ? { x: W / 2 + f * c[0] / c[2], y: H / 2 - f * c[1] / c[2] } : null;
-      };
+      const { far, settled, horizon } = skyCamera(W, H, (17 + state.up) * RAD, tilt);
       g.clearRect(0, 0, W, H);
       state.hits = [];
       const bodies = drawnBodies(now);
       if (horizon > 0) {
         g.save();
         g.beginPath(); g.rect(0, 0, W, horizon); g.clip();
-        const night = g.createLinearGradient(0, horizon - H * 1.2, 0, horizon);
-        night.addColorStop(0, '#05060f'); night.addColorStop(0.6, '#101330'); night.addColorStop(1, '#3a2a48');
-        g.fillStyle = night; g.fillRect(0, 0, W, horizon);
+        paintNight(g, W, H, horizon);
         const shift = horizon - settled;
         g.translate(0, shift);
-        for (const star of stars) {
-          const q = far(star.az + state.az * 0.999, star.el); if (!q) continue;
-          g.globalAlpha = star.a * (still ? 1 : 0.8 + 0.2 * Math.sin(now / 700 + star.tw));
-          g.fillStyle = '#eef0ff'; g.beginPath(); g.arc(q.x, q.y, star.size, 0, 7); g.fill();
-        }
-        g.globalAlpha = 1;
+        paintStars(g, stars, far, state.az, now, still);
         // the ring of signs: longitude runs leftward, as it does across a northern sky
         const skyAt = (lon) => [-wrap(lon - state.az), 27 + 9 * Math.cos(wrap(lon - state.az) * RAD)];
         g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1; g.beginPath();
@@ -777,11 +754,7 @@ export function initObservatory() {
         }
         g.restore();
       }
-      if (state.t > 0.1 && horizon < H) {
-        const cloth = g.createLinearGradient(0, horizon, 0, H);
-        cloth.addColorStop(0, '#1b1420'); cloth.addColorStop(1, '#2e232f');
-        g.globalAlpha = smooth((state.t - 0.1) / 0.5); g.fillStyle = cloth; g.fillRect(0, Math.max(0, horizon), W, H); g.globalAlpha = 1;
-      }
+      paintCloth(g, W, H, horizon, state.t);
       g.save(); leanOver(g, (from.lean || 0) * (1 - go), foot);
       stand(g, { ...inst, cy: foot }, 1 - go);
       const made = orrery(g, { ...inst, az, bodies: state.pair ? [] : bodies || data?.bodies, natal: state.natal, pair: state.pair, labels: smooth((state.t - 0.7) / 0.3) });
@@ -794,7 +767,7 @@ export function initObservatory() {
     }
     function done() {
       removeEventListener('keydown', onKey);
-      deck.style.transform = ''; deck.style.transformOrigin = '';
+      restTable(deck);
       el.remove(); view = null; drawn = '';
     }
     state.raf = requestAnimationFrame(frame);

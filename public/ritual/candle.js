@@ -1,6 +1,7 @@
 // Intention candle: it stands on the cloth beside the deck. Tap it, strike a match, carry the flame to the wick.
 // MMTC's own practice, not a historical custom. The intention stays on this device.
-import { CANDLE } from '../cards/render/candle-prop.js?v=5';
+import { CANDLE, flameZ } from '../cards/render/candle-prop.js?v=6';
+import { heightOf, endFor, spent, wake, leftWords } from './burn.js?v=1';
 import { renderDeckShop } from '../cards/data/shop.js?v=65';
 // The two intentions we pour. The steps are the ones on the card that comes with each candle.
 const steps = (prepare, focus, say, activity, often, use) => [
@@ -52,7 +53,8 @@ export function initTableCandle({ renderer, drawer }) {
   let bell = 'bell';
   try { const b = localStorage.getItem(BELL_KEY); if (BELLS[b]) bell = b; } catch (_) {}
   if (candle && !KINDS[candle.kind]) candle.kind = 'Release';
-  if (candle && candle.lit && candle.endsAt && candle.endsAt <= Date.now()) candle.lit = false;
+  candle = wake(candle);
+  if (!candle) write();
 
   const css = document.createElement('link');
   css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=6', import.meta.url);
@@ -110,7 +112,7 @@ export function initTableCandle({ renderer, drawer }) {
 
   function hit(cx, cy) {
     if (!candle) return false;
-    const a = clientOf(0), b = clientOf(CANDLE.h + 0.5), e = clientOf(0) && renderer.projectWorldToScreen(candle.x + CANDLE.r, candle.y, 0);
+    const a = clientOf(0), b = clientOf(flameZ(candle) + 0.37), e = clientOf(0) && renderer.projectWorldToScreen(candle.x + CANDLE.r, candle.y, 0);
     if (!a || !b || !e) return false;
     const rad = Math.max(24, Math.abs(e.x - screenOf(0).x) * 1.25);
     const dx = b.x - a.x, dy = b.y - a.y, len = dx * dx + dy * dy || 1;
@@ -124,21 +126,30 @@ export function initTableCandle({ renderer, drawer }) {
     if (!candle.endsAt) { if (el) el.textContent = 'Stay as long as you like.'; return; }
     const left = Math.max(0, Math.ceil((candle.endsAt - Date.now()) / 1000));
     if (el) el.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    if (candle.rite) { // it goes out softly by itself at the exact Moon, and leaves its stub
+      if (el) el.textContent = burning();
+      if (!left) { snuff(); closeSheet(); }
+      return;
+    }
     if (!left) { ring(); snuff(); open('Your time is complete.'); }
   }
+  const burning = () => `Burning until the ${candle.rite.name} Moon, about ${leftWords(candle.endsAt - Date.now())} from now.`;
   const run = () => { clearInterval(timer); timer = setInterval(tick, 500); tick(); };
 
   function light(ms = 1800) {
-    if (!candle || candle.lit) return;
+    if (!candle || candle.lit || spent(candle)) return;
     fade(1, ms);
     candle.lit = true;
     candle.endsAt = candle.minutes ? Date.now() + candle.minutes * 60000 : 0;
+    if (candle.rite) { candle.litAt = Date.now(); candle.endsAt = endFor(candle.rite.peak); }
     buzz(15); closeSheet(); show(); run();
     window.mmTrack?.('ritual', 'candle');
   }
   function snuff() {
     if (!candle) return;
     fade(0, 1600);
+    if (candle.lit) dispatchEvent(new CustomEvent('mm:candle-out', { detail: { x: candle.x, y: candle.y, z: flameZ(candle) } }));
+    if (candle.rite) { const left = heightOf(candle); candle.height = left; candle.rite.peak = Math.max(candle.rite.peak, left ? 0 : candle.endsAt); }
     candle.lit = false; candle.endsAt = 0;
     clearInterval(timer); timer = 0; show();
   }
@@ -163,6 +174,7 @@ export function initTableCandle({ renderer, drawer }) {
     sheet = document.createElement('div');
     sheet.className = 'candle-sheet';
     sheet.setAttribute('role', 'dialog');
+    const rite = candle.rite;
     sheet.setAttribute('aria-label', it.title);
     const chips = (label, items) => `<div class="cr-chips" role="group" aria-label="${label}">${items.map(([k, v, t, on]) => `<button type="button" data-${k}="${v}" aria-pressed="${on}">${t}</button>`).join('')}</div>`;
     sheet.innerHTML = `
@@ -171,13 +183,13 @@ export function initTableCandle({ renderer, drawer }) {
         <span class="cr-kind">${it.look}</span></button>
       <div class="cr-body">
         <p class="cr-line" aria-live="polite"></p>
-        ${candle.lit ? `
+        ${rite && spent(candle) ? '' : candle.lit ? `
           <p class="cr-time"></p>
           <button type="button" class="cr-pill cr-snuff">Snuff the candle</button>` : `
-          <input class="cr-words" maxlength="80" enterkeyhint="done" placeholder="${it.ask}" aria-label="Your intention, in your words (optional)">
+          ${rite ? '' : `<input class="cr-words" maxlength="80" enterkeyhint="done" placeholder="${it.ask}" aria-label="Your intention, in your words (optional)">
           ${chips('How long', [[5, '5 min'], [10, '10 min'], [20, '20 min'], [0, 'No timer']].map(([m, t]) => ['min', m, t, m === candle.minutes]))}
           <div class="cr-end"><p class="cr-label">When your time is up</p>
-          ${chips('Sound when your time is up', Object.keys(BELLS).map((b) => ['bell', b, BELLS[b][0], b === bell]))}</div>
+          ${chips('Sound when your time is up', Object.keys(BELLS).map((b) => ['bell', b, BELLS[b][0], b === bell]))}</div>`}
           <button type="button" class="cr-strip" aria-label="Striking strip. Swipe along it to strike a match, or press Enter to light the candle"><span class="cr-cover"><b>Swipe to strike a match</b></span><span class="cr-grit"><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">${scrapes()}</svg></span></button>`}
         <div class="cr-more"><div>
           <ol class="cr-steps">${it.steps.map(([a, b]) => `<li><strong>${a}</strong> ${b}</li>`).join('')}</ol>
@@ -189,7 +201,8 @@ export function initTableCandle({ renderer, drawer }) {
       </div>`;
     renderDeckShop(sheet.querySelector('.deckshop'), 'intention-candle');
     document.body.appendChild(sheet);
-    sheet.querySelector('.cr-line').textContent = note || (candle.lit ? candle.words || it.say : '');
+    sheet.querySelector('.cr-line').textContent = note || (rite && !candle.lit ? spent(candle) ? `It burned down to the ${rite.name} Moon.` : `Once lit, it burns until the exact ${rite.name} Moon.` : candle.lit ? (!rite && candle.words) || it.say : '');
+    if (rite) sheet.querySelector('.cr-time')?.classList.add('is-words');
     const words = sheet.querySelector('.cr-words'), timed = () => sheet.querySelector('.cr-end')?.classList.toggle('is-idle', !candle.minutes);
     if (words) {
       words.value = candle.words || '';
@@ -232,7 +245,7 @@ export function initTableCandle({ renderer, drawer }) {
     let from = null, match = null, hint = null, at = null, held = 0, frame = 0, pid = null;
     const say = (text) => { if (hint) hint.textContent = text; };
     const catching = () => {
-      const w = candle && clientOf(CANDLE.h + 0.12);
+      const w = candle && clientOf(flameZ(candle));
       return Boolean(match && at && w && Math.hypot(at.x - w.x, at.y - w.y) < 40);
     };
     const move = (x, y) => { at = { x, y }; match.style.left = `${x}px`; match.style.top = `${y}px`; };
@@ -323,17 +336,24 @@ export function initTableCandle({ renderer, drawer }) {
   if (candle) { show(); if (candle.lit) run(); }
   return {
     // Take it out of the drawer: stand it at (x, y) unless it is already on the table.
-    place(x, y, kind = 'Release') {
+    place(x, y, kind = 'Release', quiet = false) {
       const fresh = !candle;
       if (fresh) candle = { x, y, lit: false, endsAt: 0, minutes: 10, kind, words: '' };
-      else if (candle.kind !== kind) { if (candle.lit) snuff(); candle.kind = kind; candle.words = ''; }
+      else if (candle.kind !== kind) { if (candle.lit) snuff(); candle.kind = kind; candle.words = ''; delete candle.rite; }
       show();
       // A taper is tall: bring it toward the reader until its flame clears the top bar.
       const top = (document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 0) + 12;
       for (let i = 0; fresh && i < 16 && clientOf(CANDLE.h + 0.9)?.y < top; i++) { candle.y -= 0.2; show(); }
-      open();
+      if (!quiet) open();
     },
-    remove,
+    remove, open, light,
+    // The paper is still to be burned: the candle does not go out under it.
+    hold() {
+      if (!candle?.rite || !candle.lit || candle.endsAt - Date.now() > 60e3) return;
+      candle.height = heightOf(candle); candle.litAt = Date.now(); candle.endsAt = endFor(0); write();
+    },
+    // Joins a Moon ritual: from now on it burns by the Moon and not by minutes. Only an unlit candle can.
+    dedicate(rite) { if (candle && !candle.lit && (!candle.rite || candle.rite.id !== rite.id)) { candle.rite = rite; candle.height = 1; show(); } },
     slideTo(x, y) { if (candle && !press) { candle.x = x; candle.y = y; renderer.setCandle(candle); } },
     save: () => write(),
     onChange(fn) { changed = fn; },
