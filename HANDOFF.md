@@ -112,6 +112,7 @@
 ## 2026-12-25 ~2:40 AM: timed candle melts (test only)
 - A candle lit with a timer burns from full to a stub over that time; blowing it out keeps its height; lighting a stub gives a fresh one. "No timer" does not burn down.
 
-## 2026-12-25 — five new altar mats (test only)
-Astrology, Four Elements, Third Eye, Still Water (Matthew cut the others). Third Eye is now litho tattoo style (white ink on black, stipple, bold contour; calm, a touch of detail). Its concept script writes a raster inside the SVG. Each has its own palette (warm allowed), roughly 60-30-10, set by tools/mats/palettes.py. Free, not locked.
-One script each in tools/mats/concepts/ (astrology, elements, crow, water) writes /tmp/br/mats2/<id>.svg; copy to tools/mats/art/, run palettes.py, then `make_mats.py <ids>`.
+## 2026-12-25 — four new altar mats (test only)
+Matthew wants each mat in its own style, as options for different tastes, all calm and balanced top to bottom.
+Third Eye (crow.py): litho tattoo, white ink on black, approved direction ("Much better"). Astrology: night-sky atlas. Four Elements: layered cut paper. Still Water: ink wash with two koi.
+Redraw: `cd tools/mats/concepts && python3 <name>.py` (shared brush in paint.py), copy /tmp/br/mats2/<name>.svg to tools/mats/art/ (make /tmp/br/mats2 first), then tools/mats/make_mats.py <name>. The SVGs hold a raster.

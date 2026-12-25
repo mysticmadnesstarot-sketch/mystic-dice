@@ -1183,7 +1183,7 @@ export const TABLE_TOOLS = [
     subtitle: 'Altar mat',
     dimensionsMm: { width: 132, height: 73, depth: 12 },
     thumbUrl: '/table/mats/astrology-folded.webp',
-    edgeColor: '#431521',
+    edgeColor: '#151e38',
     shopId: null,
   },
   {
@@ -1197,7 +1197,7 @@ export const TABLE_TOOLS = [
     subtitle: 'Altar mat',
     dimensionsMm: { width: 132, height: 73, depth: 12 },
     thumbUrl: '/table/mats/elements-folded.webp',
-    edgeColor: '#1d2a23',
+    edgeColor: '#c56846',
     shopId: null,
   },
   {
@@ -1225,7 +1225,7 @@ export const TABLE_TOOLS = [
     subtitle: 'Altar mat',
     dimensionsMm: { width: 132, height: 73, depth: 12 },
     thumbUrl: '/table/mats/water-folded.webp',
-    edgeColor: '#0d2b2c',
+    edgeColor: '#e8e3d4',
     shopId: null,
   },
   {
