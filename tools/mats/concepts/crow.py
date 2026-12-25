@@ -1,10 +1,10 @@
-# Third Eye in a litho tattoo manner: black ink on bone paper, bold contours, stipple shading, painted back to front.
+# Third Eye in a litho tattoo manner: white ink on black, bold contours, stipple shading, painted back to front.
 import math, io, base64, pathlib
 import numpy as np, cv2
 from PIL import Image
 from lib import smooth
 S, O = 2896, 1448
-INK = np.array((22, 18, 18), np.float32); PAPER = np.array((234, 225, 205), np.float32)
+INK = np.array((234, 226, 210), np.float32); PAPER = np.array((17, 15, 16), np.float32)   # INK is the white line, PAPER the black ground
 rng = np.random.RandomState(9)
 img = np.empty((S, S, 3), np.float32); img[:] = PAPER
 
@@ -62,9 +62,9 @@ def quill(x, y, a, l, w, fill=INK, shaft=True, light=False):
     P = np.vstack([mid+np.outer(wd, n), (mid-np.outer(wd, n))[::-1]])
     if light: shape(P, PAPER, 7, grad=((x, y), (x+u[0]*l, y+u[1]*l), .9, .05))
     else:
-        shape(P, INK, 0); line(np.vstack([P, P[:2]]), 6, PAPER)
+        shape(P, PAPER, 6)
     if shaft:
-        c = INK if light else PAPER
+        c = INK
         line(mid[3:25], 6, c, (.1, .8))
         for i in (8, 12, 16, 20):
             for s in (-1, 1): line([mid[i], mid[i+4]+n*s*wd[i+3]*.7], 3, c, (.1, .7))
@@ -88,6 +88,7 @@ def leaf(x, y, a, l, w):
     line(mid[:-4], 4, INK, (0, .7))
 def bough(pts, w0, size):
     P = smooth(pts, 16); line(P, w0, INK, (0, .85))
+    if w0 > 40: line(P, w0-20, PAPER, (0, .85)); line(P[6:-12], 4, INK, (.3, .5))   # the perch: a drawn limb, not a white bar
     for i in range(7, len(P)-3, 7):
         d = P[i+1]-P[i-1]; a = math.atan2(d[1], d[0]); k = 1 if (i//7) % 2 else -1
         leaf(*P[i], a+k*.82, size*(1-.3*i/len(P)), size*.2)
@@ -111,7 +112,7 @@ shape(almond, PAPER, 12, rim=.5, rimw=45)
 disc(0, ey+10, 84, outline=10, rim=1, rimw=55)
 for i in range(36):
     a = i*math.pi/18; line([(38*math.cos(a), ey+10+38*math.sin(a)), (72*math.cos(a), ey+10+72*math.sin(a))], 4)
-disc(0, ey+10, 36, fill=INK); disc(-22, ey-12, 16, outline=0)
+disc(0, ey+10, 38, outline=7); disc(-22, ey-12, 16, fill=INK, outline=0)
 lid = np.vstack([np.c_[207*t, ey-120*(1-t*t)], np.c_[207*t[::-1], ey-34*(1-t[::-1]**2)]])
 shape(lid, PAPER, 10, grad=((0, ey-125), (0, ey-30), .04, .6))
 line(np.c_[207*t, ey-34*(1-t*t)], 24, INK, (.35, .35))
@@ -126,27 +127,27 @@ def crow(s):
     fan = lambda x, y, a, l, w, **k: quill(s*x, y, ang(a), l, w, **k)
     for k, (a, l) in enumerate(((1.12, 500), (1.44, 470), (1.27, 545))): fan(645+k*12, 235, a, l, 52)
     body = S_(M([(425, -250), (500, -285), (580, -250), (625, -150), (720, -40), (790, 110), (810, 290), (740, 420), (620, 440), (505, 345), (432, 190), (420, 30), (450, -80), (415, -160)]))
-    shape(body, INK, 26, ink=PAPER); line(np.vstack([body, body[:2]]), 11)
+    shape(body, PAPER, 11)
     mb = mask_of(body)   # breast: pale dots lifting off the black, then short hackle strokes
-    dots(mb, lambda x, y, iy, ix: .75*np.exp(-(((s*x-462)/70)**2+((y-60)/230)**2)), PAPER, sp=10, r=2.6)
+    dots(mb, lambda x, y, iy, ix: .75*np.exp(-(((s*x-462)/70)**2+((y-60)/230)**2)), INK, sp=10, r=2.6)
     for row in range(8):
         for k in range(3):
             x, y = 455+k*26+(row % 2)*13, -70+row*46+k*16
-            line(smooth(M([(x, y), (x+2, y+24), (x+16, y+46)]), 8), 6, PAPER, (.2, .8))
+            line(smooth(M([(x, y), (x+2, y+24), (x+16, y+46)]), 8), 6, INK, (.2, .8))
     for row, (n, x0, y0, dx, dy, l) in enumerate(((5, 555, 160, 44, 26, 280), (6, 535, 55, 42, 33, 170), (5, 540, -30, 34, 32, 115), (4, 545, -85, 28, 30, 82))):
         for k in range(n-1, -1, -1):
             fan(x0+k*dx, y0+k*dy, 1.0-k*.015, l, 30 if row else 34, shaft=row < 2, light=(row == 1 and k % 2 == 0))
     head = S_(M([(410, -232), (452, -290), (530, -300), (594, -250), (592, -176), (520, -140), (440, -158)]))
-    shape(head, INK, 24, ink=PAPER); line(np.vstack([head, head[:2]]), 10)
+    shape(head, PAPER, 10)
     top = S_(M([(432, -262), (352, -254), (270, -216), (228, -164), (262, -180), (330, -198), (436, -196)]), 10)
     low = S_(M([(428, -194), (300, -176), (330, -158), (434, -150)]), 10)
-    shape(low, INK, 9); shape(top, INK, 9)
-    line(smooth(M([(424, -238), (340, -234), (270, -200)]), 12), 9, PAPER, (.1, .6))
-    line(smooth(M([(426, -196), (340, -192), (246, -172)]), 12), 6, PAPER, (.1, .6))
+    shape(low, PAPER, 9); shape(top, PAPER, 9)
+    line(smooth(M([(424, -238), (340, -234), (270, -200)]), 12), 9, INK, (.1, .6))
+    line(smooth(M([(426, -196), (340, -192), (246, -172)]), 12), 6, INK, (.1, .6))
     for k in range(5):
-        line(smooth(M([(446+k*18, -272+k*8), (510+k*18, -264+k*14), (552+k*12, -226+k*24)]), 10), 6, PAPER, (.3, .7))
+        line(smooth(M([(446+k*18, -272+k*8), (510+k*18, -264+k*14), (552+k*12, -226+k*24)]), 10), 6, INK, (.3, .7))
     for k in range(4): fan(478+k*28, -158+k*10, 1.75-k*.12, 110+k*12, 16, shaft=False)
-    disc(s*476, -228, 30, outline=7); disc(s*473, -228, 17, fill=INK, outline=0); disc(s*466, -236, 7, outline=0)
+    disc(s*476, -228, 30, outline=7); disc(s*473, -228, 17, fill=INK, outline=0); disc(s*473, -228, 9, outline=0); disc(s*468, -234, 4, fill=INK, outline=0)
     for x in (545, 668):   # scaled legs
         line(smooth(M([(x, 400), (x-6, 458), (x, 508)]), 10), 34)
         for y in range(420, 500, 20): line(M([(x-16, y), (x+10, y+6)]), 5, PAPER)
@@ -163,8 +164,8 @@ for i, k in enumerate((-2, -1, 0, 1, 2)):
     if k == 0: disc(x, y, r, outline=9, rim=.8, rimw=34)
     else:
         full = mask_of(disc_pts(x, y, r)); cut = mask_of(disc_pts(x-math.copysign(r*(.6 if abs(k) == 1 else 1.05), k), y, r))
-        paint(full, INK); paint(np.minimum(full, cut), PAPER)
-        dots(np.minimum(full, cut), lambda X, Y, iy, ix: np.full(len(X), .12), r=2.2)
+        paint(full, PAPER); paint(np.minimum(full, cut), INK)
+        dots(np.minimum(full, cut), lambda X, Y, iy, ix: np.full(len(X), .12), PAPER, r=2.2)
         line(np.vstack([disc_pts(x, y, r), disc_pts(x, y, r)[:2]]), 8)
 def candle(x, top, w):
     base = 1125
@@ -194,8 +195,8 @@ for k in range(4):
 # ---- litho grain, turn to lie as the mat lies, and wrap for the renderer
 grain = cv2.GaussianBlur(rng.normal(0, 1, (S, S)).astype(np.float32), (0, 0), 1.1)
 mottle = cv2.resize(rng.normal(0, 1, (48, 48)).astype(np.float32), (S, S), interpolation=cv2.INTER_CUBIC)
-img = np.clip(img+(grain*11+mottle*4)[..., None], 0, 255).astype(np.uint8)
-out = Image.fromarray(img).rotate(45, Image.BICUBIC, fillcolor=(22, 18, 18))
+img = np.clip(img+(grain*7+mottle*2.5)[..., None], 0, 255).astype(np.uint8)
+out = Image.fromarray(img).rotate(45, Image.BICUBIC, fillcolor=(17, 15, 16))
 c = (S-2048)//2; out = out.crop((c, c, c+2048, c+2048))
 b = io.BytesIO(); out.save(b, 'JPEG', quality=88)
 pathlib.Path('/tmp/br/mats2/crow.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048"><image width="2048" height="2048" href="data:image/jpeg;base64,%s"/></svg>' % base64.b64encode(b.getvalue()).decode())

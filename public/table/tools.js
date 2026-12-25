@@ -1211,7 +1211,7 @@ export const TABLE_TOOLS = [
     subtitle: 'Altar mat',
     dimensionsMm: { width: 132, height: 73, depth: 12 },
     thumbUrl: '/table/mats/crow-folded.webp',
-    edgeColor: '#d9cfb8',
+    edgeColor: '#111010',
     shopId: null,
   },
   {
