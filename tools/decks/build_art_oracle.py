@@ -162,6 +162,7 @@ DECKS = {
         byline='Petit Etteilla · Paris',
         history=['Etteilla, a Paris seed seller turned card reader, was among the first people to publish a method for telling fortunes with cards.', 'This later pack prints meanings for both ends right on each card, with notes for pairs, threes and fours. This set has 29 cards. When used for divination, the card teaches you as you read.']),
     'jeu-de-la-main': dict(
+        back={'image': 'back-v2.webp', 'rights': 'MMTC card back assembled from this deck\u2019s public domain 1890 engravings.'},
         name='Great Game of the Hand', subtitle='Paris · 1890', creator='Ideas of A. de Para d’Hermes and Adèle Moreau',
         description='Fortune cards that teach palmistry, one planet to a suit.', size=(500, 892), mm=(60, 107), edge='#6a4a3a', mat=(238, 232, 216),
         suits={'moon': 'Moon', 'mars': 'Mars', 'mercury': 'Mercury', 'jupiter': 'Jupiter', 'venus': 'Venus', 'saturn': 'Saturn', 'sun': 'Sun'},

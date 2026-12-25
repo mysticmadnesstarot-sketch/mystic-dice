@@ -1,5 +1,5 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=224';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=172';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=225';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=173';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=56';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=55';

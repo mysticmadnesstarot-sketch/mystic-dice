@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=172';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=173';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -598,7 +598,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'The Hand',
     subtitle: 'Palmistry cards · 1890',
     dimensionsMm: { width: 60, height: 107, depth: 17 },
-    thumbUrl: '/cards/decks/jeu-de-la-main/back-v1.webp',
+    thumbUrl: '/cards/decks/jeu-de-la-main/back-v2.webp',
     edgeColor: '#6a4a3a',
     shopId: null,
   },

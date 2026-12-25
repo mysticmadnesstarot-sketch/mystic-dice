@@ -588,7 +588,7 @@ export const DECK_CATALOG = [
     fullName: 'Grand Jeu de la main',
     manifestUrl: `${DECKS_ROOT}jeu-de-la-main/manifest.json`,
     baseUrl: `${DECKS_ROOT}jeu-de-la-main/`,
-    thumbUrl: `${DECKS_ROOT}jeu-de-la-main/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}jeu-de-la-main/back-v2.webp`,
     aspect: 500 / 892,
     edgeColor: '#6a4a3a',
   },
