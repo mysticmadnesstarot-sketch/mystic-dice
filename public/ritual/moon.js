@@ -280,7 +280,8 @@ export function initMoonRitual({ renderer, read, reducedMotion, candleApi, drawe
       const { go, tilt } = liftStage(state.t), big = Math.min(W * 0.31, H * 0.185);
       const at = { x: mix(from.cx, W / 2, go), y: mix(from.cy, H * 0.29, go) - Math.sin(Math.PI * go) * H * 0.02, r: from.S * (big / from.S) ** go };
       const { far, settled, horizon } = skyCamera(W, H, PITCH, tilt);
-      if (!still) carryTable(deck, box, { x: from.cx, y: from.cy }, { x: at.x, y: from.cy + tilt * H * 0.5 }, 1 + go * 1.2);
+      const s = 1 + go * 1.2, side = s * from.cx; // the table grows with the view, and its cloth always fills the width
+      if (!still) carryTable(deck, box, { x: from.cx, y: from.cy }, { x: Math.max(side + W * (1 - s), Math.min(side, at.x)), y: from.cy + tilt * H * 0.5 }, s);
       g.clearRect(0, 0, W, H);
       if (horizon > 0) {
         g.save(); g.beginPath(); g.rect(0, 0, W, horizon); g.clip();
