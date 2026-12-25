@@ -1181,6 +1181,11 @@ export class DeckPhysicsSim {
         }
         return;
       }
+      // Put down away from every position: it leaves the one it had
+      for (const [k, v] of this.spreadAssignments.entries()) {
+        if (v === cardId) this.spreadAssignments.delete(k);
+      }
+      this.cardSpreadLabels.delete(cardId);
     }
 
     body.tableX = clampedX;
@@ -1234,7 +1239,8 @@ export class DeckPhysicsSim {
     }
     for (const [slotIdx, cardId] of this.spreadAssignments.entries()) {
       const card = this.model.getCard(cardId);
-      if (!card || (card.zone !== CARD_ZONES.ON_TABLE && card.zone !== CARD_ZONES.JUMPER_AIR)) {
+      // A card in the hand keeps its position until it is put down: a flick to flip or reverse picks it up first
+      if (!card || ![CARD_ZONES.ON_TABLE, CARD_ZONES.JUMPER_AIR, CARD_ZONES.HELD].includes(card.zone)) {
         this.spreadAssignments.delete(slotIdx);
         this.cardSpreadLabels.delete(cardId);
       }

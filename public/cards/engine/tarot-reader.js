@@ -580,12 +580,12 @@ export function buildCardReadingRequest({
     frame = spread.slots.map((s) => s.label);
     sections = ordered.map((e, idx) => ({
       id: `c${idx}`,
-      title: e.slotLabel || `Card ${idx + 1}`,
+      title: e.slotLabel || 'Beside the spread',
       plain: formatCardPlain(e),
     }));
 
     lines = ordered.map((e, idx) => {
-      const pos = e.slotLabel || `Card ${idx + 1}`;
+      const pos = e.slotLabel || 'beside the spread';
       const jump = e.jumperOrigin ? ', jumper' : '';
       return `- ${formatCardLineName(e)} — position: ${pos}${jump}`;
     });
@@ -638,6 +638,24 @@ export function buildCardReadingRequest({
       .filter(Boolean);
   }
 
+  // Oracle decks are not tarot: send each card's own meaning, so the reader never measures them against tarot
+  const own = revealed.some((e) => e.card.arcana !== 'major' && e.card.arcana !== 'minor');
+  const clip = (t, n) => {
+    const full = String(t || '').replace(/\s+/g, ' ').trim();
+    if (full.length <= n) return full;
+    // end on a whole sentence where there is one, else on a whole word
+    const cut = full.slice(0, n), stop = cut.lastIndexOf('. ');
+    return stop > n * 0.4 ? cut.slice(0, stop + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+  };
+  const notes = own
+    ? revealed.map((e) => {
+        const m = e.card.meaning || {};
+        const said = clip((e.reversed ? m.reversed : m.upright) || m.upright, 200);
+        const about = clip(m.context, revealed.length > 5 ? 160 : 320);
+        return said || about ? `- ${cardName(e)}: ${[about, said].filter(Boolean).join(' Meaning here: ')}` : '';
+      }).filter(Boolean)
+    : [];
+
   const header = isSpread
     ? `Cards drawn (${spread.name} spread):`
     : frame.length === 1
@@ -646,7 +664,7 @@ export function buildCardReadingRequest({
   const mixed = revealed.some((e) => e.deckName)
     ? 'These cards come from more than one deck; each is tagged with its deck in [brackets]. This replaces the single-deck note above: read each card in its own deck\'s tradition, name the deck when it matters, and weave them into one message.\n'
     : '';
-  const castText = mixed + (lines.length ? `${header}\n${lines.join('\n')}` : header);
+  const castText = mixed + (lines.length ? `${header}\n${lines.join('\n')}` : header) + (notes.length ? `\n\nWhat each card is, from its own deck:\n${notes.join('\n')}` : '');
 
   const payload = {
     set: 'cards',
@@ -656,6 +674,10 @@ export function buildCardReadingRequest({
     castText,
     sections,
   };
+  if (own) {
+    payload.own = true;
+    payload.deckName = clip(revealed[0].manifest?.name, 60);
+  }
   if (pass) payload.pass = String(pass).slice(0, 254);
 
   return {

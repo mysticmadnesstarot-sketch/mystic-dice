@@ -2,7 +2,8 @@
 // phone's share sheet (or saves it). Nothing is uploaded. The summary and the question are each off until
 // the reader turns them on, and birth chart details never go in.
 
-const W = 1080, H = 1350, EDGE = 56;
+const W = 1080, EDGE = 56;
+let H = 1350; // grows for tall spreads and for the summary, so the cards are not shrunk to make room
 const SERIF = 'Georgia, "Noto Serif", "Times New Roman", serif';
 const SANS = 'Figtree, system-ui, -apple-system, "Segoe UI", sans-serif';
 const NAMED_UP_TO = 20; // past this many cards there is no room for readable names
@@ -242,7 +243,7 @@ async function drawSpread({ entries, spread, question, summary }) {
   const faceDown = entries.length - shown.length;
   if (faceDown) notes.push(`${faceDown === 1 ? 'One face-down card is' : `${faceDown} face-down cards are`} left out.`);
 
-  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+  const canvas = document.createElement('canvas'); canvas.width = W;
   const g = canvas.getContext('2d');
   g.imageSmoothingQuality = 'high'; g.textBaseline = 'alphabetic';
   const widthIn = (font) => (t) => { g.font = font; return g.measureText(t).width; };
@@ -251,9 +252,6 @@ async function drawSpread({ entries, spread, question, summary }) {
     lines.forEach((l, i) => g.fillText(l, x, y + lead * (i + 0.8)));
     return y + lead * lines.length;
   };
-  paintCloth(g);
-  await paintAltarMat(g);
-
   // Foot: decks, their makers, and where this was drawn
   const inner = W - EDGE * 2;
   const deckFont = `600 25px ${SANS}`, creditFont = `400 23px ${SANS}`;
@@ -261,11 +259,6 @@ async function drawSpread({ entries, spread, question, summary }) {
     ? decks.flatMap((m) => [[wrapText(m.name, inner, 1, widthIn(deckFont)), deckFont, 'rgba(255,255,255,.92)'], [wrapText(creditLine(m), inner, decks.length > 1 ? 1 : 2, widthIn(creditFont)), creditFont, 'rgba(255,255,255,.7)']])
     : [[wrapText(decks.map((m) => `${m.name} (${creditLine(m)})`).join('; '), inner, 6, widthIn(creditFont)), creditFont, 'rgba(255,255,255,.78)']];
   const footH = foot.reduce((n, [l]) => n + l.length * 31, 0) + 48;
-  let y = H - 44 - footH;
-  const footTop = y;
-  for (const [lines, font, color] of foot) y = write(lines, W / 2, y, font, 31, color);
-  write(['Divinary · divinary.app'], W / 2, y + 16, `400 23px ${SANS}`, 32, 'rgba(255,255,255,.7)');
-
   // Head: the spread's name, and the question if the reader wants it
   const head = [];
   if (inSpread && spread.id !== 'single') head.push([[spread.name.replace(/-Card$/, '-Card Spread')], `400 42px ${SERIF}`, 54, '#fff']);
@@ -276,15 +269,25 @@ async function drawSpread({ entries, spread, question, summary }) {
   const headH = head.reduce((sum, [l, , lead]) => sum + l.length * lead + 12, 0), top = 44 + headH;
 
   // The short summary, at the largest size that leaves the cards most of the picture
-  let bottom = footTop - 30, sum = null;
+  let sum = null;
   if (summary) {
     let size = 32, lines, f;
     do { size -= 1; f = `400 ${size}px ${SANS}`; lines = wrapText(summary, inner - 20, 99, widthIn(f)); } while (size > 25 && lines.length * size * 1.42 > 270);
     const max = Math.floor(330 / (size * 1.42));
     if (lines.length > max) { lines = wrapText(summary, inner - 20, max, widthIn(f)); notes.push('The summary is long, so the picture shows the start of it.'); }
     sum = { lines, f, lead: size * 1.42, h: lines.length * size * 1.42 };
-    bottom -= sum.h + 44;
   }
+
+  const rows = new Set((inSpread ? spread.slots : []).map((s) => s.y)).size;
+  H = (rows >= 3 ? 1700 : 1350) + (sum ? Math.ceil(sum.h) + 44 : 0);
+  canvas.height = H; // this clears the drawing settings, so set them again
+  g.imageSmoothingQuality = 'high'; g.textBaseline = 'alphabetic';
+  paintCloth(g);
+  await paintAltarMat(g);
+  let y = H - 44 - footH;
+  const footTop = y, bottom = footTop - 30 - (sum ? sum.h + 44 : 0);
+  for (const [lines, font, color] of foot) y = write(lines, W / 2, y, font, 31, color);
+  write(['Divinary · divinary.app'], W / 2, y + 16, `400 23px ${SANS}`, 32, 'rgba(255,255,255,.7)');
 
   // Cards and captions
   const n = cards.length, named = n <= NAMED_UP_TO;
