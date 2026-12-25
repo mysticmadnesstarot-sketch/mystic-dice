@@ -552,6 +552,18 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/etteilla/cards/et-02.webp"
     ]
   },
+  "minchiate": {
+    "label": "Minchiate",
+    "aspect": 0.6039,
+    "tiles": false,
+    "faces": [
+      "/cards/decks/minchiate/cards/mi-41.webp",
+      "/cards/decks/minchiate/cards/mi-11.webp",
+      "/cards/decks/minchiate/cards/mi-33.webp",
+      "/cards/decks/minchiate/cards/mi-39.webp",
+      "/cards/decks/minchiate/cards/mi-53.webp"
+    ]
+  },
   "koson-animals": {
     "label": "Koson’s Creatures · Ohara Koson",
     "aspect": 0.5217,

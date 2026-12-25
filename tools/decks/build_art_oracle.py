@@ -87,6 +87,15 @@ DECKS = {
         byline='Etteilla · Paris',
         history=['Jean-Baptiste Alliette (1738 to 1791), who spelled his surname backwards as Etteilla, was a Paris teacher of card reading. In the late 1780s he reshaped the tarot around fortune telling and linked it to ancient Egypt, a story popular at the time.',
                  'His pack stayed in print long after him. Each card has one word at the top and another, upside down, at the bottom. This set has 76 of the 78 cards; the ace of cups and ace of swords are missing. When used for divination, read whichever word comes up on top.']),
+    'minchiate': dict(
+        name='Minchiate', subtitle='Florence · 19th century', creator='Florentine card makers',
+        description='The big tarot of Florence: 97 cards with virtues, elements and the whole zodiac.', size=(500, 828), mm=(58, 96), edge='#8e2f22', mat=(238, 228, 204),
+        suits={'trumps': 'Trumps', 'batons': 'Batons', 'coins': 'Coins', 'cups': 'Cups', 'swords': 'Swords'},
+        rights='Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.',
+        credit='Minchiate, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.',
+        byline='Minchiate · Florence',
+        history=['Minchiate grew out of the tarot in Florence in the 1500s and was played there for centuries. Its makers swelled the pack to 97 cards, adding the zodiac signs, the four elements and more virtues.',
+                 'It was made for a trick-taking game, and this hand-colored printing comes from the game’s later years. When used for divination, the extra trumps give you a wide vocabulary of signs, seasons and temperaments.']),
     'rackham-tales': dict(
         name='Rackham’s Storybook', subtitle='Arthur Rackham · 1901 to 1920', creator='Arthur Rackham',
         description='A story oracle of fables, fairy tales and old northern myths.', size=(500, 700), mm=(72, 101), edge='#22301f', mat=(236, 226, 201),

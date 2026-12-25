@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=154';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=155';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -480,6 +480,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 62, height: 109, depth: 17 },
     thumbUrl: '/cards/decks/etteilla/back-v1.webp',
     edgeColor: '#2f5d50',
+    shopId: null,
+  },
+  {
+    id: 'minchiate',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Minchiate',
+    shortLabel: 'Minchiate',
+    subtitle: 'Florentine tarot · 97 cards',
+    dimensionsMm: { width: 58, height: 96, depth: 17 },
+    thumbUrl: '/cards/decks/minchiate/back-v1.webp',
+    edgeColor: '#8e2f22',
     shopId: null,
   },
   {

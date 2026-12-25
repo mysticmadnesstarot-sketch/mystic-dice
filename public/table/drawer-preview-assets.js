@@ -227,5 +227,9 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/etteilla/cards/et-48.webp": "/table/previews/etteilla/et-48.21437d1f36f76efd.webp",
   "/cards/decks/etteilla/cards/et-02.webp": "/table/previews/etteilla/et-02.5137cd29fbcaec53.webp",
   "/cards/decks/etteilla/cards/et-05.webp": "/table/previews/etteilla/et-05.7d0edbdd9a8e71a8.webp",
-  "/cards/decks/etteilla/back-v1.webp": "/table/previews/etteilla/back-v1.dcdbc8a78e5ec8e4.webp"
+  "/cards/decks/etteilla/back-v1.webp": "/table/previews/etteilla/back-v1.dcdbc8a78e5ec8e4.webp",
+  "/cards/decks/minchiate/cards/mi-33.webp": "/table/previews/minchiate/mi-33.5df9dbff8f5126d7.webp",
+  "/cards/decks/minchiate/cards/mi-53.webp": "/table/previews/minchiate/mi-53.9c981d5a416826f1.webp",
+  "/cards/decks/minchiate/cards/mi-41.webp": "/table/previews/minchiate/mi-41.95be39f913f056d3.webp",
+  "/cards/decks/minchiate/back-v1.webp": "/table/previews/minchiate/back-v1.921fe6135d3fed98.webp"
 };

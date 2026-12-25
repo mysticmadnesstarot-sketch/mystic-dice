@@ -1,0 +1,2324 @@
+{
+ "schemaVersion": 1,
+ "id": "minchiate",
+ "name": "Minchiate",
+ "subtitle": "Florence · 19th century · 97 cards",
+ "creator": "Florentine card makers",
+ "description": "The big tarot of Florence: 97 cards with virtues, elements and the whole zodiac.",
+ "cardCount": 97,
+ "dimensionsMm": {
+  "width": 58,
+  "height": 96,
+  "thickness": 0.5
+ },
+ "edgeColor": "#8e2f22",
+ "artworkLicense": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+ "credit": "Minchiate, Bibliothèque nationale de France. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Minchiate · Florence",
+  "history": [
+   "Minchiate grew out of the tarot in Florence in the 1500s and was played there for centuries. Its makers swelled the pack to 97 cards, adding the zodiac signs, the four elements and more virtues.",
+   "It was made for a trick-taking game, and this hand-colored printing comes from the game’s later years. When used for divination, the extra trumps give you a wide vocabulary of signs, seasons and temperaments."
+  ]
+ },
+ "cards": [
+  {
+   "id": "mi-01",
+   "name": "The Fool",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/mi-01.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_Il_Matto_-.jpg",
+   "meaning": {
+    "context": "A man with a feathered cap waves toys while children tug at him. In the game he could be played to dodge a trick.",
+    "keywordsUp": [
+     "play",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "distraction"
+    ],
+    "upright": "Lighten up.",
+    "reversed": "Do not be led around."
+   }
+  },
+  {
+   "id": "mi-02",
+   "name": "The Conjurer",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/mi-02.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_01_-_Papa_uno.jpg",
+   "meaning": {
+    "context": "A man does sleight of hand at a table for two watchers. Street tricksters like this were a common sight at Italian fairs.",
+    "keywordsUp": [
+     "skill",
+     "cunning"
+    ],
+    "keywordsRev": [
+     "trickery"
+    ],
+    "upright": "Show what you can do.",
+    "reversed": "Watch the other hand."
+   }
+  },
+  {
+   "id": "mi-03",
+   "name": "The Grand Duke",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/mi-03.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_02_-_Papa_due.jpg",
+   "meaning": {
+    "context": "A crowned ruler rests a globe on his knee. Tuscany was governed by grand dukes from 1569.",
+    "keywordsUp": [
+     "stewardship"
+    ],
+    "keywordsRev": [
+     "complacency"
+    ],
+    "upright": "Manage what is yours.",
+    "reversed": "Look up from the throne."
+   }
+  },
+  {
+   "id": "mi-04",
+   "name": "The Emperor of the West",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/mi-04.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_03_-_Papa_tre.jpg",
+   "meaning": {
+    "context": "A ruler sits with an eagle on his orb. The eagle was the badge of the Holy Roman Empire.",
+    "keywordsUp": [
+     "authority",
+     "order"
+    ],
+    "keywordsRev": [
+     "overreach"
+    ],
+    "upright": "Take command.",
+    "reversed": "Power is stretching too far."
+   }
+  },
+  {
+   "id": "mi-05",
+   "name": "The Emperor of the East",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/mi-05.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_04_-_Papa_quattro.jpg",
+   "meaning": {
+    "context": "A second crowned ruler holds an orb topped with a star. These cards stand where older tarots put popes and empresses.",
+    "keywordsUp": [
+     "wisdom",
+     "rule"
+    ],
+    "keywordsRev": [
+     "rigidity"
+    ],
+    "upright": "Govern with a long view.",
+    "reversed": "Old rules need review."
+   }
+  },
+  {
+   "id": "mi-06",
+   "name": "Love",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/mi-06.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_05_-_Papa_cinque.jpg",
+   "meaning": {
+    "context": "Cupid aims as a woman crowns a kneeling man. A crown from the beloved was a favorite courtly scene.",
+    "keywordsUp": [
+     "devotion"
+    ],
+    "keywordsRev": [
+     "one-sided love"
+    ],
+    "upright": "Accept the honor.",
+    "reversed": "Do not kneel for too little."
+   }
+  },
+  {
+   "id": "mi-07",
+   "name": "Temperance",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/mi-07.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_06_-_La_Temperanza.jpg",
+   "meaning": {
+    "context": "A woman pours from a raised jug. Watering wine was the everyday image of moderation.",
+    "keywordsUp": [
+     "balance"
+    ],
+    "keywordsRev": [
+     "excess"
+    ],
+    "upright": "Mix carefully.",
+    "reversed": "Ease off."
+   }
+  },
+  {
+   "id": "mi-08",
+   "name": "Fortitude",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/mi-08.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_07_-_La_Forza.jpg",
+   "meaning": {
+    "context": "A woman sits by a column. A column that holds up a roof stood for firmness of mind.",
+    "keywordsUp": [
+     "courage"
+    ],
+    "keywordsRev": [
+     "weakening"
+    ],
+    "upright": "Hold steady.",
+    "reversed": "Lean on support."
+   }
+  },
+  {
+   "id": "mi-09",
+   "name": "Justice",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/mi-09.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_08_-_La_Giustizia.jpg",
+   "meaning": {
+    "context": "A woman holds sword and scales. One weighs the case and the other enforces it.",
+    "keywordsUp": [
+     "fairness"
+    ],
+    "keywordsRev": [
+     "bias"
+    ],
+    "upright": "Weigh both sides.",
+    "reversed": "Something tips the balance."
+   }
+  },
+  {
+   "id": "mi-10",
+   "name": "The Wheel of Fortune",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/mi-10.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_09_-_La_Ruota_della_Fortuna.jpg",
+   "meaning": {
+    "context": "Figures ride and tumble round a wheel topped by a donkey-eared king. The joke is that whoever is on top looks foolish.",
+    "keywordsUp": [
+     "change",
+     "chance"
+    ],
+    "keywordsRev": [
+     "downturn"
+    ],
+    "upright": "Take your turn.",
+    "reversed": "Hold on, it keeps moving."
+   }
+  },
+  {
+   "id": "mi-11",
+   "name": "The Chariot",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/mi-11.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_10_-_Il_Carro.jpg",
+   "meaning": {
+    "context": "A woman stands unveiled on a car drawn by horses. Italian festivals paraded such triumphal cars, the source of the word trump.",
+    "keywordsUp": [
+     "triumph",
+     "momentum"
+    ],
+    "keywordsRev": [
+     "loss of control"
+    ],
+    "upright": "Drive forward.",
+    "reversed": "Gather the reins."
+   }
+  },
+  {
+   "id": "mi-12",
+   "name": "Time",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/mi-12.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_11_-_Il_Gobbo.jpg",
+   "meaning": {
+    "context": "A bearded man on crutches passes an hourglass pierced by an arrow. Older tarots turned this figure into the Hermit.",
+    "keywordsUp": [
+     "patience",
+     "age"
+    ],
+    "keywordsRev": [
+     "delay"
+    ],
+    "upright": "Give it time.",
+    "reversed": "Waiting has gone on too long."
+   }
+  },
+  {
+   "id": "mi-13",
+   "name": "The Hanged Man",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/mi-13.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_12_-_L%27Impiccato.jpg",
+   "meaning": {
+    "context": "A man hangs by one foot holding money bags. Italian cities painted traitors this way to shame them.",
+    "keywordsUp": [
+     "suspension",
+     "new view"
+    ],
+    "keywordsRev": [
+     "betrayal"
+    ],
+    "upright": "See it upside down.",
+    "reversed": "Check where loyalty lies."
+   }
+  },
+  {
+   "id": "mi-14",
+   "name": "Death",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/mi-14.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_13_-_La_Morte.jpg",
+   "meaning": {
+    "context": "A skeleton rides with a great scythe. The scythe cuts high and low alike.",
+    "keywordsUp": [
+     "ending",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "resisting change"
+    ],
+    "upright": "Let it end.",
+    "reversed": "You are holding on."
+   }
+  },
+  {
+   "id": "mi-15",
+   "name": "The Devil",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/mi-15.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_14_-_Il_Diavolo.jpg",
+   "meaning": {
+    "context": "A horned, winged figure carries a fork, with a serpent round his waist. Painters built him from goat and bat.",
+    "keywordsUp": [
+     "temptation"
+    ],
+    "keywordsRev": [
+     "breaking free"
+    ],
+    "upright": "Name what hooks you.",
+    "reversed": "The grip is loosening."
+   }
+  },
+  {
+   "id": "mi-16",
+   "name": "The House of the Devil",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/mi-16.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_15_-_La_Casa_del_Diavolo.jpg",
+   "meaning": {
+    "context": "A woman flees a fiery doorway as a man reaches from it. Other tarots show a tower struck from the sky.",
+    "keywordsUp": [
+     "upheaval",
+     "escape"
+    ],
+    "keywordsRev": [
+     "narrow escape"
+    ],
+    "upright": "Get out.",
+    "reversed": "Do not look back too long."
+   }
+  },
+  {
+   "id": "mi-17",
+   "name": "Hope",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/mi-17.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_16_-_La_Speranza.jpg",
+   "meaning": {
+    "context": "A kneeling woman looks up toward a crown. Hope, Faith and Charity are the three theological virtues.",
+    "keywordsUp": [
+     "hope"
+    ],
+    "keywordsRev": [
+     "despair"
+    ],
+    "upright": "Keep looking up.",
+    "reversed": "Renew your reason to hope."
+   }
+  },
+  {
+   "id": "mi-18",
+   "name": "Prudence",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/mi-18.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_17_-_La_Prudenza.jpg",
+   "meaning": {
+    "context": "A woman studies a mirror with a serpent at her back. The mirror meant knowing yourself.",
+    "keywordsUp": [
+     "foresight"
+    ],
+    "keywordsRev": [
+     "blind spot"
+    ],
+    "upright": "Reflect first.",
+    "reversed": "Turn and look behind."
+   }
+  },
+  {
+   "id": "mi-19",
+   "name": "Faith",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/mi-19.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_18_-_La_Fede.jpg",
+   "meaning": {
+    "context": "A woman holds a tablet and spear. Minchiate keeps the virtue that most tarots leave out.",
+    "keywordsUp": [
+     "trust"
+    ],
+    "keywordsRev": [
+     "doubt"
+    ],
+    "upright": "Keep faith.",
+    "reversed": "Test what you believe."
+   }
+  },
+  {
+   "id": "mi-20",
+   "name": "Charity",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/mi-20.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_19_-_La_Carit%C3%A0.jpg",
+   "meaning": {
+    "context": "A woman holds a flame in her hand. The fire stands for love given outward.",
+    "keywordsUp": [
+     "generosity"
+    ],
+    "keywordsRev": [
+     "coldness"
+    ],
+    "upright": "Give warmly.",
+    "reversed": "Care for yourself too."
+   }
+  },
+  {
+   "id": "mi-21",
+   "name": "Fire",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/mi-21.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_20_-_Il_Fuoco.jpg",
+   "meaning": {
+    "context": "Small creatures rise in a nest of flames. Salamanders were said to live in fire.",
+    "keywordsUp": [
+     "passion",
+     "purification"
+    ],
+    "keywordsRev": [
+     "burnout"
+    ],
+    "upright": "Feed the flame.",
+    "reversed": "Step back from the heat."
+   }
+  },
+  {
+   "id": "mi-22",
+   "name": "Water",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/mi-22.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_21_-_L%27Acqua.jpg",
+   "meaning": {
+    "context": "A rigged ship rides the waves. This card and its three neighbors show the four classical elements.",
+    "keywordsUp": [
+     "voyage",
+     "flow"
+    ],
+    "keywordsRev": [
+     "rough seas"
+    ],
+    "upright": "Set sail.",
+    "reversed": "Wait out the swell."
+   }
+  },
+  {
+   "id": "mi-23",
+   "name": "Earth",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/mi-23.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_22_-_La_Terra.jpg",
+   "meaning": {
+    "context": "A tree stands between castles with water spouting below. Land here means settled country.",
+    "keywordsUp": [
+     "grounding"
+    ],
+    "keywordsRev": [
+     "barrenness"
+    ],
+    "upright": "Plant and build.",
+    "reversed": "Tend the soil first."
+   }
+  },
+  {
+   "id": "mi-24",
+   "name": "Air",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/mi-24.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_23_-_L%27Aria.jpg",
+   "meaning": {
+    "context": "Birds and stars fill bands of cloud above a resting animal. Everything here is up and open.",
+    "keywordsUp": [
+     "ideas",
+     "news"
+    ],
+    "keywordsRev": [
+     "empty talk"
+    ],
+    "upright": "Let ideas move.",
+    "reversed": "Come down to earth."
+   }
+  },
+  {
+   "id": "mi-25",
+   "name": "Libra",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/mi-25.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_24_-_La_Bilancia.jpg",
+   "meaning": {
+    "context": "A fox sits atop a pair of scales over a porcupine. A stamp between the pans recalls that card makers paid duty.",
+    "keywordsUp": [
+     "balance",
+     "accord"
+    ],
+    "keywordsRev": [
+     "cunning"
+    ],
+    "upright": "Weigh it evenly.",
+    "reversed": "Someone has a thumb on the pan."
+   }
+  },
+  {
+   "id": "mi-26",
+   "name": "Virgo",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 26,
+   "shortLabel": "26",
+   "image": "cards/mi-26.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_25_-_La_Vergine.jpg",
+   "meaning": {
+    "context": "A winged maiden holds a palm between two cypresses. The Romans linked her to the goddess of justice who left the earth last.",
+    "keywordsUp": [
+     "integrity",
+     "care"
+    ],
+    "keywordsRev": [
+     "fussiness"
+    ],
+    "upright": "Do it properly.",
+    "reversed": "Good enough will serve."
+   }
+  },
+  {
+   "id": "mi-27",
+   "name": "Scorpio",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 27,
+   "shortLabel": "27",
+   "image": "cards/mi-27.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_26_-_Il_Scorpione.jpg",
+   "meaning": {
+    "context": "A scorpion hangs over a duck on the water. In myth a scorpion was sent against the hunter Orion.",
+    "keywordsUp": [
+     "intensity",
+     "defense"
+    ],
+    "keywordsRev": [
+     "sting"
+    ],
+    "upright": "Guard yourself.",
+    "reversed": "Hold back the sting."
+   }
+  },
+  {
+   "id": "mi-28",
+   "name": "Aries",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 28,
+   "shortLabel": "28",
+   "image": "cards/mi-28.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_27_-_L%27Ariete.jpg",
+   "meaning": {
+    "context": "A ram rears on its hind legs. The zodiac year begins with this sign.",
+    "keywordsUp": [
+     "initiative"
+    ],
+    "keywordsRev": [
+     "headstrong"
+    ],
+    "upright": "Lead off.",
+    "reversed": "Do not butt heads."
+   }
+  },
+  {
+   "id": "mi-29",
+   "name": "Capricorn",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 29,
+   "shortLabel": "29",
+   "image": "cards/mi-29.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_28_-_Il_Capricorno.jpg",
+   "meaning": {
+    "context": "A goat with a fish tail rears beside a sceptre. The sea goat is older than Greece, known in Mesopotamia.",
+    "keywordsUp": [
+     "ambition"
+    ],
+    "keywordsRev": [
+     "cold climb"
+    ],
+    "upright": "Climb steadily.",
+    "reversed": "Ask why you climb."
+   }
+  },
+  {
+   "id": "mi-30",
+   "name": "Sagittarius",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 30,
+   "shortLabel": "30",
+   "image": "cards/mi-30.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_29_-_Il_Sagittario.jpg",
+   "meaning": {
+    "context": "A centaur draws a bow with a boar at his feet. The archer aims far beyond the card.",
+    "keywordsUp": [
+     "aim",
+     "adventure"
+    ],
+    "keywordsRev": [
+     "missed mark"
+    ],
+    "upright": "Shoot high.",
+    "reversed": "Steady your aim."
+   }
+  },
+  {
+   "id": "mi-31",
+   "name": "Cancer",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 31,
+   "shortLabel": "31",
+   "image": "cards/mi-31.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_30_-_Il_Cancro.jpg",
+   "meaning": {
+    "context": "A crab spreads its legs across the card. A crab carries its house with it.",
+    "keywordsUp": [
+     "home",
+     "protection"
+    ],
+    "keywordsRev": [
+     "withdrawal"
+    ],
+    "upright": "Protect your shell.",
+    "reversed": "Come out a little."
+   }
+  },
+  {
+   "id": "mi-32",
+   "name": "Pisces",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 32,
+   "shortLabel": "32",
+   "image": "cards/mi-32.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_31_-_I_Pesci.jpg",
+   "meaning": {
+    "context": "Two fish are joined by a line. The Romans told of Venus and Cupid escaping as fish.",
+    "keywordsUp": [
+     "intuition",
+     "connection"
+    ],
+    "keywordsRev": [
+     "drifting"
+    ],
+    "upright": "Stay linked.",
+    "reversed": "Pick a current."
+   }
+  },
+  {
+   "id": "mi-33",
+   "name": "Aquarius",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 33,
+   "shortLabel": "33",
+   "image": "cards/mi-33.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_32_-_L%27Acquario.jpg",
+   "meaning": {
+    "context": "A man pours water from a jar as he walks. Despite the water, Aquarius is counted an air sign.",
+    "keywordsUp": [
+     "renewal",
+     "giving"
+    ],
+    "keywordsRev": [
+     "waste"
+    ],
+    "upright": "Pour it out freely.",
+    "reversed": "Save some for later."
+   }
+  },
+  {
+   "id": "mi-34",
+   "name": "Leo",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 34,
+   "shortLabel": "34",
+   "image": "cards/mi-34.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_33_-_Il_Leone.jpg",
+   "meaning": {
+    "context": "A lion rears against a red sky. The last trumps and the airs share this red ground.",
+    "keywordsUp": [
+     "pride",
+     "courage"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Be seen.",
+    "reversed": "Let another shine."
+   }
+  },
+  {
+   "id": "mi-35",
+   "name": "Taurus",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 35,
+   "shortLabel": "35",
+   "image": "cards/mi-35.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_34_-_Il_Toro.jpg",
+   "meaning": {
+    "context": "A white bull stands calmly. White cattle still work the hills of Tuscany.",
+    "keywordsUp": [
+     "patience",
+     "comfort"
+    ],
+    "keywordsRev": [
+     "stubbornness"
+    ],
+    "upright": "Stay the course.",
+    "reversed": "Budge a little."
+   }
+  },
+  {
+   "id": "mi-36",
+   "name": "Gemini",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 36,
+   "shortLabel": "36",
+   "image": "cards/mi-36.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_35_-_I_Gemelli.jpg",
+   "meaning": {
+    "context": "Two helmeted youths stand close, sharing a cloak. They are the twins Castor and Pollux.",
+    "keywordsUp": [
+     "partnership"
+    ],
+    "keywordsRev": [
+     "division"
+    ],
+    "upright": "Work as two.",
+    "reversed": "Talk it out."
+   }
+  },
+  {
+   "id": "mi-37",
+   "name": "The Star",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 37,
+   "shortLabel": "37",
+   "image": "cards/mi-37.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_36_-_La_Stella.jpg",
+   "meaning": {
+    "context": "A crowned rider offers a vessel beneath a star. It recalls the Magi following their star.",
+    "keywordsUp": [
+     "guidance",
+     "gift"
+    ],
+    "keywordsRev": [
+     "lost direction"
+    ],
+    "upright": "Follow the sign.",
+    "reversed": "Check your bearings."
+   }
+  },
+  {
+   "id": "mi-38",
+   "name": "The Moon",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 38,
+   "shortLabel": "38",
+   "image": "cards/mi-38.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_37_-_La_Luna.jpg",
+   "meaning": {
+    "context": "A scholar measures with dividers under a crescent face. This is an astronomer at work.",
+    "keywordsUp": [
+     "study of the hidden"
+    ],
+    "keywordsRev": [
+     "illusion"
+    ],
+    "upright": "Look closely at what shifts.",
+    "reversed": "The light is tricking you."
+   }
+  },
+  {
+   "id": "mi-39",
+   "name": "The Sun",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 39,
+   "shortLabel": "39",
+   "image": "cards/mi-39.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_38_-_Il_Sole.jpg",
+   "meaning": {
+    "context": "A couple rest together under a smiling sun. A tower stands behind them.",
+    "keywordsUp": [
+     "joy",
+     "warmth"
+    ],
+    "keywordsRev": [
+     "overexposure"
+    ],
+    "upright": "Enjoy the day.",
+    "reversed": "Find some shade."
+   }
+  },
+  {
+   "id": "mi-40",
+   "name": "The World",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 40,
+   "shortLabel": "40",
+   "image": "cards/mi-40.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_39_-_Il_Mondo.jpg",
+   "meaning": {
+    "context": "A winged figure stands on a globe marked Europa, with four winds below. The maker put Europe on top of the world.",
+    "keywordsUp": [
+     "completion",
+     "reach"
+    ],
+    "keywordsRev": [
+     "narrow view"
+    ],
+    "upright": "Claim the whole of it.",
+    "reversed": "Look past your own map."
+   }
+  },
+  {
+   "id": "mi-41",
+   "name": "The Trumpet",
+   "arcana": "oracle",
+   "suit": "trumps",
+   "suitName": "Trumps",
+   "rank": 41,
+   "shortLabel": "41",
+   "image": "cards/mi-41.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Trumps_-_40_-_Le_Trombe.jpg",
+   "meaning": {
+    "context": "A winged woman blows trumpets over a city. The banner reads fama volat, Latin for rumor flies, and it is the highest trump.",
+    "keywordsUp": [
+     "fame",
+     "announcement"
+    ],
+    "keywordsRev": [
+     "gossip"
+    ],
+    "upright": "Announce it.",
+    "reversed": "Mind what is being said."
+   }
+  },
+  {
+   "id": "mi-42",
+   "name": "Ace of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 1,
+   "shortLabel": "42",
+   "image": "cards/mi-42.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_01.jpg",
+   "meaning": {
+    "context": "A hand grips a crowned staff with green ribbons. Italian decks keep batons where French ones have clubs.",
+    "keywordsUp": [
+     "spark",
+     "start"
+    ],
+    "keywordsRev": [
+     "false start"
+    ],
+    "upright": "Take hold of it.",
+    "reversed": "Wait for a better grip."
+   }
+  },
+  {
+   "id": "mi-43",
+   "name": "Two of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 2,
+   "shortLabel": "43",
+   "image": "cards/mi-43.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_02.jpg",
+   "meaning": {
+    "context": "A fox and a stork sit by a tall narrow jar. In Aesop the stork serves dinner this way to repay a fox who served a flat dish.",
+    "keywordsUp": [
+     "fair return",
+     "wit"
+    ],
+    "keywordsRev": [
+     "a trick repaid"
+    ],
+    "upright": "Treat others as you wish to be met.",
+    "reversed": "A slight may come back around."
+   }
+  },
+  {
+   "id": "mi-44",
+   "name": "Three of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 3,
+   "shortLabel": "44",
+   "image": "cards/mi-44.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_03.jpg",
+   "meaning": {
+    "context": "Three staves are tied with a blue ribbon. Binding rods together was an old picture of strength in numbers.",
+    "keywordsUp": [
+     "union",
+     "growth"
+    ],
+    "keywordsRev": [
+     "loose ties"
+    ],
+    "upright": "Tie your efforts together.",
+    "reversed": "The knot is slipping."
+   }
+  },
+  {
+   "id": "mi-45",
+   "name": "Four of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 4,
+   "shortLabel": "45",
+   "image": "cards/mi-45.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_04.jpg",
+   "meaning": {
+    "context": "Four staves cross in a lattice. Turned on a lathe, they look more like ceremonial rods than branches.",
+    "keywordsUp": [
+     "structure",
+     "rest"
+    ],
+    "keywordsRev": [
+     "wobble"
+    ],
+    "upright": "Build the frame.",
+    "reversed": "Check each support."
+   }
+  },
+  {
+   "id": "mi-46",
+   "name": "Five of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 5,
+   "shortLabel": "46",
+   "image": "cards/mi-46.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_05.jpg",
+   "meaning": {
+    "context": "Five staves meet at one point. Card players had to count the crossings at a glance.",
+    "keywordsUp": [
+     "contest",
+     "energy"
+    ],
+    "keywordsRev": [
+     "scattered fight"
+    ],
+    "upright": "Enter the contest.",
+    "reversed": "Pick fewer battles."
+   }
+  },
+  {
+   "id": "mi-47",
+   "name": "Six of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 6,
+   "shortLabel": "47",
+   "image": "cards/mi-47.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_06.jpg",
+   "meaning": {
+    "context": "Six staves weave into a tight pattern. Woodblocks printed the lines, and the color went on afterward.",
+    "keywordsUp": [
+     "progress",
+     "order"
+    ],
+    "keywordsRev": [
+     "tangle"
+    ],
+    "upright": "Keep the pattern going.",
+    "reversed": "Untangle before adding more."
+   }
+  },
+  {
+   "id": "mi-48",
+   "name": "Seven of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 7,
+   "shortLabel": "48",
+   "image": "cards/mi-48.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_07.jpg",
+   "meaning": {
+    "context": "Seven staves fan across the card with one upright. The odd one holds the middle.",
+    "keywordsUp": [
+     "holding ground"
+    ],
+    "keywordsRev": [
+     "overrun"
+    ],
+    "upright": "Stand in the center.",
+    "reversed": "Ask for reinforcement."
+   }
+  },
+  {
+   "id": "mi-49",
+   "name": "Eight of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 8,
+   "shortLabel": "49",
+   "image": "cards/mi-49.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_08.jpg",
+   "meaning": {
+    "context": "Eight staves cross thickly. The pattern reads as motion all at once.",
+    "keywordsUp": [
+     "speed",
+     "busyness"
+    ],
+    "keywordsRev": [
+     "congestion"
+    ],
+    "upright": "Ride the rush.",
+    "reversed": "Let the traffic clear."
+   }
+  },
+  {
+   "id": "mi-50",
+   "name": "Nine of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 9,
+   "shortLabel": "50",
+   "image": "cards/mi-50.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_09.jpg",
+   "meaning": {
+    "context": "Nine staves lock together. The single upright keeps the bundle in order.",
+    "keywordsUp": [
+     "endurance"
+    ],
+    "keywordsRev": [
+     "weariness"
+    ],
+    "upright": "One more push.",
+    "reversed": "Rest before you break."
+   }
+  },
+  {
+   "id": "mi-51",
+   "name": "Ten of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 10,
+   "shortLabel": "51",
+   "image": "cards/mi-51.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_10.jpg",
+   "meaning": {
+    "context": "Ten staves fill the frame, one lying across. It is the heaviest load in the suit.",
+    "keywordsUp": [
+     "burden",
+     "completion"
+    ],
+    "keywordsRev": [
+     "putting down"
+    ],
+    "upright": "Carry it to the end.",
+    "reversed": "Share the load."
+   }
+  },
+  {
+   "id": "mi-52",
+   "name": "Page of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 11,
+   "shortLabel": "52",
+   "image": "cards/mi-52.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_11_-_Jack.jpg",
+   "meaning": {
+    "context": "A young man strides with a club and round shield. Minchiate pages in the clubs and swords are men, in cups and coins women.",
+    "keywordsUp": [
+     "bold youth"
+    ],
+    "keywordsRev": [
+     "bluster"
+    ],
+    "upright": "Step forward.",
+    "reversed": "Check the swagger."
+   }
+  },
+  {
+   "id": "mi-53",
+   "name": "Knight of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 12,
+   "shortLabel": "53",
+   "image": "cards/mi-53.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_12_-_Knight.jpg",
+   "meaning": {
+    "context": "A centaur carries the baton where a horseman would be. Minchiate gives its knights animal bodies.",
+    "keywordsUp": [
+     "drive",
+     "wildness"
+    ],
+    "keywordsRev": [
+     "recklessness"
+    ],
+    "upright": "Charge with purpose.",
+    "reversed": "Rein yourself in."
+   }
+  },
+  {
+   "id": "mi-54",
+   "name": "Queen of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 13,
+   "shortLabel": "54",
+   "image": "cards/mi-54.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_13_-_Queen.jpg",
+   "meaning": {
+    "context": "A crowned woman rests a baton on her shoulder. She sits at ease with her authority.",
+    "keywordsUp": [
+     "warm authority"
+    ],
+    "keywordsRev": [
+     "distraction"
+    ],
+    "upright": "Lead with warmth.",
+    "reversed": "Your mind is elsewhere."
+   }
+  },
+  {
+   "id": "mi-55",
+   "name": "King of Batons",
+   "arcana": "oracle",
+   "suit": "batons",
+   "suitName": "Batons",
+   "rank": 14,
+   "shortLabel": "55",
+   "image": "cards/mi-55.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Batons_-_14_-_King.jpg",
+   "meaning": {
+    "context": "A crowned man sits holding his staff like a sceptre. The baton here has become a sign of rule.",
+    "keywordsUp": [
+     "leadership"
+    ],
+    "keywordsRev": [
+     "stubbornness"
+    ],
+    "upright": "Take charge.",
+    "reversed": "Loosen your hold."
+   }
+  },
+  {
+   "id": "mi-56",
+   "name": "Ace of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 1,
+   "shortLabel": "56",
+   "image": "cards/mi-56.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_01.jpg",
+   "meaning": {
+    "context": "A great coin with a flowering lily sits under a crown. The lily is the emblem of Florence, home of this game.",
+    "keywordsUp": [
+     "new wealth",
+     "worth"
+    ],
+    "keywordsRev": [
+     "empty show"
+    ],
+    "upright": "Accept the opening.",
+    "reversed": "Look under the shine."
+   }
+  },
+  {
+   "id": "mi-57",
+   "name": "Two of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 2,
+   "shortLabel": "57",
+   "image": "cards/mi-57.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_02.jpg",
+   "meaning": {
+    "context": "Two coins carry profile heads. Real Italian coins carried rulers this way, a habit going back to Rome.",
+    "keywordsUp": [
+     "exchange",
+     "pair"
+    ],
+    "keywordsRev": [
+     "imbalance"
+    ],
+    "upright": "Trade fairly.",
+    "reversed": "One side is paying more."
+   }
+  },
+  {
+   "id": "mi-58",
+   "name": "Three of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 3,
+   "shortLabel": "58",
+   "image": "cards/mi-58.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_03.jpg",
+   "meaning": {
+    "context": "Three portraits, one helmeted, fill the coins. Each face was cut separately into the block.",
+    "keywordsUp": [
+     "skill",
+     "teamwork"
+    ],
+    "keywordsRev": [
+     "poor fit"
+    ],
+    "upright": "Bring in a third.",
+    "reversed": "Sort out who does what."
+   }
+  },
+  {
+   "id": "mi-59",
+   "name": "Four of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 4,
+   "shortLabel": "59",
+   "image": "cards/mi-59.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_04.jpg",
+   "meaning": {
+    "context": "A small archer rides an elephant between four coins. The elephant was a marvel to Italians, and a symbol of steady strength.",
+    "keywordsUp": [
+     "security",
+     "strength"
+    ],
+    "keywordsRev": [
+     "hoarding"
+    ],
+    "upright": "Guard your store.",
+    "reversed": "Loosen your grip."
+   }
+  },
+  {
+   "id": "mi-60",
+   "name": "Five of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 5,
+   "shortLabel": "60",
+   "image": "cards/mi-60.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_05.jpg",
+   "meaning": {
+    "context": "Five heads look out, no two alike. The card is a little crowd of strangers.",
+    "keywordsUp": [
+     "need",
+     "company"
+    ],
+    "keywordsRev": [
+     "isolation"
+    ],
+    "upright": "Ask among others.",
+    "reversed": "Do not struggle alone."
+   }
+  },
+  {
+   "id": "mi-61",
+   "name": "Six of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 6,
+   "shortLabel": "61",
+   "image": "cards/mi-61.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_06.jpg",
+   "meaning": {
+    "context": "Six profiles face one another in pairs. They seem to be in conversation.",
+    "keywordsUp": [
+     "sharing",
+     "giving"
+    ],
+    "keywordsRev": [
+     "strings attached"
+    ],
+    "upright": "Give and receive freely.",
+    "reversed": "Check the terms."
+   }
+  },
+  {
+   "id": "mi-62",
+   "name": "Seven of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 7,
+   "shortLabel": "62",
+   "image": "cards/mi-62.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_07.jpg",
+   "meaning": {
+    "context": "Seven portraits form a diamond. Patient counting is half of this suit.",
+    "keywordsUp": [
+     "patience",
+     "assessment"
+    ],
+    "keywordsRev": [
+     "doubt"
+    ],
+    "upright": "Let it ripen.",
+    "reversed": "Recount before you quit."
+   }
+  },
+  {
+   "id": "mi-63",
+   "name": "Eight of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 8,
+   "shortLabel": "63",
+   "image": "cards/mi-63.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_08.jpg",
+   "meaning": {
+    "context": "Eight heads are set in careful rows. Making a coin meant striking each one by hand or press.",
+    "keywordsUp": [
+     "diligence"
+    ],
+    "keywordsRev": [
+     "rote work"
+    ],
+    "upright": "Practice the craft.",
+    "reversed": "Vary the routine."
+   }
+  },
+  {
+   "id": "mi-64",
+   "name": "Nine of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 9,
+   "shortLabel": "64",
+   "image": "cards/mi-64.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_09.jpg",
+   "meaning": {
+    "context": "Here birds replace the portraits, each posed differently. It is the liveliest card in the suit.",
+    "keywordsUp": [
+     "enjoyment",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "restlessness"
+    ],
+    "upright": "Enjoy what you earned.",
+    "reversed": "Comfort has you fidgeting."
+   }
+  },
+  {
+   "id": "mi-65",
+   "name": "Ten of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 10,
+   "shortLabel": "65",
+   "image": "cards/mi-65.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_10.jpg",
+   "meaning": {
+    "context": "Ten profiles gather like a family tree of faces. Wealth here looks like people.",
+    "keywordsUp": [
+     "legacy",
+     "household"
+    ],
+    "keywordsRev": [
+     "family dispute"
+    ],
+    "upright": "Think in generations.",
+    "reversed": "Settle shared money clearly."
+   }
+  },
+  {
+   "id": "mi-66",
+   "name": "Page of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 11,
+   "shortLabel": "66",
+   "image": "cards/mi-66.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_11_-_Jack.jpg",
+   "meaning": {
+    "context": "A young woman with leaves in her hair carries a coin. She walks as though bringing it to someone.",
+    "keywordsUp": [
+     "student",
+     "offer"
+    ],
+    "keywordsRev": [
+     "delay"
+    ],
+    "upright": "Deliver on the promise.",
+    "reversed": "The offer is slow to arrive."
+   }
+  },
+  {
+   "id": "mi-67",
+   "name": "Knight of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 12,
+   "shortLabel": "67",
+   "image": "cards/mi-67.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_12_-_Knight.jpg",
+   "meaning": {
+    "context": "A man with a lion body lifts coins behind a leafy belt. The beast half marks him as the suit’s rider.",
+    "keywordsUp": [
+     "hard effort"
+    ],
+    "keywordsRev": [
+     "sluggishness"
+    ],
+    "upright": "Put your whole body in.",
+    "reversed": "Find your energy."
+   }
+  },
+  {
+   "id": "mi-68",
+   "name": "Queen of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 13,
+   "shortLabel": "68",
+   "image": "cards/mi-68.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_13_-_Queen.jpg",
+   "meaning": {
+    "context": "A queen rests a coin on a pedestal carved with a bow. She presents it as something to keep safe.",
+    "keywordsUp": [
+     "prudent care"
+    ],
+    "keywordsRev": [
+     "possessiveness"
+    ],
+    "upright": "Manage it wisely.",
+    "reversed": "Let others handle some."
+   }
+  },
+  {
+   "id": "mi-69",
+   "name": "King of Coins",
+   "arcana": "oracle",
+   "suit": "coins",
+   "suitName": "Coins",
+   "rank": 14,
+   "shortLabel": "69",
+   "image": "cards/mi-69.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Coins_-_14_-_King.jpg",
+   "meaning": {
+    "context": "A seated king weighs a coin in his hand. Its portrait looks back at him.",
+    "keywordsUp": [
+     "mastery",
+     "means"
+    ],
+    "keywordsRev": [
+     "greed"
+    ],
+    "upright": "Use resources with judgment.",
+    "reversed": "Ask what is enough."
+   }
+  },
+  {
+   "id": "mi-70",
+   "name": "Ace of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 1,
+   "shortLabel": "70",
+   "image": "cards/mi-70.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_01.jpg",
+   "meaning": {
+    "context": "A crowned urn stands beside a small flower. Minchiate draws its cups as lidded vases.",
+    "keywordsUp": [
+     "full heart"
+    ],
+    "keywordsRev": [
+     "spilled feeling"
+    ],
+    "upright": "Open to it.",
+    "reversed": "Something is held in."
+   }
+  },
+  {
+   "id": "mi-71",
+   "name": "Two of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 2,
+   "shortLabel": "71",
+   "image": "cards/mi-71.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_02.jpg",
+   "meaning": {
+    "context": "Two urns have handles shaped like serpents. They sit one above the other as a matched pair.",
+    "keywordsUp": [
+     "bond",
+     "harmony"
+    ],
+    "keywordsRev": [
+     "mismatch"
+    ],
+    "upright": "Meet halfway.",
+    "reversed": "Repair the balance."
+   }
+  },
+  {
+   "id": "mi-72",
+   "name": "Three of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 3,
+   "shortLabel": "72",
+   "image": "cards/mi-72.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_03.jpg",
+   "meaning": {
+    "context": "A wolf-like beast walks among three urns. The animal turns a count card into a picture.",
+    "keywordsUp": [
+     "gathering",
+     "watchfulness"
+    ],
+    "keywordsRev": [
+     "intruder"
+    ],
+    "upright": "Celebrate, eyes open.",
+    "reversed": "Someone does not belong."
+   }
+  },
+  {
+   "id": "mi-73",
+   "name": "Four of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 4,
+   "shortLabel": "73",
+   "image": "cards/mi-73.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_04.jpg",
+   "meaning": {
+    "context": "A monkey studies itself in a mirror among four urns. In European art the ape with a mirror mocked vanity.",
+    "keywordsUp": [
+     "reflection",
+     "pause"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Look honestly.",
+    "reversed": "Stop admiring the problem."
+   }
+  },
+  {
+   "id": "mi-74",
+   "name": "Five of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 5,
+   "shortLabel": "74",
+   "image": "cards/mi-74.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_05.jpg",
+   "meaning": {
+    "context": "Five urns stand in two pairs around one. The middle one draws the eye.",
+    "keywordsUp": [
+     "regret",
+     "focus"
+    ],
+    "keywordsRev": [
+     "recovery"
+    ],
+    "upright": "Notice what still stands.",
+    "reversed": "You are turning back to life."
+   }
+  },
+  {
+   "id": "mi-75",
+   "name": "Six of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 6,
+   "shortLabel": "75",
+   "image": "cards/mi-75.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_06.jpg",
+   "meaning": {
+    "context": "Six urns face each other in two columns. They have the order of a shelf at home.",
+    "keywordsUp": [
+     "memory",
+     "kindness"
+    ],
+    "keywordsRev": [
+     "stuck in the past"
+    ],
+    "upright": "Share an old kindness.",
+    "reversed": "Come back to today."
+   }
+  },
+  {
+   "id": "mi-76",
+   "name": "Seven of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 7,
+   "shortLabel": "76",
+   "image": "cards/mi-76.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_07.jpg",
+   "meaning": {
+    "context": "Seven urns crowd the frame around one in the middle. Choice is easy to lose in a row of lookalikes.",
+    "keywordsUp": [
+     "many options"
+    ],
+    "keywordsRev": [
+     "muddle"
+    ],
+    "upright": "Choose one.",
+    "reversed": "Clear the clutter."
+   }
+  },
+  {
+   "id": "mi-77",
+   "name": "Eight of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 8,
+   "shortLabel": "77",
+   "image": "cards/mi-77.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_08.jpg",
+   "meaning": {
+    "context": "Eight urns are filled partway with red. The painter shows the level in each.",
+    "keywordsUp": [
+     "leaving",
+     "measure"
+    ],
+    "keywordsRev": [
+     "avoidance"
+    ],
+    "upright": "Go where the cup is fuller.",
+    "reversed": "Stay and finish."
+   }
+  },
+  {
+   "id": "mi-78",
+   "name": "Nine of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 9,
+   "shortLabel": "78",
+   "image": "cards/mi-78.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_09.jpg",
+   "meaning": {
+    "context": "Nine urns stand in three neat rows. Three by three was long a favorite figure of completeness.",
+    "keywordsUp": [
+     "contentment"
+    ],
+    "keywordsRev": [
+     "smugness"
+    ],
+    "upright": "Enjoy your wish.",
+    "reversed": "Share the plenty."
+   }
+  },
+  {
+   "id": "mi-79",
+   "name": "Ten of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 10,
+   "shortLabel": "79",
+   "image": "cards/mi-79.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_10.jpg",
+   "meaning": {
+    "context": "Ten urns fill the card to the edges. The suit can hold no more.",
+    "keywordsUp": [
+     "joy",
+     "family"
+    ],
+    "keywordsRev": [
+     "strain at home"
+    ],
+    "upright": "Count your blessings aloud.",
+    "reversed": "Tend the home."
+   }
+  },
+  {
+   "id": "mi-80",
+   "name": "Page of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 11,
+   "shortLabel": "80",
+   "image": "cards/mi-80.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_11_-_Jack.jpg",
+   "meaning": {
+    "context": "A woman in a red headdress raises a cup. She holds it up as if for a toast.",
+    "keywordsUp": [
+     "tender news"
+    ],
+    "keywordsRev": [
+     "moodiness"
+    ],
+    "upright": "Say something kind.",
+    "reversed": "Feelings are clouding the message."
+   }
+  },
+  {
+   "id": "mi-81",
+   "name": "Knight of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 12,
+   "shortLabel": "81",
+   "image": "cards/mi-81.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_12_-_Knight.jpg",
+   "meaning": {
+    "context": "A man with wings and a beast’s tail points to his cup. This knight is the strangest of the four.",
+    "keywordsUp": [
+     "invitation",
+     "imagination"
+    ],
+    "keywordsRev": [
+     "fantasy"
+    ],
+    "upright": "Follow the invitation.",
+    "reversed": "Check it is real."
+   }
+  },
+  {
+   "id": "mi-82",
+   "name": "Queen of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 13,
+   "shortLabel": "82",
+   "image": "cards/mi-82.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_13_-_Queen.jpg",
+   "meaning": {
+    "context": "A queen with a sceptre holds her cup beside a pillar. She stands while other queens sit.",
+    "keywordsUp": [
+     "compassion",
+     "poise"
+    ],
+    "keywordsRev": [
+     "coolness"
+    ],
+    "upright": "Offer care with dignity.",
+    "reversed": "Warmth is being withheld."
+   }
+  },
+  {
+   "id": "mi-83",
+   "name": "King of Cups",
+   "arcana": "oracle",
+   "suit": "cups",
+   "suitName": "Cups",
+   "rank": 14,
+   "shortLabel": "83",
+   "image": "cards/mi-83.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Cups_-_14_-_King.jpg",
+   "meaning": {
+    "context": "A seated king lifts a small cup. His sceptre rests in the other hand.",
+    "keywordsUp": [
+     "calm counsel"
+    ],
+    "keywordsRev": [
+     "hidden mood"
+    ],
+    "upright": "Stay even.",
+    "reversed": "Name what you feel."
+   }
+  },
+  {
+   "id": "mi-84",
+   "name": "Ace of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 1,
+   "shortLabel": "84",
+   "image": "cards/mi-84.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_01.jpg",
+   "meaning": {
+    "context": "A hand thrusts a sword through a crown with red streamers. It is the grandest entrance in the suit.",
+    "keywordsUp": [
+     "clear mind",
+     "victory"
+    ],
+    "keywordsRev": [
+     "harshness"
+    ],
+    "upright": "Cut to the point.",
+    "reversed": "Soften the edge."
+   }
+  },
+  {
+   "id": "mi-85",
+   "name": "Two of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 2,
+   "shortLabel": "85",
+   "image": "cards/mi-85.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_02.jpg",
+   "meaning": {
+    "context": "A stag rests under two crossed blades. Medieval books praised the deer for wariness.",
+    "keywordsUp": [
+     "truce",
+     "alertness"
+    ],
+    "keywordsRev": [
+     "standoff"
+    ],
+    "upright": "Stay calm and watchful.",
+    "reversed": "Make the choice you are avoiding."
+   }
+  },
+  {
+   "id": "mi-86",
+   "name": "Three of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 3,
+   "shortLabel": "86",
+   "image": "cards/mi-86.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_03.jpg",
+   "meaning": {
+    "context": "A she-wolf nurses a child below three blades. It recalls the wolf that fed the founders of Rome.",
+    "keywordsUp": [
+     "rescue amid pain"
+    ],
+    "keywordsRev": [
+     "old wound"
+    ],
+    "upright": "Accept unlikely help.",
+    "reversed": "The hurt still asks for care."
+   }
+  },
+  {
+   "id": "mi-87",
+   "name": "Four of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 4,
+   "shortLabel": "87",
+   "image": "cards/mi-87.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_04.jpg",
+   "meaning": {
+    "context": "A unicorn lies below while a monkey sits above. Legend made the unicorn too fierce to take except by gentleness.",
+    "keywordsUp": [
+     "rest",
+     "purity"
+    ],
+    "keywordsRev": [
+     "mockery"
+    ],
+    "upright": "Withdraw and recover.",
+    "reversed": "Ignore the chatter."
+   }
+  },
+  {
+   "id": "mi-88",
+   "name": "Five of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 5,
+   "shortLabel": "88",
+   "image": "cards/mi-88.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_05.jpg",
+   "meaning": {
+    "context": "A dog looks from its kennel while birds feed outside. Five blades hang over the quiet yard.",
+    "keywordsUp": [
+     "guard",
+     "rivalry"
+    ],
+    "keywordsRev": [
+     "feud"
+    ],
+    "upright": "Mind your own yard.",
+    "reversed": "Drop the grudge."
+   }
+  },
+  {
+   "id": "mi-89",
+   "name": "Six of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 6,
+   "shortLabel": "89",
+   "image": "cards/mi-89.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_06.jpg",
+   "meaning": {
+    "context": "A cat crouches under six blades and a banded ball. Its eyes are on something off the card.",
+    "keywordsUp": [
+     "transition",
+     "alertness"
+    ],
+    "keywordsRev": [
+     "hesitation"
+    ],
+    "upright": "Move quietly on.",
+    "reversed": "Pounce or let it be."
+   }
+  },
+  {
+   "id": "mi-90",
+   "name": "Seven of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 7,
+   "shortLabel": "90",
+   "image": "cards/mi-90.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_07.jpg",
+   "meaning": {
+    "context": "Seven blades cross with nothing else to distract. Strategy is all there is here.",
+    "keywordsUp": [
+     "strategy"
+    ],
+    "keywordsRev": [
+     "scheming"
+    ],
+    "upright": "Plan your approach.",
+    "reversed": "Be open about it."
+   }
+  },
+  {
+   "id": "mi-91",
+   "name": "Eight of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 8,
+   "shortLabel": "91",
+   "image": "cards/mi-91.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_08.jpg",
+   "meaning": {
+    "context": "A tiny figure sits above, and a bristly creature hides below. Eight blades stand between them.",
+    "keywordsUp": [
+     "restriction",
+     "caution"
+    ],
+    "keywordsRev": [
+     "release"
+    ],
+    "upright": "Keep your spines up.",
+    "reversed": "The way out is opening."
+   }
+  },
+  {
+   "id": "mi-92",
+   "name": "Nine of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 9,
+   "shortLabel": "92",
+   "image": "cards/mi-92.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_09.jpg",
+   "meaning": {
+    "context": "Nine blades make a dense net. The eye has to work to separate them.",
+    "keywordsUp": [
+     "worry"
+    ],
+    "keywordsRev": [
+     "relief"
+    ],
+    "upright": "Sort fears one at a time.",
+    "reversed": "The knot is loosening."
+   }
+  },
+  {
+   "id": "mi-93",
+   "name": "Ten of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 10,
+   "shortLabel": "93",
+   "image": "cards/mi-93.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_10.jpg",
+   "meaning": {
+    "context": "Nine upright blades are crossed by a tenth. That last one closes the pattern.",
+    "keywordsUp": [
+     "ending",
+     "overload"
+    ],
+    "keywordsRev": [
+     "rising"
+    ],
+    "upright": "Call it finished.",
+    "reversed": "Begin to get up."
+   }
+  },
+  {
+   "id": "mi-94",
+   "name": "Page of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 11,
+   "shortLabel": "94",
+   "image": "cards/mi-94.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_11_-_Jack.jpg",
+   "meaning": {
+    "context": "A soldier swings a sword from behind his shield. His crest streams with the motion.",
+    "keywordsUp": [
+     "vigilance"
+    ],
+    "keywordsRev": [
+     "rashness"
+    ],
+    "upright": "Defend your point.",
+    "reversed": "Look before swinging."
+   }
+  },
+  {
+   "id": "mi-95",
+   "name": "Knight of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 12,
+   "shortLabel": "95",
+   "image": "cards/mi-95.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_12_-_Knight.jpg",
+   "meaning": {
+    "context": "A centaur raises sword and shield. Greek myth gave centaurs both wisdom and wild tempers.",
+    "keywordsUp": [
+     "swift action"
+    ],
+    "keywordsRev": [
+     "fury"
+    ],
+    "upright": "Act decisively.",
+    "reversed": "Cool your blood."
+   }
+  },
+  {
+   "id": "mi-96",
+   "name": "Queen of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 13,
+   "shortLabel": "96",
+   "image": "cards/mi-96.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_13_-_Queen.jpg",
+   "meaning": {
+    "context": "A queen in ermine holds a sword upright and opens her hand. Ermine fur marked royal rank.",
+    "keywordsUp": [
+     "honest judgment"
+    ],
+    "keywordsRev": [
+     "severity"
+    ],
+    "upright": "Speak plainly and fairly.",
+    "reversed": "Leave room for mercy."
+   }
+  },
+  {
+   "id": "mi-97",
+   "name": "King of Swords",
+   "arcana": "oracle",
+   "suit": "swords",
+   "suitName": "Swords",
+   "rank": 14,
+   "shortLabel": "97",
+   "image": "cards/mi-97.webp",
+   "rights": "Public domain Italian woodcuts, 19th century; scans via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Minchiate_card_deck_-_Florence_-_1860-1890_-_Swords_-_14_-_King.jpg",
+   "meaning": {
+    "context": "A king sits with a tall blade. He looks straight out at you.",
+    "keywordsUp": [
+     "authority",
+     "reason"
+    ],
+    "keywordsRev": [
+     "domineering"
+    ],
+    "upright": "Decide on the facts.",
+    "reversed": "Power needs a check."
+   }
+  }
+ ]
+}

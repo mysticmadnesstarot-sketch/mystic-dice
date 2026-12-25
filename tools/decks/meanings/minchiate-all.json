@@ -1,0 +1,1714 @@
+[
+ {
+  "id": "mi-01",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - Il Matto -.jpg",
+  "suit": "trumps",
+  "name": "The Fool",
+  "meaning": {
+   "context": "A man with a feathered cap waves toys while children tug at him. In the game he could be played to dodge a trick.",
+   "keywordsUp": [
+    "play",
+    "freedom"
+   ],
+   "keywordsRev": [
+    "distraction"
+   ],
+   "upright": "Lighten up.",
+   "reversed": "Do not be led around."
+  }
+ },
+ {
+  "id": "mi-02",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 01 - Papa uno.jpg",
+  "suit": "trumps",
+  "name": "The Conjurer",
+  "meaning": {
+   "context": "A man does sleight of hand at a table for two watchers. Street tricksters like this were a common sight at Italian fairs.",
+   "keywordsUp": [
+    "skill",
+    "cunning"
+   ],
+   "keywordsRev": [
+    "trickery"
+   ],
+   "upright": "Show what you can do.",
+   "reversed": "Watch the other hand."
+  }
+ },
+ {
+  "id": "mi-03",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 02 - Papa due.jpg",
+  "suit": "trumps",
+  "name": "The Grand Duke",
+  "meaning": {
+   "context": "A crowned ruler rests a globe on his knee. Tuscany was governed by grand dukes from 1569.",
+   "keywordsUp": [
+    "stewardship"
+   ],
+   "keywordsRev": [
+    "complacency"
+   ],
+   "upright": "Manage what is yours.",
+   "reversed": "Look up from the throne."
+  }
+ },
+ {
+  "id": "mi-04",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 03 - Papa tre.jpg",
+  "suit": "trumps",
+  "name": "The Emperor of the West",
+  "meaning": {
+   "context": "A ruler sits with an eagle on his orb. The eagle was the badge of the Holy Roman Empire.",
+   "keywordsUp": [
+    "authority",
+    "order"
+   ],
+   "keywordsRev": [
+    "overreach"
+   ],
+   "upright": "Take command.",
+   "reversed": "Power is stretching too far."
+  }
+ },
+ {
+  "id": "mi-05",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 04 - Papa quattro.jpg",
+  "suit": "trumps",
+  "name": "The Emperor of the East",
+  "meaning": {
+   "context": "A second crowned ruler holds an orb topped with a star. These cards stand where older tarots put popes and empresses.",
+   "keywordsUp": [
+    "wisdom",
+    "rule"
+   ],
+   "keywordsRev": [
+    "rigidity"
+   ],
+   "upright": "Govern with a long view.",
+   "reversed": "Old rules need review."
+  }
+ },
+ {
+  "id": "mi-06",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 05 - Papa cinque.jpg",
+  "suit": "trumps",
+  "name": "Love",
+  "meaning": {
+   "context": "Cupid aims as a woman crowns a kneeling man. A crown from the beloved was a favorite courtly scene.",
+   "keywordsUp": [
+    "devotion"
+   ],
+   "keywordsRev": [
+    "one-sided love"
+   ],
+   "upright": "Accept the honor.",
+   "reversed": "Do not kneel for too little."
+  }
+ },
+ {
+  "id": "mi-07",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 06 - La Temperanza.jpg",
+  "suit": "trumps",
+  "name": "Temperance",
+  "meaning": {
+   "context": "A woman pours from a raised jug. Watering wine was the everyday image of moderation.",
+   "keywordsUp": [
+    "balance"
+   ],
+   "keywordsRev": [
+    "excess"
+   ],
+   "upright": "Mix carefully.",
+   "reversed": "Ease off."
+  }
+ },
+ {
+  "id": "mi-08",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 07 - La Forza.jpg",
+  "suit": "trumps",
+  "name": "Fortitude",
+  "meaning": {
+   "context": "A woman sits by a column. A column that holds up a roof stood for firmness of mind.",
+   "keywordsUp": [
+    "courage"
+   ],
+   "keywordsRev": [
+    "weakening"
+   ],
+   "upright": "Hold steady.",
+   "reversed": "Lean on support."
+  }
+ },
+ {
+  "id": "mi-09",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 08 - La Giustizia.jpg",
+  "suit": "trumps",
+  "name": "Justice",
+  "meaning": {
+   "context": "A woman holds sword and scales. One weighs the case and the other enforces it.",
+   "keywordsUp": [
+    "fairness"
+   ],
+   "keywordsRev": [
+    "bias"
+   ],
+   "upright": "Weigh both sides.",
+   "reversed": "Something tips the balance."
+  }
+ },
+ {
+  "id": "mi-10",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 09 - La Ruota della Fortuna.jpg",
+  "suit": "trumps",
+  "name": "The Wheel of Fortune",
+  "meaning": {
+   "context": "Figures ride and tumble round a wheel topped by a donkey-eared king. The joke is that whoever is on top looks foolish.",
+   "keywordsUp": [
+    "change",
+    "chance"
+   ],
+   "keywordsRev": [
+    "downturn"
+   ],
+   "upright": "Take your turn.",
+   "reversed": "Hold on, it keeps moving."
+  }
+ },
+ {
+  "id": "mi-11",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 10 - Il Carro.jpg",
+  "suit": "trumps",
+  "name": "The Chariot",
+  "meaning": {
+   "context": "A woman stands unveiled on a car drawn by horses. Italian festivals paraded such triumphal cars, the source of the word trump.",
+   "keywordsUp": [
+    "triumph",
+    "momentum"
+   ],
+   "keywordsRev": [
+    "loss of control"
+   ],
+   "upright": "Drive forward.",
+   "reversed": "Gather the reins."
+  }
+ },
+ {
+  "id": "mi-12",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 11 - Il Gobbo.jpg",
+  "suit": "trumps",
+  "name": "Time",
+  "meaning": {
+   "context": "A bearded man on crutches passes an hourglass pierced by an arrow. Older tarots turned this figure into the Hermit.",
+   "keywordsUp": [
+    "patience",
+    "age"
+   ],
+   "keywordsRev": [
+    "delay"
+   ],
+   "upright": "Give it time.",
+   "reversed": "Waiting has gone on too long."
+  }
+ },
+ {
+  "id": "mi-13",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 12 - L'Impiccato.jpg",
+  "suit": "trumps",
+  "name": "The Hanged Man",
+  "meaning": {
+   "context": "A man hangs by one foot holding money bags. Italian cities painted traitors this way to shame them.",
+   "keywordsUp": [
+    "suspension",
+    "new view"
+   ],
+   "keywordsRev": [
+    "betrayal"
+   ],
+   "upright": "See it upside down.",
+   "reversed": "Check where loyalty lies."
+  }
+ },
+ {
+  "id": "mi-14",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 13 - La Morte.jpg",
+  "suit": "trumps",
+  "name": "Death",
+  "meaning": {
+   "context": "A skeleton rides with a great scythe. The scythe cuts high and low alike.",
+   "keywordsUp": [
+    "ending",
+    "renewal"
+   ],
+   "keywordsRev": [
+    "resisting change"
+   ],
+   "upright": "Let it end.",
+   "reversed": "You are holding on."
+  }
+ },
+ {
+  "id": "mi-15",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 14 - Il Diavolo.jpg",
+  "suit": "trumps",
+  "name": "The Devil",
+  "meaning": {
+   "context": "A horned, winged figure carries a fork, with a serpent round his waist. Painters built him from goat and bat.",
+   "keywordsUp": [
+    "temptation"
+   ],
+   "keywordsRev": [
+    "breaking free"
+   ],
+   "upright": "Name what hooks you.",
+   "reversed": "The grip is loosening."
+  }
+ },
+ {
+  "id": "mi-16",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 15 - La Casa del Diavolo.jpg",
+  "suit": "trumps",
+  "name": "The House of the Devil",
+  "meaning": {
+   "context": "A woman flees a fiery doorway as a man reaches from it. Other tarots show a tower struck from the sky.",
+   "keywordsUp": [
+    "upheaval",
+    "escape"
+   ],
+   "keywordsRev": [
+    "narrow escape"
+   ],
+   "upright": "Get out.",
+   "reversed": "Do not look back too long."
+  }
+ },
+ {
+  "id": "mi-17",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 16 - La Speranza.jpg",
+  "suit": "trumps",
+  "name": "Hope",
+  "meaning": {
+   "context": "A kneeling woman looks up toward a crown. Hope, Faith and Charity are the three theological virtues.",
+   "keywordsUp": [
+    "hope"
+   ],
+   "keywordsRev": [
+    "despair"
+   ],
+   "upright": "Keep looking up.",
+   "reversed": "Renew your reason to hope."
+  }
+ },
+ {
+  "id": "mi-18",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 17 - La Prudenza.jpg",
+  "suit": "trumps",
+  "name": "Prudence",
+  "meaning": {
+   "context": "A woman studies a mirror with a serpent at her back. The mirror meant knowing yourself.",
+   "keywordsUp": [
+    "foresight"
+   ],
+   "keywordsRev": [
+    "blind spot"
+   ],
+   "upright": "Reflect first.",
+   "reversed": "Turn and look behind."
+  }
+ },
+ {
+  "id": "mi-19",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 18 - La Fede.jpg",
+  "suit": "trumps",
+  "name": "Faith",
+  "meaning": {
+   "context": "A woman holds a tablet and spear. Minchiate keeps the virtue that most tarots leave out.",
+   "keywordsUp": [
+    "trust"
+   ],
+   "keywordsRev": [
+    "doubt"
+   ],
+   "upright": "Keep faith.",
+   "reversed": "Test what you believe."
+  }
+ },
+ {
+  "id": "mi-20",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 19 - La Carità.jpg",
+  "suit": "trumps",
+  "name": "Charity",
+  "meaning": {
+   "context": "A woman holds a flame in her hand. The fire stands for love given outward.",
+   "keywordsUp": [
+    "generosity"
+   ],
+   "keywordsRev": [
+    "coldness"
+   ],
+   "upright": "Give warmly.",
+   "reversed": "Care for yourself too."
+  }
+ },
+ {
+  "id": "mi-21",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 20 - Il Fuoco.jpg",
+  "suit": "trumps",
+  "name": "Fire",
+  "meaning": {
+   "context": "Small creatures rise in a nest of flames. Salamanders were said to live in fire.",
+   "keywordsUp": [
+    "passion",
+    "purification"
+   ],
+   "keywordsRev": [
+    "burnout"
+   ],
+   "upright": "Feed the flame.",
+   "reversed": "Step back from the heat."
+  }
+ },
+ {
+  "id": "mi-22",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 21 - L'Acqua.jpg",
+  "suit": "trumps",
+  "name": "Water",
+  "meaning": {
+   "context": "A rigged ship rides the waves. This card and its three neighbors show the four classical elements.",
+   "keywordsUp": [
+    "voyage",
+    "flow"
+   ],
+   "keywordsRev": [
+    "rough seas"
+   ],
+   "upright": "Set sail.",
+   "reversed": "Wait out the swell."
+  }
+ },
+ {
+  "id": "mi-23",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 22 - La Terra.jpg",
+  "suit": "trumps",
+  "name": "Earth",
+  "meaning": {
+   "context": "A tree stands between castles with water spouting below. Land here means settled country.",
+   "keywordsUp": [
+    "grounding"
+   ],
+   "keywordsRev": [
+    "barrenness"
+   ],
+   "upright": "Plant and build.",
+   "reversed": "Tend the soil first."
+  }
+ },
+ {
+  "id": "mi-24",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 23 - L'Aria.jpg",
+  "suit": "trumps",
+  "name": "Air",
+  "meaning": {
+   "context": "Birds and stars fill bands of cloud above a resting animal. Everything here is up and open.",
+   "keywordsUp": [
+    "ideas",
+    "news"
+   ],
+   "keywordsRev": [
+    "empty talk"
+   ],
+   "upright": "Let ideas move.",
+   "reversed": "Come down to earth."
+  }
+ },
+ {
+  "id": "mi-25",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 24 - La Bilancia.jpg",
+  "suit": "trumps",
+  "name": "Libra",
+  "meaning": {
+   "context": "A fox sits atop a pair of scales over a porcupine. A stamp between the pans recalls that card makers paid duty.",
+   "keywordsUp": [
+    "balance",
+    "accord"
+   ],
+   "keywordsRev": [
+    "cunning"
+   ],
+   "upright": "Weigh it evenly.",
+   "reversed": "Someone has a thumb on the pan."
+  }
+ },
+ {
+  "id": "mi-26",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 25 - La Vergine.jpg",
+  "suit": "trumps",
+  "name": "Virgo",
+  "meaning": {
+   "context": "A winged maiden holds a palm between two cypresses. The Romans linked her to the goddess of justice who left the earth last.",
+   "keywordsUp": [
+    "integrity",
+    "care"
+   ],
+   "keywordsRev": [
+    "fussiness"
+   ],
+   "upright": "Do it properly.",
+   "reversed": "Good enough will serve."
+  }
+ },
+ {
+  "id": "mi-27",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 26 - Il Scorpione.jpg",
+  "suit": "trumps",
+  "name": "Scorpio",
+  "meaning": {
+   "context": "A scorpion hangs over a duck on the water. In myth a scorpion was sent against the hunter Orion.",
+   "keywordsUp": [
+    "intensity",
+    "defense"
+   ],
+   "keywordsRev": [
+    "sting"
+   ],
+   "upright": "Guard yourself.",
+   "reversed": "Hold back the sting."
+  }
+ },
+ {
+  "id": "mi-28",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 27 - L'Ariete.jpg",
+  "suit": "trumps",
+  "name": "Aries",
+  "meaning": {
+   "context": "A ram rears on its hind legs. The zodiac year begins with this sign.",
+   "keywordsUp": [
+    "initiative"
+   ],
+   "keywordsRev": [
+    "headstrong"
+   ],
+   "upright": "Lead off.",
+   "reversed": "Do not butt heads."
+  }
+ },
+ {
+  "id": "mi-29",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 28 - Il Capricorno.jpg",
+  "suit": "trumps",
+  "name": "Capricorn",
+  "meaning": {
+   "context": "A goat with a fish tail rears beside a sceptre. The sea goat is older than Greece, known in Mesopotamia.",
+   "keywordsUp": [
+    "ambition"
+   ],
+   "keywordsRev": [
+    "cold climb"
+   ],
+   "upright": "Climb steadily.",
+   "reversed": "Ask why you climb."
+  }
+ },
+ {
+  "id": "mi-30",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 29 - Il Sagittario.jpg",
+  "suit": "trumps",
+  "name": "Sagittarius",
+  "meaning": {
+   "context": "A centaur draws a bow with a boar at his feet. The archer aims far beyond the card.",
+   "keywordsUp": [
+    "aim",
+    "adventure"
+   ],
+   "keywordsRev": [
+    "missed mark"
+   ],
+   "upright": "Shoot high.",
+   "reversed": "Steady your aim."
+  }
+ },
+ {
+  "id": "mi-31",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 30 - Il Cancro.jpg",
+  "suit": "trumps",
+  "name": "Cancer",
+  "meaning": {
+   "context": "A crab spreads its legs across the card. A crab carries its house with it.",
+   "keywordsUp": [
+    "home",
+    "protection"
+   ],
+   "keywordsRev": [
+    "withdrawal"
+   ],
+   "upright": "Protect your shell.",
+   "reversed": "Come out a little."
+  }
+ },
+ {
+  "id": "mi-32",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 31 - I Pesci.jpg",
+  "suit": "trumps",
+  "name": "Pisces",
+  "meaning": {
+   "context": "Two fish are joined by a line. The Romans told of Venus and Cupid escaping as fish.",
+   "keywordsUp": [
+    "intuition",
+    "connection"
+   ],
+   "keywordsRev": [
+    "drifting"
+   ],
+   "upright": "Stay linked.",
+   "reversed": "Pick a current."
+  }
+ },
+ {
+  "id": "mi-33",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 32 - L'Acquario.jpg",
+  "suit": "trumps",
+  "name": "Aquarius",
+  "meaning": {
+   "context": "A man pours water from a jar as he walks. Despite the water, Aquarius is counted an air sign.",
+   "keywordsUp": [
+    "renewal",
+    "giving"
+   ],
+   "keywordsRev": [
+    "waste"
+   ],
+   "upright": "Pour it out freely.",
+   "reversed": "Save some for later."
+  }
+ },
+ {
+  "id": "mi-34",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 33 - Il Leone.jpg",
+  "suit": "trumps",
+  "name": "Leo",
+  "meaning": {
+   "context": "A lion rears against a red sky. The last trumps and the airs share this red ground.",
+   "keywordsUp": [
+    "pride",
+    "courage"
+   ],
+   "keywordsRev": [
+    "vanity"
+   ],
+   "upright": "Be seen.",
+   "reversed": "Let another shine."
+  }
+ },
+ {
+  "id": "mi-35",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 34 - Il Toro.jpg",
+  "suit": "trumps",
+  "name": "Taurus",
+  "meaning": {
+   "context": "A white bull stands calmly. White cattle still work the hills of Tuscany.",
+   "keywordsUp": [
+    "patience",
+    "comfort"
+   ],
+   "keywordsRev": [
+    "stubbornness"
+   ],
+   "upright": "Stay the course.",
+   "reversed": "Budge a little."
+  }
+ },
+ {
+  "id": "mi-36",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 35 - I Gemelli.jpg",
+  "suit": "trumps",
+  "name": "Gemini",
+  "meaning": {
+   "context": "Two helmeted youths stand close, sharing a cloak. They are the twins Castor and Pollux.",
+   "keywordsUp": [
+    "partnership"
+   ],
+   "keywordsRev": [
+    "division"
+   ],
+   "upright": "Work as two.",
+   "reversed": "Talk it out."
+  }
+ },
+ {
+  "id": "mi-37",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 36 - La Stella.jpg",
+  "suit": "trumps",
+  "name": "The Star",
+  "meaning": {
+   "context": "A crowned rider offers a vessel beneath a star. It recalls the Magi following their star.",
+   "keywordsUp": [
+    "guidance",
+    "gift"
+   ],
+   "keywordsRev": [
+    "lost direction"
+   ],
+   "upright": "Follow the sign.",
+   "reversed": "Check your bearings."
+  }
+ },
+ {
+  "id": "mi-38",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 37 - La Luna.jpg",
+  "suit": "trumps",
+  "name": "The Moon",
+  "meaning": {
+   "context": "A scholar measures with dividers under a crescent face. This is an astronomer at work.",
+   "keywordsUp": [
+    "study of the hidden"
+   ],
+   "keywordsRev": [
+    "illusion"
+   ],
+   "upright": "Look closely at what shifts.",
+   "reversed": "The light is tricking you."
+  }
+ },
+ {
+  "id": "mi-39",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 38 - Il Sole.jpg",
+  "suit": "trumps",
+  "name": "The Sun",
+  "meaning": {
+   "context": "A couple rest together under a smiling sun. A tower stands behind them.",
+   "keywordsUp": [
+    "joy",
+    "warmth"
+   ],
+   "keywordsRev": [
+    "overexposure"
+   ],
+   "upright": "Enjoy the day.",
+   "reversed": "Find some shade."
+  }
+ },
+ {
+  "id": "mi-40",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 39 - Il Mondo.jpg",
+  "suit": "trumps",
+  "name": "The World",
+  "meaning": {
+   "context": "A winged figure stands on a globe marked Europa, with four winds below. The maker put Europe on top of the world.",
+   "keywordsUp": [
+    "completion",
+    "reach"
+   ],
+   "keywordsRev": [
+    "narrow view"
+   ],
+   "upright": "Claim the whole of it.",
+   "reversed": "Look past your own map."
+  }
+ },
+ {
+  "id": "mi-41",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Trumps - 40 - Le Trombe.jpg",
+  "suit": "trumps",
+  "name": "The Trumpet",
+  "meaning": {
+   "context": "A winged woman blows trumpets over a city. The banner reads fama volat, Latin for rumor flies, and it is the highest trump.",
+   "keywordsUp": [
+    "fame",
+    "announcement"
+   ],
+   "keywordsRev": [
+    "gossip"
+   ],
+   "upright": "Announce it.",
+   "reversed": "Mind what is being said."
+  }
+ },
+ {
+  "id": "mi-42",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 01.jpg",
+  "suit": "batons",
+  "name": "Ace of Batons",
+  "meaning": {
+   "context": "A hand grips a crowned staff with green ribbons. Italian decks keep batons where French ones have clubs.",
+   "keywordsUp": [
+    "spark",
+    "start"
+   ],
+   "keywordsRev": [
+    "false start"
+   ],
+   "upright": "Take hold of it.",
+   "reversed": "Wait for a better grip."
+  }
+ },
+ {
+  "id": "mi-43",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 02.jpg",
+  "suit": "batons",
+  "name": "Two of Batons",
+  "meaning": {
+   "context": "A fox and a stork sit by a tall narrow jar. In Aesop the stork serves dinner this way to repay a fox who served a flat dish.",
+   "keywordsUp": [
+    "fair return",
+    "wit"
+   ],
+   "keywordsRev": [
+    "a trick repaid"
+   ],
+   "upright": "Treat others as you wish to be met.",
+   "reversed": "A slight may come back around."
+  }
+ },
+ {
+  "id": "mi-44",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 03.jpg",
+  "suit": "batons",
+  "name": "Three of Batons",
+  "meaning": {
+   "context": "Three staves are tied with a blue ribbon. Binding rods together was an old picture of strength in numbers.",
+   "keywordsUp": [
+    "union",
+    "growth"
+   ],
+   "keywordsRev": [
+    "loose ties"
+   ],
+   "upright": "Tie your efforts together.",
+   "reversed": "The knot is slipping."
+  }
+ },
+ {
+  "id": "mi-45",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 04.jpg",
+  "suit": "batons",
+  "name": "Four of Batons",
+  "meaning": {
+   "context": "Four staves cross in a lattice. Turned on a lathe, they look more like ceremonial rods than branches.",
+   "keywordsUp": [
+    "structure",
+    "rest"
+   ],
+   "keywordsRev": [
+    "wobble"
+   ],
+   "upright": "Build the frame.",
+   "reversed": "Check each support."
+  }
+ },
+ {
+  "id": "mi-46",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 05.jpg",
+  "suit": "batons",
+  "name": "Five of Batons",
+  "meaning": {
+   "context": "Five staves meet at one point. Card players had to count the crossings at a glance.",
+   "keywordsUp": [
+    "contest",
+    "energy"
+   ],
+   "keywordsRev": [
+    "scattered fight"
+   ],
+   "upright": "Enter the contest.",
+   "reversed": "Pick fewer battles."
+  }
+ },
+ {
+  "id": "mi-47",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 06.jpg",
+  "suit": "batons",
+  "name": "Six of Batons",
+  "meaning": {
+   "context": "Six staves weave into a tight pattern. Woodblocks printed the lines, and the color went on afterward.",
+   "keywordsUp": [
+    "progress",
+    "order"
+   ],
+   "keywordsRev": [
+    "tangle"
+   ],
+   "upright": "Keep the pattern going.",
+   "reversed": "Untangle before adding more."
+  }
+ },
+ {
+  "id": "mi-48",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 07.jpg",
+  "suit": "batons",
+  "name": "Seven of Batons",
+  "meaning": {
+   "context": "Seven staves fan across the card with one upright. The odd one holds the middle.",
+   "keywordsUp": [
+    "holding ground"
+   ],
+   "keywordsRev": [
+    "overrun"
+   ],
+   "upright": "Stand in the center.",
+   "reversed": "Ask for reinforcement."
+  }
+ },
+ {
+  "id": "mi-49",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 08.jpg",
+  "suit": "batons",
+  "name": "Eight of Batons",
+  "meaning": {
+   "context": "Eight staves cross thickly. The pattern reads as motion all at once.",
+   "keywordsUp": [
+    "speed",
+    "busyness"
+   ],
+   "keywordsRev": [
+    "congestion"
+   ],
+   "upright": "Ride the rush.",
+   "reversed": "Let the traffic clear."
+  }
+ },
+ {
+  "id": "mi-50",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 09.jpg",
+  "suit": "batons",
+  "name": "Nine of Batons",
+  "meaning": {
+   "context": "Nine staves lock together. The single upright keeps the bundle in order.",
+   "keywordsUp": [
+    "endurance"
+   ],
+   "keywordsRev": [
+    "weariness"
+   ],
+   "upright": "One more push.",
+   "reversed": "Rest before you break."
+  }
+ },
+ {
+  "id": "mi-51",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 10.jpg",
+  "suit": "batons",
+  "name": "Ten of Batons",
+  "meaning": {
+   "context": "Ten staves fill the frame, one lying across. It is the heaviest load in the suit.",
+   "keywordsUp": [
+    "burden",
+    "completion"
+   ],
+   "keywordsRev": [
+    "putting down"
+   ],
+   "upright": "Carry it to the end.",
+   "reversed": "Share the load."
+  }
+ },
+ {
+  "id": "mi-52",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 11 - Jack.jpg",
+  "suit": "batons",
+  "name": "Page of Batons",
+  "meaning": {
+   "context": "A young man strides with a club and round shield. Minchiate pages in the clubs and swords are men, in cups and coins women.",
+   "keywordsUp": [
+    "bold youth"
+   ],
+   "keywordsRev": [
+    "bluster"
+   ],
+   "upright": "Step forward.",
+   "reversed": "Check the swagger."
+  }
+ },
+ {
+  "id": "mi-53",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 12 - Knight.jpg",
+  "suit": "batons",
+  "name": "Knight of Batons",
+  "meaning": {
+   "context": "A centaur carries the baton where a horseman would be. Minchiate gives its knights animal bodies.",
+   "keywordsUp": [
+    "drive",
+    "wildness"
+   ],
+   "keywordsRev": [
+    "recklessness"
+   ],
+   "upright": "Charge with purpose.",
+   "reversed": "Rein yourself in."
+  }
+ },
+ {
+  "id": "mi-54",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 13 - Queen.jpg",
+  "suit": "batons",
+  "name": "Queen of Batons",
+  "meaning": {
+   "context": "A crowned woman rests a baton on her shoulder. She sits at ease with her authority.",
+   "keywordsUp": [
+    "warm authority"
+   ],
+   "keywordsRev": [
+    "distraction"
+   ],
+   "upright": "Lead with warmth.",
+   "reversed": "Your mind is elsewhere."
+  }
+ },
+ {
+  "id": "mi-55",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Batons - 14 - King.jpg",
+  "suit": "batons",
+  "name": "King of Batons",
+  "meaning": {
+   "context": "A crowned man sits holding his staff like a sceptre. The baton here has become a sign of rule.",
+   "keywordsUp": [
+    "leadership"
+   ],
+   "keywordsRev": [
+    "stubbornness"
+   ],
+   "upright": "Take charge.",
+   "reversed": "Loosen your hold."
+  }
+ },
+ {
+  "id": "mi-56",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 01.jpg",
+  "suit": "coins",
+  "name": "Ace of Coins",
+  "meaning": {
+   "context": "A great coin with a flowering lily sits under a crown. The lily is the emblem of Florence, home of this game.",
+   "keywordsUp": [
+    "new wealth",
+    "worth"
+   ],
+   "keywordsRev": [
+    "empty show"
+   ],
+   "upright": "Accept the opening.",
+   "reversed": "Look under the shine."
+  }
+ },
+ {
+  "id": "mi-57",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 02.jpg",
+  "suit": "coins",
+  "name": "Two of Coins",
+  "meaning": {
+   "context": "Two coins carry profile heads. Real Italian coins carried rulers this way, a habit going back to Rome.",
+   "keywordsUp": [
+    "exchange",
+    "pair"
+   ],
+   "keywordsRev": [
+    "imbalance"
+   ],
+   "upright": "Trade fairly.",
+   "reversed": "One side is paying more."
+  }
+ },
+ {
+  "id": "mi-58",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 03.jpg",
+  "suit": "coins",
+  "name": "Three of Coins",
+  "meaning": {
+   "context": "Three portraits, one helmeted, fill the coins. Each face was cut separately into the block.",
+   "keywordsUp": [
+    "skill",
+    "teamwork"
+   ],
+   "keywordsRev": [
+    "poor fit"
+   ],
+   "upright": "Bring in a third.",
+   "reversed": "Sort out who does what."
+  }
+ },
+ {
+  "id": "mi-59",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 04.jpg",
+  "suit": "coins",
+  "name": "Four of Coins",
+  "meaning": {
+   "context": "A small archer rides an elephant between four coins. The elephant was a marvel to Italians, and a symbol of steady strength.",
+   "keywordsUp": [
+    "security",
+    "strength"
+   ],
+   "keywordsRev": [
+    "hoarding"
+   ],
+   "upright": "Guard your store.",
+   "reversed": "Loosen your grip."
+  }
+ },
+ {
+  "id": "mi-60",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 05.jpg",
+  "suit": "coins",
+  "name": "Five of Coins",
+  "meaning": {
+   "context": "Five heads look out, no two alike. The card is a little crowd of strangers.",
+   "keywordsUp": [
+    "need",
+    "company"
+   ],
+   "keywordsRev": [
+    "isolation"
+   ],
+   "upright": "Ask among others.",
+   "reversed": "Do not struggle alone."
+  }
+ },
+ {
+  "id": "mi-61",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 06.jpg",
+  "suit": "coins",
+  "name": "Six of Coins",
+  "meaning": {
+   "context": "Six profiles face one another in pairs. They seem to be in conversation.",
+   "keywordsUp": [
+    "sharing",
+    "giving"
+   ],
+   "keywordsRev": [
+    "strings attached"
+   ],
+   "upright": "Give and receive freely.",
+   "reversed": "Check the terms."
+  }
+ },
+ {
+  "id": "mi-62",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 07.jpg",
+  "suit": "coins",
+  "name": "Seven of Coins",
+  "meaning": {
+   "context": "Seven portraits form a diamond. Patient counting is half of this suit.",
+   "keywordsUp": [
+    "patience",
+    "assessment"
+   ],
+   "keywordsRev": [
+    "doubt"
+   ],
+   "upright": "Let it ripen.",
+   "reversed": "Recount before you quit."
+  }
+ },
+ {
+  "id": "mi-63",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 08.jpg",
+  "suit": "coins",
+  "name": "Eight of Coins",
+  "meaning": {
+   "context": "Eight heads are set in careful rows. Making a coin meant striking each one by hand or press.",
+   "keywordsUp": [
+    "diligence"
+   ],
+   "keywordsRev": [
+    "rote work"
+   ],
+   "upright": "Practice the craft.",
+   "reversed": "Vary the routine."
+  }
+ },
+ {
+  "id": "mi-64",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 09.jpg",
+  "suit": "coins",
+  "name": "Nine of Coins",
+  "meaning": {
+   "context": "Here birds replace the portraits, each posed differently. It is the liveliest card in the suit.",
+   "keywordsUp": [
+    "enjoyment",
+    "freedom"
+   ],
+   "keywordsRev": [
+    "restlessness"
+   ],
+   "upright": "Enjoy what you earned.",
+   "reversed": "Comfort has you fidgeting."
+  }
+ },
+ {
+  "id": "mi-65",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 10.jpg",
+  "suit": "coins",
+  "name": "Ten of Coins",
+  "meaning": {
+   "context": "Ten profiles gather like a family tree of faces. Wealth here looks like people.",
+   "keywordsUp": [
+    "legacy",
+    "household"
+   ],
+   "keywordsRev": [
+    "family dispute"
+   ],
+   "upright": "Think in generations.",
+   "reversed": "Settle shared money clearly."
+  }
+ },
+ {
+  "id": "mi-66",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 11 - Jack.jpg",
+  "suit": "coins",
+  "name": "Page of Coins",
+  "meaning": {
+   "context": "A young woman with leaves in her hair carries a coin. She walks as though bringing it to someone.",
+   "keywordsUp": [
+    "student",
+    "offer"
+   ],
+   "keywordsRev": [
+    "delay"
+   ],
+   "upright": "Deliver on the promise.",
+   "reversed": "The offer is slow to arrive."
+  }
+ },
+ {
+  "id": "mi-67",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 12 - Knight.jpg",
+  "suit": "coins",
+  "name": "Knight of Coins",
+  "meaning": {
+   "context": "A man with a lion body lifts coins behind a leafy belt. The beast half marks him as the suit’s rider.",
+   "keywordsUp": [
+    "hard effort"
+   ],
+   "keywordsRev": [
+    "sluggishness"
+   ],
+   "upright": "Put your whole body in.",
+   "reversed": "Find your energy."
+  }
+ },
+ {
+  "id": "mi-68",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 13 - Queen.jpg",
+  "suit": "coins",
+  "name": "Queen of Coins",
+  "meaning": {
+   "context": "A queen rests a coin on a pedestal carved with a bow. She presents it as something to keep safe.",
+   "keywordsUp": [
+    "prudent care"
+   ],
+   "keywordsRev": [
+    "possessiveness"
+   ],
+   "upright": "Manage it wisely.",
+   "reversed": "Let others handle some."
+  }
+ },
+ {
+  "id": "mi-69",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Coins - 14 - King.jpg",
+  "suit": "coins",
+  "name": "King of Coins",
+  "meaning": {
+   "context": "A seated king weighs a coin in his hand. Its portrait looks back at him.",
+   "keywordsUp": [
+    "mastery",
+    "means"
+   ],
+   "keywordsRev": [
+    "greed"
+   ],
+   "upright": "Use resources with judgment.",
+   "reversed": "Ask what is enough."
+  }
+ },
+ {
+  "id": "mi-70",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 01.jpg",
+  "suit": "cups",
+  "name": "Ace of Cups",
+  "meaning": {
+   "context": "A crowned urn stands beside a small flower. Minchiate draws its cups as lidded vases.",
+   "keywordsUp": [
+    "full heart"
+   ],
+   "keywordsRev": [
+    "spilled feeling"
+   ],
+   "upright": "Open to it.",
+   "reversed": "Something is held in."
+  }
+ },
+ {
+  "id": "mi-71",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 02.jpg",
+  "suit": "cups",
+  "name": "Two of Cups",
+  "meaning": {
+   "context": "Two urns have handles shaped like serpents. They sit one above the other as a matched pair.",
+   "keywordsUp": [
+    "bond",
+    "harmony"
+   ],
+   "keywordsRev": [
+    "mismatch"
+   ],
+   "upright": "Meet halfway.",
+   "reversed": "Repair the balance."
+  }
+ },
+ {
+  "id": "mi-72",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 03.jpg",
+  "suit": "cups",
+  "name": "Three of Cups",
+  "meaning": {
+   "context": "A wolf-like beast walks among three urns. The animal turns a count card into a picture.",
+   "keywordsUp": [
+    "gathering",
+    "watchfulness"
+   ],
+   "keywordsRev": [
+    "intruder"
+   ],
+   "upright": "Celebrate, eyes open.",
+   "reversed": "Someone does not belong."
+  }
+ },
+ {
+  "id": "mi-73",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 04.jpg",
+  "suit": "cups",
+  "name": "Four of Cups",
+  "meaning": {
+   "context": "A monkey studies itself in a mirror among four urns. In European art the ape with a mirror mocked vanity.",
+   "keywordsUp": [
+    "reflection",
+    "pause"
+   ],
+   "keywordsRev": [
+    "vanity"
+   ],
+   "upright": "Look honestly.",
+   "reversed": "Stop admiring the problem."
+  }
+ },
+ {
+  "id": "mi-74",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 05.jpg",
+  "suit": "cups",
+  "name": "Five of Cups",
+  "meaning": {
+   "context": "Five urns stand in two pairs around one. The middle one draws the eye.",
+   "keywordsUp": [
+    "regret",
+    "focus"
+   ],
+   "keywordsRev": [
+    "recovery"
+   ],
+   "upright": "Notice what still stands.",
+   "reversed": "You are turning back to life."
+  }
+ },
+ {
+  "id": "mi-75",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 06.jpg",
+  "suit": "cups",
+  "name": "Six of Cups",
+  "meaning": {
+   "context": "Six urns face each other in two columns. They have the order of a shelf at home.",
+   "keywordsUp": [
+    "memory",
+    "kindness"
+   ],
+   "keywordsRev": [
+    "stuck in the past"
+   ],
+   "upright": "Share an old kindness.",
+   "reversed": "Come back to today."
+  }
+ },
+ {
+  "id": "mi-76",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 07.jpg",
+  "suit": "cups",
+  "name": "Seven of Cups",
+  "meaning": {
+   "context": "Seven urns crowd the frame around one in the middle. Choice is easy to lose in a row of lookalikes.",
+   "keywordsUp": [
+    "many options"
+   ],
+   "keywordsRev": [
+    "muddle"
+   ],
+   "upright": "Choose one.",
+   "reversed": "Clear the clutter."
+  }
+ },
+ {
+  "id": "mi-77",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 08.jpg",
+  "suit": "cups",
+  "name": "Eight of Cups",
+  "meaning": {
+   "context": "Eight urns are filled partway with red. The painter shows the level in each.",
+   "keywordsUp": [
+    "leaving",
+    "measure"
+   ],
+   "keywordsRev": [
+    "avoidance"
+   ],
+   "upright": "Go where the cup is fuller.",
+   "reversed": "Stay and finish."
+  }
+ },
+ {
+  "id": "mi-78",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 09.jpg",
+  "suit": "cups",
+  "name": "Nine of Cups",
+  "meaning": {
+   "context": "Nine urns stand in three neat rows. Three by three was long a favorite figure of completeness.",
+   "keywordsUp": [
+    "contentment"
+   ],
+   "keywordsRev": [
+    "smugness"
+   ],
+   "upright": "Enjoy your wish.",
+   "reversed": "Share the plenty."
+  }
+ },
+ {
+  "id": "mi-79",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 10.jpg",
+  "suit": "cups",
+  "name": "Ten of Cups",
+  "meaning": {
+   "context": "Ten urns fill the card to the edges. The suit can hold no more.",
+   "keywordsUp": [
+    "joy",
+    "family"
+   ],
+   "keywordsRev": [
+    "strain at home"
+   ],
+   "upright": "Count your blessings aloud.",
+   "reversed": "Tend the home."
+  }
+ },
+ {
+  "id": "mi-80",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 11 - Jack.jpg",
+  "suit": "cups",
+  "name": "Page of Cups",
+  "meaning": {
+   "context": "A woman in a red headdress raises a cup. She holds it up as if for a toast.",
+   "keywordsUp": [
+    "tender news"
+   ],
+   "keywordsRev": [
+    "moodiness"
+   ],
+   "upright": "Say something kind.",
+   "reversed": "Feelings are clouding the message."
+  }
+ },
+ {
+  "id": "mi-81",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 12 - Knight.jpg",
+  "suit": "cups",
+  "name": "Knight of Cups",
+  "meaning": {
+   "context": "A man with wings and a beast’s tail points to his cup. This knight is the strangest of the four.",
+   "keywordsUp": [
+    "invitation",
+    "imagination"
+   ],
+   "keywordsRev": [
+    "fantasy"
+   ],
+   "upright": "Follow the invitation.",
+   "reversed": "Check it is real."
+  }
+ },
+ {
+  "id": "mi-82",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 13 - Queen.jpg",
+  "suit": "cups",
+  "name": "Queen of Cups",
+  "meaning": {
+   "context": "A queen with a sceptre holds her cup beside a pillar. She stands while other queens sit.",
+   "keywordsUp": [
+    "compassion",
+    "poise"
+   ],
+   "keywordsRev": [
+    "coolness"
+   ],
+   "upright": "Offer care with dignity.",
+   "reversed": "Warmth is being withheld."
+  }
+ },
+ {
+  "id": "mi-83",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Cups - 14 - King.jpg",
+  "suit": "cups",
+  "name": "King of Cups",
+  "meaning": {
+   "context": "A seated king lifts a small cup. His sceptre rests in the other hand.",
+   "keywordsUp": [
+    "calm counsel"
+   ],
+   "keywordsRev": [
+    "hidden mood"
+   ],
+   "upright": "Stay even.",
+   "reversed": "Name what you feel."
+  }
+ },
+ {
+  "id": "mi-84",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 01.jpg",
+  "suit": "swords",
+  "name": "Ace of Swords",
+  "meaning": {
+   "context": "A hand thrusts a sword through a crown with red streamers. It is the grandest entrance in the suit.",
+   "keywordsUp": [
+    "clear mind",
+    "victory"
+   ],
+   "keywordsRev": [
+    "harshness"
+   ],
+   "upright": "Cut to the point.",
+   "reversed": "Soften the edge."
+  }
+ },
+ {
+  "id": "mi-85",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 02.jpg",
+  "suit": "swords",
+  "name": "Two of Swords",
+  "meaning": {
+   "context": "A stag rests under two crossed blades. Medieval books praised the deer for wariness.",
+   "keywordsUp": [
+    "truce",
+    "alertness"
+   ],
+   "keywordsRev": [
+    "standoff"
+   ],
+   "upright": "Stay calm and watchful.",
+   "reversed": "Make the choice you are avoiding."
+  }
+ },
+ {
+  "id": "mi-86",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 03.jpg",
+  "suit": "swords",
+  "name": "Three of Swords",
+  "meaning": {
+   "context": "A she-wolf nurses a child below three blades. It recalls the wolf that fed the founders of Rome.",
+   "keywordsUp": [
+    "rescue amid pain"
+   ],
+   "keywordsRev": [
+    "old wound"
+   ],
+   "upright": "Accept unlikely help.",
+   "reversed": "The hurt still asks for care."
+  }
+ },
+ {
+  "id": "mi-87",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 04.jpg",
+  "suit": "swords",
+  "name": "Four of Swords",
+  "meaning": {
+   "context": "A unicorn lies below while a monkey sits above. Legend made the unicorn too fierce to take except by gentleness.",
+   "keywordsUp": [
+    "rest",
+    "purity"
+   ],
+   "keywordsRev": [
+    "mockery"
+   ],
+   "upright": "Withdraw and recover.",
+   "reversed": "Ignore the chatter."
+  }
+ },
+ {
+  "id": "mi-88",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 05.jpg",
+  "suit": "swords",
+  "name": "Five of Swords",
+  "meaning": {
+   "context": "A dog looks from its kennel while birds feed outside. Five blades hang over the quiet yard.",
+   "keywordsUp": [
+    "guard",
+    "rivalry"
+   ],
+   "keywordsRev": [
+    "feud"
+   ],
+   "upright": "Mind your own yard.",
+   "reversed": "Drop the grudge."
+  }
+ },
+ {
+  "id": "mi-89",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 06.jpg",
+  "suit": "swords",
+  "name": "Six of Swords",
+  "meaning": {
+   "context": "A cat crouches under six blades and a banded ball. Its eyes are on something off the card.",
+   "keywordsUp": [
+    "transition",
+    "alertness"
+   ],
+   "keywordsRev": [
+    "hesitation"
+   ],
+   "upright": "Move quietly on.",
+   "reversed": "Pounce or let it be."
+  }
+ },
+ {
+  "id": "mi-90",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 07.jpg",
+  "suit": "swords",
+  "name": "Seven of Swords",
+  "meaning": {
+   "context": "Seven blades cross with nothing else to distract. Strategy is all there is here.",
+   "keywordsUp": [
+    "strategy"
+   ],
+   "keywordsRev": [
+    "scheming"
+   ],
+   "upright": "Plan your approach.",
+   "reversed": "Be open about it."
+  }
+ },
+ {
+  "id": "mi-91",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 08.jpg",
+  "suit": "swords",
+  "name": "Eight of Swords",
+  "meaning": {
+   "context": "A tiny figure sits above, and a bristly creature hides below. Eight blades stand between them.",
+   "keywordsUp": [
+    "restriction",
+    "caution"
+   ],
+   "keywordsRev": [
+    "release"
+   ],
+   "upright": "Keep your spines up.",
+   "reversed": "The way out is opening."
+  }
+ },
+ {
+  "id": "mi-92",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 09.jpg",
+  "suit": "swords",
+  "name": "Nine of Swords",
+  "meaning": {
+   "context": "Nine blades make a dense net. The eye has to work to separate them.",
+   "keywordsUp": [
+    "worry"
+   ],
+   "keywordsRev": [
+    "relief"
+   ],
+   "upright": "Sort fears one at a time.",
+   "reversed": "The knot is loosening."
+  }
+ },
+ {
+  "id": "mi-93",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 10.jpg",
+  "suit": "swords",
+  "name": "Ten of Swords",
+  "meaning": {
+   "context": "Nine upright blades are crossed by a tenth. That last one closes the pattern.",
+   "keywordsUp": [
+    "ending",
+    "overload"
+   ],
+   "keywordsRev": [
+    "rising"
+   ],
+   "upright": "Call it finished.",
+   "reversed": "Begin to get up."
+  }
+ },
+ {
+  "id": "mi-94",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 11 - Jack.jpg",
+  "suit": "swords",
+  "name": "Page of Swords",
+  "meaning": {
+   "context": "A soldier swings a sword from behind his shield. His crest streams with the motion.",
+   "keywordsUp": [
+    "vigilance"
+   ],
+   "keywordsRev": [
+    "rashness"
+   ],
+   "upright": "Defend your point.",
+   "reversed": "Look before swinging."
+  }
+ },
+ {
+  "id": "mi-95",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 12 - Knight.jpg",
+  "suit": "swords",
+  "name": "Knight of Swords",
+  "meaning": {
+   "context": "A centaur raises sword and shield. Greek myth gave centaurs both wisdom and wild tempers.",
+   "keywordsUp": [
+    "swift action"
+   ],
+   "keywordsRev": [
+    "fury"
+   ],
+   "upright": "Act decisively.",
+   "reversed": "Cool your blood."
+  }
+ },
+ {
+  "id": "mi-96",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 13 - Queen.jpg",
+  "suit": "swords",
+  "name": "Queen of Swords",
+  "meaning": {
+   "context": "A queen in ermine holds a sword upright and opens her hand. Ermine fur marked royal rank.",
+   "keywordsUp": [
+    "honest judgment"
+   ],
+   "keywordsRev": [
+    "severity"
+   ],
+   "upright": "Speak plainly and fairly.",
+   "reversed": "Leave room for mercy."
+  }
+ },
+ {
+  "id": "mi-97",
+  "title": "File:Minchiate card deck - Florence - 1860-1890 - Swords - 14 - King.jpg",
+  "suit": "swords",
+  "name": "King of Swords",
+  "meaning": {
+   "context": "A king sits with a tall blade. He looks straight out at you.",
+   "keywordsUp": [
+    "authority",
+    "reason"
+   ],
+   "keywordsRev": [
+    "domineering"
+   ],
+   "upright": "Decide on the facts.",
+   "reversed": "Power needs a check."
+  }
+ }
+]

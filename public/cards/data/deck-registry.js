@@ -473,6 +473,18 @@ export const DECK_CATALOG = [
     edgeColor: '#2f5d50',
   },
   {
+    id: 'minchiate',
+    label: 'Minchiate',
+    shortLabel: 'Minchiate',
+    subtitle: 'Florence · 19th century · 97 cards',
+    fullName: 'The Minchiate of Florence',
+    manifestUrl: `${DECKS_ROOT}minchiate/manifest.json`,
+    baseUrl: `${DECKS_ROOT}minchiate/`,
+    thumbUrl: `${DECKS_ROOT}minchiate/back-v1.webp`,
+    aspect: 500 / 828,
+    edgeColor: '#8e2f22',
+  },
+  {
     id: 'koson-animals',
     label: 'Koson’s Creatures',
     shortLabel: 'Koson 1900s',
