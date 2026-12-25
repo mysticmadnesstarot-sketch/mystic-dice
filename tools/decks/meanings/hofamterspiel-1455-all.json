@@ -256,20 +256,20 @@
   "reversed": "Put the razor down and think before you cut anything off."
  },
  "hof-germany-05": {
-  "name": "Cupbearer",
-  "context": "The card calls him Kellner, the man of the cellar, and he hurries along with a jug in his hand. Today the same word is German for waiter. Good service starts below stairs, long before the glass is filled.",
+  "name": "Cellar Master",
+  "context": "The card calls him Kellner, the man of the cellar. He hurries along with a jug in one hand and the cellar keys swinging at his belt. Today the same word is German for waiter. Good service starts below stairs, long before the glass is filled.",
   "keywordsUp": [
-   "hospitality",
-   "trust",
-   "vigilance"
+   "ripeness",
+   "enjoyment",
+   "reserves"
   ],
   "keywordsRev": [
-   "excess",
-   "suspicion",
-   "poor boundaries"
+   "overindulgence",
+   "hoarding",
+   "spoilage"
   ],
-  "upright": "Offer welcome, and pay attention to what you're served.",
-  "reversed": "Notice what's being poured for you, and how much."
+  "upright": "Some things are ready now. Open one and share it.",
+  "reversed": "Check your reserves. Keeping it forever wastes it too."
  },
  "hof-germany-06": {
   "name": "Lady-in-Waiting",
@@ -288,20 +288,20 @@
   "reversed": "Are you waiting to be asked? You're allowed to speak first."
  },
  "hof-germany-07": {
-  "name": "Carver",
+  "name": "Dish-Bearer",
   "context": "The card calls him Truchsess, the officer who carried the dishes to his lord’s table and oversaw how they were served. At an emperor’s coronation a great prince did this job for a day. Serving can be an honor.",
   "keywordsUp": [
-   "sharing",
-   "precision",
+   "service",
+   "care",
    "provision"
   ],
   "keywordsRev": [
-   "unfair shares",
+   "overload",
    "scarcity",
    "fussiness"
   ],
-  "upright": "Divide it thoughtfully. There may be more to go around than you think.",
-  "reversed": "Look again at who got the smaller portion, including you."
+  "upright": "Carry it to the table with care. How you serve is part of what you give.",
+  "reversed": "Your arms are full. Set something down before you drop the stack."
  },
  "hof-germany-08": {
   "name": "Chaplain",
@@ -480,20 +480,20 @@
   "reversed": "Comparing yourself will not teach you much. Ask instead."
  },
  "hof-france-07": {
-  "name": "Cellar Master",
+  "name": "Cupbearer",
   "context": "The card names him Schenck, the cupbearer, and he lifts a golden goblet. Only someone trusted with a ruler’s life could pour his wine. Some things need the right hands as well as the right moment.",
   "keywordsUp": [
-   "ripeness",
-   "enjoyment",
-   "reserves"
+   "hospitality",
+   "trust",
+   "vigilance"
   ],
   "keywordsRev": [
-   "overindulgence",
-   "hoarding",
-   "spoilage"
+   "excess",
+   "suspicion",
+   "poor boundaries"
   ],
-  "upright": "Some things are ready now. Open one and share it.",
-  "reversed": "Check your reserves. Keeping it forever wastes it too."
+  "upright": "Offer welcome, and pay attention to what you're served.",
+  "reversed": "Notice what's being poured for you, and how much."
  },
  "hof-france-08": {
   "name": "Household Mistress",

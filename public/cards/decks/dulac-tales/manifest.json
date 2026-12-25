@@ -566,14 +566,15 @@
    "meaning": {
     "context": "At dusk an angelic shape comes to the tavern door with a jar on one shoulder and offers the poet a taste. He tries it, and it is “the Grape.” In Persian verse the tavern is often where truth is told, the kind a pulpit leaves out.",
     "keywordsUp": [
-     "humility",
-     "being shaped"
+     "invitation",
+     "openness"
     ],
     "keywordsRev": [
-     "brittleness"
+     "refusal",
+     "excess"
     ],
-    "upright": "Carry what fills you carefully.",
-    "reversed": "A rigid shape cracks."
+    "upright": "Something good is being offered at your door. Taste it before you judge it.",
+    "reversed": "Ask what is in the jar, or why you keep sending it away."
    }
   },
   {
@@ -602,7 +603,7 @@
   },
   {
    "id": "du-25",
-   "name": "The Last Draught",
+   "name": "The Tent Comes Down",
    "arcana": "oracle",
    "suit": "wine",
    "suitName": "The Rubáiyát",

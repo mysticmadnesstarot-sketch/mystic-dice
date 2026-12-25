@@ -267,14 +267,14 @@
    "suitName": "Major Arcana",
    "rank": 8,
    "shortLabel": "9",
-   "image": "cards/major-08-strength.webp",
+   "image": "cards/major-11-justice.webp",
    "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Bembo-Visconti-tarot-arcanum-08-justice.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Bembo-Visconti-tarot-arcanum-11-strength.jpg",
    "meaning": {
     "keywordsUp": [
      "Courage",
-     "Patience",
-     "Compassion",
+     "Resolve",
+     "Endurance",
      "Self-mastery"
     ],
     "keywordsRev": [
@@ -283,9 +283,9 @@
      "Exhaustion",
      "Frustration"
     ],
-    "upright": "The woman meets the lion without a weapon, suggesting that strength doesn't always require force. Consider how you might work with your instincts rather than treating them as something to defeat. You can be gentle and powerful at the same time.",
-    "reversed": "Trying to overpower every difficult feeling can leave you exhausted. Consider whether patience and understanding might accomplish more than another show of force.",
-    "context": "Justice sits with sword and scales while an armed rider passes above. The rider may stand for the knightly duty to enforce what the scales decide."
+    "upright": "The hero meets the lion head on, club raised. Some moments ask for courage that everyone can see. Know what you're facing, plant your feet, and put your strength where it counts.",
+    "reversed": "Trying to overpower every difficult feeling can leave you exhausted. Consider whether the lion in front of you needs a blow or a calmer hand.",
+    "context": "A man raises a club over a lion: Hercules, the hero who killed the Nemean lion, standing for strength. This card is by a second, later painter than most of the deck."
    }
   },
   {
@@ -354,9 +354,9 @@
    "suitName": "Major Arcana",
    "rank": 11,
    "shortLabel": "12",
-   "image": "cards/major-11-justice.webp",
+   "image": "cards/major-08-strength.webp",
    "rights": "Public domain 15th-century painting; reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Bembo-Visconti-tarot-arcanum-11-strength.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Bembo-Visconti-tarot-arcanum-08-justice.jpg",
    "meaning": {
     "keywordsUp": [
      "Accountability",
@@ -372,7 +372,7 @@
     ],
     "upright": "Justice pairs the scales of consideration with the sword of decisive action. Look honestly at the situation, including the part you've played in it. You have the power to choose your next action, even when you cannot change what has already happened.",
     "reversed": "Are you weighing every side fairly, or giving extra weight to the answer you want? Accountability isn't punishment; it's an opportunity to make a more conscious choice.",
-    "context": "A man raises a club over a lion: Hercules, the hero who killed the Nemean lion, standing for strength. This card is by a second, later painter than most of the deck."
+    "context": "Justice sits with sword and scales while an armed rider passes above. The rider may stand for the knightly duty to enforce what the scales decide."
    }
   },
   {

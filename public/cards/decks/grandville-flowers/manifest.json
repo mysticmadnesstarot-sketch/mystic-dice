@@ -317,7 +317,7 @@
   },
   {
    "id": "gv-13",
-   "name": "The Court of Flowers",
+   "name": "The Flower Trade",
    "arcana": "oracle",
    "suit": "queen",
    "suitName": "The Court",
@@ -329,14 +329,15 @@
    "meaning": {
     "context": "The caption says Traite des fleurs, the trade in flowers. Anemone, geranium, wallflower and ranunculus stand potted and labeled for sale, and the word traite was also used for the slave trade. The joke has teeth.",
     "keywordsUp": [
-     "council",
-     "community"
+     "worth",
+     "self-respect"
     ],
     "keywordsRev": [
-     "squabble"
+     "being priced",
+     "showing off"
     ],
-    "upright": "Bring everyone to the table.",
-    "reversed": "Too many voices, no decision."
+    "upright": "Know what you are worth before anyone else names a price.",
+    "reversed": "You are being handled like goods. Step off the shelf."
    }
   }
  ]
