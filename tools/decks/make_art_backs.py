@@ -433,7 +433,7 @@ def starchart():
         for px, py in ((x, y), (500 - x, 708 - y)):
             s += C(px, py, 8, cream, 0, cream) + C(px, py, 3, gold, 0, gold)
     pts = ' '.join(f'{250 + (95 if i % 2 == 0 else 34) * __import__("math").sin(i * 0.3927):.1f},{354 - (95 if i % 2 == 0 else 34) * __import__("math").cos(i * 0.3927):.1f}' for i in range(16))
-    s += C(250, 354, 112, gold, 4, 'none') + f'<polygon points="{pts}" fill="{gold}"/>' + C(250, 354, 22, ground, 0, ground) + C(250, 354, 9, cream, 0, cream)
+    s += C(250, 354, 112, 'none', 4, gold) + f'<polygon points="{pts}" fill="{gold}"/>' + C(250, 354, 22, ground, 0, ground) + C(250, 354, 9, cream, 0, cream)
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="708"><rect width="500" height="708" fill="{ground}"/>{s}</svg>'
 
 
@@ -459,7 +459,7 @@ def giglio():
         s += L(f'M{k*50} 0 L{k*50+414} 828', deep, 4) + L(f'M{k*50+414} 0 L{k*50} 828', deep, 4)
     s += f'<rect x="24" y="24" width="452" height="780" rx="14" fill="none" stroke="{cream}" stroke-width="10" stroke-dasharray="6 10"/>'
     import math
-    s += C(250, 414, 150, gold, 6, deep)
+    s += C(250, 414, 150, deep, 6, gold)
     for i in range(16):
         a = i * math.pi / 8
         r = 132 if i % 2 == 0 else 100
