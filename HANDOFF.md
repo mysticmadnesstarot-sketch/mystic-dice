@@ -10,6 +10,8 @@
 - Private reading journal: public/journal/ (device only, never sent).
 - Launch review merged: texture memory, mat retries, saved table kept when a deck fails to load, faster first load. The birth form in the orrery no longer pre-ticks "Use my chart in my card readings".
 - Decks: Doré Bible, Leiden Aratea and Bamberg Apocalypse added; Bordeaux complete at 54; sharper art for Très Riches Heures, Prophets and Sibyls, and Borbonicus.
+- Usage: Matthew wants to go easy on credits until the Tuesday reset (Dec 29). One small job at a time, no agent groups unless he asks.
+- In progress (test first): decks infernal-dictionary, dance-of-death, night-parade, fearsome-creatures and their backs. On hold, art already sorted: clarke-tales, christmas-carol, spirit-photographs, halloween-cards, thought-forms. Skip the racist cards in the Halloween and demons sets.
 - Before any push to main: remove public/deck-fetch*.html, do a real phone pass, and get Matthew's say on the BnF decks and on turning `SHELVES` on.
 - Moon ritual merged: public/ritual/moon*.js, burn.js, sky/look-up.js. Shows in the 24 hours before each exact new and full Moon. Try it on test with ?moon=full or ?moon=new. The words stay in memory only. Not tried on a real phone.
 - Altar mats are now five engraved designs: tools/mats/art (sources), tools/mats/concepts (drawing scripts). tools/mats/print_mats.py still draws the OLD designs; do not use it. Redrawn backs: tools/decks/backs. The new drawer is on for everyone. Print rights by deck: docs/PRINT-RIGHTS.md.
