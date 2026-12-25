@@ -1,14 +1,15 @@
-// New and full Moon days: a small stone Moon, in tonight's phase, lies at the edge of the table. Tap it and the view
+// The 24 hours before a new or full Moon: the ritual (moon-rite.js) is set out on the table, and a small stone Moon,
+// in its true phase, lies at the edge. Tap it and the view
 // lifts to the sky the way the orrery does; the matching intention candle can be brought back down to the table.
 // It gives way to everything else on the cloth and is painted under the cards. Nothing leaves the device.
-import { nearMoon, moonFor, previewTime, exactLine, WORDS, ourRitual, HOUSES, pickSpot, isClear } from './moon-days.js?v=1';
+import { nearMoon, moonFor, previewTime, exactLine, previewHost, WORDS, ourRitual, HOUSES, pickSpot, isClear } from './moon-days.js?v=1';
+import { initMoonRite } from './moon-rite.js?v=1';
 import { loadNatal, chartFor, houseOf } from '../sky/natal.js?v=3';
 import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from '../sky/look-up.js?v=1';
 
-const KEY = 'mm_moon_away_v1'; // the Moon that was put away
+const KEY = 'mm_moon_v1'; // { id, away, done, paper, bowl }: what was put away, and where things lie. Never any words.
 const SIZE = 1.05, HALF = SIZE * 0.4;
 const BOX = { l: HALF, r: HALF, b: HALF, t: HALF };
-const CANDLE_BOX = { l: 0.7, r: 0.7, b: 0.7, t: 1.3 };
 const PITCH = 41 * Math.PI / 180; // high enough that the table leaves the view
 
 let lib = null;
@@ -87,8 +88,9 @@ function tokenArt(angle) {
   return c;
 }
 
-export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCandle, canDraw, draw }) {
-  const asked = new URLSearchParams(location.search).get('moon');
+export function initMoonRitual({ renderer, read, reducedMotion, candleApi, drawer, canDraw, draw }) {
+  const candle = () => candleApi()?.state;
+  const asked = previewHost(location.hostname) ? new URLSearchParams(location.search).get('moon') : null;
   const css = document.createElement('link');
   css.rel = 'stylesheet'; css.href = new URL('./moon.css?v=1', import.meta.url);
   document.head.appendChild(css);
@@ -96,38 +98,41 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
   btn.type = 'button'; btn.className = 'moon-token'; btn.hidden = true;
   document.body.appendChild(btn);
 
-  let moon = null, A = null, spot = null, slide = null, art = null, angle = 0, view = null, alpha = 0, away = '', pretend = null, began = Date.now();
+  let moon = null, A = null, spot = null, slide = null, art = null, angle = 0, view = null, alpha = 0, memo = {}, pretend = null, began = Date.now();
   const nowIs = () => pretend ? new Date(+pretend + Date.now() - began) : new Date();
-  const dismissed = () => { if (asked) return away; try { return localStorage.getItem(KEY) || away; } catch { return away; } };
+  // A preview keeps nothing, so it can be tried again on the next load.
+  if (!asked) try { memo = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* a fresh Moon */ }
+  const save = (more) => { if (!moon) return; memo = { ...(memo.id === moon.id ? memo : { id: moon.id }), ...more }; if (!asked) try { localStorage.setItem(KEY, JSON.stringify(memo)); } catch { /* lasts until the page reloads */ } };
+  const mine = (id) => memo.id === id ? memo : {};
 
   async function look() { // is there a Moon to mark today?
     if (view) return;
-    if (!asked && !nearMoon(Date.now())) { moon = null; return; }
+    if (!asked && !rite.busy && !nearMoon(Date.now())) { over(); return; }
     try { A = await loadLib(); } catch { return; }
     if (asked && !pretend) { pretend = previewTime(A, asked); if (!pretend) return; }
     if (view) return;
     const next = moonFor(A, nowIs());
-    moon = next && next.id !== dismissed() ? next : null;
-    if (!moon) return;
+    if (!next && moon && rite.busy) return; // the exact moment came in the middle of it: take your time
+    if (!next || mine(next.id).away) { over(); return; }
+    moon = next;
+    rite.set(moon, Date.now() + (moon.at - nowIs()));
     angle = A.MoonPhase(nowIs());
     const key = `moon:${Math.round(angle / 2)}`;
     if (art?.key !== key) art = { key, canvas: tokenArt(angle) };
     btn.setAttribute('aria-label', `A small Moon on the table: ${WORDS[moon.name].title} in ${moon.sign}. Look up at it`);
   }
-  look();
-  setInterval(look, 5 * 60e3);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+  const over = () => { if (rite.out) rite.clear(true); moon = null; };
 
   // ---- its place: the edge of what the screen shows, wherever nothing else is
   const fingers = new Set();
   addEventListener('pointerdown', (e) => fingers.add(e.pointerId), true);
   for (const type of ['pointerup', 'pointercancel']) addEventListener(type, (e) => fingers.delete(e.pointerId), true);
   addEventListener('blur', () => fingers.clear());
-  const uncovered = (s, reach = HALF) => [[0, 0], [reach, 0], [-reach, 0], [0, reach], [0, -reach]].every(([dx, dy]) => {
+  const uncovered = (s, w = HALF, h = w) => [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h], [w, -h], [-w, -h]].every(([dx, dy]) => {
     const p = renderer.projectWorldToScreen(s.x + dx, s.y + dy, 0);
     if (p.x < 4 || p.y < 4 || p.x > innerWidth - 4 || p.y > innerHeight - 4) return false;
     const over = document.elementFromPoint(p.x, p.y);
-    return over === renderer.canvas || over === btn;
+    return over === renderer.canvas || over === btn || Boolean(over?.classList.contains('moon-thing'));
   });
   function edgeSpots(v, box) {
     const out = [], x0 = v.minX + box.l, x1 = v.maxX - box.r, y0 = v.minY + box.b, y1 = v.maxY - box.t, low = mix(y0, y1, 0.3);
@@ -141,7 +146,11 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
   const busy = () => Boolean(view || document.querySelector('.sky') || document.getElementById('drawer-scrim')?.classList.contains('is-open')
     || document.body.classList.contains('dice-box-active') || document.body.classList.contains('box-open')
     || window.__CARD_ENGINE__?.sim.inspectedCardId || window.__CARD_ENGINE__?.sim.isInHand);
-  let nextLook = 0, full = false;
+  const rite = initMoonRite({ renderer, candle: candleApi, drawer, reducedMotion, read, busy, uncovered, save, onBurned: () => open(true) });
+  look();
+  setInterval(look, 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+  let nextLook = 0, full = false, nextTry = 0;
   function settle(now) {
     if (now < nextLook || fingers.size || slide) return;
     nextLook = now + 150;
@@ -167,6 +176,11 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
   addEventListener('mm:frame', () => {
     const now = performance.now(), dt = Math.min(100, now - last); last = now;
     const guide = window.__CARD_ENGINE__?.getGuideStep?.() !== 'done';
+    if (moon && !guide && !rite.out && !mine(moon.id).done && now > nextTry && !fingers.size && !busy() && !document.querySelector('.candle-sheet, .cr-focus')) {
+      nextTry = now + 400; // the ritual is set out first, then the Moon finds an edge
+      const table = read();
+      if (table) rite.arrive(mine(moon.id));
+    }
     if (moon && !guide) settle(now);
     if (slide) {
       const k = clamp((now - slide.start) / 340), e = 1 - (1 - k) ** 3;
@@ -175,13 +189,13 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
     }
     const want = moon && spot && !guide && !full && !view?.moving ? 1 : 0;
     alpha = view?.moving || reducedMotion() ? want : clamp(alpha + Math.sign(want - alpha) * dt / 600);
-    if (renderer.mats) renderer.mats.token = spot && art && alpha > 0 ? { ...art, x: spot.x, y: spot.y, size: SIZE, alpha } : null;
+    if (renderer.mats) renderer.mats.loose = [...(spot && art && alpha > 0 ? [{ slot: 'moon', ...art, x: spot.x, y: spot.y, w: SIZE, h: SIZE, alpha }] : []), ...rite.step(now, guide)];
     btn.hidden = !want || Boolean(slide) || busy();
     if (btn.hidden) return;
     const t = tokenOnScreen(), w = Math.max(44, t.S * 2.1), h = Math.max(44, t.S * t.flat * 2.1);
     btn.style.cssText = `left:${(t.cx - w / 2).toFixed(1)}px;top:${(t.cy - h / 2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px`;
   });
-  btn.addEventListener('click', open);
+  btn.addEventListener('click', () => open());
 
   // ---- looking up
   function houseLine() {
@@ -190,10 +204,11 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
       return house ? `In your birth chart it falls in house ${house}, the part of life about ${HOUSES[house - 1]}.` : '';
     } catch { return ''; }
   }
-  function open() {
-    if (view || !moon || !spot) return;
+  function open(burned = false) {
+    if (view || !moon) return;
+    if (!spot) { if (!burned) return; spot = { x: 0, y: 0 }; full = true; }
     document.querySelector('.candle-sheet .cr-close')?.click();
-    const from = tokenOnScreen(), still = reducedMotion(), w = WORDS[moon.name], kind = w.candle, out = candle();
+    const from = tokenOnScreen(), still = reducedMotion(), w = WORDS[moon.name], kind = w.candle, out = candle(), ready = rite.out;
     const deck = renderer.canvas, box = deck.getBoundingClientRect();
     const el = document.createElement('div');
     el.className = 'sky moon-sky' + (still ? ' is-faded' : '');
@@ -205,7 +220,7 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
         <details><summary>How people mark this Moon</summary><p class="moon-copy"></p><p class="moon-ours"></p><p class="moon-links"></p></details>
         <button type="button" class="moon-away">Put this Moon away</button></div>`;
     const q = (sel) => el.querySelector(sel), put = (sel, text) => { q(sel).textContent = text; q(sel).hidden = !text; };
-    put('h2', `${w.title} in ${moon.sign}`); put('.moon-when', exactLine(moon, nowIs())); put('.moon-line', w.line);
+    put('h2', `${w.title} in ${moon.sign}`); put('.moon-when', exactLine(moon, nowIs())); put('.moon-line', burned ? w.after : w.line);
     put('.moon-house', houseLine()); put('.moon-copy', w.copy); put('.moon-ours', ourRitual(kind));
     q('.moon-links').append('Read more: ', ...w.links.flatMap(([name, href], i) => {
       const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = name;
@@ -213,8 +228,9 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
     }));
     // A candle that is already burning is left alone.
     const keep = out?.lit && out.kind !== kind ? out.kind : null;
-    put('.moon-main', keep ? `Go to your burning ${keep} candle` : out?.kind === kind ? `Go to your ${kind} candle` : out ? `Swap in the ${kind} candle` : `Bring out the ${kind} candle`);
-    q('.moon-draw').hidden = !canDraw();
+    put('.moon-main', ready ? 'Go to the paper' : keep ? `Go to your burning ${keep} candle` : out?.kind === kind ? `Go to your ${kind} candle` : out ? `Swap in the ${kind} candle` : `Bring out the ${kind} candle`);
+    q('.moon-draw').hidden = ready || !canDraw();
+    if (burned) { for (const sel of ['.moon-main', '.moon-draw', '.moon-away', 'details', '.moon-house']) q(sel).remove(); }
     document.body.appendChild(el);
     const words = q('.moon-words'), canvas = q('canvas'), g = canvas.getContext('2d'), stars = starField(), disc = moonDisc(512, angle, moon.name === 'new' ? 0.17 : 0.07), little = art.canvas;
     const state = view = { t: still ? 1 : 0, dir: 1, start: performance.now(), moving: !still, after: null };
@@ -224,7 +240,8 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
       removeEventListener('keydown', onKey); cancelAnimationFrame(state.raf); restTable(deck);
       el.remove(); view = null;
       look();
-      if (state.after) state.after(); else { btn.hidden = !moon; btn.focus({ preventScroll: true }); }
+      if (burned) rite.settleAsh();
+      if (state.after) state.after(); else if (burned) document.getElementById('btn-draw')?.focus({ preventScroll: true }); else { btn.hidden = !moon; btn.focus({ preventScroll: true }); }
     };
     const close = (after = null) => {
       if (state.dir < 0) return;
@@ -240,16 +257,17 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
     };
     addEventListener('keydown', onKey);
     q('.sky-back').addEventListener('click', () => close());
-    q('.moon-main').addEventListener('click', () => close(() => {
+    // After the paper has burned the view comes back down by itself, once there has been time to read and look.
+    if (burned && !still) setTimeout(() => close(), LIFT_MS + 9500);
+    q('.moon-main')?.addEventListener('click', () => close(() => {
+      if (ready) { rite.write(); return; }
       const have = candle();
-      if (have) { placeCandle(keep || kind, have); return; }
-      const table = read(), spots = table && edgeSpots(table.view, CANDLE_BOX), clear = table && (pickSpot(spots, CANDLE_BOX, table, (s) => uncovered(s, 0.4)) || pickSpot(spots, CANDLE_BOX, table));
-      placeCandle(kind, clear || spot);
+      if (have) candleApi()?.place(have.x, have.y, keep || kind);
+      else { const at = rite.candleSpot || spot; candleApi()?.place(at.x, at.y, kind); }
     }));
-    q('.moon-draw').addEventListener('click', () => close(() => { if (canDraw()) draw(); }));
-    q('.moon-away').addEventListener('click', () => {
-      away = moon.id; if (!asked) try { localStorage.setItem(KEY, away); } catch { /* put away until the page reloads */ }
-      moon = null; close(() => document.getElementById('btn-draw')?.focus({ preventScroll: true }));
+    q('.moon-draw')?.addEventListener('click', () => close(() => { if (canDraw()) draw(); }));
+    q('.moon-away')?.addEventListener('click', () => {
+      save({ away: true, done: true }); rite.clear(true); moon = null; close(() => document.getElementById('btn-draw')?.focus({ preventScroll: true }));
     });
 
     let focused = false;
@@ -288,4 +306,5 @@ export function initMoonRitual({ renderer, read, reducedMotion, candle, placeCan
     }
     state.raf = requestAnimationFrame(frame);
   }
+  return { get items() { return rite.items; }, move: rite.move, keep: rite.keep };
 }

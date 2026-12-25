@@ -6,7 +6,7 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=62';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=83';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=62';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=100';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=101';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
@@ -2332,7 +2332,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=14').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=15').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -4263,6 +4263,7 @@ async function initTarotCards() {
     const p = renderer.screenToTable(s.x, s.y, 0);
     return p ? Math.max(0, p.y - y) : 0;
   };
+  let moonRite = null;
   const room = {
     reducedMotion: () => reducedMotion,
     read() {
@@ -4275,6 +4276,7 @@ async function initTarotCards() {
       if (candle) items.push({ id: 'candle', x: candle.x, y: candle.y, box: { l: 0.7, r: 0.7, b: 0.7, t: 0.9 } });
       if (coins) items.push({ id: 'coins', x: coins.x, y: coins.y, box: { l: 1.25, r: 1.25, b: 1.3, t: 0.9 } });
       if (orrery) items.push({ id: 'orrery', x: orrery.x, y: orrery.y, box: { l: 1.7, r: 1.7, b: 0.75, t: Math.min(4, upright(orrery.x, orrery.y, 2.6)) } });
+      if (moonRite) items.push(...moonRite.items);
       const bd = sim.bounds;
       const card = { l: sim.cardW / 2, r: sim.cardW / 2, b: sim.cardH / 2, t: sim.cardH / 2 };
       const keepClear = allDecks().flatMap((d) => d.model.tableIds.map((c) => d.sim.bodies.get(c)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY, box: card })));
@@ -4282,6 +4284,7 @@ async function initTarotCards() {
       return { items, keepClear, surface: sim.tableSurface, view: { minX: -bd.halfW, maxX: bd.halfW, minY: bd.minY, maxY: bd.maxY } };
     },
     move(id, x, y) {
+      if (moonRite?.move(id, x, y)) return;
       if (id === 'candle') candleApi?.slideTo(x, y);
       else if (id === 'coins') coinsApi?.slideTo(x, y);
       else if (id === 'orrery') window.__MM_ORRERY__?.slideTo(x, y);
@@ -4294,14 +4297,12 @@ async function initTarotCards() {
         else syncProps();
       }
     },
-    done() { syncProps(); saveTools(); candleApi?.save(); coinsApi?.save(); },
+    done() { syncProps(); saveTools(); candleApi?.save(); coinsApi?.save(); moonRite?.keep(); },
   };
   const makeRoom = initMakeRoom(room);
   // New and full Moon days: a small Moon waits at the edge of the table (ritual/moon.js).
-  initMoonRitual({
-    renderer, read: room.read, reducedMotion: () => reducedMotion,
-    candle: () => candleApi?.state,
-    placeCandle: (kind, at) => { recordRecent(kind === 'Clarity' ? 'candle-clarity' : 'intention-candle', TABLE_TOOLS); tableCandle.then((c) => c.place(at.x, at.y, kind)); },
+  moonRite = initMoonRitual({
+    renderer, read: room.read, reducedMotion: () => reducedMotion, candleApi: () => candleApi, drawer: () => tableDrawer,
     canDraw: () => deckOnTable && !parked.size && !sim.isInHand && model.deckIds.length > 0 && model.tableIds.length < (sim.activeSpread?.slots.length ?? Infinity),
     draw: () => drawFromEvery(),
   });

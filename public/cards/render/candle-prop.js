@@ -1,8 +1,13 @@
 // The intention candle as a real object on the cloth, modelled on MMTC's petal-rolled tapers
 // in a black holder: turned surfaces, so it holds up from whatever angle the table is viewed.
 // 1 drawing unit is about 1mm of the real candle.
+import { heightOf } from '../../ritual/burn.js?v=1';
 const U = 0.0145;
 export const CANDLE = { r: 42 * U, h: 289 * U };
+const SHRINK = 158; // how much wax a ritual candle loses by the end, leaving a stub
+const dropOf = (c) => (1 - heightOf(c)) * SHRINK;
+/** Where the flame stands above the cloth right now. */
+export const flameZ = (c) => (c.lift || 0) + (298 - dropOf(c)) * U;
 // How brightly it burns, 0 to 1: it catches and dies down gradually, so this is not just lit or unlit.
 const glowOf = (c) => c.glow ?? (c.lit ? 1 : 0);
 const SEG = 56;
@@ -49,12 +54,19 @@ const BODY_VERT = `
   attribute vec2 aUv;
   uniform mat4 uViewProj;
   uniform vec3 uAt;
+  uniform float uDrop, uWide; // wax burnt away from the top, in table units; how far the melted wax has spread
   varying vec3 vN, vPos;
   varying vec2 vUv;
   varying float vH;
   void main() {
     vN = aNormal; vUv = aUv; vH = aPos.z;
-    vPos = uAt + aPos;
+    vec3 p = vec3(aPos.xy * uWide, aPos.z);
+    if (uDrop > 0.0) { // the tip keeps its shape and comes down; the petals below it stay where they were rolled
+      float base = 82.0 * 0.0145, cap = 255.0 * 0.0145;
+      p.z = p.z > cap ? p.z - uDrop : base + max(p.z - base, 0.0) * (cap - base - uDrop) / (cap - base);
+      vUv.y += (aPos.z - p.z) / (215.0 * 0.0145);
+    }
+    vPos = uAt + p;
     gl_Position = uViewProj * vec4(vPos, 1.0);
   }`;
 const BODY_FRAG = `
@@ -89,10 +101,12 @@ const BODY_FRAG = `
 
 const HOLDER = [[0,0],[41,0],[42,3],[41,6],[36,10],[27,15],[17,19],[11,23],[8,28],[6,33],[9,37],[11,41],[9,45],[5,49],[5,55],[9,59],[14,63],[16,70],[17,80],[18.5,88],[21,93],[21.5,95],[19.5,96],[17,93],[14,86],[13,80]];
 const WAX = [[12.6,82],[13.6,100],[13.8,180],[13.4,255],[13,268],[12,280],[10.6,289],[9.6,294],[8.6,295],[7.4,292],[5,289.5],[0,289]];
+// Melted wax gathered in the cup of the holder.
+const POOL = [[0,93],[13,98],[19,98.5],[23,97],[25,93.5],[24,90],[21,88]];
 const WICK = [[1.3,289],[1,297],[1.2,302],[0,303]];
 
 // A surface of revolution: position, normal, texture coordinate for each corner of each triangle.
-function lathe(profile, v0, v1, lumpy) {
+export function lathe(profile, v0, v1, lumpy) {
   const pts = [];
   profile.forEach((b, i) => {
     if (i) { const a = profile[i - 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 9));
@@ -180,7 +194,7 @@ export function createCandleProp(renderer) {
   gl.linkProgram(bodyProg);
   const at = {};
   for (const n of ['aPos', 'aNormal', 'aUv']) at[n] = gl.getAttribLocation(bodyProg, n);
-  for (const n of ['uViewProj', 'uAt', 'uTex', 'uEye', 'uMetal', 'uLit', 'uFlicker', 'uTop']) at[n] = gl.getUniformLocation(bodyProg, n);
+  for (const n of ['uViewProj', 'uAt', 'uTex', 'uEye', 'uMetal', 'uLit', 'uFlicker', 'uTop', 'uDrop', 'uWide']) at[n] = gl.getUniformLocation(bodyProg, n);
   const mesh = (data) => {
     const vbo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
@@ -189,6 +203,7 @@ export function createCandleProp(renderer) {
   };
   const holder = mesh(lathe(HOLDER, 0, 96, false));
   const wax = mesh(lathe(WAX, 82, 297, true));
+  const pool = mesh(lathe(POOL, -250, 160, true));
   const wick = mesh(lathe(WICK, 289, 303, false));
   const textures = {};
   const waxTexture = (name) => (textures[name] ||= renderer._createTextureFromCanvas(waxCanvas(WAXES[name])));
@@ -229,9 +244,15 @@ export function createCandleProp(renderer) {
       gl.uniform1f(at.uFlicker, renderer.candleFlicker[0]);
       gl.uniform1f(at.uTop, 295 * U);
       gl.uniform1i(at.uTex, 0);
+      const drop = dropOf(c) * U, melted = drop / (SHRINK * U);
+      gl.uniform1f(at.uDrop, 0); gl.uniform1f(at.uWide, 1);
       gl.uniform1f(at.uMetal, 1); drawMesh(holder);
       gl.uniform1f(at.uMetal, 0);
-      gl.bindTexture(gl.TEXTURE_2D, waxTexture(c.kind === 'Clarity' ? 'cornflower' : 'rose')); drawMesh(wax);
+      gl.bindTexture(gl.TEXTURE_2D, waxTexture(c.kind === 'Clarity' ? 'cornflower' : 'rose')); {
+        if (melted > 0.02) { gl.uniform1f(at.uWide, 0.72 + 0.34 * Math.sqrt(melted)); drawMesh(pool); gl.uniform1f(at.uWide, 1); }
+        gl.uniform1f(at.uDrop, drop); drawMesh(wax);
+      }
+      gl.uniform3f(at.uAt, c.x, c.y, (c.lift || 0) - drop); gl.uniform1f(at.uDrop, 0); // the wick comes down whole
       gl.bindTexture(gl.TEXTURE_2D, dark); drawMesh(wick);
       gl.useProgram(renderer.cardProg);
     },
@@ -246,7 +267,7 @@ export function createCandleProp(renderer) {
       const up = [-fx * fz, -fy * fz, 1 - fz * fz];
       const un = Math.hypot(...up); up.forEach((v, i) => { up[i] = v / un; });
       const breathe = 1 + Math.sin(time * 9) * 0.04 + Math.sin(time * 4.3) * 0.03;
-      const z = (c.lift || 0) + 298 * U;
+      const z = flameZ(c);
       const quad = flat(c, time);
       const reach = (0.55 + 0.45 * glow) * breathe;
       const rise = -0.04 + 0.34 * size; // the foot of the flame stays on the wick as it grows
