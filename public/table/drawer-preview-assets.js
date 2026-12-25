@@ -322,7 +322,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/livre-du-destin/back-v1.webp": "/table/previews/livre-du-destin/back-v1.b58ba72844df05cd.webp",
   "/cards/decks/mantegna-tarocchi/back.webp": "/table/previews/mantegna-tarocchi/back.7dccab44917c85ae.webp",
   "/cards/decks/marseille-dodal/back.webp": "/table/previews/marseille-dodal/back.87d6cb3906cb29e2.webp",
-  "/cards/decks/merian-insects/back-v1.webp": "/table/previews/merian-insects/back-v1.670bb1da6aefd6ef.webp",
+  "/cards/decks/merian-insects/back-v1.webp": "/table/previews/merian-insects/back-v1.8aa6ab65f280f9da.webp",
   "/cards/decks/minchiate-baragioli/back.webp": "/table/previews/minchiate-baragioli/back.42b89f51273a2781.webp",
   "/cards/decks/minchiate/back-v1.webp": "/table/previews/minchiate/back-v1.25f1c2e0438041a5.webp",
   "/cards/decks/mucha-panels/back-v1.webp": "/table/previews/mucha-panels/back-v1.f0d2bbd4aaec80c2.webp",
