@@ -227,12 +227,14 @@ export function runDeckEngineTests() {
     }
   });
 
-  test('buildCardReadingRequest maps free-table cards left to right in thirds with proximity and reversed notes', () => {
+  test('buildCardReadingRequest gives a lens its positions by draw order, with proximity and reversed notes', () => {
     const deck = createPlaceholderTarotDeck();
     const fool = deck.cards.find((c) => c.id === 'major-00-fool');
     const tower = deck.cards.find((c) => c.id === 'major-16-tower');
     const star = deck.cards.find((c) => c.id === 'major-17-star');
 
+    // Drawn Star, Fool, Tower, then laid out in a different order
+    star.drawnAt = 1; fool.drawnAt = 2; tower.drawnAt = 3;
     const res = buildCardReadingRequest({
       entries: [
         { card: star, x: 4.5, y: 0, faceUp: true, reversed: false, slotIndex: -1, slotLabel: null },
@@ -249,9 +251,7 @@ export function runDeckEngineTests() {
     assert(res.payload.deck === 'rws', `Expected deck=rws, got ${res.payload.deck}`);
     assert(res.payload.q === 'What is shifting?', 'Question mismatch');
     assert(res.payload.frame.join('|') === 'Past|Present|Future', 'Lens frame mismatch');
-    assert(res.payload.sections.length === 2, `Expected 2 populated thirds, got ${res.payload.sections.length}`);
-    assert(res.payload.sections[0].id === 'c0' && res.payload.sections[0].plain.includes('The Tower (reversed)'), 'Left third should contain Fool and Tower (reversed)');
-    assert(res.payload.sections[1].id === 'c2' && res.payload.sections[1].plain === 'The Star', 'Right third should contain The Star');
+    assert(res.payload.sections.map((x) => x.plain).join('|') === 'The Star|The Fool|The Tower (reversed)', `Expected draw order, got ${res.payload.sections.map((x) => x.plain).join('|')}`);
     assert(res.payload.castText.includes('near The Tower'), 'Expected proximity note for Fool near Tower');
     assert(res.payload.castText.includes('apart'), 'Expected apart note for distant Star card');
   });

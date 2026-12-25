@@ -21,6 +21,11 @@ export const CARD_ZONES = Object.freeze({
   ON_TABLE: 'on-table',
 });
 
+// When each card came out of its deck. Unlike tableOrder, which follows whichever card was touched last, this
+// stays put while a card is moved or turned, and it can be compared across decks and after a reload.
+let lastDraw = 0;
+const nextDraw = () => (lastDraw = Math.max(lastDraw + 1, Date.now()));
+
 export function defaultRandom() {
   if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
     const buf = new Uint32Array(1);
@@ -95,7 +100,7 @@ export class DeckModel {
       turned: deck.filter((id) => this.cardsById.get(id).reversed),
       table: this.tableIds.map((id) => {
         const c = this.cardsById.get(id);
-        return [id, c.faceUp ? 1 : 0, c.reversed ? 1 : 0, c.tableRotation, c.tableOrder, c.jumperOrigin ? 1 : 0];
+        return [id, c.faceUp ? 1 : 0, c.reversed ? 1 : 0, c.tableRotation, c.tableOrder, c.jumperOrigin ? 1 : 0, c.drawnAt || 0];
       }),
     };
   }
@@ -107,10 +112,10 @@ export class DeckModel {
     if (ids.length !== this.cardsById.size || new Set(ids).size !== ids.length || !ids.every((id) => this.cardsById.has(id))) return false;
     const turned = new Set(snap.turned || []);
     for (const id of snap.deck) {
-      Object.assign(this.cardsById.get(id), { zone: CARD_ZONES.IN_DECK, faceUp: false, reversed: turned.has(id), tableRotation: 0, tableOrder: 0, jumperOrigin: false });
+      Object.assign(this.cardsById.get(id), { zone: CARD_ZONES.IN_DECK, faceUp: false, reversed: turned.has(id), tableRotation: 0, tableOrder: 0, drawnAt: 0, jumperOrigin: false });
     }
-    for (const [id, faceUp, reversed, rotation, order, jumper] of snap.table) {
-      Object.assign(this.cardsById.get(id), { zone: CARD_ZONES.ON_TABLE, faceUp: !!faceUp, reversed: !!reversed, tableRotation: Number(rotation) || 0, tableOrder: Number(order) || 0, jumperOrigin: !!jumper });
+    for (const [id, faceUp, reversed, rotation, order, jumper, drawn] of snap.table) {
+      Object.assign(this.cardsById.get(id), { zone: CARD_ZONES.ON_TABLE, faceUp: !!faceUp, reversed: !!reversed, tableRotation: Number(rotation) || 0, tableOrder: Number(order) || 0, drawnAt: Number(drawn) || nextDraw(), jumperOrigin: !!jumper });
     }
     this.deckIds = [...snap.deck];
     this.tableIds = snap.table.map((t) => t[0]);
@@ -307,6 +312,7 @@ export class DeckModel {
     if (typeof faceUp === 'boolean') card.faceUp = faceUp;
     card.tableRotation = tableRotation;
     card.tableOrder = ++this.tableZCounter;
+    card.drawnAt ||= nextDraw();
     this.tableIds.push(cardId);
     this.selectedCardId = cardId;
 
@@ -475,6 +481,7 @@ export class DeckModel {
     card.tableOrder = ++this.tableZCounter;
     card.tableRotation = card.reversed ? Math.PI : 0;
     card.jumperOrigin = false;
+    card.drawnAt ||= nextDraw();
     this.tableIds.push(cardId);
     this.selectedCardId = cardId;
 
@@ -506,7 +513,8 @@ export class DeckModel {
     } else {
       card.zone = CARD_ZONES.ON_TABLE;
       card.tableOrder = ++this.tableZCounter;
-      this.tableIds.push(cardId);
+      card.drawnAt ||= nextDraw();
+    this.tableIds.push(cardId);
       this.selectedCardId = cardId;
     }
 
@@ -579,6 +587,7 @@ export class DeckModel {
       card.tableRotation = tableRotation;
     }
     card.tableOrder = ++this.tableZCounter;
+    card.drawnAt ||= nextDraw();
     this.tableIds.push(cardId);
     this.selectedCardId = cardId;
 
@@ -609,6 +618,7 @@ export class DeckModel {
 
     card.faceUp = false;
     card.jumperOrigin = false;
+    card.drawnAt = 0;
     if (this.isFanned) {
       card.zone = CARD_ZONES.FANNED;
       this.fannedIds.push(cardId);
@@ -693,6 +703,7 @@ export class DeckModel {
       card.reversed = false;
       card.tableRotation = 0;
       card.tableOrder = 0;
+      card.drawnAt = 0;
       card.jumperOrigin = false;
     }
 

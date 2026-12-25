@@ -37,7 +37,7 @@ const general=buildCardReadingRequest({entries});
 assert(general.payload.sections.length===1&&general.payload.sections[0].plain==='The Fool (reversed), The Star','one section, revealed only');
 assert(general.payload.castText.includes('near The Star')&&!general.payload.castText.includes('third'),'proximity without columns');
 const columns=buildCardReadingRequest({entries,frameIndex:0});
-assert(columns.payload.frame.join('|')==='Past|Present|Future'&&columns.payload.castText.includes('third'),'three-column option still works');
+assert(columns.payload.frame.join('|')==='Past|Present|Future'&&columns.payload.sections.map(s=>s.title).join()==='Past,Present','lens positions follow draw order');
 const spread=buildCardReadingRequest({entries:[{...entries[0],slotLabel:'Focus',slotIndex:0}],spread:{id:'single',name:'Single Pull',slots:[{label:'Focus'}]},frameIndex:GENERAL_READING_FRAME});
 assert(spread.title==='Single Pull'&&spread.payload.sections[0].title==='Focus','traditional spread overrides General');
 console.log('PASS: persistent Read, empty hint, single-card eligibility, reading quota, General and traditional lenses');

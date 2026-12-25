@@ -3,9 +3,9 @@ import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
-import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=61';
+import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=62';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=83';
-import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=61';
+import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=62';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=98';
 import { DeckGestureController } from './input/gesture-controller.js?v=92';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
@@ -16,7 +16,7 @@ import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=44';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=44';
 import { TABLE_TOOLS } from '../table/tools.js?v=197';
-import { addChart, initChartRow } from '../sky/chart-reading.js?v=1';
+import { addChart, initChartRow } from '../sky/chart-reading.js?v=2';
 import { initMakeRoom } from '../table/make-room.js?v=1';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=197';
@@ -864,7 +864,7 @@ async function initTarotCards() {
       if (showOneTimeTip('thirdCard', 'Ready? Read your cards.', 4200)) return;
     }
     if (tableCount >= 2) {
-      showOneTimeTip('secondCard', 'Drag cards to arrange them, left to right.', 4200);
+      showOneTimeTip('secondCard', 'Drag cards to arrange them however you like.', 4200);
     }
   }
 

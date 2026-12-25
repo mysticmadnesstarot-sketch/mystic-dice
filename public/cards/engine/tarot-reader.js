@@ -502,7 +502,6 @@ export const READING_FRAMES = [
 ];
 export const GENERAL_READING_FRAME = 3;
 
-const THIRD_NAMES = ['left third', 'middle third', 'right third'];
 const NEAR_CARD_DIST = 2.55;
 const APART_CARD_DIST = 3.6;
 
@@ -592,7 +591,7 @@ export function buildCardReadingRequest({
     });
   } else if (frameIndex === GENERAL_READING_FRAME || !READING_FRAMES[frameIndex]) {
     frame = [...READING_FRAMES[GENERAL_READING_FRAME]];
-    const ordered = [...revealed].sort((a, b) => (a.x || 0) - (b.x || 0) || (b.y || 0) - (a.y || 0));
+    const ordered = revealed.map((e, i) => [e, e.card.drawnAt || i]).sort((a, b) => a[1] - b[1]).map(([e]) => e);
     sections = ordered.length ? [{
       id: 'c0',
       title: 'General',
@@ -606,27 +605,14 @@ export function buildCardReadingRequest({
     });
   } else {
     frame = [...READING_FRAMES[frameIndex]];
-    const ordered = [...revealed].sort((a, b) => {
-      const dx = (a.x || 0) - (b.x || 0);
-      if (Math.abs(dx) > 0.01) return dx;
-      return (b.y || 0) - (a.y || 0);
-    });
-
-    const xs = ordered.map((e) => (Number.isFinite(e.x) ? e.x : 0));
-    const minX = xs.length ? Math.min(...xs) : 0;
-    const maxX = xs.length ? Math.max(...xs) : 0;
-    const span = maxX - minX;
-
+    // Cards aren't dice: a card's place in the lens comes from when it was drawn, not from where it was put down.
+    const ordered = revealed.map((e, i) => [e, e.card.drawnAt || i])
+      .sort((a, b) => a[1] - b[1]).map(([e]) => e);
+    const n = ordered.length;
     const cols = [[], [], []];
-    for (const e of ordered) {
-      const x = Number.isFinite(e.x) ? e.x : 0;
-      let col;
-      if (ordered.length > 1 && span >= 2.2) {
-        const t = (x - minX) / span;
-        col = t < 1 / 3 ? 0 : t <= 2 / 3 ? 1 : 2;
-      } else {
-        col = x < -1.35 ? 0 : x > 1.35 ? 2 : 1;
-      }
+    for (const [i, e] of ordered.entries()) {
+      // One card speaks to the middle of the lens; more than three share the positions evenly, in order.
+      const col = n === 1 ? 1 : n <= 3 ? i : Math.floor(i * 3 / n);
       cols[col].push(e);
 
       const prox = proximity.get(e) || { nearNames: [], apart: false };
@@ -636,7 +622,7 @@ export function buildCardReadingRequest({
           ? ', apart'
           : '';
       const jump = e.jumperOrigin ? ', jumper' : '';
-      lines.push(`- ${formatCardLineName(e)} — ${THIRD_NAMES[col]} (${frame[col]})${proxNote}${jump}`);
+      lines.push(`${i + 1}. ${formatCardLineName(e)} — ${frame[col]}${proxNote}${jump}`);
     }
 
     sections = cols
@@ -655,8 +641,8 @@ export function buildCardReadingRequest({
   const header = isSpread
     ? `Cards drawn (${spread.name} spread):`
     : frame.length === 1
-      ? 'Cards on the table (general reading; no assigned columns or positions):'
-      : 'Cards on the table (left to right):';
+      ? 'Cards on the table in the order they were drawn (general reading; no assigned positions):'
+      : 'Cards in the order they were drawn, with the position each one speaks to:';
   const mixed = revealed.some((e) => e.deckName)
     ? 'These cards come from more than one deck; each is tagged with its deck in [brackets]. This replaces the single-deck note above: read each card in its own deck\'s tradition, name the deck when it matters, and weave them into one message.\n'
     : '';
