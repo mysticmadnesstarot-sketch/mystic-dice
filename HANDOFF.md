@@ -52,3 +52,4 @@
 - 2026-12-24 evening (Claude): added geomancy, ogham and Elder Futhark (48 decks), all MMTC-drawn (tools/decks/build_sign_sets.py, build_runes.py); claude/runes-draft is superseded. Meanings written from general knowledge, not source-checked. deck-fetch-4.html (dev only) gathers historical fortune-telling decks; check rights per scan before building any.
 
 - 2026-12-24: added The Parlor Sibyl (47), Grand Jeu Lenormand (53), Etteilla (76), Minchiate (97) on test; 54 decks. Meanings unchecked against sources. Missing cards noted in docs/DECK-STATUS.md / deck history.
+- deck-fetch-5.html (hanafuda full-size sheets) added; remove it too before any main push.
