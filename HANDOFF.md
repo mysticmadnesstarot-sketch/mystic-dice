@@ -4,6 +4,10 @@
 - 12-24 ~02:40 (Claude): on dev, intention candle (public/ritual/, Objects tab, kind 'ritual') and Beta tag. Not phone-tested.
 - 12-24 09:10 (Claude), Matthew approved the look: candle is now a petal-rolled taper in a black holder (rose; Clarity = cornflower, pairing unconfirmed), put away by dragging to the drawer like a deck. Fixed tap/match target offset. Dev only, not phone-tested.
 - 12-24 09:30 (Claude), Matthew asked: candle sheet matches the meaning sheet, shop listing under it, Balance removed. Sky v0 (public/sky/): armillary peeks top-left, tap tilts up to today's planets; uses /astronomy-engine.js. Unreviewed by him; NOT for main without his ok. Next: reuse library chart explorer for birth details (needs privacy page).
+## 2026-12-25 15:45 (Claude): payments started, mats waiting
+- Stripe: Matthew made a "Divinary" account under hello@mysticmadnesstarot.com. Chose online payments + subscriptions, Managed Payments, Dashboard setup; stopped at "Go to sandbox". Business not verified, no products, no keys anywhere, no checkout code. Next: open the sandbox; he adds the secret key in Cloudflare himself (never in chat or repo). Still needed: publish Google sign-in, verify emailed codes, terms/refunds, prices and batches. Confirm Managed Payments eligibility before relying on it.
+- Altar mats: he rejected the four live ones. Six new drafts shown (sage garden, thorn border, pomegranate, owl watch, gold thread, moon tree; tools/mats/drafts, paths point at /tmp). Awaiting his picks; not in the app. They lie square, the renderer turns mats as diamonds.
+
 ## Dec 24, 2026, late evening (Claude) — released to main late Dec 24 on Matthew’s “push all to prod”
 - Candle card: no Release/Clarity picker (the drawer item decides). Folded card: intention, time, end sound (Bell, Singing bowl, Chimes, Silent), and a full-width matchbook strip you swipe. Pull up for the ritual steps, taken from the printed candle cards. The strip keeps your scratches (`mm_match_scrapes_v1`).
 - Drawer, Objects: dice boxes first, altar mats last, folded as cloth (`folded()` in tools/mats/make_mats.py). Print files for the mats: tools/mats/print_mats.py.
