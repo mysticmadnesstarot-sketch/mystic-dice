@@ -110,8 +110,8 @@ export class TableMats {
     return this._texture('altar:' + id, (load) => { const img = new Image(); img.onload = () => load(img);
       // A dropped request would leave the table bare until a reload; ask again a few times.
       let tries = 0;
-      img.onerror = () => { if (tries++ < 3) setTimeout(() => { img.src = `/table/mats/${id}.webp?v=2&retry=${tries}`; }, 1500 * tries); };
-      img.src = `/table/mats/${id}.webp?v=2`;
+      img.onerror = () => { if (tries++ < 3) setTimeout(() => { img.src = `/table/mats/${id}.webp?v=3&retry=${tries}`; }, 1500 * tries); };
+      img.src = `/table/mats/${id}.webp?v=3`;
     });
   }
 
