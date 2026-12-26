@@ -10,7 +10,7 @@ const BUNCHES = {
   'Wild Things': ['haeckel-forms', 'audubon-birds', 'merian-insects', 'koson-animals', 'fearsome-creatures', 'aesop-fables'],
   'Orchard and Garden': ['temple-flora', 'grandville-flowers', 'redoute-roses', 'mucha-panels'],
   'Sky and Alchemy': ['hevelius-sky', 'cellarius-harmonia', 'urania-mirror', 'leiden-aratea', 'splendor-solis', 'lambspring', 'atalanta-fugiens'],
-  'Magick and Legend': ['dulac-tales', 'rackham-tales', 'bauer-folklore', 'night-parade', 'yoshitoshi-ghosts', 'infernal-dictionary', 'seals-and-spirits', 'hilma-af-klint', 'svyatki-oracle', 'harry-clarke', 'simeon-solomon', 'posada-street', 'aldrovandi-monsters', 'lilac-fairy', 'bloch-fishes', 'redoute-lilies', 'wonder-clock', 'dance-of-death', 'spirit-photographs', 'thought-forms', 'halloween-cards', 'sascha-schneider'],
+  'Magick and Legend': ['dulac-tales', 'rackham-tales', 'bauer-folklore', 'night-parade', 'yoshitoshi-ghosts', 'infernal-dictionary', 'seals-and-spirits', 'blake-dante', 'hilma-af-klint', 'svyatki-oracle', 'harry-clarke', 'simeon-solomon', 'posada-street', 'aldrovandi-monsters', 'lilac-fairy', 'bloch-fishes', 'redoute-lilies', 'wonder-clock', 'dance-of-death', 'spirit-photographs', 'thought-forms', 'halloween-cards', 'sascha-schneider'],
   'Sacred Stories': ['blake-job', 'dore-bible', 'dore-comedy', 'bamberg-apocalypse', 'tres-riches-heures', 'book-of-wonders', 'prophets-sibyls'],
   'World Traditions': ['borbonicus', 'aztec-daysigns', 'tsakli', 'ravi-varma', 'iching', 'geomancy', 'ogham', 'hiroshige-provinces', 'hokusai-fuji', 'yoshitoshi-moon'],
 };

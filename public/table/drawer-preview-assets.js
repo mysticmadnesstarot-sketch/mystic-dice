@@ -269,6 +269,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/bamberg-apocalypse/back-v1.webp": "/table/previews/bamberg-apocalypse/back-v1.7751686d9a3c50ae.webp",
   "/cards/decks/bauer-folklore/back-vector-emblem17.webp": "/table/previews/bauer-folklore/back-vector-emblem17.43d18bdfd832311b.webp",
   "/cards/decks/besancon-renault/back-v9.webp": "/table/previews/besancon-renault/back-v9.438dbf214abd7772.webp",
+  "/cards/decks/blake-dante/back-v2.webp": "/table/previews/blake-dante/back-v2.7a400eeda5e6ec4d.webp",
   "/cards/decks/blake-job/back-v1.webp": "/table/previews/blake-job/back-v1.f76e925a91b6b9ef.webp",
   "/cards/decks/book-of-wonders/back-v1.webp": "/table/previews/book-of-wonders/back-v1.5210280f365646ca.webp",
   "/cards/decks/borbonicus/back-v1.webp": "/table/previews/borbonicus/back-v1.812a3286ff83f75a.webp",

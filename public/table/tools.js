@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=203';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=204';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -900,6 +900,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 72, height: 99, depth: 15 },
     thumbUrl: '/cards/decks/merian-insects/back-v1.webp',
     edgeColor: '#5a4a2a',
+    shopId: null,
+  },
+  {
+    id: 'blake-dante',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Blake’s Dante',
+    shortLabel: 'Blake 1827',
+    subtitle: 'Oracle · 1824–1827',
+    dimensionsMm: { width: 72, height: 101, depth: 15 },
+    thumbUrl: '/cards/decks/blake-dante/back-v2.webp',
+    edgeColor: '#1b2238',
     shopId: null,
   },
   {

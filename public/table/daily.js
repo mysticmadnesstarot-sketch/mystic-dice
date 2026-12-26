@@ -112,6 +112,7 @@ export const BLURBS = {
   'harry-clarke': "Harry Clarke's pictures for Poe, fairy tales and poems.",
   'svyatki-oracle': 'Candles, mirrors, wax and cards from winter divination nights.',
   'hilma-af-klint': "Hilma af Klint's spirals, spheres and trees.",
+  'blake-dante': 'Blake’s watercolors for Dante, from the dark wood down and back up toward the light.',
   'infernal-dictionary': 'Which small devil is at your elbow today, and what does it want?',
   'dance-of-death': 'You have today. What is it for?',
   'night-parade': 'Something has stepped out of the parade to walk with you today.',

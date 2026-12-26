@@ -1,0 +1,752 @@
+{
+ "schemaVersion": 1,
+ "id": "blake-dante",
+ "name": "Blake’s Dante",
+ "subtitle": "William Blake · 1824 to 1827 · 30 cards",
+ "creator": "William Blake",
+ "description": "A journey oracle from Blake’s watercolors for the Divine Comedy.",
+ "cardCount": 30,
+ "dimensionsMm": {
+  "width": 72,
+  "height": 101,
+  "thickness": 0.5
+ },
+ "edgeColor": "#1b2238",
+ "artworkLicense": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+ "credit": "William Blake, illustrations to Dante’s Divine Comedy, 1824-1827. Public domain, via Wikimedia Commons.",
+ "back": {
+  "image": "back-v2.webp",
+  "rights": "MMTC arrangement of a detail from William Blake, The Circle of the Lustful, public domain."
+ },
+ "about": {
+  "byline": "William Blake · 1824 to 1827",
+  "history": [
+   "In the last years of his life the English poet and painter William Blake was asked by his friend John Linnell to illustrate Dante’s Divine Comedy. He made about a hundred watercolors and was still working on them when he died in 1827.",
+   "Dante’s poem follows a man from being lost in a wood down through Hell, up the mountain of Purgatory and into the light. When used for divination, each picture marks a place on that road, and the question is which way you are walking. The readings are our own."
+  ]
+ },
+ "cards": [
+  {
+   "id": "bd-01",
+   "name": "Three Beasts",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "Setting Out",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/bd-01.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Dante opens his poem halfway through life, lost in a dark wood with a leopard, a lion and a she-wolf in the way. Virgil, the Roman poet he admired most, appears and says there is another road, the long one.",
+    "keywordsUp": [
+     "help arrives",
+     "honest start"
+    ],
+    "keywordsRev": [
+     "same old blocks"
+    ],
+    "upright": "Accept a guide and take the longer way.",
+    "reversed": "Name which of your three beasts keeps turning you back."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-02",
+   "name": "Into the Forest",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "Setting Out",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/bd-02.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "The two poets set out among the trees. Dante wrote in Tuscan, the everyday speech of his city, when serious learning was mostly written in Latin. That choice helped shape the Italian spoken today.",
+    "keywordsUp": [
+     "setting out",
+     "plain speech"
+    ],
+    "keywordsRev": [
+     "second thoughts"
+    ],
+    "upright": "Begin, using your own words.",
+    "reversed": "You may be waiting to sound more learned than you need to."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-03",
+   "name": "The Summons",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "Setting Out",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/bd-03.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Virgil explains why he came: Beatrice, whom Dante loved and lost, left her place in heaven to ask him. The whole journey begins because someone who cares asked someone who could help.",
+    "keywordsUp": [
+     "being looked after"
+    ],
+    "keywordsRev": [
+     "help refused"
+    ],
+    "upright": "Someone is speaking up for you. Let them.",
+    "reversed": "Ask who has been trying to reach you."
+   }
+  },
+  {
+   "id": "bd-04",
+   "name": "The Gate",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "Setting Out",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/bd-04.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "The words over the gate of Hell end by telling all who enter to give up hope. Blake paints the doorway with layer on layer of what waits inside. Dante reads it, is afraid, and walks through with his guide.",
+    "keywordsUp": [
+     "threshold",
+     "nerve"
+    ],
+    "keywordsRev": [
+     "fear of entering"
+    ],
+    "upright": "Read the warning, then decide with open eyes.",
+    "reversed": "Fear is making the doorway look larger than the walk."
+   }
+  },
+  {
+   "id": "bd-05",
+   "name": "The Vestibule",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "Setting Out",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/bd-05.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Outside Hell proper wait those who never took a side, running after a blank banner. Dante gives them no names. Beyond them a crowd gathers at the river for the ferry.",
+    "keywordsUp": [
+     "choose a side"
+    ],
+    "keywordsRev": [
+     "drifting"
+    ],
+    "upright": "Take a position, even a small one.",
+    "reversed": "Staying neutral has started to cost you."
+   }
+  },
+  {
+   "id": "bd-06",
+   "name": "The Old Poets",
+   "arcana": "oracle",
+   "suit": "road",
+   "suitName": "Setting Out",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/bd-06.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "In Limbo Dante meets Homer, Horace, Ovid and Lucan, and they welcome him as one of their company. It is a generous and slightly cheeky moment for a living writer to give himself.",
+    "keywordsUp": [
+     "belonging",
+     "lineage"
+    ],
+    "keywordsRev": [
+     "self doubt"
+    ],
+    "upright": "Claim your place among the people you learned from.",
+    "reversed": "Notice where you are standing outside your own work."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-07",
+   "name": "The Whirlwind",
+   "arcana": "oracle",
+   "suit": "upper",
+   "suitName": "The Upper Circles",
+   "rank": 1,
+   "shortLabel": "7",
+   "image": "cards/bd-07.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Lovers swept about by an endless wind. Francesca tells how she and Paolo fell in love while reading the story of Lancelot together. Dante is so moved that he faints.",
+    "keywordsUp": [
+     "passion",
+     "shared story"
+    ],
+    "keywordsRev": [
+     "swept away"
+    ],
+    "upright": "Feel it fully and keep your feet.",
+    "reversed": "A feeling is steering more than you are."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-08",
+   "name": "Cerberus",
+   "arcana": "oracle",
+   "suit": "upper",
+   "suitName": "The Upper Circles",
+   "rank": 2,
+   "shortLabel": "8",
+   "image": "cards/bd-08.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "The three-headed dog of Greek myth guards the gluttons in cold, filthy rain. Virgil throws handfuls of earth into the mouths to quiet them, an old trick with a new ingredient.",
+    "keywordsUp": [
+     "appetite",
+     "a guard"
+    ],
+    "keywordsRev": [
+     "never enough"
+    ],
+    "upright": "Give the noisy need something simple and move on.",
+    "reversed": "Feeding it is making it louder."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-09",
+   "name": "Plutus",
+   "arcana": "oracle",
+   "suit": "upper",
+   "suitName": "The Upper Circles",
+   "rank": 3,
+   "shortLabel": "9",
+   "image": "cards/bd-09.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "The god of wealth shouts nonsense words at the travelers. Virgil answers once, and Dante says the creature drops like sails when the mast breaks.",
+    "keywordsUp": [
+     "money talk",
+     "calm answer"
+    ],
+    "keywordsRev": [
+     "bluster"
+    ],
+    "upright": "Meet the noise with one clear sentence.",
+    "reversed": "Something about money sounds bigger than it is."
+   }
+  },
+  {
+   "id": "bd-10",
+   "name": "The Wrathful",
+   "arcana": "oracle",
+   "suit": "upper",
+   "suitName": "The Upper Circles",
+   "rank": 4,
+   "shortLabel": "10",
+   "image": "cards/bd-10.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "In the marsh of the Styx the angry strike one another with hands, heads and teeth, while the sullen gurgle underneath. Dante puts loud anger and silent sulking in the same water.",
+    "keywordsUp": [
+     "anger named"
+    ],
+    "keywordsRev": [
+     "stewing"
+    ],
+    "upright": "Say what you are angry about.",
+    "reversed": "Silence is its own way of fighting."
+   }
+  },
+  {
+   "id": "bd-11",
+   "name": "The Crossing",
+   "arcana": "oracle",
+   "suit": "upper",
+   "suitName": "The Upper Circles",
+   "rank": 5,
+   "shortLabel": "11",
+   "image": "cards/bd-11.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "On the ferry a soaked man rises to grab the boat. It is Filippo Argenti, a Florentine Dante knew and disliked. Virgil pushes him off, and Dante is pleased, which readers still argue about.",
+    "keywordsUp": [
+     "boundaries",
+     "old grudge"
+    ],
+    "keywordsRev": [
+     "petty win"
+    ],
+    "upright": "Keep the boat steady and do not let them climb in.",
+    "reversed": "Check whether you are enjoying this too much."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-12",
+   "name": "The Burning Tombs",
+   "arcana": "oracle",
+   "suit": "upper",
+   "suitName": "The Upper Circles",
+   "rank": 6,
+   "shortLabel": "12",
+   "image": "cards/bd-12.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Farinata, leader of a rival Florentine party, stands up in his tomb to ask about Dante's family before anything else. Even here the old feud comes first. He can see the future but not the present.",
+    "keywordsUp": [
+     "old loyalties"
+    ],
+    "keywordsRev": [
+     "stuck in the feud"
+    ],
+    "upright": "Listen to the other side's account.",
+    "reversed": "An argument from long ago is still setting your plans."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-13",
+   "name": "The Minotaur",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 1,
+   "shortLabel": "13",
+   "image": "cards/bd-13.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "The bull of Crete guards a slope of broken rock. Virgil taunts it with the memory of Theseus, and while it thrashes in rage the two slip past.",
+    "keywordsUp": [
+     "clever passage"
+    ],
+    "keywordsRev": [
+     "blind rage"
+    ],
+    "upright": "Go round the temper instead of through it.",
+    "reversed": "Someone is baiting you. Do not charge."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-14",
+   "name": "Capaneus",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 2,
+   "shortLabel": "14",
+   "image": "cards/bd-14.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "A king who defied Zeus lies on burning sand, still boasting that nothing can move him. Virgil tells him his own rage is the worst of his punishment.",
+    "keywordsUp": [
+     "defiance seen clearly"
+    ],
+    "keywordsRev": [
+     "pride"
+    ],
+    "upright": "Ask what the fight is costing you.",
+    "reversed": "You may be winning an argument nobody else is having."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-15",
+   "name": "Geryon",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 3,
+   "shortLabel": "15",
+   "image": "cards/bd-15.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "A beast with an honest man's face and a serpent's body stands for fraud. Dante and Virgil ride on its back down to the next circle, slowly, in wide turns.",
+    "keywordsUp": [
+     "read the whole thing"
+    ],
+    "keywordsRev": [
+     "sweet face"
+    ],
+    "upright": "Use what you must, with eyes open.",
+    "reversed": "Look past the pleasant face before you agree."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-16",
+   "name": "The Pope Upside Down",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/bd-16.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Popes who sold church offices are planted head first in holes with their feet on fire. Dante put a pope of his own lifetime on the waiting list, which was a bold thing to write.",
+    "keywordsUp": [
+     "speaking up",
+     "integrity"
+    ],
+    "keywordsRev": [
+     "for sale"
+    ],
+    "upright": "Say plainly what should not be bought.",
+    "reversed": "Something is being traded that ought not to be."
+   }
+  },
+  {
+   "id": "bd-17",
+   "name": "The Flame of Ulysses",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 5,
+   "shortLabel": "17",
+   "image": "cards/bd-17.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Ulysses speaks from inside a tongue of fire and tells of sailing past the known world with an old crew, urging them to follow knowledge. The voyage ends in a wreck.",
+    "keywordsUp": [
+     "curiosity",
+     "persuasion"
+    ],
+    "keywordsRev": [
+     "reckless quest"
+    ],
+    "upright": "Go looking, and count who comes with you.",
+    "reversed": "A fine speech is covering a risky plan."
+   }
+  },
+  {
+   "id": "bd-18",
+   "name": "The Serpent",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 6,
+   "shortLabel": "18",
+   "image": "cards/bd-18.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Among the thieves a snake strikes a man and the two begin to trade shapes. Dante claims outright that the old poet Ovid never wrote a change like it.",
+    "keywordsUp": [
+     "change of shape"
+    ],
+    "keywordsRev": [
+     "losing yourself"
+    ],
+    "upright": "Expect to come out of this different.",
+    "reversed": "Notice who is borrowing your way of being."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-19",
+   "name": "Six Feet",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 7,
+   "shortLabel": "19",
+   "image": "cards/bd-19.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "A six-footed serpent wraps itself around a man until they melt together like warm wax. Blake draws his companions watching, unable to look away.",
+    "keywordsUp": [
+     "merging"
+    ],
+    "keywordsRev": [
+     "no edges"
+    ],
+    "upright": "Choose what you join yourself to.",
+    "reversed": "Take back the part of you that is only yours."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-20",
+   "name": "The Thieves",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 8,
+   "shortLabel": "20",
+   "image": "cards/bd-20.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Bodies and serpents tangle across the ground. In this ditch nothing stays anyone's own, not even a face, which is Dante's answer to people who took what belonged to others.",
+    "keywordsUp": [
+     "what is yours"
+    ],
+    "keywordsRev": [
+     "taken"
+    ],
+    "upright": "Give credit and return what is borrowed.",
+    "reversed": "Check where your time or ideas are going."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-21",
+   "name": "Cacus",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 9,
+   "shortLabel": "21",
+   "image": "cards/bd-21.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "A centaur covered in snakes gallops after a blasphemer. In Roman story Cacus stole cattle from Hercules and dragged them backwards so the tracks pointed the wrong way.",
+    "keywordsUp": [
+     "follow the tracks"
+    ],
+    "keywordsRev": [
+     "false trail"
+    ],
+    "upright": "Look at what happened, not where it seems to point.",
+    "reversed": "Someone has walked the evidence backwards."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-22",
+   "name": "Devils Brawling",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 10,
+   "shortLabel": "22",
+   "image": "cards/bd-22.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Two devils set to guard the boiling pitch fall to fighting and both drop in. The sinner who provoked them gets away. It is one of the comic scenes in the poem.",
+    "keywordsUp": [
+     "quick wits"
+    ],
+    "keywordsRev": [
+     "infighting"
+    ],
+    "upright": "Let the quarrel clear your way.",
+    "reversed": "Your side is busy fighting itself."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-23",
+   "name": "The Falsifiers",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 11,
+   "shortLabel": "23",
+   "image": "cards/bd-23.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Forgers and counterfeiters lie heaped together with itching and fever. Among them are alchemists who passed off cheap metal as gold.",
+    "keywordsUp": [
+     "real over fake"
+    ],
+    "keywordsRev": [
+     "cutting corners"
+    ],
+    "upright": "Make the real thing, even if it is slower.",
+    "reversed": "A shortcut is starting to itch."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-24",
+   "name": "Old Man of Crete",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 12,
+   "shortLabel": "24",
+   "image": "cards/bd-24.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "A giant statue of gold, silver, bronze, iron and clay weeps, and his tears become the rivers of Hell. The metals come from an older dream in the Book of Daniel.",
+    "keywordsUp": [
+     "long view",
+     "history"
+    ],
+    "keywordsRev": [
+     "cracked base"
+    ],
+    "upright": "See what this grew out of.",
+    "reversed": "Check the foot it all stands on."
+   }
+  },
+  {
+   "id": "bd-25",
+   "name": "Antaeus",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 13,
+   "shortLabel": "25",
+   "image": "cards/bd-25.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "The giant picks up the two poets and sets them gently on the floor of the last circle, bending like a leaning tower in Bologna that Dante knew well.",
+    "keywordsUp": [
+     "strong help"
+    ],
+    "keywordsRev": [
+     "too much power"
+    ],
+    "upright": "Ask someone bigger for a lift.",
+    "reversed": "Flattery got the help. Notice the terms."
+   }
+  },
+  {
+   "id": "bd-26",
+   "name": "Minos",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 14,
+   "shortLabel": "26",
+   "image": "cards/bd-26.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "The old king of Crete judges each arrival and wraps his tail around himself to show how far down they go. Dante kept the Greek judge and gave him something new.",
+    "keywordsUp": [
+     "clear judgment"
+    ],
+    "keywordsRev": [
+     "harsh verdict"
+    ],
+    "upright": "Sort things honestly and place each one.",
+    "reversed": "Do not sentence yourself before you have heard it all."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-27",
+   "name": "The Bottom",
+   "arcana": "oracle",
+   "suit": "lower",
+   "suitName": "The Deep",
+   "rank": 15,
+   "shortLabel": "27",
+   "image": "cards/bd-27.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "At the lowest point Lucifer is stuck in ice, not fire, beating wings that only make it colder. To leave, the poets climb down his side and find that down has become up.",
+    "keywordsUp": [
+     "turning point"
+    ],
+    "keywordsRev": [
+     "frozen"
+    ],
+    "upright": "You have reached the bottom. Keep climbing the same way.",
+    "reversed": "Your own effort may be keeping the ice hard."
+   }
+  },
+  {
+   "id": "bd-28",
+   "name": "The Angel at the Door",
+   "arcana": "oracle",
+   "suit": "above",
+   "suitName": "The Way Up",
+   "rank": 1,
+   "shortLabel": "28",
+   "image": "cards/bd-28.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "Purgatory has a gate with three steps and an angel who holds two keys, one silver and one gold. He marks seven letters on Dante's forehead, to be washed away on the climb.",
+    "keywordsUp": [
+     "admission",
+     "a fresh start"
+    ],
+    "keywordsRev": [
+     "not ready yet"
+    ],
+    "upright": "Ask to come in and accept the work.",
+    "reversed": "Own the mistake before asking to move on."
+   }
+  },
+  {
+   "id": "bd-29",
+   "name": "Beatrice",
+   "arcana": "oracle",
+   "suit": "above",
+   "suitName": "The Way Up",
+   "rank": 2,
+   "shortLabel": "29",
+   "image": "cards/bd-29.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "At the top of the mountain Beatrice arrives in a chariot drawn by a griffin. Before any sweetness she scolds Dante for wandering. He weeps, and then they go on.",
+    "keywordsUp": [
+     "truth with love"
+    ],
+    "keywordsRev": [
+     "avoiding her eyes"
+    ],
+    "upright": "Hear the hard thing from someone who wants you well.",
+    "reversed": "Defensiveness is keeping you at the foot of the car."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bd-30",
+   "name": "The Examiners",
+   "arcana": "oracle",
+   "suit": "above",
+   "suitName": "The Way Up",
+   "rank": 3,
+   "shortLabel": "30",
+   "image": "cards/bd-30.webp",
+   "rights": "Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/Category:William_Blake%27s_illustrations_of_the_Divine_Comedy",
+   "meaning": {
+    "context": "In heaven Saint Peter, Saint James and then Saint John question Dante on faith, hope and love, like a student at an oral exam. He is nervous and he passes.",
+    "keywordsUp": [
+     "being tested",
+     "hope"
+    ],
+    "keywordsRev": [
+     "stage fright"
+    ],
+    "upright": "Say what you believe in your own words.",
+    "reversed": "You know more than your nerves allow."
+   },
+   "sideways": true
+  }
+ ]
+}

@@ -637,6 +637,16 @@ DECKS = {
         byline='Gustave Doré · 1861–1868',
         history=['Gustave Doré’s illustrations to Dante’s Divine Comedy appeared in the 1860s, the Inferno first. His engravings shaped how many readers picture the poem.',
                  'The pictures follow Dante’s journey from being lost toward the light. When used for divination, each scene marks a stage of that road, showing what holds you, what you are working through or what is opening up. Our readings follow what the scene shows.']),
+    'blake-dante': dict(
+        name='Blake’s Dante', subtitle='William Blake · 1824 to 1827', creator='William Blake',
+        description='A journey oracle from Blake’s watercolors for the Divine Comedy.', size=(500, 700), mm=(72, 101), edge='#1b2238', mat=(20, 20, 28),
+        suits={'road': 'Setting Out', 'upper': 'The Upper Circles', 'lower': 'The Deep', 'above': 'The Way Up'},
+        rights='Public domain artwork by William Blake (died 1827); reproduction via Wikimedia Commons.',
+        credit='William Blake, illustrations to Dante’s Divine Comedy, 1824-1827. Public domain, via Wikimedia Commons.',
+        byline='William Blake · 1824 to 1827',
+        back=dict(image='back-v2.webp', rights='MMTC arrangement of a detail from William Blake, The Circle of the Lustful, public domain.'),
+        history=['In the last years of his life the English poet and painter William Blake was asked by his friend John Linnell to illustrate Dante’s Divine Comedy. He made about a hundred watercolors and was still working on them when he died in 1827.',
+                 'Dante’s poem follows a man from being lost in a wood down through Hell, up the mountain of Purgatory and into the light. When used for divination, each picture marks a place on that road, and the question is which way you are walking. The readings are our own.']),
     'visconti-sforza': dict(
         name='Visconti-Sforza Tarot', subtitle='Milan · about 1450', creator='Attributed to Bonifacio Bembo and workshop',
         description='The surviving painted tarocchi of the dukes of Milan.', size=(500, 990), mm=(87, 173), edge='#8a6a22',

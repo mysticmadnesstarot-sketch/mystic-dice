@@ -857,6 +857,18 @@ export const DECK_CATALOG = [
     edgeColor: '#3a5a8c',
   },
   {
+    id: 'blake-dante',
+    label: 'Blake’s Dante',
+    shortLabel: 'Blake 1827',
+    subtitle: 'William Blake · 1824–1827 · 30 watercolors · oracle',
+    fullName: 'Blake’s Dante (William Blake)',
+    manifestUrl: `${DECKS_ROOT}blake-dante/manifest.json`,
+    baseUrl: `${DECKS_ROOT}blake-dante/`,
+    thumbUrl: `${DECKS_ROOT}blake-dante/back-v2.webp`,
+    aspect: 500 / 700,
+    edgeColor: '#1b2238',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',

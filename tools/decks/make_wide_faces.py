@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 #      ground, loss allowed, margin when shown whole
 DECKS = {'halloween-cards': ('#1d1410', .16, 14), 'dore-comedy': ('#14120f', .16, 16),
          'fearsome-creatures': ('#ebe3cd', .06, 18), 'bamberg-apocalypse': ('#3a2018', .13, 14),
-         'lambspring': ('#e6dcc2', 0, 22)}
+         'lambspring': ('#e6dcc2', 0, 22), 'blake-dante': ('#14141c', .16, 14)}
 # (top, bottom) kept, for the few plates whose printed caption survives the automatic cut
 CUT = {('lambspring', 2): (.055, .94), ('lambspring', 11): (.045, .955), ('dore-comedy', 29): (0, .915)}
 def trim(im):
