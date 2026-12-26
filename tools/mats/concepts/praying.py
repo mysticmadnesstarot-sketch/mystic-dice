@@ -11,7 +11,7 @@ def mask_of(P):
 def tf(P,s=1): return (np.asarray(P,float)*[s,1]-[0,-10])*1.12+[0,-95]
 def line(P,w,s,taper=(0,0),col=K,n=10): c.add(ribbon(tf(smooth(P,n),s),w,taper),col)
 HAND=[(0,-612),(12,-640),(36,-648),(56,-630),(68,-588),(80,-512),(98,-500),(112,-474),(122,-420),(132,-330),(148,-230),
-      (178,-120),(210,-10),(228,90),(250,190),(288,285),(338,372),(164,476),(112,420),(60,384),(0,368)]
+      (178,-120),(210,-10),(228,90),(256,180),(318,258),(430,322),(640,440),(980,660),(760,1010),(470,720),(280,540),(160,434),(66,384),(0,368)]
 ra=np.hypot(GX,GY+250)
 hands=np.zeros((N,N),bool)
 for s in (1,-1): hands|=mask_of(tf(HAND,s))
@@ -27,13 +27,6 @@ for r,w in ((900,12),(940,4)):
 for i in range(24):
     a=i*math.pi/12; x,y=760*math.cos(a),-250+760*math.sin(a)
     if y<300 and abs(x)+abs(y)<D-240 and abs(x)>200: c.add(star(x,y,30 if i%2==0 else 18,8 if i%2==0 else 4,.34),CR)
-# sleeves and cuffs, angled out from the wrists
-for s in (1,-1):
-    sl=tf([(196,540),(382,428),(760,830),(470,1200)],s); c.add(poly(sl),K)
-    for k in (1,2,3):
-        f=k/4; line([np.array((196,540))*(1-f)+np.array((382,428))*f,np.array((470,1200))*(1-f)+np.array((760,830))*f],6,s,(0,.3),GO,2)
-    cuff=tf([(152,452),(346,338),(404,438),(212,552)],s); c.add(poly(cuff),K)
-    c.add(ribbon(np.vstack([cuff,cuff[:1]]),12),GO)
 # hands
 for s in (1,-1):
     P=smooth(tf(HAND,s),6,True); c.add(poly(P),CR)
@@ -52,6 +45,7 @@ for s in (1,-1):
     line([(0,-60),(14,-104),(36,-108),(54,-80),(66,0),(86,110),(124,200),(184,284),(214,350)],11,s,(0,.35))
     line([(16,-58),(20,-90),(34,-94),(42,-64),(40,-40)],6,s,(.15,.15))
     line([(8,366),(40,330),(62,262),(66,190)],9,s,(0,.5))
+    line([(268,262),(292,292),(300,330)],6,s,(.3,.3))   # wrist bone
     for q in ([(30,-292),(48,-286),(62,-298)],[(34,-270),(48,-266),(58,-274)]): line(q,5,s,(.3,.3))
 c.add(ribbon(tf([(0,-618),(0,372)]),12),K)
 # prayer beads wrapped round the hands, with a tassel hanging between the wrists
