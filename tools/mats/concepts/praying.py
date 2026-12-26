@@ -27,9 +27,7 @@ for r,w in ((900,12),(940,4)):
 for i in range(24):
     a=i*math.pi/12; x,y=760*math.cos(a),-250+760*math.sin(a)
     if y<300 and abs(x)+abs(y)<D-240 and abs(x)>200: c.add(star(x,y,30 if i%2==0 else 18,8 if i%2==0 else 4,.34),CR)
-# hands, fading into the cloth below the wrists
-c.l.append('<linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="0" y1="1700" x2="0" y2="5600"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#bbb"/><stop offset="1" stop-color="#000"/></linearGradient>'
-           '<mask id="fm" maskUnits="userSpaceOnUse" x="-20000" y="-20000" width="40000" height="40000"><rect x="-20000" y="-20000" width="40000" height="40000" fill="url(#fg)"/></mask><g mask="url(#fm)">')
+# hands
 for s in (1,-1):
     P=smooth(tf(HAND,s),6,True); c.add(poly(P),CR)
     m=mask_of(P); d=distance_transform_edt(m)*ST
@@ -49,7 +47,6 @@ for s in (1,-1):
     line([(268,262),(292,292),(300,330)],6,s,(.3,.3))   # wrist bone
     for q in ([(30,-292),(48,-286),(62,-298)],[(34,-270),(48,-266),(58,-274)]): line(q,5,s,(.3,.3))
 c.add(ribbon(tf([(0,-618),(0,398)]),12),K)
-c.l.append('</g>')
 # prayer beads wrapped round the hands, with a tassel hanging between the wrists
 def beads(P,step=44,r=17):
     Q=smooth(P,30); d=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))]
@@ -62,11 +59,13 @@ beads([(-214,10),(-150,170),(0,262),(150,170),(214,10)])
 beads([(0,278),(0,430)])
 # a tassel, so the beads could belong to any tradition
 x,y=tf([(0,456)])[0]; c.add(dot(x,y,40),K); c.add(dot(x,y,32),GO); c.add(dot(x-9,y-9,9),CR)
-skirt=tf(smooth([(-16,492),(16,492),(34,560),(62,690),(70,752),(36,736),(14,766),(-12,738),(-38,762),(-68,744),(-60,680),(-32,556)],6,True))
-c.add(poly(skirt),GO); c.add(ribbon(np.vstack([skirt,skirt[:1]]),10),K)
-for dx in (-42,-22,0,22,42): line([(dx*.18,556),(dx*.6,640),(dx,736)],5,1,(0,.3))
-cap=tf([(-24,486),(24,486),(34,548),(-34,548)]); c.add(poly(cap),K)
-for q in (502,532): c.add(ribbon(tf([(-28,q),(28,q)]),8),CR)
+# skirt first, then the tied neck and the rounded head over it
+skirt=tf(np.vstack([smooth([(-20,532),(-34,600),(-50,690),(-58,770)],8),smooth([(-58,770),(-30,782),(0,786),(30,782),(58,770)],8),
+                    smooth([(58,770),(50,690),(34,600),(20,532)],8)]))
+c.add(poly(skirt),GO); c.add(ribbon(np.vstack([skirt,skirt[:1]]),9),K)
+for k in range(-4,5): line([(k*4,556),(k*8.5,650),(k*12,778-abs(k))],3.4,1,(.15,.25))
+head=tf(smooth([(0,480),(22,490),(30,512),(26,532),(-26,532),(-30,512),(-22,490)],8,True)); c.add(poly(head),GO); c.add(ribbon(np.vstack([head,head[:1]]),9),K)
+neck=tf([(-28,530),(28,530),(28,550),(-28,550)]); c.add(poly(neck),CR); c.add(ribbon(np.vstack([neck,neck[:1]]),8),K)
 # border: a row of small flames
 c.add([poly(np.vstack([edge(k,[-1024,1024],0),edge(k,[1024-122,-1024+122],122)])) for k in range(4)],K)
 fl=[];inner=[];dots=[]
