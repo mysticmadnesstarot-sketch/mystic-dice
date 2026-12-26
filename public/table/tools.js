@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=188';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=189';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -287,18 +287,6 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 126, depth: 17 },
     thumbUrl: '/cards/decks/mucha-panels/back-v1.webp',
     edgeColor: '#6b5530',
-    shopId: null,
-  },
-  {
-    id: 'beardsley-line',
-    kind: 'deck',
-    row: 'vintage',
-    label: 'Beardsley’s Masquerade',
-    shortLabel: 'Beardsley',
-    subtitle: 'Oracle · 1890s',
-    dimensionsMm: { width: 70, height: 105, depth: 17 },
-    thumbUrl: '/cards/decks/beardsley-line/back-v1.webp',
-    edgeColor: '#111111',
     shopId: null,
   },
   {

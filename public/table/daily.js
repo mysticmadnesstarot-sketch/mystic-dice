@@ -64,7 +64,6 @@ export const BLURBS = {
   'kuniyoshi-heroes': 'Kuniyoshi’s outlaw heroes, each with a nickname, a talent and a turning point.',
   'hevelius-sky': 'Constellations engraved for Hevelius’s atlas, each with its story.',
   'mucha-panels': 'Mucha’s posters and panels, with the stories behind them.',
-  'beardsley-line': 'Beardsley’s masks, legends and posters in black ink.',
   'lambspring': 'Fifteen alchemical pictures about soul, spirit and body.',
   'temple-flora': 'Thornton’s flowers, each posed like a character.',
   'grandville-flowers': 'Grandville’s flowers, each with a woman’s temper.',

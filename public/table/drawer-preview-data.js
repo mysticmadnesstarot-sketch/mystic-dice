@@ -360,18 +360,6 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/mucha-panels/cards/mu-40.webp"
     ]
   },
-  "beardsley-line": {
-    "label": "Beardsley’s Masquerade · 1890s",
-    "aspect": 0.6667,
-    "tiles": false,
-    "faces": [
-      "/cards/decks/beardsley-line/cards/be-01.webp",
-      "/cards/decks/beardsley-line/cards/be-07.webp",
-      "/cards/decks/beardsley-line/cards/be-14.webp",
-      "/cards/decks/beardsley-line/cards/be-25.webp",
-      "/cards/decks/beardsley-line/cards/be-38.webp"
-    ]
-  },
   "lambspring": {
     "label": "Book of Lambspring · 1678",
     "aspect": 0.7246,

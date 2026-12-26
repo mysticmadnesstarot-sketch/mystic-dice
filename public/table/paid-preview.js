@@ -8,7 +8,7 @@ const FREE = new Set(['egyptian-pantheon', 'etteilla-i-1789', 'etteilla', 'frenc
 const BUNCHES = {
   'Tarot Through Time': ['sola-busca', 'visconti-sforza', 'cary-yale', 'mantegna-tarocchi', 'papus-1909', 'etteilla-ii-1890', 'etteilla-iii-1865', 'besancon-renault', 'hofamterspiel-1455', 'cloisters-1475', 'falconnier-1896', 'caraglio-gods'],
   'Wild Things': ['haeckel-forms', 'audubon-birds', 'merian-insects', 'koson-animals', 'fearsome-creatures', 'aesop-fables'],
-  'Orchard and Garden': ['temple-flora', 'grandville-flowers', 'redoute-roses', 'mucha-panels', 'beardsley-line'],
+  'Orchard and Garden': ['temple-flora', 'grandville-flowers', 'redoute-roses', 'mucha-panels'],
   'Sky and Alchemy': ['hevelius-sky', 'cellarius-harmonia', 'urania-mirror', 'leiden-aratea', 'splendor-solis', 'lambspring', 'atalanta-fugiens'],
   'Magick and Legend': ['dulac-tales', 'rackham-tales', 'bauer-folklore', 'night-parade', 'yoshitoshi-ghosts', 'infernal-dictionary', 'seals-and-spirits', 'hilma-af-klint', 'svyatki-oracle', 'harry-clarke', 'simeon-solomon', 'posada-street', 'aldrovandi-monsters', 'lilac-fairy', 'bloch-fishes', 'redoute-lilies', 'wonder-clock', 'dance-of-death', 'spirit-photographs', 'thought-forms', 'halloween-cards', 'sascha-schneider'],
   'Sacred Stories': ['blake-job', 'dore-bible', 'dore-comedy', 'bamberg-apocalypse', 'tres-riches-heures', 'book-of-wonders', 'prophets-sibyls'],
