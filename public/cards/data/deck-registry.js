@@ -900,7 +900,7 @@ export const DECK_CATALOG = [
     fullName: 'The Dance of Death by Hans Holbein the Younger',
     manifestUrl: `${DECKS_ROOT}dance-of-death/manifest.json`,
     baseUrl: `${DECKS_ROOT}dance-of-death/`,
-    thumbUrl: `${DECKS_ROOT}dance-of-death/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}dance-of-death/back-v2.webp`,
     aspect: 500 / 700,
     edgeColor: '#2b2622',
   },

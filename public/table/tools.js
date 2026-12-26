@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=233';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=234';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -754,7 +754,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Dance of Death',
     subtitle: 'Holbein, 1538',
     dimensionsMm: { width: 70, height: 98, depth: 17 },
-    thumbUrl: '/cards/decks/dance-of-death/back-v1.webp',
+    thumbUrl: '/cards/decks/dance-of-death/back-v2.webp',
     edgeColor: '#2b2622',
     shopId: null,
   },
