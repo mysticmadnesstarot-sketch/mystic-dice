@@ -201,3 +201,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: Flip/rotate buttons now sit under the card, not on the art (beside it when lifted). night-parade back-v2 (make_night_back.py). Dev only; main is at 714526d1.
 - 2026-12-26: night-parade back-v3 (Akashita face; v2 flame was unreadable). Dev only.
 - 2026-12-26: gathered cards now lift, travel in their own layer and land lowest first (physics-sim.js arrivingToDeck). Dev only.
+- 2026-12-26: night-parade back-v4, brush whirl (make_night_back.py); Matthew liked it. Dev only.
