@@ -57,7 +57,7 @@ def main(deck, src):
     manifest = dict(schemaVersion=1, id=deck, **{k: meta[k] for k in keys}, subtitle=meta['subtitle'].format(n=len(cards)),
                     cardCount=len(cards), dimensionsMm=dict(width=70, height=93, thickness=.5),
                     artworkLicense='Public domain historical artwork.',
-                    back=dict(image='back-v1.webp', rights='Original MMTC design, not an archival back'), cards=cards)
+                    back=dict(image='back-v2.webp' if (out / 'back-v2.webp').exists() else 'back-v1.webp', rights='Original MMTC design, not an archival back'), cards=cards)
     (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     print(deck, 'cards', len(cards), 'sideways', sum(1 for c in cards if c.get('sideways')))
 

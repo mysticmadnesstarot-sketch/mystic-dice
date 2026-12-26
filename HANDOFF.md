@@ -185,3 +185,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: Koson back is now weeping blossoms from card 25, no animals (tools/decks/make_koson_back.py, back-v4), replacing the crane-and-moon back-v3. Dev only.
 - 2026-12-26: Mucha faces done (option A with true cut-outs): tools/decks/make_mucha_faces.py lifts each piece off its paper, squares tilted photos, levels tone and mounts it on one ground; rerun after build_art_oracle. Nothing of the art is cut. Dev only; supersedes the 'Faces unchanged' note above.
 - 2026-12-26: Halloween cards, Dore Comedy, Fearsome Creatures, Bamberg Apocalypse and Lambspring faces rebuilt to fill the card (wide art sideways, captions/margins off): tools/decks/make_wide_faces.py <deck> <source>, rerun after build_art_oracle. Dev only.
+- 2026-12-26: bespoke backs for Hilma, Harry Clarke, Lilac Fairy, Simeon Solomon, Svyatki and Posada (tools/decks/make_deck_backs.py, back-v2). Dev only.
