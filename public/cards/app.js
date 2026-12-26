@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=208';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=209';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -12,10 +12,10 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=314';
+import { TableDrawerController } from '../table/drawer.js?v=315';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=89';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=90';
+import { recordRecent } from '../table/recents.js?v=90';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=91';
 import { TABLE_TOOLS } from '../table/tools.js?v=226';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
 import { TableMats } from './render/table-mats.js?v=15';
@@ -1918,7 +1918,7 @@ async function initTarotCards() {
   const desktopCardControls = document.getElementById('desktop-card-controls');
   const desktopFlip = document.getElementById('desktop-card-flip');
   const desktopRotate = document.getElementById('desktop-card-rotate');
-  let hoverCardId = null, desktopTargetId = null, desktopHoverBounds = null;
+  let hoverCardId = null, desktopTargetId = null, desktopHoverBounds = null, desktopButtons = null;
 
   function desktopCardTarget() {
     if (!desktopInput || !desktopHoverMedia.matches || !deckOnTable || deckLoading ||
@@ -1967,12 +1967,14 @@ async function initTarotCards() {
       desktopHoverBounds = null;
       return;
     }
-    const width = 38, height = guideStep === 'done' ? 80 : 38, gap = 10;
-    const x = Math.round(Math.max(stage.left + 8, Math.min(stage.right - width - 8,
-      right + gap + width <= stage.right - 8 ? right + gap : left - width - gap)));
+    const width = 38, height = guideStep === 'done' ? 80 : 38, gap = 6;
+    // Tucked inside the card's own right edge: beside it, they sat on the neighbouring card
+    const edge = corners.map(p => p.x).sort((a, b) => b - a);
+    const x = Math.round(Math.max(stage.left + 8, Math.min(stage.right - width - 8, (edge[0] + edge[1]) / 2 - width - gap)));
     const y = Math.round(Math.max(stage.top + 8, Math.min(stage.bottom - height - 8, (top + bottom - height) / 2)));
     const pos = `translate3d(${x-stage.left}px,${y-stage.top}px,0)`;
     if (desktopCardControls.style.transform !== pos) desktopCardControls.style.transform = pos;
+    desktopButtons = {left: x, right: x + width, top: y, bottom: y + height};
     desktopHoverBounds = {left: Math.min(left,x)-8, right: Math.max(right,x+width)+8,
       top:Math.min(top,y)-8, bottom:Math.max(bottom,y+height)+8};
     desktopCardControls.hidden = false;
@@ -1996,6 +1998,9 @@ async function initTarotCards() {
     if (!desktopInput || e.buttons || guideStep !== 'done') return;
     if (desktopCardControls.contains(e.target)) return;
     if (e.target !== canvas) { hoverCardId = null; return; }
+    // Close to the buttons, stay with their card even if another one lies under the pointer
+    const n = desktopButtons;
+    if (n && !desktopCardControls.hidden && e.clientX > n.left - 22 && e.clientX < n.right + 22 && e.clientY > n.top - 22 && e.clientY < n.bottom + 22) return;
     const hit = renderer.hitTestCard(e.clientX, e.clientY);
     if (hit?.card.zone === CARD_ZONES.ON_TABLE) {
       hoverCardId = hit.cardId;
