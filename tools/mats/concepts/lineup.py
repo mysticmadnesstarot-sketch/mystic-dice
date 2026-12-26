@@ -214,6 +214,18 @@ def make(n):
             d=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]
             for s0 in np.arange(0,d[-1]-11,19):
                 t=np.linspace(s0,s0+11,4); cv2.polylines(st,[np.c_[np.interp(t,d,p[:,0]),np.interp(t,d,p[:,1])].astype(np.int32)],False,255,2,cv2.LINE_AA)
+    if n=='palm':   # a pinch of quilting on the cloth around the hands, seams running with the mat's edges
+        lum0=out@np.array([.3,.59,.11],np.float32)
+        solid=cv2.morphologyEx((lum0>128).astype(np.uint8),cv2.MORPH_OPEN,np.ones((11,11),np.uint8))
+        solid=cv2.dilate(solid,np.ones((17,17),np.uint8))
+        clear=cv2.GaussianBlur(((1-solid)*((xx>o+14)&(xx<o+I-14)&(yy>o+14)&(yy<o+I-14))).astype(np.float32),(0,0),2)
+        P=104.0
+        hq=(np.abs(np.sin(np.pi*xx/P))*np.abs(np.sin(np.pi*yy/P)))**.45*7
+        hq=cv2.GaussianBlur(hq.astype(np.float32),(0,0),2.5); qy,qx=np.gradient(hq)
+        puff*=1+(np.clip(1+(qx+qy)*.26,.89,1.09)-1)*clear
+        q=np.zeros((S,S),np.float32)
+        for t,along in ((xx%P,yy),(yy%P,xx)): q=np.maximum(q,((np.minimum(t,P-t)<1.3)&((along%17)<10)).astype(np.float32))
+        k_=(cv2.GaussianBlur(q,(0,0),.6)*clear*.34)[...,None]; out=out*(1-k_)+np.array(light,np.float32)*k_
     out*=puff[...,None]
     out*=(1+noise(5,.6)*.014+noise(.6,5)*.014)[...,None]
     lum=out@np.array([.3,.59,.11],np.float32)
