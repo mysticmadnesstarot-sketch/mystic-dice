@@ -4,7 +4,9 @@
 - 12-24 ~02:40 (Claude): on dev, intention candle (public/ritual/, Objects tab, kind 'ritual') and Beta tag. Not phone-tested.
 - 12-24 09:10 (Claude), Matthew approved the look: candle is now a petal-rolled taper in a black holder (rose; Clarity = cornflower, pairing unconfirmed), put away by dragging to the drawer like a deck. Fixed tap/match target offset. Dev only, not phone-tested.
 - 12-24 09:30 (Claude), Matthew asked: candle sheet matches the meaning sheet, shop listing under it, Balance removed. Sky v0 (public/sky/): armillary peeks top-left, tap tilts up to today's planets; uses /astronomy-engine.js. Unreviewed by him; NOT for main without his ok. Next: reuse library chart explorer for birth details (needs privacy page).
-## 2026-12-26 (Claude): altar mat line-up (test only)
+## 2026-12-26 (Claude): altar mat line-up (live, ca628a53, on Matthew's "push it all")
+
+Praying Hands was redrawn at an angle before the release. The Fearsome Creatures back is still the old plaid one.
 Matthew wants a range for different tastes, not one recipe: not all bordered, not all bright. Astrology, Sky, Water quilted whole in their own colours; Palm and Circle pieced, edge to edge; Sun and Moon, Crow (black and white, black border), Deep pieced with their own borders; Four Elements unchanged. The mat with id `palm` is now Praying Hands (tools/mats/concepts/praying.py); the id stays so saved choices keep working. He disliked: toy-like appliqué shapes, faces on the sun and moon, burnt orange, dingy browns, one border on every mat. Built by tools/mats/concepts/lineup.py from tools/mats/prints/. Earlier art is in git history (b4d2dc17 engraved, ea360515 toy quilts).
 
 ## 2026-12-25 15:45 (Claude): payments started, mats waiting
