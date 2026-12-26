@@ -25,6 +25,11 @@ const mode = (() => {
   } catch { return null; }
 })();
 
+const icon = (paths, name = '') => '<svg class="' + name + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+const LOCK = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
+const UNLOCK = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>';
+const CLOCK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+
 function state(item, featured) {
   if (!mode || item.kind !== 'deck' || item.pile) return null;
   const used = mode === 'empty' ? { week: weekOf(), decks: { [item.id]: WEEKLY_FREE_DRAWS } } : null;
@@ -36,10 +41,13 @@ export function markTile(tile, item, featured) {
   const access = state(item, featured);
   if (!access) return;
   const badge = document.createElement('span');
-  badge.className = 'drawer-lock is-' + access.state;
-  badge.textContent = access.state === 'featured' ? 'Open today' : access.left ? '🔒 ' + access.left + ' free' : '🔒 Monday';
+  // Sits where the New tag does, and steps to the other corner when a deck has both.
+  badge.className = 'drawer-lock is-' + access.state + (tile.querySelector('.cubby-new') ? ' is-left' : '');
+  const open = access.state === 'featured';
+  // Draws to use: a dimmed lock and the count. None left: a lit lock, and the clock says when the ten return.
+  badge.innerHTML = open ? icon(UNLOCK) : icon(LOCK, 'lock-shape') + '<b>×' + (access.left || WEEKLY_FREE_DRAWS) + '</b>' + (access.left ? '' : icon(CLOCK));
   tile.appendChild(badge);
-  tile.setAttribute('aria-label', item.label + ', ' + badge.textContent.replace('🔒 ', 'locked, '));
+  tile.setAttribute('aria-label', item.label + (open ? ', open today' : access.left ? ', locked, ' + access.left + ' free draws' : ', locked, free draws return Monday'));
 }
 
 // Returns true when it showed the locked sheet in place of opening the deck.
