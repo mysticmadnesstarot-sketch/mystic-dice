@@ -208,6 +208,7 @@ export class DrawerPreview {
     };
     alignLabel();
     this.el = el;
+    this.sourceRect = tool.getBoundingClientRect?.() || null;
     document.fonts?.ready.then(() => { if (this.el === el) alignLabel(); });
     this.sourceTool = tool;
     if (hideSource) tool.classList.add('is-preview-source');
@@ -220,6 +221,18 @@ export class DrawerPreview {
     return true;
   }
 
+  // The folding fan is fixed to the screen, so carry it along if its cubby scrolls away.
+  follow(el, tool, from) {
+    if (!from || !globalThis.requestAnimationFrame) return;
+    const step = () => {
+      if (!el.isConnected || !tool.isConnected) return;
+      const now = tool.getBoundingClientRect();
+      el.style.translate = `${now.left - from.left}px ${now.top - from.top}px`;
+      requestAnimationFrame(step);
+    };
+    step();
+  }
+
   hide() {
     if (!this.el) return;
     const closing = this.el, tool = this.sourceTool;
@@ -229,6 +242,7 @@ export class DrawerPreview {
     this.sourceTool = null;
     closing.classList.remove('is-open');
     closing.classList.add('is-closing');
+    if (tool && !this.placing) this.follow(closing, tool, this.sourceRect);
     const timer = setTimeout(() => {
       closing.remove();
       this.closing.delete(closing);
@@ -240,7 +254,9 @@ export class DrawerPreview {
   // Like hide(), for a tool that is leaving the drawer for the table.
   place() {
     this.el?.classList.add('is-placing');
+    this.placing = true;
     this.hide();
+    this.placing = false;
   }
 
   remove() {

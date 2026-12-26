@@ -202,3 +202,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: night-parade back-v3 (Akashita face; v2 flame was unreadable). Dev only.
 - 2026-12-26: gathered cards now lift, travel in their own layer and land lowest first (physics-sim.js arrivingToDeck). Dev only.
 - 2026-12-26: night-parade back-v4, brush whirl (make_night_back.py); Matthew liked it. Dev only.
+- 2026-12-26: a closing drawer preview follows its cubby when you scroll (drawer-preview.js follow). Dev only.
