@@ -15,15 +15,15 @@
  "artworkLicense": "Public domain 1824 prints; scans via Wikimedia Commons.",
  "credit": "Urania’s Mirror, engraved by Sidney Hall, London, 1824. Public domain, via Wikimedia Commons.",
  "back": {
-  "image": "back-v1.webp",
+  "image": "back-v2.webp",
   "rights": "Original MMTC design, not an archival back"
  },
  "about": {
   "byline": "London · 1824",
   "history": [
-   "Late in 1824 the London publisher Samuel Leigh sold a box of 32 star cards called Urania’s Mirror, after the Greek Muse of astronomy. Each had holes pricked at the main stars. Hold one to a lamp and the constellation shone in your hand.",
-   "The advertisements said only that “a lady” had designed them. In 1994 a historian found a Royal Astronomical Society certificate that named the author: Richard Rouse Bloxam, an assistant master at Rugby School. The engraver, Sidney Hall, worked from figures in Alexander Jamieson’s star atlas.",
-   "The 29 cards here include several constellations that have since been dropped from the sky. When used for divination, each one brings its figure and its story to your question. The readings are our own."
+   "Urania’s Mirror was a boxed set of 32 constellation cards sold in London to teach the night sky. Urania is the Greek Muse of astronomy.",
+   "The original cards had small holes at the main stars, so holding one to a lamp showed the pattern shining. The designer was credited only as “a lady”, long a puzzle.",
+   "This is a selection of 29 views, some of which show constellations astronomers no longer use. It was made to teach the stars. When used for divination, each constellation brings its figure and story to your question, and the readings are our own."
   ]
  },
  "cards": [
@@ -79,7 +79,8 @@
     ],
     "upright": "Share what you carry. Fresh thinking is welcome.",
     "reversed": "You may be giving from an empty jar."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "aquila",
@@ -133,7 +134,8 @@
     ],
     "upright": "Make the first leap, and hold on tight.",
     "reversed": "Slow down before you lose your grip."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "auriga",
@@ -187,7 +189,8 @@
     ],
     "upright": "Keep steady watch and keep your promises.",
     "reversed": "You may be chasing something that only goes round."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "camelopardalis",
@@ -214,7 +217,8 @@
     ],
     "upright": "Look higher and name the thing nobody else has noticed.",
     "reversed": "A clever label is not the same as something real."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "cancer",
@@ -268,7 +272,8 @@
     ],
     "upright": "Watch for your signal, then move.",
     "reversed": "Not everything that runs needs chasing."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "capricornus",
@@ -295,7 +300,8 @@
     ],
     "upright": "Use both your climbing and your swimming.",
     "reversed": "You are half in one plan and half in another."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "cassiopeia",
@@ -336,7 +342,7 @@
    "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Cepheus.png",
    "meaning": {
-    "context": "Cepheus, king of an ancient Ethiopia, was told that only his daughter Andromeda could save his land from a sea monster, and he agreed. One of his stars pulses on a steady beat, and stars like it became astronomers’ yardstick for the universe.",
+    "context": "Andromeda's father, a king, was told only his daughter's sacrifice would save the land, and agreed. He sits crowned among the stars near the family he nearly lost.",
     "keywordsUp": [
      "authority",
      "duty",
@@ -403,7 +409,8 @@
     ],
     "upright": "Share your strength with your other half.",
     "reversed": "Two voices are pulling. Hear both."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hercules",
@@ -430,7 +437,8 @@
     ],
     "upright": "Do the next labor. Kneeling is not giving up.",
     "reversed": "Muscle alone will not do this one."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hydra",
@@ -457,7 +465,8 @@
     ],
     "upright": "Own the delay and tell it straight.",
     "reversed": "The blame you are passing will stay in view."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "cygnus",
@@ -484,7 +493,8 @@
     ],
     "upright": "Let what you make speak for you.",
     "reversed": "Keep walking. Looking back may undo it."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "leo",
@@ -538,7 +548,8 @@
     ],
     "upright": "Weigh it honestly and then decide.",
     "reversed": "One side has your thumb on it."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lynx",
@@ -552,7 +563,7 @@
    "rights": "Public domain 1824 prints; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:LynxUrania.jpg",
    "meaning": {
-    "context": "Johannes Hevelius, a Danzig brewer and astronomer, filled this faint stretch of sky in the 1680s and joked that you needed a lynx’s eyes to see it. The telescope below honors William Herschel, who found the planet Uranus from his garden.",
+    "context": "Johannes Hevelius, a Danzig brewer and astronomer, named this faint stretch for the lynx around 1687, saying you needed a lynx's eyes to see it. A telescope honoring William Herschel sits below.",
     "keywordsUp": [
      "keen sight",
      "subtlety",
@@ -565,7 +576,8 @@
     ],
     "upright": "Look closely. The quiet detail matters.",
     "reversed": "You may be straining to see what is not there."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "monoceros",
@@ -592,7 +604,8 @@
     ],
     "upright": "Trust the rare thing, and do the craft that records it.",
     "reversed": "Separate the wish from the fact."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ophiuchus",
@@ -619,7 +632,8 @@
     ],
     "upright": "Handle the difficult thing calmly. Skill heals.",
     "reversed": "Even good help has limits."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "orion",
@@ -673,7 +687,8 @@
     ],
     "upright": "Let the idea lift you, and draw from the spring.",
     "reversed": "Come down long enough to finish something."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "perseus",
@@ -700,7 +715,8 @@
     ],
     "upright": "Face it indirectly if you must, but face it.",
     "reversed": "Do not look so hard at the fear that you freeze."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "pisces",
@@ -727,7 +743,8 @@
     ],
     "upright": "Stay tied to the ones you love while the water is rough.",
     "reversed": "Notice whether the cord holds you or only tugs."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "sagittarius",
@@ -754,7 +771,8 @@
     ],
     "upright": "Pick the target and draw fully.",
     "reversed": "Too many arrows, not enough aim."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "scorpio",
@@ -808,7 +826,8 @@
     ],
     "upright": "What disappeared may brighten again. Wait and watch.",
     "reversed": "The monster looks biggest while you refuse to look."
-   }
+   },
+   "sideways": true
   }
  ]
 }

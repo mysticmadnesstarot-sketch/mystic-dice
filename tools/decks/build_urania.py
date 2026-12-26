@@ -37,47 +37,71 @@ rows=[l.split('|') for l in T.split('\n')]
 ids=[];entries=[];mine=[]
 def font(s,f='DejaVuSerif'): return ImageFont.truetype(f'/usr/share/fonts/truetype/dejavu/{f}.ttf',s)
 out=R/'public/cards/decks/urania-mirror'; (out/'cards').mkdir(parents=True,exist_ok=True)
-crop={27:(.12,.02,.90,.69),40:(.14,.10,.81,.87)}
+crop={27:(.124,.146,.898,.814),40:(.14,.10,.81,.87)}
 for idx,i,name,story,ku,kr,up,rev in rows:
     k=int(idx); im=Image.open(src/it[k-1]['file']).convert('RGB')
     if k in crop:
         a,b,c,d=crop[k]; im=im.crop((int(a*im.width),int(b*im.height),int(c*im.width),int(d*im.height)))
-    W,H=500,750; bg=(236,229,210); card=Image.new('RGB',(W,H),bg); d=ImageDraw.Draw(card)
-    s=min(468/im.width,600/im.height); im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
-    card.paste(im,((W-im.width)//2,(640-im.height)//2+8))
-    fs=34
-    while d.textlength(name,font=font(fs))>440: fs-=1
-    d.text((W/2,685),name,font=font(fs),fill=(40,36,32),anchor='mm')
-    d.text((W/2,722),'URANIA’S MIRROR · 1824',font=font(14),fill=(120,100,70),anchor='mm')
+    wide=im.width>im.height  # wide plates are laid out landscape, then stored turned a quarter
+    W,H=(750,500) if wide else (500,750); card=Image.new('RGB',(W,H),(236,229,210)); d=ImageDraw.Draw(card)
+    bw,bh=(W-36,H-92) if wide else (468,600)
+    s=min(bw/im.width,bh/im.height); im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+    card.paste(im,((W-im.width)//2,18+(bh-im.height)//2 if wide else (640-im.height)//2+8))
+    fs=30 if wide else 34
+    while d.textlength(name,font=font(fs))>W-60: fs-=1
+    d.text((W/2,H-52 if wide else 685),name,font=font(fs),fill=(40,36,32),anchor='mm')
+    d.text((W/2,H-24 if wide else 722),'URANIA’S MIRROR · 1824',font=font(13 if wide else 14),fill=(120,100,70),anchor='mm')
     d.rectangle([10,10,W-10,H-10],outline=(150,120,75),width=2)
-    card.save(out/'cards'/f'{i}.webp','WEBP',quality=84)
+    if wide: card=card.transpose(Image.ROTATE_90)
+    card.save(out/'cards'/f'{i}.webp','WEBP',quality=86)
     meaning=dict(context=story,keywordsUp=ku.split(','),keywordsRev=kr.split(','),upright=up,reversed=rev)
     entries.append(dict(title=it[k-1]['title'],id=i,name=name,suit='major',meaning=meaning))
-    mine.append(dict(id=i,name=name,arcana='oracle',suit='major',suitName='Constellations',rank=len(mine)+1,shortLabel=str(len(mine)+1),image=f'cards/{i}.webp',rights='Public domain 1824 prints; scans via Wikimedia Commons.',source=it[k-1].get('page',''),meaning=meaning))
+    mine.append(dict(id=i,name=name,arcana='oracle',suit='major',suitName='Constellations',rank=len(mine)+1,shortLabel=str(len(mine)+1),image=f'cards/{i}.webp',rights='Public domain 1824 prints; scans via Wikimedia Commons.',source=it[k-1].get('page',''),meaning=meaning,**({'sideways':True} if wide else {})))
 json.dump(entries,open(R/'tools/decks/meanings/urania-mirror-all.json','w'),ensure_ascii=False,indent=1)
 man=dict(schemaVersion=1,id='urania-mirror',name='Urania’s Mirror',subtitle=f'London · 1824 · {len(mine)} cards',creator='Engraved by Sidney Hall',
  description='Hand-colored constellation cards from 1820s London.',cardCount=len(mine),dimensionsMm=dict(width=80,height=120,thickness=.5),edgeColor='#1b2748',
  artworkLicense='Public domain 1824 prints; scans via Wikimedia Commons.',credit='Urania’s Mirror, engraved by Sidney Hall, London, 1824. Public domain, via Wikimedia Commons.',
- back=dict(image='back-v1.webp',rights='Original MMTC design, not an archival back'),
+ back=dict(image='back-v2.webp',rights='Original MMTC design, not an archival back'),
  about=dict(byline='London · 1824',history=['Urania’s Mirror was a boxed set of 32 constellation cards sold in London to teach the night sky. Urania is the Greek Muse of astronomy.',
  'The original cards had small holes at the main stars, so holding one to a lamp showed the pattern shining. The designer was credited only as “a lady”, long a puzzle.',
  'This is a selection of 29 views, some of which show constellations astronomers no longer use. It was made to teach the stars. When used for divination, each constellation brings its figure and story to your question, and the readings are our own.']),cards=mine)
 (out/'manifest.json').write_text(json.dumps(man,ensure_ascii=False,indent=1)+'\n')
-# back: a pierced star chart, the same either way up
-S=2;W,H=500,750
-half=Image.new('RGBA',(W*S,H*S),(0,0,0,0));d=ImageDraw.Draw(half)
-pts=[(110,120),(190,90),(250,170),(330,120),(400,190),(350,260),(240,300),(150,240),(90,310)]
-d.line([(x*S,y*S) for x,y in pts],fill=(190,160,100,255),width=2*S)
-def star(x,y,r,col):
-    import math
-    d.polygon([((x+(r if k%2==0 else r*.38)*math.cos(k*math.pi/8))*S,(y+(r if k%2==0 else r*.38)*math.sin(k*math.pi/8))*S) for k in range(16)],fill=col)
-for n,(x,y) in enumerate(pts): star(x,y,17 if n%3==0 else 11,(240,230,205,255))
-for x,y in [(60,70),(440,60),(440,320),(60,200),(300,60),(410,110),(190,180),(280,240),(70,370),(430,370)]: star(x,y,6,(190,160,100,255))
-b=Image.new('RGBA',(W*S,H*S),(27,39,72,255)); b.alpha_composite(half); b.alpha_composite(half.rotate(180)); d=ImageDraw.Draw(b)
-for r,c,w in [(48,(190,160,100),4),(34,(240,230,205),2),(8,(190,160,100),8)]:
-    d.ellipse([(250-r)*S,(375-r)*S,(250+r)*S,(375+r)*S],outline=c,width=w*S)
-d.rectangle([22*S,22*S,(W-22)*S,(H-22)*S],outline=(190,160,100),width=4*S)
-b.convert('RGB').resize((W,H),Image.LANCZOS).save(out/'back-v1.webp','WEBP',quality=90)
-s=Image.new('RGB',(1500,750),'gray')
-for k,f in enumerate(['back-v1.webp','cards/andromeda.webp','cards/scorpio.webp']): s.paste(Image.open(out/f),(k*500,0))
-s.resize((750,375)).save('/tmp/um.png'); print(len(mine))
+# back: a celestial chart with Orion's stars pricked through it, as the 1824 cards were. Same either way up.
+import math
+K=3;W,H=500,750;CX,CY=250,375
+NAVY,DEEP,BRASS,IVORY=(27,39,72),(17,25,50),(196,166,104),(244,236,214)
+b=Image.new('RGB',(W*K,H*K),DEEP);d=ImageDraw.Draw(b)
+def at(r,a): return ((CX+r*math.cos(a))*K,(CY+r*math.sin(a))*K)
+def ring(r,col,w): d.ellipse([(CX-r)*K,(CY-r)*K,(CX+r)*K,(CY+r)*K],outline=col,width=round(w*K))
+R0=344
+d.ellipse([(CX-R0)*K,(CY-R0)*K,(CX+R0)*K,(CY+R0)*K],fill=NAVY)
+for r in (90,160,232,304): ring(r,(66,78,112),1)
+for n in range(24):
+    a=n*math.pi/12; d.line([at(90,a),at(R0,a)],fill=(66,78,112),width=K)
+ring(R0,BRASS,2.5);ring(R0-16,BRASS,1)
+for n in range(180):
+    a=n*math.pi/90; d.line([at(R0-(16 if n%5==0 else 8),a),at(R0,a)],fill=BRASS,width=K)
+def star(x,y,r,col=IVORY):
+    d.polygon([((x+(r if k%2==0 else r*.3)*math.cos(k*math.pi/4-math.pi/2))*K,(y+(r if k%2==0 else r*.3)*math.sin(k*math.pi/4-math.pi/2))*K) for k in range(8)],fill=col)
+    d.ellipse([(x-r*.34)*K,(y-r*.34)*K,(x+r*.34)*K,(y+r*.34)*K],fill=col)
+# Orion: shoulders, belt, feet, head
+orion={'bet':(196,142),'gam':(302,160),'lam':(254,96),'zet':(228,238),'eps':(250,228),'del':(272,218),'sai':(208,322),'rig':(318,304)}
+lines=[('lam','bet'),('lam','gam'),('bet','zet'),('gam','del'),('zet','eps'),('eps','del'),('zet','sai'),('del','rig')]
+size={'bet':19,'rig':20,'gam':14,'eps':13,'zet':13,'del':12,'sai':12,'lam':11}
+import random
+random.seed(1824); dust=[(random.uniform(40,460),random.uniform(46,372),random.uniform(1,2.6)) for _ in range(70)]
+for flip in (False,True):
+    f=lambda p:(W-p[0],H-p[1]) if flip else p
+    for a,c in lines: d.line([tuple(v*K for v in f(orion[a])),tuple(v*K for v in f(orion[c]))],fill=BRASS,width=2*K)
+    for x,y,r in dust: star(*f((x,y)),r,(150,160,190))
+    for n,p in orion.items(): star(*f(p),size[n])
+ring(40,BRASS,2.5);ring(31,IVORY,1)
+for n in range(16):
+    a=n*math.pi/8; L=27 if n%2==0 else 17
+    d.polygon([at(L,a),at(7,a+.5),at(7,a-.5)],fill=BRASS)
+d.ellipse([(CX-7)*K,(CY-7)*K,(CX+7)*K,(CY+7)*K],fill=IVORY)
+m=Image.new('L',b.size);ImageDraw.Draw(m).rounded_rectangle([18*K,18*K,(W-18)*K,(H-18)*K],radius=24*K,fill=255)
+b=Image.composite(b,Image.new('RGB',b.size,DEEP),m)
+ImageDraw.Draw(b).rounded_rectangle([18*K,18*K,(W-18)*K,(H-18)*K],radius=24*K,outline=BRASS,width=3*K)
+b.resize((W,H),Image.LANCZOS).save(out/'back-v2.webp','WEBP',quality=92)
+print(len(mine),sum(1 for c in mine if c.get('sideways')),'sideways')
