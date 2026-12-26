@@ -960,7 +960,7 @@ export const DECK_CATALOG = [
     fullName: 'Koson’s Creatures (Ohara Koson)',
     manifestUrl: `${DECKS_ROOT}koson-animals/manifest.json`,
     baseUrl: `${DECKS_ROOT}koson-animals/`,
-    thumbUrl: `${DECKS_ROOT}koson-animals/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}koson-animals/back-v2.webp`,
     aspect: 360 / 690,
     edgeColor: '#3d4650',
   },

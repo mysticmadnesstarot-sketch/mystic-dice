@@ -175,3 +175,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26 (Claude): new Ravi Varma back (back-v2, tools/decks/make_ravi_back.py), dev only.
 
 - 2026-12-26 (dev only): Sascha Schneider's wide pictures are now `sideways`, edge to edge (`tools/decks/make_schneider_wide.py`, rerun it after `build_art_oracle.py`), with a new back (`make_schneider_back.py`). Drawer wheel/trackpad scrolling keeps the direction a gesture starts in; only a clearly sideways swipe turns the page.
+
+- 2026-12-26 (dev only; Koson's Creatures IS live, so this waits for a push): faces cropped to the printed area and edge to edge (`tools/decks/make_koson_faces.py`, rerun after `build_art_oracle.py`), new carp back (`make_koson_back.py`). Most source scans are only 280px wide: get larger scans before any print sale.

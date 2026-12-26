@@ -583,6 +583,7 @@ DECKS = {
     'koson-animals': dict(
         name='Koson’s Creatures', subtitle='Ohara Koson · early 1900s', creator='Ohara Koson',
         description='An oracle of animals, birds and seasons from Koson’s woodblock prints.', size=(360, 690), mm=(62, 118), edge='#3d4650',
+        back=dict(image='back-v2.webp', rights='Original MMTC design, not an archival back'),
         suits={'creatures': 'Creatures', 'water': 'Water', 'sky': 'Moon and Sky', 'snow': 'Snow', 'branch': 'Branch and Bloom'},
         rights='Public domain woodblock print by Ohara Koson (died 1945), published before 1931; reproduction via Wikimedia Commons.',
         credit='Ohara Koson, woodblock prints of the early twentieth century. Public domain, via Wikimedia Commons.',
