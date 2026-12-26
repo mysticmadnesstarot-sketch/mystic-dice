@@ -2,6 +2,8 @@
 """Reversible Codex Borbonicus back, from page 16 (card cb-14): its water frame, its paper,
 its spiked eye glyph (twice, head to tail) and its sun shield, redrawn large."""
 import math, pathlib, random
+import cv2
+import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 DECK = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks/borbonicus'
@@ -35,10 +37,37 @@ def paper_sheet(page):
 def brushed(size):
     """Uneven wash, like hand-laid pigment; the same either way up."""
     random.seed(2)
-    small = Image.new('L', (28, 28))
-    small.putdata([random.randrange(205, 256) for _ in range(784)])
-    wash = small.resize(size, Image.Resampling.BICUBIC)
-    return Image.blend(wash, wash.rotate(180), .5).point(lambda v: min(255, v + 12))
+    layers = []
+    for cells, low in ((14, 188), (64, 196)):
+        small = Image.new('L', (cells, cells))
+        small.putdata([random.randrange(low, 256) for _ in range(cells * cells)])
+        layers.append(small.resize(size, Image.Resampling.BICUBIC))
+    wash = ImageChops.multiply(*layers)
+    return Image.blend(wash, wash.rotate(180), .5).point(lambda v: min(255, v + 22))
+
+
+def wobble(im, amount=1.3, cells=20):
+    """Bend the ruled lines as a hand would; opposite points move oppositely, so it stays reversible."""
+    w, h = im.size
+    random.seed(5)
+    field = []
+    for _ in range(2):
+        small = np.array([random.uniform(-1, 1) for _ in range(cells * cells)], np.float32).reshape(cells, cells)
+        big = cv2.resize(small, (w, h), interpolation=cv2.INTER_CUBIC)
+        field.append((big - big[::-1, ::-1]) * amount * .8)
+    xs, ys = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    return Image.fromarray(cv2.remap(np.array(im), xs + field[0], ys + field[1], cv2.INTER_LINEAR))
+
+
+def corner(page, t):
+    """A painted square holding one of the frame's own spirals."""
+    blue = tuple(ImageStat.Stat(page.crop((90, 590, 100, 600))).median)
+    spiral = page.crop((118, 587, 145, 615)).resize((t - 14, t - 14), Image.Resampling.LANCZOS)
+    ink = spiral.convert('L').point(lambda v: max(0, min(255, (85 - v) * 8)))
+    tile = Image.new('RGB', (t, t), blue)
+    tile.paste(spiral, (7, 7), ink)
+    ImageDraw.Draw(tile).rectangle((1, 1, t - 2, t - 2), outline=INK, width=4)
+    return wobble(tile, 1.2, 7)
 
 
 def sun(diameter):
@@ -48,7 +77,7 @@ def sun(diameter):
     c = n / 2
     R = n / 2 - 2 * K
 
-    def ring(f, fill, width=4):
+    def ring(f, fill, width=3):
         d.ellipse((c - R * f, c - R * f, c + R * f, c + R * f), fill=fill, outline=INK, width=width * K)
 
     def at(angle, f):
@@ -61,7 +90,7 @@ def sun(diameter):
         d.line([at(angle - half, inner), at(angle, outer), at(angle + half, inner)], fill=INK, width=3 * K, joint='curve')
         d.line([at(angle, inner), at(angle, outer)], fill=INK, width=2 * K)
 
-    ring(1, OCHRE, 6)
+    ring(.99, OCHRE, 4)
     ring(.93, OCHRE, 2)
     for a in (45, 135, 225, 315):
         point(a, .5, .9, 11, RED, RED)
@@ -78,7 +107,7 @@ def sun(diameter):
         d.line([at(i * 9, .29), at(i * 9, .355)], fill=INK, width=2 * K)
     ring(.29, OCHRE, 3)
     ring(.18, RED, 4)
-    return im.resize((diameter, diameter), Image.Resampling.LANCZOS)
+    return wobble(im.resize((diameter, diameter), Image.Resampling.LANCZOS))
 
 
 def largest(mask):
@@ -175,9 +204,9 @@ def main():
         mitre = Image.new('L', (W, H))
         ImageDraw.Draw(mitre).polygon(shape, fill=255)
         card.paste(layer, (0, 0), mitre)
-    d = ImageDraw.Draw(card)
-    for a, b in (((0, 0), (t, t)), ((W, 0), (W - t, t)), ((0, H), (t, H - t)), ((W, H), (W - t, H - t))):
-        d.line([a, b], fill=INK, width=2)
+    tile = corner(page, t)
+    for at, turn in (((0, 0), 0), ((W - t, H - t), 180), ((W - t, 0), 0), ((0, H - t), 180)):
+        card.paste(tile.rotate(turn), at)
     card.save(DECK / 'back-v2.webp', 'WEBP', quality=93)
 
 
