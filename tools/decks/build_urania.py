@@ -61,7 +61,7 @@ json.dump(entries,open(R/'tools/decks/meanings/urania-mirror-all.json','w'),ensu
 man=dict(schemaVersion=1,id='urania-mirror',name='Urania’s Mirror',subtitle=f'London · 1824 · {len(mine)} cards',creator='Engraved by Sidney Hall',
  description='Hand-colored constellation cards from 1820s London.',cardCount=len(mine),dimensionsMm=dict(width=80,height=120,thickness=.5),edgeColor='#1b2748',
  artworkLicense='Public domain 1824 prints; scans via Wikimedia Commons.',credit='Urania’s Mirror, engraved by Sidney Hall, London, 1824. Public domain, via Wikimedia Commons.',
- back=dict(image='back-v4.webp',rights='Original MMTC design, not an archival back'),
+ back=dict(image='back-v5.webp',rights='Original MMTC design, not an archival back'),
  about=dict(byline='London · 1824',history=['Urania’s Mirror was a boxed set of 32 constellation cards sold in London to teach the night sky. Urania is the Greek Muse of astronomy.',
  'The original cards had small holes at the main stars, so holding one to a lamp showed the pattern shining. The designer was credited only as “a lady”, long a puzzle.',
  'This is a selection of 29 views, some of which show constellations astronomers no longer use. It was made to teach the stars. When used for divination, each constellation brings its figure and story to your question, and the readings are our own.']),cards=mine)
@@ -71,7 +71,8 @@ man=dict(schemaVersion=1,id='urania-mirror',name='Urania’s Mirror',subtitle=f'
 import math,random
 from PIL import ImageChops,ImageFilter
 K=3;W,H=500,750;CX,CY=250,375
-NAVY,DEEP,BRASS,DIMBRASS,IVORY,LINE=(30,44,82),(11,17,38),(204,172,108),(124,108,82),(246,238,216),(72,88,126)
+NAVY,DEEP,BRASS,DIMBRASS,IVORY,LINE=(48,72,96),(35,53,74),(184,158,112),(132,124,104),(240,233,214),(92,114,134)
+CREAM,RULE,CORAL=(236,229,210),(150,120,75),(206,110,92)
 size=(W*K,H*K);random.seed(1824)
 half_turn=lambda p:(W-p[0],H-p[1])
 def both(mask): return ImageChops.lighter(mask,mask.rotate(180))
@@ -80,7 +81,7 @@ def paint(img,col,mask,strength=1.0):
 # ground: light pooled in the middle, with a band of milky way across it
 g=Image.radial_gradient('L').resize((int(W*1.7)*K,int(H*1.25)*K))
 g=g.crop(((g.width-size[0])//2,(g.height-size[1])//2,(g.width+size[0])//2,(g.height+size[1])//2))
-b=Image.composite(Image.new('RGB',size,DEEP),Image.new('RGB',size,(40,58,102)),g.point(lambda v:min(255,int(v*1.25))))
+b=Image.composite(Image.new('RGB',size,DEEP),Image.new('RGB',size,(60,87,110)),g.point(lambda v:min(255,int(v*1.25))))
 def noise(cell):
     w,h=W//cell+2,H//cell+2
     n=Image.frombytes('L',(w,h),bytes(random.getrandbits(8) for _ in range(w*h)))
@@ -88,7 +89,7 @@ def noise(cell):
 band=Image.new('L',size);ImageDraw.Draw(band).line([(-40*K,560*K),(540*K,190*K)],fill=255,width=120*K)
 band=band.filter(ImageFilter.GaussianBlur(38*K))
 cloud=ImageChops.multiply(ImageChops.multiply(noise(34),noise(11)),band).point(lambda v:min(255,v*3))
-paint(b,(128,140,196),both(cloud),.55)
+paint(b,(150,166,176),both(cloud),.16)
 dust=Image.new('L',size);dd=ImageDraw.Draw(dust)
 def dot(dr,x,y,r,v): dr.ellipse([(x-r)*K,(y-r)*K,(x+r)*K,(y+r)*K],fill=v)
 for _ in range(1400):
@@ -135,16 +136,17 @@ dot(mo,62,66,19,255);dot(mo,70,60,17,0)
 brass=ImageChops.lighter(brass,moon);db=ImageDraw.Draw(brass)
 compass(db,438,64,22);ring(db,28,1,(438,64));ring(db,29,1,(62,66))
 for x,y,r in ((100,44,6),(40,112,5),(398,42,5),(461,110,6),(118,72,3),(384,76,3)): compass(db,x,y,r)
+coral=Image.new('L',size);dc=ImageDraw.Draw(coral)
 # the centre: a sunburst inside two rings
 for n in range(48):
     a=n*math.pi/24;L=68 if n%2==0 else 56
-    db.polygon([at(L,a),at(42,a+.04),at(42,a-.04)],fill=255)
-ring(db,42,3);ring(db,35,.8)
-compass(db,CX,CY,33)
+    dc.polygon([at(L,a),at(42,a+.04),at(42,a-.04)],fill=255)
+ring(dc,42,3);ring(dc,35,.8)
+compass(dc,CX,CY,33)
 paint(b,LINE,both(lines));paint(b,DIMBRASS,both(dim))
 shadow=both(brass).filter(ImageFilter.GaussianBlur(3*K))
 paint(b,DEEP,ImageChops.offset(shadow,2*K,3*K),.9)
-paint(b,BRASS,both(brass))
+paint(b,BRASS,both(brass));paint(b,CORAL,coral)
 # Constellations in their true shapes: (stars, joins, centre, scale, turn in degrees)
 def chain(*n): return list(zip(n,n[1:]))
 sky=[
@@ -169,25 +171,45 @@ sky=[
  # Triangulum
  ([(-18,8),(20,12),(2,-18)],chain(0,1,2,0),(322,330),.75,0),
 ]
-path,stars,glow,warm=(Image.new('L',size) for _ in range(4))
-pa,st,gl,wm=(ImageDraw.Draw(m) for m in (path,stars,glow,warm))
+path,stars,bounds=(Image.new('L',size) for _ in range(3))
+pa,st,bo=(ImageDraw.Draw(m) for m in (path,stars,bounds))
+def hull(pts):  # outermost points, in order
+    pts=sorted(pts);cross=lambda o,a,b:(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);out_=[]
+    for seq in (pts,pts[::-1]):
+        h=[]
+        for q in seq:
+            while len(h)>1 and cross(h[-2],h[-1],q)<=0: h.pop()
+            h.append(q)
+        out_+=h[:-1]
+    return out_
 for pts,links,(ox,oy),sc,turn in sky:
     c,sn=math.cos(math.radians(turn)),math.sin(math.radians(turn))
     at_=[(ox+(x*c-y*sn)*sc,oy+(x*sn+y*c)*sc) for x,y in pts]
     for i,j in links: pa.line([tuple(v*K for v in at_[i]),tuple(v*K for v in at_[j])],fill=255,width=round(1.1*K))
     lead=random.randrange(len(at_))  # one bright star in each
+    mx=sum(x for x,_ in at_)/len(at_);my=sum(y for _,y in at_)/len(at_)
+    edge=hull([(x+(x-mx)/(math.hypot(x-mx,y-my) or 1)*13,y+(y-my)/(math.hypot(x-mx,y-my) or 1)*13) for x,y in at_])
+    run=0.0
+    for (ax,ay),(bx,by) in zip(edge,edge[1:]+edge[:1]):  # dotted boundary, as on the plates
+        L=math.hypot(bx-ax,by-ay)
+        while run<L: dot(bo,ax+(bx-ax)*run/L,ay+(by-ay)*run/L,.75,255); run+=4.6
+        run-=L
     for k,(x,y) in enumerate(at_):
         r=12 if k==lead else random.uniform(5.5,8.5)
-        compass(st,x,y,r);dot(st,x,y,r*.3,255);dot(gl,x,y,r*.7,255)
-        if k==lead: ring(pa,r*.85,.6,(x,y));dot(wm,x,y,11,255)
-paint(b,(120,160,255),both(glow).filter(ImageFilter.GaussianBlur(6*K)),.9)
-paint(b,(255,170,90),both(warm).filter(ImageFilter.GaussianBlur(8*K)),.7)
+        compass(st,x,y,r);dot(st,x,y,r*.3,255)
+        if k==lead: ring(pa,r*.85,.6,(x,y))
+paint(b,(196,196,182),both(bounds),.75)
 paint(b,BRASS,both(path));paint(b,IVORY,both(stars))
 # paper grain, shade at the edges, and a double rule
 b=Image.blend(b,ImageChops.overlay(b,Image.merge('RGB',[noise(1)]*3)),.14)
-m=Image.new('L',size);ImageDraw.Draw(m).rounded_rectangle([16*K,16*K,(W-16)*K,(H-16)*K],radius=26*K,fill=255)
-b=Image.composite(b,Image.new('RGB',size,DEEP),m);d=ImageDraw.Draw(b)
-d.rounded_rectangle([16*K,16*K,(W-16)*K,(H-16)*K],radius=26*K,outline=BRASS,width=3*K)
-d.rounded_rectangle([23*K,23*K,(W-23)*K,(H-23)*K],radius=20*K,outline=DIMBRASS,width=K)
-b.resize((W,H),Image.LANCZOS).save(out/'back-v4.webp','WEBP',quality=92)
+# mounted like the faces: warm paper, a thin bronze rule, and the sky set in as an engraved plate
+card=Image.new('RGB',size,CREAM);d=ImageDraw.Draw(card)
+box=(30,30,W-30,H-30)
+sky_plate=b.crop((14*K,14*K,(W-14)*K,(H-14)*K)).resize(((box[2]-box[0])*K,(box[3]-box[1])*K),Image.LANCZOS)
+card.paste(sky_plate,(box[0]*K,box[1]*K))
+d.rectangle([v*K for v in box],outline=(60,54,44),width=round(1.5*K))
+d.rectangle([(box[0]-5)*K,(box[1]-5)*K,(box[2]+5)*K,(box[3]+5)*K],outline=RULE,width=K)
+d.rectangle([10*K,10*K,(W-10)*K,(H-10)*K],outline=RULE,width=2*K)
+b=card
+b.resize((W,H),Image.LANCZOS).save(out/'back-v5.webp','WEBP',quality=92)
 print(len(mine),sum(1 for c in mine if c.get('sideways')),'sideways')
