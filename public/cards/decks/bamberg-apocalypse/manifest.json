@@ -295,7 +295,8 @@
     ],
     "upright": "Something has been set moving. Ride along with it and keep asking what it is for.",
     "reversed": "Winning has begun to matter more than arriving. Check the direction."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-11",
@@ -322,7 +323,8 @@
     ],
     "upright": "Tempers are up. You can hold your ground without drawing the sword.",
     "reversed": "A quarrel is feeding on itself. Be the one who puts it down first."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-12",
@@ -349,7 +351,8 @@
     ],
     "upright": "Weigh things honestly and share by need. There is more to go around than fear says.",
     "reversed": "You are counting every grain. Ask for help, or notice who has less."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-13",
@@ -376,7 +379,8 @@
     ],
     "upright": "Look the ending in the face and it gets smaller. Spend today on what matters.",
     "reversed": "Fear has been riding ahead of you. Come back to this hour and what it needs."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-14",
@@ -511,7 +515,8 @@
     ],
     "upright": "Heed the alarm, then count what is still standing. It is more than you feared.",
     "reversed": "You have heard this warning before. Answer it now, while it is small."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-19",
@@ -592,7 +597,8 @@
     ],
     "upright": "Read what is open and let the rest stay sealed. You have enough to go on.",
     "reversed": "Think before you repeat it. Some things are told to you for keeping."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-22",
@@ -619,7 +625,8 @@
     ],
     "upright": "Take the lesson all the way in. Sweet and bitter can both be good for you.",
     "reversed": "This will need time to digest. Do not promise anything on a full stomach."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-23",
@@ -673,7 +680,8 @@
     ],
     "upright": "You were braced for a blow and it is a song. Unclench and listen.",
     "reversed": "Good news is hard to take in after a long alarm. Let it be true for a minute."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-25",
@@ -781,7 +789,8 @@
     ],
     "upright": "See the thing for what it is. Size and noise are no reason to bow.",
     "reversed": "You have been dazzled into silence. Notice who gains from your being impressed."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-29",
@@ -862,7 +871,8 @@
     ],
     "upright": "Three messages have arrived. Take the hopeful one first, then act on the warning.",
     "reversed": "You have done enough for today. What you did will keep going without you."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ba-32",

@@ -52,7 +52,8 @@
     ],
     "upright": "You know the way in the dark. Lean forward and go.",
     "reversed": "You may be running from something on the ground. Look down and see how small it is."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-02",
@@ -79,7 +80,8 @@
     ],
     "upright": "You have hold of the reins, even if they are vines. Steer by what you have grown.",
     "reversed": "The thing pulling you has a big grin and no plan. Shorten the reins."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-03",
@@ -133,7 +135,8 @@
     ],
     "upright": "Wake someone up to see this. It will be a story for both of you.",
     "reversed": "You have watched other people's adventures all evening. Open the window a little wider."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-05",
@@ -214,7 +217,8 @@
     ],
     "upright": "An old gift works perfectly well in a new machine. Climb in and learn the controls.",
     "reversed": "Newer has not made it better. Ask what the broom did well."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-08",
@@ -241,7 +245,8 @@
     ],
     "upright": "A small, deliberate act can settle the mind. Plant your seeds and go home to supper.",
     "reversed": "You have guarded the door so well that no one visits. Leave off one lock."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-09",
@@ -295,7 +300,8 @@
     ],
     "upright": "Wave back. Good fortune likes to be greeted.",
     "reversed": "You found the thimble when you wanted the ring. The cake is still good."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-11",
@@ -322,7 +328,8 @@
     ],
     "upright": "You are holding several lines at once, and they all answer to you. Keep a light hand.",
     "reversed": "Notice who is holding the string. You can let go of your end."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-12",
@@ -349,7 +356,8 @@
     ],
     "upright": "Play it loudly. Someone on the melon is delighted.",
     "reversed": "One listener looks worried. Turn it down a little and ask what is wrong."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-13",
@@ -376,7 +384,8 @@
     ],
     "upright": "Take one end of the pole. The big thing is easy with two.",
     "reversed": "One of you is carrying more. Stop, set it down and change shoulders."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-14",
@@ -430,7 +439,8 @@
     ],
     "upright": "Bring a friend and go up. The view will make you both laugh.",
     "reversed": "The idea is large and mostly gas. Tie it to something before you climb aboard."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-16",
@@ -511,7 +521,8 @@
     ],
     "upright": "Everyone is aboard and the lamps are lit. Enjoy the road you are on.",
     "reversed": "A good era is closing. Take the long way home, and thank the passengers."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-19",
@@ -592,7 +603,8 @@
     ],
     "upright": "You asked, and you are brave enough to look. Hold the candle steady.",
     "reversed": "You do not need to know tonight. Blow out the light and let it stay a mystery."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-22",
@@ -754,7 +766,8 @@
     ],
     "upright": "Send it. Five words are plenty.",
     "reversed": "You wrote the message and kept the card. The post still runs in the morning."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-28",
@@ -862,7 +875,8 @@
     ],
     "upright": "Two sides, one grinning pumpkin. Be the one in the middle who is not upset.",
     "reversed": "You are both frightened and both showing it as anger. Sit down first."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-32",
@@ -943,7 +957,8 @@
     ],
     "upright": "Put your arms around someone who is frightened. You need not explain the pumpkin.",
     "reversed": "You are pretending not to be scared. Say it, and let yourself be held."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "hw-35",
@@ -997,7 +1012,8 @@
     ],
     "upright": "It is ridiculous, and no one is hurt. Set down the pail and laugh.",
     "reversed": "Spare a thought for the cow. Undo it, and bring her something nice."
-   }
+   },
+   "sideways": true
   }
  ]
 }

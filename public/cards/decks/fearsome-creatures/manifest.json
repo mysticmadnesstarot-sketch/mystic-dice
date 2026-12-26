@@ -52,7 +52,8 @@
     ],
     "upright": "Find something solid and lean on it. Sleeping upright is still sleeping.",
     "reversed": "Check whatever you are leaning on for saw marks. Then see if anyone is quietly leaning on you."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-02",
@@ -79,7 +80,8 @@
     ],
     "upright": "Let it bounce off. Very little of what gets thrown at you today has to go in.",
     "reversed": "Mind what you shoot at, since it may come right back. And keep your one weak spot away from matches."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-03",
@@ -133,7 +135,8 @@
     ],
     "upright": "You can carry an old joke into a new country. Let the place change you a little.",
     "reversed": "A long move can sour anybody. Before you jump out at someone, consider that you may just miss home."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-05",
@@ -160,7 +163,8 @@
     ],
     "upright": "Let the solemn thing be a little funny. It can wobble and still get where it is going.",
     "reversed": "Everyone ahead of you in this line has exploded. You are free to turn around and go back to the meadow."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-06",
@@ -187,7 +191,8 @@
     ],
     "upright": "Wait on the ridge until the moment is right, then commit. Gravity will do most of the work.",
     "reversed": "It is steeper than it looks and something is smiling at the bottom. Also, use less dynamite."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-07",
@@ -214,7 +219,8 @@
     ],
     "upright": "Change feet. The same road is easier with the other pair.",
     "reversed": "The signs do not match because somebody is walking them upside down. Stop tracking and look up."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-08",
@@ -268,7 +274,8 @@
     ],
     "upright": "You did the work some nights ago, and now it is ready. Go and dance about it.",
     "reversed": "You have been around this cactus twice already. Drink some water and be kind to tomorrow."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-10",
@@ -295,7 +302,8 @@
     ],
     "upright": "Dig at the root and dinner comes down to you. Being a little ridiculous is no obstacle.",
     "reversed": "You can see only one direction. Before you topple the tree, ask someone what is standing beside it."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-11",
@@ -322,7 +330,8 @@
     ],
     "upright": "Have the cry. You will be surprised how much lighter the sack is afterwards.",
     "reversed": "You look better than you think, and you are easier to follow than you hoped. Let a friend catch up."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-12",
@@ -349,7 +358,8 @@
     ],
     "upright": "Something is humming just ahead. Listen well, keep your wits, and take the wide side of the bend.",
     "reversed": "You are going around so fast that no one can see you. Slow down before you hit somebody."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-13",
@@ -430,7 +440,8 @@
     ],
     "upright": "Your season has come. Drop what only helped you on dry ground, and swim.",
     "reversed": "Something is moving under a smooth surface. Go around, and ask about it when it thaws."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-16",
@@ -457,7 +468,8 @@
     ],
     "upright": "Let it all roll over. You have spare legs for exactly this.",
     "reversed": "You are fighting because every side of you is up. Sit still until the ground does."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "lw-17",

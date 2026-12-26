@@ -149,7 +149,8 @@
     ],
     "upright": "Notice where everyone is heading, then choose.",
     "reversed": "Following the push is still a choice."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "dc-06",
@@ -199,7 +200,8 @@
     ],
     "upright": "Stay calm and keep your guide close.",
     "reversed": "Do not argue with every heckler."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "dc-08",
@@ -224,7 +226,8 @@
     ],
     "upright": "Keep your boat moving past old quarrels.",
     "reversed": "Anger pulls at the hull. Let go of the oar fight."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "dc-09",
@@ -299,7 +302,8 @@
     ],
     "upright": "Thank the one who taught you.",
     "reversed": "Love them and still see them clearly."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "dc-12",
@@ -324,7 +328,8 @@
     ],
     "upright": "Set down the face that is heavy to wear.",
     "reversed": "Polish on the outside is costing you."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "dc-13",
@@ -499,7 +504,8 @@
     ],
     "upright": "This is the lowest point. The way out starts here.",
     "reversed": "Flapping harder keeps the ice cold. Stop."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "dc-20",
