@@ -129,7 +129,7 @@ def make(n):
     if n=='circle': cut_pic(np.where(r<330,0,1+q(np.pi/8,8)))
     if n=='crow': cut_pic(np.where(r<350,0,1+q(np.pi/4,4)))
     if n=='deep': cut_pic(((yy+46*np.sin(xx/120))//300).astype(int))
-    if n=='palm': cut_pic(np.where(r<I*.40,0,1+q(0,4)))
+    if n=='palm': cut_pic(np.zeros_like(lab))
     if n=='sky': cut_pic(np.where(r<230,0,np.where(r<I*.47,1+q(0,6),10+q(0,4))))
     if n=='sunmoon':
         sun=np.hypot(xx-(o+I*.27),yy-(o+I*.27))<I*.23; moon=np.hypot(xx-(o+I*.73),yy-(o+I*.73))<I*.23
