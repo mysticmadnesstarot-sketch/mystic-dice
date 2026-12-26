@@ -761,6 +761,18 @@ export const DECK_CATALOG = [
     edgeColor: '#1f3a36',
   },
   {
+    id: 'redoute-lilies',
+    label: "Redouté's Lilies",
+    shortLabel: 'Lilies',
+    subtitle: 'Flower plates · 44 cards',
+    fullName: "Redouté's Les Liliacées",
+    manifestUrl: `${DECKS_ROOT}redoute-lilies/manifest.json`,
+    baseUrl: `${DECKS_ROOT}redoute-lilies/`,
+    thumbUrl: `${DECKS_ROOT}redoute-lilies/back-v1.webp`,
+    aspect: 600 / 800,
+    edgeColor: '#2f4a3a',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',

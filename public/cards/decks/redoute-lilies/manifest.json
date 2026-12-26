@@ -1,0 +1,1081 @@
+{
+ "schemaVersion": 1,
+ "id": "redoute-lilies",
+ "name": "Redouté's Lilies",
+ "creator": "Pierre-Joseph Redouté",
+ "description": "Lilies, irises and bulbs from the great flower painter of Paris.",
+ "edgeColor": "#2f4a3a",
+ "credit": "P.-J. Redouté, Les Liliacées, 1802 to 1816. Scans from the Missouri Botanical Garden. Public domain.",
+ "about": {
+  "byline": "Les Liliacées · 1802 to 1816",
+  "history": [
+   "Pierre-Joseph Redouté painted flowers for the French court and then for the Empress Josephine, whose garden at Malmaison gathered plants from around the world.",
+   "Les Liliacées appeared in parts between 1802 and 1816, in eight volumes. Redouté used lily widely: irises, amaryllis, orchids and many bulbs are all here.",
+   "These forty-four plates come from the first four volumes. The plant facts are a doorway, and the readings are ours."
+  ]
+ },
+ "subtitle": "Flower plates · 44 cards",
+ "cardCount": 44,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "rl-01",
+   "name": "Little Turk's Cap Lily",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "True Lilies and Daylilies",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/rl-01.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Redouté labels it Lilium pomponium, the pompon lily, a scarlet lily from the mountains of southern Europe with petals curled right back.",
+    "keywordsUp": [
+     "vivid courage",
+     "standing out"
+    ],
+    "keywordsRev": [
+     "showing off"
+    ],
+    "upright": "Be bright on purpose.",
+    "reversed": "The display is louder than the feeling."
+   }
+  },
+  {
+   "id": "rl-02",
+   "name": "American Turk's Cap",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "True Lilies and Daylilies",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/rl-02.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Lilium superbum, from eastern North America, can grow taller than a person and carry dozens of flowers on one stem.",
+    "keywordsUp": [
+     "abundance",
+     "reaching high"
+    ],
+    "keywordsRev": [
+     "overextending"
+    ],
+    "upright": "Grow to your full height.",
+    "reversed": "Too many blooms can bend the stem. Choose."
+   }
+  },
+  {
+   "id": "rl-03",
+   "name": "Wood Lily",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "True Lilies and Daylilies",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/rl-03.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Lilium philadelphicum is unusual among wild lilies for holding its cup straight up to the sky.",
+    "keywordsUp": [
+     "open-faced honesty"
+    ],
+    "keywordsRev": [
+     "exposure"
+    ],
+    "upright": "Face the thing directly, with nothing hidden.",
+    "reversed": "You may be more open than is safe here."
+   }
+  },
+  {
+   "id": "rl-04",
+   "name": "Pyrenean Lily",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "True Lilies and Daylilies",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/rl-04.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "This yellow lily of the Pyrenees is known for a strong smell that not everyone enjoys.",
+    "keywordsUp": [
+     "hardiness",
+     "mountain calm"
+    ],
+    "keywordsRev": [
+     "a hard first impression"
+    ],
+    "upright": "Keep your own character. The right people will stay.",
+    "reversed": "Notice what others are reacting to before you dismiss it."
+   }
+  },
+  {
+   "id": "rl-05",
+   "name": "Martagon Lily",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "True Lilies and Daylilies",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/rl-05.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Martagon lilies can take years from seed to first flower, and then live for decades.",
+    "keywordsUp": [
+     "patience",
+     "old roots"
+    ],
+    "keywordsRev": [
+     "slow to show"
+    ],
+    "upright": "Give this the years it needs.",
+    "reversed": "Waiting has turned into putting off."
+   }
+  },
+  {
+   "id": "rl-06",
+   "name": "Orange Lily",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "True Lilies and Daylilies",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/rl-06.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Lilium bulbiferum forms little bulbs along its stem, each able to start a new plant.",
+    "keywordsUp": [
+     "warmth",
+     "new growth from old"
+    ],
+    "keywordsRev": [
+     "scattering yourself"
+    ],
+    "upright": "One effort seeds several more.",
+    "reversed": "Spreading out may cost the main flower."
+   }
+  },
+  {
+   "id": "rl-07",
+   "name": "Yellow Daylily",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "True Lilies and Daylilies",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/rl-07.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Hemerocallis means beauty for a day: each flower is brief, and another follows.",
+    "keywordsUp": [
+     "today",
+     "gladness"
+    ],
+    "keywordsRev": [
+     "putting joy off"
+    ],
+    "upright": "Enjoy this one while it is open.",
+    "reversed": "Do not mourn a bloom that has a successor."
+   }
+  },
+  {
+   "id": "rl-08",
+   "name": "Tawny Daylily",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "True Lilies and Daylilies",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/rl-08.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Long grown in China, where daylily buds are also eaten, it spreads wherever it is planted.",
+    "keywordsUp": [
+     "persistence",
+     "making do"
+    ],
+    "keywordsRev": [
+     "taking over"
+    ],
+    "upright": "You can thrive on ordinary ground.",
+    "reversed": "What you started is crowding other things."
+   }
+  },
+  {
+   "id": "rl-09",
+   "name": "Blue Hosta",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "True Lilies and Daylilies",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/rl-09.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Redouté calls it a blue daylily. Today it is a hosta, a shade plant from East Asia.",
+    "keywordsUp": [
+     "shade",
+     "quiet strength"
+    ],
+    "keywordsRev": [
+     "hiding away"
+    ],
+    "upright": "A cooler, quieter place suits this.",
+    "reversed": "Names and places change. Are you still in the right one?"
+   }
+  },
+  {
+   "id": "rl-10",
+   "name": "Jacobean Lily",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 1,
+   "shortLabel": "10",
+   "image": "cards/rl-10.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Named for Saint James, its deep red flower was likened to the cross worn by the knights of Santiago.",
+    "keywordsUp": [
+     "devotion",
+     "a bold cross"
+    ],
+    "keywordsRev": [
+     "drama"
+    ],
+    "upright": "Stand for what you have vowed.",
+    "reversed": "A grand gesture is standing in for steady work."
+   }
+  },
+  {
+   "id": "rl-11",
+   "name": "Queen's Amaryllis",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 2,
+   "shortLabel": "11",
+   "image": "cards/rl-11.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Redouté names it for the queen. It is a South American bulb that flowers in great trumpets.",
+    "keywordsUp": [
+     "dignity",
+     "taking your place"
+    ],
+    "keywordsRev": [
+     "pride"
+    ],
+    "upright": "Carry yourself as if you belong. You do.",
+    "reversed": "Rank is not the same as warmth."
+   }
+  },
+  {
+   "id": "rl-12",
+   "name": "Striped Amaryllis",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/rl-12.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "The red and white stripes of this South American bulb made it a parent of many garden hybrids.",
+    "keywordsUp": [
+     "distinct marks",
+     "celebration"
+    ],
+    "keywordsRev": [
+     "trying to be uniform"
+    ],
+    "upright": "Your odd markings are the gift. Pass them on.",
+    "reversed": "Smoothing yourself out will lose the point."
+   }
+  },
+  {
+   "id": "rl-13",
+   "name": "Guernsey Lily",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 4,
+   "shortLabel": "13",
+   "image": "cards/rl-13.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "A South African flower named for Guernsey, where a tale says bulbs washed ashore from a wreck.",
+    "keywordsUp": [
+     "arrival by chance",
+     "sparkle"
+    ],
+    "keywordsRev": [
+     "feeling out of place"
+    ],
+    "upright": "You can root where you landed.",
+    "reversed": "Longing for elsewhere hides what is growing here."
+   }
+  },
+  {
+   "id": "rl-14",
+   "name": "Golden Spider Lily",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 5,
+   "shortLabel": "14",
+   "image": "cards/rl-14.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Spider lilies of East Asia send up flowers on a bare stem, apart from their leaves.",
+    "keywordsUp": [
+     "sudden flowering",
+     "surprise"
+    ],
+    "keywordsRev": [
+     "bare waiting"
+    ],
+    "upright": "Something appears all at once. It was preparing.",
+    "reversed": "Nothing shows yet. That does not mean nothing is there."
+   }
+  },
+  {
+   "id": "rl-15",
+   "name": "Belladonna Lily",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 6,
+   "shortLabel": "15",
+   "image": "cards/rl-15.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Called naked lady by gardeners, it blooms after its leaves have died away.",
+    "keywordsUp": [
+     "beauty on its own terms"
+    ],
+    "keywordsRev": [
+     "judging by looks"
+    ],
+    "upright": "Show up unadorned.",
+    "reversed": "A pretty name can hide a poisonous bulb. Look further."
+   }
+  },
+  {
+   "id": "rl-16",
+   "name": "Scarlet Paintbrush Bulb",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 7,
+   "shortLabel": "16",
+   "image": "cards/rl-16.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "This South African bulb keeps broad leaves and a fierce red flower in a thick, plump base.",
+    "keywordsUp": [
+     "stored strength"
+    ],
+    "keywordsRev": [
+     "holding back too long"
+    ],
+    "upright": "You have reserves. Use some.",
+    "reversed": "Saving everything for later is its own waste."
+   }
+  },
+  {
+   "id": "rl-17",
+   "name": "Blood Lily",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 8,
+   "shortLabel": "17",
+   "image": "cards/rl-17.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "A globe of fine scarlet threads, it rises from a bulb that waits out the dry season.",
+    "keywordsUp": [
+     "burst of life",
+     "intensity"
+    ],
+    "keywordsRev": [
+     "burning out"
+    ],
+    "upright": "Let yourself be fully lit.",
+    "reversed": "Rest is the other half of this cycle."
+   }
+  },
+  {
+   "id": "rl-18",
+   "name": "Reddening Crinum",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 9,
+   "shortLabel": "18",
+   "image": "cards/rl-18.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Crinums are large bulbs of warm, wet places, heavy with long white petals.",
+    "keywordsUp": [
+     "generosity",
+     "weight carried"
+    ],
+    "keywordsRev": [
+     "too much at once"
+    ],
+    "upright": "Give lavishly, and support the stem.",
+    "reversed": "You are bending under what you are offering."
+   }
+  },
+  {
+   "id": "rl-19",
+   "name": "Spider Flower of the Islands",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 10,
+   "shortLabel": "19",
+   "image": "cards/rl-19.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Pancratium flowers have a cup fringed with long, narrow petals and are often scented toward night.",
+    "keywordsUp": [
+     "grace",
+     "evening"
+    ],
+    "keywordsRev": [
+     "fragility"
+    ],
+    "upright": "Move delicately. It carries further.",
+    "reversed": "Protect the fine edges of this."
+   }
+  },
+  {
+   "id": "rl-20",
+   "name": "Summer Snowflake",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 11,
+   "shortLabel": "20",
+   "image": "cards/rl-20.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Despite the name it flowers in spring, often in damp meadows by rivers.",
+    "keywordsUp": [
+     "small clarity",
+     "fresh water"
+    ],
+    "keywordsRev": [
+     "being overlooked"
+    ],
+    "upright": "A quiet, clean answer.",
+    "reversed": "Do not let the label decide what something is."
+   }
+  },
+  {
+   "id": "rl-21",
+   "name": "Many-Flowered Narcissus",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Amaryllis and Their Kin",
+   "rank": 12,
+   "shortLabel": "21",
+   "image": "cards/rl-21.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "This fragrant narcissus, several blooms to a stem, is a flower of the Chinese New Year.",
+    "keywordsUp": [
+     "renewal",
+     "many at once"
+    ],
+    "keywordsRev": [
+     "self-absorption"
+    ],
+    "upright": "A fresh start with company.",
+    "reversed": "Look up from your own reflection."
+   }
+  },
+  {
+   "id": "rl-22",
+   "name": "Mourning Iris",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 1,
+   "shortLabel": "22",
+   "image": "cards/rl-22.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Iris susiana, named for the Persian city of Susa, has large, dusky, veined petals.",
+    "keywordsUp": [
+     "deep feeling",
+     "mystery"
+    ],
+    "keywordsRev": [
+     "staying in the dark"
+    ],
+    "upright": "Let something serious be beautiful.",
+    "reversed": "Grief or gravity is taking the whole garden."
+   }
+  },
+  {
+   "id": "rl-23",
+   "name": "Florentine Iris",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 2,
+   "shortLabel": "23",
+   "image": "cards/rl-23.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Its dried root, orris, smells of violets after long storage and is used in perfume.",
+    "keywordsUp": [
+     "memory",
+     "slow worth"
+    ],
+    "keywordsRev": [
+     "hurrying the process"
+    ],
+    "upright": "What matures will be fragrant.",
+    "reversed": "It is not ready. Leave it longer."
+   }
+  },
+  {
+   "id": "rl-24",
+   "name": "Fringed Iris",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 3,
+   "shortLabel": "24",
+   "image": "cards/rl-24.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "A pale iris from China and Japan with frilled petals and fan-like leaves.",
+    "keywordsUp": [
+     "delicacy",
+     "detail"
+    ],
+    "keywordsRev": [
+     "fussiness"
+    ],
+    "upright": "Attend to the small edges.",
+    "reversed": "Perfecting the trim while the middle waits."
+   }
+  },
+  {
+   "id": "rl-25",
+   "name": "Scorpion Iris",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 4,
+   "shortLabel": "25",
+   "image": "cards/rl-25.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "A Mediterranean iris that grows from a bulb and flowers in the cool season.",
+    "keywordsUp": [
+     "fierce tenderness",
+     "timing"
+    ],
+    "keywordsRev": [
+     "a hidden sting"
+    ],
+    "upright": "Bloom in your off season.",
+    "reversed": "Check the sweet offer for its tail."
+   }
+  },
+  {
+   "id": "rl-26",
+   "name": "Tiger Flower",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 5,
+   "shortLabel": "26",
+   "image": "cards/rl-26.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Tigridia of Mexico opens a spotted flower that lasts a single day. Its bulbs were once eaten.",
+    "keywordsUp": [
+     "one vivid day",
+     "boldness"
+    ],
+    "keywordsRev": [
+     "fleeting attention"
+    ],
+    "upright": "Act while it is open.",
+    "reversed": "Do not build on a one-day thrill."
+   }
+  },
+  {
+   "id": "rl-27",
+   "name": "Bird of Paradise",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 6,
+   "shortLabel": "27",
+   "image": "cards/rl-27.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Named Strelitzia reginae for Queen Charlotte, born a princess of Mecklenburg-Strelitz.",
+    "keywordsUp": [
+     "freedom",
+     "a proud arrival"
+    ],
+    "keywordsRev": [
+     "being all display"
+    ],
+    "upright": "Lift your head. Something in you wants to fly.",
+    "reversed": "The crest is up and nothing is moving."
+   }
+  },
+  {
+   "id": "rl-28",
+   "name": "The Crane Flower",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 7,
+   "shortLabel": "28",
+   "image": "cards/rl-28.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "This plate lays the bloom open beside its parts, shaped to carry pollen on the feet of birds.",
+    "keywordsUp": [
+     "structure",
+     "how beauty works"
+    ],
+    "keywordsRev": [
+     "taking apart too much"
+    ],
+    "upright": "Learn the mechanism and love it more.",
+    "reversed": "Analysis is replacing the experience."
+   }
+  },
+  {
+   "id": "rl-29",
+   "name": "Indian Shot",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 8,
+   "shortLabel": "29",
+   "image": "cards/rl-29.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Canna indica, from the Americas, has seeds so hard they were used as beads and shot.",
+    "keywordsUp": [
+     "resilience",
+     "tropical cheer"
+    ],
+    "keywordsRev": [
+     "hard shell"
+    ],
+    "upright": "Keep your colour, keep your core.",
+    "reversed": "Armour has made it hard to sprout."
+   }
+  },
+  {
+   "id": "rl-30",
+   "name": "Yellow Canna",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 9,
+   "shortLabel": "30",
+   "image": "cards/rl-30.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Redouté's limp-petalled canna grows in the marshes of the American southeast.",
+    "keywordsUp": [
+     "ease",
+     "soft light"
+    ],
+    "keywordsRev": [
+     "wilting under pressure"
+    ],
+    "upright": "Relax into warm conditions.",
+    "reversed": "Find water before you push on."
+   }
+  },
+  {
+   "id": "rl-31",
+   "name": "Glory Lily",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 10,
+   "shortLabel": "31",
+   "image": "cards/rl-31.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "The leaf tips of Gloriosa curl into tendrils. Every part of the plant is poisonous.",
+    "keywordsUp": [
+     "climbing",
+     "reaching for support"
+    ],
+    "keywordsRev": [
+     "entanglement"
+    ],
+    "upright": "Hold on to something and rise.",
+    "reversed": "Admire it, and keep a boundary."
+   }
+  },
+  {
+   "id": "rl-32",
+   "name": "Lady's Slipper",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 11,
+   "shortLabel": "32",
+   "image": "cards/rl-32.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "This orchid needs a partner fungus and years to grow, and picking it helped make it rare.",
+    "keywordsUp": [
+     "rarity",
+     "protection"
+    ],
+    "keywordsRev": [
+     "taking what should stay"
+    ],
+    "upright": "Some things are for looking at. Guard it.",
+    "reversed": "Do not uproot it to own it."
+   }
+  },
+  {
+   "id": "rl-33",
+   "name": "Blue Dayflower",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Irises and Bright Strangers",
+   "rank": 12,
+   "shortLabel": "33",
+   "image": "cards/rl-33.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Commelina flowers open in the morning and close by afternoon.",
+    "keywordsUp": [
+     "clear sky",
+     "brief truth"
+    ],
+    "keywordsRev": [
+     "passing mood"
+    ],
+    "upright": "Say it in the morning while it is clear.",
+    "reversed": "This feeling will pass. Wait before deciding."
+   }
+  },
+  {
+   "id": "rl-34",
+   "name": "Crown Imperial",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 1,
+   "shortLabel": "34",
+   "image": "cards/rl-34.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "A ring of hanging bells under a tuft of leaves, it came to European gardens from Persia and Turkey.",
+    "keywordsUp": [
+     "leadership",
+     "presence"
+    ],
+    "keywordsRev": [
+     "self-importance"
+    ],
+    "upright": "Take the head of the table kindly.",
+    "reversed": "Look under the crown. The bells hang down for a reason."
+   }
+  },
+  {
+   "id": "rl-35",
+   "name": "Scented Grape Hyacinth",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 2,
+   "shortLabel": "35",
+   "image": "cards/rl-35.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Its flowers are dull to look at and strongly perfumed.",
+    "keywordsUp": [
+     "subtle sweetness"
+    ],
+    "keywordsRev": [
+     "being missed"
+    ],
+    "upright": "The value is in what people notice up close.",
+    "reversed": "Do not judge it from across the room."
+   }
+  },
+  {
+   "id": "rl-36",
+   "name": "Portuguese Squill",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 3,
+   "shortLabel": "36",
+   "image": "cards/rl-36.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Called Scilla peruviana although it comes from the Mediterranean, a mix-up over where the bulbs were shipped from.",
+    "keywordsUp": [
+     "wrong names, true selves"
+    ],
+    "keywordsRev": [
+     "assumption"
+    ],
+    "upright": "Correct the story kindly.",
+    "reversed": "You may be working from a mistaken label."
+   }
+  },
+  {
+   "id": "rl-37",
+   "name": "Sea Squill",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 4,
+   "shortLabel": "37",
+   "image": "cards/rl-37.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "A huge Mediterranean bulb used in medicine since ancient times, and also as rat poison.",
+    "keywordsUp": [
+     "endurance",
+     "old remedy"
+    ],
+    "keywordsRev": [
+     "bitterness"
+    ],
+    "upright": "The dose matters. Use strength carefully.",
+    "reversed": "What heals in little harms in much."
+   }
+  },
+  {
+   "id": "rl-38",
+   "name": "Golden Garlic",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 5,
+   "shortLabel": "38",
+   "image": "cards/rl-38.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Moly is the name of the magic herb Hermes gives Odysseus against Circe.",
+    "keywordsUp": [
+     "luck",
+     "warding off"
+    ],
+    "keywordsRev": [
+     "chasing a charm"
+    ],
+    "upright": "You have protection. Go in.",
+    "reversed": "A charm is no substitute for your wits."
+   }
+  },
+  {
+   "id": "rl-39",
+   "name": "Black Garlic Flower",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 6,
+   "shortLabel": "39",
+   "image": "cards/rl-39.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "This broad-leaved allium sends up a round head of pale stars from a pungent bulb.",
+    "keywordsUp": [
+     "clean boundaries"
+    ],
+    "keywordsRev": [
+     "sharpness"
+    ],
+    "upright": "A clear edge keeps pests off.",
+    "reversed": "You are pushing away more than you meant to."
+   }
+  },
+  {
+   "id": "rl-40",
+   "name": "Toadshade Trillium",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 7,
+   "shortLabel": "40",
+   "image": "cards/rl-40.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Trillium means three: three leaves, three sepals, three petals, on a woodland floor.",
+    "keywordsUp": [
+     "threefold balance",
+     "stillness"
+    ],
+    "keywordsRev": [
+     "missing a part"
+    ],
+    "upright": "Body, mind and heart agree.",
+    "reversed": "One of the three is being neglected."
+   }
+  },
+  {
+   "id": "rl-41",
+   "name": "Torch Lily",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 8,
+   "shortLabel": "41",
+   "image": "cards/rl-41.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Kniphofia from southern Africa raises a flame-coloured spike that draws birds.",
+    "keywordsUp": [
+     "passion",
+     "a beacon"
+    ],
+    "keywordsRev": [
+     "flare without fuel"
+    ],
+    "upright": "Be the signal others find.",
+    "reversed": "Keep something feeding the flame."
+   }
+  },
+  {
+   "id": "rl-42",
+   "name": "Pineapple Flower",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 9,
+   "shortLabel": "42",
+   "image": "cards/rl-42.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Eucomis means beautiful tuft of hair, for the crown of leaves over its flower spike.",
+    "keywordsUp": [
+     "hospitality",
+     "odd delight"
+    ],
+    "keywordsRev": [
+     "top-heavy"
+    ],
+    "upright": "Welcome people with a little whimsy.",
+    "reversed": "The topknot is bigger than the base."
+   }
+  },
+  {
+   "id": "rl-43",
+   "name": "Forest Lily of the Cape",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 10,
+   "shortLabel": "43",
+   "image": "cards/rl-43.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Veltheimia of South Africa flowers in the cool months with a spike of hanging pink tubes.",
+    "keywordsUp": [
+     "winter colour",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "dormancy"
+    ],
+    "upright": "You can flower when others rest.",
+    "reversed": "Let it sleep. It will return."
+   }
+  },
+  {
+   "id": "rl-44",
+   "name": "Lily of the Nile",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Bulbs, Spikes and Crowns",
+   "rank": 11,
+   "shortLabel": "44",
+   "image": "cards/rl-44.webp",
+   "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Agapanthus joins the Greek words for love and flower. It comes from South Africa, not the Nile.",
+    "keywordsUp": [
+     "love",
+     "a full gathering"
+    ],
+    "keywordsRev": [
+     "scattered affection"
+    ],
+    "upright": "Many small blooms make one love.",
+    "reversed": "Name who you actually mean to love."
+   }
+  }
+ ]
+}

@@ -156,3 +156,8 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - New 30-card oracle `seals-and-spirits` (Magus 1801 + Wellcome MS 2000). Rebuild: `tools/decks/build_seals.py` (sources are Matthew's downloads, not in the repo; card data in tools/decks/meanings/seals-and-spirits.json).
 - New card flag `sideways: true`: the face image is stored turned a quarter; `physics-sim.js` turns it upright when picked up. Same card and back for the whole deck. Library pages and share images still show these sideways (open).
 - Matthew likes mixed orientation better than pillarboxing. Art queued from his uploads: Redouté Les Liliacées, Bloch fish, Ford fairy books, Wonder Clock, Aldrovandi.
+
+## 2026-12-26 (Claude): Wonder Clock, Redoute's Lilies, home printing (dev)
+- `tools/decks/build_plates.py <id> <pages dir>` builds a plate-book oracle from meanings/<id>.json + .txt. Used for `wonder-clock` (96) and `redoute-lilies` (44).
+- `tools/decks/print_sheets.py <id> out.pdf [sheets]`: home-print PDF (Letter, 9 up, seamless pattern backs) for Matthew's Epson ET-8550. Selling runs need full-size art and a source-terms check (docs/PRINT-RIGHTS.md).
+- Still queued from his uploads: Bloch fish, Ford fairy books, Aldrovandi. About 35 older art zips have no deck.

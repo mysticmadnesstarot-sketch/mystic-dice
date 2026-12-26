@@ -1,0 +1,417 @@
+{
+ "prefix": "rl",
+ "name": "Redouté's Lilies",
+ "subtitle": "Flower plates · {n} cards",
+ "creator": "Pierre-Joseph Redouté",
+ "description": "Lilies, irises and bulbs from the great flower painter of Paris.",
+ "edgeColor": "#2f4a3a",
+ "rights": "Public domain historical artwork (plates published 1802 to 1816). Scans: Missouri Botanical Garden; confirm their reuse terms before printing for sale.",
+ "source": "https://www.biodiversitylibrary.org/",
+ "credit": "P.-J. Redouté, Les Liliacées, 1802 to 1816. Scans from the Missouri Botanical Garden. Public domain.",
+ "about": {
+  "byline": "Les Liliacées · 1802 to 1816",
+  "history": [
+   "Pierre-Joseph Redouté painted flowers for the French court and then for the Empress Josephine, whose garden at Malmaison gathered plants from around the world.",
+   "Les Liliacées appeared in parts between 1802 and 1816, in eight volumes. Redouté used lily widely: irises, amaryllis, orchids and many bulbs are all here.",
+   "These forty-four plates come from the first four volumes. The plant facts are a doorway, and the readings are ours."
+  ]
+ },
+ "plates": {
+  "1-34": {
+   "file": "1-34.jpg",
+   "box": [
+    88,
+    277,
+    1150,
+    1859
+   ]
+  },
+  "1-40": {
+   "file": "1-40.jpg",
+   "box": [
+    88,
+    169,
+    1131,
+    1912
+   ]
+  },
+  "1-46": {
+   "file": "1-46.jpg",
+   "box": [
+    97,
+    194,
+    1142,
+    1908
+   ]
+  },
+  "1-52": {
+   "file": "1-52.jpg",
+   "box": [
+    98,
+    250,
+    1163,
+    1885
+   ]
+  },
+  "1-64": {
+   "file": "1-64.jpg",
+   "box": [
+    91,
+    300,
+    1112,
+    1891
+   ]
+  },
+  "1-70": {
+   "file": "1-70.jpg",
+   "box": [
+    92,
+    75,
+    1170,
+    1899
+   ]
+  },
+  "1-100": {
+   "file": "1-100.jpg",
+   "box": [
+    92,
+    81,
+    1117,
+    1899
+   ]
+  },
+  "1-106": {
+   "file": "1-106.jpg",
+   "box": [
+    95,
+    75,
+    1179,
+    1910
+   ]
+  },
+  "1-112": {
+   "file": "1-112.jpg",
+   "box": [
+    127,
+    134,
+    1202,
+    1909
+   ]
+  },
+  "1-118": {
+   "file": "1-118.jpg",
+   "box": [
+    97,
+    75,
+    1211,
+    1906
+   ]
+  },
+  "1-124": {
+   "file": "1-124.jpg",
+   "box": [
+    107,
+    383,
+    1220,
+    1909
+   ]
+  },
+  "1-148": {
+   "file": "1-148.jpg",
+   "box": [
+    97,
+    255,
+    1210,
+    1916
+   ]
+  },
+  "1-166": {
+   "file": "1-166.jpg",
+   "box": [
+    94,
+    75,
+    1210,
+    1924
+   ]
+  },
+  "1-172": {
+   "file": "1-172.jpg",
+   "box": [
+    94,
+    277,
+    1210,
+    1847
+   ]
+  },
+  "1-208": {
+   "file": "1-208.jpg",
+   "box": [
+    95,
+    200,
+    1187,
+    1918
+   ]
+  },
+  "1-244": {
+   "file": "1-244.jpg",
+   "box": [
+    91,
+    321,
+    1129,
+    1848
+   ]
+  },
+  "2-14": {
+   "file": "2-14.jpg",
+   "box": [
+    90,
+    116,
+    1164,
+    1921
+   ]
+  },
+  "2-108": {
+   "file": "2-108.jpg",
+   "box": [
+    92,
+    166,
+    1155,
+    1885
+   ]
+  },
+  "2-112": {
+   "file": "2-112.jpg",
+   "box": [
+    102,
+    206,
+    1132,
+    1907
+   ]
+  },
+  "2-228": {
+   "file": "2-228.jpg",
+   "box": [
+    94,
+    172,
+    1182,
+    1903
+   ]
+  },
+  "2-256": {
+   "file": "2-256.jpg",
+   "box": [
+    121,
+    169,
+    1208,
+    1893
+   ]
+  },
+  "2-262": {
+   "file": "2-262.jpg",
+   "box": [
+    103,
+    75,
+    1201,
+    1904
+   ]
+  },
+  "2-268": {
+   "file": "2-268.jpg",
+   "box": [
+    95,
+    135,
+    1194,
+    1894
+   ]
+  },
+  "2-280": {
+   "file": "2-280.jpg",
+   "box": [
+    95,
+    181,
+    1204,
+    1891
+   ]
+  },
+  "2-286": {
+   "file": "2-286.jpg",
+   "box": [
+    94,
+    137,
+    1195,
+    1892
+   ]
+  },
+  "2-292": {
+   "file": "2-292.jpg",
+   "box": [
+    93,
+    174,
+    1171,
+    1883
+   ]
+  },
+  "2-340": {
+   "file": "2-340.jpg",
+   "box": [
+    91,
+    111,
+    1025,
+    1869
+   ]
+  },
+  "3-74": {
+   "file": "3-74.jpg",
+   "box": [
+    88,
+    75,
+    1108,
+    1852
+   ]
+  },
+  "3-80": {
+   "file": "3-80.jpg",
+   "box": [
+    88,
+    169,
+    1124,
+    1849
+   ]
+  },
+  "3-86": {
+   "file": "3-86.jpg",
+   "box": [
+    207,
+    482,
+    1128,
+    1898
+   ]
+  },
+  "3-98": {
+   "file": "3-98.jpg",
+   "box": [
+    92,
+    78,
+    1183,
+    1851
+   ]
+  },
+  "3-158": {
+   "file": "3-158.jpg",
+   "box": [
+    156,
+    128,
+    1171,
+    1878
+   ]
+  },
+  "3-164": {
+   "file": "3-164.jpg",
+   "box": [
+    95,
+    133,
+    1185,
+    1902
+   ]
+  },
+  "3-200": {
+   "file": "3-200.jpg",
+   "box": [
+    93,
+    99,
+    1191,
+    1889
+   ]
+  },
+  "3-224": {
+   "file": "3-224.jpg",
+   "box": [
+    94,
+    175,
+    1192,
+    1890
+   ]
+  },
+  "3-254": {
+   "file": "3-254.jpg",
+   "box": [
+    94,
+    200,
+    1197,
+    1909
+   ]
+  },
+  "3-290": {
+   "file": "3-290.jpg",
+   "box": [
+    92,
+    273,
+    1170,
+    1903
+   ]
+  },
+  "3-338": {
+   "file": "3-338.jpg",
+   "box": [
+    91,
+    164,
+    1167,
+    1899
+   ]
+  },
+  "3-368": {
+   "file": "3-368.jpg",
+   "box": [
+    89,
+    132,
+    1130,
+    1863
+   ]
+  },
+  "4-86": {
+   "file": "4-86.jpg",
+   "box": [
+    91,
+    112,
+    1150,
+    1906
+   ]
+  },
+  "4-134": {
+   "file": "4-134.jpg",
+   "box": [
+    91,
+    95,
+    1176,
+    1910
+   ]
+  },
+  "4-152": {
+   "file": "4-152.jpg",
+   "box": [
+    92,
+    95,
+    1178,
+    1924
+   ]
+  },
+  "4-188": {
+   "file": "4-188.jpg",
+   "box": [
+    101,
+    75,
+    1168,
+    1897
+   ]
+  },
+  "4-194": {
+   "file": "4-194.jpg",
+   "box": [
+    94,
+    367,
+    1190,
+    1912
+   ]
+  }
+ }
+}
