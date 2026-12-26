@@ -797,6 +797,18 @@ export const DECK_CATALOG = [
     edgeColor: '#5a3f6e',
   },
   {
+    id: 'aldrovandi-monsters',
+    label: "Aldrovandi's Monsters",
+    shortLabel: 'Monsters',
+    subtitle: 'Monstrorum Historia · 62 cards',
+    fullName: "Aldrovandi's book of monsters and omens",
+    manifestUrl: `${DECKS_ROOT}aldrovandi-monsters/manifest.json`,
+    baseUrl: `${DECKS_ROOT}aldrovandi-monsters/`,
+    thumbUrl: `${DECKS_ROOT}aldrovandi-monsters/back-v1.webp`,
+    aspect: 600 / 800,
+    edgeColor: '#5b2b22',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',

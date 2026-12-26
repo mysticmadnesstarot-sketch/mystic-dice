@@ -162,3 +162,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - `tools/decks/print_sheets.py <id> out.pdf [sheets]`: home-print PDF (Letter, 9 up, seamless pattern backs) for Matthew's Epson ET-8550. Selling runs need full-size art and a source-terms check (docs/PRINT-RIGHTS.md).
 - Still queued from his uploads: Bloch fish, Ford fairy books, Aldrovandi. About 35 older art zips have no deck.
 - Also built `bloch-fishes` (28, all sideways) and `lilac-fairy` (50). Remaining from the 2026-12-25 uploads: Aldrovandi (960-page scan, not yet inspected), Ford Green/Grey plates.
+- Built `aldrovandi-monsters` (62). Matthew (2026-12-26): a bunch of prod decks may need pulling and a one-by-one review of quality and placement. Nothing pulled yet.

@@ -1,0 +1,579 @@
+{
+ "prefix": "am",
+ "name": "Aldrovandi's Monsters",
+ "subtitle": "Monstrorum Historia · {n} cards",
+ "creator": "Ulisse Aldrovandi",
+ "description": "Sea monsters, hybrids and sky omens from a 1642 book of wonders.",
+ "edgeColor": "#5b2b22",
+ "rights": "Public domain (published 1642).",
+ "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+ "credit": "Woodcuts from Ulisse Aldrovandi, Monstrorum Historia, Bologna, 1642. Public domain.",
+ "about": {
+  "byline": "Monstrorum Historia · Bologna, 1642",
+  "history": [
+   "Ulisse Aldrovandi of Bologna built one of the first great natural history collections. He died in 1605 with much unpublished.",
+   "Monstrorum Historia appeared in 1642, edited by Bartolomeo Ambrosini. It mixes real animals, travellers' reports, ancient myth and signs seen in the sky.",
+   "The book also records people born with unusual bodies. We left those out: they were real people. The readings are ours."
+  ]
+ },
+ "plates": {
+  "36": {
+   "file": "36.png",
+   "box": [
+    0,
+    0,
+    1194,
+    1600
+   ]
+  },
+  "37": {
+   "file": "37.png",
+   "box": [
+    0,
+    0,
+    1165,
+    1600
+   ]
+  },
+  "38": {
+   "file": "38.png",
+   "box": [
+    0,
+    0,
+    1111,
+    1311
+   ]
+  },
+  "39": {
+   "file": "39.png",
+   "box": [
+    0,
+    0,
+    1250,
+    1600
+   ]
+  },
+  "42": {
+   "file": "42.png",
+   "box": [
+    0,
+    0,
+    830,
+    1600
+   ]
+  },
+  "45": {
+   "file": "45.png",
+   "box": [
+    0,
+    0,
+    1516,
+    1309
+   ]
+  },
+  "148": {
+   "file": "148.png",
+   "box": [
+    0,
+    0,
+    934,
+    1050
+   ]
+  },
+  "351": {
+   "file": "351.png",
+   "box": [
+    0,
+    0,
+    1250,
+    1197
+   ]
+  },
+  "352": {
+   "file": "352.png",
+   "box": [
+    0,
+    0,
+    1000,
+    899
+   ]
+  },
+  "356": {
+   "file": "356.png",
+   "box": [
+    0,
+    0,
+    1169,
+    687
+   ]
+  },
+  "357": {
+   "file": "357.png",
+   "box": [
+    0,
+    0,
+    1162,
+    747
+   ]
+  },
+  "358": {
+   "file": "358.png",
+   "box": [
+    0,
+    0,
+    1117,
+    702
+   ]
+  },
+  "350": {
+   "file": "350.png",
+   "box": [
+    0,
+    0,
+    1278,
+    1597
+   ]
+  },
+  "378": {
+   "file": "378.png",
+   "box": [
+    0,
+    0,
+    1192,
+    1600
+   ]
+  },
+  "391": {
+   "file": "391.png",
+   "box": [
+    0,
+    0,
+    913,
+    1600
+   ]
+  },
+  "448": {
+   "file": "448.png",
+   "box": [
+    0,
+    0,
+    1484,
+    1174
+   ]
+  },
+  "450": {
+   "file": "450.png",
+   "box": [
+    0,
+    0,
+    1345,
+    1154
+   ]
+  },
+  "456": {
+   "file": "456.png",
+   "box": [
+    0,
+    0,
+    1450,
+    984
+   ]
+  },
+  "457": {
+   "file": "457.png",
+   "box": [
+    0,
+    0,
+    1481,
+    951
+   ]
+  },
+  "337": {
+   "file": "337.png",
+   "box": [
+    0,
+    0,
+    1268,
+    1600
+   ]
+  },
+  "338": {
+   "file": "338.png",
+   "box": [
+    0,
+    0,
+    1131,
+    1600
+   ]
+  },
+  "360": {
+   "file": "360.png",
+   "box": [
+    0,
+    0,
+    1160,
+    729
+   ]
+  },
+  "439": {
+   "file": "439.png",
+   "box": [
+    0,
+    0,
+    719,
+    1600
+   ]
+  },
+  "540": {
+   "file": "540.png",
+   "box": [
+    0,
+    0,
+    967,
+    1600
+   ]
+  },
+  "561": {
+   "file": "561.png",
+   "box": [
+    0,
+    0,
+    1375,
+    1114
+   ]
+  },
+  "569": {
+   "file": "569.png",
+   "box": [
+    0,
+    0,
+    1236,
+    1600
+   ]
+  },
+  "576": {
+   "file": "576.png",
+   "box": [
+    0,
+    0,
+    979,
+    1600
+   ]
+  },
+  "630": {
+   "file": "630.png",
+   "box": [
+    0,
+    0,
+    1071,
+    1578
+   ]
+  },
+  "631": {
+   "file": "631.png",
+   "box": [
+    0,
+    0,
+    1054,
+    1594
+   ]
+  },
+  "632": {
+   "file": "632.png",
+   "box": [
+    0,
+    0,
+    1036,
+    1597
+   ]
+  },
+  "640": {
+   "file": "640.png",
+   "box": [
+    0,
+    0,
+    1226,
+    1452
+   ]
+  },
+  "609": {
+   "file": "609.png",
+   "box": [
+    0,
+    0,
+    446,
+    1600
+   ]
+  },
+  "366": {
+   "file": "366.png",
+   "box": [
+    0,
+    0,
+    496,
+    1600
+   ]
+  },
+  "370": {
+   "file": "370.png",
+   "box": [
+    0,
+    0,
+    794,
+    1600
+   ]
+  },
+  "371": {
+   "file": "371.png",
+   "box": [
+    0,
+    0,
+    873,
+    1600
+   ]
+  },
+  "372": {
+   "file": "372.png",
+   "box": [
+    0,
+    0,
+    866,
+    1600
+   ]
+  },
+  "442": {
+   "file": "442.png",
+   "box": [
+    0,
+    0,
+    1005,
+    1600
+   ]
+  },
+  "823": {
+   "file": "823.png",
+   "box": [
+    0,
+    0,
+    1062,
+    878
+   ]
+  },
+  "845": {
+   "file": "845.png",
+   "box": [
+    0,
+    0,
+    686,
+    1600
+   ]
+  },
+  "863": {
+   "file": "863.png",
+   "box": [
+    0,
+    0,
+    730,
+    1600
+   ]
+  },
+  "870": {
+   "file": "870.png",
+   "box": [
+    0,
+    0,
+    1600,
+    617
+   ]
+  },
+  "889": {
+   "file": "889.png",
+   "box": [
+    0,
+    0,
+    1396,
+    913
+   ]
+  },
+  "891": {
+   "file": "891.png",
+   "box": [
+    0,
+    0,
+    650,
+    1600
+   ]
+  },
+  "892": {
+   "file": "892.png",
+   "box": [
+    0,
+    0,
+    1380,
+    1600
+   ]
+  },
+  "896": {
+   "file": "896.png",
+   "box": [
+    0,
+    0,
+    838,
+    1600
+   ]
+  },
+  "897": {
+   "file": "897.png",
+   "box": [
+    0,
+    0,
+    1002,
+    1600
+   ]
+  },
+  "898": {
+   "file": "898.png",
+   "box": [
+    0,
+    0,
+    918,
+    1600
+   ]
+  },
+  "902": {
+   "file": "902.png",
+   "box": [
+    0,
+    0,
+    1600,
+    1121
+   ]
+  },
+  "903": {
+   "file": "903.png",
+   "box": [
+    0,
+    0,
+    1600,
+    1243
+   ]
+  },
+  "946": {
+   "file": "946.png",
+   "box": [
+    0,
+    0,
+    525,
+    1600
+   ]
+  },
+  "156": {
+   "file": "156.png",
+   "box": [
+    0,
+    0,
+    1278,
+    1305
+   ]
+  },
+  "157": {
+   "file": "157.png",
+   "box": [
+    0,
+    0,
+    1255,
+    1600
+   ]
+  },
+  "158": {
+   "file": "158.png",
+   "box": [
+    0,
+    0,
+    1207,
+    1597
+   ]
+  },
+  "159": {
+   "file": "159.png",
+   "box": [
+    0,
+    0,
+    1264,
+    1600
+   ]
+  },
+  "732": {
+   "file": "732.png",
+   "box": [
+    0,
+    0,
+    1280,
+    1269
+   ]
+  },
+  "733": {
+   "file": "733.png",
+   "box": [
+    0,
+    0,
+    1600,
+    1284
+   ]
+  },
+  "734": {
+   "file": "734.png",
+   "box": [
+    0,
+    0,
+    1177,
+    1401
+   ]
+  },
+  "743": {
+   "file": "743.png",
+   "box": [
+    0,
+    0,
+    1320,
+    1600
+   ]
+  },
+  "748": {
+   "file": "748.png",
+   "box": [
+    0,
+    0,
+    1548,
+    1269
+   ]
+  },
+  "751": {
+   "file": "751.png",
+   "box": [
+    0,
+    0,
+    1558,
+    1229
+   ]
+  },
+  "759": {
+   "file": "759.png",
+   "box": [
+    0,
+    0,
+    1283,
+    1290
+   ]
+  },
+  "761": {
+   "file": "761.png",
+   "box": [
+    0,
+    0,
+    897,
+    1391
+   ]
+  }
+ }
+}

@@ -1,0 +1,1511 @@
+{
+ "schemaVersion": 1,
+ "id": "aldrovandi-monsters",
+ "name": "Aldrovandi's Monsters",
+ "creator": "Ulisse Aldrovandi",
+ "description": "Sea monsters, hybrids and sky omens from a 1642 book of wonders.",
+ "edgeColor": "#5b2b22",
+ "credit": "Woodcuts from Ulisse Aldrovandi, Monstrorum Historia, Bologna, 1642. Public domain.",
+ "about": {
+  "byline": "Monstrorum Historia · Bologna, 1642",
+  "history": [
+   "Ulisse Aldrovandi of Bologna built one of the first great natural history collections. He died in 1605 with much unpublished.",
+   "Monstrorum Historia appeared in 1642, edited by Bartolomeo Ambrosini. It mixes real animals, travellers' reports, ancient myth and signs seen in the sky.",
+   "The book also records people born with unusual bodies. We left those out: they were real people. The readings are ours."
+  ]
+ },
+ "subtitle": "Monstrorum Historia · 62 cards",
+ "cardCount": 62,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "am-01",
+   "name": "The Dog-Head",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Wild Folk",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/am-01.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Cynocephali, dog-headed people, were reported at the edge of maps from ancient Greece onward.",
+    "keywordsUp": [
+     "the outsider",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "judging by looks"
+    ],
+    "upright": "Meet the stranger before the rumour.",
+    "reversed": "You are believing a story about someone."
+   }
+  },
+  {
+   "id": "am-02",
+   "name": "The Satyr",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Wild Folk",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/am-02.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Greek satyrs were rowdy woodland companions of Dionysus, god of wine.",
+    "keywordsUp": [
+     "appetite",
+     "play"
+    ],
+    "keywordsRev": [
+     "excess"
+    ],
+    "upright": "Let yourself enjoy it.",
+    "reversed": "The party is running you."
+   }
+  },
+  {
+   "id": "am-03",
+   "name": "The Satyr with a Horn",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Wild Folk",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/am-03.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The book shows this second satyr with a long horn.",
+    "keywordsUp": [
+     "a summons",
+     "announcement"
+    ],
+    "keywordsRev": [
+     "noise"
+    ],
+    "upright": "Say it loudly enough to be heard.",
+    "reversed": "Volume is standing in for substance."
+   }
+  },
+  {
+   "id": "am-04",
+   "name": "The Spotted Satyr",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Wild Folk",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/am-04.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Renaissance naturalists sorted satyrs into kinds, much as they did real animals.",
+    "keywordsUp": [
+     "wild nature",
+     "difference"
+    ],
+    "keywordsRev": [
+     "hiding your markings"
+    ],
+    "upright": "Your spots are yours.",
+    "reversed": "You are smoothing yourself down to pass."
+   }
+  },
+  {
+   "id": "am-05",
+   "name": "The Sea Monk",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Wild Folk",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/am-05.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A fish shaped like a monk was reported off Denmark in the 1500s; a giant squid or angel shark are modern guesses.",
+    "keywordsUp": [
+     "a marvel reported",
+     "humility"
+    ],
+    "keywordsRev": [
+     "false holiness"
+    ],
+    "upright": "Stay curious about what surfaces.",
+    "reversed": "A robe does not make a monk."
+   }
+  },
+  {
+   "id": "am-06",
+   "name": "The Centaur",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Wild Folk",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/am-06.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Greek centaurs are half horse; most were rowdy, but Chiron was a great teacher.",
+    "keywordsUp": [
+     "instinct and reason",
+     "skill"
+    ],
+    "keywordsRev": [
+     "inner split"
+    ],
+    "upright": "Let both halves work together.",
+    "reversed": "One half is dragging the other."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-07",
+   "name": "The Woman-Headed Bird",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 1,
+   "shortLabel": "7",
+   "image": "cards/am-07.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Egyptians pictured the ba, a part of the person that could travel, as a bird with a human head.",
+    "keywordsUp": [
+     "the soul",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "restlessness"
+    ],
+    "upright": "Part of you wants to fly. Let it, and come home.",
+    "reversed": "You cannot settle."
+   }
+  },
+  {
+   "id": "am-08",
+   "name": "The Harpy",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 2,
+   "shortLabel": "8",
+   "image": "cards/am-08.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Harpy means snatcher in Greek; they were once spirits of sudden winds.",
+    "keywordsUp": [
+     "a snatching wind",
+     "urgency"
+    ],
+    "keywordsRev": [
+     "grasping"
+    ],
+    "upright": "Hold what matters firmly.",
+    "reversed": "You are grabbing at things."
+   }
+  },
+  {
+   "id": "am-09",
+   "name": "The Spread-Winged Harpy",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 3,
+   "shortLabel": "9",
+   "image": "cards/am-09.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Beside the Greek harpy the book sets Egyptian bird figures, read through European eyes.",
+    "keywordsUp": [
+     "protection",
+     "reach"
+    ],
+    "keywordsRev": [
+     "overreach"
+    ],
+    "upright": "Open your wings over what you love.",
+    "reversed": "You are spread too thin."
+   }
+  },
+  {
+   "id": "am-10",
+   "name": "The Sphinx",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 4,
+   "shortLabel": "10",
+   "image": "cards/am-10.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The book files this Egyptian sphinx among its griffins.",
+    "keywordsUp": [
+     "riddle",
+     "patience"
+    ],
+    "keywordsRev": [
+     "keeping secrets"
+    ],
+    "upright": "Answer the question before passing.",
+    "reversed": "You are the one talking in riddles."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-11",
+   "name": "The Griffin's Watch",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 5,
+   "shortLabel": "11",
+   "image": "cards/am-11.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Griffins, part eagle and part lion, were said to guard gold.",
+    "keywordsUp": [
+     "guardianship",
+     "vigilance"
+    ],
+    "keywordsRev": [
+     "possessiveness"
+    ],
+    "upright": "Guard the good thing.",
+    "reversed": "Guarding has turned into hoarding."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-12",
+   "name": "The Wolf-Man",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 6,
+   "shortLabel": "12",
+   "image": "cards/am-12.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Lycanthropos, wolf-man in Greek; this kneeling figure is drawn from Egyptian imagery.",
+    "keywordsUp": [
+     "change",
+     "the night self"
+    ],
+    "keywordsRev": [
+     "losing yourself"
+    ],
+    "upright": "Notice who you become after dark.",
+    "reversed": "A mood is wearing you."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-13",
+   "name": "The Chimera",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 7,
+   "shortLabel": "13",
+   "image": "cards/am-13.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Homer's chimera was lion, goat and serpent at once; the word now means an impossible dream.",
+    "keywordsUp": [
+     "bold combination",
+     "imagination"
+    ],
+    "keywordsRev": [
+     "a wild fancy"
+    ],
+    "upright": "Join the unlikely parts.",
+    "reversed": "Check that the thing can stand up."
+   }
+  },
+  {
+   "id": "am-14",
+   "name": "The Winged Devil",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 8,
+   "shortLabel": "14",
+   "image": "cards/am-14.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The book calls it a winged, horned monster like an evil spirit.",
+    "keywordsUp": [
+     "temptation",
+     "a fear faced"
+    ],
+    "keywordsRev": [
+     "fear in charge"
+    ],
+    "upright": "Look straight at it.",
+    "reversed": "You are feeding what frightens you."
+   }
+  },
+  {
+   "id": "am-15",
+   "name": "The Goat-Headed Walker",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 9,
+   "shortLabel": "15",
+   "image": "cards/am-15.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A composite creature, listed with the book's many mixed forms.",
+    "keywordsUp": [
+     "stubborn progress"
+    ],
+    "keywordsRev": [
+     "awkwardness"
+    ],
+    "upright": "Walk on in your own odd way.",
+    "reversed": "You are forcing a shape that does not fit."
+   }
+  },
+  {
+   "id": "am-16",
+   "name": "The Foal with a Human Face",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 10,
+   "shortLabel": "16",
+   "image": "cards/am-16.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Reports of animals with human faces were collected as signs worth recording.",
+    "keywordsUp": [
+     "new awareness"
+    ],
+    "keywordsRev": [
+     "too much too soon"
+    ],
+    "upright": "Something young in you is waking up.",
+    "reversed": "Do not ask it to be grown."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-17",
+   "name": "The Goat with a Human Face",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 11,
+   "shortLabel": "17",
+   "image": "cards/am-17.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A goat with a bearded human face, one of several such reports in the book.",
+    "keywordsUp": [
+     "shrewdness"
+    ],
+    "keywordsRev": [
+     "stubbornness"
+    ],
+    "upright": "Use your wits and keep climbing.",
+    "reversed": "You will not be moved, even when you should."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-18",
+   "name": "The Lion with a Human Head",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 12,
+   "shortLabel": "18",
+   "image": "cards/am-18.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A human head on a lion is one of the oldest images there is, from Egypt to Assyria.",
+    "keywordsUp": [
+     "courage with thought"
+    ],
+    "keywordsRev": [
+     "pride"
+    ],
+    "upright": "Lead with the head and the heart.",
+    "reversed": "Being admired has become the goal."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-19",
+   "name": "The Bird-Headed Dog",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Harpies and Hybrids",
+   "rank": 13,
+   "shortLabel": "19",
+   "image": "cards/am-19.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A dog with a bird's head, recorded among the mixed creatures.",
+    "keywordsUp": [
+     "loyalty with vision"
+    ],
+    "keywordsRev": [
+     "mixed signals"
+    ],
+    "upright": "Look ahead and stay true.",
+    "reversed": "Your words and your tail disagree."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-20",
+   "name": "The Many-Headed Beast",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 1,
+   "shortLabel": "20",
+   "image": "cards/am-20.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The book calls it a misshapen animal of Africa, known to Europe only by report.",
+    "keywordsUp": [
+     "many views",
+     "abundance"
+    ],
+    "keywordsRev": [
+     "pulled apart"
+    ],
+    "upright": "Hear every head, then choose.",
+    "reversed": "Too many directions at once."
+   }
+  },
+  {
+   "id": "am-21",
+   "name": "The Eared Cock",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 2,
+   "shortLabel": "21",
+   "image": "cards/am-21.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A crested, serpent-ornamented cock the book calls Indian, a word then used for far-off places.",
+    "keywordsUp": [
+     "display",
+     "rare gifts"
+    ],
+    "keywordsRev": [
+     "showing off"
+    ],
+    "upright": "Wear your colours.",
+    "reversed": "All feathers, little song."
+   }
+  },
+  {
+   "id": "am-22",
+   "name": "The Strange Bird",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 3,
+   "shortLabel": "22",
+   "image": "cards/am-22.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Romans read the flight of birds before decisions; we get the word auspicious from it.",
+    "keywordsUp": [
+     "a sign passing over"
+    ],
+    "keywordsRev": [
+     "missing it"
+    ],
+    "upright": "Watch what crosses your path.",
+    "reversed": "You were looking down."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-23",
+   "name": "The Many-Horned Roe",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 4,
+   "shortLabel": "23",
+   "image": "cards/am-23.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Roe deer can grow tangled antlers when their hormones are disturbed, so some of this marvel was real.",
+    "keywordsUp": [
+     "growth",
+     "a crowned head"
+    ],
+    "keywordsRev": [
+     "overgrowth"
+    ],
+    "upright": "Honour how much you have grown.",
+    "reversed": "Prune it before it weighs you down."
+   }
+  },
+  {
+   "id": "am-24",
+   "name": "The Two-Legged Calf",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 5,
+   "shortLabel": "24",
+   "image": "cards/am-24.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Animals born missing legs sometimes learn to walk upright.",
+    "keywordsUp": [
+     "adaptation",
+     "resilience"
+    ],
+    "keywordsRev": [
+     "strain"
+    ],
+    "upright": "You find a way with what you have.",
+    "reversed": "You should not have to manage this alone."
+   }
+  },
+  {
+   "id": "am-25",
+   "name": "The Eight-Legged Hare",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 6,
+   "shortLabel": "25",
+   "image": "cards/am-25.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A hare with doubled limbs; Odin's horse Sleipnir also had eight legs.",
+    "keywordsUp": [
+     "speed",
+     "many options"
+    ],
+    "keywordsRev": [
+     "running every way"
+    ],
+    "upright": "You have more ways forward than you think.",
+    "reversed": "Busy legs, same spot."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-26",
+   "name": "The Three-Legged Cock",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 7,
+   "shortLabel": "26",
+   "image": "cards/am-26.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A three-legged bird lives in the sun in Chinese myth; this one walked a European yard.",
+    "keywordsUp": [
+     "an extra support"
+    ],
+    "keywordsRev": [
+     "an extra burden"
+    ],
+    "upright": "Accept the third leg.",
+    "reversed": "Something added is in the way."
+   }
+  },
+  {
+   "id": "am-27",
+   "name": "The Senator's Hen",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 8,
+   "shortLabel": "27",
+   "image": "cards/am-27.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The book names its owner, a senator of Bologna named Marescalchi.",
+    "keywordsUp": [
+     "the prized thing",
+     "abundance"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Enjoy what you have raised.",
+    "reversed": "You keep it to be seen with it."
+   }
+  },
+  {
+   "id": "am-28",
+   "name": "The Calf of Two Bodies",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 9,
+   "shortLabel": "28",
+   "image": "cards/am-28.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "One head on two bodies, listed by Aldrovandi among the doubled animals.",
+    "keywordsUp": [
+     "partnership",
+     "shared mind"
+    ],
+    "keywordsRev": [
+     "no room apart"
+    ],
+    "upright": "Two efforts, one aim.",
+    "reversed": "Make some room between you."
+   }
+  },
+  {
+   "id": "am-29",
+   "name": "The Double Pig",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 10,
+   "shortLabel": "29",
+   "image": "cards/am-29.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The pig stands for abundance in many places, from Chinese New Year to the piggy bank.",
+    "keywordsUp": [
+     "plenty",
+     "togetherness"
+    ],
+    "keywordsRev": [
+     "overindulgence"
+    ],
+    "upright": "There is enough for both.",
+    "reversed": "More is not helping."
+   }
+  },
+  {
+   "id": "am-30",
+   "name": "The Double Piglet",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 11,
+   "shortLabel": "30",
+   "image": "cards/am-30.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Two bodies and one head, drawn standing as if dancing.",
+    "keywordsUp": [
+     "a young alliance"
+    ],
+    "keywordsRev": [
+     "tugging apart"
+    ],
+    "upright": "Learn to step together.",
+    "reversed": "Each half pulls its own way."
+   }
+  },
+  {
+   "id": "am-31",
+   "name": "The Twin-Necked Goose",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 12,
+   "shortLabel": "31",
+   "image": "cards/am-31.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A goose with one head and a doubled neck and body.",
+    "keywordsUp": [
+     "two stories, one life"
+    ],
+    "keywordsRev": [
+     "divided voice"
+    ],
+    "upright": "Hold both sides and speak once.",
+    "reversed": "You are saying two things."
+   }
+  },
+  {
+   "id": "am-32",
+   "name": "The Double-Tailed Lizard",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Many Heads and Legs",
+   "rank": 13,
+   "shortLabel": "32",
+   "image": "cards/am-32.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Some lizards regrow a lost tail, and a partly broken one can grow back as two.",
+    "keywordsUp": [
+     "regrowth",
+     "a second chance"
+    ],
+    "keywordsRev": [
+     "a fork in the tail"
+    ],
+    "upright": "What you lost can return, changed.",
+    "reversed": "The repair made things more tangled."
+   }
+  },
+  {
+   "id": "am-33",
+   "name": "The Monstrous Carp",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 1,
+   "shortLabel": "33",
+   "image": "cards/am-33.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "In China the carp that leaps the Dragon Gate becomes a dragon.",
+    "keywordsUp": [
+     "perseverance"
+    ],
+    "keywordsRev": [
+     "stuck in the shallows"
+    ],
+    "upright": "Keep swimming upstream.",
+    "reversed": "Effort without direction."
+   }
+  },
+  {
+   "id": "am-34",
+   "name": "The Sea Horse",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 2,
+   "shortLabel": "34",
+   "image": "cards/am-34.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Poseidon's hippocamps were horses in front and fish behind.",
+    "keywordsUp": [
+     "power from the deep"
+    ],
+    "keywordsRev": [
+     "unbridled feeling"
+    ],
+    "upright": "Ride the feeling.",
+    "reversed": "It is carrying you off."
+   }
+  },
+  {
+   "id": "am-35",
+   "name": "The Sea Devil",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 3,
+   "shortLabel": "35",
+   "image": "cards/am-35.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The book calls this a sea monster shaped like a demon.",
+    "keywordsUp": [
+     "hidden trouble"
+    ],
+    "keywordsRev": [
+     "old fear"
+    ],
+    "upright": "Name what lurks.",
+    "reversed": "You see devils in murky water."
+   }
+  },
+  {
+   "id": "am-36",
+   "name": "The Sea Bishop",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 4,
+   "shortLabel": "36",
+   "image": "cards/am-36.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A fish like a bishop was said to have been caught near Poland in 1531 and released after it pleaded by gesture.",
+    "keywordsUp": [
+     "unexpected authority"
+    ],
+    "keywordsRev": [
+     "empty office"
+    ],
+    "upright": "Let it go back where it belongs.",
+    "reversed": "A title is doing all the talking."
+   }
+  },
+  {
+   "id": "am-37",
+   "name": "The Two-Headed Fish",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 5,
+   "shortLabel": "37",
+   "image": "cards/am-37.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A fish with a head at each end, drawn among the sea oddities.",
+    "keywordsUp": [
+     "two currents"
+    ],
+    "keywordsRev": [
+     "indecision"
+    ],
+    "upright": "You can see both ways; pick one to swim.",
+    "reversed": "Going nowhere politely."
+   }
+  },
+  {
+   "id": "am-38",
+   "name": "The Amphisbaena",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 6,
+   "shortLabel": "38",
+   "image": "cards/am-38.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The name is Greek for goes both ways; ancient writers gave the serpent a head at each end.",
+    "keywordsUp": [
+     "both directions",
+     "balance"
+    ],
+    "keywordsRev": [
+     "going in circles"
+    ],
+    "upright": "Keep your options open a while.",
+    "reversed": "Chasing and fleeing at once."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-39",
+   "name": "The Flying Fish",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 7,
+   "shortLabel": "39",
+   "image": "cards/am-39.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Flying fish really do glide, using wide fins to get away from hunters.",
+    "keywordsUp": [
+     "a leap",
+     "escape"
+    ],
+    "keywordsRev": [
+     "out of element"
+    ],
+    "upright": "Leave the water for a moment.",
+    "reversed": "You cannot stay up there."
+   }
+  },
+  {
+   "id": "am-40",
+   "name": "The Angler Frog",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 8,
+   "shortLabel": "40",
+   "image": "cards/am-40.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The anglerfish, once called the fishing frog, dangles its own bait.",
+    "keywordsUp": [
+     "patience",
+     "the lure"
+    ],
+    "keywordsRev": [
+     "being lured"
+    ],
+    "upright": "Let it come to you.",
+    "reversed": "Look past the bait."
+   }
+  },
+  {
+   "id": "am-41",
+   "name": "The Sea Hedgehog",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 9,
+   "shortLabel": "41",
+   "image": "cards/am-41.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Spiny fish such as porcupinefish were prized in cabinets of curiosities.",
+    "keywordsUp": [
+     "boundaries"
+    ],
+    "keywordsRev": [
+     "prickliness"
+    ],
+    "upright": "Raise your spines when needed.",
+    "reversed": "Nobody can get close."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-42",
+   "name": "The Hairy Whale",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 10,
+   "shortLabel": "42",
+   "image": "cards/am-42.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Sailors' tales gave some whales manes and beards.",
+    "keywordsUp": [
+     "an old presence"
+    ],
+    "keywordsRev": [
+     "overwhelm"
+    ],
+    "upright": "Respect what is bigger than you.",
+    "reversed": "The problem is smaller than the tale."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-43",
+   "name": "The Crested Sea Beast",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 11,
+   "shortLabel": "43",
+   "image": "cards/am-43.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A crested, finned creature from the book's sea section.",
+    "keywordsUp": [
+     "flourish",
+     "a guard"
+    ],
+    "keywordsRev": [
+     "bluster"
+    ],
+    "upright": "Stand out in deep water.",
+    "reversed": "The crest is bigger than the bite."
+   }
+  },
+  {
+   "id": "am-44",
+   "name": "The False Spouter",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 12,
+   "shortLabel": "44",
+   "image": "cards/am-44.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Its Latin name, pseudophyseter, means false blower, after the spouting whale.",
+    "keywordsUp": [
+     "a great show"
+    ],
+    "keywordsRev": [
+     "a false alarm"
+    ],
+    "upright": "Make your feelings known.",
+    "reversed": "All spray."
+   }
+  },
+  {
+   "id": "am-45",
+   "name": "The Walrus",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 13,
+   "shortLabel": "45",
+   "image": "cards/am-45.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Europeans knew the walrus mostly from hides, tusks and travellers, so early pictures vary wildly.",
+    "keywordsUp": [
+     "bulk and calm"
+    ],
+    "keywordsRev": [
+     "inertia"
+    ],
+    "upright": "Take up your space.",
+    "reversed": "Hauled out too long."
+   }
+  },
+  {
+   "id": "am-46",
+   "name": "The Sea Beast Among Rocks",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 14,
+   "shortLabel": "46",
+   "image": "cards/am-46.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The book shows the walrus a second time, clambering on rocks.",
+    "keywordsUp": [
+     "shelter",
+     "rest"
+    ],
+    "keywordsRev": [
+     "cornered"
+    ],
+    "upright": "Haul out and rest.",
+    "reversed": "You are wedged."
+   }
+  },
+  {
+   "id": "am-47",
+   "name": "The Orobon",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 15,
+   "shortLabel": "47",
+   "image": "cards/am-47.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A scaly sea creature known from early travel accounts.",
+    "keywordsUp": [
+     "a fierce secret"
+    ],
+    "keywordsRev": [
+     "armour"
+    ],
+    "upright": "Your scales have earned their place.",
+    "reversed": "Armour is keeping help out."
+   }
+  },
+  {
+   "id": "am-48",
+   "name": "The Lion Fish",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 16,
+   "shortLabel": "48",
+   "image": "cards/am-48.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Renaissance writers expected the sea to mirror the land, lions included.",
+    "keywordsUp": [
+     "courage in a new place"
+    ],
+    "keywordsRev": [
+     "bravado"
+    ],
+    "upright": "Be brave somewhere unfamiliar.",
+    "reversed": "Roaring underwater."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-49",
+   "name": "The Camphur",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 17,
+   "shortLabel": "49",
+   "image": "cards/am-49.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "The French traveller Thevet described this amphibious unicorn and the healing powers claimed for its horn.",
+    "keywordsUp": [
+     "wonder",
+     "rare healing"
+    ],
+    "keywordsRev": [
+     "a sales pitch"
+    ],
+    "upright": "Something rare may help.",
+    "reversed": "Ask who is selling the cure."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-50",
+   "name": "The Dragon",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Sea Monsters",
+   "rank": 18,
+   "shortLabel": "50",
+   "image": "cards/am-50.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Collectors sometimes assembled dried rays into small dragons, called Jenny Hanivers.",
+    "keywordsUp": [
+     "raw power",
+     "treasure"
+    ],
+    "keywordsRev": [
+     "a scare made up"
+    ],
+    "upright": "Claim your fire.",
+    "reversed": "Someone stitched this monster together."
+   }
+  },
+  {
+   "id": "am-51",
+   "name": "Battle in the Sky",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 1,
+   "shortLabel": "51",
+   "image": "cards/am-51.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Printed news sheets of the 1500s reported armies and figures seen fighting in the clouds.",
+    "keywordsUp": [
+     "a clash of values"
+    ],
+    "keywordsRev": [
+     "fighting shadows"
+    ],
+    "upright": "Choose which side is yours.",
+    "reversed": "This quarrel may be made of cloud."
+   }
+  },
+  {
+   "id": "am-52",
+   "name": "The Figure in the Clouds",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 2,
+   "shortLabel": "52",
+   "image": "cards/am-52.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "A prodigy seen over Germany, drawn standing in the sky.",
+    "keywordsUp": [
+     "a vision",
+     "calling"
+    ],
+    "keywordsRev": [
+     "grandiosity"
+    ],
+    "upright": "Take the vision seriously and plan it.",
+    "reversed": "You are floating above the facts."
+   }
+  },
+  {
+   "id": "am-53",
+   "name": "The Rider's Omen",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 3,
+   "shortLabel": "53",
+   "image": "cards/am-53.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Rainbow, eagle and strange sun gather over a horse in a single portent.",
+    "keywordsUp": [
+     "news on the way"
+    ],
+    "keywordsRev": [
+     "reading too much"
+    ],
+    "upright": "Pay attention to what arrives together.",
+    "reversed": "Not every coincidence is a message."
+   }
+  },
+  {
+   "id": "am-54",
+   "name": "The Rain of Crosses",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 4,
+   "shortLabel": "54",
+   "image": "cards/am-54.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Showers of crosses on clothing were reported as wonders, especially around 1500.",
+    "keywordsUp": [
+     "a test of faith"
+    ],
+    "keywordsRev": [
+     "panic"
+    ],
+    "upright": "Ask what you believe, quietly.",
+    "reversed": "Fear is spreading faster than facts."
+   }
+  },
+  {
+   "id": "am-55",
+   "name": "The Fiery Lion and Eagle",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 5,
+   "shortLabel": "55",
+   "image": "cards/am-55.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Beasts seen in the sky were read as nations, since rulers used them as emblems.",
+    "keywordsUp": [
+     "great forces meet"
+    ],
+    "keywordsRev": [
+     "rivalry"
+    ],
+    "upright": "Stand your ground with dignity.",
+    "reversed": "Pride is writing this fight."
+   }
+  },
+  {
+   "id": "am-56",
+   "name": "Armies in the Air",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 6,
+   "shortLabel": "56",
+   "image": "cards/am-56.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Sky battles were often reported in anxious times.",
+    "keywordsUp": [
+     "collective tension"
+    ],
+    "keywordsRev": [
+     "imagined war"
+    ],
+    "upright": "Notice the mood you are soaking up.",
+    "reversed": "Step away from the noise."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-57",
+   "name": "The Serpent Ring",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 7,
+   "shortLabel": "57",
+   "image": "cards/am-57.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Snakes biting one another in a ring; a single snake biting its tail is the ouroboros.",
+    "keywordsUp": [
+     "a cycle",
+     "renewal"
+    ],
+    "keywordsRev": [
+     "self-harm of a group"
+    ],
+    "upright": "A loop is ready to close.",
+    "reversed": "The quarrel feeds itself."
+   }
+  },
+  {
+   "id": "am-58",
+   "name": "The Dreadful Comet",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 8,
+   "shortLabel": "58",
+   "image": "cards/am-58.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Comets were long feared; Halley showed in 1705 that at least one returns on schedule.",
+    "keywordsUp": [
+     "upheaval",
+     "warning"
+    ],
+    "keywordsRev": [
+     "dread"
+    ],
+    "upright": "Change is coming; get ready.",
+    "reversed": "What looks like doom may be a regular visitor."
+   }
+  },
+  {
+   "id": "am-59",
+   "name": "The Chasm of Fire",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 9,
+   "shortLabel": "59",
+   "image": "cards/am-59.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Chasma was the old term for a sky that seems to split, much as an aurora can.",
+    "keywordsUp": [
+     "an opening",
+     "revelation"
+    ],
+    "keywordsRev": [
+     "volatility"
+    ],
+    "upright": "Look through the opening.",
+    "reversed": "Too hot to touch yet."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-60",
+   "name": "The Burning Sky",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 10,
+   "shortLabel": "60",
+   "image": "cards/am-60.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Bright auroras seen far south were recorded as fires in the heavens.",
+    "keywordsUp": [
+     "passion",
+     "illumination"
+    ],
+    "keywordsRev": [
+     "burnout"
+    ],
+    "upright": "Let it light you.",
+    "reversed": "You are burning the candle whole."
+   },
+   "sideways": true
+  },
+  {
+   "id": "am-61",
+   "name": "The Great Sun Circle",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 11,
+   "shortLabel": "61",
+   "image": "cards/am-61.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Ice crystals can draw a ring around the sun, called a halo.",
+    "keywordsUp": [
+     "clarity",
+     "wholeness"
+    ],
+    "keywordsRev": [
+     "glare"
+    ],
+    "upright": "Stand in the full light.",
+    "reversed": "Brightness is hiding the detail."
+   }
+  },
+  {
+   "id": "am-62",
+   "name": "The Cross in the Moon",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "Omens in the Sky",
+   "rank": 12,
+   "shortLabel": "62",
+   "image": "cards/am-62.webp",
+   "rights": "Public domain (published 1642).",
+   "source": "https://archive.org/details/vlyssisaldrouan00aldra",
+   "meaning": {
+    "context": "Ice in the air can make pillars of light cross over the moon.",
+    "keywordsUp": [
+     "quiet guidance"
+    ],
+    "keywordsRev": [
+     "seeing what you wish"
+    ],
+    "upright": "A gentle sign for a night question.",
+    "reversed": "You found what you were looking for."
+   }
+  }
+ ]
+}
