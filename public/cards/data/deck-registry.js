@@ -924,7 +924,7 @@ export const DECK_CATALOG = [
     fullName: 'Fearsome Creatures of the Lumberwoods, With a Few Desert and Mountain Beasts',
     manifestUrl: `${DECKS_ROOT}fearsome-creatures/manifest.json`,
     baseUrl: `${DECKS_ROOT}fearsome-creatures/`,
-    thumbUrl: `${DECKS_ROOT}fearsome-creatures/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}fearsome-creatures/back-v2.webp`,
     aspect: 500 / 588,
     edgeColor: '#3b2f22',
   },

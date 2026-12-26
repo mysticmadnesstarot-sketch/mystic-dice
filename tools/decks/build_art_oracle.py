@@ -386,6 +386,7 @@ DECKS = {
         byline='Toriyama Sekien · Edo, 1776',
         history=['Everyone in old Japan knew the night parade. On certain nights, people said, demons and spirits filled the streets, and sensible folk stayed indoors. In 1776 an Edo artist named Toriyama Sekien put the marchers into a printed book, one creature to a page, each with its name beside it. He was playing at making an encyclopedia, the serious illustrated kind, about things that slip away when you look at them.', 'Some of these yokai, the strange beings of Japanese folklore, came to him from old tales and painted scrolls. For others he left a name, a picture and no explanation, and storytellers have been filling in the blanks ever since. The book did well enough that three more followed. This deck keeps the three parts he gave this one: Yin, Yang and Wind.', 'The pictures were made for reading by lamplight, so the divination meanings are ours. People who lived with yokai learned what each one wanted: a bow, a bath scrubbed clean, a name remembered, a shout given back. When used for divination, ask which one has turned up at your door, and what good manners would be.']),
     'fearsome-creatures': dict(
+        back=dict(image='back-v2.webp', rights='Original MMTC design, not an archival back'),
         name='Fearsome Creatures',
         subtitle='Washington, D.C. · 1910 · 19 cards',
         creator='William T. Cox, drawings by Coert du Bois',

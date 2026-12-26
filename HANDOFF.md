@@ -10,7 +10,7 @@ New Beach Sunrise mat (tools/mats/concepts/sunrise.py), bare sand: Matthew did n
 
 ## 2026-12-26 (Claude): altar mat line-up (live, ca628a53, on Matthew's "push it all")
 
-Praying Hands was redrawn at an angle before the release. The Fearsome Creatures back is still the old plaid one.
+Praying Hands was redrawn at an angle before the release. The Fearsome Creatures back was updated to `back-v2.webp` on `test-preview` below.
 Matthew wants a range for different tastes, not one recipe: not all bordered, not all bright. Astrology, Sky, Water quilted whole in their own colours; Palm and Circle pieced, edge to edge; Sun and Moon, Crow (black and white, black border), Deep pieced with their own borders; Four Elements unchanged. The mat with id `palm` is now Praying Hands (tools/mats/concepts/praying.py); the id stays so saved choices keep working. He disliked: toy-like appliqué shapes, faces on the sun and moon, burnt orange, dingy browns, one border on every mat. Built by tools/mats/concepts/lineup.py from tools/mats/prints/. Earlier art is in git history (b4d2dc17 engraved, ea360515 toy quilts).
 
 ## 2026-12-25 15:45 (Claude): payments started, mats waiting
@@ -236,3 +236,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: Matthew dropped the winged backs for Sascha Schneider and picked the frieze rings: back-v6 (tools/decks/make_schneider_back.py, from the gilt frieze on A Vision). On test-preview, awaiting push.
 
 - 2026-12-26: Dance of Death back-v3 replaces the drawn hourglass and skulls with Holbein's own, from the Coat of Arms of Death. On test-preview, awaiting push.
+
+- 2026-12-26 (Antigravity): Fearsome Creatures back replaced with original MMTC illustrated lumberwoods/plaid design (back-v2.webp, 700x823); old back-v1 files removed, drawer preview rebuilt, build scripts & cache versions updated. On test-preview, awaiting push.

@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=238';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=239';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -778,7 +778,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Fearsome Beasts',
     subtitle: 'Washington, 1910',
     dimensionsMm: { width: 80, height: 94, depth: 17 },
-    thumbUrl: '/cards/decks/fearsome-creatures/back-v1.webp',
+    thumbUrl: '/cards/decks/fearsome-creatures/back-v2.webp',
     edgeColor: '#3b2f22',
     shopId: null,
   },
