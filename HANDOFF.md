@@ -213,3 +213,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: night-parade back-v6, ink on paper like the faces. Dev only.
 
 - 2026-12-26: Infernal Dictionary back is now back-v2 (tools/decks/make_infernal_back.py): Le Breton's Beelzebub head to tail, engraved burst, red disc, on the faces' cream. On test-preview, awaiting push.
+
+- 2026-12-26: Codex Borbonicus back is now back-v2 (tools/decks/make_borbonicus_back.py): page 16 water frame and paper, day-glyphs head to tail, redrawn sun shield. On test-preview, awaiting push.

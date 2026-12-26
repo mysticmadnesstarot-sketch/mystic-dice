@@ -15,8 +15,8 @@
  "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
  "credit": "Codex Borbonicus, Bibliothèque de l’Assemblée nationale, Paris. Scans of the 1899 Loubat facsimile, public domain, via Wikimedia Commons. Cropped to the deity panels, with scan color corrected.",
  "back": {
-  "image": "back-v1.webp",
-  "rights": "Original MMTC design, not an archival back"
+  "image": "back-v2.webp",
+  "rights": "MMTC composition from Codex Borbonicus facsimile scans (public domain): water frame and paper from page 16, day-glyphs from several pages; sun shield redrawn after page 16"
  },
  "about": {
   "byline": "Codex Borbonicus · Central Mexico, early 1500s",

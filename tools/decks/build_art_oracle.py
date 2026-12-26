@@ -172,6 +172,7 @@ DECKS = {
         history=['In 1890s Paris, palm reading was in vogue, and this pack put it on cards. Its seven suits follow the seven classical planets palmists name on the hand.', 'Every card carries one meaning at the top and another at the bottom. This set has 50 of the cards. When used for divination, read the end that lands upright.']),
     'borbonicus': dict(
         name='Codex Borbonicus',
+        back={'image': 'back-v2.webp', 'rights': 'MMTC composition from Codex Borbonicus facsimile scans (public domain): water frame and paper from page 16, day-glyphs from several pages; sun shield redrawn after page 16'},  # tools/decks/make_borbonicus_back.py
         subtitle='Central Mexico · early 1500s · 20 cards',
         creator='Nahua painter-scribes of central Mexico',
         description='The gods who rule the Aztec sacred calendar, from one of the finest divination books to survive.',

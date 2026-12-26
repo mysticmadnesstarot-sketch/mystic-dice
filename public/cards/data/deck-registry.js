@@ -588,7 +588,7 @@ export const DECK_CATALOG = [
     fullName: 'Codex Borbonicus: The Aztec Book of Days',
     manifestUrl: `${DECKS_ROOT}borbonicus/manifest.json`,
     baseUrl: `${DECKS_ROOT}borbonicus/`,
-    thumbUrl: `${DECKS_ROOT}borbonicus/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}borbonicus/back-v2.webp`,
     aspect: 500 / 530,
     edgeColor: '#8f2f27',
   },

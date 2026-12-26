@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=229';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=230';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -598,7 +598,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Borbonicus',
     subtitle: 'Aztec, 1500s',
     dimensionsMm: { width: 85, height: 90, depth: 17 },
-    thumbUrl: '/cards/decks/borbonicus/back-v1.webp',
+    thumbUrl: '/cards/decks/borbonicus/back-v2.webp',
     edgeColor: '#8f2f27',
     shopId: null,
   },
