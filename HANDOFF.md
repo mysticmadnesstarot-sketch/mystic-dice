@@ -165,3 +165,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - Built `aldrovandi-monsters` (62). Matthew (2026-12-26): a bunch of prod decks may need pulling and a one-by-one review of quality and placement. Nothing pulled yet.
 
 - 2026-12-26 (Claude): added posada-street (46) and simeon-solomon (40) on dev. Card text needs Matthew's review before live.
+
+- 2026-12-26 (Claude): added harry-clarke (40) on dev. Titles of Poe plates follow file names; verify.

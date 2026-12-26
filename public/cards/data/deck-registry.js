@@ -833,6 +833,18 @@ export const DECK_CATALOG = [
     edgeColor: '#4a2640',
   },
   {
+    id: 'harry-clarke',
+    label: 'Harry Clarke Oracle',
+    shortLabel: 'Clarke',
+    subtitle: 'Poe, fairy tales and poems · 40 cards',
+    fullName: 'Harry Clarke Oracle',
+    manifestUrl: `${DECKS_ROOT}harry-clarke/manifest.json`,
+    baseUrl: `${DECKS_ROOT}harry-clarke/`,
+    thumbUrl: `${DECKS_ROOT}harry-clarke/back-v1.webp`,
+    aspect: 600 / 800,
+    edgeColor: '#1f2440',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',

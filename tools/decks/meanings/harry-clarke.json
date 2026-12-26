@@ -1,0 +1,381 @@
+{
+ "prefix": "hc",
+ "name": "Harry Clarke Oracle",
+ "subtitle": "Harry Clarke · {n} cards",
+ "creator": "Harry Clarke",
+ "description": "Poe, fairy tales and poems, drawn by Ireland's master of line and stained glass.",
+ "edgeColor": "#1f2440",
+ "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+ "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+ "credit": "Harry Clarke (1889-1931), illustrations for Andersen (1916), Poe (1919, 1923), The Year's at the Spring (1920) and Perrault (1922). Public domain.",
+ "about": {
+  "byline": "Book illustrations · 1916 to 1925",
+  "history": [
+   "Harry Clarke was born in Dublin in 1889 and worked in two crafts at once, stained glass and book illustration.",
+   "His pictures for Poe's Tales of Mystery and Imagination set dense black ink against stark white. His Andersen and Perrault burst with jewel colour.",
+   "He died of tuberculosis in 1931, at 41. The readings here are ours."
+  ]
+ },
+ "plates": {
+  "5": {
+   "file": "005_006_CaskofAmontillado-Clarke.jpg",
+   "box": [
+    3,
+    3,
+    528,
+    697
+   ]
+  },
+  "8": {
+   "file": "008_009_Clarke-TellTaleHeart.jpg",
+   "box": [
+    5,
+    5,
+    895,
+    1236
+   ]
+  },
+  "43": {
+   "file": "043_044_Harry_Clarke_-_The_Murders_in_the_Rue_Morgue.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1240
+   ]
+  },
+  "45": {
+   "file": "045_046_Harry_Clarke_Manuscript_Found_in_a_Bottle.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1318
+   ]
+  },
+  "46": {
+   "file": "046_047_Harry_Clarke_Metzengerstein.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1286
+   ]
+  },
+  "51": {
+   "file": "051_052_Harry_Clarke_The_Mystery_of_Marie_Rog_t.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1228
+   ]
+  },
+  "97": {
+   "file": "097_098_La_Caisse_oblongue.jpg",
+   "box": [
+    3,
+    3,
+    561,
+    743
+   ]
+  },
+  "102": {
+   "file": "102_103_Maelstrom-Clarke.jpg",
+   "box": [
+    3,
+    3,
+    524,
+    697
+   ]
+  },
+  "103": {
+   "file": "103_104_Masqueofthereddeath-Clarke.jpg",
+   "box": [
+    2,
+    2,
+    338,
+    442
+   ]
+  },
+  "104": {
+   "file": "104_105_Mesmeric_revelation.jpg",
+   "box": [
+    3,
+    3,
+    498,
+    563
+   ]
+  },
+  "105": {
+   "file": "105_106_Morella.jpg",
+   "box": [
+    20,
+    8,
+    944,
+    1239
+   ]
+  },
+  "99": {
+   "file": "099_100_Ligeia-Clarke.jpg",
+   "box": [
+    3,
+    3,
+    539,
+    697
+   ]
+  },
+  "22": {
+   "file": "022_023_Fairy_tales_of_Charles_Perrault-1922-0031.jpg",
+   "box": [
+    42,
+    56,
+    868,
+    1222
+   ]
+  },
+  "24": {
+   "file": "024_025_Fairy_tales_of_Charles_Perrault-1922-0060.jpg",
+   "box": [
+    40,
+    30,
+    870,
+    1226
+   ]
+  },
+  "25": {
+   "file": "025_026_Fairy_tales_of_Charles_Perrault-1922-0067.jpg",
+   "box": [
+    15,
+    77,
+    889,
+    1228
+   ]
+  },
+  "26": {
+   "file": "026_027_Fairy_tales_of_Charles_Perrault-1922-0071.jpg",
+   "box": [
+    15,
+    80,
+    877,
+    1231
+   ]
+  },
+  "27": {
+   "file": "027_028_Fairy_tales_of_Charles_Perrault-1922-0075.jpg",
+   "box": [
+    6,
+    54,
+    892,
+    1225
+   ]
+  },
+  "30": {
+   "file": "030_031_Fairy_tales_of_Charles_Perrault-1922-0091.jpg",
+   "box": [
+    15,
+    59,
+    910,
+    1201
+   ]
+  },
+  "33": {
+   "file": "033_034_Fairy_tales_of_Charles_Perrault-1922-0096.jpg",
+   "box": [
+    35,
+    35,
+    915,
+    1196
+   ]
+  },
+  "34": {
+   "file": "034_035_Fairy_tales_of_Charles_Perrault-1922-0099.jpg",
+   "box": [
+    36,
+    77,
+    907,
+    1237
+   ]
+  },
+  "35": {
+   "file": "035_036_Fairy_tales_of_Charles_Perrault-1922-0107.jpg",
+   "box": [
+    29,
+    67,
+    886,
+    1170
+   ]
+  },
+  "38": {
+   "file": "038_039_Fairy_Tales_of_Perrault-Clarke-164.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1255
+   ]
+  },
+  "2": {
+   "file": "002_003__Now_we_will_begin_our_dance___cried_the_fairy.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1391
+   ]
+  },
+  "0": {
+   "file": "000_001__But_how_will_I_find_the_money__asked_the_soldier.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1296
+   ]
+  },
+  "14": {
+   "file": "014_015_Fairy_Tales_by_Hans_Crhistian_Andersen_1916_frontispiece.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1331
+   ]
+  },
+  "52": {
+   "file": "052_053_Illustration_1_for__A_Ballad_of_the_Captains__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1292
+   ]
+  },
+  "53": {
+   "file": "053_054_Illustration_1_for__The_Dying_Patriot__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1268
+   ]
+  },
+  "80": {
+   "file": "080_081_Illustration_for__Sea_Fever__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1273
+   ]
+  },
+  "76": {
+   "file": "076_077_Illustration_for__Arabia__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1302
+   ]
+  },
+  "86": {
+   "file": "086_087_Illustration_for__The_Song_of_the_Mad_Prince__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1234
+   ]
+  },
+  "84": {
+   "file": "084_085_Illustration_for__The_Fiddler_of_Dooney__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1273
+   ]
+  },
+  "81": {
+   "file": "081_082_Illustration_for__Star-Talk__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1281
+   ]
+  },
+  "83": {
+   "file": "083_084_Illustration_for__The_Donkey__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1290
+   ]
+  },
+  "85": {
+   "file": "085_086_Illustration_for__The_Shepherdess__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1284
+   ]
+  },
+  "78": {
+   "file": "078_079_Illustration_for__If_I_Had_a_Broomstick__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1249
+   ]
+  },
+  "54": {
+   "file": "054_055_Illustration_1_for__The_Great_Lover__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1278
+   ]
+  },
+  "82": {
+   "file": "082_083_Illustration_for__The_Dead__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1297
+   ]
+  },
+  "73": {
+   "file": "073_074_Illustration_for__All_is_Spirit_and_Part_of_Me__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1278
+   ]
+  },
+  "74": {
+   "file": "074_075_Illustration_for__Alms_in_Autumn__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1277
+   ]
+  },
+  "75": {
+   "file": "075_076_Illustration_for__April__in_The_Year_s_at_the_Spring.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    1279
+   ]
+  }
+ }
+}

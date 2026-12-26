@@ -110,6 +110,7 @@ export const BLURBS = {
   'aldrovandi-monsters': 'Draw a wonder, and ask what it is warning or promising.',
   'posada-street': 'Mexico City penny broadsides: dancers, devils, saints and riders.',
   'simeon-solomon': 'Love, sleep and ritual from a queer Pre-Raphaelite painter.',
+  'harry-clarke': "Harry Clarke's pictures for Poe, fairy tales and poems.",
   'infernal-dictionary': 'Which small devil is at your elbow today, and what does it want?',
   'dance-of-death': 'You have today. What is it for?',
   'night-parade': 'Something has stepped out of the parade to walk with you today.',

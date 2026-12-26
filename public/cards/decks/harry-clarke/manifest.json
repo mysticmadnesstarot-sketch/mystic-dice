@@ -1,0 +1,992 @@
+{
+ "schemaVersion": 1,
+ "id": "harry-clarke",
+ "name": "Harry Clarke Oracle",
+ "creator": "Harry Clarke",
+ "description": "Poe, fairy tales and poems, drawn by Ireland's master of line and stained glass.",
+ "edgeColor": "#1f2440",
+ "credit": "Harry Clarke (1889-1931), illustrations for Andersen (1916), Poe (1919, 1923), The Year's at the Spring (1920) and Perrault (1922). Public domain.",
+ "about": {
+  "byline": "Book illustrations · 1916 to 1925",
+  "history": [
+   "Harry Clarke was born in Dublin in 1889 and worked in two crafts at once, stained glass and book illustration.",
+   "His pictures for Poe's Tales of Mystery and Imagination set dense black ink against stark white. His Andersen and Perrault burst with jewel colour.",
+   "He died of tuberculosis in 1931, at 41. The readings here are ours."
+  ]
+ },
+ "subtitle": "Harry Clarke · 40 cards",
+ "cardCount": 40,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "hc-01",
+   "name": "The Cask of Amontillado",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/hc-01.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "In Poe's tale a man lures his rival into the vaults with a promise of rare wine, then bricks him in.",
+    "keywordsUp": [
+     "a grudge",
+     "follow through"
+    ],
+    "keywordsRev": [
+     "revenge",
+     "walled in"
+    ],
+    "upright": "Notice what you are being led toward.",
+    "reversed": "An old grudge is building walls around you."
+   }
+  },
+  {
+   "id": "hc-02",
+   "name": "The Tell-Tale Heart",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/hc-02.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A murderer hears his victim's heart beneath the floor and confesses to the police.",
+    "keywordsUp": [
+     "conscience",
+     "truth"
+    ],
+    "keywordsRev": [
+     "guilt"
+    ],
+    "upright": "Say the true thing before it says itself.",
+    "reversed": "Guilt is loud. Make it right."
+   }
+  },
+  {
+   "id": "hc-03",
+   "name": "The Rue Morgue",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/hc-03.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Poe's tale of 1841 is often called the first detective story. The culprit is not human.",
+    "keywordsUp": [
+     "reasoning",
+     "clues"
+    ],
+    "keywordsRev": [
+     "jumping to conclusions"
+    ],
+    "upright": "Follow the evidence, however odd.",
+    "reversed": "The obvious suspect is the wrong one."
+   }
+  },
+  {
+   "id": "hc-04",
+   "name": "Manuscript in a Bottle",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/hc-04.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A voyager on a ghostly ship seals his account in a bottle as the sea takes him.",
+    "keywordsUp": [
+     "a message",
+     "the unknown"
+    ],
+    "keywordsRev": [
+     "adrift"
+    ],
+    "upright": "Send the message out.",
+    "reversed": "You are waiting for rescue without signalling."
+   }
+  },
+  {
+   "id": "hc-05",
+   "name": "Metzengerstein",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/hc-05.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A young baron cannot leave a mysterious horse that seems to have stepped out of a tapestry.",
+    "keywordsUp": [
+     "fate",
+     "wild power"
+    ],
+    "keywordsRev": [
+     "obsession"
+    ],
+    "upright": "Respect the force you are riding.",
+    "reversed": "It has the reins now."
+   }
+  },
+  {
+   "id": "hc-06",
+   "name": "Marie Roget",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/hc-06.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Poe based the mystery on the real death of Mary Rogers in New York, reasoning from newspaper reports.",
+    "keywordsUp": [
+     "investigation",
+     "patience"
+    ],
+    "keywordsRev": [
+     "rumor"
+    ],
+    "upright": "Weigh each account.",
+    "reversed": "Talk has outrun the facts."
+   }
+  },
+  {
+   "id": "hc-07",
+   "name": "The Oblong Box",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/hc-07.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A grieving husband crosses the sea with a box, and the narrator guesses wrong about what it holds.",
+    "keywordsUp": [
+     "secret cargo",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "being misled"
+    ],
+    "upright": "Be gentle with what others carry.",
+    "reversed": "You have misread the situation."
+   }
+  },
+  {
+   "id": "hc-08",
+   "name": "The Maelstrom",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/hc-08.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A fisherman survives the whirlpool by watching which shapes sink slowest.",
+    "keywordsUp": [
+     "calm in chaos",
+     "insight"
+    ],
+    "keywordsRev": [
+     "being pulled under"
+    ],
+    "upright": "Stay still long enough to see the pattern.",
+    "reversed": "The spiral is tightening. Grab something that floats."
+   }
+  },
+  {
+   "id": "hc-09",
+   "name": "The Red Death",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/hc-09.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A prince locks out a plague and holds a masked ball. It walks in at midnight.",
+    "keywordsUp": [
+     "reckoning",
+     "equality"
+    ],
+    "keywordsRev": [
+     "denial"
+    ],
+    "upright": "Face what no wall keeps out.",
+    "reversed": "The party is a way of not looking."
+   }
+  },
+  {
+   "id": "hc-10",
+   "name": "Mesmeric Revelation",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/hc-10.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A dying man, mesmerised, answers questions about mind and matter.",
+    "keywordsUp": [
+     "trance",
+     "deep questions"
+    ],
+    "keywordsRev": [
+     "suggestion"
+    ],
+    "upright": "Ask the deeper question.",
+    "reversed": "Check whose words are in your mouth."
+   }
+  },
+  {
+   "id": "hc-11",
+   "name": "Morella",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/hc-11.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Morella's daughter grows into the image of her mother.",
+    "keywordsUp": [
+     "return",
+     "identity"
+    ],
+    "keywordsRev": [
+     "haunting"
+    ],
+    "upright": "Something comes round again, changed.",
+    "reversed": "The past is naming your present."
+   }
+  },
+  {
+   "id": "hc-12",
+   "name": "Ligeia",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tales of Mystery",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/hc-12.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "The tale turns on the idea that we yield to death only through weakness of will.",
+    "keywordsUp": [
+     "strong will",
+     "devotion"
+    ],
+    "keywordsRev": [
+     "refusing to let go"
+    ],
+    "upright": "Your will counts for much.",
+    "reversed": "Love has become a refusal."
+   }
+  },
+  {
+   "id": "hc-13",
+   "name": "The Wolf in the Wood",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 1,
+   "shortLabel": "13",
+   "image": "cards/hc-13.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Perrault's Red Riding Hood of 1697 ends badly, with a rhymed warning about charming strangers.",
+    "keywordsUp": [
+     "a stranger",
+     "the path"
+    ],
+    "keywordsRev": [
+     "naivety"
+    ],
+    "upright": "Keep your plans to yourself.",
+    "reversed": "You have told the wolf where you are going."
+   }
+  },
+  {
+   "id": "hc-14",
+   "name": "The Young Fairy",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 2,
+   "shortLabel": "14",
+   "image": "cards/hc-14.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A young fairy hides so she can speak last and turn a death curse into a long sleep.",
+    "keywordsUp": [
+     "a softened fate",
+     "protection"
+    ],
+    "keywordsRev": [
+     "a slight remembered"
+    ],
+    "upright": "Help can undo part of the harm.",
+    "reversed": "Someone left off the list is angry."
+   }
+  },
+  {
+   "id": "hc-15",
+   "name": "The Countryman's Story",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 3,
+   "shortLabel": "15",
+   "image": "cards/hc-15.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A prince asks about the towers and an aged man recalls what his father told him.",
+    "keywordsUp": [
+     "old knowledge",
+     "a lead"
+    ],
+    "keywordsRev": [
+     "hearsay"
+    ],
+    "upright": "Ask an elder.",
+    "reversed": "The tale has passed through many mouths."
+   }
+  },
+  {
+   "id": "hc-16",
+   "name": "The Sleeper Found",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/hc-16.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "The prince finds the princess when the hundred years are done and the thorns part for him.",
+    "keywordsUp": [
+     "awakening",
+     "right time"
+    ],
+    "keywordsRev": [
+     "forcing it"
+    ],
+    "upright": "The time has ripened.",
+    "reversed": "Too soon. Let it sleep."
+   }
+  },
+  {
+   "id": "hc-17",
+   "name": "The Ogress Queen",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 5,
+   "shortLabel": "17",
+   "image": "cards/hc-17.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "In the half of Sleeping Beauty often left out, the prince's mother wants to eat his children, with sauce.",
+    "keywordsUp": [
+     "hunger",
+     "envy"
+    ],
+    "keywordsRev": [
+     "danger passing"
+    ],
+    "upright": "Guard what is tender.",
+    "reversed": "The threat overreaches and undoes itself."
+   }
+  },
+  {
+   "id": "hc-18",
+   "name": "The Marquis of Carabas",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 6,
+   "shortLabel": "18",
+   "image": "cards/hc-18.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Puss in Boots talks a miller's son into a title, a castle and a princess.",
+    "keywordsUp": [
+     "confidence",
+     "a new role"
+    ],
+    "keywordsRev": [
+     "pretence"
+    ],
+    "upright": "Walk in as if you belong.",
+    "reversed": "The borrowed title is wearing thin."
+   }
+  },
+  {
+   "id": "hc-19",
+   "name": "The Pumpkin Coach",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 7,
+   "shortLabel": "19",
+   "image": "cards/hc-19.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Perrault gave Cinderella the pumpkin coach and the glass slipper.",
+    "keywordsUp": [
+     "transformation",
+     "delight"
+    ],
+    "keywordsRev": [
+     "the clock"
+    ],
+    "upright": "Enjoy the gift.",
+    "reversed": "Mind the hour."
+   }
+  },
+  {
+   "id": "hc-20",
+   "name": "The Stepsisters",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 8,
+   "shortLabel": "20",
+   "image": "cards/hc-20.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Cinderella dresses the sisters who mock her, and does their hair well.",
+    "keywordsUp": [
+     "preparation",
+     "rivalry"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Be generous without shrinking.",
+    "reversed": "Comparison is spoiling the evening."
+   }
+  },
+  {
+   "id": "hc-21",
+   "name": "The Glass Slipper",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 9,
+   "shortLabel": "21",
+   "image": "cards/hc-21.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "One slipper is left on the stairs and the prince takes it up with care.",
+    "keywordsUp": [
+     "the right fit",
+     "proof"
+    ],
+    "keywordsRev": [
+     "forcing a fit"
+    ],
+    "upright": "What is yours will fit.",
+    "reversed": "Stop squeezing into it."
+   }
+  },
+  {
+   "id": "hc-22",
+   "name": "The Ball Gown",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 10,
+   "shortLabel": "22",
+   "image": "cards/hc-22.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Clarke dresses his heroine in the powdered, hooped splendor of the old French court.",
+    "keywordsUp": [
+     "radiance",
+     "arrival"
+    ],
+    "keywordsRev": [
+     "all surface"
+    ],
+    "upright": "Dress for the life you want.",
+    "reversed": "The gown is wearing you."
+   }
+  },
+  {
+   "id": "hc-23",
+   "name": "The Fairy Dance",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 11,
+   "shortLabel": "23",
+   "image": "cards/hc-23.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "In old tales those who join a fairy ring may find that years have passed outside.",
+    "keywordsUp": [
+     "enchantment",
+     "invitation"
+    ],
+    "keywordsRev": [
+     "losing time"
+    ],
+    "upright": "Join in, and keep one eye on the clock.",
+    "reversed": "The spell has run long."
+   }
+  },
+  {
+   "id": "hc-24",
+   "name": "The Soldier's Fortune",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 12,
+   "shortLabel": "24",
+   "image": "cards/hc-24.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "In Andersen's Tinderbox a soldier asks where the money will come from, and a struck flint answers.",
+    "keywordsUp": [
+     "a find",
+     "nerve"
+    ],
+    "keywordsRev": [
+     "greed"
+    ],
+    "upright": "Use the small tool you carry.",
+    "reversed": "Easy riches bring large trouble."
+   }
+  },
+  {
+   "id": "hc-25",
+   "name": "The Wonder City",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Fairy Tales",
+   "rank": 13,
+   "shortLabel": "25",
+   "image": "cards/hc-25.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Clarke's 1916 Andersen was his first illustrated book and made his name.",
+    "keywordsUp": [
+     "imagination",
+     "new chapter"
+    ],
+    "keywordsRev": [
+     "fantasy"
+    ],
+    "upright": "Open the book.",
+    "reversed": "Living in the picture instead of the day."
+   }
+  },
+  {
+   "id": "hc-26",
+   "name": "The Ship on the Hill",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 1,
+   "shortLabel": "26",
+   "image": "cards/hc-26.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A black ship rides above a black hill, drawn for a ballad of old captains.",
+    "keywordsUp": [
+     "memory of voyages",
+     "return"
+    ],
+    "keywordsRev": [
+     "stranded"
+    ],
+    "upright": "Honor the journeys behind you.",
+    "reversed": "A ship on land goes nowhere."
+   }
+  },
+  {
+   "id": "hc-27",
+   "name": "The Dying Patriot",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 2,
+   "shortLabel": "27",
+   "image": "cards/hc-27.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "James Elroy Flecker wrote the poem as a farewell that sails across English history.",
+    "keywordsUp": [
+     "sacrifice",
+     "cause"
+    ],
+    "keywordsRev": [
+     "glory seeking"
+    ],
+    "upright": "Ask what you would give yourself to.",
+    "reversed": "The banner matters more to you than the people."
+   }
+  },
+  {
+   "id": "hc-28",
+   "name": "Sea Fever",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 3,
+   "shortLabel": "28",
+   "image": "cards/hc-28.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "John Masefield's speaker must go down to the sea again.",
+    "keywordsUp": [
+     "longing",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "restlessness"
+    ],
+    "upright": "Answer the call of open water.",
+    "reversed": "Somewhere else is not the cure."
+   }
+  },
+  {
+   "id": "hc-29",
+   "name": "Arabia",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 4,
+   "shortLabel": "29",
+   "image": "cards/hc-29.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Walter de la Mare dreams of a land he knows from imagination.",
+    "keywordsUp": [
+     "far places",
+     "reverie"
+    ],
+    "keywordsRev": [
+     "escapism"
+    ],
+    "upright": "Let yourself wander in thought.",
+    "reversed": "The dream is crowding out the day."
+   }
+  },
+  {
+   "id": "hc-30",
+   "name": "The Mad Prince",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 5,
+   "shortLabel": "30",
+   "image": "cards/hc-30.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "De la Mare's short song gives voice to a troubled prince, with more than a little of Hamlet.",
+    "keywordsUp": [
+     "strange wisdom",
+     "riddles"
+    ],
+    "keywordsRev": [
+     "confusion"
+    ],
+    "upright": "There is sense inside the nonsense.",
+    "reversed": "Your thoughts are circling. Speak to someone."
+   }
+  },
+  {
+   "id": "hc-31",
+   "name": "The Fiddler of Dooney",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 6,
+   "shortLabel": "31",
+   "image": "cards/hc-31.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Yeats's fiddler is sure heaven will welcome him ahead of his priestly kin, for the merry love the fiddle.",
+    "keywordsUp": [
+     "joy",
+     "a gift"
+    ],
+    "keywordsRev": [
+     "solemnity"
+    ],
+    "upright": "Your joy is holy work.",
+    "reversed": "Too grave to dance."
+   }
+  },
+  {
+   "id": "hc-32",
+   "name": "Star Talk",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 7,
+   "shortLabel": "32",
+   "image": "cards/hc-32.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Robert Graves lets the winter stars chatter and complain like neighbours.",
+    "keywordsUp": [
+     "wonder",
+     "conversation"
+    ],
+    "keywordsRev": [
+     "cold distance"
+    ],
+    "upright": "Look up and listen.",
+    "reversed": "You feel far from everyone."
+   }
+  },
+  {
+   "id": "hc-33",
+   "name": "The Donkey",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 8,
+   "shortLabel": "33",
+   "image": "cards/hc-33.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Chesterton's mocked donkey remembers carrying a king over palms.",
+    "keywordsUp": [
+     "humble worth",
+     "a day of glory"
+    ],
+    "keywordsRev": [
+     "scorn"
+    ],
+    "upright": "Your hour is real, whatever they say.",
+    "reversed": "Do not accept the insult as the truth."
+   }
+  },
+  {
+   "id": "hc-34",
+   "name": "The Shepherdess",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 9,
+   "shortLabel": "34",
+   "image": "cards/hc-34.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Alice Meynell's lady keeps her thoughts as a shepherdess keeps white sheep.",
+    "keywordsUp": [
+     "inner calm",
+     "care"
+    ],
+    "keywordsRev": [
+     "aloofness"
+    ],
+    "upright": "Tend your mind.",
+    "reversed": "The fence is too high for anyone to visit."
+   }
+  },
+  {
+   "id": "hc-35",
+   "name": "The Broomstick",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 10,
+   "shortLabel": "35",
+   "image": "cards/hc-35.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "A child rides a broom over the roofs beneath a cloud crossed moon.",
+    "keywordsUp": [
+     "play",
+     "flight"
+    ],
+    "keywordsRev": [
+     "avoidance"
+    ],
+    "upright": "If you could fly, where?",
+    "reversed": "Flying off will not settle it."
+   }
+  },
+  {
+   "id": "hc-36",
+   "name": "The Great Lover",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 11,
+   "shortLabel": "36",
+   "image": "cards/hc-36.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Rupert Brooke's poem lists what he has loved, down to plates, blankets and the smell of wood.",
+    "keywordsUp": [
+     "gratitude",
+     "small things"
+    ],
+    "keywordsRev": [
+     "nostalgia"
+    ],
+    "upright": "Count the ordinary things.",
+    "reversed": "Looking back while today goes by."
+   }
+  },
+  {
+   "id": "hc-37",
+   "name": "The Dead",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 12,
+   "shortLabel": "37",
+   "image": "cards/hc-37.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Brooke wrote sonnets on the dead of the First World War before dying in 1915.",
+    "keywordsUp": [
+     "honor",
+     "remembrance"
+    ],
+    "keywordsRev": [
+     "unmourned"
+    ],
+    "upright": "Remember them by living well.",
+    "reversed": "A loss has not been marked."
+   }
+  },
+  {
+   "id": "hc-38",
+   "name": "All is Spirit",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 13,
+   "shortLabel": "38",
+   "image": "cards/hc-38.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Spirits stream across the sky for a poem on being part of everything.",
+    "keywordsUp": [
+     "oneness",
+     "energy"
+    ],
+    "keywordsRev": [
+     "scattered"
+    ],
+    "upright": "You belong to the whole.",
+    "reversed": "Spread too thin to feel it."
+   }
+  },
+  {
+   "id": "hc-39",
+   "name": "Alms in Autumn",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 14,
+   "shortLabel": "39",
+   "image": "cards/hc-39.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "Figures leap and play around an autumn gift.",
+    "keywordsUp": [
+     "giving",
+     "harvest"
+    ],
+    "keywordsRev": [
+     "running short"
+    ],
+    "upright": "Share the harvest.",
+    "reversed": "Giving from an empty store."
+   }
+  },
+  {
+   "id": "hc-40",
+   "name": "April",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "The Year's at the Spring",
+   "rank": 15,
+   "shortLabel": "40",
+   "image": "cards/hc-40.webp",
+   "rights": "Public domain (Clarke died 1931; books published 1916 to 1925).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Harry_Clarke",
+   "meaning": {
+    "context": "April takes its old English reputation for showers and sudden sun.",
+    "keywordsUp": [
+     "renewal",
+     "first bloom"
+    ],
+    "keywordsRev": [
+     "changeability"
+    ],
+    "upright": "Begin while it is fresh.",
+    "reversed": "Wait for the weather to settle."
+   }
+  }
+ ]
+}
