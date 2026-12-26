@@ -16,6 +16,9 @@ const BUNCHES = {
 };
 const PRICE = { deck: '$1.99', bunch: '$4.99', member: '$4.99 a month' };
 
+// The preview counts no draws, so a few decks pretend some are used.
+const SAMPLE_USED = { 'visconti-sforza': 3, 'besancon-renault': 8, 'jtow-2e': 1 };
+
 const mode = (() => {
   try {
     if (!/^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(location.hostname)) return null;
@@ -32,7 +35,7 @@ const CLOCK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
 
 function state(item, featured) {
   if (!mode || item.kind !== 'deck' || item.pile) return null;
-  const used = mode === 'empty' ? { week: weekOf(), decks: { [item.id]: WEEKLY_FREE_DRAWS } } : null;
+  const used = { week: weekOf(), decks: { [item.id]: mode === 'empty' ? WEEKLY_FREE_DRAWS : SAMPLE_USED[item.id] || 0 } };
   const access = accessFor(item.id, { premium: FREE.has(item.id) ? [] : [item.id], featured, used });
   return access.state === 'free' ? null : access;
 }
@@ -44,8 +47,8 @@ export function markTile(tile, item, featured) {
   // Sits across the foot of the deck, clear of the New tag.
   badge.className = 'drawer-lock is-' + access.state;
   const open = access.state === 'featured';
-  // Draws to use: an open lock and how many are left before it locks. None left: a lit lock and a clock.
-  badge.innerHTML = open ? icon(UNLOCK) : (access.left ? icon(UNLOCK) + '<b>×' + access.left + '</b>' : icon(LOCK) + icon(CLOCK));
+  // Draws to use: an open lock, joined by a count once any are used. None left: a lit lock and a clock.
+  badge.innerHTML = open ? icon(UNLOCK) : (access.left ? icon(UNLOCK) + (access.left < WEEKLY_FREE_DRAWS ? '<b>×' + access.left + '</b>' : '') : icon(LOCK) + icon(CLOCK));
   (tile.querySelector('.cubby-well') || tile).appendChild(badge);
   tile.setAttribute('aria-label', item.label + (open ? ', open today' : access.left ? ', ' + access.left + ' free draws left' : ', locked, free draws return Monday'));
 }
