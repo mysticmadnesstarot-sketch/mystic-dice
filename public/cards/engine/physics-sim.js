@@ -1557,6 +1557,7 @@ export class DeckPhysicsSim {
     // Track which cards were already in the deck last frame, so newly returned ones can glide in.
     const prevDeck = this._deckIdSet || new Set(this.model.deckIds);
     const nextDeck = new Set();
+    let arrivals = 0;
     for (let i = 0; i < deckLen; i++) {
       const id = this.model.deckIds[i];
       const b = this.bodies.get(id);
@@ -1846,29 +1847,41 @@ export class DeckPhysicsSim {
 
       const cardFollow = isBridge ? 1 - Math.exp(-28 * safeDt) : alpha;
 
-      // A card sliding back into the resting deck travels flat and above the whole stack,
-      // and only settles down onto its spot once it's lined up, so it never cuts through
-      // the cards already there.
+      // A card coming back to the resting deck waits its turn, lifts straight up, crosses
+      // in its own layer above the stack, then settles. Lowest slot goes first, so
+      // gathering cards never cut through each other or the deck.
       let rotFollow = cardFollow;
-      if (!prevDeck.has(id)) b.arrivingToDeck = true;
+      let posFollow = cardFollow;
+      let yawFollow = cardFollow;
+      let liftFollow = cardFollow;
+      if (!prevDeck.has(id)) { b.arrivingToDeck = true; b.arriveAt = null; }
       nextDeck.add(id);
       if (b.arrivingToDeck) {
         const away = Math.hypot(b.x - tx, b.y - ty);
         if (isBridge || effDeckLift > 0.05 || away < CARD_W * 0.06) {
           b.arrivingToDeck = false;
         } else {
-          tz = Math.max(tz, deckLen * CARD_T + 0.14);
+          if (b.arriveAt == null) b.arriveAt = this.time + (this.reducedMotion ? 0 : Math.min(0.016 * arrivals++, 0.45));
+          // A face-up card needs room to turn over above the stack.
+          const turning = Math.abs(Math.sin((tryAng - b.ry) / 2)) > 0.5;
+          const lane = deckLen * CARD_T + 0.14 + i * CARD_T * 0.6 + (turning ? CARD_W * 0.5 : 0);
+          tz = Math.max(tz, lane);
           tbend = 0;
-          rotFollow = Math.max(cardFollow, 1 - Math.exp(-16 * safeDt));
+          const waiting = this.time < b.arriveAt;
+          liftFollow = waiting ? 0 : Math.max(cardFollow, 1 - Math.exp(-30 * safeDt));
+          // Hold position and angle until it has cleared the deck.
+          const clear = !waiting && b.z > lane * 0.75;
+          posFollow = yawFollow = clear ? cardFollow : 0;
+          rotFollow = clear ? Math.max(cardFollow, 1 - Math.exp(-16 * safeDt)) : 0;
         }
       }
 
-      b.x = lerp(b.x, tx, cardFollow);
-      b.y = lerp(b.y, ty, cardFollow);
-      b.z = lerp(b.z, tz, cardFollow);
+      b.x = lerp(b.x, tx, posFollow);
+      b.y = lerp(b.y, ty, posFollow);
+      b.z = lerp(b.z, tz, liftFollow);
       b.rx = lerp(b.rx, trx, rotFollow);
       b.ry = lerpAngle(b.ry, tryAng, rotFollow);
-      b.rz = lerpAngle(b.rz, trz, cardFollow);
+      b.rz = lerpAngle(b.rz, trz, yawFollow);
       b.bend = lerp(b.bend || 0, tbend, rotFollow);
       b.bendX = lerp(b.bendX || 0, 0, rotFollow);
       b.twist = lerp(b.twist || 0, 0, rotFollow);
