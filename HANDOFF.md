@@ -169,3 +169,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26 (Claude): added harry-clarke (40) on dev. Titles of Poe plates follow file names; verify.
 - 2026-12-26 (Claude): added svyatki-oracle (31) on dev. Card text needs Matthew's review before live.
 - 2026-12-26 (Claude): added hilma-af-klint (29) on dev. Card text needs Matthew's review before live.
+
+- 2026-12-26 (Claude): aztec-daysigns glyphs reduced to about half size and evened out (dev only). Print sources unchanged in git history.
