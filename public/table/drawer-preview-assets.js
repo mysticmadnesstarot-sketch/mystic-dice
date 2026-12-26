@@ -332,7 +332,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/rackham-tales/back-v1.webp": "/table/previews/rackham-tales/back-v1.edd6100282f1618f.webp",
   "/cards/decks/ravi-varma/back-v2.webp": "/table/previews/ravi-varma/back-v2.79ed6766d98862d8.webp",
   "/cards/decks/redoute-roses/back-v1.webp": "/table/previews/redoute-roses/back-v1.c4487f26c1cc4e97.webp",
-  "/cards/decks/sascha-schneider/back-v3.webp": "/table/previews/sascha-schneider/back-v3.7110c826be4f6c41.webp",
+  "/cards/decks/sascha-schneider/back-v4.webp": "/table/previews/sascha-schneider/back-v4.f8afb72dd33567a5.webp",
   "/cards/decks/sibylle-salons/back-v1.webp": "/table/previews/sibylle-salons/back-v1.40b1c30c827c6725.webp",
   "/cards/decks/sola-busca/back-v9.webp": "/table/previews/sola-busca/back-v9.b126fe0d29f4a17f.webp",
   "/cards/decks/spirit-photographs/back-v1.webp": "/table/previews/spirit-photographs/back-v1.6104279120046e17.webp",
