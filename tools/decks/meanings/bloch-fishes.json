@@ -1,0 +1,301 @@
+{
+ "prefix": "bf",
+ "name": "Bloch's Fishes",
+ "subtitle": "Fish plates · {n} cards",
+ "creator": "Marcus Elieser Bloch and his engravers",
+ "description": "Hand-coloured fish from an eighteenth-century natural history.",
+ "edgeColor": "#1d3f56",
+ "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+ "source": "https://www.biodiversitylibrary.org/",
+ "credit": "M. E. Bloch, Ichthyologie, 1780s. Public domain.",
+ "about": {
+  "byline": "Bloch · Ichthyologie · 1780s",
+  "history": [
+   "Marcus Elieser Bloch was a doctor in Berlin who became one of the great students of fish. His books paired careful description with large hand-coloured plates.",
+   "The plates name each fish in Latin and in the languages of his readers. Wide pictures are printed sideways on the card and turn upright when you pick them up.",
+   "These twenty-eight plates run from pond to sea. The natural history is a doorway, and the readings are ours."
+  ]
+ },
+ "plates": {
+  "44": {
+   "file": "44.jpg",
+   "box": [
+    130,
+    220,
+    929,
+    1612
+   ],
+   "turn": "cw"
+  },
+  "49": {
+   "file": "49.jpg",
+   "box": [
+    84,
+    157,
+    883,
+    1573
+   ],
+   "turn": "cw"
+  },
+  "54": {
+   "file": "54.jpg",
+   "box": [
+    117,
+    134,
+    915,
+    1591
+   ],
+   "turn": "cw"
+  },
+  "63": {
+   "file": "63.jpg",
+   "box": [
+    81,
+    200,
+    872,
+    1597
+   ],
+   "turn": "cw"
+  },
+  "102": {
+   "file": "102.jpg",
+   "box": [
+    82,
+    196,
+    935,
+    1598
+   ],
+   "turn": "cw"
+  },
+  "115": {
+   "file": "115.jpg",
+   "box": [
+    59,
+    172,
+    878,
+    1668
+   ],
+   "turn": "cw"
+  },
+  "121": {
+   "file": "121.jpg",
+   "box": [
+    59,
+    165,
+    879,
+    1670
+   ],
+   "turn": "cw"
+  },
+  "126": {
+   "file": "126.jpg",
+   "box": [
+    91,
+    153,
+    935,
+    1649
+   ],
+   "turn": "cw"
+  },
+  "140": {
+   "file": "140.jpg",
+   "box": [
+    89,
+    144,
+    935,
+    1659
+   ],
+   "turn": "cw"
+  },
+  "144": {
+   "file": "144.jpg",
+   "box": [
+    84,
+    156,
+    921,
+    1662
+   ],
+   "turn": "cw"
+  },
+  "157": {
+   "file": "157.jpg",
+   "box": [
+    58,
+    166,
+    844,
+    1632
+   ],
+   "turn": "cw"
+  },
+  "182": {
+   "file": "182.jpg",
+   "box": [
+    152,
+    193,
+    927,
+    1567
+   ],
+   "turn": "cw"
+  },
+  "190": {
+   "file": "190.jpg",
+   "box": [
+    118,
+    204,
+    910,
+    1577
+   ],
+   "turn": "cw"
+  },
+  "193": {
+   "file": "193.jpg",
+   "box": [
+    57,
+    196,
+    844,
+    1611
+   ],
+   "turn": "cw"
+  },
+  "252": {
+   "file": "252.jpg",
+   "box": [
+    160,
+    226,
+    913,
+    1543
+   ],
+   "turn": "cw"
+  },
+  "285": {
+   "file": "285.jpg",
+   "box": [
+    57,
+    243,
+    797,
+    1564
+   ],
+   "turn": "cw"
+  },
+  "291": {
+   "file": "291.jpg",
+   "box": [
+    57,
+    152,
+    821,
+    1623
+   ],
+   "turn": "cw"
+  },
+  "305": {
+   "file": "305.jpg",
+   "box": [
+    59,
+    259,
+    751,
+    1523
+   ],
+   "turn": "cw"
+  },
+  "330": {
+   "file": "330.jpg",
+   "box": [
+    103,
+    304,
+    905,
+    1525
+   ],
+   "turn": "cw"
+  },
+  "359": {
+   "file": "359.jpg",
+   "box": [
+    57,
+    276,
+    805,
+    1602
+   ],
+   "turn": "cw"
+  },
+  "370": {
+   "file": "370.jpg",
+   "box": [
+    94,
+    244,
+    901,
+    1570
+   ],
+   "turn": "cw"
+  },
+  "391": {
+   "file": "391.jpg",
+   "box": [
+    57,
+    217,
+    816,
+    1614
+   ],
+   "turn": "cw"
+  },
+  "442": {
+   "file": "442.jpg",
+   "box": [
+    109,
+    233,
+    846,
+    1629
+   ],
+   "turn": "cw"
+  },
+  "466": {
+   "file": "466.jpg",
+   "box": [
+    67,
+    187,
+    910,
+    1546
+   ],
+   "turn": "cw"
+  },
+  "484": {
+   "file": "484.jpg",
+   "box": [
+    111,
+    179,
+    859,
+    1674
+   ],
+   "turn": "cw"
+  },
+  "523": {
+   "file": "523.jpg",
+   "box": [
+    57,
+    181,
+    854,
+    1668
+   ],
+   "turn": "cw"
+  },
+  "531": {
+   "file": "531.jpg",
+   "box": [
+    68,
+    208,
+    853,
+    1607
+   ],
+   "turn": "cw"
+  },
+  "537": {
+   "file": "537.jpg",
+   "box": [
+    76,
+    186,
+    803,
+    1665
+   ],
+   "turn": "cw"
+  }
+ }
+}

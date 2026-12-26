@@ -13,6 +13,8 @@ DATA = ROOT / 'tools/decks/meanings'
 
 def face(src, plate):
     im = Image.open(src / plate['file']).convert('RGB').crop(plate['box'])
+    if plate.get('turn') == 'cw':  # a wide plate bound sideways in the book
+        im = im.transpose(Image.Transpose.ROTATE_270)
     w, h = im.size
     edge = Image.new('RGB', (w, 8))
     edge.paste(im.crop((0, 0, w, 4)), (0, 0)); edge.paste(im.crop((0, h - 4, w, h)), (0, 4))

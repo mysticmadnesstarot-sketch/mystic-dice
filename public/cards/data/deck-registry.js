@@ -773,6 +773,18 @@ export const DECK_CATALOG = [
     edgeColor: '#2f4a3a',
   },
   {
+    id: 'bloch-fishes',
+    label: "Bloch's Fishes",
+    shortLabel: 'Fishes',
+    subtitle: 'Fish plates · 28 cards',
+    fullName: "Bloch's Ichthyologie",
+    manifestUrl: `${DECKS_ROOT}bloch-fishes/manifest.json`,
+    baseUrl: `${DECKS_ROOT}bloch-fishes/`,
+    thumbUrl: `${DECKS_ROOT}bloch-fishes/back-v1.webp`,
+    aspect: 600 / 800,
+    edgeColor: '#1d3f56',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',

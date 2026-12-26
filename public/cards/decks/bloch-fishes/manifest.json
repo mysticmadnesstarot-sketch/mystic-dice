@@ -1,0 +1,731 @@
+{
+ "schemaVersion": 1,
+ "id": "bloch-fishes",
+ "name": "Bloch's Fishes",
+ "creator": "Marcus Elieser Bloch and his engravers",
+ "description": "Hand-coloured fish from an eighteenth-century natural history.",
+ "edgeColor": "#1d3f56",
+ "credit": "M. E. Bloch, Ichthyologie, 1780s. Public domain.",
+ "about": {
+  "byline": "Bloch · Ichthyologie · 1780s",
+  "history": [
+   "Marcus Elieser Bloch was a doctor in Berlin who became one of the great students of fish. His books paired careful description with large hand-coloured plates.",
+   "The plates name each fish in Latin and in the languages of his readers. Wide pictures are printed sideways on the card and turn upright when you pick them up.",
+   "These twenty-eight plates run from pond to sea. The natural history is a doorway, and the readings are ours."
+  ]
+ },
+ "subtitle": "Fish plates · 28 cards",
+ "cardCount": 28,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "bf-01",
+   "name": "Rudd",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/bf-01.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "The plate is titled Cyprinus erythrophthalmus, the red-eyed carp. Rudd have golden sides and red fins and feed near the surface.",
+    "keywordsUp": [
+     "warmth under the surface",
+     "bright edges"
+    ],
+    "keywordsRev": [
+     "mistaken identity"
+    ],
+    "upright": "Come up where the light is.",
+    "reversed": "You may be taken for someone else. Say who you are."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-02",
+   "name": "Roach",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/bf-02.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "The roach is one of the commonest fish of European waters and copes well where others struggle.",
+    "keywordsUp": [
+     "adaptability",
+     "everyday life"
+    ],
+    "keywordsRev": [
+     "following the shoal"
+    ],
+    "upright": "Make a life with what is here.",
+    "reversed": "Ask whether you want to go where the shoal goes."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-03",
+   "name": "Nase",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/bf-03.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Named for its snout, the nase has a hard lower lip that scrapes algae off stones.",
+    "keywordsUp": [
+     "the right tool",
+     "grazing"
+    ],
+    "keywordsRev": [
+     "narrow habits"
+    ],
+    "upright": "You are shaped for this work.",
+    "reversed": "One way of feeding will not do everywhere."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-04",
+   "name": "Chub",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/bf-04.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Anglers know the chub as wary and yet willing to eat almost anything, from insects to fruit.",
+    "keywordsUp": [
+     "boldness",
+     "wide appetite"
+    ],
+    "keywordsRev": [
+     "taking any bait"
+    ],
+    "upright": "Try what drifts past.",
+    "reversed": "Look for the hook first."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-05",
+   "name": "Gibel Carp",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/bf-05.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Some gibel carp populations are all female and reproduce without passing on a male's genes.",
+    "keywordsUp": [
+     "self-sufficiency",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "going it alone"
+    ],
+    "upright": "You can begin this on your own.",
+    "reversed": "Independence has turned into isolation."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-06",
+   "name": "Tench",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/bf-06.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Old lore called the tench the doctor fish and said sick fish rubbed against its slime.",
+    "keywordsUp": [
+     "healing",
+     "calm depths"
+    ],
+    "keywordsRev": [
+     "sluggishness"
+    ],
+    "upright": "Rest near what soothes.",
+    "reversed": "You have sunk into the mud. Stir."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-07",
+   "name": "Golden Tench",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/bf-07.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "A golden form of the tench, bred and kept for ponds, spotted like a jewel.",
+    "keywordsUp": [
+     "a rare colouring",
+     "delight"
+    ],
+    "keywordsRev": [
+     "being only ornament"
+    ],
+    "upright": "Your unusual colour is welcome.",
+    "reversed": "Being looked at is not being known."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-08",
+   "name": "Carp",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/bf-08.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "In China a carp that leaps the Dragon Gate becomes a dragon.",
+    "keywordsUp": [
+     "perseverance",
+     "fortune"
+    ],
+    "keywordsRev": [
+     "muddying the water"
+    ],
+    "upright": "Swim upstream. It changes you.",
+    "reversed": "Rooting about has clouded what you want to see."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-09",
+   "name": "Mirror Carp",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/bf-09.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Bloch titles him Rex Cyprinorum, king of the carps, for the few great scales along his side.",
+    "keywordsUp": [
+     "reflection",
+     "the king's share"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Lead with what is distinctive.",
+    "reversed": "The crown is making it hard to see yourself."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-10",
+   "name": "Barbel",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/bf-10.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Its four whiskers taste the river bed where eyes are little use.",
+    "keywordsUp": [
+     "feeling your way",
+     "strength in current"
+    ],
+    "keywordsRev": [
+     "snagging"
+    ],
+    "upright": "Trust touch and taste over sight.",
+    "reversed": "You are probing where nothing is left to find."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-11",
+   "name": "Ide",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Pond and River",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/bf-11.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "The ide, or orfe, moves in shoals in larger rivers and lakes, and a golden form is kept in ponds.",
+    "keywordsUp": [
+     "company",
+     "clear water"
+    ],
+    "keywordsRev": [
+     "drifting"
+    ],
+    "upright": "Join good company.",
+    "reversed": "Name your own direction."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-12",
+   "name": "Pond Trout",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Streams and Marshes",
+   "rank": 1,
+   "shortLabel": "12",
+   "image": "cards/bf-12.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Bloch gives the trout of still water its own plate; the same species looks different in a brook.",
+    "keywordsUp": [
+     "belonging",
+     "being well fed"
+    ],
+    "keywordsRev": [
+     "too comfortable"
+    ],
+    "upright": "A sheltered place lets you grow.",
+    "reversed": "The pond has become small."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-13",
+   "name": "Brown Trout",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Streams and Marshes",
+   "rank": 2,
+   "shortLabel": "13",
+   "image": "cards/bf-13.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Red-ringed spots mark the brown trout, which needs cold, clean, well-oxygenated water.",
+    "keywordsUp": [
+     "clear running water",
+     "alertness"
+    ],
+    "keywordsRev": [
+     "skittishness"
+    ],
+    "upright": "Go where the water is clean.",
+    "reversed": "Every shadow is not a heron."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-14",
+   "name": "Grayling",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Streams and Marshes",
+   "rank": 3,
+   "shortLabel": "14",
+   "image": "cards/bf-14.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "The grayling raises a tall spotted dorsal fin, and was once said to smell of thyme.",
+    "keywordsUp": [
+     "grace",
+     "a high sail"
+    ],
+    "keywordsRev": [
+     "fragile conditions"
+    ],
+    "upright": "Raise your colours.",
+    "reversed": "This only thrives in good conditions. Check them."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-15",
+   "name": "Weather Loach",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Streams and Marshes",
+   "rank": 4,
+   "shortLabel": "15",
+   "image": "cards/bf-15.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Weather loaches grow restless as air pressure drops and can gulp air when water is poor.",
+    "keywordsUp": [
+     "sensing change",
+     "breathing otherwise"
+    ],
+    "keywordsRev": [
+     "jumpiness"
+    ],
+    "upright": "Your unease is information. Prepare.",
+    "reversed": "Not every ripple is a storm."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-16",
+   "name": "Burbot",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Streams and Marshes",
+   "rank": 5,
+   "shortLabel": "16",
+   "image": "cards/bf-16.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "The only freshwater member of the cod family, it spawns under the ice in winter.",
+    "keywordsUp": [
+     "night work",
+     "winter strength"
+    ],
+    "keywordsRev": [
+     "hiding"
+    ],
+    "upright": "Do your best work in the quiet hours.",
+    "reversed": "Come out before the season passes."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-17",
+   "name": "Perch",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Streams and Marshes",
+   "rank": 6,
+   "shortLabel": "17",
+   "image": "cards/bf-17.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "A banded hunter whose spiny front fin stands up when it is wary.",
+    "keywordsUp": [
+     "stripes and spine",
+     "protection"
+    ],
+    "keywordsRev": [
+     "prickliness"
+    ],
+    "upright": "Raise your defence when it is needed.",
+    "reversed": "The spines are up with friends."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-18",
+   "name": "John Dory",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Salt Water",
+   "rank": 1,
+   "shortLabel": "18",
+   "image": "cards/bf-18.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Legend says the dark spot is Saint Peter's thumbprint. The fish stalks by drifting edge-on.",
+    "keywordsUp": [
+     "a marked one",
+     "patient approach"
+    ],
+    "keywordsRev": [
+     "sneaking up"
+    ],
+    "upright": "Approach slowly and you will arrive.",
+    "reversed": "Showing only your thin side hides your intent."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-19",
+   "name": "Dab",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Salt Water",
+   "rank": 2,
+   "shortLabel": "19",
+   "image": "cards/bf-19.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Flatfish hatch upright, then one eye travels round as they settle on their side.",
+    "keywordsUp": [
+     "humility",
+     "blending in"
+    ],
+    "keywordsRev": [
+     "disappearing"
+    ],
+    "upright": "Grow to fit the ground you live on.",
+    "reversed": "You have flattened yourself too far."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-20",
+   "name": "Argus Flounder",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Salt Water",
+   "rank": 3,
+   "shortLabel": "20",
+   "image": "cards/bf-20.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Named for Argus, the hundred-eyed watchman, after its ringed blue spots.",
+    "keywordsUp": [
+     "watchfulness",
+     "many eyes"
+    ],
+    "keywordsRev": [
+     "feeling watched"
+    ],
+    "upright": "Look all round before you move.",
+    "reversed": "You cannot guard everything at once."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-21",
+   "name": "Striped Red Mullet",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Salt Water",
+   "rank": 4,
+   "shortLabel": "21",
+   "image": "cards/bf-21.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Romans paid huge sums for mullet. Its two barbels sift the sand for food.",
+    "keywordsUp": [
+     "savour",
+     "searching carefully"
+    ],
+    "keywordsRev": [
+     "luxury for show"
+    ],
+    "upright": "Seek out what is delicious and worth it.",
+    "reversed": "Price is standing in for pleasure."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-22",
+   "name": "Weever",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Salt Water",
+   "rank": 5,
+   "shortLabel": "22",
+   "image": "cards/bf-22.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "The weever buries itself in sand with venomous spines up, and bathers tread on it.",
+    "keywordsUp": [
+     "a hidden sting",
+     "caution"
+    ],
+    "keywordsRev": [
+     "striking first"
+    ],
+    "upright": "Watch where you step.",
+    "reversed": "Your buried anger can hurt a passer-by."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-23",
+   "name": "Cod",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Salt Water",
+   "rank": 6,
+   "shortLabel": "23",
+   "image": "cards/bf-23.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Cod fed nations for centuries until overfishing collapsed stocks off Newfoundland.",
+    "keywordsUp": [
+     "abundance",
+     "its limits"
+    ],
+    "keywordsRev": [
+     "taking it all"
+    ],
+    "upright": "There is plenty if you leave enough.",
+    "reversed": "What seems endless is not."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-24",
+   "name": "Butterfish and Shanny",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Salt Water",
+   "rank": 7,
+   "shortLabel": "24",
+   "image": "cards/bf-24.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Two little shore fish that wait out low tide under stones and weed.",
+    "keywordsUp": [
+     "small and slippery",
+     "rock pools"
+    ],
+    "keywordsRev": [
+     "wriggling out"
+    ],
+    "upright": "Shelter and wait for the tide.",
+    "reversed": "Slipping every grip keeps you from being held."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-25",
+   "name": "Viviparous Blenny",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Salt Water",
+   "rank": 8,
+   "shortLabel": "25",
+   "image": "cards/bf-25.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Unusual among fish, it gives birth to live young, so German calls it eel mother.",
+    "keywordsUp": [
+     "bearing life",
+     "nurture"
+    ],
+    "keywordsRev": [
+     "carrying too long"
+    ],
+    "upright": "Something is ready to be born.",
+    "reversed": "Let it swim on its own."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-26",
+   "name": "Whiskered Catfish",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Small Wonders",
+   "rank": 1,
+   "shortLabel": "26",
+   "image": "cards/bf-26.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "The plate gathers small catfish with whiskers longer than you would think possible.",
+    "keywordsUp": [
+     "long reach",
+     "intuition"
+    ],
+    "keywordsRev": [
+     "tangling"
+    ],
+    "upright": "Reach out gently in all directions.",
+    "reversed": "Too many feelers, too little movement."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-27",
+   "name": "Gobies",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Small Wonders",
+   "rank": 2,
+   "shortLabel": "27",
+   "image": "cards/bf-27.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Gobies are among the smallest fish in the world, and many guard their eggs devotedly.",
+    "keywordsUp": [
+     "small courage",
+     "partnership"
+    ],
+    "keywordsRev": [
+     "being overlooked"
+    ],
+    "upright": "Small and steady is enough.",
+    "reversed": "Do not dismiss the little one, or yourself."
+   },
+   "sideways": true
+  },
+  {
+   "id": "bf-28",
+   "name": "Eggs and Fry",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Small Wonders",
+   "rank": 3,
+   "shortLabel": "28",
+   "image": "cards/bf-28.webp",
+   "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
+   "source": "https://www.biodiversitylibrary.org/",
+   "meaning": {
+    "context": "Bloch drew how a fish develops, from egg on water weed to the tiny swimming young.",
+    "keywordsUp": [
+     "beginnings",
+     "watching closely"
+    ],
+    "keywordsRev": [
+     "too soon to tell"
+    ],
+    "upright": "Something is forming. Give it clean water.",
+    "reversed": "Do not judge it at this stage."
+   },
+   "sideways": true
+  }
+ ]
+}
