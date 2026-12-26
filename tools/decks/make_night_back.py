@@ -47,7 +47,9 @@ for m,col in ((faint,DIM),(wind,IV),(iv,IV),(red,RED)):
     card.paste(Image.new('RGB',card.size,col),(0,0),both(m))
 d=ImageDraw.Draw(card)
 d.ellipse([v for v in (C[0]-24*K,C[1]-24*K,C[0]+24*K,C[1]+24*K)],fill=RED)
-for i,col,w in ((0,NIGHT,34),(34,IV,7)):
-    d.rectangle((i*K,i*K,(W-i)*K-1,(H-i)*K-1),outline=col,width=w*K)
-out=pathlib.Path(__file__).resolve().parents[2]/'public/cards/decks/night-parade/back-v4.webp'
+# Night margin with a rounded window, then the ivory rule following the same curve.
+window=Image.new('L',card.size); ImageDraw.Draw(window).rounded_rectangle((34*K,34*K,(W-34)*K-1,(H-34)*K-1),radius=44*K,fill=255)
+card=Image.composite(card,Image.new('RGB',card.size,NIGHT),window)
+ImageDraw.Draw(card).rounded_rectangle((34*K,34*K,(W-34)*K-1,(H-34)*K-1),radius=44*K,outline=IV,width=7*K)
+out=pathlib.Path(__file__).resolve().parents[2]/'public/cards/decks/night-parade/back-v5.webp'
 card.resize((500,680),Image.LANCZOS).save(out,'WEBP',quality=93)
