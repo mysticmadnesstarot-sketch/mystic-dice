@@ -192,3 +192,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: Added blake-dante (30 cards, landscape art sideways). Scripts: tools/decks/make_wide_faces.py, make_blake_back.py. Dev only.
 - 2026-12-26: Split Rackham: rackham-tales is now 25 color plates; new rackham-ink has 58 drawings (tools/decks/make_rackham_ink.py). Dev only; rackham-tales is live with the old mix until the next push.
 - 2026-12-26: Les Roses faces: every plate on one cream paper, no letterbox bands (tools/decks/make_rose_faces.py, run after build_art_oracle.py). Dev only.
+- 2026-12-26: Doré Divine Comedy faces edge to edge: page slivers, caption remnant and the black box on the last rose plate removed (make_wide_faces.py). Dev only.
