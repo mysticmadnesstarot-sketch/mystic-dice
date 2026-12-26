@@ -142,3 +142,8 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - Marseille lead: Yale (Cary) complete 78-card Grimaud c.1930, https://collections.library.yale.edu/catalog/10991686 . Different edition from Dodal. Not checked: item rights, French term for Marteau, Grimaud name. Some Beinecke pages say non-commercial; Yale's open access guide says any purpose.
 - Wirth 1889: no usable replacement found (the British Museum copy it holds is licensed non-commercial).
 - Lenormand: no cleared scan found. Dondorf and Daveluy appear at World of Playing Cards / museum sites with no reuse grant seen.
+
+## 2026-12-25 (Claude): BnF decks, Matthew's call
+- Keeping them; he is fine pulling them on short notice. No BnF email for now.
+- Claude's advice, not yet his decision: keep them free (never locked or sold), credit BnF, swap in other scans as found.
+- If BnF or an app store objects, pull first. The list is `BNF` in public/table/drawer.js (21 decks), shelved as "BnF scans" on dev only. Their library pages under public/library/ and tools/decks would need pulling too.
