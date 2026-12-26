@@ -912,7 +912,7 @@ export const DECK_CATALOG = [
     fullName: 'The Illustrated Night Parade of a Hundred Demons (Gazu Hyakki Yagyo)',
     manifestUrl: `${DECKS_ROOT}night-parade/manifest.json`,
     baseUrl: `${DECKS_ROOT}night-parade/`,
-    thumbUrl: `${DECKS_ROOT}night-parade/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}night-parade/back-v2.webp`,
     aspect: 500 / 680,
     edgeColor: '#2b2522',
   },

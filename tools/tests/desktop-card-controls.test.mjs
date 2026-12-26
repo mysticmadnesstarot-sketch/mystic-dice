@@ -30,7 +30,7 @@ hit={card:cards.get('other'),cardId:'other'};
 stageEl.fire('pointermove',{pointerType:'mouse',buttons:0,target:canvas,clientX:600,clientY:350});
 assert(!overlay.hidden&&!flip.hidden&&!rotate.hidden,'hovered table card exposes both actions');
 flip.fire('click');assert(calls[2][1]==='other','correct hovered card');
-hit=null;stageEl.fire('pointermove',{pointerType:'mouse',buttons:0,target:canvas,clientX:662,clientY:350});assert(!overlay.hidden,'cross gap toward buttons');
+hit=null;stageEl.fire('pointermove',{pointerType:'mouse',buttons:0,target:canvas,clientX:600,clientY:460});assert(!overlay.hidden,'cross gap toward buttons below the card');
 stageEl.fire('pointermove',{pointerType:'mouse',buttons:0,target:canvas,clientX:900,clientY:600});assert(overlay.hidden,'leaving hides controls');
 sim.isInspectingCard=true;sim.inspectedCardId='jumper';updateDesktopCardControls();
 assert(!overlay.hidden && !flip.hidden && !rotate.hidden,'lifted inspected card has both glass buttons without hovering');

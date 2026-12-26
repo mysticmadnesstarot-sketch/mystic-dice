@@ -1174,6 +1174,7 @@ body.table-empty main.stage > *:not(canvas):not(#open-drawer-cta) { visibility: 
 .desktop-card-controls { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .desktop-card-controls:not([hidden]) { position: absolute; z-index: 14; left: 0; top: 0; display: grid; gap: 4px; width: 38px; }
+  .desktop-card-controls.is-row:not([hidden]) { grid-auto-flow: column; width: max-content; }
   .desktop-card-controls button { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(26,22,30,.66); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 4px 12px rgba(0,0,0,.3); font: 600 13px Figtree,system-ui,sans-serif; cursor: pointer; }
   .desktop-card-controls button[hidden] { display: none; }
   .desktop-card-controls button:hover, .desktop-card-controls button:focus-visible { background: rgba(105,98,115,.65); }

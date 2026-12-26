@@ -198,3 +198,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: Fan raised so card tops no longer sink into the cloth; a mouse click on a fanned card picks it. Dev only. Matthew does not like the kuniyoshi dragon back (back-v2); offering alternatives.
 - 2026-12-26: kuniyoshi-heroes back-v3: traced waves from sk-04 with blossoms (make_kuni_back.py). Dragon back removed. Dev only.
 - 2026-12-26: kuniyoshi-heroes back-v4: waves (sk-04) and peony (sk-38), make_kuni_back.py <source dir>. Matthew called v3 "better, not done". Dev only.
+- 2026-12-26: Flip/rotate buttons now sit under the card, not on the art (beside it when lifted). night-parade back-v2 (make_night_back.py). Dev only; main is at 714526d1.

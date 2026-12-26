@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=214';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=215';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -766,7 +766,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Night Parade',
     subtitle: 'Edo, 1776',
     dimensionsMm: { width: 70, height: 95, depth: 17 },
-    thumbUrl: '/cards/decks/night-parade/back-v1.webp',
+    thumbUrl: '/cards/decks/night-parade/back-v2.webp',
     edgeColor: '#2b2522',
     shopId: null,
   },

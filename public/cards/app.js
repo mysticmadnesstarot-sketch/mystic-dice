@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=214';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=215';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -12,10 +12,10 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=320';
+import { TableDrawerController } from '../table/drawer.js?v=321';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=95';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=96';
+import { recordRecent } from '../table/recents.js?v=96';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=97';
 import { TABLE_TOOLS } from '../table/tools.js?v=226';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
 import { TableMats } from './render/table-mats.js?v=15';
@@ -1967,11 +1967,15 @@ async function initTarotCards() {
       desktopHoverBounds = null;
       return;
     }
-    const width = 38, height = guideStep === 'done' ? 80 : 38, gap = 6;
-    // Tucked inside the card's own right edge: beside it, they sat on the neighbouring card
-    const edge = corners.map(p => p.x).sort((a, b) => b - a);
-    const x = Math.round(Math.max(stage.left + 8, Math.min(stage.right - width - 8, (edge[0] + edge[1]) / 2 - width - gap)));
-    const y = Math.round(Math.max(stage.top + 8, Math.min(stage.bottom - height - 8, (top + bottom - height) / 2)));
+    // Never over the picture: a row just under the card (above it if there is no room).
+    // A lifted card has no neighbours, so there the buttons stand beside it.
+    const row = !inspecting, gap = 4;
+    const width = row && guideStep === 'done' ? 80 : 38, height = !row && guideStep === 'done' ? 80 : 38;
+    const clampX = v => Math.round(Math.max(stage.left + 8, Math.min(stage.right - width - 8, v)));
+    const clampY = v => Math.round(Math.max(stage.top + 8, Math.min(stage.bottom - height - 8, v)));
+    const x = clampX(row ? (left + right - width) / 2 : right + 10 + width <= stage.right - 8 ? right + 10 : left - width - 10);
+    const y = clampY(row ? (bottom + gap + height <= stage.bottom - 8 ? bottom + gap : top - height - gap) : (top + bottom - height) / 2);
+    desktopCardControls.classList?.toggle('is-row', row);
     const pos = `translate3d(${x-stage.left}px,${y-stage.top}px,0)`;
     if (desktopCardControls.style.transform !== pos) desktopCardControls.style.transform = pos;
     desktopButtons = {left: x, right: x + width, top: y, bottom: y + height};

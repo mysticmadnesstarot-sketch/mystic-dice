@@ -319,7 +319,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/minchiate-baragioli/back.webp": "/table/previews/minchiate-baragioli/back.42b89f51273a2781.webp",
   "/cards/decks/minchiate/back-v1.webp": "/table/previews/minchiate/back-v1.25f1c2e0438041a5.webp",
   "/cards/decks/mucha-panels/back-v2.webp": "/table/previews/mucha-panels/back-v2.0a213c8270a508e0.webp",
-  "/cards/decks/night-parade/back-v1.webp": "/table/previews/night-parade/back-v1.b299596327bd96d5.webp",
+  "/cards/decks/night-parade/back-v2.webp": "/table/previews/night-parade/back-v2.83c5e60d8cd4a92e.webp",
   "/cards/decks/ogham/back-v1.webp": "/table/previews/ogham/back-v1.3189fa903ff65c44.webp",
   "/cards/decks/oracle-des-dames/back-v1.webp": "/table/previews/oracle-des-dames/back-v1.eec215763d5ca004.webp",
   "/cards/decks/pairraud/back-v1.webp": "/table/previews/pairraud/back-v1.52db7c25a68c0b3a.webp",
