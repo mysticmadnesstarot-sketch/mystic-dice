@@ -1,0 +1,1402 @@
+{
+ "schemaVersion": 1,
+ "id": "rackham-ink",
+ "name": "Rackham in Ink",
+ "subtitle": "Arthur Rackham · 1912 and after · 58 cards",
+ "creator": "Arthur Rackham",
+ "description": "A fable oracle from Rackham’s pen drawings and silhouettes.",
+ "cardCount": 58,
+ "dimensionsMm": {
+  "width": 72,
+  "height": 101,
+  "thickness": 0.5
+ },
+ "edgeColor": "#22301f",
+ "artworkLicense": "Public domain illustration by Arthur Rackham (died 1939).",
+ "credit": "Arthur Rackham, drawings for Aesop’s Fables, 1912 (Project Gutenberg 11339), and Norse myth illustrations. Public domain.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "about": {
+  "byline": "Arthur Rackham · 1912 and after",
+  "history": [
+   "Arthur Rackham’s pen line could be as busy as a hedgerow or as bare as a shadow. Most of these drawings come from the 1912 Aesop’s Fables, translated by V. S. Vernon Jones with an introduction by G. K. Chesterton, and a few from the Norse myths.",
+   "A fable is short on purpose. When used for divination, find which creature is behaving the way you are, then see what happens to it."
+  ]
+ },
+ "cards": [
+  {
+   "id": "ri-01",
+   "name": "The Fox and the Crow",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ri-01.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "“What a pity such a beauty has no voice,” says the fox, and the crow opens her beak to prove him wrong. Down falls the cheese. The Romans told it, and French children still learn La Fontaine’s version by heart.",
+    "keywordsUp": [
+     "wit",
+     "attention"
+    ],
+    "keywordsRev": [
+     "flattery"
+    ],
+    "upright": "Enjoy praise and keep hold of the cheese.",
+    "reversed": "Ask what the compliment is after."
+   }
+  },
+  {
+   "id": "ri-02",
+   "name": "The Crow and the Pitcher",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ri-02.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A thirsty crow drops pebbles into a pitcher until the water climbs within reach. In 2009 scientists in Cambridge gave the puzzle to rooks, cousins of the crow, and the birds solved it. Aesop, it seems, had been watching carefully.",
+    "keywordsUp": [
+     "ingenuity",
+     "patience"
+    ],
+    "keywordsRev": [
+     "giving up early"
+    ],
+    "upright": "Add one small stone at a time.",
+    "reversed": "Force will not tip the jug."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-03",
+   "name": "The Fox’s Dinner",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ri-03.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "Soup is served, in a flat dish. The fox laps it up and regrets that his guest the stork has no appetite. In the ancient world a host’s duty was sacred, which makes this small joke at the table a real offense.",
+    "keywordsUp": [
+     "noticing a guest’s needs"
+    ],
+    "keywordsRev": [
+     "mean jokes"
+    ],
+    "upright": "Set the table so your guest can use it.",
+    "reversed": "A trick now may be served back."
+   }
+  },
+  {
+   "id": "ri-04",
+   "name": "The Stork’s Dinner",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ri-04.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The stork returns the invitation, all politeness, and brings out dinner in a tall jar with a narrow neck. The fox licks the rim. This tale was popular enough for medieval masons to carve it on churches.",
+    "keywordsUp": [
+     "fair return"
+    ],
+    "keywordsRev": [
+     "score keeping"
+    ],
+    "upright": "What you give comes back in kind.",
+    "reversed": "Stop trading slights."
+   }
+  },
+  {
+   "id": "ri-05",
+   "name": "The Fox and the Grapes",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ri-05.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "He jumps, he misses, he jumps again. Then the fox walks off with his nose in the air, saying the grapes were sour anyway. It is one of Aesop’s shortest tales, and it gave English “sour grapes,” now a favorite example in psychology.",
+    "keywordsUp": [
+     "honest wanting"
+    ],
+    "keywordsRev": [
+     "sour grapes"
+    ],
+    "upright": "Admit you wanted it.",
+    "reversed": "You are calling it worthless because it is out of reach."
+   }
+  },
+  {
+   "id": "ri-06",
+   "name": "The Gnat and the Bull",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ri-06.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "After a long rest on the bull’s horn, the gnat politely asks whether he would like him to go. “I never noticed you had come,” says the bull. The Babylonians told a similar joke about a gnat and an elephant centuries before Aesop.",
+    "keywordsUp": [
+     "humility",
+     "proportion"
+    ],
+    "keywordsRev": [
+     "self-importance"
+    ],
+    "upright": "You can relax: fewer people are watching.",
+    "reversed": "You matter more here than you think."
+   }
+  },
+  {
+   "id": "ri-07",
+   "name": "The Ass in the Lion’s Skin",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/ri-07.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The donkey finds a lion’s skin and has a glorious morning frightening everyone. Then he is so pleased that he brays. The story traveled far: India had its own donkey in a tiger or lion skin, betrayed by the same voice.",
+    "keywordsUp": [
+     "being yourself"
+    ],
+    "keywordsRev": [
+     "pretense"
+    ],
+    "upright": "Speak in your own voice.",
+    "reversed": "A borrowed image is about to slip."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-08",
+   "name": "The Dog in the Manger",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/ri-08.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The dog cannot eat hay, and will not let the hungry ox eat it either. Greek writers already used him as a proverb nearly two thousand years ago, and “dog in the manger” is still the name for someone who guards what he cannot use.",
+    "keywordsUp": [
+     "sharing",
+     "release"
+    ],
+    "keywordsRev": [
+     "hoarding"
+    ],
+    "upright": "Let someone else use what you cannot.",
+    "reversed": "You are guarding something out of spite."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-09",
+   "name": "Town Mouse and Country Mouse",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/ri-09.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The country mouse is dazzled by the town mouse’s table until the door bursts open, twice. He goes home to barley and quiet. The Roman poet Horace told this one from his own small farm, and there is no doubt which mouse he was.",
+    "keywordsUp": [
+     "knowing your place of ease"
+    ],
+    "keywordsRev": [
+     "envy"
+    ],
+    "upright": "Choose the life you can enjoy.",
+    "reversed": "The grander table has a hidden cost."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-10",
+   "name": "The Cat and the Cock",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/ri-10.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The cat accuses the cock of waking people at night. He is helping them get to work, says the cock. The cat runs out of reasons and eats him anyway. Fables could be blunt about power, perhaps because so many were told by people without it.",
+    "keywordsUp": [
+     "seeing motives"
+    ],
+    "keywordsRev": [
+     "bad faith"
+    ],
+    "upright": "Some arguments are not about reasons.",
+    "reversed": "Do not keep pleading with someone who has decided."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-11",
+   "name": "The North Wind and the Sun",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/ri-11.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The North Wind and the Sun bet on who can strip a traveler of his cloak. The wind blows; the man wraps up tighter. The sun shines; off it comes. Linguists still use this fable worldwide to record how languages sound.",
+    "keywordsUp": [
+     "gentle persuasion"
+    ],
+    "keywordsRev": [
+     "bluster"
+    ],
+    "upright": "Warmth will get further.",
+    "reversed": "Pushing harder tightens the grip."
+   }
+  },
+  {
+   "id": "ri-12",
+   "name": "The Parliament of Birds",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/ri-12.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "Three times the owl warns the birds: this seed will become nets, this tree will make glue to trap you, this archer will fly his arrows on your own feathers. They laugh. When it all comes true they admire her, but she has stopped giving advice.",
+    "keywordsUp": [
+     "counsel",
+     "many views"
+    ],
+    "keywordsRev": [
+     "noise"
+    ],
+    "upright": "Listen for the quiet sensible one.",
+    "reversed": "A crowd is mistaking volume for wisdom."
+   }
+  },
+  {
+   "id": "ri-13",
+   "name": "The Cat and the Birds",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/ri-13.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A cat hears the birds are ill and calls in a doctor's hat, bag and all. They answer that they will do very well if he stays away. Some help is the illness.",
+    "keywordsUp": [
+     "sharp eyes",
+     "polite no"
+    ],
+    "keywordsRev": [
+     "false helper"
+    ],
+    "upright": "Thank them and keep the door shut.",
+    "reversed": "Look at who is under the hat."
+   }
+  },
+  {
+   "id": "ri-14",
+   "name": "The Flea and the Man",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/ri-14.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A man catches the flea that bit him. It pleads that its bite was only small, and he answers that small or large, he will not have it. Rackham draws him peering very closely indeed.",
+    "keywordsUp": [
+     "deal with it"
+    ],
+    "keywordsRev": [
+     "letting it slide"
+    ],
+    "upright": "Handle the small nuisance now.",
+    "reversed": "You are calling it small so you need not act."
+   }
+  },
+  {
+   "id": "ri-15",
+   "name": "The Oak and the Reeds",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/ri-15.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The oak stands stiff against the gale and comes down. The reeds bow, let it pass and stand up again. The same picture of bending and surviving appears in old Chinese sayings about bamboo.",
+    "keywordsUp": [
+     "flexibility"
+    ],
+    "keywordsRev": [
+     "rigid stand"
+    ],
+    "upright": "Bend and keep your roots.",
+    "reversed": "Being right will not hold you up in this wind."
+   }
+  },
+  {
+   "id": "ri-16",
+   "name": "The Thieves and the Cock",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 16,
+   "shortLabel": "16",
+   "image": "cards/ri-16.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "Thieves find nothing to steal but a cock. He pleads that he wakes people for work, and they say that is exactly the trouble with him.",
+    "keywordsUp": [
+     "read your audience"
+    ],
+    "keywordsRev": [
+     "wrong argument"
+    ],
+    "upright": "Offer what this listener values.",
+    "reversed": "The thing you are proud of is what bothers them."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-17",
+   "name": "The Boy Bathing",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 17,
+   "shortLabel": "17",
+   "image": "cards/ri-17.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A boy in over his head calls to a man on the bank, who begins with a lecture on being careless. The boy asks him to help now and scold later.",
+    "keywordsUp": [
+     "help first"
+    ],
+    "keywordsRev": [
+     "lecturing"
+    ],
+    "upright": "Pull them out, then talk.",
+    "reversed": "Advice is arriving where a hand is needed."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-18",
+   "name": "King Log",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 18,
+   "shortLabel": "18",
+   "image": "cards/ri-18.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The frogs ask for a king and get a log. It lands with a splash, then lies there, and soon they are sitting on it. They decide this king is far too dull.",
+    "keywordsUp": [
+     "quiet rule"
+    ],
+    "keywordsRev": [
+     "craving drama"
+    ],
+    "upright": "Enjoy the thing that leaves you be.",
+    "reversed": "Boredom is tempting you to trade up badly."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-19",
+   "name": "King Stork",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 19,
+   "shortLabel": "19",
+   "image": "cards/ri-19.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "Given their complaint, the frogs next receive a stork, who begins eating them. People still speak of swapping King Log for King Stork.",
+    "keywordsUp": [
+     "careful what you ask"
+    ],
+    "keywordsRev": [
+     "harsh change"
+    ],
+    "upright": "Keep what is merely dull.",
+    "reversed": "The strong new fix has its own appetite."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-20",
+   "name": "The Fox Without a Tail",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 20,
+   "shortLabel": "20",
+   "image": "cards/ri-20.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A fox loses his tail in a trap and urges all the others to cut theirs off as the new style. An old fox asks whether he would say so if he still had his.",
+    "keywordsUp": [
+     "check the motive"
+    ],
+    "keywordsRev": [
+     "talking others down"
+    ],
+    "upright": "Ask who gains if you agree.",
+    "reversed": "A loss is being sold as a fashion."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-21",
+   "name": "The Fox and the Lion",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 21,
+   "shortLabel": "21",
+   "image": "cards/ri-21.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The first time the fox meets a lion he nearly dies of fright, the second time he only hides, and the third time he stops to chat. Familiarity did the work.",
+    "keywordsUp": [
+     "getting used to it"
+    ],
+    "keywordsRev": [
+     "too familiar"
+    ],
+    "upright": "Go again; it will be smaller this time.",
+    "reversed": "Ease with danger has made you careless."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-22",
+   "name": "The Dog and the Shadow",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 22,
+   "shortLabel": "22",
+   "image": "cards/ri-22.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A dog crossing water with meat in his mouth sees another dog with a bigger piece. He snaps at it and loses his own.",
+    "keywordsUp": [
+     "keep what you have"
+    ],
+    "keywordsRev": [
+     "grabbing"
+    ],
+    "upright": "Hold on to the real one.",
+    "reversed": "Comparing is about to cost you."
+   }
+  },
+  {
+   "id": "ri-23",
+   "name": "The Bear and the Fox",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 23,
+   "shortLabel": "23",
+   "image": "cards/ri-23.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A bear boasts of his kindness because he will not touch a dead body. The fox says he wishes the bear were as gentle with the living.",
+    "keywordsUp": [
+     "kindness that counts"
+    ],
+    "keywordsRev": [
+     "hollow virtue"
+    ],
+    "upright": "Be good where it makes a difference.",
+    "reversed": "The virtue on show is the easy one."
+   }
+  },
+  {
+   "id": "ri-24",
+   "name": "The Ox and the Frog",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 24,
+   "shortLabel": "24",
+   "image": "cards/ri-24.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A frog puffs herself up to match the ox her child described, and bursts. The Roman poet Horace told the same story about people living past their means.",
+    "keywordsUp": [
+     "right size"
+    ],
+    "keywordsRev": [
+     "puffing up"
+    ],
+    "upright": "You are enough at your own size.",
+    "reversed": "Stop inflating before something gives."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-25",
+   "name": "Blowing Hot and Cold",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 25,
+   "shortLabel": "25",
+   "image": "cards/ri-25.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A satyr watches his friend blow on his fingers to warm them and on his soup to cool it, and ends the friendship. The phrase blow hot and cold comes from this fable.",
+    "keywordsUp": [
+     "say it consistently"
+    ],
+    "keywordsRev": [
+     "mixed signals"
+    ],
+    "upright": "Explain what you mean.",
+    "reversed": "Someone cannot tell where you stand."
+   }
+  },
+  {
+   "id": "ri-26",
+   "name": "The Old Woman and the Wine Jar",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 26,
+   "shortLabel": "26",
+   "image": "cards/ri-26.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "An old woman finds an empty jar that once held fine wine. She sniffs it again and again, praising what must have been in it.",
+    "keywordsUp": [
+     "sweet memory"
+    ],
+    "keywordsRev": [
+     "living on the scent"
+    ],
+    "upright": "Let a good memory please you.",
+    "reversed": "The jar is empty. Fill another."
+   }
+  },
+  {
+   "id": "ri-27",
+   "name": "The Stag",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 27,
+   "shortLabel": "27",
+   "image": "cards/ri-27.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A stag, a sheep and a wolf meet over a loan of wheat. The sheep will not lend with a wolf as witness, since both the others are quick to leave.",
+    "keywordsUp": [
+     "trust carefully"
+    ],
+    "keywordsRev": [
+     "risky promise"
+    ],
+    "upright": "Ask for something firmer than a word.",
+    "reversed": "The terms depend on someone who will vanish."
+   }
+  },
+  {
+   "id": "ri-28",
+   "name": "The Goat and the Vine",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 28,
+   "shortLabel": "28",
+   "image": "cards/ri-28.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A goat strips the young shoots off a vine. The vine warns that it will still grow grapes enough to make the wine poured over him at the altar.",
+    "keywordsUp": [
+     "resilience"
+    ],
+    "keywordsRev": [
+     "biting the source"
+    ],
+    "upright": "You will grow back.",
+    "reversed": "Do not eat what you will need later."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-29",
+   "name": "The Hound and the Hare",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 29,
+   "shortLabel": "29",
+   "image": "cards/ri-29.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A hound catches a hare and by turns bites him and licks him. The hare asks him to be one thing or the other, friend or enemy.",
+    "keywordsUp": [
+     "clear terms"
+    ],
+    "keywordsRev": [
+     "two faced"
+    ],
+    "upright": "Say which you are.",
+    "reversed": "Affection and bites are coming from one place."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-30",
+   "name": "The Wolf and the Crane",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 30,
+   "shortLabel": "30",
+   "image": "cards/ri-30.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A crane pulls a bone from a wolf's throat with her long beak and asks for the fee. The wolf says getting her head back out was payment enough.",
+    "keywordsUp": [
+     "agree the price"
+    ],
+    "keywordsRev": [
+     "thankless work"
+    ],
+    "upright": "Settle the terms before you help.",
+    "reversed": "Do not expect thanks from this quarter."
+   }
+  },
+  {
+   "id": "ri-31",
+   "name": "The Wolf, the Fox and the Ape",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 31,
+   "shortLabel": "31",
+   "image": "cards/ri-31.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A wolf charges a fox with theft, and an ape sits as judge. He rules that the wolf lost nothing and the fox stole it all the same. Neither side had a good name.",
+    "keywordsUp": [
+     "reputation"
+    ],
+    "keywordsRev": [
+     "nobody believed"
+    ],
+    "upright": "Tell it straight from the start.",
+    "reversed": "Past habits are being weighed against you."
+   }
+  },
+  {
+   "id": "ri-32",
+   "name": "The Cock and the Jewel",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 32,
+   "shortLabel": "32",
+   "image": "cards/ri-32.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A cock scratching for food turns up a jewel. He says its owner would prize it, but he would rather have one grain of barley.",
+    "keywordsUp": [
+     "know what you need"
+    ],
+    "keywordsRev": [
+     "missed treasure"
+    ],
+    "upright": "Choose the barley if you are hungry.",
+    "reversed": "Look twice before kicking it aside."
+   }
+  },
+  {
+   "id": "ri-33",
+   "name": "The Grasshopper and the Ants",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 33,
+   "shortLabel": "33",
+   "image": "cards/ri-33.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A grasshopper who sang all summer asks the ants for food in winter, and they tell him to dance. La Fontaine opens his fables with this one, using a cicada.",
+    "keywordsUp": [
+     "preparing",
+     "fairness"
+    ],
+    "keywordsRev": [
+     "cold heart"
+    ],
+    "upright": "Put something by while it is easy.",
+    "reversed": "Feed the singer: the song was worth something."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-34",
+   "name": "The Bald Man and the Fly",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 34,
+   "shortLabel": "34",
+   "image": "cards/ri-34.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A fly lands on a bald head. The man slaps at it and hits himself hard, while the fly goes on buzzing.",
+    "keywordsUp": [
+     "let it pass"
+    ],
+    "keywordsRev": [
+     "self harm by temper"
+    ],
+    "upright": "Ignore the small pest.",
+    "reversed": "Your reaction hurts more than the bite."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-35",
+   "name": "The Monkey and the Camel",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 35,
+   "shortLabel": "35",
+   "image": "cards/ri-35.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The animals applaud a dancing monkey. The camel, wanting the same, dances so badly that they chase him off.",
+    "keywordsUp": [
+     "your own gift"
+    ],
+    "keywordsRev": [
+     "copying"
+    ],
+    "upright": "Do the thing that suits you.",
+    "reversed": "Imitating them is not landing."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-36",
+   "name": "Carrying the Ass",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 36,
+   "shortLabel": "36",
+   "image": "cards/ri-36.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A miller and his son take advice from everyone on the road until they are carrying their donkey on a pole. It tumbles into the river. Try to please all and you please none.",
+    "keywordsUp": [
+     "decide for yourself"
+    ],
+    "keywordsRev": [
+     "people pleasing"
+    ],
+    "upright": "Hear it, then choose.",
+    "reversed": "You are carrying what should be carrying you."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-37",
+   "name": "The Wolf and the Goat",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 37,
+   "shortLabel": "37",
+   "image": "cards/ri-37.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A wolf calls up to a goat on a crag that the grass below is far sweeter. She replies that it is his dinner he is thinking of, not hers.",
+    "keywordsUp": [
+     "see through it"
+    ],
+    "keywordsRev": [
+     "tempting offer"
+    ],
+    "upright": "Stay where you are safe.",
+    "reversed": "Ask why they want you to come down."
+   }
+  },
+  {
+   "id": "ri-38",
+   "name": "The Lion's Kingdom",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 38,
+   "shortLabel": "38",
+   "image": "cards/ri-38.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A gentle lion rules and calls all the animals to live in peace. The hare says she has longed for this day, and runs for her life all the same.",
+    "keywordsUp": [
+     "hope with caution"
+    ],
+    "keywordsRev": [
+     "trust not yet earned"
+    ],
+    "upright": "Welcome the change and watch your feet.",
+    "reversed": "Old habits have not left the room."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-39",
+   "name": "The Kid and the Wolf",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 39,
+   "shortLabel": "39",
+   "image": "cards/ri-39.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A kid left behind by the flock asks the wolf to play him a tune before eating him. The piping brings the sheepdogs, and the wolf leaves.",
+    "keywordsUp": [
+     "quick thinking"
+    ],
+    "keywordsRev": [
+     "off your task"
+    ],
+    "upright": "Buy yourself time.",
+    "reversed": "You stopped to play and forgot your job."
+   }
+  },
+  {
+   "id": "ri-40",
+   "name": "The Mule",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 40,
+   "shortLabel": "40",
+   "image": "cards/ri-40.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A well fed mule kicks up his heels and says he is his mother's son, the racehorse. After a long day's work he remembers his father was a donkey.",
+    "keywordsUp": [
+     "whole self"
+    ],
+    "keywordsRev": [
+     "half the story"
+    ],
+    "upright": "Claim both sides of where you come from.",
+    "reversed": "A good mood is flattering your limits."
+   }
+  },
+  {
+   "id": "ri-41",
+   "name": "The Frogs and the Well",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 41,
+   "shortLabel": "41",
+   "image": "cards/ri-41.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "Two frogs find their marsh dried up and come to a deep well. One wants to jump in. The other asks how they would get out if that dried too.",
+    "keywordsUp": [
+     "think ahead"
+    ],
+    "keywordsRev": [
+     "leaping in"
+    ],
+    "upright": "Find the way out first.",
+    "reversed": "The easy refuge has steep walls."
+   }
+  },
+  {
+   "id": "ri-42",
+   "name": "The Goatherd and the Goats",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 42,
+   "shortLabel": "42",
+   "image": "cards/ri-42.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A goatherd feeds wild goats better than his own to win them over. They leave anyway, having seen how he treats old friends.",
+    "keywordsUp": [
+     "keep faith"
+    ],
+    "keywordsRev": [
+     "chasing the new"
+    ],
+    "upright": "Look after the ones already with you.",
+    "reversed": "Your own people have noticed."
+   }
+  },
+  {
+   "id": "ri-43",
+   "name": "The Wolf and the Horse",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 43,
+   "shortLabel": "43",
+   "image": "cards/ri-43.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A wolf tells a horse he has left the oats untouched for him, as a kindness. The horse says that if wolves ate oats, he would have had them.",
+    "keywordsUp": [
+     "honest gift"
+    ],
+    "keywordsRev": [
+     "empty favor"
+    ],
+    "upright": "Give something that costs you.",
+    "reversed": "This kindness is a leftover."
+   }
+  },
+  {
+   "id": "ri-44",
+   "name": "The Fisherman Piping",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 44,
+   "shortLabel": "44",
+   "image": "cards/ri-44.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A fisherman plays his pipe and the fish will not dance. When he nets them they leap, and he says they dance only now. Herodotus has a Persian king tell it to towns that joined him late.",
+    "keywordsUp": [
+     "timing"
+    ],
+    "keywordsRev": [
+     "too late"
+    ],
+    "upright": "Answer while the music is playing.",
+    "reversed": "Do not wait to be hauled."
+   }
+  },
+  {
+   "id": "ri-45",
+   "name": "The Monkey and the Dolphin",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 45,
+   "shortLabel": "45",
+   "image": "cards/ri-45.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A dolphin, famed for saving sailors, carries a monkey from a wreck. The monkey brags that he is well known in Athens, gets the details wrong and is dropped.",
+    "keywordsUp": [
+     "honesty"
+    ],
+    "keywordsRev": [
+     "bluffing"
+    ],
+    "upright": "Say you do not know.",
+    "reversed": "One invented detail can sink you."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-46",
+   "name": "The Wolf and His Shadow",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 46,
+   "shortLabel": "46",
+   "image": "cards/ri-46.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "At sunset a wolf sees his long shadow and decides he need not fear the lion. The lion arrives while he is still admiring himself.",
+    "keywordsUp": [
+     "true measure"
+    ],
+    "keywordsRev": [
+     "big head"
+    ],
+    "upright": "Measure yourself at noon.",
+    "reversed": "Flattering light is misleading you."
+   }
+  },
+  {
+   "id": "ri-47",
+   "name": "The Lion's Share",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 47,
+   "shortLabel": "47",
+   "image": "cards/ri-47.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The lion divides a hunt with the ass and the fox. The ass splits it fairly and is eaten. The fox leaves himself a scrap, and says he learned it from the ass.",
+    "keywordsUp": [
+     "learn from others"
+    ],
+    "keywordsRev": [
+     "unfair split"
+    ],
+    "upright": "Notice how the last person fared.",
+    "reversed": "The shares were never going to be equal."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-48",
+   "name": "The Gnat's Challenge",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 48,
+   "shortLabel": "48",
+   "image": "cards/ri-48.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A gnat tells the lion he is not afraid of him and goes for his nose. The lion claws himself raw and gives up. The gnat flies off to brag.",
+    "keywordsUp": [
+     "small but sharp"
+    ],
+    "keywordsRev": [
+     "swollen head"
+    ],
+    "upright": "Size is not the whole contest.",
+    "reversed": "A win is making you careless."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-49",
+   "name": "The Fox and the Leopard",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 49,
+   "shortLabel": "49",
+   "image": "cards/ri-49.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A leopard boasts of his spotted coat. The fox says he would rather have his cleverness inside than decoration outside.",
+    "keywordsUp": [
+     "inner worth"
+    ],
+    "keywordsRev": [
+     "surface"
+    ],
+    "upright": "Lead with what you know.",
+    "reversed": "The polish is doing the talking."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-50",
+   "name": "The Miser",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 50,
+   "shortLabel": "50",
+   "image": "cards/ri-50.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A miser buries gold and visits it daily until a thief digs it up. A neighbour tells him to bury a stone instead, since he never meant to spend it.",
+    "keywordsUp": [
+     "use it"
+    ],
+    "keywordsRev": [
+     "hoarding"
+    ],
+    "upright": "Spend what you saved for this.",
+    "reversed": "Something unused is as good as gone."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-51",
+   "name": "The Hunter and the Woodman",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 51,
+   "shortLabel": "51",
+   "image": "cards/ri-51.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A hunter asks to be shown the lion's tracks. The woodman offers to show him the lion, and the hunter turns pale and says tracks were all he wanted.",
+    "keywordsUp": [
+     "honest nerve"
+    ],
+    "keywordsRev": [
+     "all talk"
+    ],
+    "upright": "Say what you are really ready for.",
+    "reversed": "Be braver in deed than in talk."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-52",
+   "name": "The Horse and the Ass",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 52,
+   "shortLabel": "52",
+   "image": "cards/ri-52.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A loaded ass asks a horse to take some of the weight and is refused. The ass drops, and the horse ends up carrying all of it and the hide besides.",
+    "keywordsUp": [
+     "share the load"
+    ],
+    "keywordsRev": [
+     "not my problem"
+    ],
+    "upright": "Help early while it is light.",
+    "reversed": "Refusing now means carrying it all later."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ri-53",
+   "name": "Thor’s Hammer",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "The North",
+   "rank": 1,
+   "shortLabel": "53",
+   "image": "cards/ri-53.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://commons.wikimedia.org/wiki/File:He_raised_his_hammer_with_a_mighty_swing_(1901)_by_Arthur_Rackham.jpg",
+   "meaning": {
+    "context": "Once Thor hit a sleeping giant three times with all his strength, and the giant woke to ask if a leaf had fallen. In truth he had slipped a mountain in the way, and the blows cut three valleys. Thor’s failures could reshape the land.",
+    "keywordsUp": [
+     "strength",
+     "protection"
+    ],
+    "keywordsRev": [
+     "overreaction"
+    ],
+    "upright": "Strike once and well.",
+    "reversed": "Not every problem is a giant."
+   }
+  },
+  {
+   "id": "ri-54",
+   "name": "Sigyn’s Bowl",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "The North",
+   "rank": 2,
+   "shortLabel": "54",
+   "image": "cards/ri-54.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://commons.wikimedia.org/wiki/File:Held_a_cup_to_catch_the_venomous_drops_(1901)_by_Arthur_Rackham.jpg",
+   "meaning": {
+    "context": "Loki, the trickster, lies bound beneath a serpent whose venom drips toward his face. His wife Sigyn catches it in a bowl. When she turns to empty it the poison strikes, and his writhing, said the Norse, is what we feel as earthquakes.",
+    "keywordsUp": [
+     "loyalty",
+     "care"
+    ],
+    "keywordsRev": [
+     "caregiver’s fatigue"
+    ],
+    "upright": "Stay with someone in a hard place.",
+    "reversed": "You cannot hold the bowl forever without rest."
+   }
+  },
+  {
+   "id": "ri-55",
+   "name": "Fishing for the World Serpent",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "The North",
+   "rank": 3,
+   "shortLabel": "55",
+   "image": "cards/ri-55.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://commons.wikimedia.org/wiki/File:Hymir_rushed_forward_and_cut_through_the_line.jpg",
+   "meaning": {
+    "context": "Thor baits his hook with an ox’s head and pulls up the serpent that circles the whole world. They stare at each other over the side. Then the giant Hymir panics and cuts the line. Viking-age carvers put this fishing trip on stone.",
+    "keywordsUp": [
+     "daring"
+    ],
+    "keywordsRev": [
+     "biting off too much"
+    ],
+    "upright": "Cast for something great.",
+    "reversed": "Someone nearby is ready to cut the line."
+   }
+  },
+  {
+   "id": "ri-56",
+   "name": "The Stinging Fly",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "The North",
+   "rank": 4,
+   "shortLabel": "56",
+   "image": "cards/ri-56.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://commons.wikimedia.org/wiki/File:Once_again_the_buzzing_fly_came_in_at_the_window_(1901)_by_Arthur_Rackham.jpg",
+   "meaning": {
+    "context": "Loki has bet his head that two dwarfs cannot forge finer treasures than their rivals. As they work, a fly stings the one at the bellows, and blood in his eyes makes him pause. So Thor’s hammer, the best of the lot, has a handle too short.",
+    "keywordsUp": [
+     "finishing despite bother"
+    ],
+    "keywordsRev": [
+     "sabotage"
+    ],
+    "upright": "Keep pumping the bellows.",
+    "reversed": "A small pest is shaping the result."
+   }
+  },
+  {
+   "id": "ri-57",
+   "name": "Sigurd and the Dragon",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "The North",
+   "rank": 5,
+   "shortLabel": "57",
+   "image": "cards/ri-57.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://commons.wikimedia.org/wiki/File:Sigurd_pierced_him_with_his_sword_(1901)_by_Arthur_Rackham.jpg",
+   "meaning": {
+    "context": "Sigurd digs a pit in the dragon’s path and strikes from below. Roasting the heart, he burns his thumb, puts it in his mouth and suddenly understands the birds. They are talking about him. Swedish Vikings carved the whole tale on a rock at Ramsund.",
+    "keywordsUp": [
+     "courage",
+     "new understanding"
+    ],
+    "keywordsRev": [
+     "greed like Fafnir’s"
+    ],
+    "upright": "Meet it from an angle it does not expect.",
+    "reversed": "Guarding the gold turned Fafnir into a dragon."
+   }
+  },
+  {
+   "id": "ri-58",
+   "name": "The Norns",
+   "arcana": "oracle",
+   "suit": "north",
+   "suitName": "The North",
+   "rank": 6,
+   "shortLabel": "58",
+   "image": "cards/ri-58.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939).",
+   "source": "https://commons.wikimedia.org/wiki/File:Nornsweaving.jpg",
+   "meaning": {
+    "context": "Beside a well under the world tree sit Urd, Verdandi and Skuld. They shape every life, and even the gods must live with it. Each day they also pour water and white clay over the tree, so that its branches do not rot.",
+    "keywordsUp": [
+     "fate and choice",
+     "time"
+    ],
+    "keywordsRev": [
+     "fatalism"
+    ],
+    "upright": "Weave the next thread on purpose.",
+    "reversed": "The past is not the whole cloth."
+   },
+   "sideways": true
+  }
+ ]
+}

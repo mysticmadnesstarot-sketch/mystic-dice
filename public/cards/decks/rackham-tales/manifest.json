@@ -2,10 +2,10 @@
  "schemaVersion": 1,
  "id": "rackham-tales",
  "name": "Rackham’s Storybook",
- "subtitle": "Arthur Rackham · 1901 to 1920 · 37 cards",
+ "subtitle": "Arthur Rackham · 1901 to 1920 · 25 cards",
  "creator": "Arthur Rackham",
- "description": "A story oracle of fables, fairy tales and old northern myths.",
- "cardCount": 37,
+ "description": "Rackham’s color plates of fables, fairy tales and old legends.",
+ "cardCount": 25,
  "dimensionsMm": {
   "width": 72,
   "height": 101,
@@ -21,8 +21,8 @@
  "about": {
   "byline": "Arthur Rackham · 1901 to 1920",
   "history": [
-   "Arthur Rackham was an insurance clerk who studied art at night, then left his desk in 1892 to draw for the newspapers. His pictures for the Brothers Grimm, first published in 1900, began his fame, and new color printing suited his soft washes and wiry ink line. His gnarled trees and sharp-nosed fairies became the look of the storybook. These pictures range across Aesop, Grimm, nursery rhymes, British legend and the Norse myths.",
-   "Every picture opens onto a story. When used for divination, ask who you are in the tale and what that character does next."
+   "Arthur Rackham was an English illustrator whose gnarled trees and sharp pen line shaped how many readers picture fairy tales. These are his color plates, from Aesop, Grimm, nursery rhymes and British legend. The pen drawings have their own deck, Rackham in Ink.",
+   "Every picture belongs to a story. When used for divination, ask who you are in the tale and what that character does next."
   ]
  },
  "cards": [
@@ -52,294 +52,13 @@
    }
   },
   {
-   "id": "rk-02",
-   "name": "The Fox and the Crow",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 2,
-   "shortLabel": "2",
-   "image": "cards/rk-02.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-045.jpg",
-   "meaning": {
-    "context": "“What a pity such a beauty has no voice,” says the fox, and the crow opens her beak to prove him wrong. Down falls the cheese. The Romans told it, and French children still learn La Fontaine’s version by heart.",
-    "keywordsUp": [
-     "wit",
-     "attention"
-    ],
-    "keywordsRev": [
-     "flattery"
-    ],
-    "upright": "Enjoy praise and keep hold of the cheese.",
-    "reversed": "Ask what the compliment is after."
-   }
-  },
-  {
-   "id": "rk-03",
-   "name": "The Crow and the Pitcher",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 3,
-   "shortLabel": "3",
-   "image": "cards/rk-03.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-059.jpg",
-   "meaning": {
-    "context": "A thirsty crow drops pebbles into a pitcher until the water climbs within reach. In 2009 scientists in Cambridge gave the puzzle to rooks, cousins of the crow, and the birds solved it. Aesop, it seems, had been watching carefully.",
-    "keywordsUp": [
-     "ingenuity",
-     "patience"
-    ],
-    "keywordsRev": [
-     "giving up early"
-    ],
-    "upright": "Add one small stone at a time.",
-    "reversed": "Force will not tip the jug."
-   }
-  },
-  {
-   "id": "rk-04",
-   "name": "The Fox’s Dinner",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 4,
-   "shortLabel": "4",
-   "image": "cards/rk-04.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-065-1.jpg",
-   "meaning": {
-    "context": "Soup is served, in a flat dish. The fox laps it up and regrets that his guest the stork has no appetite. In the ancient world a host’s duty was sacred, which makes this small joke at the table a real offense.",
-    "keywordsUp": [
-     "noticing a guest’s needs"
-    ],
-    "keywordsRev": [
-     "mean jokes"
-    ],
-    "upright": "Set the table so your guest can use it.",
-    "reversed": "A trick now may be served back."
-   }
-  },
-  {
-   "id": "rk-05",
-   "name": "The Stork’s Dinner",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 5,
-   "shortLabel": "5",
-   "image": "cards/rk-05.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-065-2.jpg",
-   "meaning": {
-    "context": "The stork returns the invitation, all politeness, and brings out dinner in a tall jar with a narrow neck. The fox licks the rim. This tale was popular enough for medieval masons to carve it on churches.",
-    "keywordsUp": [
-     "fair return"
-    ],
-    "keywordsRev": [
-     "score keeping"
-    ],
-    "upright": "What you give comes back in kind.",
-    "reversed": "Stop trading slights."
-   }
-  },
-  {
-   "id": "rk-06",
-   "name": "The Fox and the Grapes",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 6,
-   "shortLabel": "6",
-   "image": "cards/rk-06.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-039-2.jpg",
-   "meaning": {
-    "context": "He jumps, he misses, he jumps again. Then the fox walks off with his nose in the air, saying the grapes were sour anyway. It is one of Aesop’s shortest tales, and it gave English “sour grapes,” now a favorite example in psychology.",
-    "keywordsUp": [
-     "honest wanting"
-    ],
-    "keywordsRev": [
-     "sour grapes"
-    ],
-    "upright": "Admit you wanted it.",
-    "reversed": "You are calling it worthless because it is out of reach."
-   }
-  },
-  {
-   "id": "rk-07",
-   "name": "The Gnat and the Bull",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 7,
-   "shortLabel": "7",
-   "image": "cards/rk-07.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-076.jpg",
-   "meaning": {
-    "context": "After a long rest on the bull’s horn, the gnat politely asks whether he would like him to go. “I never noticed you had come,” says the bull. The Babylonians told a similar joke about a gnat and an elephant centuries before Aesop.",
-    "keywordsUp": [
-     "humility",
-     "proportion"
-    ],
-    "keywordsRev": [
-     "self-importance"
-    ],
-    "upright": "You can relax: fewer people are watching.",
-    "reversed": "You matter more here than you think."
-   }
-  },
-  {
-   "id": "rk-08",
-   "name": "The Ass in the Lion’s Skin",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 8,
-   "shortLabel": "8",
-   "image": "cards/rk-08.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-103.jpg",
-   "meaning": {
-    "context": "The donkey finds a lion’s skin and has a glorious morning frightening everyone. Then he is so pleased that he brays. The story traveled far: India had its own donkey in a tiger or lion skin, betrayed by the same voice.",
-    "keywordsUp": [
-     "being yourself"
-    ],
-    "keywordsRev": [
-     "pretense"
-    ],
-    "upright": "Speak in your own voice.",
-    "reversed": "A borrowed image is about to slip."
-   }
-  },
-  {
-   "id": "rk-09",
-   "name": "The Dog in the Manger",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 9,
-   "shortLabel": "9",
-   "image": "cards/rk-09.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-118.jpg",
-   "meaning": {
-    "context": "The dog cannot eat hay, and will not let the hungry ox eat it either. Greek writers already used him as a proverb nearly two thousand years ago, and “dog in the manger” is still the name for someone who guards what he cannot use.",
-    "keywordsUp": [
-     "sharing",
-     "release"
-    ],
-    "keywordsRev": [
-     "hoarding"
-    ],
-    "upright": "Let someone else use what you cannot.",
-    "reversed": "You are guarding something out of spite."
-   }
-  },
-  {
-   "id": "rk-10",
-   "name": "Town Mouse and Country Mouse",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 10,
-   "shortLabel": "10",
-   "image": "cards/rk-10.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Rackham_town_mouse_and_country_mouse.jpg",
-   "meaning": {
-    "context": "The country mouse is dazzled by the town mouse’s table until the door bursts open, twice. He goes home to barley and quiet. The Roman poet Horace told this one from his own small farm, and there is no doubt which mouse he was.",
-    "keywordsUp": [
-     "knowing your place of ease"
-    ],
-    "keywordsRev": [
-     "envy"
-    ],
-    "upright": "Choose the life you can enjoy.",
-    "reversed": "The grander table has a hidden cost."
-   }
-  },
-  {
-   "id": "rk-11",
-   "name": "The Cat and the Cock",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 11,
-   "shortLabel": "11",
-   "image": "cards/rk-11.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Rackham_gallus.jpg",
-   "meaning": {
-    "context": "The cat accuses the cock of waking people at night. He is helping them get to work, says the cock. The cat runs out of reasons and eats him anyway. Fables could be blunt about power, perhaps because so many were told by people without it.",
-    "keywordsUp": [
-     "seeing motives"
-    ],
-    "keywordsRev": [
-     "bad faith"
-    ],
-    "upright": "Some arguments are not about reasons.",
-    "reversed": "Do not keep pleading with someone who has decided."
-   }
-  },
-  {
-   "id": "rk-12",
-   "name": "The North Wind and the Sun",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 12,
-   "shortLabel": "12",
-   "image": "cards/rk-12.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-061.jpg",
-   "meaning": {
-    "context": "The North Wind and the Sun bet on who can strip a traveler of his cloak. The wind blows; the man wraps up tighter. The sun shines; off it comes. Linguists still use this fable worldwide to record how languages sound.",
-    "keywordsUp": [
-     "gentle persuasion"
-    ],
-    "keywordsRev": [
-     "bluster"
-    ],
-    "upright": "Warmth will get further.",
-    "reversed": "Pushing harder tightens the grip."
-   }
-  },
-  {
-   "id": "rk-13",
-   "name": "The Parliament of Birds",
-   "arcana": "oracle",
-   "suit": "aesop",
-   "suitName": "Fables",
-   "rank": 13,
-   "shortLabel": "13",
-   "image": "cards/rk-13.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-101.jpg",
-   "meaning": {
-    "context": "Three times the owl warns the birds: this seed will become nets, this tree will make glue to trap you, this archer will fly his arrows on your own feathers. They laugh. When it all comes true they admire her, but she has stopped giving advice.",
-    "keywordsUp": [
-     "counsel",
-     "many views"
-    ],
-    "keywordsRev": [
-     "noise"
-    ],
-    "upright": "Listen for the quiet sensible one.",
-    "reversed": "A crowd is mistaking volume for wisdom."
-   }
-  },
-  {
    "id": "rk-14",
    "name": "The Moon and Her Mother",
    "arcana": "oracle",
    "suit": "aesop",
    "suitName": "Fables",
-   "rank": 14,
-   "shortLabel": "14",
+   "rank": 2,
+   "shortLabel": "2",
    "image": "cards/rk-14.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-055.jpg",
@@ -362,8 +81,8 @@
    "arcana": "oracle",
    "suit": "aesop",
    "suitName": "Fables",
-   "rank": 15,
-   "shortLabel": "15",
+   "rank": 3,
+   "shortLabel": "3",
    "image": "cards/rk-15.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-093.jpg",
@@ -385,8 +104,8 @@
    "arcana": "oracle",
    "suit": "aesop",
    "suitName": "Fables",
-   "rank": 16,
-   "shortLabel": "16",
+   "rank": 4,
+   "shortLabel": "4",
    "image": "cards/rk-16.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-113.jpg",
@@ -403,13 +122,197 @@
    }
   },
   {
+   "id": "rk-38",
+   "name": "The Fir and the Bramble",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/rk-38.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A tall fir looks down on the bramble as good for nothing. The bramble says that when the axes come, the fir will wish it were a bramble.",
+    "keywordsUp": [
+     "modest safety"
+    ],
+    "keywordsRev": [
+     "looking down"
+    ],
+    "upright": "There is shelter in being ordinary.",
+    "reversed": "Pride in height invites the axe."
+   }
+  },
+  {
+   "id": "rk-39",
+   "name": "The Shipwrecked Man",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/rk-39.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A man washed ashore blames the Sea for luring people with a calm face. She answers that the winds do it; left to herself she is as quiet as the land.",
+    "keywordsUp": [
+     "find the real cause"
+    ],
+    "keywordsRev": [
+     "wrong blame"
+    ],
+    "upright": "Look for what is stirring this.",
+    "reversed": "Someone calm is being pushed from outside."
+   }
+  },
+  {
+   "id": "rk-40",
+   "name": "The Two Pots",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/rk-40.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A clay pot and a brass pot float down a river. The brass one offers to stay close and protect the other. The clay one asks it to please keep its distance.",
+    "keywordsUp": [
+     "safe distance"
+    ],
+    "keywordsRev": [
+     "bad company"
+    ],
+    "upright": "Keep a little water between you.",
+    "reversed": "A strong friend can still break you."
+   }
+  },
+  {
+   "id": "rk-41",
+   "name": "Venus and the Cat",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/rk-41.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A cat in love with a young man is turned into a woman by Venus. At the wedding feast a mouse runs by, and the bride leaps after it.",
+    "keywordsUp": [
+     "true nature"
+    ],
+    "keywordsRev": [
+     "disguise slipping"
+    ],
+    "upright": "Love what is really there.",
+    "reversed": "The old habit is about to show."
+   }
+  },
+  {
+   "id": "rk-42",
+   "name": "The Plane Tree",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/rk-42.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "Two travelers rest in the shade of a plane tree and remark how useless it is, bearing no fruit. The tree asks what they call the shade they are lying in.",
+    "keywordsUp": [
+     "quiet benefit"
+    ],
+    "keywordsRev": [
+     "ingratitude"
+    ],
+    "upright": "Thank what is sheltering you.",
+    "reversed": "You are not seeing what you are being given."
+   }
+  },
+  {
+   "id": "rk-43",
+   "name": "The Trees and the Axe",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/rk-43.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "A woodman asks the trees for just one piece of ash for a handle. They agree, and with the new axe he fells the noblest of them.",
+    "keywordsUp": [
+     "guard the small yes"
+    ],
+    "keywordsRev": [
+     "giving the handle"
+    ],
+    "upright": "Think where a small favor leads.",
+    "reversed": "What you lent is being used on you."
+   }
+  },
+  {
+   "id": "rk-44",
+   "name": "Lion and Elephant",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/rk-44.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "The lion complains to Jupiter that he is afraid of a crowing cock, then finds the great elephant fretting over a gnat. He goes home feeling much better.",
+    "keywordsUp": [
+     "everyone has one"
+    ],
+    "keywordsRev": [
+     "ashamed of fear"
+    ],
+    "upright": "Your fear is in good company.",
+    "reversed": "Ask the big one what bothers them."
+   }
+  },
+  {
+   "id": "rk-45",
+   "name": "The Gnat and the Spider",
+   "arcana": "oracle",
+   "suit": "aesop",
+   "suitName": "Fables",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/rk-45.webp",
+   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
+   "source": "https://www.gutenberg.org/ebooks/11339",
+   "meaning": {
+    "context": "Fresh from beating a lion, a gnat flies straight into a spider's web. It is a short walk from triumph to trouble.",
+    "keywordsUp": [
+     "watch after winning"
+    ],
+    "keywordsRev": [
+     "victory trap"
+    ],
+    "upright": "Look where you are flying.",
+    "reversed": "Celebration is hiding the web."
+   }
+  },
+  {
    "id": "rk-17",
    "name": "The Old Merman",
    "arcana": "oracle",
    "suit": "tale",
    "suitName": "Tales and Rhymes",
    "rank": 1,
-   "shortLabel": "17",
+   "shortLabel": "13",
    "image": "cards/rk-17.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:A_Crowned_Merman_-_Arthur_Rackham.jpg",
@@ -433,7 +336,7 @@
    "suit": "tale",
    "suitName": "Tales and Rhymes",
    "rank": 2,
-   "shortLabel": "18",
+   "shortLabel": "14",
    "image": "cards/rk-18.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Allerleirauh_by_Arthur_Rackham.jpg",
@@ -457,7 +360,7 @@
    "suit": "tale",
    "suitName": "Tales and Rhymes",
    "rank": 3,
-   "shortLabel": "19",
+   "shortLabel": "15",
    "image": "cards/rk-19.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Arthur_Rackham_Little_Miss_Muffet.jpg",
@@ -481,7 +384,7 @@
    "suit": "tale",
    "suitName": "Tales and Rhymes",
    "rank": 4,
-   "shortLabel": "20",
+   "shortLabel": "16",
    "image": "cards/rk-20.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Mother_Goose._The_Old_Nursery_Rhymes_MET_DT270091.jpg",
@@ -505,7 +408,7 @@
    "suit": "tale",
    "suitName": "Tales and Rhymes",
    "rank": 5,
-   "shortLabel": "21",
+   "shortLabel": "17",
    "image": "cards/rk-21.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Get_Up_and_Bar_the_Door._by_Arthur_Rackham.png",
@@ -528,7 +431,7 @@
    "suit": "tale",
    "suitName": "Tales and Rhymes",
    "rank": 6,
-   "shortLabel": "22",
+   "shortLabel": "18",
    "image": "cards/rk-22.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rackham_Sleeping_children.jpg",
@@ -552,7 +455,7 @@
    "suit": "faery",
    "suitName": "Faery",
    "rank": 1,
-   "shortLabel": "23",
+   "shortLabel": "19",
    "image": "cards/rk-23.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Arthur_Rackham,_untitled,_1904.jpg",
@@ -576,7 +479,7 @@
    "suit": "faery",
    "suitName": "Faery",
    "rank": 2,
-   "shortLabel": "24",
+   "shortLabel": "20",
    "image": "cards/rk-24.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Arthur_Rackman-_Fades_a_la_tardor_.jpg",
@@ -591,7 +494,8 @@
     ],
     "upright": "Go with the gust.",
     "reversed": "Your attention is blowing everywhere."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "rk-25",
@@ -600,7 +504,7 @@
    "suit": "faery",
    "suitName": "Faery",
    "rank": 3,
-   "shortLabel": "25",
+   "shortLabel": "21",
    "image": "cards/rk-25.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rackham_Puck.jpg",
@@ -624,7 +528,7 @@
    "suit": "faery",
    "suitName": "Faery",
    "rank": 4,
-   "shortLabel": "26",
+   "shortLabel": "22",
    "image": "cards/rk-26.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Imagina-010.jpg",
@@ -642,37 +546,13 @@
    }
   },
   {
-   "id": "rk-27",
-   "name": "The Tall Tree Man",
-   "arcana": "oracle",
-   "suit": "faery",
-   "suitName": "Faery",
-   "rank": 5,
-   "shortLabel": "27",
-   "image": "cards/rk-27.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-073.jpg",
-   "meaning": {
-    "context": "The fir boasts to the bramble that he is tall and useful, while she is only a tangle. “True,” says the bramble, “but when the men come with axes, you may wish you were me.” Two little men have just stopped to look up.",
-    "keywordsUp": [
-     "respect",
-     "awe"
-    ],
-    "keywordsRev": [
-     "feeling small"
-    ],
-    "upright": "Ask permission before you take.",
-    "reversed": "Something large is noticing what you do."
-   }
-  },
-  {
    "id": "rk-28",
    "name": "Under the Rainbow",
    "arcana": "oracle",
    "suit": "faery",
    "suitName": "Faery",
-   "rank": 6,
-   "shortLabel": "28",
+   "rank": 5,
+   "shortLabel": "23",
    "image": "cards/rk-28.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Princess_Marys_Gift_Book-081.jpg",
@@ -689,37 +569,13 @@
    }
   },
   {
-   "id": "rk-29",
-   "name": "The Witch’s Castle",
-   "arcana": "oracle",
-   "suit": "legend",
-   "suitName": "Legends",
-   "rank": 1,
-   "shortLabel": "29",
-   "image": "cards/rk-29.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Arthur_rackham_the_entrance_to_the_witches_castle_034000).jpg",
-   "meaning": {
-    "context": "Fairy-tale castles have a way of being empty, asleep or far too welcoming. The hero always reaches them by one narrow road, because storytellers like a door that can be crossed only once. On this side of the bridge, you can still turn back.",
-    "keywordsUp": [
-     "threshold",
-     "challenge"
-    ],
-    "keywordsRev": [
-     "dread"
-    ],
-    "upright": "Cross and see.",
-    "reversed": "The castle looks larger from the bridge."
-   }
-  },
-  {
    "id": "rk-30",
    "name": "Sir Gareth",
    "arcana": "oracle",
    "suit": "legend",
    "suitName": "Legends",
-   "rank": 2,
-   "shortLabel": "30",
+   "rank": 1,
+   "shortLabel": "24",
    "image": "cards/rk-30.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Arthur_Rackham_-_Gareth.png",
@@ -737,155 +593,13 @@
    }
   },
   {
-   "id": "rk-31",
-   "name": "Thor’s Hammer",
-   "arcana": "oracle",
-   "suit": "north",
-   "suitName": "The North",
-   "rank": 1,
-   "shortLabel": "31",
-   "image": "cards/rk-31.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:He_raised_his_hammer_with_a_mighty_swing_(1901)_by_Arthur_Rackham.jpg",
-   "meaning": {
-    "context": "Once Thor hit a sleeping giant three times with all his strength, and the giant woke to ask if a leaf had fallen. In truth he had slipped a mountain in the way, and the blows cut three valleys. Thor’s failures could reshape the land.",
-    "keywordsUp": [
-     "strength",
-     "protection"
-    ],
-    "keywordsRev": [
-     "overreaction"
-    ],
-    "upright": "Strike once and well.",
-    "reversed": "Not every problem is a giant."
-   }
-  },
-  {
-   "id": "rk-32",
-   "name": "Sigyn’s Bowl",
-   "arcana": "oracle",
-   "suit": "north",
-   "suitName": "The North",
-   "rank": 2,
-   "shortLabel": "32",
-   "image": "cards/rk-32.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Held_a_cup_to_catch_the_venomous_drops_(1901)_by_Arthur_Rackham.jpg",
-   "meaning": {
-    "context": "Loki, the trickster, lies bound beneath a serpent whose venom drips toward his face. His wife Sigyn catches it in a bowl. When she turns to empty it the poison strikes, and his writhing, said the Norse, is what we feel as earthquakes.",
-    "keywordsUp": [
-     "loyalty",
-     "care"
-    ],
-    "keywordsRev": [
-     "caregiver’s fatigue"
-    ],
-    "upright": "Stay with someone in a hard place.",
-    "reversed": "You cannot hold the bowl forever without rest."
-   }
-  },
-  {
-   "id": "rk-33",
-   "name": "Fishing for the World Serpent",
-   "arcana": "oracle",
-   "suit": "north",
-   "suitName": "The North",
-   "rank": 3,
-   "shortLabel": "33",
-   "image": "cards/rk-33.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Hymir_rushed_forward_and_cut_through_the_line.jpg",
-   "meaning": {
-    "context": "Thor baits his hook with an ox’s head and pulls up the serpent that circles the whole world. They stare at each other over the side. Then the giant Hymir panics and cuts the line. Viking-age carvers put this fishing trip on stone.",
-    "keywordsUp": [
-     "daring"
-    ],
-    "keywordsRev": [
-     "biting off too much"
-    ],
-    "upright": "Cast for something great.",
-    "reversed": "Someone nearby is ready to cut the line."
-   }
-  },
-  {
-   "id": "rk-34",
-   "name": "The Stinging Fly",
-   "arcana": "oracle",
-   "suit": "north",
-   "suitName": "The North",
-   "rank": 4,
-   "shortLabel": "34",
-   "image": "cards/rk-34.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Once_again_the_buzzing_fly_came_in_at_the_window_(1901)_by_Arthur_Rackham.jpg",
-   "meaning": {
-    "context": "Loki has bet his head that two dwarfs cannot forge finer treasures than their rivals. As they work, a fly stings the one at the bellows, and blood in his eyes makes him pause. So Thor’s hammer, the best of the lot, has a handle too short.",
-    "keywordsUp": [
-     "finishing despite bother"
-    ],
-    "keywordsRev": [
-     "sabotage"
-    ],
-    "upright": "Keep pumping the bellows.",
-    "reversed": "A small pest is shaping the result."
-   }
-  },
-  {
-   "id": "rk-35",
-   "name": "Sigurd and the Dragon",
-   "arcana": "oracle",
-   "suit": "north",
-   "suitName": "The North",
-   "rank": 5,
-   "shortLabel": "35",
-   "image": "cards/rk-35.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Sigurd_pierced_him_with_his_sword_(1901)_by_Arthur_Rackham.jpg",
-   "meaning": {
-    "context": "Sigurd digs a pit in the dragon’s path and strikes from below. Roasting the heart, he burns his thumb, puts it in his mouth and suddenly understands the birds. They are talking about him. Swedish Vikings carved the whole tale on a rock at Ramsund.",
-    "keywordsUp": [
-     "courage",
-     "new understanding"
-    ],
-    "keywordsRev": [
-     "greed like Fafnir’s"
-    ],
-    "upright": "Meet it from an angle it does not expect.",
-    "reversed": "Guarding the gold turned Fafnir into a dragon."
-   }
-  },
-  {
-   "id": "rk-36",
-   "name": "The Norns",
-   "arcana": "oracle",
-   "suit": "north",
-   "suitName": "The North",
-   "rank": 6,
-   "shortLabel": "36",
-   "image": "cards/rk-36.webp",
-   "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
-   "source": "https://commons.wikimedia.org/wiki/File:Nornsweaving.jpg",
-   "meaning": {
-    "context": "Beside a well under the world tree sit Urd, Verdandi and Skuld. They shape every life, and even the gods must live with it. Each day they also pour water and white clay over the tree, so that its branches do not rot.",
-    "keywordsUp": [
-     "fate and choice",
-     "time"
-    ],
-    "keywordsRev": [
-     "fatalism"
-    ],
-    "upright": "Weave the next thread on purpose.",
-    "reversed": "The past is not the whole cloth."
-   }
-  },
-  {
    "id": "rk-37",
    "name": "Alberich and Hagen",
    "arcana": "oracle",
    "suit": "north",
    "suitName": "The North",
-   "rank": 7,
-   "shortLabel": "37",
+   "rank": 1,
+   "shortLabel": "25",
    "image": "cards/rk-37.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Alberich_hagen.jpg",

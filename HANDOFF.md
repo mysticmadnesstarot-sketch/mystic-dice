@@ -190,3 +190,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: Koson back-v6 is reversible: his blossom branches from Cherry on a Moonlit Night at top and, turned, at bottom, with a moon in front (tools/decks/make_koson_back.py). Dev only.
 - 2026-12-26: Wide (sideways) cards now keep their quarter turn on the table, not only in the hand (physics-sim readingTurn; tools/tests/sideways-card.test.mjs). Dev only.
 - 2026-12-26: Added blake-dante (30 cards, landscape art sideways). Scripts: tools/decks/make_wide_faces.py, make_blake_back.py. Dev only.
+- 2026-12-26: Split Rackham: rackham-tales is now 25 color plates; new rackham-ink has 58 drawings (tools/decks/make_rackham_ink.py). Dev only; rackham-tales is live with the old mix until the next push.

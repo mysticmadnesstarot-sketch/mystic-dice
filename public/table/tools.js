@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=204';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=205';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -900,6 +900,18 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 72, height: 99, depth: 15 },
     thumbUrl: '/cards/decks/merian-insects/back-v1.webp',
     edgeColor: '#5a4a2a',
+    shopId: null,
+  },
+  {
+    id: 'rackham-ink',
+    kind: 'deck',
+    row: 'vintage',
+    label: 'Rackham in Ink',
+    shortLabel: 'Rackham Ink',
+    subtitle: 'Oracle · 1912 and after',
+    dimensionsMm: { width: 72, height: 101, depth: 20 },
+    thumbUrl: '/cards/decks/rackham-ink/back-v1.webp',
+    edgeColor: '#22301f',
     shopId: null,
   },
   {
