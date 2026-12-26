@@ -368,7 +368,7 @@ DECKS = {
         byline='Les simulachres et historiées faces de la mort · Lyon, 1538',
         history=['These cards never predict a death, yours or anyone’s. They are about living well: how you spend your time, what you hold on to, and how alike we all are under our hats.', 'Hans Holbein was in his twenties in Basel when he drew these scenes, around 1524. Hans Lützelburger cut them into wooden blocks a little larger than a few postage stamps, and died before the work was complete. The Trechsel brothers printed 41 of them as a book in Lyon in 1538. We have 30, most from early proofs. Painted dances of death already covered church and cemetery walls; Holbein sent Death out to find people at work, at dinner and in bed.', 'The joke is that Death respects nobody’s rank, and the mercy is the same. He mocks the greedy and lends the ploughman a hand. When used for divination, each person here stands for a part of life. Upright, take the invitation. Reversed, notice what you have been putting off. The readings are ours, written for this deck.']),
     'night-parade': dict(
-        back=dict(image='back-v2.webp', rights='Flame drawn by Toriyama Sekien (public domain); moon, glow and frame by MMTC'),
+        back=dict(image='back-v3.webp', rights='Akashita drawn by Toriyama Sekien (public domain); colour and frame by MMTC'),
         name='Night Parade of Yokai',
         subtitle='Edo (Tokyo) · 1776 · 51 cards',
         creator='Toriyama Sekien',
