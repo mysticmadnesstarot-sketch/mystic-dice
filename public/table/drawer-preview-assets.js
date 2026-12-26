@@ -328,7 +328,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/petit-sorcier/back-v1.webp": "/table/previews/petit-sorcier/back-v1.8675922a63c9cfe5.webp",
   "/cards/decks/prophets-sibyls/back-v1.webp": "/table/previews/prophets-sibyls/back-v1.853b420cc5024541.webp",
   "/cards/decks/rackham-tales/back-v1.webp": "/table/previews/rackham-tales/back-v1.edd6100282f1618f.webp",
-  "/cards/decks/ravi-varma/back-v1.webp": "/table/previews/ravi-varma/back-v1.591632651ac761c7.webp",
+  "/cards/decks/ravi-varma/back-v2.webp": "/table/previews/ravi-varma/back-v2.79ed6766d98862d8.webp",
   "/cards/decks/redoute-roses/back-v1.webp": "/table/previews/redoute-roses/back-v1.c4487f26c1cc4e97.webp",
   "/cards/decks/sascha-schneider/back-v1.webp": "/table/previews/sascha-schneider/back-v1.6d6c3762b05cd081.webp",
   "/cards/decks/sibylle-salons/back-v1.webp": "/table/previews/sibylle-salons/back-v1.40b1c30c827c6725.webp",

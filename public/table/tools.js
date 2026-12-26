@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=189';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=190';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -622,7 +622,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Ravi Varma',
     subtitle: 'India, c. 1895–1945',
     dimensionsMm: { width: 63, height: 88, depth: 17 },
-    thumbUrl: '/cards/decks/ravi-varma/back-v1.webp',
+    thumbUrl: '/cards/decks/ravi-varma/back-v2.webp',
     edgeColor: '#8a2f1f',
     shopId: null,
   },

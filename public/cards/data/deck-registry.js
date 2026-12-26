@@ -612,7 +612,7 @@ export const DECK_CATALOG = [
     fullName: 'Gods and Epics of the Ravi Varma Press',
     manifestUrl: `${DECKS_ROOT}ravi-varma/manifest.json`,
     baseUrl: `${DECKS_ROOT}ravi-varma/`,
-    thumbUrl: `${DECKS_ROOT}ravi-varma/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}ravi-varma/back-v2.webp`,
     aspect: 500 / 700,
     edgeColor: '#8a2f1f',
   },

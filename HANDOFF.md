@@ -171,3 +171,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26 (Claude): added hilma-af-klint (29) on dev. Card text needs Matthew's review before live.
 
 - 2026-12-26 (Claude): aztec-daysigns glyphs reduced to about half size and evened out (dev only). Print sources unchanged in git history.
+
+- 2026-12-26 (Claude): new Ravi Varma back (back-v2, tools/decks/make_ravi_back.py), dev only.
