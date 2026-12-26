@@ -48,7 +48,7 @@ export function markTile(tile, item, featured) {
   badge.className = 'drawer-lock is-' + access.state;
   const open = access.state === 'featured';
   // Draws to use: an open lock, joined by a count once any are used. None left: a lit lock and a clock.
-  badge.innerHTML = open ? icon(UNLOCK) : (access.left ? icon(UNLOCK) + (access.left < WEEKLY_FREE_DRAWS ? '<b>×' + access.left + '</b>' : '') : icon(LOCK) + icon(CLOCK));
+  badge.innerHTML = open ? icon(UNLOCK) : (access.left ? (access.left < WEEKLY_FREE_DRAWS ? '<b>' + access.left + '</b>' : '') + icon(UNLOCK) : icon(LOCK) + icon(CLOCK));
   (tile.querySelector('.cubby-well') || tile).appendChild(badge);
   tile.setAttribute('aria-label', item.label + (open ? ', open today' : access.left ? ', ' + access.left + ' free draws left' : ', locked, free draws return Monday'));
 }
