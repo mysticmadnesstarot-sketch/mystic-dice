@@ -157,7 +157,7 @@ function hashFloat(str, salt = 0) {
   return ((h >>> 0) % 10000) / 10000;
 }
 
-// Wide art is printed sideways on an ordinary card. Held up face first, it turns a quarter to read upright.
+// Wide art is printed sideways on an ordinary card. Face up, held or on the cloth, it turns a quarter to read upright.
 const readingTurn = (card) => (card.faceUp && card.sideways ? -Math.PI / 2 : 0);
 
 export class DeckPhysicsSim {
@@ -2079,7 +2079,7 @@ export class DeckPhysicsSim {
 
         b.rx = lerp(b.rx, targetRx, heldAlpha);
         b.ry = lerpAngle(b.ry, targetRy, heldAlpha);
-        b.rz = lerpAngle(b.rz, card.tableRotation, heldAlpha);
+        b.rz = lerpAngle(b.rz, card.tableRotation + readingTurn(card), heldAlpha);
         // Rigid heavy-stock drag whisper
         const dragSpeed = Math.hypot(this.heldVelocity.x, this.heldVelocity.y);
         const dragFlex = this.reducedMotion ? 0 : -clamp(dragSpeed * 0.09, 0, 0.036);
@@ -2108,7 +2108,7 @@ export class DeckPhysicsSim {
       // (catches rotated corner overlaps, Celtic Cross 90° crossings, and dense free-table layouts!)
       let supportZ = 0.008 + i * 0.0028;
       let overlapsLower = false;
-      const rot = card.tableRotation || 0;
+      const rot = (card.tableRotation || 0) + readingTurn(card);
       for (const lower of placedStacks) {
         if (lower.id === this.inspectedCardId) continue;
         if (cardsOverlap2D(b.tableX, b.tableY, rot, lower.x, lower.y, lower.rot)) {
@@ -2234,7 +2234,7 @@ export class DeckPhysicsSim {
       const targetZ = (isInspected ? inspectPose.z : restingZ) + flipLift;
       const targetRx = flipRx + demoRxAdd;
       const targetRy = (card.faceUp ? Math.PI : 0) + demoRyAdd;
-      const targetRz = card.tableRotation + demoRzAdd;
+      const targetRz = card.tableRotation + readingTurn(card) + demoRzAdd;
       const rotAlpha = b.flipping ? 1 - Math.exp(-26 * safeDt) : alpha;
 
       b.x = lerp(b.x, targetX, b.flipping ? rotAlpha : alpha);

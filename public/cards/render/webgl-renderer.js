@@ -1,5 +1,5 @@
 import { createCandleProp } from './candle-prop.js?v=7';
-import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=87';
+import { CARD_W, CARD_H, CARD_T } from '../engine/physics-sim.js?v=88';
 import {
   createCardBackCanvas,
   createCardFrontCanvas,

@@ -188,3 +188,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: bespoke backs for Hilma, Harry Clarke, Lilac Fairy, Simeon Solomon, Svyatki and Posada (tools/decks/make_deck_backs.py, back-v2). Dev only.
 - 2026-12-26: Koson back is now his print Cherry on a Moonlit Night (Matthew chose to try it; back-v5, tools/decks/make_koson_back.py). Replaces the drawn blossom back-v4. Dev only.
 - 2026-12-26: Koson back-v6 is reversible: his blossom branches from Cherry on a Moonlit Night at top and, turned, at bottom, with a moon in front (tools/decks/make_koson_back.py). Dev only.
+- 2026-12-26: Wide (sideways) cards now keep their quarter turn on the table, not only in the hand (physics-sim readingTurn; tools/tests/sideways-card.test.mjs). Dev only.

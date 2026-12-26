@@ -4,7 +4,7 @@ import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
 import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=62';
-import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=87';
+import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=88';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
 import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=105';
 import { DeckGestureController } from './input/gesture-controller.js?v=94';
@@ -1949,7 +1949,8 @@ async function initTarotCards() {
     // In inspection, anchor to the resting silhouette rather than the animated
     // flip quaternion so the controls don't chase the moving edges.
     const inspecting = sim.isInspectingCard && sim.inspectedCardId === id;
-    const rotation = inspecting ? model.getCard(id).tableRotation || 0 : b.rz || 0;
+    const card = model.getCard(id);
+    const rotation = inspecting ? (card.tableRotation || 0) + (card.faceUp && card.sideways ? -Math.PI / 2 : 0) : b.rz || 0;
     const tilt = inspecting ? sim.getInspectCardPose().rx : 0;
     const cs = Math.cos(rotation), sn = Math.sin(rotation);
     const corners = [];
