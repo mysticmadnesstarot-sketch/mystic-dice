@@ -1,0 +1,2396 @@
+{
+ "schemaVersion": 1,
+ "id": "wonder-clock",
+ "name": "The Wonder Clock",
+ "creator": "Howard Pyle",
+ "description": "Twenty-four fairy tales, four pictures each, drawn by Howard Pyle.",
+ "edgeColor": "#1f3a36",
+ "credit": "Howard Pyle, The Wonder Clock, 1887. Public domain.",
+ "about": {
+  "byline": "Howard Pyle · 1887",
+  "history": [
+   "Howard Pyle wrote and drew The Wonder Clock in 1887: twenty-four tales, one for each hour of the day, with verses for the hours written by his sister Katharine Pyle.",
+   "Pyle, an American illustrator and teacher, borrowed the look of old German woodcuts, with heavy black lines and hand-lettered captions. The stories mix familiar folk tales with his own telling.",
+   "Each card is one captioned picture, four to a tale, so you can draw a single moment or lay a tale out in order. The readings are ours."
+  ]
+ },
+ "subtitle": "Howard Pyle · 96 cards",
+ "cardCount": 96,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "wc-01",
+   "name": "The Baby in the Basket",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Bearskin",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/wc-01.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A king orders the miller's baby put in the river, and a she-bear finds him in the reeds and raises him.",
+    "keywordsUp": [
+     "rescue",
+     "new start",
+     "unlikely help"
+    ],
+    "keywordsRev": [
+     "cast adrift",
+     "fear of the new"
+    ],
+    "upright": "Something set adrift is found. Help comes from a place you did not expect.",
+    "reversed": "You may feel cast off. Look for who is already reaching for you."
+   }
+  },
+  {
+   "id": "wc-02",
+   "name": "Bearskin Parts from the Princess",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Bearskin",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/wc-02.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Having saved the princess from a three-headed dragon, Bearskin takes only her kerchief and goes.",
+    "keywordsUp": [
+     "leaving",
+     "a token kept",
+     "promise"
+    ],
+    "keywordsRev": [
+     "parting badly",
+     "forgetting a promise"
+    ],
+    "upright": "Leave without claiming everything. What you carry will identify you later.",
+    "reversed": "An unfinished goodbye still pulls. Say the thing."
+   }
+  },
+  {
+   "id": "wc-03",
+   "name": "The Princess Weeps",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Bearskin",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/wc-03.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The steward claims the dragon as his own kill, and the princess is to marry him.",
+    "keywordsUp": [
+     "grief",
+     "honest feeling",
+     "waiting"
+    ],
+    "keywordsRev": [
+     "despair",
+     "suffering in silence"
+    ],
+    "upright": "Let the sadness be seen. The truth has not had its turn yet.",
+    "reversed": "Staying quiet helps the wrong story stand."
+   }
+  },
+  {
+   "id": "wc-04",
+   "name": "Bearskin and the Swineherd",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Bearskin",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/wc-04.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Dressed in rags, Bearskin sits with a swineherd and sends to the castle for wine from the princess's own feast.",
+    "keywordsUp": [
+     "shared bread",
+     "humble allies",
+     "cleverness"
+    ],
+    "keywordsRev": [
+     "pride",
+     "refusing company"
+    ],
+    "upright": "Eat with whoever is near. A small ally can carry a big message.",
+    "reversed": "Do not wait for grand help while plain help sits beside you."
+   }
+  },
+  {
+   "id": "wc-05",
+   "name": "The King and the Picture",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Water of Life",
+   "rank": 1,
+   "shortLabel": "5",
+   "image": "cards/wc-05.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A young king sees a painted princess and will have no other.",
+    "keywordsUp": [
+     "longing",
+     "a clear wish"
+    ],
+    "keywordsRev": [
+     "obsession",
+     "wanting the image"
+    ],
+    "upright": "Name what you want. It will ask something of you.",
+    "reversed": "Check whether you want the person or the picture."
+   }
+  },
+  {
+   "id": "wc-06",
+   "name": "The North Wind Carries the Faithful Servant",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Water of Life",
+   "rank": 2,
+   "shortLabel": "6",
+   "image": "cards/wc-06.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "To fetch the Water of Life, the servant rides the North Wind to the land east of the Sun and west of the Moon.",
+    "keywordsUp": [
+     "momentum",
+     "great help",
+     "distance closed"
+    ],
+    "keywordsRev": [
+     "being swept along",
+     "haste"
+    ],
+    "upright": "A strong current is available. Hold on and go.",
+    "reversed": "You are moving fast without steering."
+   }
+  },
+  {
+   "id": "wc-07",
+   "name": "The Water of Life",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Water of Life",
+   "rank": 3,
+   "shortLabel": "7",
+   "image": "cards/wc-07.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The king brings the princess the water, though it was his servant who fetched it.",
+    "keywordsUp": [
+     "renewal",
+     "healing",
+     "devotion rewarded"
+    ],
+    "keywordsRev": [
+     "quick cures",
+     "taking credit"
+    ],
+    "upright": "Something that restores is within reach. Offer it gladly.",
+    "reversed": "Remember whose work you are holding."
+   }
+  },
+  {
+   "id": "wc-08",
+   "name": "The Golden Bracelet",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Water of Life",
+   "rank": 4,
+   "shortLabel": "8",
+   "image": "cards/wc-08.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The armlet was made for only one wearer, and it fits the servant who never boasted.",
+    "keywordsUp": [
+     "loyalty",
+     "true fit",
+     "worth revealed"
+    ],
+    "keywordsRev": [
+     "a borrowed role",
+     "hidden merit"
+    ],
+    "upright": "What is truly yours fits without forcing.",
+    "reversed": "Stop wearing a title that pinches. Let the right one be seen."
+   }
+  },
+  {
+   "id": "wc-09",
+   "name": "The Soldier Takes Trouble to Town",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "How One Turned His Trouble to Some Account",
+   "rank": 1,
+   "shortLabel": "9",
+   "image": "cards/wc-09.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A soldier home from five years of war finds Trouble walking at his heel and takes it to the king.",
+    "keywordsUp": [
+     "facing problems",
+     "company",
+     "humour"
+    ],
+    "keywordsRev": [
+     "dragging it along",
+     "complaint"
+    ],
+    "upright": "Walk beside the problem and learn what it knows.",
+    "reversed": "Retelling it is not the same as dealing with it."
+   }
+  },
+  {
+   "id": "wc-10",
+   "name": "Trouble Goes to the King",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "How One Turned His Trouble to Some Account",
+   "rank": 2,
+   "shortLabel": "10",
+   "image": "cards/wc-10.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The king's answer is to marry the soldier off and shut the couple in a chest.",
+    "keywordsUp": [
+     "asking higher",
+     "speaking up"
+    ],
+    "keywordsRev": [
+     "passing the buck",
+     "a hasty ruling"
+    ],
+    "upright": "Take it to someone with power, and keep your wits.",
+    "reversed": "Official answers can make it worse. Do not hand over your judgment."
+   }
+  },
+  {
+   "id": "wc-11",
+   "name": "The Three Giants Fight",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "How One Turned His Trouble to Some Account",
+   "rank": 3,
+   "shortLabel": "11",
+   "image": "cards/wc-11.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Trouble shows the soldier where giants hide their money, and the giants fall to fighting one another.",
+    "keywordsUp": [
+     "rivalry burns out",
+     "patience wins"
+    ],
+    "keywordsRev": [
+     "squabbling",
+     "collateral damage"
+    ],
+    "upright": "Let the quarrel spend itself while you keep your head.",
+    "reversed": "You are swinging at your own side."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-12",
+   "name": "Money and Trouble",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "How One Turned His Trouble to Some Account",
+   "rank": 4,
+   "shortLabel": "12",
+   "image": "cards/wc-12.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The rich man wheels home his money, and trouble comes in the same barrow.",
+    "keywordsUp": [
+     "hard-won plenty",
+     "sharing the load"
+    ],
+    "keywordsRev": [
+     "envy",
+     "burden with the gain"
+    ],
+    "upright": "Gain is good. Count what comes with it.",
+    "reversed": "Wanting what another has may bring you their problems too."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-13",
+   "name": "The Grey Goose Sets Out",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "How Three Went Out into the Wide World",
+   "rank": 1,
+   "shortLabel": "13",
+   "image": "cards/wc-13.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A goose who does not care to be plucked walks off into the wide world and meets a sausage.",
+    "keywordsUp": [
+     "self-respect",
+     "fresh road",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "leaving without a plan"
+    ],
+    "upright": "Go where your feathers are your own.",
+    "reversed": "Running from one plucking can lead to another."
+   }
+  },
+  {
+   "id": "wc-14",
+   "name": "The Fox Calls on Neighbor Cock",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "How Three Went Out into the Wide World",
+   "rank": 2,
+   "shortLabel": "14",
+   "image": "cards/wc-14.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The fox marries the goose, then decides the cock crows too much.",
+    "keywordsUp": [
+     "watch the charmer",
+     "boundaries"
+    ],
+    "keywordsRev": [
+     "flattery",
+     "an unsafe guest"
+    ],
+    "upright": "Notice who wants your voice quieter.",
+    "reversed": "A friendly knock may not be friendly. Keep the door shut."
+   }
+  },
+  {
+   "id": "wc-15",
+   "name": "The Fox Calls on the Sausage",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "How Three Went Out into the Wide World",
+   "rank": 3,
+   "shortLabel": "15",
+   "image": "cards/wc-15.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The sausage talks and talks, but talk does not fill the fox's stomach.",
+    "keywordsUp": [
+     "discernment",
+     "appetite named"
+    ],
+    "keywordsRev": [
+     "being used up",
+     "talking too long"
+    ],
+    "upright": "See the need behind the pleasant words.",
+    "reversed": "Negotiating with hunger only delays it. Leave."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-16",
+   "name": "The Fox Rests Softly",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "How Three Went Out into the Wide World",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/wc-16.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Having eaten all three companions, the fox sleeps on goose feathers.",
+    "keywordsUp": [
+     "the cost of comfort",
+     "honest sight"
+    ],
+    "keywordsRev": [
+     "ease at others' expense"
+    ],
+    "upright": "Ask who is paying for someone's ease, including yours.",
+    "reversed": "Comfort built on another's loss will not stay soft."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-17",
+   "name": "The Princess by the River",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Clever Student and the Master of Black Arts",
+   "rank": 1,
+   "shortLabel": "17",
+   "image": "cards/wc-17.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The student escapes his master by changing shape and reaches the princess as a ring.",
+    "keywordsUp": [
+     "chance meeting",
+     "disguise",
+     "noticing"
+    ],
+    "keywordsRev": [
+     "being taken at face value"
+    ],
+    "upright": "What you need may arrive looking small. Pick it up.",
+    "reversed": "Look twice before you decide what something is."
+   }
+  },
+  {
+   "id": "wc-18",
+   "name": "The Student and the Princess",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Clever Student and the Master of Black Arts",
+   "rank": 2,
+   "shortLabel": "18",
+   "image": "cards/wc-18.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The student warns the princess what the Black Master will ask for next.",
+    "keywordsUp": [
+     "alliance",
+     "study pays",
+     "planning together"
+    ],
+    "keywordsRev": [
+     "secrets",
+     "going it alone"
+    ],
+    "upright": "Share what you know with the one in it with you.",
+    "reversed": "Holding the plan alone leaves your partner exposed."
+   }
+  },
+  {
+   "id": "wc-19",
+   "name": "The Master of Black Arts",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Clever Student and the Master of Black Arts",
+   "rank": 3,
+   "shortLabel": "19",
+   "image": "cards/wc-19.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The master comes to the castle in turn after turn to get his student back.",
+    "keywordsUp": [
+     "temptation",
+     "a smooth offer"
+    ],
+    "keywordsRev": [
+     "manipulation",
+     "power for its own sake"
+    ],
+    "upright": "Recognise the pressure before answering it.",
+    "reversed": "The old teacher or old habit wants you back. Say no again."
+   }
+  },
+  {
+   "id": "wc-20",
+   "name": "The Trickster Caught",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Clever Student and the Master of Black Arts",
+   "rank": 4,
+   "shortLabel": "20",
+   "image": "cards/wc-20.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The student spends the last of his arts, and the master who taught him is finally beaten.",
+    "keywordsUp": [
+     "outwitting",
+     "quick thinking",
+     "release"
+    ],
+    "keywordsRev": [
+     "a trick too far"
+    ],
+    "upright": "Use what you learned, even against where you learned it.",
+    "reversed": "Cleverness is nearly spent. Do the plain thing."
+   }
+  },
+  {
+   "id": "wc-21",
+   "name": "The King Meets the Raven",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Princess Golden Hair and the Great Black Raven",
+   "rank": 1,
+   "shortLabel": "21",
+   "image": "cards/wc-21.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Lost in the forest, a king is shown the way home by a Great Black Raven who wants a bride in return.",
+    "keywordsUp": [
+     "bargain",
+     "help with a price"
+    ],
+    "keywordsRev": [
+     "a careless promise"
+    ],
+    "upright": "Read the terms before you accept the rescue.",
+    "reversed": "Someone else may be paying for your way out."
+   }
+  },
+  {
+   "id": "wc-22",
+   "name": "Golden Hair Drinks",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Princess Golden Hair and the Great Black Raven",
+   "rank": 2,
+   "shortLabel": "22",
+   "image": "cards/wc-22.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "In the little hut on the bleak hill, the youngest princess makes a life with the raven, who is a prince.",
+    "keywordsUp": [
+     "trust",
+     "adapting",
+     "entering a new life"
+    ],
+    "keywordsRev": [
+     "forgetting yourself"
+    ],
+    "upright": "Give the strange new thing a fair chance.",
+    "reversed": "Do not swallow everything offered to you."
+   }
+  },
+  {
+   "id": "wc-23",
+   "name": "At Death's Door",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Princess Golden Hair and the Great Black Raven",
+   "rank": 3,
+   "shortLabel": "23",
+   "image": "cards/wc-23.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "She walks to Death's own door to ask how to climb the hill of glass.",
+    "keywordsUp": [
+     "seeking answers",
+     "courage",
+     "persistence"
+    ],
+    "keywordsRev": [
+     "giving up",
+     "fear of asking"
+    ],
+    "upright": "Ask the question you are afraid of. There is an answer.",
+    "reversed": "Avoiding the hard door keeps you at the bottom of the hill."
+   }
+  },
+  {
+   "id": "wc-24",
+   "name": "The Prince Found",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Princess Golden Hair and the Great Black Raven",
+   "rank": 4,
+   "shortLabel": "24",
+   "image": "cards/wc-24.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "He knows her by the golden hair shining through a hole in her ugly headdress.",
+    "keywordsUp": [
+     "reunion",
+     "recognition",
+     "devotion"
+    ],
+    "keywordsRev": [
+     "hiding who you are"
+    ],
+    "upright": "You are known. Let the real thing show.",
+    "reversed": "Disguise kept you safe once. It may be in the way now."
+   }
+  },
+  {
+   "id": "wc-25",
+   "name": "Two Rogues Go to the Fair",
+   "arcana": "oracle",
+   "suit": "s07",
+   "suitName": "Cousin Greylegs, the Red Fox and Grandfather Mole",
+   "rank": 1,
+   "shortLabel": "25",
+   "image": "cards/wc-25.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The fox and the wolf were cronies until a single fair broke it for good.",
+    "keywordsUp": [
+     "partnership",
+     "opportunity"
+    ],
+    "keywordsRev": [
+     "shady company",
+     "mutual cheating"
+    ],
+    "upright": "A partner for the venture. Agree on the split first.",
+    "reversed": "If you team up to cheat, expect your turn."
+   }
+  },
+  {
+   "id": "wc-26",
+   "name": "Running Off with the Bag",
+   "arcana": "oracle",
+   "suit": "s07",
+   "suitName": "Cousin Greylegs, the Red Fox and Grandfather Mole",
+   "rank": 2,
+   "shortLabel": "26",
+   "image": "cards/wc-26.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The bag Greylegs takes is full of rusty nails that jingle like coin.",
+    "keywordsUp": [
+     "seizing the moment"
+    ],
+    "keywordsRev": [
+     "theft",
+     "an empty prize"
+    ],
+    "upright": "Move, but look inside first.",
+    "reversed": "What you grabbed is not what you think."
+   }
+  },
+  {
+   "id": "wc-27",
+   "name": "The Blind Old Mole",
+   "arcana": "oracle",
+   "suit": "s07",
+   "suitName": "Cousin Greylegs, the Red Fox and Grandfather Mole",
+   "rank": 3,
+   "shortLabel": "27",
+   "image": "cards/wc-27.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Grandfather Mole cannot see, yet he is the one who finds the way to the truth.",
+    "keywordsUp": [
+     "quiet wisdom",
+     "fair judgment"
+    ],
+    "keywordsRev": [
+     "underestimating someone"
+    ],
+    "upright": "The quiet person has the method. Ask them.",
+    "reversed": "Do not mistake someone's limits for their worth."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-28",
+   "name": "The Fox Bears All He Can",
+   "arcana": "oracle",
+   "suit": "s07",
+   "suitName": "Cousin Greylegs, the Red Fox and Grandfather Mole",
+   "rank": 4,
+   "shortLabel": "28",
+   "image": "cards/wc-28.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Mole has the fire built higher until the hidden fox leaps out, smoking.",
+    "keywordsUp": [
+     "truth under heat",
+     "limits"
+    ],
+    "keywordsRev": [
+     "stubbornness",
+     "getting burned"
+    ],
+    "upright": "The truth comes out when the pressure is steady.",
+    "reversed": "Holding the lie will cost more than letting go."
+   }
+  },
+  {
+   "id": "wc-29",
+   "name": "The Young Fisherman's Catch",
+   "arcana": "oracle",
+   "suit": "s08",
+   "suitName": "One Good Turn Deserves Another",
+   "rank": 1,
+   "shortLabel": "29",
+   "image": "cards/wc-29.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A fisher lad frees a stork from a rat trap, and the stork remembers.",
+    "keywordsUp": [
+     "kindness",
+     "a small rescue"
+    ],
+    "keywordsRev": [
+     "missing the chance to help"
+    ],
+    "upright": "Do the good turn in front of you.",
+    "reversed": "Ask who helped you, and repay it."
+   }
+  },
+  {
+   "id": "wc-30",
+   "name": "The Fisherman and the Grey Master",
+   "arcana": "oracle",
+   "suit": "s08",
+   "suitName": "One Good Turn Deserves Another",
+   "rank": 2,
+   "shortLabel": "30",
+   "image": "cards/wc-30.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "To win the key of wish-house the lad must watch the Grey Master's black cattle for a night.",
+    "keywordsUp": [
+     "a hard test",
+     "nerve",
+     "bargaining"
+    ],
+    "keywordsRev": [
+     "overreach",
+     "intimidation"
+    ],
+    "upright": "State plainly what you came for.",
+    "reversed": "Do not let a fierce face set your price."
+   }
+  },
+  {
+   "id": "wc-31",
+   "name": "The Master Caught in the Water",
+   "arcana": "oracle",
+   "suit": "s08",
+   "suitName": "One Good Turn Deserves Another",
+   "rank": 3,
+   "shortLabel": "31",
+   "image": "cards/wc-31.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Friends along the road hide the lad until the Grey Master can be overcome.",
+    "keywordsUp": [
+     "escape",
+     "pursuit ends",
+     "allies"
+    ],
+    "keywordsRev": [
+     "being chased by the past"
+    ],
+    "upright": "Accept cover from those who offer it.",
+    "reversed": "It is still following you. Turn and settle it."
+   }
+  },
+  {
+   "id": "wc-32",
+   "name": "The Princess Finds the Fisherman",
+   "arcana": "oracle",
+   "suit": "s08",
+   "suitName": "One Good Turn Deserves Another",
+   "rank": 4,
+   "shortLabel": "32",
+   "image": "cards/wc-32.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "She finds a lad in rags whistling on a key and knows the whole business at once.",
+    "keywordsUp": [
+     "seeing clearly",
+     "chosen for yourself"
+    ],
+    "keywordsRev": [
+     "judging by clothes"
+    ],
+    "upright": "Someone sees past the rags. So can you.",
+    "reversed": "Look at what a person holds, not what they wear."
+   }
+  },
+  {
+   "id": "wc-33",
+   "name": "Knocking at the Poor Little House",
+   "arcana": "oracle",
+   "suit": "s09",
+   "suitName": "The White Bird",
+   "rank": 1,
+   "shortLabel": "33",
+   "image": "cards/wc-33.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The youngest prince sets out alone with advice, a straw and an egg that he does not yet understand.",
+    "keywordsUp": [
+     "humility",
+     "shelter",
+     "guidance"
+    ],
+    "keywordsRev": [
+     "passing by the plain door"
+    ],
+    "upright": "Knock at the modest door. The next step is inside.",
+    "reversed": "Pride may be walking you past the answer."
+   }
+  },
+  {
+   "id": "wc-34",
+   "name": "The Three Giants Asleep",
+   "arcana": "oracle",
+   "suit": "s09",
+   "suitName": "The White Bird",
+   "rank": 2,
+   "shortLabel": "34",
+   "image": "cards/wc-34.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The prince comes upon giants and has to promise a great deal to get away.",
+    "keywordsUp": [
+     "careful timing",
+     "stealth"
+    ],
+    "keywordsRev": [
+     "waking trouble",
+     "rashness"
+    ],
+    "upright": "Move quietly while the big thing rests.",
+    "reversed": "A promise made in fear will come due."
+   }
+  },
+  {
+   "id": "wc-35",
+   "name": "The Sword of Brightness",
+   "arcana": "oracle",
+   "suit": "s09",
+   "suitName": "The White Bird",
+   "rank": 3,
+   "shortLabel": "35",
+   "image": "cards/wc-35.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "His brothers could have found the sword. Only the prince went on to the White Bird.",
+    "keywordsUp": [
+     "a great find",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "being dazzled",
+     "false shine"
+    ],
+    "upright": "You have found something powerful. It is a step, not the end.",
+    "reversed": "Do not stop at the shiny thing."
+   }
+  },
+  {
+   "id": "wc-36",
+   "name": "The White Bird Knows the Prince",
+   "arcana": "oracle",
+   "suit": "s09",
+   "suitName": "The White Bird",
+   "rank": 4,
+   "shortLabel": "36",
+   "image": "cards/wc-36.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The bird knows the true prince when his brothers have claimed his prize.",
+    "keywordsUp": [
+     "truth recognised",
+     "vindication"
+    ],
+    "keywordsRev": [
+     "stolen credit"
+    ],
+    "upright": "The truth has a witness. Stand still and let it find you.",
+    "reversed": "A false claim cannot hold for long."
+   }
+  },
+  {
+   "id": "wc-37",
+   "name": "Saint Nicholas at the Rich Man's Door",
+   "arcana": "oracle",
+   "suit": "s10",
+   "suitName": "How the Good Gifts Were Used by Two",
+   "rank": 1,
+   "shortLabel": "37",
+   "image": "cards/wc-37.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The rich brother turns the old traveller away without knowing who he is.",
+    "keywordsUp": [
+     "hospitality tested"
+    ],
+    "keywordsRev": [
+     "cold welcome",
+     "judging by dress"
+    ],
+    "upright": "Someone asking little may be bringing much.",
+    "reversed": "A closed door closes your own luck."
+   }
+  },
+  {
+   "id": "wc-38",
+   "name": "The Saint at the Poor Man's Table",
+   "arcana": "oracle",
+   "suit": "s10",
+   "suitName": "How the Good Gifts Were Used by Two",
+   "rank": 2,
+   "shortLabel": "38",
+   "image": "cards/wc-38.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The poor brother shares what little he has, and receives a bowl and crock that never run dry.",
+    "keywordsUp": [
+     "generosity",
+     "enough to share"
+    ],
+    "keywordsRev": [
+     "scarcity thinking"
+    ],
+    "upright": "Give from what you have today.",
+    "reversed": "Fear of running out may be keeping you hungry."
+   }
+  },
+  {
+   "id": "wc-39",
+   "name": "Welcoming Saint Christopher",
+   "arcana": "oracle",
+   "suit": "s10",
+   "suitName": "How the Good Gifts Were Used by Two",
+   "rank": 3,
+   "shortLabel": "39",
+   "image": "cards/wc-39.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A second saint leaves the gift that whatever you begin in the morning you do until sunset.",
+    "keywordsUp": [
+     "open door",
+     "willing service"
+    ],
+    "keywordsRev": [
+     "welcome with a motive"
+    ],
+    "upright": "Choose your first act of the day with care.",
+    "reversed": "Kindness done for a reward turns out thin."
+   }
+  },
+  {
+   "id": "wc-40",
+   "name": "The Rich Man's Feast",
+   "arcana": "oracle",
+   "suit": "s10",
+   "suitName": "How the Good Gifts Were Used by Two",
+   "rank": 4,
+   "shortLabel": "40",
+   "image": "cards/wc-40.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The rich brother feasts the saints for profit and spends the next day pouring water to pigs.",
+    "keywordsUp": [
+     "hosting",
+     "show"
+    ],
+    "keywordsRev": [
+     "buying favour",
+     "greed"
+    ],
+    "upright": "Offer the feast only if you mean it.",
+    "reversed": "Wanting the gift more than the guest wastes the day."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-41",
+   "name": "Peter Goes to the Castle",
+   "arcana": "oracle",
+   "suit": "s11",
+   "suitName": "How Boots Befooled the King",
+   "rank": 1,
+   "shortLabel": "41",
+   "image": "cards/wc-41.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The eldest brother goes to fool the wisest king in the world and win the princess.",
+    "keywordsUp": [
+     "trying your luck"
+    ],
+    "keywordsRev": [
+     "overconfidence"
+    ],
+    "upright": "Go and try. Bring a plan as well as hope.",
+    "reversed": "Being the eldest or surest is not the same as being ready."
+   }
+  },
+  {
+   "id": "wc-42",
+   "name": "Paul Comes Home Again",
+   "arcana": "oracle",
+   "suit": "s11",
+   "suitName": "How Boots Befooled the King",
+   "rank": 2,
+   "shortLabel": "42",
+   "image": "cards/wc-42.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Paul tries the same way and comes home bawling.",
+    "keywordsUp": [
+     "learning from failure"
+    ],
+    "keywordsRev": [
+     "bruised pride",
+     "repeating it"
+    ],
+    "upright": "Study what happened to the one before you.",
+    "reversed": "The same approach will get the same answer."
+   }
+  },
+  {
+   "id": "wc-43",
+   "name": "Smashing the Pots",
+   "arcana": "oracle",
+   "suit": "s11",
+   "suitName": "How Boots Befooled the King",
+   "rank": 3,
+   "shortLabel": "43",
+   "image": "cards/wc-43.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Boots works his tricks with a fooling cap that is the only one in the world.",
+    "keywordsUp": [
+     "wild persuasion",
+     "breaking a pattern"
+    ],
+    "keywordsRev": [
+     "destruction on a whim"
+    ],
+    "upright": "Break the routine and see what is really there.",
+    "reversed": "Do not smash what you cannot replace because someone sounded sure."
+   }
+  },
+  {
+   "id": "wc-44",
+   "name": "The Councillor and the Wisdom-Sack",
+   "arcana": "oracle",
+   "suit": "s11",
+   "suitName": "How Boots Befooled the King",
+   "rank": 4,
+   "shortLabel": "44",
+   "image": "cards/wc-44.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The wisest man in the world climbs into a sack to be filled with wisdom.",
+    "keywordsUp": [
+     "humour",
+     "seeing through vanity"
+    ],
+    "keywordsRev": [
+     "wanting shortcuts to wisdom"
+    ],
+    "upright": "Laugh, and ask what you are too clever to notice.",
+    "reversed": "No one can pour sense into you. It has to be earned."
+   }
+  },
+  {
+   "id": "wc-45",
+   "name": "The Golden Ball",
+   "arcana": "oracle",
+   "suit": "s12",
+   "suitName": "The Step-Mother",
+   "rank": 1,
+   "shortLabel": "45",
+   "image": "cards/wc-45.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The stepdaughter follows a golden ball straight into a deep pit.",
+    "keywordsUp": [
+     "following the thread",
+     "descent"
+    ],
+    "keywordsRev": [
+     "being led into a pit"
+    ],
+    "upright": "The path goes down before it goes on.",
+    "reversed": "Something pretty is leading you where you should not go."
+   }
+  },
+  {
+   "id": "wc-46",
+   "name": "Raised from the Pit",
+   "arcana": "oracle",
+   "suit": "s12",
+   "suitName": "The Step-Mother",
+   "rank": 2,
+   "shortLabel": "46",
+   "image": "cards/wc-46.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A young king brings her up from below and marries her.",
+    "keywordsUp": [
+     "rescue",
+     "being seen",
+     "lifting up"
+    ],
+    "keywordsRev": [
+     "waiting only to be saved"
+    ],
+    "upright": "Help is lowering its hand. Take it.",
+    "reversed": "Look for the little door yourself as well."
+   }
+  },
+  {
+   "id": "wc-47",
+   "name": "The Young Queen Bewitched",
+   "arcana": "oracle",
+   "suit": "s12",
+   "suitName": "The Step-Mother",
+   "rank": 3,
+   "shortLabel": "47",
+   "image": "cards/wc-47.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The stepmother returns disguised as a peddler and will sell only to the queen herself.",
+    "keywordsUp": [
+     "vigilance",
+     "guard what is precious"
+    ],
+    "keywordsRev": [
+     "a poisoned bargain"
+    ],
+    "upright": "Meet the offer with a clear head.",
+    "reversed": "Someone wants you alone for a reason."
+   }
+  },
+  {
+   "id": "wc-48",
+   "name": "The White Dove",
+   "arcana": "oracle",
+   "suit": "s12",
+   "suitName": "The Step-Mother",
+   "rank": 4,
+   "shortLabel": "48",
+   "image": "cards/wc-48.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The king strokes a white dove without yet knowing she is his queen.",
+    "keywordsUp": [
+     "tenderness",
+     "love that knows"
+    ],
+    "keywordsRev": [
+     "not recognising loss"
+    ],
+    "upright": "Be gentle with what comes to you. It may be what you miss.",
+    "reversed": "The one you want is nearer and changed."
+   }
+  },
+  {
+   "id": "wc-49",
+   "name": "The Fat Pig Goes to Town",
+   "arcana": "oracle",
+   "suit": "s13",
+   "suitName": "Master Jacob",
+   "rank": 1,
+   "shortLabel": "49",
+   "image": "cards/wc-49.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Three rogues agree to persuade Master Jacob that his pig is a dog.",
+    "keywordsUp": [
+     "fair dealing",
+     "setting out"
+    ],
+    "keywordsRev": [
+     "being talked round"
+    ],
+    "upright": "Trust your own eyes when the crowd agrees too neatly.",
+    "reversed": "Repetition is not proof."
+   }
+  },
+  {
+   "id": "wc-50",
+   "name": "The Black Goat",
+   "arcana": "oracle",
+   "suit": "s13",
+   "suitName": "Master Jacob",
+   "rank": 2,
+   "shortLabel": "50",
+   "image": "cards/wc-50.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Jacob answers being cheated with a goat that, he says, carries messages home.",
+    "keywordsUp": [
+     "wit",
+     "a plan of your own"
+    ],
+    "keywordsRev": [
+     "selling a story"
+    ],
+    "upright": "A light touch and a good plan can settle it.",
+    "reversed": "A trick in return keeps the game going."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-51",
+   "name": "The Three Cronies and the Goat",
+   "arcana": "oracle",
+   "suit": "s13",
+   "suitName": "Master Jacob",
+   "rank": 3,
+   "shortLabel": "51",
+   "image": "cards/wc-51.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The cronies pay dearly for the goat and blow a horn that answers nobody.",
+    "keywordsUp": [
+     "comeuppance",
+     "humour"
+    ],
+    "keywordsRev": [
+     "believing what you wish"
+    ],
+    "upright": "The schemers are caught in their own appetite.",
+    "reversed": "If it sounds magical and profitable, wait."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-52",
+   "name": "Meeting the Three Cronies",
+   "arcana": "oracle",
+   "suit": "s13",
+   "suitName": "Master Jacob",
+   "rank": 4,
+   "shortLabel": "52",
+   "image": "cards/wc-52.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Jacob has a merry temper, which the tale counts as worth more than most fortunes.",
+    "keywordsUp": [
+     "keeping your temper",
+     "reading people"
+    ],
+    "keywordsRev": [
+     "walking into a gang"
+    ],
+    "upright": "Stay cheerful and keep your count.",
+    "reversed": "Three agreeable strangers are one too many."
+   }
+  },
+  {
+   "id": "wc-53",
+   "name": "Peterkin in Fine Clothes",
+   "arcana": "oracle",
+   "suit": "s14",
+   "suitName": "Peterkin and the Little Grey Hare",
+   "rank": 1,
+   "shortLabel": "53",
+   "image": "cards/wc-53.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The youngest brother, thought little of, gets to sit warm at the door in fine clothes.",
+    "keywordsUp": [
+     "recognition",
+     "a step up"
+    ],
+    "keywordsRev": [
+     "envy around you"
+    ],
+    "upright": "Enjoy the rise and stay the person who earned it.",
+    "reversed": "Watch for those who liked you better small."
+   }
+  },
+  {
+   "id": "wc-54",
+   "name": "The Giant's Goose",
+   "arcana": "oracle",
+   "suit": "s14",
+   "suitName": "Peterkin and the Little Grey Hare",
+   "rank": 2,
+   "shortLabel": "54",
+   "image": "cards/wc-54.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The Little Grey Hare tells Peterkin how to carry off the giant's treasures.",
+    "keywordsUp": [
+     "daring",
+     "a friend's counsel"
+    ],
+    "keywordsRev": [
+     "taking on too much"
+    ],
+    "upright": "Follow the good advice exactly.",
+    "reversed": "Someone is pushing you to keep proving yourself."
+   }
+  },
+  {
+   "id": "wc-55",
+   "name": "The Silver Bell",
+   "arcana": "oracle",
+   "suit": "s14",
+   "suitName": "Peterkin and the Little Grey Hare",
+   "rank": 3,
+   "shortLabel": "55",
+   "image": "cards/wc-55.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Each ring of the giant's bell spreads a good dinner, and the king wants it.",
+    "keywordsUp": [
+     "plenty",
+     "keeping your word"
+    ],
+    "keywordsRev": [
+     "endless demands"
+    ],
+    "upright": "You can deliver what you said you would.",
+    "reversed": "Success invites the next errand. Choose it or refuse it."
+   }
+  },
+  {
+   "id": "wc-56",
+   "name": "Combing the Giant's Hair",
+   "arcana": "oracle",
+   "suit": "s14",
+   "suitName": "Peterkin and the Little Grey Hare",
+   "rank": 4,
+   "shortLabel": "56",
+   "image": "cards/wc-56.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Peterkin dresses as a girl to get close enough to the giant.",
+    "keywordsUp": [
+     "disguise",
+     "patience near danger"
+    ],
+    "keywordsRev": [
+     "losing yourself in the role"
+    ],
+    "upright": "Gentleness gets you closer than force.",
+    "reversed": "Know when the act is over and leave."
+   }
+  },
+  {
+   "id": "wc-57",
+   "name": "At Mother Hildegarde's Door",
+   "arcana": "oracle",
+   "suit": "s15",
+   "suitName": "Mother Hildegarde",
+   "rank": 1,
+   "shortLabel": "57",
+   "image": "cards/wc-57.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A princess driven out by her stepmother is taken in by a strange and powerful woman.",
+    "keywordsUp": [
+     "shelter",
+     "a mentor",
+     "a rule"
+    ],
+    "keywordsRev": [
+     "ignoring the one rule"
+    ],
+    "upright": "A guide offers a place. Respect the house.",
+    "reversed": "Help comes with honesty as its price."
+   }
+  },
+  {
+   "id": "wc-58",
+   "name": "The Princess Looks into the Jar",
+   "arcana": "oracle",
+   "suit": "s15",
+   "suitName": "Mother Hildegarde",
+   "rank": 2,
+   "shortLabel": "58",
+   "image": "cards/wc-58.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "She looks where she was told not to, and her hair turns to gold that no kerchief can hide.",
+    "keywordsUp": [
+     "curiosity",
+     "a change you cannot undo"
+    ],
+    "keywordsRev": [
+     "denial"
+    ],
+    "upright": "Knowing changes you. Own it.",
+    "reversed": "Covering it up will not turn it back."
+   }
+  },
+  {
+   "id": "wc-59",
+   "name": "Fed by the Wood Pigeons",
+   "arcana": "oracle",
+   "suit": "s15",
+   "suitName": "Mother Hildegarde",
+   "rank": 3,
+   "shortLabel": "59",
+   "image": "cards/wc-59.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "She lives in an oak and the wild pigeons feed her for months.",
+    "keywordsUp": [
+     "being sustained",
+     "waiting it out"
+    ],
+    "keywordsRev": [
+     "isolation"
+    ],
+    "upright": "You are being kept going by small kindnesses.",
+    "reversed": "The hiding place has become the whole life. Climb down."
+   }
+  },
+  {
+   "id": "wc-60",
+   "name": "Mother Hildegarde Takes the Baby",
+   "arcana": "oracle",
+   "suit": "s15",
+   "suitName": "Mother Hildegarde",
+   "rank": 4,
+   "shortLabel": "60",
+   "image": "cards/wc-60.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Each time the queen denies looking, the loss grows, until she tells the truth.",
+    "keywordsUp": [
+     "truth required",
+     "consequence"
+    ],
+    "keywordsRev": [
+     "one lie more"
+    ],
+    "upright": "Say what actually happened. It opens the way back.",
+    "reversed": "The next denial costs more than the last."
+   }
+  },
+  {
+   "id": "wc-61",
+   "name": "Left in Blindness",
+   "arcana": "oracle",
+   "suit": "s16",
+   "suitName": "Which Is Best",
+   "rank": 1,
+   "shortLabel": "61",
+   "image": "cards/wc-61.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The rich brother wagers that greed is better than mercy and takes his brother's eye.",
+    "keywordsUp": [
+     "mercy tested",
+     "faith under loss"
+    ],
+    "keywordsRev": [
+     "greed",
+     "cruelty in the name of a bet"
+    ],
+    "upright": "Your values are being tested. Keep them.",
+    "reversed": "Winning the argument can cost someone dearly."
+   }
+  },
+  {
+   "id": "wc-62",
+   "name": "The Little Door",
+   "arcana": "oracle",
+   "suit": "s16",
+   "suitName": "Which Is Best",
+   "rank": 2,
+   "shortLabel": "62",
+   "image": "cards/wc-62.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A small black stone opens a door and a chest that says each takes what he should have.",
+    "keywordsUp": [
+     "a hidden way",
+     "reward for kindness"
+    ],
+    "keywordsRev": [
+     "forcing entry"
+    ],
+    "upright": "The way in opens for the right touch.",
+    "reversed": "Copying another's steps will not copy their heart."
+   }
+  },
+  {
+   "id": "wc-63",
+   "name": "That Which Is Best",
+   "arcana": "oracle",
+   "suit": "s16",
+   "suitName": "Which Is Best",
+   "rank": 3,
+   "shortLabel": "63",
+   "image": "cards/wc-63.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Dew on a handkerchief gives the blind brother his sight again.",
+    "keywordsUp": [
+     "the true prize",
+     "sight restored"
+    ],
+    "keywordsRev": [
+     "settling for glitter"
+    ],
+    "upright": "The best thing is plain and freely given.",
+    "reversed": "You are overlooking what already heals you."
+   }
+  },
+  {
+   "id": "wc-64",
+   "name": "What He Deserves",
+   "arcana": "oracle",
+   "suit": "s16",
+   "suitName": "Which Is Best",
+   "rank": 4,
+   "shortLabel": "64",
+   "image": "cards/wc-64.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The rich brother goes to take more and is shut in darkness.",
+    "keywordsUp": [
+     "justice",
+     "consequences arrive"
+    ],
+    "keywordsRev": [
+     "envy",
+     "bitterness"
+    ],
+    "upright": "Things are balancing. Let them.",
+    "reversed": "Grasping now will close the door behind you."
+   }
+  },
+  {
+   "id": "wc-65",
+   "name": "Caspar Starts to Town",
+   "arcana": "oracle",
+   "suit": "s17",
+   "suitName": "The Simpleton and His Little Black Hen",
+   "rank": 1,
+   "shortLabel": "65",
+   "image": "cards/wc-65.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Caspar's clever brothers keep everything and leave him one little black hen.",
+    "keywordsUp": [
+     "small beginnings",
+     "good cheer"
+    ],
+    "keywordsRev": [
+     "taken for a fool"
+    ],
+    "upright": "Start with what you were given.",
+    "reversed": "Guard the little you have from easy talkers."
+   }
+  },
+  {
+   "id": "wc-66",
+   "name": "A Bag of Money in the Willow",
+   "arcana": "oracle",
+   "suit": "s17",
+   "suitName": "The Simpleton and His Little Black Hen",
+   "rank": 2,
+   "shortLabel": "66",
+   "image": "cards/wc-66.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Looking for what happened to his hen, Caspar finds a robber's hoard in a willow.",
+    "keywordsUp": [
+     "windfall",
+     "luck"
+    ],
+    "keywordsRev": [
+     "blurting it out"
+    ],
+    "upright": "Luck has shown you something. Keep your head.",
+    "reversed": "Telling everyone invites partners you did not want."
+   }
+  },
+  {
+   "id": "wc-67",
+   "name": "Three Share the Money",
+   "arcana": "oracle",
+   "suit": "s17",
+   "suitName": "The Simpleton and His Little Black Hen",
+   "rank": 3,
+   "shortLabel": "67",
+   "image": "cards/wc-67.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "John says the find is share and share alike, and his brothers help themselves.",
+    "keywordsUp": [
+     "fairness",
+     "family terms"
+    ],
+    "keywordsRev": [
+     "claiming more than your part"
+    ],
+    "upright": "Agree on the division aloud.",
+    "reversed": "Kin can be greedy politely. Count along."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-68",
+   "name": "Caspar Rides to the King",
+   "arcana": "oracle",
+   "suit": "s17",
+   "suitName": "The Simpleton and His Little Black Hen",
+   "rank": 4,
+   "shortLabel": "68",
+   "image": "cards/wc-68.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Three men claim the horse, saddle and bridle, and the king has to untie it.",
+    "keywordsUp": [
+     "claiming your reward",
+     "plain honesty"
+    ],
+    "keywordsRev": [
+     "a tangle of claims"
+    ],
+    "upright": "Tell it simply to the one who can decide.",
+    "reversed": "Too many hands on your success. Get it in writing."
+   }
+  },
+  {
+   "id": "wc-69",
+   "name": "Carried on the Swan's Back",
+   "arcana": "oracle",
+   "suit": "s18",
+   "suitName": "The Swan Maiden",
+   "rank": 1,
+   "shortLabel": "69",
+   "image": "cards/wc-69.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The Swan Maiden bears the youngest prince over the world to find who took a golden pear.",
+    "keywordsUp": [
+     "being carried",
+     "wider view"
+    ],
+    "keywordsRev": [
+     "looking down too soon"
+    ],
+    "upright": "Trust the lift and say what you see.",
+    "reversed": "Fear of height may make you let go early."
+   }
+  },
+  {
+   "id": "wc-70",
+   "name": "The Three-Eyed Witch's House",
+   "arcana": "oracle",
+   "suit": "s18",
+   "suitName": "The Swan Maiden",
+   "rank": 2,
+   "shortLabel": "70",
+   "image": "cards/wc-70.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The prince takes service with a witch who sets tasks no one can do alone.",
+    "keywordsUp": [
+     "entering the test",
+     "watchfulness"
+    ],
+    "keywordsRev": [
+     "an unfair employer"
+    ],
+    "upright": "Accept the challenge with help in your pocket.",
+    "reversed": "The goalposts keep moving. Count the days."
+   }
+  },
+  {
+   "id": "wc-71",
+   "name": "The Swan Maiden Helps",
+   "arcana": "oracle",
+   "suit": "s18",
+   "suitName": "The Swan Maiden",
+   "rank": 3,
+   "shortLabel": "71",
+   "image": "cards/wc-71.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "She combs his hair till he sleeps, and the impossible task is done by sunset.",
+    "keywordsUp": [
+     "partnership",
+     "rest",
+     "skill shared"
+    ],
+    "keywordsRev": [
+     "refusing help"
+    ],
+    "upright": "Let someone good at this take it.",
+    "reversed": "Doing it alone is not the virtue here."
+   }
+  },
+  {
+   "id": "wc-72",
+   "name": "Honey and Meal",
+   "arcana": "oracle",
+   "suit": "s18",
+   "suitName": "The Swan Maiden",
+   "rank": 4,
+   "shortLabel": "72",
+   "image": "cards/wc-72.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The witch is fooled for a time by a woman made of honey and meal.",
+    "keywordsUp": [
+     "a decoy",
+     "escape",
+     "ingenuity"
+    ],
+    "keywordsRev": [
+     "chasing a stand-in"
+    ],
+    "upright": "A clever diversion buys the time you need.",
+    "reversed": "You may be fighting a figure someone set up for you."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-73",
+   "name": "The Ogre Meets the Pigs",
+   "arcana": "oracle",
+   "suit": "s19",
+   "suitName": "The Three Little Pigs and the Ogre",
+   "rank": 1,
+   "shortLabel": "73",
+   "image": "cards/wc-73.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Three small pigs go for the better acorns in the woods where an ogre lives.",
+    "keywordsUp": [
+     "quick wits",
+     "standing together"
+    ],
+    "keywordsRev": [
+     "wandering into danger"
+    ],
+    "upright": "Small and prepared beats large and hungry.",
+    "reversed": "You were warned. Have a plan before you go."
+   }
+  },
+  {
+   "id": "wc-74",
+   "name": "The Ogre Climbs the Tree",
+   "arcana": "oracle",
+   "suit": "s19",
+   "suitName": "The Three Little Pigs and the Ogre",
+   "rank": 2,
+   "shortLabel": "74",
+   "image": "cards/wc-74.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A pig sends him up a tree after a bag of robbers' money.",
+    "keywordsUp": [
+     "misdirection",
+     "baiting greed"
+    ],
+    "keywordsRev": [
+     "chasing a rumour"
+    ],
+    "upright": "Let the other side's greed do the work.",
+    "reversed": "Check the story before you climb."
+   }
+  },
+  {
+   "id": "wc-75",
+   "name": "The Ogre Counts",
+   "arcana": "oracle",
+   "suit": "s19",
+   "suitName": "The Three Little Pigs and the Ogre",
+   "rank": 3,
+   "shortLabel": "75",
+   "image": "cards/wc-75.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "He is told to rub leaves on his eyes and shut them tight, and the pigs are gone.",
+    "keywordsUp": [
+     "buying time",
+     "a playful ruse"
+    ],
+    "keywordsRev": [
+     "closing your eyes to it"
+    ],
+    "upright": "Use the pause and slip free.",
+    "reversed": "Someone has asked you not to look. Look."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-76",
+   "name": "Stuck in the Window",
+   "arcana": "oracle",
+   "suit": "s19",
+   "suitName": "The Three Little Pigs and the Ogre",
+   "rank": 4,
+   "shortLabel": "76",
+   "image": "cards/wc-76.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The ogre wedges himself fast, and after that he never goes into the woods again.",
+    "keywordsUp": [
+     "overreach",
+     "the chase ends"
+    ],
+    "keywordsRev": [
+     "greed traps you"
+    ],
+    "upright": "The threat has defeated itself.",
+    "reversed": "Forcing your way in may leave you stuck."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-77",
+   "name": "The Fiddler Helps the Old Woman",
+   "arcana": "oracle",
+   "suit": "s20",
+   "suitName": "The Staff and the Fiddle",
+   "rank": 1,
+   "shortLabel": "77",
+   "image": "cards/wc-77.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A merry fiddler stops for an old woman while a tinker and a shoemaker do not.",
+    "keywordsUp": [
+     "kindness repaid",
+     "a gift of art"
+    ],
+    "keywordsRev": [
+     "sour company"
+    ],
+    "upright": "Small courtesy earns a real gift.",
+    "reversed": "Grumbling companions spend your luck."
+   },
+   "sideways": true
+  },
+  {
+   "id": "wc-78",
+   "name": "The Fiddler and the Dwarf",
+   "arcana": "oracle",
+   "suit": "s20",
+   "suitName": "The Staff and the Fiddle",
+   "rank": 2,
+   "shortLabel": "78",
+   "image": "cards/wc-78.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The little man beats his two companions, but the fiddler knows what to do with the staff.",
+    "keywordsUp": [
+     "courage",
+     "using your gift"
+    ],
+    "keywordsRev": [
+     "violence as habit"
+    ],
+    "upright": "The thing you were given answers this.",
+    "reversed": "A tool that hits back should be used sparingly."
+   }
+  },
+  {
+   "id": "wc-79",
+   "name": "The Fiddler Finds the Princess",
+   "arcana": "oracle",
+   "suit": "s20",
+   "suitName": "The Staff and the Fiddle",
+   "rank": 3,
+   "shortLabel": "79",
+   "image": "cards/wc-79.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The tinker and shoemaker leave him in the pit and take the credit.",
+    "keywordsUp": [
+     "rescue",
+     "joy",
+     "discovery"
+    ],
+    "keywordsRev": [
+     "others claiming it"
+    ],
+    "upright": "You found it. Make sure it is known.",
+    "reversed": "Watch who speaks for your work."
+   }
+  },
+  {
+   "id": "wc-80",
+   "name": "The Little Black Mannikin",
+   "arcana": "oracle",
+   "suit": "s20",
+   "suitName": "The Staff and the Fiddle",
+   "rank": 4,
+   "shortLabel": "80",
+   "image": "cards/wc-80.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "One tune on the fiddle brings a small black-clad helper to grant what is asked.",
+    "keywordsUp": [
+     "a helper on call",
+     "creativity"
+    ],
+    "keywordsRev": [
+     "relying on one trick"
+    ],
+    "upright": "Play, and let the help come.",
+    "reversed": "The music is yours. Do not let it become only a summons."
+   }
+  },
+  {
+   "id": "wc-81",
+   "name": "The Gooseherd and the Golden Ball",
+   "arcana": "oracle",
+   "suit": "s21",
+   "suitName": "How the Princess's Pride Was Broken",
+   "rank": 1,
+   "shortLabel": "81",
+   "image": "cards/wc-81.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A gooseherd plays with a golden ball until the proud princess has to have it.",
+    "keywordsUp": [
+     "playfulness",
+     "an indirect approach"
+    ],
+    "keywordsRev": [
+     "toying with someone"
+    ],
+    "upright": "Delight draws people more than pleading.",
+    "reversed": "A game with someone's wants can turn unkind."
+   }
+  },
+  {
+   "id": "wc-82",
+   "name": "The King Peeps over the Hedge",
+   "arcana": "oracle",
+   "suit": "s21",
+   "suitName": "How the Princess's Pride Was Broken",
+   "rank": 2,
+   "shortLabel": "82",
+   "image": "cards/wc-82.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The gooseherd and the beggar husband are a young king who has not said so.",
+    "keywordsUp": [
+     "quiet watching",
+     "care out of sight"
+    ],
+    "keywordsRev": [
+     "spying"
+    ],
+    "upright": "Someone is paying closer attention than you know.",
+    "reversed": "Testing people in secret damages trust."
+   }
+  },
+  {
+   "id": "wc-83",
+   "name": "Eggs to Market",
+   "arcana": "oracle",
+   "suit": "s21",
+   "suitName": "How the Princess's Pride Was Broken",
+   "rank": 3,
+   "shortLabel": "83",
+   "image": "cards/wc-83.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The princess who scorned everyone now carries goods to market herself.",
+    "keywordsUp": [
+     "honest work",
+     "humbling"
+    ],
+    "keywordsRev": [
+     "pride hurt"
+    ],
+    "upright": "Do the ordinary job. It teaches.",
+    "reversed": "Humbling someone is not the same as helping them grow."
+   }
+  },
+  {
+   "id": "wc-84",
+   "name": "Knowing the Young King",
+   "arcana": "oracle",
+   "suit": "s21",
+   "suitName": "How the Princess's Pride Was Broken",
+   "rank": 4,
+   "shortLabel": "84",
+   "image": "cards/wc-84.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "She finds that the man she thought beneath her is the king.",
+    "keywordsUp": [
+     "recognition",
+     "softened heart"
+    ],
+    "keywordsRev": [
+     "too late to see"
+    ],
+    "upright": "See who has been beside you all along.",
+    "reversed": "Do not wait for a crown to respect someone."
+   }
+  },
+  {
+   "id": "wc-85",
+   "name": "The Fox at the Store-House",
+   "arcana": "oracle",
+   "suit": "s22",
+   "suitName": "How Two Went into Partnership",
+   "rank": 1,
+   "shortLabel": "85",
+   "image": "cards/wc-85.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Uncle Bear brings honey and cheese to the partnership and the fox brings only his wits.",
+    "keywordsUp": [
+     "resourcefulness"
+    ],
+    "keywordsRev": [
+     "helping yourself to the shared pot"
+    ],
+    "upright": "Wits are a real contribution, if they are honest.",
+    "reversed": "One partner is quietly eating the stock."
+   }
+  },
+  {
+   "id": "wc-86",
+   "name": "A Strange Story for Father Goat",
+   "arcana": "oracle",
+   "suit": "s22",
+   "suitName": "How Two Went into Partnership",
+   "rank": 2,
+   "shortLabel": "86",
+   "image": "cards/wc-86.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The fox always has a tale ready for where he has been.",
+    "keywordsUp": [
+     "storytelling"
+    ],
+    "keywordsRev": [
+     "spin",
+     "shifting blame"
+    ],
+    "upright": "Listen for what the story avoids.",
+    "reversed": "Charm is covering a missing pot of honey."
+   }
+  },
+  {
+   "id": "wc-87",
+   "name": "Uncle Bear at the Farmer's Store-House",
+   "arcana": "oracle",
+   "suit": "s22",
+   "suitName": "How Two Went into Partnership",
+   "rank": 3,
+   "shortLabel": "87",
+   "image": "cards/wc-87.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The fox leads Bear back to Farmer John's with empty bags.",
+    "keywordsUp": [
+     "joint venture",
+     "shared risk"
+    ],
+    "keywordsRev": [
+     "following a schemer"
+    ],
+    "upright": "Ask what happens if you are both caught.",
+    "reversed": "You may be the one left holding the bag."
+   }
+  },
+  {
+   "id": "wc-88",
+   "name": "Back to Farmer John's",
+   "arcana": "oracle",
+   "suit": "s22",
+   "suitName": "How Two Went into Partnership",
+   "rank": 4,
+   "shortLabel": "88",
+   "image": "cards/wc-88.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The fox loses his tail in a trap he meant for another.",
+    "keywordsUp": [
+     "one more try"
+    ],
+    "keywordsRev": [
+     "pushing luck",
+     "a trap"
+    ],
+    "upright": "Know when you have had enough.",
+    "reversed": "Setting a snare for someone risks your own tail."
+   }
+  },
+  {
+   "id": "wc-89",
+   "name": "The Drummer Carries the Old Man",
+   "arcana": "oracle",
+   "suit": "s23",
+   "suitName": "King Stork",
+   "rank": 1,
+   "shortLabel": "89",
+   "image": "cards/wc-89.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A drummer coming home from war carries a bent old man across a stream, who is King Stork.",
+    "keywordsUp": [
+     "good nature",
+     "unexpected ally"
+    ],
+    "keywordsRev": [
+     "refusing a plea"
+    ],
+    "upright": "Carry the person asking. There is more to them.",
+    "reversed": "Haste past someone in need leaves help behind."
+   }
+  },
+  {
+   "id": "wc-90",
+   "name": "The Princess Goes Out by Night",
+   "arcana": "oracle",
+   "suit": "s23",
+   "suitName": "King Stork",
+   "rank": 2,
+   "shortLabel": "90",
+   "image": "cards/wc-90.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The beautiful princess is bound up with a witch, and the drummer follows her unseen.",
+    "keywordsUp": [
+     "secrets",
+     "following quietly"
+    ],
+    "keywordsRev": [
+     "being enchanted",
+     "double life"
+    ],
+    "upright": "Observe before you confront.",
+    "reversed": "Attraction may be hiding what someone is doing."
+   }
+  },
+  {
+   "id": "wc-91",
+   "name": "The Drummer Helps Himself",
+   "arcana": "oracle",
+   "suit": "s23",
+   "suitName": "King Stork",
+   "rank": 3,
+   "shortLabel": "91",
+   "image": "cards/wc-91.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "Unseen at supper, he empties the princess's plate before she can taste it.",
+    "keywordsUp": [
+     "boldness",
+     "unsettling the game"
+    ],
+    "keywordsRev": [
+     "helping yourself too freely"
+    ],
+    "upright": "Interrupt the arrangement that works against you.",
+    "reversed": "Take only what evens things."
+   }
+  },
+  {
+   "id": "wc-92",
+   "name": "The One-Eyed Raven",
+   "arcana": "oracle",
+   "suit": "s23",
+   "suitName": "King Stork",
+   "rank": 4,
+   "shortLabel": "92",
+   "image": "cards/wc-92.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The drummer is sent to bring back the thing that holds the witch's secret.",
+    "keywordsUp": [
+     "catching the source",
+     "final task"
+    ],
+    "keywordsRev": [
+     "chasing a symptom"
+    ],
+    "upright": "Get to the root and it all gives way.",
+    "reversed": "Another task will follow until you catch what is behind them."
+   }
+  },
+  {
+   "id": "wc-93",
+   "name": "The Dwarf's Pine Cones",
+   "arcana": "oracle",
+   "suit": "s24",
+   "suitName": "The Best That Life Has to Give",
+   "rank": 1,
+   "shortLabel": "93",
+   "image": "cards/wc-93.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "A poor blacksmith takes pine cones that turn out to be silver, and owes his child for them.",
+    "keywordsUp": [
+     "need",
+     "a strange bargain"
+    ],
+    "keywordsRev": [
+     "trading the future for now"
+    ],
+    "upright": "Relief is offered. Read what it costs.",
+    "reversed": "Do not pledge what is not yours to give."
+   }
+  },
+  {
+   "id": "wc-94",
+   "name": "Choosing the Bird",
+   "arcana": "oracle",
+   "suit": "s24",
+   "suitName": "The Best That Life Has to Give",
+   "rank": 2,
+   "shortLabel": "94",
+   "image": "cards/wc-94.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "He must pick his son from among birds, and the showy choice is wrong.",
+    "keywordsUp": [
+     "careful choice",
+     "love over shine"
+    ],
+    "keywordsRev": [
+     "picking by looks"
+    ],
+    "upright": "Choose by what is true, not what is grand.",
+    "reversed": "The impressive option is the decoy."
+   }
+  },
+  {
+   "id": "wc-95",
+   "name": "The Golden Tree and Bird",
+   "arcana": "oracle",
+   "suit": "s24",
+   "suitName": "The Best That Life Has to Give",
+   "rank": 3,
+   "shortLabel": "95",
+   "image": "cards/wc-95.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "The son's marvellous work is carried to the queen.",
+    "keywordsUp": [
+     "a gift offered",
+     "skill admired"
+    ],
+    "keywordsRev": [
+     "someone else presenting your work"
+    ],
+    "upright": "Put the best thing you made in front of someone.",
+    "reversed": "Keep your name on what you make."
+   }
+  },
+  {
+   "id": "wc-96",
+   "name": "The Young Blacksmith at the Forge",
+   "arcana": "oracle",
+   "suit": "s24",
+   "suitName": "The Best That Life Has to Give",
+   "rank": 4,
+   "shortLabel": "96",
+   "image": "cards/wc-96.webp",
+   "rights": "Public domain in the United States (published 1887).",
+   "source": "https://www.gutenberg.org/ebooks/63383",
+   "meaning": {
+    "context": "What the lad draws from the fire and dips in water becomes a golden tree with a jewelled bird.",
+    "keywordsUp": [
+     "mastery",
+     "making",
+     "the best thing"
+    ],
+    "keywordsRev": [
+     "skill without purpose"
+    ],
+    "upright": "Your craft is ready. Make the thing.",
+    "reversed": "Heat without patience cracks the work."
+   }
+  }
+ ]
+}

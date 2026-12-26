@@ -103,6 +103,7 @@ export const BLURBS = {
   'leiden-aratea': 'See which figure is rising over your day.',
   'bamberg-apocalypse': 'Look for what this vision uncovers, and carry its hope with you.',
   'seals-and-spirits': 'Draw a seal or a spirit, and give it a name for the day.',
+  'wonder-clock': 'Draw one moment from a tale, and see where you are in it.',
   'infernal-dictionary': 'Which small devil is at your elbow today, and what does it want?',
   'dance-of-death': 'You have today. What is it for?',
   'night-parade': 'Something has stepped out of the parade to walk with you today.',

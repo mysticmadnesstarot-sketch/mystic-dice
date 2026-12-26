@@ -749,6 +749,18 @@ export const DECK_CATALOG = [
     edgeColor: '#3a2430',
   },
   {
+    id: 'wonder-clock',
+    label: 'The Wonder Clock',
+    shortLabel: 'Wonder Clock',
+    subtitle: 'Howard Pyle · 96 cards',
+    fullName: "Howard Pyle's Wonder Clock",
+    manifestUrl: `${DECKS_ROOT}wonder-clock/manifest.json`,
+    baseUrl: `${DECKS_ROOT}wonder-clock/`,
+    thumbUrl: `${DECKS_ROOT}wonder-clock/back-v1.webp`,
+    aspect: 600 / 800,
+    edgeColor: '#1f3a36',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',
