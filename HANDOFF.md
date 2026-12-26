@@ -195,3 +195,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: Doré Divine Comedy faces edge to edge: page slivers, caption remnant and the black box on the last rose plate removed (make_wide_faces.py). Dev only.
 - 2026-12-26: Desktop flip/rotate buttons now sit inside the hovered card (they covered the neighbour), and stay put while the pointer is near them. Dev only.
 - 2026-12-26: kuniyoshi-heroes trimmed edge to edge (tools/decks/make_kuni_faces.py) with a new reversible dragon back, back-v2 (make_kuni_back.py). Sascha Schneider ss-02 and ss-15 are now landscape. Dev only.
+- 2026-12-26: Fan raised so card tops no longer sink into the cloth; a mouse click on a fanned card picks it. Dev only. Matthew does not like the kuniyoshi dragon back (back-v2); offering alternatives.

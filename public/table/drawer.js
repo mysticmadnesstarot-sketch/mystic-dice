@@ -1,11 +1,11 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=226';
-import { markTile, offerDeck } from './paid-preview.js?v=47';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=211';
+import { markTile, offerDeck } from './paid-preview.js?v=48';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=212';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=56';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=55';
-import { readRecents } from './recents.js?v=92';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=93';
+import { readRecents } from './recents.js?v=93';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=94';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 

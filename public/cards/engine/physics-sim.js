@@ -1317,7 +1317,8 @@ export class DeckPhysicsSim {
     return {
       x: centerX + Math.sin(angle) * arcRadius,
       y: centerY + Math.cos(angle) * arcRadius,
-      z: 0.03 + i * 0.0046,
+      // high enough that the tilted top edge never sinks into the cloth (it hid the tops of the fan)
+      z: 0.1 + i * 0.0046,
       rx: -0.06,
       ry: 0,
       rz: -angle * 0.92,

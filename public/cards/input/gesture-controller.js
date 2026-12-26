@@ -1,5 +1,5 @@
 import { CARD_ZONES } from '../engine/deck-model.js?v=62';
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=88';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=89';
 
 /**
  * Unified pointer (touch + mouse) & keyboard gesture controller supporting:
@@ -1564,6 +1564,14 @@ export class DeckGestureController {
 
     // 6. Fan release (only draws if pulled down; sliding sideways never draws or scoops)
     if (g.kind === 'fan-scrub') {
+      // With a mouse, a plain click picks the lifted card: it goes to the next place on the table
+      if (!g.pulledOut && e.type === 'pointerup' && e.pointerType === 'mouse' && distTotal < 8 && this.model.isFanned) {
+        const idx = this.sim.hoveredFanIndex >= 0 ? this.sim.hoveredFanIndex : g.fanIdx;
+        this.actions.pickCardFromFan(this.model.fannedIds[idx] || g.cardId);
+        this.sim.setHoveredFanIndex(-1);
+        this.actions.onStateChange('Picked card from fan');
+        return;
+      }
       if (g.pulledOut && this.model.heldCardId) {
         const dropPt = this.renderer.screenToTable(e.clientX, e.clientY, 0.2);
         if (dropPt.y > this.sim.bounds.deckHomeY + 0.5) {
