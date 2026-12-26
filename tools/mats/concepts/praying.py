@@ -27,12 +27,14 @@ for r,w in ((900,12),(940,4)):
 for i in range(24):
     a=i*math.pi/12; x,y=760*math.cos(a),-250+760*math.sin(a)
     if y<300 and abs(x)+abs(y)<D-240 and abs(x)>200: c.add(star(x,y,30 if i%2==0 else 18,8 if i%2==0 else 4,.34),CR)
-# hands
+# hands, fading into the cloth below the wrists
+c.l.append('<linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="0" y1="1700" x2="0" y2="5600"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#bbb"/><stop offset="1" stop-color="#000"/></linearGradient>'
+           '<mask id="fm" maskUnits="userSpaceOnUse" x="-20000" y="-20000" width="40000" height="40000"><rect x="-20000" y="-20000" width="40000" height="40000" fill="url(#fg)"/></mask><g mask="url(#fm)">')
 for s in (1,-1):
     P=smooth(tf(HAND,s),6,True); c.add(poly(P),CR)
     m=mask_of(P); d=distance_transform_edt(m)*ST
-    shadeT=np.where(m&(np.abs(GX)>44),np.clip(1-d/62,0,1)*.55,0)
-    c.add(engrave(lines(-1.0*s,11),shadeT,11,lo=.1),K)
+    for th in (16,32,52):   # soft shadow just inside the edge
+        c.add(contour(gaussian_filter((m&(d<th)).astype(float),1.5),.5,fill=True),K+'" fill-opacity=".09',True)
     c.add(ribbon(np.vstack([P,P[:2]]),14),K)
     # second fingertip laid over the first, and the gaps between fingers
     line([(3,-392),(12,-440),(34,-462),(56,-448),(66,-408),(72,-300),(86,-196),(108,-92),(122,-20)],11,s,(0,.3))
@@ -48,6 +50,7 @@ for s in (1,-1):
     line([(268,262),(292,292),(300,330)],6,s,(.3,.3))   # wrist bone
     for q in ([(30,-292),(48,-286),(62,-298)],[(34,-270),(48,-266),(58,-274)]): line(q,5,s,(.3,.3))
 c.add(ribbon(tf([(0,-618),(0,372)]),12),K)
+c.l.append('</g>')
 # prayer beads wrapped round the hands, with a tassel hanging between the wrists
 def beads(P,step=44,r=17):
     Q=smooth(P,30); d=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))]
