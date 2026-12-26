@@ -416,7 +416,7 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/rackham-tales/cards/rk-20.webp",
       "/cards/decks/rackham-tales/cards/rk-01.webp",
       "/cards/decks/rackham-tales/cards/rk-19.webp",
-      "/cards/decks/rackham-tales/cards/rk-02.webp",
+      "/cards/decks/rackham-tales/cards/rk-22.webp",
       "/cards/decks/rackham-tales/cards/rk-28.webp"
     ]
   },
