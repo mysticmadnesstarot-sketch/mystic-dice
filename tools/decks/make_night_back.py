@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reversible Night Parade back: a two-armed brush whirl with leaves, after Sekien's Kamaitachi whirlwind (card np-12).
+"""Reversible Night Parade back, printed like the faces: a two-armed ink whirl with leaves, after Sekien's Kamaitachi whirlwind (card np-12).
 Drawn by MMTC; none of his linework is used."""
 import math, pathlib, random
 from PIL import Image, ImageDraw, ImageChops
@@ -34,22 +34,43 @@ dw,df,di,dr=(ImageDraw.Draw(m) for m in (wind,faint,iv,red))
 # one arm; the other is its half turn
 for r0,w,a,b in ((30,40,.2,9.0),(96,22,1.4,8.6),(70,5,.3,8.8),(22,6,1.8,6.0),(120,4,2.6,8.4)):
     stroke(dw,r0,54,a,b,w)
-for _ in range(70):
-    t=random.uniform(.4,9); r=random.uniform(30,110)+54*t*random.uniform(.75,1)
-    stroke(df,r,54,t,t+random.uniform(.5,1.7),random.uniform(1.6,3.4))
-for _ in range(80):
-    t=random.uniform(1.2,8.8); r=60+54*t+random.uniform(-26,34)
-    x,y=pt(r,t)
-    leaf(dr if random.random()<.24 else di, x, y, t+math.pi/2+random.uniform(-.7,.7), random.uniform(7,19))
+for _ in range(26):
+    t=random.uniform(.4,9); r=random.uniform(30,100)+54*t*random.uniform(.75,1)
+    stroke(df,r,54,t,t+random.uniform(.5,1.5),random.uniform(1.6,3))
+for n in range(34):  # sprigs torn up by the wind: a curved stem with leaves along it
+    t=1.1+n*7.8/34+random.uniform(-.2,.2); r=58+54*t+random.uniform(-16,26)
+    layer=dr if n%7==3 else di
+    one(di,r,54,t,t+.3+14/r,2.6,0,1.5)
+    for k in range(random.randint(5,9)):
+        u=t+k*.045*200/(r+60); x,y=pt(r+54*(u-t)+random.uniform(-13,13),u)
+        leaf(layer,x,y,u+math.pi/2+random.choice((-1,1))*random.uniform(.5,1.2),random.uniform(9,16))
 both=lambda m: ImageChops.lighter(m,m.rotate(180))
-card=Image.new('RGB',(W*K,H*K),NIGHT)
-for m,col in ((faint,DIM),(wind,IV),(iv,IV),(red,RED)):
-    card.paste(Image.new('RGB',card.size,col),(0,0),both(m))
+# printed like the faces: black woodblock ink on their cream paper, inside their thin rule
+size=(W*K,H*K)
+PAPER,INK,WASH,SEAL=(238,229,207),(34,27,20),(128,116,98),(170,58,40)
+# carve fine paper lines through the heavy strokes, the way a block cutter builds up tone
+carve=Image.new('L',size); cv=ImageDraw.Draw(carve)
+for _ in range(430):
+    t=random.uniform(0,9); r=random.uniform(10,90)+54*t*random.uniform(.6,1.05)
+    one(cv,r,54,t,t+random.uniform(.5,1.8),random.uniform(1.3,2.6),0,2.2)
+ink=ImageChops.subtract(both(wind),both(carve))
+ink=ImageChops.lighter(ink,both(iv))
+hair=Image.new('L',size); hd=ImageDraw.Draw(hair)
+for _ in range(34):
+    t=random.uniform(.2,9.2); r=random.uniform(8,130)+54*t*random.uniform(.7,1.05)
+    one(hd,r,54,t,t+random.uniform(.4,1.6),random.uniform(1.1,2.2),0,1.8)
+card=Image.new('RGB',size,PAPER)
+def paint(col,m): card.paste(Image.new('RGB',size,col),(0,0),m)
+paint(WASH,both(faint)); paint(INK,both(hair)); paint(INK,ink); paint(SEAL,both(red))
+ImageDraw.Draw(card).ellipse([C[0]-24*K,C[1]-24*K,C[0]+24*K,C[1]+24*K],fill=SEAL)
+box=(36*K,70*K,(W-36)*K,(H-70)*K)
+window=Image.new('L',size); ImageDraw.Draw(window).rounded_rectangle(box,radius=30*K,fill=255)
+card=Image.composite(card,Image.new('RGB',size,PAPER),window)
 d=ImageDraw.Draw(card)
-d.ellipse([v for v in (C[0]-24*K,C[1]-24*K,C[0]+24*K,C[1]+24*K)],fill=RED)
-# Night margin with a rounded window, then the ivory rule following the same curve.
-window=Image.new('L',card.size); ImageDraw.Draw(window).rounded_rectangle((34*K,34*K,(W-34)*K-1,(H-34)*K-1),radius=44*K,fill=255)
-card=Image.composite(card,Image.new('RGB',card.size,NIGHT),window)
-ImageDraw.Draw(card).rounded_rectangle((34*K,34*K,(W-34)*K-1,(H-34)*K-1),radius=44*K,outline=IV,width=7*K)
-out=pathlib.Path(__file__).resolve().parents[2]/'public/cards/decks/night-parade/back-v5.webp'
+d.rounded_rectangle(box,radius=30*K,outline=INK,width=6*K)
+for x,y in ((92,128),(W-92,H-128)):  # the small circle that opens each of Sekien's pages
+    d.ellipse([(x-22)*K,(y-22)*K,(x+22)*K,(y+22)*K],fill=PAPER,outline=INK,width=4*K)
+grain=Image.frombytes('L',(W,H),bytes(random.getrandbits(8) for _ in range(W*H))).resize(size,Image.BICUBIC)
+card=Image.blend(card,ImageChops.overlay(card,Image.merge('RGB',[grain]*3)),.16)
+out=pathlib.Path(__file__).resolve().parents[2]/'public/cards/decks/night-parade/back-v6.webp'
 card.resize((500,680),Image.LANCZOS).save(out,'WEBP',quality=93)
