@@ -888,7 +888,7 @@ export const DECK_CATALOG = [
     fullName: 'The Infernal Dictionary: Le Breton’s Demons',
     manifestUrl: `${DECKS_ROOT}infernal-dictionary/manifest.json`,
     baseUrl: `${DECKS_ROOT}infernal-dictionary/`,
-    thumbUrl: `${DECKS_ROOT}infernal-dictionary/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}infernal-dictionary/back-v2.webp`,
     aspect: 500 / 600,
     edgeColor: '#5a1f1c',
   },

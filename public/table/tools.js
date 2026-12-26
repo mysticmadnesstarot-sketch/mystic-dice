@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=228';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=229';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -742,7 +742,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Infernal',
     subtitle: 'Paris, 1863',
     dimensionsMm: { width: 70, height: 84, depth: 17 },
-    thumbUrl: '/cards/decks/infernal-dictionary/back-v1.webp',
+    thumbUrl: '/cards/decks/infernal-dictionary/back-v2.webp',
     edgeColor: '#5a1f1c',
     shopId: null,
   },
