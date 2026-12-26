@@ -1,4 +1,4 @@
-# Christian praying hands: palm to palm, a rosary and cross, in a halo of light. Takes the palm-reading mat's place.
+# Praying hands: palm to palm with tasselled prayer beads (no cross: non-denominational), in a halo of light. Takes the palm-reading mat's place.
 # Run: python3 praying.py -> /tmp/br/mats2/praying.svg; rasterised to 1200px it is tools/mats/prints/palm.webp
 from lib import *
 from PIL import Image, ImageDraw
@@ -54,7 +54,7 @@ for s in (1,-1):
     line([(8,366),(40,330),(62,262),(66,190)],9,s,(0,.5))
     for q in ([(30,-292),(48,-286),(62,-298)],[(34,-270),(48,-266),(58,-274)]): line(q,5,s,(.3,.3))
 c.add(ribbon(tf([(0,-618),(0,372)]),12),K)
-# rosary wrapped round the hands, with its cross hanging between the wrists
+# prayer beads wrapped round the hands, with a tassel hanging between the wrists
 def beads(P,step=44,r=17):
     Q=smooth(P,30); d=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))]
     c.add(ribbon(tf(Q),6),K)
@@ -64,11 +64,13 @@ def beads(P,step=44,r=17):
 beads([(-196,-58),(-120,70),(0,140),(120,70),(196,-58)])
 beads([(-214,10),(-150,170),(0,262),(150,170),(214,10)])
 beads([(0,278),(0,430)])
-def cross(pad):
-    w,h,y0,y1,a0=30,112,440,790,516   # half widths, top, foot, top of the arms
-    return tf([(-w-pad,y0-pad),(w+pad,y0-pad),(w+pad,a0-pad),(h+pad,a0-pad),(h+pad,a0+2*w+pad),(w+pad,a0+2*w+pad),
-               (w+pad,y1+pad),(-w-pad,y1+pad),(-w-pad,a0+2*w+pad),(-h-pad,a0+2*w+pad),(-h-pad,a0-pad),(-w-pad,a0-pad)])
-c.add(poly(cross(15)),K); c.add(poly(cross(0)),GO); c.add(poly(cross(-20)),CR)
+# a tassel, so the beads could belong to any tradition
+x,y=tf([(0,456)])[0]; c.add(dot(x,y,40),K); c.add(dot(x,y,32),GO); c.add(dot(x-9,y-9,9),CR)
+skirt=tf(smooth([(-16,492),(16,492),(34,560),(62,690),(70,752),(36,736),(14,766),(-12,738),(-38,762),(-68,744),(-60,680),(-32,556)],6,True))
+c.add(poly(skirt),GO); c.add(ribbon(np.vstack([skirt,skirt[:1]]),10),K)
+for dx in (-42,-22,0,22,42): line([(dx*.18,556),(dx*.6,640),(dx,736)],5,1,(0,.3))
+cap=tf([(-24,486),(24,486),(34,548),(-34,548)]); c.add(poly(cap),K)
+for q in (502,532): c.add(ribbon(tf([(-28,q),(28,q)]),8),CR)
 # border: a row of small flames
 c.add([poly(np.vstack([edge(k,[-1024,1024],0),edge(k,[1024-122,-1024+122],122)])) for k in range(4)],K)
 fl=[];inner=[];dots=[]
