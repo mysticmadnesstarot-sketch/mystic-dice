@@ -80,7 +80,8 @@
     ],
     "upright": "This is the middle of the story, and it feels like the end. Stay near what you love.",
     "reversed": "The dark is talking as though it had the last word. Rest before you believe it."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-03",
@@ -434,7 +435,8 @@
     ],
     "upright": "People are leaning on your steadiness. Leave room for them on the bench.",
     "reversed": "You are taking up the whole seat. Move over and hear someone out."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-16",

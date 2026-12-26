@@ -252,7 +252,7 @@ export const DECK_CATALOG = [
     fullName: 'Heroes of the Water Margin (Utagawa Kuniyoshi)',
     manifestUrl: `${DECKS_ROOT}kuniyoshi-heroes/manifest.json`,
     baseUrl: `${DECKS_ROOT}kuniyoshi-heroes/`,
-    thumbUrl: `${DECKS_ROOT}kuniyoshi-heroes/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}kuniyoshi-heroes/back-v2.webp`,
     aspect: 500 / 737,
     edgeColor: '#5a1d18',
   },
