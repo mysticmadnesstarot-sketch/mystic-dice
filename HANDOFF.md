@@ -146,4 +146,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 ## 2026-12-25 (Claude): BnF decks, Matthew's call
 - Keeping them; he is fine pulling them on short notice. No BnF email for now.
 - Claude's advice, not yet his decision: keep them free (never locked or sold), credit BnF, swap in other scans as found.
-- If BnF or an app store objects, pull first. The list is `BNF` in public/table/drawer.js (21 decks), shelved as "BnF scans" on dev only. Their library pages under public/library/ and tools/decks would need pulling too.
+- If BnF or an app store objects, pull first. The 21 decks: [egyptian-pantheon, etteilla-i-1789, etteilla, french-bonne-aventure, grand-lenormand, jeu-de-la-main, ladies-oracle, lenormand-daveluy, lenormand-dondorf, lenormand-reutlingen, livre-du-destin, marseille-dodal, minchiate-baragioli, minchiate, oracle-des-dames, pairraud, petit-etteilla, petit-oracle, petit-sorcier, sibylle-salons, wirth-1889]. The "BnF scans" drawer section was removed again at Matthew's request. Their library pages under public/library/ and tools/decks would need pulling too.

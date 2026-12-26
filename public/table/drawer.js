@@ -31,15 +31,12 @@ const SHELVES = true;
 const LENORMAND = new Set(['lenormand-daveluy', 'game-of-hope-1799', 'grand-lenormand', 'lenormand-reutlingen', 'lenormand-dondorf']);
 const FORTUNE = new Set(['pairraud', 'french-bonne-aventure', 'sibylle-salons', 'etteilla', 'ladies-oracle', 'petit-sorcier', 'livre-du-destin', 'petit-oracle', 'petit-etteilla', 'jeu-de-la-main', 'oracle-des-dames', 'falconnier-1896']);
 const MMTC = new Set(['jtow-pocket', 'jtow-2e']);
-// Decks scanned from the Bibliothèque nationale de France, shelved together while their commercial-use terms are undecided.
-const BNF = new Set(['egyptian-pantheon', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889']);
 // Every deck is in exactly one kind; these are the headings in the Cards list.
 const KINDS = [
-  ['Tarot', (i) => !BNF.has(i.id) && !ORACLE_IDS.has(i.id)],
-  ['Lenormand', (i) => !BNF.has(i.id) && LENORMAND.has(i.id)],
-  ['Fortune telling', (i) => !BNF.has(i.id) && FORTUNE.has(i.id)],
-  ['Oracle', (i) => !BNF.has(i.id) && ORACLE_IDS.has(i.id) && !LENORMAND.has(i.id) && !FORTUNE.has(i.id)],
-  ['BnF scans', (i) => BNF.has(i.id)],
+  ['Tarot', (i) => i.id === 'minchiate' || !ORACLE_IDS.has(i.id)],
+  ['Lenormand', (i) => LENORMAND.has(i.id)],
+  ['Fortune telling', (i) => FORTUNE.has(i.id)],
+  ['Oracle', (i) => ORACLE_IDS.has(i.id) && i.id !== 'minchiate' && !LENORMAND.has(i.id) && !FORTUNE.has(i.id)],
 ];
 // Years for decks whose name and subtitle do not give one.
 const YEARS = { 'rws-1909': 1909, 'wirth-1889': 1889, 'papus-1909': 1909, 'minchiate-baragioli': 1860, 'cellarius-harmonia': 1660, 'atalanta-fugiens': 1617, 'grand-lenormand': 1845, etteilla: 1850, minchiate: 1850, 'rackham-tales': 1910, 'splendor-solis': 1582 };
