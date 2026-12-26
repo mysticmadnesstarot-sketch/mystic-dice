@@ -10,7 +10,9 @@ def mask_of(P):
 # one half drawn, the other mirrored: clean bold line art, a little hatching
 def tf(P,s=1): return (np.asarray(P,float)*[s,1]-[0,-10])*1.12+[0,-95]
 def line(P,w,s,taper=(0,0),col=K,n=10): c.add(ribbon(tf(smooth(P,n),s),w,taper),col)
-HAND=[(0,-612),(12,-640),(36,-648),(56,-630),(68,-588),(80,-512),(98,-500),(112,-474),(122,-420),(132,-330),(148,-230),
+# each hand steps out in three rounded fingertips; the seams below start exactly in the two notches
+HAND=[(0,-612),(14,-640),(36,-648),(56,-632),(66,-600),(70,-552),(70,-552),(84,-562),(100,-546),(108,-515),(111,-452),(111,-452),
+      (126,-460),(141,-440),(147,-405),(151,-330),(158,-230),
       (178,-120),(210,-10),(228,90),(256,180),(318,258),(430,322),(640,440),(980,660),(760,1010),(470,720),(300,566),(196,488),(104,436),(48,420),(0,416)]
 ra=np.hypot(GX,GY+250)
 hands=np.zeros((N,N),bool)
@@ -34,9 +36,9 @@ for s in (1,-1):
     for th in (16,32,52):   # soft shadow just inside the edge
         c.add(contour(gaussian_filter((m&(d<th)).astype(float),1.5),.5,fill=True),K+'" fill-opacity=".09',True)
     c.add(ribbon(P,14),K)
-    # two finger seams running down from the tips
-    line([(56,-630),(52,-570),(55,-490),(60,-420)],8,s,(0,.4))
-    line([(80,-512),(84,-420),(96,-300),(114,-190),(134,-100)],9,s,(0,.45))
+    # two finger seams, each running down from its notch
+    line([(70,-556),(68,-500),(72,-420),(80,-330),(92,-250)],10,s,(0,.45))
+    line([(111,-456),(111,-390),(117,-300),(128,-210),(144,-130)],10,s,(0,.45))
     # one thumb on each hand, closing back to the middle at its base
     line([(2,-286),(16,-322),(40,-326),(60,-300),(68,-236),(76,-140),(96,-30),(122,50),(140,120),(120,190),(70,244),(4,262)],13,s,(0,.08))
 c.add(ribbon(tf([(0,-618),(0,414)]),12),K)
