@@ -135,3 +135,10 @@ Matthew, at a computer (test mode, dev only; secrets go in the Cloudflare **Prev
 5. Decide prices, batches and premium decks; verify the business; approve terms.
 
 Still to do after that: wire access.js into DeckModel draws and the drawer (locked state says why and when it returns), decide jumper and redraw counting, remove the dev-only host check at release.
+
+## 2026-12-25 (Claude): replacing BnF scans (research only, no art changed)
+- 21 decks cite BnF, two more than the red list in docs/PRINT-RIGHTS.md: `egyptian-pantheon` and `etteilla-i-1789`.
+- Matthew wants replacements searched for Marseille, Wirth and the Lenormands first; BnF email only for leftovers.
+- Marseille lead: Yale (Cary) complete 78-card Grimaud c.1930, https://collections.library.yale.edu/catalog/10991686 . Different edition from Dodal. Not checked: item rights, French term for Marteau, Grimaud name. Some Beinecke pages say non-commercial; Yale's open access guide says any purpose.
+- Wirth 1889: no usable replacement found (the British Museum copy it holds is licensed non-commercial).
+- Lenormand: no cleared scan found. Dondorf and Daveluy appear at World of Playing Cards / museum sites with no reuse grant seen.
