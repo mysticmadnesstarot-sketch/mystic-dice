@@ -73,11 +73,25 @@ def clean(n,a):
         ay,ax=np.mgrid[0:a.shape[0],0:a.shape[1]]; w=np.clip((ax+ay-a.shape[0]+8)/16,0,1)[...,None]
         out=out*(1-w)+night*w
     return out
+def heavy_lids(art):
+    """the crows looked too intense: lower a lid over the upper half of each eye"""
+    out=art.astype(np.uint8).copy()
+    for (cx,cy),(ux,uy) in (((704,309),(-.62,-.78)),((310,701),(-.55,-.83))):
+        big=cv2.resize(out[cy-32:cy+32,cx-32:cx+32],(256,256),interpolation=cv2.INTER_CUBIC)
+        yy_,xx_=np.mgrid[0:256,0:256].astype(np.float32); dx_,dy_=xx_/4-32,yy_/4-32
+        h=dx_*ux+dy_*uy; r_=np.hypot(dx_,dy_)
+        big[(r_<21)&(h>0)]=(48,12,22)
+        for m,w in (((np.abs(h)<2.6)&(r_<23),1),((np.abs(r_-21)<1.7)&(h>0),1),((np.abs(h-8)<1.2)&(np.abs(dx_*-uy+dy_*ux)<13),1)):
+            big[m]=(240,216,208)
+        out[cy-32:cy+32,cx-32:cx+32]=cv2.resize(big,(64,64),interpolation=cv2.INTER_AREA)
+    return out.astype(np.float32)
+
 def make(n):
     rng=np.random.default_rng(sum(map(ord,n)))
     def noise(sx,sy):
         a=cv2.GaussianBlur(rng.normal(0,1,(S,S)).astype(np.float32),(0,0),sigmaX=sx,sigmaY=sy); return a/a.std()
     art=np.asarray(Image.open(PRINTS/f'{n}.webp').convert('RGB')).astype(np.float32)
+    if n=='crow': art=heavy_lids(art)
     art=clean(n,art)
     if n=='crow':
         g=art@np.array([.3,.59,.11],np.float32); g=np.clip((g-128)*1.25+124,16,250); art=np.dstack([g,g,g]).astype(np.float32)
@@ -115,7 +129,7 @@ def make(n):
     if n=='circle': cut_pic(np.where(r<330,0,1+q(np.pi/8,8)))
     if n=='crow': cut_pic(np.where(r<350,0,1+q(np.pi/4,4)))
     if n=='deep': cut_pic(((yy+46*np.sin(xx/120))//300).astype(int))
-    if n=='palm': cut_pic(np.where(np.abs(dx)+np.abs(dy)<I*.5,0,1+q(0,4)))
+    if n=='palm': cut_pic(np.where(r<I*.44,0,1+q(0,4)))
     if n=='sky': cut_pic(np.where(r<230,0,np.where(r<I*.47,1+q(0,6),10+q(0,4))))
     if n=='sunmoon':
         sun=np.hypot(xx-(o+I*.27),yy-(o+I*.27))<I*.23; moon=np.hypot(xx-(o+I*.73),yy-(o+I*.73))<I*.23
