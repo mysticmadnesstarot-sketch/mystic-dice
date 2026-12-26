@@ -179,3 +179,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26 (dev only; Koson's Creatures IS live, so this waits for a push): faces cropped to the printed area and edge to edge (`tools/decks/make_koson_faces.py`, rerun after `build_art_oracle.py`), new carp back (`make_koson_back.py`). Most source scans are only 280px wide: get larger scans before any print sale.
 
 - 2026-12-26 (dev only; Mucha's Muses IS live): new back (`tools/decks/make_mucha_back.py`). Faces unchanged: Matthew is choosing how to make the cropping consistent (A: one shared frame, nothing cut, recommended; B: edge to edge).
+
+- 2026-12-26 (dev only; Thought-Forms IS live): shapes lifted off the plates onto a colour per suit at one visual size; painted grounds run edge to edge (`tools/decks/make_thought_faces.py`, rerun after `build_art_oracle.py`). Back unchanged.
