@@ -409,6 +409,7 @@ export class TableDrawerController {
         grid.append(daily, spot);
         rowHome = document.createElement('div');
         rowHome.className = 'drawer-today-recent';
+        rowHome.style.setProperty('--fav-cols', Math.max(5, ...rows.map(r => r.length)));
         pageEl.append(grid, rowHome);
       }
       if (rows.label) rowHome.appendChild(makeLabel(rows.label));
