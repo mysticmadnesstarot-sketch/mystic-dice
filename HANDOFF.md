@@ -181,3 +181,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26 (dev only; Mucha's Muses IS live): new back (`tools/decks/make_mucha_back.py`). Faces unchanged: Matthew is choosing how to make the cropping consistent (A: one shared frame, nothing cut, recommended; B: edge to edge).
 
 - 2026-12-26 (dev only; Thought-Forms IS live): shapes lifted off the plates onto a colour per suit at one visual size; painted grounds run edge to edge (`tools/decks/make_thought_faces.py`, rerun after `build_art_oracle.py`). Back unchanged.
+- 2026-12-26: Dulac's Tales faces now share one frame (the engraved Rubaiyat border): tools/decks/make_dulac_faces.py, rerun after build_art_oracle. Dev only.
