@@ -1,0 +1,300 @@
+{
+ "prefix": "sv",
+ "name": "Holy Nights Divination",
+ "subtitle": "Russian fortune telling in art · {n} cards",
+ "creator": "Various artists",
+ "description": "Candles, mirrors, wax and cards from the winter divination nights of Russia and its neighbours.",
+ "edgeColor": "#27465a",
+ "rights": "Public domain historical artwork.",
+ "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+ "credit": "Makovsky, Brullov, Venetsianov, Kiprensky, Vrubel and others, via Wikimedia Commons. Public domain.",
+ "about": {
+  "byline": "Paintings, prints and postcards · 1800s to 1920s",
+  "history": [
+   "Svyatki, the twelve nights from Christmas to Epiphany, were the great season for telling fortunes in Russia.",
+   "Young women poured wax, sang over rings in a dish, set out mirrors and watched roosters, mostly to learn whom they would marry.",
+   "Painters and printmakers returned to these nights again and again. A few pictures here come from neighbouring lands. The readings are ours."
+  ]
+ },
+ "plates": {
+  "12": {
+   "file": "012_013_Konstantin_Makovsky_-_Christmastide_Divination.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    338
+   ]
+  },
+  "23": {
+   "file": "023_024_Svetlana_at_fortune-telling_by_K.Brullov__1836__Nizhniy_Novgorod_museum_.jpg",
+   "box": [
+    4,
+    4,
+    487,
+    596
+   ]
+  },
+  "24": {
+   "file": "024_025_Svetlana_by_A.Novoskoltsev__1889__Volsk_museum_.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    675
+   ]
+  },
+  "22": {
+   "file": "022_023_Siemiradzki_Noc-Andrzeja_1867.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    413
+   ]
+  },
+  "16": {
+   "file": "016_017_Mykola_Pymonenko-Vorozhinnia.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    715
+   ]
+  },
+  "2": {
+   "file": "002_003_ChickenDivination.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    409
+   ]
+  },
+  "40": {
+   "file": "040_041____________________.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    354
+   ]
+  },
+  "54": {
+   "file": "054_055____________-___________XIX.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    690
+   ]
+  },
+  "35": {
+   "file": "035_036__________________.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    341
+   ]
+  },
+  "1": {
+   "file": "001_002_Chicken_Divination.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    340
+   ]
+  },
+  "32": {
+   "file": "032_033___________________________.jpg",
+   "box": [
+    3,
+    3,
+    381,
+    597
+   ]
+  },
+  "33": {
+   "file": "033_034______________-_________.jpg",
+   "box": [
+    3,
+    3,
+    403,
+    637
+   ]
+  },
+  "34": {
+   "file": "034_035____________________1897.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    708
+   ]
+  },
+  "42": {
+   "file": "042_043_________________________11.jpg",
+   "box": [
+    4,
+    4,
+    471,
+    736
+   ]
+  },
+  "51": {
+   "file": "051_052___________________1900.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    310
+   ]
+  },
+  "6": {
+   "file": "006_007_Fortune-teller_with_a_candle_by_O.Kiprensky__1830__GRM_.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    640
+   ]
+  },
+  "7": {
+   "file": "007_008_Fortune-telling_by_anonim__19th_c.__GRM_.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    433
+   ]
+  },
+  "9": {
+   "file": "009_010_Fortunetelling_by_A.Venetsianov__1842__Russian_museum_.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    595
+   ]
+  },
+  "15": {
+   "file": "015_016_Michail_Alexandrowitsch_Wrubel_001.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    785
+   ]
+  },
+  "19": {
+   "file": "019_020_Pavel_Kusnetzov_Fortune-telling_1912.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    458
+   ]
+  },
+  "0": {
+   "file": "000_001_Cartomancy_by_Sergey_Miloradovich__1921_.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    325
+   ]
+  },
+  "14": {
+   "file": "014_015_La_coeur_de_la_marquise_by_L.Bakst_01.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    647
+   ]
+  },
+  "17": {
+   "file": "017_018_Noveishii_kartochnyi_orakul_1868.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    616
+   ]
+  },
+  "38": {
+   "file": "038_039______________________1891____01-26__6____._-_30__________27-52__7______-_29____..jpg",
+   "box": [
+    4,
+    4,
+    496,
+    665
+   ]
+  },
+  "5": {
+   "file": "005_006_Fortune_telling_by_V._Golike.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    628
+   ]
+  },
+  "21": {
+   "file": "021_022_Self-portrait_with_fortune-teller_by_V.Shebuev__1805__Russian_museum_.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    640
+   ]
+  },
+  "26": {
+   "file": "026_027_Taras_Shevchenko_painting_0032.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    668
+   ]
+  },
+  "28": {
+   "file": "028_029___________.__.___________.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    778
+   ]
+  },
+  "27": {
+   "file": "027_028_Women_s_Customs_Among_the_Tajiks-_Fortune-Telling_WDL2516.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    347
+   ]
+  },
+  "39": {
+   "file": "039_040________________.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    757
+   ]
+  },
+  "49": {
+   "file": "049_050_________________-_______-__-________1885.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    317
+   ]
+  }
+ }
+}

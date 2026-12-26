@@ -1,0 +1,782 @@
+{
+ "schemaVersion": 1,
+ "id": "svyatki-oracle",
+ "name": "Holy Nights Divination",
+ "creator": "Various artists",
+ "description": "Candles, mirrors, wax and cards from the winter divination nights of Russia and its neighbours.",
+ "edgeColor": "#27465a",
+ "credit": "Makovsky, Brullov, Venetsianov, Kiprensky, Vrubel and others, via Wikimedia Commons. Public domain.",
+ "about": {
+  "byline": "Paintings, prints and postcards · 1800s to 1920s",
+  "history": [
+   "Svyatki, the twelve nights from Christmas to Epiphany, were the great season for telling fortunes in Russia.",
+   "Young women poured wax, sang over rings in a dish, set out mirrors and watched roosters, mostly to learn whom they would marry.",
+   "Painters and printmakers returned to these nights again and again. A few pictures here come from neighbouring lands. The readings are ours."
+  ]
+ },
+ "subtitle": "Russian fortune telling in art · 31 cards",
+ "cardCount": 31,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "sv-01",
+   "name": "The Yuletide Gathering",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/sv-01.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Konstantin Makovsky shows a village at svyatki, the nights from Christmas to Epiphany when fortunes were told.",
+    "keywordsUp": [
+     "ritual",
+     "company"
+    ],
+    "keywordsRev": [
+     "rumour"
+    ],
+    "upright": "Gather your people and ask.",
+    "reversed": "Too many voices round one question."
+   },
+   "sideways": true
+  },
+  {
+   "id": "sv-02",
+   "name": "The Mirror",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/sv-02.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Karl Brullov painted Svetlana, heroine of Zhukovsky's ballad, seeking her future husband in a mirror by candlelight.",
+    "keywordsUp": [
+     "self knowledge",
+     "a glimpse"
+    ],
+    "keywordsRev": [
+     "illusion"
+    ],
+    "upright": "Look steadily. An answer is forming.",
+    "reversed": "You see what you fear."
+   }
+  },
+  {
+   "id": "sv-03",
+   "name": "The Candle Vigil",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/sv-03.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Mirror divination was done alone, at night, with candles, and was thought the most daring kind.",
+    "keywordsUp": [
+     "patience",
+     "focus"
+    ],
+    "keywordsRev": [
+     "sleepless worry"
+    ],
+    "upright": "Sit with the question.",
+    "reversed": "Staring harder will not help."
+   }
+  },
+  {
+   "id": "sv-04",
+   "name": "The Night of Saint Andrew",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/sv-04.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Siemiradzki painted the eve of Saint Andrew, a great night for love divination in Poland and Ukraine.",
+    "keywordsUp": [
+     "a secret asked",
+     "fate"
+    ],
+    "keywordsRev": [
+     "meddling with it"
+    ],
+    "upright": "Ask what your heart wants to know.",
+    "reversed": "Some things should not be forced early."
+   },
+   "sideways": true
+  },
+  {
+   "id": "sv-05",
+   "name": "The Wax in the Water",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/sv-05.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Melted wax or tin is poured into water and the shape it takes is read.",
+    "keywordsUp": [
+     "shapes",
+     "interpretation"
+    ],
+    "keywordsRev": [
+     "reading too much"
+    ],
+    "upright": "Let the shape suggest itself.",
+    "reversed": "A blob is sometimes a blob."
+   }
+  },
+  {
+   "id": "sv-06",
+   "name": "The Household Rite",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/sv-06.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A popular print shows the dish songs: rings go into a bowl and are drawn out as verses are sung.",
+    "keywordsUp": [
+     "custom",
+     "shared song"
+    ],
+    "keywordsRev": [
+     "habit"
+    ],
+    "upright": "Let chance choose among friends.",
+    "reversed": "Going through the motions."
+   },
+   "sideways": true
+  },
+  {
+   "id": "sv-07",
+   "name": "The Ring in the Dish",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/sv-07.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Each ring drawn from the covered dish took the fortune of the song being sung at that moment.",
+    "keywordsUp": [
+     "chance",
+     "a turn"
+    ],
+    "keywordsRev": [
+     "disappointment"
+    ],
+    "upright": "Your turn comes up.",
+    "reversed": "The song does not fit. Wait for the next."
+   },
+   "sideways": true
+  },
+  {
+   "id": "sv-08",
+   "name": "The Rooster's Choice",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/sv-08.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A hen or rooster is set among grain, water and a mirror, and what it picks foretells the husband.",
+    "keywordsUp": [
+     "an outside sign",
+     "humor"
+    ],
+    "keywordsRev": [
+     "leaving it to luck"
+    ],
+    "upright": "Watch what comes first.",
+    "reversed": "Do not let a chicken decide."
+   }
+  },
+  {
+   "id": "sv-09",
+   "name": "The Bird at the Table",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/sv-09.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A household watches a bird peck on the floor of a decorated room.",
+    "keywordsUp": [
+     "omen",
+     "family"
+    ],
+    "keywordsRev": [
+     "superstition"
+    ],
+    "upright": "Read the sign with those you trust.",
+    "reversed": "The sign is being bent to suit a wish."
+   },
+   "sideways": true
+  },
+  {
+   "id": "sv-10",
+   "name": "The Parlor Omen",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/sv-10.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Townspeople took up the village custom of the bird as a holiday entertainment.",
+    "keywordsUp": [
+     "curiosity",
+     "theatre"
+    ],
+    "keywordsRev": [
+     "showing off"
+    ],
+    "upright": "Play with the question lightly.",
+    "reversed": "The show has replaced the asking."
+   },
+   "sideways": true
+  },
+  {
+   "id": "sv-11",
+   "name": "The Two Friends",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/sv-11.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A holiday card shows two girls, one afraid something dreadful will happen if they look.",
+    "keywordsUp": [
+     "courage together"
+    ],
+    "keywordsRev": [
+     "cold feet"
+    ],
+    "upright": "Bring a friend to the threshold.",
+    "reversed": "Fear is doing the reading."
+   }
+  },
+  {
+   "id": "sv-12",
+   "name": "The Stranger's Name",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/sv-12.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "At midnight a girl asked the first man passing for his name, to learn that of her future love.",
+    "keywordsUp": [
+     "first answer",
+     "luck"
+    ],
+    "keywordsRev": [
+     "mistaken identity"
+    ],
+    "upright": "The first answer counts.",
+    "reversed": "A joker may give a false name."
+   }
+  },
+  {
+   "id": "sv-13",
+   "name": "Listening in the Snow",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 13,
+   "shortLabel": "13",
+   "image": "cards/sv-13.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Some went outdoors to listen: a dog's bark or a sleigh bell showed where a suitor would come from.",
+    "keywordsUp": [
+     "signals",
+     "attention"
+    ],
+    "keywordsRev": [
+     "hearing what you want"
+    ],
+    "upright": "Be quiet and listen.",
+    "reversed": "You are filling the silence yourself."
+   }
+  },
+  {
+   "id": "sv-14",
+   "name": "At the Window",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 14,
+   "shortLabel": "14",
+   "image": "cards/sv-14.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Listening under neighbours' windows and taking the first words as an answer was another custom.",
+    "keywordsUp": [
+     "overheard word",
+     "timing"
+    ],
+    "keywordsRev": [
+     "prying"
+    ],
+    "upright": "A chance word is meant for you.",
+    "reversed": "That was not yours to hear."
+   }
+  },
+  {
+   "id": "sv-15",
+   "name": "The Sleigh Ride",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Holy Nights",
+   "rank": 15,
+   "shortLabel": "15",
+   "image": "cards/sv-15.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Young people drive through the snow with their holiday things.",
+    "keywordsUp": [
+     "joy",
+     "visiting"
+    ],
+    "keywordsRev": [
+     "rushing"
+    ],
+    "upright": "Go out. The season is short.",
+    "reversed": "Slow down on the turn."
+   },
+   "sideways": true
+  },
+  {
+   "id": "sv-16",
+   "name": "The Candle Reader",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Cards",
+   "rank": 1,
+   "shortLabel": "16",
+   "image": "cards/sv-16.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Orest Kiprensky painted a woman with cards by candlelight in 1830.",
+    "keywordsUp": [
+     "insight",
+     "presence"
+    ],
+    "keywordsRev": [
+     "mystery for its own sake"
+    ],
+    "upright": "Trust your practised eye.",
+    "reversed": "Be plain about what you do not know."
+   }
+  },
+  {
+   "id": "sv-17",
+   "name": "The Elder's Spread",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Cards",
+   "rank": 2,
+   "shortLabel": "17",
+   "image": "cards/sv-17.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A grandmother lays the cards while young women and children lean in.",
+    "keywordsUp": [
+     "wisdom passed on"
+    ],
+    "keywordsRev": [
+     "old assumptions"
+    ],
+    "upright": "Learn from the one who has read longer.",
+    "reversed": "Not every old reading fits now."
+   }
+  },
+  {
+   "id": "sv-18",
+   "name": "Two Over the Cards",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Cards",
+   "rank": 3,
+   "shortLabel": "18",
+   "image": "cards/sv-18.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Venetsianov painted this in 1842: two young women bent over a spread on a cushion.",
+    "keywordsUp": [
+     "confidence",
+     "friendship"
+    ],
+    "keywordsRev": [
+     "wishful reading"
+    ],
+    "upright": "Talk it through together.",
+    "reversed": "Agreeing is not the same as knowing."
+   }
+  },
+  {
+   "id": "sv-19",
+   "name": "The Seer in Color",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Cards",
+   "rank": 4,
+   "shortLabel": "19",
+   "image": "cards/sv-19.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Mikhail Vrubel painted his fortune teller among rich textiles, with cards spilled in her lap.",
+    "keywordsUp": [
+     "depth",
+     "pattern"
+    ],
+    "keywordsRev": [
+     "overwhelm"
+    ],
+    "upright": "See the whole tapestry.",
+    "reversed": "Too much pattern, no thread."
+   }
+  },
+  {
+   "id": "sv-20",
+   "name": "Alone with the Spread",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Cards",
+   "rank": 5,
+   "shortLabel": "20",
+   "image": "cards/sv-20.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Pavel Kuznetsov set a woman kneeling over her cards in a quiet blue room in 1912.",
+    "keywordsUp": [
+     "reflection",
+     "hope"
+    ],
+    "keywordsRev": [
+     "brooding"
+    ],
+    "upright": "Give yourself a quiet hour.",
+    "reversed": "Reshuffling until you like it."
+   }
+  },
+  {
+   "id": "sv-21",
+   "name": "The Room with the Icons",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Cards",
+   "rank": 6,
+   "shortLabel": "21",
+   "image": "cards/sv-21.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Cards are laid at a table near the icon corner, though the church frowned on fortune telling.",
+    "keywordsUp": [
+     "faith",
+     "daily practice"
+    ],
+    "keywordsRev": [
+     "doubt"
+    ],
+    "upright": "Your practice and your faith can share a room.",
+    "reversed": "Guilt is muddying the reading."
+   },
+   "sideways": true
+  },
+  {
+   "id": "sv-22",
+   "name": "The Old Card Woman",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Cards",
+   "rank": 7,
+   "shortLabel": "22",
+   "image": "cards/sv-22.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A costume design by Leon Bakst shows a bundled old woman of the cards.",
+    "keywordsUp": [
+     "experience",
+     "bluntness"
+    ],
+    "keywordsRev": [
+     "a sales patter"
+    ],
+    "upright": "Hear the plain version.",
+    "reversed": "Someone is selling you a fate."
+   }
+  },
+  {
+   "id": "sv-23",
+   "name": "The Card Oracle",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Cards",
+   "rank": 8,
+   "shortLabel": "23",
+   "image": "cards/sv-23.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A printed wheel of 1868 gives rules for telling fortunes with playing cards.",
+    "keywordsUp": [
+     "a system",
+     "method"
+    ],
+    "keywordsRev": [
+     "rigid rules"
+    ],
+    "upright": "Learn the method, then listen.",
+    "reversed": "The chart cannot see your life."
+   }
+  },
+  {
+   "id": "sv-24",
+   "name": "The Family Table",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Cards",
+   "rank": 9,
+   "shortLabel": "24",
+   "image": "cards/sv-24.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A household gathers round the lamp over cards at Christmastide.",
+    "keywordsUp": [
+     "belonging",
+     "evening"
+    ],
+    "keywordsRev": [
+     "distraction"
+    ],
+    "upright": "Make an evening of it.",
+    "reversed": "The question got lost in the noise."
+   }
+  },
+  {
+   "id": "sv-25",
+   "name": "At the Fountain",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Meetings",
+   "rank": 1,
+   "shortLabel": "25",
+   "image": "cards/sv-25.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A travelling reader takes a young woman's hand beside a fountain.",
+    "keywordsUp": [
+     "a chance meeting"
+    ],
+    "keywordsRev": [
+     "flattery"
+    ],
+    "upright": "A passing word can help.",
+    "reversed": "Sweet promises for a coin."
+   }
+  },
+  {
+   "id": "sv-26",
+   "name": "The Palm",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Meetings",
+   "rank": 2,
+   "shortLabel": "26",
+   "image": "cards/sv-26.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Vasily Shebuev painted himself in 1805 having his palm read.",
+    "keywordsUp": [
+     "self study",
+     "charm"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Look at your own lines.",
+    "reversed": "You only asked to hear praise."
+   }
+  },
+  {
+   "id": "sv-27",
+   "name": "The Reading at the Door",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Meetings",
+   "rank": 3,
+   "shortLabel": "27",
+   "image": "cards/sv-27.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A fortune teller stops at a flowering doorway, dog at her side.",
+    "keywordsUp": [
+     "welcome",
+     "a message"
+    ],
+    "keywordsRev": [
+     "gullibility"
+    ],
+    "upright": "Let the message in.",
+    "reversed": "Check your pockets and your hopes."
+   }
+  },
+  {
+   "id": "sv-28",
+   "name": "The Wanderers",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Meetings",
+   "rank": 4,
+   "shortLabel": "28",
+   "image": "cards/sv-28.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Vasily Vereshchagin painted this pair on his journeys in Central Asia.",
+    "keywordsUp": [
+     "travel",
+     "counsel"
+    ],
+    "keywordsRev": [
+     "hard times"
+    ],
+    "upright": "Wisdom comes from the road.",
+    "reversed": "You are both cold. Find shelter first."
+   }
+  },
+  {
+   "id": "sv-29",
+   "name": "The Circle of Diviners",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Meetings",
+   "rank": 5,
+   "shortLabel": "29",
+   "image": "cards/sv-29.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "A nineteenth century photograph from Turkestan shows women gathered for divination with a frame drum.",
+    "keywordsUp": [
+     "community",
+     "rhythm"
+    ],
+    "keywordsRev": [
+     "closed circle"
+    ],
+    "upright": "Keep the circle.",
+    "reversed": "Let a new voice in."
+   },
+   "sideways": true
+  },
+  {
+   "id": "sv-30",
+   "name": "The Cunning Man",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Meetings",
+   "rank": 6,
+   "shortLabel": "30",
+   "image": "cards/sv-30.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Village healers and knowers were consulted for lost cows, fevers and hearts alike.",
+    "keywordsUp": [
+     "remedy",
+     "folk knowledge"
+    ],
+    "keywordsRev": [
+     "quackery"
+    ],
+    "upright": "Seek someone who knows the old ways.",
+    "reversed": "Get a second opinion."
+   }
+  },
+  {
+   "id": "sv-31",
+   "name": "The Night Watch",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Meetings",
+   "rank": 7,
+   "shortLabel": "31",
+   "image": "cards/sv-31.webp",
+   "rights": "Public domain historical artwork.",
+   "source": "https://commons.wikimedia.org/wiki/Category:Fortune-telling_in_art",
+   "meaning": {
+    "context": "Women keep watch in a lamplit cabin.",
+    "keywordsUp": [
+     "care",
+     "keeping vigil"
+    ],
+    "keywordsRev": [
+     "exhaustion"
+    ],
+    "upright": "Stay with the one who needs you.",
+    "reversed": "You need rest too."
+   },
+   "sideways": true
+  }
+ ]
+}

@@ -1,0 +1,731 @@
+{
+ "schemaVersion": 1,
+ "id": "hilma-af-klint",
+ "name": "Hilma af Klint Oracle",
+ "creator": "Hilma af Klint",
+ "description": "Spirals, spheres and trees from a painter who worked with spirit guides.",
+ "edgeColor": "#3a5a8c",
+ "credit": "Hilma af Klint (1862-1944), with work by Anna Cassel, via Wikimedia Commons.",
+ "about": {
+  "byline": "Stockholm · 1890s to 1920s",
+  "history": [
+   "Hilma af Klint was a trained Swedish painter who also belonged to The Five, women who met to hold séances and record messages.",
+   "From 1906 she made abstract paintings she understood as guided, years before abstraction was a movement. She asked that much of it stay unseen for twenty years after her death.",
+   "Her wider recognition came late, with a major New York exhibition in 2018. The readings here are ours."
+  ]
+ },
+ "subtitle": "Hilma af Klint and circle · 29 cards",
+ "cardCount": 29,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "hk-01",
+   "name": "The Rainbow Sphere",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/hk-01.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A sphere ringed in rainbow holds loops and a cube, from the circle of women painting around Hilma af Klint.",
+    "keywordsUp": [
+     "wholeness",
+     "bridge"
+    ],
+    "keywordsRev": [
+     "scattered light"
+    ],
+    "upright": "All the colours belong.",
+    "reversed": "One colour is drowning the others."
+   }
+  },
+  {
+   "id": "hk-02",
+   "name": "The Three Keys",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/hk-02.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A circle split in three with a key at each corner.",
+    "keywordsUp": [
+     "access",
+     "balance"
+    ],
+    "keywordsRev": [
+     "locked out"
+    ],
+    "upright": "You already hold a way in.",
+    "reversed": "Trying the wrong door."
+   }
+  },
+  {
+   "id": "hk-03",
+   "name": "Ring, Wheel and Heart",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/hk-03.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Three signs stack from a ring through a colour wheel to a heart.",
+    "keywordsUp": [
+     "alignment",
+     "descent"
+    ],
+    "keywordsRev": [
+     "out of order"
+    ],
+    "upright": "Let the idea come down into feeling.",
+    "reversed": "Head and heart are not speaking."
+   }
+  },
+  {
+   "id": "hk-04",
+   "name": "The Great Figure",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/hk-04.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "From the large figure paintings of 1907, part of the work she said was commissioned by spirit guides.",
+    "keywordsUp": [
+     "integration",
+     "scale"
+    ],
+    "keywordsRev": [
+     "overwhelm"
+    ],
+    "upright": "Think far bigger than usual.",
+    "reversed": "It is too much at once. Take one circle."
+   }
+  },
+  {
+   "id": "hk-05",
+   "name": "The Six Petals",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/hk-05.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Paired lobes of blue and rose turn around one centre, lettered in her private code.",
+    "keywordsUp": [
+     "union",
+     "exchange"
+    ],
+    "keywordsRev": [
+     "imbalance"
+    ],
+    "upright": "Give and receive in turn.",
+    "reversed": "One side is doing all the turning."
+   },
+   "sideways": true
+  },
+  {
+   "id": "hk-06",
+   "name": "The Kneeling Circle",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/hk-06.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Soft figures fold around a red heart.",
+    "keywordsUp": [
+     "healing",
+     "touch"
+    ],
+    "keywordsRev": [
+     "self neglect"
+    ],
+    "upright": "Care flows round, you included.",
+    "reversed": "You give until you fade."
+   }
+  },
+  {
+   "id": "hk-07",
+   "name": "The US Series, One",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/hk-07.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Two figures bow above a circle of red rings, one side dark and one light.",
+    "keywordsUp": [
+     "two halves",
+     "meeting"
+    ],
+    "keywordsRev": [
+     "division"
+    ],
+    "upright": "Meet your opposite with respect.",
+    "reversed": "Taking sides inside yourself."
+   }
+  },
+  {
+   "id": "hk-08",
+   "name": "The US Series, Five",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/hk-08.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A star shines over a cross, with smaller crosses at either hand.",
+    "keywordsUp": [
+     "offering",
+     "cross roads"
+    ],
+    "keywordsRev": [
+     "martyrdom"
+    ],
+    "upright": "Follow the light above the burden.",
+    "reversed": "Suffering is not proof of worth."
+   }
+  },
+  {
+   "id": "hk-09",
+   "name": "The US Series, Six",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/hk-09.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Triangles of orange and black frame a flowering cross.",
+    "keywordsUp": [
+     "fire",
+     "structure"
+    ],
+    "keywordsRev": [
+     "collision"
+    ],
+    "upright": "Build on the heat.",
+    "reversed": "Two forces pull without a centre."
+   }
+  },
+  {
+   "id": "hk-10",
+   "name": "The US Series, Seven",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Temple",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/hk-10.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Bands of colour fan beneath a dove and two discs.",
+    "keywordsUp": [
+     "spectrum",
+     "revelation"
+    ],
+    "keywordsRev": [
+     "glare"
+    ],
+    "upright": "Clarity arrives from above and below.",
+    "reversed": "Too bright to look at yet."
+   }
+  },
+  {
+   "id": "hk-11",
+   "name": "Tree of Knowledge, One",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Tree and the Atom",
+   "rank": 1,
+   "shortLabel": "11",
+   "image": "cards/hk-11.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "The Tree of Knowledge series of 1913 to 1915 links heaven and earth in one looping form.",
+    "keywordsUp": [
+     "origins",
+     "growth"
+    ],
+    "keywordsRev": [
+     "tangled roots"
+    ],
+    "upright": "Feed the roots and the crown.",
+    "reversed": "Knowing has outrun living."
+   }
+  },
+  {
+   "id": "hk-12",
+   "name": "Tree of Knowledge, Two",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Tree and the Atom",
+   "rank": 2,
+   "shortLabel": "12",
+   "image": "cards/hk-12.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "The same tree again, its channels drawn differently.",
+    "keywordsUp": [
+     "connection",
+     "circulation"
+    ],
+    "keywordsRev": [
+     "blockage"
+    ],
+    "upright": "Let it move through you.",
+    "reversed": "Something is stuck at the neck of the glass."
+   }
+  },
+  {
+   "id": "hk-13",
+   "name": "Evolution",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Tree and the Atom",
+   "rank": 3,
+   "shortLabel": "13",
+   "image": "cards/hk-13.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "From the Evolution series: a bloom of forms held between two curled creatures.",
+    "keywordsUp": [
+     "becoming",
+     "emergence"
+    ],
+    "keywordsRev": [
+     "stalled"
+    ],
+    "upright": "You are changing shape.",
+    "reversed": "Resisting your own next form."
+   },
+   "sideways": true
+  },
+  {
+   "id": "hk-14",
+   "name": "The Web and the Weights",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Tree and the Atom",
+   "rank": 4,
+   "shortLabel": "14",
+   "image": "cards/hk-14.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A fine net circle hangs over a ground split white and black.",
+    "keywordsUp": [
+     "precision",
+     "balance"
+    ],
+    "keywordsRev": [
+     "fragile"
+    ],
+    "upright": "Weigh it carefully.",
+    "reversed": "One thread bears too much."
+   }
+  },
+  {
+   "id": "hk-15",
+   "name": "The Seed Bud",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Tree and the Atom",
+   "rank": 5,
+   "shortLabel": "15",
+   "image": "cards/hk-15.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A yellow core rests inside pointed petals on brown paper, dated 1908.",
+    "keywordsUp": [
+     "potential",
+     "shelter"
+    ],
+    "keywordsRev": [
+     "closed up"
+    ],
+    "upright": "Protect what is forming.",
+    "reversed": "Time to open."
+   },
+   "sideways": true
+  },
+  {
+   "id": "hk-16",
+   "name": "The Iris Chart",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Tree and the Atom",
+   "rank": 6,
+   "shortLabel": "16",
+   "image": "cards/hk-16.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A radiating chart maps the iris of the right eye.",
+    "keywordsUp": [
+     "observation",
+     "diagnosis"
+    ],
+    "keywordsRev": [
+     "over analysis"
+    ],
+    "upright": "Look closely at the whole of you.",
+    "reversed": "Every speck is not a symptom."
+   }
+  },
+  {
+   "id": "hk-17",
+   "name": "The Atom",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "The Tree and the Atom",
+   "rank": 7,
+   "shortLabel": "17",
+   "image": "cards/hk-17.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Her Atom series of 1917 pictured the unseen at the time physics was opening it.",
+    "keywordsUp": [
+     "small and vast",
+     "insight"
+    ],
+    "keywordsRev": [
+     "abstraction"
+    ],
+    "upright": "The small thing contains the large.",
+    "reversed": "Lost in theory."
+   }
+  },
+  {
+   "id": "hk-18",
+   "name": "Forward",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 1,
+   "shortLabel": "18",
+   "image": "cards/hk-18.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A single orange square with the Swedish word framåt, forward.",
+    "keywordsUp": [
+     "momentum",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "pushing blind"
+    ],
+    "upright": "Go on.",
+    "reversed": "Check the direction first."
+   }
+  },
+  {
+   "id": "hk-19",
+   "name": "The Dark Rings",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 2,
+   "shortLabel": "19",
+   "image": "cards/hk-19.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Rings of brown close on a point of light, from the Parsifal series.",
+    "keywordsUp": [
+     "depth",
+     "stillness"
+    ],
+    "keywordsRev": [
+     "sinking"
+    ],
+    "upright": "Go inward to the small light.",
+    "reversed": "Circling the same drain."
+   }
+  },
+  {
+   "id": "hk-20",
+   "name": "The Yellow Square",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 3,
+   "shortLabel": "20",
+   "image": "cards/hk-20.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A dot at the centre of a yellow field. She often used yellow and blue as paired principles.",
+    "keywordsUp": [
+     "brightness",
+     "focus"
+    ],
+    "keywordsRev": [
+     "one note"
+    ],
+    "upright": "Fix on the one thing.",
+    "reversed": "Cheer without room for anything else."
+   }
+  },
+  {
+   "id": "hk-21",
+   "name": "The Red Sun",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 4,
+   "shortLabel": "21",
+   "image": "cards/hk-21.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A red disc burns in a dark wash.",
+    "keywordsUp": [
+     "vitality",
+     "passion"
+    ],
+    "keywordsRev": [
+     "burnout"
+    ],
+    "upright": "Your fire is real.",
+    "reversed": "It is consuming the fuel."
+   },
+   "sideways": true
+  },
+  {
+   "id": "hk-22",
+   "name": "The Two Blooms",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 5,
+   "shortLabel": "22",
+   "image": "cards/hk-22.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Two watercolour blooms side by side, painted in 1922 when she let pigment spread on wet paper.",
+    "keywordsUp": [
+     "feeling",
+     "difference"
+    ],
+    "keywordsRev": [
+     "raw edges"
+    ],
+    "upright": "Let it bleed and find its own edge.",
+    "reversed": "Feelings are running into each other."
+   },
+   "sideways": true
+  },
+  {
+   "id": "hk-23",
+   "name": "The Buddha Standpoint",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 6,
+   "shortLabel": "23",
+   "image": "cards/hk-23.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A circle half black, half white, from her 1920 studies of the standpoints of world faiths.",
+    "keywordsUp": [
+     "middle way",
+     "clarity"
+    ],
+    "keywordsRev": [
+     "extremes"
+    ],
+    "upright": "Stand where both can be seen.",
+    "reversed": "Only one half is being admitted."
+   }
+  },
+  {
+   "id": "hk-24",
+   "name": "The Present Standpoint",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 7,
+   "shortLabel": "24",
+   "image": "cards/hk-24.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A light and dark disc like a turning moon, named for the standpoint of the mahatmas.",
+    "keywordsUp": [
+     "phases",
+     "seeing now"
+    ],
+    "keywordsRev": [
+     "shadow"
+    ],
+    "upright": "Name where you stand today.",
+    "reversed": "The shadow is part of the shape."
+   }
+  },
+  {
+   "id": "hk-25",
+   "name": "The Colour Wheel",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 8,
+   "shortLabel": "25",
+   "image": "cards/hk-25.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A wheel of colours rises over a horizon of pale and ochre.",
+    "keywordsUp": [
+     "choice",
+     "spectrum"
+    ],
+    "keywordsRev": [
+     "indecision"
+    ],
+    "upright": "Every hue is open to you.",
+    "reversed": "Spinning without landing."
+   }
+  },
+  {
+   "id": "hk-26",
+   "name": "The Oats",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 9,
+   "shortLabel": "26",
+   "image": "cards/hk-26.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "From her studies of cereals: a plant drawn with its own diagram.",
+    "keywordsUp": [
+     "nourishment",
+     "study"
+    ],
+    "keywordsRev": [
+     "neglect of body"
+    ],
+    "upright": "Attend to what feeds you.",
+    "reversed": "Running on nothing."
+   }
+  },
+  {
+   "id": "hk-27",
+   "name": "Three Signs in a Line",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Squares and Suns",
+   "rank": 10,
+   "shortLabel": "27",
+   "image": "cards/hk-27.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "A circle, a dark ellipse and a diamond strung on one line.",
+    "keywordsUp": [
+     "sequence",
+     "grounding"
+    ],
+    "keywordsRev": [
+     "disconnect"
+    ],
+    "upright": "Take the steps in order.",
+    "reversed": "A link is missing."
+   }
+  },
+  {
+   "id": "hk-28",
+   "name": "The Poppy",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "The Field Notes",
+   "rank": 1,
+   "shortLabel": "28",
+   "image": "cards/hk-28.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Before the abstractions she trained at the Royal Academy in Stockholm and drew plants with great care.",
+    "keywordsUp": [
+     "beauty",
+     "rest"
+    ],
+    "keywordsRev": [
+     "fading"
+    ],
+    "upright": "Look at one living thing properly.",
+    "reversed": "The petals are falling. Notice now."
+   }
+  },
+  {
+   "id": "hk-29",
+   "name": "Alpha and Omega",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "The Field Notes",
+   "rank": 2,
+   "shortLabel": "29",
+   "image": "cards/hk-29.webp",
+   "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+   "meaning": {
+    "context": "Letters ring a knot of light and dark, painted by her companion Anna Cassel.",
+    "keywordsUp": [
+     "beginning and end"
+    ],
+    "keywordsRev": [
+     "loop"
+    ],
+    "upright": "One thing closes as another opens.",
+    "reversed": "Going round without finishing."
+   }
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "prefix": "hk",
+ "name": "Hilma af Klint Oracle",
+ "subtitle": "Hilma af Klint and circle · {n} cards",
+ "creator": "Hilma af Klint",
+ "description": "Spirals, spheres and trees from a painter who worked with spirit guides.",
+ "edgeColor": "#3a5a8c",
+ "rights": "Public domain by age (af Klint died 1944; Anna Cassel 1937).",
+ "source": "https://commons.wikimedia.org/wiki/Category:Hilma_af_Klint",
+ "credit": "Hilma af Klint (1862-1944), with work by Anna Cassel, via Wikimedia Commons.",
+ "about": {
+  "byline": "Stockholm · 1890s to 1920s",
+  "history": [
+   "Hilma af Klint was a trained Swedish painter who also belonged to The Five, women who met to hold séances and record messages.",
+   "From 1906 she made abstract paintings she understood as guided, years before abstraction was a movement. She asked that much of it stay unseen for twenty years after her death.",
+   "Her wider recognition came late, with a major New York exhibition in 2018. The readings here are ours."
+  ]
+ },
+ "plates": {
+  "4": {
+   "file": "004_005_Clara_rettich_7_sceau_de_l_apocalypse_2.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    505
+   ]
+  },
+  "1": {
+   "file": "001_002_Anna_cassel_sans_titre_serie_2_n_39_6.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    712
+   ]
+  },
+  "2": {
+   "file": "002_003_Anna_cassel_sans_titre_serie_2_n_54_9.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    741
+   ]
+  },
+  "7": {
+   "file": "007_008_Hilma_af_Klint_-_1907_-_The_Large_Figure_Paintings_-_nr_5_-_The_Key_to_All_Works.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    620
+   ]
+  },
+  "27": {
+   "file": "027_028_Hilma_af_Klint_-_no_date_-_Untitled.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    378
+   ]
+  },
+  "37": {
+   "file": "037_038_Les_Grandes_Peintures_figuratives__n__4.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    658
+   ]
+  },
+  "48": {
+   "file": "048_049_The_US_Series__Group_VIII__No._1_by_Hilma_af_Klint.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    687
+   ]
+  },
+  "49": {
+   "file": "049_050_The_US_Series__Group_VIII__No._5_by_Hilma_af_Klint.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    689
+   ]
+  },
+  "50": {
+   "file": "050_051_The_US_Series__Group_VIII__No._6_by_Hilma_af_Klint.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    670
+   ]
+  },
+  "51": {
+   "file": "051_052_The_US_Series__Group_VIII__No._7_by_Hilma_af_Klint.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    668
+   ]
+  },
+  "52": {
+   "file": "052_053_Tree_of_Knowledge_No._1__Hilma_af_Klint__1913-1915__Glenstone_2023.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    744
+   ]
+  },
+  "53": {
+   "file": "053_054_Tree_of_Knowledge_No._2__Hilma_af_Klint__1913-1915__Glenstone_2023.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    756
+   ]
+  },
+  "22": {
+   "file": "022_023_Hilma_af_Klint_-_Group_VI__Evolution_No._13__13949_.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    381
+   ]
+  },
+  "24": {
+   "file": "024_025_Hilma_af_Klint_-_no_date_-_Untitled_03.jpg",
+   "box": [
+    3,
+    3,
+    377,
+    497
+   ]
+  },
+  "34": {
+   "file": "034_035_Hilma_af_Klint__The_Five._No_title__1908_.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    417
+   ]
+  },
+  "47": {
+   "file": "047_048_Tableau_de_diagnostique_de_l_iris_oeil_droit_9224.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    518
+   ]
+  },
+  "11": {
+   "file": "011_012_Hilma_af_Klint_-_1917_-_Atom_Series_-_No_8.jpg",
+   "box": [
+    3,
+    3,
+    373,
+    397
+   ]
+  },
+  "8": {
+   "file": "008_009_Hilma_af_Klint_-_1916_-_Forwards__Parcifal_Series__Group_2__Section_4-_The_Convo.jpg",
+   "box": [
+    3,
+    3,
+    401,
+    397
+   ]
+  },
+  "9": {
+   "file": "009_010_Hilma_af_Klint_-_1916_-_No_1_From_The_Parsifal_Series.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    496
+   ]
+  },
+  "10": {
+   "file": "010_011_Hilma_af_Klint_-_1916_-_No_62_-_group_X_-_Series_Parsifal.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    533
+   ]
+  },
+  "17": {
+   "file": "017_018_Hilma_af_Klint_-_1922_-_Birch.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    346
+   ]
+  },
+  "18": {
+   "file": "018_019_Hilma_af_Klint_-_1922_-_Wheat_and_Wormwood.jpg",
+   "box": [
+    3,
+    3,
+    497,
+    346
+   ]
+  },
+  "12": {
+   "file": "012_013_Hilma_af_Klint_-_1920_-_Buddha_s_Standpoint_in_the_Earthly_Life_-_No_3a.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    649
+   ]
+  },
+  "16": {
+   "file": "016_017_Hilma_af_Klint_-_1920_-_The_Mahatmas_Present_Standing_Point__Series_II__No_2a.jpg",
+   "box": [
+    2,
+    2,
+    296,
+    398
+   ]
+  },
+  "15": {
+   "file": "015_016_Hilma_af_Klint_-_1920_-_Series_VII__No_7d.jpg",
+   "box": [
+    3,
+    3,
+    367,
+    477
+   ]
+  },
+  "13": {
+   "file": "013_014_Hilma_af_Klint_-_1920_-_Oats__A_Work_on_Cereals.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    612
+   ]
+  },
+  "14": {
+   "file": "014_015_Hilma_af_Klint_-_1920_-_Series_No_VII__No_3f.jpg",
+   "box": [
+    2,
+    2,
+    298,
+    400
+   ]
+  },
+  "6": {
+   "file": "006_007_Hilma_af_Klint_-_1890s_-_Untitled.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    799
+   ]
+  },
+  "41": {
+   "file": "041_042_Sans_titre_I_anna_cassel_4.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    686
+   ]
+  }
+ }
+}

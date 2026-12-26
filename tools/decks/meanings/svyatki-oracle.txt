@@ -1,0 +1,35 @@
+# plate | name | upright words | reversed words | context | upright | reversed. Names are ours.
+= Holy Nights
+12|The Yuletide Gathering|ritual;company|rumour|Konstantin Makovsky shows a village at svyatki, the nights from Christmas to Epiphany when fortunes were told.|Gather your people and ask.|Too many voices round one question.
+23|The Mirror|self knowledge;a glimpse|illusion|Karl Brullov painted Svetlana, heroine of Zhukovsky's ballad, seeking her future husband in a mirror by candlelight.|Look steadily. An answer is forming.|You see what you fear.
+24|The Candle Vigil|patience;focus|sleepless worry|Mirror divination was done alone, at night, with candles, and was thought the most daring kind.|Sit with the question.|Staring harder will not help.
+22|The Night of Saint Andrew|a secret asked;fate|meddling with it|Siemiradzki painted the eve of Saint Andrew, a great night for love divination in Poland and Ukraine.|Ask what your heart wants to know.|Some things should not be forced early.
+16|The Wax in the Water|shapes;interpretation|reading too much|Melted wax or tin is poured into water and the shape it takes is read.|Let the shape suggest itself.|A blob is sometimes a blob.
+2|The Household Rite|custom;shared song|habit|A popular print shows the dish songs: rings go into a bowl and are drawn out as verses are sung.|Let chance choose among friends.|Going through the motions.
+40|The Ring in the Dish|chance;a turn|disappointment|Each ring drawn from the covered dish took the fortune of the song being sung at that moment.|Your turn comes up.|The song does not fit. Wait for the next.
+54|The Rooster's Choice|an outside sign;humor|leaving it to luck|A hen or rooster is set among grain, water and a mirror, and what it picks foretells the husband.|Watch what comes first.|Do not let a chicken decide.
+35|The Bird at the Table|omen;family|superstition|A household watches a bird peck on the floor of a decorated room.|Read the sign with those you trust.|The sign is being bent to suit a wish.
+1|The Parlor Omen|curiosity;theatre|showing off|Townspeople took up the village custom of the bird as a holiday entertainment.|Play with the question lightly.|The show has replaced the asking.
+32|The Two Friends|courage together|cold feet|A holiday card shows two girls, one afraid something dreadful will happen if they look.|Bring a friend to the threshold.|Fear is doing the reading.
+33|The Stranger's Name|first answer;luck|mistaken identity|At midnight a girl asked the first man passing for his name, to learn that of her future love.|The first answer counts.|A joker may give a false name.
+34|Listening in the Snow|signals;attention|hearing what you want|Some went outdoors to listen: a dog's bark or a sleigh bell showed where a suitor would come from.|Be quiet and listen.|You are filling the silence yourself.
+42|At the Window|overheard word;timing|prying|Listening under neighbours' windows and taking the first words as an answer was another custom.|A chance word is meant for you.|That was not yours to hear.
+51|The Sleigh Ride|joy;visiting|rushing|Young people drive through the snow with their holiday things.|Go out. The season is short.|Slow down on the turn.
+= The Cards
+6|The Candle Reader|insight;presence|mystery for its own sake|Orest Kiprensky painted a woman with cards by candlelight in 1830.|Trust your practised eye.|Be plain about what you do not know.
+7|The Elder's Spread|wisdom passed on|old assumptions|A grandmother lays the cards while young women and children lean in.|Learn from the one who has read longer.|Not every old reading fits now.
+9|Two Over the Cards|confidence;friendship|wishful reading|Venetsianov painted this in 1842: two young women bent over a spread on a cushion.|Talk it through together.|Agreeing is not the same as knowing.
+15|The Seer in Color|depth;pattern|overwhelm|Mikhail Vrubel painted his fortune teller among rich textiles, with cards spilled in her lap.|See the whole tapestry.|Too much pattern, no thread.
+19|Alone with the Spread|reflection;hope|brooding|Pavel Kuznetsov set a woman kneeling over her cards in a quiet blue room in 1912.|Give yourself a quiet hour.|Reshuffling until you like it.
+0|The Room with the Icons|faith;daily practice|doubt|Cards are laid at a table near the icon corner, though the church frowned on fortune telling.|Your practice and your faith can share a room.|Guilt is muddying the reading.
+14|The Old Card Woman|experience;bluntness|a sales patter|A costume design by Leon Bakst shows a bundled old woman of the cards.|Hear the plain version.|Someone is selling you a fate.
+17|The Card Oracle|a system;method|rigid rules|A printed wheel of 1868 gives rules for telling fortunes with playing cards.|Learn the method, then listen.|The chart cannot see your life.
+38|The Family Table|belonging;evening|distraction|A household gathers round the lamp over cards at Christmastide.|Make an evening of it.|The question got lost in the noise.
+= Meetings
+5|At the Fountain|a chance meeting|flattery|A travelling reader takes a young woman's hand beside a fountain.|A passing word can help.|Sweet promises for a coin.
+21|The Palm|self study;charm|vanity|Vasily Shebuev painted himself in 1805 having his palm read.|Look at your own lines.|You only asked to hear praise.
+26|The Reading at the Door|welcome;a message|gullibility|A fortune teller stops at a flowering doorway, dog at her side.|Let the message in.|Check your pockets and your hopes.
+28|The Wanderers|travel;counsel|hard times|Vasily Vereshchagin painted this pair on his journeys in Central Asia.|Wisdom comes from the road.|You are both cold. Find shelter first.
+27|The Circle of Diviners|community;rhythm|closed circle|A nineteenth century photograph from Turkestan shows women gathered for divination with a frame drum.|Keep the circle.|Let a new voice in.
+39|The Cunning Man|remedy;folk knowledge|quackery|Village healers and knowers were consulted for lost cows, fevers and hearts alike.|Seek someone who knows the old ways.|Get a second opinion.
+49|The Night Watch|care;keeping vigil|exhaustion|Women keep watch in a lamplit cabin.|Stay with the one who needs you.|You need rest too.

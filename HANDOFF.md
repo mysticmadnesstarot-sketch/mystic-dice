@@ -167,3 +167,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26 (Claude): added posada-street (46) and simeon-solomon (40) on dev. Card text needs Matthew's review before live.
 
 - 2026-12-26 (Claude): added harry-clarke (40) on dev. Titles of Poe plates follow file names; verify.
+- 2026-12-26 (Claude): added svyatki-oracle (31) on dev. Card text needs Matthew's review before live.
+- 2026-12-26 (Claude): added hilma-af-klint (29) on dev. Card text needs Matthew's review before live.
