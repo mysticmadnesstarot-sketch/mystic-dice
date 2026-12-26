@@ -278,7 +278,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/celestial-tiles/pile4.webp": "/table/previews/celestial-tiles/pile4.42325f2122c6afd0.webp",
   "/cards/decks/cellarius-harmonia/back-v1.webp": "/table/previews/cellarius-harmonia/back-v1.385f89fa02e49131.webp",
   "/cards/decks/cloisters-1475/back-v3.webp": "/table/previews/cloisters-1475/back-v3.6cd0aacd2f94e8e0.webp",
-  "/cards/decks/dance-of-death/back-v2.webp": "/table/previews/dance-of-death/back-v2.bd3854caf6de6550.webp",
+  "/cards/decks/dance-of-death/back-v3.webp": "/table/previews/dance-of-death/back-v3.4fa058e7a8651b0e.webp",
   "/cards/decks/dore-bible/back-v1.webp": "/table/previews/dore-bible/back-v1.76dd1730aedd6b84.webp",
   "/cards/decks/dore-comedy/back-v1.webp": "/table/previews/dore-comedy/back-v1.d94763e2d39b15ad.webp",
   "/cards/decks/dulac-tales/back-v1.webp": "/table/previews/dulac-tales/back-v1.b1713819c2359979.webp",

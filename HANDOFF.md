@@ -225,3 +225,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: Sascha Schneider back-v5: the winged layout (back-v4.svg) with his painted wing from Am Stillen Ocean in place of the drawn feathers. On test-preview, awaiting push.
 
 - 2026-12-26: Matthew dropped the winged backs for Sascha Schneider and picked the frieze rings: back-v6 (tools/decks/make_schneider_back.py, from the gilt frieze on A Vision). On test-preview, awaiting push.
+
+- 2026-12-26: Dance of Death back-v3 replaces the drawn hourglass and skulls with Holbein's own, from the Coat of Arms of Death. On test-preview, awaiting push.

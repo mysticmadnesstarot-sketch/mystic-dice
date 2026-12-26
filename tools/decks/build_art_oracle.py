@@ -356,7 +356,7 @@ DECKS = {
         byline='Dictionnaire infernal · Paris, 1863',
         history=['Jacques Collin de Plancy first published his Infernal Dictionary in 1818 as a young skeptic amused by superstition. Over the years he became a devout Catholic, and the famous edition of 1863 speaks of demons as real. Its pictures, most of them by Louis Le Breton, kept the sense of humor.', 'Many of these “demons” began as something else. Baal, Astarte and Milcom were gods with temples and families who loved them, until rival faiths turned their names into monsters. Others come from magicians’ handbooks, and a few are household sprites. The cards tell you which is which. We left out living Hindu and Buddhist figures the book had filed under demons, because they don’t belong there.', 'When used for divination, each one stands for a very human tendency: the grudge, the bluster, the hoarding, the 3 a.m. thinking. The readings are ours, written for this deck. Upright, the figure lends you its better talent. Reversed, it is getting the upper hand. Greet it by name, laugh if you can, and choose what to do next.']),
     'dance-of-death': dict(
-        back={'image': 'back-v2.webp', 'rights': 'Original MMTC design, not an archival back'},  # tools/decks/make_dance_back.py
+        back={'image': 'back-v3.webp', 'rights': "MMTC composition from Holbein's Coat of Arms of Death (public domain, card dd-30); rays and rule drawn by MMTC"},  # tools/decks/make_dance_back.py
         name='The Dance of Death',
         subtitle='Basel and Lyon · cut about 1524–1526, published 1538 · 30 cards',
         creator='Hans Holbein the Younger; blocks cut by Hans Lützelburger',
