@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=245';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=246';
 import { markTile, offerDeck } from './paid-preview.js?v=74';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=239';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=18';
@@ -50,9 +50,13 @@ const oursFirst = item => MMTC.has(item.id) ? 0 : yearOf(item);
 const byYear = list => [...list].sort((a, b) => oursFirst(a) - oursFirst(b));
 export const CATEGORIES = SHELVES ? [['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['cards', 'Cards']]
   : [['favorites', 'Favorites'], ['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
+const SKY_INSTRUMENTS = new Set(['orrery', 'astrolabe', 'volvelle']);
+const SKY_COMPANIONS = ['zodiac', 'celestial-tiles', 'urania-mirror', 'hevelius-sky', 'cellarius-harmonia', 'leiden-aratea', 'yoshitoshi-moon'];
+const SKY_ORDER_DESKTOP = { astrolabe: 0, orrery: 1, volvelle: 2 };
+const SKY_ORDER_MOBILE = { orrery: 0, astrolabe: 1, volvelle: 2 };
 // How much larger than shelf scale the two showcase pieces stand.
 const SHOWCASE = 1;
-export const categoryOf = item => item.id === 'orrery' ? 'sky' : item.kind !== 'deck' || item.pile ? 'other'
+export const categoryOf = item => SKY_INSTRUMENTS.has(item.id) ? 'sky' : item.kind !== 'deck' || item.pile ? 'other'
   : SHELVES ? 'cards' : ORACLE_IDS.has(item.id) ? 'oracle' : 'tarot';
 
 const widthMm = item => (item.kind === 'deck' ? 70 : item.kind === 'ritual' ? item.dimensionsMm.width : 160);
@@ -74,10 +78,18 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
     return rows;
   };
   const library = category => {
+    const order = category === 'sky' ? (desktop ? SKY_ORDER_DESKTOP : SKY_ORDER_MOBILE) : null;
     const list = items.filter(item => categoryOf(item) === category)
-      .sort((a, b) => shelfOrder(a) - shelfOrder(b) // Objects: dice boxes, then candles and coins, then tile piles, then altar mats
-        || (SHELVES && category !== 'other' ? oursFirst(a) - oursFirst(b) : 0));
-    return list.length ? [page(category, category === 'other' ? fit(list, 5, desktop ? 620 : 480) : fit(list))] : [];
+      .sort((a, b) => (order ? (order[a.id] ?? 9) - (order[b.id] ?? 9) : 0)
+        || shelfOrder(a) - shelfOrder(b) // Objects: dice boxes, then candles and coins, then tile piles, then altar mats
+        || (SHELVES && category !== 'other' && category !== 'sky' ? oursFirst(a) - oursFirst(b) : 0));
+    if (!list.length) return [];
+    const made = page(category, category === 'other' ? fit(list, 5, desktop ? 620 : 480) : fit(list));
+    if (category === 'sky') {
+      const companions = SKY_COMPANIONS.map(id => byId.get(id)).filter(Boolean);
+      if (companions.length) made.companions = fit(companions, desktop ? 7 : 5, desktop ? 620 : 440);
+    }
+    return [made];
   };
   const featured = byId.get(todayId) || null;
   // Favorites, most recently used first; ones not used lately keep the order they were starred in.
@@ -368,8 +380,8 @@ export class TableDrawerController {
         return label;
       };
       const makeTile = (item, grow = 1) => {
-        // The small pieces keep their own height; only the Astrology shelf has room for the orrery at full size.
-        const dm = item.kind === 'ritual' ? ritualSize(item.dimensionsMm, rows.category === 'sky' ? 400 : 165) : shelfSize(item.dimensionsMm);
+        // The small pieces keep their own height; only the Astrology brass instruments stand tall.
+        const dm = item.kind === 'ritual' ? ritualSize(item.dimensionsMm, rows.category === 'sky' && SKY_INSTRUMENTS.has(item.id) ? 400 : 165) : shelfSize(item.dimensionsMm);
         const w = Math.round(dm.width * pxPerMm * grow);
         const h = Math.round(dm.height * pxPerMm * grow);
         const tile = document.createElement('div');
@@ -447,6 +459,12 @@ export class TableDrawerController {
       };
       if (rows.category === 'cards') this._shelfFilters(pageEl, rows, addRow);
       else for (const row of rows) addRow(row, rowHome);
+      if (rows.companions?.length) {
+        const sub = makeLabel('Celestial tools');
+        sub.classList.add('drawer-sky-companions-label');
+        rowHome.appendChild(sub);
+        for (const row of rows.companions) addRow(row, rowHome);
+      }
       this.trackEl.appendChild(pageEl);
     }
     // One shelf edge for the whole drawer, at the height Today needs; it stays put while the sections slide.

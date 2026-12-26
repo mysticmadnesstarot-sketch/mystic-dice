@@ -57,7 +57,7 @@ export function initTableCandle({ renderer, drawer }) {
   if (!candle) write();
 
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=6', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./candle.css?v=7', import.meta.url);
   document.head.appendChild(css);
 
   const show = () => { renderer.setCandle(candle); write(); changed?.(); };
@@ -104,6 +104,20 @@ export function initTableCandle({ renderer, drawer }) {
       g.gain.exponentialRampToValueAtTime(.0001, t + len);
       o.connect(g).connect(a.destination); o.start(t); o.stop(t + len + .1);
     }
+  }
+  function puff() {
+    const a = actx(); if (!a) return;
+    const rate = a.sampleRate, n = Math.floor(rate * 0.24), buf = a.createBuffer(1, n, rate), d = buf.getChannelData(0);
+    let lp = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / rate, white = Math.random() * 2 - 1;
+      lp += (white - lp) * 0.16;
+      const env = Math.min(1, t / 0.025) * Math.exp(-t * 14);
+      d[i] = lp * env * 0.45;
+    }
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    f.type = 'bandpass'; f.frequency.value = 520; f.Q.value = 0.8; g.gain.value = 0.42;
+    src.buffer = buf; src.connect(f).connect(g).connect(a.destination); src.start();
   }
   const buzz = (ms) => { try { navigator.vibrate?.(ms); } catch (_) {} };
 
@@ -157,7 +171,7 @@ export function initTableCandle({ renderer, drawer }) {
     candle.lit = false; candle.endsAt = 0;
     clearInterval(timer); timer = 0; show();
   }
-  function remove() { dropMatch(); closeSheet(); clearInterval(timer); candle = null; show(); }
+  function remove() { dropMatch(); cancelShake(); closeSheet(); clearInterval(timer); candle = null; show(); }
 
   // A fresh candle stands up before anyone reaches for it, never at the moment the flame arrives.
   // A Moon candle keeps what it has burned: it is one candle until that Moon.
@@ -250,8 +264,60 @@ export function initTableCandle({ renderer, drawer }) {
   }
 
   // Swipe along the strip and a match flares under your finger while the card drops out of the way. Carry the
-  // flame to the wick and hold it until the candle catches. Let go too soon and the card comes back.
+  // flame to the wick and hold it until the candle catches. Once lit, the match releases itself, shakes out,
+  // emits curling smoke from its charred tip, and fades away.
   let dropMatch = () => {};
+  let cancelShake = () => {};
+  function shakeOutMatch(matchEl, pos) {
+    cancelShake();
+    let timers = [];
+    const alive = () => matchEl.isConnected;
+    const stop = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      matchEl.remove();
+      cancelShake = () => {};
+    };
+    cancelShake = stop;
+    const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    const x = pos?.x ?? innerWidth / 2;
+    const y = pos?.y ?? innerHeight / 2;
+    matchEl.style.left = `${x}px`;
+    matchEl.style.top = `${y}px`;
+    // Clear spark nodes so they don't re-fire
+    matchEl.querySelectorAll('u').forEach((u) => u.remove());
+    if (reduced) {
+      matchEl.classList.add('is-extinguished', 'is-charred', 'is-fading');
+      timers.push(setTimeout(stop, 500));
+      return;
+    }
+    // Pull slightly away from the newly lit wick and shake side-to-side on its own
+    matchEl.classList.add('is-shaking');
+    requestAnimationFrame(() => {
+      if (!alive()) return;
+      matchEl.style.transform = 'translate(34px, 28px)';
+    });
+    // Halfway through the shake: snuff flame, char the head, add curling smoke wisps
+    timers.push(setTimeout(() => {
+      if (!alive()) return;
+      puff();
+      matchEl.classList.add('is-extinguished', 'is-charred');
+      for (let i = 0; i < 5; i++) {
+        const wisp = document.createElement('span');
+        wisp.className = 'cr-smoke';
+        wisp.style.setProperty('--delay', `${i * 0.14}s`);
+        wisp.style.setProperty('--drift', `${(i % 2 ? 1 : -1) * (10 + i * 5)}px`);
+        matchEl.appendChild(wisp);
+      }
+    }, 260));
+    // Fade the charred stick away smoothly while smoke finishes curling up
+    timers.push(setTimeout(() => {
+      if (!alive()) return;
+      matchEl.classList.add('is-fading');
+    }, 1050));
+    timers.push(setTimeout(stop, 1950));
+  }
+
   function striker(strip) {
     const label = strip.querySelector('b'), card = sheet;
     let from = null, match = null, hint = null, at = null, held = 0, frame = 0, pid = null;
@@ -262,20 +328,38 @@ export function initTableCandle({ renderer, drawer }) {
     };
     const move = (x, y) => { at = { x, y }; match.style.left = `${x}px`; match.style.top = `${y}px`; };
     const lost = () => { if (!held) return; held = 0; if (candle && !candle.lit) fade(0, 350); };
+    const releaseInputs = () => {
+      cancelAnimationFrame(frame);
+      hint?.remove(); hint = null;
+      from = pid = null;
+      card.classList.remove('is-struck');
+      removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
+    };
     const watch = (now) => {
       if (!match) return;
       if (catching()) {
         if (!held) { held = now; cancelAnimationFrame(fading); say('Hold it there.'); }
         const k = (now - held) / CATCH_MS;
         candle.glow = Math.min(0.6, k * 0.6); // the wick takes the flame a little at a time
-        if (k >= 1) { held = 0; buzz(20); light(900); return; }
+        if (k >= 1) {
+          // Detach input & hand the live match element to shakeOutMatch BEFORE light() closes the sheet
+          const liveMatch = match;
+          const lastAt = at;
+          match = null;
+          at = null;
+          held = 0;
+          releaseInputs();
+          buzz(20);
+          shakeOutMatch(liveMatch, lastAt);
+          light(900);
+          return;
+        }
       } else if (held) { lost(); say('Not yet. Hold the flame on the wick.'); }
       frame = requestAnimationFrame(watch);
     };
     const drop = () => {
-      cancelAnimationFrame(frame); lost(); match?.remove(); hint?.remove(); match = hint = from = at = pid = null;
-      card.classList.remove('is-struck');
-      removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
+      lost(); match?.remove(); match = null; at = null;
+      releaseInputs();
     };
     const scrape = (x, y) => {
       const r = strip.querySelector('.cr-grit').getBoundingClientRect(), a = Math.min(from.x, x), len = Math.max(.08, Math.abs(x - from.x) / r.width);
@@ -284,6 +368,7 @@ export function initTableCandle({ renderer, drawer }) {
       strip.querySelector('svg').innerHTML = scrapes();
     };
     const strike = (x, y) => {
+      cancelShake();
       scrape(x, y + 44); scratch(); buzz(25);
       renew(0.001); // before the match gets to the wick
       match = document.createElement('div'); match.className = 'cr-match'; match.innerHTML = '<i></i><u></u><u></u><u></u><u></u><u></u>';

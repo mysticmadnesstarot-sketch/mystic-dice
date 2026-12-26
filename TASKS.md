@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (Antigravity 12-26) — Astrology (`sky`) tab instruments (`orrery` bigger at 2.2u + outer planets + retrogrades/stations + rim scrub, new `volvelle` Moon dial, new `astrolabe` natal/transits/synastry bi-wheel, cross-listed Celestial tools shelf) + autonomous candle match shake-out/smoke/fade on `test-preview`.
 - preview (Claude 12-23) — Daily featured deck, Card of the Day spread and new Today drawer page on test-preview; awaiting Matthew's phone QA and tutorial recheck before live.
 - todo (12-22, Claude) — Android launch: Play account verified; package the app, recruit 12+ testers, verify Resend domain. See HANDOFF.md.
 - todo (waiting on Matthew) — Tool drawer and deck access: docs/SPEC-drawer.md (spec + Claude review 12-22). Do not build gating until he answers.

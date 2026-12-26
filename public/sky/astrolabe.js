@@ -1,0 +1,1091 @@
+// Brass Astrolabe & Bi-Wheel: a flat engraved Persian/Islamic-inspired planispheric wheel.
+// Supports three interchangeable plates on the same tropical zodiac coordinate system:
+//   - The sky: 10 planets + Mean Lunar Nodes, aspect chords, rotatable alidade ruler, rim time-scrub
+//   - Your chart + Transits (bi-wheel): natal Whole Sign houses inside, descending transit ring outside
+//   - Connection (synastry bi-wheel): your chart inside, partner's silver-brass plate outside (never rotated)
+import {
+  RAD, DAY_MS, SIGNS, HOUSES, ROMAN_HOUSES, BODY_META,
+  norm, wrap, signIndex, formatDeg, houseOf,
+  loadAstronomy, skySnapshot, findAspects,
+} from './ephemeris.js?v=2';
+import {
+  ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
+  drawRivet, drawEngravedTicks, playBrassTick,
+} from './brass.js?v=1';
+import {
+  LIFT_MS, clamp, smooth, mix, liftStage, starField, paintStars, carryTable, restTable,
+} from './look-up.js?v=1';
+import {
+  dateBar, dayKey, momentOf, longDay,
+  getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
+} from './sky-date.js?v=1';
+import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
+import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
+
+const WORLD_R = 1.3; // medium flat plate (diameter 2.60 vs Volvelle 1.90, Orrery 4.10)
+const still = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
+// Tropical zodiac angle: refLon sits at 9 o'clock (π), increasing counter-clockwise.
+const wheelAngle = (lon, refLon = 0) => Math.PI - norm(lon - refLon) * RAD;
+
+/** Fanned visual angles so close planets (conjunctions/stelliums) never overlap unreadably. */
+function spreadMarkers(bodies, minDeg = 8.5) {
+  const sorted = bodies.map((b) => ({ b, drawLon: norm(b.lon) })).sort((x, y) => x.drawLon - y.drawLon);
+  for (let pass = 0; pass < 4; pass++) {
+    for (let i = 0; i < sorted.length; i++) {
+      const a = sorted[i];
+      const b = sorted[(i + 1) % sorted.length];
+      let gap = i === sorted.length - 1 ? (b.drawLon + 360) - a.drawLon : b.drawLon - a.drawLon;
+      if (gap < minDeg) {
+        const push = (minDeg - gap) * 0.52;
+        a.drawLon = norm(a.drawLon - push);
+        b.drawLon = norm(b.drawLon + push);
+      }
+    }
+  }
+  return sorted;
+}
+
+/** Draws the flat brass Astrolabe chart wheel / bi-wheel centered at (cx, cy). */
+function drawAstrolabe(g, opts) {
+  const {
+    cx, cy, R,
+    mode = 'sky', // 'sky' | 'natal' | 'pair'
+    skyBodies = [],
+    natalChart = null,
+    otherChart = null,
+    showTransits = true,
+    plateDrop = 1,
+    alidadeLon = 0,
+    selected = null,
+    scrubActive = false,
+    detail = 1,
+  } = opts;
+  if (R < 4) return { hits: [], alidadePts: null };
+
+  const hits = [];
+  const tx = makeBrassTextures(g, cx, cy, Math.max(0.28, R / 230));
+  const refLon = (mode !== 'sky' && natalChart && natalChart.asc !== null)
+    ? signIndex(natalChart.asc) * 30
+    : 0;
+
+  const rimW = R * 0.135;
+  const zodiacIn = R - rimW;
+  const biWheel = (mode === 'natal' && natalChart && showTransits) || (mode === 'pair' && natalChart && otherChart);
+  const outerRingOut = zodiacIn - R * 0.015;
+  const outerRingIn = biWheel ? R * 0.67 : zodiacIn;
+  const innerTrackR = biWheel ? R * 0.585 : R * 0.755;
+  const houseR = biWheel ? R * 0.50 : R * 0.65;
+  const webR = biWheel ? R * 0.45 : R * 0.60;
+
+  // Contact shadow
+  g.save();
+  g.fillStyle = 'rgba(0,0,0,.4)';
+  g.beginPath();
+  g.arc(cx + R * 0.03, cy + R * 0.045, R * 1.02, 0, Math.PI * 2);
+  g.fill();
+
+  // Top decorative brass throne / shackle (Persian astrolabe silhouette)
+  const throneY = cy - R * 0.96;
+  g.fillStyle = brassLinearGradient(g, cx - R * 0.18, throneY - R * 0.12, cx + R * 0.18, throneY + R * 0.08);
+  g.beginPath();
+  g.moveTo(cx - R * 0.19, cy - R * 0.92);
+  g.quadraticCurveTo(cx - R * 0.12, throneY - R * 0.08, cx, throneY - R * 0.11);
+  g.quadraticCurveTo(cx + R * 0.12, throneY - R * 0.08, cx + R * 0.19, cy - R * 0.92);
+  g.closePath();
+  g.fill();
+  g.strokeStyle = 'rgba(42,26,8,.8)';
+  g.lineWidth = Math.max(0.8, R * 0.006);
+  g.stroke();
+  // Suspension ring loop
+  g.strokeStyle = '#d4b06b';
+  g.lineWidth = Math.max(1.5, R * 0.016);
+  g.beginPath();
+  g.arc(cx, throneY - R * 0.155, R * 0.055, 0, Math.PI * 2);
+  g.stroke();
+
+  // Outer engraved mater bezel (tropical zodiac rim — scrubs time in sky/natal modes)
+  g.beginPath();
+  g.arc(cx, cy, R, 0, Math.PI * 2);
+  g.fillStyle = scrubActive
+    ? brassLinearGradient(g, cx - R, cy - R, cx + R, cy + R, false)
+    : brassLinearGradient(g, cx - R, cy - R, cx + R, cy + R, false);
+  g.fill();
+  tx((p) => { g.fillStyle = p; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill(); });
+  g.strokeStyle = 'rgba(255,244,205,.68)';
+  g.lineWidth = Math.max(1, R * 0.008);
+  g.beginPath();
+  g.arc(cx, cy, R * 0.99, 0, Math.PI * 2);
+  g.stroke();
+  g.strokeStyle = 'rgba(40,24,8,.82)';
+  g.lineWidth = Math.max(1, R * 0.01);
+  g.beginPath();
+  g.arc(cx, cy, R * 0.955, 0, Math.PI * 2);
+  g.stroke();
+
+  // Dark inner mater plate
+  g.beginPath();
+  g.arc(cx, cy, zodiacIn, 0, Math.PI * 2);
+  g.fillStyle = brassRadialGradient(g, cx, cy, zodiacIn, 'plate');
+  g.fill();
+
+  // Degree ticks & 12 zodiac signs on outer rim
+  const zOffset = Math.PI + refLon * RAD;
+  drawEngravedTicks(g, cx, cy, zodiacIn, zodiacIn + rimW * 0.24, 5, 30, zOffset, 'rgba(42,24,8,.74)');
+  drawEngravedTicks(g, cx, cy, R - rimW * 0.2, R - rimW * 0.04, 10, 30, zOffset, 'rgba(42,24,8,.62)');
+  for (let i = 0; i < 12; i++) {
+    const a = wheelAngle(i * 30, refLon);
+    g.strokeStyle = 'rgba(42,26,8,.82)';
+    g.lineWidth = Math.max(0.8, R * 0.006);
+    g.beginPath();
+    g.moveTo(cx + Math.cos(a) * zodiacIn, cy + Math.sin(a) * zodiacIn);
+    g.lineTo(cx + Math.cos(a) * R * 0.955, cy + Math.sin(a) * R * 0.955);
+    g.stroke();
+    drawRivet(g, cx + Math.cos(a) * (R - rimW * 0.08), cy + Math.sin(a) * (R - rimW * 0.08), Math.max(1.1, R * 0.011));
+    if (detail > 0.35) {
+      const m = wheelAngle(i * 30 + 15, refLon);
+      const mr = R - rimW * 0.52;
+      g.save();
+      g.translate(cx + Math.cos(m) * mr, cy + Math.sin(m) * mr);
+      let rot = m + Math.PI / 2;
+      if (rot > Math.PI / 2 && rot < (3 * Math.PI) / 2) rot += Math.PI;
+      if (rot > Math.PI / 2 && rot < (3 * Math.PI) / 2) rot -= Math.PI;
+      g.rotate(rot);
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.font = `700 ${R > 120 ? Math.max(9, R * 0.044) : Math.max(7, R * 0.072)}px Georgia, serif`;
+      g.fillStyle = '#241608';
+      g.fillText(R > 145 ? `${SIGNS[i].glyph} ${SIGNS[i].name.slice(0, 3).toUpperCase()}` : SIGNS[i].glyph, 0, 0);
+      g.restore();
+    }
+  }
+
+  // Whole Sign house divisions (when natal chart is shown with known birth time)
+  const hasHouses = mode !== 'sky' && natalChart && natalChart.asc !== null;
+  if (hasHouses) {
+    for (let h = 0; h < 12; h++) {
+      const a = wheelAngle(refLon + h * 30, refLon);
+      g.strokeStyle = h === 0 || h === 6 ? 'rgba(244,212,138,.7)' : 'rgba(218,186,120,.26)';
+      g.lineWidth = h === 0 || h === 6 ? Math.max(1.3, R * 0.008) : Math.max(0.7, R * 0.004);
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * webR, cy + Math.sin(a) * webR);
+      g.lineTo(cx + Math.cos(a) * zodiacIn, cy + Math.sin(a) * zodiacIn);
+      g.stroke();
+      if (R > 110) {
+        const mid = wheelAngle(refLon + h * 30 + 15, refLon);
+        const hr = (webR + houseR) * 0.5;
+        const hx = cx + Math.cos(mid) * hr;
+        const hy = cy + Math.sin(mid) * hr;
+        g.font = `600 ${Math.max(8, R * 0.036)}px Georgia, serif`;
+        g.fillStyle = 'rgba(244,226,184,.58)';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(ROMAN_HOUSES[h], hx, hy);
+        hits.push({
+          x: hx, y: hy, r: Math.max(14, R * 0.06), p: 3,
+          kind: 'house', house: h + 1, signIdx: signIndex(refLon + h * 30),
+        });
+      }
+    }
+  }
+
+  // Concentric engraved plate rings
+  g.strokeStyle = 'rgba(220,190,126,.34)';
+  g.lineWidth = Math.max(0.8, R * 0.005);
+  for (const r of [innerTrackR, houseR, webR]) {
+    g.beginPath();
+    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.stroke();
+  }
+
+  // Central sky/aspect web background
+  g.beginPath();
+  g.arc(cx, cy, webR, 0, Math.PI * 2);
+  g.fillStyle = 'rgba(12,10,18,.75)';
+  g.fill();
+
+  // Compute bodies & aspects for the active mode
+  let innerList = [];
+  let outerList = [];
+  let aspects = [];
+  if (mode === 'sky') {
+    innerList = skyBodies.map((b) => ({ ...b, track: 'sky' }));
+    aspects = findAspects(innerList.filter((b) => !/Node/.test(b.name)), null, 5);
+  } else if (mode === 'natal' && natalChart) {
+    innerList = natalChart.bodies
+      .filter((b) => !(b.name === 'Moon' && natalChart.moonUnsure))
+      .map((b) => ({ ...BODY_META[b.name], ...b, track: 'natal' }));
+    if (showTransits) {
+      outerList = skyBodies.map((b) => ({ ...b, track: 'transit' }));
+      aspects = findAspects(innerList, outerList, 4);
+    } else {
+      aspects = findAspects(innerList, null, 5);
+    }
+  } else if (mode === 'pair' && natalChart && otherChart) {
+    innerList = natalChart.bodies
+      .filter((b) => !(b.name === 'Moon' && natalChart.moonUnsure))
+      .map((b) => ({ ...BODY_META[b.name], ...b, track: 'mine' }));
+    outerList = otherChart.bodies
+      .filter((b) => !(b.name === 'Moon' && otherChart.moonUnsure))
+      .map((b) => ({ ...BODY_META[b.name], ...b, track: 'theirs' }));
+    aspects = contacts(natalChart, otherChart, 5).map((c) => ({
+      ...c,
+      a: c.mine,
+      b: c.theirs,
+      orb: c.off,
+      colour: c.angle === 0 ? '#f4d078' : c.angle === 60 ? '#8ec9c2' : c.angle === 90 ? '#e08b6f' : c.angle === 120 ? '#86b2e6' : '#d97fa3',
+    }));
+  }
+
+  // Descending outer brass/silver-brass ring for bi-wheel modes
+  if (biWheel && detail > 0.25) {
+    const dropScale = mix(1.16, 1, smooth(plateDrop));
+    const dropAlpha = smooth(plateDrop);
+    g.save();
+    g.translate(cx, cy);
+    g.scale(dropScale, dropScale);
+    g.translate(-cx, -cy);
+    g.globalAlpha = dropAlpha;
+    g.beginPath();
+    g.arc(cx, cy, outerRingOut, 0, Math.PI * 2);
+    g.arc(cx, cy, outerRingIn, 0, Math.PI * 2, true);
+    g.fillStyle = mode === 'pair'
+      ? silverBrassGradient(g, cx - outerRingOut, cy - outerRingOut, cx + outerRingOut, cy + outerRingOut)
+      : brassLinearGradient(g, cx - outerRingOut, cy - outerRingOut, cx + outerRingOut, cy + outerRingOut, true);
+    g.fill('evenodd');
+    tx((p) => {
+      g.fillStyle = p;
+      g.beginPath();
+      g.arc(cx, cy, outerRingOut, 0, Math.PI * 2);
+      g.arc(cx, cy, outerRingIn, 0, Math.PI * 2, true);
+      g.fill('evenodd');
+    });
+    g.strokeStyle = mode === 'pair' ? 'rgba(225,232,245,.65)' : 'rgba(244,212,138,.55)';
+    g.lineWidth = Math.max(0.8, R * 0.006);
+    g.beginPath();
+    g.arc(cx, cy, outerRingOut, 0, Math.PI * 2);
+    g.stroke();
+    g.beginPath();
+    g.arc(cx, cy, outerRingIn, 0, Math.PI * 2);
+    g.stroke();
+    drawEngravedTicks(g, cx, cy, outerRingIn, outerRingIn + R * 0.032, 10, 30, zOffset, mode === 'pair' ? 'rgba(30,34,44,.55)' : 'rgba(244,218,154,.45)');
+    g.restore();
+  }
+
+  // Aspect chords across the central well
+  const innerMap = new Map(innerList.map((b) => [b.name, b]));
+  const outerMap = new Map((biWheel ? outerList : innerList).map((b) => [b.name, b]));
+  if (detail > 0.35) {
+    const shownAspects = aspects.slice(0, 14);
+    for (const asp of shownAspects) {
+      const ba = innerMap.get(asp.a);
+      const bb = outerMap.get(asp.b);
+      if (!ba || !bb) continue;
+      const aa = wheelAngle(ba.lon, refLon);
+      const ab = wheelAngle(bb.lon, refLon);
+      const x1 = cx + Math.cos(aa) * webR * 0.96;
+      const y1 = cy + Math.sin(aa) * webR * 0.96;
+      const x2 = cx + Math.cos(ab) * webR * 0.96;
+      const y2 = cy + Math.sin(ab) * webR * 0.96;
+      const isSel = selected?.kind === 'aspect' && selected.asp.a === asp.a && selected.asp.b === asp.b && selected.asp.angle === asp.angle;
+      const matchBody = selected?.kind === 'body' && (selected.body.name === asp.a || selected.body.name === asp.b);
+      const strong = isSel || matchBody || asp.orb < 1.5;
+      g.strokeStyle = asp.colour || '#e6c882';
+      g.globalAlpha = isSel ? 1 : matchBody ? 0.9 : selected ? 0.16 : strong ? 0.78 : 0.38;
+      g.lineWidth = isSel ? Math.max(2.2, R * 0.014) : strong ? Math.max(1.3, R * 0.008) : Math.max(0.8, R * 0.004);
+      g.beginPath();
+      g.moveTo(x1, y1);
+      g.lineTo(x2, y2);
+      g.stroke();
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      hits.push({ x: mx, y: my, r: Math.max(12, R * 0.048), p: 4, kind: 'aspect', asp });
+    }
+    g.globalAlpha = 1;
+  }
+
+  // Ascendant horizon pointers
+  if (mode !== 'sky' && natalChart && natalChart.asc !== null) {
+    const aa = wheelAngle(natalChart.asc, refLon);
+    g.strokeStyle = '#f6d586';
+    g.lineWidth = Math.max(1.6, R * 0.01);
+    g.beginPath();
+    g.moveTo(cx + Math.cos(aa) * webR, cy + Math.sin(aa) * webR);
+    g.lineTo(cx + Math.cos(aa) * zodiacIn, cy + Math.sin(aa) * zodiacIn);
+    g.stroke();
+    if (R > 120) {
+      g.font = `700 ${Math.max(8, R * 0.036)}px Georgia, serif`;
+      g.fillStyle = '#f6d586';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('ASC', cx + Math.cos(aa) * (webR * 0.8), cy + Math.sin(aa) * (webR * 0.8));
+    }
+  }
+  if (mode === 'pair' && otherChart && otherChart.asc !== null && detail > 0.35) {
+    const oa = wheelAngle(otherChart.asc, refLon);
+    g.strokeStyle = '#cfd8ea';
+    g.lineWidth = Math.max(1.3, R * 0.009);
+    g.setLineDash([4, 3]);
+    g.beginPath();
+    g.moveTo(cx + Math.cos(oa) * outerRingIn, cy + Math.sin(oa) * outerRingIn);
+    g.lineTo(cx + Math.cos(oa) * outerRingOut, cy + Math.sin(oa) * outerRingOut);
+    g.stroke();
+    g.setLineDash([]);
+  }
+
+  // Draw rotatable brass alidade (aspect sighting ruler) in Sky mode
+  let alidadePts = null;
+  if (mode === 'sky' && R > 110) {
+    const a = wheelAngle(alidadeLon, refLon);
+    const len = R * 0.94;
+    const x0 = cx + Math.cos(a) * len;
+    const y0 = cy + Math.sin(a) * len;
+    const x1 = cx - Math.cos(a) * len;
+    const y1 = cy - Math.sin(a) * len;
+    alidadePts = { x0, y0, x1, y1, len };
+    g.save();
+    g.strokeStyle = 'rgba(244,212,138,.42)';
+    g.lineWidth = Math.max(1.5, R * 0.011);
+    g.beginPath();
+    g.moveTo(x0, y0);
+    g.lineTo(x1, y1);
+    g.stroke();
+    for (const [px, py] of [[x0, y0], [x1, y1]]) {
+      ball(g, px, py, Math.max(4, R * 0.022), '#fff2cc', '#c9a054', '#3b280e');
+    }
+    g.restore();
+  }
+
+  // Draw planet glyphs/tokens with collision-aware spacing and leader ticks to true degree
+  const drawTrack = (list, trackR, tickTargetR, shape, markerScale = 1, alphaMul = 1) => {
+    const spread = spreadMarkers(list, R > 130 ? 9 : 12);
+    g.save();
+    g.globalAlpha = alphaMul;
+    for (const { b, drawLon } of spread) {
+      const trueA = wheelAngle(b.lon, refLon);
+      const drawA = wheelAngle(drawLon, refLon);
+      const x = cx + Math.cos(drawA) * trackR;
+      const y = cy + Math.sin(drawA) * trackR;
+      // Leader tick to exact longitude
+      g.strokeStyle = shape === 'diamond' ? 'rgba(220,228,245,.5)' : 'rgba(244,216,154,.45)';
+      g.lineWidth = Math.max(0.7, R * 0.004);
+      g.beginPath();
+      g.moveTo(cx + Math.cos(trueA) * tickTargetR, cy + Math.sin(trueA) * tickTargetR);
+      g.lineTo(cx + Math.cos(drawA) * (trackR + (tickTargetR > trackR ? R * 0.036 : -R * 0.036)), cy + Math.sin(drawA) * (trackR + (tickTargetR > trackR ? R * 0.036 : -R * 0.036)));
+      g.stroke();
+
+      const mr = Math.max(5, R * 0.045 * markerScale);
+      const isSel = selected?.kind === 'body' && selected.body.name === b.name && selected.body.track === b.track;
+      if (isSel) {
+        g.strokeStyle = '#ffffff';
+        g.lineWidth = Math.max(1.5, R * 0.01);
+        g.beginPath();
+        g.arc(x, y, mr * 1.45, 0, Math.PI * 2);
+        g.stroke();
+      }
+      if (shape === 'diamond') {
+        const d = mr * 1.12;
+        g.fillStyle = '#181c28';
+        g.strokeStyle = '#dfe5f4';
+        g.lineWidth = Math.max(1.1, R * 0.008);
+        g.beginPath();
+        g.moveTo(x, y - d);
+        g.lineTo(x + d, y);
+        g.lineTo(x, y + d);
+        g.lineTo(x - d, y);
+        g.closePath();
+        g.fill();
+        g.stroke();
+      } else {
+        ball(g, x, y, mr, '#2b2219', '#191410', '#0d0a08');
+        g.strokeStyle = b.colour || BODY_META[b.name]?.colour || '#e6c882';
+        g.lineWidth = Math.max(1.2, R * 0.009);
+        g.beginPath();
+        g.arc(x, y, mr, 0, Math.PI * 2);
+        g.stroke();
+      }
+      if (R > 82) {
+        g.font = `700 ${Math.max(8, mr * 1.18)}px Georgia, serif`;
+        g.fillStyle = shape === 'diamond' ? '#edf1fb' : (b.colour || BODY_META[b.name]?.colour || '#f4e8ce');
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(BODY_META[b.name]?.glyph || b.name[0], x, y + 0.4);
+      }
+      if (b.retro && R > 125) {
+        g.font = `700 ${Math.max(7, R * 0.028)}px Inter, system-ui, sans-serif`;
+        g.fillStyle = '#f2a486';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('℞', x + mr * 1.08, y - mr * 0.9);
+      }
+      hits.push({ x, y, r: Math.max(18, mr * 1.5), p: 1, kind: 'body', body: b });
+    }
+    g.restore();
+  };
+
+  drawTrack(innerList, innerTrackR, biWheel ? houseR : zodiacIn, 'circle', 1, 1);
+  if (biWheel && detail > 0.25) {
+    const outerMidR = (outerRingIn + outerRingOut) * 0.5;
+    drawTrack(outerList, outerMidR, outerRingOut, mode === 'pair' ? 'diamond' : 'circle', 0.92, smooth(plateDrop));
+  }
+
+  // Central domed brass pivot pin (al-qutb)
+  drawRivet(g, cx, cy, Math.max(3, R * 0.036));
+  g.restore();
+  return { hits, alidadePts };
+}
+
+export function initAstrolabe() {
+  const stage = document.getElementById('stage');
+  if (!stage) return;
+
+  const prop = document.createElement('canvas');
+  prop.className = 'sky-prop sky-prop-astrolabe';
+  prop.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(prop);
+
+  const peek = document.createElement('button');
+  peek.type = 'button';
+  peek.className = 'sky-peek sky-peek-astrolabe';
+  peek.setAttribute('aria-label', 'Open the Brass Astrolabe chart dial');
+  document.body.appendChild(peek);
+
+  let view = null;
+  let anchor = null;
+  let drawn = '';
+  let cachedSky = null;
+  let moving = null;
+  let Aref = null;
+
+  const changed = () => dispatchEvent(new Event('mm:tools'));
+  const remove = () => { anchor = null; drawn = ''; prop.hidden = peek.hidden = true; changed(); };
+  const ensureSky = () => {
+    loadAstronomy().then((A) => {
+      Aref = A;
+      cachedSky = skySnapshot(A, getSkyMoment(), { includeOuter: true, includeNodes: true });
+      drawn = '';
+    }).catch(() => {});
+  };
+  onSkyMoment((date) => {
+    if (Aref) {
+      cachedSky = skySnapshot(Aref, date, { includeOuter: true, includeNodes: true });
+      drawn = '';
+    }
+  });
+
+  const bring = () => {
+    const table = window.__CARD_ENGINE__?.renderer;
+    if (!table?.viewProj) return;
+    if (!anchor) {
+      const p = table.screenToTable(innerWidth * 0.68, innerHeight * 0.68, 0) || { x: 2.3, y: 0.4 };
+      anchor = { x: p.x, y: p.y };
+      drawn = '';
+      changed();
+      ensureSky();
+      return;
+    }
+    table.camera.targetZoom = 1;
+    table.camera.targetPanX = anchor.x;
+    table.camera.targetPanY = anchor.y - table.baseTargetY + 0.7;
+  };
+
+  window.__MM_ASTROLABE__ = {
+    place: bring,
+    remove,
+    open: (mode = 'sky') => {
+      if (!anchor) bring();
+      setTimeout(() => open(mode), 0);
+    },
+    get state() { return Boolean(anchor); },
+    get spot() { return view ? null : anchor; },
+    slideTo(x, y) { if (anchor && !moving) { anchor = { x, y }; drawn = ''; } },
+  };
+
+  const tableSpot = () => {
+    const table = window.__CARD_ENGINE__?.renderer;
+    if (!table?.viewProj || !anchor) return null;
+    const top = document.querySelector('.sitebar')?.getBoundingClientRect().bottom || 56;
+    const q = table.projectWorldToScreen(anchor.x, anchor.y, 0);
+    const e = table.projectWorldToScreen(anchor.x + WORLD_R, anchor.y, 0);
+    const n = table.projectWorldToScreen(anchor.x, anchor.y + WORLD_R, 0);
+    const ex = e.x - q.x, ey = e.y - q.y;
+    const nx = n.x - q.x, ny = n.y - q.y;
+    return { cx: q.x, cy: q.y, R: Math.hypot(ex, ey), ex, ey, nx, ny, top };
+  };
+
+  const sync = () => {
+    if (view) { prop.hidden = peek.hidden = true; return; }
+    const busy = stage.classList.contains('guide-lock')
+      || (!moving && document.getElementById('drawer-scrim')?.classList.contains('is-open'))
+      || document.body.classList.contains('dice-box-active')
+      || document.body.classList.contains('box-open')
+      || Boolean(document.querySelector('.sky'))
+      || Boolean(window.__CARD_ENGINE__?.sim.inspectedCardId || window.__CARD_ENGINE__?.sim.isInHand);
+    const spot = busy ? null : tableSpot();
+    prop.hidden = peek.hidden = !spot;
+    if (!spot) { drawn = ''; return; }
+    const key = [spot.cx, spot.cy, spot.ex, spot.ey, spot.nx, spot.ny].map((v) => v.toFixed(1)).join()
+      + `|${innerWidth}x${innerHeight}|${cachedSky ? Math.round(cachedSky.bodies[1].lon) : -1}|${Boolean(moving?.lifted)}`;
+    if (key === drawn) return;
+    drawn = key;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    if (prop.width !== Math.round(innerWidth * dpr) || prop.height !== Math.round(innerHeight * dpr)) {
+      prop.width = Math.round(innerWidth * dpr);
+      prop.height = Math.round(innerHeight * dpr);
+    }
+    const g = prop.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, prop.width, prop.height);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const lift = moving?.lifted ? spot.R * 0.14 : 0;
+    g.save();
+    g.translate(spot.cx, spot.cy - lift);
+    const unit = 135;
+    g.transform(spot.ex / unit, spot.ey / unit, -spot.nx / unit, -spot.ny / unit, 0, 0);
+    drawAstrolabe(g, { cx: 0, cy: 0, R: unit, mode: 'sky', skyBodies: cachedSky?.bodies || [], detail: 0.65 });
+    g.restore();
+
+    const w = Math.max(58, Math.hypot(spot.ex, spot.ey) * 2.1);
+    const h = Math.max(52, Math.hypot(spot.nx, spot.ny) * 2.1);
+    const left = Math.max(0, spot.cx - w / 2);
+    const up = Math.max(spot.top, spot.cy - h / 2);
+    peek.style.cssText = `left:${left}px;top:${up}px;width:${Math.max(44, spot.cx + w / 2 - left)}px;height:${Math.max(44, spot.cy + h / 2 - up)}px`;
+  };
+
+  addEventListener('mm:frame', sync);
+  const idle = () => { requestAnimationFrame(idle); sync(); };
+  idle();
+  addEventListener('resize', () => { drawn = ''; });
+
+  let skipTap = false;
+  const tray = () => window.__CARD_ENGINE__?.drawer || null;
+  peek.addEventListener('pointerdown', (e) => {
+    const table = window.__CARD_ENGINE__?.renderer;
+    const pt = table?.screenToTable(e.clientX, e.clientY, 0);
+    if (!pt || !anchor) return;
+    skipTap = false;
+    peek.setPointerCapture?.(e.pointerId);
+    moving = { pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: pt.x - anchor.x, oy: pt.y - anchor.y, lifted: false, dragged: false };
+    moving.timer = setTimeout(() => { if (moving) { moving.lifted = true; navigator.vibrate?.(12); } }, 350);
+  });
+  peek.addEventListener('pointermove', (e) => {
+    if (!moving || e.pointerId !== moving.pid) return;
+    if (!moving.dragged && Math.hypot(e.clientX - moving.sx, e.clientY - moving.sy) < 10) return;
+    moving.dragged = moving.lifted = true;
+    const pt = window.__CARD_ENGINE__.renderer.screenToTable(e.clientX, e.clientY, 0);
+    if (!pt) return;
+    anchor = { x: pt.x - moving.ox, y: pt.y - moving.oy };
+    tray()?.updatePutAwayDropZone(true, e.clientY, 'astrolabe');
+  });
+  const letGo = (e) => {
+    if (!moving || e.pointerId !== moving.pid) return;
+    const { lifted, dragged } = moving;
+    clearTimeout(moving.timer);
+    moving = null;
+    skipTap = lifted;
+    drawn = '';
+    if (!dragged) return;
+    const away = tray()?.finishPutAwayDrag(e.clientY, { cancelled: e.type === 'pointercancel', toolId: 'astrolabe' });
+    if (away) remove();
+  };
+  peek.addEventListener('pointerup', letGo);
+  peek.addEventListener('pointercancel', letGo);
+  peek.addEventListener('contextmenu', (e) => e.preventDefault());
+  peek.addEventListener('click', () => { if (!skipTap) open('sky'); skipTap = false; });
+
+  function open(initialMode = 'sky') {
+    if (view) return null;
+    const from = tableSpot() || { cx: innerWidth / 2, cy: innerHeight * 0.55, R: 110 };
+    const deck = document.getElementById('deck-canvas');
+    const box = deck?.getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = 'sky sky-astrolabe';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Brass Astrolabe');
+    el.innerHTML = `<canvas></canvas>
+      <div class="sky-top">
+        <div class="sky-top-row">
+          <button type="button" class="sky-back">Back to the table</button>
+        </div>
+      </div>
+      <p class="sky-said" role="status"></p>
+      <section class="meaning-card sky-card" data-state="hidden" aria-label="About the chart">
+        <div class="meaning-card-top" role="button" tabindex="0" aria-expanded="false">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="meaning-card-head">
+            <div class="meaning-title-row"><h2 class="meaning-card-title"></h2></div>
+            <span class="meaning-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6" /></svg></span>
+          </div>
+          <p class="meaning-keywords-line"></p>
+          <p class="sky-blurb"></p>
+        </div>
+        <div class="sky-me"></div>
+        <div class="meaning-card-body">
+          <p class="meaning-copy"></p>
+          <p class="meaning-guidance"></p>
+          <p class="meaning-context"></p>
+          <p class="meaning-meta"></p>
+        </div>
+      </section>`;
+    document.body.appendChild(el);
+
+    const canvas = el.querySelector('canvas');
+    const g = canvas.getContext('2d');
+    const card = el.querySelector('.sky-card');
+    const head = card.querySelector('.meaning-card-top');
+    const me = card.querySelector('.sky-me');
+    const stars = starField();
+
+    let record = loadNatal();
+    let other = loadOther();
+    let natalChart = null;
+    let otherChart = null;
+
+    const state = view = {
+      t: 0, start: performance.now(), dir: 1, length: still() ? 0 : LIFT_MS * 0.72,
+      tall: false, moment: getSkyMoment(), sky: cachedSky,
+      mode: initialMode === 'transits' ? 'natal' : initialMode,
+      showTransits: true, plateDrop: 1, dropStart: 0,
+      alidadeLon: 0, selected: null, hits: [], alidadePts: null, drag: null, raf: 0,
+    };
+
+    const refreshCharts = () => {
+      natalChart = record && Aref ? chartFor(Aref, record) : null;
+      otherChart = natalChart && other && Aref ? chartFor(Aref, other) : null;
+    };
+
+    const setTall = (tall) => { state.tall = tall; head.setAttribute('aria-expanded', String(tall)); };
+    let pull = null;
+    head.addEventListener('pointerdown', (e) => { pull = e.clientY; head.setPointerCapture?.(e.pointerId); });
+    head.addEventListener('pointerup', (e) => {
+      if (pull === null) return;
+      const dy = e.clientY - pull;
+      pull = null;
+      setTall(Math.abs(dy) < 8 ? !state.tall : dy < 0);
+    });
+    head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTall(!state.tall); } });
+
+    const close = () => {
+      if (state.dir < 0) return;
+      state.dir = -1;
+      state.start = performance.now() - (1 - state.t) * Math.max(1, state.length);
+      el.classList.add('is-leaving');
+      if (still()) done();
+    };
+    el.querySelector('.sky-back').addEventListener('click', close);
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      const form = el.querySelector('.sky-birth');
+      if (form) form.remove();
+      else close();
+    };
+    addEventListener('keydown', onKey);
+
+    const put = (sel, text) => { const n = card.querySelector(sel); n.textContent = text; n.hidden = !text; };
+    const bar = dateBar(el.querySelector('.sky-top'), (day) => {
+      if (day === dayKey()) resetSkyMoment('astrolabe');
+      else setSkyMoment(momentOf(day), 'astrolabe');
+    });
+    bar.set(dayKey(state.moment));
+
+    const triggerDrop = () => {
+      state.plateDrop = still() ? 1 : 0;
+      state.dropStart = performance.now();
+    };
+
+    const editBirth = () => {
+      if (el.querySelector('.sky-birth')) return;
+      setTall(false);
+      birthForm(el, {
+        record,
+        onSave: (next) => { record = next; refreshCharts(); switchMode('natal'); },
+        onForget: () => { record = null; refreshCharts(); switchMode('sky'); },
+      });
+    };
+    const editOther = () => {
+      if (el.querySelector('.sky-birth')) return;
+      setTall(false);
+      birthForm(el, {
+        record: other, other: otherForm,
+        onSave: (next) => { other = next; refreshCharts(); switchMode('pair'); },
+        onForget: () => { other = null; refreshCharts(); switchMode('pair'); },
+      });
+    };
+
+    const renderTabs = () => {
+      bar.el.hidden = state.mode === 'pair' || (state.mode === 'natal' && !state.showTransits);
+      const held = [...me.children].indexOf(document.activeElement);
+      me.replaceChildren();
+      const mkBtn = (label, pressed, go) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        if (pressed !== null) b.setAttribute('aria-pressed', String(pressed));
+        b.addEventListener('click', go);
+        me.appendChild(b);
+      };
+      mkBtn('The sky', state.mode === 'sky', () => { setTall(false); switchMode('sky'); });
+      mkBtn('Your chart', state.mode === 'natal', () => { setTall(false); switchMode('natal'); });
+      mkBtn('Connection', state.mode === 'pair', () => { setTall(false); switchMode('pair'); });
+      if (state.mode === 'natal' && natalChart) {
+        mkBtn(state.showTransits ? 'Transits: on' : 'Transits: off', state.showTransits, () => {
+          state.showTransits = !state.showTransits;
+          if (state.showTransits) triggerDrop();
+          renderTabs();
+          updateSheet();
+        });
+        mkBtn('Edit', null, editBirth);
+      } else if (state.mode === 'pair' && natalChart) {
+        mkBtn(otherChart ? `Edit ${other.name}` : 'Add someone', null, editOther);
+      } else if (!natalChart && state.mode === 'sky') {
+        mkBtn('Add birth details', null, editBirth);
+      }
+      me.children[held]?.focus();
+    };
+
+    const switchMode = (nextMode) => {
+      state.mode = nextMode;
+      state.selected = null;
+      if (nextMode !== 'sky') triggerDrop();
+      renderTabs();
+      updateSheet(true);
+    };
+
+    const placementsText = (chart, label) => {
+      if (!chart) return '';
+      const sure = chart.bodies.filter((b) => !(b.name === 'Moon' && chart.moonUnsure));
+      const rows = sure.map((b) => {
+        const h = houseOf(b.lon, chart.asc);
+        return `${BODY_META[b.name].glyph} ${b.name}: ${formatDeg(b.lon, true)}${h ? ` · House ${h} (${HOUSES[h - 1]})` : ''}`;
+      });
+      if (chart.asc !== null) rows.push(`ASC Rising: ${formatDeg(chart.asc, true)}`);
+      return `${label}\n${rows.join('\n')}`;
+    };
+
+    const updateSheet = (announce = false) => {
+      if (!state.sky) {
+        put('.meaning-card-title', 'Brass Astrolabe');
+        put('.meaning-keywords-line', 'Setting the plate…');
+        return;
+      }
+      const sel = state.selected;
+      if (sel?.kind === 'body') {
+        const b = sel.body;
+        const meta = BODY_META[b.name];
+        const s = SIGNS[signIndex(b.lon)];
+        const trackLabel = b.track === 'natal' ? 'Your natal ' : b.track === 'mine' ? 'Your ' : b.track === 'theirs' ? `${other?.name}’s ` : b.track === 'transit' ? 'Transiting ' : '';
+        const h = (b.track === 'natal' || b.track === 'transit' || b.track === 'mine') && natalChart ? houseOf(b.lon, natalChart.asc) : null;
+        put('.meaning-card-title', `${trackLabel}${b.name} · ${formatDeg(b.lon)}`);
+        put('.meaning-keywords-line', `${meta.glyph} ${formatDeg(b.lon, true)}${b.retro ? ' · Retrograde ℞' : ''}${h ? ` · House ${h}` : ''}`);
+        put('.sky-blurb', `${meta.theme[0].toUpperCase() + meta.theme.slice(1)} in ${s.name}: ${s.theme}.`);
+        put('.meaning-copy', [
+          h ? `In your whole-sign houses this falls in house ${h}, the area of ${HOUSES[h - 1]}.` : '',
+          b.retro ? 'Currently moving retrograde against the stars, often read as a period to review or revisit.' : '',
+          meta.fact,
+        ].filter(Boolean).join('\n\n'));
+        put('.meaning-guidance', meta.question);
+        put('.meaning-context', 'Tap any other planet, house numeral, or aspect line on the brass wheel to inspect it.');
+        put('.meaning-meta', `${longDay(state.moment)} · Tropical zodiac`);
+        return;
+      }
+      if (sel?.kind === 'aspect') {
+        const asp = sel.asp;
+        const text = state.mode === 'pair' && other
+          ? contactLine(asp, other.name)
+          : `${asp.a} ${asp.verb} ${asp.b} (${asp.angle}°, orb ${asp.orb.toFixed(1)}°): ${asp.meaning}.`;
+        put('.meaning-card-title', `${asp.a} ${asp.name || ''} ${asp.b}`.trim());
+        put('.meaning-keywords-line', `${asp.angle}° aspect · orb ${asp.orb.toFixed(1)}°`);
+        put('.sky-blurb', text);
+        put('.meaning-copy', state.mode === 'pair' ? 'Both charts share the exact same tropical zodiac coordinates — neither wheel is rotated.' : 'Tighter orbs (under 1.5°) are drawn brighter on the central web.');
+        put('.meaning-guidance', 'Aspects describe conversations and tensions to notice, never fixed verdicts.');
+        put('.meaning-context', '');
+        put('.meaning-meta', `${longDay(state.moment)} · Tropical zodiac`);
+        return;
+      }
+      if (sel?.kind === 'house') {
+        const s = SIGNS[sel.signIdx];
+        put('.meaning-card-title', `House ${ROMAN_HOUSES[sel.house - 1]} · ${s.name}`);
+        put('.meaning-keywords-line', `Whole Sign house ${sel.house} · ${HOUSES[sel.house - 1]}`);
+        put('.sky-blurb', `${s.name} holds your house of ${HOUSES[sel.house - 1]}.`);
+        put('.meaning-copy', `In Whole Sign houses, the entire sign of your rising degree becomes House I, and each following sign forms one complete 30° house.`);
+        put('.meaning-guidance', `What in ${HOUSES[sel.house - 1]} feels most alive right now?`);
+        put('.meaning-context', '');
+        put('.meaning-meta', 'Whole Sign houses · Tropical zodiac');
+        return;
+      }
+
+      if (state.mode === 'sky') {
+        const rx = state.sky.retrogrades.map((b) => b.name);
+        const asp = findAspects(state.sky.bodies.filter((b) => !/Node/.test(b.name)), null, 5);
+        put('.meaning-card-title', `The sky on ${longDay(state.moment)}`);
+        put('.meaning-keywords-line', `10 planets + Nodes${rx.length ? ` · ℞ ${rx.join(', ')}` : ' · All direct'}`);
+        put('.sky-blurb', 'Turn the outer brass rim to scrub time, drag the brass alidade ruler to line up opposite degrees, or tap any planet or chord.');
+        put('.meaning-copy', [
+          'Placements',
+          ...state.sky.bodies.map((b) => `${b.glyph} ${b.name}: ${formatDeg(b.lon, true)}${b.retro ? ' ℞' : ''}`),
+          '',
+          asp.length ? 'Closest aspects' : '',
+          ...asp.slice(0, 6).map((c) => `${c.a} ${c.verb} ${c.b} (${c.orb.toFixed(1)}°): ${c.meaning}`),
+        ].filter(Boolean).join('\n'));
+        put('.meaning-guidance', 'Inspired by medieval Persian and Islamic planispheric astrolabes, this flat dial eliminates perspective slant so zodiac degrees and aspect chords stay exact.');
+        put('.meaning-context', 'Astronomy Engine computes the planetary longitudes and aspects. Astrological readings offer reflection, not fixed prediction.');
+        put('.meaning-meta', `${longDay(state.moment)} · Tropical zodiac`);
+      } else if (state.mode === 'natal') {
+        if (!natalChart) {
+          put('.meaning-card-title', 'Your chart & transits');
+          put('.meaning-keywords-line', 'Birth chart bi-wheel');
+          put('.sky-blurb', 'Add your birth details to mount your natal plate inside and watch today’s transit ring turn around it on the same zodiac.');
+          put('.meaning-copy', 'Your birth details stay strictly on this device. Only the town name is sent out to find its coordinates and time zone.');
+          put('.meaning-guidance', '');
+          put('.meaning-context', '');
+          put('.meaning-meta', '');
+        } else {
+          const sun = natalChart.bodies.find((b) => b.name === 'Sun');
+          const moon = natalChart.bodies.find((b) => b.name === 'Moon');
+          const inner = natalChart.bodies.filter((b) => !(b.name === 'Moon' && natalChart.moonUnsure));
+          const tr = state.showTransits ? findAspects(inner, state.sky.bodies, 4) : [];
+          put('.meaning-card-title', state.showTransits ? 'Your chart + Transits' : 'Your birth chart');
+          put('.meaning-keywords-line', [
+            `Sun ${formatDeg(sun.lon)}`,
+            !natalChart.moonUnsure ? `Moon ${formatDeg(moon.lon)}` : '',
+            natalChart.asc !== null ? `ASC ${formatDeg(natalChart.asc)}` : 'No birth time',
+          ].filter(Boolean).join(' · '));
+          put('.sky-blurb', state.showTransits
+            ? (tr.length ? `Transit ${tr[0].b} ${tr[0].verb} your natal ${tr[0].a} (${tr[0].orb.toFixed(1)}°). Spin the outer ring to travel through time.` : 'No close transits on this day. Spin the outer brass ring to step forward or back.')
+            : `Born in ${record.place.name}. Turn transits on to layer the current sky around your plate.`);
+          put('.meaning-copy', [
+            placementsText(natalChart, 'Your natal placements'),
+            state.showTransits && tr.length ? `\nActive transits on ${longDay(state.moment)}\n${tr.slice(0, 8).map((c) => `Transit ${c.b} ${c.verb} natal ${c.a} (${c.orb.toFixed(1)}°): ${c.meaning}`).join('\n')}` : '',
+          ].filter(Boolean).join('\n'));
+          put('.meaning-guidance', natalChart.timeUnknown ? 'Without a birth time there is no rising sign or house wheel, and the Moon is left out if it changed signs that day.' : '');
+          put('.meaning-context', 'Inner plate = your birth sky. Outer brass ring = active date on the exact same tropical zodiac.');
+          put('.meaning-meta', `${record.place.name} · Whole Sign houses · Tropical zodiac`);
+        }
+      } else if (state.mode === 'pair') {
+        if (!natalChart) {
+          put('.meaning-card-title', 'Connection bi-wheel');
+          put('.meaning-keywords-line', 'Add your birth chart first');
+          put('.sky-blurb', 'Add your own birth details first, then lay a second person’s chart plate over the pivot.');
+          put('.meaning-copy', '');
+        } else if (!otherChart) {
+          put('.meaning-card-title', 'Connection bi-wheel');
+          put('.meaning-keywords-line', 'Two charts on one zodiac');
+          put('.sky-blurb', 'Lay a second engraved plate onto the central pivot to compare two charts honestly — on the same tropical zodiac, never rotated.');
+          put('.meaning-copy', 'Add someone only if they are fine with it. Their details stay strictly on this device and never go out with a card reading.');
+        } else {
+          const list = contacts(natalChart, otherChart, 5);
+          put('.meaning-card-title', `You and ${other.name}`);
+          put('.meaning-keywords-line', `○ You (inner) · ◆ ${other.name} (outer)`);
+          put('.sky-blurb', list.length ? contactLine(list[0], other.name) : `No close contacts between your planets and ${other.name}’s.`);
+          put('.meaning-copy', [
+            list.length ? list.slice(0, 8).map((c) => contactLine(c, other.name)).join('\n\n') : '',
+            '',
+            placementsText(natalChart, 'Your placements'),
+            '',
+            placementsText(otherChart, `${other.name}’s placements`),
+          ].filter(Boolean).join('\n'));
+          put('.meaning-guidance', 'These are patterns to notice and talk about, not a verdict on the two of you.');
+          put('.meaning-context', 'Both plates share the exact same tropical zodiac longitude scale.');
+          put('.meaning-meta', 'Device-only · Never sent with readings');
+        }
+      }
+      if (announce) {
+        el.querySelector('.sky-said').textContent = card.querySelector('.meaning-card-title').textContent;
+      }
+    };
+
+    const offMoment = onSkyMoment((date, src) => {
+      if (view !== state) return;
+      state.moment = date;
+      bar.set(dayKey(date));
+      if (Aref) state.sky = skySnapshot(Aref, date, { includeOuter: true, includeNodes: true });
+      updateSheet(src !== 'astrolabe-scrub');
+    });
+
+    loadAstronomy().then((A) => {
+      Aref = A;
+      if (view !== state) return;
+      state.sky = skySnapshot(A, state.moment, { includeOuter: true, includeNodes: true });
+      cachedSky = state.sky;
+      refreshCharts();
+      renderTabs();
+      updateSheet(false);
+      if (state.mode !== 'sky') triggerDrop();
+    }).catch(() => put('.meaning-keywords-line', 'Could not load planet tables.'));
+
+    // Pointer interaction:
+    //   - Tap any planet, aspect chord, or house numeral to inspect
+    //   - Drag outer rim / transit ring circularly to scrub time
+    //   - Drag alidade tip in Sky mode to rotate the brass aspect ruler
+    let lastGeom = { cx: innerWidth / 2, cy: innerHeight * 0.45, R: 170 };
+    let lastDayMark = dayKey(state.moment);
+    const angleAt = (x, y) => Math.atan2(y - lastGeom.cy, x - lastGeom.cx);
+    canvas.addEventListener('pointerdown', (e) => {
+      const dist = Math.hypot(e.clientX - lastGeom.cx, e.clientY - lastGeom.cy);
+      const R = lastGeom.R;
+      // Check alidade handles first in Sky mode
+      if (state.mode === 'sky' && state.alidadePts) {
+        const d0 = Math.hypot(e.clientX - state.alidadePts.x0, e.clientY - state.alidadePts.y0);
+        const d1 = Math.hypot(e.clientX - state.alidadePts.x1, e.clientY - state.alidadePts.y1);
+        if (d0 < 28 || d1 < 28) {
+          state.drag = { kind: 'alidade', pid: e.pointerId, lastA: angleAt(e.clientX, e.clientY), moved: false };
+          canvas.setPointerCapture?.(e.pointerId);
+          return;
+        }
+      }
+      // Check outer ring scrub (available in Sky mode and Natal+Transits mode)
+      const canScrub = state.mode === 'sky' || (state.mode === 'natal' && natalChart && state.showTransits);
+      const scrubMinR = state.mode === 'natal' ? R * 0.66 : R * 0.84;
+      if (canScrub && dist >= scrubMinR && dist <= R * 1.12) {
+        state.drag = {
+          kind: 'scrub', pid: e.pointerId, lastA: angleAt(e.clientX, e.clientY),
+          ms: state.moment.getTime(), moved: false, sx: e.clientX, sy: e.clientY,
+        };
+        canvas.setPointerCapture?.(e.pointerId);
+        return;
+      }
+      state.drag = { kind: 'tap', pid: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false };
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const d = state.drag;
+      if (!d || e.pointerId !== d.pid) return;
+      if (d.kind === 'tap') {
+        if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 8) d.moved = true;
+        return;
+      }
+      const curA = angleAt(e.clientX, e.clientY);
+      let dA = curA - d.lastA;
+      if (dA > Math.PI) dA -= Math.PI * 2;
+      if (dA < -Math.PI) dA += Math.PI * 2;
+      if (Math.abs(dA) < 0.002) return;
+      d.lastA = curA;
+      d.moved = true;
+      if (d.kind === 'alidade') {
+        state.alidadeLon = norm(state.alidadeLon - dA / RAD);
+      } else if (d.kind === 'scrub' && Aref) {
+        // One full turn counter-clockwise ≈ 60 days forward
+        const deltaDays = (-dA / (Math.PI * 2)) * 60;
+        d.ms += deltaDays * DAY_MS;
+        const next = setSkyMoment(new Date(d.ms), 'astrolabe-scrub');
+        d.ms = next.getTime();
+        const dk = dayKey(next);
+        if (dk !== lastDayMark) {
+          lastDayMark = dk;
+          playBrassTick(0.32);
+        }
+      }
+    });
+
+    const endDrag = (e) => {
+      const d = state.drag;
+      if (!d || e.pointerId !== d.pid) return;
+      state.drag = null;
+      if (!d.moved) {
+        const hit = state.hits
+          .filter((h) => Math.hypot(h.x - e.clientX, h.y - e.clientY) <= h.r)
+          .sort((a, b) => a.p - b.p || Math.hypot(a.x - e.clientX, a.y - e.clientY) - Math.hypot(b.x - e.clientX, b.y - e.clientY))[0];
+        if (hit) {
+          state.selected = hit;
+          playBrassTick(0.42);
+          updateSheet(true);
+        } else if (state.tall) {
+          setTall(false);
+        } else if (state.selected) {
+          state.selected = null;
+          updateSheet(false);
+        }
+      } else if (d.kind === 'scrub') {
+        updateSheet(true);
+      }
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    function frame(now) {
+      const W = el.clientWidth, H = el.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (state.length > 0) {
+        state.t = clamp(state.dir > 0 ? (now - state.start) / state.length : 1 - (now - state.start) / state.length);
+      } else {
+        state.t = state.dir > 0 ? 1 : 0;
+      }
+      if (state.dir < 0 && state.t <= 0) { done(); return; }
+
+      if (state.plateDrop < 1) {
+        state.plateDrop = still() ? 1 : clamp((now - state.dropStart) / 520);
+      }
+
+      const { go, tilt } = liftStage(state.t);
+      const topPad = W >= 760 ? 64 : 108;
+      const bottomPad = 178;
+      const availH = Math.max(180, H - topPad - bottomPad);
+      const targetR = Math.min(W * 0.45, availH * 0.47, 265);
+      const targetCx = W / 2;
+      const targetCy = topPad + availH / 2;
+      const geom = {
+        cx: mix(from.cx, targetCx, go),
+        cy: mix(from.cy, targetCy, go),
+        R: from.R * (targetR / Math.max(12, from.R)) ** go,
+      };
+      lastGeom = geom;
+
+      if (deck && box && !still()) carryTable(deck, box, { x: from.cx, y: from.cy }, { x: geom.cx, y: geom.cy }, geom.R / Math.max(12, from.R));
+
+      g.clearRect(0, 0, W, H);
+      if (tilt > 0.01) {
+        g.save();
+        g.globalAlpha = tilt;
+        const bg = g.createRadialGradient(W / 2, targetCy, targetR * 0.2, W / 2, targetCy, Math.max(W, H) * 0.85);
+        bg.addColorStop(0, '#191420');
+        bg.addColorStop(0.55, '#0c0c18');
+        bg.addColorStop(1, '#05060d');
+        g.fillStyle = bg;
+        g.fillRect(0, 0, W, H);
+        paintStars(g, stars, (a, elv) => {
+          const x = W / 2 + ((a % 360) - 180) * (W / 180);
+          const y = H * 0.9 - (elv + 10) * (H / 95);
+          return x >= -5 && x <= W + 5 && y >= -5 && y <= H + 5 ? { x, y } : null;
+        }, 0, now, still());
+        g.restore();
+      }
+
+      const drawnWheel = drawAstrolabe(g, {
+        ...geom,
+        mode: state.mode,
+        skyBodies: state.sky?.bodies || [],
+        natalChart,
+        otherChart,
+        showTransits: state.showTransits,
+        plateDrop: state.plateDrop,
+        alidadeLon: state.alidadeLon,
+        selected: state.selected,
+        scrubActive: state.drag?.kind === 'scrub',
+        detail: smooth((state.t - 0.35) / 0.65),
+      });
+      state.hits = drawnWheel.hits;
+      state.alidadePts = drawnWheel.alidadePts;
+
+      el.querySelector('.sky-top').style.opacity = String(smooth(state.t));
+      card.dataset.state = state.t > 0.9 && state.dir >= 0 ? (state.tall ? 'expanded' : 'peek') : 'hidden';
+      state.raf = requestAnimationFrame(frame);
+    }
+
+    function done() {
+      cancelAnimationFrame(state.raf);
+      removeEventListener('keydown', onKey);
+      offMoment();
+      if (deck) restTable(deck);
+      el.remove();
+      view = null;
+      drawn = '';
+    }
+
+    state.raf = requestAnimationFrame(frame);
+    return state;
+  }
+}

@@ -12,11 +12,11 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=363';
+import { TableDrawerController } from '../table/drawer.js?v=364';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=245';
+import { TABLE_TOOLS } from '../table/tools.js?v=246';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
 import { TableMats } from './render/table-mats.js?v=34';
 import { initShareSpread } from './share-spread.js?v=28';
@@ -24,7 +24,7 @@ import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=245';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=246';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2114,7 +2114,16 @@ async function initTarotCards() {
     }
     syncResting();
     renderer.setProps(ONE_TOOL ? [] : tableTools.filter((t) => !parked.has(t.id)).map(propFor));
-    if (tableDrawer) tableDrawer.setOnTable([...tableTools.map((t) => t.id), ...liveDeckIds(), ...(candleApi?.state ? [candleToolId()] : []), ...(coinsApi?.state ? ['iching-coins'] : []), ...(window.__MM_ORRERY__?.state ? ['orrery'] : []), ...(altarMat ? ['mat-' + altarMat] : [])]);
+    if (tableDrawer) tableDrawer.setOnTable([
+      ...tableTools.map((t) => t.id),
+      ...liveDeckIds(),
+      ...(candleApi?.state ? [candleToolId()] : []),
+      ...(coinsApi?.state ? ['iching-coins'] : []),
+      ...(window.__MM_ORRERY__?.state ? ['orrery'] : []),
+      ...(window.__MM_ASTROLABE__?.state ? ['astrolabe'] : []),
+      ...(window.__MM_VOLVELLE__?.state ? ['volvelle'] : []),
+      ...(altarMat ? ['mat-' + altarMat] : []),
+    ]);
     // Header button names the tool in use
     const label = document.getElementById('drawer-handle-label');
     if (label) {
@@ -2276,6 +2285,8 @@ async function initTarotCards() {
     if (id === 'intention-candle' || id === 'candle-clarity') return Boolean(candleApi?.state) && candleToolId() === id;
     if (id === 'iching-coins') return Boolean(coinsApi?.state);
     if (id === 'orrery') return Boolean(window.__MM_ORRERY__?.state);
+    if (id === 'astrolabe') return Boolean(window.__MM_ASTROLABE__?.state);
+    if (id === 'volvelle') return Boolean(window.__MM_VOLVELLE__?.state);
     return tableTools.some((t) => t.id === id) || (deckOnTable && activeDeckId === id);
   }
 
@@ -2359,7 +2370,7 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=19').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=20').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
@@ -2388,6 +2399,8 @@ async function initTarotCards() {
       // Stand the candle just right of the deck; the coins are cast on the open cloth below it
       const home = sim.getDeckHome?.() || { x: 0, y: 0 };
       if (id === 'orrery') window.__MM_ORRERY__?.place();
+      else if (id === 'astrolabe') window.__MM_ASTROLABE__?.place();
+      else if (id === 'volvelle') window.__MM_VOLVELLE__?.place();
       else if (id === 'iching-coins') tableCoins?.then((c) => c.place(0, home.y - 1.95));
       else tableCandle?.then((c) => {
         // Beside the deck, unless that would stand it off the edge of a phone screen.
@@ -2455,6 +2468,12 @@ async function initTarotCards() {
     } else if (id === 'orrery') {
       window.__MM_ORRERY__?.remove();
       audio.playWoodSet(false);
+    } else if (id === 'astrolabe') {
+      window.__MM_ASTROLABE__?.remove();
+      audio.playWoodSet(false);
+    } else if (id === 'volvelle') {
+      window.__MM_VOLVELLE__?.remove();
+      audio.playWoodSet(false);
     } else if (id === 'iching-coins') {
       coinsApi?.remove();
       audio.playWoodSet(false);
@@ -2488,12 +2507,17 @@ async function initTarotCards() {
         // except for the featured deck, which opens in focus on the table.
         if ((ONE_TOOL || opts?.focus) && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
       },
-      // Tapping the orrery's empty cubby goes to it; it is put away by dragging it off the table.
+      // Tapping a brass instrument's empty cubby goes to it; it is put away by dragging it off the table.
       onPutAwayTool: id => {
         if (guideLocksDrawer()) return;
-        if (id !== 'orrery') { putAwayTool(id); return; }
-        tableDrawer.close();
-        window.__MM_ORRERY__?.place();
+        if (id === 'orrery' || id === 'astrolabe' || id === 'volvelle') {
+          tableDrawer.close();
+          if (id === 'orrery') window.__MM_ORRERY__?.place();
+          else if (id === 'astrolabe') window.__MM_ASTROLABE__?.place();
+          else window.__MM_VOLVELLE__?.place();
+          return;
+        }
+        putAwayTool(id);
       },
       onPutAwayDeck: () => { if (!guideLocksDrawer()) putAwayTool(activeDeckId); },
     });
@@ -4323,10 +4347,12 @@ async function initTarotCards() {
         const sz = getToolWorldSize(getToolById(id));
         return { id, x, y, box: { l: sz.w / 2, r: sz.w / 2, b: sz.h / 2 + 0.35, t: sz.h / 2 } }; // the stack's near edge shows below its top card
       });
-      const candle = candleApi?.state, coins = coinsApi?.state, orrery = window.__MM_ORRERY__?.spot;
+      const candle = candleApi?.state, coins = coinsApi?.state, orrery = window.__MM_ORRERY__?.spot, astrolabe = window.__MM_ASTROLABE__?.spot, volvelle = window.__MM_VOLVELLE__?.spot;
       if (candle) items.push({ id: 'candle', x: candle.x, y: candle.y, box: { l: 0.7, r: 0.7, b: 0.7, t: 0.9 } });
       if (coins) items.push({ id: 'coins', x: coins.x, y: coins.y, box: { l: 1.25, r: 1.25, b: 1.3, t: 0.9 } });
-      if (orrery) items.push({ id: 'orrery', x: orrery.x, y: orrery.y, box: { l: 1.7, r: 1.7, b: 0.75, t: Math.min(4, upright(orrery.x, orrery.y, 2.6)) } });
+      if (orrery) items.push({ id: 'orrery', x: orrery.x, y: orrery.y, box: { l: 2.3, r: 2.3, b: 1.0, t: Math.min(5.2, upright(orrery.x, orrery.y, 3.6)) } });
+      if (astrolabe) items.push({ id: 'astrolabe', x: astrolabe.x, y: astrolabe.y, box: { l: 1.35, r: 1.35, b: 1.35, t: 1.35 } });
+      if (volvelle) items.push({ id: 'volvelle', x: volvelle.x, y: volvelle.y, box: { l: 1.0, r: 1.0, b: 1.0, t: 1.0 } });
       if (moonRite) items.push(...moonRite.items);
       const bd = sim.bounds;
       const card = { l: sim.cardW / 2, r: sim.cardW / 2, b: sim.cardH / 2, t: sim.cardH / 2 };
@@ -4349,6 +4375,8 @@ async function initTarotCards() {
       if (id === 'candle') candleApi?.slideTo(x, y);
       else if (id === 'coins') coinsApi?.slideTo(x, y);
       else if (id === 'orrery') window.__MM_ORRERY__?.slideTo(x, y);
+      else if (id === 'astrolabe') window.__MM_ASTROLABE__?.slideTo(x, y);
+      else if (id === 'volvelle') window.__MM_VOLVELLE__?.slideTo(x, y);
       else if (deckOnTable && id === activeDeckId) sim.setDeckHome(x, y, true);
       else {
         const t = tableTools.find((o) => o.id === id);

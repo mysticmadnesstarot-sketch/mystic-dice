@@ -1,11 +1,19 @@
 .sky-prop { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 4; pointer-events: none; }
+.sky-prop-volvelle, .sky-prop-astrolabe { z-index: 3; }
 .sky-peek { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; position: fixed; padding: 0; z-index: 20; border: 0; border-radius: 50%; background: transparent; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.sky-peek-volvelle, .sky-peek-astrolabe { z-index: 19; }
 .sky-peek[hidden], .sky-prop[hidden] { display: none; }
 .sky { position: fixed; inset: 0; z-index: 90; color: #f4f1ff; touch-action: none; user-select: none; -webkit-user-select: none; }
 .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sky button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.sky-top { position: absolute; left: 0; right: 0; top: calc(8px + env(safe-area-inset-top)); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.sky-back { margin-left: 10px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(20,18,34,.7); font-size: 13px; }
+.sky-top { position: absolute; left: 0; right: 0; top: calc(8px + env(safe-area-inset-top)); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; pointer-events: none; }
+.sky-top > * { pointer-events: auto; }
+.sky-top-row { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; }
+.sky-back { margin-left: 10px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(20,18,34,.74); font-size: 13px; }
+/* quick-jump lunar event pills on the Lunar Volvelle */
+.sky-jumps { align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 10px; }
+.sky .sky-jumps button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(230,200,130,.36); background: rgba(26,20,16,.76); color: #f4e6c4; font: 600 12px Inter, system-ui, sans-serif; }
+.sky .sky-jumps button:active { background: rgba(230,200,130,.24); }
 /* the same bottom card as a card meaning: title and keywords peek, pull up for the rest */
 .sky .sky-card { transform: translate(-50%, 0); user-select: none; -webkit-user-select: none; }
 .sky .sky-card[data-state="hidden"] { visibility: hidden; transform: translate(-50%, 101%); }
@@ -13,8 +21,8 @@
 .sky .sky-card [hidden] { display: none; }
 
 .sky-blurb { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; opacity: .9; }
-.sky .sky-me { display: flex; gap: 8px; padding: 0 16px calc(12px + env(safe-area-inset-bottom)); }
-.sky .sky-me button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); font-size: 13px; }
+.sky .sky-me { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px calc(12px + env(safe-area-inset-bottom)); }
+.sky .sky-me button { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); font-size: 12.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sky .sky-me button[aria-pressed="true"] { background: #f4f1ff; color: #14121f; }
 .sky .sky-card[data-state="peek"] .meaning-card-top { padding-bottom: 10px; }
 .sky .sky-birth { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 40; box-sizing: border-box; width: min(500px, 100%); max-height: 88dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: #17130f; touch-action: pan-y; }
@@ -33,12 +41,9 @@
 .sky .sky-birth .sky-main { background: #f4f1ff; color: #14121f; font-weight: 600; }
 .sky-error:empty { display: none; }
 /* the date the planets show */
-.sky-top { pointer-events: none; }
-.sky-top > * { pointer-events: auto; }
-.sky-back { min-height: 40px; }
 .sky-date { align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: calc(100% - 16px); }
 .sky-date[hidden] { display: none; }
-.sky .sky-date button, .sky-date input { box-sizing: border-box; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(20,18,34,.7); color: #f4f1ff; font: 600 14px Inter, system-ui, sans-serif; }
+.sky .sky-date button, .sky-date input { box-sizing: border-box; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(20,18,34,.74); color: #f4f1ff; font: 600 14px Inter, system-ui, sans-serif; }
 .sky .sky-date button[data-step] { padding: 0; font-size: 22px; line-height: 1; }
 .sky-date input { min-width: 150px; font-size: 16px; color-scheme: dark; user-select: text; -webkit-user-select: text; }
 .sky .sky-date button[aria-disabled="true"] { opacity: .4; cursor: default; }
@@ -47,12 +52,14 @@
 .sky-date-note { flex-basis: 100%; margin: 0; text-align: center; font-size: 13px; text-shadow: 0 1px 4px #000; }
 .sky-date-note:empty { display: none; }
 .sky-said { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.sky .sky-me button { min-height: 40px; }
-@media (min-width: 760px) { .sky-date { position: absolute; top: 0; left: 50%; transform: translateX(-50%); } }
-/* comparing two charts */
-.sky .sky-me { flex-wrap: wrap; gap: 8px 4px; padding-left: 8px; padding-right: 8px; }
-.sky .sky-me button { padding: 0 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 760px) {
+  .sky-date { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+  .sky-volvelle .sky-jumps { margin-top: 8px; }
+}
 .sky .sky-card .meaning-copy, .sky .sky-card .meaning-guidance, .sky .sky-card .meaning-context { white-space: pre-line; }
 .sky .sky-birth:focus { outline: none; }
 .sky-birth h2, .sky-birth p { flex: none; }
 .sky .sky-birth [data-x] { min-width: 40px; }
+.sky-volvelle canvas, .sky-astrolabe canvas { cursor: grab; }
+.sky-volvelle canvas:active, .sky-astrolabe canvas:active { cursor: grabbing; }
+.sky.is-leaving { pointer-events: none; }

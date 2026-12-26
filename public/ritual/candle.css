@@ -6,9 +6,32 @@
 .cr-words { width: 100%; box-sizing: border-box; height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); padding: 0 12px; font-size: 16px; text-align: center; }
 .cr-time { font-size: 24px; font-variant-numeric: tabular-nums; margin: 0; }
 .cr-foot button { background: none; border: 0; padding: 4px 2px; font-size: 12px; opacity: .7; cursor: pointer; }
-.cr-match { position: fixed; z-index: 61; width: 0; height: 0; pointer-events: none; }
-.cr-match::after { content: ''; position: absolute; left: -2px; top: 0; width: 5px; height: 76px; border-radius: 3px; background: linear-gradient(#3a1d10 0 11px, #d8b98a 11px); transform: rotate(-28deg); transform-origin: top; }
+.cr-match { position: fixed; z-index: 61; width: 0; height: 0; pointer-events: none; transition: transform .36s cubic-bezier(.22,1,.36,1), opacity .75s ease; }
+.cr-match::after { content: ''; position: absolute; left: -2px; top: 0; width: 5px; height: 76px; border-radius: 3px; background: linear-gradient(#3a1d10 0 11px, #d8b98a 11px); transform: rotate(-28deg); transform-origin: top; transition: background .25s ease; }
 .cr-match i { position: absolute; left: -8px; top: -30px; width: 16px; height: 34px; border-radius: 50% 50% 46% 46% / 66% 66% 34% 34%; background: radial-gradient(ellipse at 50% 74%, #fff8d6 0 18%, #ffd36b 42%, #f4872a 72%, rgba(190,60,10,0) 100%); box-shadow: 0 0 26px 8px rgba(255,160,60,.35); }
+.cr-match.is-shaking { animation: cr-shake .52s ease-in-out forwards; transform-origin: 24px 66px; }
+.cr-match.is-charred::after { background: linear-gradient(#120f0d 0 16px, #4e3422 21px, #c4a173 30px); }
+.cr-match.is-charred::before { content: ''; position: absolute; left: -3px; top: -1px; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #ff8f3a 0%, #c84214 55%, rgba(20,14,12,0) 100%); box-shadow: 0 0 8px 2px rgba(255,110,40,.65); animation: cr-ember 1.05s ease-out forwards; z-index: 2; }
+.cr-match.is-extinguished i { animation: cr-snuff .18s ease-in forwards; }
+.cr-match.is-fading { opacity: 0; }
+.cr-smoke { position: absolute; left: -8px; top: -12px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, rgba(226,222,232,.56) 0%, rgba(192,188,202,.28) 50%, rgba(160,156,170,0) 76%); filter: blur(2px); opacity: 0; animation: cr-smoke-rise 1.25s cubic-bezier(.22,.6,.35,1) var(--delay, 0s) forwards; pointer-events: none; }
+@keyframes cr-shake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  16% { transform: translate(22px, 18px) rotate(-14deg); }
+  34% { transform: translate(44px, 24px) rotate(18deg); }
+  52% { transform: translate(26px, 28px) rotate(-15deg); }
+  70% { transform: translate(42px, 28px) rotate(12deg); }
+  86% { transform: translate(31px, 30px) rotate(-6deg); }
+  100% { transform: translate(34px, 30px) rotate(0deg); }
+}
+@keyframes cr-snuff { 0% { opacity: 1; transform: scale(1) skewX(0deg); } 55% { opacity: .8; transform: scale(.65, .35) skewX(24deg); } 100% { opacity: 0; transform: scale(.15, .05) translateY(-6px); } }
+@keyframes cr-ember { 0% { opacity: 1; } 35% { opacity: .8; } 100% { opacity: 0; } }
+@keyframes cr-smoke-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(.55); }
+  18% { opacity: .72; transform: translate(calc(var(--drift, 12px) * .25), -18px) scale(.95); }
+  62% { opacity: .44; transform: translate(calc(var(--drift, 12px) * .85), -58px) scale(1.85); }
+  100% { opacity: 0; transform: translate(var(--drift, 12px), -96px) scale(2.8); }
+}
 .candle-sheet { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 60; width: min(500px, 100%); max-height: 88dvh; box-sizing: border-box; overflow: hidden; border-radius: 22px 22px 0 0; background: rgba(24,19,15,.95); border: 1px solid rgba(255,255,255,.1); border-bottom: 0; color: #f4ede2; display: flex; flex-direction: column; box-shadow: 0 -10px 36px rgba(0,0,0,.62); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); transition: transform .32s cubic-bezier(.22,1,.36,1); animation: cr-up .3s cubic-bezier(.22,1,.36,1); }
 .candle-sheet.is-struck { transform: translate(-50%, 105%); }
 @keyframes cr-up { from { transform: translate(-50%, 60%); opacity: 0; } }
@@ -44,7 +67,7 @@
 .cr-foot { display: flex; justify-content: space-between; margin-top: 14px; }
 .cr-foot button { min-height: 40px; }
 .cr-hint { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom)); margin: 0; width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; padding: 8px 16px; border-radius: 999px; background: rgba(24,19,15,.86); text-align: center; color: #f4ede2; font-size: 15px; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .candle-sheet, .cr-more, .cr-chevron, .cr-match i, .cr-match u { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .candle-sheet, .cr-more, .cr-chevron, .cr-match, .cr-match i, .cr-match u, .cr-smoke { transition: none; animation: none; } .cr-match.is-fading { transition: opacity .45s ease; } }
 /* The strip is the foot of an old paper matchbook: aged card, red print, and grit worn by the matches before yours. */
 .cr-strip { align-self: stretch; margin: 6px -18px 0; padding: 0 0 env(safe-area-inset-bottom); border: 0; display: block; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; background: #4a1f1a; }
 .cr-cover { position: relative; display: grid; place-items: center; height: 46px; color: #9c2b1e; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.028 .06' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .36  0 0 0 0 .2  0 0 0 0 .08  0 0 0 1.1 -.56'/%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .18  0 0 0 0 .08  0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='300' height='60' filter='url(%23f)'/%3E%3Crect width='300' height='60' filter='url(%23g)'/%3E%3C/svg%3E"), linear-gradient(#efe0bd, #e2cc9d 80%, #c9ae7c); box-shadow: inset 0 1px 0 rgba(255,250,230,.8), 0 2px 4px rgba(0,0,0,.55); z-index: 1; }
