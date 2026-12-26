@@ -1,92 +1,51 @@
-#!/usr/bin/env python3
-"""Reversible Water Margin back: Kuniyoshi's dragon (from the Gongsun Sheng print) twice, circling a pearl.
-Usage: make_kuni_back.py <source dir>. The waves, pearl and frame are MMTC drawing."""
-import json, pathlib, sys
-from PIL import Image, ImageDraw, ImageFilter
+"""Reversible Water Margin back: the waves from Kuniyoshi's Guan Sheng print (card sk-04), flattened to five colours
+and traced to vector, with MMTC-drawn blossoms. Needs opencv, vtracer and cairosvg. Run from anywhere."""
+import io, math, os, pathlib, tempfile
+import cv2, numpy as np, vtracer, cairosvg
+from PIL import Image
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-DECK = ROOT / 'public/cards/decks/kuniyoshi-heroes'
-W, H, S = 500, 737, 3
-BLUE, DEEP, FOAM, CREAM, RED = '#1d4470', '#142f50', '#7d9fbc', '#efe4c8', '#b23a2a'
-# outline of the dragon on the 900px-wide working crop
-CUT = [(598,205),(640,170),(668,148),(700,150),(730,137),(764,162),(778,188),(788,208),(752,212),(722,208),(746,240),(752,290),(734,345),(770,328),(806,316),(826,340),(818,378),(792,415),(752,450),(700,462),(660,490),(622,530),(615,562),(588,612),(540,662),(480,706),(400,730),(300,736),(225,716),(150,676),(90,608),(50,510),(24,400),(14,290),(14,200),(20,120),(26,70),(44,130),(82,215),(108,300),(122,390),(150,470),(195,528),(255,568),(330,586),(400,566),(460,532),(452,505),(468,470),(498,432),(497,385),(510,330),(530,290),(550,237),(575,212)]
+DECK = pathlib.Path(__file__).resolve().parents[2] / 'public/cards/decks/kuniyoshi-heroes'
+TMP = pathlib.Path(tempfile.mkdtemp())
+im=cv2.imread(str(DECK / 'cards/sk-04.webp'))[0:170,0:212]
+W,H=1000,1474
+big=cv2.resize(im,(W,int(170*W/212)),interpolation=cv2.INTER_LANCZOS4)
+big=cv2.bilateralFilter(big,11,45,9); big=cv2.medianBlur(big,5)
+lab=cv2.cvtColor(big,cv2.COLOR_BGR2LAB).reshape(-1,3).astype(np.float32)
+cv2.setRNGSeed(3)
+_,lbl,cen=cv2.kmeans(lab,5,None,(cv2.TERM_CRITERIA_EPS+cv2.TERM_CRITERIA_MAX_ITER,40,.3),5,cv2.KMEANS_PP_CENTERS)
+order=np.argsort(cen[:,0]); rank=np.argsort(order)          # dark -> light
+lv=rank[lbl.ravel()].reshape(big.shape[:2]).astype(np.float32)
+th=lv.shape[0]
+full=np.zeros((H,W),np.float32); full[:th]=lv
+bot=np.zeros((H,W),np.float32); bot[H-th:]=lv[::-1,::-1]
+yy,xx=np.mgrid[0:H,0:W]
+# seam runs with the current, so the two halves meet along a streak
+seam=H/2-(xx-W/2)*0.30+22*np.sin((xx-W/2)/85)
+use_bot=yy>seam
+use_bot=np.where(yy<H-th,False,np.where(yy>=th,True,use_bot))
+lv=np.where(use_bot,bot,full).astype(np.uint8)
+lv=cv2.medianBlur(lv,7)
+# ink, deep water, streak, water, foam
+pal=['#0f2444','#173d66','#1f5c86','#6f9fb5','#f2e7cb']
+rgb=np.array([[int(c[i:i+2],16) for i in (5,3,1)] for c in pal],np.uint8)
+cv2.imwrite(str(TMP / 'flat.png'),rgb[lv])
+vtracer.convert_file(str(TMP / 'flat.png'),str(TMP / 'trace.svg'),vtracer.Config(clustering='color-cluster',filter_speckle=30,color_precision=8,layer_difference=4,path_precision=1))
+svg=(TMP / 'trace.svg').read_text(); inner=svg[svg.index('>',svg.index('<svg'))+1:svg.rindex('</svg>')]
 
-
-def smooth(pts, n=8):
-    out = []
-    for i in range(len(pts)):
-        p0, p1, p2, p3 = (pts[(i + k - 1) % len(pts)] for k in range(4))
-        for j in range(n):
-            t = j / n
-            out.append(tuple(.5 * (2 * p1[c] + (p2[c] - p0[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t * t
-                                   + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t ** 3) for c in (0, 1)))
-    return out
-
-
-def dragon(src):
-    found = {x['title']: x['file'] for x in json.loads((src / 'manifest.json').read_text())['items']}
-    title = next(x['title'] for x in json.loads((ROOT / 'tools/decks/meanings/kuniyoshi-heroes-all.json').read_text()) if x['id'] == 'sk-12')
-    im = Image.open(src / found[title]).convert('RGB')
-    w, h = im.size
-    im = im.crop((0, int(h * .52), int(w * .75), h)).resize((900, int(900 * h * .48 / (w * .75))), Image.Resampling.LANCZOS)
-    m = Image.new('L', (im.width * S, im.height * S), 0)
-    ImageDraw.Draw(m).polygon([(x * S, y * S) for x, y in smooth(CUT)], fill=255)
-    m = m.resize(im.size, Image.Resampling.LANCZOS)
-    d = im.convert('RGBA'); d.putalpha(m)
-    return d.crop(m.getbbox())
-
-
-def waves():
-    im = Image.new('RGB', (W * S, H * S), BLUE)
-    d = ImageDraw.Draw(im)
-    step, r = 70 * S, 34 * S
-    cx, cy = W * S // 2, H * S // 2
-    for row in range(-14, 15):
-        for col in range(-5, 6):
-            x, y = cx + col * step + (row % 2) * step // 2, cy + row * 30 * S
-            for k, rr in enumerate((r, r * 2 // 3, r // 3)):
-                d.pieslice((x - rr, y - rr, x + rr, y + rr), 180, 360, fill=DEEP if k % 2 == 0 else BLUE, outline=FOAM, width=S)
-    im = Image.blend(Image.new('RGB', im.size, BLUE), im, .55)
-    # the scales only read one way up, so mirror the top half into the bottom
-    top = im.crop((0, 0, W * S, H * S // 2))
-    im.paste(top.rotate(180), (0, H * S - top.height))
-    return im
-
-
-def main(src):
-    dr = dragon(pathlib.Path(src))
-    dw = 414 * S
-    dr = dr.resize((dw, round(dr.height * dw / dr.width)), Image.Resampling.LANCZOS)
-    card = waves()
-    cx, cy = W * S // 2, H * S // 2
-
-    def place(img, x, y):
-        a = img.getchannel('A')
-        pad = Image.new('L', (img.width + 40 * S, img.height + 40 * S), 0)
-        pad.paste(a, (20 * S, 20 * S))
-        halo = pad.filter(ImageFilter.MaxFilter(7 * S // 2 * 2 + 1))
-        card.paste(Image.new('RGB', pad.size, CREAM), (x - 20 * S, y - 20 * S), halo)
-        card.paste(img, (x, y), a)
-
-    x, y = cx - dw // 2, cy + 4 * S
-    place(dr, x, y)
-    place(dr.rotate(180), W * S - x - dw, H * S - y - dr.height)
-    d = ImageDraw.Draw(card)
-    flame = Image.new('RGBA', card.size)
-    fd = ImageDraw.Draw(flame)
-    tongue = [(-50, -8), (-44, -44), (-16, -62), (-30, -40), (2, -52), (34, -84), (28, -54), (52, -62), (40, -36), (50, -8), (0, 0)]
-    fd.polygon([(cx + x * S, cy + y * S) for x, y in smooth(tongue)], fill=RED, outline=CREAM, width=3 * S)
-    flame.alpha_composite(flame.rotate(180, center=(cx, cy)))
-    card.paste(flame, (0, 0), flame)
-    d = ImageDraw.Draw(card)
-    for r, fill in ((43, DEEP), (38, CREAM)):
-        d.ellipse((cx - r * S, cy - r * S, cx + r * S, cy + r * S), fill=fill)
-    for r, start in ((27, 0), (15, 180)):   # the swirl on the pearl
-        d.arc((cx - r * S, cy - r * S, cx + r * S, cy + r * S), start, start + 270, fill=BLUE, width=5 * S)
-    for inset, width, col in ((0, 20, DEEP), (20, 4, CREAM), (30, 2, CREAM)):
-        d.rectangle((inset * S, inset * S, W * S - inset * S - 1, H * S - inset * S - 1), outline=col, width=width * S)
-    card.resize((W, H), Image.Resampling.LANCZOS).save(DECK / 'back-v2.webp', 'WEBP', quality=88)
-
-
-if __name__ == '__main__':
-    main(sys.argv[1])
+def blossom(x,y,r,a):
+    s=''
+    for k in range(5):
+        s+=(f'<path transform="translate({x} {y}) rotate({a+72*k}) scale({r/50})" d="M0 0 C-30 -8 -40 -44 -16 -50 Q-6 -52 0 -42 Q6 -52 16 -50 C40 -44 30 -8 0 0 Z" '
+            'fill="#c23f2b" stroke="#0f2444" stroke-width="4.5" stroke-linejoin="round"/>')
+    s+=f'<g transform="translate({x} {y}) rotate({a}) scale({r/50})">'
+    for k in range(7):
+        t=k*2*math.pi/7
+        s+=f'<path d="M0 0 L{19*math.cos(t):.1f} {19*math.sin(t):.1f}" stroke="#f2e7cb" stroke-width="2.6"/><circle cx="{21*math.cos(t):.1f}" cy="{21*math.sin(t):.1f}" r="3.4" fill="#f2e7cb"/>'
+    return s+'<circle r="6" fill="#0f2444"/></g>'
+half=blossom(590,650,92,8)+blossom(720,585,50,40)+'<path d="M440 690 q26 -34 62 -14 q-30 30 -62 14 Z" fill="#c23f2b" stroke="#0f2444" stroke-width="4"/>'
+flowers=half+f'<g transform="rotate(180 {W/2} {H/2})">{half}</g>'
+frame=(f'<rect x="20" y="20" width="{W-40}" height="{H-40}" fill="none" stroke="#0f2444" stroke-width="40"/>'
+       f'<rect x="44" y="44" width="{W-88}" height="{H-88}" fill="none" stroke="#f2e7cb" stroke-width="8"/>')
+out=f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="737" viewBox="0 0 {W} {H}">{inner}{flowers}{frame}</svg>'
+png=cairosvg.svg2png(bytestring=out.encode(),output_width=500)
+Image.open(io.BytesIO(png)).convert('RGB').save(DECK / 'back-v3.webp','WEBP',quality=90)
