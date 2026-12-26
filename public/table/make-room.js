@@ -21,6 +21,8 @@ export function planRoom(items, movedIds, { surface, view = surface, keepClear =
   const moved = new Set(movedIds);
   const order = [...items.filter((i) => moved.has(i.id)), ...items.filter((i) => !moved.has(i.id))];
   const settled = [...fixed], moves = []; // fixed (an open fan) never moves
+  // True when something here would sit on the reader's side of the fan: decks are safer beyond it.
+  const nearSide = (box, x, y) => fixed.some((f) => x + box.r > f.x - f.box.l && x - box.l < f.x + f.box.r && y - box.b < f.y + f.box.t);
   order.forEach((item, n) => {
     const later = order.slice(n + 1);
     const hits = (x, y) => settled.reduce((sum, o) => sum + overlap(item.box, x, y, o.box, o.x, o.y), 0);
@@ -32,7 +34,8 @@ export function planRoom(items, movedIds, { surface, view = surface, keepClear =
       const cols = Math.max(1, Math.round((x1 - x0) / 0.15)), rows = Math.max(1, Math.round((y1 - y0) / 0.15));
       for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) {
         const x = x0 + (x1 - x0) * i / cols, y = y0 + (y1 - y0) * j / rows;
-        let cost = Math.hypot(x - item.x, y - item.y) + 6 * outside(item.box, x, y, view);
+        let cost = Math.hypot(x - item.x, y - item.y) + (fixed.length ? 14 : 6) * outside(item.box, x, y, view)
+          + (nearSide(item.box, x, y) ? 12 : 0);
         if (best && cost >= best.cost) continue;
         cost += 100 * hits(x, y); // never on top of something already in its place, if there is any other cloth
         for (const o of later) cost += 2 * overlap(item.box, x, y, o.box, o.x, o.y);
@@ -82,9 +85,9 @@ export function initMakeRoom({ read, move, done, reducedMotion = () => false }) 
     const table = read();
     if (!table) return;
     const spots = new Map(table.items.map((i) => [i.id, i]));
-    const slide = (moves) => {
+    const slide = (moves, wait = 0) => {
       if (!moves.length) return;
-      sliding = { start: now, items: moves.map((m) => ({ id: m.id, from: { x: spots.get(m.id).x, y: spots.get(m.id).y }, to: { x: m.x, y: m.y } })) };
+      sliding = { start: now + wait, items: moves.map((m) => ({ id: m.id, from: { x: spots.get(m.id).x, y: spots.get(m.id).y }, to: { x: m.x, y: m.y } })) };
       if (reducedMotion()) finish();
     };
     const open = table.fixed?.[0], key = open ? `${open.x.toFixed(1)},${open.y.toFixed(1)}` : '';
@@ -101,7 +104,7 @@ export function initMakeRoom({ read, move, done, reducedMotion = () => false }) 
           .map(([id, a]) => ({ id, ...a.from }));
         aside.clear();
       }
-      slide(moves);
+      slide(moves, key ? 0 : 420); // going home waits for the fan to fold
       return;
     }
     if (!last) { last = spots; return; }

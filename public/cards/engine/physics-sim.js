@@ -1302,11 +1302,14 @@ export class DeckPhysicsSim {
     const { halfW, halfH, isPortrait } = this.bounds;
     // Generous, sweeping magician's ribbon fan across the reading velvet
     const usableW = Math.max(3.4, (halfW - CARD_W * 0.36) * 2.24);
-    const maxAngle = isPortrait ? 0.80 : 0.90;
+    // With other things on the cloth the fan opens lower and flatter, leaving them a clear strip above it.
+    const low = Boolean(this.fanLow);
+    const maxAngle = isPortrait ? (low ? 0.70 : 0.80) : (low ? 0.72 : 0.90);
     const arcRadius = clamp(usableW / (2 * Math.sin(maxAngle)), 3.2, isPortrait ? 5.3 : 7.9);
     // the fan opens from wherever the deck is sitting: its middle card stays over the deck
     const centerX = this.bounds.deckHomeX;
-    const centerY = this.bounds.deckHomeY - arcRadius;
+    const apex = low ? Math.min(this.bounds.deckHomeY, this.bounds.maxY - 3.45) : this.bounds.deckHomeY;
+    const centerY = apex - arcRadius;
     return { usableW, maxAngle, arcRadius, centerX, centerY };
   }
 
@@ -1862,7 +1865,8 @@ export class DeckPhysicsSim {
       let posFollow = cardFollow;
       let yawFollow = cardFollow;
       let liftFollow = cardFollow;
-      if (!prevDeck.has(id)) { b.arrivingToDeck = true; b.arriveAt = null; }
+      // A closing fan is the exception: it is already stacked in deck order, so it slides home as one.
+      if (!prevDeck.has(id)) { b.arrivingToDeck = !this._fanIdSet?.has(id); b.arriveAt = null; }
       nextDeck.add(id);
       if (b.arrivingToDeck) {
         const away = Math.hypot(b.x - tx, b.y - ty);
@@ -1924,6 +1928,7 @@ export class DeckPhysicsSim {
 
     // 3. Fanned cards (with subtle corner flex peel when hovered/focused + live onboarding demos!)
     const fanLen = this.model.fannedIds.length;
+    this._fanIdSet = new Set(this.model.fannedIds);
     const demoFanPickT = demoScene === 'fan-pick' ? (demoT % 2.0) / 2.0 : 0;
     const demoFanSweepIdx =
       demoScene === 'fan-pick'

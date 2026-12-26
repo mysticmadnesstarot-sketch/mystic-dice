@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=226';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=227';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -12,16 +12,16 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=332';
+import { TableDrawerController } from '../table/drawer.js?v=333';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=107';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=108';
+import { recordRecent } from '../table/recents.js?v=108';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=109';
 import { TABLE_TOOLS } from '../table/tools.js?v=226';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
 import { TableMats } from './render/table-mats.js?v=15';
 import { initShareSpread } from './share-spread.js?v=9';
 import { initJournal } from '../journal/journal.js?v=1';
-import { initMakeRoom } from '../table/make-room.js?v=2';
+import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=226';
@@ -1710,6 +1710,7 @@ async function initTarotCards() {
       const wantFan = typeof forceState === 'boolean' ? forceState : !model.isFanned;
       if (wantFan) {
         if (sim.isInHand) sim.setViewMode('table');
+        sim.fanLow = occupied().length > 1;
         const res = model.fanDeck();
         if (res.action === 'fanned') {
           audio.playFanSweep(true);
