@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=179';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=180';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
