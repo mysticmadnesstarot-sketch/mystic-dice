@@ -8,7 +8,7 @@ const CENTER = { x: 0, y: 0.1 };
 const PAIRS = {
   circle: ['#3a1c2b', '#ecd6a4'], sunmoon: ['#2b2721', '#eee2c6'], deep: ['#1f4a52', '#e6efe4'],
   palm: ['#5e1f17', '#f3deb4'], sky: ['#22335f', '#e3e7f2'],
-  astrology: ['#151e38', '#ece2c8'], elements: ['#21382f', '#eee4ca'], crow: ['#111010', '#eae2d2'], water: ['#1e2428', '#e8e3d4'],
+  astrology: ['#0a283a', '#cce4e2'], elements: ['#162e24', '#d8e8d2'], crow: ['#340c16', '#f0d8d0'], water: ['#1a2252', '#e2e8fc'],
  none: ['#3a3048', '#ded6ea'],
 };
 const ease = (k) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
@@ -110,8 +110,8 @@ export class TableMats {
     return this._texture('altar:' + id, (load) => { const img = new Image(); img.onload = () => load(img);
       // A dropped request would leave the table bare until a reload; ask again a few times.
       let tries = 0;
-      img.onerror = () => { if (tries++ < 3) setTimeout(() => { img.src = `/table/mats/${id}.webp?retry=${tries}`; }, 1500 * tries); };
-      img.src = `/table/mats/${id}.webp`;
+      img.onerror = () => { if (tries++ < 3) setTimeout(() => { img.src = `/table/mats/${id}.webp?v=2&retry=${tries}`; }, 1500 * tries); };
+      img.src = `/table/mats/${id}.webp?v=2`;
     });
   }
 

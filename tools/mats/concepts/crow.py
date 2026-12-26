@@ -4,7 +4,7 @@ import numpy as np, cv2
 from PIL import Image
 from lib import smooth
 S, O = 2896, 1448
-INK = np.array((234, 226, 210), np.float32); PAPER = np.array((17, 15, 16), np.float32)   # INK is the white line, PAPER the black ground
+INK = np.array((240, 216, 208), np.float32); PAPER = np.array((52, 12, 22), np.float32)   # INK is the white line, PAPER the black ground
 rng = np.random.RandomState(9)
 img = np.empty((S, S, 3), np.float32); img[:] = PAPER
 
@@ -69,11 +69,16 @@ def quill(x, y, a, l, w, fill=INK, shaft=True, light=False):
         for i in (8, 12, 16, 20):
             for s in (-1, 1): line([mid[i], mid[i+4]+n*s*wd[i+3]*.7], 3, c, (.1, .7))
 
+def C(*c): return np.array(c, np.float32)
+GOLD = C(244, 176, 60)
+yy, xx = np.mgrid[0:S, 0:S]; rr = np.hypot(xx-O, yy-O).astype(np.float32)
+img += (C(118, 36, 50)-img)*np.exp(-((rr-690)/360)**2)[..., None]*.9
+del yy, xx, rr
 # ---- sky: fine rings of dots behind, the calm moon in the middle
 m = mask_of([(0, -1448), (1448, 0), (0, 1448), (-1448, 0)])
 dots(m, lambda x, y, iy, ix: .08+.5*np.clip((np.hypot(x, y)-560)/700, 0, 1)*0+.55*np.exp(-((np.hypot(x, y)-585)/130)**2), r=3.1)
 for r in (640, 690): line(np.vstack([disc_pts(0, 0, r, 240), disc_pts(0, 0, r, 240)[:2]]), 3)
-disc(0, 0, 530, outline=11, rim=.75, rimw=170)
+disc(0, 0, 530, fill=C(92, 24, 40), outline=11, rim=.6, rimw=170)
 line(np.vstack([disc_pts(0, 0, 556, 240), disc_pts(0, 0, 556, 240)[:2]]), 4)
 for x, y, r in ((-250, -150, 80), (-160, -90, 46), (230, 280, 98), (320, 180, 40), (-80, 360, 34)):
     mm = mask_of(disc_pts(x, y, r)); dist = cv2.distanceTransform((mm > 127).astype(np.uint8), cv2.DIST_L2, 3)
@@ -113,7 +118,7 @@ shape(almond, PAPER, 12, rim=.5, rimw=45)
 disc(0, ey+10, 84, outline=10, rim=1, rimw=55)
 for i in range(36):
     a = i*math.pi/18; line([(38*math.cos(a), ey+10+38*math.sin(a)), (72*math.cos(a), ey+10+72*math.sin(a))], 4)
-disc(0, ey+10, 38, outline=7); disc(-22, ey-12, 16, fill=INK, outline=0)
+disc(0, ey+10, 38, fill=GOLD, outline=7); disc(-22, ey-12, 16, fill=INK, outline=0)
 lid = np.vstack([np.c_[207*t, ey-120*(1-t*t)], np.c_[207*t[::-1], ey-34*(1-t[::-1]**2)]])
 shape(lid, PAPER, 10, grad=((0, ey-125), (0, ey-30), .04, .6))
 line(np.c_[207*t, ey-34*(1-t*t)], 24, INK, (.35, .35))
@@ -148,7 +153,7 @@ def crow(s):
     for k in range(5):
         line(smooth(M([(446+k*18, -272+k*8), (510+k*18, -264+k*14), (552+k*12, -226+k*24)]), 10), 6, INK, (.3, .7))
     for k in range(4): fan(478+k*28, -158+k*10, 1.75-k*.12, 110+k*12, 16, shaft=False)
-    disc(s*476, -228, 30, outline=7); disc(s*473, -228, 17, fill=INK, outline=0); disc(s*473, -228, 9, outline=0); disc(s*468, -234, 4, fill=INK, outline=0)
+    disc(s*476, -228, 30, outline=7); disc(s*473, -228, 17, fill=GOLD, outline=0); disc(s*473, -228, 9, outline=0); disc(s*468, -234, 4, fill=INK, outline=0)
     for x in (545, 668):   # scaled legs
         line(smooth(M([(x, 400), (x-6, 458), (x, 508)]), 10), 34)
         for y in range(420, 500, 20): line(M([(x-16, y), (x+10, y+6)]), 5, PAPER)
@@ -173,7 +178,7 @@ def candle(x, top, w):
     flame = S_([(x+4, top-140), (x+30, top-78), (x+24, top-40), (x+2, top-24), (x-20, top-42), (x-24, top-78)])
     for i in range(12):
         a = i*math.pi/6; line([(x+50*math.cos(a), top-72+78*math.sin(a)), (x+68*math.cos(a), top-72+104*math.sin(a))], 5, INK, (0, .9))
-    shape(flame, PAPER, 9, grad=((x, top-140), (x, top-24), 0, .8))
+    shape(flame, GOLD, 9)
 candle(-108, by+5, 32); candle(108, by+5, 32); candle(0, by-45, 42)
 for y, w in ((by+160, 150), (by+188, 90)): line(np.c_[np.linspace(-w, w, 60), np.full(60, y)], 9, INK, (.45, .45))
 
@@ -188,13 +193,13 @@ ring = np.minimum(mask_of(dia(0)), 255-mask_of(dia(112))); paint(ring, PAPER)
 for d_, w in ((22, 16), (50, 4), (100, 4), (118, 9)): line(np.vstack([dia(d_), dia(d_)[:2]]), w, INK)
 for k in range(4):
     a0, a1 = dia(75)[k], dia(75)[(k+1) % 4]
-    for t_ in np.linspace(.03, .97, 27): disc(*(a0+(a1-a0)*t_), 9, fill=INK, outline=0)
+    for t_ in np.linspace(.03, .97, 27): disc(*(a0+(a1-a0)*t_), 9, fill=GOLD if int(t_*40) % 3 == 0 else INK, outline=0)
 
 # ---- litho grain, turn to lie as the mat lies, and wrap for the renderer
 grain = cv2.GaussianBlur(rng.normal(0, 1, (S, S)).astype(np.float32), (0, 0), 1.1)
 mottle = cv2.resize(rng.normal(0, 1, (48, 48)).astype(np.float32), (S, S), interpolation=cv2.INTER_CUBIC)
 img = np.clip(img+(grain*7+mottle*2.5)[..., None], 0, 255).astype(np.uint8)
-out = Image.fromarray(img).rotate(45, Image.BICUBIC, fillcolor=(17, 15, 16))
+out = Image.fromarray(img).rotate(45, Image.BICUBIC, fillcolor=(52, 12, 22))
 c = (S-2048)//2; out = out.crop((c, c, c+2048, c+2048))
 b = io.BytesIO(); out.save(b, 'JPEG', quality=88)
 pathlib.Path('/tmp/br/mats2/crow.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048"><image width="2048" height="2048" href="data:image/jpeg;base64,%s"/></svg>' % base64.b64encode(b.getvalue()).decode())

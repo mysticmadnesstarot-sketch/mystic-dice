@@ -185,7 +185,7 @@ async function paintAltarMat(g) {
   let id = 'circle';
   try { id = localStorage.getItem('mm_altar_mat') || id; } catch { /* the usual mat */ }
   if (!['circle', 'sunmoon', 'deep', 'palm', 'sky', 'astrology', 'elements', 'crow', 'water'].includes(id)) return;
-  const img = await loadPicture(`/table/mats/${id}.webp`);
+  const img = await loadPicture(`/table/mats/${id}.webp?v=2`);
   if (!img) return;
   const side = W * 0.98;
   g.save();

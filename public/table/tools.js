@@ -1182,8 +1182,8 @@ export const TABLE_TOOLS = [
     shortLabel: 'Astrology mat',
     subtitle: 'Altar mat',
     dimensionsMm: { width: 132, height: 73, depth: 12 },
-    thumbUrl: '/table/mats/astrology-folded.webp',
-    edgeColor: '#151e38',
+    thumbUrl: '/table/mats/astrology-folded.webp?v=2',
+    edgeColor: '#0a283a',
     shopId: null,
   },
   {
@@ -1196,8 +1196,8 @@ export const TABLE_TOOLS = [
     shortLabel: 'Elements mat',
     subtitle: 'Altar mat',
     dimensionsMm: { width: 132, height: 73, depth: 12 },
-    thumbUrl: '/table/mats/elements-folded.webp',
-    edgeColor: '#c56846',
+    thumbUrl: '/table/mats/elements-folded.webp?v=2',
+    edgeColor: '#325842',
     shopId: null,
   },
   {
@@ -1210,8 +1210,8 @@ export const TABLE_TOOLS = [
     shortLabel: 'Third Eye mat',
     subtitle: 'Altar mat',
     dimensionsMm: { width: 132, height: 73, depth: 12 },
-    thumbUrl: '/table/mats/crow-folded.webp',
-    edgeColor: '#111010',
+    thumbUrl: '/table/mats/crow-folded.webp?v=2',
+    edgeColor: '#340c16',
     shopId: null,
   },
   {
@@ -1224,8 +1224,8 @@ export const TABLE_TOOLS = [
     shortLabel: 'Still Water mat',
     subtitle: 'Altar mat',
     dimensionsMm: { width: 132, height: 73, depth: 12 },
-    thumbUrl: '/table/mats/water-folded.webp',
-    edgeColor: '#e8e3d4',
+    thumbUrl: '/table/mats/water-folded.webp?v=2',
+    edgeColor: '#1a2252',
     shopId: null,
   },
   {

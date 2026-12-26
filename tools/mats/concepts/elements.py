@@ -1,7 +1,7 @@
 # Four elements: a patchwork quilt. Each suit is appliqued over its own element, topstitched, on a quilted ground.
 from paint import *
-FOREST, PINE, MOSS, CREAM = rgb(33, 56, 47), rgb(47, 78, 64), rgb(112, 139, 104), rgb(238, 228, 202)
-CLAY, RUST, OCHRE, TEAL, SLATE, MIST = rgb(197, 104, 70), rgb(154, 68, 48), rgb(222, 165, 85), rgb(72, 128, 130), rgb(120, 140, 158), rgb(196, 205, 204)
+FOREST, PINE, MOSS, CREAM = rgb(22, 46, 36), rgb(50, 88, 66), rgb(98, 138, 108), rgb(216, 232, 210)
+CLAY, RUST, OCHRE, TEAL, SLATE, MIST = rgb(78, 118, 90), rgb(44, 80, 60), rgb(238, 166, 58), rgb(70, 112, 90), rgb(88, 126, 102), rgb(168, 196, 170)
 ground(FOREST)
 def stitches(paths, col, w=6, dash=22, gap=15, a=1.0):
     """running stitch along each path, each with the small dimple it pulls into the cloth"""
@@ -21,7 +21,7 @@ step = P0/1.4142*1.4142
 for i in range(-6, 6):
     for j in range(-6, 6):
         sq = [uv(i*step, j*step), uv((i+1)*step, j*step), uv((i+1)*step, (j+1)*step), uv(i*step, (j+1)*step)]
-        if (i+j) % 2: fill(sq, rgb(40, 67, 56))
+        if (i+j) % 2: fill(sq, rgb(32, 62, 48))
 seams = []
 for k in range(-6, 7):
     for a, b in ((uv(k*step, -1500), uv(k*step, 1500)), (uv(-1500, k*step), uv(1500, k*step))):
@@ -36,7 +36,7 @@ def cut(P, col, depth=18):
     paint(sh, rgb(8, 14, 12), .42); paint(m, col)
     inner = cv2.erode(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))
     cs, _ = cv2.findContours((inner > 127).astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
-    thread = RUST if col.sum() > 560 else CREAM
+    thread = PINE if col.sum() > 560 else CREAM
     stitches([np.vstack([c[:, 0], c[:1, 0]])-O for c in cs], thread, 5, 17, 12, .85)
 def petal(x, y, a, l, w):
     u = np.array((math.cos(a), math.sin(a))); n = np.array((-u[1], u[0])); t = np.linspace(0, 1, 30); mid = np.array((x, y))+np.outer(t*l, u); wd = w*np.sin(math.pi*t**.8)
@@ -49,7 +49,7 @@ for sx in (-1, 1):
         c = np.array((sx*470, sy*470)); base = math.atan2(sy, sx)
         for off, l, col in ((-.95, 270, MOSS), (.95, 270, MOSS), (-.45, 320, PINE), (.45, 320, PINE), (0, 250, CREAM)):
             cut(petal(*c, base+off, l, l*.17), col, 12)
-        cut(circle(*c, 44), CLAY, 8)
+        cut(circle(*c, 44), CREAM, 8); cut(circle(*c, 18), OCHRE, 4)
 def flame(x, y, w, h): return S_([(x, y-h), (x+w*.45, y-h*.45), (x+w*.6, y+h*.1), (x+w*.2, y+h*.42), (x-w*.3, y+h*.42), (x-w*.6, y+h*.08), (x-w*.3, y-h*.25), (x-w*.34, y-h*.62)])
 # FIRE above: wand
 y = -880; cut(circle(0, y, 262), RUST)
@@ -84,4 +84,4 @@ for d, w, col in ((20, 44, CLAY), (66, 12, CREAM)): line(dia(d), w, col, closed=
 ring = lambda d: np.vstack([dia(d), dia(d)[:1]])
 stitches([ring(12), ring(30)], CREAM, 6, 26, 18); stitches([ring(88)], CREAM, 5, 22, 16, .9)
 stitches([circle(0, 0, r, 500) for r in (600, 500, 390, 270, 150)], rgb(150, 170, 140), 4, 18, 14, .6)
-finish('elements', (197, 104, 70), 5, 4)
+finish('elements', (50, 88, 66), 5, 4)
