@@ -1,5 +1,5 @@
 from lib import *
-BG='#6f2118'; CR='#ecdcb9'; K='#2a130f'; GO='#cf9a45'
+BG='#16424a'; CR='#ecdcb9'; K='#2a130f'; GO='#cf9a45'
 c=Cloth('palm',BG)
 S=900; CX,CY=35,50
 X=(GX-CX)/S; Y=(GY-CY)/S

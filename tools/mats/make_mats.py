@@ -156,7 +156,7 @@ def folded(im, ground):
     return im2.resize((im2.width // K, im2.height // K), Image.LANCZOS)
 
 ART = pathlib.Path(__file__).parent / 'art'  # the mats in the app; the drawing scripts are in concepts/
-GROUNDS = {'astrology': (20, 70, 94), 'circle': (88, 60, 32), 'crow': (104, 30, 50), 'deep': (68, 116, 118), 'palm': (146, 60, 28), 'sky': (28, 44, 80), 'sunmoon': (200, 182, 144), 'water': (38, 50, 106), 'elements': (50, 88, 66)}
+GROUNDS = {'astrology': (10, 40, 58), 'circle': (180, 96, 134), 'crow': (18, 18, 20), 'deep': (24, 92, 116), 'palm': (80, 158, 146), 'sky': (34, 50, 96), 'sunmoon': (200, 150, 70), 'water': (26, 34, 82), 'elements': (50, 88, 66)}
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)

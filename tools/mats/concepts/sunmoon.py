@@ -1,6 +1,6 @@
 from lib import *
 CRM='#ead9b4'; K='#1d1612'; RED='#a8361f'; OC='#d09a3c'
-c=Cloth('sun-and-moon',CRM)
+c=Cloth('sunmoon',CRM)
 A=(0,-655); B=(0,655); R=238
 def wavy(x): return 26*np.abs(np.sin(x/92))-0
 hor=lambda x: 6-30*np.abs(np.sin((x)/118.))-14*np.abs(np.sin(x/59.+.6))
@@ -42,40 +42,27 @@ c.add(FI,OC); c.add(RD,RED)
 tone=np.where(inner&~night&~occR&(ra>R+30)&(GY<hor(GX)-20),.20+.40*ss(R+60,R+620,ra)+.10*np.sin(ra/26.),0)
 sp=spokes(*A,R+30,1500,220)
 c.add(engrave(sp,tone*(np.clip(ra/560,.45,1.6)),15,lo=.05,hi=1.2),K); c.add(OUT,K)
-# --- faces
-def face(cx,cy,r,moonf,ink,pap):
-    X=(GX-cx)/r;Y=(GY-cy)/r;q=np.hypot(X,Y); aX=np.abs(X)
-    G=lambda x,y,sx,sy:np.exp(-((aX-x)/sx)**2-((Y-y)/sy)**2)
-    H=.62*np.sqrt(np.clip(1-(q*.97)**2,0,1))+.20*np.exp(-(X/.10)**2)*ss(-.38,.16,Y)*(1-ss(.20,.33,Y))+.09*G(0,.24,.17,.08)
-    H=H-.12*G(.33,-.12,.20,.12)+.11*G(.40,.24,.20,.17)+.07*G(.30,-.40,.28,.08)+.09*G(0,.55,.22,.09)-.05*G(0,.67,.18,.04)+.12*G(0,.80,.17,.10)-.04*G(.32,.52,.06,.07)
-    sh=shade(H*r,1,-.62,-.5,.62); t=np.clip(1.05-1.25*sh,0,.9)
-    if moonf: t=np.clip(t+.40*ss(-.05,.75,X+.12*np.cos(Y*3)),0,.86)
-    eye=G(.335,-.12,.20,.085)+0; t=np.where(q<.985,t*(1-(.55 if moonf else .95)*ss(.35,.7,eye))*(1-.75*ss(.35,.8,G(0,.385,.17,.055)))*(1-.8*ss(.4,.8,G(0,.525,.27,.07))),0)
-    c.add(dot(cx,cy,r),pap)
-    if 0: c.add([dot(cx+s*.42*r+4,cy+.27*r+3,r*.085) for s in(-1,1)],OC)
-    L=smooth([(0,.465),(.08,.435),(.17,.475),(.275,.51),(.17,.585),(.0,.625),(-.17,.585),(-.275,.51),(-.17,.475),(-.08,.435)],6,True)
-    c.add(poly(L*r+[cx+3,cy+3]),RED)
-    c.add(engrave(lines(.0 if not moonf else .0,10.5,H*r,.35),t,10.5,lo=.09,hi=.9),ink)
-    S=[]; W=r*.036
-    def p(P,w,tp=(.2,.35)):
-        for f in(-1,1): S.append(ribbon(smooth(np.array(P)*[f*r,r]+[cx,cy]),w*W,tp))
-    p([(.66,-.25),(.46,-.41),(.25,-.39),(.13,-.25),(.095,-.02),(.10,.14)],1.25,(.25,.5))
-    p([(.62,-.28),(.45,-.455),(.24,-.42)],1.5,(.5,.4))
-    p([(.115,.14),(.175,.21),(.16,.285),(.08,.27),(.035,.315),(0,.32)],1.05,(.2,.02))
-    if moonf:
-        p([(.13,-.13),(.22,-.055),(.35,-.03),(.47,-.065),(.56,-.15)],1.7,(.25,.25)); p([(.17,-.20),(.33,-.285),(.52,-.21)],.7)
-        for q0 in np.linspace(.2,.52,8): 
-            y0=-.03-((q0-.35)/.21)**2*.075; p([(q0,y0),(q0+(q0-.32)*.16,y0+.065)],.6,(0,.7))
-    else:
-        p([(.125,-.09),(.20,-.175),(.335,-.215),(.47,-.17),(.565,-.075)],1.7,(.2,.2)); p([(.14,-.085),(.25,-.025),(.36,-.015),(.48,-.045),(.555,-.08)],.8); p([(.15,-.23),(.33,-.29),(.54,-.21)],.7)
-        for f in(-1,1): S.append(circle(cx+f*.345*r,cy-.118*r,r*.083,W*.7)); S.append(dot(cx+f*.345*r,cy-.118*r,r*.047))
-    p([(.19,.06),(.33,.10),(.48,.05)],.7,(.4,.5))
-    p([(.215,.26),(.335,.36),(.375,.50)],1.0,(.35,.5)); p([(.40,.52),(.37,.63),(.26,.74)],.7,(.5,.5))
-    p([(.30,.50),(.17,.518),(.07,.505),(0,.522)],1.35,(.15,0)); p([(0,.465),(.08,.435),(.17,.475),(.275,.508)],.75,(0,.4)); p([(.215,.565),(.12,.61),(0,.625)],.95,(.5,0))
-    p([(0,.70),(.09,.72),(.14,.77)],.8,(0,.6))
-    c.add(S,ink)
-    c.add(circle(cx,cy,r,W*1.5),ink)
-face(*A,R,False,K,CRM)
+# --- sun and moon without faces: a turned sunflower disc and a cratered moon
+def sunorb(cx,cy,r):
+    c.add(dot(cx,cy,r),CRM)
+    c.add(dot(cx,cy,r*.80),OC); c.add(circle(cx,cy,r*.80,7),K)
+    c.add([ribbon([(cx+math.cos(a)*r*.82,cy+math.sin(a)*r*.82),(cx+math.cos(a)*r*.97,cy+math.sin(a)*r*.97)],11,(0,.8)) for a in np.arange(48)*math.pi/24],K)
+    c.add(star(cx,cy,r*.76,16,.62),CRM); c.add(star(cx,cy,r*.56,8,.46),RED)
+    c.add(dot(cx,cy,r*.27),CRM); c.add(circle(cx,cy,r*.27,8),K); c.add(dot(cx,cy,r*.15),OC)
+    c.add([dot(cx+math.cos(a)*r*.205,cy+math.sin(a)*r*.205,6) for a in np.arange(16)*math.pi/8],K)
+    c.add(circle(cx,cy,r,R*.054),K)
+def moonorb(cx,cy,r):
+    c.add(dot(cx,cy,r),CRM)
+    X=(GX-cx)/r;Y=(GY-cy)/r;q=np.hypot(X,Y)
+    dark=ss(-.05,.12,np.hypot(X+.46,Y+.20)-.98)
+    tone=np.where(q<.97,.08+.14*ss(.55,.97,q)+.62*dark,0)
+    craters=((-.42,-.38,.17),(-.55,.18,.12),(-.18,.42,.21),(-.05,-.12,.09),(-.34,.04,.06),(.02,-.62,.10),(-.30,.72,.08),(.16,.66,.11),(.34,-.40,.13),(.45,.20,.18))
+    for x,y,s in craters:
+        d=np.hypot(X-x,Y-y); tone=np.where(d<s,np.clip(tone+.34*ss(-.6,.9,-(X-x+Y-y)/s),0,.85),tone)
+    c.add(engrave(rings(cx-r*.35,cy-r*.3,6,r*1.8,11),tone,11,lo=.05,hi=.9),K)
+    for x,y,s in craters: c.add(circle(cx+x*r,cy+y*r,s*r,4.5,a0=-.6,a1=4.2),K)
+    c.add(circle(cx,cy,r,R*.054),K)
+sunorb(*A,R)
 c.add(circle(*A,R+15,5),K)
 # --- moon: halo of engraved light, crescent horn, stars
 rb=np.hypot(GX-B[0],GY-B[1]); nmask=inner&night&(GY>hor(GX)+26)
@@ -99,7 +86,7 @@ g=[]
 for i in range(48):
     a=i*2*math.pi/48; t=np.linspace(0,1,14); L=(88 if i%2 else 52); q=R+22+L*t; aa=a+(.03*np.sin(t*6) if i%2 else 0*t); g.append(ribbon(np.c_[B[0]+q*np.cos(aa),B[1]+q*np.sin(aa)],12,(0,.95)))
 c.add([dot(*B,R+22)] if 0 else [],K); c.add(g,OC)
-face(*B,R,True,K,CRM)
+moonorb(*B,R)
 # clouds along the seam
 c.add([ribbon(np.c_[xs,hor(xs)-o],w,jit=.15) for o,w in((0,9),(17,5),(30,3))],K); c.add([ribbon(np.c_[xs,hor(xs)+o],w,jit=.15) for o,w in((17,6),(32,3))],CRM)
 # --- border: flames by day, moon phases by night
