@@ -147,3 +147,7 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - Keeping them; he is fine pulling them on short notice. No BnF email for now.
 - Claude's advice, not yet his decision: keep them free (never locked or sold), credit BnF, swap in other scans as found.
 - If BnF or an app store objects, pull first. The 21 decks: [egyptian-pantheon, etteilla-i-1789, etteilla, french-bonne-aventure, grand-lenormand, jeu-de-la-main, ladies-oracle, lenormand-daveluy, lenormand-dondorf, lenormand-reutlingen, livre-du-destin, marseille-dodal, minchiate-baragioli, minchiate, oracle-des-dames, pairraud, petit-etteilla, petit-oracle, petit-sorcier, sibylle-salons, wirth-1889]. The "BnF scans" drawer section was removed again at Matthew's request. Their library pages under public/library/ and tools/decks would need pulling too.
+
+## 2026-12-25 (Claude): paid preview on dev
+- public/table/paid-preview.js: lock labels and a buy sheet, dev/local hosts only, off unless opened with ?locks=1 (?locks=empty for used-up, ?locks=0 off). Buys nothing, counts no draws.
+- Sample only, none approved: BnF, British Museum and starter decks free; the rest in seven bunches; $1.99 deck, $4.99 bunch, $4.99 a month.

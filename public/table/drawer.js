@@ -1,4 +1,5 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=226';
+import { markTile, offerDeck } from './paid-preview.js?v=1';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=173';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=56';
@@ -390,6 +391,7 @@ export class TableDrawerController {
         const tool = tile.querySelector('.cubby-tool');
         tool.appendChild(this._toolFace(item, w, h, rows.category !== 'today'));
         this._bindItemInteractions(tile, item);
+        markTile(tile, item, this.items && featuredDeck(this.items));
         return tile;
       };
       if (rows.featured) {
@@ -914,6 +916,10 @@ export class TableDrawerController {
       this._dismissPreview();
       this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
       return;
+    }
+    if (!this.onTable.has(item.id)) {
+      const open = () => this.onPlaceDeck?.(item.id, { via: 'tap' });
+      if (offerDeck(item, this.items && featuredDeck(this.items), open)) { this._dismissPreview(); return; }
     }
     if (this.previewTile === tile) {
       if (!this.onTable.has(item.id)) return this._placeFromPreview(tile, item);
