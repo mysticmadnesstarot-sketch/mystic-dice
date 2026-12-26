@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=201';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=202';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -838,7 +838,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Koson 1900s',
     subtitle: 'Oracle · early 1900s',
     dimensionsMm: { width: 62, height: 118, depth: 17 },
-    thumbUrl: '/cards/decks/koson-animals/back-v4.webp',
+    thumbUrl: '/cards/decks/koson-animals/back-v5.webp',
     edgeColor: '#3d4650',
     shopId: null,
   },
