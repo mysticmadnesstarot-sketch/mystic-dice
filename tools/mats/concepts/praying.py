@@ -34,18 +34,11 @@ for s in (1,-1):
     for th in (16,32,52):   # soft shadow just inside the edge
         c.add(contour(gaussian_filter((m&(d<th)).astype(float),1.5),.5,fill=True),K+'" fill-opacity=".09',True)
     c.add(ribbon(np.vstack([P,P[:2]]),14),K)
-    # second fingertip laid over the first, and the gaps between fingers
-    line([(3,-392),(12,-440),(34,-462),(56,-448),(66,-408),(72,-300),(86,-196),(108,-92),(122,-20)],11,s,(0,.3))
-    line([(56,-630),(52,-560),(56,-448)],8,s,(0,.3))
-    line([(80,-512),(84,-400),(96,-290),(112,-196)],9,s,(0,.4))
-    # nails
-    line([(14,-586),(20,-622),(36,-626),(46,-590),(44,-566)],6,s,(.15,.15))
-    line([(14,-398),(20,-436),(38,-440),(48,-406),(46,-384)],6,s,(.15,.15))
-    # thumb and heel of the hand
-    line([(0,-60),(14,-104),(36,-108),(54,-80),(66,0),(86,110),(124,200),(184,284),(214,350)],11,s,(0,.35))
-    line([(16,-58),(20,-90),(34,-94),(42,-64),(40,-40)],6,s,(.15,.15))
-    line([(268,262),(292,292),(300,330)],6,s,(.3,.3))   # wrist bone
-    for q in ([(30,-292),(48,-286),(62,-298)],[(34,-270),(48,-266),(58,-274)]): line(q,5,s,(.3,.3))
+    # two finger seams running down from the tips
+    line([(56,-630),(52,-570),(55,-490),(60,-420)],8,s,(0,.4))
+    line([(80,-512),(84,-420),(96,-300),(114,-190),(134,-100)],9,s,(0,.45))
+    # one thumb on each hand, its outer edge running down into the heel
+    line([(2,-286),(16,-322),(40,-326),(60,-300),(68,-236),(74,-140),(92,-20),(108,90),(134,190),(184,284),(214,350)],12,s,(0,.3))
 c.add(ribbon(tf([(0,-618),(0,398)]),12),K)
 # prayer beads wrapped round the hands, with a tassel hanging between the wrists
 def beads(P,step=44,r=17):
