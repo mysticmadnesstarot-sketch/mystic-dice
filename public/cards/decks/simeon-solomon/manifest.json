@@ -1,0 +1,1009 @@
+{
+ "schemaVersion": 1,
+ "id": "simeon-solomon",
+ "name": "Simeon Solomon Oracle",
+ "creator": "Simeon Solomon",
+ "description": "Love, sleep, prophets and ritual by a queer Jewish Pre-Raphaelite.",
+ "edgeColor": "#4a2640",
+ "credit": "Simeon Solomon (1840-1905). Scans from museum open collections and Wikimedia Commons. Public domain artwork.",
+ "about": {
+  "byline": "Paintings and drawings · 1850s to 1890s",
+  "history": [
+   "Simeon Solomon was born in London in 1840 to a Jewish family of painters, and as a young man moved among Rossetti, Burne-Jones and Swinburne.",
+   "In 1873 he was arrested for sex with a man, then a crime in Britain. Many friends and patrons dropped him.",
+   "He kept drawing through poverty and years in a London workhouse, and died in 1905. Later queer readers have claimed him warmly. The readings here are ours."
+  ]
+ },
+ "subtitle": "Simeon Solomon · 40 cards",
+ "cardCount": 40,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "ss-01",
+   "name": "Sappho and Erinna",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ss-01.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Painted in 1864, it shows the poet Sappho holding Erinna close in a garden on Lesbos.",
+    "keywordsUp": [
+     "love between women",
+     "tenderness"
+    ],
+    "keywordsRev": [
+     "hiding",
+     "denial"
+    ],
+    "upright": "Let the closeness be seen.",
+    "reversed": "Something loved is being kept out of sight."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-02",
+   "name": "Erinna of Lesbos",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ss-02.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Erinna was a Greek poet remembered for The Distaff, a lament for a girlhood friend. Tradition says she died young.",
+    "keywordsUp": [
+     "a poet's voice",
+     "promise"
+    ],
+    "keywordsRev": [
+     "unfinished work"
+    ],
+    "upright": "Write it down while it is warm.",
+    "reversed": "The work you keep putting off."
+   }
+  },
+  {
+   "id": "ss-03",
+   "name": "Taken from Sappho",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ss-03.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Solomon drew this in 1865, following his favourite subject of Sappho and her circle.",
+    "keywordsUp": [
+     "memory of love",
+     "parting"
+    ],
+    "keywordsRev": [
+     "jealousy"
+    ],
+    "upright": "Cherish what was shared.",
+    "reversed": "Holding on where the hand has opened."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-04",
+   "name": "In the Temple of Venus",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ss-04.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Two women stand close among garlands in the house of the goddess of love.",
+    "keywordsUp": [
+     "devotion",
+     "affection"
+    ],
+    "keywordsRev": [
+     "comparison",
+     "vanity"
+    ],
+    "upright": "Offer your affection openly.",
+    "reversed": "You are measuring yourself against someone dear."
+   }
+  },
+  {
+   "id": "ss-05",
+   "name": "Pastoral Lovers",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ss-05.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A couple lean together in open country.",
+    "keywordsUp": [
+     "shelter",
+     "young love"
+    ],
+    "keywordsRev": [
+     "clinging"
+    ],
+    "upright": "Walk side by side.",
+    "reversed": "Two people leaning so hard neither can move."
+   }
+  },
+  {
+   "id": "ss-06",
+   "name": "The Marriage",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ss-06.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A Jewish wedding drawn for the illustrated magazines, where Solomon showed the life of his own people.",
+    "keywordsUp": [
+     "commitment",
+     "community"
+    ],
+    "keywordsRev": [
+     "for appearances"
+    ],
+    "upright": "Make the promise among witnesses.",
+    "reversed": "A ceremony without the feeling."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-07",
+   "name": "The Veiled Bride",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/ss-07.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Two figures join hands over a gift, the bride's face framed by her veil.",
+    "keywordsUp": [
+     "a pledge",
+     "reverence"
+    ],
+    "keywordsRev": [
+     "doubt"
+    ],
+    "upright": "Accept what is offered with care.",
+    "reversed": "Look under the veil before you agree."
+   }
+  },
+  {
+   "id": "ss-08",
+   "name": "The Forsaken Ariadne",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/ss-08.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Ariadne gave Theseus the thread out of the labyrinth and was left on Naxos. In the myth, Dionysus finds her next.",
+    "keywordsUp": [
+     "grief",
+     "waiting"
+    ],
+    "keywordsRev": [
+     "abandonment"
+    ],
+    "upright": "This ending is not your last chapter.",
+    "reversed": "You are still watching an empty sea."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-09",
+   "name": "No Greater Sorrow",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/ss-09.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "The title, Nessun maggior dolore, opens Francesca's words in Dante: no sorrow is greater than recalling happiness in misery.",
+    "keywordsUp": [
+     "remembering",
+     "honest grief"
+    ],
+    "keywordsRev": [
+     "wallowing"
+    ],
+    "upright": "Let the memory ache, then rest.",
+    "reversed": "You keep returning to the sweetest part to hurt yourself."
+   }
+  },
+  {
+   "id": "ss-10",
+   "name": "Dante Meets Beatrice",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Love and Longing",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/ss-10.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Dante said he first saw Beatrice when both were about nine, and wrote of her all his life.",
+    "keywordsUp": [
+     "first sight",
+     "inspiration"
+    ],
+    "keywordsRev": [
+     "idealizing"
+    ],
+    "upright": "Notice who wakes something in you.",
+    "reversed": "You love a picture more than a person."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-11",
+   "name": "Night",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 1,
+   "shortLabel": "11",
+   "image": "cards/ss-11.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Night is crowned with the crescent and carries a torch, paired in Solomon's work with a figure of Day.",
+    "keywordsUp": [
+     "rest",
+     "mystery"
+    ],
+    "keywordsRev": [
+     "sleeplessness"
+    ],
+    "upright": "Let the dark do its work.",
+    "reversed": "The mind will not put out the lamp."
+   }
+  },
+  {
+   "id": "ss-12",
+   "name": "The Moon and Sleep",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 2,
+   "shortLabel": "12",
+   "image": "cards/ss-12.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "The moon leans toward a sleeper, echoing the Greek tale of Selene and Endymion.",
+    "keywordsUp": [
+     "dreaming",
+     "union"
+    ],
+    "keywordsRev": [
+     "drifting apart"
+    ],
+    "upright": "Ask your dreams.",
+    "reversed": "Someone is half asleep in this bond."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-13",
+   "name": "The Poppied Sleep",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 3,
+   "shortLabel": "13",
+   "image": "cards/ss-13.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Poppies belong to Hypnos, god of sleep, and his brother Thanatos is death.",
+    "keywordsUp": [
+     "surrender",
+     "healing"
+    ],
+    "keywordsRev": [
+     "numbness"
+    ],
+    "upright": "Rest is allowed.",
+    "reversed": "You are dulling what needs feeling."
+   }
+  },
+  {
+   "id": "ss-14",
+   "name": "Dawn",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 4,
+   "shortLabel": "14",
+   "image": "cards/ss-14.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A winged head, the sign of Hypnos, turns toward morning.",
+    "keywordsUp": [
+     "waking",
+     "fresh sight"
+    ],
+    "keywordsRev": [
+     "reluctance"
+    ],
+    "upright": "Something in you is waking.",
+    "reversed": "You want five more minutes from life."
+   }
+  },
+  {
+   "id": "ss-15",
+   "name": "The Sleepers",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 5,
+   "shortLabel": "15",
+   "image": "cards/ss-15.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Three heads rest together, one asleep between two watchers.",
+    "keywordsUp": [
+     "friendship",
+     "peace"
+    ],
+    "keywordsRev": [
+     "complacency"
+    ],
+    "upright": "Lean on your people.",
+    "reversed": "You are asleep while others keep watch."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-16",
+   "name": "Night Crowned",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 6,
+   "shortLabel": "16",
+   "image": "cards/ss-16.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A profile wreathed in dark flowers against the night.",
+    "keywordsUp": [
+     "secrets",
+     "inner beauty"
+    ],
+    "keywordsRev": [
+     "brooding"
+    ],
+    "upright": "Keep your own counsel tonight.",
+    "reversed": "The secret is growing heavy."
+   }
+  },
+  {
+   "id": "ss-17",
+   "name": "Speranza",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 7,
+   "shortLabel": "17",
+   "image": "cards/ss-17.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Speranza is Italian for hope, one of the three great virtues with faith and love.",
+    "keywordsUp": [
+     "hope",
+     "steadiness"
+    ],
+    "keywordsRev": [
+     "false hope"
+    ],
+    "upright": "Hope, and act on it.",
+    "reversed": "Waiting in place of doing."
+   }
+  },
+  {
+   "id": "ss-18",
+   "name": "Priestess of Poppies",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 8,
+   "shortLabel": "18",
+   "image": "cards/ss-18.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A woman holds red blooms in an orchard, an offering fit for Demeter, who carries poppies with her grain.",
+    "keywordsUp": [
+     "offering",
+     "comfort"
+    ],
+    "keywordsRev": [
+     "escape"
+    ],
+    "upright": "Offer comfort, and take some.",
+    "reversed": "Comfort is turning into hiding."
+   }
+  },
+  {
+   "id": "ss-19",
+   "name": "A Prelude by Bach",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 9,
+   "shortLabel": "19",
+   "image": "cards/ss-19.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Friends gather while music plays. Victorian aesthetes held that painting should aspire to the condition of music.",
+    "keywordsUp": [
+     "harmony",
+     "listening"
+    ],
+    "keywordsRev": [
+     "distraction"
+    ],
+    "upright": "Sit and really listen.",
+    "reversed": "The room is full and nobody hears."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-20",
+   "name": "Tales Told",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 10,
+   "shortLabel": "20",
+   "image": "cards/ss-20.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A young man tells stories to a room of women, who listen closely.",
+    "keywordsUp": [
+     "storytelling",
+     "charm"
+    ],
+    "keywordsRev": [
+     "exaggeration"
+    ],
+    "upright": "Tell your story. It has an audience.",
+    "reversed": "Check how much the tale has grown."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-21",
+   "name": "The Ancient Dance",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 11,
+   "shortLabel": "21",
+   "image": "cards/ss-21.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A dancer and musician in an imagined antiquity, painted in 1883.",
+    "keywordsUp": [
+     "ritual",
+     "expression"
+    ],
+    "keywordsRev": [
+     "performing"
+    ],
+    "upright": "Let the body say it.",
+    "reversed": "Going through old steps."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-22",
+   "name": "The Haunted House",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Night and Dream",
+   "rank": 12,
+   "shortLabel": "22",
+   "image": "cards/ss-22.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A solitary woman pauses in a dim interior.",
+    "keywordsUp": [
+     "memory",
+     "the past"
+    ],
+    "keywordsRev": [
+     "fear"
+    ],
+    "upright": "Open the door and look.",
+    "reversed": "An old story still has the run of the house."
+   }
+  },
+  {
+   "id": "ss-23",
+   "name": "The Fiery Furnace",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Prophets and Stories",
+   "rank": 1,
+   "shortLabel": "23",
+   "image": "cards/ss-23.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Shadrach, Meshach and Abednego refused to bow to an idol and walked unburned, with a fourth figure beside them.",
+    "keywordsUp": [
+     "protection",
+     "standing together"
+    ],
+    "keywordsRev": [
+     "bowing to pressure"
+    ],
+    "upright": "Hold your ground with your friends.",
+    "reversed": "The pressure to go along is high."
+   }
+  },
+  {
+   "id": "ss-24",
+   "name": "The Mother of Moses",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Prophets and Stories",
+   "rank": 2,
+   "shortLabel": "24",
+   "image": "cards/ss-24.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Jochebed holds her child before setting him on the Nile to save his life.",
+    "keywordsUp": [
+     "letting go",
+     "protection"
+    ],
+    "keywordsRev": [
+     "fear of loss"
+    ],
+    "upright": "Love sometimes means release.",
+    "reversed": "Gripping what needs to travel."
+   }
+  },
+  {
+   "id": "ss-25",
+   "name": "Ruth, Naomi and Obed",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Prophets and Stories",
+   "rank": 3,
+   "shortLabel": "25",
+   "image": "cards/ss-25.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Ruth told Naomi where you go I will go. Their vow is read at many weddings today.",
+    "keywordsUp": [
+     "chosen family",
+     "loyalty"
+    ],
+    "keywordsRev": [
+     "obligation"
+    ],
+    "upright": "Family can be chosen.",
+    "reversed": "Loyalty has become a debt."
+   }
+  },
+  {
+   "id": "ss-26",
+   "name": "The First Offering",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Prophets and Stories",
+   "rank": 4,
+   "shortLabel": "26",
+   "image": "cards/ss-26.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "The first fruits and first born were set apart in thanks before anyone else had their share.",
+    "keywordsUp": [
+     "gratitude",
+     "beginning"
+    ],
+    "keywordsRev": [
+     "holding back"
+    ],
+    "upright": "Give the first and best of it.",
+    "reversed": "Keeping the good part back."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-27",
+   "name": "Lighting the Lamps",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Prophets and Stories",
+   "rank": 5,
+   "shortLabel": "27",
+   "image": "cards/ss-27.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A household kindles the Sabbath lights, a scene from Solomon's own Jewish upbringing.",
+    "keywordsUp": [
+     "tradition",
+     "home"
+    ],
+    "keywordsRev": [
+     "empty habit"
+    ],
+    "upright": "Mark the sacred hour at home.",
+    "reversed": "A custom that has lost its warmth."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-28",
+   "name": "King Solomon",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Prophets and Stories",
+   "rank": 6,
+   "shortLabel": "28",
+   "image": "cards/ss-28.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "The king asked for an understanding heart rather than riches. The painter shared his name.",
+    "keywordsUp": [
+     "wisdom",
+     "judgement"
+    ],
+    "keywordsRev": [
+     "arrogance"
+    ],
+    "upright": "Ask for wisdom first.",
+    "reversed": "Certainty without listening."
+   }
+  },
+  {
+   "id": "ss-29",
+   "name": "The One from Bozrah",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Prophets and Stories",
+   "rank": 7,
+   "shortLabel": "29",
+   "image": "cards/ss-29.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Isaiah asks who comes from Edom in dyed garments. The image of the winepress follows.",
+    "keywordsUp": [
+     "reckoning",
+     "justice"
+    ],
+    "keywordsRev": [
+     "wrath"
+    ],
+    "upright": "Name what is wrong.",
+    "reversed": "Anger is staining everything."
+   }
+  },
+  {
+   "id": "ss-30",
+   "name": "The Sun Priest",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 1,
+   "shortLabel": "30",
+   "image": "cards/ss-30.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Heliogabalus, a teenage emperor of Rome, brought the worship of a Syrian sun god and scandalized the city.",
+    "keywordsUp": [
+     "splendor",
+     "difference"
+    ],
+    "keywordsRev": [
+     "excess",
+     "pride"
+    ],
+    "upright": "Wear your strangeness.",
+    "reversed": "Spectacle has replaced substance."
+   }
+  },
+  {
+   "id": "ss-31",
+   "name": "The Scroll of the Law",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 2,
+   "shortLabel": "31",
+   "image": "cards/ss-31.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Aaron holds the Torah in its mantle. It is carried with reverence and read without touching the script.",
+    "keywordsUp": [
+     "sacred trust",
+     "learning"
+    ],
+    "keywordsRev": [
+     "rigidity"
+    ],
+    "upright": "Treat the knowledge as holy.",
+    "reversed": "The letter is choking the spirit."
+   }
+  },
+  {
+   "id": "ss-32",
+   "name": "The Deacon",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 3,
+   "shortLabel": "32",
+   "image": "cards/ss-32.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Solomon was drawn to the incense and vestments of high church and Catholic ritual, though raised Jewish.",
+    "keywordsUp": [
+     "service",
+     "reverence"
+    ],
+    "keywordsRev": [
+     "servility"
+    ],
+    "upright": "Serve something with beauty.",
+    "reversed": "Serving to be seen serving."
+   }
+  },
+  {
+   "id": "ss-33",
+   "name": "The Procession",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 4,
+   "shortLabel": "33",
+   "image": "cards/ss-33.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Candles accompany a Coptic baptism, one of the oldest Christian rites of Egypt.",
+    "keywordsUp": [
+     "community",
+     "ceremony"
+    ],
+    "keywordsRev": [
+     "following blindly"
+    ],
+    "upright": "Join the procession.",
+    "reversed": "Ask where the line is heading."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-34",
+   "name": "The Annunciation",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 5,
+   "shortLabel": "34",
+   "image": "cards/ss-34.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Gabriel and Mary face each other. Artists long showed the moment as a question waiting for her yes.",
+    "keywordsUp": [
+     "a message",
+     "consent"
+    ],
+    "keywordsRev": [
+     "being pressured"
+    ],
+    "upright": "News arrives. You may answer in your own time.",
+    "reversed": "You have not agreed yet."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-35",
+   "name": "Hail Mary",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 6,
+   "shortLabel": "35",
+   "image": "cards/ss-35.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Two faces meet at the words of greeting, Ave Maria gratia plena.",
+    "keywordsUp": [
+     "blessing",
+     "kindness"
+    ],
+    "keywordsRev": [
+     "flattery"
+    ],
+    "upright": "Greet the grace in someone.",
+    "reversed": "Sweet words with a purpose."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ss-36",
+   "name": "The Roman Toilet",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 7,
+   "shortLabel": "36",
+   "image": "cards/ss-36.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Attendants dress a Roman woman, a craft that could take slaves much of a morning.",
+    "keywordsUp": [
+     "preparation",
+     "care"
+    ],
+    "keywordsRev": [
+     "vanity"
+    ],
+    "upright": "Let yourself be tended.",
+    "reversed": "The mirror has had enough time."
+   }
+  },
+  {
+   "id": "ss-37",
+   "name": "The Lemon Seller",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 8,
+   "shortLabel": "37",
+   "image": "cards/ss-37.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "A young vendor holds up fruit from the basket.",
+    "keywordsUp": [
+     "trade",
+     "bright offering"
+    ],
+    "keywordsRev": [
+     "sour deal"
+    ],
+    "upright": "Offer what you have, proudly.",
+    "reversed": "Taste before you buy."
+   }
+  },
+  {
+   "id": "ss-38",
+   "name": "The Japanese Fan",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 9,
+   "shortLabel": "38",
+   "image": "cards/ss-38.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Japanese goods flooded London after the 1862 exhibition, and painters filled studios with them.",
+    "keywordsUp": [
+     "beauty",
+     "contemplation"
+    ],
+    "keywordsRev": [
+     "pose"
+    ],
+    "upright": "Sit with something lovely.",
+    "reversed": "Arranging life for the look of it."
+   }
+  },
+  {
+   "id": "ss-39",
+   "name": "Leonora d'Este",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 10,
+   "shortLabel": "39",
+   "image": "cards/ss-39.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "The poet Tasso is linked by legend with love for Leonora d'Este of Ferrara.",
+    "keywordsUp": [
+     "dignity",
+     "muse"
+    ],
+    "keywordsRev": [
+     "remoteness"
+    ],
+    "upright": "Hold your head high.",
+    "reversed": "Admired and out of reach."
+   }
+  },
+  {
+   "id": "ss-40",
+   "name": "Fanny Eaton",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Altar and Rite",
+   "rank": 11,
+   "shortLabel": "40",
+   "image": "cards/ss-40.webp",
+   "rights": "Public domain (Solomon died 1905).",
+   "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+   "meaning": {
+    "context": "Fanny Eaton, born in Jamaica in 1835, modelled for Solomon and other Pre-Raphaelites.",
+    "keywordsUp": [
+     "presence",
+     "being seen"
+    ],
+    "keywordsRev": [
+     "being overlooked"
+    ],
+    "upright": "You deserve to be seen as you are.",
+    "reversed": "Your part in the picture is going unnamed."
+   }
+  }
+ ]
+}

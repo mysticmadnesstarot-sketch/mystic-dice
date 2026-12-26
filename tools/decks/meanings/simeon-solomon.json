@@ -1,0 +1,381 @@
+{
+ "prefix": "ss",
+ "name": "Simeon Solomon Oracle",
+ "subtitle": "Simeon Solomon · {n} cards",
+ "creator": "Simeon Solomon",
+ "description": "Love, sleep, prophets and ritual by a queer Jewish Pre-Raphaelite.",
+ "edgeColor": "#4a2640",
+ "rights": "Public domain (Solomon died 1905).",
+ "source": "https://commons.wikimedia.org/wiki/Category:Simeon_Solomon",
+ "credit": "Simeon Solomon (1840-1905). Scans from museum open collections and Wikimedia Commons. Public domain artwork.",
+ "about": {
+  "byline": "Paintings and drawings · 1850s to 1890s",
+  "history": [
+   "Simeon Solomon was born in London in 1840 to a Jewish family of painters, and as a young man moved among Rossetti, Burne-Jones and Swinburne.",
+   "In 1873 he was arrested for sex with a man, then a crime in Britain. Many friends and patrons dropped him.",
+   "He kept drawing through poverty and years in a London workhouse, and died in 1905. Later queer readers have claimed him warmly. The readings here are ours."
+  ]
+ },
+ "plates": {
+  "40": {
+   "file": "040_041_Simeon_Solomon_-_Sappho_and_Erinna_in_a_Garden_at_Mytilene.jpg",
+   "box": [
+    7,
+    7,
+    953,
+    823
+   ]
+  },
+  "11": {
+   "file": "011_012_Erinna_of_Lesbos__.jpg",
+   "box": [
+    6,
+    6,
+    794,
+    1060
+   ]
+  },
+  "46": {
+   "file": "046_047_Simeon_Solomon__1840-1905__-__Erinna_Taken_from_Sappho___1865_.jpg",
+   "box": [
+    4,
+    4,
+    788,
+    558
+   ]
+  },
+  "1": {
+   "file": "001_002__In_the_Temple_of_Venus__by_Simeon_Solomon__1863__watercolor.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1719
+   ]
+  },
+  "38": {
+   "file": "038_039_Simeon_Solomon_-_Pastoral_Lovers.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1305
+   ]
+  },
+  "77": {
+   "file": "077_078_The_Marriage_Ceremony_-_Simeon_Solomon.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    750
+   ]
+  },
+  "78": {
+   "file": "078_079_The_Veiled_Bride__English_Illustration_in_the_60s_.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1405
+   ]
+  },
+  "75": {
+   "file": "075_076_THE_FORSAKEN_ARIADNE_.jpg",
+   "box": [
+    4,
+    4,
+    796,
+    550
+   ]
+  },
+  "37": {
+   "file": "037_038_Simeon_Solomon_-_Nessun_maggior_dolore.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1196
+   ]
+  },
+  "30": {
+   "file": "030_031_Simeon_Solomon_-_Dante_s_First_Meeting_with_Beatrice_-_Tate_Britain.jpg",
+   "box": [
+    7,
+    7,
+    953,
+    809
+   ]
+  },
+  "33": {
+   "file": "033_034_Simeon_Solomon_-_Day__and_Night__cropped_2_.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1973
+   ]
+  },
+  "54": {
+   "file": "054_055_Simeon_Solomon__1840-1905__-_The_Moon_and_Sleep_-_T01719_-_Tate.jpg",
+   "box": [
+    5,
+    5,
+    955,
+    624
+   ]
+  },
+  "79": {
+   "file": "079_080_The_Winged_And_Poppied_Sleep_-_Simeon_Solomon_-_ABDAG003407.jpg",
+   "box": [
+    4,
+    4,
+    496,
+    674
+   ]
+  },
+  "7": {
+   "file": "007_008_Dawn__Head_of_Hypnos__MET_DP805084.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1152
+   ]
+  },
+  "71": {
+   "file": "071_072_Solomon_Sleepers_1867_Ford_plate_19.jpg",
+   "box": [
+    6,
+    6,
+    883,
+    683
+   ]
+  },
+  "70": {
+   "file": "070_071_Solomon_Simeon_Night.jpg",
+   "box": [
+    6,
+    6,
+    795,
+    994
+   ]
+  },
+  "16": {
+   "file": "016_017_La_Speranza__by_Simeon_Solomon.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1369
+   ]
+  },
+  "21": {
+   "file": "021_022_PriestessOfferingPoppiesSimeonSolomon.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1287
+   ]
+  },
+  "24": {
+   "file": "024_025_Simeon_Solomon_-_A_prelude_by_Bach__1868_.jpg",
+   "box": [
+    5,
+    5,
+    955,
+    648
+   ]
+  },
+  "48": {
+   "file": "048_049_Simeon_Solomon__1840-1905__-_A_Youth_Relating_Tales_to_Ladies_-_T03702_-_Tate.jpg",
+   "box": [
+    5,
+    5,
+    955,
+    627
+   ]
+  },
+  "56": {
+   "file": "056_057_Simeon_Solomon_Antike_Tanzszene_1883.jpg",
+   "box": [
+    5,
+    5,
+    955,
+    640
+   ]
+  },
+  "43": {
+   "file": "043_044_Simeon_Solomon_-_The_Haunted_House.jpg",
+   "box": [
+    7,
+    7,
+    893,
+    1438
+   ]
+  },
+  "41": {
+   "file": "041_042_Simeon_Solomon_-_Shadrach_Meshach_Abednego.jpg",
+   "box": [
+    5,
+    5,
+    678,
+    995
+   ]
+  },
+  "44": {
+   "file": "044_045_Simeon_Solomon_-_The_Mother_of_Moses.jpg",
+   "box": [
+    6,
+    6,
+    794,
+    990
+   ]
+  },
+  "22": {
+   "file": "022_023_Ruth_Naomi_Obed.jpg",
+   "box": [
+    3,
+    3,
+    350,
+    457
+   ]
+  },
+  "13": {
+   "file": "013_014_FirtsOfferingAaron.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    744
+   ]
+  },
+  "17": {
+   "file": "017_018_Lighting_the_Lamps_-_Simeon_Solomon.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    748
+   ]
+  },
+  "15": {
+   "file": "015_016_King_Solomon.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1724
+   ]
+  },
+  "45": {
+   "file": "045_046_Simeon_Solomon_-_Who_is_He_that_Cometh_from_Edom_with_Dyed_Garments_from_Bozrah_.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1551
+   ]
+  },
+  "14": {
+   "file": "014_015_Heliogabalus_High_Priest_of_the_Sun.jpg",
+   "box": [
+    2,
+    2,
+    270,
+    442
+   ]
+  },
+  "49": {
+   "file": "049_050_Simeon_Solomon__1840-1905__-_Aaron_with_the_Scroll_of_the_Law_-_1379_-_Southampt.jpg",
+   "box": [
+    5,
+    5,
+    572,
+    1195
+   ]
+  },
+  "47": {
+   "file": "047_048_Simeon_Solomon__1840-1905__-_A_Deacon_-_2003.0174_-_Birmingham_Museums_Trust.jpg",
+   "box": [
+    4,
+    4,
+    474,
+    681
+   ]
+  },
+  "5": {
+   "file": "005_006_CopticBaptismalProcessionSolomon.jpg",
+   "box": [
+    5,
+    5,
+    955,
+    585
+   ]
+  },
+  "52": {
+   "file": "052_053_Simeon_Solomon__1840-1905__-_The_Annunciation_-_BORGM_02734_-_Russell-Cotes_Art_.jpg",
+   "box": [
+    4,
+    4,
+    796,
+    474
+   ]
+  },
+  "28": {
+   "file": "028_029_Simeon_Solomon_-_Ave_Maria_Gratia_Plena.jpg",
+   "box": [
+    6,
+    6,
+    954,
+    796
+   ]
+  },
+  "72": {
+   "file": "072_073_Solomon-Toilet_Roman_Lady.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1077
+   ]
+  },
+  "62": {
+   "file": "062_063_Simeon_Solomon_The_Lemon_Seller.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1307
+   ]
+  },
+  "76": {
+   "file": "076_077_The_Japanese_Fan_by_Simeon_Solomon__1865_.jpg",
+   "box": [
+    7,
+    7,
+    886,
+    993
+   ]
+  },
+  "36": {
+   "file": "036_037_Simeon_Solomon_-_Leonora_d_Este.jpg",
+   "box": [
+    6,
+    6,
+    770,
+    1082
+   ]
+  },
+  "12": {
+   "file": "012_013_Fanny_Eaton_by_Simeon_Solomon.jpg",
+   "box": [
+    6,
+    6,
+    734,
+    794
+   ]
+  }
+ }
+}

@@ -821,6 +821,18 @@ export const DECK_CATALOG = [
     edgeColor: '#8a3b24',
   },
   {
+    id: 'simeon-solomon',
+    label: 'Simeon Solomon Oracle',
+    shortLabel: 'Solomon',
+    subtitle: 'A queer Pre-Raphaelite · 40 cards',
+    fullName: 'Simeon Solomon Oracle',
+    manifestUrl: `${DECKS_ROOT}simeon-solomon/manifest.json`,
+    baseUrl: `${DECKS_ROOT}simeon-solomon/`,
+    thumbUrl: `${DECKS_ROOT}simeon-solomon/back-v1.webp`,
+    aspect: 600 / 800,
+    edgeColor: '#4a2640',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',

@@ -163,3 +163,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - Still queued from his uploads: Bloch fish, Ford fairy books, Aldrovandi. About 35 older art zips have no deck.
 - Also built `bloch-fishes` (28, all sideways) and `lilac-fairy` (50). Remaining from the 2026-12-25 uploads: Aldrovandi (960-page scan, not yet inspected), Ford Green/Grey plates.
 - Built `aldrovandi-monsters` (62). Matthew (2026-12-26): a bunch of prod decks may need pulling and a one-by-one review of quality and placement. Nothing pulled yet.
+
+- 2026-12-26 (Claude): added posada-street (46) and simeon-solomon (40) on dev. Card text needs Matthew's review before live.
