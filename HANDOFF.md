@@ -208,3 +208,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: urania-mirror back-v3, layered chart. Dev only.
 - 2026-12-26: urania-mirror back-v4, many small constellations. Dev only.
 - 2026-12-26: urania-mirror back-v5, mounted like the faces (cream border, muted blue, dotted boundaries). Dev only.
+- 2026-12-26: astrology mat is the default; a stored "circle" moves over once (cards/app.js). Dev only.

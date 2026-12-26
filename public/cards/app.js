@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=225';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=226';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -12,10 +12,10 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=331';
+import { TableDrawerController } from '../table/drawer.js?v=332';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=106';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=107';
+import { recordRecent } from '../table/recents.js?v=107';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=108';
 import { TABLE_TOOLS } from '../table/tools.js?v=226';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
 import { TableMats } from './render/table-mats.js?v=15';
@@ -2250,7 +2250,7 @@ async function initTarotCards() {
     const spot = findOpenTableSpot(id, occupied(), area, sim.tableSurface);
     return clampToCloth(id, spot.x, spot.y);
   }
-  // One altar mat is always somewhere: on the table, or in its own place in the drawer. The séance mat is out to begin with.
+  // One altar mat is always somewhere: on the table, or in its own place in the drawer. The astrology mat is out to begin with.
   const MAT_KEY = 'mm_altar_mat';
   var altarMat = null; // var: the drawer can ask what is out before this line runs
   renderer.mats = new TableMats(renderer);
@@ -2261,7 +2261,14 @@ async function initTarotCards() {
   }
   let savedMat = null;
   try { savedMat = window.localStorage.getItem(MAT_KEY); } catch (_) {}
-  setAltarMat(savedMat === 'none' || getToolById('mat-' + savedMat)?.mat ? savedMat : 'circle', false);
+  // The séance mat used to be the default and was saved without anyone choosing it, so it moves over once.
+  try {
+    if (!window.localStorage.getItem('mm_altar_mat_default')) {
+      if (savedMat === 'circle') savedMat = null;
+      window.localStorage.setItem('mm_altar_mat_default', 'astrology');
+    }
+  } catch (_) {}
+  setAltarMat(savedMat === 'none' || getToolById('mat-' + savedMat)?.mat ? savedMat : 'astrology', false);
 
   function isOut(id) {
     if (getToolById(id)?.mat) return getToolById(id).mat === altarMat;
