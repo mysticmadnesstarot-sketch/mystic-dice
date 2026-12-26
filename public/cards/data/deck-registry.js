@@ -1104,7 +1104,7 @@ export const DECK_CATALOG = [
     fullName: 'Urania’s Mirror · Constellation Cards',
     manifestUrl: `${DECKS_ROOT}urania-mirror/manifest.json`,
     baseUrl: `${DECKS_ROOT}urania-mirror/`,
-    thumbUrl: `${DECKS_ROOT}urania-mirror/back-v3.webp`,
+    thumbUrl: `${DECKS_ROOT}urania-mirror/back-v4.webp`,
     aspect: 500 / 750,
     edgeColor: '#1b2748',
   },

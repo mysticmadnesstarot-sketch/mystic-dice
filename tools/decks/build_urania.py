@@ -61,12 +61,12 @@ json.dump(entries,open(R/'tools/decks/meanings/urania-mirror-all.json','w'),ensu
 man=dict(schemaVersion=1,id='urania-mirror',name='Urania’s Mirror',subtitle=f'London · 1824 · {len(mine)} cards',creator='Engraved by Sidney Hall',
  description='Hand-colored constellation cards from 1820s London.',cardCount=len(mine),dimensionsMm=dict(width=80,height=120,thickness=.5),edgeColor='#1b2748',
  artworkLicense='Public domain 1824 prints; scans via Wikimedia Commons.',credit='Urania’s Mirror, engraved by Sidney Hall, London, 1824. Public domain, via Wikimedia Commons.',
- back=dict(image='back-v3.webp',rights='Original MMTC design, not an archival back'),
+ back=dict(image='back-v4.webp',rights='Original MMTC design, not an archival back'),
  about=dict(byline='London · 1824',history=['Urania’s Mirror was a boxed set of 32 constellation cards sold in London to teach the night sky. Urania is the Greek Muse of astronomy.',
  'The original cards had small holes at the main stars, so holding one to a lamp showed the pattern shining. The designer was credited only as “a lady”, long a puzzle.',
  'This is a selection of 29 views, some of which show constellations astronomers no longer use. It was made to teach the stars. When used for divination, each constellation brings its figure and story to your question, and the readings are our own.']),cards=mine)
 (out/'manifest.json').write_text(json.dumps(man,ensure_ascii=False,indent=1)+'\n')
-# back: a layered celestial chart with Orion's stars pricked through it, as the 1824 cards were.
+# back: a layered celestial chart full of constellations, their stars lit from behind as on the 1824 cards.
 # Everything is drawn for one half and repeated at a half turn, so it reads the same either way up.
 import math,random
 from PIL import ImageChops,ImageFilter
@@ -135,10 +135,6 @@ dot(mo,62,66,19,255);dot(mo,70,60,17,0)
 brass=ImageChops.lighter(brass,moon);db=ImageDraw.Draw(brass)
 compass(db,438,64,22);ring(db,28,1,(438,64));ring(db,29,1,(62,66))
 for x,y,r in ((100,44,6),(40,112,5),(398,42,5),(461,110,6),(118,72,3),(384,76,3)): compass(db,x,y,r)
-# neighbours in the sky: Cassiopeia and the Plough, faint
-for fig,order in (([(52,214),(66,240),(83,226),(96,252),(116,240)],None),([(372,188),(398,196),(418,212),(436,234),(434,262),(462,272),(468,244),(436,234)],None)):
-    dm.line([(x*K,y*K) for x,y in fig],fill=255,width=K)
-    for x,y in fig: compass(dm,x,y,7)
 # the centre: a sunburst inside two rings
 for n in range(48):
     a=n*math.pi/24;L=68 if n%2==0 else 56
@@ -149,20 +145,43 @@ paint(b,LINE,both(lines));paint(b,DIMBRASS,both(dim))
 shadow=both(brass).filter(ImageFilter.GaussianBlur(3*K))
 paint(b,DEEP,ImageChops.offset(shadow,2*K,3*K),.9)
 paint(b,BRASS,both(brass))
-# Orion, lit from behind
-orion={'bet':(194,140),'gam':(304,158),'lam':(254,94),'zet':(226,240),'eps':(250,229),'del':(274,218),'sai':(204,322),'rig':(320,304)}
-links=[('lam','bet'),('lam','gam'),('bet','zet'),('gam','del'),('zet','eps'),('eps','del'),('zet','sai'),('del','rig'),('bet','gam')]
-mags={'bet':21,'rig':23,'gam':15,'eps':14,'zet':14,'del':13,'sai':13,'lam':12}
+# Constellations in their true shapes: (stars, joins, centre, scale, turn in degrees)
+def chain(*n): return list(zip(n,n[1:]))
+sky=[
+ # Cygnus
+ ([(0,-52),(0,-18),(0,52),(-30,-2),(-52,6),(30,-32),(52,-44)],chain(0,1,2)+chain(4,3,1,5,6),(250,166),.98,14),
+ # the Plough
+ ([(-58,-14),(-36,-20),(-16,-12),(4,0),(8,24),(44,30),(52,4)],chain(0,1,2,3,4,5,6,3),(112,152),1.0,-6),
+ # Cassiopeia
+ ([(-40,-10),(-22,16),(0,-2),(20,20),(40,-14)],chain(0,1,2,3,4),(382,150),1.05,8),
+ # Leo
+ ([(-58,16),(-26,-4),(-22,24),(26,24),(30,0),(20,-18),(30,-34),(46,-30)],chain(0,1,4,3,2,0)+chain(1,2)+chain(4,5,6,7),(112,262),.95,-4),
+ # Scorpius
+ ([(34,-48),(44,-32),(42,-14),(22,-30),(6,-16),(-6,4),(-10,28),(-22,44),(-42,42),(-46,24),(-34,18)],chain(0,3,4,5,6,7,8,9,10)+chain(1,3,2),(392,260),1.0,0),
+ # Lyra
+ ([(0,-30),(-4,-10),(14,-4),(6,26),(-12,20)],chain(0,1,2,3,4,1),(250,272),.92,-10),
+ # Corona Borealis
+ ([(-24,-8),(-18,8),(-4,16),(12,14),(22,2),(24,-14)],chain(0,1,2,3,4,5),(70,346),.9,0),
+ # Delphinus
+ ([(-22,24),(-4,6),(-2,-12),(16,-20),(18,0)],chain(0,1,2,3,4,1),(176,338),.85,0),
+ # Southern Cross
+ ([(0,-24),(0,24),(-17,-2),(16,-5)],[(0,1),(2,3)],(438,346),.95,12),
+ # Triangulum
+ ([(-18,8),(20,12),(2,-18)],chain(0,1,2,0),(322,330),.75,0),
+]
 path,stars,glow,warm=(Image.new('L',size) for _ in range(4))
 pa,st,gl,wm=(ImageDraw.Draw(m) for m in (path,stars,glow,warm))
-for x,y in ((orion['bet']),(orion['rig'])): dot(wm,x,y,17,255)
-for a,c in links: pa.line([tuple(v*K for v in orion[a]),tuple(v*K for v in orion[c])],fill=255,width=round(1.5*K))
-for n,p in orion.items():
-    r=mags[n];compass(st,p[0],p[1],r);dot(st,p[0],p[1],r*.27,255);dot(gl,p[0],p[1],r*.62,255)
-    ring(pa,r*.78,.7,p)
-for x,y in ((250,252),(249,266),(251,279)): compass(st,x,y,5)  # the sword
-paint(b,(120,160,255),both(glow).filter(ImageFilter.GaussianBlur(9*K)),.95)
-paint(b,(255,170,90),both(warm).filter(ImageFilter.GaussianBlur(12*K)),.7)
+for pts,links,(ox,oy),sc,turn in sky:
+    c,sn=math.cos(math.radians(turn)),math.sin(math.radians(turn))
+    at_=[(ox+(x*c-y*sn)*sc,oy+(x*sn+y*c)*sc) for x,y in pts]
+    for i,j in links: pa.line([tuple(v*K for v in at_[i]),tuple(v*K for v in at_[j])],fill=255,width=round(1.1*K))
+    lead=random.randrange(len(at_))  # one bright star in each
+    for k,(x,y) in enumerate(at_):
+        r=12 if k==lead else random.uniform(5.5,8.5)
+        compass(st,x,y,r);dot(st,x,y,r*.3,255);dot(gl,x,y,r*.7,255)
+        if k==lead: ring(pa,r*.85,.6,(x,y));dot(wm,x,y,11,255)
+paint(b,(120,160,255),both(glow).filter(ImageFilter.GaussianBlur(6*K)),.9)
+paint(b,(255,170,90),both(warm).filter(ImageFilter.GaussianBlur(8*K)),.7)
 paint(b,BRASS,both(path));paint(b,IVORY,both(stars))
 # paper grain, shade at the edges, and a double rule
 b=Image.blend(b,ImageChops.overlay(b,Image.merge('RGB',[noise(1)]*3)),.14)
@@ -170,5 +189,5 @@ m=Image.new('L',size);ImageDraw.Draw(m).rounded_rectangle([16*K,16*K,(W-16)*K,(H
 b=Image.composite(b,Image.new('RGB',size,DEEP),m);d=ImageDraw.Draw(b)
 d.rounded_rectangle([16*K,16*K,(W-16)*K,(H-16)*K],radius=26*K,outline=BRASS,width=3*K)
 d.rounded_rectangle([23*K,23*K,(W-23)*K,(H-23)*K],radius=20*K,outline=DIMBRASS,width=K)
-b.resize((W,H),Image.LANCZOS).save(out/'back-v3.webp','WEBP',quality=92)
+b.resize((W,H),Image.LANCZOS).save(out/'back-v4.webp','WEBP',quality=92)
 print(len(mine),sum(1 for c in mine if c.get('sideways')),'sideways')
