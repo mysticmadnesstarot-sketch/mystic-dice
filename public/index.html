@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=95" />
-    <link rel="stylesheet" href="/table/table.css?v=journal8" />
+    <link rel="stylesheet" href="/table/table.css?v=pay1" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -222,6 +222,18 @@
               <button type="button" class="util-btn" data-account-delete>Delete account</button>
             </div>
             <p data-account-note role="status"></p>
+          </div>
+          <div class="settings-row" data-pay-row hidden>
+            <span class="settings-label" data-pay-label>Membership</span>
+            <button type="button" class="util-btn" data-pay-toggle>View</button>
+          </div>
+          <div class="account-panel" data-pay-panel hidden>
+            <p data-pay-test hidden>Practice mode: no real money moves.</p>
+            <p data-pay-signin>Sign in under Account first, so purchases follow you.</p>
+            <div data-pay-list></div>
+            <p><button type="button" class="util-btn" data-pay-manage hidden>Manage or cancel</button></p>
+            <p><a href="/terms/">Terms and refunds</a></p>
+            <p data-pay-note role="status"></p>
           </div>
           <div class="settings-row" data-home-add hidden>
             <span class="settings-label">Home Screen</span>
@@ -701,7 +713,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9440"></script>
+    <script type="module" src="/cards/app.js?v=9441"></script>
     <script type="module">import { initObservatory } from "/sky/observatory.js?v=pair3"; initObservatory();</script>
     <script src="/track.js" defer></script>
   </body>

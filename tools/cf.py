@@ -3,7 +3,7 @@
 # Edit those files, then run: python3 tools/cf.py
 import re, os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-os.makedirs(os.path.join(root, 'functions/api'), exist_ok=True)
+os.makedirs(os.path.join(root, 'functions/api/account'), exist_ok=True)
 # counters expire on their own; the email list is kept until deleted
 SHIM = """const Netlify = { env: { get: (k) => ENV[k] } };
 const getStore = ({ name }) => {
@@ -46,7 +46,7 @@ reading = open(os.path.join(root, 'netlify/functions/reading.mjs')).read()
 guide = re.search(r"^const ARCANE_HEAD = (`[\s\S]*?`);", reading, flags=re.M).group(1) + " + " + re.search(r"^const GUIDE_TAIL = (`[\s\S]*?`);", reading, flags=re.M).group(1)
 SOURCES = {'reading': 'netlify/functions/reading.mjs', 'voice': 'netlify/functions/voice.mjs',
            'photo': 'tools/photo.src.mjs', 'emails': 'tools/emails.src.mjs', 'track': 'tools/track.src.mjs',
-           'account': 'tools/account.src.mjs'}
+           'account': 'tools/account.src.mjs', 'account/pay': 'tools/pay.src.mjs'}
 for n, src in SOURCES.items():
     s = open(os.path.join(root, src)).read()
     s = re.sub(r"^import \{ getStore \} from '@netlify/blobs';\n", '', s, flags=re.M)

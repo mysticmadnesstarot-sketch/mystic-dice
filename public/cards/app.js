@@ -10,7 +10,8 @@ import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=105';
 import { DeckGestureController } from './input/gesture-controller.js?v=94';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
-import { initAccount } from '../table/account.js?v=44';
+import { initAccount } from '../table/account.js?v=45';
+import { initMembership } from '../table/membership.js?v=1';
 import { TableDrawerController } from '../table/drawer.js?v=267';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=54';
@@ -4232,6 +4233,7 @@ async function initTarotCards() {
     updateOnboardingUi();
   };
   btnSettings.addEventListener('click', () => setSettingsOpen(settingsPopover.hidden));
+  initMembership();
   initAccount(TABLE_TOOLS);
   btnSettingsClose.addEventListener('click', () => setSettingsOpen(false));
   btnHelp.addEventListener('click', () => setHelpOpen(helpPopover.hidden));

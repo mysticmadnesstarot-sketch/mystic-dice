@@ -6,7 +6,7 @@
 - 12-24 09:30 (Claude), Matthew asked: candle sheet matches the meaning sheet, shop listing under it, Balance removed. Sky v0 (public/sky/): armillary peeks top-left, tap tilts up to today's planets; uses /astronomy-engine.js. Unreviewed by him; NOT for main without his ok. Next: reuse library chart explorer for birth details (needs privacy page).
 ## 2026-12-25 15:45 (Claude): payments started, mats waiting
 - Stripe: Matthew made a "Divinary" account under hello@mysticmadnesstarot.com. Chose online payments + subscriptions, Managed Payments, Dashboard setup; stopped at "Go to sandbox". Business not verified, no products, no keys anywhere, no checkout code. Next: open the sandbox; he adds the secret key in Cloudflare himself (never in chat or repo). Still needed: publish Google sign-in, verify emailed codes, terms/refunds, prices and batches. Confirm Managed Payments eligibility before relying on it.
-- Altar mats: he rejected the four live ones. Six new drafts shown (sage garden, thorn border, pomegranate, owl watch, gold thread, moon tree; tools/mats/drafts, paths point at /tmp). Awaiting his picks; not in the app. They lie square, the renderer turns mats as diamonds. Later feedback: he likes the texture and style of the four LIVE mats, not their drab colour and imagery. One-hue repaints (70/25/5, detail in linework) previewed; he approved them (first bright set was rejected as candy). Installed in tools/mats/art and public/table/mats ON TEST 12-25 17:00; main still has the old colours until he says push.
+- Altar mats: he rejected the four live ones. Six new drafts shown (sage garden, thorn border, pomegranate, owl watch, gold thread, moon tree; tools/mats/drafts, paths point at /tmp). Awaiting his picks; not in the app. They lie square, the renderer turns mats as diamonds. Later feedback: he likes the texture and style of the four LIVE mats, not their drab colour and imagery. One-hue repaints (70/25/5, detail in linework) previewed; he approved them (first bright set was rejected as candy). Installed in tools/mats/art and public/table/mats ON TEST 12-25 17:00; live since 2026-12-25.
 
 ## Dec 24, 2026, late evening (Claude) — released to main late Dec 24 on Matthew’s “push all to prod”
 - Candle card: no Release/Clarity picker (the drawer item decides). Folded card: intention, time, end sound (Bell, Singing bowl, Chimes, Silent), and a full-width matchbook strip you swipe. Pull up for the ritual steps, taken from the printed candle cards. The strip keeps your scratches (`mm_match_scrapes_v1`).
@@ -120,3 +120,18 @@
 Matthew wants each mat in its own style, as options for different tastes, all calm and balanced top to bottom.
 Third Eye (crow.py): litho tattoo, white ink on black, approved direction ("Much better"). Astrology: night-sky atlas. Four Elements: patchwork quilt with stitching (he likes this look). Still Water: ink wash with two koi.
 Redraw: `cd tools/mats/concepts && python3 <name>.py` (shared brush in paint.py), copy /tmp/br/mats2/<name>.svg to tools/mats/art/ (make /tmp/br/mats2 first), then tools/mats/make_mats.py <name>. The SVGs hold a raster.
+
+## 2026-12-25 (Claude): payments built on dev, waiting for keys
+
+Built: `tools/pay.src.mjs` (/api/account/pay: Checkout, webhook, confirm, billing portal), `public/table/membership.js` (Settings > Membership, dev and local only), `public/terms/` (draft, needs Matthew's approval), `public/table/access.js` (lock and weekly-draw rules, not wired in), privacy wording, tests. Hidden until STRIPE_SECRET_KEY is set. Live keys are refused unless STRIPE_LIVE_OK=yes.
+
+Catalog and prices in pay.src.mjs are placeholders, not approved.
+
+Matthew, at a computer (test mode, dev only; secrets go in the Cloudflare **Preview** environment):
+1. Sandbox secret key from https://dashboard.stripe.com/test/apikeys as `STRIPE_SECRET_KEY`.
+2. Webhook at https://dashboard.stripe.com/test/webhooks to https://test-preview.mystic-dice.pages.dev/api/account/pay with checkout.session.completed, checkout.session.async_payment_succeeded, customer.subscription.created, .updated, .deleted, charge.refunded. Its signing secret is `STRIPE_WEBHOOK_SECRET`.
+3. Turn on Managed Payments for the sandbox and save the customer portal settings (https://dashboard.stripe.com/test/settings/billing/portal). If Managed Payments is refused, set `STRIPE_MANAGED=0` while testing and sort tax before going live.
+4. Sign-in on dev (Google or emailed code), then buy with card 4242 4242 4242 4242.
+5. Decide prices, batches and premium decks; verify the business; approve terms.
+
+Still to do after that: wire access.js into DeckModel draws and the drawer (locked state says why and when it returns), decide jumper and redraw counting, remove the dev-only host check at release.

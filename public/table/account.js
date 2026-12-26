@@ -12,7 +12,7 @@ export function initAccount(items) {
   const $ = (name) => document.querySelector(`[data-account-${name}]`);
   const row = $('row'), panel = $('panel'), emailForm = $('email'), codeForm = $('code'), signedIn = $('in'), note = $('note');
   if (!row) return;
-  let email = null, pending = '', timer = 0, codes = false, googleId = '', drawn = false;
+  let email = null, pending = '', timer = 0, codes = false, googleId = '', drawn = false, told = null;
   const say = (text = '') => { note.textContent = text; };
   const show = () => {
     $('label').textContent = email || 'Account';
@@ -21,6 +21,7 @@ export function initAccount(items) {
     $('google').hidden = !googleId || Boolean(email) || Boolean(pending);
     codeForm.hidden = Boolean(email) || !pending;
     signedIn.hidden = !email;
+    if (told !== email) { told = email; window.dispatchEvent(new Event('mm:account')); }
   };
   const save = () => { if (email) api({ action: 'save', recents: readRecents(), at: recentsAt() }).catch(() => {}); };
   const sync = (account) => {

@@ -155,6 +155,11 @@ return async (req, context) => {
   }
 
   const s = await session();
+  if (b.action === 'delete' && s) {
+    // Deleting the account would not stop the billing, so the membership has to be ended first.
+    const sub = await get('sub:' + s.key);
+    if (sub && !sub.ending && ['active', 'trialing', 'past_due'].includes(sub.status)) return json({ error: 'Cancel your membership first, under Membership, then delete your account.' }, 409);
+  }
   if (b.action === 'signout' || (b.action === 'delete' && s)) {
     if (b.action === 'delete') { await del('u:' + s.key); await del('code:' + s.key); }
     if (token) await del('s:' + await sha(token));
