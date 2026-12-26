@@ -203,3 +203,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: gathered cards now lift, travel in their own layer and land lowest first (physics-sim.js arrivingToDeck). Dev only.
 - 2026-12-26: night-parade back-v4, brush whirl (make_night_back.py); Matthew liked it. Dev only.
 - 2026-12-26: a closing drawer preview follows its cubby when you scroll (drawer-preview.js follow). Dev only.
+- 2026-12-26: an open fan is fixed ground in make-room.js: other decks/tools slide clear and return when it closes; fan sits above loose cards (getFanFloor). Dev only.

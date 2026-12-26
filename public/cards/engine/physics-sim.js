@@ -1310,6 +1310,14 @@ export class DeckPhysicsSim {
     return { usableW, maxAngle, arcRadius, centerX, centerY };
   }
 
+  // Loose cards stay where they lie and the fan spreads over the top of them.
+  getFanFloor() {
+    let top = 0;
+    for (const id of this.model.tableIds) if (id !== this.inspectedCardId) top = Math.max(top, this.bodies.get(id)?.z || 0);
+    for (const s of this.restingSpots || []) top = Math.max(top, s.z || 0);
+    return top;
+  }
+
   getBaseFanCardPose(i, count) {
     const { maxAngle, arcRadius, centerX, centerY } = this.getFanArcParams();
     const t = count <= 1 ? 0 : (i / (count - 1)) * 2 - 1;
@@ -1318,7 +1326,7 @@ export class DeckPhysicsSim {
       x: centerX + Math.sin(angle) * arcRadius,
       y: centerY + Math.cos(angle) * arcRadius,
       // high enough that the tilted top edge never sinks into the cloth (it hid the tops of the fan)
-      z: 0.1 + i * 0.0046,
+      z: 0.1 + this.getFanFloor() + i * 0.0046,
       rx: -0.06,
       ry: 0,
       rz: -angle * 0.92,

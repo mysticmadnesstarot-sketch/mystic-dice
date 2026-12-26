@@ -17,10 +17,10 @@ const outside = (box, x, y, v) => Math.max(0, v.minX - (x - box.l)) + Math.max(0
   + Math.max(0, v.minY - (y - box.b)) + Math.max(0, y + box.t - v.maxY);
 
 /** Where each item should go. Returns only the ones that have to move. */
-export function planRoom(items, movedIds, { surface, view = surface, keepClear = [] }) {
+export function planRoom(items, movedIds, { surface, view = surface, keepClear = [], fixed = [] }) {
   const moved = new Set(movedIds);
   const order = [...items.filter((i) => moved.has(i.id)), ...items.filter((i) => !moved.has(i.id))];
-  const settled = [], moves = [];
+  const settled = [...fixed], moves = []; // fixed (an open fan) never moves
   order.forEach((item, n) => {
     const later = order.slice(n + 1);
     const hits = (x, y) => settled.reduce((sum, o) => sum + overlap(item.box, x, y, o.box, o.x, o.y), 0);
@@ -54,7 +54,8 @@ export function planRoom(items, movedIds, { surface, view = surface, keepClear =
  * `read()` returns { items, surface, view, keepClear }, or null while the table is busy.
  */
 export function initMakeRoom({ read, move, done, reducedMotion = () => false }) {
-  let last = new Map(), sliding = null, down = 0, next = 0;
+  let last = new Map(), sliding = null, down = 0, next = 0, fan = '';
+  const aside = new Map(); // who stepped out of the fan's way, and from where
   const pointers = new Set();
   const finish = () => {
     if (!sliding) return;
@@ -81,6 +82,28 @@ export function initMakeRoom({ read, move, done, reducedMotion = () => false }) 
     const table = read();
     if (!table) return;
     const spots = new Map(table.items.map((i) => [i.id, i]));
+    const slide = (moves) => {
+      if (!moves.length) return;
+      sliding = { start: now, items: moves.map((m) => ({ id: m.id, from: { x: spots.get(m.id).x, y: spots.get(m.id).y }, to: { x: m.x, y: m.y } })) };
+      if (reducedMotion()) finish();
+    };
+    const open = table.fixed?.[0], key = open ? `${open.x.toFixed(1)},${open.y.toFixed(1)}` : '';
+    if (key !== fan) {
+      fan = key;
+      last = spots;
+      let moves;
+      if (key) {
+        moves = planRoom(table.items, [], table);
+        for (const m of moves) aside.set(m.id, { from: aside.get(m.id)?.from || { x: spots.get(m.id).x, y: spots.get(m.id).y }, to: m });
+      } else {
+        // the fan is closed: go back, unless someone has since moved them
+        moves = [...aside].filter(([id, a]) => spots.has(id) && Math.hypot(spots.get(id).x - a.to.x, spots.get(id).y - a.to.y) <= MOVED)
+          .map(([id, a]) => ({ id, ...a.from }));
+        aside.clear();
+      }
+      slide(moves);
+      return;
+    }
     if (!last) { last = spots; return; }
     const movedIds = table.items.filter((i) => {
       const was = last.get(i.id);
@@ -88,9 +111,6 @@ export function initMakeRoom({ read, move, done, reducedMotion = () => false }) 
     }).map((i) => i.id);
     last = spots;
     if (!movedIds.length) return;
-    const moves = planRoom(table.items, movedIds, table);
-    if (!moves.length) return;
-    sliding = { start: now, items: moves.map((m) => ({ id: m.id, from: { x: spots.get(m.id).x, y: spots.get(m.id).y }, to: { x: m.x, y: m.y } })) };
-    if (reducedMotion()) finish();
+    slide(planRoom(table.items, movedIds, table));
   };
 }

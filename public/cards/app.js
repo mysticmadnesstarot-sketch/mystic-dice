@@ -1,4 +1,4 @@
-import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=220';
+import { loadDeckManifest, DECK_CATALOG } from './data/deck-registry.js?v=221';
 import { createPlaceholderTarotDeck } from './data/deck-tarot-78.js?v=59';
 import { getSpreadById } from './data/spreads.js?v=60';
 import { getCardMeaning } from './data/rws-meanings.js?v=59';
@@ -12,16 +12,16 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=326';
+import { TableDrawerController } from '../table/drawer.js?v=327';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
-import { recordRecent } from '../table/recents.js?v=101';
-import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=102';
+import { recordRecent } from '../table/recents.js?v=102';
+import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=103';
 import { TABLE_TOOLS } from '../table/tools.js?v=226';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
 import { TableMats } from './render/table-mats.js?v=15';
 import { initShareSpread } from './share-spread.js?v=9';
 import { initJournal } from '../journal/journal.js?v=1';
-import { initMakeRoom } from '../table/make-room.js?v=1';
+import { initMakeRoom } from '../table/make-room.js?v=2';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
 import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=226';
@@ -1223,7 +1223,7 @@ async function initTarotCards() {
       for (const i of d.sim.spreadAssignments.keys()) taken.add(i);
     }
     sim.reservedSlots = taken;
-    sim.restingSpots = [...parked.values()].flatMap((d) => d.model.tableIds.map((c) => d.sim.bodies.get(c)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY })));
+    sim.restingSpots = [...parked.values()].flatMap((d) => d.model.tableIds.map((c) => d.sim.bodies.get(c)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY, z: b.z })));
   }
 
   // Touching a resting deck makes it the one in use at once, so that same touch can pull a card.
@@ -4310,7 +4310,8 @@ async function initTarotCards() {
     reducedMotion: () => reducedMotion,
     read() {
       if (!MIXED || guideStep !== 'done' || deckLoading || sim.isInHand || document.body.classList.contains('box-open')) return null;
-      const items = occupied().map(({ id, x, y }) => {
+      const fanned = deckOnTable && model.isFanned;
+      const items = occupied().filter((o) => !(fanned && o.id === activeDeckId)).map(({ id, x, y }) => {
         const sz = getToolWorldSize(getToolById(id));
         return { id, x, y, box: { l: sz.w / 2, r: sz.w / 2, b: sz.h / 2 + 0.35, t: sz.h / 2 } }; // the stack's near edge shows below its top card
       });
@@ -4323,7 +4324,17 @@ async function initTarotCards() {
       const card = { l: sim.cardW / 2, r: sim.cardW / 2, b: sim.cardH / 2, t: sim.cardH / 2 };
       const keepClear = allDecks().flatMap((d) => d.model.tableIds.map((c) => d.sim.bodies.get(c)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY, box: card })));
       for (const slot of sim.activeSpread?.slots || []) keepClear.push({ x: slot.x, y: slot.y, box: card });
-      return { items, keepClear, surface: sim.tableSurface, view: { minX: -bd.halfW, maxX: bd.halfW, minY: bd.minY, maxY: bd.maxY } };
+      const fixed = [];
+      if (fanned) {
+        const n = model.fannedIds.length;
+        for (let k = 0; k <= 24; k++) {
+          const p = sim.getBaseFanCardPose(Math.round((k / 24) * (n - 1)), n);
+          const c = Math.abs(Math.cos(p.angle)), s = Math.abs(Math.sin(p.angle));
+          const w = (c * sim.cardW + s * sim.cardH) / 2, h = (s * sim.cardW + c * sim.cardH) / 2;
+          fixed.push({ x: p.x, y: p.y, box: { l: w, r: w, b: h, t: h } });
+        }
+      }
+      return { items, fixed, keepClear, surface: sim.tableSurface, view: { minX: -bd.halfW, maxX: bd.halfW, minY: bd.minY, maxY: bd.maxY } };
     },
     move(id, x, y) {
       if (moonRite?.move(id, x, y)) return;
