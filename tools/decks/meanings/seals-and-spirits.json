@@ -1,0 +1,873 @@
+[
+ {
+  "id": "ss-01",
+  "suit": "spirits",
+  "name": "Apollyon",
+  "page": "magus-p47.jpg",
+  "width": 800,
+  "box": [
+   122,
+   214,
+   426,
+   476
+  ],
+  "meaning": {
+   "context": "Apollyon is Greek for “the destroyer.” The Book of Revelation names him angel of the abyss and gives his Hebrew name, Abaddon. Barrett draws him with dragon wings and captions him a deceiver.",
+   "keywordsUp": [
+    "clearing away",
+    "honest endings",
+    "courage"
+   ],
+   "keywordsRev": [
+    "wrecking",
+    "self-deceit",
+    "spite"
+   ],
+   "upright": "Something is ready to come down. Take it apart on purpose, so you choose what survives.",
+   "reversed": "You may be breaking things to avoid feeling them. Name the story you are telling yourself."
+  }
+ },
+ {
+  "id": "ss-02",
+  "suit": "spirits",
+  "name": "Belial",
+  "page": "magus-p47.jpg",
+  "width": 800,
+  "box": [
+   228,
+   474,
+   534,
+   826
+  ],
+  "meaning": {
+   "context": "The Hebrew phrase behind Belial means something like “without worth.” In the Bible it describes lawless people before it ever becomes the name of a devil. Barrett glosses it as “without a yoke.”",
+   "keywordsUp": [
+    "independence",
+    "plain refusal",
+    "self-rule"
+   ],
+   "keywordsRev": [
+    "recklessness",
+    "contempt",
+    "waste"
+   ],
+   "upright": "Not every yoke is yours to wear. Refuse one that was never fair.",
+   "reversed": "Freedom is turning into carelessness. Someone, maybe you, is paying for it."
+  }
+ },
+ {
+  "id": "ss-03",
+  "suit": "spirits",
+  "name": "Theutus",
+  "page": "magus-p49.jpg",
+  "width": 800,
+  "box": [
+   106,
+   94,
+   346,
+   368
+  ],
+  "meaning": {
+   "context": "In Plato’s Phaedrus, Theuth is the Egyptian god, known as Thoth, who invents numbers, dice and letters. Barrett’s book recasts this giver of gifts as the devil who taught cards and dice. You are holding some of his work.",
+   "keywordsUp": [
+    "invention",
+    "play",
+    "learning"
+   ],
+   "keywordsRev": [
+    "trickery",
+    "gambling",
+    "clever excuses"
+   ],
+   "upright": "A new tool or game can teach you something. Play with it before you judge it.",
+   "reversed": "Cleverness is outrunning sense. Check the odds before you bet on them."
+  },
+  "erase": [
+   [
+    104,
+    94,
+    158,
+    146
+   ]
+  ]
+ },
+ {
+  "id": "ss-04",
+  "suit": "spirits",
+  "name": "Asmodeus",
+  "page": "magus-p49.jpg",
+  "width": 800,
+  "box": [
+   394,
+   104,
+   646,
+   368
+  ],
+  "meaning": {
+   "context": "In the Book of Tobit, Asmodeus is driven off by the smoke of a fish’s heart and liver. In the Talmud, as Ashmedai, he is a wise and unruly king who ends up helping Solomon build the Temple.",
+   "keywordsUp": [
+    "fierce energy",
+    "strange allies",
+    "passion"
+   ],
+   "keywordsRev": [
+    "jealousy",
+    "revenge",
+    "possessiveness"
+   ],
+   "upright": "That hot, stubborn energy can build something if you give it a job.",
+   "reversed": "Jealousy is running the house. Loosen your grip and clear the air."
+  },
+  "erase": [
+   [
+    330,
+    94,
+    424,
+    118
+   ]
+  ]
+ },
+ {
+  "id": "ss-05",
+  "suit": "spirits",
+  "name": "The Incubus",
+  "page": "magus-p49.jpg",
+  "width": 800,
+  "box": [
+   222,
+   406,
+   550,
+   752
+  ],
+  "meaning": {
+   "context": "The name comes from the Latin for “to lie upon.” Across Europe people blamed such spirits for the crushing weight felt on waking, which we now often call sleep paralysis or a nightmare.",
+   "keywordsUp": [
+    "naming a fear",
+    "rest",
+    "waking up"
+   ],
+   "keywordsRev": [
+    "dread",
+    "heaviness",
+    "lost sleep"
+   ],
+   "upright": "Say what has been sitting on your chest. It gets lighter once it has a name.",
+   "reversed": "A worry is taking your rest. Put it on paper and ask someone to look at it with you."
+  }
+ },
+ {
+  "id": "ss-06",
+  "suit": "spirits",
+  "name": "Ophis",
+  "page": "magus-p51.jpg",
+  "width": 800,
+  "box": [
+   140,
+   94,
+   624,
+   458
+  ],
+  "meaning": {
+   "context": "Ophis is simply Greek for “serpent.” Some early Gnostic groups, later called Ophites, honored the serpent as the one who brought knowledge in Eden, turning the usual story around.",
+   "keywordsUp": [
+    "hard knowledge",
+    "shedding",
+    "insight"
+   ],
+   "keywordsRev": [
+    "suspicion",
+    "whispers",
+    "coiling thoughts"
+   ],
+   "upright": "You are ready to know something you could not handle before. Ask the question.",
+   "reversed": "A half-truth is winding around you. Follow it back to who said it."
+  },
+  "erase": [
+   [
+    112,
+    218,
+    166,
+    244
+   ]
+  ]
+ },
+ {
+  "id": "ss-07",
+  "suit": "spirits",
+  "name": "The Spirit Antichrist",
+  "page": "magus-p51.jpg",
+  "width": 800,
+  "box": [
+   116,
+   458,
+   534,
+   816
+  ],
+  "meaning": {
+   "context": "The word antichrist appears in the New Testament only in the letters of John, where it can mean many people who mislead a community. Later writers folded it into one great figure. Barrett draws a face caught in its own tangles.",
+   "keywordsUp": [
+    "discernment",
+    "testing claims",
+    "staying true"
+   ],
+   "keywordsRev": [
+    "false prophets",
+    "panic",
+    "certainty"
+   ],
+   "upright": "Test the loud voice before you follow it. Your own values are a good measure.",
+   "reversed": "Fear is making a monster out of a disagreement. Look again at the actual person."
+  },
+  "erase": [
+   [
+    74,
+    496,
+    176,
+    546
+   ]
+  ]
+ },
+ {
+  "id": "ss-08",
+  "suit": "spirits",
+  "name": "Astaroth",
+  "page": "magus-p53.jpg",
+  "width": 800,
+  "box": [
+   182,
+   108,
+   612,
+   516
+  ],
+  "meaning": {
+   "context": "Astaroth began as Astarte, a great goddess of love and war honored from Canaan to Carthage. Rival faiths made her name a demon’s, and the grimoires even changed her into a male duke.",
+   "keywordsUp": [
+    "reclaiming",
+    "old wisdom",
+    "self-respect"
+   ],
+   "keywordsRev": [
+    "mislabeling",
+    "shame",
+    "grudges"
+   ],
+   "upright": "Something dismissed in you deserves its old name back.",
+   "reversed": "Someone else’s label has stuck. You do not have to keep answering to it."
+  },
+  "erase": [
+   [
+    148,
+    180,
+    214,
+    208
+   ],
+   [
+    556,
+    106,
+    612,
+    130
+   ]
+  ]
+ },
+ {
+  "id": "ss-09",
+  "suit": "spirits",
+  "name": "Abaddon",
+  "page": "magus-p53.jpg",
+  "width": 800,
+  "box": [
+   54,
+   464,
+   274,
+   818
+  ],
+  "meaning": {
+   "context": "Abaddon means “destruction.” In the book of Job it is a place, the depth beside the grave, long before Revelation turns it into the angel who rules the bottomless pit.",
+   "keywordsUp": [
+    "facing the depth",
+    "grief",
+    "plain truth"
+   ],
+   "keywordsRev": [
+    "despair",
+    "numbness",
+    "sinking"
+   ],
+   "upright": "You can look at the loss directly. It has a floor, and you can stand on it.",
+   "reversed": "Do not stay down there alone. Call someone who will sit with you."
+  }
+ },
+ {
+  "id": "ss-10",
+  "suit": "spirits",
+  "name": "Mammon",
+  "page": "magus-p53.jpg",
+  "width": 800,
+  "box": [
+   338,
+   458,
+   646,
+   820
+  ],
+  "meaning": {
+   "context": "Mammon is an Aramaic word for wealth or property. “You cannot serve God and mammon,” says the Gospel of Matthew, and later readers gave the word a face.",
+   "keywordsUp": [
+    "resources",
+    "stewardship",
+    "enough"
+   ],
+   "keywordsRev": [
+    "greed",
+    "hoarding",
+    "being owned"
+   ],
+   "upright": "Money is a fine servant here. Decide what you want it to do.",
+   "reversed": "Ask what you are trading for more. The price may be too high."
+  }
+ },
+ {
+  "id": "ss-11",
+  "suit": "kings",
+  "name": "King of the Red Dragon",
+  "page": "cyp-kings.png",
+  "width": 2000,
+  "box": [
+   207,
+   126,
+   860,
+   620
+  ],
+  "meaning": {
+   "context": "The Key of Hell names four spirit kings who rule the four directions: Oriens in the east, Paymon in the west, Maymon in the south and Egyn in the north. Its labels are in a secret alphabet, so we name each card by what is painted.",
+   "keywordsUp": [
+    "vital force",
+    "protection",
+    "a full circle"
+   ],
+   "keywordsRev": [
+    "consuming anger",
+    "going in circles"
+   ],
+   "upright": "You are standing inside your own strength. Act from the center of it.",
+   "reversed": "Heat is chasing its own tail. Step out of the loop before it closes."
+  },
+  "sideways": true
+ },
+ {
+  "id": "ss-12",
+  "suit": "kings",
+  "name": "King of the Black Bird",
+  "page": "cyp-kings.png",
+  "width": 2000,
+  "box": [
+   924,
+   126,
+   1566,
+   628
+  ],
+  "meaning": {
+   "context": "A crowned figure meets a great dark bird carrying a flowering branch. Magicians of this tradition expected a spirit to appear in several shapes, and painted them so it could be recognized.",
+   "keywordsUp": [
+    "a message",
+    "an offering",
+    "attention"
+   ],
+   "keywordsRev": [
+    "missed signs",
+    "bad news feared"
+   ],
+   "upright": "News or a small gift is on its way. Receive it with open hands.",
+   "reversed": "You may be bracing against a message that is kinder than you expect."
+  },
+  "sideways": true
+ },
+ {
+  "id": "ss-13",
+  "suit": "kings",
+  "name": "King of the Horned Beast",
+  "page": "cyp-kings.png",
+  "width": 2000,
+  "box": [
+   210,
+   632,
+   860,
+   1160
+  ],
+  "meaning": {
+   "context": "Each king here holds a scepter and has a seal hanging in the sky above him. In ceremonial magic the seal worked like a signature: the sign by which a power was addressed and held to its word.",
+   "keywordsUp": [
+    "boundaries",
+    "command",
+    "terms"
+   ],
+   "keywordsRev": [
+    "wildness",
+    "broken agreements"
+   ],
+   "upright": "Set your terms clearly. What prowls nearby will keep to them.",
+   "reversed": "Something is loose because nobody said the rules out loud."
+  },
+  "sideways": true
+ },
+ {
+  "id": "ss-14",
+  "suit": "kings",
+  "name": "King of the Bear-Beast",
+  "page": "cyp-kings.png",
+  "width": 2000,
+  "box": [
+   920,
+   632,
+   1565,
+   1156
+  ],
+  "meaning": {
+   "context": "The four directions were more than a compass. Conjurers faced a chosen quarter when they worked, matching direction to spirit, much as many traditions still call the quarters to open a circle.",
+   "keywordsUp": [
+    "patience",
+    "grounding",
+    "quiet power"
+   ],
+   "keywordsRev": [
+    "stubbornness",
+    "hibernating"
+   ],
+   "upright": "Move slowly and keep your weight low. You are harder to push than you think.",
+   "reversed": "Rest has turned into hiding. Poke your head out."
+  },
+  "sideways": true
+ },
+ {
+  "id": "ss-15",
+  "suit": "key",
+  "name": "The Seven Lamps",
+  "page": "cyp-angel.png",
+  "width": 900,
+  "box": [
+   89,
+   53,
+   397,
+   531
+  ],
+  "meaning": {
+   "context": "Seven candlesticks, seven stars and a sword at the mouth come from the first chapter of Revelation. The painter set that vision at the front of a book of magic, under the protection of heaven.",
+   "keywordsUp": [
+    "guidance",
+    "clear speech",
+    "light"
+   ],
+   "keywordsRev": [
+    "harsh words",
+    "glare"
+   ],
+   "upright": "Ask for light and speak truthfully. You have help with this.",
+   "reversed": "Truth is being swung like a blade. Keep the honesty and lose the cut."
+  }
+ },
+ {
+  "id": "ss-16",
+  "suit": "key",
+  "name": "The Golden Seal",
+  "page": "cyp-gold.png",
+  "width": 900,
+  "box": [
+   103,
+   56,
+   387,
+   533
+  ],
+  "meaning": {
+   "context": "At the heart of the triangles is the four-letter Hebrew name of God, so sacred that observant Jews do not pronounce it. Christian magicians borrowed it, believing such names held the greatest protective power.",
+   "keywordsUp": [
+    "sanctuary",
+    "reverence",
+    "worth"
+   ],
+   "keywordsRev": [
+    "empty show",
+    "borrowed holiness"
+   ],
+   "upright": "Treat what you love as sacred and guard it.",
+   "reversed": "Gilding is covering a doubt. Go by what is underneath."
+  }
+ },
+ {
+  "id": "ss-17",
+  "suit": "key",
+  "name": "The Crowned Circle",
+  "page": "cyp-circle.png",
+  "width": 900,
+  "box": [
+   20,
+   30,
+   500,
+   500
+  ],
+  "meaning": {
+   "context": "A crowned serpent bites its tail around a green ring of names. A circle like this was meant to be stood inside: the magician drew the boundary first and did nothing until it was whole.",
+   "keywordsUp": [
+    "protection",
+    "completion",
+    "safe space"
+   ],
+   "keywordsRev": [
+    "shut in",
+    "repeating"
+   ],
+   "upright": "Close the circle before you begin. Know what stays out.",
+   "reversed": "The wall that kept you safe is now keeping you in."
+  }
+ },
+ {
+  "id": "ss-18",
+  "suit": "key",
+  "name": "The Greatest Bond",
+  "page": "cyp-serpent.png",
+  "width": 900,
+  "box": [
+   417,
+   53,
+   727,
+   515
+  ],
+  "meaning": {
+   "context": "The heading reads “the greatest bond” in Latin, and the last line says “the end crowns the work.” A pale dragon and a dark one wind around a cross, opposites held together.",
+   "keywordsUp": [
+    "union of opposites",
+    "vows",
+    "finishing"
+   ],
+   "keywordsRev": [
+    "tangles",
+    "binding too tight"
+   ],
+   "upright": "Two sides of you can work as one. Finish what you joined them for.",
+   "reversed": "A tie has become a knot. Loosen one strand."
+  }
+ },
+ {
+  "id": "ss-19",
+  "suit": "key",
+  "name": "The Seal of Six Points",
+  "page": "cyp-seals.png",
+  "width": 900,
+  "box": [
+   416,
+   34,
+   712,
+   540
+  ],
+  "meaning": {
+   "context": "Two triangles make the six-pointed star that magicians called the Seal of Solomon, after the king said to command spirits with a ring. Around it the painter set signs of the zodiac.",
+   "keywordsUp": [
+    "balance",
+    "timing",
+    "order"
+   ],
+   "keywordsRev": [
+    "scattered",
+    "out of season"
+   ],
+   "upright": "What is above and below are lining up. Choose your moment and go.",
+   "reversed": "You are pushing out of season. Wait for the pieces to line up."
+  }
+ },
+ {
+  "id": "ss-20",
+  "suit": "key",
+  "name": "The Pentagram",
+  "page": "cyp-star.png",
+  "width": 900,
+  "box": [
+   64,
+   100,
+   402,
+   392
+  ],
+  "meaning": {
+   "context": "The letters AGLA in the middle are usually read as the first letters of a Hebrew line praising God as mighty forever. Planet signs ring the star, one at each turn.",
+   "keywordsUp": [
+    "safeguard",
+    "five senses",
+    "focus"
+   ],
+   "keywordsRev": [
+    "leaking energy",
+    "superstition"
+   ],
+   "upright": "Gather yourself to one point. You are better protected than you feel.",
+   "reversed": "A ritual done from fear is not protecting you. Simplify."
+  }
+ },
+ {
+  "id": "ss-21",
+  "suit": "planets",
+  "name": "Seal of Saturn",
+  "page": "magus-p41.jpg",
+  "width": 800,
+  "box": [
+   132,
+   210,
+   274,
+   486
+  ],
+  "meaning": {
+   "context": "Each planet had a magic square, a metal and a seal. Saturn’s square is three by three, every row adding to 15, and his metal is lead. The same square is known from China as the Lo Shu.",
+   "keywordsUp": [
+    "discipline",
+    "time",
+    "structure"
+   ],
+   "keywordsRev": [
+    "burden",
+    "delay",
+    "gloom"
+   ],
+   "upright": "Do the slow work. It will hold.",
+   "reversed": "A duty has grown heavier than it needs to be. Put some of it down."
+  }
+ },
+ {
+  "id": "ss-22",
+  "suit": "planets",
+  "name": "Seal of Jupiter",
+  "page": "magus-p41.jpg",
+  "width": 800,
+  "box": [
+   276,
+   210,
+   418,
+   486
+  ],
+  "meaning": {
+   "context": "Jupiter’s square is four by four and every row adds to 34. A square like it sits in Albrecht Dürer’s 1514 engraving Melencolia, thought to lift a gloomy, Saturn-ruled mind.",
+   "keywordsUp": [
+    "generosity",
+    "growth",
+    "good counsel"
+   ],
+   "keywordsRev": [
+    "excess",
+    "overpromising"
+   ],
+   "upright": "Make room to grow and share what you have.",
+   "reversed": "Big talk is ahead of the facts. Promise less."
+  }
+ },
+ {
+  "id": "ss-23",
+  "suit": "planets",
+  "name": "Seal of Mars",
+  "page": "magus-p41.jpg",
+  "width": 800,
+  "box": [
+   422,
+   210,
+   562,
+   486
+  ],
+  "meaning": {
+   "context": "Mars takes a five by five square, rows of 65, engraved on iron, the metal of blades. Barrett’s recipes pair each planet with its day, and Mars rules Tuesday.",
+   "keywordsUp": [
+    "courage",
+    "action",
+    "defense"
+   ],
+   "keywordsRev": [
+    "aggression",
+    "burnout"
+   ],
+   "upright": "Stand up for it today.",
+   "reversed": "You are fighting on too many fronts. Pick one."
+  }
+ },
+ {
+  "id": "ss-24",
+  "suit": "planets",
+  "name": "Seal of the Sun",
+  "page": "magus-p41.jpg",
+  "width": 800,
+  "box": [
+   136,
+   482,
+   276,
+   752
+  ],
+  "meaning": {
+   "context": "The Sun’s square is six by six, rows of 111. Add all thirty-six numbers and you get 666, a sum that has startled many readers but here is simply the arithmetic of the square.",
+   "keywordsUp": [
+    "vitality",
+    "success",
+    "warmth"
+   ],
+   "keywordsRev": [
+    "pride",
+    "burnout",
+    "spotlight hunger"
+   ],
+   "upright": "Let yourself be seen. This is a bright hour.",
+   "reversed": "You do not need to be the center to be warm."
+  }
+ },
+ {
+  "id": "ss-25",
+  "suit": "planets",
+  "name": "Seal of Venus",
+  "page": "magus-p41.jpg",
+  "width": 800,
+  "box": [
+   284,
+   482,
+   418,
+   752
+  ],
+  "meaning": {
+   "context": "Venus is given a seven by seven square, rows of 175, and copper, a metal the ancients tied to Cyprus, the goddess’s island. Her day is Friday.",
+   "keywordsUp": [
+    "love",
+    "beauty",
+    "harmony"
+   ],
+   "keywordsRev": [
+    "vanity",
+    "people pleasing"
+   ],
+   "upright": "Choose what is lovely and kind. Tend the bond.",
+   "reversed": "Keeping everyone pleased is costing you your own taste."
+  }
+ },
+ {
+  "id": "ss-26",
+  "suit": "planets",
+  "name": "Seal of Mercury",
+  "page": "magus-p41.jpg",
+  "width": 800,
+  "box": [
+   424,
+   482,
+   564,
+   754
+  ],
+  "meaning": {
+   "context": "Mercury’s square is the largest here, eight by eight with rows of 260. He is the planet of speech, trade and travel, so his seal was sought for study and business.",
+   "keywordsUp": [
+    "words",
+    "trade",
+    "quick wits"
+   ],
+   "keywordsRev": [
+    "scatter",
+    "half-truths"
+   ],
+   "upright": "Write, ask, send. The message will travel.",
+   "reversed": "Slow down and read it again before you send it."
+  }
+ },
+ {
+  "id": "ss-27",
+  "suit": "work",
+  "name": "The Holy Sigils",
+  "page": "magus-p45.jpg",
+  "width": 800,
+  "box": [
+   220,
+   158,
+   698,
+   442
+  ],
+  "meaning": {
+   "context": "Barrett’s plate shows the front and back of a seal made of names of God, to be worn as a shield against dangers. Words worn on the body are one of the oldest protections people know.",
+   "keywordsUp": [
+    "shelter",
+    "a talisman",
+    "faith"
+   ],
+   "keywordsRev": [
+    "anxious guarding"
+   ],
+   "upright": "Carry a word that steadies you.",
+   "reversed": "No charm replaces the lock on the door. Take the plain precaution too."
+  }
+ },
+ {
+  "id": "ss-28",
+  "suit": "work",
+  "name": "The Book of Spirits",
+  "page": "magus-p64.jpg",
+  "width": 800,
+  "box": [
+   242,
+   382,
+   686,
+   828
+  ],
+  "meaning": {
+   "context": "Barrett asks the magician to make this book from unused vellum. The open pages belong to Saturday and Cassiel, angel of Saturn, with a crowned rider on a dragon facing his seal.",
+   "keywordsUp": [
+    "study",
+    "keeping a record",
+    "preparation"
+   ],
+   "keywordsRev": [
+    "secrets",
+    "going by rote"
+   ],
+   "upright": "Write it down. Your own notes will become your best book.",
+   "reversed": "You are following instructions you no longer understand. Ask why."
+  }
+ },
+ {
+  "id": "ss-29",
+  "suit": "work",
+  "name": "The Magic Circle",
+  "page": "magus-p66.jpg",
+  "width": 800,
+  "box": [
+   234,
+   142,
+   530,
+   432
+  ],
+  "meaning": {
+   "context": "Alpha and Omega, the first and last Greek letters, sit inside the ring along with names of God. The design says that whoever stands here is held from beginning to end.",
+   "keywordsUp": [
+    "center",
+    "intention",
+    "safety"
+   ],
+   "keywordsRev": [
+    "rigid rules",
+    "isolation"
+   ],
+   "upright": "Set your intention, then step in.",
+   "reversed": "Let someone into the circle. You were not meant to do this alone."
+  }
+ },
+ {
+  "id": "ss-30",
+  "suit": "work",
+  "name": "The Instruments",
+  "page": "magus-p68.jpg",
+  "width": 800,
+  "box": [
+   222,
+   94,
+   776,
+   828
+  ],
+  "meaning": {
+   "context": "A wand, two wax candles, a crystal set in gold, a burner for perfumes and the lamen of the archangel Michael. Barrett gives sizes and materials, treating preparation as part of the work.",
+   "keywordsUp": [
+    "readiness",
+    "craft",
+    "ritual"
+   ],
+   "keywordsRev": [
+    "fussing",
+    "waiting for perfect tools"
+   ],
+   "upright": "Lay out what you need and begin with care.",
+   "reversed": "You have enough to start. The perfect tool can wait."
+  }
+ }
+]

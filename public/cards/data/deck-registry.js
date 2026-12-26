@@ -737,6 +737,18 @@ export const DECK_CATALOG = [
     edgeColor: '#7c2f2f',
   },
   {
+    id: 'seals-and-spirits',
+    label: 'Seals & Spirits',
+    shortLabel: 'Seals',
+    subtitle: 'Old grimoires · 30 cards',
+    fullName: 'Seals & Spirits from The Magus and the Key of Hell',
+    manifestUrl: `${DECKS_ROOT}seals-and-spirits/manifest.json`,
+    baseUrl: `${DECKS_ROOT}seals-and-spirits/`,
+    thumbUrl: `${DECKS_ROOT}seals-and-spirits/back-v1.webp`,
+    aspect: 600 / 800,
+    edgeColor: '#3a2430',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',

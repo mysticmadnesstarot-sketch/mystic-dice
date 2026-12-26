@@ -151,3 +151,8 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 ## 2026-12-25 (Claude): paid preview on dev
 - public/table/paid-preview.js: lock labels and a buy sheet, dev/local hosts only, off unless opened with ?locks=1 (?locks=empty for used-up, ?locks=0 off). Buys nothing, counts no draws.
 - Sample only, none approved: BnF, British Museum and starter decks free; the rest in seven bunches; $1.99 deck, $4.99 bunch, $4.99 a month.
+
+## 2026-12-26 (Claude): Seals & Spirits deck and sideways cards (dev)
+- New 30-card oracle `seals-and-spirits` (Magus 1801 + Wellcome MS 2000). Rebuild: `tools/decks/build_seals.py` (sources are Matthew's downloads, not in the repo; card data in tools/decks/meanings/seals-and-spirits.json).
+- New card flag `sideways: true`: the face image is stored turned a quarter; `physics-sim.js` turns it upright when picked up. Same card and back for the whole deck. Library pages and share images still show these sideways (open).
+- Matthew likes mixed orientation better than pillarboxing. Art queued from his uploads: Redouté Les Liliacées, Bloch fish, Ford fairy books, Wonder Clock, Aldrovandi.

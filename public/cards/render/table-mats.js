@@ -1,6 +1,6 @@
 // The working area: an altar mat lying turned as a diamond, and the active spread's own mat squared on top of it.
 // Both lie flat on the cloth and everything else is drawn over them.
-import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=86';
+import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=87';
 
 export const MAT_SIDE = 6.1; // 12 inches at the table's scale
 const CENTER = { x: 0, y: 0.1 };

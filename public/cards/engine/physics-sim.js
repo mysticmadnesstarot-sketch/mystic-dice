@@ -157,6 +157,9 @@ function hashFloat(str, salt = 0) {
   return ((h >>> 0) % 10000) / 10000;
 }
 
+// Wide art is printed sideways on an ordinary card. Held up face first, it turns a quarter to read upright.
+const readingTurn = (card) => (card.faceUp && card.sideways ? -Math.PI / 2 : 0);
+
 export class DeckPhysicsSim {
   constructor(deckModel) {
     this.model = deckModel;
@@ -386,7 +389,7 @@ export class DeckPhysicsSim {
 
     // Initialize screen-space quaternion from the card's exact current table orientation
     // tilted cleanly toward the reader (handles face-up, face-down, upright, and reversed uniformly!)
-    const baseQ = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
+    const baseQ = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation + readingTurn(card));
     const tiltToViewer = quatFromAxisAngle(1, 0, 0, this.getInspectCardPose().rx);
     const startQ = quatNormalize(quatMultiply(tiltToViewer, baseQ));
 
@@ -406,7 +409,7 @@ export class DeckPhysicsSim {
     const tiltRx = this.getInspectCardPose().rx;
     const clampedYaw = clamp(yawOffset, -0.62, 0.62);
     const clampedPitch = clamp(pitchOffset, -0.56, 0.56);
-    const baseQ = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
+    const baseQ = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation + readingTurn(card));
     const tiltToViewer = quatFromAxisAngle(1, 0, 0, tiltRx);
     const viewerAligned = quatNormalize(quatMultiply(tiltToViewer, baseQ));
     // Apply bounded left/right yaw around the viewer-facing vertical spine, then up/down pitch around X
@@ -454,7 +457,7 @@ export class DeckPhysicsSim {
     // Compute exact clean end quaternion from the updated logical card state, plus the
     // exact pre-rotated start quaternion so even flicking from a wild 3D orbit blends
     // seamlessly into endQuat with zero snap!
-    const endBase = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
+    const endBase = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation + readingTurn(card));
     const tiltToViewer = quatFromAxisAngle(1, 0, 0, tiltRx);
     const endQuat = quatNormalize(quatMultiply(tiltToViewer, endBase));
     const invFullTurn = quatFromAxisAngle(axis[0], axis[1], axis[2], -totalAngle);
@@ -575,7 +578,7 @@ export class DeckPhysicsSim {
     card.tableRotation = isReversed ? Math.PI : 0;
 
     const tiltRx = this.getInspectCardPose().rx;
-    const cleanBase = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation);
+    const cleanBase = quatFromEulerZYX(0, card.faceUp ? Math.PI : 0, card.tableRotation + readingTurn(card));
     const tiltToViewer = quatFromAxisAngle(1, 0, 0, tiltRx);
     const cleanQuat = quatNormalize(quatMultiply(tiltToViewer, cleanBase));
 
