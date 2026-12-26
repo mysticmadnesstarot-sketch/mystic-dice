@@ -13,14 +13,14 @@ def noise(sx,sy):
 weave=1+noise(5,.6)*.032+noise(.6,5)*.032+noise(18,18)*.02
 yy,xx=np.mgrid[0:S,0:S].astype(np.float32)
 P=118.0
-u=((xx+yy)%P)/P; v=((xx-yy)%P)/P
+u=(xx%P)/P; v=(yy%P)/P   # seams run with the mat's edges, so they read as diamonds on the table
 # padded diamonds: each swells a little between its seams
 h=(np.sin(np.pi*u)*np.sin(np.pi*v))**.45*9
 h=cv2.GaussianBlur(h.astype(np.float32),(0,0),2.5)
 gy,gx=np.gradient(h)
 puff=np.clip(1+(gx+gy)*.42,.80,1.16)
 seam=np.zeros((S,S),np.float32)
-for t,along in (((xx+yy)%P,xx),((xx-yy)%P,xx)):
+for t,along in ((xx%P,yy),(yy%P,xx)):
     seam=np.maximum(seam,((np.minimum(t,P-t)<1.6)&((along%17)<11)).astype(np.float32))
 seam=cv2.GaussianBlur(seam,(0,0),.7)
 def dashes(m,path,dash=13,gap=9,w=3):
