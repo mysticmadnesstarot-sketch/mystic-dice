@@ -1607,8 +1607,8 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .drawer-today-daily .drawer-page-label { align-self: stretch; text-align: left; }
 
 /* Paid preview (dev only) */
-.drawer-lock { position: absolute; top: -6px; right: -4px; z-index: 2; display: flex; align-items: center; gap: 3px; padding: 3px 6px; border-radius: 999px; font: 700 10px/1 Figtree, system-ui, sans-serif; color: rgba(255, 255, 255, 0.96); background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12)), rgba(20, 14, 10, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 0, 0, 0.45); pointer-events: none; }
-.drawer-lock.is-left { right: auto; left: -4px; }
+.drawer-lock { position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 2; display: flex; align-items: center; gap: 3px; padding: 3px 6px; border-radius: 999px; font: 700 10px/1 Figtree, system-ui, sans-serif; color: rgba(255, 255, 255, 0.96); background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12)), rgba(20, 14, 10, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 0, 0, 0.45); pointer-events: none; }
+.cubby-well:has(.drawer-lock) { position: relative; }
 .drawer-lock svg { width: 10px; height: 10px; }
 .drawer-lock.is-trial .lock-shape { opacity: 0.4; }
 .drawer-item.cubby.is-out .drawer-lock { opacity: 0.35; }

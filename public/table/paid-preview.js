@@ -41,12 +41,12 @@ export function markTile(tile, item, featured) {
   const access = state(item, featured);
   if (!access) return;
   const badge = document.createElement('span');
-  // Sits where the New tag does, and steps to the other corner when a deck has both.
-  badge.className = 'drawer-lock is-' + access.state + (tile.querySelector('.cubby-new') ? ' is-left' : '');
+  // Sits across the foot of the deck, clear of the New tag.
+  badge.className = 'drawer-lock is-' + access.state;
   const open = access.state === 'featured';
-  // Draws to use: a dimmed lock and the count. None left: a lit lock, and the clock says when the ten return.
-  badge.innerHTML = open ? icon(UNLOCK) : icon(LOCK, 'lock-shape') + '<b>×' + (access.left || WEEKLY_FREE_DRAWS) + '</b>' + (access.left ? '' : icon(CLOCK));
-  tile.appendChild(badge);
+  // Draws to use: a dimmed lock and how many are left before it locks. None left: a lit lock and a clock.
+  badge.innerHTML = open ? icon(UNLOCK) : icon(LOCK, 'lock-shape') + (access.left ? '<b>×' + access.left + '</b>' : icon(CLOCK));
+  (tile.querySelector('.cubby-well') || tile).appendChild(badge);
   tile.setAttribute('aria-label', item.label + (open ? ', open today' : access.left ? ', locked, ' + access.left + ' free draws' : ', locked, free draws return Monday'));
 }
 
@@ -73,10 +73,9 @@ export function offerDeck(item, featured, open) {
   add('h2', item.label);
   add('p', access.left
     ? access.left + ' free draws each week, one deck at a time. Draws come back Monday.'
-    : 'This week’s ' + WEEKLY_FREE_DRAWS + ' free draws are used. They come back Monday, and your spread stays on the table.');
+    : 'You’ve used this week’s ' + WEEKLY_FREE_DRAWS + ' free draws with this deck. They come back next Monday, and your spread stays on the table.');
   const buy = () => { note.textContent = 'Preview only. Nothing is charged.'; };
-  const trial = button(access.left ? 'Draw with it (' + access.left + ' left)' : 'Draws return Monday', () => { sheet.close(); open(); }, 'is-main');
-  trial.disabled = !access.left;
+  if (access.left) button('Draw with it (' + access.left + ' left)', () => { sheet.close(); open(); }, 'is-main');
   button('Keep this deck · ' + PRICE.deck, buy);
   if (bunch) button(bunch[0] + ' · ' + bunch[1].length + ' decks · ' + PRICE.bunch, buy);
   button('Membership · every deck · ' + PRICE.member, buy);
