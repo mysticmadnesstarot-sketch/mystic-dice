@@ -221,3 +221,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26: Dance of Death back is now back-v2 (tools/decks/make_dance_back.py): same drawing, re-inked to match the prints. On test-preview, awaiting push.
 
 - 2026-12-26: Sascha Schneider back-v3 (cut-out wing) rejected by Matthew. back-v4 is the original winged drawing re-toned to black, cream and grey-green. On test-preview, awaiting push.
+
+- 2026-12-26: Sascha Schneider back-v5: the winged layout (back-v4.svg) with his painted wing from Am Stillen Ocean in place of the drawn feathers. On test-preview, awaiting push.

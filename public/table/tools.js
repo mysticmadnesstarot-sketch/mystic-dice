@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=235';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=236';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -826,7 +826,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Schneider',
     subtitle: 'Germany, 1891–1923',
     dimensionsMm: { width: 65, height: 104, depth: 17 },
-    thumbUrl: '/cards/decks/sascha-schneider/back-v4.webp',
+    thumbUrl: '/cards/decks/sascha-schneider/back-v5.webp',
     edgeColor: '#24363a',
     shopId: null,
   },
