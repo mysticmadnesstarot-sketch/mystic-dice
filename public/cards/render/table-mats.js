@@ -7,7 +7,7 @@ const CENTER = { x: 0, y: 0.1 };
 // Each altar mat brings a spread mat that sits well on it: ground, line.
 const PAIRS = {
   circle: ['#3a1c2b', '#ecd6a4'], sunmoon: ['#2b2721', '#eee2c6'], deep: ['#1f4a52', '#e6efe4'],
-  palm: ['#5e1f17', '#f3deb4'], sky: ['#22335f', '#e3e7f2'],
+  sunrise: ['#1d5866', '#fff0cf'], palm: ['#5e1f17', '#f3deb4'], sky: ['#22335f', '#e3e7f2'],
   astrology: ['#0a283a', '#cce4e2'], elements: ['#162e24', '#d8e8d2'], crow: ['#340c16', '#f0d8d0'], water: ['#1a2252', '#e2e8fc'],
  none: ['#3a3048', '#ded6ea'],
 };

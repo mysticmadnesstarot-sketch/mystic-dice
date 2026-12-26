@@ -184,12 +184,12 @@ const rounded = (g, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(-w
 async function paintAltarMat(g) {
   let id = 'circle';
   try { id = localStorage.getItem('mm_altar_mat') || id; } catch { /* the usual mat */ }
-  if (!['circle', 'sunmoon', 'deep', 'palm', 'sky', 'astrology', 'elements', 'crow', 'water'].includes(id)) return;
+  if (!['circle', 'sunmoon', 'deep', 'palm', 'sky', 'astrology', 'elements', 'crow', 'water', 'sunrise'].includes(id)) return;
   const img = await loadPicture(`/table/mats/${id}.webp?v=13`);
   if (!img) return;
   const side = W * 0.98;
   g.save();
-  g.globalAlpha = { sunmoon: 0.22, deep: 0.3, palm: 0.34 }[id] || 0.5;
+  g.globalAlpha = { sunrise: 0.3, sunmoon: 0.22, deep: 0.3, palm: 0.34 }[id] || 0.5;
   g.translate(W / 2, H * 0.44); g.rotate(Math.PI / 4);
   g.drawImage(img, -side / 2, -side / 2, side, side);
   g.restore();

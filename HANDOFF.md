@@ -4,6 +4,10 @@
 - 12-24 ~02:40 (Claude): on dev, intention candle (public/ritual/, Objects tab, kind 'ritual') and Beta tag. Not phone-tested.
 - 12-24 09:10 (Claude), Matthew approved the look: candle is now a petal-rolled taper in a black holder (rose; Clarity = cornflower, pairing unconfirmed), put away by dragging to the drawer like a deck. Fixed tap/match target offset. Dev only, not phone-tested.
 - 12-24 09:30 (Claude), Matthew asked: candle sheet matches the meaning sheet, shop listing under it, Balance removed. Sky v0 (public/sky/): armillary peeks top-left, tap tilts up to today's planets; uses /astronomy-engine.js. Unreviewed by him; NOT for main without his ok. Next: reuse library chart explorer for birth details (needs privacy page).
+## 2026-12-26 (Claude): on test only, waiting for Matthew's push
+
+New Beach Sunrise mat (tools/mats/concepts/sunrise.py). Praying Hands redrawn: palm to palm, tasselled prayer beads, no cross, bare forearms fading into the cloth. Quilting on Astrology, Sky and Water runs with the mat edges.
+
 ## 2026-12-26 (Claude): altar mat line-up (live, ca628a53, on Matthew's "push it all")
 
 Praying Hands was redrawn at an angle before the release. The Fearsome Creatures back is still the old plaid one.
