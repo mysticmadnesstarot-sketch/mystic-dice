@@ -459,6 +459,7 @@ DECKS = {
         size=(500, 800),
         mm=(65, 104),
         edge='#24363a',
+        back=dict(image='back-v2.webp', rights='Original MMTC design, not an archival back'),
         mat=(238, 232, 216),
         suits={'shadow': 'Shadow', 'trial': 'Trial', 'strength': 'Strength', 'light': 'Light'},
         rights='Public domain historical artwork; scans via Wikimedia Commons.',

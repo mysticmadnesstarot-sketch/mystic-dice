@@ -15,7 +15,7 @@
  "artworkLicense": "Public domain historical artwork; scans via Wikimedia Commons.",
  "credit": "Sascha Schneider (1870–1927), paintings, drawings, prints and covers for the works of Karl May. Public domain, via Wikimedia Commons.",
  "back": {
-  "image": "back-v1.webp",
+  "image": "back-v2.webp",
   "rights": "Original MMTC design, not an archival back"
  },
  "about": {
@@ -52,7 +52,8 @@
     ],
     "upright": "Look at what you serve for money and what it costs you. Name one link you could undo.",
     "reversed": "You may be bowing out of habit. Check whether the chain is still locked."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-02",
@@ -214,7 +215,8 @@
     ],
     "upright": "Meet the hard fact eye to eye. It may ask less of you than avoiding it has.",
     "reversed": "You are still standing guard over something finished. Let yourself be relieved."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-08",
@@ -268,7 +270,8 @@
     ],
     "upright": "Run your best race, and notice who grows quiet when you win.",
     "reversed": "Envy is running just behind, perhaps yours. Admit it before it picks up a spear."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-10",
@@ -376,7 +379,8 @@
     ],
     "upright": "A worthy opponent shows you your own strength. Thank them for it.",
     "reversed": "You are competing with someone from another story altogether. Return to your own."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-14",
@@ -565,7 +569,8 @@
     ],
     "upright": "Climb somewhere high and look again. The worry will be smaller from there.",
     "reversed": "Your view rests on other people’s backs. Look down and thank them."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-21",
@@ -619,7 +624,8 @@
     ],
     "upright": "An idea is passing overhead. Put down what you were writing and look up.",
     "reversed": "The message is too large for one sitting. Take in a single line of it."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-23",
@@ -646,7 +652,8 @@
     ],
     "upright": "It is done, and done well enough. Lift your hands off it.",
     "reversed": "You keep reopening a finished matter. Mark the ending in some small way."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-24",
@@ -673,7 +680,8 @@
     ],
     "upright": "The bright one is you as well. Stay in the room with your better self a moment longer.",
     "reversed": "You are shielding your eyes from your own light. Lower one hand."
-   }
+   },
+   "sideways": true
   },
   {
    "id": "ss-25",

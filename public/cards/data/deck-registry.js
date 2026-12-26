@@ -948,7 +948,7 @@ export const DECK_CATALOG = [
     fullName: 'Light and Shadow: The Pictures of Sascha Schneider',
     manifestUrl: `${DECKS_ROOT}sascha-schneider/manifest.json`,
     baseUrl: `${DECKS_ROOT}sascha-schneider/`,
-    thumbUrl: `${DECKS_ROOT}sascha-schneider/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}sascha-schneider/back-v2.webp`,
     aspect: 500 / 800,
     edgeColor: '#24363a',
   },

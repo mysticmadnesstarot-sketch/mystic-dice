@@ -173,3 +173,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26 (Claude): aztec-daysigns glyphs reduced to about half size and evened out (dev only). Print sources unchanged in git history.
 
 - 2026-12-26 (Claude): new Ravi Varma back (back-v2, tools/decks/make_ravi_back.py), dev only.
+
+- 2026-12-26 (dev only): Sascha Schneider's wide pictures are now `sideways`, edge to edge (`tools/decks/make_schneider_wide.py`, rerun it after `build_art_oracle.py`), with a new back (`make_schneider_back.py`). Drawer wheel/trackpad scrolling keeps the direction a gesture starts in; only a clearly sideways swipe turns the page.

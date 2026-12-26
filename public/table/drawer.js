@@ -1,11 +1,11 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=226';
-import { markTile, offerDeck } from './paid-preview.js?v=26';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=190';
+import { markTile, offerDeck } from './paid-preview.js?v=27';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=191';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=17';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=56';
 import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=55';
-import { readRecents } from './recents.js?v=71';
-import { featuredDeck, dayKey, dayCard } from './daily.js?v=72';
+import { readRecents } from './recents.js?v=72';
+import { featuredDeck, dayKey, dayCard } from './daily.js?v=73';
 import { readFavorites } from './favorites.js?v=1';
 import { getDiceBoxCanvases } from './wood.js?v=76';
 
@@ -743,22 +743,27 @@ export class TableDrawerController {
     });
     this.pointerMedia?.addEventListener?.('change', () => { this._finishCarousel(); this._sizeCarousel(); });
     window.addEventListener('resize', () => { this._finishCarousel(); this._sizeCarousel(); });
-    let wheelTotal = 0, wheelTime = 0, wheelTurned = false;
+    // A wheel or trackpad gesture keeps the direction it starts in: drifting sideways while
+    // scrolling down a list must not turn the page.
+    let wheelTotal = 0, wheelTime = 0, wheelTurned = false, wheelAxis = null, driftX = 0, driftY = 0;
     this.drawerEl.addEventListener('wheel', e => {
       if (!this.isOpen || this.handleEl.disabled || !(this.pointerMedia?.matches || this.desktopMedia?.matches) || this.pages.length < 2) return;
-      // Small diagonal trackpad gestures are usually intended to page sideways.
-      const horizontal = Math.abs(e.deltaX) > 0 && Math.abs(e.deltaX) >= Math.abs(e.deltaY) * .65;
-      const delta = horizontal ? e.deltaX : e.deltaY;
-      if (!delta || e.ctrlKey) return;
+      if ((!e.deltaX && !e.deltaY) || e.ctrlKey) return;
       e.preventDefault();
-      const page = this.pageEls[this.pageIndex]?.scroller || this.pageEls[this.pageIndex];
-      if (!horizontal && page && page.scrollHeight > page.clientHeight + 4) { page.scrollTop += delta; return; }
       const now = performance.now();
-      if (now - wheelTime > 120) { wheelTotal = 0; wheelTurned = false; }
+      if (now - wheelTime > 180) { wheelTotal = driftX = driftY = 0; wheelTurned = false; wheelAxis = null; }
       wheelTime = now;
-      if (wheelTurned) return;
-      wheelTotal += delta * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1);
-      if (Math.abs(wheelTotal) >= (horizontal ? 14 : 30)) {
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1;
+      if (!wheelAxis) {
+        driftX += Math.abs(e.deltaX) * unit; driftY += Math.abs(e.deltaY) * unit;
+        if (driftX + driftY >= 10) wheelAxis = driftX > driftY * 2 ? 'x' : 'y'; // sideways has to be clearly meant
+      }
+      const horizontal = wheelAxis === 'x';
+      const page = this.pageEls[this.pageIndex]?.scroller || this.pageEls[this.pageIndex];
+      if (!horizontal && page && page.scrollHeight > page.clientHeight + 4) { page.scrollTop += e.deltaY * unit; return; }
+      if (!wheelAxis || wheelTurned) return;
+      wheelTotal += (horizontal ? e.deltaX : e.deltaY) * unit;
+      if (Math.abs(wheelTotal) >= (horizontal ? 40 : 30)) {
         this._goToPage(this.pageIndex + Math.sign(wheelTotal));
         wheelTurned = true;
       }
