@@ -1,0 +1,57 @@
+# plate | name | upright words | reversed words | context | upright | reversed. Names follow the plate captions.
+= Tricksters and Thieves
+0|The Girl at Ball in the Orchard|play;being noticed|carelessness|The king finds the girl playing at ball in the orchard.|Play openly. Something good may be watching.|Keep an eye on the ball, and on who is near.
+1|The Shoe in the Road|bait;attention|taking the bait|The Shifty Lad lures a man from his kid by laying a trail and bleating like a sheep.|Look at what draws your eye, and why.|You have set down what you were carrying to chase something.
+2|The Black Rogue Tricked|turning the tables|trusting a rival|The Black Rogue asks to be let down safely, and the Shifty Lad has other ideas.|Check who holds the rope.|You may be the one left dangling.
+3|The Child Finds Out the Truth|innocence sees;honesty|being exposed|A little girl with an apple picks out the Shifty Lad twice, whatever marks he adds to others.|A simple eye will find it. Be straight.|Your cover story will not fool everyone.
+4|Hung on Dublin Bridge|consequences;a close call|pushing past luck|The Lad's tricks bring him to hang from the bridge.|Settle the account while you can.|One trick too many.
+5|The Quarrel in the Tennis Court|hard words;truth surfacing|rash temper|A quarrel at play sends a false prince looking for who he really is.|The insult holds a question worth asking.|Cool down before you strike.
+6|The Hermit Not So Holy|seeing through;discernment|false authority|The jogi turns his face away until the king begs to hear the lie he has prepared.|Question the holy act.|Silence is being used to steer you.
+7|Released from the Box|rescue;a lucky opening|being shut away|A young prince hunting by the river opens the chest the princess was set adrift in.|Open what washes up. Someone may need you.|You have boxed something living.
+8|The End of the Jogi|a trap turns back|malice|The jogi's pupils open the chest they wait for and find a monkey inside.|The scheme lands on its maker.|Plotting is about to bite.
+= Creatures
+9|The Monkey Feeds the Shark|friendship;gifts|feeding an appetite|A monkey throws fruit to a shark until he is tired of picking.|Share what you have plenty of.|The appetite grows with the feeding.
+10|The Monkey Has a Ride|quick wits;calm|going too far out|Far from shore, the shark admits he wants the monkey's heart. The monkey says he left it at home.|Stay calm and talk your way back.|You accepted a ride without asking where it goes.
+11|The Donkey and the Lion|flattery;hope|believing sweet talk|A donkey is told the lion wishes to marry her.|Hear the offer, and ask who sent it.|The compliment is the trap.
+18|A Splendid Ram|disguise;salesmanship|fooled by looks|A very bad boy in a ram's skin is sold for a good price to three brothers.|Present yourself with flair.|Look under the fleece before you pay.
+24|How the Fish Got into the Water|origins;abundance|impatience|A tale from the South Seas of how fish, once on land, came to live in the sea.|Things have a right element. Find yours.|You are out of yours.
+38|Saving the Raven|help given;transformation|walking past|The king's son helps a raven against a snake, and the raven is an enchanted youth.|Take the side of the one in trouble.|Your help is wanted and you are hesitating.
+46|The Hoodie|accepting the strange;love|judging the outside|A girl agrees to marry a hoodie crow, not knowing he can be anything else.|Say yes to what is kinder than it looks.|You expect too little of them.
+21|Moti Wakes|courage by accident;luck|sleeping through|Moti's blunders are taken for bravery and the king raises his pay a hundredfold.|Accept the good fortune with humour.|A reputation you cannot keep up.
+= Fairies and Sea Folk
+12|The Fairies Take the Farmer's Wife|sudden absence|neglect|The fairies carry her off and the house and children go to ruin without her.|Notice who holds things together.|Something precious is being taken while you are busy.
+13|John Gets His Wife Back|winning back;resolve|hesitating at the moment|John seizes his wife from the fairy company as they ride by.|Reach out when the moment passes you.|Let go now and it rides on.
+14|Her Ugliness Had All Gone|true shape;dignity|posture of defeat|A French fairy stands upright and is beautiful.|Stand up straight. See what changes.|You have bent yourself to fit.
+25|The Sea-Lady and Maurice|enchantment;a calling|being lured|A green-haired lady invites Maurice the piper to be king of the fish.|Follow your music with open eyes.|The invitation will not let you come back.
+33|The Sea Faerie's Cow|unexpected gift;livelihood|taking it for granted|After a storm a fine red cow stands on the rocks by Maie's door.|Accept the windfall and care for it.|Greed may send it back to sea.
+34|The Raspberry King|kindness repaid;small things|ungraciousness|Two sisters who spared a worm find a fine breakfast laid for them in the wood.|A small mercy returns.|Say thank you.
+44|Come Lawyer, Come Tailor|a spell;warning|being collected|The Groac'h calls men by their trades into her net.|Know your own name when someone calls your type.|You are being gathered like the others.
+45|Bellah Finds Korandon|curiosity;an odd rescue|laughing too soon|Bellah finds a little man sitting on six stone eggs, held until they hatch.|Stuck people need practical help.|Waiting for stone to hatch. Do something else.
+= Quests and Trials
+15|The Queen and the Shaggy Horse|good counsel;readiness|ignoring advice|She sends her husband off with one instruction: obey the horse.|Trust the guide who has been there.|You know better, and you may not.
+16|Seven Inches and the Youngest Sister|a tiny ally;pairing|underrating size|A prince let down on a rope finds a little man and three princesses below.|Bow to the small helper.|You overlooked who can lead you there.
+17|Down Went the Two Bridegrooms|comeuppance;a trapdoor|assuming the prize|The two elder princes drop into the vault and come up covered in cobwebs.|The undeserving step aside.|Check the floor before you celebrate.
+35|The Viper-Maned Lion|wit over force|idle curiosity|Peronnik lets the lion peer into a bag, then pulls it shut.|Let their curiosity do the work.|Do not put your head in to look.
+36|The Vale of Pleasure|temptation;staying the course|getting lost in comfort|Peronnik rides past every delight on his way to the golden bowl and diamond lance.|Enjoy the view and keep riding.|The detour has become the journey.
+37|The Lady in Black|a fierce ally;the end of a threat|using a dangerous tool|The lady says she is the plague, and her touch fells the magician.|Some things must be ended outright.|Be careful what force you invite.
+39|The Magpie's Eggs|impossible task;teamwork|taking all the credit|The giant sets tasks and his daughter helps the king's son climb the fir.|Accept the leg up.|Remember who made the ladder.
+40|The Giant Drowned|escape;freedom|still being chased|The pursuing giant goes down in the middle of the lake.|What chased you cannot follow here.|Do not stop on the near shore.
+= The Girl in the Forest
+26|How the Girl Lost Her Hand|injury;betrayal|staying near harm|A jealous brother maims his sister, and her story begins.|Name what was done. It is not your shame.|Leave before the next blow.
+27|Found in the Tree|being found;refuge|hiding too long|She sleeps high in the creepers until the king's son finds her.|Safety first, then company.|It is time to come down.
+28|Befriending a Snake|unlikely friend;compassion|fear of the helper|She shelters a snake, and he leads her home to his parents.|Help the one others fear.|Your fear may turn away your best friend.
+29|My Baby, My Baby!|urgent love;restoration|panic|Reaching into the lake for her child, she finds her lost hand restored.|Love reaches past what you thought you could do.|Do not freeze. Reach.
+30|The Ring and the Casket|choosing wisely;a true gift|grabbing treasure|Offered heaps of gold, she asks only for the ring and the casket.|Ask for the thing that matters.|The shiny pile is a distraction.
+31|Djulung-djulung|a secret friend;care|others finding out|A youngest sister keeps a little fish in a pool and feeds it from her own rice.|Tend what you love.|Guard it from careless hands.
+32|The Iron Tree Bows|recognition;belonging|doubting your claim|The tree that no one could touch bends down to the girl.|What is yours will lean toward you.|Stop asking permission to be recognised.
+19|The First Baby Lost|grief;endurance|despair|An eagle carries off the princess's child, part of the spell on her husband.|Hold on. The story is not over.|Carrying it alone makes it heavier.
+20|Brown Bear of Norway|remembering;persistence|being forgotten|She sings to the man who no longer remembers her until he wakes.|Say it again, a different way.|You cannot sing someone awake forever.
+= Knights and Old Welsh Tales
+22|The Woman Instead of a Deer|surprise;transformation|shooting first|A hunter waiting for a deer finds a woman with long black hair.|Lower your aim and look.|You nearly hurt what you came to find.
+23|The Golden Comb|devotion;a missed meeting|sleeping through your chance|Under a spell he cannot open his eyes while she combs his hair.|Come again tomorrow. Stay awake.|Someone is trying to reach you.
+41|The Black Master of the Beasts|a guardian;directions|turning back|A huge keeper of a thousand animals tells Kynon the way to adventure.|Ask the gatekeeper.|The frightening one holds the map.
+42|The Countess of the Fountain|meeting across grief|mourning without end|Owen first sees her weeping for the husband he has slain.|Go gently near another's loss.|Grief has become the whole house.
+43|Owen Found by the Lake|recovery;being tended|pride that refuses help|A damsel finds Owen wild and worn by the water and restores him.|Let yourself be looked after.|You will not admit how far you have slipped.
+47|At Arthur's Gate|presenting yourself;a boon|not asking|Young Kilwch rides to his cousin Arthur to ask help in finding Olwen.|Dress for it and ask.|No one can grant what you will not say.
+48|Fair Olwen Arrives|beauty;the one sought|an idea of someone|Olwen is the only woman Kilwch will marry, and at last she walks in.|The thing sought is in the room.|See the person, not the quest.
+49|The Oldest Animals|long memory;asking elders|giving up the search|Stag, owl and eagle pass the searchers on to one older than themselves.|Ask someone who has been here longer.|You stopped one question too early.

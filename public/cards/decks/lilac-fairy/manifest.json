@@ -1,0 +1,1229 @@
+{
+ "schemaVersion": 1,
+ "id": "lilac-fairy",
+ "name": "The Lilac Fairy Tales",
+ "creator": "H. J. Ford",
+ "description": "Scenes from Andrew Lang's Lilac Fairy Book, drawn by H. J. Ford.",
+ "edgeColor": "#5a3f6e",
+ "credit": "H. J. Ford, plates for Andrew Lang's The Lilac Fairy Book, 1910. Public domain.",
+ "about": {
+  "byline": "The Lilac Fairy Book · 1910",
+  "history": [
+   "Andrew Lang edited a shelf of fairy books named by colour, gathering tales from many countries. Much of the translating and retelling was done by his wife, Leonora Lang, and others.",
+   "Henry Justice Ford drew them for more than twenty years. The Lilac Fairy Book of 1910 was the last of the twelve.",
+   "Tales here come from Ireland, Wales, Brittany, Punjab, East Africa and elsewhere, seen through English eyes of their time. The readings are ours."
+  ]
+ },
+ "subtitle": "H. J. Ford · 50 cards",
+ "cardCount": 50,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "lf-01",
+   "name": "The Girl at Ball in the Orchard",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tricksters and Thieves",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/lf-01.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The king finds the girl playing at ball in the orchard.",
+    "keywordsUp": [
+     "play",
+     "being noticed"
+    ],
+    "keywordsRev": [
+     "carelessness"
+    ],
+    "upright": "Play openly. Something good may be watching.",
+    "reversed": "Keep an eye on the ball, and on who is near."
+   }
+  },
+  {
+   "id": "lf-02",
+   "name": "The Shoe in the Road",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tricksters and Thieves",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/lf-02.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The Shifty Lad lures a man from his kid by laying a trail and bleating like a sheep.",
+    "keywordsUp": [
+     "bait",
+     "attention"
+    ],
+    "keywordsRev": [
+     "taking the bait"
+    ],
+    "upright": "Look at what draws your eye, and why.",
+    "reversed": "You have set down what you were carrying to chase something."
+   }
+  },
+  {
+   "id": "lf-03",
+   "name": "The Black Rogue Tricked",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tricksters and Thieves",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/lf-03.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The Black Rogue asks to be let down safely, and the Shifty Lad has other ideas.",
+    "keywordsUp": [
+     "turning the tables"
+    ],
+    "keywordsRev": [
+     "trusting a rival"
+    ],
+    "upright": "Check who holds the rope.",
+    "reversed": "You may be the one left dangling."
+   }
+  },
+  {
+   "id": "lf-04",
+   "name": "The Child Finds Out the Truth",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tricksters and Thieves",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/lf-04.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A little girl with an apple picks out the Shifty Lad twice, whatever marks he adds to others.",
+    "keywordsUp": [
+     "innocence sees",
+     "honesty"
+    ],
+    "keywordsRev": [
+     "being exposed"
+    ],
+    "upright": "A simple eye will find it. Be straight.",
+    "reversed": "Your cover story will not fool everyone."
+   }
+  },
+  {
+   "id": "lf-05",
+   "name": "Hung on Dublin Bridge",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tricksters and Thieves",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/lf-05.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The Lad's tricks bring him to hang from the bridge.",
+    "keywordsUp": [
+     "consequences",
+     "a close call"
+    ],
+    "keywordsRev": [
+     "pushing past luck"
+    ],
+    "upright": "Settle the account while you can.",
+    "reversed": "One trick too many."
+   }
+  },
+  {
+   "id": "lf-06",
+   "name": "The Quarrel in the Tennis Court",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tricksters and Thieves",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/lf-06.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A quarrel at play sends a false prince looking for who he really is.",
+    "keywordsUp": [
+     "hard words",
+     "truth surfacing"
+    ],
+    "keywordsRev": [
+     "rash temper"
+    ],
+    "upright": "The insult holds a question worth asking.",
+    "reversed": "Cool down before you strike."
+   }
+  },
+  {
+   "id": "lf-07",
+   "name": "The Hermit Not So Holy",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tricksters and Thieves",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/lf-07.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The jogi turns his face away until the king begs to hear the lie he has prepared.",
+    "keywordsUp": [
+     "seeing through",
+     "discernment"
+    ],
+    "keywordsRev": [
+     "false authority"
+    ],
+    "upright": "Question the holy act.",
+    "reversed": "Silence is being used to steer you."
+   }
+  },
+  {
+   "id": "lf-08",
+   "name": "Released from the Box",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tricksters and Thieves",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/lf-08.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A young prince hunting by the river opens the chest the princess was set adrift in.",
+    "keywordsUp": [
+     "rescue",
+     "a lucky opening"
+    ],
+    "keywordsRev": [
+     "being shut away"
+    ],
+    "upright": "Open what washes up. Someone may need you.",
+    "reversed": "You have boxed something living."
+   }
+  },
+  {
+   "id": "lf-09",
+   "name": "The End of the Jogi",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "Tricksters and Thieves",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/lf-09.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The jogi's pupils open the chest they wait for and find a monkey inside.",
+    "keywordsUp": [
+     "a trap turns back"
+    ],
+    "keywordsRev": [
+     "malice"
+    ],
+    "upright": "The scheme lands on its maker.",
+    "reversed": "Plotting is about to bite."
+   }
+  },
+  {
+   "id": "lf-10",
+   "name": "The Monkey Feeds the Shark",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Creatures",
+   "rank": 1,
+   "shortLabel": "10",
+   "image": "cards/lf-10.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A monkey throws fruit to a shark until he is tired of picking.",
+    "keywordsUp": [
+     "friendship",
+     "gifts"
+    ],
+    "keywordsRev": [
+     "feeding an appetite"
+    ],
+    "upright": "Share what you have plenty of.",
+    "reversed": "The appetite grows with the feeding."
+   }
+  },
+  {
+   "id": "lf-11",
+   "name": "The Monkey Has a Ride",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Creatures",
+   "rank": 2,
+   "shortLabel": "11",
+   "image": "cards/lf-11.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Far from shore, the shark admits he wants the monkey's heart. The monkey says he left it at home.",
+    "keywordsUp": [
+     "quick wits",
+     "calm"
+    ],
+    "keywordsRev": [
+     "going too far out"
+    ],
+    "upright": "Stay calm and talk your way back.",
+    "reversed": "You accepted a ride without asking where it goes."
+   }
+  },
+  {
+   "id": "lf-12",
+   "name": "The Donkey and the Lion",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Creatures",
+   "rank": 3,
+   "shortLabel": "12",
+   "image": "cards/lf-12.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A donkey is told the lion wishes to marry her.",
+    "keywordsUp": [
+     "flattery",
+     "hope"
+    ],
+    "keywordsRev": [
+     "believing sweet talk"
+    ],
+    "upright": "Hear the offer, and ask who sent it.",
+    "reversed": "The compliment is the trap."
+   }
+  },
+  {
+   "id": "lf-13",
+   "name": "A Splendid Ram",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Creatures",
+   "rank": 4,
+   "shortLabel": "13",
+   "image": "cards/lf-13.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A very bad boy in a ram's skin is sold for a good price to three brothers.",
+    "keywordsUp": [
+     "disguise",
+     "salesmanship"
+    ],
+    "keywordsRev": [
+     "fooled by looks"
+    ],
+    "upright": "Present yourself with flair.",
+    "reversed": "Look under the fleece before you pay."
+   }
+  },
+  {
+   "id": "lf-14",
+   "name": "How the Fish Got into the Water",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Creatures",
+   "rank": 5,
+   "shortLabel": "14",
+   "image": "cards/lf-14.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A tale from the South Seas of how fish, once on land, came to live in the sea.",
+    "keywordsUp": [
+     "origins",
+     "abundance"
+    ],
+    "keywordsRev": [
+     "impatience"
+    ],
+    "upright": "Things have a right element. Find yours.",
+    "reversed": "You are out of yours."
+   }
+  },
+  {
+   "id": "lf-15",
+   "name": "Saving the Raven",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Creatures",
+   "rank": 6,
+   "shortLabel": "15",
+   "image": "cards/lf-15.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The king's son helps a raven against a snake, and the raven is an enchanted youth.",
+    "keywordsUp": [
+     "help given",
+     "transformation"
+    ],
+    "keywordsRev": [
+     "walking past"
+    ],
+    "upright": "Take the side of the one in trouble.",
+    "reversed": "Your help is wanted and you are hesitating."
+   }
+  },
+  {
+   "id": "lf-16",
+   "name": "The Hoodie",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Creatures",
+   "rank": 7,
+   "shortLabel": "16",
+   "image": "cards/lf-16.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A girl agrees to marry a hoodie crow, not knowing he can be anything else.",
+    "keywordsUp": [
+     "accepting the strange",
+     "love"
+    ],
+    "keywordsRev": [
+     "judging the outside"
+    ],
+    "upright": "Say yes to what is kinder than it looks.",
+    "reversed": "You expect too little of them."
+   }
+  },
+  {
+   "id": "lf-17",
+   "name": "Moti Wakes",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Creatures",
+   "rank": 8,
+   "shortLabel": "17",
+   "image": "cards/lf-17.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Moti's blunders are taken for bravery and the king raises his pay a hundredfold.",
+    "keywordsUp": [
+     "courage by accident",
+     "luck"
+    ],
+    "keywordsRev": [
+     "sleeping through"
+    ],
+    "upright": "Accept the good fortune with humour.",
+    "reversed": "A reputation you cannot keep up."
+   }
+  },
+  {
+   "id": "lf-18",
+   "name": "The Fairies Take the Farmer's Wife",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Fairies and Sea Folk",
+   "rank": 1,
+   "shortLabel": "18",
+   "image": "cards/lf-18.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The fairies carry her off and the house and children go to ruin without her.",
+    "keywordsUp": [
+     "sudden absence"
+    ],
+    "keywordsRev": [
+     "neglect"
+    ],
+    "upright": "Notice who holds things together.",
+    "reversed": "Something precious is being taken while you are busy."
+   }
+  },
+  {
+   "id": "lf-19",
+   "name": "John Gets His Wife Back",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Fairies and Sea Folk",
+   "rank": 2,
+   "shortLabel": "19",
+   "image": "cards/lf-19.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "John seizes his wife from the fairy company as they ride by.",
+    "keywordsUp": [
+     "winning back",
+     "resolve"
+    ],
+    "keywordsRev": [
+     "hesitating at the moment"
+    ],
+    "upright": "Reach out when the moment passes you.",
+    "reversed": "Let go now and it rides on."
+   }
+  },
+  {
+   "id": "lf-20",
+   "name": "Her Ugliness Had All Gone",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Fairies and Sea Folk",
+   "rank": 3,
+   "shortLabel": "20",
+   "image": "cards/lf-20.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A French fairy stands upright and is beautiful.",
+    "keywordsUp": [
+     "true shape",
+     "dignity"
+    ],
+    "keywordsRev": [
+     "posture of defeat"
+    ],
+    "upright": "Stand up straight. See what changes.",
+    "reversed": "You have bent yourself to fit."
+   }
+  },
+  {
+   "id": "lf-21",
+   "name": "The Sea-Lady and Maurice",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Fairies and Sea Folk",
+   "rank": 4,
+   "shortLabel": "21",
+   "image": "cards/lf-21.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A green-haired lady invites Maurice the piper to be king of the fish.",
+    "keywordsUp": [
+     "enchantment",
+     "a calling"
+    ],
+    "keywordsRev": [
+     "being lured"
+    ],
+    "upright": "Follow your music with open eyes.",
+    "reversed": "The invitation will not let you come back."
+   }
+  },
+  {
+   "id": "lf-22",
+   "name": "The Sea Faerie's Cow",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Fairies and Sea Folk",
+   "rank": 5,
+   "shortLabel": "22",
+   "image": "cards/lf-22.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "After a storm a fine red cow stands on the rocks by Maie's door.",
+    "keywordsUp": [
+     "unexpected gift",
+     "livelihood"
+    ],
+    "keywordsRev": [
+     "taking it for granted"
+    ],
+    "upright": "Accept the windfall and care for it.",
+    "reversed": "Greed may send it back to sea."
+   }
+  },
+  {
+   "id": "lf-23",
+   "name": "The Raspberry King",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Fairies and Sea Folk",
+   "rank": 6,
+   "shortLabel": "23",
+   "image": "cards/lf-23.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Two sisters who spared a worm find a fine breakfast laid for them in the wood.",
+    "keywordsUp": [
+     "kindness repaid",
+     "small things"
+    ],
+    "keywordsRev": [
+     "ungraciousness"
+    ],
+    "upright": "A small mercy returns.",
+    "reversed": "Say thank you."
+   }
+  },
+  {
+   "id": "lf-24",
+   "name": "Come Lawyer, Come Tailor",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Fairies and Sea Folk",
+   "rank": 7,
+   "shortLabel": "24",
+   "image": "cards/lf-24.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The Groac'h calls men by their trades into her net.",
+    "keywordsUp": [
+     "a spell",
+     "warning"
+    ],
+    "keywordsRev": [
+     "being collected"
+    ],
+    "upright": "Know your own name when someone calls your type.",
+    "reversed": "You are being gathered like the others."
+   }
+  },
+  {
+   "id": "lf-25",
+   "name": "Bellah Finds Korandon",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Fairies and Sea Folk",
+   "rank": 8,
+   "shortLabel": "25",
+   "image": "cards/lf-25.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Bellah finds a little man sitting on six stone eggs, held until they hatch.",
+    "keywordsUp": [
+     "curiosity",
+     "an odd rescue"
+    ],
+    "keywordsRev": [
+     "laughing too soon"
+    ],
+    "upright": "Stuck people need practical help.",
+    "reversed": "Waiting for stone to hatch. Do something else."
+   }
+  },
+  {
+   "id": "lf-26",
+   "name": "The Queen and the Shaggy Horse",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Quests and Trials",
+   "rank": 1,
+   "shortLabel": "26",
+   "image": "cards/lf-26.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "She sends her husband off with one instruction: obey the horse.",
+    "keywordsUp": [
+     "good counsel",
+     "readiness"
+    ],
+    "keywordsRev": [
+     "ignoring advice"
+    ],
+    "upright": "Trust the guide who has been there.",
+    "reversed": "You know better, and you may not."
+   }
+  },
+  {
+   "id": "lf-27",
+   "name": "Seven Inches and the Youngest Sister",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Quests and Trials",
+   "rank": 2,
+   "shortLabel": "27",
+   "image": "cards/lf-27.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A prince let down on a rope finds a little man and three princesses below.",
+    "keywordsUp": [
+     "a tiny ally",
+     "pairing"
+    ],
+    "keywordsRev": [
+     "underrating size"
+    ],
+    "upright": "Bow to the small helper.",
+    "reversed": "You overlooked who can lead you there."
+   }
+  },
+  {
+   "id": "lf-28",
+   "name": "Down Went the Two Bridegrooms",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Quests and Trials",
+   "rank": 3,
+   "shortLabel": "28",
+   "image": "cards/lf-28.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The two elder princes drop into the vault and come up covered in cobwebs.",
+    "keywordsUp": [
+     "comeuppance",
+     "a trapdoor"
+    ],
+    "keywordsRev": [
+     "assuming the prize"
+    ],
+    "upright": "The undeserving step aside.",
+    "reversed": "Check the floor before you celebrate."
+   }
+  },
+  {
+   "id": "lf-29",
+   "name": "The Viper-Maned Lion",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Quests and Trials",
+   "rank": 4,
+   "shortLabel": "29",
+   "image": "cards/lf-29.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Peronnik lets the lion peer into a bag, then pulls it shut.",
+    "keywordsUp": [
+     "wit over force"
+    ],
+    "keywordsRev": [
+     "idle curiosity"
+    ],
+    "upright": "Let their curiosity do the work.",
+    "reversed": "Do not put your head in to look."
+   },
+   "sideways": true
+  },
+  {
+   "id": "lf-30",
+   "name": "The Vale of Pleasure",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Quests and Trials",
+   "rank": 5,
+   "shortLabel": "30",
+   "image": "cards/lf-30.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Peronnik rides past every delight on his way to the golden bowl and diamond lance.",
+    "keywordsUp": [
+     "temptation",
+     "staying the course"
+    ],
+    "keywordsRev": [
+     "getting lost in comfort"
+    ],
+    "upright": "Enjoy the view and keep riding.",
+    "reversed": "The detour has become the journey."
+   }
+  },
+  {
+   "id": "lf-31",
+   "name": "The Lady in Black",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Quests and Trials",
+   "rank": 6,
+   "shortLabel": "31",
+   "image": "cards/lf-31.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The lady says she is the plague, and her touch fells the magician.",
+    "keywordsUp": [
+     "a fierce ally",
+     "the end of a threat"
+    ],
+    "keywordsRev": [
+     "using a dangerous tool"
+    ],
+    "upright": "Some things must be ended outright.",
+    "reversed": "Be careful what force you invite."
+   }
+  },
+  {
+   "id": "lf-32",
+   "name": "The Magpie's Eggs",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Quests and Trials",
+   "rank": 7,
+   "shortLabel": "32",
+   "image": "cards/lf-32.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The giant sets tasks and his daughter helps the king's son climb the fir.",
+    "keywordsUp": [
+     "impossible task",
+     "teamwork"
+    ],
+    "keywordsRev": [
+     "taking all the credit"
+    ],
+    "upright": "Accept the leg up.",
+    "reversed": "Remember who made the ladder."
+   }
+  },
+  {
+   "id": "lf-33",
+   "name": "The Giant Drowned",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Quests and Trials",
+   "rank": 8,
+   "shortLabel": "33",
+   "image": "cards/lf-33.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The pursuing giant goes down in the middle of the lake.",
+    "keywordsUp": [
+     "escape",
+     "freedom"
+    ],
+    "keywordsRev": [
+     "still being chased"
+    ],
+    "upright": "What chased you cannot follow here.",
+    "reversed": "Do not stop on the near shore."
+   },
+   "sideways": true
+  },
+  {
+   "id": "lf-34",
+   "name": "How the Girl Lost Her Hand",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Girl in the Forest",
+   "rank": 1,
+   "shortLabel": "34",
+   "image": "cards/lf-34.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A jealous brother maims his sister, and her story begins.",
+    "keywordsUp": [
+     "injury",
+     "betrayal"
+    ],
+    "keywordsRev": [
+     "staying near harm"
+    ],
+    "upright": "Name what was done. It is not your shame.",
+    "reversed": "Leave before the next blow."
+   }
+  },
+  {
+   "id": "lf-35",
+   "name": "Found in the Tree",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Girl in the Forest",
+   "rank": 2,
+   "shortLabel": "35",
+   "image": "cards/lf-35.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "She sleeps high in the creepers until the king's son finds her.",
+    "keywordsUp": [
+     "being found",
+     "refuge"
+    ],
+    "keywordsRev": [
+     "hiding too long"
+    ],
+    "upright": "Safety first, then company.",
+    "reversed": "It is time to come down."
+   }
+  },
+  {
+   "id": "lf-36",
+   "name": "Befriending a Snake",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Girl in the Forest",
+   "rank": 3,
+   "shortLabel": "36",
+   "image": "cards/lf-36.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "She shelters a snake, and he leads her home to his parents.",
+    "keywordsUp": [
+     "unlikely friend",
+     "compassion"
+    ],
+    "keywordsRev": [
+     "fear of the helper"
+    ],
+    "upright": "Help the one others fear.",
+    "reversed": "Your fear may turn away your best friend."
+   }
+  },
+  {
+   "id": "lf-37",
+   "name": "My Baby, My Baby!",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Girl in the Forest",
+   "rank": 4,
+   "shortLabel": "37",
+   "image": "cards/lf-37.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Reaching into the lake for her child, she finds her lost hand restored.",
+    "keywordsUp": [
+     "urgent love",
+     "restoration"
+    ],
+    "keywordsRev": [
+     "panic"
+    ],
+    "upright": "Love reaches past what you thought you could do.",
+    "reversed": "Do not freeze. Reach."
+   }
+  },
+  {
+   "id": "lf-38",
+   "name": "The Ring and the Casket",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Girl in the Forest",
+   "rank": 5,
+   "shortLabel": "38",
+   "image": "cards/lf-38.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Offered heaps of gold, she asks only for the ring and the casket.",
+    "keywordsUp": [
+     "choosing wisely",
+     "a true gift"
+    ],
+    "keywordsRev": [
+     "grabbing treasure"
+    ],
+    "upright": "Ask for the thing that matters.",
+    "reversed": "The shiny pile is a distraction."
+   }
+  },
+  {
+   "id": "lf-39",
+   "name": "Djulung-djulung",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Girl in the Forest",
+   "rank": 6,
+   "shortLabel": "39",
+   "image": "cards/lf-39.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A youngest sister keeps a little fish in a pool and feeds it from her own rice.",
+    "keywordsUp": [
+     "a secret friend",
+     "care"
+    ],
+    "keywordsRev": [
+     "others finding out"
+    ],
+    "upright": "Tend what you love.",
+    "reversed": "Guard it from careless hands."
+   }
+  },
+  {
+   "id": "lf-40",
+   "name": "The Iron Tree Bows",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Girl in the Forest",
+   "rank": 7,
+   "shortLabel": "40",
+   "image": "cards/lf-40.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "The tree that no one could touch bends down to the girl.",
+    "keywordsUp": [
+     "recognition",
+     "belonging"
+    ],
+    "keywordsRev": [
+     "doubting your claim"
+    ],
+    "upright": "What is yours will lean toward you.",
+    "reversed": "Stop asking permission to be recognised."
+   }
+  },
+  {
+   "id": "lf-41",
+   "name": "The First Baby Lost",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Girl in the Forest",
+   "rank": 8,
+   "shortLabel": "41",
+   "image": "cards/lf-41.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "An eagle carries off the princess's child, part of the spell on her husband.",
+    "keywordsUp": [
+     "grief",
+     "endurance"
+    ],
+    "keywordsRev": [
+     "despair"
+    ],
+    "upright": "Hold on. The story is not over.",
+    "reversed": "Carrying it alone makes it heavier."
+   }
+  },
+  {
+   "id": "lf-42",
+   "name": "Brown Bear of Norway",
+   "arcana": "oracle",
+   "suit": "s05",
+   "suitName": "The Girl in the Forest",
+   "rank": 9,
+   "shortLabel": "42",
+   "image": "cards/lf-42.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "She sings to the man who no longer remembers her until he wakes.",
+    "keywordsUp": [
+     "remembering",
+     "persistence"
+    ],
+    "keywordsRev": [
+     "being forgotten"
+    ],
+    "upright": "Say it again, a different way.",
+    "reversed": "You cannot sing someone awake forever."
+   }
+  },
+  {
+   "id": "lf-43",
+   "name": "The Woman Instead of a Deer",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Knights and Old Welsh Tales",
+   "rank": 1,
+   "shortLabel": "43",
+   "image": "cards/lf-43.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A hunter waiting for a deer finds a woman with long black hair.",
+    "keywordsUp": [
+     "surprise",
+     "transformation"
+    ],
+    "keywordsRev": [
+     "shooting first"
+    ],
+    "upright": "Lower your aim and look.",
+    "reversed": "You nearly hurt what you came to find."
+   }
+  },
+  {
+   "id": "lf-44",
+   "name": "The Golden Comb",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Knights and Old Welsh Tales",
+   "rank": 2,
+   "shortLabel": "44",
+   "image": "cards/lf-44.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Under a spell he cannot open his eyes while she combs his hair.",
+    "keywordsUp": [
+     "devotion",
+     "a missed meeting"
+    ],
+    "keywordsRev": [
+     "sleeping through your chance"
+    ],
+    "upright": "Come again tomorrow. Stay awake.",
+    "reversed": "Someone is trying to reach you."
+   }
+  },
+  {
+   "id": "lf-45",
+   "name": "The Black Master of the Beasts",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Knights and Old Welsh Tales",
+   "rank": 3,
+   "shortLabel": "45",
+   "image": "cards/lf-45.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A huge keeper of a thousand animals tells Kynon the way to adventure.",
+    "keywordsUp": [
+     "a guardian",
+     "directions"
+    ],
+    "keywordsRev": [
+     "turning back"
+    ],
+    "upright": "Ask the gatekeeper.",
+    "reversed": "The frightening one holds the map."
+   }
+  },
+  {
+   "id": "lf-46",
+   "name": "The Countess of the Fountain",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Knights and Old Welsh Tales",
+   "rank": 4,
+   "shortLabel": "46",
+   "image": "cards/lf-46.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Owen first sees her weeping for the husband he has slain.",
+    "keywordsUp": [
+     "meeting across grief"
+    ],
+    "keywordsRev": [
+     "mourning without end"
+    ],
+    "upright": "Go gently near another's loss.",
+    "reversed": "Grief has become the whole house."
+   }
+  },
+  {
+   "id": "lf-47",
+   "name": "Owen Found by the Lake",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Knights and Old Welsh Tales",
+   "rank": 5,
+   "shortLabel": "47",
+   "image": "cards/lf-47.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "A damsel finds Owen wild and worn by the water and restores him.",
+    "keywordsUp": [
+     "recovery",
+     "being tended"
+    ],
+    "keywordsRev": [
+     "pride that refuses help"
+    ],
+    "upright": "Let yourself be looked after.",
+    "reversed": "You will not admit how far you have slipped."
+   }
+  },
+  {
+   "id": "lf-48",
+   "name": "At Arthur's Gate",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Knights and Old Welsh Tales",
+   "rank": 6,
+   "shortLabel": "48",
+   "image": "cards/lf-48.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Young Kilwch rides to his cousin Arthur to ask help in finding Olwen.",
+    "keywordsUp": [
+     "presenting yourself",
+     "a boon"
+    ],
+    "keywordsRev": [
+     "not asking"
+    ],
+    "upright": "Dress for it and ask.",
+    "reversed": "No one can grant what you will not say."
+   }
+  },
+  {
+   "id": "lf-49",
+   "name": "Fair Olwen Arrives",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Knights and Old Welsh Tales",
+   "rank": 7,
+   "shortLabel": "49",
+   "image": "cards/lf-49.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Olwen is the only woman Kilwch will marry, and at last she walks in.",
+    "keywordsUp": [
+     "beauty",
+     "the one sought"
+    ],
+    "keywordsRev": [
+     "an idea of someone"
+    ],
+    "upright": "The thing sought is in the room.",
+    "reversed": "See the person, not the quest."
+   }
+  },
+  {
+   "id": "lf-50",
+   "name": "The Oldest Animals",
+   "arcana": "oracle",
+   "suit": "s06",
+   "suitName": "Knights and Old Welsh Tales",
+   "rank": 8,
+   "shortLabel": "50",
+   "image": "cards/lf-50.webp",
+   "rights": "Public domain (published 1910).",
+   "source": "https://www.gutenberg.org/ebooks/28096",
+   "meaning": {
+    "context": "Stag, owl and eagle pass the searchers on to one older than themselves.",
+    "keywordsUp": [
+     "long memory",
+     "asking elders"
+    ],
+    "keywordsRev": [
+     "giving up the search"
+    ],
+    "upright": "Ask someone who has been here longer.",
+    "reversed": "You stopped one question too early."
+   },
+   "sideways": true
+  }
+ ]
+}

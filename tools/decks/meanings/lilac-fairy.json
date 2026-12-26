@@ -1,0 +1,471 @@
+{
+ "prefix": "lf",
+ "name": "The Lilac Fairy Tales",
+ "subtitle": "H. J. Ford · {n} cards",
+ "creator": "H. J. Ford",
+ "description": "Scenes from Andrew Lang's Lilac Fairy Book, drawn by H. J. Ford.",
+ "edgeColor": "#5a3f6e",
+ "rights": "Public domain (published 1910).",
+ "source": "https://www.gutenberg.org/ebooks/28096",
+ "credit": "H. J. Ford, plates for Andrew Lang's The Lilac Fairy Book, 1910. Public domain.",
+ "about": {
+  "byline": "The Lilac Fairy Book · 1910",
+  "history": [
+   "Andrew Lang edited a shelf of fairy books named by colour, gathering tales from many countries. Much of the translating and retelling was done by his wife, Leonora Lang, and others.",
+   "Henry Justice Ford drew them for more than twenty years. The Lilac Fairy Book of 1910 was the last of the twelve.",
+   "Tales here come from Ireland, Wales, Brittany, Punjab, East Africa and elsewhere, seen through English eyes of their time. The readings are ours."
+  ]
+ },
+ "plates": {
+  "0": {
+   "file": "0.png",
+   "box": [
+    0,
+    0,
+    378,
+    600
+   ]
+  },
+  "1": {
+   "file": "1.png",
+   "box": [
+    0,
+    0,
+    388,
+    600
+   ]
+  },
+  "2": {
+   "file": "2.png",
+   "box": [
+    0,
+    0,
+    362,
+    600
+   ]
+  },
+  "3": {
+   "file": "3.png",
+   "box": [
+    0,
+    0,
+    402,
+    600
+   ]
+  },
+  "4": {
+   "file": "4.png",
+   "box": [
+    0,
+    0,
+    351,
+    600
+   ]
+  },
+  "5": {
+   "file": "5.png",
+   "box": [
+    0,
+    0,
+    403,
+    500
+   ]
+  },
+  "6": {
+   "file": "6.png",
+   "box": [
+    0,
+    0,
+    425,
+    600
+   ]
+  },
+  "7": {
+   "file": "7.png",
+   "box": [
+    0,
+    0,
+    387,
+    600
+   ]
+  },
+  "8": {
+   "file": "8.png",
+   "box": [
+    0,
+    0,
+    482,
+    500
+   ]
+  },
+  "9": {
+   "file": "9.png",
+   "box": [
+    0,
+    0,
+    452,
+    500
+   ]
+  },
+  "10": {
+   "file": "10.png",
+   "box": [
+    0,
+    0,
+    457,
+    500
+   ]
+  },
+  "11": {
+   "file": "11.png",
+   "box": [
+    0,
+    0,
+    442,
+    500
+   ]
+  },
+  "12": {
+   "file": "12.png",
+   "box": [
+    0,
+    0,
+    368,
+    600
+   ]
+  },
+  "13": {
+   "file": "13.png",
+   "box": [
+    0,
+    0,
+    381,
+    600
+   ]
+  },
+  "14": {
+   "file": "14.png",
+   "box": [
+    0,
+    0,
+    370,
+    600
+   ]
+  },
+  "15": {
+   "file": "15.png",
+   "box": [
+    0,
+    0,
+    439,
+    550
+   ]
+  },
+  "16": {
+   "file": "16.png",
+   "box": [
+    0,
+    0,
+    392,
+    600
+   ]
+  },
+  "17": {
+   "file": "17.png",
+   "box": [
+    0,
+    0,
+    403,
+    600
+   ]
+  },
+  "18": {
+   "file": "18.png",
+   "box": [
+    0,
+    0,
+    425,
+    500
+   ]
+  },
+  "19": {
+   "file": "19.png",
+   "box": [
+    0,
+    0,
+    366,
+    600
+   ]
+  },
+  "20": {
+   "file": "20.png",
+   "box": [
+    0,
+    0,
+    338,
+    600
+   ]
+  },
+  "21": {
+   "file": "21.png",
+   "box": [
+    0,
+    0,
+    428,
+    550
+   ]
+  },
+  "22": {
+   "file": "22.png",
+   "box": [
+    0,
+    0,
+    454,
+    550
+   ]
+  },
+  "23": {
+   "file": "23.png",
+   "box": [
+    0,
+    0,
+    393,
+    550
+   ]
+  },
+  "24": {
+   "file": "24.png",
+   "box": [
+    0,
+    0,
+    500,
+    459
+   ]
+  },
+  "25": {
+   "file": "25.png",
+   "box": [
+    0,
+    0,
+    379,
+    600
+   ]
+  },
+  "26": {
+   "file": "26.png",
+   "box": [
+    0,
+    0,
+    379,
+    550
+   ]
+  },
+  "27": {
+   "file": "27.png",
+   "box": [
+    0,
+    0,
+    369,
+    600
+   ]
+  },
+  "28": {
+   "file": "28.png",
+   "box": [
+    0,
+    0,
+    432,
+    550
+   ]
+  },
+  "29": {
+   "file": "29.png",
+   "box": [
+    0,
+    0,
+    365,
+    600
+   ]
+  },
+  "30": {
+   "file": "30.png",
+   "box": [
+    0,
+    0,
+    446,
+    550
+   ]
+  },
+  "31": {
+   "file": "31.png",
+   "box": [
+    0,
+    0,
+    444,
+    550
+   ]
+  },
+  "32": {
+   "file": "32.png",
+   "box": [
+    0,
+    0,
+    417,
+    550
+   ]
+  },
+  "33": {
+   "file": "33.png",
+   "box": [
+    0,
+    0,
+    550,
+    529
+   ]
+  },
+  "34": {
+   "file": "34.png",
+   "box": [
+    0,
+    0,
+    456,
+    500
+   ]
+  },
+  "35": {
+   "file": "35.png",
+   "box": [
+    0,
+    0,
+    550,
+    393
+   ]
+  },
+  "36": {
+   "file": "36.png",
+   "box": [
+    0,
+    0,
+    369,
+    600
+   ]
+  },
+  "37": {
+   "file": "37.png",
+   "box": [
+    0,
+    0,
+    399,
+    600
+   ]
+  },
+  "38": {
+   "file": "38.png",
+   "box": [
+    0,
+    0,
+    485,
+    550
+   ]
+  },
+  "39": {
+   "file": "39.png",
+   "box": [
+    0,
+    0,
+    402,
+    600
+   ]
+  },
+  "40": {
+   "file": "40.png",
+   "box": [
+    0,
+    0,
+    550,
+    431
+   ]
+  },
+  "41": {
+   "file": "41.png",
+   "box": [
+    0,
+    0,
+    471,
+    550
+   ]
+  },
+  "42": {
+   "file": "42.png",
+   "box": [
+    0,
+    0,
+    300,
+    600
+   ]
+  },
+  "43": {
+   "file": "43.png",
+   "box": [
+    0,
+    0,
+    392,
+    600
+   ]
+  },
+  "44": {
+   "file": "44.png",
+   "box": [
+    0,
+    0,
+    335,
+    550
+   ]
+  },
+  "45": {
+   "file": "45.png",
+   "box": [
+    0,
+    0,
+    550,
+    485
+   ]
+  },
+  "46": {
+   "file": "46.png",
+   "box": [
+    0,
+    0,
+    371,
+    600
+   ]
+  },
+  "47": {
+   "file": "47.png",
+   "box": [
+    0,
+    0,
+    430,
+    600
+   ]
+  },
+  "48": {
+   "file": "48.png",
+   "box": [
+    0,
+    0,
+    395,
+    600
+   ]
+  },
+  "49": {
+   "file": "49.png",
+   "box": [
+    0,
+    0,
+    550,
+    474
+   ]
+  }
+ }
+}

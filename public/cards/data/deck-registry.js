@@ -785,6 +785,18 @@ export const DECK_CATALOG = [
     edgeColor: '#1d3f56',
   },
   {
+    id: 'lilac-fairy',
+    label: 'The Lilac Fairy Tales',
+    shortLabel: 'Lilac',
+    subtitle: 'H. J. Ford · 50 cards',
+    fullName: "Ford's Lilac Fairy Book plates",
+    manifestUrl: `${DECKS_ROOT}lilac-fairy/manifest.json`,
+    baseUrl: `${DECKS_ROOT}lilac-fairy/`,
+    thumbUrl: `${DECKS_ROOT}lilac-fairy/back-v1.webp`,
+    aspect: 600 / 800,
+    edgeColor: '#5a3f6e',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',

@@ -161,3 +161,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - `tools/decks/build_plates.py <id> <pages dir>` builds a plate-book oracle from meanings/<id>.json + .txt. Used for `wonder-clock` (96) and `redoute-lilies` (44).
 - `tools/decks/print_sheets.py <id> out.pdf [sheets]`: home-print PDF (Letter, 9 up, seamless pattern backs) for Matthew's Epson ET-8550. Selling runs need full-size art and a source-terms check (docs/PRINT-RIGHTS.md).
 - Still queued from his uploads: Bloch fish, Ford fairy books, Aldrovandi. About 35 older art zips have no deck.
+- Also built `bloch-fishes` (28, all sideways) and `lilac-fairy` (50). Remaining from the 2026-12-25 uploads: Aldrovandi (960-page scan, not yet inspected), Ford Green/Grey plates.
