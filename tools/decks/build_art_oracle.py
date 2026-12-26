@@ -574,7 +574,7 @@ DECKS = {
                  'He drew old myths and added new figures of his own to fill the gaps. When used for divination, ask what story you are standing under and where it points.']),
     'kuniyoshi-heroes': dict(
         name='Heroes of the Water Margin', subtitle='Kuniyoshi · from about 1827', creator='Utagawa Kuniyoshi',
-        back=dict(image='back-v3.webp', rights='Waves traced from a public domain Kuniyoshi print; blossoms and frame drawn by MMTC'),
+        back=dict(image='back-v4.webp', rights='Waves and peony from public domain Kuniyoshi prints; arrangement and frame by MMTC'),
         description='An oracle of courage, wits and loyalty from Kuniyoshi’s outlaw heroes.', size=(500, 737), mm=(70, 103), edge='#5a1d18',
         suits={'champion': 'Champions', 'wit': 'Wits and Arts', 'water': 'The Waters', 'wild': 'Wild Hearts', 'loyal': 'Loyalty'},
         rights='Public domain woodblock print by Utagawa Kuniyoshi (died 1861); reproduction via Wikimedia Commons.',

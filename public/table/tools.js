@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=213';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=214';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -261,7 +261,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Heroes 1827',
     subtitle: 'Oracle · about 1827',
     dimensionsMm: { width: 70, height: 103, depth: 17 },
-    thumbUrl: '/cards/decks/kuniyoshi-heroes/back-v3.webp',
+    thumbUrl: '/cards/decks/kuniyoshi-heroes/back-v4.webp',
     edgeColor: '#5a1d18',
     shopId: null,
   },

@@ -305,7 +305,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/infernal-dictionary/back-v1.webp": "/table/previews/infernal-dictionary/back-v1.2df28790bb3a9a23.webp",
   "/cards/decks/jeu-de-la-main/back-v2.webp": "/table/previews/jeu-de-la-main/back-v2.41d36cb5b5bb5440.webp",
   "/cards/decks/koson-animals/back-v6.webp": "/table/previews/koson-animals/back-v6.718c049adb589284.webp",
-  "/cards/decks/kuniyoshi-heroes/back-v3.webp": "/table/previews/kuniyoshi-heroes/back-v3.7d62e4de9c8238ee.webp",
+  "/cards/decks/kuniyoshi-heroes/back-v4.webp": "/table/previews/kuniyoshi-heroes/back-v4.fbdf8e61f075aef4.webp",
   "/cards/decks/ladies-oracle/back-v1.webp": "/table/previews/ladies-oracle/back-v1.10904dd2e91a3714.webp",
   "/cards/decks/lambspring/back-v1.webp": "/table/previews/lambspring/back-v1.9f1d48151b77578c.webp",
   "/cards/decks/leiden-aratea/back-v1.webp": "/table/previews/leiden-aratea/back-v1.f0aa35e675c67ce9.webp",
