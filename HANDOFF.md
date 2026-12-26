@@ -9,11 +9,12 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - **Orrery upgrades (`public/sky/observatory.js`)**: enlarged tabletop centerpiece (`1.6 → 2.2` world radius, initial placement lowered to `innerHeight * 0.78` to clear header), opt-in `Outer: on/off` (`Uranus`, `Neptune`, `Pluto`), `Retrogrades` tab with exact station dates, outer-rim spin-to-scrub, shared date sync, and `Open flat Astrolabe` handoff.
 - **Astrology drawer shelf & props**: `tools/sky/make_props.py` generated `volvelle-prop/slot.webp` and `astrolabe-prop/slot.webp`. `tools.js`, `drawer.js`, `table.css`, `cards/app.js`, and `index.html` wire the 3 instruments (Orrery tallest centerpiece) + cross-listed `Celestial tools` section underneath (`zodiac`, `celestial-tiles`, `urania-mirror`, `hevelius-sky`, `cellarius-harmonia`, `leiden-aratea`, `yoshitoshi-moon`).
 - **Intention candle (`public/ritual/candle.js`, `candle.css`)**: after lighting the candle, the match automatically detaches from pointer control, pulls slightly away, shakes itself out, chars with a cooling ember, emits 5 curling smoke wisps + quiet puff audio, and fades away cleanly.
+- **Merged from `origin/test-preview`**: Divinary app icon (`icon-180/192/512.png`), branding (`logo.svg`, `logo-mark.svg`, `og.png`), and updated Praying Hands mat (`palm`).
 
 ## Tests & QA
 - Added `tools/tests/ephemeris.test.mjs`; all **22** Node test suites in `tools/tests/` pass via `/Applications/ChatGPT.app/Contents/Resources/node`.
 - Browser QA on `localhost:8765` (desktop `1280×800` & mobile `390×844`): zero JS console errors; verified drawer layout & recesses, tabletop proportions, Volvelle Next Full & sheet, Astrolabe Sky + Elizabeth/Philip bi-wheels, Orrery outer planets & Retrogrades, and candle match autonomous shake-out/smoke/removal.
 
 ## Open / Next
-- Phone QA on `test-preview` for touch spin-to-scrub feel and candle smoke timing.
-- Still open from earlier handoff: remove `public/deck-fetch*.html` before any `main` push; push `test-preview` to origin when ready.
+- Phone QA on `test-preview` for touch spin-to-scrub feel, engraved zodiac glyphs, and candle smoke timing.
+- Still open from earlier handoff: remove `public/deck-fetch*.html` before any `main` push.

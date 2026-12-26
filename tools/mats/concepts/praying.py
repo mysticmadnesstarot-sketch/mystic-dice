@@ -10,8 +10,10 @@ def mask_of(P):
 # one half drawn, the other mirrored: clean bold line art, a little hatching
 def tf(P,s=1): return (np.asarray(P,float)*[s,1]-[0,-10])*1.12+[0,-95]
 def line(P,w,s,taper=(0,0),col=K,n=10): c.add(ribbon(tf(smooth(P,n),s),w,taper),col)
-HAND=[(0,-612),(12,-640),(36,-648),(56,-630),(68,-588),(80,-512),(98,-500),(112,-474),(122,-420),(132,-330),(148,-230),
-      (178,-120),(210,-10),(228,90),(256,180),(318,258),(430,322),(640,440),(980,660),(760,1010),(470,720),(290,562),(170,462),(80,412),(0,398)]
+# each hand steps out in three rounded fingertips; the seams below start exactly in the two notches
+HAND=[(0,-612),(14,-640),(36,-648),(56,-632),(66,-600),(70,-552),(70,-552),(84,-562),(100,-546),(108,-515),(111,-452),(111,-452),
+      (126,-460),(141,-440),(147,-405),(151,-330),(158,-230),
+      (178,-120),(210,-10),(228,90),(256,180),(318,258),(430,322),(640,440),(980,660),(760,1010),(470,720),(300,566),(196,488),(104,436),(48,420),(0,416)]
 ra=np.hypot(GX,GY+250)
 hands=np.zeros((N,N),bool)
 for s in (1,-1): hands|=mask_of(tf(HAND,s))
@@ -29,24 +31,17 @@ for i in range(24):
     if y<300 and abs(x)+abs(y)<D-240 and abs(x)>200: c.add(star(x,y,30 if i%2==0 else 18,8 if i%2==0 else 4,.34),CR)
 # hands
 for s in (1,-1):
-    P=smooth(tf(HAND,s),6,True); c.add(poly(P),CR)
+    P=smooth(tf(HAND,s),6); c.add(poly(P),CR)   # open curve, so the two halves meet flat in the middle
     m=mask_of(P); d=distance_transform_edt(m)*ST
     for th in (16,32,52):   # soft shadow just inside the edge
         c.add(contour(gaussian_filter((m&(d<th)).astype(float),1.5),.5,fill=True),K+'" fill-opacity=".09',True)
-    c.add(ribbon(np.vstack([P,P[:2]]),14),K)
-    # second fingertip laid over the first, and the gaps between fingers
-    line([(3,-392),(12,-440),(34,-462),(56,-448),(66,-408),(72,-300),(86,-196),(108,-92),(122,-20)],11,s,(0,.3))
-    line([(56,-630),(52,-560),(56,-448)],8,s,(0,.3))
-    line([(80,-512),(84,-400),(96,-290),(112,-196)],9,s,(0,.4))
-    # nails
-    line([(14,-586),(20,-622),(36,-626),(46,-590),(44,-566)],6,s,(.15,.15))
-    line([(14,-398),(20,-436),(38,-440),(48,-406),(46,-384)],6,s,(.15,.15))
-    # thumb and heel of the hand
-    line([(0,-60),(14,-104),(36,-108),(54,-80),(66,0),(86,110),(124,200),(184,284),(214,350)],11,s,(0,.35))
-    line([(16,-58),(20,-90),(34,-94),(42,-64),(40,-40)],6,s,(.15,.15))
-    line([(268,262),(292,292),(300,330)],6,s,(.3,.3))   # wrist bone
-    for q in ([(30,-292),(48,-286),(62,-298)],[(34,-270),(48,-266),(58,-274)]): line(q,5,s,(.3,.3))
-c.add(ribbon(tf([(0,-618),(0,398)]),12),K)
+    c.add(ribbon(P,14),K)
+    # two finger seams, each running down from its notch
+    line([(70,-556),(68,-500),(72,-420),(80,-330),(92,-250)],10,s,(0,.45))
+    line([(111,-456),(111,-390),(117,-300),(128,-210),(144,-130)],10,s,(0,.45))
+    # one thumb on each hand, closing back to the middle at its base
+    line([(2,-286),(16,-322),(40,-326),(60,-300),(68,-236),(76,-140),(96,-30),(122,50),(140,120),(120,190),(70,244),(4,262)],13,s,(0,.08))
+c.add(ribbon(tf([(0,-618),(0,414)]),12),K)
 # prayer beads wrapped round the hands, with a tassel hanging between the wrists
 def beads(P,step=44,r=17):
     Q=smooth(P,30); d=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))]
