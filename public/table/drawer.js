@@ -1,4 +1,5 @@
 import { TABLE_TOOLS, isNewTool } from './tools.js?v=251';
+import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
 import { markTile, offerDeck } from './paid-preview.js?v=74';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=239';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=18';
@@ -274,6 +275,7 @@ export class TableDrawerController {
     this.scrimEl.classList.add('is-open');
     this.handleEl.setAttribute('aria-expanded', 'true');
     this._warmCurrentPage();
+    if (this.pages?.[this.pageIndex]?.category === 'sky') this.skyCallout?.refresh();
   }
 
   close() {
@@ -408,6 +410,13 @@ export class TableDrawerController {
       };
       if (rows.featured) {
         pageEl.classList.add('is-today');
+      }
+      if (rows.category === 'sky') {
+        this.skyCallout = buildSkyCallout({
+          onOpenOrrery: () => { this.close(); window.__MM_ORRERY__?.place({ openNow: true }); },
+          onOpenVolvelle: () => { this.close(); window.__MM_VOLVELLE__?.place({ openNow: true }); },
+        });
+        pageEl.appendChild(this.skyCallout.el);
       }
       // Today: the day's pull and the featured deck side by side, recents on the shelf below.
       let rowHome = pageEl;
@@ -683,6 +692,7 @@ export class TableDrawerController {
     this.lastSection = category;
     try { localStorage.setItem('mm_drawer_section', category); } catch (_) {}
     this._warmCurrentPage();
+    if (category === 'sky') this.skyCallout?.refresh();
   }
 
   _bindCarousel() {

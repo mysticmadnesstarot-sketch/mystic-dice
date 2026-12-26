@@ -12,7 +12,7 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=369';
+import { TableDrawerController } from '../table/drawer.js?v=370';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
@@ -2398,9 +2398,14 @@ async function initTarotCards() {
       if (tableDrawer?.isOpen) tableDrawer.close();
       // Stand the candle just right of the deck; the coins are cast on the open cloth below it
       const home = sim.getDeckHome?.() || { x: 0, y: 0 };
-      if (id === 'orrery') window.__MM_ORRERY__?.place();
-      else if (id === 'astrolabe') window.__MM_ASTROLABE__?.place();
-      else if (id === 'volvelle') window.__MM_VOLVELLE__?.place();
+      if (id === 'orrery' || id === 'astrolabe' || id === 'volvelle') {
+        const dragged = opts?.via === 'drag';
+        const at = dragged ? tablePointFor(id, opts) : null;
+        const call = { at, openNow: !dragged };
+        if (id === 'orrery') window.__MM_ORRERY__?.place(call);
+        else if (id === 'astrolabe') window.__MM_ASTROLABE__?.place(call);
+        else window.__MM_VOLVELLE__?.place(call);
+      }
       else if (id === 'iching-coins') tableCoins?.then((c) => c.place(0, home.y - 1.95));
       else tableCandle?.then((c) => {
         // Beside the deck, unless that would stand it off the edge of a phone screen.
@@ -2507,14 +2512,14 @@ async function initTarotCards() {
         // except for the featured deck, which opens in focus on the table.
         if ((ONE_TOOL || opts?.focus) && tableDrawer && tableDrawer.isOpen) tableDrawer.close();
       },
-      // Tapping a brass instrument's empty cubby goes to it; it is put away by dragging it off the table.
+      // Tapping a brass instrument's empty cubby opens it directly; dragging it off the table puts it away.
       onPutAwayTool: id => {
         if (guideLocksDrawer()) return;
         if (id === 'orrery' || id === 'astrolabe' || id === 'volvelle') {
           tableDrawer.close();
-          if (id === 'orrery') window.__MM_ORRERY__?.place();
-          else if (id === 'astrolabe') window.__MM_ASTROLABE__?.place();
-          else window.__MM_VOLVELLE__?.place();
+          if (id === 'orrery') window.__MM_ORRERY__?.place({ openNow: true });
+          else if (id === 'astrolabe') window.__MM_ASTROLABE__?.place({ openNow: true });
+          else window.__MM_VOLVELLE__?.place({ openNow: true });
           return;
         }
         putAwayTool(id);

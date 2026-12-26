@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/cards/styles.css?v=95" />
-    <link rel="stylesheet" href="/table/table.css?v=astro1" />
+    <link rel="stylesheet" href="/table/table.css?v=astro2" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
       window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
@@ -713,11 +713,11 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9544a"></script>
+    <script type="module" src="/cards/app.js?v=9545a"></script>
     <script type="module">
-      import { initObservatory } from "/sky/observatory.js?v=astro2";
-      import { initVolvelle } from "/sky/volvelle.js?v=astro2";
-      import { initAstrolabe } from "/sky/astrolabe.js?v=astro2";
+      import { initObservatory } from "/sky/observatory.js?v=astro3";
+      import { initVolvelle } from "/sky/volvelle.js?v=astro3";
+      import { initAstrolabe } from "/sky/astrolabe.js?v=astro3";
       initObservatory();
       initVolvelle();
       initAstrolabe();

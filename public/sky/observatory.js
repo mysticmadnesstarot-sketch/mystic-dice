@@ -197,10 +197,9 @@ function stand(g, { cx, cy, S, slant }, alpha) {
   if (alpha <= 0) return;
   g.save();
   g.globalAlpha = alpha;
-  const disc = (r, dx, dy, fill) => { g.fillStyle = fill; g.beginPath(); g.ellipse(cx + dx, cy + dy, r, r * slant, 0, 0, Math.PI * 2); g.fill(); };
   const gold = (w) => {
     const f = g.createLinearGradient(cx - w, 0, cx + w, 0);
-    ['#3c2a12', '#f4dc9f', '#9a7639', '#d9b76f', '#33230e'].forEach((c, i) => f.addColorStop(i / 4, c));
+    ['#34230e', '#e7cb8b', '#937035', '#cfa963', '#2a1c0b'].forEach((c, i) => f.addColorStop(i / 4, c));
     return f;
   };
   const metal = (path) => {
@@ -216,16 +215,73 @@ function stand(g, { cx, cy, S, slant }, alpha) {
     g.fillRect(cx - S * 1.2, cy - S * 1.6, S * 2.4, S * 2.4);
     g.restore();
   };
-  for (let i = 0; i < 5; i++) disc(S * (0.98 - i * 0.07), S * 0.14, S * 0.14, 'rgba(0,0,0,.15)');
-  const tier = (r, y, thick) => {
+  // Smooth directional cast shadow (matching the candle's soft cloth shadow)
+  g.save();
+  g.translate(cx + S * 0.11, cy + S * 0.055);
+  g.scale(1, slant);
+  const cast = g.createRadialGradient(0, 0, S * 0.18, 0, 0, S * 1.12);
+  cast.addColorStop(0, 'rgba(6,4,10,.52)');
+  cast.addColorStop(0.55, 'rgba(6,4,10,.30)');
+  cast.addColorStop(0.82, 'rgba(6,4,10,.12)');
+  cast.addColorStop(1, 'rgba(6,4,10,0)');
+  g.fillStyle = cast;
+  g.beginPath(); g.arc(0, 0, S * 1.12, 0, Math.PI * 2); g.fill();
+  g.restore();
+  // Tight contact ambient occlusion ring sealing the base onto the velvet cloth
+  g.save();
+  g.translate(cx, cy + S * 0.012);
+  g.scale(1, slant);
+  const ao = g.createRadialGradient(0, 0, S * 0.44, 0, 0, S * 0.80);
+  ao.addColorStop(0, 'rgba(4,2,6,.76)');
+  ao.addColorStop(0.76, 'rgba(4,2,6,.62)');
+  ao.addColorStop(0.92, 'rgba(4,2,6,.28)');
+  ao.addColorStop(1, 'rgba(4,2,6,0)');
+  g.fillStyle = ao;
+  g.beginPath(); g.arc(0, 0, S * 0.80, 0, Math.PI * 2); g.fill();
+  g.restore();
+
+  const tier = (r, y, thick, groundSkirt = false) => {
     const ry = r * slant;
+    const skirt = () => { g.beginPath(); g.ellipse(cx, y, r, ry, 0, 0, Math.PI); g.ellipse(cx, y - thick, r, ry, 0, Math.PI, 0, true); g.closePath(); };
     g.fillStyle = gold(r);
-    metal(() => { g.beginPath(); g.ellipse(cx, y, r, ry, 0, 0, Math.PI); g.ellipse(cx, y - thick, r, ry, 0, Math.PI, 0, true); g.closePath(); });
-    metal(() => { g.beginPath(); g.ellipse(cx, y - thick, r, ry, 0, 0, Math.PI * 2); });
-    g.strokeStyle = 'rgba(255,236,190,.55)'; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, y - thick, r * 0.93, ry * 0.93, 0, 0, Math.PI * 2); g.stroke();
+    metal(skirt);
+    if (groundSkirt) {
+      // Darken lower edge touching the cloth so the pedestal reads heavy and seated
+      g.save(); skirt(); g.clip();
+      const shade = g.createLinearGradient(0, y - thick, 0, y + ry);
+      shade.addColorStop(0, 'rgba(14,9,4,0)');
+      shade.addColorStop(0.55, 'rgba(12,7,3,.26)');
+      shade.addColorStop(1, 'rgba(8,5,2,.62)');
+      g.fillStyle = shade; g.fillRect(cx - r, y - thick, r * 2, thick + ry + 2);
+      g.restore();
+      g.strokeStyle = 'rgba(8,5,2,.72)'; g.lineWidth = Math.max(1.2, S * 0.008);
+      g.beginPath(); g.ellipse(cx, y, r, ry, 0, 0.06, Math.PI - 0.06); g.stroke();
+    }
+    const topPath = () => { g.beginPath(); g.ellipse(cx, y - thick, r, ry, 0, 0, Math.PI * 2); };
+    g.fillStyle = gold(r);
+    metal(topPath);
+    // Quiet edge vignette on the base top so brass blends naturally against dark velvet
+    g.save(); topPath(); g.clip();
+    const vig = g.createRadialGradient(cx, y - thick, r * 0.35, cx, y - thick, r * 1.05);
+    vig.addColorStop(0, 'rgba(20,12,4,0)');
+    vig.addColorStop(0.75, 'rgba(20,12,4,.10)');
+    vig.addColorStop(1, 'rgba(16,10,4,.36)');
+    g.fillStyle = vig; g.fillRect(cx - r, y - thick - ry, r * 2, ry * 2);
+    g.restore();
+    // Stem/upper-tier contact occlusion shadow on the top face
+    g.save();
+    g.translate(cx + S * 0.015, y - thick + S * 0.012);
+    g.scale(1, slant);
+    const stemAo = g.createRadialGradient(0, 0, r * 0.08, 0, 0, r * 0.68);
+    stemAo.addColorStop(0, 'rgba(18,10,4,.48)');
+    stemAo.addColorStop(0.65, 'rgba(18,10,4,.18)');
+    stemAo.addColorStop(1, 'rgba(18,10,4,0)');
+    g.fillStyle = stemAo; g.beginPath(); g.arc(0, 0, r * 0.68, 0, Math.PI * 2); g.fill();
+    g.restore();
+    g.strokeStyle = 'rgba(255,236,190,.42)'; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, y - thick, r * 0.93, ry * 0.93, 0, 0, Math.PI * 2); g.stroke();
   };
-  tier(S * 0.72, cy, S * 0.09);
-  tier(S * 0.44, cy - S * 0.09, S * 0.08);
+  tier(S * 0.72, cy, S * 0.09, true);
+  tier(S * 0.44, cy - S * 0.09, S * 0.08, false);
   const stem = () => {
     const y0 = cy - S * 0.17, y1 = cy - S * RISE, at = (k) => y0 + (y1 - y0) * k;
     g.beginPath(); g.moveTo(cx - S * 0.19, y0);
@@ -270,19 +326,28 @@ export function initObservatory() {
   let view = null, anchor = null, drawn = '', data = null, moving = null, showOuter = loadOuterPref(), Aref = null;
   const changed = () => dispatchEvent(new Event('mm:tools'));
   const remove = () => { anchor = null; drawn = ''; prop.hidden = peek.hidden = true; changed(); };
-  const bring = () => {
+  const defaultAnchor = (table) => {
+    // Upper-left beside the diamond altar mat (matching Matthew's screenshot), clamped softly on narrow screens.
+    const leftScreen = table.screenToTable(innerWidth * 0.16, innerHeight * 0.36, 0);
+    const x = leftScreen ? Math.max(leftScreen.x, -3.55) : -3.55;
+    return { x, y: 2.35 };
+  };
+  const bring = (opts = {}) => {
     const table = window.__CARD_ENGINE__?.renderer;
     if (!table?.viewProj) return;
-    if (!anchor) {
-      anchor = table.screenToTable(innerWidth / 2, innerHeight * 0.78, 0);
+    const openNow = Boolean(opts?.openNow);
+    const isFresh = !anchor;
+    if (isFresh) {
+      anchor = opts?.at ? { x: opts.at.x, y: opts.at.y } : defaultAnchor(table);
       drawn = '';
       changed();
       loadAstronomy().then((A) => { Aref = A; data = skySnapshot(A, getSkyMoment(), { includeOuter: showOuter }); drawn = ''; }).catch(() => {});
-      return;
+    } else if (!openNow) {
+      table.camera.targetZoom = 1;
+      table.camera.targetPanX = anchor.x;
+      table.camera.targetPanY = anchor.y - table.baseTargetY + 1.25;
     }
-    table.camera.targetZoom = 1;
-    table.camera.targetPanX = anchor.x;
-    table.camera.targetPanY = anchor.y - table.baseTargetY + 1.25;
+    if (openNow) open();
   };
   onSkyMoment((date) => {
     if (Aref && !view) {

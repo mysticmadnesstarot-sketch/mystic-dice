@@ -34,10 +34,22 @@ function drawVolvelle(g, { cx, cy, R, info, detail = 1, alpha = 1, scrubActive =
   const plateR = R * 0.69;
   const apR = R * 0.34;
 
-  // Contact shadow
-  g.fillStyle = 'rgba(0,0,0,.38)';
+  // Grounded soft directional shadow + tight contact AO rim matching the candle holder
+  const cast = g.createRadialGradient(cx + R * 0.055, cy + R * 0.07, R * 0.45, cx + R * 0.055, cy + R * 0.07, R * 1.18);
+  cast.addColorStop(0, 'rgba(6,4,10,.50)');
+  cast.addColorStop(0.68, 'rgba(6,4,10,.26)');
+  cast.addColorStop(1, 'rgba(6,4,10,0)');
+  g.fillStyle = cast;
   g.beginPath();
-  g.arc(cx + R * 0.03, cy + R * 0.045, R * 1.02, 0, Math.PI * 2);
+  g.arc(cx + R * 0.055, cy + R * 0.07, R * 1.18, 0, Math.PI * 2);
+  g.fill();
+  const ao = g.createRadialGradient(cx, cy + R * 0.015, R * 0.84, cx, cy + R * 0.015, R * 1.07);
+  ao.addColorStop(0, 'rgba(4,2,6,.72)');
+  ao.addColorStop(0.7, 'rgba(4,2,6,.42)');
+  ao.addColorStop(1, 'rgba(4,2,6,0)');
+  g.fillStyle = ao;
+  g.beginPath();
+  g.arc(cx, cy + R * 0.015, R * 1.07, 0, Math.PI * 2);
   g.fill();
 
   // Outer brass bezel (stationary zodiac ring)
@@ -386,20 +398,26 @@ export function initVolvelle() {
     }
   });
 
-  const bring = () => {
+  const defaultAnchor = (table) => {
+    const leftScreen = table.screenToTable(innerWidth * 0.16, innerHeight * 0.72, 0);
+    const x = leftScreen ? Math.max(leftScreen.x, -3.05) : -3.05;
+    return { x, y: -1.95 };
+  };
+  const bring = (opts = {}) => {
     const table = window.__CARD_ENGINE__?.renderer;
     if (!table?.viewProj) return;
+    const openNow = Boolean(opts?.openNow);
     if (!anchor) {
-      const p = table.screenToTable(innerWidth * 0.34, innerHeight * 0.68, 0) || { x: -2.2, y: 0.4 };
-      anchor = { x: p.x, y: p.y };
+      anchor = opts?.at ? { x: opts.at.x, y: opts.at.y } : defaultAnchor(table);
       drawn = '';
       changed();
       ensureInfo();
-      return;
+    } else if (!openNow) {
+      table.camera.targetZoom = 1;
+      table.camera.targetPanX = anchor.x;
+      table.camera.targetPanY = anchor.y - table.baseTargetY + 0.6;
     }
-    table.camera.targetZoom = 1;
-    table.camera.targetPanX = anchor.x;
-    table.camera.targetPanY = anchor.y - table.baseTargetY + 0.6;
+    if (openNow) open();
   };
 
   window.__MM_VOLVELLE__ = {
