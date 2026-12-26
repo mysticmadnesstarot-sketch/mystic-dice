@@ -108,6 +108,7 @@ export const BLURBS = {
   'bloch-fishes': 'Draw a fish, and notice what water you are swimming in.',
   'lilac-fairy': 'Draw a scene, and ask which character you are today.',
   'aldrovandi-monsters': 'Draw a wonder, and ask what it is warning or promising.',
+  'posada-street': 'Mexico City penny broadsides: dancers, devils, saints and riders.',
   'infernal-dictionary': 'Which small devil is at your elbow today, and what does it want?',
   'dance-of-death': 'You have today. What is it for?',
   'night-parade': 'Something has stepped out of the parade to walk with you today.',

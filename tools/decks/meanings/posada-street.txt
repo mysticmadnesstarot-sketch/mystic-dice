@@ -1,0 +1,51 @@
+# plate | name | upright words | reversed words | context | upright | reversed. Names are ours.
+= The Dance
+0|The Ball|celebration;company|excess;noise|Posada's Mexico City dances to small bands at home and in the patio, and his broadsides sold the songs people danced to.|Say yes to the party. Joy needs company.|The music is covering something that wants saying.
+27|The Hat Comes Off|showing off;delight|performing;vanity|A man dances in the middle of a ring and doffs his hat, the old courtesy to the crowd that watches.|Take your turn in the middle.|You are dancing for applause rather than joy.
+52|The Young Dancers|youth;fresh energy|judgement;being watched|Two young men dance while their elders look on, the usual arrangement at a neighbourhood fiesta.|Bring new steps. Someone is glad to see them.|Old eyes are weighing you. Keep your own rhythm.
+39|The Serenade|courtship;offering|wooing for show|A serenade, or gallo, brings the guitar to a sweetheart's door, often late at night.|Say it with something you made.|Pretty words with little behind them.
+33|The Toast|goodwill;a bond|empty promises|A soldier and a woman in a rebozo raise their glasses. The rebozo served as shawl, sling and carrier.|Mark the moment with someone.|A promise made over a drink needs a sober second look.
+25|After the Ball|aftermath;the next chapter|regret;replaying it|The lettering announces Después del Baile, after the ball, a parody of the popular waltz. Song sheets like this sold on street corners.|Once the music stops, see what is really there.|You keep replaying a night that is over.
+83|The Parting Kick|a clean break;self respect|temper|A woman sends a man on his way with her boot.|You may close this door firmly.|Anger is steering. Leave without the kick.
+89|The Scolding|honest complaint;boundaries|nagging;blame|A wagging finger and two raised hands: Posada drew many such quarrels for the penny sheets.|Name the problem plainly.|Listen before you lecture.
+79|The Cooks|craft;feeding others|too many hands|The title reads Los Cocineros, the cooks. Small booklets of recipes and songs came from the same presses as the broadsides.|Make something that feeds people.|Settle who holds the spoon.
+67|The Rooster|boldness;waking up|boasting|The rooster is a Christmas figure in Mexico: midnight Mass on the 24th is called the Misa de Gallo.|Speak first. It is time to wake.|Much crowing, little else.
+34|The Cactus Prick|a sharp lesson;surprise|carelessness|A man leaps after pricking a finger. The nopal that stings is also food and stands on the national flag.|A small sting teaches you where not to reach.|You keep grabbing the same thorn.
+73|The Toy Seller|wonder;small joys|distraction;temptation|Street sellers carried a whole shop of toys up a single pole, a sight still seen at Mexican fairs.|Let yourself want something small and silly.|Bright things are pulling at your purse.
+= Devils and Wonders
+75|The Witch on Her Broom|night work;hidden power|fear of the strange|A witch flies over the rooftops with a child on her broom. Such tales sold well on the street sheets.|Trust the craft you practise after dark.|A frightening story may be only a story.
+76|The Cat in a Suit|play;an odd partner|flattery|A woman dances with a cat dressed as a gentleman.|Accept the unlikely invitation.|Fine clothes, same claws.
+84|Riding the Tiger|mastery;nerve|losing control|A woman rides calmly on a great spotted cat. The jaguar, called tigre in Mexico, is an old sign of power.|Ride the strong thing rather than fight it.|Getting off may be harder than getting on.
+17|The Giant Snail|a slow giant;shared effort|dread;overreaction|A crowd attacks an enormous snail at the edge of the city, one of the marvels the broadsides reported.|Face the big slow problem together.|The panic is larger than the snail.
+38|The Lancer and the Monster|courage;rescue|reckless heroics|A rider drives his lance into a many headed beast, from the tale of a king and his three sons.|Meet it head on. You are equipped.|Not every beast needs your lance.
+69|The Serpent Woman|temptation;disguise|deceit uncovered|A serpent with a woman's head slides toward a frightened man, from the same cycle of wonder tales.|Look past the face before you follow.|The disguise is slipping. Believe what you see.
+123|Dance of the Devils|wild night;release|losing yourself|Devils whirl with women while bats fill the sky. Preachers and printers alike warned against riotous nights.|Let off steam, with your eyes open.|The fun has started to take more than it gives.
+124|The Deer Rider|protection;faith|flight|Devils scatter before a woman riding a deer through a field of crosses.|What you hold sacred clears the path.|Running will not do it. Stand your ground.
+107|Bacchus on the Barrel|pleasure;plenty|overindulgence|The Roman god of wine sits astride a cask. In Mexico pulque, from the maguey, had a sacred history of its own.|Enjoy what has ripened.|The barrel is riding you.
+114|The Animal Parade|masks;carnival|confusion;mockery|Animals march in people's clothes, a favourite way for popular prints to poke at society.|Laugh at the show, your own part too.|Someone's costume is fooling you.
+24|Visions|imagination;inner noise|anxiety|A man is beset by monsters only he can see.|Put the visions on paper where you can look at them.|The mind is crowding you. Reach for someone.
+96|The Shower|cleansing;humor|exposure|An old man gets a shower with help from two companions, a slice of comic street life.|Rinse off the old mood.|You have been caught without your dignity. It passes.
+= Candles and Saints
+92|The Altar of Guadalupe|devotion;home|neglected promise|Candles and potted plants frame the Virgin of Guadalupe, whose feast on 12 December draws millions.|Tend your altar, whatever it holds.|A promise is waiting to be kept.
+54|The Sermon Under the Maguey|gathering;message|following the crowd|A priest preaches before the Virgin set within a great maguey, the plant that gives fibre and pulque.|Hear the message with your neighbours.|Ask whether you agree or only kneel along.
+55|The Pulpit|counsel;reflection|judgement from above|Women in black shawls listen from the nave as the priest speaks from a raised pulpit.|Wise counsel is on offer.|Someone's lecture is not your conscience.
+95|The Lord of Chalma|pilgrimage;vow|going through motions|Pilgrims still walk to Chalma, and a saying holds that some wonders need the dancing there too.|Make the journey with your whole self.|The steps without the heart.
+109|The Miracle|recovery;thanks|false hope|A broadside tells of a distinguished man restored. Thanks for such favours are still left at shrines as ex votos.|Give thanks, out loud.|Hope, and also see the doctor.
+111|Saint Anthony|finding;tenderness|lost things|Anthony of Padua holds the Christ child. People ask him to find lost items, and sweethearts.|What is missing can turn up.|Stop searching in a fury.
+122|The Manger|new beginning;shelter|no room|The cover of a posada booklet. The nine nights before Christmas reenact the search for lodging.|Make room for the new thing.|A door is shut. Knock at the next.
+10|The Vigil|mourning;respect|unfinished grief|Clergy keep watch with tall candles beside a bier.|Sit with what has ended.|Grief put off is still waiting.
+11|The Bearers|shared burden;farewell|carrying alone|Men shoulder a coffin together, each taking part of the weight.|Let others carry a corner.|You are trying to lift it by yourself.
+41|Three Monuments|memory;legacy|living in the past|A lone figure stands before three monuments.|Remember who built what you stand on.|The past has your full attention.
+= Riders and Fortunes
+6|The Soldadera|strength;readiness|weariness|Women who joined the Revolution cooked, nursed, smuggled and fought. They are remembered as soldaderas.|Stand your ground. You are able.|Set the rifle down for a moment.
+127|Zapata|principle;land|rigidity|Emiliano Zapata led farmers of Morelos demanding the return of village land, summed up in the Plan of Ayala.|Hold to what is rightfully yours.|A good cause held too stiffly.
+20|The Company|allies;travelling together|drifting along|Followers of Zapata ride together. Villagers often fought in their own local bands, going home at planting time.|You do not have to ride alone.|Check where the group is actually heading.
+93|The General|duty;bearing|pride|Amador Salazar was one of Zapata's generals, shown here in the short jacket and wide hat of a charro.|Carry the role with care.|The costume is doing too much of the work.
+64|Heraclio Bernal|outlaw spirit;daring|on the run|Bernal, a bandit from Sinaloa killed in 1888, lived on in corridos as a friend of the poor.|Break a rule that deserves breaking.|A bold name brings pursuers.
+15|The Cry|independence;rallying|empty slogans|The call for independence recalls the Grito of 1810, shouted anew every 15 September.|Say what you want free.|Loud voices, unclear aim.
+65|The Coin|generosity;fair share|condescension|A rich man hands money to a beggar.|Give where you can, without a speech.|Charity that keeps someone small.
+66|The Money Bags|wealth;guarding|greed|A rich man with sacks at his feet waves people away.|Protect what you have earned.|The pile has become a wall.
+48|The Falling Cards|chance;being found out|cheating exposed|A man leaps as cards tumble from his pockets.|Play it straight and keep your luck.|The hidden aces are coming out.
+37|The Bicycle|new things;speed|collision|The bicycle was a novelty in Posada's day, and this broadside shows one ploughing through a crowd.|Try the new way, and learn to brake.|Your hurry is knocking others over.
+120|The Earthquake|sudden change;what holds|upheaval;fear|Mexico lies where great plates meet, and street sheets carried news of each large shock.|Get to what matters. The rest can fall.|The ground is settling. Check for damage.
+121|Trolley and Hearse|crossed paths;interruption|near miss|An electric trolley runs into a hearse, the new city meeting old custom.|Expect the schedule to break.|Two things on one track. Choose one.

@@ -1,0 +1,435 @@
+{
+ "prefix": "ps",
+ "name": "Posada's Street Oracle",
+ "subtitle": "José Guadalupe Posada · {n} cards",
+ "creator": "José Guadalupe Posada",
+ "description": "Dancers, devils, saints and riders from the penny broadsides of Mexico City.",
+ "edgeColor": "#8a3b24",
+ "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+ "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+ "credit": "José Guadalupe Posada (1852-1913). Scans largely from The Metropolitan Museum of Art, Open Access, and the Library of Congress. Public domain.",
+ "about": {
+  "byline": "Mexico City broadsides · about 1880 to 1913",
+  "history": [
+   "José Guadalupe Posada was born in Aguascalientes in 1852 and spent his working prime in Mexico City cutting pictures for the publisher Antonio Vanegas Arroyo.",
+   "Their cheap single sheets carried songs, miracles, crimes, politics and marvels to people in the street, including many who did not read.",
+   "Posada died poor in 1913. Artists of the next generation, Diego Rivera among them, championed him. The readings here are ours."
+  ]
+ },
+ "plates": {
+  "0": {
+   "file": "000_001_A_ball__scene_from_the_Mexican_Revolution_MET_DP867997.jpg",
+   "box": [
+    26,
+    28,
+    929,
+    628
+   ]
+  },
+  "27": {
+   "file": "027_028_A_man_dancing_in_the_middle_of_a_crowd_and_taking_off_his_hat_MET_DP869235-1.jpg",
+   "box": [
+    162,
+    176,
+    768,
+    783
+   ]
+  },
+  "52": {
+   "file": "052_053_A_pair_of_young_men_dancing_for_a_crowd_of_older_people_MET_DP869233-1.jpg",
+   "box": [
+    132,
+    134,
+    818,
+    694
+   ]
+  },
+  "39": {
+   "file": "039_040_A_man_playing_a_guitar_serenading_a_woman_MET_DP867986.jpg",
+   "box": [
+    15,
+    14,
+    944,
+    327
+   ]
+  },
+  "33": {
+   "file": "033_034_A_man_in_uniform_and_a_woman_in_a_shawl_and_skirt_raising_their_glasses_to_one_a.jpg",
+   "box": [
+    53,
+    34,
+    525,
+    624
+   ]
+  },
+  "25": {
+   "file": "025_026_A_man_and_woman_speaking_on_the_street_MET_DP869487.jpg",
+   "box": [
+    95,
+    111,
+    872,
+    1113
+   ]
+  },
+  "83": {
+   "file": "083_084_A_woman_kicking_a_man_while_he_walks_away_from_her_MET_DP869229-1.jpg",
+   "box": [
+    179,
+    187,
+    777,
+    769
+   ]
+  },
+  "89": {
+   "file": "089_090_A_woman_wagging_her_finger_at_a_man_with_his_hands_raised_MET_DP869226-1.jpg",
+   "box": [
+    210,
+    181,
+    770,
+    769
+   ]
+  },
+  "79": {
+   "file": "079_080_A_woman_holding_a_pan_and_ladle_with_other_women_and_cooking_supplies_in_the_bac.jpg",
+   "box": [
+    96,
+    85,
+    875,
+    1226
+   ]
+  },
+  "67": {
+   "file": "067_068_A_rooster_MET_DP874465.jpg",
+   "box": [
+    35,
+    27,
+    921,
+    1000
+   ]
+  },
+  "34": {
+   "file": "034_035_A_man_jumping_up_after_pricking_his_finger_on_a_cactus_MET_DP869231-1.jpg",
+   "box": [
+    189,
+    174,
+    776,
+    791
+   ]
+  },
+  "73": {
+   "file": "073_074_A_vendor_selling_toys_MET_DP869374.jpg",
+   "box": [
+    61,
+    51,
+    859,
+    1893
+   ]
+  },
+  "75": {
+   "file": "075_076_A_witch_carrying_a_child_on_her_broom_MET_DP869393.jpg",
+   "box": [
+    190,
+    190,
+    780,
+    720
+   ]
+  },
+  "76": {
+   "file": "076_077_A_woman_dancing_with_a_cat_in_a_suit_MET_DP869409.jpg",
+   "box": [
+    115,
+    83,
+    847,
+    496
+   ]
+  },
+  "84": {
+   "file": "084_085_A_woman_riding_on_the_back_of_a_tiger_MET_DP869394.jpg",
+   "box": [
+    216,
+    237,
+    711,
+    928
+   ]
+  },
+  "17": {
+   "file": "017_018_A_group_of_people_attacking_a_giant_snail_MET_DP869357.jpg",
+   "box": [
+    21,
+    18,
+    936,
+    682
+   ]
+  },
+  "38": {
+   "file": "038_039_A_man_on_horseback_stabbing_a_monster_with_a_lance__illustration_from__The_King_.jpg",
+   "box": [
+    151,
+    127,
+    822,
+    803
+   ]
+  },
+  "69": {
+   "file": "069_070_A_snake_with_a_woman_s_head_slithering_towards_a_scared_man__an_illustration_fro.jpg",
+   "box": [
+    121,
+    105,
+    860,
+    628
+   ]
+  },
+  "123": {
+   "file": "123_124_Demons_dancing_with_women_and_bats_flying_through_the_sky_MET_DP869399.jpg",
+   "box": [
+    181,
+    206,
+    768,
+    704
+   ]
+  },
+  "124": {
+   "file": "124_125_Demons_running_away_from_a_woman_on_a_deer_riding_through_a_field_of_crosses_MET.jpg",
+   "box": [
+    175,
+    176,
+    809,
+    789
+   ]
+  },
+  "107": {
+   "file": "107_108_Bacchus_astride_a_wine_barrel_MET_DP869253-1.jpg",
+   "box": [
+    18,
+    16,
+    940,
+    1400
+   ]
+  },
+  "114": {
+   "file": "114_115_Broadsheet_with_extravagant_verses_relating_to_a_parade_of_animals_dressed_in_co.jpg",
+   "box": [
+    4,
+    4,
+    956,
+    659
+   ]
+  },
+  "24": {
+   "file": "024_025_A_madman_having_visions_of_monsters_MET_DP869408.jpg",
+   "box": [
+    117,
+    96,
+    846,
+    518
+   ]
+  },
+  "96": {
+   "file": "096_097_An_old_man_having_a_shower_accompanied_by_two_other_figures_MET_DP867988.jpg",
+   "box": [
+    59,
+    37,
+    737,
+    867
+   ]
+  },
+  "92": {
+   "file": "092_093_Altar_de_la_Virgen_de_Guadalupe_LCCN99615934.jpg",
+   "box": [
+    5,
+    5,
+    955,
+    810
+   ]
+  },
+  "54": {
+   "file": "054_055_A_priest_conducting_mass_from_a_balcony__an_image_of_the_Virgin_of_Guadalupe_set.jpg",
+   "box": [
+    15,
+    18,
+    947,
+    1419
+   ]
+  },
+  "55": {
+   "file": "055_056_A_priest_conducting_mass_from_a_pulpit_for_women_dressed_in_black_MET_DP869252-1.jpg",
+   "box": [
+    103,
+    109,
+    838,
+    724
+   ]
+  },
+  "95": {
+   "file": "095_096_An_indulgence_with_an_image_of_Our_Lord_of_Chalma_MET_DP867946.jpg",
+   "box": [
+    66,
+    66,
+    894,
+    1202
+   ]
+  },
+  "109": {
+   "file": "109_110_Broadsheet_relating_to_a_miracle_that_occured_when_a_distinguished_man_regained_.jpg",
+   "box": [
+    8,
+    8,
+    952,
+    1338
+   ]
+  },
+  "111": {
+   "file": "111_112_Broadsheet_relating_to_Saint_Anthony_of_Padua_who_is_shown_holding_the_Christ_ch.jpg",
+   "box": [
+    17,
+    8,
+    945,
+    988
+   ]
+  },
+  "122": {
+   "file": "122_123_Cover_for__Las_Nueve_Jornadas_de_los_Santos_Peregrinos___Holy_Family_in_the_mang.jpg",
+   "box": [
+    14,
+    4,
+    856,
+    684
+   ]
+  },
+  "10": {
+   "file": "010_011_A_group_of_holy_men_holding_candles_around_a_bier_with_a_prelate_MET_DP869596.jpg",
+   "box": [
+    33,
+    39,
+    928,
+    1396
+   ]
+  },
+  "11": {
+   "file": "011_012_A_group_of_men_carrying_a_coffin_with_a_cross_MET_DP869428.jpg",
+   "box": [
+    270,
+    77,
+    575,
+    1143
+   ]
+  },
+  "41": {
+   "file": "041_042_A_man_standing_in_front_of_three_monuments_MET_DP869251-1.jpg",
+   "box": [
+    116,
+    94,
+    827,
+    646
+   ]
+  },
+  "6": {
+   "file": "006_007_A_female_soldier_standing_MET_DP869603.jpg",
+   "box": [
+    55,
+    74,
+    842,
+    1783
+   ]
+  },
+  "127": {
+   "file": "127_128_Emiliano_Zapata_MET_DP869412.jpg",
+   "box": [
+    96,
+    148,
+    811,
+    1314
+   ]
+  },
+  "20": {
+   "file": "020_021_A_group_of_Zapata_followers_on_horseback_from_a_broadside_entitled__Most_wonderf.jpg",
+   "box": [
+    22,
+    22,
+    951,
+    616
+   ]
+  },
+  "93": {
+   "file": "093_094_Amador_Salazar_MET_DP869376.jpg",
+   "box": [
+    163,
+    138,
+    777,
+    1607
+   ]
+  },
+  "64": {
+   "file": "064_065_A_revolutionary_soldier_on_horseback_with_a_rifle__Heraclio_Bernal__MET_DP869390.jpg",
+   "box": [
+    97,
+    73,
+    862,
+    609
+   ]
+  },
+  "15": {
+   "file": "015_016_A_group_of_men_with_weapons_issuing_a_cry_for_independence_MET_DP869604.jpg",
+   "box": [
+    25,
+    34,
+    923,
+    1345
+   ]
+  },
+  "65": {
+   "file": "065_066_A_rich_man_giving_a_beggar_money_MET_DP869232-1.jpg",
+   "box": [
+    188,
+    162,
+    778,
+    660
+   ]
+  },
+  "66": {
+   "file": "066_067_A_rich_man_with_bags_of_money_at_his_feet_sending_people_away_MET_DP869407.jpg",
+   "box": [
+    100,
+    68,
+    874,
+    482
+   ]
+  },
+  "48": {
+   "file": "048_049_A_man_with_his_toungue_out_jumping_in_the_air_while_cards_fall_out_of_his_pocket.jpg",
+   "box": [
+    232,
+    172,
+    751,
+    1012
+   ]
+  },
+  "37": {
+   "file": "037_038_A_man_on_a_bicyle_running_over_people__from_a_broadside_entitled__La_Bicicleta__.jpg",
+   "box": [
+    14,
+    26,
+    928,
+    605
+   ]
+  },
+  "120": {
+   "file": "120_121_Chaos_during_an_earthquake_MET_DP869383.jpg",
+   "box": [
+    19,
+    12,
+    943,
+    696
+   ]
+  },
+  "121": {
+   "file": "121_122_Collision_between_a_trolley_and_a_hearse_MET_DP869602.jpg",
+   "box": [
+    41,
+    22,
+    922,
+    592
+   ]
+  }
+ }
+}

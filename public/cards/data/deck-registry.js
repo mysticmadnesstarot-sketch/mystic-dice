@@ -809,6 +809,18 @@ export const DECK_CATALOG = [
     edgeColor: '#5b2b22',
   },
   {
+    id: 'posada-street',
+    label: "Posada's Street Oracle",
+    shortLabel: 'Posada',
+    subtitle: 'Penny broadsides of Mexico City · 46 cards',
+    fullName: "Posada's Street Oracle",
+    manifestUrl: `${DECKS_ROOT}posada-street/manifest.json`,
+    baseUrl: `${DECKS_ROOT}posada-street/`,
+    thumbUrl: `${DECKS_ROOT}posada-street/back-v1.webp`,
+    aspect: 600 / 800,
+    edgeColor: '#8a3b24',
+  },
+  {
     id: 'infernal-dictionary',
     label: 'The Infernal Dictionary',
     shortLabel: 'Infernal',

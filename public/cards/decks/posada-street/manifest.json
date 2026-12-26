@@ -1,0 +1,1164 @@
+{
+ "schemaVersion": 1,
+ "id": "posada-street",
+ "name": "Posada's Street Oracle",
+ "creator": "José Guadalupe Posada",
+ "description": "Dancers, devils, saints and riders from the penny broadsides of Mexico City.",
+ "edgeColor": "#8a3b24",
+ "credit": "José Guadalupe Posada (1852-1913). Scans largely from The Metropolitan Museum of Art, Open Access, and the Library of Congress. Public domain.",
+ "about": {
+  "byline": "Mexico City broadsides · about 1880 to 1913",
+  "history": [
+   "José Guadalupe Posada was born in Aguascalientes in 1852 and spent his working prime in Mexico City cutting pictures for the publisher Antonio Vanegas Arroyo.",
+   "Their cheap single sheets carried songs, miracles, crimes, politics and marvels to people in the street, including many who did not read.",
+   "Posada died poor in 1913. Artists of the next generation, Diego Rivera among them, championed him. The readings here are ours."
+  ]
+ },
+ "subtitle": "José Guadalupe Posada · 46 cards",
+ "cardCount": 46,
+ "dimensionsMm": {
+  "width": 70,
+  "height": 93,
+  "thickness": 0.5
+ },
+ "artworkLicense": "Public domain historical artwork.",
+ "back": {
+  "image": "back-v1.webp",
+  "rights": "Original MMTC design, not an archival back"
+ },
+ "cards": [
+  {
+   "id": "ps-01",
+   "name": "The Ball",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 1,
+   "shortLabel": "1",
+   "image": "cards/ps-01.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Posada's Mexico City dances to small bands at home and in the patio, and his broadsides sold the songs people danced to.",
+    "keywordsUp": [
+     "celebration",
+     "company"
+    ],
+    "keywordsRev": [
+     "excess",
+     "noise"
+    ],
+    "upright": "Say yes to the party. Joy needs company.",
+    "reversed": "The music is covering something that wants saying."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-02",
+   "name": "The Hat Comes Off",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 2,
+   "shortLabel": "2",
+   "image": "cards/ps-02.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A man dances in the middle of a ring and doffs his hat, the old courtesy to the crowd that watches.",
+    "keywordsUp": [
+     "showing off",
+     "delight"
+    ],
+    "keywordsRev": [
+     "performing",
+     "vanity"
+    ],
+    "upright": "Take your turn in the middle.",
+    "reversed": "You are dancing for applause rather than joy."
+   }
+  },
+  {
+   "id": "ps-03",
+   "name": "The Young Dancers",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 3,
+   "shortLabel": "3",
+   "image": "cards/ps-03.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Two young men dance while their elders look on, the usual arrangement at a neighbourhood fiesta.",
+    "keywordsUp": [
+     "youth",
+     "fresh energy"
+    ],
+    "keywordsRev": [
+     "judgement",
+     "being watched"
+    ],
+    "upright": "Bring new steps. Someone is glad to see them.",
+    "reversed": "Old eyes are weighing you. Keep your own rhythm."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-04",
+   "name": "The Serenade",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 4,
+   "shortLabel": "4",
+   "image": "cards/ps-04.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A serenade, or gallo, brings the guitar to a sweetheart's door, often late at night.",
+    "keywordsUp": [
+     "courtship",
+     "offering"
+    ],
+    "keywordsRev": [
+     "wooing for show"
+    ],
+    "upright": "Say it with something you made.",
+    "reversed": "Pretty words with little behind them."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-05",
+   "name": "The Toast",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 5,
+   "shortLabel": "5",
+   "image": "cards/ps-05.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A soldier and a woman in a rebozo raise their glasses. The rebozo served as shawl, sling and carrier.",
+    "keywordsUp": [
+     "goodwill",
+     "a bond"
+    ],
+    "keywordsRev": [
+     "empty promises"
+    ],
+    "upright": "Mark the moment with someone.",
+    "reversed": "A promise made over a drink needs a sober second look."
+   }
+  },
+  {
+   "id": "ps-06",
+   "name": "After the Ball",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 6,
+   "shortLabel": "6",
+   "image": "cards/ps-06.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "The lettering announces Después del Baile, after the ball, a parody of the popular waltz. Song sheets like this sold on street corners.",
+    "keywordsUp": [
+     "aftermath",
+     "the next chapter"
+    ],
+    "keywordsRev": [
+     "regret",
+     "replaying it"
+    ],
+    "upright": "Once the music stops, see what is really there.",
+    "reversed": "You keep replaying a night that is over."
+   }
+  },
+  {
+   "id": "ps-07",
+   "name": "The Parting Kick",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 7,
+   "shortLabel": "7",
+   "image": "cards/ps-07.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A woman sends a man on his way with her boot.",
+    "keywordsUp": [
+     "a clean break",
+     "self respect"
+    ],
+    "keywordsRev": [
+     "temper"
+    ],
+    "upright": "You may close this door firmly.",
+    "reversed": "Anger is steering. Leave without the kick."
+   }
+  },
+  {
+   "id": "ps-08",
+   "name": "The Scolding",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 8,
+   "shortLabel": "8",
+   "image": "cards/ps-08.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A wagging finger and two raised hands: Posada drew many such quarrels for the penny sheets.",
+    "keywordsUp": [
+     "honest complaint",
+     "boundaries"
+    ],
+    "keywordsRev": [
+     "nagging",
+     "blame"
+    ],
+    "upright": "Name the problem plainly.",
+    "reversed": "Listen before you lecture."
+   }
+  },
+  {
+   "id": "ps-09",
+   "name": "The Cooks",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 9,
+   "shortLabel": "9",
+   "image": "cards/ps-09.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "The title reads Los Cocineros, the cooks. Small booklets of recipes and songs came from the same presses as the broadsides.",
+    "keywordsUp": [
+     "craft",
+     "feeding others"
+    ],
+    "keywordsRev": [
+     "too many hands"
+    ],
+    "upright": "Make something that feeds people.",
+    "reversed": "Settle who holds the spoon."
+   }
+  },
+  {
+   "id": "ps-10",
+   "name": "The Rooster",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 10,
+   "shortLabel": "10",
+   "image": "cards/ps-10.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "The rooster is a Christmas figure in Mexico: midnight Mass on the 24th is called the Misa de Gallo.",
+    "keywordsUp": [
+     "boldness",
+     "waking up"
+    ],
+    "keywordsRev": [
+     "boasting"
+    ],
+    "upright": "Speak first. It is time to wake.",
+    "reversed": "Much crowing, little else."
+   }
+  },
+  {
+   "id": "ps-11",
+   "name": "The Cactus Prick",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 11,
+   "shortLabel": "11",
+   "image": "cards/ps-11.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A man leaps after pricking a finger. The nopal that stings is also food and stands on the national flag.",
+    "keywordsUp": [
+     "a sharp lesson",
+     "surprise"
+    ],
+    "keywordsRev": [
+     "carelessness"
+    ],
+    "upright": "A small sting teaches you where not to reach.",
+    "reversed": "You keep grabbing the same thorn."
+   }
+  },
+  {
+   "id": "ps-12",
+   "name": "The Toy Seller",
+   "arcana": "oracle",
+   "suit": "s01",
+   "suitName": "The Dance",
+   "rank": 12,
+   "shortLabel": "12",
+   "image": "cards/ps-12.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Street sellers carried a whole shop of toys up a single pole, a sight still seen at Mexican fairs.",
+    "keywordsUp": [
+     "wonder",
+     "small joys"
+    ],
+    "keywordsRev": [
+     "distraction",
+     "temptation"
+    ],
+    "upright": "Let yourself want something small and silly.",
+    "reversed": "Bright things are pulling at your purse."
+   }
+  },
+  {
+   "id": "ps-13",
+   "name": "The Witch on Her Broom",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 1,
+   "shortLabel": "13",
+   "image": "cards/ps-13.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A witch flies over the rooftops with a child on her broom. Such tales sold well on the street sheets.",
+    "keywordsUp": [
+     "night work",
+     "hidden power"
+    ],
+    "keywordsRev": [
+     "fear of the strange"
+    ],
+    "upright": "Trust the craft you practise after dark.",
+    "reversed": "A frightening story may be only a story."
+   }
+  },
+  {
+   "id": "ps-14",
+   "name": "The Cat in a Suit",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 2,
+   "shortLabel": "14",
+   "image": "cards/ps-14.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A woman dances with a cat dressed as a gentleman.",
+    "keywordsUp": [
+     "play",
+     "an odd partner"
+    ],
+    "keywordsRev": [
+     "flattery"
+    ],
+    "upright": "Accept the unlikely invitation.",
+    "reversed": "Fine clothes, same claws."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-15",
+   "name": "Riding the Tiger",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 3,
+   "shortLabel": "15",
+   "image": "cards/ps-15.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A woman rides calmly on a great spotted cat. The jaguar, called tigre in Mexico, is an old sign of power.",
+    "keywordsUp": [
+     "mastery",
+     "nerve"
+    ],
+    "keywordsRev": [
+     "losing control"
+    ],
+    "upright": "Ride the strong thing rather than fight it.",
+    "reversed": "Getting off may be harder than getting on."
+   }
+  },
+  {
+   "id": "ps-16",
+   "name": "The Giant Snail",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 4,
+   "shortLabel": "16",
+   "image": "cards/ps-16.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A crowd attacks an enormous snail at the edge of the city, one of the marvels the broadsides reported.",
+    "keywordsUp": [
+     "a slow giant",
+     "shared effort"
+    ],
+    "keywordsRev": [
+     "dread",
+     "overreaction"
+    ],
+    "upright": "Face the big slow problem together.",
+    "reversed": "The panic is larger than the snail."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-17",
+   "name": "The Lancer and the Monster",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 5,
+   "shortLabel": "17",
+   "image": "cards/ps-17.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A rider drives his lance into a many headed beast, from the tale of a king and his three sons.",
+    "keywordsUp": [
+     "courage",
+     "rescue"
+    ],
+    "keywordsRev": [
+     "reckless heroics"
+    ],
+    "upright": "Meet it head on. You are equipped.",
+    "reversed": "Not every beast needs your lance."
+   }
+  },
+  {
+   "id": "ps-18",
+   "name": "The Serpent Woman",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 6,
+   "shortLabel": "18",
+   "image": "cards/ps-18.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A serpent with a woman's head slides toward a frightened man, from the same cycle of wonder tales.",
+    "keywordsUp": [
+     "temptation",
+     "disguise"
+    ],
+    "keywordsRev": [
+     "deceit uncovered"
+    ],
+    "upright": "Look past the face before you follow.",
+    "reversed": "The disguise is slipping. Believe what you see."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-19",
+   "name": "Dance of the Devils",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 7,
+   "shortLabel": "19",
+   "image": "cards/ps-19.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Devils whirl with women while bats fill the sky. Preachers and printers alike warned against riotous nights.",
+    "keywordsUp": [
+     "wild night",
+     "release"
+    ],
+    "keywordsRev": [
+     "losing yourself"
+    ],
+    "upright": "Let off steam, with your eyes open.",
+    "reversed": "The fun has started to take more than it gives."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-20",
+   "name": "The Deer Rider",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 8,
+   "shortLabel": "20",
+   "image": "cards/ps-20.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Devils scatter before a woman riding a deer through a field of crosses.",
+    "keywordsUp": [
+     "protection",
+     "faith"
+    ],
+    "keywordsRev": [
+     "flight"
+    ],
+    "upright": "What you hold sacred clears the path.",
+    "reversed": "Running will not do it. Stand your ground."
+   }
+  },
+  {
+   "id": "ps-21",
+   "name": "Bacchus on the Barrel",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 9,
+   "shortLabel": "21",
+   "image": "cards/ps-21.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "The Roman god of wine sits astride a cask. In Mexico pulque, from the maguey, had a sacred history of its own.",
+    "keywordsUp": [
+     "pleasure",
+     "plenty"
+    ],
+    "keywordsRev": [
+     "overindulgence"
+    ],
+    "upright": "Enjoy what has ripened.",
+    "reversed": "The barrel is riding you."
+   }
+  },
+  {
+   "id": "ps-22",
+   "name": "The Animal Parade",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 10,
+   "shortLabel": "22",
+   "image": "cards/ps-22.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Animals march in people's clothes, a favourite way for popular prints to poke at society.",
+    "keywordsUp": [
+     "masks",
+     "carnival"
+    ],
+    "keywordsRev": [
+     "confusion",
+     "mockery"
+    ],
+    "upright": "Laugh at the show, your own part too.",
+    "reversed": "Someone's costume is fooling you."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-23",
+   "name": "Visions",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 11,
+   "shortLabel": "23",
+   "image": "cards/ps-23.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A man is beset by monsters only he can see.",
+    "keywordsUp": [
+     "imagination",
+     "inner noise"
+    ],
+    "keywordsRev": [
+     "anxiety"
+    ],
+    "upright": "Put the visions on paper where you can look at them.",
+    "reversed": "The mind is crowding you. Reach for someone."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-24",
+   "name": "The Shower",
+   "arcana": "oracle",
+   "suit": "s02",
+   "suitName": "Devils and Wonders",
+   "rank": 12,
+   "shortLabel": "24",
+   "image": "cards/ps-24.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "An old man gets a shower with help from two companions, a slice of comic street life.",
+    "keywordsUp": [
+     "cleansing",
+     "humor"
+    ],
+    "keywordsRev": [
+     "exposure"
+    ],
+    "upright": "Rinse off the old mood.",
+    "reversed": "You have been caught without your dignity. It passes."
+   }
+  },
+  {
+   "id": "ps-25",
+   "name": "The Altar of Guadalupe",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 1,
+   "shortLabel": "25",
+   "image": "cards/ps-25.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Candles and potted plants frame the Virgin of Guadalupe, whose feast on 12 December draws millions.",
+    "keywordsUp": [
+     "devotion",
+     "home"
+    ],
+    "keywordsRev": [
+     "neglected promise"
+    ],
+    "upright": "Tend your altar, whatever it holds.",
+    "reversed": "A promise is waiting to be kept."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-26",
+   "name": "The Sermon Under the Maguey",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 2,
+   "shortLabel": "26",
+   "image": "cards/ps-26.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A priest preaches before the Virgin set within a great maguey, the plant that gives fibre and pulque.",
+    "keywordsUp": [
+     "gathering",
+     "message"
+    ],
+    "keywordsRev": [
+     "following the crowd"
+    ],
+    "upright": "Hear the message with your neighbours.",
+    "reversed": "Ask whether you agree or only kneel along."
+   }
+  },
+  {
+   "id": "ps-27",
+   "name": "The Pulpit",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 3,
+   "shortLabel": "27",
+   "image": "cards/ps-27.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Women in black shawls listen from the nave as the priest speaks from a raised pulpit.",
+    "keywordsUp": [
+     "counsel",
+     "reflection"
+    ],
+    "keywordsRev": [
+     "judgement from above"
+    ],
+    "upright": "Wise counsel is on offer.",
+    "reversed": "Someone's lecture is not your conscience."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-28",
+   "name": "The Lord of Chalma",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 4,
+   "shortLabel": "28",
+   "image": "cards/ps-28.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Pilgrims still walk to Chalma, and a saying holds that some wonders need the dancing there too.",
+    "keywordsUp": [
+     "pilgrimage",
+     "vow"
+    ],
+    "keywordsRev": [
+     "going through motions"
+    ],
+    "upright": "Make the journey with your whole self.",
+    "reversed": "The steps without the heart."
+   }
+  },
+  {
+   "id": "ps-29",
+   "name": "The Miracle",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 5,
+   "shortLabel": "29",
+   "image": "cards/ps-29.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A broadside tells of a distinguished man restored. Thanks for such favours are still left at shrines as ex votos.",
+    "keywordsUp": [
+     "recovery",
+     "thanks"
+    ],
+    "keywordsRev": [
+     "false hope"
+    ],
+    "upright": "Give thanks, out loud.",
+    "reversed": "Hope, and also see the doctor."
+   }
+  },
+  {
+   "id": "ps-30",
+   "name": "Saint Anthony",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 6,
+   "shortLabel": "30",
+   "image": "cards/ps-30.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Anthony of Padua holds the Christ child. People ask him to find lost items, and sweethearts.",
+    "keywordsUp": [
+     "finding",
+     "tenderness"
+    ],
+    "keywordsRev": [
+     "lost things"
+    ],
+    "upright": "What is missing can turn up.",
+    "reversed": "Stop searching in a fury."
+   }
+  },
+  {
+   "id": "ps-31",
+   "name": "The Manger",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 7,
+   "shortLabel": "31",
+   "image": "cards/ps-31.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "The cover of a posada booklet. The nine nights before Christmas reenact the search for lodging.",
+    "keywordsUp": [
+     "new beginning",
+     "shelter"
+    ],
+    "keywordsRev": [
+     "no room"
+    ],
+    "upright": "Make room for the new thing.",
+    "reversed": "A door is shut. Knock at the next."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-32",
+   "name": "The Vigil",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 8,
+   "shortLabel": "32",
+   "image": "cards/ps-32.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Clergy keep watch with tall candles beside a bier.",
+    "keywordsUp": [
+     "mourning",
+     "respect"
+    ],
+    "keywordsRev": [
+     "unfinished grief"
+    ],
+    "upright": "Sit with what has ended.",
+    "reversed": "Grief put off is still waiting."
+   }
+  },
+  {
+   "id": "ps-33",
+   "name": "The Bearers",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 9,
+   "shortLabel": "33",
+   "image": "cards/ps-33.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Men shoulder a coffin together, each taking part of the weight.",
+    "keywordsUp": [
+     "shared burden",
+     "farewell"
+    ],
+    "keywordsRev": [
+     "carrying alone"
+    ],
+    "upright": "Let others carry a corner.",
+    "reversed": "You are trying to lift it by yourself."
+   }
+  },
+  {
+   "id": "ps-34",
+   "name": "Three Monuments",
+   "arcana": "oracle",
+   "suit": "s03",
+   "suitName": "Candles and Saints",
+   "rank": 10,
+   "shortLabel": "34",
+   "image": "cards/ps-34.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A lone figure stands before three monuments.",
+    "keywordsUp": [
+     "memory",
+     "legacy"
+    ],
+    "keywordsRev": [
+     "living in the past"
+    ],
+    "upright": "Remember who built what you stand on.",
+    "reversed": "The past has your full attention."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-35",
+   "name": "The Soldadera",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 1,
+   "shortLabel": "35",
+   "image": "cards/ps-35.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Women who joined the Revolution cooked, nursed, smuggled and fought. They are remembered as soldaderas.",
+    "keywordsUp": [
+     "strength",
+     "readiness"
+    ],
+    "keywordsRev": [
+     "weariness"
+    ],
+    "upright": "Stand your ground. You are able.",
+    "reversed": "Set the rifle down for a moment."
+   }
+  },
+  {
+   "id": "ps-36",
+   "name": "Zapata",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 2,
+   "shortLabel": "36",
+   "image": "cards/ps-36.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Emiliano Zapata led farmers of Morelos demanding the return of village land, summed up in the Plan of Ayala.",
+    "keywordsUp": [
+     "principle",
+     "land"
+    ],
+    "keywordsRev": [
+     "rigidity"
+    ],
+    "upright": "Hold to what is rightfully yours.",
+    "reversed": "A good cause held too stiffly."
+   }
+  },
+  {
+   "id": "ps-37",
+   "name": "The Company",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 3,
+   "shortLabel": "37",
+   "image": "cards/ps-37.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Followers of Zapata ride together. Villagers often fought in their own local bands, going home at planting time.",
+    "keywordsUp": [
+     "allies",
+     "travelling together"
+    ],
+    "keywordsRev": [
+     "drifting along"
+    ],
+    "upright": "You do not have to ride alone.",
+    "reversed": "Check where the group is actually heading."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-38",
+   "name": "The General",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 4,
+   "shortLabel": "38",
+   "image": "cards/ps-38.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Amador Salazar was one of Zapata's generals, shown here in the short jacket and wide hat of a charro.",
+    "keywordsUp": [
+     "duty",
+     "bearing"
+    ],
+    "keywordsRev": [
+     "pride"
+    ],
+    "upright": "Carry the role with care.",
+    "reversed": "The costume is doing too much of the work."
+   }
+  },
+  {
+   "id": "ps-39",
+   "name": "Heraclio Bernal",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 5,
+   "shortLabel": "39",
+   "image": "cards/ps-39.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Bernal, a bandit from Sinaloa killed in 1888, lived on in corridos as a friend of the poor.",
+    "keywordsUp": [
+     "outlaw spirit",
+     "daring"
+    ],
+    "keywordsRev": [
+     "on the run"
+    ],
+    "upright": "Break a rule that deserves breaking.",
+    "reversed": "A bold name brings pursuers."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-40",
+   "name": "The Cry",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 6,
+   "shortLabel": "40",
+   "image": "cards/ps-40.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "The call for independence recalls the Grito of 1810, shouted anew every 15 September.",
+    "keywordsUp": [
+     "independence",
+     "rallying"
+    ],
+    "keywordsRev": [
+     "empty slogans"
+    ],
+    "upright": "Say what you want free.",
+    "reversed": "Loud voices, unclear aim."
+   }
+  },
+  {
+   "id": "ps-41",
+   "name": "The Coin",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 7,
+   "shortLabel": "41",
+   "image": "cards/ps-41.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A rich man hands money to a beggar.",
+    "keywordsUp": [
+     "generosity",
+     "fair share"
+    ],
+    "keywordsRev": [
+     "condescension"
+    ],
+    "upright": "Give where you can, without a speech.",
+    "reversed": "Charity that keeps someone small."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-42",
+   "name": "The Money Bags",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 8,
+   "shortLabel": "42",
+   "image": "cards/ps-42.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A rich man with sacks at his feet waves people away.",
+    "keywordsUp": [
+     "wealth",
+     "guarding"
+    ],
+    "keywordsRev": [
+     "greed"
+    ],
+    "upright": "Protect what you have earned.",
+    "reversed": "The pile has become a wall."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-43",
+   "name": "The Falling Cards",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 9,
+   "shortLabel": "43",
+   "image": "cards/ps-43.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "A man leaps as cards tumble from his pockets.",
+    "keywordsUp": [
+     "chance",
+     "being found out"
+    ],
+    "keywordsRev": [
+     "cheating exposed"
+    ],
+    "upright": "Play it straight and keep your luck.",
+    "reversed": "The hidden aces are coming out."
+   }
+  },
+  {
+   "id": "ps-44",
+   "name": "The Bicycle",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 10,
+   "shortLabel": "44",
+   "image": "cards/ps-44.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "The bicycle was a novelty in Posada's day, and this broadside shows one ploughing through a crowd.",
+    "keywordsUp": [
+     "new things",
+     "speed"
+    ],
+    "keywordsRev": [
+     "collision"
+    ],
+    "upright": "Try the new way, and learn to brake.",
+    "reversed": "Your hurry is knocking others over."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-45",
+   "name": "The Earthquake",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 11,
+   "shortLabel": "45",
+   "image": "cards/ps-45.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "Mexico lies where great plates meet, and street sheets carried news of each large shock.",
+    "keywordsUp": [
+     "sudden change",
+     "what holds"
+    ],
+    "keywordsRev": [
+     "upheaval",
+     "fear"
+    ],
+    "upright": "Get to what matters. The rest can fall.",
+    "reversed": "The ground is settling. Check for damage."
+   },
+   "sideways": true
+  },
+  {
+   "id": "ps-46",
+   "name": "Trolley and Hearse",
+   "arcana": "oracle",
+   "suit": "s04",
+   "suitName": "Riders and Fortunes",
+   "rank": 12,
+   "shortLabel": "46",
+   "image": "cards/ps-46.webp",
+   "rights": "Public domain (Posada died 1913); museum scans released as open access where from The Met.",
+   "source": "https://www.metmuseum.org/art/collection/search?q=Posada",
+   "meaning": {
+    "context": "An electric trolley runs into a hearse, the new city meeting old custom.",
+    "keywordsUp": [
+     "crossed paths",
+     "interruption"
+    ],
+    "keywordsRev": [
+     "near miss"
+    ],
+    "upright": "Expect the schedule to break.",
+    "reversed": "Two things on one track. Choose one."
+   },
+   "sideways": true
+  }
+ ]
+}
