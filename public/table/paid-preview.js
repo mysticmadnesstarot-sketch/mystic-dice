@@ -28,11 +28,6 @@ const mode = (() => {
   } catch { return null; }
 })();
 
-const icon = (paths) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
-const LOCK = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
-const UNLOCK = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>';
-const CLOCK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
-
 function state(item, featured) {
   if (!mode || item.kind !== 'deck' || item.pile) return null;
   const used = { week: weekOf(), decks: { [item.id]: mode === 'empty' ? WEEKLY_FREE_DRAWS : SAMPLE_USED[item.id] || 0 } };
@@ -44,13 +39,11 @@ export function markTile(tile, item, featured) {
   const access = state(item, featured);
   if (!access) return;
   const badge = document.createElement('span');
-  // Sits across the foot of the deck, clear of the New tag.
+  // A line under the name: what's left this week, or when it comes back.
   badge.className = 'drawer-lock is-' + access.state;
-  const open = access.state === 'featured';
-  // Draws to use: an open lock, joined by a count once any are used. None left: a lit lock and a clock.
-  badge.innerHTML = open ? icon(UNLOCK) : (access.left ? icon(UNLOCK) + (access.left < WEEKLY_FREE_DRAWS ? '<b>' + access.left + '</b>' : '') : icon(LOCK) + icon(CLOCK));
-  (tile.querySelector('.cubby-well') || tile).appendChild(badge);
-  tile.setAttribute('aria-label', item.label + (open ? ', open today' : access.left ? ', ' + access.left + ' free draws left' : ', locked, free draws return Monday'));
+  badge.textContent = access.state === 'featured' ? 'Open today' : access.left ? '🔒 ' + access.left + ' free' : '🔒 Monday';
+  tile.appendChild(badge);
+  tile.setAttribute('aria-label', item.label + (access.state === 'featured' ? ', open today' : access.left ? ', ' + access.left + ' free draws left' : ', locked, free draws return Monday'));
 }
 
 // Returns true when it showed the locked sheet in place of opening the deck.
