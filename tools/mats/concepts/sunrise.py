@@ -51,21 +51,6 @@ for base,col,ph in ((455,'f4fbf2',0.6),(492,'d8b98e',1.0),(560,'f6dfb4',1.5)):
 put(cover(np.abs(Y-edge(420,22,140,2.6))-5),'e9fbf3',.85)
 grain=rng.random((S,S))
 put((grain>.988)*cover(edge(600,26,125,1.5)-Y),'d7ac72',.55)
-def polygon(pts,col):
-    p=((np.asarray(pts,np.float32))@np.array([[r2,-r2],[r2,r2]],np.float32)+1024)/U
-    m=np.zeros((S,S),np.uint8); cv2.fillPoly(m,[p.astype(np.int32)],255,cv2.LINE_AA); put(m/255,col)
-def starfish(cx,cy,r,rot):
-    a=np.arange(10)*np.pi/5+rot; rr=np.where(np.arange(10)%2==0,r,r*.42); P=np.c_[cx+rr*np.cos(a),cy+rr*np.sin(a)]
-    polygon(P,'f08a7e'); stroke(np.vstack([P,P[:1]]),7,'b8545a')
-    for k in range(5):
-        for f in (.2,.42,.64): t=rot+k*2*np.pi/5; stroke([(cx+r*f*np.cos(t),cy+r*f*np.sin(t)),(cx+r*(f+.02)*np.cos(t),cy+r*(f+.02)*np.sin(t))],12,'ffe0d4')
-def shell(cx,cy,r,col):
-    t=np.linspace(np.pi*1.12,np.pi*1.88,40); rr=r*(1+.05*np.abs(np.sin(np.linspace(0,7*np.pi,40))))
-    P=np.vstack([(cx,cy),np.c_[cx+rr*np.cos(t),cy+rr*np.sin(t)],(cx,cy)])
-    polygon(P,col); stroke(P,7,'a9745c')
-    for k in np.linspace(.12,.88,6): q=np.pi*(1.12+.76*k); stroke([(cx,cy),(cx+r*.9*np.cos(q),cy+r*.9*np.sin(q))],4,'a9745c',.7)
-    polygon([(cx-r*.22,cy-4),(cx+r*.22,cy-4),(cx+r*.12,cy+r*.14),(cx-r*.12,cy+r*.14)],col)
-starfish(-290,840,108,-1.3); shell(285,900,130,'ffd9c9'); shell(110,1090,66,'fff3e0'); starfish(470,720,48,-.4)
 # quilting: a running stitch that follows the rays and the tide
 st=np.zeros((S,S),np.uint8)
 def dashes(pts,w=5,dash=22,gap=17):

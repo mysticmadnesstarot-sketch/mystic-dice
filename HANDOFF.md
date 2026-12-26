@@ -6,7 +6,7 @@
 - 12-24 09:30 (Claude), Matthew asked: candle sheet matches the meaning sheet, shop listing under it, Balance removed. Sky v0 (public/sky/): armillary peeks top-left, tap tilts up to today's planets; uses /astronomy-engine.js. Unreviewed by him; NOT for main without his ok. Next: reuse library chart explorer for birth details (needs privacy page).
 ## 2026-12-26 (Claude): on test only, waiting for Matthew's push
 
-New Beach Sunrise mat (tools/mats/concepts/sunrise.py). Praying Hands redrawn: palm to palm, tasselled prayer beads, no cross, bare forearms fading into the cloth. Quilting on Astrology, Sky and Water runs with the mat edges.
+New Beach Sunrise mat (tools/mats/concepts/sunrise.py), bare sand: Matthew did not want the shells. Praying Hands redrawn: palm to palm, tasselled prayer beads, no cross, bare forearms fading into the cloth. Quilting on Astrology, Sky and Water runs with the mat edges.
 
 ## 2026-12-26 (Claude): altar mat line-up (live, ca628a53, on Matthew's "push it all")
 

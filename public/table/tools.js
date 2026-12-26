@@ -1238,7 +1238,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Sunrise mat',
     subtitle: 'Altar mat',
     dimensionsMm: { width: 132, height: 73, depth: 12 },
-    thumbUrl: '/table/mats/sunrise-folded.webp?v=1',
+    thumbUrl: '/table/mats/sunrise-folded.webp?v=2',
     edgeColor: '#2a7f8c',
     shopId: null,
   },
