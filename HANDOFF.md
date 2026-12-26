@@ -182,3 +182,4 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 
 - 2026-12-26 (dev only; Thought-Forms IS live): shapes lifted off the plates onto a colour per suit at one visual size; painted grounds run edge to edge (`tools/decks/make_thought_faces.py`, rerun after `build_art_oracle.py`). Back unchanged.
 - 2026-12-26: Dulac's Tales faces now share one frame (the engraved Rubaiyat border): tools/decks/make_dulac_faces.py, rerun after build_art_oracle. Dev only.
+- 2026-12-26: Koson back is now weeping blossoms from card 25, no animals (tools/decks/make_koson_back.py, back-v4), replacing the crane-and-moon back-v3. Dev only.

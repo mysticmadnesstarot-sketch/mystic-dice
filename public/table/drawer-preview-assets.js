@@ -303,7 +303,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/iching/back-v1.webp": "/table/previews/iching/back-v1.956e1e42e7c23eac.webp",
   "/cards/decks/infernal-dictionary/back-v1.webp": "/table/previews/infernal-dictionary/back-v1.2df28790bb3a9a23.webp",
   "/cards/decks/jeu-de-la-main/back-v2.webp": "/table/previews/jeu-de-la-main/back-v2.41d36cb5b5bb5440.webp",
-  "/cards/decks/koson-animals/back-v3.webp": "/table/previews/koson-animals/back-v3.fa0247c79eb300e2.webp",
+  "/cards/decks/koson-animals/back-v4.webp": "/table/previews/koson-animals/back-v4.0ed9c175a6abbdb3.webp",
   "/cards/decks/kuniyoshi-heroes/back-v1.webp": "/table/previews/kuniyoshi-heroes/back-v1.982414f27143d35a.webp",
   "/cards/decks/ladies-oracle/back-v1.webp": "/table/previews/ladies-oracle/back-v1.10904dd2e91a3714.webp",
   "/cards/decks/lambspring/back-v1.webp": "/table/previews/lambspring/back-v1.9f1d48151b77578c.webp",
