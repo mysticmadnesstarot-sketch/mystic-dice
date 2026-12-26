@@ -941,18 +941,6 @@ export const DECK_CATALOG = [
     edgeColor: '#241a30',
   },
   {
-    id: 'christmas-carol',
-    label: 'A Christmas Carol',
-    shortLabel: 'Christmas Carol',
-    subtitle: 'London · 1843 and 1915 · 35 cards',
-    fullName: 'A Christmas Carol, illustrated by Arthur Rackham and John Leech',
-    manifestUrl: `${DECKS_ROOT}christmas-carol/manifest.json`,
-    baseUrl: `${DECKS_ROOT}christmas-carol/`,
-    thumbUrl: `${DECKS_ROOT}christmas-carol/back-v1.webp`,
-    aspect: 500 / 700,
-    edgeColor: '#5a2420',
-  },
-  {
     id: 'halloween-cards',
     label: 'Old Halloween Cards',
     shortLabel: 'Old Halloween',

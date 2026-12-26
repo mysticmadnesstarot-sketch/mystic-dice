@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=186';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=187';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -816,18 +816,6 @@ export const TABLE_TOOLS = [
     dimensionsMm: { width: 70, height: 92, depth: 17 },
     thumbUrl: '/cards/decks/thought-forms/back-v1.webp',
     edgeColor: '#241a30',
-    shopId: null,
-  },
-  {
-    id: 'christmas-carol',
-    kind: 'deck',
-    row: 'vintage',
-    label: 'A Christmas Carol',
-    shortLabel: 'Christmas Carol',
-    subtitle: 'Rackham and Leech',
-    dimensionsMm: { width: 72, height: 101, depth: 17 },
-    thumbUrl: '/cards/decks/christmas-carol/back-v1.webp',
-    edgeColor: '#5a2420',
     shopId: null,
   },
   {

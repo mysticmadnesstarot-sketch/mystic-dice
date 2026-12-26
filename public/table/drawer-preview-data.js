@@ -888,18 +888,6 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/thought-forms/cards/tf-28.webp"
     ]
   },
-  "christmas-carol": {
-    "label": "Christmas Carol",
-    "aspect": 0.7143,
-    "tiles": false,
-    "faces": [
-      "/cards/decks/christmas-carol/cards/cc-08.webp",
-      "/cards/decks/christmas-carol/cards/cc-04.webp",
-      "/cards/decks/christmas-carol/cards/cc-19.webp",
-      "/cards/decks/christmas-carol/cards/cc-29.webp",
-      "/cards/decks/christmas-carol/cards/cc-07.webp"
-    ]
-  },
   "halloween-cards": {
     "label": "Old Halloween",
     "aspect": 0.641,

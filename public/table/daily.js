@@ -119,7 +119,6 @@ export const BLURBS = {
   'fearsome-creatures': 'Something was heard behind the cookhouse. Draw a card and we’ll say what it was.',
   'spirit-photographs': 'Who are you carrying with you today?',
   'thought-forms': 'What color is your thinking this morning?',
-  'christmas-carol': 'It is not too late today. What would you like to do?',
   'halloween-cards': 'Something small and strange may happen today. Let it.',
   'sascha-schneider': 'What are you facing today, and what light is behind it?',
   'koson-animals': 'Koson’s animals and birds, each with the story Japan tells about it.',
