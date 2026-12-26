@@ -71,15 +71,24 @@ def field(art):
     a = cv2.inpaint(a, cv2.dilate(mark * keep, np.ones((5, 5), np.uint8)), 5, cv2.INPAINT_TELEA)
     if abs((w / h) / (W / H) - 1) > .03:  # carry the ground on rather than cut the figures
         px, py = max(0, (round(h * W / H) - w) // 2), max(0, (round(w * H / W) - h) // 2)
-        wide, sx, sy, todo_x, todo_y = a, max(6, w // 40), max(6, h // 40), px, py
-        while todo_x > 0 or todo_y > 0:  # mirror only a thin strip of ground at a time, never the figures
-            gx, gy = min(sx, todo_x), min(sy, todo_y)
-            wide = cv2.copyMakeBorder(wide, gy, gy, gx, gx, cv2.BORDER_REFLECT_101)
-            todo_x, todo_y = todo_x - gx, todo_y - gy
-        soft = cv2.GaussianBlur(wide, (0, 0), 9)
-        inside = np.zeros(wide.shape[:2], np.float32); inside[py + 6:py + h - 6 if py else h, px + 6 if px else 0:px + w - 6 if px else w] = 1
-        inside = cv2.GaussianBlur(inside, (0, 0), 5)[..., None]
-        a = (wide * inside + soft * (1 - inside)).astype(np.uint8)
+        rng = np.random.default_rng(h * w)
+        ring = np.concatenate([a[:10].reshape(-1, 3), a[-10:].reshape(-1, 3), a[:, :10].reshape(-1, 3), a[:, -10:].reshape(-1, 3)])
+        # the ground's own colour, drifting gently as it does along the plate's edge, with matching grain
+        low = cv2.copyMakeBorder(a, py, py, px, px, cv2.BORDER_REPLICATE).astype(np.float32)
+        low = cv2.GaussianBlur(low, (0, 0), 28)
+        low = low * .55 + np.median(ring, axis=0).astype(np.float32) * .45
+        flat = a[:, :max(12, w // 12)].astype(np.float32)
+        std = float(1.48 * np.median(np.abs(flat - cv2.GaussianBlur(flat, (0, 0), 6))))  # ignores any shape in the strip
+        grain = sum(cv2.GaussianBlur(rng.normal(0, 1, low.shape[:2]).astype(np.float32), (0, 0), r) * r for r in (.7, 2.5, 6))
+        ground = np.clip(low + (grain / grain.std() * std * 1.1)[..., None], 0, 255)
+        inside = np.zeros(low.shape[:2], np.float32)
+        fx, fy = (12 if px else 0), (12 if py else 0)
+        inside[py + fy:py + h - fy, px + fx:px + w - fx] = 1
+        inside = cv2.GaussianBlur(inside, (0, 0), 5)
+        whole = np.zeros((*low.shape[:2], 3), np.float32); whole[py:py + h, px:px + w] = a
+        hard = np.zeros(low.shape[:2], np.float32); hard[py:py + h, px:px + w] = 1
+        inside = (inside * hard)[..., None]
+        a = (whole * inside + ground * (1 - inside)).astype(np.uint8)
     im = Image.fromarray(a)
     k = max(W / im.width, H / im.height)
     im = im.resize((round(im.width * k), round(im.height * k)), Image.Resampling.LANCZOS)
