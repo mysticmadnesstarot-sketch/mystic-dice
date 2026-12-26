@@ -240,3 +240,5 @@ Still to do after that: wire access.js into DeckModel draws and the drawer (lock
 - 2026-12-26 (Antigravity): Fearsome Creatures back replaced with original MMTC illustrated lumberwoods/plaid design (back-v2.webp, 700x823); old back-v1 files removed, drawer preview rebuilt, build scripts & cache versions updated. On test-preview, awaiting push.
 
 - New app icon (C3, sunset wavy Moon D): public/icon-180/192/512.png, links at ?v=2. On test only, waiting for Matthew's push. Logo board: artifact e6a059ae-77bd-4522-bc50-cd1850008503. Header still shows the MMTC logo.
+
+- Branding (2026-12-26): public/logo.svg (lockup), logo-mark.svg (narrow screens), og.png (share image). Headers in index.html and dice.html use them and link home; the Shop button still goes to MMTC. On test only until Matthew says push.
