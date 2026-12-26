@@ -276,7 +276,7 @@ export const DECK_CATALOG = [
     fullName: 'Mucha’s Muses (Alphonse Mucha)',
     manifestUrl: `${DECKS_ROOT}mucha-panels/manifest.json`,
     baseUrl: `${DECKS_ROOT}mucha-panels/`,
-    thumbUrl: `${DECKS_ROOT}mucha-panels/back-v1.webp`,
+    thumbUrl: `${DECKS_ROOT}mucha-panels/back-v2.webp`,
     aspect: 500 / 900,
     edgeColor: '#6b5530',
   },

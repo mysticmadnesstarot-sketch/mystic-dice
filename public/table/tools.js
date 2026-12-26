@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=192';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=193';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -285,7 +285,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Mucha 1900',
     subtitle: 'Oracle · art nouveau',
     dimensionsMm: { width: 70, height: 126, depth: 17 },
-    thumbUrl: '/cards/decks/mucha-panels/back-v1.webp',
+    thumbUrl: '/cards/decks/mucha-panels/back-v2.webp',
     edgeColor: '#6b5530',
     shopId: null,
   },

@@ -547,6 +547,7 @@ DECKS = {
     'mucha-panels': dict(
         name='Mucha’s Muses', subtitle='Alphonse Mucha · 1894 to 1914', creator='Alphonse Mucha',
         description='An art nouveau oracle from Mucha’s posters and panels.', size=(500, 900), mm=(70, 126), edge='#6b5530', mat='paper',
+        back=dict(image='back-v2.webp', rights='Original MMTC design, not an archival back'),
         suits={'stage': 'The Stage', 'street': 'The Street', 'panel': 'The Panels'},
         rights='Public domain lithograph by Alphonse Mucha (died 1939), published before 1931; reproduction via Wikimedia Commons.',
         credit='Alphonse Mucha, posters and decorative panels, 1894 to 1914. Public domain, via Wikimedia Commons.',
