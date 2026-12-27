@@ -4,7 +4,7 @@ const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
 /** Built up from the crow toward a raven: bigger, a deeper longer bill, heavier neck with shaggy throat. */
-export const SHAPE = { scale: 0.76, head: 1.02, body: 1.14, neck: 1.2, shag: 0.011, legs: 1, tail: 1.25 };
+export const SHAPE = { scale: 0.54, head: 1.02, body: 1.14, neck: 1.2, shag: 0.006, legs: 1, tail: 1.25 };
 
 /** Sculpts the head toward a real crow's profile (model metres, y up, z forward). */
 function reshape(pos, part) {
@@ -59,16 +59,19 @@ const FRAG = `
   precision mediump float;
   uniform sampler2D uTex;
   uniform vec3 uEye, uLamp, uFactor;
-  uniform float uLit, uGloss, uSheen, uBill, uEyeball;
+  uniform float uLit, uGloss, uSheen, uBill, uEyeball, uFlat;
   varying vec3 vN, vPos, vColor;
   varying vec2 vUv;
   varying float vHigh;
   void main() {
     if (vHigh < 0.135) discard;
     vec3 N = normalize(vN), V = normalize(uEye - vPos);
+#ifdef FACETED
+    if (uFlat > 0.5) N = normalize(cross(dFdx(vPos), dFdy(vPos)));
+#endif
     if (dot(N, V) < 0.0) N = -N;
     vec3 t = texture2D(uTex, vUv).rgb;
-    vec3 base = t * t * vColor * uFactor * 0.7;               // linear light
+    vec3 base = t * t * vColor * uFactor * 0.45;               // linear light
     vec3 K = normalize(vec3(-0.35, -0.5, 0.8)), C = normalize(uLamp - vPos);
     float key = max(dot(N, K), 0.0), sky = 0.5 + 0.5 * N.z;
     float lamp = max(dot(N, C), 0.0) * uLit;
@@ -76,12 +79,7 @@ const FRAG = `
     float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0);
     float gl1 = pow(max(dot(N, normalize(K + V)), 0.0), uGloss);
     float gl2 = pow(max(dot(N, normalize(C + V)), 0.0), uGloss) * uLit;
-    col += uSheen * (gl1 * vec3(0.05, 0.065, 0.13) + gl2 * vec3(0.14, 0.08, 0.04) + rim * vec3(0.06, 0.075, 0.14));
-    // feathers turn purple to teal with the angle, and the crown and back catch warm gold
-    float turnTo = 1.0 - max(dot(N, V), 0.0);
-    col += uSheen * mix(vec3(0.006, 0.002, 0.009), vec3(0.001, 0.006, 0.01), smoothstep(0.15, 0.6, turnTo)) * (0.4 + key);
-    float crest = pow(max(dot(N, normalize(vec3(-0.45, 0.25, 0.85))), 0.0), 9.0);
-    col += base * vec3(5.0, 2.4, 0.4) * crest + uSheen * vec3(0.028, 0.013, 0.002) * crest;
+    col += uSheen * (gl1 * vec3(0.022, 0.028, 0.05) + gl2 * vec3(0.14, 0.08, 0.04) + rim * vec3(0.03, 0.05, 0.1));
     // the bill reads as horn against the feathers, and the eye keeps a catchlight
     col += uBill * (vec3(0.014, 0.013, 0.013) * (0.5 + key) + vec3(0.2, 0.18, 0.16) * pow(max(dot(N, normalize(K + V)), 0.0), 22.0));
     col *= 1.0 - 0.8 * uEyeball; // all black but for the shine
@@ -130,22 +128,36 @@ async function load() {
 export function createCrowProp(renderer) {
   const gl = renderer.gl;
   if (gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS) < 176) return Promise.reject(new Error('crow: too many bones for this device'));
+  const faceted = Boolean(gl.getExtension('OES_standard_derivatives'));
   return load().then(({ json, read, images }) => {
     const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const prog = gl.createProgram();
     gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, faceted ? '#extension GL_OES_standard_derivatives : enable\n#define FACETED\n' + FRAG : FRAG));
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('crow shader: ' + gl.getProgramInfoLog(prog));
     const at = {};
     for (const n of ['aPos', 'aNormal', 'aColor', 'aUv', 'aJoint', 'aWeight']) at[n] = gl.getAttribLocation(prog, n);
-    for (const n of ['uViewProj', 'uModel', 'uBones', 'uTex', 'uEye', 'uLamp', 'uFactor', 'uLit', 'uGloss', 'uSheen', 'uBill', 'uEyeball']) at[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['uViewProj', 'uModel', 'uBones', 'uTex', 'uEye', 'uLamp', 'uFactor', 'uLit', 'uGloss', 'uSheen', 'uBill', 'uEyeball', 'uFlat']) at[n] = gl.getUniformLocation(prog, n);
     const white = renderer._createSolid1x1Texture(255, 255, 255, 255);
     const textures = images.map((im) => renderer._createTextureFromCanvas(im));
 
     const nodes = json.nodes, byName = Object.fromEntries(nodes.map((n, i) => [n.name, i]));
     const skin = json.skins[0], inverse = read(skin.inverseBindMatrices).data;
 
+    // Vertices that share a cell move to their average, which leaves broad planes (not steps)
+    const facet = (pos) => {
+      const cells = new Map(), keys = [];
+      for (let i = 0; i < pos.length; i += 3) {
+        const size = pos[i + 2] > 0.14 && pos[i + 1] > 0.26 ? 0.011 : 0.022; // finer on the face
+        const key = `${size},${Math.round(pos[i] / size)},${Math.round(pos[i + 1] / size)},${Math.round(pos[i + 2] / size)}`;
+        const c = cells.get(key) || [0, 0, 0, 0];
+        c[0] += pos[i]; c[1] += pos[i + 1]; c[2] += pos[i + 2]; c[3] += 1;
+        cells.set(key, c);
+        keys.push(key);
+      }
+      keys.forEach((key, v) => { const c = cells.get(key); for (let k = 0; k < 3; k++) pos[v * 3 + k] = c[k] / c[3]; });
+    };
     // A raven's ragged crown, nape and throat: clumps of feathers standing off and lying back
     const ruffJoints = new Set(skin.joints.map((j, k) => (/^(Neck|Head|Chest)/.test(nodes[j].name) ? k : -1)).filter((k) => k >= 0));
     const shaggy = (pos, p) => {
@@ -172,7 +184,7 @@ export function createCrowProp(renderer) {
         if (p.attributes[key] === undefined) continue;
         const a = read(p.attributes[key]);
         if (key === 'POSITION') reshape(a.data, mat.name);
-        if (key === 'POSITION' && (mat.name === 'Plumage' || mat.name === 'Feather')) shaggy(a.data, p);
+        if (key === 'POSITION' && (mat.name === 'Plumage' || mat.name === 'Feather')) { shaggy(a.data, p); if (faceted) facet(a.data); }
         const vbo = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
         gl.bufferData(gl.ARRAY_BUFFER, a.data, gl.STATIC_DRAW);
@@ -184,7 +196,7 @@ export function createCrowProp(renderer) {
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx.data, gl.STATIC_DRAW);
       const tex = pbr.baseColorTexture ? textures[json.textures[pbr.baseColorTexture.index].source] : white;
       const rough = pbr.roughnessFactor ?? 1;
-      return { attrs, ibo, count: idx.count, type: idx.type, tex, bill: mat.name === 'Beak' ? 1 : 0, eyeball: mat.name === 'Eye_Dark' ? 1 : 0, factor: (pbr.baseColorFactor || [1, 1, 1]).slice(0, 3), gloss: 6 + (1 - rough) * 90, sheen: mat.name === 'Feather' || mat.name === 'Plumage' ? 1 : 0.6 };
+      return { attrs, ibo, count: idx.count, type: idx.type, tex, flat: mat.name === 'Plumage' || mat.name === 'Feather' || mat.name === 'Beak' ? 1 : 0, bill: mat.name === 'Beak' ? 1 : 0, eyeball: mat.name === 'Eye_Dark' ? 1 : 0, factor: (pbr.baseColorFactor || [1, 1, 1]).slice(0, 3), gloss: 6 + (1 - rough) * 90, sheen: mat.name === 'Feather' || mat.name === 'Plumage' ? 1 : 0.6 };
     });
 
     const clips = Object.fromEntries(json.animations.map((a) => [a.name, {
@@ -318,6 +330,7 @@ export function createCrowProp(renderer) {
           gl.uniform1f(at.uGloss, part.gloss);
           gl.uniform1f(at.uSheen, part.sheen);
           gl.uniform1f(at.uBill, part.bill);
+          gl.uniform1f(at.uFlat, part.flat);
           gl.uniform1f(at.uEyeball, part.eyeball);
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, part.ibo);
           gl.drawElements(gl.TRIANGLES, part.count, part.type, 0);
