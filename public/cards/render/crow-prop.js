@@ -230,7 +230,7 @@ export function createCrowProp(renderer) {
       });
     };
 
-    // He idles, and now and then cocks his head or glances at the cards
+    // A raven's rhythm: holds very still, then turns its head all at once and holds again
     const GLANCES = [[0, 0, 0], [0.1, 0.55, 0.32], [0.05, -0.5, -0.22], [0.32, 0.2, 0], [-0.12, 0.3, 0.42], [0, 0, 0]];
     let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, last = 0, arrived = 0;
     // Placed by his head: that point stays put and the rest of him trails back out of view.
@@ -267,12 +267,12 @@ export function createCrowProp(renderer) {
         const stride = Math.min(far, Math.max(1.6, far * 2.2) * dt);
         if (far > 0.001) ['x', 'y', 'z'].forEach((k, i) => { crow.at[k] += (gap[i] / far) * stride; });
         crow.walking = far > (crow.walking ? 0.05 : 0.25);
-        if (time > nextGlance) { glance = GLANCES[Math.floor(Math.random() * GLANCES.length)]; nextGlance = time + 2 + Math.random() * 4; }
-        const ease = 1 - Math.exp(-dt * 9); // birds move their heads in quick little snaps
+        if (time > nextGlance) { glance = GLANCES[Math.floor(Math.random() * GLANCES.length)]; nextGlance = time + 4 + Math.random() * 7; }
+        const ease = 1 - Math.exp(-dt * 8); // the turn itself is quick
         head = head.map((v, i) => v + ((crow.asleep ? 0 : glance[i]) - v) * ease);
         nap += ((crow.asleep ? 1 : 0) - nap) * (1 - Math.exp(-dt * 2.5));
         const clip = crow.walking && clips.Walk ? clips.Walk : clips.Idle;
-        const local = sample(clip, still ? 0 : time % clip.length);
+        const local = sample(clip, still ? 0 : (time * (crow.walking ? 1 : 0.4)) % clip.length);
         const add = (name, x, y, z) => { const i = byName[name]; local[i].rotation = qmul(local[i].rotation, turn(x, y, z)); };
         add('Neck1', 0.22, 0, 0); add('Head', 0.18, 0, 0); // leaning down to look at the table
         add('Neck1', head[0] * 0.4 + nap * 0.55, head[1] * 0.4 + nap * 0.5, 0);
