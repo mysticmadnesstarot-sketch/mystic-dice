@@ -1459,6 +1459,9 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 /* 12-24: the candles, orrery and coins stand in their own slots as themselves, with no card behind them. */
 .cubby-tool.is-prop { box-shadow: none; overflow: visible; border-radius: 0; }
 .cubby-tool.is-prop img { object-fit: contain; object-position: bottom; }
+/* Dragged out of the drawer they are just themselves too: no box or shadow plate around them. */
+.cubby-tool.is-ghost.is-prop { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.cubby-tool.is-ghost.is-prop img { filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
 .drawer-carousel-page .drawer-item.cubby .cubby-well:has(.is-prop) { background: none; }
 .drawer-carousel-page .drawer-row .drawer-item.cubby:has(.is-prop) { flex-basis: max(50px, calc(var(--cubby-mm) * var(--px-mm) * 1px + 8px)); }
 

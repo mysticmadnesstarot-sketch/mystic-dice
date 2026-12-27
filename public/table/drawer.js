@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=252';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=253';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
 import { markTile, offerDeck } from './paid-preview.js?v=74';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=239';
@@ -1036,7 +1036,7 @@ export class TableDrawerController {
           if (this.ghostEl) {
             const gw0 = item.kind === 'deck' ? 66 : 150;
             const gh0 = Math.round(gw0 * (item.dimensionsMm.height / item.dimensionsMm.width));
-            this.ghostEl.innerHTML = `<div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'} is-ghost" style="width:${gw0}px;height:${gh0}px;--deck-edge:${item.edgeColor || '#6b4524'}"></div>`;
+            this.ghostEl.innerHTML = `<div class="cubby-tool ${item.kind === 'deck' ? 'is-deck' : 'is-box'} is-ghost${item.kind === 'ritual' ? ' is-prop' : ''}" style="width:${gw0}px;height:${gh0}px;--deck-edge:${item.edgeColor || '#6b4524'}"></div>`;
             this.ghostEl.firstChild.appendChild(this._toolFace(item, gw0, gh0));
             this.ghostEl.dataset.w = gw0;
             this.ghostEl.dataset.h = gh0;

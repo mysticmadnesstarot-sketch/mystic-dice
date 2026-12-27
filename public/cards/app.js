@@ -12,19 +12,19 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=371';
+import { TableDrawerController } from '../table/drawer.js?v=372';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=252';
+import { TABLE_TOOLS } from '../table/tools.js?v=253';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=39';
-import { initShareSpread } from './share-spread.js?v=33';
+import { TableMats } from './render/table-mats.js?v=40';
+import { initShareSpread } from './share-spread.js?v=34';
 import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=252';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=253';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2384,6 +2384,13 @@ async function initTarotCards() {
     return coinsApi;
   });
   window.addEventListener('mm:tools', () => syncProps());
+  // Beside the deck, unless that would stand it off the edge of a phone screen.
+  function candleSpot() {
+    const home = sim.getDeckHome?.() || { x: 0, y: 0 };
+    const beside = renderer.projectWorldToScreen(home.x + 1.9, home.y - 0.2, 0);
+    const inward = beside.x > innerWidth - 40 && renderer.screenToTable(innerWidth * 0.76, innerHeight * 0.68, 0);
+    return inward ? { x: inward.x, y: inward.y } : { x: home.x + 1.9, y: home.y - 0.2 };
+  }
   function placeTool(id, opts) {
     // An altar mat takes the place of the one that is out. The drawer stays open, so several can be tried.
     if (getToolById(id)?.mat) {
@@ -2408,10 +2415,8 @@ async function initTarotCards() {
       }
       else if (id === 'iching-coins') tableCoins?.then((c) => c.place(0, home.y - 1.95));
       else tableCandle?.then((c) => {
-        // Beside the deck, unless that would stand it off the edge of a phone screen.
-        const beside = renderer.projectWorldToScreen(home.x + 1.9, home.y - 0.2, 0);
-        const open = beside.x > innerWidth - 40 && renderer.screenToTable(innerWidth * 0.76, innerHeight * 0.68, 0);
-        c.place(open ? open.x : home.x + 1.9, open ? open.y : home.y - 0.2, id === 'candle-clarity' ? 'Clarity' : 'Release');
+        const spot = candleSpot();
+        c.place(spot.x, spot.y, id === 'candle-clarity' ? 'Clarity' : 'Release');
       });
       return false;
     }
@@ -2589,6 +2594,13 @@ async function initTarotCards() {
       const deckSpot = defaults.find((d) => d.id === activeDeckId);
       if (deckSpot && deckOnTable && sim.setDeckHome) sim.setDeckHome(deckSpot.x, deckSpot.y, true);
     }
+    // A first visit finds an unlit candle beside the deck. Put it away and it stays away.
+    if (!saved && !qp.get('set')) tableCandle?.then((c) => {
+      if (c.state) return;
+      // On a wide screen it stands across from the deck, leaving the middle of the cloth for the cards.
+      const spot = innerWidth >= 700 ? { x: 2.9, y: sim.getDeckHome?.().y ?? 0 } : candleSpot();
+      c.place(spot.x, spot.y, 'Release', true);
+    });
     let deferDeckAway = false;
     if (ONE_TOOL) {
       const boxWasOut = (!saved || saved.live === null) && tableTools.length && !((qp.get('deck') || dailyId) && deckOnTable);
