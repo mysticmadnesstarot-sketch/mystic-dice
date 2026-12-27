@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=254';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=255';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
 import { markTile, offerDeck } from './paid-preview.js?v=74';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=239';
@@ -633,6 +633,25 @@ export class TableDrawerController {
 
   // Onboarding previews the real lid and tray, but can never place a tool.
   showDicePage() { this._showReturnPage('tarot'); }
+
+  showTodayPage() { this._goToPage(this._homeIndex()); }
+  showDecksPage() { this._goToPage(this.pages.findIndex(page => page.category === 'cards')); }
+
+  // Scroll the deck list on its own, for the guide
+  scrollDecks(to, ms, done) {
+    const page = this.pageEls[this.pageIndex];
+    const el = page?.querySelector('.drawer-page-body') || page;
+    if (!el) { done?.(); return; }
+    const from = el.scrollTop, goal = to === 'end' ? Math.max(0, el.scrollHeight - el.clientHeight) : 0;
+    const began = performance.now();
+    const step = (now) => {
+      if (!this.isOpen) return; // the guide was skipped
+      const t = Math.min(1, (now - began) / ms);
+      el.scrollTop = from + (goal - from) * (0.5 - Math.cos(Math.PI * t) / 2);
+      if (t < 1) requestAnimationFrame(step); else done?.();
+    };
+    requestAnimationFrame(step);
+  }
 
   showDiceDemo() {
     if (!this.isOpen) return false;

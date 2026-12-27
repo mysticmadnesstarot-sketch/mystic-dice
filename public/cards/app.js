@@ -12,19 +12,19 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=373';
+import { TableDrawerController } from '../table/drawer.js?v=374';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=254';
+import { TABLE_TOOLS } from '../table/tools.js?v=255';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=41';
-import { initShareSpread } from './share-spread.js?v=35';
+import { TableMats } from './render/table-mats.js?v=42';
+import { initShareSpread } from './share-spread.js?v=36';
 import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=254';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=255';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -307,6 +307,7 @@ async function initTarotCards() {
     guideStep = 'done';
     saveGuideDone();
     stopGuideTour();
+    document.getElementById('btn-gather')?.classList.remove('is-guide-target');
     updateOnboardingUi();
     updateHud();
   }
@@ -375,6 +376,80 @@ async function initTarotCards() {
     unlockTourControls();
     if (tourEl) tourEl.hidden = true;
   }
+  // Hands on again: gather the cards, then a look through the decks
+  function startGatherStep() {
+    stopGuideTour();
+    guideStep = 'gather';
+    updateOnboardingUi();
+    updateHud();
+  }
+  function notifyGatheredForGuide() {
+    if (guideStep !== 'gather') return;
+    clearTimeout(tourTimer);
+    tourTimer = setTimeout(startDeckTour, 1100);
+  }
+  function startDeckTour() {
+    if (guideStep !== 'gather') return;
+    guideStep = 'tour';
+    updateOnboardingUi();
+    const tip = tourEl.querySelector('.tour-tip');
+    const label = tourEl.querySelector('.tour-label');
+    const next = tourEl.querySelector('.tour-next');
+    const later = (ms, fn) => { tourTimer = setTimeout(() => { if (guideStep === 'tour') fn(); }, ms); };
+    const say = (text) => {
+      label.textContent = text;
+      tip.style.opacity = '1';
+    };
+    const ready = (action, text = 'Next') => {
+      next.textContent = text;
+      next.disabled = false;
+      next.onclick = () => {
+        next.disabled = true;
+        next.onclick = null;
+        if (guideStep === 'tour') action();
+      };
+    };
+    const farewell = () => {
+      closeTourDrawer();
+      tip.style.top = '45%';
+      tip.style.transform = 'translate(-50%, -50%)';
+      say('That’s everything. Enjoy your reading.');
+      ready(finishGuide, 'Finish');
+    };
+    tourEl.hidden = false;
+    tourEl.querySelector('.tour-ring').style.opacity = '0';
+    tourEl.querySelector('.tour-hand').style.opacity = '0';
+    tip.style.opacity = '0';
+    tip.style.left = '50%';
+    tip.style.top = '45%';
+    tip.style.transform = 'translate(-50%, -50%)';
+    next.disabled = true;
+    next.textContent = 'Next';
+    next.onclick = null;
+    lockTourControls();
+    if (!tableDrawer) { farewell(); return; }
+    tourDrawerOpen = true;
+    tourEl.classList.add('is-drawer-demo');
+    tableDrawer.open();
+    tableDrawer.showTodayPage();
+    later(900, () => {
+      tableDrawer.showDecksPage(); // the same slide as a swipe
+      later(700, () => {
+        tip.style.top = Math.min(window.innerHeight - 92, tableDrawer.drawerEl.offsetHeight + 16) + 'px';
+        tip.style.transform = 'translateX(-50%)';
+        say('All of these are decks you can read with.');
+        tableDrawer.scrollDecks('end', 3200, () => {
+          if (guideStep !== 'tour') return;
+          later(600, () => tableDrawer.scrollDecks('start', 1400, () => {
+            if (guideStep !== 'tour') return;
+            say('You can use up to 3 decks at a time.');
+            ready(farewell);
+          }));
+        });
+      });
+    });
+  }
+
   function startGuideTour(final = false) {
     guideStep = 'tour';
     stageEl.classList.remove('guide-lock');
@@ -435,12 +510,7 @@ async function initTarotCards() {
           tip.style.left = '50%';
           tip.style.top = (tops.length ? Math.min(...tops) - 14 : window.innerHeight - 120) + 'px';
           tip.style.transform = 'translate(-50%, -100%)';
-          waitForNext(() => {
-            tip.style.top = '45%';
-            tip.style.transform = 'translate(-50%, -50%)';
-            label.textContent = 'That’s everything. Enjoy your reading.';
-            waitForNext(finishGuide, 'Finish');
-          });
+          waitForNext(startGatherStep);
         } else {
           ring.style.opacity = '0';
           hand.style.opacity = '0';
@@ -969,7 +1039,8 @@ async function initTarotCards() {
       skipBtn.addEventListener('click', () => finishGuide());
       stageEl.appendChild(skipBtn);
     }
-    skipBtn.hidden = !stageEl.classList.contains('guide-lock');
+    skipBtn.hidden = !(stageEl.classList.contains('guide-lock') || guideStep === 'gather');
+    document.getElementById('btn-gather')?.classList.toggle('is-guide-target', guideStep === 'gather');
 
     if (guideStep === 'done' || guideStep === 'tour') {
       gestureCoach.hidden = true;
@@ -1016,6 +1087,11 @@ async function initTarotCards() {
     } else if (guideStep === 'setcard') {
       line1 = 'There\u2019s more on this card.';
       line2 = 'Pull the panel up to read it, then tap the table to set the card down.';
+      scene = null;
+      anchor = 'deck';
+    } else if (guideStep === 'gather') {
+      line1 = 'Now gather your cards.';
+      line2 = 'Tap Gather to bring them back to the deck.';
       scene = null;
       anchor = 'deck';
     } else if (guideStep === 'arrange-card' || guideStep === 'arrange-deck') {
@@ -1853,6 +1929,7 @@ async function initTarotCards() {
       syncResting();
       resetReadingView();
       updateHud();
+      notifyGatheredForGuide();
     },
 
     resetDeck() {
@@ -4089,6 +4166,33 @@ async function initTarotCards() {
     hasDeck: (id) => DECK_CATALOG.some((d) => d.id === id),
     findImage: async (deckId, cardId) => (await loadDeckManifest(deckId)).cards.find((c) => c.id === cardId)?.imageUrl || '',
     openers: [document.getElementById('btn-journal')],
+  });
+
+  // One clear way to start over once a reading is done. An unsaved one asks for a second tap.
+  const newReadingBtn = document.createElement('button');
+  newReadingBtn.type = 'button';
+  newReadingBtn.className = 'journal-new';
+  newReadingBtn.textContent = 'New reading';
+  const journalRow = readingLensEl.parentElement.querySelector('.journal-row');
+  if (journalRow) {
+    newReadingBtn.className = `${journalRow.firstElementChild.className} journal-new`.trim();
+    journalRow.append(newReadingBtn);
+  }
+  let newReadingArmed = 0;
+  newReadingBtn.addEventListener('click', () => {
+    const keepBtn = journalRow.firstElementChild;
+    if (!keepBtn.disabled && !newReadingArmed) {
+      newReadingBtn.textContent = 'Not saved. Tap to clear';
+      newReadingArmed = setTimeout(() => { newReadingArmed = 0; newReadingBtn.textContent = 'New reading'; }, 3500);
+      return;
+    }
+    clearTimeout(newReadingArmed);
+    newReadingArmed = 0;
+    newReadingBtn.textContent = 'New reading';
+    actions.gatherAll();
+    qIn.value = '';
+    qIn.dispatchEvent(new Event('input'));
+    closeTableReading();
   });
 
   function syncReadingSheetControls() {

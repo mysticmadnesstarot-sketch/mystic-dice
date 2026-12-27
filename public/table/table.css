@@ -1647,3 +1647,12 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .lock-sheet button:disabled { opacity: 0.5; cursor: default; }
 .lock-sheet button.is-close { border: 0; opacity: 0.7; }
 .lock-sheet p.lock-sheet-note { margin: 10px 0 0; text-align: center; opacity: 0.7; font-size: 12px; }
+
+/* The guide points at Gather */
+#btn-gather.is-guide-target { animation: guideTarget 1.3s ease-in-out infinite; }
+@keyframes guideTarget { 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.28); } }
+@media (prefers-reduced-motion: reduce) { #btn-gather.is-guide-target { animation: none; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4); } }
+
+/* "New reading" appears once a reading is finished */
+.journal-row .journal-new { display: none; }
+.lens.is-complete ~ .journal-keep .journal-new { display: inline-flex; align-items: center; justify-content: center; }

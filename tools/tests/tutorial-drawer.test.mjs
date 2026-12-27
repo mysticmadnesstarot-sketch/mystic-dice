@@ -15,7 +15,7 @@ assert(!initial('?set=tarot').deckOnTable,'dice deep link preserved');
 assert(initial('?deck=rws-1909').requestedDeckId==='rws-1909','deck link preserved');
 assert(!initial('',{state:'{"deckId":null}',mm_table_tools_v1:'{"live":null}'}).deckOnTable,'returning empty table preserved');
 assert(initial('',{state:'{"deckId":"rws-1909"}',mm_table_tools_v1:'{"live":"rws-1909"}'},'done').requestedDeckId==='rws-1909','returning deck unchanged');
-let previews=0, previewOpen=false, dicePages=0;
+let decksShown=0, scrolls=[], previews=0, previewOpen=false, dicePages=0;
 let desktopInput=false, guideStep='setcard', timerId=0, timers=new Map(), opens=0, closes=0, advances=0, finished=0;
 const setTimeout=(cb,ms)=>{const id=++timerId;timers.set(id,{cb,ms});return id};
 const clearTimeout=id=>timers.delete(id);
@@ -29,14 +29,14 @@ const document={querySelector:()=>node(),createElement:()=>overlay,activeElement
 const listeners=new Map();
 const getComputedStyle=()=>({visibility:'visible'}),window={innerWidth:390,innerHeight:844,addEventListener(type,fn){listeners.set(type,fn)},removeEventListener(type,fn){if(listeners.get(type)===fn)listeners.delete(type)}};
 const blocked=(type,target,key)=>{let stopped=false,prevented=false;listeners.get(type)?.({type,target,key,stopImmediatePropagation(){stopped=true},preventDefault(){prevented=true}});return stopped&&prevented};
-const tableDrawer={drawerEl,isOpen:false,open(){this.isOpen=true;opens++},close(){this.isOpen=false;previewOpen=false;closes++},showDicePage(){dicePages++},visibleDiceBounds(){return {left:40,top:180,width:300,height:130}},showDiceDemo(){assert(this.isOpen,"preview requires open drawer");previewOpen=true;previews++;return true},dismissDiceDemo(){previewOpen=false},advancePage(){assert(this.isOpen,"page changes while open");advances++}};
+const tableDrawer={drawerEl,isOpen:false,open(){this.isOpen=true;opens++},close(){this.isOpen=false;previewOpen=false;closes++},showDicePage(){dicePages++},showTodayPage(){},showDecksPage(){decksShown++},scrollDecks(to,ms,done){scrolls.push(to);done()},visibleDiceBounds(){return {left:40,top:180,width:300,height:130}},showDiceDemo(){assert(this.isOpen,"preview requires open drawer");previewOpen=true;previews++;return true},dismissDiceDemo(){previewOpen=false},advancePage(){assert(this.isOpen,"page changes while open");advances++}};
 const guideJumperId='jumper', model={getCard:id=>({id})};
 let currentTray=null, menuEvents=[];
 function setOpenTray(menu){currentTray=menu;menuEvents.push(menu)}
 function updateHud(){} function updateOnboardingUi(){} function finishGuide(){guideStep='done';finished++;stopGuideTour()}
 const tour = source.slice(source.indexOf('  function startArrangeGuide()'), source.indexOf('  function notifyCardTurnedFaceUpForGuide'));
 // Execute the actual closure with a fake clock and DOM, no WebGL required.
-const {startGuideTour, stopGuideTour, isHidden} = eval('(()=>{' + tour + ';return {startGuideTour, stopGuideTour, isHidden:()=>tourEl.hidden}})()');
+const {startGuideTour, stopGuideTour, notifyGatheredForGuide, isHidden} = eval('(()=>{' + tour + ';return {startGuideTour, stopGuideTour, notifyGatheredForGuide, isHidden:()=>tourEl.hidden}})()');
 
 startGuideTour();
 assert(header.inert && stageEl.inert && drawerEl.inert && skip.focused && overlay.classList.contains('is-final-locked'),'lock starts at settings callout');
@@ -67,7 +67,14 @@ for (const menu of ['spreads','actions','gather']) {
 assert(menuEvents.join(',')==='spreads,,actions,,gather,','menus shown once in order');
 assert(label.textContent==='Press and hold these buttons for more options.' && tip.style.opacity==='1' && ring.style.opacity==='0','tip follows all menus');
 assert(!next.disabled && !timers.size && finished===0,'tip waits for Next');next.onclick();
-assert(label.textContent==='That’s everything. Enjoy your reading.' && tip.style.top==='45%','centered farewell');
+assert(guideStep==='gather' && isHidden() && !header.inert,'controls free for the gather step');
+notifyGatheredForGuide(); tick();
+assert(guideStep==='tour' && tableDrawer.isOpen && header.inert && next.disabled,'deck tour opens the drawer, locked');
+assert(tick()===900 && decksShown===1,'slides over to the decks');
+assert(tick()===700 && scrolls.join()==='end','scrolls down the decks');
+assert(tick()===600 && scrolls.join()==='end,start','then back up');
+assert(label.textContent==='You can use up to 3 decks at a time.' && !next.disabled,'deck limit told');next.onclick();
+assert(!tableDrawer.isOpen && label.textContent==='That’s everything. Enjoy your reading.' && tip.style.top==='45%','centered farewell');
 assert(header.inert && blocked('click',header),'farewell remains locked until completion');
 assert(!next.disabled && next.textContent==='Finish' && !timers.size && finished===0,'farewell waits for Finish');next.onclick();
 assert(finished===1 && isHidden() && !timers.size,'guide completes');
@@ -78,7 +85,7 @@ assert(advances===1,'skip before swipe cancels pending page change');
 startGuideTour(); next.onclick(); for(let i=0;i<5;i++) tick(); finishGuide();
 assert(!tableDrawer.isOpen && !tableDrawer.drawerEl.inert && !timers.size && advances===2,'skip after swipe closes cleanly');
 startGuideTour(); next.onclick(); finishGuide();
-assert(!tableDrawer.isOpen && !timers.size && opens===3 && closes===3,'skip before drawer opens cancels pending reveal');
+assert(!tableDrawer.isOpen && !timers.size && opens===4 && closes===4,'skip before drawer opens cancels pending reveal');
 startGuideTour(); next.onclick(); for(let i=0;i<3;i++) tick();
 assert(previewOpen,'preview is open for skip test'); finishGuide();
 assert(!previewOpen && !tableDrawer.isOpen && !timers.size && !ring.classList.contains('is-box-spotlight'),'skip during preview removes it and spotlight');
