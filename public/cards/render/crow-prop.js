@@ -4,7 +4,30 @@ const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
 /** Built up from the crow toward a raven: bigger, a deeper longer bill, heavier neck with shaggy throat. */
-export const SHAPE = { scale: 0.76, head: 1.06, beakLong: 1.22, beakDeep: 1.4, body: 1.14, neck: 1.2, shag: 0.009, legs: 1, tail: 1.25 };
+export const SHAPE = { scale: 0.76, head: 1.02, body: 1.14, neck: 1.14, shag: 0.006, legs: 1, tail: 1.25 };
+
+/** Sculpts the head toward a real crow's profile (model metres, y up, z forward). */
+function reshape(pos, part) {
+  for (let i = 0; i < pos.length; i += 3) {
+    let x = pos[i], y = pos[i + 1], z = pos[i + 2];
+    if (part === 'Eye_Dark' || part === 'Eyelid') { // a little smaller and lower
+      const cx = x > 0 ? 0.0385 : -0.0385, out = x > 0 ? 0.0028 : -0.0028;
+      x = cx + out + (x - cx) * 0.96; y = 0.3022 + (y - 0.3035) * 0.9; z = 0.1715 + (z - 0.1715) * 0.9;
+    }
+    if (part === 'Beak') { // long, deep at the root, hooked at the tip
+      const t = Math.max(0, Math.min(1, (z - 0.188) / 0.043));
+      if (z > 0.188) z = 0.188 + (z - 0.188) * 1.8;
+      y = 0.2915 + (y - 0.2925) * (2.5 - 0.8 * t) - 0.015 * t ** 2.4;
+      x *= 1.7;
+    } else if (z > 0.12 && y > 0.303) y = 0.303 + (y - 0.303) * (1 - 0.34 * Math.min(1, (z - 0.12) / 0.04)); // flatter crown
+    if (part === 'Plumage') { // the forehead runs down onto the bill
+      const g = Math.exp(-((y - 0.305) ** 2 + (z - 0.197) ** 2) / (2 * 0.011 ** 2)) * Math.exp(-(x * x) / (2 * 0.022 ** 2));
+      z += 0.02 * g; y -= 0.002 * g;
+    }
+    if (z > 0.14 && y > 0.25) z = 0.14 + (z - 0.14) * 1.1; // longer head
+    pos[i] = x; pos[i + 1] = y; pos[i + 2] = z;
+  }
+}
 
 const VERT = `
   attribute vec3 aPos, aNormal, aColor;
@@ -34,7 +57,7 @@ const FRAG = `
   precision mediump float;
   uniform sampler2D uTex;
   uniform vec3 uEye, uLamp, uFactor;
-  uniform float uLit, uGloss, uSheen;
+  uniform float uLit, uGloss, uSheen, uBill, uEyeball;
   varying vec3 vN, vPos, vColor;
   varying vec2 vUv;
   varying float vHigh;
@@ -54,9 +77,12 @@ const FRAG = `
     col += uSheen * (gl1 * vec3(0.05, 0.065, 0.13) + gl2 * vec3(0.14, 0.08, 0.04) + rim * vec3(0.06, 0.075, 0.14));
     // feathers turn purple to teal with the angle, and the crown and back catch warm gold
     float turnTo = 1.0 - max(dot(N, V), 0.0);
-    col += uSheen * mix(vec3(0.009, 0.003, 0.016), vec3(0.001, 0.012, 0.02), smoothstep(0.15, 0.6, turnTo)) * (0.4 + key);
+    col += uSheen * mix(vec3(0.006, 0.002, 0.009), vec3(0.001, 0.006, 0.01), smoothstep(0.15, 0.6, turnTo)) * (0.4 + key);
     float crest = pow(max(dot(N, normalize(vec3(-0.45, 0.25, 0.85))), 0.0), 9.0);
     col += base * vec3(5.0, 2.4, 0.4) * crest + uSheen * vec3(0.028, 0.013, 0.002) * crest;
+    // the bill reads as horn against the feathers, and the eye keeps a catchlight
+    col += uBill * (vec3(0.014, 0.013, 0.013) * (0.5 + key) + vec3(0.2, 0.18, 0.16) * pow(max(dot(N, normalize(K + V)), 0.0), 22.0));
+    col += uEyeball * vec3(0.9) * pow(max(dot(N, normalize(normalize(vec3(-0.5, -0.2, 0.7)) + V)), 0.0), 60.0);
     gl_FragColor = vec4(sqrt(col), 1.0);
   }`;
 
@@ -110,7 +136,7 @@ export function createCrowProp(renderer) {
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('crow shader: ' + gl.getProgramInfoLog(prog));
     const at = {};
     for (const n of ['aPos', 'aNormal', 'aColor', 'aUv', 'aJoint', 'aWeight']) at[n] = gl.getAttribLocation(prog, n);
-    for (const n of ['uViewProj', 'uModel', 'uBones', 'uTex', 'uEye', 'uLamp', 'uFactor', 'uLit', 'uGloss', 'uSheen']) at[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['uViewProj', 'uModel', 'uBones', 'uTex', 'uEye', 'uLamp', 'uFactor', 'uLit', 'uGloss', 'uSheen', 'uBill', 'uEyeball']) at[n] = gl.getUniformLocation(prog, n);
     const white = renderer._createSolid1x1Texture(255, 255, 255, 255);
     const textures = images.map((im) => renderer._createTextureFromCanvas(im));
 
@@ -140,17 +166,7 @@ export function createCrowProp(renderer) {
       for (const [key, name] of [['POSITION', 'aPos'], ['NORMAL', 'aNormal'], ['COLOR_0', 'aColor'], ['TEXCOORD_0', 'aUv'], ['JOINTS_0', 'aJoint'], ['WEIGHTS_0', 'aWeight']]) {
         if (p.attributes[key] === undefined) continue;
         const a = read(p.attributes[key]);
-        if (key === 'POSITION' && mat.name === 'Beak') {
-          // lengthen and deepen the bill from where it meets the face
-          let back = Infinity, lo = Infinity, hi = -Infinity;
-          for (let i = 0; i < a.data.length; i += 3) { back = Math.min(back, a.data[i + 2]); lo = Math.min(lo, a.data[i + 1]); hi = Math.max(hi, a.data[i + 1]); }
-          const mid = (lo + hi) / 2;
-          for (let i = 0; i < a.data.length; i += 3) {
-            a.data[i] *= (1 + SHAPE.beakDeep) / 2;
-            a.data[i + 1] = mid + (a.data[i + 1] - mid) * SHAPE.beakDeep;
-            a.data[i + 2] = back + (a.data[i + 2] - back) * SHAPE.beakLong;
-          }
-        }
+        if (key === 'POSITION') reshape(a.data, mat.name);
         if (key === 'POSITION' && (mat.name === 'Plumage' || mat.name === 'Feather')) shaggy(a.data, p);
         const vbo = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
@@ -163,7 +179,7 @@ export function createCrowProp(renderer) {
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx.data, gl.STATIC_DRAW);
       const tex = pbr.baseColorTexture ? textures[json.textures[pbr.baseColorTexture.index].source] : white;
       const rough = pbr.roughnessFactor ?? 1;
-      return { attrs, ibo, count: idx.count, type: idx.type, tex, factor: (pbr.baseColorFactor || [1, 1, 1]).slice(0, 3), gloss: 6 + (1 - rough) * 90, sheen: mat.name === 'Feather' || mat.name === 'Plumage' ? 1 : 0.6 };
+      return { attrs, ibo, count: idx.count, type: idx.type, tex, bill: mat.name === 'Beak' ? 1 : 0, eyeball: mat.name === 'Eye_Dark' ? 1 : 0, factor: (pbr.baseColorFactor || [1, 1, 1]).slice(0, 3), gloss: 6 + (1 - rough) * 90, sheen: mat.name === 'Feather' || mat.name === 'Plumage' ? 1 : 0.6 };
     });
 
     const clips = Object.fromEntries(json.animations.map((a) => [a.name, {
@@ -296,6 +312,8 @@ export function createCrowProp(renderer) {
           gl.uniform3fv(at.uFactor, part.factor);
           gl.uniform1f(at.uGloss, part.gloss);
           gl.uniform1f(at.uSheen, part.sheen);
+          gl.uniform1f(at.uBill, part.bill);
+          gl.uniform1f(at.uEyeball, part.eyeball);
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, part.ibo);
           gl.drawElements(gl.TRIANGLES, part.count, part.type, 0);
         }
