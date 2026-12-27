@@ -4,7 +4,7 @@ const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
 /** Built up from the crow toward a raven: bigger, a deeper longer bill, heavier neck with shaggy throat. */
-export const SHAPE = { scale: 0.76, head: 1.02, body: 1.14, neck: 1.2, shag: 0.006, legs: 1, tail: 1.25 };
+export const SHAPE = { scale: 0.76, head: 1.02, body: 1.14, neck: 1.2, shag: 0.011, legs: 1, tail: 1.25 };
 
 /** Sculpts the head toward a real crow's profile (model metres, y up, z forward). */
 function reshape(pos, part) {
@@ -12,13 +12,14 @@ function reshape(pos, part) {
     let x = pos[i], y = pos[i + 1], z = pos[i + 2];
     if (part === 'Eye_Dark' || part === 'Eyelid') { // a big open eye, the lids drawn well back around it
       const cx = x > 0 ? 0.0385 : -0.0385, lid = part === 'Eyelid';
-      const out = (x > 0 ? 1 : -1) * (lid ? 0.0029 : 0.0037), grow = lid ? 1.75 : 1.45;
-      x = cx + out + (x - cx) * 1.05; y = 0.3022 + (y - 0.3035) * grow; z = 0.1715 + (z - 0.1715) * grow;
+      const out = (x > 0 ? 1 : -1) * (lid ? 0.0019 : 0.002), grow = lid ? 1.55 : 1.3;
+      x = cx + out + (x - cx) * (lid ? 0.92 : 0.68); // set into the skull, not sat on it
+      y = 0.3022 + (y - 0.3035) * grow; z = 0.1715 + (z - 0.1715) * grow;
     }
     if (part === 'Beak') { // long, deep at the root, hooked at the tip
       const t = Math.max(0, Math.min(1, (z - 0.188) / 0.043));
-      if (z > 0.188) z = 0.188 + (z - 0.188) * 1.55;
-      y = 0.2915 + (y - 0.2925) * (2.95 - 0.9 * t) - 0.007 * t ** 2.6;
+      if (z > 0.188) z = 0.188 + (z - 0.188) * 1.5;
+      y = 0.2915 + (y - 0.2925) * (2.95 - 0.9 * t) + 0.006 * t * t; // straight along the top
       x *= 2;
     } else if (part !== 'Eye_Dark' && part !== 'Eyelid' && z > 0.12 && y > 0.303) y = 0.303 + (y - 0.303) * (1 - 0.34 * Math.min(1, (z - 0.12) / 0.04)); // flatter crown
     if (part === 'Plumage') { // the forehead runs down onto the bill
@@ -83,6 +84,7 @@ const FRAG = `
     col += base * vec3(5.0, 2.4, 0.4) * crest + uSheen * vec3(0.028, 0.013, 0.002) * crest;
     // the bill reads as horn against the feathers, and the eye keeps a catchlight
     col += uBill * (vec3(0.014, 0.013, 0.013) * (0.5 + key) + vec3(0.2, 0.18, 0.16) * pow(max(dot(N, normalize(K + V)), 0.0), 22.0));
+    col *= 1.0 - 0.8 * uEyeball; // all black but for the shine
     col += uEyeball * vec3(0.9) * pow(max(dot(N, normalize(normalize(vec3(-0.5, -0.2, 0.7)) + V)), 0.0), 60.0);
     gl_FragColor = vec4(sqrt(col), 1.0);
   }`;
@@ -144,20 +146,22 @@ export function createCrowProp(renderer) {
     const nodes = json.nodes, byName = Object.fromEntries(nodes.map((n, i) => [n.name, i]));
     const skin = json.skins[0], inverse = read(skin.inverseBindMatrices).data;
 
-    // A raven's throat hackles: rough up the feathers under the neck
-    const neckJoints = new Set(skin.joints.map((j, k) => (/^Neck/.test(nodes[j].name) ? k : -1)).filter((k) => k >= 0));
+    // A raven's ragged crown, nape and throat: clumps of feathers standing off and lying back
+    const ruffJoints = new Set(skin.joints.map((j, k) => (/^(Neck|Head|Chest)/.test(nodes[j].name) ? k : -1)).filter((k) => k >= 0));
     const shaggy = (pos, p) => {
       const normal = read(p.attributes.NORMAL).data, joint = read(p.attributes.JOINTS_0).data;
       const weight = read(p.attributes.WEIGHTS_0), unit = weight.normalized ? 65535 : 1;
       for (let v = 0; v < weight.count; v++) {
-        if (normal[v * 3 + 1] > 0.1) continue; // only the underside and front
+        const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
+        if (z > 0.168 || (normal[v * 3 + 1] > -0.1 && z > 0.15 && y < 0.318)) continue; // the face stays smooth
         let on = 0;
-        for (let k = 0; k < 4; k++) if (neckJoints.has(joint[v * 4 + k])) on += weight.data[v * 4 + k] / unit;
+        for (let k = 0; k < 4; k++) if (ruffJoints.has(joint[v * 4 + k])) on += weight.data[v * 4 + k] / unit;
         if (on <= 0.05) continue;
-        const rough = Math.abs(Math.sin(pos[v * 3] * 911 + pos[v * 3 + 2] * 577) * 43758.5) % 1;
-        const push = SHAPE.shag * on * (0.3 + rough);
+        const clump = Math.abs(Math.sin(Math.floor(x * 210) * 127.1 + Math.floor(y * 170) * 311.7 + Math.floor(z * 150) * 74.7) * 43758.5) % 1;
+        const push = SHAPE.shag * on * clump * clump;
         for (let k = 0; k < 3; k++) pos[v * 3 + k] += normal[v * 3 + k] * push;
-        pos[v * 3 + 1] -= push * 0.5;
+        pos[v * 3 + 2] -= push * 0.9;
+        pos[v * 3 + 1] -= push * 0.35;
       }
     };
 
