@@ -273,11 +273,10 @@ def make_volvelle_slot(size=412):
             d = math.hypot(dx, dy)
             if d <= R + 3:
                 a = 1.0 - smoothstep(R - 2.0, R + 2.0, d)
-                # Top-lit dark carved wood recess matching orrery-slot.webp (#5b5755 base, dark upper bevel, warm bottom rim)
-                top_sh = smoothstep(R * 0.72, R, d) * clamp((-dy / R + 0.35), 0.0, 1.0) * 62.0
-                bot_hi = smoothstep(R * 0.88, R, d) * clamp((dy / R - 0.1), 0.0, 1.0) * 34.0
-                base = 92.0 - top_sh + bot_hi
-                row[x] = (base + 2, base, base - 2, a)
+                # Deep warm walnut carved recess matching orrery-slot.webp
+                top_sh = smoothstep(R * 0.62, R, d) * clamp((-dy / R + 0.4), 0.0, 1.0) * 18.0
+                bot_hi = smoothstep(R * 0.90, R, d) * clamp((dy / R - 0.15), 0.0, 1.0) * 52.0
+                row[x] = (34.0 - top_sh + bot_hi * 1.15, 22.0 - top_sh * 0.8 + bot_hi * 0.82, 15.0 - top_sh * 0.6 + bot_hi * 0.55, a)
     save_webp(size, size, px, os.path.join(OUT, 'volvelle-slot.webp'))
 
 
@@ -442,10 +441,9 @@ def make_astrolabe_slot(size=468):
                     hw = R * (0.075 + 0.165 * (t_y ** 0.7))
                     a_thr = 1.0 - smoothstep(hw - 2.0, hw + 2.0, abs(dx))
                 a = max(a_main, a_ring, a_thr)
-                top_sh = smoothstep(R * 0.72, R, d_main) * clamp((-dy / R + 0.35), 0.0, 1.0) * 62.0
-                bot_hi = smoothstep(R * 0.88, R, d_main) * clamp((dy / R - 0.1), 0.0, 1.0) * 34.0
-                base = 92.0 - top_sh + bot_hi
-                row[x] = (base + 2, base, base - 2, a)
+                top_sh = smoothstep(R * 0.62, R, d_main) * clamp((-dy / R + 0.4), 0.0, 1.0) * 18.0
+                bot_hi = smoothstep(R * 0.90, R, d_main) * clamp((dy / R - 0.15), 0.0, 1.0) * 52.0
+                row[x] = (34.0 - top_sh + bot_hi * 1.15, 22.0 - top_sh * 0.8 + bot_hi * 0.82, 15.0 - top_sh * 0.6 + bot_hi * 0.55, a)
     save_webp(size, size, px, os.path.join(OUT, 'astrolabe-slot.webp'))
 
 

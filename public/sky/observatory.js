@@ -306,6 +306,19 @@ function stand(g, { cx, cy, S, slant }, alpha) {
   g.restore();
 }
 
+/** Renders the standing Orrery (with rounded stem collar, softened brass & grounded shadow) for drawer prop art. */
+export function renderOrreryProp(canvas, { bodies, az = 18, S = 166, slant = 0.62 } = {}) {
+  const W = 393, H = 520;
+  canvas.width = W;
+  canvas.height = H;
+  const g = canvas.getContext('2d');
+  g.clearRect(0, 0, W, H);
+  const cx = W / 2, cyRing = 212, cyFoot = cyRing + S * RISE;
+  stand(g, { cx, cy: cyFoot, S, slant }, 1);
+  orrery(g, { cx, cy: cyRing, S, az, bodies, labels: 0, slant, showOuter: false });
+  return canvas;
+}
+
 let figures = null;
 const loadFigures = () => window.MMTCCONSTELLATIONS ? Promise.resolve() : new Promise((done, fail) => {
   const s = document.createElement('script'); s.src = '/constellation-data.js'; s.onload = done; s.onerror = fail; document.head.appendChild(s);

@@ -1103,7 +1103,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Orrery',
     subtitle: 'Today’s sky',
     dimensionsMm: { width: 290, height: 384, depth: 290 },
-    thumbUrl: '/sky/orrery-prop.webp',
+    thumbUrl: '/sky/orrery-prop.webp?v=2',
     edgeColor: '#3a2a20',
     shopId: null,
   },
