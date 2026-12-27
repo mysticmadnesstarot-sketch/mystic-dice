@@ -670,6 +670,7 @@ export class DeckGestureController {
       // Touch enters live shuffling as soon as a deliberate stroke moves 8px.
       // Mouse keeps the existing reversal/sustained-drag threshold.
       const isSustainedSlowDrag = g.touchShuffle ? g.travelPx > 8 : now - g.startTs > 240 && g.travelPx > 22;
+      if (this.actions.isShuffleLocked?.()) return;
       if (!g.isShuffling && (g.reversals >= 1 || isSustainedSlowDrag)) {
         g.isShuffling = true;
         this.model.setShuffleActive(true);
@@ -1208,6 +1209,15 @@ export class DeckGestureController {
       tracker.nextJumperAllowedTs = now + minBreather + Math.random() * jitterBreather;
       this.actions.organicJumper(count, intensity);
     }
+  }
+
+  // Stops a shuffle in the hand mid-stroke; the finger can stay down and nothing more happens
+  endShuffle() {
+    if (this.gesture?.kind !== 'inhand-deck') return;
+    this.model.setShuffleActive(false);
+    this.sim.setLiveScrub(0, 0, 0);
+    this.canvas.style.cursor = 'default';
+    this.gesture = null;
   }
 
   _onPointerUp(e) {

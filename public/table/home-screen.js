@@ -1,8 +1,6 @@
 // "Add to Home Screen" ask for the reading table.
-// Shows only after a finished reading AND a few minutes of exploring (time counted across the table),
-// and never again once dismissed (same 'mmtc-app-x' flag the dice page uses).
-// Dice boxes open inside the table, so their readings ask through window.mmOfferHome too
-// (Android's install prompt only reaches the top page, not the box inside it).
+// No automatic pop up: only the drawer and settings entries open it,
+// (the dice page keeps its own ask and the shared 'mmtc-app-x' flag).
 
 const CSS = `
 #hsPill{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:6px;max-width:460px;margin:0 auto;padding:8px 8px 8px 12px;border-radius:18px;
@@ -42,8 +40,6 @@ const HTML = `
 <ol id="hsIOS"><li><span class="hs-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><span>Open your browser&rsquo;s menu</span></li><li><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></span><span>Tap <b>Share</b></span></li><li><span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><span>Scroll down and tap <b>Add to Home Screen</b></span></li></ol>
 <button type="button" class="hs-go" id="hsGo">Add to Home Screen</button><button type="button" class="hs-no" id="hsDone">Not now</button></div></div>`;
 
-const EXPLORE_MS = 180000;
-
 export function initHomeScreenAsk() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (standalone || document.getElementById('hsPill')) return;
@@ -72,17 +68,6 @@ export function initHomeScreenAsk() {
   const can = () => isIOS || !!prompt;
   const seen = () => { try { return localStorage.getItem('mmtc-app-x') === '1'; } catch { return false; } };
   const dismiss = () => { try { localStorage.setItem('mmtc-app-x', '1'); } catch {} };
-  const explored = () => {
-    let t0 = 0;
-    try { t0 = +sessionStorage.getItem('mm-t0') || 0; } catch {}
-    return t0 && Date.now() - t0 >= EXPLORE_MS;
-  };
-  const offer = () => {
-    if (can() && !seen() && sheet.hidden && explored()) {
-      pill.hidden = false;
-      if (window.mmTrack) window.mmTrack('homeask');
-    }
-  };
   const open = () => {
     pill.hidden = true;
     ios.hidden = !isIOS;
@@ -120,6 +105,4 @@ export function initHomeScreenAsk() {
   document.querySelectorAll('.drawer-home[data-home-add], [data-home-add-btn]').forEach((el) => el.addEventListener('click', (e) => { e.stopPropagation(); addNow(); }));
   showEntries();
 
-  // Called after a finished reading (cards here, dice from inside a box)
-  window.mmOfferHome = offer;
 }

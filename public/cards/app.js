@@ -12,19 +12,19 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=372';
+import { TableDrawerController } from '../table/drawer.js?v=373';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=253';
+import { TABLE_TOOLS } from '../table/tools.js?v=254';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=40';
-import { initShareSpread } from './share-spread.js?v=34';
+import { TableMats } from './render/table-mats.js?v=41';
+import { initShareSpread } from './share-spread.js?v=35';
 import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=253';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=254';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -261,6 +261,20 @@ async function initTarotCards() {
       guideJumperId = card.id;
       guideNudge = false;
       updateOnboardingUi();
+      if (guideStep === 'shuffle') {
+        // After this call returns: stop the shuffle in hand, then ask for the table tap
+        setTimeout(() => {
+          gestures?.endShuffle();
+          pointerDownOnCanvas = false;
+        }, 0);
+        if (shuffleAdvanceTimer) clearTimeout(shuffleAdvanceTimer);
+        shuffleAdvanceTimer = setTimeout(() => {
+          shuffleAdvanceTimer = null;
+          if (guideStep !== 'shuffle') return;
+          guideStep = 'setdown';
+          updateOnboardingUi();
+        }, 900);
+      }
     }
   }
 
@@ -417,10 +431,13 @@ async function initTarotCards() {
           label.textContent = 'Press and hold these buttons for more options.';
           ring.style.opacity = '0';
           hand.style.opacity = '0';
+          const tops = stops.map(([sel]) => document.querySelector(sel).getBoundingClientRect().top);
           tip.style.left = '50%';
-          tip.style.top = '45%';
-          tip.style.transform = 'translate(-50%, -50%)';
+          tip.style.top = (tops.length ? Math.min(...tops) - 14 : window.innerHeight - 120) + 'px';
+          tip.style.transform = 'translate(-50%, -100%)';
           waitForNext(() => {
+            tip.style.top = '45%';
+            tip.style.transform = 'translate(-50%, -50%)';
             label.textContent = 'That’s everything. Enjoy your reading.';
             waitForNext(finishGuide, 'Finish');
           });
@@ -880,7 +897,12 @@ async function initTarotCards() {
     let x = w * 0.5;
     let y = h * 0.3;
 
-    if (anchor === 'deck') {
+    if (anchor === 'deck' && sim.isInHand) {
+      const h = sim.getInHandPose();
+      const pt = renderer.projectWorldToScreen(h.x, h.y, h.z + 0.4);
+      x = pt.x - stageRect.left;
+      y = pt.y - stageRect.top;
+    } else if (anchor === 'deck') {
       const da = sim.getDeckAnchor();
       const deckMidZ = Math.max(0.2, model.deckIds.length * 0.0115 * 0.65);
       const pt = renderer.projectWorldToScreen(da.x, da.y, deckMidZ);
@@ -967,12 +989,12 @@ async function initTarotCards() {
     } else if (guideStep === 'shuffle') {
       line1 = guideJumperId ? 'A card jumped out!' : guideNudge ? 'Faster! Really mix it up.' : 'Hold your question in mind and shuffle.';
       line2 = guideJumperId
-        ? 'That\u2019s a jumper. Stop when you feel ready.'
+        ? 'That\u2019s a jumper. One is all you need.'
         : 'Swipe up and down on the deck, fast. Shuffle hard and cards jump out.';
       scene = 'shuffle';
       anchor = 'deck';
     } else if (guideStep === 'setdown') {
-      line1 = 'Jumpers are asking to be read.';
+      line1 = 'Your jumper is asking to be read.';
       line2 = 'Tap the table to set the deck down.';
       scene = null;
       anchor = 'deck';
@@ -983,7 +1005,7 @@ async function initTarotCards() {
       anchor = 'tableCard';
     } else if (guideStep === 'unreverse') {
       line1 = 'It\u2019s upside down: a reversed card.';
-      line2 = desktopInput ? 'Click the rotate icon to turn it upright.' : 'Start on the card, then swipe quickly up or down to turn it upright.';
+      line2 = 'Reading reversals is your choice. ' + (desktopInput ? 'For now, click the rotate icon to turn it upright.' : 'For now, swipe up or down on the card to turn it upright.');
       scene = desktopInput ? null : 'swipe-card-y';
       anchor = 'tableCard';
     } else if (guideStep === 'meaning') {
@@ -992,8 +1014,8 @@ async function initTarotCards() {
       scene = 'turn-card';
       anchor = 'tableCard';
     } else if (guideStep === 'setcard') {
-      line1 = 'Tap the table to set the card down.';
-      line2 = '';
+      line1 = 'There\u2019s more on this card.';
+      line2 = 'Pull the panel up to read it, then tap the table to set the card down.';
       scene = null;
       anchor = 'deck';
     } else if (guideStep === 'arrange-card' || guideStep === 'arrange-deck') {
@@ -1500,6 +1522,11 @@ async function initTarotCards() {
       return guideStep === 'shuffle';
     },
 
+    // The guide wants one jumper, then the table tap: no more shuffling until the deck is down
+    isShuffleLocked() {
+      return guideStep === 'setdown' || (guideStep === 'shuffle' && Boolean(guideJumperId));
+    },
+
     isForgivingDrawStep() {
       return guideStep === 'draw';
     },
@@ -1635,7 +1662,8 @@ async function initTarotCards() {
     },
 
     aggressiveShuffle(intensity = 0.86, { fromContinuous = false } = {}) {
-      const maxJumpers = fromContinuous ? (intensity > 0.85 ? 2 : 1) : 3;
+      const maxJumpers = guideStep === 'shuffle' ? (guideJumperId ? 0 : 1)
+        : guideStep === 'setdown' ? 0 : fromContinuous ? (intensity > 0.85 ? 2 : 1) : 3;
       const res = model.aggressiveShuffleBurst(intensity, { maxJumpers });
       if (!fromContinuous) {
         sim.triggerShuffleAnimation('aggressive', res.intensity);
@@ -1654,6 +1682,8 @@ async function initTarotCards() {
     },
 
     organicJumper(count = 1, intensity = 0.65) {
+      if (guideStep === 'setdown' || (guideStep === 'shuffle' && guideJumperId)) return;
+      if (guideStep === 'shuffle') count = 1;
       const jumperIds = model.popOrganicJumpers(count);
       if (jumperIds.length > 0) {
         explainJumperOnce();

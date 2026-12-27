@@ -22,3 +22,5 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - Phone QA on `test-preview` for touch drum scrubbing, split-flap sound & pacing, Local Horizon hour drag, birth sequence, and candle smoke.
 - Note: birth calendar flaps display browser-local date while the `-2h / +2h` bar shows the birthplace clock (e.g., `Apr 20` PDT vs `Apr 21, 12:40 AM · London`).
 - Still open: remove `public/deck-fetch*.html` before any `main` push.
+
+- 2026-12-26 (Claude): first-run guide fixes: hand on held deck, one jumper then shuffle locks until deck is set down, reversals called optional, "Pull up for more" on the meaning card, press-and-hold note by the buttons, automatic Home Screen pop up removed (drawer/settings entries stay). Matthew asked for this to go live.

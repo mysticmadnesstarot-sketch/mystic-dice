@@ -1414,6 +1414,17 @@ body {
   text-overflow: ellipsis;
 }
 
+.meaning-more-hint {
+  margin: 8px 0 0;
+  text-align: center;
+  font: 600 0.82rem/1.2 Figtree, system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.meaning-card[data-state="expanded"] .meaning-more-hint {
+  display: none;
+}
+
 .meaning-card[data-state="expanded"] .meaning-keywords-line {
   white-space: normal;
 }
@@ -3065,3 +3076,8 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 /* In the hand, the spread's name and close fade away with the rest of the table. */
 .spread-active-pill { transition: opacity .28s ease, visibility 0s; }
 .stage.mode-in-hand .spread-active-pill { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility 0s .28s; }
+
+/* The guide's words stay above the meaning card while it peeks */
+body:has(.meaning-card[data-state="peek"]) .gesture-coach .onboarding-pill {
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 148px);
+}
