@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=392';
+import { TableDrawerController } from '../table/drawer.js?v=393';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=273';
+import { TABLE_TOOLS } from '../table/tools.js?v=274';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=60';
-import { initShareSpread } from './share-spread.js?v=54';
+import { TableMats } from './render/table-mats.js?v=61';
+import { initShareSpread } from './share-spread.js?v=55';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=16';
-import { initWick } from '../table/wick.js?v=16';
+import { createCrowProp } from './render/crow-prop.js?v=17';
+import { initWick } from '../table/wick.js?v=17';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=273';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=274';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -3229,6 +3229,27 @@ async function initTarotCards() {
   btnFan.addEventListener('click', runTrayAction(() => actions.toggleFan()));
   btnReset.addEventListener('click', runTrayAction(() => actions.resetDeck()));
   btnGatherAll.addEventListener('click', runTrayAction(() => actions.gatherAll()));
+  // Three decks you don't already have out take the place of whatever is on the table.
+  let dealingDecks = false;
+  document.getElementById('btn-random').addEventListener('click', runTrayAction(async () => {
+    if (dealingDecks || guideStep !== 'done') return;
+    dealingDecks = true;
+    try {
+      const pool = TABLE_TOOLS.filter((t) => t.kind === 'deck' && ALLOWED_DECK_IDS.has(t.id) && !isOut(t.id));
+      const picks = [];
+      while (picks.length < MAX_DECKS && pool.length) picks.push(...pool.splice(Math.floor(Math.random() * pool.length), 1));
+      if (sim.isInHand) actions.setViewMode('table');
+      actions.gatherAll();
+      dayWanted = false;
+      if (activeSpreadId !== 'free') actions.selectSpread('free');
+      const out = [...parked.keys(), ...tableTools.map((t) => t.id), ...(deckOnTable ? [activeDeckId] : [])];
+      for (const id of out) if (getToolById(id)?.kind === 'deck') putAwayTool(id);
+      for (const tool of picks) await placeTool(tool.id);
+      showToast(picks.map((t) => t.label).join(' · '), 4200);
+    } finally {
+      dealingDecks = false;
+    }
+  }));
 
   btnSound.addEventListener('click', () => {
     const on = audio.toggle();
