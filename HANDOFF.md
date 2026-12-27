@@ -38,3 +38,5 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - Lantern now sits at the far upper right corner of the table surface (pan limit); only its light reaches the everyday view.
 - Direction (Matthew, 2026-12-27): the crow is meant to be the helper throughout all of Divinary, not only the table. Name still undecided.
 - Shuffle menu has '3 random decks': puts away the decks on the table (cards gathered) and sets out three others.
+
+- 2026-12-27: crow speech is torn parchment that crumples open/shut (public/table/parchment.js, drawn in code). Dev only.

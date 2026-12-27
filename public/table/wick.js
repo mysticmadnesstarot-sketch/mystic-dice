@@ -1,6 +1,8 @@
 // Wick, the table's crow: one short line when it helps, otherwise quiet. Plain rules, no AI, nothing sent anywhere.
 // The reading is the reader's own: Wick never says what a card means.
 
+import { initParchment } from './parchment.js?v=2';
+
 const KEY = 'mm_wick_v1';
 const GAP_MS = 25000, LESSON_GAP_MS = 2000, SHOWN_MS = 9000;
 
@@ -86,11 +88,8 @@ const CSS = `
 .wick-glow{position:absolute;z-index:13;pointer-events:none;animation:wickPulse 1.5s ease-in-out infinite}
 .wick-glow[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
-#wick .wick-say{background:none;box-shadow:none;padding:0;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
-#wick .wick-paper{display:flex;align-items:flex-start;gap:4px;padding:14px 6px 14px 16px;color:#1f2d5c;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,#e9d9b8,#fbf1dc 12%,#fbf1dc 88%,#e6d4b0);box-shadow:inset 0 0 0 2px #1f2d5c,inset 0 0 0 4px #fbf1dc,inset 0 0 0 5px rgba(31,45,92,.45)}
-#wick .wick-say::before,#wick .wick-say::after{content:"";position:absolute;left:-5px;right:-5px;height:11px;border-radius:6px;background:linear-gradient(#fff8e8,#d9c59c 55%,#a98f66);z-index:1}
-#wick .wick-say::before{top:-6px}
-#wick .wick-say::after{top:calc(100% - 5px)}
+#wick .wick-say{position:relative;background:none;box-shadow:none;padding:0;display:block;filter:drop-shadow(0 9px 14px rgba(0,0,0,.45))}
+#wick .wick-paper{position:relative;display:flex;align-items:flex-start;gap:4px;padding:14px 6px 14px 16px;color:#1f2d5c;opacity:var(--ink,1)}
 #wick .wick-say p{color:#1f2d5c;font-weight:600;letter-spacing:.01em}
 #wick .wick-say p span{visibility:hidden}
 #wick button.wick-hush{color:#1f2d5c}
@@ -98,11 +97,6 @@ const CSS = `
 #wick .wick-ask button{color:#1f2d5c;background:none;border-radius:4px;padding:0 10px 0 2px;font-size:14px}
 #wick .wick-ask button::before{content:"▸ ";color:#c96a9a}
 #wick .wick-ask button:hover,#wick .wick-ask button:focus-visible{background:rgba(31,45,92,.1)}
-#wick.is-talking .wick-paper{animation:wickUnfurl .45s cubic-bezier(.3,.8,.4,1) both}
-#wick.is-talking .wick-say::after{animation:wickRoll .45s cubic-bezier(.3,.8,.4,1) both}
-@keyframes wickUnfurl{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes wickRoll{from{top:-5px}to{top:calc(100% - 5px)}}
-@media (prefers-reduced-motion:reduce){#wick.is-talking .wick-paper,#wick.is-talking .wick-say::after{animation:none}}
 #wick.is-3d{inset:0;display:block}
 #wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}
 #wick.is-3d .wick-say{position:absolute;bottom:auto;margin:0;border-radius:16px}`;
@@ -121,6 +115,8 @@ export function initWick({ host, state, crow, spot }) {
   root.innerHTML = '<button type="button" class="wick-bird"></button><div class="wick-say" hidden><div class="wick-paper"><div><p role="status"></p><div class="wick-ask"></div></div><button type="button" class="wick-hush" aria-label="Quiet for now">×</button></div></div>';
   host.appendChild(root);
   const bird = root.querySelector('.wick-bird'), say = root.querySelector('.wick-say'), line = say.querySelector('p'), ask = say.querySelector('.wick-ask');
+  const sheet = initParchment(say);
+  let leaving = false;
   const mem = load();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
   let step = null; // a lesson line stays up until the reader has done it
@@ -158,7 +154,7 @@ export function initWick({ host, state, crow, spot }) {
   };
   setInterval(shine, 150);
   const rest = () => {
-    say.hidden = true;
+    if (!say.hidden && !leaving) { leaving = true; sheet.close(() => { leaving = false; say.hidden = true; }); }
     pointing = null;
     hideAt = 0;
     step = null;
@@ -192,7 +188,9 @@ export function initWick({ host, state, crow, spot }) {
     pose = '';
     draw(prop || 'talk');
     type(text);
+    leaving = false;
     say.hidden = false;
+    sheet.open();
     root.classList.remove('is-talking');
     void root.offsetWidth;
     root.classList.add('is-talking');
