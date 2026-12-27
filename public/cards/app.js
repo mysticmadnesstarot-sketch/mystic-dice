@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=386';
+import { TableDrawerController } from '../table/drawer.js?v=387';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=267';
+import { TABLE_TOOLS } from '../table/tools.js?v=268';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=54';
-import { initShareSpread } from './share-spread.js?v=48';
+import { TableMats } from './render/table-mats.js?v=55';
+import { initShareSpread } from './share-spread.js?v=49';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=10';
-import { initWick } from '../table/wick.js?v=10';
+import { createCrowProp } from './render/crow-prop.js?v=11';
+import { initWick } from '../table/wick.js?v=11';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=267';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=268';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -4209,6 +4209,21 @@ async function initTarotCards() {
     tableCandle?.then((c) => { wickCandle = c; });
     initWick({
       host: stageEl,
+      // where the card or candle is on screen, for his pointing
+      spot(name) {
+        const host = stageEl.getBoundingClientRect();
+        const around = (points) => {
+          const at = points.map(([x, y, z]) => renderer.projectWorldToScreen(x, y, z));
+          const xs = at.map((p) => p.x - host.left), ys = at.map((p) => p.y - host.top);
+          return { left: Math.min(...xs), top: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+        };
+        if (name === 'card') {
+          const b = sim.bodies.get(model.tableIds[model.tableIds.length - 1]);
+          return b ? around([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [b.tableX + i * CARD_W / 2, b.tableY + j * CARD_H / 2, 0.1])) : null;
+        }
+        const c = wickCandle?.state;
+        return name === 'candle' && c ? { ...around([[c.x - 0.6, c.y, 0], [c.x + 0.6, c.y, 0], [c.x, c.y, 4.4]]), round: '999px' } : null;
+      },
       crow: createCrowProp(renderer).then((crow) => {
         renderer.crow = crow;
         // He looks in from the upper right of whatever the reader is looking at, below the settings button

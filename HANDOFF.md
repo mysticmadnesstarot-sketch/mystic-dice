@@ -33,3 +33,4 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - 2026-12-26: Table crow guide on dev (public/table/wick.js, placeholder name and drawing): asks experience level, walks first-timers through readings, quiet otherwise; opening guide now ends after the meaning card. Pending: Matthew wants a realistic crow at card-relative size and a new name.
 - 2026-12-26: Table crow is now a 3D raven-built model (public/cards/render/crow-prop.js) peeking from the upper right, walks to the view edge; credit in Settings. Name still undecided.
 - 2026-12-26: Share button now sends ?deck=<current deck> (copies the link on desktop). Crow eye enlarged, lids drawn back.
+- 2026-12-27: Crow: bill halves no longer cross, eye lowered, speech is an unrolling paper strip with typed text, whatever he mentions pulses. Still on dev only; push awaits Matthew.

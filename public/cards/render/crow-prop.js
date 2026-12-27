@@ -7,19 +7,25 @@ const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about
 export const SHAPE = { scale: 0.54, head: 1.02, body: 1.14, neck: 1.2, shag: 0.011, legs: 1, tail: 1.25 };
 
 /** Sculpts the head toward a real crow's profile (model metres, y up, z forward). */
-function reshape(pos, part) {
+function reshape(pos, part, lower) {
   for (let i = 0; i < pos.length; i += 3) {
     let x = pos[i], y = pos[i + 1], z = pos[i + 2];
     if (part === 'Eye_Dark' || part === 'Eyelid') { // a big open eye, the lids drawn well back around it
       const cx = x > 0 ? 0.0385 : -0.0385, lid = part === 'Eyelid';
       const out = (x > 0 ? 1 : -1) * (lid ? 0.0019 : 0.002), grow = lid ? 1.55 : 1.3;
       x = cx + out + (x - cx) * (lid ? 0.92 : 0.68); // set into the skull, not sat on it
-      y = 0.3022 + (y - 0.3035) * grow; z = 0.1715 + (z - 0.1715) * grow;
+      y = 0.2984 + (y - 0.3035) * grow; z = 0.1698 + (z - 0.1715) * grow;
     }
-    if (part === 'Beak') { // long, deep at the root, hooked at the tip
+    if (part === 'Beak') { // long, deep at the root, nearly straight
       const t = Math.max(0, Math.min(1, (z - 0.188) / 0.043));
-      if (z > 0.188) z = 0.188 + (z - 0.188) * 1.5;
-      y = 0.2915 + (y - 0.2925) * (2.95 - 0.9 * t) + 0.006 * t * t; // straight along the top
+      if (lower?.[i / 3]) { // the lower half stays under the line where the two meet, and stops short
+        if (z > 0.188) z = 0.188 + (z - 0.188) * 1.3;
+        y = 0.2893 + Math.min(0, y - 0.2915) * 2.1;
+      } else {
+        if (z > 0.188) z = 0.188 + (z - 0.188) * 1.5;
+        y = 0.2915 + (y - 0.2925) * (2.95 - 0.9 * t) + 0.006 * t * t; // straight along the top
+        y = Math.max(y, 0.2897 - Math.max(0, t - 0.7) * 0.022); // never dips into the lower half; only the tip hooks
+      }
       x *= 2;
     } else if (part !== 'Eye_Dark' && part !== 'Eyelid' && z > 0.12 && y > 0.303) y = 0.303 + (y - 0.303) * (1 - 0.34 * Math.min(1, (z - 0.12) / 0.04)); // flatter crown
     if (part === 'Plumage') { // the forehead runs down onto the bill
@@ -171,7 +177,18 @@ export function createCrowProp(renderer) {
       for (const [key, name] of [['POSITION', 'aPos'], ['NORMAL', 'aNormal'], ['COLOR_0', 'aColor'], ['TEXCOORD_0', 'aUv'], ['JOINTS_0', 'aJoint'], ['WEIGHTS_0', 'aWeight']]) {
         if (p.attributes[key] === undefined) continue;
         const a = read(p.attributes[key]);
-        if (key === 'POSITION') reshape(a.data, mat.name);
+        if (key === 'POSITION') {
+          let lower = null;
+          if (mat.name === 'Beak') { // which vertices belong to the lower jaw
+            const joint = read(p.attributes.JOINTS_0).data, weight = read(p.attributes.WEIGHTS_0).data;
+            lower = Array.from({ length: a.count }, (_, v) => {
+              let top = 0;
+              for (let k = 1; k < 4; k++) if (weight[v * 4 + k] > weight[v * 4 + top]) top = k;
+              return nodes[skin.joints[joint[v * 4 + top]]].name === 'Jaw';
+            });
+          }
+          reshape(a.data, mat.name, lower);
+        }
         if (key === 'POSITION' && (mat.name === 'Plumage' || mat.name === 'Feather')) shaggy(a.data, p);
         const vbo = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, vbo);

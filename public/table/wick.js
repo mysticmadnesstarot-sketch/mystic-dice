@@ -40,20 +40,20 @@ export const TIPS = [
   { id: 'hello', idle: 1200, when: () => true, text: 'Before we start: have you read cards before?',
     ask: [['new', 'First time'], ['some', 'A little'], ['reader', 'I read']] },
   // First reading, one step at a time. How to read, never what the cards mean.
-  { id: 'n-draw', for: ['new'], stay: true, idle: 5000, prop: 'card', when: (s) => s.onTable === 0 && s.gathers === 0, text: 'Let’s do one together. Think of a question, shuffle, then tap Draw.' },
-  { id: 'n-turn', for: ['new'], stay: true, idle: 6000, prop: 'card', when: (s) => s.onTable > 0 && s.faceUp === 0, text: 'Turn your card over: swipe across it, side to side.', desk: 'Turn your card over with the flip icon.' },
-  { id: 'n-look', for: ['new'], idle: 3000, prop: 'card', when: (s) => s.faceUp === 1, text: 'Look at the picture first. What’s happening in it? What does it bring up about your question?' },
-  { id: 'n-meaning', for: ['new'], stay: true, idle: 12000, prop: 'card', when: (s) => s.faceUp >= 1, text: 'Now tap the card and pull the panel up. Keep what fits, leave what doesn’t.' },
-  { id: 'n-gather', for: ['new'], stay: true, idle: 14000, prop: 'card', when: (s) => s.faceUp === 1 && s.gathers === 0, text: 'That was a reading. Tap Gather when you’re ready for a bigger one.' },
-  { id: 'n-three', for: ['new'], stay: true, idle: 4000, prop: 'card', when: (s) => s.onTable === 0 && s.gathers >= 1, text: 'Try three. Draw them as: what’s behind you, where you are, what’s ahead.' },
-  { id: 'n-story', for: ['new'], stay: true, idle: 5000, prop: 'card', when: (s) => s.faceUp >= 3, text: 'Read them left to right, like a short story. Where does it change?' },
-  { id: 'reversed', idle: 2500, prop: 'card', when: (s) => s.reversed > 0, text: 'That one’s upside down. Reading reversals is your call.' },
-  { id: 'shuffle', for: ['some'], idle: 18000, prop: 'feather', when: (s) => s.onTable === 0 && !s.fanned, text: 'Think of your question. No need to tell me. Hold Shuffle for more ways to mix.' },
-  { id: 'gather', for: ['some'], idle: 14000, prop: 'card', when: (s) => s.faceUp >= 2, text: 'Done with these? Gather sweeps them back to the deck.' },
-  { id: 'decks', idle: 8000, prop: 'card', when: (s) => s.gathers >= 1, text: 'More decks up top. Tap the name and swipe. Use up to three at once.' },
-  { id: 'candle', idle: 9000, prop: 'match', when: (s) => s.candleUnlit && s.gathers >= 1, text: 'The candle’s yours if you like. Tap it, then strike a match.' },
-  { id: 'fan', for: ['new', 'some'], idle: 12000, prop: 'card', when: (s) => s.gathers >= 1 && !s.fanned, text: 'Rather pick than draw? Hold Shuffle and fan them out.' },
-  { id: 'dice', idle: 16000, prop: 'die', when: (s) => s.gathers >= 2, text: 'There are dice in that drawer too. Tap a box and cast.' },
+  { id: 'n-draw', point: 'draw', for: ['new'], stay: true, idle: 5000, prop: 'card', when: (s) => s.onTable === 0 && s.gathers === 0, text: 'Let’s do one together. Think of a question, shuffle, then tap Draw.' },
+  { id: 'n-turn', point: 'card', for: ['new'], stay: true, idle: 6000, prop: 'card', when: (s) => s.onTable > 0 && s.faceUp === 0, text: 'Turn your card over: swipe across it, side to side.', desk: 'Turn your card over with the flip icon.' },
+  { id: 'n-look', point: 'card', for: ['new'], idle: 3000, prop: 'card', when: (s) => s.faceUp === 1, text: 'Look at the picture first. What’s happening in it? What does it bring up about your question?' },
+  { id: 'n-meaning', point: 'card', for: ['new'], stay: true, idle: 12000, prop: 'card', when: (s) => s.faceUp >= 1, text: 'Now tap the card and pull the panel up. Keep what fits, leave what doesn’t.' },
+  { id: 'n-gather', point: 'gather', for: ['new'], stay: true, idle: 14000, prop: 'card', when: (s) => s.faceUp === 1 && s.gathers === 0, text: 'That was a reading. Tap Gather when you’re ready for a bigger one.' },
+  { id: 'n-three', point: 'draw', for: ['new'], stay: true, idle: 4000, prop: 'card', when: (s) => s.onTable === 0 && s.gathers >= 1, text: 'Try three. Draw them as: what’s behind you, where you are, what’s ahead.' },
+  { id: 'n-story', point: 'card', for: ['new'], stay: true, idle: 5000, prop: 'card', when: (s) => s.faceUp >= 3, text: 'Read them left to right, like a short story. Where does it change?' },
+  { id: 'reversed', point: 'card', idle: 2500, prop: 'card', when: (s) => s.reversed > 0, text: 'That one’s upside down. Reading reversals is your call.' },
+  { id: 'shuffle', point: 'shuffle', for: ['some'], idle: 18000, prop: 'feather', when: (s) => s.onTable === 0 && !s.fanned, text: 'Think of your question. No need to tell me. Hold Shuffle for more ways to mix.' },
+  { id: 'gather', point: 'gather', for: ['some'], idle: 14000, prop: 'card', when: (s) => s.faceUp >= 2, text: 'Done with these? Gather sweeps them back to the deck.' },
+  { id: 'decks', point: 'drawer', idle: 8000, prop: 'card', when: (s) => s.gathers >= 1, text: 'More decks up top. Tap the name and swipe. Use up to three at once.' },
+  { id: 'candle', point: 'candle', idle: 9000, prop: 'match', when: (s) => s.candleUnlit && s.gathers >= 1, text: 'The candle’s yours if you like. Tap it, then strike a match.' },
+  { id: 'fan', point: 'shuffle', for: ['new', 'some'], idle: 12000, prop: 'card', when: (s) => s.gathers >= 1 && !s.fanned, text: 'Rather pick than draw? Hold Shuffle and fan them out.' },
+  { id: 'dice', point: 'drawer', idle: 16000, prop: 'die', when: (s) => s.gathers >= 2, text: 'There are dice in that drawer too. Tap a box and cast.' },
   { id: 'journal', idle: 2500, when: (s) => s.readings >= 1, text: 'Want to remember that one? Keep it in your journal from the reading panel.' },
 ];
 
@@ -82,12 +82,33 @@ const CSS = `
 @keyframes wickHop{40%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){#wick.is-talking .wick-bird{animation:none}}
 @media (min-width:700px){#wick{left:20px;bottom:24px}}
+@keyframes wickPulse{0%,100%{box-shadow:0 0 0 2px rgba(143,211,198,.55),0 0 8px 2px rgba(143,211,198,.35)}50%{box-shadow:0 0 0 3px rgba(143,211,198,1),0 0 22px 9px rgba(143,211,198,.7)}}
+.wick-glow{position:absolute;z-index:13;pointer-events:none;animation:wickPulse 1.5s ease-in-out infinite}
+.wick-glow[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.wick-glow{animation:none;box-shadow:0 0 0 3px rgba(143,211,198,.9)}}
+#wick .wick-say{background:none;box-shadow:none;padding:0;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+#wick .wick-paper{display:flex;align-items:flex-start;gap:4px;padding:14px 6px 14px 16px;color:#1f2d5c;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,#e9d9b8,#fbf1dc 12%,#fbf1dc 88%,#e6d4b0);box-shadow:inset 0 0 0 2px #1f2d5c,inset 0 0 0 4px #fbf1dc,inset 0 0 0 5px rgba(31,45,92,.45)}
+#wick .wick-say::before,#wick .wick-say::after{content:"";position:absolute;left:-5px;right:-5px;height:11px;border-radius:6px;background:linear-gradient(#fff8e8,#d9c59c 55%,#a98f66);z-index:1}
+#wick .wick-say::before{top:-6px}
+#wick .wick-say::after{top:calc(100% - 5px)}
+#wick .wick-say p{color:#1f2d5c;font-weight:600;letter-spacing:.01em}
+#wick .wick-say p span{visibility:hidden}
+#wick button.wick-hush{color:#1f2d5c}
+#wick .wick-ask{flex-direction:column;align-items:flex-start;gap:2px}
+#wick .wick-ask button{color:#1f2d5c;background:none;border-radius:4px;padding:0 10px 0 2px;font-size:14px}
+#wick .wick-ask button::before{content:"▸ ";color:#c96a9a}
+#wick .wick-ask button:hover,#wick .wick-ask button:focus-visible{background:rgba(31,45,92,.1)}
+#wick.is-talking .wick-paper{animation:wickUnfurl .45s cubic-bezier(.3,.8,.4,1) both}
+#wick.is-talking .wick-say::after{animation:wickRoll .45s cubic-bezier(.3,.8,.4,1) both}
+@keyframes wickUnfurl{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wickRoll{from{top:-5px}to{top:calc(100% - 5px)}}
+@media (prefers-reduced-motion:reduce){#wick.is-talking .wick-paper,#wick.is-talking .wick-say::after{animation:none}}
 #wick.is-3d{inset:0;display:block}
 #wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}
 #wick.is-3d .wick-say{position:absolute;bottom:auto;margin:0;border-radius:16px}`;
 
 /** state(): what is on the table now, or null while Wick should stay out of sight. */
-export function initWick({ host, state, crow }) {
+export function initWick({ host, state, crow, spot }) {
   let body = null; // the 3D crow once he has loaded; the little drawing stands in until then, or if he can't
   if (document.getElementById('wick')) return;
   const style = document.createElement('style');
@@ -96,7 +117,7 @@ export function initWick({ host, state, crow }) {
   const root = document.createElement('div');
   root.id = 'wick';
   root.hidden = true;
-  root.innerHTML = '<button type="button" class="wick-bird"></button><div class="wick-say" hidden><div><p role="status"></p><div class="wick-ask"></div></div><button type="button" class="wick-hush" aria-label="Quiet for now">×</button></div>';
+  root.innerHTML = '<button type="button" class="wick-bird"></button><div class="wick-say" hidden><div class="wick-paper"><div><p role="status"></p><div class="wick-ask"></div></div><button type="button" class="wick-hush" aria-label="Quiet for now">×</button></div></div>';
   host.appendChild(root);
   const bird = root.querySelector('.wick-bird'), say = root.querySelector('.wick-say'), line = say.querySelector('p'), ask = say.querySelector('.wick-ask');
   const mem = load();
@@ -112,12 +133,46 @@ export function initWick({ host, state, crow }) {
     bird.setAttribute('aria-label', name === 'asleep' ? 'The crow is napping. Tap to wake' : 'Ask the crow for a tip');
   };
   const done = (...ids) => { mem.seen.push(...ids.filter((id) => !mem.seen.includes(id))); save(); };
+  // Whatever he's talking about gets a slow pulse of light round it
+  const glow = document.createElement('div');
+  glow.className = 'wick-glow';
+  glow.hidden = true;
+  glow.setAttribute('aria-hidden', 'true');
+  host.appendChild(glow);
+  let pointing = null;
+  const BUTTONS = { draw: 'btn-draw', shuffle: 'btn-shuffle', gather: 'btn-gather', drawer: 'drawer-handle' };
+  const shine = () => {
+    let box = null;
+    if (pointing && !say.hidden && !root.hidden) {
+      const el = BUTTONS[pointing] && document.getElementById(BUTTONS[pointing]);
+      if (el) {
+        const r = el.getBoundingClientRect(), h = host.getBoundingClientRect();
+        // a round button glows round its circle, not its caption
+        const size = pointing === 'drawer' ? null : Math.min(r.width, r.height);
+        box = { left: r.left - h.left + (size ? (r.width - size) / 2 : 0), top: r.top - h.top, width: size || r.width, height: size || r.height, round: '999px' };
+      } else box = spot?.(pointing) || null;
+    }
+    glow.hidden = !box;
+    if (box) Object.assign(glow.style, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px', borderRadius: box.round || '12px' });
+  };
+  setInterval(shine, 150);
   const rest = () => {
     say.hidden = true;
+    pointing = null;
     hideAt = 0;
     step = null;
     root.classList.remove('is-talking');
     draw(mem.nap ? 'asleep' : 'awake');
+  };
+  // The words arrive a letter at a time once the paper is open; the unread rest holds its place
+  let typing = 0;
+  const type = (text) => {
+    clearInterval(typing);
+    const rest_ = document.createElement('span');
+    let n = matchMedia('(prefers-reduced-motion:reduce)').matches ? text.length : 0;
+    const show = () => { rest_.textContent = text.slice(n); line.replaceChildren(text.slice(0, n), rest_); if (n >= text.length) clearInterval(typing); };
+    show();
+    typing = setInterval(() => { n += 1; show(); }, 18);
   };
   const speak = (text, prop, choices) => {
     ask.replaceChildren(...(choices || []).map(([level, label]) => {
@@ -135,7 +190,7 @@ export function initWick({ host, state, crow }) {
     }));
     pose = '';
     draw(prop || 'talk');
-    line.textContent = text;
+    type(text);
     say.hidden = false;
     root.classList.remove('is-talking');
     void root.offsetWidth;
@@ -146,6 +201,7 @@ export function initWick({ host, state, crow }) {
   };
   const tell = (tip) => {
     if (!tip.ask && !tip.stay) { mem.seen.push(tip.id); save(); } // the question counts once it is answered
+    pointing = tip.point || null;
     speak((matchMedia('(hover: hover) and (pointer: fine)').matches && tip.desk) || tip.text, tip.prop, tip.ask);
     step = tip.stay ? tip : null;
     if (step) hideAt = Infinity;
@@ -199,6 +255,7 @@ export function initWick({ host, state, crow }) {
     if (mem.nap) return;
     const tip = next({ ...s, idle: now - touched, gathers }, false);
     if (!tip) return;
+    if (tip === step) return; // still waiting on the reader: don't say it again
     const lesson = tip.id.startsWith('n-'); // a lesson follows the reader's hands closely
     if (lesson ? (now - spoke < LESSON_GAP_MS + 3000 && hideAt) : (hideAt || now - spoke < GAP_MS)) return;
     tell(tip);
