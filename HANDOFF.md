@@ -36,3 +36,4 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - 2026-12-27: Crow: bill halves no longer cross, eye lowered, speech is an unrolling paper strip with typed text, whatever he mentions pulses. Still on dev only; push awaits Matthew.
 - Crow home: lantern (public/cards/render/lantern-prop.js) past the upper right of the everyday view; he sleeps there when hushed or idle and comes to the screen edge only while speaking.
 - Lantern now sits at the far upper right corner of the table surface (pan limit); only its light reaches the everyday view.
+- Direction (Matthew, 2026-12-27): the crow is meant to be the helper throughout all of Divinary, not only the table. Name still undecided.

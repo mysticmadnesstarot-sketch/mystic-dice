@@ -1,6 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=5';
+import { createLanternProp } from './lantern-prop.js?v=6';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -34,6 +34,10 @@ function reshape(pos, part, lower) {
       z += 0.02 * g; y -= 0.002 * g;
     }
     if (z > 0.14 && y > 0.25) z = 0.14 + (z - 0.14) * 1.1; // longer head
+    if (part === 'Feather' && z < -0.15 && y < 0.17) { // the tail closes to a raven's soft wedge, not a square paddle
+      const t = Math.min(1, (-0.15 - z) / 0.12);
+      z += t * t * Math.abs(x) * 1.1; x *= 1 - 0.45 * t * t;
+    }
     pos[i] = x; pos[i + 1] = y; pos[i + 2] = z;
   }
 }
@@ -245,7 +249,7 @@ export function createCrowProp(renderer) {
       roots.forEach((r) => walk(r, null));
       skin.joints.forEach((j, k) => {
         const name = nodes[j].name, inv = inverse.subarray(k * 16, k * 16 + 16);
-        const s = /^Tail/.test(name) ? [SHAPE.tail, 1, SHAPE.tail] : widen[name];
+        const s = /^Tail/.test(name) ? [1, 1, SHAPE.tail] : widen[name];
         let w = world[j];
         if (s) w = mul(w, compose([0, 0, 0], [0, 0, 0, 1], s));
         const m = mul(w, inv);
