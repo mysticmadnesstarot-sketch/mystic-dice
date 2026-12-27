@@ -10,16 +10,17 @@ export const SHAPE = { scale: 0.76, head: 1.02, body: 1.14, neck: 1.14, shag: 0.
 function reshape(pos, part) {
   for (let i = 0; i < pos.length; i += 3) {
     let x = pos[i], y = pos[i + 1], z = pos[i + 2];
-    if (part === 'Eye_Dark' || part === 'Eyelid') { // a little smaller and lower
-      const cx = x > 0 ? 0.0385 : -0.0385, out = x > 0 ? 0.0028 : -0.0028;
-      x = cx + out + (x - cx) * 0.96; y = 0.3022 + (y - 0.3035) * 0.9; z = 0.1715 + (z - 0.1715) * 0.9;
+    if (part === 'Eye_Dark' || part === 'Eyelid') { // a big open eye, the lids drawn well back around it
+      const cx = x > 0 ? 0.0385 : -0.0385, lid = part === 'Eyelid';
+      const out = (x > 0 ? 1 : -1) * (lid ? 0.0029 : 0.0037), grow = lid ? 1.75 : 1.45;
+      x = cx + out + (x - cx) * 1.05; y = 0.3022 + (y - 0.3035) * grow; z = 0.1715 + (z - 0.1715) * grow;
     }
     if (part === 'Beak') { // long, deep at the root, hooked at the tip
       const t = Math.max(0, Math.min(1, (z - 0.188) / 0.043));
       if (z > 0.188) z = 0.188 + (z - 0.188) * 1.8;
       y = 0.2915 + (y - 0.2925) * (2.5 - 0.8 * t) - 0.015 * t ** 2.4;
       x *= 1.7;
-    } else if (z > 0.12 && y > 0.303) y = 0.303 + (y - 0.303) * (1 - 0.34 * Math.min(1, (z - 0.12) / 0.04)); // flatter crown
+    } else if (part !== 'Eye_Dark' && part !== 'Eyelid' && z > 0.12 && y > 0.303) y = 0.303 + (y - 0.303) * (1 - 0.34 * Math.min(1, (z - 0.12) / 0.04)); // flatter crown
     if (part === 'Plumage') { // the forehead runs down onto the bill
       const g = Math.exp(-((y - 0.305) ** 2 + (z - 0.197) ** 2) / (2 * 0.011 ** 2)) * Math.exp(-(x * x) / (2 * 0.022 ** 2));
       z += 0.02 * g; y -= 0.002 * g;

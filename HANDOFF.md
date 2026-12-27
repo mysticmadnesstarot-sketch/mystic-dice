@@ -32,3 +32,4 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - 2026-12-26 (Claude), dev only: the fan no longer bobs when loose cards are tapped, flipped or laid down (its floor uses resting heights, not live card height).
 - 2026-12-26: Table crow guide on dev (public/table/wick.js, placeholder name and drawing): asks experience level, walks first-timers through readings, quiet otherwise; opening guide now ends after the meaning card. Pending: Matthew wants a realistic crow at card-relative size and a new name.
 - 2026-12-26: Table crow is now a 3D raven-built model (public/cards/render/crow-prop.js) peeking from the upper right, walks to the view edge; credit in Settings. Name still undecided.
+- 2026-12-26: Share button now sends ?deck=<current deck> (copies the link on desktop). Crow eye enlarged, lids drawn back.

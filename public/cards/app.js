@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=380';
+import { TableDrawerController } from '../table/drawer.js?v=381';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=261';
+import { TABLE_TOOLS } from '../table/tools.js?v=262';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=48';
-import { initShareSpread } from './share-spread.js?v=42';
+import { TableMats } from './render/table-mats.js?v=49';
+import { initShareSpread } from './share-spread.js?v=43';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=4';
-import { initWick } from '../table/wick.js?v=4';
+import { createCrowProp } from './render/crow-prop.js?v=5';
+import { initWick } from '../table/wick.js?v=5';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=261';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=262';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -85,18 +85,23 @@ async function initTarotCards() {
   const btnHelpClose = document.getElementById('btn-help-close');
   const helpPopover = document.getElementById('gesture-help');
 
-  // Share button in shared sitebar (same behavior as Mystic Dice)
+  // Share sends the deck that's out, so whoever opens the link finds it on their table
   const sbShare = document.getElementById('sbShare');
-  if (sbShare && navigator.share) {
+  if (sbShare) {
     sbShare.hidden = false;
-    sbShare.addEventListener('click', () => {
-      navigator
-        .share({
-          title: document.title || 'Reading Table · Mystic Madness',
-          text: 'Draw and read tarot cards with Mystic Madness Tarot Co.',
-          url: `${location.origin}${location.pathname}`,
-        })
-        .catch(() => {});
+    sbShare.setAttribute('aria-label', 'Share this deck');
+    sbShare.addEventListener('click', async () => {
+      const tool = deckOnTable && ALLOWED_DECK_IDS.has(activeDeckId) ? getToolById(activeDeckId) : null;
+      const url = `${location.origin}/${tool ? `?deck=${encodeURIComponent(activeDeckId)}` : ''}`;
+      const text = tool ? `Read with me using the ${tool.label} deck on Divinary.` : 'Read tarot with me on Divinary.';
+      if (navigator.share) {
+        navigator.share({ title: 'Divinary', text, url }).catch(() => {});
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showOneTimeTip(`share${Date.now()}`, tool ? 'Link to this deck copied.' : 'Link copied.', 2600);
+      } catch (_) { window.prompt('Copy this link', url); }
     });
   }
 
