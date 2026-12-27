@@ -130,3 +130,4 @@ One line each. Claim with your name + date before starting. Status: todo / doing
 - done 12-24 (dev, awaiting push) — I Ching deck (64 hexagram cards).
 - done 12-24 (dev, awaiting push) — I Ching three-coin casting on the table (public/ritual/coins.js); meanings still need line-by-line check.
 - done 12-24 (dev, awaiting push) — Urania’s Mirror deck (29 cards).
+- todo (talked through with Matthew 2026-12-27; not built) — **Deck origin lines and "Surprise me"**: one short fact-checked origin line per deck (who, where, when, one memorable detail), shown wherever a deck turns up. Drawer gets a face-down "Surprise me" slot that puts one random deck on the table with its origin line; counted decks are included and labelled; a used-up deck is left out of the surprise. Voice: docs/VOICE.md.
