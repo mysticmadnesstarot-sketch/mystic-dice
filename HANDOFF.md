@@ -26,3 +26,5 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - 2026-12-26 (Claude): first-run guide fixes: hand on held deck, one jumper then shuffle locks until deck is set down, reversals called optional, "Pull up for more" on the meaning card, press-and-hold note by the buttons, automatic Home Screen pop up removed (drawer/settings entries stay). Matthew asked for this to go live.
 
 - 2026-12-26 (Claude), dev only: guide now asks for Gather, then slides the drawer to the decks, scrolls down and back, and says up to 3 decks; a "New reading" button sits beside Keep/Journal after a finished reading (unsaved asks for a second tap). Open: report that decks cannot be switched in the Home Screen app (not reproduced; fresh Home Screen storage reruns the guide, which locks the drawer).
+
+- 2026-12-26 (Claude), dev only: Famous Places (Hiroshige) cards trimmed to the printed picture with one even cream border (tools/decks/trim_hiroshige.py; rerun after any rebuild).
