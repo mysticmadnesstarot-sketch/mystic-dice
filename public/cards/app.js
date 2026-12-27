@@ -12,19 +12,20 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=375';
+import { TableDrawerController } from '../table/drawer.js?v=376';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=256';
+import { TABLE_TOOLS } from '../table/tools.js?v=257';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=43';
-import { initShareSpread } from './share-spread.js?v=37';
+import { TableMats } from './render/table-mats.js?v=44';
+import { initShareSpread } from './share-spread.js?v=38';
 import { initJournal } from '../journal/journal.js?v=1';
+import { initWick } from '../table/wick.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=256';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=257';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -296,8 +297,9 @@ async function initTarotCards() {
         changed = true;
       }
     } else if (guideStep === 'setcard' && !sim.isInspectingCard) {
-      changed = true;
-      startGuideTour();
+      // The opening stays short: Wick covers the rest when it comes up
+      finishGuide();
+      return;
     }
     if (changed) updateOnboardingUi();
   }
@@ -4194,6 +4196,27 @@ async function initTarotCards() {
     qIn.dispatchEvent(new Event('input'));
     closeTableReading();
   });
+
+  // Wick waits for the opening guide, and stays out of the way of anything being read or chosen
+  let wickCandle = null;
+  setTimeout(() => {
+    tableCandle?.then((c) => { wickCandle = c; });
+    initWick({
+      host: stageEl,
+      state: () => {
+        if (guideStep !== 'done' || !deckOnTable || tableDrawer?.isOpen || sim.isInHand || sim.isInspectingCard ||
+          meaningState !== 'hidden' || !readingBackdrop.hidden || openTray || !settingsPopover.hidden || !helpPopover.hidden ||
+          document.querySelector('.sheet-backdrop:not([hidden]), #hsSheet:not([hidden])')) return null;
+        const cards = model.tableIds.map((id) => model.getCard(id)).filter(Boolean);
+        const up = cards.filter((c) => c.faceUp);
+        return {
+          onTable: cards.length, faceUp: up.length, reversed: up.filter((c) => c.reversed).length,
+          fanned: model.isFanned, candleUnlit: Boolean(wickCandle?.state && !wickCandle.state.lit),
+          readings: readingLensEl.classList.contains('is-complete') ? 1 : 0,
+        };
+      },
+    });
+  }, 0);
 
   function syncReadingSheetControls() {
     const { entries, spread } = collectTableEntriesForReading();
