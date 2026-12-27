@@ -9,7 +9,7 @@ import {
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
 } from './brass.js?v=2';
-import { loadNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
+import { loadNatal, forgetNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
 import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=1';
 import {
@@ -18,7 +18,7 @@ import {
 } from './sky-date.js?v=2';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
-  loadSkyPlace, placeForm, buildTimeFlight,
+  loadSkyPlace, forgetSkyPlace, placeForm, buildTimeFlight,
 } from './sky-cinema.js?v=2';
 
 const OUTER_KEY = 'mmtc-orrery-outer';
@@ -358,6 +358,25 @@ function zodiacFigures() {
 export function initObservatory() {
   const stage = document.getElementById('stage');
   if (!stage) return;
+  const skyParams = new URLSearchParams(window.location.search);
+  const wantFreshSky = skyParams.get('fresh-sky') === '1';
+  const wantOpenSky = skyParams.get('sky');
+  if (wantFreshSky) {
+    forgetNatal();
+    forgetNatal(otherForm.key);
+    forgetSkyPlace();
+    try {
+      localStorage.removeItem(OUTER_KEY);
+      localStorage.removeItem('mmtc-chart-reading');
+    } catch { /* ignore */ }
+    resetSkyMoment('fresh');
+  }
+  if (wantFreshSky || wantOpenSky) {
+    skyParams.delete('fresh-sky');
+    skyParams.delete('sky');
+    const qs = skyParams.toString();
+    history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
+  }
   const css = document.createElement('link');
   css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=13', import.meta.url);
   document.head.appendChild(css);
@@ -406,6 +425,17 @@ export function initObservatory() {
     get spot() { return view ? null : anchor; },
     slideTo(x, y) { if (anchor && !moving) anchor = { x, y }; },
   };
+  if (wantOpenSky === 'orrery' || wantOpenSky === '1') {
+    const startAt = performance.now();
+    const waitReady = () => {
+      if (window.__CARD_ENGINE__?.renderer?.viewProj && !stage.classList.contains('guide-lock')) {
+        bring({ openNow: true });
+      } else if (performance.now() - startAt < 6000) {
+        requestAnimationFrame(waitReady);
+      }
+    };
+    requestAnimationFrame(waitReady);
+  }
 
   const tableSpot = () => {
     const table = window.__CARD_ENGINE__?.renderer;
