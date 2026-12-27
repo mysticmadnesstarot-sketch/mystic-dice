@@ -4,7 +4,7 @@ const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
 /** Built up from the crow toward a raven: bigger, a deeper longer bill, heavier neck with shaggy throat. */
-export const SHAPE = { scale: 0.76, head: 1.02, body: 1.14, neck: 1.14, shag: 0.006, legs: 1, tail: 1.25 };
+export const SHAPE = { scale: 0.76, head: 1.02, body: 1.14, neck: 1.2, shag: 0.006, legs: 1, tail: 1.25 };
 
 /** Sculpts the head toward a real crow's profile (model metres, y up, z forward). */
 function reshape(pos, part) {
@@ -17,9 +17,9 @@ function reshape(pos, part) {
     }
     if (part === 'Beak') { // long, deep at the root, hooked at the tip
       const t = Math.max(0, Math.min(1, (z - 0.188) / 0.043));
-      if (z > 0.188) z = 0.188 + (z - 0.188) * 1.8;
-      y = 0.2915 + (y - 0.2925) * (2.5 - 0.8 * t) - 0.015 * t ** 2.4;
-      x *= 1.7;
+      if (z > 0.188) z = 0.188 + (z - 0.188) * 1.55;
+      y = 0.2915 + (y - 0.2925) * (2.95 - 0.9 * t) - 0.007 * t ** 2.6;
+      x *= 2;
     } else if (part !== 'Eye_Dark' && part !== 'Eyelid' && z > 0.12 && y > 0.303) y = 0.303 + (y - 0.303) * (1 - 0.34 * Math.min(1, (z - 0.12) / 0.04)); // flatter crown
     if (part === 'Plumage') { // the forehead runs down onto the bill
       const g = Math.exp(-((y - 0.305) ** 2 + (z - 0.197) ** 2) / (2 * 0.011 ** 2)) * Math.exp(-(x * x) / (2 * 0.022 ** 2));
@@ -275,7 +275,7 @@ export function createCrowProp(renderer) {
         const clip = crow.walking && clips.Walk ? clips.Walk : clips.Idle;
         const local = sample(clip, still ? 0 : (time * (crow.walking ? 1 : 0.4)) % clip.length);
         const add = (name, x, y, z) => { const i = byName[name]; local[i].rotation = qmul(local[i].rotation, turn(x, y, z)); };
-        add('Neck1', 0.22, 0, 0); add('Head', 0.18, 0, 0); // leaning down to look at the table
+        add('Neck1', 0.07, 0, 0); add('Head', 0.02, 0, 0); // head held level, leaning in
         add('Neck1', head[0] * 0.4 + nap * 0.55, head[1] * 0.4 + nap * 0.5, 0);
         add('Neck2', head[0] * 0.3 + nap * 0.45, head[1] * 0.3 + nap * 0.8, 0);
         add('Head', head[0] * 0.3 + nap * 0.2, head[1] * 0.3 + nap * 1.0, head[2]);
