@@ -95,8 +95,9 @@ export function createLanternProp(renderer) {
         gl.uniform1f(l.uAlpha, alpha * breathe);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       };
-      pool(0.008, 10.5, 0.2); // the spill across the cloth, which reaches into the everyday view
-      pool(0.012, 3.4, 0.3);
+      pool(0.006, 22, 0.4); // the long spill across the cloth: the everyday view's warm light comes from out here
+      pool(0.008, 9, 0.1);
+      pool(0.012, 3.4, 0.22);
       pool(1.7, 2.1, 0.5);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(true);
