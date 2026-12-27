@@ -123,3 +123,6 @@ Updated 2026-12-21 (ChatGPT). Internal coordination only. Every playable deck/ti
 ## Update checklist
 
 When changing a deck: update the manifest count, art/meaning source records, catalog, guide coverage/count, this ledger, preview assets/back as needed and generated library/sitemap. Review rights before changing Pinterest opt-in; original decks never opt in. All five modern art oracles have new motif backs; earlier backs present with no current redesign requested. Automated asset/content checks passed for recent additions; physical-device QA pending on the new content. Do not interpret a present context field as an editorial approval under the new standard. Keep previously written cards accessible while improving them in later passes.
+
+## Table crow
+`public/table/crow/crow.glb`: "Crow" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Supplied by Matthew 2026-12-26. Modified at load: raven-like proportions, roughened throat, our own posing and lighting.

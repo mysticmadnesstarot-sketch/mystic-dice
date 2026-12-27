@@ -2000,6 +2000,7 @@ export class WebGLDeckRenderer {
     if (this.clearTable) return; // a box in focus: just the cloth behind it
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
     if (this.candle) this.candleProp.drawBody(this.candle);
+    this.crow?.draw(performance.now() / 1000, { lit: burning, lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9] });
 
     // No live deck out: still draw the table props (boxes, resting decks) with their shadows
     if (!this.deckVisible) {

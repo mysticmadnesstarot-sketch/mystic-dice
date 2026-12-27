@@ -81,10 +81,14 @@ const CSS = `
 #wick.is-talking .wick-bird{animation:wickHop .5s ease}
 @keyframes wickHop{40%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){#wick.is-talking .wick-bird{animation:none}}
-@media (min-width:700px){#wick{left:20px;bottom:24px}}`;
+@media (min-width:700px){#wick{left:20px;bottom:24px}}
+#wick.is-3d{inset:0;display:block}
+#wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}
+#wick.is-3d .wick-say{position:absolute;bottom:auto;margin:0;border-radius:16px}`;
 
 /** state(): what is on the table now, or null while Wick should stay out of sight. */
-export function initWick({ host, state }) {
+export function initWick({ host, state, crow }) {
+  let body = null; // the 3D crow once he has loaded; the little drawing stands in until then, or if he can't
   if (document.getElementById('wick')) return;
   const style = document.createElement('style');
   style.textContent = CSS;
@@ -136,6 +140,7 @@ export function initWick({ host, state }) {
     root.classList.remove('is-talking');
     void root.offsetWidth;
     root.classList.add('is-talking');
+    body?.crow.hop();
     spoke = performance.now();
     hideAt = choices ? Infinity : spoke + SHOWN_MS; // a question waits for its answer
   };
@@ -156,8 +161,26 @@ export function initWick({ host, state }) {
   say.querySelector('.wick-hush').addEventListener('click', () => { if (step) done(step.id); mem.nap = true; save(); rest(); });
   for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, (e) => { if (!root.contains(e.target)) touched = performance.now(); }, { capture: true, passive: true });
 
+  // His words and the tap target follow where he stands on the table
+  const follow = () => {
+    if (!body) return;
+    body.crow.asleep = mem.nap;
+    const box = body.box();
+    if (!box) return;
+    root.classList.add('is-3d');
+    Object.assign(bird.style, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px' });
+    say.style.right = '8px';
+    say.style.top = box.top + box.height + 6 + 'px';
+  };
+  // No cartoon flash while the real one loads; it only comes out if he can't
+  if (crow) {
+    bird.style.visibility = 'hidden';
+    crow.then((b) => { body = b; bird.style.visibility = ''; }).catch((e) => { console.warn(e.message); bird.style.visibility = ''; });
+  }
+
   rest();
   setInterval(() => {
+    if (body) { body.show(); follow(); }
     const s = state();
     if (!s) { // something else has the reader's attention
       root.hidden = true;

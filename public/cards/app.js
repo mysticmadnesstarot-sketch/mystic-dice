@@ -12,20 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=376';
+import { TableDrawerController } from '../table/drawer.js?v=377';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=257';
+import { TABLE_TOOLS } from '../table/tools.js?v=258';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=44';
-import { initShareSpread } from './share-spread.js?v=38';
+import { TableMats } from './render/table-mats.js?v=45';
+import { initShareSpread } from './share-spread.js?v=39';
 import { initJournal } from '../journal/journal.js?v=1';
+import { createCrowProp } from './render/crow-prop.js?v=1';
 import { initWick } from '../table/wick.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=257';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=258';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -4203,6 +4204,28 @@ async function initTarotCards() {
     tableCandle?.then((c) => { wickCandle = c; });
     initWick({
       host: stageEl,
+      crow: createCrowProp(renderer).then((crow) => {
+        renderer.crow = crow;
+        // He looks in from the upper right of whatever the reader is looking at, below the settings button
+        crow.home = () => {
+          const r = renderer.canvas.getBoundingClientRect(), w = Math.min(r.width, 700);
+          const z = Math.min(3, renderer.eyePos[2] * 0.4);
+          const p = renderer.screenToTable(r.right - w * 0.18, r.top + 92, z);
+          return { x: p.x, y: p.y, z };
+        };
+        return {
+          crow,
+          show() { crow.visible = guideStep === 'done'; },
+          box() {
+            if (!crow.visible || !crow.at) return null;
+            const host = stageEl.getBoundingClientRect();
+            const pts = crow.points().map(([x, y, z]) => renderer.projectWorldToScreen(x, y, z));
+            const xs = pts.map((p) => p.x - host.left), ys = pts.map((p) => p.y - host.top);
+            const left = Math.max(0, Math.min(...xs)), top = Math.max(0, Math.min(...ys));
+            return { left, top, width: Math.max(...xs) - left, height: Math.max(...ys) - top };
+          },
+        };
+      }),
       state: () => {
         if (guideStep !== 'done' || !deckOnTable || tableDrawer?.isOpen || sim.isInHand || sim.isInspectingCard ||
           meaningState !== 'hidden' || !readingBackdrop.hidden || openTray || !settingsPopover.hidden || !helpPopover.hidden ||

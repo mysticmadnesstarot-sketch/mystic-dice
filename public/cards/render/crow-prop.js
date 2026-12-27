@@ -1,0 +1,308 @@
+// The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
+// sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
+const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
+const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
+
+/** Built up from the crow toward a raven: bigger, a deeper longer bill, heavier neck with shaggy throat. */
+export const SHAPE = { scale: 0.76, head: 1.06, beakLong: 1.22, beakDeep: 1.4, body: 1.14, neck: 1.2, shag: 0.009, legs: 1, tail: 1.25 };
+
+const VERT = `
+  attribute vec3 aPos, aNormal, aColor;
+  attribute vec2 aUv;
+  attribute vec4 aJoint, aWeight;
+  uniform mat4 uViewProj, uModel;
+  uniform vec4 uBones[156];
+  varying vec3 vN, vPos, vColor;
+  varying vec2 vUv;
+  varying float vHigh;
+  void main() {
+    vec4 r0 = vec4(0.0), r1 = vec4(0.0), r2 = vec4(0.0);
+    for (int i = 0; i < 4; i++) {
+      float w = i == 0 ? aWeight.x : i == 1 ? aWeight.y : i == 2 ? aWeight.z : aWeight.w;
+      int j = 3 * int(i == 0 ? aJoint.x : i == 1 ? aJoint.y : i == 2 ? aJoint.z : aJoint.w);
+      r0 += uBones[j] * w; r1 += uBones[j + 1] * w; r2 += uBones[j + 2] * w;
+    }
+    vec4 p = vec4(aPos, 1.0);
+    vHigh = dot(r1, p);
+    vec4 world = uModel * vec4(dot(r0, p), vHigh, dot(r2, p), 1.0);
+    vec3 n = vec3(dot(r0.xyz, aNormal), dot(r1.xyz, aNormal), dot(r2.xyz, aNormal));
+    vN = (uModel * vec4(n, 0.0)).xyz;
+    vPos = world.xyz; vColor = aColor; vUv = aUv;
+    gl_Position = uViewProj * world;
+  }`;
+const FRAG = `
+  precision mediump float;
+  uniform sampler2D uTex;
+  uniform vec3 uEye, uLamp, uFactor;
+  uniform float uLit, uGloss, uSheen;
+  varying vec3 vN, vPos, vColor;
+  varying vec2 vUv;
+  varying float vHigh;
+  void main() {
+    if (vHigh < 0.135) discard;
+    vec3 N = normalize(vN), V = normalize(uEye - vPos);
+    if (dot(N, V) < 0.0) N = -N;
+    vec3 t = texture2D(uTex, vUv).rgb;
+    vec3 base = t * t * vColor * uFactor * 0.7;               // linear light
+    vec3 K = normalize(vec3(-0.35, -0.5, 0.8)), C = normalize(uLamp - vPos);
+    float key = max(dot(N, K), 0.0), sky = 0.5 + 0.5 * N.z;
+    float lamp = max(dot(N, C), 0.0) * uLit;
+    vec3 col = base * (vec3(0.5, 0.5, 0.52) * sky + vec3(1.15, 1.08, 1.0) * key + vec3(1.2, 0.7, 0.3) * lamp + 0.08);
+    float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+    float gl1 = pow(max(dot(N, normalize(K + V)), 0.0), uGloss);
+    float gl2 = pow(max(dot(N, normalize(C + V)), 0.0), uGloss) * uLit;
+    col += uSheen * (gl1 * vec3(0.05, 0.065, 0.13) + gl2 * vec3(0.14, 0.08, 0.04) + rim * vec3(0.06, 0.075, 0.14));
+    // feathers turn purple to teal with the angle, and the crown and back catch warm gold
+    float turnTo = 1.0 - max(dot(N, V), 0.0);
+    col += uSheen * mix(vec3(0.009, 0.003, 0.016), vec3(0.001, 0.012, 0.02), smoothstep(0.15, 0.6, turnTo)) * (0.4 + key);
+    float crest = pow(max(dot(N, normalize(vec3(-0.45, 0.25, 0.85))), 0.0), 9.0);
+    col += base * vec3(5.0, 2.4, 0.4) * crest + uSheen * vec3(0.028, 0.013, 0.002) * crest;
+    gl_FragColor = vec4(sqrt(col), 1.0);
+  }`;
+
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
+const compose = (t, q, s) => {
+  const [x, y, z, w] = q;
+  return new Float32Array([(1 - 2 * (y * y + z * z)) * s[0], 2 * (x * y + z * w) * s[0], 2 * (x * z - y * w) * s[0], 0,
+    2 * (x * y - z * w) * s[1], (1 - 2 * (x * x + z * z)) * s[1], 2 * (y * z + x * w) * s[1], 0,
+    2 * (x * z + y * w) * s[2], 2 * (y * z - x * w) * s[2], (1 - 2 * (x * x + y * y)) * s[2], 0, t[0], t[1], t[2], 1]);
+};
+const qmul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+  a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const turn = (x, y, z) => qmul(qmul([0, Math.sin(y / 2), 0, Math.cos(y / 2)], [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]), [0, 0, Math.sin(z / 2), Math.cos(z / 2)]);
+
+const TYPES = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
+const WIDTH = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+
+async function load() {
+  const res = await fetch(URL_GLB);
+  if (!res.ok) throw new Error('crow ' + res.status);
+  const buf = await res.arrayBuffer();
+  const view = new DataView(buf);
+  const jsonLen = view.getUint32(12, true);
+  const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)));
+  const bin = 20 + jsonLen + 8;
+  const read = (i) => {
+    const a = json.accessors[i], v = json.bufferViews[a.bufferView], T = TYPES[a.componentType], n = WIDTH[a.type];
+    const step = v.byteStride || n * T.BYTES_PER_ELEMENT;
+    const out = new T(a.count * n);
+    const src = new DataView(buf, bin + (v.byteOffset || 0) + (a.byteOffset || 0));
+    const get = { 5121: 'getUint8', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32' }[a.componentType];
+    for (let k = 0; k < a.count; k++) for (let c = 0; c < n; c++) out[k * n + c] = src[get](k * step + c * T.BYTES_PER_ELEMENT, true);
+    return { data: out, n, type: a.componentType, normalized: !!a.normalized, count: a.count };
+  };
+  const images = await Promise.all((json.images || []).map((im) => {
+    const v = json.bufferViews[im.bufferView];
+    return createImageBitmap(new Blob([new Uint8Array(buf, bin + (v.byteOffset || 0), v.byteLength)], { type: im.mimeType }), { colorSpaceConversion: 'none' });
+  }));
+  return { json, read, images };
+}
+
+export function createCrowProp(renderer) {
+  const gl = renderer.gl;
+  if (gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS) < 176) return Promise.reject(new Error('crow: too many bones for this device'));
+  return load().then(({ json, read, images }) => {
+    const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('crow shader: ' + gl.getProgramInfoLog(prog));
+    const at = {};
+    for (const n of ['aPos', 'aNormal', 'aColor', 'aUv', 'aJoint', 'aWeight']) at[n] = gl.getAttribLocation(prog, n);
+    for (const n of ['uViewProj', 'uModel', 'uBones', 'uTex', 'uEye', 'uLamp', 'uFactor', 'uLit', 'uGloss', 'uSheen']) at[n] = gl.getUniformLocation(prog, n);
+    const white = renderer._createSolid1x1Texture(255, 255, 255, 255);
+    const textures = images.map((im) => renderer._createTextureFromCanvas(im));
+
+    const nodes = json.nodes, byName = Object.fromEntries(nodes.map((n, i) => [n.name, i]));
+    const skin = json.skins[0], inverse = read(skin.inverseBindMatrices).data;
+
+    // A raven's throat hackles: rough up the feathers under the neck
+    const neckJoints = new Set(skin.joints.map((j, k) => (/^Neck/.test(nodes[j].name) ? k : -1)).filter((k) => k >= 0));
+    const shaggy = (pos, p) => {
+      const normal = read(p.attributes.NORMAL).data, joint = read(p.attributes.JOINTS_0).data;
+      const weight = read(p.attributes.WEIGHTS_0), unit = weight.normalized ? 65535 : 1;
+      for (let v = 0; v < weight.count; v++) {
+        if (normal[v * 3 + 1] > 0.1) continue; // only the underside and front
+        let on = 0;
+        for (let k = 0; k < 4; k++) if (neckJoints.has(joint[v * 4 + k])) on += weight.data[v * 4 + k] / unit;
+        if (on <= 0.05) continue;
+        const rough = Math.abs(Math.sin(pos[v * 3] * 911 + pos[v * 3 + 2] * 577) * 43758.5) % 1;
+        const push = SHAPE.shag * on * (0.3 + rough);
+        for (let k = 0; k < 3; k++) pos[v * 3 + k] += normal[v * 3 + k] * push;
+        pos[v * 3 + 1] -= push * 0.5;
+      }
+    };
+
+    const parts = json.meshes[0].primitives.map((p) => {
+      const mat = json.materials[p.material], pbr = mat.pbrMetallicRoughness || {};
+      const attrs = {};
+      for (const [key, name] of [['POSITION', 'aPos'], ['NORMAL', 'aNormal'], ['COLOR_0', 'aColor'], ['TEXCOORD_0', 'aUv'], ['JOINTS_0', 'aJoint'], ['WEIGHTS_0', 'aWeight']]) {
+        if (p.attributes[key] === undefined) continue;
+        const a = read(p.attributes[key]);
+        if (key === 'POSITION' && mat.name === 'Beak') {
+          // lengthen and deepen the bill from where it meets the face
+          let back = Infinity, lo = Infinity, hi = -Infinity;
+          for (let i = 0; i < a.data.length; i += 3) { back = Math.min(back, a.data[i + 2]); lo = Math.min(lo, a.data[i + 1]); hi = Math.max(hi, a.data[i + 1]); }
+          const mid = (lo + hi) / 2;
+          for (let i = 0; i < a.data.length; i += 3) {
+            a.data[i] *= (1 + SHAPE.beakDeep) / 2;
+            a.data[i + 1] = mid + (a.data[i + 1] - mid) * SHAPE.beakDeep;
+            a.data[i + 2] = back + (a.data[i + 2] - back) * SHAPE.beakLong;
+          }
+        }
+        if (key === 'POSITION' && (mat.name === 'Plumage' || mat.name === 'Feather')) shaggy(a.data, p);
+        const vbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+        gl.bufferData(gl.ARRAY_BUFFER, a.data, gl.STATIC_DRAW);
+        attrs[name] = { vbo, n: a.n, type: a.type, normalized: a.normalized };
+      }
+      const idx = read(p.indices);
+      const ibo = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx.data, gl.STATIC_DRAW);
+      const tex = pbr.baseColorTexture ? textures[json.textures[pbr.baseColorTexture.index].source] : white;
+      const rough = pbr.roughnessFactor ?? 1;
+      return { attrs, ibo, count: idx.count, type: idx.type, tex, factor: (pbr.baseColorFactor || [1, 1, 1]).slice(0, 3), gloss: 6 + (1 - rough) * 90, sheen: mat.name === 'Feather' || mat.name === 'Plumage' ? 1 : 0.6 };
+    });
+
+    const clips = Object.fromEntries(json.animations.map((a) => [a.name, {
+      length: Math.max(...a.samplers.map((s) => json.accessors[s.input].max[0])),
+      tracks: a.channels.map((c) => ({ node: c.target.node, path: c.target.path, times: read(a.samplers[c.sampler].input).data, values: read(a.samplers[c.sampler].output) })),
+    }]));
+    const sample = (clip, t) => {
+      const out = nodes.map((n) => ({ translation: n.translation || [0, 0, 0], rotation: n.rotation || [0, 0, 0, 1], scale: n.scale || [1, 1, 1] }));
+      for (const tr of clip.tracks) {
+        const ts = tr.times;
+        let i = 0;
+        while (i < ts.length - 2 && ts[i + 1] <= t) i++;
+        const f = ts.length > 1 ? Math.min(1, Math.max(0, (t - ts[i]) / (ts[i + 1] - ts[i] || 1))) : 0;
+        const { data, n, type, normalized } = tr.values;
+        const unit = normalized ? (type === 5122 ? 32767 : type === 5123 ? 65535 : 1) : 1;
+        const a = [], b = [];
+        for (let c = 0; c < n; c++) { a.push(data[i * n + c] / unit); b.push(data[Math.min(ts.length - 1, i + 1) * n + c] / unit); }
+        const flip = n === 4 && a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] < 0 ? -1 : 1;
+        const v = a.map((x, c) => x + (b[c] * flip - x) * f);
+        if (n === 4) { const len = Math.hypot(...v); for (let c = 0; c < 4; c++) v[c] /= len; }
+        out[tr.node][tr.path] = v;
+      }
+      return out;
+    };
+
+    const roots = nodes.map((_, i) => i).filter((i) => !nodes.some((n) => n.children?.includes(i)));
+    const bones = new Float32Array(156 * 4), world = [];
+    const widen = { Head: [SHAPE.head, SHAPE.head, SHAPE.head], Jaw: [SHAPE.head, SHAPE.head, SHAPE.head], Chest: [SHAPE.body, SHAPE.body, 1], Hips: [SHAPE.body, SHAPE.body, 1], Neck1: [SHAPE.neck, SHAPE.neck, 1], Neck2: [SHAPE.neck, SHAPE.neck, 1] };
+    const pose = (local) => {
+      const walk = (i, parent) => {
+        const n = local[i], name = nodes[i].name;
+        let t = n.translation;
+        if (/^(Shin|Tarsus|Toes)_/.test(name)) t = t.map((v) => v * SHAPE.legs);
+        if (name === 'Hips') t = [t[0], t[1] * SHAPE.legs, t[2]];
+        if (/^Tail_?[LR]?\d/.test(name)) t = t.map((v) => v * SHAPE.tail);
+        const m = compose(t, n.rotation, n.scale);
+        world[i] = parent ? mul(parent, m) : m;
+        for (const c of nodes[i].children || []) walk(c, world[i]);
+      };
+      roots.forEach((r) => walk(r, null));
+      skin.joints.forEach((j, k) => {
+        const name = nodes[j].name, inv = inverse.subarray(k * 16, k * 16 + 16);
+        const s = /^Tail/.test(name) ? [SHAPE.tail, 1, SHAPE.tail] : widen[name];
+        let w = world[j];
+        if (s) w = mul(w, compose([0, 0, 0], [0, 0, 0, 1], s));
+        const m = mul(w, inv);
+        for (let r = 0; r < 3; r++) bones.set([m[r], m[4 + r], m[8 + r], m[12 + r]], (k * 3 + r) * 4);
+      });
+    };
+
+    // He idles, and now and then cocks his head or glances at the cards
+    const GLANCES = [[0, 0, 0], [0.1, 0.55, 0.32], [0.05, -0.5, -0.22], [0.32, 0.2, 0], [-0.12, 0.3, 0.42], [0, 0, 0]];
+    let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, last = 0, arrived = 0;
+    // Placed by his head: that point stays put and the rest of him trails back out of view.
+    // heading is which way he faces across the table, roll tips his flank toward the reader.
+    const modelAt = (p, heading, roll, h) => {
+      const s = SIZE * SHAPE.scale;
+      const f = [Math.cos(heading), Math.sin(heading), 0], side = [-f[1], f[0], 0];
+      const up = [side[0] * Math.sin(roll), side[1] * Math.sin(roll), Math.cos(roll)];
+      const right = [up[1] * f[2] - up[2] * f[1], up[2] * f[0] - up[0] * f[2], up[0] * f[1] - up[1] * f[0]];
+      const at_ = p.map((v, i) => v - s * (right[i] * h[0] + up[i] * h[1] + f[i] * h[2]));
+      return new Float32Array([...right.map((v) => v * s), 0, ...up.map((v) => v * s), 0, ...f.map((v) => v * s), 0, ...at_, 1]);
+    };
+
+    const crow = {
+      // at: where his head is, in table units. home() is the spot at the edge of the view he wants to be in
+      at: null, home: null, walking: false, heading: Math.PI + 0.2, roll: -0.5, visible: false, asleep: false,
+      hop() { hopAt = last; },
+      /** A box around his head in table units, for taps and for where his words go. */
+      points() {
+        const r = SIZE * SHAPE.scale * 0.07, { x, y, z } = crow.at;
+        const out = [];
+        for (const dx of [-r, r]) for (const dy of [-r, r]) for (const dz of [-r, r]) out.push([x + dx, y + dy, z + dz]);
+        return out;
+      },
+      draw(time, { lit, lamp }) {
+        if (!crow.visible || !crow.home) return;
+        const dt = Math.min(0.1, Math.max(0, time - last));
+        last = time;
+        const still = renderer.sim.reducedMotion;
+        // When the view moves he walks after its edge rather than being left in the middle of it
+        const goal = crow.home();
+        if (!crow.at || still) crow.at = { ...goal };
+        const gap = ['x', 'y', 'z'].map((k) => goal[k] - crow.at[k]), far = Math.hypot(...gap);
+        const stride = Math.min(far, Math.max(1.6, far * 2.2) * dt);
+        if (far > 0.001) ['x', 'y', 'z'].forEach((k, i) => { crow.at[k] += (gap[i] / far) * stride; });
+        crow.walking = far > (crow.walking ? 0.05 : 0.25);
+        if (time > nextGlance) { glance = GLANCES[Math.floor(Math.random() * GLANCES.length)]; nextGlance = time + 2 + Math.random() * 4; }
+        const ease = 1 - Math.exp(-dt * 9); // birds move their heads in quick little snaps
+        head = head.map((v, i) => v + ((crow.asleep ? 0 : glance[i]) - v) * ease);
+        nap += ((crow.asleep ? 1 : 0) - nap) * (1 - Math.exp(-dt * 2.5));
+        const clip = crow.walking && clips.Walk ? clips.Walk : clips.Idle;
+        const local = sample(clip, still ? 0 : time % clip.length);
+        const add = (name, x, y, z) => { const i = byName[name]; local[i].rotation = qmul(local[i].rotation, turn(x, y, z)); };
+        add('Neck1', 0.22, 0, 0); add('Head', 0.18, 0, 0); // leaning down to look at the table
+        add('Neck1', head[0] * 0.4 + nap * 0.55, head[1] * 0.4 + nap * 0.5, 0);
+        add('Neck2', head[0] * 0.3 + nap * 0.45, head[1] * 0.3 + nap * 0.8, 0);
+        add('Head', head[0] * 0.3 + nap * 0.2, head[1] * 0.3 + nap * 1.0, head[2]);
+        pose(local);
+        const since = time - hopAt;
+        const lean = !still && since >= 0 && since < 0.7 ? Math.sin((since / 0.7) * Math.PI) * 0.35 : 0;
+        // he slides in when he first arrives, and draws back a little to nap
+        arrived = Math.min(1, arrived + (still ? 1 : dt * 1.4));
+        const back = (1 - arrived) ** 2 * 3.5 + nap * 0.35 - lean;
+        const step = crow.walking ? Math.abs(Math.sin((time / clips.Walk.length) * Math.PI * 2)) * 0.12 : 0;
+        const p = [crow.at.x - Math.cos(crow.heading) * back, crow.at.y - Math.sin(crow.heading) * back, crow.at.z + step];
+        const head_ = world[byName.Head];
+
+        gl.useProgram(prog);
+        gl.uniformMatrix4fv(at.uViewProj, false, renderer.viewProj);
+        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading, crow.roll, [head_[12], head_[13], head_[14]]));
+        gl.uniform4fv(at.uBones, bones);
+        gl.uniform3fv(at.uEye, renderer.eyePos);
+        gl.uniform3fv(at.uLamp, lamp);
+        gl.uniform1f(at.uLit, lit);
+        gl.uniform1i(at.uTex, 0);
+        gl.activeTexture(gl.TEXTURE0);
+        const used = [];
+        for (const part of parts) {
+          for (const name of ['aPos', 'aNormal', 'aColor', 'aUv', 'aJoint', 'aWeight']) {
+            const loc = at[name], a = part.attrs[name];
+            if (loc < 0) continue;
+            if (!a) { gl.disableVertexAttribArray(loc); gl.vertexAttrib4f(loc, 1, 1, 1, 1); continue; }
+            gl.bindBuffer(gl.ARRAY_BUFFER, a.vbo);
+            gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc, a.n, a.type, a.normalized, 0, 0);
+            used.push(loc);
+          }
+          gl.bindTexture(gl.TEXTURE_2D, part.tex);
+          gl.uniform3fv(at.uFactor, part.factor);
+          gl.uniform1f(at.uGloss, part.gloss);
+          gl.uniform1f(at.uSheen, part.sheen);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, part.ibo);
+          gl.drawElements(gl.TRIANGLES, part.count, part.type, 0);
+        }
+        for (const loc of new Set(used)) gl.disableVertexAttribArray(loc); // the table's programs set their own
+        gl.useProgram(renderer.cardProg);
+      },
+    };
+    return crow;
+  });
+}
