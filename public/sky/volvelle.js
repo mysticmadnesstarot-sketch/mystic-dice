@@ -13,14 +13,14 @@ import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, paintNight, paintStars, carryTable, restTable,
 } from './look-up.js?v=1';
 import {
-  dateBar, dayKey, momentOf, longDay, shortDateTime,
+  dateBar, dayKey, momentOf, longDay, shortDateTime, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=1';
+} from './sky-date.js?v=2';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
-import { buildTimeFlight } from './sky-cinema.js?v=1';
+import { buildTimeFlight } from './sky-cinema.js?v=2';
 
 const WORLD_R = 0.95; // compact palm-sized flat dial (diameter 1.90 vs Astrolabe 2.60, Orrery 4.10)
-const still = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+const still = () => isReducedMotion();
 const lonAngle = (lon) => Math.PI - norm(lon) * RAD; // 0° Aries at 9 o'clock, counter-clockwise (matches Astrolabe)
 
 /** Draws the flat circular brass Lunar Volvelle centered at (cx, cy) with outer radius R. */
@@ -572,7 +572,7 @@ export function initVolvelle() {
     const stars = starField();
     const state = view = {
       t: 0, start: performance.now(), dir: 1, length: still() ? 0 : LIFT_MS * 0.72,
-      tall: false, moment: getSkyMoment(), info: cachedInfo, scrub: null, raf: 0,
+      tall: false, moment: getSkyMoment(), info: cachedInfo, scrub: null, skyAz: 0, raf: 0,
     };
 
     const setTall = (tall) => { state.tall = tall; head.setAttribute('aria-expanded', String(tall)); };
@@ -687,19 +687,28 @@ export function initVolvelle() {
     const applyMoment = (date, announce = false, animate = false) => {
       const fromMoment = state.moment;
       state.moment = date;
-      bar.set(dayKey(date));
       if (Aref) {
         state.info = moonDetails(Aref, date);
         if (animate && !still()) {
-          state.flight = buildTimeFlight(Aref, fromMoment, date, {
+          let startFrom = fromMoment;
+          if (state.flight) {
+            const cur = state.flight.sample(performance.now());
+            startFrom = cur.simDate;
+            state.skyAz += cur.skyTurnDeg;
+          }
+          state.flight = buildTimeFlight(Aref, startFrom, date, {
             includeOuter: false,
             includeNodes: true,
             reducedMotion: false,
-            durationMs: Math.abs(date - fromMoment) > 65 * DAY_MS ? 1600 : 1050,
+            durationMs: Math.abs(date - startFrom) > 65 * DAY_MS ? 1600 : (Math.abs(date - startFrom) <= 1.5 * DAY_MS ? 680 : 1050),
           });
+          bar.set(dayKey(date), { keepFlaps: state.flight.absDays > 2 });
         } else {
           state.flight = null;
+          bar.set(dayKey(date));
         }
+      } else {
+        bar.set(dayKey(date));
       }
       updateSheet(announce);
     };
@@ -822,6 +831,28 @@ export function initVolvelle() {
       if (deck && box && !still()) carryTable(deck, box, { x: from.cx, y: from.cy }, { x: geom.cx, y: geom.cy }, geom.R / Math.max(12, from.R));
 
       g.clearRect(0, 0, W, H);
+      let drawnInfo = state.info;
+      let starAz = state.skyAz;
+      if (state.flight && state.info) {
+        const smp = state.flight.sample(now);
+        const byName = new Map(smp.bodies.map((b) => [b.name, b]));
+        drawnInfo = {
+          ...state.info,
+          sunLon: byName.get('Sun')?.lon ?? state.info.sunLon,
+          moonLon: byName.get('Moon')?.lon ?? state.info.moonLon,
+          northNodeLon: byName.get('North Node')?.lon ?? state.info.northNodeLon,
+          phaseAngle: smp.phaseAngle,
+          lit: smp.lit,
+        };
+        starAz = state.skyAz + smp.skyTurnDeg;
+        if (smp.done) {
+          state.skyAz += smp.skyTurnDeg;
+          state.flight = null;
+          bar.set(dayKey(smp.simDate));
+        } else {
+          bar.preview(smp.simDate);
+        }
+      }
       if (tilt > 0.01) {
         g.save();
         g.globalAlpha = tilt;
@@ -835,22 +866,8 @@ export function initVolvelle() {
           const x = W / 2 + ((a % 360) - 180) * (W / 180);
           const y = H * 0.9 - (elv + 10) * (H / 95);
           return x >= -5 && x <= W + 5 && y >= -5 && y <= H + 5 ? { x, y } : null;
-        }, 0, now, still());
+        }, starAz, now, still());
         g.restore();
-      }
-      let drawnInfo = state.info;
-      if (state.flight && state.info) {
-        const smp = state.flight.sample(now);
-        const byName = new Map(smp.bodies.map((b) => [b.name, b]));
-        drawnInfo = {
-          ...state.info,
-          sunLon: byName.get('Sun')?.lon ?? state.info.sunLon,
-          moonLon: byName.get('Moon')?.lon ?? state.info.moonLon,
-          northNodeLon: byName.get('North Node')?.lon ?? state.info.northNodeLon,
-          phaseAngle: smp.phaseAngle,
-          lit: smp.lit,
-        };
-        if (smp.done) state.flight = null;
       }
       drawVolvelle(g, { ...geom, info: drawnInfo, detail: smooth((state.t - 0.35) / 0.65), scrubActive: Boolean(state.scrub) });
 

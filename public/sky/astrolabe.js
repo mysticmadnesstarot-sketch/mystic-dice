@@ -16,15 +16,15 @@ import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, paintStars, carryTable, restTable,
 } from './look-up.js?v=1';
 import {
-  dateBar, dayKey, momentOf, longDay,
+  dateBar, dayKey, momentOf, longDay, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=1';
+} from './sky-date.js?v=2';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
-import { buildTimeFlight } from './sky-cinema.js?v=1';
+import { buildTimeFlight } from './sky-cinema.js?v=2';
 
 const WORLD_R = 1.3; // medium flat plate (diameter 2.60 vs Volvelle 1.90, Orrery 4.10)
-const still = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+const still = () => isReducedMotion();
 
 // Tropical zodiac angle: refLon sits at 9 o'clock (π), increasing counter-clockwise.
 const wheelAngle = (lon, refLon = 0) => Math.PI - norm(lon - refLon) * RAD;
@@ -665,7 +665,7 @@ export function initAstrolabe() {
       tall: false, moment: getSkyMoment(), sky: cachedSky,
       mode: initialMode === 'transits' ? 'natal' : initialMode,
       showTransits: true, plateDrop: 1, dropStart: 0,
-      alidadeLon: 0, selected: null, hits: [], alidadePts: null, drag: null, raf: 0,
+      alidadeLon: 0, selected: null, hits: [], alidadePts: null, drag: null, skyAz: 0, raf: 0,
     };
 
     const refreshCharts = () => {
@@ -712,6 +712,22 @@ export function initAstrolabe() {
       state.dropStart = performance.now();
     };
 
+    const startFlightTo = (fromDate, toDate, durationMs = null) => {
+      if (!Aref || still()) { state.flight = null; return; }
+      let startFrom = fromDate;
+      if (state.flight) {
+        const cur = state.flight.sample(performance.now());
+        startFrom = cur.simDate;
+        state.skyAz += cur.skyTurnDeg;
+      }
+      state.flight = buildTimeFlight(Aref, startFrom, toDate, {
+        includeOuter: true,
+        includeNodes: true,
+        reducedMotion: false,
+        durationMs,
+      });
+    };
+
     const editBirth = () => {
       if (el.querySelector('.sky-birth')) return;
       setTall(false);
@@ -721,14 +737,7 @@ export function initAstrolabe() {
           record = next;
           refreshCharts();
           switchMode('natal');
-          if (Aref && !still()) {
-            state.flight = buildTimeFlight(Aref, new Date(next.instant), state.moment, {
-              includeOuter: true,
-              includeNodes: true,
-              reducedMotion: false,
-              durationMs: 1850,
-            });
-          }
+          startFlightTo(new Date(next.instant), state.moment, 1850);
         },
         onForget: () => { record = null; refreshCharts(); switchMode('sky'); },
       });
@@ -929,18 +938,17 @@ export function initAstrolabe() {
       if (view !== state) return;
       const fromMoment = state.moment;
       state.moment = date;
-      bar.set(dayKey(date));
       if (Aref) {
         state.sky = skySnapshot(Aref, date, { includeOuter: true, includeNodes: true });
         if (src !== 'astrolabe-scrub' && !still()) {
-          state.flight = buildTimeFlight(Aref, fromMoment, date, {
-            includeOuter: true,
-            includeNodes: true,
-            reducedMotion: false,
-          });
+          startFlightTo(fromMoment, date);
+          bar.set(dayKey(date), { keepFlaps: Boolean(state.flight && state.flight.absDays > 2) });
         } else {
           state.flight = null;
+          bar.set(dayKey(date));
         }
+      } else {
+        bar.set(dayKey(date));
       }
       updateSheet(src !== 'astrolabe-scrub');
     });
@@ -1080,6 +1088,20 @@ export function initAstrolabe() {
       if (deck && box && !still()) carryTable(deck, box, { x: from.cx, y: from.cy }, { x: geom.cx, y: geom.cy }, geom.R / Math.max(12, from.R));
 
       g.clearRect(0, 0, W, H);
+      let drawnBodies = state.sky?.bodies || [];
+      let starAz = state.skyAz;
+      if (state.flight) {
+        const smp = state.flight.sample(now);
+        drawnBodies = smp.bodies;
+        starAz = state.skyAz + smp.skyTurnDeg;
+        if (smp.done) {
+          state.skyAz += smp.skyTurnDeg;
+          state.flight = null;
+          bar.set(dayKey(smp.simDate));
+        } else {
+          bar.preview(smp.simDate);
+        }
+      }
       if (tilt > 0.01) {
         g.save();
         g.globalAlpha = tilt;
@@ -1093,15 +1115,8 @@ export function initAstrolabe() {
           const x = W / 2 + ((a % 360) - 180) * (W / 180);
           const y = H * 0.9 - (elv + 10) * (H / 95);
           return x >= -5 && x <= W + 5 && y >= -5 && y <= H + 5 ? { x, y } : null;
-        }, 0, now, still());
+        }, starAz, now, still());
         g.restore();
-      }
-
-      let drawnBodies = state.sky?.bodies || [];
-      if (state.flight) {
-        const smp = state.flight.sample(now);
-        drawnBodies = smp.bodies;
-        if (smp.done) state.flight = null;
       }
       const drawnWheel = drawAstrolabe(g, {
         ...geom,

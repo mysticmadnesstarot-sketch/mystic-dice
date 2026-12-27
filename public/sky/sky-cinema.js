@@ -4,6 +4,7 @@ import {
   RAD, DAY_MS, norm, wrap, skySnapshot,
 } from './ephemeris.js?v=2';
 import { searchPlaces } from './natal.js?v=5';
+import { isReducedMotion } from './sky-date.js?v=2';
 
 const PLACE_KEY = 'mmtc-sky-place-v1';
 
@@ -230,7 +231,7 @@ const flightEase = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 4)
 export function buildTimeFlight(A, fromDate, toDate, {
   includeOuter = false,
   includeNodes = false,
-  reducedMotion = false,
+  reducedMotion = isReducedMotion(),
   startNow = typeof performance !== 'undefined' ? performance.now() : Date.now(),
   durationMs = null,
 } = {}) {
@@ -244,10 +245,10 @@ export function buildTimeFlight(A, fromDate, toDate, {
   const snap1 = skySnapshot(A, new Date(toMs), { includeOuter, includeNodes });
 
   const autoDuration = absDays < 0.0007 ? 0
-    : absDays <= 2 ? 1050
-    : absDays <= 65 ? 1650
-    : absDays <= 500 ? 2250
-    : 2750;
+    : absDays <= 1.5 ? 680
+    : absDays <= 35 ? 1300
+    : absDays <= 400 ? 1900
+    : 2600;
   const duration = reducedMotion ? 0 : (durationMs ?? autoDuration);
   const exactMode = absDays <= 75;
 
@@ -280,7 +281,10 @@ export function buildTimeFlight(A, fromDate, toDate, {
     : rawPhaseDelta;
 
   const skyTurnDeg = absDays < 0.05 ? 0
-    : dir * Math.min(360, absDays <= 2 ? 22 * (absDays / 2) : absDays <= 65 ? 55 + absDays * 1.1 : 120 + Math.min(240, Math.log10(absDays) * 70));
+    : dir * (absDays <= 1.5 ? 28
+      : absDays <= 35 ? 40 + absDays * 1.6
+      : absDays <= 400 ? 185
+      : 220 + Math.min(140, Math.log10(absDays) * 55));
 
   const sample = (nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now()) => {
     if (duration <= 0 || nowMs >= startNow + duration) {

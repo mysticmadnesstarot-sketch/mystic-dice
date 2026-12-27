@@ -13,13 +13,13 @@ import { loadNatal, chartFor, transits, birthForm, natalAspects } from './natal.
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
 import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=1';
 import {
-  dateBar, dayKey, momentOf, longDay, nextMoons,
+  dateBar, dayKey, momentOf, longDay, nextMoons, isReducedMotion,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
-} from './sky-date.js?v=1';
+} from './sky-date.js?v=2';
 import {
   siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
   loadSkyPlace, placeForm, buildTimeFlight,
-} from './sky-cinema.js?v=1';
+} from './sky-cinema.js?v=2';
 
 const OUTER_KEY = 'mmtc-orrery-outer';
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
@@ -27,14 +27,14 @@ const ORDER_ALL = [...ORDER_BASE, ...OUTER_NAMES];
 const SKIN = Object.fromEntries(Object.entries(BODY_META).map(([k, v]) => [k, v.skin]));
 const WORLD_RADIUS = 2.2; // centerpiece tabletop scale (clearly bigger than Astrolabe 1.30 and Volvelle 0.95)
 const RISE = 1.15; // how far above the table the instrument sits, in its own radius units
-const still = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+const still = () => isReducedMotion();
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const loadOuterPref = () => { try { return localStorage.getItem(OUTER_KEY) === 'on'; } catch { return false; } };
 const saveOuterPref = (on) => { try { localStorage.setItem(OUTER_KEY, on ? 'on' : 'off'); } catch { /* temporary */ } };
 
 // ---- the great orrery: brass rings seen at a slant, cropped by the screen.
 // Each planet rides its own ring at its real zodiac longitude; ring sizes are for reading, not real distances.
-function orrery(g, { cx, cy, S, az, bodies, natal = null, natalAlpha = 1, natalPulse = 0, pair = null, slant = 0.55, labels = 1, showOuter = false, scrubActive = false }) {
+function orrery(g, { cx, cy, S, az, bodies, natal = null, natalAlpha = 1, natalPulse = 0, pair = null, slant = 0.55, labels = 1, showOuter = false, scrubActive = false, archAlpha = 1 }) {
   const k = slant;
   const order = showOuter ? ORDER_ALL : ORDER_BASE;
   const tx = makeBrassTextures(g, cx, cy, Math.max(0.3, S / 260));
@@ -71,8 +71,11 @@ function orrery(g, { cx, cy, S, az, bodies, natal = null, natalAlpha = 1, natalP
       ball(g, cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt), i % 3 ? w * 0.13 : w * 0.24, '#fff0c4', '#b88f4e', '#3c2a12');
     }
   };
+  g.save();
+  g.globalAlpha *= archAlpha;
   arch(S * 1.04, S * 1.12, -0.16, S * 0.042);
   arch(S * 1.14, S * 0.9, 0.2, S * 0.028);
+  g.restore();
 
   // Outer engraved zodiac dial (turn this rim to scrub time!)
   const dial = S * (showOuter ? 1.14 : 1.04), dw = S * 0.15;
@@ -356,7 +359,7 @@ export function initObservatory() {
   const stage = document.getElementById('stage');
   if (!stage) return;
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=12', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=13', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -621,21 +624,23 @@ export function initObservatory() {
         if (!state.seq) {
           state.flight = null;
           state.skyBaseAz = null;
-          if (!state.horizonMode) cinemaHud.hidden = true;
+          cinemaHud.hidden = true;
+          bar.set(dayKey(smp.simDate));
         }
       }
       return smp;
     };
     const startFlightTo = (date, { durationMs = null, fromMoment = state.moment } = {}) => {
       if (!Aref) return;
-      state.flight = buildTimeFlight(Aref, fromMoment, date, {
+      const startFrom = state.flight ? state.flight.sample(performance.now()).simDate : fromMoment;
+      state.flight = buildTimeFlight(Aref, startFrom, date, {
         includeOuter: showOuter,
         reducedMotion: still(),
         durationMs,
       });
       state.skyBaseAz = state.az;
-      if (state.flight.absDays > 3 && !state.seq && state.flight.duration > 0) {
-        cinemaHud.hidden = false;
+      if (!state.seq) {
+        cinemaHud.hidden = true;
         cinemaSkip.hidden = true;
       }
     };
@@ -663,14 +668,17 @@ export function initObservatory() {
       state.moment = date;
       state.day = dayKey(date);
       state.sky = skySnapshot(Aref, date, { includeOuter: showOuter });
-      bar.set(state.day);
       if (animate && !still() && !state.seq) {
         state.goal = null;
         startFlightTo(date, { fromMoment });
-      } else if (!animate) {
-        state.flight = null;
-        state.skyBaseAz = null;
-        if (!state.seq) cinemaHud.hidden = true;
+        bar.set(state.day, { keepFlaps: Boolean(state.flight && state.flight.absDays > 2) });
+      } else {
+        if (!animate) {
+          state.flight = null;
+          state.skyBaseAz = null;
+          if (!state.seq) cinemaHud.hidden = true;
+        }
+        bar.set(state.day);
       }
       refreshCurrentView(announce);
     };
@@ -784,7 +792,16 @@ export function initObservatory() {
       updateHoursBar();
       const held = [...me.children].indexOf(document.activeElement);
       me.replaceChildren();
-      button('The sky', showing === 'sky', () => { setTall(false); showSky(); });
+      button('The sky', showing === 'sky', () => {
+        setTall(false);
+        const live = getSkyMoment();
+        if (Math.abs(state.moment.getTime() - live.getTime()) > 60_000) {
+          showing = 'sky';
+          applyMoment(live, true, false);
+        } else {
+          showSky();
+        }
+      });
       const p = activePlace();
       if (!p) {
         button('Set location', null, editPlace);
@@ -818,8 +835,25 @@ export function initObservatory() {
       if (!chart) {
         button('Add birth details', null, editBirth);
       } else {
-        button(isToday() ? 'You today' : 'You then', showing === 'you', () => { setTall(false); showYou(); });
-        button('Your chart', showing === 'chart', () => { showChart(); setTall(true); });
+        button(isToday() ? 'You today' : 'You then', showing === 'you', () => {
+          setTall(false);
+          const live = getSkyMoment();
+          if (Math.abs(state.moment.getTime() - live.getTime()) > 60_000) {
+            showing = 'you';
+            applyMoment(live, true, false);
+          } else {
+            showYou();
+          }
+        });
+        button('Your chart', showing === 'chart', () => {
+          showing = 'chart';
+          if (record && Math.abs(state.moment.getTime() - record.instant) > 60_000) {
+            applyMoment(new Date(record.instant), true, false);
+          } else {
+            showChart();
+          }
+          setTall(true);
+        });
         button('Connection', showing === 'pair', () => { setTall(false); showPair(); });
         if (showing === 'chart') {
           button('Replay birth sky', null, startBirthSequence);
@@ -923,7 +957,7 @@ export function initObservatory() {
           untimed ? `Without ${untimed} birth time there is no rising sign or houses, and the Moon is left out of the contacts because it moves too far in a day.` : '', warning].filter(Boolean).join('\n'),
         meta: 'Rings mark where your planets stood at birth, diamonds mark theirs, on the same tropical zodiac.',
       });
-      state.goal = { az: chart.bodies.find((b) => b.name === (list[0]?.mine || 'Sun')).lon, up: 0 };
+      if (!state.flight) state.goal = { az: chart.bodies.find((b) => b.name === (list[0]?.mine || 'Sun')).lon, up: 0 };
     };
     const onDay = () => isToday() ? 'today' : 'on this day';
     const showYou = (warning = '') => {
@@ -942,7 +976,7 @@ export function initObservatory() {
         meta: `${shownDay()} · Born in ${record.place.name} · Tropical zodiac, whole sign houses`,
       });
       tabs();
-      state.goal = { az: moonNow.lon, up: 0 };
+      if (!state.flight) state.goal = { az: moonNow.lon, up: 0 };
     };
     const showChart = () => {
       showing = 'chart';
@@ -1144,9 +1178,11 @@ export function initObservatory() {
       if (state.seq && Aref) {
         if (state.seq.act === 1) {
           cinemaText.textContent = `${fmtMonthYear(simDate)} · travelling to ${record.place.name.split(',')[0]}`;
+          bar.preview(simDate);
           if (smp?.done) {
             state.seq.act = 2;
             state.seq.actStart = now;
+            bar.set(dayKey(new Date(state.seq.birthMs)));
             if (!record.timeUnknown) {
               state.horizonMode = true;
               state.horizonAz = record.place.lat < 0 ? 68 : 98;
@@ -1168,6 +1204,7 @@ export function initObservatory() {
           cinemaText.textContent = asc !== null
             ? `${SIGNS[signIndex(asc)].name} rises on the eastern horizon — House 1 begins`
             : `The sky over ${record.place.name.split(',')[0]} on the day you were born`;
+          bar.set(dayKey(new Date(state.seq.birthMs)));
           updateHoursBar(simDate);
           if (p2 >= 1) {
             state.seq.act = 3;
@@ -1184,10 +1221,11 @@ export function initObservatory() {
           }
         } else if (state.seq.act === 3) {
           cinemaText.textContent = `Your birth rings stay etched in gold → ${fmtMonthYear(simDate)}`;
+          bar.preview(simDate);
           if (smp?.done) endSequence(true);
         }
-      } else if (state.flight && !smp?.done && state.flight.absDays > 3) {
-        cinemaText.textContent = fmtMonthYear(simDate);
+      } else if (state.flight && !smp?.done) {
+        bar.preview(simDate);
       }
 
       // Spin starry vault smoothly along with active date flight (when not manually dragging)
@@ -1410,7 +1448,7 @@ export function initObservatory() {
         ...inst, az, bodies: state.pair ? [] : bodies || data?.bodies,
         natal: state.natal, natalAlpha: state.natalAlpha, natalPulse: state.natalPulse,
         pair: state.pair, labels: smooth((state.t - 0.7) / 0.3),
-        showOuter, scrubActive: state.scrubActive,
+        showOuter, scrubActive: state.scrubActive, archAlpha: state.horizonMode ? 0.16 : 1,
       });
       g.restore();
       state.lastInst = { ...inst, dial: made.dial, dw: made.dw };
