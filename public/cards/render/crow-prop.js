@@ -71,7 +71,7 @@ const FRAG = `
 #endif
     if (dot(N, V) < 0.0) N = -N;
     vec3 t = texture2D(uTex, vUv).rgb;
-    vec3 base = t * t * vColor * uFactor * 0.45;               // linear light
+    vec3 base = t * t * vColor * uFactor * 0.7;               // linear light
     vec3 K = normalize(vec3(-0.35, -0.5, 0.8)), C = normalize(uLamp - vPos);
     float key = max(dot(N, K), 0.0), sky = 0.5 + 0.5 * N.z;
     float lamp = max(dot(N, C), 0.0) * uLit;
@@ -252,6 +252,18 @@ export function createCrowProp(renderer) {
     let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, last = 0, arrived = 0;
     // Placed by his head: that point stays put and the rest of him trails back out of view.
     // heading is which way he faces across the table, roll tips his flank toward the reader.
+    // He watches the reader's finger or mouse, then goes back to minding his own business
+    let seen = null;
+    const watch = (e) => { seen = { x: e.clientX, y: e.clientY, at: performance.now() / 1000 }; };
+    for (const type of ['pointermove', 'pointerdown']) addEventListener(type, watch, { capture: true, passive: true });
+    const lookAt = (time) => {
+      if (!seen || time - seen.at > 2.5 || !crow.at) return null;
+      const p = renderer.screenToTable(seen.x, seen.y, 0.5);
+      const dx = p.x - crow.at.x, dy = p.y - crow.at.y;
+      const turnBy = Math.atan2(Math.sin(Math.atan2(dy, dx) - crow.heading), Math.cos(Math.atan2(dy, dx) - crow.heading));
+      const down = Math.atan2(crow.at.z - 0.5, Math.hypot(dx, dy)) - 0.45;
+      return [Math.max(-0.4, Math.min(0.55, down)), Math.max(-1.2, Math.min(1.2, turnBy)), 0];
+    };
     const modelAt = (p, heading, roll, h) => {
       const s = SIZE * SHAPE.scale;
       const f = [Math.cos(heading), Math.sin(heading), 0], side = [-f[1], f[0], 0];
@@ -286,7 +298,8 @@ export function createCrowProp(renderer) {
         crow.walking = far > (crow.walking ? 0.05 : 0.25);
         if (time > nextGlance) { glance = GLANCES[Math.floor(Math.random() * GLANCES.length)]; nextGlance = time + 4 + Math.random() * 7; }
         const ease = 1 - Math.exp(-dt * 8); // the turn itself is quick
-        head = head.map((v, i) => v + ((crow.asleep ? 0 : glance[i]) - v) * ease);
+        const want = (!still && lookAt(time)) || glance;
+        head = head.map((v, i) => v + ((crow.asleep ? 0 : want[i]) - v) * ease);
         nap += ((crow.asleep ? 1 : 0) - nap) * (1 - Math.exp(-dt * 2.5));
         const clip = crow.walking && clips.Walk ? clips.Walk : clips.Idle;
         const local = sample(clip, still ? 0 : (time * (crow.walking ? 1 : 0.4)) % clip.length);
