@@ -12,19 +12,19 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=374';
+import { TableDrawerController } from '../table/drawer.js?v=375';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=255';
+import { TABLE_TOOLS } from '../table/tools.js?v=256';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=42';
-import { initShareSpread } from './share-spread.js?v=36';
+import { TableMats } from './render/table-mats.js?v=43';
+import { initShareSpread } from './share-spread.js?v=37';
 import { initJournal } from '../journal/journal.js?v=1';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=255';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=256';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -1321,7 +1321,7 @@ async function initTarotCards() {
       for (const i of d.sim.spreadAssignments.keys()) taken.add(i);
     }
     sim.reservedSlots = taken;
-    sim.restingSpots = [...parked.values()].flatMap((d) => d.model.tableIds.map((c) => d.sim.bodies.get(c)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY, z: b.z })));
+    sim.restingSpots = [...parked.values()].flatMap((d) => d.model.tableIds.map((c) => d.sim.bodies.get(c)).filter(Boolean).map((b) => ({ x: b.tableX, y: b.tableY, z: b.restZ || 0 })));
   }
 
   // Touching a resting deck makes it the one in use at once, so that same touch can pull a card.

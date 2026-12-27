@@ -28,3 +28,5 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - 2026-12-26 (Claude), dev only: guide now asks for Gather, then slides the drawer to the decks, scrolls down and back, and says up to 3 decks; a "New reading" button sits beside Keep/Journal after a finished reading (unsaved asks for a second tap). Open: report that decks cannot be switched in the Home Screen app (not reproduced; fresh Home Screen storage reruns the guide, which locks the drawer).
 
 - 2026-12-26 (Claude), dev only: Famous Places (Hiroshige) cards trimmed to the printed picture with one even cream border (tools/decks/trim_hiroshige.py; rerun after any rebuild).
+
+- 2026-12-26 (Claude), dev only: the fan no longer bobs when loose cards are tapped, flipped or laid down (its floor uses resting heights, not live card height).

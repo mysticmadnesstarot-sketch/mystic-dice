@@ -1316,7 +1316,8 @@ export class DeckPhysicsSim {
   // Loose cards stay where they lie and the fan spreads over the top of them.
   getFanFloor() {
     let top = 0;
-    for (const id of this.model.tableIds) if (id !== this.inspectedCardId) top = Math.max(top, this.bodies.get(id)?.z || 0);
+    // resting heights only: a card being tapped, flipped or dropped must not bob the whole fan
+    for (const id of this.model.tableIds) top = Math.max(top, this.bodies.get(id)?.restZ || 0);
     for (const s of this.restingSpots || []) top = Math.max(top, s.z || 0);
     return top;
   }
@@ -2258,6 +2259,7 @@ export class DeckPhysicsSim {
 
       const targetX = isInspected ? inspectPose.x : b.tableX + flipShiftX + demoShiftX;
       const targetY = isInspected ? inspectPose.y : b.tableY + flipShiftY + demoShiftY;
+      b.restZ = restingZ; // where it lies, whatever it is doing right now
       const targetZ = (isInspected ? inspectPose.z : restingZ) + flipLift;
       const targetRx = flipRx + demoRxAdd;
       const targetRy = (card.faceUp ? Math.PI : 0) + demoRyAdd;
