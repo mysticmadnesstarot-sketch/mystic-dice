@@ -113,14 +113,18 @@ export function makeBrassTextures(g, cx, cy, scale = 1) {
   worn?.setTransform(new DOMMatrix().translate(cx, cy).scale(Math.max(0.35, scale * 0.87)));
   return (draw) => {
     g.save();
+    const prevAlpha = g.globalAlpha;
     if (worked) {
       g.globalCompositeOperation = 'overlay';
+      g.globalAlpha = prevAlpha * 0.36;
       draw(worked);
       g.globalCompositeOperation = 'soft-light';
+      g.globalAlpha = prevAlpha * 0.22;
       draw(worked);
     }
     if (worn) {
       g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = prevAlpha * 0.38;
       draw(worn);
     }
     g.restore();

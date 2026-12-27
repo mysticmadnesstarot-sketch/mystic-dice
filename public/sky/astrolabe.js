@@ -11,7 +11,7 @@ import {
 import {
   ball, brassLinearGradient, silverBrassGradient, brassRadialGradient, makeBrassTextures,
   drawRivet, drawEngravedTicks, playBrassTick,
-} from './brass.js?v=1';
+} from './brass.js?v=2';
 import {
   LIFT_MS, clamp, smooth, mix, liftStage, starField, paintStars, carryTable, restTable,
 } from './look-up.js?v=1';

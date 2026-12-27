@@ -8,7 +8,7 @@ import {
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
-} from './brass.js?v=1';
+} from './brass.js?v=2';
 import { loadNatal, chartFor, transits, birthForm, natalAspects } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine, drawPair } from './connection.js?v=3';
 import { LIFT_MS, clamp, smooth, mix, liftStage, skyCamera, starField, paintNight, paintStars, paintCloth, carryTable, restTable } from './look-up.js?v=1';
@@ -204,12 +204,16 @@ function stand(g, { cx, cy, S, slant }, alpha) {
   };
   const metal = (path) => {
     path(); g.fill();
-    g.save(); path(); g.clip(); g.globalCompositeOperation = 'overlay';
+    g.save(); path(); g.clip();
+    const baseAlpha = g.globalAlpha;
+    g.globalCompositeOperation = 'overlay';
+    g.globalAlpha = baseAlpha * 0.38;
     const pinned = new DOMMatrix().translate(cx, cy).scale(Math.max(0.3, S / 260));
     const grainFill = g.createPattern(grainTile(), 'repeat'); grainFill.setTransform(pinned);
     g.fillStyle = grainFill;
     g.fillRect(cx - S * 1.2, cy - S * 1.6, S * 2.4, S * 2.4);
     g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = baseAlpha * 0.38;
     const wearFill = g.createPattern(wearTile(), 'repeat'); wearFill.setTransform(pinned);
     g.fillStyle = wearFill;
     g.fillRect(cx - S * 1.2, cy - S * 1.6, S * 2.4, S * 2.4);
@@ -288,10 +292,17 @@ function stand(g, { cx, cy, S, slant }, alpha) {
     g.bezierCurveTo(cx - S * 0.04, at(0.18), cx - S * 0.2, at(0.45), cx - S * 0.07, at(0.68));
     g.lineTo(cx - S * 0.1, y1); g.lineTo(cx + S * 0.1, y1); g.lineTo(cx + S * 0.07, at(0.68));
     g.bezierCurveTo(cx + S * 0.2, at(0.45), cx + S * 0.04, at(0.18), cx + S * 0.19, y0);
+    g.ellipse(cx, y0, S * 0.19, S * 0.19 * slant, 0, 0, Math.PI);
     g.closePath();
   };
   g.fillStyle = gold(S * 0.19);
   metal(stem);
+  // Subtle rounded collar contact line where the stem meets the base tier
+  g.strokeStyle = 'rgba(20,12,4,.42)';
+  g.lineWidth = Math.max(1, S * 0.008);
+  g.beginPath();
+  g.ellipse(cx, cy - S * 0.17, S * 0.19, S * 0.19 * slant, 0, 0.08, Math.PI - 0.08);
+  g.stroke();
   g.restore();
 }
 
