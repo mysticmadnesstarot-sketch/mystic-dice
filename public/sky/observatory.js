@@ -3,8 +3,8 @@
 // The ring of signs is a chart of the zodiac (tropical), not your local horizon; the star figures are real constellations.
 // With your birth details (sky/natal.js) it also marks where each planet stood then and how the active date meets it.
 import {
-  RAD, DAY_MS, SIGNS, HOUSES, CLASSICAL_NAMES, OUTER_NAMES, ALL_PLANET_NAMES, BODY_META,
-  wrap, signIndex, loadAstronomy, skySnapshot, nextStation, formatDeg, houseOf,
+  RAD, DAY_MS, HOUR_MS, SIGNS, HOUSES, CLASSICAL_NAMES, OUTER_NAMES, BODY_META,
+  norm, wrap, signIndex, loadAstronomy, skySnapshot, nextStation, formatDeg, houseOf,
 } from './ephemeris.js?v=2';
 import {
   ball, grainTile, wearTile, makeBrassTextures, brassLinearGradient, playBrassTick,
@@ -16,6 +16,10 @@ import {
   dateBar, dayKey, momentOf, longDay, nextMoons,
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
 } from './sky-date.js?v=1';
+import {
+  siderealDeg, ascendantLon, midheavenLon, eclipticToHorizontal, equatorialToHorizontal,
+  loadSkyPlace, placeForm, buildTimeFlight,
+} from './sky-cinema.js?v=1';
 
 const OUTER_KEY = 'mmtc-orrery-outer';
 const ORDER_BASE = ['Moon', 'Mercury', 'Venus', 'Sun', 'Mars', 'Jupiter', 'Saturn'];
@@ -30,7 +34,7 @@ const saveOuterPref = (on) => { try { localStorage.setItem(OUTER_KEY, on ? 'on' 
 
 // ---- the great orrery: brass rings seen at a slant, cropped by the screen.
 // Each planet rides its own ring at its real zodiac longitude; ring sizes are for reading, not real distances.
-function orrery(g, { cx, cy, S, az, bodies, natal = null, pair = null, slant = 0.55, labels = 1, showOuter = false, scrubActive = false }) {
+function orrery(g, { cx, cy, S, az, bodies, natal = null, natalAlpha = 1, natalPulse = 0, pair = null, slant = 0.55, labels = 1, showOuter = false, scrubActive = false }) {
   const k = slant;
   const order = showOuter ? ORDER_ALL : ORDER_BASE;
   const tx = makeBrassTextures(g, cx, cy, Math.max(0.3, S / 260));
@@ -110,13 +114,26 @@ function orrery(g, { cx, cy, S, az, bodies, natal = null, pair = null, slant = 0
     ring(radius(i), S * (showOuter ? 0.023 : 0.028), i >= 7);
   }
 
-  // Birth-chart markers left as small rings on each track
-  for (const b of pair ? [] : natal || []) {
-    const idx = order.indexOf(b.name);
-    if (idx < 0) continue;
-    const q = on(b.lon, radius(idx)), size = S * 0.024;
-    g.strokeStyle = 'rgba(12,10,24,.9)'; g.lineWidth = size * 0.75; g.beginPath(); g.arc(q.x, q.y, size, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = SKIN[b.name][0]; g.lineWidth = size * 0.4; g.beginPath(); g.arc(q.x, q.y, size, 0, Math.PI * 2); g.stroke();
+  // Birth-chart markers left as small golden rings on each track (bloom in during Act II of birth sequence)
+  if (!pair && natal?.length && natalAlpha > 0.01) {
+    g.save();
+    for (const b of natal) {
+      const idx = order.indexOf(b.name);
+      if (idx < 0) continue;
+      const q = on(b.lon, radius(idx)), size = S * 0.024;
+      if (natalPulse > 0.01) {
+        const pr = size * (1.2 + natalPulse * 2.2);
+        const halo = g.createRadialGradient(q.x, q.y, size * 0.4, q.x, q.y, pr);
+        halo.addColorStop(0, `rgba(255,222,140,${0.65 * (1 - natalPulse)})`);
+        halo.addColorStop(1, 'rgba(255,222,140,0)');
+        g.globalAlpha = 1;
+        g.fillStyle = halo; g.beginPath(); g.arc(q.x, q.y, pr, 0, Math.PI * 2); g.fill();
+      }
+      g.globalAlpha = natalAlpha;
+      g.strokeStyle = 'rgba(12,10,24,.9)'; g.lineWidth = size * 0.75; g.beginPath(); g.arc(q.x, q.y, size, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = natalPulse > 0.01 ? '#ffe49e' : SKIN[b.name][0]; g.lineWidth = size * 0.44; g.beginPath(); g.arc(q.x, q.y, size, 0, Math.PI * 2); g.stroke();
+    }
+    g.restore();
   }
 
   const pairUp = () => pair && drawPair(g, {
@@ -339,7 +356,7 @@ export function initObservatory() {
   const stage = document.getElementById('stage');
   if (!stage) return;
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=11', import.meta.url);
+  css.rel = 'stylesheet'; css.href = new URL('./observatory.css?v=12', import.meta.url);
   document.head.appendChild(css);
 
   const prop = document.createElement('canvas');
@@ -478,7 +495,15 @@ export function initObservatory() {
     el.className = 'sky';
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Today’s sky');
     el.innerHTML = `<canvas></canvas>
-      <div class="sky-top"><div class="sky-top-row"><button type="button" class="sky-back">Back to the table</button></div></div>
+      <div class="sky-top">
+        <div class="sky-top-row"><button type="button" class="sky-back">Back to the table</button></div>
+        <div class="sky-hours" hidden role="group" aria-label="Time of day">
+          <button type="button" data-hr="-2" aria-label="Two hours earlier">−2h</button>
+          <span class="sky-hour-label"></span>
+          <button type="button" data-hr="2" aria-label="Two hours later">+2h</button>
+        </div>
+        <div class="sky-cinema-hud" hidden aria-live="polite"><span class="sky-cinema-text"></span><button type="button" class="sky-cinema-skip" hidden>Skip</button></div>
+      </div>
       <p class="sky-said" role="status"></p>
       <section class="meaning-card sky-card" data-state="hidden" aria-label="About the sky">
         <div class="meaning-card-top" role="button" tabindex="0" aria-expanded="false">
@@ -500,11 +525,56 @@ export function initObservatory() {
     const initialMoment = getSkyMoment();
     const state = view = {
       t: 0, start: performance.now(), dir: 1, length, az: az0(), up: 0, goal: null, hits: [],
-      raf: 0, tall: false, moment: initialMoment, day: dayKey(initialMoment), sky: null, was: null, moved: 0, rise: 0,
-      lastInst: null, scrubActive: false,
+      raf: 0, tall: false, moment: initialMoment, day: dayKey(initialMoment), sky: null,
+      flight: null, skyBaseAz: null, skyTurnGoal: 0,
+      horizonMode: false, horizonAz: 98, lastHorizonY: null,
+      natalAlpha: 1, natalPulse: 0, seq: null,
+      rise: 0, lastInst: null, scrubActive: false,
     };
+    const cinemaHud = el.querySelector('.sky-cinema-hud');
+    const cinemaText = el.querySelector('.sky-cinema-text');
+    const cinemaSkip = el.querySelector('.sky-cinema-skip');
+    const hoursBar = el.querySelector('.sky-hours');
+    const hourLabel = el.querySelector('.sky-hour-label');
+    let skyPlace = loadSkyPlace();
+    const activePlace = () => ((showing === 'chart' || Boolean(state.seq)) && record?.place) ? record.place : (skyPlace || record?.place || null);
+    const fmtClock = (date, place) => {
+      try {
+        return new Intl.DateTimeFormat(undefined, { timeZone: place?.zone || undefined, hour: 'numeric', minute: '2-digit', month: 'short', day: 'numeric' }).format(date);
+      } catch { return longDay(date); }
+    };
+    const fmtMonthYear = (date) => {
+      try { return new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(date); }
+      catch { return longDay(date); }
+    };
+    const updateHoursBar = (simDate = state.moment) => {
+      const p = activePlace();
+      hoursBar.hidden = !(state.horizonMode && p && !state.pair);
+      if (!hoursBar.hidden) hourLabel.textContent = `${fmtClock(simDate, p)} · ${p.name.split(',')[0]}`;
+    };
+    const endSequence = (announce = true) => {
+      if (!state.seq) return;
+      const dest = state.seq.returnTo;
+      state.seq = null;
+      state.flight = null;
+      state.natalAlpha = 1;
+      state.natalPulse = 0;
+      state.horizonMode = false;
+      cinemaHud.hidden = true;
+      cinemaSkip.hidden = true;
+      state.moment = dest;
+      state.day = dayKey(dest);
+      if (Aref) state.sky = skySnapshot(Aref, dest, { includeOuter: showOuter });
+      bar.set(state.day);
+      updateHoursBar();
+      if (chart) showYou();
+      else showSky();
+      if (announce) el.querySelector('.sky-said').textContent = 'Returned to today with your birth rings set on the brass tracks.';
+    };
+    cinemaSkip.addEventListener('click', () => endSequence(true));
     const close = () => {
       if (state.dir < 0) return;
+      state.seq = null;
       state.pair = null;
       state.dir = -1;
       state.start = performance.now() - (1 - state.t) * length;
@@ -516,6 +586,7 @@ export function initObservatory() {
       if (e.key !== 'Escape') return;
       const form = el.querySelector('.sky-birth');
       if (form) form.remove();
+      else if (state.seq) endSequence(true);
       else close();
     };
     addEventListener('keydown', onKey);
@@ -540,15 +611,38 @@ export function initObservatory() {
       const s = SIGNS[signIndex(lon)];
       return [s.name, s.kind, s.theme];
     };
-    const drawnBodies = (now = performance.now()) => {
+    const drawnSample = (now = performance.now()) => {
       if (!state.sky) return null;
-      const k = smooth((now - state.moved) / 900);
-      if (!state.was || state.was.length !== state.sky.bodies.length || k >= 1) return state.sky.bodies;
-      return state.sky.bodies.map((b, i) => ({ ...b, lon: state.was[i].lon + wrap(b.lon - state.was[i].lon) * k }));
+      if (!state.flight) {
+        return { done: true, simDate: state.moment, bodies: state.sky.bodies, phaseAngle: state.sky.phaseAngle, lit: state.sky.lit, skyTurnDeg: 0 };
+      }
+      const smp = state.flight.sample(now);
+      if (smp.done) {
+        if (!state.seq) {
+          state.flight = null;
+          state.skyBaseAz = null;
+          if (!state.horizonMode) cinemaHud.hidden = true;
+        }
+      }
+      return smp;
+    };
+    const startFlightTo = (date, { durationMs = null, fromMoment = state.moment } = {}) => {
+      if (!Aref) return;
+      state.flight = buildTimeFlight(Aref, fromMoment, date, {
+        includeOuter: showOuter,
+        reducedMotion: still(),
+        durationMs,
+      });
+      state.skyBaseAz = state.az;
+      if (state.flight.absDays > 3 && !state.seq && state.flight.duration > 0) {
+        cinemaHud.hidden = false;
+        cinemaSkip.hidden = true;
+      }
     };
     const isToday = () => state.day === dayKey();
     const shownDay = () => longDay(state.moment);
     const refreshCurrentView = (announce = false) => {
+      updateHoursBar();
       if (showing === 'you') showYou();
       else if (showing === 'sky') showSky();
       else if (showing === 'retro') showRetrogrades();
@@ -565,24 +659,42 @@ export function initObservatory() {
 
     const applyMoment = (date, animate = true, announce = false) => {
       if (!Aref) return;
-      state.was = (still() || !animate) ? null : drawnBodies();
-      state.moved = performance.now();
+      const fromMoment = state.moment;
       state.moment = date;
       state.day = dayKey(date);
       state.sky = skySnapshot(Aref, date, { includeOuter: showOuter });
       bar.set(state.day);
+      if (animate && !still() && !state.seq) {
+        state.goal = null;
+        startFlightTo(date, { fromMoment });
+      } else if (!animate) {
+        state.flight = null;
+        state.skyBaseAz = null;
+        if (!state.seq) cinemaHud.hidden = true;
+      }
       refreshCurrentView(announce);
     };
 
     const bar = dateBar(el.querySelector('.sky-top'), (day) => {
+      state.seq = null;
+      cinemaSkip.hidden = true;
       if (day === dayKey()) resetSkyMoment('orrery');
       else setSkyMoment(momentOf(day), 'orrery');
     });
     bar.el.hidden = true;
     bar.set(state.day);
+    // Hour buttons on the Local Horizon bar
+    hoursBar.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hr]');
+      if (!b || !Aref) return;
+      const deltaH = Number(b.dataset.hr);
+      const next = new Date(state.moment.getTime() + deltaH * HOUR_MS);
+      state.seq = null;
+      applyMoment(next, true, true);
+    });
 
     const offMoment = onSkyMoment((date, src) => {
-      if (view !== state) return;
+      if (view !== state || state.seq) return;
       applyMoment(date, src !== 'orrery-scrub', src !== 'orrery-scrub');
     });
 
@@ -603,18 +715,100 @@ export function initObservatory() {
       close();
       setTimeout(() => window.__MM_ASTROLABE__?.open?.(mode), still() ? 40 : 420);
     };
+    const editPlace = () => {
+      if (!state.sky || el.querySelector('.sky-birth')) return;
+      setTall(false);
+      placeForm(el, {
+        place: skyPlace,
+        onSave: (next) => {
+          skyPlace = next;
+          state.horizonMode = true;
+          state.horizonAz = next.lat < 0 ? 68 : 108;
+          state.goal = null;
+          updateHoursBar();
+          tabs();
+          const asc = Aref ? ascendantLon(Aref, state.moment, next) : null;
+          if (asc !== null) {
+            say({
+              title: `${next.name.split(',')[0]} horizon`,
+              keys: `${SIGNS[signIndex(asc)].name} ${Math.floor(asc % 30)}° rising`,
+              blurb: `From ${next.name}, ${SIGNS[signIndex(asc)].name} is rising over the eastern horizon right now — making it House 1.`,
+              copy: 'Drag along the horizon ridge, or tap −2h / +2h above, to watch signs and planets rise in the east and wheel across the sky.',
+              meta: `${fmtClock(state.moment, next)} · Local horizon`,
+            });
+          }
+        },
+        onForget: () => {
+          skyPlace = null;
+          if (!record?.place) state.horizonMode = false;
+          updateHoursBar();
+          showSky();
+        },
+      });
+    };
+
+    // 3-Act cinematic birth sequence: Rewind -> Horizon & Golden Ring Imprint -> Return to Today
+    const startBirthSequence = () => {
+      if (!record || !Aref) return;
+      if (still()) {
+        state.natalAlpha = 1;
+        showYou();
+        return;
+      }
+      setTall(false);
+      const returnTo = getSkyMoment();
+      const birthMs = record.instant;
+      const preBirth = new Date(record.timeUnknown ? birthMs : birthMs - 2 * HOUR_MS);
+      state.goal = null;
+      state.pair = null;
+      state.natalAlpha = 0;
+      state.natalPulse = 0;
+      state.horizonMode = false;
+      state.seq = { act: 1, returnTo, birthMs, place: record.place, startNow: performance.now() };
+      state.flight = buildTimeFlight(Aref, state.moment, preBirth, {
+        includeOuter: showOuter,
+        reducedMotion: false,
+        durationMs: 2600,
+      });
+      state.skyBaseAz = state.az;
+      cinemaHud.hidden = false;
+      cinemaSkip.hidden = false;
+      cinemaText.textContent = `Rewinding to ${longDay(new Date(birthMs))}…`;
+      updateHoursBar();
+      tabs();
+    };
+
     const tabs = () => {
       state.pair = showing === 'pair' && theirs ? onRings(theirs) : null;
       bar.el.hidden = Boolean(state.pair);
+      updateHoursBar();
       const held = [...me.children].indexOf(document.activeElement);
       me.replaceChildren();
       button('The sky', showing === 'sky', () => { setTall(false); showSky(); });
+      const p = activePlace();
+      if (!p) {
+        button('Set location', null, editPlace);
+      } else {
+        button(state.horizonMode ? 'Horizon: on' : 'Horizon: off', state.horizonMode, () => {
+          state.horizonMode = !state.horizonMode;
+          if (state.horizonMode) state.horizonAz = p.lat < 0 ? 68 : 108;
+          state.goal = null;
+          updateHoursBar();
+          tabs();
+          if (state.horizonMode && Aref) {
+            const asc = ascendantLon(Aref, state.moment, p);
+            if (asc !== null) {
+              el.querySelector('.sky-said').textContent = `Local horizon for ${p.name}: ${formatDeg(asc)} rising.`;
+            }
+          }
+        });
+      }
       button('Retrogrades', showing === 'retro', () => { showRetrogrades(); setTall(true); });
       button(showOuter ? 'Outer: on' : 'Outer: off', showOuter, () => {
         showOuter = !showOuter;
         saveOuterPref(showOuter);
         if (Aref) {
-          state.was = null;
+          state.flight = null;
           state.sky = skySnapshot(Aref, state.moment, { includeOuter: showOuter });
           data = state.sky;
           readChart();
@@ -627,12 +821,17 @@ export function initObservatory() {
         button(isToday() ? 'You today' : 'You then', showing === 'you', () => { setTall(false); showYou(); });
         button('Your chart', showing === 'chart', () => { showChart(); setTall(true); });
         button('Connection', showing === 'pair', () => { setTall(false); showPair(); });
-        if (showing === 'chart') button('Open flat Astrolabe', null, () => openAstrolabe('natal'));
-        else if (showing === 'pair') {
+        if (showing === 'chart') {
+          button('Replay birth sky', null, startBirthSequence);
+          button('Open flat Astrolabe', null, () => openAstrolabe('natal'));
+        } else if (showing === 'pair') {
           button(theirs ? `Edit ${other.name}` : 'Add someone', null, editOther);
           button('Open flat Astrolabe', null, () => openAstrolabe('pair'));
-        } else button('Edit', null, editBirth);
+        } else {
+          button('Edit', null, editBirth);
+        }
       }
+      if (state.horizonMode && skyPlace && showing === 'sky') button('Location', null, editPlace);
       me.children[held]?.focus();
     };
     const editBirth = () => {
@@ -640,8 +839,19 @@ export function initObservatory() {
       setTall(false);
       birthForm(el, {
         record,
-        onSave: (next, kept) => { record = next; readChart(); showYou(kept ? '' : 'This browser would not save your details, so they last until you close the page.'); },
-        onForget: () => { record = null; readChart(); showSky(); },
+        onSave: (next, kept) => {
+          record = next;
+          readChart();
+          showYou(kept ? '' : 'This browser would not save your details, so they last until you close the page.');
+          startBirthSequence();
+        },
+        onForget: () => {
+          record = null;
+          state.seq = null;
+          state.natalAlpha = 1;
+          readChart();
+          showSky();
+        },
       });
     };
     const editOther = () => {
@@ -839,17 +1049,35 @@ export function initObservatory() {
     };
 
     canvas.addEventListener('pointerdown', (e) => {
-      if (isOnRim(e.clientX, e.clientY) && Aref) {
+      if (state.seq) return;
+      if (state.horizonMode && state.lastHorizonY !== null && Math.abs(e.clientY - state.lastHorizonY) <= 32 && Aref) {
+        // Dragging along the horizon band scrubs hours of the day live
+        drag = { kind: 'hours', x: e.clientX, y: e.clientY, ms: state.moment.getTime(), moved: false };
+      } else if (isOnRim(e.clientX, e.clientY) && Aref) {
         drag = { kind: 'scrub', x: e.clientX, y: e.clientY, lastA: rimAngle(e.clientX, e.clientY), ms: state.moment.getTime(), moved: false };
         state.scrubActive = true;
       } else {
-        drag = { kind: 'pan', x: e.clientX, y: e.clientY, az: state.az, up: state.up, moved: false };
+        drag = { kind: 'pan', x: e.clientX, y: e.clientY, az: state.horizonMode ? state.horizonAz : state.az, up: state.up, moved: false };
       }
       state.goal = null;
       canvas.setPointerCapture?.(e.pointerId);
     });
     canvas.addEventListener('pointermove', (e) => {
       if (!drag) return;
+      if (drag.kind === 'hours' && Aref) {
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 4) drag.moved = true;
+        // Full width drag = ±12 hours around the starting moment
+        const hoursDelta = (dx / Math.max(240, innerWidth)) * 24;
+        const next = new Date(drag.ms + hoursDelta * HOUR_MS);
+        state.flight = null;
+        state.moment = next;
+        state.day = dayKey(next);
+        state.sky = skySnapshot(Aref, next, { includeOuter: showOuter });
+        bar.set(state.day);
+        updateHoursBar(next);
+        return;
+      }
       if (drag.kind === 'scrub') {
         const curA = rimAngle(e.clientX, e.clientY);
         let dA = curA - drag.lastA;
@@ -858,7 +1086,6 @@ export function initObservatory() {
         if (Math.abs(dA) < 0.002) return;
         drag.lastA = curA;
         drag.moved = true;
-        // One full turn counter-clockwise ≈ 30 days forward
         drag.ms += (-dA / (Math.PI * 2)) * 30 * DAY_MS;
         const next = setSkyMoment(new Date(drag.ms), 'orrery-scrub');
         drag.ms = next.getTime();
@@ -872,9 +1099,13 @@ export function initObservatory() {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (Math.hypot(dx, dy) > 8) drag.moved = true;
       if (drag.moved) {
-        state.az = drag.az + dx * 0.3;
+        if (state.horizonMode) {
+          state.horizonAz = norm(drag.az - dx * 0.28);
+        } else {
+          state.az = drag.az + dx * 0.3;
+          readMiddle();
+        }
         state.up = Math.max(-8, Math.min(22, drag.up + dy * 0.1));
-        readMiddle();
       }
     });
     const endDrag = (e) => {
@@ -886,7 +1117,7 @@ export function initObservatory() {
         const hit = state.hits.filter((h) => Math.hypot(h.x - e.clientX, h.y - e.clientY) < h.r).sort((a, b) => a.p - b.p)[0];
         if (state.tall) setTall(false);
         else hit?.go();
-      } else if (was.kind === 'scrub') {
+      } else if (was.kind === 'scrub' || was.kind === 'hours') {
         refreshCurrentView(true);
       }
     };
@@ -905,74 +1136,269 @@ export function initObservatory() {
       if (state.dir) state.t = still() ? (state.dir > 0 ? 1 : 0) : clamp(state.dir > 0 ? (now - state.start) / length : 1 - (now - state.start) / length);
       if (state.dir < 0 && state.t <= 0) return done();
       const { go, tilt } = liftStage(state.t);
-      if (state.goal) { state.az += wrap(state.goal.az - state.az) * 0.09; state.up += (state.goal.up - state.up) * 0.09; }
+      const smp = drawnSample(now);
+      const simDate = smp?.simDate || state.moment;
+      const bodies = smp?.bodies || data?.bodies;
+
+      // Advance 3-Act cinematic birth sequence
+      if (state.seq && Aref) {
+        if (state.seq.act === 1) {
+          cinemaText.textContent = `${fmtMonthYear(simDate)} · travelling to ${record.place.name.split(',')[0]}`;
+          if (smp?.done) {
+            state.seq.act = 2;
+            state.seq.actStart = now;
+            if (!record.timeUnknown) {
+              state.horizonMode = true;
+              state.horizonAz = record.place.lat < 0 ? 68 : 98;
+              state.flight = buildTimeFlight(Aref, new Date(state.seq.birthMs - 2 * HOUR_MS), new Date(state.seq.birthMs), {
+                includeOuter: showOuter,
+                reducedMotion: false,
+                durationMs: 2100,
+              });
+            } else {
+              state.flight = null;
+            }
+            updateHoursBar(simDate);
+          }
+        } else if (state.seq.act === 2) {
+          const p2 = clamp((now - state.seq.actStart) / 2200);
+          state.natalAlpha = smooth(p2 / 0.65);
+          state.natalPulse = Math.sin(clamp((p2 - 0.15) / 0.8) * Math.PI);
+          const asc = !record.timeUnknown ? ascendantLon(Aref, new Date(state.seq.birthMs), record.place) : null;
+          cinemaText.textContent = asc !== null
+            ? `${SIGNS[signIndex(asc)].name} rises on the eastern horizon — House 1 begins`
+            : `The sky over ${record.place.name.split(',')[0]} on the day you were born`;
+          updateHoursBar(simDate);
+          if (p2 >= 1) {
+            state.seq.act = 3;
+            state.natalAlpha = 1;
+            state.natalPulse = 0;
+            state.horizonMode = false;
+            state.flight = buildTimeFlight(Aref, new Date(state.seq.birthMs), state.seq.returnTo, {
+              includeOuter: showOuter,
+              reducedMotion: false,
+              durationMs: 2000,
+            });
+            state.skyBaseAz = state.az;
+            updateHoursBar();
+          }
+        } else if (state.seq.act === 3) {
+          cinemaText.textContent = `Your birth rings stay etched in gold → ${fmtMonthYear(simDate)}`;
+          if (smp?.done) endSequence(true);
+        }
+      } else if (state.flight && !smp?.done && state.flight.absDays > 3) {
+        cinemaText.textContent = fmtMonthYear(simDate);
+      }
+
+      // Spin starry vault smoothly along with active date flight (when not manually dragging)
+      if (!drag && !state.horizonMode && state.flight && state.skyBaseAz !== null && smp) {
+        state.az = state.skyBaseAz + smp.skyTurnDeg;
+      } else if (state.goal) {
+        state.az += wrap(state.goal.az - state.az) * 0.09;
+        state.up += (state.goal.up - state.up) * 0.09;
+      }
       const az = az0() + wrap(state.az - az0()) * go;
       const rise = state.pair ? 0.07 : 0;
       state.rise = still() ? rise : mix(state.rise, rise, 0.1);
       const inst = {
         cx: mix(from.cx, W / 2, go),
-        cy: mix(from.cy - from.S * RISE, H * (0.73 - state.rise), go),
-        S: from.S * ((Math.min(W * (showOuter ? 0.78 : 0.84), H * 0.5) / from.S) ** go),
+        cy: mix(from.cy - from.S * RISE, H * ((state.horizonMode ? 0.78 : 0.73) - state.rise), go),
+        S: from.S * ((Math.min(W * (showOuter ? 0.78 : 0.84), H * (state.horizonMode ? 0.43 : 0.5)) / from.S) ** go),
         slant: mix(from.slant, 0.55, go),
       };
       const s = inst.S / from.S, foot = inst.cy + inst.S * RISE * (1 - go);
       carryTable(deck, box, { x: from.cx, y: from.cy }, { x: inst.cx, y: foot }, s);
 
-      const { far, settled, horizon } = skyCamera(W, H, (17 + state.up) * RAD, tilt);
+      // Gently lift the sky pitch slightly when in Local Horizon view so the Eastern horizon ridge,
+      // compass bearings, and gleaming ASC marker sit cleanly above the Orrery rings.
+      const skyPitch = ((state.horizonMode ? 9 : 17) + state.up) * RAD;
+      const { far, settled, horizon } = skyCamera(W, H, skyPitch, tilt);
       g.clearRect(0, 0, W, H);
       state.hits = [];
-      const bodies = drawnBodies(now);
+      state.lastHorizonY = null;
+      const place = activePlace();
       if (horizon > 0) {
         g.save();
         g.beginPath(); g.rect(0, 0, W, horizon); g.clip();
         paintNight(g, W, H, horizon);
         const shift = horizon - settled;
         g.translate(0, shift);
-        paintStars(g, stars, far, state.az, now, still());
-        const skyAt = (lon) => [-wrap(lon - state.az), 27 + 9 * Math.cos(wrap(lon - state.az) * RAD)];
-        g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1; g.beginPath();
-        let pen = false;
-        for (let lon = -90; lon <= 90; lon += 3) {
-          const q = far(...skyAt(state.az + lon));
-          if (!q) { pen = false; continue; }
-          pen ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y);
-          pen = true;
-        }
-        g.stroke();
-        g.lineWidth = 1; g.lineJoin = 'round';
-        for (const figure of zodiacFigures()) {
-          for (const line of figure) {
-            const points = line.map((star) => {
-              const [a, elv] = skyAt(star.lon);
-              return Math.abs(a) > 95 ? null : far(a, elv + star.lat);
-            });
-            g.strokeStyle = 'rgba(178,190,255,.34)'; g.beginPath();
-            let down = false;
-            for (const q of points) {
-              if (!q) { down = false; continue; }
-              down ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y);
-              down = true;
-            }
-            g.stroke();
-            g.fillStyle = 'rgba(238,240,255,.9)';
-            for (const q of points) if (q) { g.beginPath(); g.arc(q.x, q.y, 1.6, 0, Math.PI * 2); g.fill(); }
+
+        if (state.horizonMode && place && Aref) {
+          // ---- LOCAL HORIZON PERSPECTIVE ----
+          const lst = siderealDeg(Aref, simDate, place.lon);
+          const projH = (azDeg, altDeg) => far(wrap(azDeg - state.horizonAz), altDeg + 15);
+          const hPt = projH(state.horizonAz, 0);
+          if (hPt) state.lastHorizonY = hPt.y + shift;
+
+          // Subtle twilight band right along the local horizon
+          if (hPt) {
+            const tw = g.createLinearGradient(0, hPt.y - 120, 0, hPt.y + 50);
+            tw.addColorStop(0, 'rgba(72,56,110,0)');
+            tw.addColorStop(0.65, 'rgba(130,86,98,.26)');
+            tw.addColorStop(1, 'rgba(30,22,38,.55)');
+            g.fillStyle = tw; g.fillRect(0, hPt.y - 120, W, 170);
           }
-        }
-        g.textAlign = 'center';
-        SIGNS.forEach((sg, i) => {
-          const [a, elv] = skyAt(i * 30), edge = far(a, elv), mid = skyAt(i * 30 + 15), q = far(mid[0], mid[1] - 4.5);
-          if (edge) { g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(edge.x - 0.5, edge.y - 7, 1, 14); }
-          if (!q || Math.abs(mid[0]) > 80) return;
-          g.font = '600 13px Inter, system-ui, sans-serif'; g.fillStyle = 'rgba(232,226,255,.85)'; g.fillText(sg.name.toUpperCase(), q.x, q.y);
-          state.hits.push({ x: q.x, y: q.y - 4 + shift, r: 34, p: 2, go: () => showSign(i) });
-        });
-        for (const b of (!state.pair && bodies) || []) {
-          const [a, elv] = skyAt(b.lon);
-          if (Math.abs(a) > 80) continue;
-          const q = far(a, elv + 4); if (!q) continue;
-          const halo = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, b.size * 2.4);
-          halo.addColorStop(0, '#fff'); halo.addColorStop(0.2, b.colour); halo.addColorStop(1, `${b.colour}00`);
-          g.fillStyle = halo; g.beginPath(); g.arc(q.x, q.y, b.size * 2.4, 0, Math.PI * 2); g.fill();
+          // Stars wheeled around the celestial pole for this exact time & latitude
+          for (const star of stars) {
+            const hp = equatorialToHorizontal(star.az, Math.min(82, star.el * 1.4 - 45), lst, place.lat);
+            if (hp.alt < -4) continue;
+            const q = projH(hp.az, hp.alt); if (!q) continue;
+            g.globalAlpha = star.a * smooth((hp.alt + 4) / 14) * (still() ? 1 : 0.8 + 0.2 * Math.sin(now / 700 + star.tw));
+            g.fillStyle = '#eef0ff'; g.beginPath(); g.arc(q.x, q.y, star.size, 0, Math.PI * 2); g.fill();
+          }
+          g.globalAlpha = 1;
+
+          // Ecliptic curve tilted to this latitude & time
+          g.strokeStyle = 'rgba(244,212,138,.42)'; g.lineWidth = 1.2; g.beginPath();
+          let pen = false;
+          for (let lon = 0; lon <= 360; lon += 4) {
+            const hp = eclipticToHorizontal(Aref, lon, 0, simDate, place);
+            if (hp.alt < -6 || Math.abs(wrap(hp.az - state.horizonAz)) > 95) { pen = false; continue; }
+            const q = projH(hp.az, hp.alt);
+            if (!q) { pen = false; continue; }
+            pen ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y);
+            pen = true;
+          }
+          g.stroke();
+
+          // Zodiac constellations projected onto local horizon
+          g.lineWidth = 1; g.lineJoin = 'round';
+          for (const figure of zodiacFigures()) {
+            for (const line of figure) {
+              const points = line.map((star) => {
+                const hp = eclipticToHorizontal(Aref, star.lon, star.lat, simDate, place);
+                return (hp.alt < -4 || Math.abs(wrap(hp.az - state.horizonAz)) > 92) ? null : projH(hp.az, hp.alt);
+              });
+              g.strokeStyle = 'rgba(178,190,255,.30)'; g.beginPath();
+              let down = false;
+              for (const q of points) {
+                if (!q) { down = false; continue; }
+                down ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y);
+                down = true;
+              }
+              g.stroke();
+            }
+          }
+
+          // Sign labels along the tilted ecliptic
+          g.textAlign = 'center';
+          SIGNS.forEach((sg, i) => {
+            const hp = eclipticToHorizontal(Aref, i * 30 + 15, 0, simDate, place);
+            if (hp.alt < 0 || Math.abs(wrap(hp.az - state.horizonAz)) > 82) return;
+            const q = projH(hp.az, hp.alt + 4); if (!q) return;
+            g.font = '600 11.5px Inter, system-ui, sans-serif';
+            g.fillStyle = 'rgba(244,230,200,.82)';
+            g.fillText(sg.name.toUpperCase(), q.x, q.y);
+            state.hits.push({ x: q.x, y: q.y + shift, r: 28, p: 2, go: () => showSign(i) });
+          });
+
+          // Planets above (bright) and just below (softly dimmed) the local horizon
+          for (const b of (!state.pair && bodies) || []) {
+            const hp = eclipticToHorizontal(Aref, b.lon, 0, simDate, place);
+            if (hp.alt < -12 || Math.abs(wrap(hp.az - state.horizonAz)) > 86) continue;
+            const q = projH(hp.az, hp.alt); if (!q) continue;
+            g.globalAlpha = hp.alt >= 0 ? 1 : 0.35;
+            const halo = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, b.size * 2.5);
+            halo.addColorStop(0, '#fff'); halo.addColorStop(0.25, b.colour); halo.addColorStop(1, `${b.colour}00`);
+            g.fillStyle = halo; g.beginPath(); g.arc(q.x, q.y, b.size * 2.5, 0, Math.PI * 2); g.fill();
+            g.font = '600 11px Inter, system-ui, sans-serif'; g.fillStyle = '#fff';
+            g.fillText(b.name, q.x, q.y - b.size - 6);
+            g.globalAlpha = 1;
+          }
+
+          // Horizon ridge silhouette & compass ticks
+          if (hPt) {
+            g.fillStyle = 'rgba(14,11,20,.88)';
+            g.beginPath(); g.moveTo(0, hPt.y + 80); g.lineTo(0, hPt.y);
+            for (let x = 0; x <= W; x += 18) {
+              const ridge = Math.sin(x * 0.011 + state.horizonAz * 0.05) * 6 + Math.sin(x * 0.029) * 3;
+              g.lineTo(x, hPt.y + ridge);
+            }
+            g.lineTo(W, hPt.y + 80); g.closePath(); g.fill();
+            g.strokeStyle = 'rgba(232,202,138,.48)'; g.lineWidth = 1;
+            g.beginPath(); g.moveTo(0, hPt.y); g.lineTo(W, hPt.y); g.stroke();
+            for (const [deg, lbl] of [[0, 'N'], [45, 'NE'], [90, 'E'], [135, 'SE'], [180, 'S'], [225, 'SW'], [270, 'W'], [315, 'NW']]) {
+              if (Math.abs(wrap(deg - state.horizonAz)) > 75) continue;
+              const q = projH(deg, 0); if (!q) continue;
+              g.fillStyle = lbl === 'E' ? '#f4d282' : 'rgba(244,234,218,.68)';
+              g.font = lbl === 'E' ? '700 12px Georgia, serif' : '600 10.5px Inter, system-ui, sans-serif';
+              g.fillText(lbl, q.x, hPt.y + 16);
+            }
+            // Gleaming ASC Rising marker right where the ecliptic meets the Eastern horizon
+            const asc = ascendantLon(Aref, simDate, place);
+            if (asc !== null) {
+              const hpAsc = eclipticToHorizontal(Aref, asc, 0, simDate, place);
+              const qa = Math.abs(wrap(hpAsc.az - state.horizonAz)) < 80 ? projH(hpAsc.az, 0) : null;
+              if (qa) {
+                g.strokeStyle = '#f8d882'; g.lineWidth = 2;
+                g.beginPath(); g.moveTo(qa.x, hPt.y - 24); g.lineTo(qa.x, hPt.y + 8); g.stroke();
+                ball(g, qa.x, hPt.y, 4.5, '#fff8dc', '#f2c762', '#6b4915');
+                g.font = '700 11.5px Georgia, serif'; g.fillStyle = '#f8d882';
+                g.fillText(`ASC · ${SIGNS[signIndex(asc)].name} ${Math.floor(asc % 30)}°`, qa.x, hPt.y - 31);
+              }
+            }
+            // Subtle MC marker near the upper meridian
+            const mc = midheavenLon(Aref, simDate, place);
+            if (mc !== null) {
+              const hpMc = eclipticToHorizontal(Aref, mc, 0, simDate, place);
+              if (hpMc.alt > 6 && Math.abs(wrap(hpMc.az - state.horizonAz)) < 75) {
+                const qm = projH(hpMc.az, hpMc.alt);
+                if (qm) {
+                  g.font = '600 10.5px Inter, system-ui, sans-serif'; g.fillStyle = 'rgba(244,218,154,.85)';
+                  g.fillText(`MC · ${SIGNS[signIndex(mc)].name}`, qm.x, qm.y - 14);
+                }
+              }
+            }
+          }
+        } else {
+          // ---- COLLECTIVE ZODIAC SKY VIEW ----
+          paintStars(g, stars, far, state.az, now, still());
+          const skyAt = (lon) => [-wrap(lon - state.az), 27 + 9 * Math.cos(wrap(lon - state.az) * RAD)];
+          g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1; g.beginPath();
+          let pen = false;
+          for (let lon = -90; lon <= 90; lon += 3) {
+            const q = far(...skyAt(state.az + lon));
+            if (!q) { pen = false; continue; }
+            pen ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y);
+            pen = true;
+          }
+          g.stroke();
+          g.lineWidth = 1; g.lineJoin = 'round';
+          for (const figure of zodiacFigures()) {
+            for (const line of figure) {
+              const points = line.map((star) => {
+                const [a, elv] = skyAt(star.lon);
+                return Math.abs(a) > 95 ? null : far(a, elv + star.lat);
+              });
+              g.strokeStyle = 'rgba(178,190,255,.34)'; g.beginPath();
+              let down = false;
+              for (const q of points) {
+                if (!q) { down = false; continue; }
+                down ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y);
+                down = true;
+              }
+              g.stroke();
+              g.fillStyle = 'rgba(238,240,255,.9)';
+              for (const q of points) if (q) { g.beginPath(); g.arc(q.x, q.y, 1.6, 0, Math.PI * 2); g.fill(); }
+            }
+          }
+          g.textAlign = 'center';
+          SIGNS.forEach((sg, i) => {
+            const [a, elv] = skyAt(i * 30), edge = far(a, elv), mid = skyAt(i * 30 + 15), q = far(mid[0], mid[1] - 4.5);
+            if (edge) { g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(edge.x - 0.5, edge.y - 7, 1, 14); }
+            if (!q || Math.abs(mid[0]) > 80) return;
+            g.font = '600 13px Inter, system-ui, sans-serif'; g.fillStyle = 'rgba(232,226,255,.85)'; g.fillText(sg.name.toUpperCase(), q.x, q.y);
+            state.hits.push({ x: q.x, y: q.y - 4 + shift, r: 34, p: 2, go: () => showSign(i) });
+          });
+          for (const b of (!state.pair && bodies) || []) {
+            const [a, elv] = skyAt(b.lon);
+            if (Math.abs(a) > 80) continue;
+            const q = far(a, elv + 4); if (!q) continue;
+            const halo = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, b.size * 2.4);
+            halo.addColorStop(0, '#fff'); halo.addColorStop(0.2, b.colour); halo.addColorStop(1, `${b.colour}00`);
+            g.fillStyle = halo; g.beginPath(); g.arc(q.x, q.y, b.size * 2.4, 0, Math.PI * 2); g.fill();
+          }
         }
         g.restore();
       }
@@ -982,7 +1408,8 @@ export function initObservatory() {
       stand(g, { ...inst, cy: foot }, 1 - go);
       const made = orrery(g, {
         ...inst, az, bodies: state.pair ? [] : bodies || data?.bodies,
-        natal: state.natal, pair: state.pair, labels: smooth((state.t - 0.7) / 0.3),
+        natal: state.natal, natalAlpha: state.natalAlpha, natalPulse: state.natalPulse,
+        pair: state.pair, labels: smooth((state.t - 0.7) / 0.3),
         showOuter, scrubActive: state.scrubActive,
       });
       g.restore();

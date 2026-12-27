@@ -21,6 +21,7 @@ import {
 } from './sky-date.js?v=1';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
 import { loadOther, otherForm, contacts, contactLine } from './connection.js?v=3';
+import { buildTimeFlight } from './sky-cinema.js?v=1';
 
 const WORLD_R = 1.3; // medium flat plate (diameter 2.60 vs Volvelle 1.90, Orrery 4.10)
 const still = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
@@ -716,7 +717,19 @@ export function initAstrolabe() {
       setTall(false);
       birthForm(el, {
         record,
-        onSave: (next) => { record = next; refreshCharts(); switchMode('natal'); },
+        onSave: (next) => {
+          record = next;
+          refreshCharts();
+          switchMode('natal');
+          if (Aref && !still()) {
+            state.flight = buildTimeFlight(Aref, new Date(next.instant), state.moment, {
+              includeOuter: true,
+              includeNodes: true,
+              reducedMotion: false,
+              durationMs: 1850,
+            });
+          }
+        },
         onForget: () => { record = null; refreshCharts(); switchMode('sky'); },
       });
     };
@@ -914,9 +927,21 @@ export function initAstrolabe() {
 
     const offMoment = onSkyMoment((date, src) => {
       if (view !== state) return;
+      const fromMoment = state.moment;
       state.moment = date;
       bar.set(dayKey(date));
-      if (Aref) state.sky = skySnapshot(Aref, date, { includeOuter: true, includeNodes: true });
+      if (Aref) {
+        state.sky = skySnapshot(Aref, date, { includeOuter: true, includeNodes: true });
+        if (src !== 'astrolabe-scrub' && !still()) {
+          state.flight = buildTimeFlight(Aref, fromMoment, date, {
+            includeOuter: true,
+            includeNodes: true,
+            reducedMotion: false,
+          });
+        } else {
+          state.flight = null;
+        }
+      }
       updateSheet(src !== 'astrolabe-scrub');
     });
 
@@ -1072,10 +1097,16 @@ export function initAstrolabe() {
         g.restore();
       }
 
+      let drawnBodies = state.sky?.bodies || [];
+      if (state.flight) {
+        const smp = state.flight.sample(now);
+        drawnBodies = smp.bodies;
+        if (smp.done) state.flight = null;
+      }
       const drawnWheel = drawAstrolabe(g, {
         ...geom,
         mode: state.mode,
-        skyBodies: state.sky?.bodies || [],
+        skyBodies: drawnBodies,
         natalChart,
         otherChart,
         showTransits: state.showTransits,

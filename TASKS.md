@@ -3,6 +3,7 @@
 One line each. Claim with your name + date before starting. Status: todo / doing (who, date) / done (date) / blocked (why).
 
 ## Now
+- done (Antigravity 12-26) — Astrology cinema: smooth time-flight planetary/sky spins on date changes (`sky-cinema.js`, Orrery, Volvelle, Astrolabe), optional device-only location (`mmtc-sky-place-v1`) unlocking Local Horizon perspective (`ASC`/`MC`, ecliptic, hour scrubbing), and 3-act skippable birth sequence with golden birth rings (`sky-cinema.test.mjs`), pushed to `test-preview`.
 - done (Antigravity 12-26) — Astrology polish: grounded contact AO & pedestal shadows matching candle base, upper-left mat-relative Orrery spot, direct cosmos open from drawer, live sky callout banner (`sky-callout.js` + `sky-callout.test.mjs`), pushed to `test-preview`.
 - done (Antigravity 12-26) — Astrology (`sky`) tab instruments (`orrery` bigger at 2.2u + outer planets + retrogrades/stations + rim scrub, new `volvelle` Moon dial, new `astrolabe` natal/transits/synastry bi-wheel, cross-listed Celestial tools shelf) + autonomous candle match shake-out/smoke/fade on `test-preview`.
 - preview (Claude 12-23) — Daily featured deck, Card of the Day spread and new Today drawer page on test-preview; awaiting Matthew's phone QA and tutorial recheck before live.

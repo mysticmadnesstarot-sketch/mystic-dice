@@ -63,3 +63,11 @@
 .sky-volvelle canvas, .sky-astrolabe canvas { cursor: grab; }
 .sky-volvelle canvas:active, .sky-astrolabe canvas:active { cursor: grabbing; }
 .sky.is-leaving { pointer-events: none; }
+/* Local horizon time-of-day bar & cinematic time-flight caption */
+.sky-hours { align-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 999px; border: 1px solid rgba(232,202,138,.32); background: rgba(16,14,26,.78); color: #f6ead2; font: 600 12px Inter, system-ui, sans-serif; }
+.sky-hours[hidden], .sky-cinema-hud[hidden] { display: none; }
+.sky .sky-hours button { min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(232,202,138,.28); background: rgba(255,255,255,.07); font: 600 11.5px Inter, system-ui, sans-serif; color: #f4e2b8; }
+.sky-hour-label { padding: 0 6px; white-space: nowrap; }
+.sky-cinema-hud { align-self: center; display: inline-flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(242,212,146,.42); background: rgba(14,12,24,.84); color: #fff4da; font: 600 12.5px/1.2 Georgia, serif; box-shadow: 0 4px 16px rgba(0,0,0,.45); }
+.sky .sky-cinema-skip { min-height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); font: 600 11.5px Inter, system-ui, sans-serif; color: #fff; }
+.sky .sky-cinema-skip[hidden] { display: none; }

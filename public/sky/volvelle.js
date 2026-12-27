@@ -17,6 +17,7 @@ import {
   getSkyMoment, setSkyMoment, resetSkyMoment, onSkyMoment,
 } from './sky-date.js?v=1';
 import { loadNatal, chartFor, birthForm } from './natal.js?v=5';
+import { buildTimeFlight } from './sky-cinema.js?v=1';
 
 const WORLD_R = 0.95; // compact palm-sized flat dial (diameter 1.90 vs Astrolabe 2.60, Orrery 4.10)
 const still = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
@@ -683,16 +684,30 @@ export function initVolvelle() {
       }
     };
 
-    const applyMoment = (date, announce = false) => {
+    const applyMoment = (date, announce = false, animate = false) => {
+      const fromMoment = state.moment;
       state.moment = date;
       bar.set(dayKey(date));
-      if (Aref) state.info = moonDetails(Aref, date);
+      if (Aref) {
+        state.info = moonDetails(Aref, date);
+        if (animate && !still()) {
+          state.flight = buildTimeFlight(Aref, fromMoment, date, {
+            includeOuter: false,
+            includeNodes: true,
+            reducedMotion: false,
+            durationMs: Math.abs(date - fromMoment) > 65 * DAY_MS ? 1600 : 1050,
+          });
+        } else {
+          state.flight = null;
+        }
+      }
       updateSheet(announce);
     };
 
     const offMoment = onSkyMoment((date, src) => {
       if (view !== state) return;
-      applyMoment(date, src !== 'volvelle-scrub');
+      const fromScrub = src === 'volvelle-scrub';
+      applyMoment(date, !fromScrub, !fromScrub);
     });
 
     el.querySelector('.sky-jumps').addEventListener('click', (e) => {
@@ -823,7 +838,21 @@ export function initVolvelle() {
         }, 0, now, still());
         g.restore();
       }
-      drawVolvelle(g, { ...geom, info: state.info, detail: smooth((state.t - 0.35) / 0.65), scrubActive: Boolean(state.scrub) });
+      let drawnInfo = state.info;
+      if (state.flight && state.info) {
+        const smp = state.flight.sample(now);
+        const byName = new Map(smp.bodies.map((b) => [b.name, b]));
+        drawnInfo = {
+          ...state.info,
+          sunLon: byName.get('Sun')?.lon ?? state.info.sunLon,
+          moonLon: byName.get('Moon')?.lon ?? state.info.moonLon,
+          northNodeLon: byName.get('North Node')?.lon ?? state.info.northNodeLon,
+          phaseAngle: smp.phaseAngle,
+          lit: smp.lit,
+        };
+        if (smp.done) state.flight = null;
+      }
+      drawVolvelle(g, { ...geom, info: drawnInfo, detail: smooth((state.t - 0.35) / 0.65), scrubActive: Boolean(state.scrub) });
 
       el.querySelector('.sky-top').style.opacity = String(smooth(state.t));
       card.dataset.state = state.t > 0.9 && state.dir >= 0 ? (state.tall ? 'expanded' : 'peek') : 'hidden';
