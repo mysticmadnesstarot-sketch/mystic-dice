@@ -109,6 +109,7 @@ const CSS = `
 
 /** state(): what is on the table now, or null while Wick should stay out of sight. */
 export function initWick({ host, state, crow, spot }) {
+  let said = -1e9;
   let body = null; // the 3D crow once he has loaded; the little drawing stands in until then, or if he can't
   if (document.getElementById('wick')) return;
   const style = document.createElement('style');
@@ -195,6 +196,8 @@ export function initWick({ host, state, crow, spot }) {
     root.classList.remove('is-talking');
     void root.offsetWidth;
     root.classList.add('is-talking');
+    said = performance.now();
+    if (body) { body.crow.perched = !mem.nap; follow(); }
     body?.crow.hop();
     spoke = performance.now();
     hideAt = choices ? Infinity : spoke + SHOWN_MS; // a question waits for its answer
@@ -221,12 +224,15 @@ export function initWick({ host, state, crow, spot }) {
   const follow = () => {
     if (!body) return;
     body.crow.asleep = mem.nap;
+    // at the table while he has something to say (and a moment after), otherwise home by the lantern
+    if (!say.hidden) said = performance.now();
+    body.crow.perched = !mem.nap && performance.now() - said < 7000;
+    say.style.right = '8px';
+    say.style.top = body.sayTop() + 'px';
     const box = body.box();
     if (!box) return;
     root.classList.add('is-3d');
     Object.assign(bird.style, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px' });
-    say.style.right = '8px';
-    say.style.top = box.top + box.height + 6 + 'px';
   };
   // No cartoon flash while the real one loads; it only comes out if he can't
   if (crow) {

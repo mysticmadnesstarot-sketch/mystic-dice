@@ -1,5 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
+import { createLanternProp } from './lantern-prop.js?v=2';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -65,12 +66,12 @@ const FRAG = `
   precision mediump float;
   uniform sampler2D uTex;
   uniform vec3 uEye, uLamp, uFactor;
-  uniform float uLit, uGloss, uSheen, uBill, uEyeball;
+  uniform float uLit, uGloss, uSheen, uBill, uEyeball, uCut;
   varying vec3 vN, vPos, vColor;
   varying vec2 vUv;
   varying float vHigh;
   void main() {
-    if (vHigh < 0.135) discard;
+    if (vHigh < uCut) discard;
     vec3 N = normalize(vN), V = normalize(uEye - vPos);
     if (dot(N, V) < 0.0) N = -N;
     vec3 t = texture2D(uTex, vUv).rgb;
@@ -145,7 +146,7 @@ export function createCrowProp(renderer) {
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('crow shader: ' + gl.getProgramInfoLog(prog));
     const at = {};
     for (const n of ['aPos', 'aNormal', 'aColor', 'aUv', 'aJoint', 'aWeight']) at[n] = gl.getAttribLocation(prog, n);
-    for (const n of ['uViewProj', 'uModel', 'uBones', 'uTex', 'uEye', 'uLamp', 'uFactor', 'uLit', 'uGloss', 'uSheen', 'uBill', 'uEyeball']) at[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['uViewProj', 'uModel', 'uBones', 'uTex', 'uEye', 'uLamp', 'uFactor', 'uLit', 'uGloss', 'uSheen', 'uBill', 'uEyeball', 'uCut']) at[n] = gl.getUniformLocation(prog, n);
     const white = renderer._createSolid1x1Texture(255, 255, 255, 255);
     const textures = images.map((im) => renderer._createTextureFromCanvas(im));
 
@@ -253,8 +254,10 @@ export function createCrowProp(renderer) {
     };
 
     // A raven's rhythm: holds very still, then turns its head all at once and holds again
-    const GLANCES = [[0, 0, 0], [0.1, 0.55, 0.32], [0.05, -0.5, -0.22], [0.32, 0.2, 0], [-0.12, 0.3, 0.42], [0, 0, 0]];
-    let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, last = 0, arrived = 0;
+    const GLANCES = [[0, 0, 0], [0.1, 0.3, 0.3], [0.05, -0.3, -0.22], [0.3, 0.12, 0], [-0.1, 0.18, 0.4], [0, 0, 0]];
+    const lantern = createLanternProp(renderer);
+    let away = 1, dozing = 0; // away: 0 looking in at the table, 1 out by his lantern
+    let glance = [0, 0, 0], head = [0, 0, 0], nextGlance = 3, nap = 0, hopAt = -9, last = 0;
     // Placed by his head: that point stays put and the rest of him trails back out of view.
     // heading is which way he faces across the table, roll tips his flank toward the reader.
     // He watches the reader's finger or mouse, then goes back to minding his own business
@@ -266,8 +269,9 @@ export function createCrowProp(renderer) {
       const p = renderer.screenToTable(seen.x, seen.y, 0.5);
       const dx = p.x - crow.at.x, dy = p.y - crow.at.y;
       const turnBy = Math.atan2(Math.sin(Math.atan2(dy, dx) - crow.heading), Math.cos(Math.atan2(dy, dx) - crow.heading));
+      if (Math.abs(turnBy) > 1.7) return null;
       const down = Math.atan2(crow.at.z - 0.5, Math.hypot(dx, dy)) - 0.45;
-      return [Math.max(-0.4, Math.min(0.55, down)), Math.max(-1.2, Math.min(1.2, turnBy)), 0];
+      return [Math.max(-0.4, Math.min(0.55, down)), Math.max(-0.6, Math.min(0.6, turnBy)), 0];
     };
     const modelAt = (p, heading, roll, h) => {
       const s = SIZE * SHAPE.scale;
@@ -280,23 +284,28 @@ export function createCrowProp(renderer) {
 
     const crow = {
       // at: where his head is, in table units. home() is the spot at the edge of the view he wants to be in
-      at: null, home: null, walking: false, heading: Math.PI + 0.2, roll: -0.5, visible: false, asleep: false,
+      at: null, home: null, lantern: null, perched: false, walking: false, heading: Math.PI + 0.2, roll: -0.5, visible: false, asleep: false,
       hop() { hopAt = last; },
       /** A box around his head in table units, for taps and for where his words go. */
       points() {
-        const r = SIZE * SHAPE.scale * 0.07, { x, y, z } = crow.at;
+        const r = SIZE * SHAPE.scale * (away > 0.5 ? 0.16 : 0.07), { x, y, z } = crow.at;
         const out = [];
         for (const dx of [-r, r]) for (const dy of [-r, r]) for (const dz of [-r, r]) out.push([x + dx, y + dy, z + dz]);
         return out;
       },
       draw(time, { lit, lamp }) {
-        if (!crow.visible || !crow.home) return;
+        if (crow.lantern) lantern.draw(crow.lantern, time);
+        if (!crow.visible || !crow.home || !crow.lantern) return;
         const dt = Math.min(0.1, Math.max(0, time - last));
         last = time;
         const still = renderer.sim.reducedMotion;
         // When the view moves he walks after its edge rather than being left in the middle of it
-        const goal = crow.home();
-        if (!crow.at || still) crow.at = { ...goal };
+        const out = !crow.perched || crow.asleep;
+        const seat = { x: crow.lantern.x - 1.0, y: crow.lantern.y - 1.8, z: SIZE * SHAPE.scale * 0.3 };
+        const goal = out ? seat : crow.home();
+        if (!crow.at) crow.at = { ...seat };
+        if (still) crow.at = { ...goal };
+        away = still ? Number(out) : away + (Number(out) - away) * (1 - Math.exp(-dt * 2));
         const gap = ['x', 'y', 'z'].map((k) => goal[k] - crow.at[k]), far = Math.hypot(...gap);
         const stride = Math.min(far, Math.max(1.6, far * 2.2) * dt);
         if (far > 0.001) ['x', 'y', 'z'].forEach((k, i) => { crow.at[k] += (gap[i] / far) * stride; });
@@ -304,8 +313,10 @@ export function createCrowProp(renderer) {
         if (time > nextGlance) { glance = GLANCES[Math.floor(Math.random() * GLANCES.length)]; nextGlance = time + 4 + Math.random() * 7; }
         const ease = 1 - Math.exp(-dt * 8); // the turn itself is quick
         const want = (!still && lookAt(time)) || glance;
-        head = head.map((v, i) => v + ((crow.asleep ? 0 : want[i]) - v) * ease);
-        nap += ((crow.asleep ? 1 : 0) - nap) * (1 - Math.exp(-dt * 2.5));
+        head = head.map((v, i) => v + ((out ? 0 : want[i]) - v) * ease);
+        // he only tucks his head once he's back by the light
+        dozing = out && !crow.walking ? dozing + dt : 0;
+        nap += ((dozing > 1.5 || (still && out) ? 1 : 0) - nap) * (1 - Math.exp(-dt * (out ? 1.5 : 6)));
         const clip = crow.walking && clips.Walk ? clips.Walk : clips.Idle;
         const local = sample(clip, still ? 0 : (time * (crow.walking ? 1 : 0.4)) % clip.length);
         const add = (name, x, y, z) => { const i = byName[name]; local[i].rotation = qmul(local[i].rotation, turn(x, y, z)); };
@@ -316,18 +327,17 @@ export function createCrowProp(renderer) {
         pose(local);
         const since = time - hopAt;
         const lean = !still && since >= 0 && since < 0.7 ? Math.sin((since / 0.7) * Math.PI) * 0.35 : 0;
-        // he slides in when he first arrives, and draws back a little to nap
-        arrived = Math.min(1, arrived + (still ? 1 : dt * 1.4));
-        const back = (1 - arrived) ** 2 * 3.5 + nap * 0.35 - lean;
+        const back = -lean;
         const step = crow.walking ? Math.abs(Math.sin((time / clips.Walk.length) * Math.PI * 2)) * 0.12 : 0;
         const p = [crow.at.x - Math.cos(crow.heading) * back, crow.at.y - Math.sin(crow.heading) * back, crow.at.z + step];
         const head_ = world[byName.Head];
 
         gl.useProgram(prog);
         gl.uniformMatrix4fv(at.uViewProj, false, renderer.viewProj);
-        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading, crow.roll, [head_[12], head_[13], head_[14]]));
+        gl.uniformMatrix4fv(at.uModel, false, modelAt(p, crow.heading + away * 0.45, crow.roll * (1 - away), [head_[12], head_[13], head_[14]]));
         gl.uniform4fv(at.uBones, bones);
         gl.uniform3fv(at.uEye, renderer.eyePos);
+        gl.uniform1f(at.uCut, away > 0.35 ? -1 : 0.135); // the whole bird once he's out in the open
         gl.uniform3fv(at.uLamp, lamp);
         gl.uniform1f(at.uLit, lit);
         gl.uniform1i(at.uTex, 0);

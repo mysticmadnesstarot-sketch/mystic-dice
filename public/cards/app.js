@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=45';
 import { initMembership } from '../table/membership.js?v=1';
-import { TableDrawerController } from '../table/drawer.js?v=387';
+import { TableDrawerController } from '../table/drawer.js?v=388';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=268';
+import { TABLE_TOOLS } from '../table/tools.js?v=269';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=55';
-import { initShareSpread } from './share-spread.js?v=49';
+import { TableMats } from './render/table-mats.js?v=56';
+import { initShareSpread } from './share-spread.js?v=50';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=11';
-import { initWick } from '../table/wick.js?v=11';
+import { createCrowProp } from './render/crow-prop.js?v=12';
+import { initWick } from '../table/wick.js?v=12';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=268';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=269';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -4235,7 +4235,16 @@ async function initTarotCards() {
         };
         return {
           crow,
-          show() { crow.visible = guideStep === 'done'; },
+          show() {
+            crow.visible = guideStep === 'done';
+            // His lantern stands just past the upper right of the everyday view, and stays put from then on
+            if (!crow.lantern) {
+              const r = renderer.canvas.getBoundingClientRect();
+              const p = renderer.screenToTable(r.right + Math.min(r.width, 700) * 0.24, r.top + r.height * 0.22, 0);
+              crow.lantern = { x: p.x, y: p.y };
+            }
+          },
+          sayTop() { return renderer.canvas.getBoundingClientRect().top - stageEl.getBoundingClientRect().top + 160; },
           box() {
             if (!crow.visible || !crow.at) return null;
             const host = stageEl.getBoundingClientRect();
