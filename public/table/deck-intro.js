@@ -10,38 +10,63 @@ const el = (tag, className = '', text = '') => {
 // note: why the sheet is up. actions: [{ label, run, main }]. Close is always offered.
 export function showDeckIntro({ id, name, note = '', actions = [] }) {
   if (document.querySelector('.deck-intro')) return;
+  // Shaped like the meaning sheet, with sample cards fanned out from behind its top edge.
   const sheet = el('dialog', 'deck-intro');
-  const cards = el('div', 'deck-intro-cards');
+  const fan = el('div', 'deck-intro-fan');
+  const panel = el('div', 'deck-intro-panel');
+  const head = el('div', 'deck-intro-head');
   const byline = el('p', 'deck-intro-byline');
   const story = el('div', 'deck-intro-story');
-  sheet.append(el('h2', '', name), byline, cards);
-  if (note) sheet.append(el('p', 'deck-intro-note', note));
-  for (const { label, run, main } of [...actions, { label: 'Close', run: () => {} }]) {
-    const button = el('button', main ? 'is-main' : label === 'Close' ? 'is-close' : '', label);
+  const foot = el('div', 'deck-intro-foot');
+  const close = el('button', 'is-close', '✕');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  close.addEventListener('click', () => sheet.close());
+  head.append(el('div', 'sheet-handle'), el('h2', '', name), close, byline);
+  if (note) foot.append(el('p', '', note));
+  for (const { label, run, main } of actions) {
+    const button = el('button', main ? 'is-main' : '', label);
     button.type = 'button';
     button.addEventListener('click', () => { sheet.close(); run(); });
-    sheet.append(button);
+    foot.append(button);
   }
-  sheet.append(story);
-  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+  panel.append(head, story, foot);
+  sheet.append(fan, panel);
+  // Pull the top up for more of the story; pull it down to shrink, then to close.
+  let from = null;
+  head.addEventListener('pointerdown', (e) => {
+    if (e.target === close) return;
+    from = e.clientY;
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointerup', (e) => {
+    if (from === null) return;
+    const dy = e.clientY - from;
+    from = null;
+    if (dy < -30) sheet.classList.add('is-tall');
+    else if (dy > 40 && !sheet.classList.contains('is-tall')) sheet.close();
+    else if (dy > 40) sheet.classList.remove('is-tall');
+    else if (Math.abs(dy) < 8) sheet.classList.toggle('is-tall');
+  });
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target === fan) sheet.close(); });
   sheet.addEventListener('close', () => sheet.remove());
   // Touches here are not touches on the drawer or table underneath.
   for (const type of ['pointerdown', 'pointerup', 'keydown']) sheet.addEventListener(type, (e) => e.stopPropagation());
   document.body.appendChild(sheet);
   sheet.showModal();
-  sheet.scrollTop = 0;
+  close.blur();
 
   const dir = `/cards/decks/${id}/`;
   fetch(dir + 'manifest.json').then((r) => (r.ok ? r.json() : null)).then((deck) => {
     if (!deck || !sheet.isConnected) return;
     const all = deck.cards || [];
-    const picks = [all[0]?.image, deck.back?.image, all[Math.floor(all.length / 2)]?.image];
+    const picks = [0.2, 0, 0.55].map((part) => all[Math.floor(all.length * part)]?.image);
     for (const src of picks) {
       if (!src) continue;
       const img = el('img');
       img.src = dir + src;
       img.alt = '';
-      cards.append(img);
+      fan.append(img);
     }
     byline.textContent = [all.length ? `${all.length} cards` : '', deck.about?.byline].filter(Boolean).join(' · ');
     for (const text of deck.about?.history || []) story.append(el('p', '', text));
