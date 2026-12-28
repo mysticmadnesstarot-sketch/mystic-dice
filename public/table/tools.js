@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=243';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=245';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -442,7 +442,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Parlor Sibyl',
     subtitle: 'Fortune cards · about 1830',
     dimensionsMm: { width: 68, height: 101, depth: 17 },
-    thumbUrl: '/cards/decks/sibylle-salons/back-v1.webp',
+    thumbUrl: '/cards/decks/sibylle-salons/back-v3.webp',
     edgeColor: '#6b2f3a',
     shopId: null,
   },
@@ -454,7 +454,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Grand Lenormand',
     subtitle: 'Myth & stars · 1845',
     dimensionsMm: { width: 70, height: 99, depth: 17 },
-    thumbUrl: '/cards/decks/grand-lenormand/back-v1.webp',
+    thumbUrl: '/cards/decks/grand-lenormand/back-v3.webp',
     edgeColor: '#1f3a5f',
     shopId: null,
   },
@@ -466,7 +466,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Etteilla',
     subtitle: 'Fortune tarot · 19th century',
     dimensionsMm: { width: 62, height: 109, depth: 17 },
-    thumbUrl: '/cards/decks/etteilla/back-v1.webp',
+    thumbUrl: '/cards/decks/etteilla/back-v3.webp',
     edgeColor: '#2f5d50',
     shopId: null,
   },
@@ -478,7 +478,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Minchiate',
     subtitle: 'Florentine tarot · 97 cards',
     dimensionsMm: { width: 58, height: 96, depth: 17 },
-    thumbUrl: '/cards/decks/minchiate/back-v1.webp',
+    thumbUrl: '/cards/decks/minchiate/back-v3.webp',
     edgeColor: '#8e2f22',
     shopId: null,
   },
@@ -490,7 +490,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Ladies’ Oracle',
     subtitle: 'Fortune cards · 1807',
     dimensionsMm: { width: 62, height: 96, depth: 17 },
-    thumbUrl: '/cards/decks/ladies-oracle/back-v1.webp',
+    thumbUrl: '/cards/decks/ladies-oracle/back-v3.webp',
     edgeColor: '#4b5c7a',
     shopId: null,
   },
@@ -574,7 +574,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Little Etteilla',
     subtitle: 'Fortune cards · 32-card',
     dimensionsMm: { width: 56, height: 85, depth: 17 },
-    thumbUrl: '/cards/decks/petit-etteilla/back-v2.webp',
+    thumbUrl: '/cards/decks/petit-etteilla/back-v3.webp',
     edgeColor: '#2c3f7c',
     shopId: null,
   },

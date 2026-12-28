@@ -1,0 +1,78 @@
+import numpy as np, math, cv2
+from PIL import Image, ImageDraw, ImageFilter
+R='/home/claude/mystic-dice/public/cards/decks/'
+W,H=600,800
+def load(d,i):
+    import json
+    m=json.load(open(R+d+'/manifest.json')); c=next(c for c in m['cards'] if c['id']==i)
+    return Image.open(('/home/claude/mystic-dice/public'+c['image']) if c['image'].startswith('/') else R+d+'/'+c['image']).convert('RGB')
+def frac(im,a,b,c,d): w,h=im.size; return im.crop((int(a*w),int(b*h),int(c*w),int(d*h)))
+def cut(im,tol=34,keep=1):
+    """Painted figure off its paper: flood the paper from the edges, keep the biggest shapes."""
+    a=np.array(im); lab=cv2.cvtColor(a,cv2.COLOR_RGB2LAB).astype(np.float32)
+    edge=np.concatenate([lab[2],lab[-3],lab[:,2],lab[:,-3]]); paper=np.median(edge,0)
+    fg=(np.linalg.norm(lab-paper,axis=2)>tol*0.55).astype(np.uint8)*255
+    fg=cv2.morphologyEx(fg,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+    cs,_=cv2.findContours(fg,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    cs=sorted(cs,key=cv2.contourArea,reverse=True)[:keep]
+    m=np.zeros(fg.shape,np.uint8); cv2.drawContours(m,cs,-1,255,-1); m=cv2.GaussianBlur(cv2.erode(m,np.ones((3,3),np.uint8)),(3,3),0)
+    out=Image.fromarray(np.dstack([a,m])); return out.crop(out.getbbox())
+def cutopen(im,tol=16):
+    a=np.array(im); lab=cv2.cvtColor(a,cv2.COLOR_RGB2LAB).astype(np.float32)
+    edge=np.concatenate([lab[2],lab[-3],lab[:,2],lab[:,-3]]); paper=np.median(edge,0)
+    fg=(np.linalg.norm(lab-paper,axis=2)>tol).astype(np.uint8)*255
+    n,lb,st,_=cv2.connectedComponentsWithStats(fg)
+    for k in range(1,n):
+        if st[k,4]<4000: fg[lb==k]=0
+    out=Image.fromarray(np.dstack([a,cv2.GaussianBlur(fg,(3,3),0)])); return out.crop(out.getbbox())
+def ink(im,colour,lo=0.10,hi=0.55):
+    """Engraved lines only, in one colour."""
+    g=np.array(im.convert('L')).astype(np.float32); paper=np.percentile(g,85)
+    d=np.clip((1-g/paper-lo)/(hi-lo),0,1)
+    out=Image.new('RGBA',im.size,colour); out.putalpha(Image.fromarray((d*255).astype(np.uint8))); return out
+def fit(im,w=None,h=None):
+    s=min((w or 1e9)/im.width,(h or 1e9)/im.height); return im.resize((max(1,int(im.width*s)),max(1,int(im.height*s))),Image.LANCZOS)
+def put(cv,im,cx,cy,shadow=False):
+    at=(int(cx-im.width/2),int(cy-im.height/2))
+    layer=Image.new('RGBA',cv.size,(0,0,0,0))
+    if shadow:
+        s=Image.new('RGBA',im.size,(0,0,0,0)); s.putalpha(im.getchannel('A').point(lambda v:v*0.5))
+        layer.paste(s,(at[0]+6,at[1]+9),s); layer=layer.filter(ImageFilter.GaussianBlur(8))
+    cv.alpha_composite(layer); l=Image.new('RGBA',cv.size,(0,0,0,0)); l.paste(im,at,im); cv.alpha_composite(l)
+def both(cv): cv.alpha_composite(cv.rotate(180))
+def new(c): return Image.new('RGBA',(W,H),c)
+def layer(): return Image.new('RGBA',(W,H),(0,0,0,0))
+def finish(cv,name,frame):
+    cv.convert('RGB').save('/tmp/q/bk5/%s.raw.png'%name)
+    d=ImageDraw.Draw(cv)
+    d.rounded_rectangle((14,14,W-15,H-15),24,outline=frame,width=7)
+    d.rounded_rectangle((28,28,W-29,H-29),16,outline=frame,width=2)
+    cv.convert('RGB').save('/tmp/q/bk5/%s.png'%name)
+def star(d,x,y,r,c,n=8):
+    p=[(x+(r if k%2==0 else r*0.36)*math.sin(k*math.pi/n),y-(r if k%2==0 else r*0.36)*math.cos(k*math.pi/n)) for k in range(2*n)]; d.polygon(p,fill=c)
+GOLD=(214,174,92,255); CREAM=(240,226,192,255)
+
+def solid(k): return k.crop(k.getchannel('A').point(lambda v:255 if v>90 else 0).getbbox())
+def oval(deck,card,box,bg,name,round_=False):
+    """One picture from the deck in an oval window, and again turned about, round a star."""
+    cv=new(bg); im=frac(load(deck,card),*box)
+    x0,y0,x1,y1=(52,44,548,376)
+    s=max((x1-x0)/im.width,(y1-y0)/im.height); im=im.resize((int(im.width*s)+1,int(im.height*s)+1),Image.LANCZOS)
+    dx=(im.width-(x1-x0))//2; dy=(im.height-(y1-y0))//2; im=im.crop((dx,dy,dx+x1-x0,dy+y1-y0)).convert('RGBA')
+    m=Image.new('L',(im.width*3,im.height*3),0); ImageDraw.Draw(m).rounded_rectangle((0,0,m.width-1,m.height-1),m.width//2,fill=255) if False else ImageDraw.Draw(m).ellipse((0,0,m.width-1,m.height-1),fill=255)
+    m=m.resize(im.size,Image.LANCZOS)
+    l=layer(); l.paste(im,(x0,y0),m); ImageDraw.Draw(l).ellipse((x0,y0,x1,y1),outline=GOLD,width=5); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+    d=ImageDraw.Draw(cv); d.ellipse((262,362,338,438),fill=bg,outline=GOLD,width=4); star(d,300,400,24,GOLD); finish(cv,name,GOLD)
+def cutback(deck,card,box,bg,name,h,plate=None,tol=20):
+    cv=new(bg); fig=fit(cutopen(frac(load(deck,card),*box),tol),h=h,w=420)
+    l=layer()
+    if plate: ImageDraw.Draw(l).ellipse((100,52,500,372),fill=plate,outline=GOLD,width=5)
+    if not plate:
+        for r in range(70,190,28): ImageDraw.Draw(l).ellipse((300-r,212-r*.8,300+r,212+r*.8),outline=(150,120,190,255),width=2)
+    put(l,fig,300,212,True); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+    d=ImageDraw.Draw(cv); d.ellipse((266,366,334,434),fill=bg,outline=GOLD,width=4); star(d,300,400,22,GOLD); finish(cv,name,GOLD)
+oval('ladies-oracle','lo-15',(.14,.10,.90,.62),(62,82,120,255),'ladies-oracle')
+oval('minchiate','mi-28',(.06,.09,.94,.44),(134,42,32,255),'minchiate')
+oval('etteilla','et-01',(.16,.14,.84,.66),(38,80,66,255),'etteilla')
+oval('grand-lenormand','gl-36',(.04,.20,.96,.64),(28,48,84,255),'grand-lenormand')
+oval('sibylle-salons','ss-17',(.20,.14,.80,.40),(96,40,54,255),'sibylle-salons')
