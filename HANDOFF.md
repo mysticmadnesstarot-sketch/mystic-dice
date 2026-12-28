@@ -43,3 +43,7 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - 2026-12-27: Sign-in released to live (Matthew: "lets do it"). Membership/payments still dev only (host check in membership.js). Google button on divinary.app still needs his check.
 
 2026-12-27: Stripe sandbox works on dev (buy, portal, cancel, webhook update all checked by Matthew). Live has no Stripe keys. Portal "Pause" should stay off until the app handles paused memberships (build after launch if wanted). Still open: approve names/prices (sales tax is added on top), finalize terms, business verification, live keys only with his go-ahead.
+
+## Reading traffic stats (2026-12-28)
+
+Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matthew asked for agents to check it themselves, and his Chrome holds the owner unlock there (lasts up to a year). Read only. Never ask for or store the owner pass or export key. divinary.app/stats.html was not unlocked on 2026-12-28.
