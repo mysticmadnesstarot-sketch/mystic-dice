@@ -51,3 +51,4 @@ Open https://cast.mysticmadnesstarot.com/stats.html with Claude in Chrome: Matth
 2026-12-28 (Claude): Matthew dropped single-deck and bundle sales for now (membership $4.99/month only; SELL_SINGLES=1 restores them) and OK'd the terms. Dev only. Next: his Stripe business verification, live keys (he adds them), then locks and membership on live with his push. Stats page on dev now counts accounts, photo-reading emails and browsers that drew or cast.
 
 - 2026-12-28 02:2x PT: Matthew said "Push". main fast-forwarded to 22de64dd (stats, membership-only, terms, new backs, card faces). Deck locks and membership stay gated to dev hosts; live has no Stripe keys.
+- 2026-12-28 (Claude), dev only: public/ux-preview/ is a TEMPORARY page (UX assessment plus three tappable crow-reading prototypes, A/B/C) for Matthew to try on his phone. Delete the folder before any push to main. Nothing in the app links to it; it sends live visitors to the home page.
