@@ -33,6 +33,12 @@ await hook({ type: 'charge.refunded', data: { object: { refunded: true, payment_
 assert((await call(null)).j.owned.length === 0, 'refund removes');
 await hook(bought);
 assert((await call(null)).j.owned.length === 0, 'late notice does not restore a refund');
+assert((await call({ action: 'checkout', item: 'deck:tarot' })).s === 400, 'free decks are not for sale');
+assert((await call({ action: 'checkout', item: 'deck:sola-busca', name: 'Sola Busca Tarot', cents: 1 })).j.url === 'https://pay', 'buy one deck');
+assert(sent.body.get('mode') === 'payment' && sent.body.get('line_items[0][price_data][unit_amount]') === '299' && sent.body.get('line_items[0][price_data][product_data][name]') === 'Divinary deck: Sola Busca Tarot', 'deck price is fixed by the server');
+await hook({ type: 'checkout.session.completed', data: { object: { ...bought.data.object, id: 'cs_2', payment_intent: 'pi_2', metadata: { user: 'U', item: 'deck:sola-busca' } } } });
+assert((await call(null)).j.owned.join() === 'deck:sola-busca', 'owns the deck');
+await hook({ type: 'charge.refunded', data: { object: { refunded: true, payment_intent: 'pi_2' } } });
 reply['subscriptions/sub_1'] = { id: 'sub_1', status: 'active', customer: 'cus_1', metadata: { user: 'U' }, items: { data: [{ current_period_end: Date.now() / 1000 + 86400 }] } };
 await hook({ type: 'customer.subscription.updated', data: { object: { id: 'sub_1' } } });
 assert((await call(null)).j.member === true, 'member');
@@ -64,3 +70,8 @@ assert((await remove()) === 409, 'no delete while still billing');
 reply['subscriptions/sub_2'].cancel_at_period_end = true;
 await hook({ type: 'customer.subscription.updated', data: { object: { id: 'sub_2' } } });
 assert((await remove()) === 200, 'delete once cancelled');
+
+// Single decks: the free ones are never for sale, and the list matches the app's.
+const { readFileSync } = await import('node:fs');
+const list = (f, name) => new RegExp('const ' + name + ' = new Set\\((\\[.*?\\])\\)').exec(readFileSync(new URL(f, import.meta.url), 'utf8'))[1];
+if (list('../pay.src.mjs', 'FREE_DECKS') !== list('../../public/table/paid-preview.js', 'FREE')) throw new Error('free deck lists differ');

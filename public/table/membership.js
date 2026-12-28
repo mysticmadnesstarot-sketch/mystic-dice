@@ -53,10 +53,9 @@ export function initMembership() {
   manage.addEventListener('click', () => go({ action: 'manage' }));
   window.addEventListener('mm:account', refresh);
   // Asked for from a locked deck.
-  window.addEventListener('mm:buy', () => {
-    if (state?.signedIn) return go({ action: 'checkout', item: 'member' });
-    document.querySelector('#btn-settings')?.click();
-    panel.hidden = false;
+  window.addEventListener('mm:buy', (e) => {
+    if (state?.signedIn) return go({ action: 'checkout', item: 'member', ...e.detail });
+    window.dispatchEvent(new Event('mm:signin'));
   });
   // Asked for wherever a free account is needed.
   window.addEventListener('mm:signin', () => {

@@ -8,6 +8,17 @@ const CATALOG = {
   member: { name: 'Divinary membership', blurb: 'Everything in Divinary, for as long as you’re a member.', cents: 499, month: true, tax: 'txcd_10103000' },
   'batch:sample': { name: 'Sample batch', blurb: 'A stand-in while we choose what goes in each batch.', cents: 499, tax: 'txcd_10505001' },
 };
+// One deck bought on its own, kept for good. Same draft price for every deck until Matthew sets it.
+const DECK_CENTS = 299;
+// Never sold: the always-free decks. Must match FREE in public/table/paid-preview.js (a test checks).
+const FREE_DECKS = new Set(['egyptian-pantheon', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'jtow-pocket', 'rws-1909', 'tarot']);
+// label only names the line on the buyer's own receipt; the price never comes from the app.
+const forSale = (id, label) => {
+  if (Object.hasOwn(CATALOG, id)) return CATALOG[id];
+  const deck = /^deck:([a-z0-9-]{1,40})$/.exec(id || '')?.[1];
+  if (!deck || FREE_DECKS.has(deck)) return null;
+  return { name: 'Divinary deck: ' + (String(label || '').replace(/[^\p{L}\p{N} .,:;'’&()-]/gu, '').slice(0, 80) || deck), cents: DECK_CENTS, tax: 'txcd_10505001' };
+};
 const API = 'https://api.stripe.com/v1/', VERSION = '2026-04-22.dahlia', FOREVER = 253402300799, COOKIE = 'mm_session';
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 const sha = async (s) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
@@ -62,7 +73,7 @@ export default async (req) => {
   };
   const grant = async (session) => {
     const who = session.metadata?.user, item = session.metadata?.item;
-    if (!who || !CATALOG[item] || session.status !== 'complete') return;
+    if (!who || !forSale(item) || session.status !== 'complete') return;
     if (session.customer) await put('cust:' + who, session.customer);
     if (session.mode === 'subscription') return saveSub(session.subscription, who);
     if (session.payment_status !== 'paid') return;
@@ -111,7 +122,7 @@ export default async (req) => {
   const catalog = Object.entries(CATALOG).map(([id, x]) => ({ id, name: x.name, blurb: x.blurb, cents: x.cents, month: Boolean(x.month) }));
   if (req.method === 'GET') {
     const sub = me && await get('sub:' + me.key);
-    return json({ ready: true, test, signedIn: Boolean(me), catalog, owned: me ? await owned(me.key) : [], member: isMember(sub), ending: Boolean(sub?.ending), until: sub?.until || 0, draws: await draws(new URL(req.url).searchParams.get('week')) });
+    return json({ ready: true, test, signedIn: Boolean(me), catalog, deckCents: DECK_CENTS, owned: me ? await owned(me.key) : [], member: isMember(sub), ending: Boolean(sub?.ending), until: sub?.until || 0, draws: await draws(new URL(req.url).searchParams.get('week')) });
   }
   if (req.method !== 'POST') return json({ error: 'Not allowed.' }, 405);
   const origin = new URL(req.url).origin;
@@ -128,7 +139,7 @@ export default async (req) => {
   try {
     const customer = await get('cust:' + me.key);
     if (b.action === 'checkout') {
-      const item = Object.hasOwn(CATALOG, b.item) ? CATALOG[b.item] : null;
+      const item = forSale(b.item, b.name);
       if (!item) return json({ error: 'That isn’t for sale.' }, 400);
       if (item.month && isMember(await get('sub:' + me.key))) return json({ error: 'You’re already a member.' }, 409);
       if (!item.month && (await owned(me.key)).includes(b.item)) return json({ error: 'You already own that.' }, 409);

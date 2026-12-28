@@ -20,7 +20,8 @@ const mode = (() => {
 const access = (id, featured = today) => {
   if (!mode || mode === '0' || !pay?.ready) return null;
   const used = mode === 'empty' ? { week: weekOf(), decks: { [id]: WEEKLY_FREE_DRAWS } } : { week: pay.week, decks: pay.draws || {} };
-  const a = accessFor(id, { premium: FREE.has(id) ? [] : [id], member: pay.member, owned: pay.owned, featured, used, signedIn: pay.signedIn });
+  const owned = (pay.owned || []).filter((x) => x.startsWith('deck:')).map((x) => x.slice(5));
+  const a = accessFor(id, { premium: FREE.has(id) ? [] : [id], member: pay.member, owned, featured, used, signedIn: pay.signedIn });
   return ['free', 'member', 'owned'].includes(a.state) ? null : a;
 };
 
@@ -57,6 +58,8 @@ function lockSheet(id, name, open) {
     note = 'Create a free account to draw from this deck: ' + WEEKLY_FREE_DRAWS + ' cards a week.';
     actions.push({ label: 'Create a free account', run: () => window.dispatchEvent(new Event('mm:signin')), main: true });
   }
+  const price = '$' + ((pay.deckCents || 0) / 100).toFixed(2);
+  if (pay.deckCents) actions.push({ label: 'Buy this deck · ' + price, run: () => window.dispatchEvent(new CustomEvent('mm:buy', { detail: { item: 'deck:' + id, name } })) });
   if (open) actions.push({ label: 'Look at deck info', run: open });
   showDeckIntro({ id, name, note, actions });
 }
