@@ -45,10 +45,16 @@ export function initMembership() {
       return el;
     }));
   };
-  const refresh = async () => { try { state = await api(); } catch { state = null; } draw(); };
+  const refresh = async () => { try { state = await api(); } catch { state = null; } draw(); window.dispatchEvent(new CustomEvent('mm:pay', { detail: state })); };
   $('toggle').addEventListener('click', () => { panel.hidden = !panel.hidden; say(); if (!panel.hidden) refresh(); });
   manage.addEventListener('click', () => go({ action: 'manage' }));
   window.addEventListener('mm:account', refresh);
+  // Asked for from a locked deck.
+  window.addEventListener('mm:buy', () => {
+    if (state?.signedIn) return go({ action: 'checkout', item: 'member' });
+    document.querySelector('#btn-settings')?.click();
+    panel.hidden = false;
+  });
   // Back from Checkout.
   const paid = new URLSearchParams(location.search).get('paid');
   if (paid) {

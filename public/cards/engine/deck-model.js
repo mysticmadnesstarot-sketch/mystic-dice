@@ -50,6 +50,18 @@ export function fisherYatesShuffle(items, rng = defaultRandom) {
 }
 
 export class DeckModel {
+  // Weekly draw limits, when the page sets them up (table/paid-preview.js). Without them, nothing is limited.
+  _closed(quiet = false) {
+    return globalThis.mmDraws?.closed(this.manifest, quiet) === true;
+  }
+
+  // A card reaching the table for the first time counts as one draw.
+  _stamp(card) {
+    if (card.drawnAt) return;
+    card.drawnAt = nextDraw();
+    globalThis.mmDraws?.spent(this.manifest);
+  }
+
   constructor(deckManifest, { rng = defaultRandom } = {}) {
     if (!deckManifest || !Array.isArray(deckManifest.cards) || deckManifest.cards.length === 0) {
       throw new Error('DeckModel requires a deck manifest with a non-empty cards array.');
@@ -279,7 +291,7 @@ export class DeckModel {
     // Randomize card identities before selecting without another orientation roll.
     // The continuous shuffle already handles orientation changes.
     this.shuffleDeck({ allowReversals: false });
-    const safeCount = Math.max(0, Math.min(2, count, this.deckIds.length));
+    const safeCount = this._closed(true) ? 0 : Math.max(0, Math.min(2, count, this.deckIds.length));
     const jumpers = [];
     for (let k = 0; k < safeCount; k++) {
       const minIdx = Math.floor(this.deckIds.length * 0.28);
@@ -312,7 +324,7 @@ export class DeckModel {
     if (typeof faceUp === 'boolean') card.faceUp = faceUp;
     card.tableRotation = tableRotation;
     card.tableOrder = ++this.tableZCounter;
-    card.drawnAt ||= nextDraw();
+    this._stamp(card);
     this.tableIds.push(cardId);
     this.selectedCardId = cardId;
 
@@ -325,6 +337,7 @@ export class DeckModel {
    * card (used when flicking or double-tapping the deck while In-Hand).
    */
   throwTopCard({ faceUp = false } = {}) {
+    if (this._closed()) return null;
     if (this.isCutOpen) {
       this.completeCut({ swapOrder: true });
     }
@@ -459,7 +472,7 @@ export class DeckModel {
    * Refuses while an active shuffle gesture is locked to prevent accidental draws.
    */
   drawTopCard({ fromCutPile = false, faceUp = false, force = false } = {}) {
-    if (this.shuffleActive && !force) {
+    if (!force && (this.shuffleActive || this._closed())) {
       return null;
     }
 
@@ -481,7 +494,7 @@ export class DeckModel {
     card.tableOrder = ++this.tableZCounter;
     card.tableRotation = card.reversed ? Math.PI : 0;
     card.jumperOrigin = false;
-    card.drawnAt ||= nextDraw();
+    this._stamp(card);
     this.tableIds.push(cardId);
     this.selectedCardId = cardId;
 
@@ -493,7 +506,7 @@ export class DeckModel {
    * Picks a specific card from an open fan onto the table (or into held state).
    */
   pickFromFan(cardId, { hold = false, faceUp = false } = {}) {
-    if (this.shuffleActive) return null;
+    if (this.shuffleActive || this._closed()) return null;
     const idx = this.fannedIds.indexOf(cardId);
     if (idx === -1) return null;
 
@@ -513,7 +526,7 @@ export class DeckModel {
     } else {
       card.zone = CARD_ZONES.ON_TABLE;
       card.tableOrder = ++this.tableZCounter;
-      card.drawnAt ||= nextDraw();
+      this._stamp(card);
     this.tableIds.push(cardId);
       this.selectedCardId = cardId;
     }
@@ -536,6 +549,7 @@ export class DeckModel {
     if (this.heldCardId === cardId) return card;
 
     const prevZone = card.zone;
+    if ([CARD_ZONES.IN_DECK, CARD_ZONES.CUT_PILE, CARD_ZONES.FANNED].includes(prevZone) && this._closed()) return null;
     if (prevZone === CARD_ZONES.IN_DECK) {
       const idx = this.deckIds.indexOf(cardId);
       if (idx === -1) return null;
@@ -587,7 +601,7 @@ export class DeckModel {
       card.tableRotation = tableRotation;
     }
     card.tableOrder = ++this.tableZCounter;
-    card.drawnAt ||= nextDraw();
+    this._stamp(card);
     this.tableIds.push(cardId);
     this.selectedCardId = cardId;
 
