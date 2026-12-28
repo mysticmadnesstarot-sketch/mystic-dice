@@ -130,10 +130,14 @@ export function createLanternProp(renderer) {
     for (const [loc, off, size] of [[s.aPos, 0, 3], [s.aNormal, 12, 3], [s.aUv, 24, 2]]) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 32, off); }
     gl.drawArrays(gl.TRIANGLES, 0, m.count);
   };
+  // Its light reaches the view before the lantern itself does, so it comes up slowly instead of popping in
+  let born = null;
   return {
     draw(spot, time) {
       const still = renderer.sim.reducedMotion;
       const breathe = still ? 1 : 1 + Math.sin(time * 2.1) * 0.05 + Math.sin(time * 5.7) * 0.025;
+      born ??= time;
+      const t = still ? 1 : Math.min(1, Math.max(0, (time - born) / 3.5)), rise = t * t * (3 - 2 * t);
       gl.useProgram(solid);
       gl.uniformMatrix4fv(s.uViewProj, false, renderer.viewProj);
       gl.uniform3f(s.uAt, spot.x, spot.y, 0);
@@ -153,7 +157,7 @@ export function createLanternProp(renderer) {
       const pool = (z, r, alpha) => {
         gl.uniform3f(l.uAt, spot.x, spot.y, z);
         gl.uniform3f(l.uRight, r, 0, 0); gl.uniform3f(l.uUp, 0, r, 0);
-        gl.uniform1f(l.uAlpha, alpha * breathe);
+        gl.uniform1f(l.uAlpha, alpha * breathe * rise);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       };
       pool(0.006, 22, 0.4); // the long spill across the cloth: the everyday view's warm light comes from out here
