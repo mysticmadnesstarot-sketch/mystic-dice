@@ -74,5 +74,18 @@ export default async (req) => {
     const r = await ENV.COUNTERS.prepare("SELECT count(*) AS total, sum(json_extract(value,'$.created') >= ?) AS week FROM counters WHERE key >= 'acct:u:' AND key < 'acct:u;'").bind(week).first();
     accounts = { total: r.total || 0, week: r.week || 0 };
   } catch {}
-  return json({ days, accounts });
+  // Emails left at photo readings: how many, and how many ticked updates. Counts only.
+  let emails = null;
+  try {
+    const list = getStore({ name: 'emails' }), found = new Map();
+    let at;
+    do {
+      const page = await list.list(at);
+      for (const k of page.keys) if (!found.has(k)) { try { found.set(k, JSON.parse((await list.get(k)) || 'null')); } catch {} }
+      at = page.cursor;
+    } while (at);
+    const all = [...found.values()].filter(Boolean);
+    emails = { total: all.length, optin: all.filter((v) => v.optin).length };
+  } catch {}
+  return json({ days, accounts, emails });
 };
