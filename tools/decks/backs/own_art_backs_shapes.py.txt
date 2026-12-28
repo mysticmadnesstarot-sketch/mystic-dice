@@ -1,0 +1,44 @@
+exec(open('make.py').read().split('# Fishes')[0])
+def done(cv,path,size):
+    W_,H_=cv.size; d=ImageDraw.Draw(cv)
+    d.rounded_rectangle((14,14,W_-15,H_-15),24,outline=GOLD,width=7); d.rounded_rectangle((28,28,W_-29,H_-29),16,outline=GOLD,width=2)
+    cv.convert('RGB').resize(size,Image.LANCZOS).save(R+path,'WEBP',quality=90,method=6)
+def engraved(im,dia,oval=1.0):
+    im=fit(im.convert('RGB'),w=dia) if False else im.resize((dia,int(dia*oval)),Image.LANCZOS)
+    disk=Image.new('RGBA',im.size,CREAM); disk.alpha_composite(ink(im,(52,34,22,255),.05,.5))
+    m=Image.new('L',(im.width*3,im.height*3),0); ImageDraw.Draw(m).ellipse((0,0,m.width-1,m.height-1),fill=255)
+    disk.putalpha(m.resize(im.size,Image.LANCZOS)); return disk
+def rim(cv,cx,cy,w,h):
+    d=ImageDraw.Draw(cv)
+    for g,wd in ((8,5),(20,2)): d.ellipse((cx-w/2-g,cy-h/2-g,cx+w/2+g,cy+h/2+g),outline=GOLD,width=wd)
+def sq(im,cx,cy,side):   # square crop by fractions of width
+    w,h=im.size; s=side*w; return im.crop((int(cx*w-s/2),int(cy*h-s/2),int(cx*w+s/2),int(cy*h+s/2)))
+
+# Lambspring 600x600: its two fishes, head to tail
+W,H=600,600; cv=new((34,46,34,255)); d=ImageDraw.Draw(cv)
+for r in range(60,460,34): d.ellipse((300-r,300-r,300+r,300+r),outline=(58,76,56,255),width=2)
+src=load('lambspring','ls-01'); w,h=src.size
+fish=frac(src,.03,.66,.97,.94); pw,ph=420,int(420*fish.height/fish.width)
+top=engraved(fish,pw,ph/pw*1.12)
+put(cv,top,300,176,True); put(cv,top.rotate(180),300,424,True); rim(cv,300,176,*top.size); rim(cv,300,424,*top.size)
+star(ImageDraw.Draw(cv),300,300,30,GOLD)
+for x in (70,530):
+    for y in (70,530): star(ImageDraw.Draw(cv),x,y,16,GOLD)
+done(cv,'lambspring/back-v2.webp',(600,600))
+
+# Atalanta 600x550: the earth between two suns (Emblem of sun and shadow)
+W,H=600,550; cv=new((22,30,58,255)); d=ImageDraw.Draw(cv)
+for k in range(72):
+    a=k*math.pi/36; d.line((300+150*math.cos(a),275+150*math.sin(a),300+520*math.cos(a),275+520*math.sin(a)),fill=(52,66,108,255),width=2)
+src=load('atalanta-fugiens','at-14')
+globe=engraved(sq(src,.505,.505,.40),290); put(cv,globe,300,275,True); rim(cv,300,275,290,290)
+sun=engraved(sq(src,.135,.135,.215),120); put(cv,sun,118,112,True); rim(cv,118,112,120,120)
+put(cv,sun.rotate(180),482,438,True); rim(cv,482,438,120,120)
+for x,y in ((485,105),(115,445)): star(ImageDraw.Draw(cv),x,y,34,GOLD)
+done(cv,'atalanta-fugiens/back-v2.webp',(600,550))
+
+# Bloch 600x1072: the same two carp, taller water
+W,H=600,1072; cv=new((17,52,70,255)); d=ImageDraw.Draw(cv)
+for r in range(70,720,44): d.ellipse((300-r,536-r,300+r,536+r),outline=(46,96,112,255),width=2)
+l=layer(); put(l,fit(cut(frac(Image.open(R+'bloch-fishes/cards/bf-07.webp').convert('RGB'),.19,.07,.95,.95),30),h=640),198,505,True); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+star(ImageDraw.Draw(cv),300,536,30,GOLD); done(cv,'bloch-fishes/back-v3.webp',(448,800))

@@ -7,15 +7,15 @@
  "description": "A small oracle of alchemical riddles.",
  "cardCount": 14,
  "dimensionsMm": {
-  "width": 90,
-  "height": 90,
+  "width": 96,
+  "height": 88,
   "thickness": 0.5
  },
  "edgeColor": "#4a2a1c",
  "artworkLicense": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
  "credit": "Michael Maier, Atalanta Fugiens, engravings by Matthäus Merian. Public domain, via Wikimedia Commons.",
  "back": {
-  "image": "back-v1.webp",
+  "image": "back-v2.webp",
   "rights": "Original MMTC design, not an archival back"
  },
  "about": {
@@ -34,7 +34,7 @@
    "suitName": "Nature",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/at-01-fill.webp",
+   "image": "cards/at-01-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_177).jpg",
    "meaning": {
@@ -58,7 +58,7 @@
    "suitName": "The Work",
    "rank": 1,
    "shortLabel": "2",
-   "image": "cards/at-02-fill.webp",
+   "image": "cards/at-02-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_142).jpg",
    "meaning": {
@@ -82,7 +82,7 @@
    "suitName": "The Work",
    "rank": 2,
    "shortLabel": "3",
-   "image": "cards/at-03-fill.webp",
+   "image": "cards/at-03-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_10).jpg",
    "meaning": {
@@ -106,7 +106,7 @@
    "suitName": "Beasts",
    "rank": 1,
    "shortLabel": "4",
-   "image": "cards/at-04-fill.webp",
+   "image": "cards/at-04-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_174).jpg",
    "meaning": {
@@ -129,7 +129,7 @@
    "suitName": "Beasts",
    "rank": 2,
    "shortLabel": "5",
-   "image": "cards/at-05-fill.webp",
+   "image": "cards/at-05-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_158).jpg",
    "meaning": {
@@ -152,7 +152,7 @@
    "suitName": "Myth",
    "rank": 1,
    "shortLabel": "6",
-   "image": "cards/at-06-fill.webp",
+   "image": "cards/at-06-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_104).jpg",
    "meaning": {
@@ -176,7 +176,7 @@
    "suitName": "Beasts",
    "rank": 3,
    "shortLabel": "7",
-   "image": "cards/at-07-fill.webp",
+   "image": "cards/at-07-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_12).jpg",
    "meaning": {
@@ -199,7 +199,7 @@
    "suitName": "The Work",
    "rank": 3,
    "shortLabel": "8",
-   "image": "cards/at-08-fill.webp",
+   "image": "cards/at-08-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_14).jpg",
    "meaning": {
@@ -223,7 +223,7 @@
    "suitName": "Nature",
    "rank": 2,
    "shortLabel": "9",
-   "image": "cards/at-09-fill.webp",
+   "image": "cards/at-09-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_111).jpg",
    "meaning": {
@@ -247,7 +247,7 @@
    "suitName": "Nature",
    "rank": 3,
    "shortLabel": "10",
-   "image": "cards/at-10-fill.webp",
+   "image": "cards/at-10-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_17).jpg",
    "meaning": {
@@ -270,7 +270,7 @@
    "suitName": "Myth",
    "rank": 2,
    "shortLabel": "11",
-   "image": "cards/at-11-fill.webp",
+   "image": "cards/at-11-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_20).jpg",
    "meaning": {
@@ -293,7 +293,7 @@
    "suitName": "Beasts",
    "rank": 4,
    "shortLabel": "12",
-   "image": "cards/at-12-fill.webp",
+   "image": "cards/at-12-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_145).jpg",
    "meaning": {
@@ -317,7 +317,7 @@
    "suitName": "Myth",
    "rank": 3,
    "shortLabel": "13",
-   "image": "cards/at-13-fill.webp",
+   "image": "cards/at-13-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_112).jpg",
    "meaning": {
@@ -341,7 +341,7 @@
    "suitName": "Nature",
    "rank": 4,
    "shortLabel": "14",
-   "image": "cards/at-14-fill.webp",
+   "image": "cards/at-14-whole.webp",
    "rights": "Public domain engraving, Atalanta Fugiens (1617 to 1618); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_-_DPLA_-_010d4b4a0bc98218f8323bbd7cb8973c_(page_2).jpg",
    "meaning": {

@@ -317,11 +317,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.6667,
     "tiles": false,
     "faces": [
-      "/cards/decks/hiroshige-provinces/cards/hp-01-fill.webp",
-      "/cards/decks/hiroshige-provinces/cards/hp-06-fill.webp",
-      "/cards/decks/hiroshige-provinces/cards/hp-20-fill.webp",
-      "/cards/decks/hiroshige-provinces/cards/hp-29-fill.webp",
-      "/cards/decks/hiroshige-provinces/cards/hp-38-fill.webp"
+      "/cards/decks/hiroshige-provinces/cards/hp-01-whole.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-06-whole.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-20-whole.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-29-whole.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-38-whole.webp"
     ]
   },
   "kuniyoshi-heroes": {
@@ -362,14 +362,14 @@ export const DRAWER_PREVIEWS = {
   },
   "lambspring": {
     "label": "Book of Lambspring · 1678",
-    "aspect": 0.7246,
+    "aspect": 1.0,
     "tiles": false,
     "faces": [
-      "/cards/decks/lambspring/cards/ls-01-fill.webp",
-      "/cards/decks/lambspring/cards/ls-02-fill.webp",
-      "/cards/decks/lambspring/cards/ls-03-fill.webp",
-      "/cards/decks/lambspring/cards/ls-09-fill.webp",
-      "/cards/decks/lambspring/cards/ls-15-fill.webp"
+      "/cards/decks/lambspring/cards/ls-01-whole.webp",
+      "/cards/decks/lambspring/cards/ls-02-whole.webp",
+      "/cards/decks/lambspring/cards/ls-03-whole.webp",
+      "/cards/decks/lambspring/cards/ls-09-whole.webp",
+      "/cards/decks/lambspring/cards/ls-15-whole.webp"
     ]
   },
   "temple-flora": {
@@ -434,14 +434,14 @@ export const DRAWER_PREVIEWS = {
   },
   "atalanta-fugiens": {
     "label": "Atalanta",
-    "aspect": 1.0,
+    "aspect": 1.0909,
     "tiles": false,
     "faces": [
-      "/cards/decks/atalanta-fugiens/cards/at-01-fill.webp",
-      "/cards/decks/atalanta-fugiens/cards/at-02-fill.webp",
-      "/cards/decks/atalanta-fugiens/cards/at-07-fill.webp",
-      "/cards/decks/atalanta-fugiens/cards/at-04-fill.webp",
-      "/cards/decks/atalanta-fugiens/cards/at-14-fill.webp"
+      "/cards/decks/atalanta-fugiens/cards/at-01-whole.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-02-whole.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-07-whole.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-04-whole.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-14-whole.webp"
     ]
   },
   "geomancy": {
@@ -822,10 +822,10 @@ export const DRAWER_PREVIEWS = {
     "tiles": false,
     "faces": [
       "/cards/decks/dance-of-death/cards/dd-25-fill.webp",
-      "/cards/decks/dance-of-death/cards/dd-08-fill.webp",
-      "/cards/decks/dance-of-death/cards/dd-30-fill.webp",
-      "/cards/decks/dance-of-death/cards/dd-27-fill.webp",
-      "/cards/decks/dance-of-death/cards/dd-04-fill.webp"
+      "/cards/decks/dance-of-death/cards/dd-08-whole.webp",
+      "/cards/decks/dance-of-death/cards/dd-30-whole.webp",
+      "/cards/decks/dance-of-death/cards/dd-27-whole.webp",
+      "/cards/decks/dance-of-death/cards/dd-04-whole.webp"
     ]
   },
   "night-parade": {
@@ -837,7 +837,7 @@ export const DRAWER_PREVIEWS = {
       "/cards/decks/night-parade/cards/np-07-fill.webp",
       "/cards/decks/night-parade/cards/np-30-fill.webp",
       "/cards/decks/night-parade/cards/np-41-fill.webp",
-      "/cards/decks/night-parade/cards/np-02-fill.webp"
+      "/cards/decks/night-parade/cards/np-02-whole.webp"
     ]
   },
   "fearsome-creatures": {
@@ -846,7 +846,7 @@ export const DRAWER_PREVIEWS = {
     "tiles": false,
     "faces": [
       "/cards/decks/fearsome-creatures/cards/lw-01.webp",
-      "/cards/decks/fearsome-creatures/cards/lw-06-fill.webp",
+      "/cards/decks/fearsome-creatures/cards/lw-06-whole.webp",
       "/cards/decks/fearsome-creatures/cards/lw-11-fill.webp",
       "/cards/decks/fearsome-creatures/cards/lw-14.webp",
       "/cards/decks/fearsome-creatures/cards/lw-18-fill.webp"

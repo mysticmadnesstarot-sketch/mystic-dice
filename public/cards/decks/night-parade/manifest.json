@@ -62,7 +62,7 @@
    "suitName": "Yin",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/np-02-fill.webp",
+   "image": "cards/np-02-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienTengu.jpg",
    "meaning": {
@@ -89,7 +89,7 @@
    "suitName": "Yin",
    "rank": 3,
    "shortLabel": "3",
-   "image": "cards/np-03-fill.webp",
+   "image": "cards/np-03-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienYamabiko.jpg",
    "meaning": {
@@ -305,7 +305,7 @@
    "suitName": "Yin",
    "rank": 11,
    "shortLabel": "11",
-   "image": "cards/np-11-fill.webp",
+   "image": "cards/np-11-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienTanuki.jpg",
    "meaning": {
@@ -359,7 +359,7 @@
    "suitName": "Yin",
    "rank": 13,
    "shortLabel": "13",
-   "image": "cards/np-13-fill.webp",
+   "image": "cards/np-13-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienAmikiri.jpg",
    "meaning": {
@@ -467,7 +467,7 @@
    "suitName": "Yang",
    "rank": 3,
    "shortLabel": "17",
-   "image": "cards/np-17-fill.webp",
+   "image": "cards/np-17-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienSogenbi.jpg",
    "meaning": {
@@ -521,7 +521,7 @@
    "suitName": "Yang",
    "rank": 5,
    "shortLabel": "19",
-   "image": "cards/np-19-fill.webp",
+   "image": "cards/np-19-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienFuraribi.jpg",
    "meaning": {
@@ -548,7 +548,7 @@
    "suitName": "Yang",
    "rank": 6,
    "shortLabel": "20",
-   "image": "cards/np-20-fill.webp",
+   "image": "cards/np-20-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Sekien_Ubagabi.jpg",
    "meaning": {
@@ -575,7 +575,7 @@
    "suitName": "Yang",
    "rank": 7,
    "shortLabel": "21",
-   "image": "cards/np-21-fill.webp",
+   "image": "cards/np-21-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienKasha.jpg",
    "meaning": {
@@ -872,7 +872,7 @@
    "suitName": "Yang",
    "rank": 18,
    "shortLabel": "32",
-   "image": "cards/np-32-fill.webp",
+   "image": "cards/np-32-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienMakuragaeshi.jpg",
    "meaning": {
@@ -899,7 +899,7 @@
    "suitName": "Yang",
    "rank": 19,
    "shortLabel": "33",
-   "image": "cards/np-33-fill.webp",
+   "image": "cards/np-33-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienYukionna.jpg",
    "meaning": {
@@ -1007,7 +1007,7 @@
    "suitName": "Wind",
    "rank": 1,
    "shortLabel": "37",
-   "image": "cards/np-37-fill.webp",
+   "image": "cards/np-37-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienMikoshi.jpg",
    "meaning": {
@@ -1088,7 +1088,7 @@
    "suitName": "Wind",
    "rank": 4,
    "shortLabel": "40",
-   "image": "cards/np-40-fill.webp",
+   "image": "cards/np-40-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienWaira.jpg",
    "meaning": {
@@ -1250,7 +1250,7 @@
    "suitName": "Wind",
    "rank": 10,
    "shortLabel": "46",
-   "image": "cards/np-46-fill.webp",
+   "image": "cards/np-46-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienOuni.jpg",
    "meaning": {
@@ -1304,7 +1304,7 @@
    "suitName": "Wind",
    "rank": 12,
    "shortLabel": "48",
-   "image": "cards/np-48-fill.webp",
+   "image": "cards/np-48-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienAkashita.jpg",
    "meaning": {
@@ -1358,7 +1358,7 @@
    "suitName": "Wind",
    "rank": 14,
    "shortLabel": "50",
-   "image": "cards/np-50-fill.webp",
+   "image": "cards/np-50-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienUshioni.jpg",
    "meaning": {
@@ -1385,7 +1385,7 @@
    "suitName": "Wind",
    "rank": 15,
    "shortLabel": "51",
-   "image": "cards/np-51-fill.webp",
+   "image": "cards/np-51-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:SekienUwan.jpg",
    "meaning": {

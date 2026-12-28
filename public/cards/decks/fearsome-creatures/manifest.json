@@ -63,7 +63,7 @@
    "suitName": "The Pacific Side",
    "rank": 1,
    "shortLabel": "2",
-   "image": "cards/lw-02-fill.webp",
+   "image": "cards/lw-02-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Fearsome_Creatures_of_the_Lumberwoods,_with_a_Few_Desert_and_Mountain_Beasts_(page_16_crop).jpg",
    "meaning": {
@@ -174,7 +174,7 @@
    "suitName": "Desert and Mountain",
    "rank": 3,
    "shortLabel": "6",
-   "image": "cards/lw-06-fill.webp",
+   "image": "cards/lw-06-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Fearsome_Creatures_of_the_Lumberwoods,_with_a_Few_Desert_and_Mountain_Beasts_(page_26_crop).jpg",
    "meaning": {
@@ -202,7 +202,7 @@
    "suitName": "Camp and Tote Road",
    "rank": 3,
    "shortLabel": "7",
-   "image": "cards/lw-07-fill.webp",
+   "image": "cards/lw-07-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Fearsome_Creatures_of_the_Lumberwoods,_with_a_Few_Desert_and_Mountain_Beasts_(page_28_crop).jpg",
    "meaning": {
@@ -230,7 +230,7 @@
    "suitName": "The Pacific Side",
    "rank": 2,
    "shortLabel": "8",
-   "image": "cards/lw-08-fill.webp",
+   "image": "cards/lw-08-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Fearsome_Creatures_of_the_Lumberwoods,_with_a_Few_Desert_and_Mountain_Beasts_(page_30_crop).jpg",
    "meaning": {
@@ -285,7 +285,7 @@
    "suitName": "Camp and Tote Road",
    "rank": 4,
    "shortLabel": "10",
-   "image": "cards/lw-10-fill.webp",
+   "image": "cards/lw-10-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Fearsome_Creatures_of_the_Lumberwoods,_with_a_Few_Desert_and_Mountain_Beasts_(page_34_crop).jpg",
    "meaning": {
@@ -369,7 +369,7 @@
    "suitName": "Camp and Tote Road",
    "rank": 7,
    "shortLabel": "13",
-   "image": "cards/lw-13-fill.webp",
+   "image": "cards/lw-13-whole.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Fearsome_Creatures_of_the_Lumberwoods,_with_a_Few_Desert_and_Mountain_Beasts_(page_40_crop).jpg",
    "meaning": {

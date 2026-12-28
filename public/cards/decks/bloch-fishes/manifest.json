@@ -18,12 +18,12 @@
  "cardCount": 28,
  "dimensionsMm": {
   "width": 70,
-  "height": 93,
+  "height": 125,
   "thickness": 0.5
  },
  "artworkLicense": "Public domain historical artwork.",
  "back": {
-  "image": "back-v2.webp",
+  "image": "back-v3.webp",
   "rights": "Original MMTC arrangement of this deck's own public-domain art (same sources as its cards), not an archival back"
  },
  "cards": [
@@ -35,7 +35,7 @@
    "suitName": "Pond and River",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/bf-01-fill.webp",
+   "image": "cards/bf-01-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -60,7 +60,7 @@
    "suitName": "Pond and River",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/bf-02-fill.webp",
+   "image": "cards/bf-02-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -85,7 +85,7 @@
    "suitName": "Pond and River",
    "rank": 3,
    "shortLabel": "3",
-   "image": "cards/bf-03-fill.webp",
+   "image": "cards/bf-03-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -110,7 +110,7 @@
    "suitName": "Pond and River",
    "rank": 4,
    "shortLabel": "4",
-   "image": "cards/bf-04-fill.webp",
+   "image": "cards/bf-04-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -135,7 +135,7 @@
    "suitName": "Pond and River",
    "rank": 5,
    "shortLabel": "5",
-   "image": "cards/bf-05-fill.webp",
+   "image": "cards/bf-05-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -160,7 +160,7 @@
    "suitName": "Pond and River",
    "rank": 6,
    "shortLabel": "6",
-   "image": "cards/bf-06-fill.webp",
+   "image": "cards/bf-06-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -185,7 +185,7 @@
    "suitName": "Pond and River",
    "rank": 7,
    "shortLabel": "7",
-   "image": "cards/bf-07-fill.webp",
+   "image": "cards/bf-07-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -210,7 +210,7 @@
    "suitName": "Pond and River",
    "rank": 8,
    "shortLabel": "8",
-   "image": "cards/bf-08-fill.webp",
+   "image": "cards/bf-08-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -235,7 +235,7 @@
    "suitName": "Pond and River",
    "rank": 9,
    "shortLabel": "9",
-   "image": "cards/bf-09-fill.webp",
+   "image": "cards/bf-09-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -260,7 +260,7 @@
    "suitName": "Pond and River",
    "rank": 10,
    "shortLabel": "10",
-   "image": "cards/bf-10-fill.webp",
+   "image": "cards/bf-10-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -285,7 +285,7 @@
    "suitName": "Pond and River",
    "rank": 11,
    "shortLabel": "11",
-   "image": "cards/bf-11-fill.webp",
+   "image": "cards/bf-11-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -310,7 +310,7 @@
    "suitName": "Streams and Marshes",
    "rank": 1,
    "shortLabel": "12",
-   "image": "cards/bf-12-fill.webp",
+   "image": "cards/bf-12-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -335,7 +335,7 @@
    "suitName": "Streams and Marshes",
    "rank": 2,
    "shortLabel": "13",
-   "image": "cards/bf-13-fill.webp",
+   "image": "cards/bf-13-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -360,7 +360,7 @@
    "suitName": "Streams and Marshes",
    "rank": 3,
    "shortLabel": "14",
-   "image": "cards/bf-14-fill.webp",
+   "image": "cards/bf-14-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -385,7 +385,7 @@
    "suitName": "Streams and Marshes",
    "rank": 4,
    "shortLabel": "15",
-   "image": "cards/bf-15-fill.webp",
+   "image": "cards/bf-15-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -410,7 +410,7 @@
    "suitName": "Streams and Marshes",
    "rank": 5,
    "shortLabel": "16",
-   "image": "cards/bf-16-fill.webp",
+   "image": "cards/bf-16-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -435,7 +435,7 @@
    "suitName": "Streams and Marshes",
    "rank": 6,
    "shortLabel": "17",
-   "image": "cards/bf-17-fill.webp",
+   "image": "cards/bf-17-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -460,7 +460,7 @@
    "suitName": "Salt Water",
    "rank": 1,
    "shortLabel": "18",
-   "image": "cards/bf-18-fill.webp",
+   "image": "cards/bf-18-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -485,7 +485,7 @@
    "suitName": "Salt Water",
    "rank": 2,
    "shortLabel": "19",
-   "image": "cards/bf-19-fill.webp",
+   "image": "cards/bf-19-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -510,7 +510,7 @@
    "suitName": "Salt Water",
    "rank": 3,
    "shortLabel": "20",
-   "image": "cards/bf-20-fill.webp",
+   "image": "cards/bf-20-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -535,7 +535,7 @@
    "suitName": "Salt Water",
    "rank": 4,
    "shortLabel": "21",
-   "image": "cards/bf-21-fill.webp",
+   "image": "cards/bf-21-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -560,7 +560,7 @@
    "suitName": "Salt Water",
    "rank": 5,
    "shortLabel": "22",
-   "image": "cards/bf-22-fill.webp",
+   "image": "cards/bf-22-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -585,7 +585,7 @@
    "suitName": "Salt Water",
    "rank": 6,
    "shortLabel": "23",
-   "image": "cards/bf-23-fill.webp",
+   "image": "cards/bf-23-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -610,7 +610,7 @@
    "suitName": "Salt Water",
    "rank": 7,
    "shortLabel": "24",
-   "image": "cards/bf-24-fill.webp",
+   "image": "cards/bf-24-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -635,7 +635,7 @@
    "suitName": "Salt Water",
    "rank": 8,
    "shortLabel": "25",
-   "image": "cards/bf-25-fill.webp",
+   "image": "cards/bf-25-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -660,7 +660,7 @@
    "suitName": "Small Wonders",
    "rank": 1,
    "shortLabel": "26",
-   "image": "cards/bf-26-fill.webp",
+   "image": "cards/bf-26-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -685,7 +685,7 @@
    "suitName": "Small Wonders",
    "rank": 2,
    "shortLabel": "27",
-   "image": "cards/bf-27-fill.webp",
+   "image": "cards/bf-27-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {
@@ -710,7 +710,7 @@
    "suitName": "Small Wonders",
    "rank": 3,
    "shortLabel": "28",
-   "image": "cards/bf-28-fill.webp",
+   "image": "cards/bf-28-whole.webp",
    "rights": "Public domain historical artwork (plates of the 1780s). Confirm the scan source and its reuse terms before printing for sale.",
    "source": "https://www.biodiversitylibrary.org/",
    "meaning": {

@@ -34,7 +34,7 @@
    "suitName": "Sea and Shore",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/hp-01-fill.webp",
+   "image": "cards/hp-01-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Awa,_Naruto_Whirlpools,_ca_1855.jpg",
    "meaning": {
@@ -60,7 +60,7 @@
    "suitName": "Sea and Shore",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/hp-02-fill.webp",
+   "image": "cards/hp-02-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Echigo_Province,_Oyashirazu_(5765347899).jpg",
    "meaning": {
@@ -86,7 +86,7 @@
    "suitName": "Sea and Shore",
    "rank": 3,
    "shortLabel": "3",
-   "image": "cards/hp-03-fill.webp",
+   "image": "cards/hp-03-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Chikuzen_Province,_Hakozaki,_Umi_no_Nakamichi_(5765897534).jpg",
    "meaning": {
@@ -138,7 +138,7 @@
    "suitName": "Sea and Shore",
    "rank": 5,
    "shortLabel": "5",
-   "image": "cards/hp-05-fill.webp",
+   "image": "cards/hp-05-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Kii_Province,_Waka_no_ura_(5765348381).jpg",
    "meaning": {
@@ -164,7 +164,7 @@
    "suitName": "Sea and Shore",
    "rank": 6,
    "shortLabel": "6",
-   "image": "cards/hp-06-fill.webp",
+   "image": "cards/hp-06-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Izumi_Province,_Takashi_Beach_(5765346463).jpg",
    "meaning": {
@@ -190,7 +190,7 @@
    "suitName": "Sea and Shore",
    "rank": 7,
    "shortLabel": "7",
-   "image": "cards/hp-07-fill.webp",
+   "image": "cards/hp-07-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Maiko_Beach,_Harima_Province,_from_the_series_Views_of_Famous_Places_in_the_Sixty-Odd_Provinces_(IA_mma_maiko_beach_harima_province_from_the_series_views_of_famous_places_in_the_53780).jpg",
    "meaning": {
@@ -216,7 +216,7 @@
    "suitName": "Sea and Shore",
    "rank": 8,
    "shortLabel": "8",
-   "image": "cards/hp-08-fill.webp",
+   "image": "cards/hp-08-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Satsuma_Province,_Bo_Bay,_the_Two-Sword_Rocks_LACMA_M.2007.152.31.jpg",
    "meaning": {
@@ -242,7 +242,7 @@
    "suitName": "Sea and Shore",
    "rank": 9,
    "shortLabel": "9",
-   "image": "cards/hp-09-fill.webp",
+   "image": "cards/hp-09-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_63_Hizen.jpg",
    "meaning": {
@@ -268,7 +268,7 @@
    "suitName": "Sea and Shore",
    "rank": 10,
    "shortLabel": "10",
-   "image": "cards/hp-10-fill.webp",
+   "image": "cards/hp-10-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_69_Tsushima.jpg",
    "meaning": {
@@ -294,7 +294,7 @@
    "suitName": "Sea and Shore",
    "rank": 11,
    "shortLabel": "11",
-   "image": "cards/hp-11-fill.webp",
+   "image": "cards/hp-11-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_33_Noto.jpg",
    "meaning": {
@@ -320,7 +320,7 @@
    "suitName": "Mountain",
    "rank": 1,
    "shortLabel": "12",
-   "image": "cards/hp-12-fill.webp",
+   "image": "cards/hp-12-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:26_Kozuke.jpg",
    "meaning": {
@@ -346,7 +346,7 @@
    "suitName": "Mountain",
    "rank": 2,
    "shortLabel": "13",
-   "image": "cards/hp-13-fill.webp",
+   "image": "cards/hp-13-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hoki_Province,_Ono,_Distant_View_of_Mount_Daisen_(5759400410).jpg",
    "meaning": {
@@ -372,7 +372,7 @@
    "suitName": "Mountain",
    "rank": 3,
    "shortLabel": "14",
-   "image": "cards/hp-14-fill.webp",
+   "image": "cards/hp-14-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Shinano_Province,_The_Moon_Reflected_in_the_Sarashina_Paddy-fields,_Mount_Kyodai_(5765891918).jpg",
    "meaning": {
@@ -398,7 +398,7 @@
    "suitName": "Mountain",
    "rank": 4,
    "shortLabel": "15",
-   "image": "cards/hp-15-fill.webp",
+   "image": "cards/hp-15-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_66_Osumi.jpg",
    "meaning": {
@@ -424,7 +424,7 @@
    "suitName": "Mountain",
    "rank": 5,
    "shortLabel": "16",
-   "image": "cards/hp-16-fill.webp",
+   "image": "cards/hp-16-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Sanuki_Province,_Distant_View_of_Mount_Zozu_(5765892320).jpg",
    "meaning": {
@@ -450,7 +450,7 @@
    "suitName": "Mountain",
    "rank": 6,
    "shortLabel": "17",
-   "image": "cards/hp-17-fill.webp",
+   "image": "cards/hp-17-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Kawachi_Province,_Mount_Otoko_in_Hirakata_(5765347007).jpg",
    "meaning": {
@@ -476,7 +476,7 @@
    "suitName": "Mountain",
    "rank": 7,
    "shortLabel": "18",
-   "image": "cards/hp-18-fill.webp",
+   "image": "cards/hp-18-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_61_Buzen.jpg",
    "meaning": {
@@ -502,7 +502,7 @@
    "suitName": "Mountain",
    "rank": 8,
    "shortLabel": "19",
-   "image": "cards/hp-19-fill.webp",
+   "image": "cards/hp-19-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Ise_Province,_Mount_Asama,_Teahouses_on_the_Mountain_Pass_(5765347747).jpg",
    "meaning": {
@@ -527,7 +527,7 @@
    "suitName": "River and Falls",
    "rank": 1,
    "shortLabel": "20",
-   "image": "cards/hp-20-fill.webp",
+   "image": "cards/hp-20-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hida_Kagowatashi_Hiroshige.jpg",
    "meaning": {
@@ -553,7 +553,7 @@
    "suitName": "River and Falls",
    "rank": 2,
    "shortLabel": "21",
-   "image": "cards/hp-21-fill.webp",
+   "image": "cards/hp-21-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_13_Kai.jpg",
    "meaning": {
@@ -579,7 +579,7 @@
    "suitName": "River and Falls",
    "rank": 3,
    "shortLabel": "22",
-   "image": "cards/hp-22-fill.webp",
+   "image": "cards/hp-22-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_23_Mino.jpg",
    "meaning": {
@@ -605,7 +605,7 @@
    "suitName": "River and Falls",
    "rank": 4,
    "shortLabel": "23",
-   "image": "cards/hp-23-fill.webp",
+   "image": "cards/hp-23-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_27_Shimotsuke.jpg",
    "meaning": {
@@ -631,7 +631,7 @@
    "suitName": "River and Falls",
    "rank": 5,
    "shortLabel": "24",
-   "image": "cards/hp-24-fill.webp",
+   "image": "cards/hp-24-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Etchu_Province,_Toyama,_Pontoon_(5765895158).jpg",
    "meaning": {
@@ -657,7 +657,7 @@
    "suitName": "River and Falls",
    "rank": 6,
    "shortLabel": "25",
-   "image": "cards/hp-25-fill.webp",
+   "image": "cards/hp-25-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Suo_Province,_Iwakuni,_Kintai_Bridge_(5765346543).jpg",
    "meaning": {
@@ -683,7 +683,7 @@
    "suitName": "River and Falls",
    "rank": 7,
    "shortLabel": "26",
-   "image": "cards/hp-26-fill.webp",
+   "image": "cards/hp-26-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Chikugo_Province,_The_Currents_Around_the_Weir_(5765346825).jpg",
    "meaning": {
@@ -709,7 +709,7 @@
    "suitName": "River and Falls",
    "rank": 8,
    "shortLabel": "27",
-   "image": "cards/hp-27-fill.webp",
+   "image": "cards/hp-27-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_02_Yamato.jpg",
    "meaning": {
@@ -761,7 +761,7 @@
    "suitName": "Shrine and Story",
    "rank": 1,
    "shortLabel": "29",
-   "image": "cards/hp-29-fill.webp",
+   "image": "cards/hp-29-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_42_Izumo.jpg",
    "meaning": {
@@ -787,7 +787,7 @@
    "suitName": "Shrine and Story",
    "rank": 2,
    "shortLabel": "30",
-   "image": "cards/hp-30-fill.webp",
+   "image": "cards/hp-30-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_50_Aki.jpg",
    "meaning": {
@@ -813,7 +813,7 @@
    "suitName": "Shrine and Story",
    "rank": 3,
    "shortLabel": "31",
-   "image": "cards/hp-31-fill.webp",
+   "image": "cards/hp-31-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Bizen_Province,_Tanokuchi_Coast,_Yugasan_torii_(5765891374).jpg",
    "meaning": {
@@ -838,7 +838,7 @@
    "suitName": "Shrine and Story",
    "rank": 4,
    "shortLabel": "32",
-   "image": "cards/hp-32-fill.webp",
+   "image": "cards/hp-32-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_44_Oki.jpg",
    "meaning": {
@@ -864,7 +864,7 @@
    "suitName": "Shrine and Story",
    "rank": 5,
    "shortLabel": "33",
-   "image": "cards/hp-33-fill.webp",
+   "image": "cards/hp-33-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_21_Hitachi.jpg",
    "meaning": {
@@ -890,7 +890,7 @@
    "suitName": "Shrine and Story",
    "rank": 6,
    "shortLabel": "34",
-   "image": "cards/hp-34-fill.webp",
+   "image": "cards/hp-34-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Suruga_Province,_Miho_Pine_Grove_(5765894044).jpg",
    "meaning": {
@@ -942,7 +942,7 @@
    "suitName": "Shrine and Story",
    "rank": 8,
    "shortLabel": "36",
-   "image": "cards/hp-36-fill.webp",
+   "image": "cards/hp-36-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Echizen_Province,_Tsuruga,_Kehi_Pine_Grove_(5765889926).jpg",
    "meaning": {
@@ -967,7 +967,7 @@
    "suitName": "Work and Festival",
    "rank": 1,
    "shortLabel": "37",
-   "image": "cards/hp-37-fill.webp",
+   "image": "cards/hp-37-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Edo,_Asakusa_Fair_(5765347941).jpg",
    "meaning": {
@@ -993,7 +993,7 @@
    "suitName": "Work and Festival",
    "rank": 2,
    "shortLabel": "38",
-   "image": "cards/hp-38-fill.webp",
+   "image": "cards/hp-38-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hiroshige,_Gold_mine_in_Sado_province,_1853.jpg",
    "meaning": {
@@ -1019,7 +1019,7 @@
    "suitName": "Work and Festival",
    "rank": 3,
    "shortLabel": "39",
-   "image": "cards/hp-39-fill.webp",
+   "image": "cards/hp-39-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Tosa_Province,_Bonito_Fishing_at_Sea_(5765897714).jpg",
    "meaning": {
@@ -1045,7 +1045,7 @@
    "suitName": "Work and Festival",
    "rank": 4,
    "shortLabel": "40",
-   "image": "cards/hp-40-fill.webp",
+   "image": "cards/hp-40-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_09_Owari.jpg",
    "meaning": {
@@ -1071,7 +1071,7 @@
    "suitName": "Work and Festival",
    "rank": 5,
    "shortLabel": "41",
-   "image": "cards/hp-41-fill.webp",
+   "image": "cards/hp-41-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Famous_Scenes_of_the_Sixty_States_54_Awaji.jpg",
    "meaning": {
@@ -1097,7 +1097,7 @@
    "suitName": "Work and Festival",
    "rank": 6,
    "shortLabel": "42",
-   "image": "cards/hp-42-fill.webp",
+   "image": "cards/hp-42-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Nagato_Province,_Shimonoseki_(5765341811).jpg",
    "meaning": {
@@ -1123,7 +1123,7 @@
    "suitName": "Work and Festival",
    "rank": 7,
    "shortLabel": "43",
-   "image": "cards/hp-43-fill.webp",
+   "image": "cards/hp-43-whole.webp",
    "rights": "Public domain woodblock print by Utagawa Hiroshige (died 1858); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Iki_Province,_Shisa_(5765343819).jpg",
    "meaning": {

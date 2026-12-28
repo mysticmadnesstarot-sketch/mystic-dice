@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=248';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=249';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -296,8 +296,8 @@ export const TABLE_TOOLS = [
     label: 'The Book of Lambspring',
     shortLabel: 'Lambspring',
     subtitle: 'Oracle · 1678',
-    dimensionsMm: { width: 72, height: 99, depth: 17 },
-    thumbUrl: '/cards/decks/lambspring/back-v1.webp',
+    dimensionsMm: { width: 90, height: 90, depth: 17 },
+    thumbUrl: '/cards/decks/lambspring/back-v2.webp',
     edgeColor: '#5a4326',
     shopId: null,
   },
@@ -368,8 +368,8 @@ export const TABLE_TOOLS = [
     label: 'Atalanta Fleeing',
     shortLabel: 'Atalanta',
     subtitle: 'Alchemy emblems · Oracle',
-    dimensionsMm: { width: 90, height: 90, depth: 17 },
-    thumbUrl: '/cards/decks/atalanta-fugiens/back-v1.webp',
+    dimensionsMm: { width: 96, height: 88, depth: 17 },
+    thumbUrl: '/cards/decks/atalanta-fugiens/back-v2.webp',
     edgeColor: '#4a2a1c',
     shopId: null,
   },
@@ -843,8 +843,8 @@ export const TABLE_TOOLS = [
     label: "Bloch's Fishes",
     shortLabel: 'Fishes',
     subtitle: 'Bloch, 1780s',
-    dimensionsMm: { width: 70, height: 94, depth: 20 },
-    thumbUrl: '/cards/decks/bloch-fishes/back-v2.webp',
+    dimensionsMm: { width: 70, height: 125, depth: 20 },
+    thumbUrl: '/cards/decks/bloch-fishes/back-v3.webp',
     edgeColor: '#1d3f56',
     shopId: null,
   },
