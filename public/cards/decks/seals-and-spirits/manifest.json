@@ -35,7 +35,7 @@
    "suitName": "Spirits",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/ss-01.webp",
+   "image": "cards/ss-01-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -62,7 +62,7 @@
    "suitName": "Spirits",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/ss-02.webp",
+   "image": "cards/ss-02-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -89,7 +89,7 @@
    "suitName": "Spirits",
    "rank": 3,
    "shortLabel": "3",
-   "image": "cards/ss-03.webp",
+   "image": "cards/ss-03-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -116,7 +116,7 @@
    "suitName": "Spirits",
    "rank": 4,
    "shortLabel": "4",
-   "image": "cards/ss-04.webp",
+   "image": "cards/ss-04-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -143,7 +143,7 @@
    "suitName": "Spirits",
    "rank": 5,
    "shortLabel": "5",
-   "image": "cards/ss-05.webp",
+   "image": "cards/ss-05-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -170,7 +170,7 @@
    "suitName": "Spirits",
    "rank": 6,
    "shortLabel": "6",
-   "image": "cards/ss-06.webp",
+   "image": "cards/ss-06-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -197,7 +197,7 @@
    "suitName": "Spirits",
    "rank": 7,
    "shortLabel": "7",
-   "image": "cards/ss-07.webp",
+   "image": "cards/ss-07-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -224,7 +224,7 @@
    "suitName": "Spirits",
    "rank": 8,
    "shortLabel": "8",
-   "image": "cards/ss-08.webp",
+   "image": "cards/ss-08-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -251,7 +251,7 @@
    "suitName": "Spirits",
    "rank": 9,
    "shortLabel": "9",
-   "image": "cards/ss-09.webp",
+   "image": "cards/ss-09-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -278,7 +278,7 @@
    "suitName": "Spirits",
    "rank": 10,
    "shortLabel": "10",
-   "image": "cards/ss-10.webp",
+   "image": "cards/ss-10-full.webp",
    "rights": "Public Domain Mark (Science History Institute scan of 1801 engravings).",
    "source": "https://digital.sciencehistory.org/works/mnmbdim",
    "meaning": {
@@ -305,7 +305,7 @@
    "suitName": "The Four Kings",
    "rank": 1,
    "shortLabel": "11",
-   "image": "cards/ss-11.webp",
+   "image": "cards/ss-11-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {
@@ -332,7 +332,7 @@
    "suitName": "The Four Kings",
    "rank": 2,
    "shortLabel": "12",
-   "image": "cards/ss-12.webp",
+   "image": "cards/ss-12-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {
@@ -359,7 +359,7 @@
    "suitName": "The Four Kings",
    "rank": 3,
    "shortLabel": "13",
-   "image": "cards/ss-13.webp",
+   "image": "cards/ss-13-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {
@@ -386,7 +386,7 @@
    "suitName": "The Four Kings",
    "rank": 4,
    "shortLabel": "14",
-   "image": "cards/ss-14.webp",
+   "image": "cards/ss-14-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {
@@ -413,7 +413,7 @@
    "suitName": "The Key",
    "rank": 1,
    "shortLabel": "15",
-   "image": "cards/ss-15.webp",
+   "image": "cards/ss-15-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {
@@ -439,7 +439,7 @@
    "suitName": "The Key",
    "rank": 2,
    "shortLabel": "16",
-   "image": "cards/ss-16.webp",
+   "image": "cards/ss-16-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {
@@ -465,7 +465,7 @@
    "suitName": "The Key",
    "rank": 3,
    "shortLabel": "17",
-   "image": "cards/ss-17.webp",
+   "image": "cards/ss-17-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {
@@ -491,7 +491,7 @@
    "suitName": "The Key",
    "rank": 4,
    "shortLabel": "18",
-   "image": "cards/ss-18.webp",
+   "image": "cards/ss-18-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {
@@ -517,7 +517,7 @@
    "suitName": "The Key",
    "rank": 5,
    "shortLabel": "19",
-   "image": "cards/ss-19.webp",
+   "image": "cards/ss-19-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {
@@ -543,7 +543,7 @@
    "suitName": "The Key",
    "rank": 6,
    "shortLabel": "20",
-   "image": "cards/ss-20.webp",
+   "image": "cards/ss-20-full.webp",
    "rights": "Public Domain Mark (Wellcome Collection, late 18th-century manuscript).",
    "source": "https://wellcomecollection.org/works/u3hfe4m2",
    "meaning": {

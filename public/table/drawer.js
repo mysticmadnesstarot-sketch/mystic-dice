@@ -1,11 +1,11 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=311';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=313';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
 import { markTile, offerDeck, bundleList } from './paid-preview.js?v=88';
 import { showDeckIntro } from './deck-intro.js?v=4';
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=246';
-import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=25';
-import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=63';
-import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=63';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=247';
+import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=26';
+import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=64';
+import { PREVIEW_ASSETS } from './drawer-preview-assets.js?v=64';
 import { readRecents } from './recents.js?v=119';
 import { featuredDeck, dayKey, dayCard } from './daily.js?v=120';
 import { readFavorites } from './favorites.js?v=1';

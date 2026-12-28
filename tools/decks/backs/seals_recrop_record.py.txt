@@ -1,0 +1,72 @@
+import json,numpy as np,cv2,glob,pathlib
+from PIL import Image
+base=pathlib.Path('public/cards/decks/seals-and-spirits'); mf=base/'manifest.json'; m=json.loads(mf.read_text())
+W,H=600,800; rng=np.random.default_rng(3)
+def grain(col):
+    n=cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),1.1)*3.2+cv2.resize(rng.normal(0,1,(16,12)).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC)*1.2
+    return np.clip(np.array(col,np.float32)+n[...,None],0,255)
+def scanrect(a,tol=9):
+    """Where the scan sits on its flat mount."""
+    matte=np.median(np.concatenate([a[:4].reshape(-1,3),a[-4:].reshape(-1,3),a[:,:4].reshape(-1,3),a[:,-4:].reshape(-1,3)]),0)
+    d=(np.linalg.norm(a.astype(np.float32)-matte,axis=2)>tol)
+    cols=np.where(d.mean(0)>.25)[0]; rows=np.where(d.mean(1)>.25)[0]
+    if len(cols)<100 or len(rows)<100: return (0,0,a.shape[1],a.shape[0])
+    return (cols[0],rows[0],cols[-1]+1,rows[-1]+1)
+def cover(p):
+    s=max(W/p.shape[1],H/p.shape[0]); q=cv2.resize(p,None,fx=s,fy=s,interpolation=cv2.INTER_LANCZOS4)
+    y=(q.shape[0]-H)//2; x=(q.shape[1]-W)//2; return q[y:y+H,x:x+W]
+def paper_of(p):
+    px=p.reshape(-1,3); light=px[px.sum(1)>np.percentile(px.sum(1),55)]; return np.median(light,0)
+def extend(p):
+    """Page as large as it goes, its own parchment carried on past the edges."""
+    s=min(W/p.shape[1],H/p.shape[0]); q=cv2.resize(p,None,fx=s,fy=s,interpolation=cv2.INTER_LANCZOS4)
+    h,w=q.shape[:2]; y,x=(H-h)//2,(W-w)//2
+    ring=np.concatenate([q[4:22].reshape(-1,3),q[-22:-4].reshape(-1,3),q[:,4:22].reshape(-1,3),q[:,-22:-4].reshape(-1,3)])
+    out=grain(paper_of(ring.reshape(1,-1,3)))
+    al=np.zeros((h,w),np.float32); f=28
+    ry=np.minimum(np.arange(h),np.arange(h)[::-1]); rx=np.minimum(np.arange(w),np.arange(w)[::-1])
+    ay=np.clip(ry/f,0,1) if h<H else np.ones(h); ax=np.clip(rx/f,0,1) if w<W else np.ones(w)
+    al=np.outer(ay,ax)[...,None]
+    out[y:y+h,x:x+w]=out[y:y+h,x:x+w]*(1-al)+q*al
+    return out
+def onpaper(a):
+    """A head lifted onto one unbroken sheet: find the flat mount, then the paper inside it."""
+    x0,y0,x1,y1=scanrect(cv2.GaussianBlur(a,(3,3),0),3.5); p=a[y0+5:y1-5,x0+5:x1-5]
+    ring=np.concatenate([p[:14].reshape(-1,3),p[-14:].reshape(-1,3),p[:,:14].reshape(-1,3),p[:,-14:].reshape(-1,3)])
+    light=ring[ring.sum(1)>np.percentile(ring.sum(1),50)]; col=np.median(light,0)
+    d=np.linalg.norm(cv2.GaussianBlur(p,(5,5),0).astype(np.float32)-col,axis=2)
+    al=np.clip((d-11)/22,0,1)
+    n,lb,st,_=cv2.connectedComponentsWithStats(cv2.dilate((al>.5).astype(np.uint8),np.ones((9,9),np.uint8)))
+    keep=np.isin(lb,[i for i in range(1,n) if st[i,4]>900]); al=al*cv2.GaussianBlur(keep.astype(np.float32),(0,0),3)
+    ys,xs=np.where(al>.4); bx0,bx1,by0,by1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
+    art=p[by0:by1,bx0:bx1].astype(np.float32); al=al[by0:by1,bx0:bx1]
+    s=min(580/art.shape[1],760/art.shape[0],1.7)
+    art=cv2.resize(art,None,fx=s,fy=s,interpolation=cv2.INTER_LANCZOS4); al=cv2.resize(al,(art.shape[1],art.shape[0]))[...,None]
+    out=grain(col); h,w=art.shape[:2]; y,x=(H-h)//2,(W-w)//2
+    out[y:y+h,x:x+w]=out[y:y+h,x:x+w]*(1-al)+art*al
+    return out
+ren={}
+for c in m['cards']:
+    n=int(c['id'][3:])
+    if n>20: continue
+    a=np.array(Image.open(base/c['image']).convert('RGB'))
+    x0,y0,x1,y1=scanrect(a); p=a[y0:y1,x0:x1]
+    if n in (8,9,10): q=scanrect(cv2.GaussianBlur(a,(3,3),0),3.5); out=cover(a[q[1]+6:q[3]-6,q[0]+6:q[2]-6])
+    elif 11<=n<=19:
+        p=p[5:-5,5:-5]; r=(p.shape[1]/p.shape[0])/(W/H)
+        out=cover(p) if .9<r<1.1 else extend(p)
+    elif n==20: out=extend(p[5:-5,int(p.shape[1]*.06):-5])
+    else: out=onpaper(a)
+    new=c['image'].replace('.webp','-full.webp'); Image.fromarray(np.clip(out,0,255).astype(np.uint8)).save(base/new,'WEBP',quality=86,method=6)
+    ren[c['image']]=new; c['image']=new
+t=mf.read_text()
+for o,n_ in ren.items(): t=t.replace(f'"{o}"',f'"{n_}"')
+mf.write_text(t)
+for f in ['public/table/drawer-preview-data.js','public/cards/data/deck-registry.js']:
+    q=pathlib.Path(f); s=q.read_text()
+    for o,n_ in ren.items(): s=s.replace('seals-and-spirits/'+o,'seals-and-spirits/'+n_)
+    q.write_text(s)
+sh=Image.new('RGB',(10*186,3*246),(255,0,255))
+for k,c in enumerate(m['cards']):
+    im=Image.open(base/c['image']); im.thumbnail((180,240)); sh.paste(im,((k%10)*186,(k//10)*246))
+sh.save('/tmp/q/ss2.png')

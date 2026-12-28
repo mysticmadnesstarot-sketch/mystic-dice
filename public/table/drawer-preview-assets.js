@@ -301,7 +301,7 @@ export const PREVIEW_ASSETS = {
   "/cards/decks/halloween-cards/back-v2.webp": "/table/previews/halloween-cards/back-v2.08667db858e5d952.webp",
   "/cards/decks/harry-clarke/back-v2.webp": "/table/previews/harry-clarke/back-v2.9a3b9a388f162c92.webp",
   "/cards/decks/hevelius-sky/back-v1.webp": "/table/previews/hevelius-sky/back-v1.c5510be27c9dac0e.webp",
-  "/cards/decks/hilma-af-klint/back-v2.webp": "/table/previews/hilma-af-klint/back-v2.a8b8a06c71a70279.webp",
+  "/cards/decks/hilma-af-klint/back-v3.webp": "/table/previews/hilma-af-klint/back-v3.2ded69cc2a908898.webp",
   "/cards/decks/hiroshige-provinces/back-v1.webp": "/table/previews/hiroshige-provinces/back-v1.ec70bdfc2002a7be.webp",
   "/cards/decks/hofamterspiel-1455/back-v8.webp": "/table/previews/hofamterspiel-1455/back-v8.d1e8aff2d4f2a3ab.webp",
   "/cards/decks/hokusai-fuji/back-v1.webp": "/table/previews/hokusai-fuji/back-v1.f445243e31be515b.webp",

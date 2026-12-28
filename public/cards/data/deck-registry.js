@@ -852,7 +852,7 @@ export const DECK_CATALOG = [
     fullName: 'Hilma af Klint Oracle',
     manifestUrl: `${DECKS_ROOT}hilma-af-klint/manifest.json`,
     baseUrl: `${DECKS_ROOT}hilma-af-klint/`,
-    thumbUrl: `${DECKS_ROOT}hilma-af-klint/back-v2.webp`,
+    thumbUrl: `${DECKS_ROOT}hilma-af-klint/back-v3.webp`,
     aspect: 600 / 800,
     edgeColor: '#3a5a8c',
   },

@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=246';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=247';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -870,7 +870,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Hilma',
     subtitle: 'Spirals and trees',
     dimensionsMm: { width: 70, height: 94, depth: 20 },
-    thumbUrl: '/cards/decks/hilma-af-klint/back-v2.webp',
+    thumbUrl: '/cards/decks/hilma-af-klint/back-v3.webp',
     edgeColor: '#3a5a8c',
     shopId: null,
   },
