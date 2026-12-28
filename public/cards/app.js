@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=63';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=91';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=109';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=110';
 import { DeckGestureController } from './input/gesture-controller.js?v=96';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=445';
+import { TableDrawerController } from '../table/drawer.js?v=446';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=337';
+import { TABLE_TOOLS } from '../table/tools.js?v=338';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=112';
-import { initShareSpread } from './share-spread.js?v=106';
+import { TableMats } from './render/table-mats.js?v=113';
+import { initShareSpread } from './share-spread.js?v=107';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=68';
-import { initWick } from '../table/wick.js?v=68';
+import { createCrowProp } from './render/crow-prop.js?v=69';
+import { initWick } from '../table/wick.js?v=69';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=337';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=338';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2430,11 +2430,11 @@ async function initTarotCards() {
         since = 1;
       }
       since += Math.min(34, now - (last || now)); last = now;
-      // They fade in as they fall, speed up like anything dropped, then give one small bounce.
-      const seen = Math.min(1, since / 320), fall = since / 560, bounce = (since - 560) / 190;
+      // They fade in as they fall and settle softly, the same way the mat does.
+      const seen = Math.min(1, since / 320), left = 1 - Math.min(1, since / 650);
       renderer.introVeil = 1 - seen * seen * (3 - 2 * seen);
-      renderer.introLift = fall < 1 ? 2.4 * (1 - fall * fall) : bounce < 1 ? 0.16 * Math.sin(Math.PI * bounce) : 0;
-      if (since >= 750) { renderer.introStep = null; renderer.introVeil = renderer.introLift = 0; canvas.style.transition = ''; }
+      renderer.introLift = 2.4 * left * left * left;
+      if (since >= 650) { renderer.introStep = null; renderer.introVeil = renderer.introLift = 0; canvas.style.transition = ''; }
     };
   }
 
