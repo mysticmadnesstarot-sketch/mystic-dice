@@ -35,7 +35,7 @@
    "suitName": "Fruit",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/mi-01.webp",
+   "image": "cards/mi-01-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat01.jpg",
    "meaning": {
@@ -60,7 +60,7 @@
    "suitName": "Fruit",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/mi-02.webp",
+   "image": "cards/mi-02-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat02.jpg",
    "meaning": {
@@ -110,7 +110,7 @@
    "suitName": "Crawlers",
    "rank": 1,
    "shortLabel": "4",
-   "image": "cards/mi-04.webp",
+   "image": "cards/mi-04-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Merian_Metamorphosis_XXIII.jpg",
    "meaning": {
@@ -135,7 +135,7 @@
    "suitName": "Wings",
    "rank": 1,
    "shortLabel": "5",
-   "image": "cards/mi-05.webp",
+   "image": "cards/mi-05-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat03.jpg",
    "meaning": {
@@ -160,7 +160,7 @@
    "suitName": "Crawlers",
    "rank": 2,
    "shortLabel": "6",
-   "image": "cards/mi-06.webp",
+   "image": "cards/mi-06-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat04.jpg",
    "meaning": {
@@ -185,7 +185,7 @@
    "suitName": "Crawlers",
    "rank": 3,
    "shortLabel": "7",
-   "image": "cards/mi-07.webp",
+   "image": "cards/mi-07-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat05.jpg",
    "meaning": {
@@ -210,7 +210,7 @@
    "suitName": "Crawlers",
    "rank": 4,
    "shortLabel": "8",
-   "image": "cards/mi-08.webp",
+   "image": "cards/mi-08-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat06.jpg",
    "meaning": {
@@ -235,7 +235,7 @@
    "suitName": "Wings",
    "rank": 2,
    "shortLabel": "9",
-   "image": "cards/mi-09.webp",
+   "image": "cards/mi-09-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat07.jpg",
    "meaning": {
@@ -260,7 +260,7 @@
    "suitName": "Bloom",
    "rank": 1,
    "shortLabel": "10",
-   "image": "cards/mi-10.webp",
+   "image": "cards/mi-10-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat08.jpg",
    "meaning": {
@@ -285,7 +285,7 @@
    "suitName": "Fruit",
    "rank": 4,
    "shortLabel": "11",
-   "image": "cards/mi-11.webp",
+   "image": "cards/mi-11-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat09.jpg",
    "meaning": {
@@ -310,7 +310,7 @@
    "suitName": "Fruit",
    "rank": 5,
    "shortLabel": "12",
-   "image": "cards/mi-12.webp",
+   "image": "cards/mi-12-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat15.jpg",
    "meaning": {
@@ -335,7 +335,7 @@
    "suitName": "Crawlers",
    "rank": 5,
    "shortLabel": "13",
-   "image": "cards/mi-13.webp",
+   "image": "cards/mi-13-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat18.jpg",
    "meaning": {
@@ -360,7 +360,7 @@
    "suitName": "Crawlers",
    "rank": 6,
    "shortLabel": "14",
-   "image": "cards/mi-14.webp",
+   "image": "cards/mi-14-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat19.jpg",
    "meaning": {
@@ -385,7 +385,7 @@
    "suitName": "Bloom",
    "rank": 2,
    "shortLabel": "15",
-   "image": "cards/mi-15.webp",
+   "image": "cards/mi-15-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat35.jpg",
    "meaning": {
@@ -410,7 +410,7 @@
    "suitName": "Fruit",
    "rank": 6,
    "shortLabel": "16",
-   "image": "cards/mi-16.webp",
+   "image": "cards/mi-16-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat48.jpg",
    "meaning": {
@@ -435,7 +435,7 @@
    "suitName": "Fruit",
    "rank": 7,
    "shortLabel": "17",
-   "image": "cards/mi-17.webp",
+   "image": "cards/mi-17-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat55.jpg",
    "meaning": {
@@ -485,7 +485,7 @@
    "suitName": "Bloom",
    "rank": 3,
    "shortLabel": "19",
-   "image": "cards/mi-19.webp",
+   "image": "cards/mi-19-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._11)_BHL41398694.jpg",
    "meaning": {
@@ -510,7 +510,7 @@
    "suitName": "Fruit",
    "rank": 8,
    "shortLabel": "20",
-   "image": "cards/mi-20.webp",
+   "image": "cards/mi-20-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._13)_BHL41398700.jpg",
    "meaning": {
@@ -535,7 +535,7 @@
    "suitName": "Fruit",
    "rank": 9,
    "shortLabel": "21",
-   "image": "cards/mi-21.webp",
+   "image": "cards/mi-21-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._26)_BHL41398777.jpg",
    "meaning": {
@@ -560,7 +560,7 @@
    "suitName": "Bloom",
    "rank": 4,
    "shortLabel": "22",
-   "image": "cards/mi-22.webp",
+   "image": "cards/mi-22-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._44)_BHL41398831.jpg",
    "meaning": {
@@ -585,7 +585,7 @@
    "suitName": "Bloom",
    "rank": 5,
    "shortLabel": "23",
-   "image": "cards/mi-23.webp",
+   "image": "cards/mi-23-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._50)_BHL41398849.jpg",
    "meaning": {
@@ -610,7 +610,7 @@
    "suitName": "Wings",
    "rank": 4,
    "shortLabel": "24",
-   "image": "cards/mi-24.webp",
+   "image": "cards/mi-24-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._52)_BHL41398855.jpg",
    "meaning": {
@@ -635,7 +635,7 @@
    "suitName": "Crawlers",
    "rank": 7,
    "shortLabel": "25",
-   "image": "cards/mi-25.webp",
+   "image": "cards/mi-25-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_surinamensium_(Pl._59)_BHL41398876.jpg",
    "meaning": {
@@ -660,7 +660,7 @@
    "suitName": "Crawlers",
    "rank": 8,
    "shortLabel": "26",
-   "image": "cards/mi-26.webp",
+   "image": "cards/mi-26-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_014-plaat14.jpg",
    "meaning": {
@@ -685,7 +685,7 @@
    "suitName": "Fruit",
    "rank": 10,
    "shortLabel": "27",
-   "image": "cards/mi-27.webp",
+   "image": "cards/mi-27-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat20v-plaat21.jpg",
    "meaning": {
@@ -710,7 +710,7 @@
    "suitName": "Fruit",
    "rank": 11,
    "shortLabel": "28",
-   "image": "cards/mi-28.webp",
+   "image": "cards/mi-28-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat28v-plaat29.jpg",
    "meaning": {
@@ -735,7 +735,7 @@
    "suitName": "Wings",
    "rank": 5,
    "shortLabel": "29",
-   "image": "cards/mi-29.webp",
+   "image": "cards/mi-29-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat32v-plaat33.jpg",
    "meaning": {
@@ -760,7 +760,7 @@
    "suitName": "Bloom",
    "rank": 6,
    "shortLabel": "30",
-   "image": "cards/mi-30.webp",
+   "image": "cards/mi-30-fill.webp",
    "rights": "Public domain engraving after Maria Sibylla Merian (died 1717); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Metamorphosis_insectorum_Surinamensium_-_KW_1792_A_19_-_plaat40v-plaat41.jpg",
    "meaning": {

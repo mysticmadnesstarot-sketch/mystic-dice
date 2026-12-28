@@ -34,7 +34,7 @@
    "suitName": "Blush",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/ro-01.webp",
+   "image": "cards/ro-01-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_cinnamomea_-_1955.472_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -60,7 +60,7 @@
    "suitName": "Blush",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/ro-02.webp",
+   "image": "cards/ro-02-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_Hudsoniana_Salicifolia_-_1965.292_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -86,7 +86,7 @@
    "suitName": "Blush",
    "rank": 3,
    "shortLabel": "3",
-   "image": "cards/ro-03.webp",
+   "image": "cards/ro-03-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_Villosa_Terebenthina_-_1965.296_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -112,7 +112,7 @@
    "suitName": "Blush",
    "rank": 4,
    "shortLabel": "4",
-   "image": "cards/ro-04.webp",
+   "image": "cards/ro-04-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_villosa,_pomifera_-_1955.470_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -164,7 +164,7 @@
    "suitName": "Blush",
    "rank": 6,
    "shortLabel": "6",
-   "image": "cards/ro-06.webp",
+   "image": "cards/ro-06-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Pierre-Joseph_Redout%C3%A9_-_Rosa_Bifera_Macrocarpa_-_WGA19030.jpg",
    "meaning": {
@@ -189,7 +189,7 @@
    "suitName": "Blush",
    "rank": 7,
    "shortLabel": "7",
-   "image": "cards/ro-07.webp",
+   "image": "cards/ro-07-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_centifolia_foliacea.jpg",
    "meaning": {
@@ -214,7 +214,7 @@
    "suitName": "Blush",
    "rank": 8,
    "shortLabel": "8",
-   "image": "cards/ro-08.webp",
+   "image": "cards/ro-08-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Redoute-rosa_inermis.jpg",
    "meaning": {
@@ -239,7 +239,7 @@
    "suitName": "Blush",
    "rank": 9,
    "shortLabel": "9",
-   "image": "cards/ro-09.webp",
+   "image": "cards/ro-09-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_centifolia_101.JPG",
    "meaning": {
@@ -265,7 +265,7 @@
    "suitName": "Blush",
    "rank": 10,
    "shortLabel": "10",
-   "image": "cards/ro-10.webp",
+   "image": "cards/ro-10-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_indica_fragrans_001.JPG",
    "meaning": {
@@ -291,7 +291,7 @@
    "suitName": "Blush",
    "rank": 11,
    "shortLabel": "11",
-   "image": "cards/ro-11.webp",
+   "image": "cards/ro-11-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_indica_vulgaris.jpg",
    "meaning": {
@@ -315,7 +315,7 @@
    "suitName": "Blush",
    "rank": 12,
    "shortLabel": "12",
-   "image": "cards/ro-12.webp",
+   "image": "cards/ro-12-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_multiflora_carnea_001.JPG",
    "meaning": {
@@ -341,7 +341,7 @@
    "suitName": "Blush",
    "rank": 13,
    "shortLabel": "13",
-   "image": "cards/ro-13.webp",
+   "image": "cards/ro-13-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_rapa.jpg",
    "meaning": {
@@ -367,7 +367,7 @@
    "suitName": "Blush",
    "rank": 14,
    "shortLabel": "14",
-   "image": "cards/ro-14.webp",
+   "image": "cards/ro-14-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_sepium_flore_submultiplia_001.JPG",
    "meaning": {
@@ -393,7 +393,7 @@
    "suitName": "Crimson",
    "rank": 1,
    "shortLabel": "15",
-   "image": "cards/ro-15.webp",
+   "image": "cards/ro-15-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Chapuy,_after_Pierre-_Joseph_Redout%C3%A9_-_Kamtschatka_Rose_(Rosa_Kamtschatica),_from_Redout%C3%A9,_%22_Les_Roses%22,_Paris,_1817%E2%80%931824)_-_Google_Art_Project.jpg",
    "meaning": {
@@ -419,7 +419,7 @@
    "suitName": "Crimson",
    "rank": 2,
    "shortLabel": "16",
-   "image": "cards/ro-16.webp",
+   "image": "cards/ro-16-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Pompon_Rose_-_1943.142_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -445,7 +445,7 @@
    "suitName": "Crimson",
    "rank": 3,
    "shortLabel": "17",
-   "image": "cards/ro-17.webp",
+   "image": "cards/ro-17-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Provence_or_French_Rose_-_1943.139_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -469,7 +469,7 @@
    "suitName": "Crimson",
    "rank": 4,
    "shortLabel": "18",
-   "image": "cards/ro-18.webp",
+   "image": "cards/ro-18-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_gallica_flore_giganteo_-_brighter.jpg",
    "meaning": {
@@ -495,7 +495,7 @@
    "suitName": "Crimson",
    "rank": 5,
    "shortLabel": "19",
-   "image": "cards/ro-19.webp",
+   "image": "cards/ro-19-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_gallica_pontiana.jpg",
    "meaning": {
@@ -521,7 +521,7 @@
    "suitName": "Crimson",
    "rank": 6,
    "shortLabel": "20",
-   "image": "cards/ro-20.webp",
+   "image": "cards/ro-20-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_gallica_purpuro-violacea_magna.jpg",
    "meaning": {
@@ -546,7 +546,7 @@
    "suitName": "Crimson",
    "rank": 7,
    "shortLabel": "21",
-   "image": "cards/ro-21.webp",
+   "image": "cards/ro-21-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Redoute_-_Rosa_gallica_regalis.jpg",
    "meaning": {
@@ -598,7 +598,7 @@
    "suitName": "Crimson",
    "rank": 9,
    "shortLabel": "23",
-   "image": "cards/ro-23.webp",
+   "image": "cards/ro-23-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_Indica_Cruenta_001.JPG",
    "meaning": {
@@ -624,7 +624,7 @@
    "suitName": "Crimson",
    "rank": 10,
    "shortLabel": "24",
-   "image": "cards/ro-24.webp",
+   "image": "cards/ro-24-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_pumila_001.JPG",
    "meaning": {
@@ -649,7 +649,7 @@
    "suitName": "Crimson",
    "rank": 11,
    "shortLabel": "25",
-   "image": "cards/ro-25.webp",
+   "image": "cards/ro-25-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_turbinata_001.JPG",
    "meaning": {
@@ -675,7 +675,7 @@
    "suitName": "White and Gold",
    "rank": 1,
    "shortLabel": "26",
-   "image": "cards/ro-26.webp",
+   "image": "cards/ro-26-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redout%C3%A9_-_Les_Roses-_Rosa_Damascena,_subalba_-_1965.291_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -726,7 +726,7 @@
    "suitName": "White and Gold",
    "rank": 3,
    "shortLabel": "28",
-   "image": "cards/ro-28.webp",
+   "image": "cards/ro-28-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_eglanteria_drawing1.jpg",
    "meaning": {
@@ -778,7 +778,7 @@
    "suitName": "White and Gold",
    "rank": 5,
    "shortLabel": "30",
-   "image": "cards/ro-30.webp",
+   "image": "cards/ro-30-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_muscosa_multiplex_001.JPG",
    "meaning": {
@@ -804,7 +804,7 @@
    "suitName": "White and Gold",
    "rank": 6,
    "shortLabel": "31",
-   "image": "cards/ro-31.webp",
+   "image": "cards/ro-31-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Rosa_sulfurea_001.JPG",
    "meaning": {
@@ -830,7 +830,7 @@
    "suitName": "White and Gold",
    "rank": 7,
    "shortLabel": "32",
-   "image": "cards/ro-32.webp",
+   "image": "cards/ro-32-fill.webp",
    "rights": "Public domain botanical plate after Pierre-Joseph Redouté (died 1840); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:RosaMuscosa_Alba-Rosier-mousseux-a-fleurs-blanches.jpg",
    "meaning": {

@@ -34,7 +34,7 @@
    "suitName": "Arcana",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/fa-01.webp",
+   "image": "cards/fa-01-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_01.png",
    "meaning": {
@@ -58,7 +58,7 @@
    "suitName": "Arcana",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/fa-02.webp",
+   "image": "cards/fa-02-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_02.png",
    "meaning": {
@@ -82,7 +82,7 @@
    "suitName": "Arcana",
    "rank": 3,
    "shortLabel": "3",
-   "image": "cards/fa-03.webp",
+   "image": "cards/fa-03-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_03.png",
    "meaning": {
@@ -106,7 +106,7 @@
    "suitName": "Arcana",
    "rank": 4,
    "shortLabel": "4",
-   "image": "cards/fa-04.webp",
+   "image": "cards/fa-04-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_04.png",
    "meaning": {
@@ -130,7 +130,7 @@
    "suitName": "Arcana",
    "rank": 5,
    "shortLabel": "5",
-   "image": "cards/fa-05.webp",
+   "image": "cards/fa-05-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_05.png",
    "meaning": {
@@ -154,7 +154,7 @@
    "suitName": "Arcana",
    "rank": 6,
    "shortLabel": "6",
-   "image": "cards/fa-06.webp",
+   "image": "cards/fa-06-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_06.png",
    "meaning": {
@@ -178,7 +178,7 @@
    "suitName": "Arcana",
    "rank": 7,
    "shortLabel": "7",
-   "image": "cards/fa-07.webp",
+   "image": "cards/fa-07-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_07.png",
    "meaning": {
@@ -202,7 +202,7 @@
    "suitName": "Arcana",
    "rank": 8,
    "shortLabel": "8",
-   "image": "cards/fa-08.webp",
+   "image": "cards/fa-08-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_08.png",
    "meaning": {
@@ -226,7 +226,7 @@
    "suitName": "Arcana",
    "rank": 9,
    "shortLabel": "9",
-   "image": "cards/fa-09.webp",
+   "image": "cards/fa-09-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_09.png",
    "meaning": {
@@ -250,7 +250,7 @@
    "suitName": "Arcana",
    "rank": 10,
    "shortLabel": "10",
-   "image": "cards/fa-10.webp",
+   "image": "cards/fa-10-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_10.png",
    "meaning": {
@@ -274,7 +274,7 @@
    "suitName": "Arcana",
    "rank": 11,
    "shortLabel": "11",
-   "image": "cards/fa-11.webp",
+   "image": "cards/fa-11-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_11.png",
    "meaning": {
@@ -298,7 +298,7 @@
    "suitName": "Arcana",
    "rank": 12,
    "shortLabel": "12",
-   "image": "cards/fa-12.webp",
+   "image": "cards/fa-12-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_12.png",
    "meaning": {
@@ -322,7 +322,7 @@
    "suitName": "Arcana",
    "rank": 13,
    "shortLabel": "13",
-   "image": "cards/fa-13.webp",
+   "image": "cards/fa-13-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_13.png",
    "meaning": {
@@ -346,7 +346,7 @@
    "suitName": "Arcana",
    "rank": 14,
    "shortLabel": "14",
-   "image": "cards/fa-14.webp",
+   "image": "cards/fa-14-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_14.png",
    "meaning": {
@@ -370,7 +370,7 @@
    "suitName": "Arcana",
    "rank": 15,
    "shortLabel": "15",
-   "image": "cards/fa-15.webp",
+   "image": "cards/fa-15-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_15.png",
    "meaning": {
@@ -394,7 +394,7 @@
    "suitName": "Arcana",
    "rank": 16,
    "shortLabel": "16",
-   "image": "cards/fa-16.webp",
+   "image": "cards/fa-16-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_16.png",
    "meaning": {
@@ -418,7 +418,7 @@
    "suitName": "Arcana",
    "rank": 17,
    "shortLabel": "17",
-   "image": "cards/fa-17.webp",
+   "image": "cards/fa-17-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_17.png",
    "meaning": {
@@ -442,7 +442,7 @@
    "suitName": "Arcana",
    "rank": 18,
    "shortLabel": "18",
-   "image": "cards/fa-18.webp",
+   "image": "cards/fa-18-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_18.png",
    "meaning": {
@@ -466,7 +466,7 @@
    "suitName": "Arcana",
    "rank": 19,
    "shortLabel": "19",
-   "image": "cards/fa-19.webp",
+   "image": "cards/fa-19-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_19.png",
    "meaning": {
@@ -490,7 +490,7 @@
    "suitName": "Arcana",
    "rank": 20,
    "shortLabel": "20",
-   "image": "cards/fa-20.webp",
+   "image": "cards/fa-20-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_20.png",
    "meaning": {
@@ -514,7 +514,7 @@
    "suitName": "Arcana",
    "rank": 21,
    "shortLabel": "21",
-   "image": "cards/fa-21.webp",
+   "image": "cards/fa-21-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_21.png",
    "meaning": {
@@ -538,7 +538,7 @@
    "suitName": "Arcana",
    "rank": 22,
    "shortLabel": "22",
-   "image": "cards/fa-22.webp",
+   "image": "cards/fa-22-fill.webp",
    "rights": "Public domain drawings, 1896; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_Tarot_(Falconnier)_22.png",
    "meaning": {

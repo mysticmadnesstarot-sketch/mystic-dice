@@ -59,7 +59,7 @@
    "suitName": "The Court",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/gv-02.webp",
+   "image": "cards/gv-02-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Cactus_(Grandville).jpg",
    "meaning": {
@@ -107,7 +107,7 @@
    "suitName": "Hearth",
    "rank": 1,
    "shortLabel": "4",
-   "image": "cards/gv-04.webp",
+   "image": "cards/gv-04-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A8vre-Feuille_(Grandville).jpg",
    "meaning": {
@@ -131,7 +131,7 @@
    "suitName": "Hearth",
    "rank": 2,
    "shortLabel": "5",
-   "image": "cards/gv-05.webp",
+   "image": "cards/gv-05-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Guimauve_(Grandville,_Les_Fleurs_anim%C3%A9es,_1847).jpg",
    "meaning": {
@@ -155,7 +155,7 @@
    "suitName": "Hearth",
    "rank": 3,
    "shortLabel": "6",
-   "image": "cards/gv-06.webp",
+   "image": "cards/gv-06-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Pavot_(Grandville).jpg",
    "meaning": {
@@ -179,7 +179,7 @@
    "suitName": "Hearth",
    "rank": 4,
    "shortLabel": "7",
-   "image": "cards/gv-07.webp",
+   "image": "cards/gv-07-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Pens%C3%A9e_(Grandville).jpg",
    "meaning": {
@@ -203,7 +203,7 @@
    "suitName": "Meadow",
    "rank": 1,
    "shortLabel": "8",
-   "image": "cards/gv-08.webp",
+   "image": "cards/gv-08-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Violette_(Grandville).jpg",
    "meaning": {
@@ -227,7 +227,7 @@
    "suitName": "Meadow",
    "rank": 2,
    "shortLabel": "9",
-   "image": "cards/gv-09.webp",
+   "image": "cards/gv-09-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Primev%C3%A8re_et_Perce-neige_(Grandville,_Les_Fleurs_anim%C3%A9es,_1847).jpg",
    "meaning": {
@@ -251,7 +251,7 @@
    "suitName": "Meadow",
    "rank": 3,
    "shortLabel": "10",
-   "image": "cards/gv-10.webp",
+   "image": "cards/gv-10-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Scabieuse_et_Souci,_Les_Fleurs_Anim%C3%A9es_Tome_2,_J.-J._Grandville.jpg",
    "meaning": {
@@ -275,7 +275,7 @@
    "suitName": "Meadow",
    "rank": 4,
    "shortLabel": "11",
-   "image": "cards/gv-11.webp",
+   "image": "cards/gv-11-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hortensia_couronne_imp%C3%A9riale,_Les_Fleurs_Anim%C3%A9es_Tome_2,_J.-J._Grandville.jpg",
    "meaning": {
@@ -299,7 +299,7 @@
    "suitName": "The Court",
    "rank": 4,
    "shortLabel": "12",
-   "image": "cards/gv-12.webp",
+   "image": "cards/gv-12-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Jasmin,_Les_Fleurs_Anim%C3%A9es_Tome_2,_J.-J._Grandville.jpg",
    "meaning": {
@@ -323,7 +323,7 @@
    "suitName": "The Court",
    "rank": 5,
    "shortLabel": "13",
-   "image": "cards/gv-13.webp",
+   "image": "cards/gv-13-fill.webp",
    "rights": "Public domain engraving after J. J. Grandville (died 1847); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Le_trait%C3%A9_des_fleurs,_Les_Fleurs_Anim%C3%A9es_Tome_2,_J.-J._Grandville.jpg",
    "meaning": {

@@ -84,7 +84,7 @@
    "suitName": "Songbirds",
    "rank": 2,
    "shortLabel": "3",
-   "image": "cards/ab-03.webp",
+   "image": "cards/ab-03-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:4_Purple_Finch.jpg",
    "meaning": {
@@ -109,7 +109,7 @@
    "suitName": "The Flock",
    "rank": 1,
    "shortLabel": "4",
-   "image": "cards/ab-04.webp",
+   "image": "cards/ab-04-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:7_Purple_Grakle_or_Common_Crow_Blackbird.jpg",
    "meaning": {
@@ -134,7 +134,7 @@
    "suitName": "Hunters",
    "rank": 1,
    "shortLabel": "5",
-   "image": "cards/ab-05.webp",
+   "image": "cards/ab-05-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:11_Bird_of_Washington.jpg",
    "meaning": {
@@ -159,7 +159,7 @@
    "suitName": "Home",
    "rank": 1,
    "shortLabel": "6",
-   "image": "cards/ab-06.webp",
+   "image": "cards/ab-06-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:12_Baltimore_Oriole.jpg",
    "meaning": {
@@ -184,7 +184,7 @@
    "suitName": "Home",
    "rank": 2,
    "shortLabel": "7",
-   "image": "cards/ab-07.webp",
+   "image": "cards/ab-07-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:17_Carolina_Turtle_Dove.jpg",
    "meaning": {
@@ -234,7 +234,7 @@
    "suitName": "Home",
    "rank": 3,
    "shortLabel": "9",
-   "image": "cards/ab-09.webp",
+   "image": "cards/ab-09-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:22_Purple_Martin.jpg",
    "meaning": {
@@ -259,7 +259,7 @@
    "suitName": "The Flock",
    "rank": 3,
    "shortLabel": "10",
-   "image": "cards/ab-10.webp",
+   "image": "cards/ab-10-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:26_Carolina_Parrot.jpg",
    "meaning": {
@@ -284,7 +284,7 @@
    "suitName": "Home",
    "rank": 4,
    "shortLabel": "11",
-   "image": "cards/ab-11.webp",
+   "image": "cards/ab-11-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:27_Red_headed_Woodpecker.jpg",
    "meaning": {
@@ -309,7 +309,7 @@
    "suitName": "Songbirds",
    "rank": 3,
    "shortLabel": "12",
-   "image": "cards/ab-12.webp",
+   "image": "cards/ab-12-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:33_American_Goldfinch.jpg",
    "meaning": {
@@ -334,7 +334,7 @@
    "suitName": "Ground",
    "rank": 2,
    "shortLabel": "13",
-   "image": "cards/ab-13.webp",
+   "image": "cards/ab-13-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:29_Towhe_Bunting.jpg",
    "meaning": {
@@ -359,7 +359,7 @@
    "suitName": "Hunters",
    "rank": 2,
    "shortLabel": "14",
-   "image": "cards/ab-14.webp",
+   "image": "cards/ab-14-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:36_Stanley_Hawk.jpg",
    "meaning": {
@@ -384,7 +384,7 @@
    "suitName": "The Flock",
    "rank": 4,
    "shortLabel": "15",
-   "image": "cards/ab-15.webp",
+   "image": "cards/ab-15-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:37_Golden-winged_Woodpecker.jpg",
    "meaning": {
@@ -409,7 +409,7 @@
    "suitName": "Songbirds",
    "rank": 4,
    "shortLabel": "16",
-   "image": "cards/ab-16.webp",
+   "image": "cards/ab-16-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:38_Kentucky_Warbler.jpg",
    "meaning": {
@@ -434,7 +434,7 @@
    "suitName": "Songbirds",
    "rank": 5,
    "shortLabel": "17",
-   "image": "cards/ab-17.webp",
+   "image": "cards/ab-17-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:39_Crested_Titmouse.jpg",
    "meaning": {
@@ -459,7 +459,7 @@
    "suitName": "Songbirds",
    "rank": 6,
    "shortLabel": "18",
-   "image": "cards/ab-18.webp",
+   "image": "cards/ab-18-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:40_American_Redstart.jpg",
    "meaning": {
@@ -484,7 +484,7 @@
    "suitName": "Home",
    "rank": 5,
    "shortLabel": "19",
-   "image": "cards/ab-19.webp",
+   "image": "cards/ab-19-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:42_Orchard_Oriole.jpg",
    "meaning": {
@@ -509,7 +509,7 @@
    "suitName": "The Flock",
    "rank": 5,
    "shortLabel": "20",
-   "image": "cards/ab-20.webp",
+   "image": "cards/ab-20-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:43_Cedar_Bird.jpg",
    "meaning": {
@@ -559,7 +559,7 @@
    "suitName": "Hunters",
    "rank": 3,
    "shortLabel": "22",
-   "image": "cards/ab-22.webp",
+   "image": "cards/ab-22-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:46_Barred_Owl.jpg",
    "meaning": {
@@ -584,7 +584,7 @@
    "suitName": "Songbirds",
    "rank": 8,
    "shortLabel": "23",
-   "image": "cards/ab-23.webp",
+   "image": "cards/ab-23-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:47_Ruby-throated_Humming_Bird.jpg",
    "meaning": {
@@ -609,7 +609,7 @@
    "suitName": "Songbirds",
    "rank": 9,
    "shortLabel": "24",
-   "image": "cards/ab-24.webp",
+   "image": "cards/ab-24-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:50_Black_%26_Yellow_Warbler.jpg",
    "meaning": {
@@ -659,7 +659,7 @@
    "suitName": "Ground",
    "rank": 3,
    "shortLabel": "26",
-   "image": "cards/ab-26.webp",
+   "image": "cards/ab-26-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:52_Chuck-will%27s_Widow.jpg",
    "meaning": {
@@ -684,7 +684,7 @@
    "suitName": "The Flock",
    "rank": 6,
    "shortLabel": "27",
-   "image": "cards/ab-27.webp",
+   "image": "cards/ab-27-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:53_Painted_Finch.jpg",
    "meaning": {
@@ -759,7 +759,7 @@
    "suitName": "Hunters",
    "rank": 6,
    "shortLabel": "30",
-   "image": "cards/ab-30.webp",
+   "image": "cards/ab-30-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:57_Loggerhead_Shrike.jpg",
    "meaning": {
@@ -784,7 +784,7 @@
    "suitName": "Hunters",
    "rank": 7,
    "shortLabel": "31",
-   "image": "cards/ab-31.webp",
+   "image": "cards/ab-31-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:61_Great_Horned_Owl.jpg",
    "meaning": {
@@ -809,7 +809,7 @@
    "suitName": "Home",
    "rank": 6,
    "shortLabel": "32",
-   "image": "cards/ab-32.webp",
+   "image": "cards/ab-32-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:62_Passenger_Pigeon.jpg",
    "meaning": {
@@ -834,7 +834,7 @@
    "suitName": "Ground",
    "rank": 5,
    "shortLabel": "33",
-   "image": "cards/ab-33.webp",
+   "image": "cards/ab-33-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:66_Ivory-billed_Woodpecker.jpg",
    "meaning": {
@@ -859,7 +859,7 @@
    "suitName": "The Flock",
    "rank": 7,
    "shortLabel": "34",
-   "image": "cards/ab-34.webp",
+   "image": "cards/ab-34-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:67_Red-winged_Starling_or_Marsh_Blackbird.jpg",
    "meaning": {
@@ -884,7 +884,7 @@
    "suitName": "Home",
    "rank": 7,
    "shortLabel": "35",
-   "image": "cards/ab-35.webp",
+   "image": "cards/ab-35-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:68_Republican_or_Cliff_Swallow.jpg",
    "meaning": {
@@ -909,7 +909,7 @@
    "suitName": "The Flock",
    "rank": 8,
    "shortLabel": "36",
-   "image": "cards/ab-36.webp",
+   "image": "cards/ab-36-fill.webp",
    "rights": "Public domain plate after John James Audubon (died 1851); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:74_Indigo_Bird.jpg",
    "meaning": {

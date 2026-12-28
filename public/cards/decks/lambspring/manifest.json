@@ -34,7 +34,7 @@
    "suitName": "The Sea",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/ls-01.webp",
+   "image": "cards/ls-01-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_59).jpg",
    "meaning": {
@@ -58,7 +58,7 @@
    "suitName": "The Forest",
    "rank": 1,
    "shortLabel": "2",
-   "image": "cards/ls-02.webp",
+   "image": "cards/ls-02-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_12).jpg",
    "meaning": {
@@ -82,7 +82,7 @@
    "suitName": "The Forest",
    "rank": 2,
    "shortLabel": "3",
-   "image": "cards/ls-03.webp",
+   "image": "cards/ls-03-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_35).jpg",
    "meaning": {
@@ -106,7 +106,7 @@
    "suitName": "The Forest",
    "rank": 3,
    "shortLabel": "4",
-   "image": "cards/ls-04.webp",
+   "image": "cards/ls-04-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_44).jpg",
    "meaning": {
@@ -130,7 +130,7 @@
    "suitName": "The Forest",
    "rank": 4,
    "shortLabel": "5",
-   "image": "cards/ls-05.webp",
+   "image": "cards/ls-05-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_62).jpg",
    "meaning": {
@@ -154,7 +154,7 @@
    "suitName": "The Forest",
    "rank": 5,
    "shortLabel": "6",
-   "image": "cards/ls-06.webp",
+   "image": "cards/ls-06-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_36).jpg",
    "meaning": {
@@ -178,7 +178,7 @@
    "suitName": "The Forest",
    "rank": 6,
    "shortLabel": "7",
-   "image": "cards/ls-07.webp",
+   "image": "cards/ls-07-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_29).jpg",
    "meaning": {
@@ -201,7 +201,7 @@
    "suitName": "The Forest",
    "rank": 7,
    "shortLabel": "8",
-   "image": "cards/ls-08.webp",
+   "image": "cards/ls-08-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_19).jpg",
    "meaning": {
@@ -224,7 +224,7 @@
    "suitName": "The Court",
    "rank": 1,
    "shortLabel": "9",
-   "image": "cards/ls-09.webp",
+   "image": "cards/ls-09-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_51).jpg",
    "meaning": {
@@ -248,7 +248,7 @@
    "suitName": "The Court",
    "rank": 2,
    "shortLabel": "10",
-   "image": "cards/ls-10.webp",
+   "image": "cards/ls-10-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_55).jpg",
    "meaning": {
@@ -272,7 +272,7 @@
    "suitName": "The Court",
    "rank": 3,
    "shortLabel": "11",
-   "image": "cards/ls-11.webp",
+   "image": "cards/ls-11-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_26).jpg",
    "meaning": {
@@ -296,7 +296,7 @@
    "suitName": "The Court",
    "rank": 4,
    "shortLabel": "12",
-   "image": "cards/ls-12.webp",
+   "image": "cards/ls-12-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_58).jpg",
    "meaning": {
@@ -321,7 +321,7 @@
    "suitName": "The Court",
    "rank": 5,
    "shortLabel": "13",
-   "image": "cards/ls-13.webp",
+   "image": "cards/ls-13-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_17).jpg",
    "meaning": {
@@ -345,7 +345,7 @@
    "suitName": "The Court",
    "rank": 6,
    "shortLabel": "14",
-   "image": "cards/ls-14.webp",
+   "image": "cards/ls-14-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_41).jpg",
    "meaning": {
@@ -370,7 +370,7 @@
    "suitName": "The Court",
    "rank": 7,
    "shortLabel": "15",
-   "image": "cards/ls-15.webp",
+   "image": "cards/ls-15-fill.webp",
    "rights": "Public domain engraving, Musaeum Hermeticum (Frankfurt, 1678); reproduction via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Musaeum_Hermeticum_Reformatum_et_Amplificatum_-_DPLA_-_6a5bd595dea1c42bfc14727d15939422_(page_30).jpg",
    "meaning": {

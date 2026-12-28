@@ -209,11 +209,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.73,
     "tiles": false,
     "faces": [
-      "/cards/decks/egyptian-pantheon/cards/01-amun-ra.webp",
-      "/cards/decks/egyptian-pantheon/cards/42-the-winged-sun.webp",
-      "/cards/decks/egyptian-pantheon/cards/04-hathor.webp",
-      "/cards/decks/egyptian-pantheon/cards/40-khonsu-of-four-wings.webp",
-      "/cards/decks/egyptian-pantheon/cards/09-thoth.webp"
+      "/cards/decks/egyptian-pantheon/cards/01-amun-ra-fill.webp",
+      "/cards/decks/egyptian-pantheon/cards/42-the-winged-sun-fill.webp",
+      "/cards/decks/egyptian-pantheon/cards/04-hathor-fill.webp",
+      "/cards/decks/egyptian-pantheon/cards/40-khonsu-of-four-wings-fill.webp",
+      "/cards/decks/egyptian-pantheon/cards/09-thoth-fill.webp"
     ]
   },
   "yoshitoshi-moon": {
@@ -257,11 +257,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.7225,
     "tiles": false,
     "faces": [
-      "/cards/decks/hofamterspiel-1455/cards/hof-france-12.webp",
-      "/cards/decks/hofamterspiel-1455/cards/hof-germany-06.webp",
-      "/cards/decks/hofamterspiel-1455/cards/hof-bohemia-05.webp",
+      "/cards/decks/hofamterspiel-1455/cards/hof-france-12-fill.webp",
+      "/cards/decks/hofamterspiel-1455/cards/hof-germany-06-fill.webp",
+      "/cards/decks/hofamterspiel-1455/cards/hof-bohemia-05-fill.webp",
       "/cards/decks/hofamterspiel-1455/cards/hof-hungary-01.webp",
-      "/cards/decks/hofamterspiel-1455/cards/hof-france-05.webp"
+      "/cards/decks/hofamterspiel-1455/cards/hof-france-05-fill.webp"
     ]
   },
   "cloisters-1475": {
@@ -317,11 +317,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.6667,
     "tiles": false,
     "faces": [
-      "/cards/decks/hiroshige-provinces/cards/hp-01.webp",
-      "/cards/decks/hiroshige-provinces/cards/hp-06.webp",
-      "/cards/decks/hiroshige-provinces/cards/hp-20.webp",
-      "/cards/decks/hiroshige-provinces/cards/hp-29.webp",
-      "/cards/decks/hiroshige-provinces/cards/hp-38.webp"
+      "/cards/decks/hiroshige-provinces/cards/hp-01-fill.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-06-fill.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-20-fill.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-29-fill.webp",
+      "/cards/decks/hiroshige-provinces/cards/hp-38-fill.webp"
     ]
   },
   "kuniyoshi-heroes": {
@@ -365,11 +365,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.7246,
     "tiles": false,
     "faces": [
-      "/cards/decks/lambspring/cards/ls-01.webp",
-      "/cards/decks/lambspring/cards/ls-02.webp",
-      "/cards/decks/lambspring/cards/ls-03.webp",
-      "/cards/decks/lambspring/cards/ls-09.webp",
-      "/cards/decks/lambspring/cards/ls-15.webp"
+      "/cards/decks/lambspring/cards/ls-01-fill.webp",
+      "/cards/decks/lambspring/cards/ls-02-fill.webp",
+      "/cards/decks/lambspring/cards/ls-03-fill.webp",
+      "/cards/decks/lambspring/cards/ls-09-fill.webp",
+      "/cards/decks/lambspring/cards/ls-15-fill.webp"
     ]
   },
   "temple-flora": {
@@ -390,10 +390,10 @@ export const DRAWER_PREVIEWS = {
     "tiles": false,
     "faces": [
       "/cards/decks/grandville-flowers/cards/gv-01.webp",
-      "/cards/decks/grandville-flowers/cards/gv-02.webp",
-      "/cards/decks/grandville-flowers/cards/gv-06.webp",
-      "/cards/decks/grandville-flowers/cards/gv-08.webp",
-      "/cards/decks/grandville-flowers/cards/gv-12.webp"
+      "/cards/decks/grandville-flowers/cards/gv-02-fill.webp",
+      "/cards/decks/grandville-flowers/cards/gv-06-fill.webp",
+      "/cards/decks/grandville-flowers/cards/gv-08-fill.webp",
+      "/cards/decks/grandville-flowers/cards/gv-12-fill.webp"
     ]
   },
   "dulac-tales": {
@@ -437,11 +437,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 1.0,
     "tiles": false,
     "faces": [
-      "/cards/decks/atalanta-fugiens/cards/at-01.webp",
-      "/cards/decks/atalanta-fugiens/cards/at-02.webp",
-      "/cards/decks/atalanta-fugiens/cards/at-07.webp",
-      "/cards/decks/atalanta-fugiens/cards/at-04.webp",
-      "/cards/decks/atalanta-fugiens/cards/at-14.webp"
+      "/cards/decks/atalanta-fugiens/cards/at-01-fill.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-02-fill.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-07-fill.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-04-fill.webp",
+      "/cards/decks/atalanta-fugiens/cards/at-14-fill.webp"
     ]
   },
   "geomancy": {
@@ -497,11 +497,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.5435,
     "tiles": false,
     "faces": [
-      "/cards/decks/falconnier-1896/cards/fa-01.webp",
-      "/cards/decks/falconnier-1896/cards/fa-07.webp",
-      "/cards/decks/falconnier-1896/cards/fa-10.webp",
-      "/cards/decks/falconnier-1896/cards/fa-17.webp",
-      "/cards/decks/falconnier-1896/cards/fa-19.webp"
+      "/cards/decks/falconnier-1896/cards/fa-01-fill.webp",
+      "/cards/decks/falconnier-1896/cards/fa-07-fill.webp",
+      "/cards/decks/falconnier-1896/cards/fa-10-fill.webp",
+      "/cards/decks/falconnier-1896/cards/fa-17-fill.webp",
+      "/cards/decks/falconnier-1896/cards/fa-19-fill.webp"
     ]
   },
   "sibylle-salons": {
@@ -809,11 +809,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.8333,
     "tiles": false,
     "faces": [
-      "/cards/decks/infernal-dictionary/cards/di-46.webp",
-      "/cards/decks/infernal-dictionary/cards/di-30.webp",
-      "/cards/decks/infernal-dictionary/cards/di-06.webp",
-      "/cards/decks/infernal-dictionary/cards/di-01.webp",
-      "/cards/decks/infernal-dictionary/cards/di-09.webp"
+      "/cards/decks/infernal-dictionary/cards/di-46-fill.webp",
+      "/cards/decks/infernal-dictionary/cards/di-30-fill.webp",
+      "/cards/decks/infernal-dictionary/cards/di-06-fill.webp",
+      "/cards/decks/infernal-dictionary/cards/di-01-fill.webp",
+      "/cards/decks/infernal-dictionary/cards/di-09-fill.webp"
     ]
   },
   "dance-of-death": {
@@ -821,11 +821,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.7143,
     "tiles": false,
     "faces": [
-      "/cards/decks/dance-of-death/cards/dd-25.webp",
-      "/cards/decks/dance-of-death/cards/dd-08.webp",
-      "/cards/decks/dance-of-death/cards/dd-30.webp",
-      "/cards/decks/dance-of-death/cards/dd-27.webp",
-      "/cards/decks/dance-of-death/cards/dd-04.webp"
+      "/cards/decks/dance-of-death/cards/dd-25-fill.webp",
+      "/cards/decks/dance-of-death/cards/dd-08-fill.webp",
+      "/cards/decks/dance-of-death/cards/dd-30-fill.webp",
+      "/cards/decks/dance-of-death/cards/dd-27-fill.webp",
+      "/cards/decks/dance-of-death/cards/dd-04-fill.webp"
     ]
   },
   "night-parade": {
@@ -833,11 +833,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.7353,
     "tiles": false,
     "faces": [
-      "/cards/decks/night-parade/cards/np-08.webp",
-      "/cards/decks/night-parade/cards/np-07.webp",
-      "/cards/decks/night-parade/cards/np-30.webp",
-      "/cards/decks/night-parade/cards/np-41.webp",
-      "/cards/decks/night-parade/cards/np-02.webp"
+      "/cards/decks/night-parade/cards/np-08-fill.webp",
+      "/cards/decks/night-parade/cards/np-07-fill.webp",
+      "/cards/decks/night-parade/cards/np-30-fill.webp",
+      "/cards/decks/night-parade/cards/np-41-fill.webp",
+      "/cards/decks/night-parade/cards/np-02-fill.webp"
     ]
   },
   "fearsome-creatures": {
@@ -846,10 +846,10 @@ export const DRAWER_PREVIEWS = {
     "tiles": false,
     "faces": [
       "/cards/decks/fearsome-creatures/cards/lw-01.webp",
-      "/cards/decks/fearsome-creatures/cards/lw-06.webp",
-      "/cards/decks/fearsome-creatures/cards/lw-11.webp",
+      "/cards/decks/fearsome-creatures/cards/lw-06-fill.webp",
+      "/cards/decks/fearsome-creatures/cards/lw-11-fill.webp",
       "/cards/decks/fearsome-creatures/cards/lw-14.webp",
-      "/cards/decks/fearsome-creatures/cards/lw-18.webp"
+      "/cards/decks/fearsome-creatures/cards/lw-18-fill.webp"
     ]
   },
   "spirit-photographs": {
@@ -857,11 +857,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.6667,
     "tiles": false,
     "faces": [
-      "/cards/decks/spirit-photographs/cards/sp-04.webp",
-      "/cards/decks/spirit-photographs/cards/sp-17.webp",
-      "/cards/decks/spirit-photographs/cards/sp-03.webp",
-      "/cards/decks/spirit-photographs/cards/sp-01.webp",
-      "/cards/decks/spirit-photographs/cards/sp-19.webp"
+      "/cards/decks/spirit-photographs/cards/sp-04-fill.webp",
+      "/cards/decks/spirit-photographs/cards/sp-17-fill.webp",
+      "/cards/decks/spirit-photographs/cards/sp-03-fill.webp",
+      "/cards/decks/spirit-photographs/cards/sp-01-fill.webp",
+      "/cards/decks/spirit-photographs/cards/sp-19-fill.webp"
     ]
   },
   "thought-forms": {
@@ -941,11 +941,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.7143,
     "tiles": false,
     "faces": [
-      "/cards/decks/redoute-roses/cards/ro-14.webp",
-      "/cards/decks/redoute-roses/cards/ro-19.webp",
-      "/cards/decks/redoute-roses/cards/ro-23.webp",
+      "/cards/decks/redoute-roses/cards/ro-14-fill.webp",
+      "/cards/decks/redoute-roses/cards/ro-19-fill.webp",
+      "/cards/decks/redoute-roses/cards/ro-23-fill.webp",
       "/cards/decks/redoute-roses/cards/ro-27.webp",
-      "/cards/decks/redoute-roses/cards/ro-03.webp"
+      "/cards/decks/redoute-roses/cards/ro-03-fill.webp"
     ]
   },
   "audubon-birds": {
@@ -953,11 +953,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.6757,
     "tiles": false,
     "faces": [
-      "/cards/decks/audubon-birds/cards/ab-05.webp",
-      "/cards/decks/audubon-birds/cards/ab-11.webp",
-      "/cards/decks/audubon-birds/cards/ab-23.webp",
-      "/cards/decks/audubon-birds/cards/ab-14.webp",
-      "/cards/decks/audubon-birds/cards/ab-33.webp"
+      "/cards/decks/audubon-birds/cards/ab-05-fill.webp",
+      "/cards/decks/audubon-birds/cards/ab-11-fill.webp",
+      "/cards/decks/audubon-birds/cards/ab-23-fill.webp",
+      "/cards/decks/audubon-birds/cards/ab-14-fill.webp",
+      "/cards/decks/audubon-birds/cards/ab-33-fill.webp"
     ]
   },
   "merian-insects": {
@@ -965,11 +965,11 @@ export const DRAWER_PREVIEWS = {
     "aspect": 0.7246,
     "tiles": false,
     "faces": [
-      "/cards/decks/merian-insects/cards/mi-02.webp",
+      "/cards/decks/merian-insects/cards/mi-02-fill.webp",
       "/cards/decks/merian-insects/cards/mi-03.webp",
-      "/cards/decks/merian-insects/cards/mi-06.webp",
-      "/cards/decks/merian-insects/cards/mi-08.webp",
-      "/cards/decks/merian-insects/cards/mi-15.webp"
+      "/cards/decks/merian-insects/cards/mi-06-fill.webp",
+      "/cards/decks/merian-insects/cards/mi-08-fill.webp",
+      "/cards/decks/merian-insects/cards/mi-15-fill.webp"
     ]
   },
   "dore-comedy": {

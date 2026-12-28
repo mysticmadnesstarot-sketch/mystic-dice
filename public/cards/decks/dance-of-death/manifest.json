@@ -35,7 +35,7 @@
    "suitName": "First Things",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/dd-01.webp",
+   "image": "cards/dd-01-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Creation_-_1929.144_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -62,7 +62,7 @@
    "suitName": "First Things",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/dd-02.webp",
+   "image": "cards/dd-02-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger,_V%C3%9Ftribung_Ade_Eue,_NGA_7770.jpg",
    "meaning": {
@@ -89,7 +89,7 @@
    "suitName": "First Things",
    "rank": 3,
    "shortLabel": "3",
-   "image": "cards/dd-03.webp",
+   "image": "cards/dd-03-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_Adam_Tilling_the_Ground_-_1929.145_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -116,7 +116,7 @@
    "suitName": "First Things",
    "rank": 4,
    "shortLabel": "4",
-   "image": "cards/dd-04.webp",
+   "image": "cards/dd-04-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Trumpeters_of_Death_-_1929.146_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -143,7 +143,7 @@
    "suitName": "The Church",
    "rank": 1,
    "shortLabel": "5",
-   "image": "cards/dd-05.webp",
+   "image": "cards/dd-05-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Pope_-_1929.147_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -170,7 +170,7 @@
    "suitName": "The Church",
    "rank": 2,
    "shortLabel": "6",
-   "image": "cards/dd-06.webp",
+   "image": "cards/dd-06-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Cardinal_-_1929.149_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -197,7 +197,7 @@
    "suitName": "The Church",
    "rank": 3,
    "shortLabel": "7",
-   "image": "cards/dd-07.webp",
+   "image": "cards/dd-07-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Bishop_-_1929.150_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -224,7 +224,7 @@
    "suitName": "The Church",
    "rank": 4,
    "shortLabel": "8",
-   "image": "cards/dd-08.webp",
+   "image": "cards/dd-08-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Abbot_-_1929.151_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -251,7 +251,7 @@
    "suitName": "The Church",
    "rank": 5,
    "shortLabel": "9",
-   "image": "cards/dd-09.webp",
+   "image": "cards/dd-09-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Canon_-_1929.153_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -278,7 +278,7 @@
    "suitName": "The Church",
    "rank": 6,
    "shortLabel": "10",
-   "image": "cards/dd-10.webp",
+   "image": "cards/dd-10-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Preacher_-_1929.157_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -305,7 +305,7 @@
    "suitName": "The Church",
    "rank": 7,
    "shortLabel": "11",
-   "image": "cards/dd-11.webp",
+   "image": "cards/dd-11-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Pastor_-_1929.158_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -332,7 +332,7 @@
    "suitName": "The Church",
    "rank": 8,
    "shortLabel": "12",
-   "image": "cards/dd-12.webp",
+   "image": "cards/dd-12-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_The_Dance_of_Death-_The_Mendicant_Friar;_The_Nun_-_1922.504_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -359,7 +359,7 @@
    "suitName": "The Church",
    "rank": 9,
    "shortLabel": "13",
-   "image": "cards/dd-13.webp",
+   "image": "cards/dd-13-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Nun_-_1929.159_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -386,7 +386,7 @@
    "suitName": "Rank and Power",
    "rank": 1,
    "shortLabel": "14",
-   "image": "cards/dd-14.webp",
+   "image": "cards/dd-14-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Emperor_-_1929.148_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -413,7 +413,7 @@
    "suitName": "Rank and Power",
    "rank": 2,
    "shortLabel": "15",
-   "image": "cards/dd-15.webp",
+   "image": "cards/dd-15-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_The_Dance_of_Death-_The_Cardinal;_The_Empress_-_1922.500_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -440,7 +440,7 @@
    "suitName": "Rank and Power",
    "rank": 3,
    "shortLabel": "16",
-   "image": "cards/dd-16.webp",
+   "image": "cards/dd-16-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_The_Dance_of_Death-_The_Canon_or_Prebendary;_The_Judge_-_1922.505_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -467,7 +467,7 @@
    "suitName": "Rank and Power",
    "rank": 4,
    "shortLabel": "17",
-   "image": "cards/dd-17.webp",
+   "image": "cards/dd-17-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Councillor_-_1929.156_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -494,7 +494,7 @@
    "suitName": "Rank and Power",
    "rank": 5,
    "shortLabel": "18",
-   "image": "cards/dd-18.webp",
+   "image": "cards/dd-18-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Earl_-_1929.164_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -521,7 +521,7 @@
    "suitName": "Rank and Power",
    "rank": 6,
    "shortLabel": "19",
-   "image": "cards/dd-19.webp",
+   "image": "cards/dd-19-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Countess,_from_The_Dance_of_Death_MET_MM89759.jpg",
    "meaning": {
@@ -548,7 +548,7 @@
    "suitName": "Rank and Power",
    "rank": 7,
    "shortLabel": "20",
-   "image": "cards/dd-20.webp",
+   "image": "cards/dd-20-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Duchess_-_1929.167_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -575,7 +575,7 @@
    "suitName": "Trade and Labor",
    "rank": 1,
    "shortLabel": "21",
-   "image": "cards/dd-21.webp",
+   "image": "cards/dd-21-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Advocate_-_1929.155_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -602,7 +602,7 @@
    "suitName": "Trade and Labor",
    "rank": 2,
    "shortLabel": "22",
-   "image": "cards/dd-22.webp",
+   "image": "cards/dd-22-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Doctor_-_1929.162_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -629,7 +629,7 @@
    "suitName": "Trade and Labor",
    "rank": 3,
    "shortLabel": "23",
-   "image": "cards/dd-23.webp",
+   "image": "cards/dd-23-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Miser_-_1929.161_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -656,7 +656,7 @@
    "suitName": "Trade and Labor",
    "rank": 4,
    "shortLabel": "24",
-   "image": "cards/dd-24.webp",
+   "image": "cards/dd-24-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Sailor_-_1929.163_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -683,7 +683,7 @@
    "suitName": "Trade and Labor",
    "rank": 5,
    "shortLabel": "25",
-   "image": "cards/dd-25.webp",
+   "image": "cards/dd-25-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Ploughman_-_1929.168_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -710,7 +710,7 @@
    "suitName": "Life and Last Things",
    "rank": 1,
    "shortLabel": "26",
-   "image": "cards/dd-26.webp",
+   "image": "cards/dd-26-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Old_Man_-_1929.165_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -737,7 +737,7 @@
    "suitName": "Life and Last Things",
    "rank": 2,
    "shortLabel": "27",
-   "image": "cards/dd-27.webp",
+   "image": "cards/dd-27-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Old_Woman_-_1929.160_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -764,7 +764,7 @@
    "suitName": "Life and Last Things",
    "rank": 3,
    "shortLabel": "28",
-   "image": "cards/dd-28.webp",
+   "image": "cards/dd-28-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Child_-_1929.169_-_Cleveland_Museum_of_Art.tif",
    "meaning": {
@@ -791,7 +791,7 @@
    "suitName": "Life and Last Things",
    "rank": 4,
    "shortLabel": "29",
-   "image": "cards/dd-29.webp",
+   "image": "cards/dd-29-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Last_Judgment_-_1929.170_-_Cleveland_Museum_of_Art.jpg",
    "meaning": {
@@ -818,7 +818,7 @@
    "suitName": "Life and Last Things",
    "rank": 5,
    "shortLabel": "30",
-   "image": "cards/dd-30.webp",
+   "image": "cards/dd-30-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_-_Dance_of_Death-_The_Coat_of_Arms_of_Death_-_1929.171_-_Cleveland_Museum_of_Art.tif",
    "meaning": {

@@ -34,7 +34,7 @@
    "suitName": "Fables",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/ri-01.webp",
+   "image": "cards/ri-01-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -58,7 +58,7 @@
    "suitName": "Fables",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/ri-02.webp",
+   "image": "cards/ri-02-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -83,7 +83,7 @@
    "suitName": "Fables",
    "rank": 3,
    "shortLabel": "3",
-   "image": "cards/ri-03.webp",
+   "image": "cards/ri-03-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -106,7 +106,7 @@
    "suitName": "Fables",
    "rank": 4,
    "shortLabel": "4",
-   "image": "cards/ri-04.webp",
+   "image": "cards/ri-04-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -129,7 +129,7 @@
    "suitName": "Fables",
    "rank": 5,
    "shortLabel": "5",
-   "image": "cards/ri-05.webp",
+   "image": "cards/ri-05-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -152,7 +152,7 @@
    "suitName": "Fables",
    "rank": 6,
    "shortLabel": "6",
-   "image": "cards/ri-06.webp",
+   "image": "cards/ri-06-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -176,7 +176,7 @@
    "suitName": "Fables",
    "rank": 7,
    "shortLabel": "7",
-   "image": "cards/ri-07.webp",
+   "image": "cards/ri-07-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -200,7 +200,7 @@
    "suitName": "Fables",
    "rank": 8,
    "shortLabel": "8",
-   "image": "cards/ri-08.webp",
+   "image": "cards/ri-08-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -225,7 +225,7 @@
    "suitName": "Fables",
    "rank": 9,
    "shortLabel": "9",
-   "image": "cards/ri-09.webp",
+   "image": "cards/ri-09-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -249,7 +249,7 @@
    "suitName": "Fables",
    "rank": 10,
    "shortLabel": "10",
-   "image": "cards/ri-10.webp",
+   "image": "cards/ri-10-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -273,7 +273,7 @@
    "suitName": "Fables",
    "rank": 11,
    "shortLabel": "11",
-   "image": "cards/ri-11.webp",
+   "image": "cards/ri-11-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -296,7 +296,7 @@
    "suitName": "Fables",
    "rank": 12,
    "shortLabel": "12",
-   "image": "cards/ri-12.webp",
+   "image": "cards/ri-12-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -320,7 +320,7 @@
    "suitName": "Fables",
    "rank": 13,
    "shortLabel": "13",
-   "image": "cards/ri-13.webp",
+   "image": "cards/ri-13-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -344,7 +344,7 @@
    "suitName": "Fables",
    "rank": 14,
    "shortLabel": "14",
-   "image": "cards/ri-14.webp",
+   "image": "cards/ri-14-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -367,7 +367,7 @@
    "suitName": "Fables",
    "rank": 15,
    "shortLabel": "15",
-   "image": "cards/ri-15.webp",
+   "image": "cards/ri-15-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -390,7 +390,7 @@
    "suitName": "Fables",
    "rank": 16,
    "shortLabel": "16",
-   "image": "cards/ri-16.webp",
+   "image": "cards/ri-16-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -414,7 +414,7 @@
    "suitName": "Fables",
    "rank": 17,
    "shortLabel": "17",
-   "image": "cards/ri-17.webp",
+   "image": "cards/ri-17-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -438,7 +438,7 @@
    "suitName": "Fables",
    "rank": 18,
    "shortLabel": "18",
-   "image": "cards/ri-18.webp",
+   "image": "cards/ri-18-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -462,7 +462,7 @@
    "suitName": "Fables",
    "rank": 19,
    "shortLabel": "19",
-   "image": "cards/ri-19.webp",
+   "image": "cards/ri-19-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -486,7 +486,7 @@
    "suitName": "Fables",
    "rank": 20,
    "shortLabel": "20",
-   "image": "cards/ri-20.webp",
+   "image": "cards/ri-20-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -510,7 +510,7 @@
    "suitName": "Fables",
    "rank": 21,
    "shortLabel": "21",
-   "image": "cards/ri-21.webp",
+   "image": "cards/ri-21-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -534,7 +534,7 @@
    "suitName": "Fables",
    "rank": 22,
    "shortLabel": "22",
-   "image": "cards/ri-22.webp",
+   "image": "cards/ri-22-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -557,7 +557,7 @@
    "suitName": "Fables",
    "rank": 23,
    "shortLabel": "23",
-   "image": "cards/ri-23.webp",
+   "image": "cards/ri-23-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -580,7 +580,7 @@
    "suitName": "Fables",
    "rank": 24,
    "shortLabel": "24",
-   "image": "cards/ri-24.webp",
+   "image": "cards/ri-24-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -604,7 +604,7 @@
    "suitName": "Fables",
    "rank": 25,
    "shortLabel": "25",
-   "image": "cards/ri-25.webp",
+   "image": "cards/ri-25-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -627,7 +627,7 @@
    "suitName": "Fables",
    "rank": 26,
    "shortLabel": "26",
-   "image": "cards/ri-26.webp",
+   "image": "cards/ri-26-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -650,7 +650,7 @@
    "suitName": "Fables",
    "rank": 27,
    "shortLabel": "27",
-   "image": "cards/ri-27.webp",
+   "image": "cards/ri-27-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -673,7 +673,7 @@
    "suitName": "Fables",
    "rank": 28,
    "shortLabel": "28",
-   "image": "cards/ri-28.webp",
+   "image": "cards/ri-28-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -697,7 +697,7 @@
    "suitName": "Fables",
    "rank": 29,
    "shortLabel": "29",
-   "image": "cards/ri-29.webp",
+   "image": "cards/ri-29-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -721,7 +721,7 @@
    "suitName": "Fables",
    "rank": 30,
    "shortLabel": "30",
-   "image": "cards/ri-30.webp",
+   "image": "cards/ri-30-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -744,7 +744,7 @@
    "suitName": "Fables",
    "rank": 31,
    "shortLabel": "31",
-   "image": "cards/ri-31.webp",
+   "image": "cards/ri-31-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -767,7 +767,7 @@
    "suitName": "Fables",
    "rank": 32,
    "shortLabel": "32",
-   "image": "cards/ri-32.webp",
+   "image": "cards/ri-32-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -790,7 +790,7 @@
    "suitName": "Fables",
    "rank": 33,
    "shortLabel": "33",
-   "image": "cards/ri-33.webp",
+   "image": "cards/ri-33-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -815,7 +815,7 @@
    "suitName": "Fables",
    "rank": 34,
    "shortLabel": "34",
-   "image": "cards/ri-34.webp",
+   "image": "cards/ri-34-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -839,7 +839,7 @@
    "suitName": "Fables",
    "rank": 35,
    "shortLabel": "35",
-   "image": "cards/ri-35.webp",
+   "image": "cards/ri-35-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -863,7 +863,7 @@
    "suitName": "Fables",
    "rank": 36,
    "shortLabel": "36",
-   "image": "cards/ri-36.webp",
+   "image": "cards/ri-36-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -887,7 +887,7 @@
    "suitName": "Fables",
    "rank": 37,
    "shortLabel": "37",
-   "image": "cards/ri-37.webp",
+   "image": "cards/ri-37-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -910,7 +910,7 @@
    "suitName": "Fables",
    "rank": 38,
    "shortLabel": "38",
-   "image": "cards/ri-38.webp",
+   "image": "cards/ri-38-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -934,7 +934,7 @@
    "suitName": "Fables",
    "rank": 39,
    "shortLabel": "39",
-   "image": "cards/ri-39.webp",
+   "image": "cards/ri-39-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -957,7 +957,7 @@
    "suitName": "Fables",
    "rank": 40,
    "shortLabel": "40",
-   "image": "cards/ri-40.webp",
+   "image": "cards/ri-40-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -980,7 +980,7 @@
    "suitName": "Fables",
    "rank": 41,
    "shortLabel": "41",
-   "image": "cards/ri-41.webp",
+   "image": "cards/ri-41-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1003,7 +1003,7 @@
    "suitName": "Fables",
    "rank": 42,
    "shortLabel": "42",
-   "image": "cards/ri-42.webp",
+   "image": "cards/ri-42-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1026,7 +1026,7 @@
    "suitName": "Fables",
    "rank": 43,
    "shortLabel": "43",
-   "image": "cards/ri-43.webp",
+   "image": "cards/ri-43-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1049,7 +1049,7 @@
    "suitName": "Fables",
    "rank": 44,
    "shortLabel": "44",
-   "image": "cards/ri-44.webp",
+   "image": "cards/ri-44-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1072,7 +1072,7 @@
    "suitName": "Fables",
    "rank": 45,
    "shortLabel": "45",
-   "image": "cards/ri-45.webp",
+   "image": "cards/ri-45-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1096,7 +1096,7 @@
    "suitName": "Fables",
    "rank": 46,
    "shortLabel": "46",
-   "image": "cards/ri-46.webp",
+   "image": "cards/ri-46-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1119,7 +1119,7 @@
    "suitName": "Fables",
    "rank": 47,
    "shortLabel": "47",
-   "image": "cards/ri-47.webp",
+   "image": "cards/ri-47-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1143,7 +1143,7 @@
    "suitName": "Fables",
    "rank": 48,
    "shortLabel": "48",
-   "image": "cards/ri-48.webp",
+   "image": "cards/ri-48-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1167,7 +1167,7 @@
    "suitName": "Fables",
    "rank": 49,
    "shortLabel": "49",
-   "image": "cards/ri-49.webp",
+   "image": "cards/ri-49-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1191,7 +1191,7 @@
    "suitName": "Fables",
    "rank": 50,
    "shortLabel": "50",
-   "image": "cards/ri-50.webp",
+   "image": "cards/ri-50-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1215,7 +1215,7 @@
    "suitName": "Fables",
    "rank": 51,
    "shortLabel": "51",
-   "image": "cards/ri-51.webp",
+   "image": "cards/ri-51-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1239,7 +1239,7 @@
    "suitName": "Fables",
    "rank": 52,
    "shortLabel": "52",
-   "image": "cards/ri-52.webp",
+   "image": "cards/ri-52-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://www.gutenberg.org/ebooks/11339",
    "meaning": {
@@ -1263,7 +1263,7 @@
    "suitName": "The North",
    "rank": 1,
    "shortLabel": "53",
-   "image": "cards/ri-53.webp",
+   "image": "cards/ri-53-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://commons.wikimedia.org/wiki/File:He_raised_his_hammer_with_a_mighty_swing_(1901)_by_Arthur_Rackham.jpg",
    "meaning": {
@@ -1287,7 +1287,7 @@
    "suitName": "The North",
    "rank": 2,
    "shortLabel": "54",
-   "image": "cards/ri-54.webp",
+   "image": "cards/ri-54-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://commons.wikimedia.org/wiki/File:Held_a_cup_to_catch_the_venomous_drops_(1901)_by_Arthur_Rackham.jpg",
    "meaning": {
@@ -1311,7 +1311,7 @@
    "suitName": "The North",
    "rank": 3,
    "shortLabel": "55",
-   "image": "cards/ri-55.webp",
+   "image": "cards/ri-55-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://commons.wikimedia.org/wiki/File:Hymir_rushed_forward_and_cut_through_the_line.jpg",
    "meaning": {
@@ -1334,7 +1334,7 @@
    "suitName": "The North",
    "rank": 4,
    "shortLabel": "56",
-   "image": "cards/ri-56.webp",
+   "image": "cards/ri-56-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://commons.wikimedia.org/wiki/File:Once_again_the_buzzing_fly_came_in_at_the_window_(1901)_by_Arthur_Rackham.jpg",
    "meaning": {
@@ -1357,7 +1357,7 @@
    "suitName": "The North",
    "rank": 5,
    "shortLabel": "57",
-   "image": "cards/ri-57.webp",
+   "image": "cards/ri-57-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://commons.wikimedia.org/wiki/File:Sigurd_pierced_him_with_his_sword_(1901)_by_Arthur_Rackham.jpg",
    "meaning": {
@@ -1381,7 +1381,7 @@
    "suitName": "The North",
    "rank": 6,
    "shortLabel": "58",
-   "image": "cards/ri-58.webp",
+   "image": "cards/ri-58-fill.webp",
    "rights": "Public domain illustration by Arthur Rackham (died 1939).",
    "source": "https://commons.wikimedia.org/wiki/File:Nornsweaving.jpg",
    "meaning": {

@@ -35,7 +35,7 @@
    "suitName": "The Makers",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/01-amun-ra.webp",
+   "image": "cards/01-amun-ra-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -64,7 +64,7 @@
    "suitName": "River and Earth",
    "rank": 1,
    "shortLabel": "2",
-   "image": "cards/02-apis.webp",
+   "image": "cards/02-apis-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -93,7 +93,7 @@
    "suitName": "River and Earth",
    "rank": 2,
    "shortLabel": "3",
-   "image": "cards/03-khnum-and-the-nile.webp",
+   "image": "cards/03-khnum-and-the-nile-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -122,7 +122,7 @@
    "suitName": "The Goddesses",
    "rank": 1,
    "shortLabel": "4",
-   "image": "cards/04-hathor.webp",
+   "image": "cards/04-hathor-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -151,7 +151,7 @@
    "suitName": "River and Earth",
    "rank": 3,
    "shortLabel": "5",
-   "image": "cards/05-anuket.webp",
+   "image": "cards/05-anuket-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -180,7 +180,7 @@
    "suitName": "The Goddesses",
    "rank": 2,
    "shortLabel": "6",
-   "image": "cards/06-neith.webp",
+   "image": "cards/06-neith-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -209,7 +209,7 @@
    "suitName": "The Moon and the Word",
    "rank": 1,
    "shortLabel": "7",
-   "image": "cards/07-iah.webp",
+   "image": "cards/07-iah-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -238,7 +238,7 @@
    "suitName": "River and Earth",
    "rank": 4,
    "shortLabel": "8",
-   "image": "cards/08-sobek.webp",
+   "image": "cards/08-sobek-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -267,7 +267,7 @@
    "suitName": "The Moon and the Word",
    "rank": 2,
    "shortLabel": "9",
-   "image": "cards/09-thoth.webp",
+   "image": "cards/09-thoth-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -296,7 +296,7 @@
    "suitName": "The Makers",
    "rank": 2,
    "shortLabel": "10",
-   "image": "cards/10-amun.webp",
+   "image": "cards/10-amun-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -323,7 +323,7 @@
    "suitName": "The Makers",
    "rank": 3,
    "shortLabel": "11",
-   "image": "cards/11-ram-headed-amun.webp",
+   "image": "cards/11-ram-headed-amun-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -350,7 +350,7 @@
    "suitName": "The Makers",
    "rank": 4,
    "shortLabel": "12",
-   "image": "cards/12-the-ram-of-amun.webp",
+   "image": "cards/12-the-ram-of-amun-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -377,7 +377,7 @@
    "suitName": "The Makers",
    "rank": 5,
    "shortLabel": "13",
-   "image": "cards/13-amun-ra-of-four-heads.webp",
+   "image": "cards/13-amun-ra-of-four-heads-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -404,7 +404,7 @@
    "suitName": "The Makers",
    "rank": 6,
    "shortLabel": "14",
-   "image": "cards/14-khnum.webp",
+   "image": "cards/14-khnum-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -431,7 +431,7 @@
    "suitName": "The Makers",
    "rank": 7,
    "shortLabel": "15",
-   "image": "cards/15-the-walking-serpent.webp",
+   "image": "cards/15-the-walking-serpent-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -458,7 +458,7 @@
    "suitName": "The Makers",
    "rank": 8,
    "shortLabel": "16",
-   "image": "cards/16-the-ram-headed-scarab.webp",
+   "image": "cards/16-the-ram-headed-scarab-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -485,7 +485,7 @@
    "suitName": "The Makers",
    "rank": 9,
    "shortLabel": "17",
-   "image": "cards/17-amun-ra-of-many-forms.webp",
+   "image": "cards/17-amun-ra-of-many-forms-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -512,7 +512,7 @@
    "suitName": "The Goddesses",
    "rank": 3,
    "shortLabel": "18",
-   "image": "cards/18-mut.webp",
+   "image": "cards/18-mut-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -539,7 +539,7 @@
    "suitName": "The Goddesses",
    "rank": 4,
    "shortLabel": "19",
-   "image": "cards/19-mut-of-three-heads.webp",
+   "image": "cards/19-mut-of-three-heads-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -566,7 +566,7 @@
    "suitName": "The Goddesses",
    "rank": 5,
    "shortLabel": "20",
-   "image": "cards/20-the-ram-headed-goddess.webp",
+   "image": "cards/20-the-ram-headed-goddess-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -593,7 +593,7 @@
    "suitName": "The Goddesses",
    "rank": 6,
    "shortLabel": "21",
-   "image": "cards/21-the-vulture-of-mut.webp",
+   "image": "cards/21-the-vulture-of-mut-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -620,7 +620,7 @@
    "suitName": "The Goddesses",
    "rank": 7,
    "shortLabel": "22",
-   "image": "cards/22-sekhmet.webp",
+   "image": "cards/22-sekhmet-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -647,7 +647,7 @@
    "suitName": "The Goddesses",
    "rank": 8,
    "shortLabel": "23",
-   "image": "cards/23-sekhmet-and-the-crocodile.webp",
+   "image": "cards/23-sekhmet-and-the-crocodile-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -674,7 +674,7 @@
    "suitName": "The Goddesses",
    "rank": 9,
    "shortLabel": "24",
-   "image": "cards/24-sekhmet-eye-of-ra.webp",
+   "image": "cards/24-sekhmet-eye-of-ra-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -701,7 +701,7 @@
    "suitName": "The Goddesses",
    "rank": 10,
    "shortLabel": "25",
-   "image": "cards/25-maat.webp",
+   "image": "cards/25-maat-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -728,7 +728,7 @@
    "suitName": "The Goddesses",
    "rank": 11,
    "shortLabel": "26",
-   "image": "cards/26-maat-with-open-wings.webp",
+   "image": "cards/26-maat-with-open-wings-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -755,7 +755,7 @@
    "suitName": "The Goddesses",
    "rank": 12,
    "shortLabel": "27",
-   "image": "cards/27-wadjet.webp",
+   "image": "cards/27-wadjet-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -782,7 +782,7 @@
    "suitName": "The Makers",
    "rank": 10,
    "shortLabel": "28",
-   "image": "cards/28-ptah.webp",
+   "image": "cards/28-ptah-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -809,7 +809,7 @@
    "suitName": "The Makers",
    "rank": 11,
    "shortLabel": "29",
-   "image": "cards/29-ptah-sokar.webp",
+   "image": "cards/29-ptah-sokar-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -836,7 +836,7 @@
    "suitName": "The Makers",
    "rank": 12,
    "shortLabel": "30",
-   "image": "cards/30-ptah-sokar-lord-of-crowns.webp",
+   "image": "cards/30-ptah-sokar-lord-of-crowns-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -863,7 +863,7 @@
    "suitName": "The Makers",
    "rank": 13,
    "shortLabel": "31",
-   "image": "cards/31-khepri.webp",
+   "image": "cards/31-khepri-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -890,7 +890,7 @@
    "suitName": "The Makers",
    "rank": 14,
    "shortLabel": "32",
-   "image": "cards/32-khepri-in-his-boat.webp",
+   "image": "cards/32-khepri-in-his-boat-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -917,7 +917,7 @@
    "suitName": "The Moon and the Word",
    "rank": 3,
    "shortLabel": "33",
-   "image": "cards/33-the-moon-in-his-boat.webp",
+   "image": "cards/33-the-moon-in-his-boat-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -944,7 +944,7 @@
    "suitName": "The Sun and Air",
    "rank": 1,
    "shortLabel": "34",
-   "image": "cards/34-raising-the-disk.webp",
+   "image": "cards/34-raising-the-disk-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -971,7 +971,7 @@
    "suitName": "The Moon and the Word",
    "rank": 4,
    "shortLabel": "35",
-   "image": "cards/35-khonsu.webp",
+   "image": "cards/35-khonsu-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -998,7 +998,7 @@
    "suitName": "The Moon and the Word",
    "rank": 5,
    "shortLabel": "36",
-   "image": "cards/36-the-boats-of-the-moon.webp",
+   "image": "cards/36-the-boats-of-the-moon-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1025,7 +1025,7 @@
    "suitName": "The Moon and the Word",
    "rank": 6,
    "shortLabel": "37",
-   "image": "cards/37-the-moon-baboon.webp",
+   "image": "cards/37-the-moon-baboon-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1052,7 +1052,7 @@
    "suitName": "The Moon and the Word",
    "rank": 7,
    "shortLabel": "38",
-   "image": "cards/38-the-oryx-offering.webp",
+   "image": "cards/38-the-oryx-offering-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1079,7 +1079,7 @@
    "suitName": "The Moon and the Word",
    "rank": 8,
    "shortLabel": "39",
-   "image": "cards/39-khonsu-the-falcon.webp",
+   "image": "cards/39-khonsu-the-falcon-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1106,7 +1106,7 @@
    "suitName": "The Moon and the Word",
    "rank": 9,
    "shortLabel": "40",
-   "image": "cards/40-khonsu-of-four-wings.webp",
+   "image": "cards/40-khonsu-of-four-wings-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1133,7 +1133,7 @@
    "suitName": "The Sun and Air",
    "rank": 2,
    "shortLabel": "41",
-   "image": "cards/41-horus-of-behdet.webp",
+   "image": "cards/41-horus-of-behdet-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1160,7 +1160,7 @@
    "suitName": "The Sun and Air",
    "rank": 3,
    "shortLabel": "42",
-   "image": "cards/42-the-winged-sun.webp",
+   "image": "cards/42-the-winged-sun-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1187,7 +1187,7 @@
    "suitName": "The Sun and Air",
    "rank": 4,
    "shortLabel": "43",
-   "image": "cards/43-the-falcon-of-behdet.webp",
+   "image": "cards/43-the-falcon-of-behdet-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1214,7 +1214,7 @@
    "suitName": "The Makers",
    "rank": 15,
    "shortLabel": "44",
-   "image": "cards/44-the-djed-pillar.webp",
+   "image": "cards/44-the-djed-pillar-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1241,7 +1241,7 @@
    "suitName": "The Goddesses",
    "rank": 13,
    "shortLabel": "45",
-   "image": "cards/45-hathor-house-of-horus.webp",
+   "image": "cards/45-hathor-house-of-horus-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1268,7 +1268,7 @@
    "suitName": "The Goddesses",
    "rank": 14,
    "shortLabel": "46",
-   "image": "cards/46-hathor-of-the-sistrum.webp",
+   "image": "cards/46-hathor-of-the-sistrum-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1295,7 +1295,7 @@
    "suitName": "The Goddesses",
    "rank": 15,
    "shortLabel": "47",
-   "image": "cards/47-hathor-of-philae.webp",
+   "image": "cards/47-hathor-of-philae-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1322,7 +1322,7 @@
    "suitName": "The Goddesses",
    "rank": 16,
    "shortLabel": "48",
-   "image": "cards/48-taweret.webp",
+   "image": "cards/48-taweret-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1349,7 +1349,7 @@
    "suitName": "The Goddesses",
    "rank": 17,
    "shortLabel": "49",
-   "image": "cards/49-hathor-the-cow.webp",
+   "image": "cards/49-hathor-the-cow-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1403,7 +1403,7 @@
    "suitName": "River and Earth",
    "rank": 5,
    "shortLabel": "51",
-   "image": "cards/51-satet.webp",
+   "image": "cards/51-satet-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1430,7 +1430,7 @@
    "suitName": "River and Earth",
    "rank": 6,
    "shortLabel": "52",
-   "image": "cards/52-satet-of-the-cataract.webp",
+   "image": "cards/52-satet-of-the-cataract-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1457,7 +1457,7 @@
    "suitName": "River and Earth",
    "rank": 7,
    "shortLabel": "53",
-   "image": "cards/53-anuket-enthroned.webp",
+   "image": "cards/53-anuket-enthroned-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1484,7 +1484,7 @@
    "suitName": "The Goddesses",
    "rank": 19,
    "shortLabel": "54",
-   "image": "cards/54-the-arch-of-the-sky.webp",
+   "image": "cards/54-the-arch-of-the-sky-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1511,7 +1511,7 @@
    "suitName": "The Goddesses",
    "rank": 20,
    "shortLabel": "55",
-   "image": "cards/55-nut-and-the-sun-boats.webp",
+   "image": "cards/55-nut-and-the-sun-boats-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1538,7 +1538,7 @@
    "suitName": "River and Earth",
    "rank": 8,
    "shortLabel": "56",
-   "image": "cards/56-sobek-in-human-form.webp",
+   "image": "cards/56-sobek-in-human-form-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1565,7 +1565,7 @@
    "suitName": "The Goddesses",
    "rank": 21,
    "shortLabel": "57",
-   "image": "cards/57-neith-mother-of-the-sun.webp",
+   "image": "cards/57-neith-mother-of-the-sun-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1592,7 +1592,7 @@
    "suitName": "River and Earth",
    "rank": 9,
    "shortLabel": "58",
-   "image": "cards/58-the-cow-who-bore-the-sun.webp",
+   "image": "cards/58-the-cow-who-bore-the-sun-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1619,7 +1619,7 @@
    "suitName": "River and Earth",
    "rank": 10,
    "shortLabel": "59",
-   "image": "cards/59-the-cow-on-the-serpent.webp",
+   "image": "cards/59-the-cow-on-the-serpent-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1646,7 +1646,7 @@
    "suitName": "The Sun and Air",
    "rank": 5,
    "shortLabel": "60",
-   "image": "cards/60-ra.webp",
+   "image": "cards/60-ra-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1673,7 +1673,7 @@
    "suitName": "The Sun and Air",
    "rank": 6,
    "shortLabel": "61",
-   "image": "cards/61-the-falcon-of-ra.webp",
+   "image": "cards/61-the-falcon-of-ra-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1700,7 +1700,7 @@
    "suitName": "The Sun and Air",
    "rank": 7,
    "shortLabel": "62",
-   "image": "cards/62-the-sphinx-of-ra.webp",
+   "image": "cards/62-the-sphinx-of-ra-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1727,7 +1727,7 @@
    "suitName": "The Sun and Air",
    "rank": 8,
    "shortLabel": "63",
-   "image": "cards/63-shu.webp",
+   "image": "cards/63-shu-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1754,7 +1754,7 @@
    "suitName": "The Sun and Air",
    "rank": 9,
    "shortLabel": "64",
-   "image": "cards/64-onuris-shu.webp",
+   "image": "cards/64-onuris-shu-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1781,7 +1781,7 @@
    "suitName": "The Sun and Air",
    "rank": 10,
    "shortLabel": "65",
-   "image": "cards/65-ra-atum-and-maat.webp",
+   "image": "cards/65-ra-atum-and-maat-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1808,7 +1808,7 @@
    "suitName": "The Sun and Air",
    "rank": 11,
    "shortLabel": "66",
-   "image": "cards/66-atum.webp",
+   "image": "cards/66-atum-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1835,7 +1835,7 @@
    "suitName": "The Sun and Air",
    "rank": 12,
    "shortLabel": "67",
-   "image": "cards/67-the-evening-sun.webp",
+   "image": "cards/67-the-evening-sun-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1862,7 +1862,7 @@
    "suitName": "The Sun and Air",
    "rank": 13,
    "shortLabel": "68",
-   "image": "cards/68-montu.webp",
+   "image": "cards/68-montu-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1889,7 +1889,7 @@
    "suitName": "River and Earth",
    "rank": 11,
    "shortLabel": "69",
-   "image": "cards/69-geb.webp",
+   "image": "cards/69-geb-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1916,7 +1916,7 @@
    "suitName": "The Goddesses",
    "rank": 22,
    "shortLabel": "70",
-   "image": "cards/70-nekhbet.webp",
+   "image": "cards/70-nekhbet-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1943,7 +1943,7 @@
    "suitName": "The Goddesses",
    "rank": 23,
    "shortLabel": "71",
-   "image": "cards/71-nekhbet-with-the-bow.webp",
+   "image": "cards/71-nekhbet-with-the-bow-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1970,7 +1970,7 @@
    "suitName": "The Goddesses",
    "rank": 24,
    "shortLabel": "72",
-   "image": "cards/72-nekhbet-the-guardian.webp",
+   "image": "cards/72-nekhbet-the-guardian-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -1997,7 +1997,7 @@
    "suitName": "The Moon and the Word",
    "rank": 10,
    "shortLabel": "73",
-   "image": "cards/73-thoth-of-the-moon.webp",
+   "image": "cards/73-thoth-of-the-moon-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2024,7 +2024,7 @@
    "suitName": "The Moon and the Word",
    "rank": 11,
    "shortLabel": "74",
-   "image": "cards/74-thoth-and-the-west.webp",
+   "image": "cards/74-thoth-and-the-west-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2051,7 +2051,7 @@
    "suitName": "The Moon and the Word",
    "rank": 12,
    "shortLabel": "75",
-   "image": "cards/75-thoth-the-scribe.webp",
+   "image": "cards/75-thoth-the-scribe-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2078,7 +2078,7 @@
    "suitName": "The Moon and the Word",
    "rank": 13,
    "shortLabel": "76",
-   "image": "cards/76-the-sacred-ibis.webp",
+   "image": "cards/76-the-sacred-ibis-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2105,7 +2105,7 @@
    "suitName": "The Moon and the Word",
    "rank": 14,
    "shortLabel": "77",
-   "image": "cards/77-tentamun-and-the-baboon.webp",
+   "image": "cards/77-tentamun-and-the-baboon-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2132,7 +2132,7 @@
    "suitName": "The Moon and the Word",
    "rank": 15,
    "shortLabel": "78",
-   "image": "cards/78-the-healed-eye.webp",
+   "image": "cards/78-the-healed-eye-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2159,7 +2159,7 @@
    "suitName": "The Goddesses",
    "rank": 25,
    "shortLabel": "79",
-   "image": "cards/79-nut.webp",
+   "image": "cards/79-nut-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2186,7 +2186,7 @@
    "suitName": "River and Earth",
    "rank": 12,
    "shortLabel": "80",
-   "image": "cards/80-mnevis.webp",
+   "image": "cards/80-mnevis-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2213,7 +2213,7 @@
    "suitName": "The Sun and Air",
    "rank": 14,
    "shortLabel": "81",
-   "image": "cards/81-horus-the-elder.webp",
+   "image": "cards/81-horus-the-elder-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2240,7 +2240,7 @@
    "suitName": "The Sun and Air",
    "rank": 15,
    "shortLabel": "82",
-   "image": "cards/82-the-falcon-sphinx.webp",
+   "image": "cards/82-the-falcon-sphinx-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {
@@ -2267,7 +2267,7 @@
    "suitName": "The Goddesses",
    "rank": 26,
    "shortLabel": "83",
-   "image": "cards/83-tasenetnofret.webp",
+   "image": "cards/83-tasenetnofret-fill.webp",
    "rights": "Public domain historical plates (Champollion died 1832, Dubois 1846).",
    "source": "https://www.gutenberg.org/ebooks/74228",
    "meaning": {

@@ -1,0 +1,88 @@
+import json,sys,os,numpy as np,cv2,pathlib
+from PIL import Image,ImageDraw
+exec(open('/tmp/q/survey.py').read().split('def box(a):')[0])
+exec('def box(a):'+open('/tmp/q/survey.py').read().split('def box(a):')[1].split('for mf in')[0])
+def feather(h,w,H,W,f=26):
+    ry=np.minimum(np.arange(h),np.arange(h)[::-1]); rx=np.minimum(np.arange(w),np.arange(w)[::-1])
+    ay=np.clip(ry/f,0,1) if h<H-2 else np.ones(h); ax=np.clip(rx/f,0,1) if w<W-2 else np.ones(w)
+    return np.outer(ay,ax)[...,None]
+def fix(a):
+    H,W=a.shape[:2]; t,b,l,r=box(a)
+    p=a[t+4 if t else 0:H-b-4 if b else H, l+4 if l else 0:W-r-4 if r else W]
+    if min(p.shape[:2])<80: return None
+    ring=np.concatenate([p[:10].reshape(-1,3),p[-10:].reshape(-1,3),p[:,:10].reshape(-1,3),p[:,-10:].reshape(-1,3)]).astype(np.float32)
+    col=np.median(ring,0); paper=(np.linalg.norm(ring-col,axis=1)<16).mean()>.55 and col.mean()>150
+    if paper:  # trim the empty margin, keeping every mark
+        d=(np.linalg.norm(cv2.GaussianBlur(p,(3,3),0).astype(np.float32)-col,axis=2)>16).astype(np.uint8)
+        n,lb,st,_=cv2.connectedComponentsWithStats(d); keep=np.isin(lb,[i for i in range(1,n) if st[i,4]>12])
+        ys,xs=np.where(keep)
+        if len(xs):
+            pad=int(.035*max(p.shape[:2])); p=p[max(0,ys.min()-pad):ys.max()+pad,max(0,xs.min()-pad):xs.max()+pad]
+    h,w=p.shape[:2]; rel=(w/h)/(W/H); lose=1-min(rel,1/rel)
+    if lose<=(.06 if paper else .38):   # fill the card, keeping the busiest part
+        k=max(W/w,H/h); q=cv2.resize(p,(max(W,round(w*k)),max(H,round(h*k))),interpolation=cv2.INTER_LANCZOS4)
+        e=np.abs(cv2.Laplacian(cv2.GaussianBlur(cv2.cvtColor(q,cv2.COLOR_RGB2GRAY),(0,0),2),cv2.CV_32F))
+        def best(v,n):
+            if len(v)<=n: return 0
+            c=np.concatenate([[0],np.cumsum(v)]); sc=c[n:]-c[:-n]; off=np.arange(len(sc)); mid=(len(v)-n)/2
+            return int(np.argmax(sc*(1-.25*np.abs(off-mid)/max(mid,1))))
+        x=best(e.sum(0),W); y=best(e.sum(1),H)
+        if rel<1: y=min(y,int((q.shape[0]-H)*.3))   # tall pictures keep their heads
+        return q[y:y+H,x:x+W]
+    if not paper: return None
+    s=min(W/w,H/h); q=cv2.resize(p,(min(W,round(w*s)),min(H,round(h*s))),interpolation=cv2.INTER_LANCZOS4); h,w=q.shape[:2]; y,x=(H-h)//2,(W-w)//2
+    if paper:
+        rng=np.random.default_rng(1); g=cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),1.1)*2.6
+        bg=np.clip(col+g[...,None],0,255).astype(np.float32)
+    al=feather(h,w,H,W,26 if paper else 14)
+    bg[y:y+h,x:x+w]=bg[y:y+h,x:x+w]*(1-al)+q*al
+    return np.clip(bg,0,255).astype(np.uint8)
+def paths(d):
+    m=json.load(open(d+'/manifest.json'))
+    for c in m['cards']:
+        p=c['image']; yield c,('public'+p if p.startswith('/') else d+'/'+p)
+exec(open('/tmp/q/unbox.py').read())
+def deframe(p):
+    g=cv2.cvtColor(p,cv2.COLOR_RGB2GRAY); paper=np.percentile(g,85)
+    dark=cv2.dilate((g<paper-70).astype(np.uint8),np.ones((3,3),np.uint8))
+    cut=[]
+    for k in range(4):   # top, left, bottom, right
+        a=np.rot90(g,k); d=np.rot90(dark,k); n=a.shape[0]
+        flat=(np.abs(a.astype(np.int16)-np.median(a[:3]))<22).mean(1)>.97
+        m=0
+        while m<int(.09*n) and flat[m]: m+=1
+        cov=d[:m+int(.07*n)].mean(1); hit=np.where(cov>.6)[0]
+        c=m
+        if len(hit):
+            c=hit[0]
+            while c<int(.18*n) and d[c].mean()>.45: c+=1
+            c+=3
+        cut.append(int(c))
+    t,l,b,r=cut; H,W=g.shape
+    return p[t:H-b, l:W-r]
+def fill(a):
+    H,W=a.shape[:2]; t,b,l,r=box(a)
+    p=deframe(a[t+4 if t else 0:H-b-4 if b else H, l+4 if l else 0:W-r-4 if r else W])
+    h,w=p.shape[:2]; rel=(w/h)/(W/H)
+    ring=np.concatenate([p[:8].reshape(-1,3),p[-8:].reshape(-1,3),p[:,:8].reshape(-1,3),p[:,-8:].reshape(-1,3)]).mean(1)
+    lineart=(ring>170).mean()>.55
+    if 1-min(rel,1/rel)<=(.2 if lineart else .42):
+        k=max(W/w,H/h); q=cv2.resize(p,(max(W,round(w*k)),max(H,round(h*k))),interpolation=cv2.INTER_LANCZOS4)
+        y=int((q.shape[0]-H)*.25); x=(q.shape[1]-W)//2
+        return q[y:y+H,x:x+W]
+    k=min(W/w,H/h); q=cv2.resize(p,(min(W,round(w*k)),min(H,round(h*k))),interpolation=cv2.INTER_LANCZOS4); h,w=q.shape[:2]; y,x=(H-h)//2,(W-w)//2
+    col=np.percentile(q.reshape(-1,3),85,axis=0)
+    g=cv2.GaussianBlur(np.random.default_rng(1).normal(0,1,(H,W)).astype(np.float32),(0,0),1.1)*2.6
+    bg=np.clip(col+g[...,None],0,255).astype(np.float32); al=feather(h,w,H,W,30)
+    bg[y:y+h,x:x+w]=bg[y:y+h,x:x+w]*(1-al)+q*al
+    return np.clip(bg,0,255).astype(np.uint8)
+done=json.load(open('/tmp/q/done.json'))
+decks=['night-parade','fearsome-creatures','rackham-ink','lilac-fairy','dance-of-death','atalanta-fugiens','hiroshige-provinces','harry-clarke']
+sh=Image.new('RGB',(8*206,len(decks)*272),(255,0,255))
+for r,i in enumerate(decks):
+    for n,(src,out) in enumerate(done[i]):
+        o=fill(np.array(Image.open(src).convert('RGB'))); Image.fromarray(o).save(out,'WEBP',quality=86,method=5)
+    v=done[i]
+    for n,(src,out) in enumerate(v[::max(1,len(v)//8)][:8]):
+        im=Image.open(out).convert('RGB'); im.thumbnail((200,266)); sh.paste(im,(n*206,r*272))
+sh.save('/tmp/q/df.png')

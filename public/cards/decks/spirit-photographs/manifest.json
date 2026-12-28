@@ -35,7 +35,7 @@
    "suitName": "The Sitters",
    "rank": 1,
    "shortLabel": "1",
-   "image": "cards/sp-01.webp",
+   "image": "cards/sp-01-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Mumler_(Lincoln).jpg",
    "meaning": {
@@ -62,7 +62,7 @@
    "suitName": "The Sitters",
    "rank": 2,
    "shortLabel": "2",
-   "image": "cards/sp-02.webp",
+   "image": "cards/sp-02-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Spirit_photograph_of_a_woman_with_a_hand_on_her_face_with_an_image_of_a_man_in_the_background_(1865).jpg",
    "meaning": {
@@ -89,7 +89,7 @@
    "suitName": "The Sitters",
    "rank": 3,
    "shortLabel": "3",
-   "image": "cards/sp-03.webp",
+   "image": "cards/sp-03-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Karl_and_me_2_Crop.jpg",
    "meaning": {
@@ -116,7 +116,7 @@
    "suitName": "The Sitters",
    "rank": 4,
    "shortLabel": "4",
-   "image": "cards/sp-04.webp",
+   "image": "cards/sp-04-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Frederick_A._Hudson.jpg",
    "meaning": {
@@ -143,7 +143,7 @@
    "suitName": "The Sitters",
    "rank": 5,
    "shortLabel": "5",
-   "image": "cards/sp-05.webp",
+   "image": "cards/sp-05-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Alexander_Calder_spiritualist.png",
    "meaning": {
@@ -170,7 +170,7 @@
    "suitName": "The Sitters",
    "rank": 6,
    "shortLabel": "6",
-   "image": "cards/sp-06.webp",
+   "image": "cards/sp-06-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Napoleon_III_%22ghost%22_photo.jpg",
    "meaning": {
@@ -197,7 +197,7 @@
    "suitName": "The Sitters",
    "rank": 7,
    "shortLabel": "7",
-   "image": "cards/sp-07.webp",
+   "image": "cards/sp-07-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Stanhope_Speer_spirit_photograph.png",
    "meaning": {
@@ -224,7 +224,7 @@
    "suitName": "The Sitters",
    "rank": 8,
    "shortLabel": "8",
-   "image": "cards/sp-08.webp",
+   "image": "cards/sp-08-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Charles_L._Tweedale.jpg",
    "meaning": {
@@ -251,7 +251,7 @@
    "suitName": "The Sitters",
    "rank": 9,
    "shortLabel": "9",
-   "image": "cards/sp-09.webp",
+   "image": "cards/sp-09-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Archdeacon_Colley_spirit_photograph.png",
    "meaning": {
@@ -278,7 +278,7 @@
    "suitName": "The Seekers",
    "rank": 1,
    "shortLabel": "10",
-   "image": "cards/sp-10.webp",
+   "image": "cards/sp-10-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Emma_Hardinge_Britten_by_Mumler.png",
    "meaning": {
@@ -305,7 +305,7 @@
    "suitName": "The Seekers",
    "rank": 2,
    "shortLabel": "11",
-   "image": "cards/sp-11.webp",
+   "image": "cards/sp-11-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Mrs_Everitt_spirit_photograph.png",
    "meaning": {
@@ -332,7 +332,7 @@
    "suitName": "The Seekers",
    "rank": 3,
    "shortLabel": "12",
-   "image": "cards/sp-12.webp",
+   "image": "cards/sp-12-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Thomas_Everitt_spirit_photograph.png",
    "meaning": {
@@ -359,7 +359,7 @@
    "suitName": "The Seekers",
    "rank": 4,
    "shortLabel": "13",
-   "image": "cards/sp-13.webp",
+   "image": "cards/sp-13-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Apparition_chez_la_duchesse_de_Pomar.jpg",
    "meaning": {
@@ -386,7 +386,7 @@
    "suitName": "The Seekers",
    "rank": 5,
    "shortLabel": "14",
-   "image": "cards/sp-14.webp",
+   "image": "cards/sp-14-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Gustav_Geley_and_Stanley_De_Brath.png",
    "meaning": {
@@ -413,7 +413,7 @@
    "suitName": "The Seekers",
    "rank": 6,
    "shortLabel": "15",
-   "image": "cards/sp-15.webp",
+   "image": "cards/sp-15-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Spirit_sessions.jpg",
    "meaning": {
@@ -467,7 +467,7 @@
    "suitName": "The Showmen",
    "rank": 1,
    "shortLabel": "17",
-   "image": "cards/sp-17.webp",
+   "image": "cards/sp-17-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Henri_Robin_et_un_spectre.jpg",
    "meaning": {
@@ -494,7 +494,7 @@
    "suitName": "The Showmen",
    "rank": 2,
    "shortLabel": "18",
-   "image": "cards/sp-18.webp",
+   "image": "cards/sp-18-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The-Ghost-in-the-Stereoscope-Stereoview-Card.jpg",
    "meaning": {
@@ -521,7 +521,7 @@
    "suitName": "The Showmen",
    "rank": 3,
    "shortLabel": "19",
-   "image": "cards/sp-19.webp",
+   "image": "cards/sp-19-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:The_Haunted_Lane_(c.1875).png",
    "meaning": {
@@ -548,7 +548,7 @@
    "suitName": "The Showmen",
    "rank": 4,
    "shortLabel": "20",
-   "image": "cards/sp-20.webp",
+   "image": "cards/sp-20-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Illustration_from_Walter_Woodbury%E2%80%99s_Photographic_Amusements,_1896.jpg",
    "meaning": {
@@ -575,7 +575,7 @@
    "suitName": "The Showmen",
    "rank": 5,
    "shortLabel": "21",
-   "image": "cards/sp-21.webp",
+   "image": "cards/sp-21-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Henry_Evans_fake_spirit_photograph.png",
    "meaning": {
@@ -602,7 +602,7 @@
    "suitName": "The Showmen",
    "rank": 6,
    "shortLabel": "22",
-   "image": "cards/sp-22.webp",
+   "image": "cards/sp-22-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Buguet,_Edouard,_par_P%C3%A9pin_(Le_Grelot,_1875-07-11).jpg",
    "meaning": {
@@ -629,7 +629,7 @@
    "suitName": "The Showmen",
    "rank": 7,
    "shortLabel": "23",
-   "image": "cards/sp-23.webp",
+   "image": "cards/sp-23-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Edouard-Isidore-Buguet-PK-spirit-photographer.jpg",
    "meaning": {
@@ -656,7 +656,7 @@
    "suitName": "The Doubters",
    "rank": 1,
    "shortLabel": "24",
-   "image": "cards/sp-24.webp",
+   "image": "cards/sp-24-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Frederick_Hudson_fake_spirit_photograph.png",
    "meaning": {
@@ -683,7 +683,7 @@
    "suitName": "The Doubters",
    "rank": 2,
    "shortLabel": "25",
-   "image": "cards/sp-25.webp",
+   "image": "cards/sp-25-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Spirit_photograph_fraud_2.png",
    "meaning": {
@@ -710,7 +710,7 @@
    "suitName": "The Doubters",
    "rank": 3,
    "shortLabel": "26",
-   "image": "cards/sp-26.webp",
+   "image": "cards/sp-26-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Fake_spirit_photograph_example.png",
    "meaning": {
@@ -737,7 +737,7 @@
    "suitName": "The Doubters",
    "rank": 4,
    "shortLabel": "27",
-   "image": "cards/sp-27.webp",
+   "image": "cards/sp-27-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Richard_Hodgson_fake_spirit_photograph.png",
    "meaning": {
@@ -764,7 +764,7 @@
    "suitName": "The Doubters",
    "rank": 5,
    "shortLabel": "28",
-   "image": "cards/sp-28.webp",
+   "image": "cards/sp-28-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Spirit_photograph_fraud.png",
    "meaning": {
@@ -791,7 +791,7 @@
    "suitName": "The Doubters",
    "rank": 6,
    "shortLabel": "29",
-   "image": "cards/sp-29.webp",
+   "image": "cards/sp-29-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Magician_Heredia_fake_spirit_photograph.png",
    "meaning": {
@@ -818,7 +818,7 @@
    "suitName": "The Doubters",
    "rank": 7,
    "shortLabel": "30",
-   "image": "cards/sp-30.webp",
+   "image": "cards/sp-30-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Houdini_demonstrating_fake_ectoplasm.png",
    "meaning": {
@@ -845,7 +845,7 @@
    "suitName": "The Doubters",
    "rank": 8,
    "shortLabel": "31",
-   "image": "cards/sp-31.webp",
+   "image": "cards/sp-31-fill.webp",
    "rights": "Public domain historical artwork; scans via Wikimedia Commons.",
    "source": "https://commons.wikimedia.org/wiki/File:Houdini_and_Lincoln.jpg",
    "meaning": {
