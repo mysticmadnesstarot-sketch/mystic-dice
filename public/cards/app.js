@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=4';
-import { TableDrawerController } from '../table/drawer.js?v=405';
+import { TableDrawerController } from '../table/drawer.js?v=406';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=286';
+import { TABLE_TOOLS } from '../table/tools.js?v=287';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=73';
-import { initShareSpread } from './share-spread.js?v=67';
+import { TableMats } from './render/table-mats.js?v=74';
+import { initShareSpread } from './share-spread.js?v=68';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=29';
-import { initWick } from '../table/wick.js?v=29';
+import { createCrowProp } from './render/crow-prop.js?v=30';
+import { initWick } from '../table/wick.js?v=30';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=286';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=287';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)

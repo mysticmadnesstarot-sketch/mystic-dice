@@ -57,7 +57,7 @@ function lockSheet(id, name, open) {
     note = 'Create a free account to draw from this deck: ' + WEEKLY_FREE_DRAWS + ' cards a week.';
     actions.push({ label: 'Create a free account', run: () => window.dispatchEvent(new Event('mm:signin')), main: true });
   }
-  if (open) actions.push({ label: 'Look at the deck', run: open });
+  if (open) actions.push({ label: 'Look at deck info', run: open });
   showDeckIntro({ id, name, note, actions });
 }
 

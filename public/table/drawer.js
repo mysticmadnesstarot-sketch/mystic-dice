@@ -1,6 +1,6 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=286';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=287';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
-import { markTile, offerDeck } from './paid-preview.js?v=78';
+import { markTile, offerDeck } from './paid-preview.js?v=79';
 import { showDeckIntro } from './deck-intro.js?v=2';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=239';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=18';
