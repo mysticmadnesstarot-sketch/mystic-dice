@@ -1714,3 +1714,10 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 #settings-popover { z-index: 66; }
 .deck-buy { margin: 0 0 12px; }
 .deck-buy button { display: block; width: 100%; margin-top: 8px; padding: 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; color: #f4ecdd; font: 600 14px Figtree, system-ui, sans-serif; cursor: pointer; }
+
+/* A held deck locks whatever is behind it. */
+body.deck-up .sky-peek, body.deck-up .moon-thing { pointer-events: none !important; }
+
+/* Things that sit on the table as their own layers arrive after the mat. */
+.sky-peek, .moon-thing { transition: opacity 0.7s ease; }
+body.table-intro .sky-peek, body.table-intro .moon-thing, body.table-intro .coin-layer { opacity: 0 !important; }

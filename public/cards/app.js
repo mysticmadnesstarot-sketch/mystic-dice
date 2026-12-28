@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=440';
+import { TableDrawerController } from '../table/drawer.js?v=442';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=332';
+import { TABLE_TOOLS } from '../table/tools.js?v=334';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=107';
-import { initShareSpread } from './share-spread.js?v=101';
+import { TableMats } from './render/table-mats.js?v=109';
+import { initShareSpread } from './share-spread.js?v=103';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=63';
-import { initWick } from '../table/wick.js?v=63';
+import { createCrowProp } from './render/crow-prop.js?v=65';
+import { initWick } from '../table/wick.js?v=65';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=332';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=334';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -1204,6 +1204,8 @@ async function initTarotCards() {
     const s = model.getSummary();
     stageEl.classList.toggle('mode-in-hand', sim.isInHand);
     stageEl.classList.toggle('mode-inspect-card', sim.isInspectingCard);
+    // While a deck (or a single card) is held up, everything behind it stays where it is.
+    document.body.classList.toggle('deck-up', sim.isInHand || sim.isInspectingCard);
 
     if (sim.isInspectingCard && openTray) {
       setOpenTray(null);
@@ -2398,18 +2400,40 @@ async function initTarotCards() {
     }
   } catch (_) {}
   setAltarMat(savedMat === 'none' || getToolById('mat-' + savedMat)?.mat ? savedMat : 'astrology', false);
-  // Hold the table back until its mat has arrived, then bring everything in together.
-  let revealed = false;
-  const reveal = () => {
-    if (revealed) return;
-    revealed = true;
-    canvas.style.opacity = '';
-    setTimeout(() => { canvas.style.transition = ''; }, 1000);
-  };
-  canvas.style.opacity = '0';
-  if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) canvas.style.transition = 'opacity 0.8s ease';
-  if (altarMat) renderer.mats.onFirst = reveal;
-  setTimeout(reveal, altarMat ? 2500 : 150); // never leave the table hidden if the mat is slow
+  // Arriving: the table comes up, the mat drops into place, then everything on it fades in.
+  const stillness = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (!stillness) {
+    const intro = { t: 0, landed: false };
+    let shown = false;
+    const showCloth = () => {
+      if (shown) return;
+      shown = true;
+      canvas.style.transition = 'opacity 0.4s ease';
+      canvas.style.opacity = '';
+    };
+    canvas.style.opacity = '0';
+    document.body.classList.add('table-intro');
+    renderer.introBare = true;
+    intro.begin = showCloth;
+    if (altarMat) renderer.mats.intro = intro;
+    else setTimeout(() => { intro.landed = true; }, 500);
+    const deadline = performance.now() + 4000; // never hold the table back for a slow picture
+    renderer.introDone = () => {
+      if (!intro.landed && performance.now() < deadline) { if (!altarMat) showCloth(); return false; }
+      showCloth();
+      renderer.mats.intro = null;
+      // Lay a picture of the bare table over the finished one and let it fade, so the things on it appear softly.
+      const veil = document.createElement('canvas');
+      veil.width = canvas.width; veil.height = canvas.height;
+      veil.getContext('2d').drawImage(canvas, 0, 0);
+      const box = canvas.getBoundingClientRect(), host = canvas.offsetParent?.getBoundingClientRect() || { left: 0, top: 0 };
+      veil.style.cssText = `position:absolute;left:${box.left - host.left}px;top:${box.top - host.top}px;width:${box.width}px;height:${box.height}px;pointer-events:none;transition:opacity 0.7s ease`;
+      canvas.after(veil);
+      requestAnimationFrame(() => requestAnimationFrame(() => { veil.style.opacity = '0'; document.body.classList.remove('table-intro'); }));
+      setTimeout(() => { veil.remove(); canvas.style.transition = ''; }, 1200);
+      return true;
+    };
+  }
 
   function isOut(id) {
     if (getToolById(id)?.mat) return getToolById(id).mat === altarMat;
@@ -2501,14 +2525,14 @@ async function initTarotCards() {
   var tableCandle = null; // var: placeTool can run during setup
   var candleApi = null;
   function candleToolId() { return candleApi?.state?.kind === 'Clarity' ? 'candle-clarity' : 'intention-candle'; }
-  tableCandle = import('../ritual/candle.js?v=20').then((m) => {
+  tableCandle = import('../ritual/candle.js?v=21').then((m) => {
     candleApi = m.initTableCandle({ renderer, drawer: () => tableDrawer });
     candleApi.onChange(syncProps);
     syncProps();
     return candleApi;
   });
   var coinsApi = null;
-  var tableCoins = import('../ritual/coins.js?v=8').then((m) => {
+  var tableCoins = import('../ritual/coins.js?v=9').then((m) => {
     coinsApi = m.initTableCoins({ renderer, drawer: () => tableDrawer, audio });
     coinsApi.onChange(syncProps);
     syncProps();
@@ -2934,6 +2958,7 @@ async function initTarotCards() {
     window.addEventListener('pointerdown', (e) => {
       if (e.target !== canvasEl || !e.isPrimary) return;
       gestures.selectOnly = false;
+      if (document.body.classList.contains('deck-up')) return;
       const hit = hitProp(e.clientX, e.clientY);
       if (!hit) return;
       if (parked.has(hit.t.id)) {

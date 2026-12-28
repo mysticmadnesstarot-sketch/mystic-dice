@@ -1999,6 +1999,11 @@ export class WebGLDeckRenderer {
     this.clearedFrame = !!this.clearTable;
     if (this.clearTable) return; // a box in focus: just the cloth behind it
     if (this.mats) this.mats.draw(this.deckVisible ? this.sim.getSpreadRenderState?.()?.slots : null);
+    // Arriving: the cloth and mat come first. Everything on them waits for introDone.
+    if (this.introBare) {
+      if (!this.introDone?.()) return;
+      this.introBare = false;
+    }
     if (this.candle) this.candleProp.drawBody(this.candle);
     this.crow?.draw(performance.now() / 1000, { lit: burning, lamp: burning > 0 ? this.candlePos : [3.6, 2.7, 2.9] });
 

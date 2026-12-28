@@ -247,7 +247,7 @@ export function initTableCoins({ renderer, drawer, audio }) {
     return Boolean(p) && Math.abs(p.x - state.x) < 1.25 && p.y - state.y < 0.9 && p.y - state.y > -2.45;
   };
   addEventListener('pointerdown', (e) => {
-    if (e.target !== canvas || !e.isPrimary || !hit(e.clientX, e.clientY)) return;
+    if (e.target !== canvas || !e.isPrimary || document.body.classList.contains('deck-up') || !hit(e.clientX, e.clientY)) return;
     e.stopImmediatePropagation(); e.preventDefault();
     const pt = renderer.screenToTable(e.clientX, e.clientY, 0);
     press = { pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: pt.x - state.x, oy: pt.y - state.y, moving: false, flick: false, at: performance.now() };

@@ -137,9 +137,18 @@ export class TableMats {
     // The old mat stays until the new one has arrived, then its texture is let go.
     if (this.leaving && k >= 1 && (!next || next.ready)) { if (this.leaving !== this.altar) this._drop('altar:' + this.leaving); this.leaving = null; }
     if (this.leaving) { const old = this._altarTexture(this.leaving); if (old.ready) list.push([old.tex, CENTER.x, CENTER.y, MAT_SIDE, MAT_SIDE, -Math.PI / 4, next && !next.ready ? 1 : 1 - k]); }
-    if (next?.ready) { const s = MAT_SIDE * (0.94 + 0.06 * k); // The first mat of a visit is simply there: the whole table fades in with it (see onFirst).
-      list.push([next.tex, CENTER.x, CENTER.y, s, s, -Math.PI / 4, this.since ? Math.min(k, still ? 1 : ease((now - next.at) / 380)) : 1]);
-      if (this.onFirst) { const first = this.onFirst; this.onFirst = null; requestAnimationFrame(first); }
+    if (next?.ready) { const s = MAT_SIDE * (0.94 + 0.06 * k); // On a first visit the mat drops in and settles (this.intro); after that a new one fades in where it lies.
+      let show = this.since ? Math.min(k, still ? 1 : ease((now - next.at) / 380)) : 1, y = CENTER.y, size = s;
+      const intro = this.intro;
+      if (intro) {
+        // The clock counts drawn frames only, so a busy start can't skip the movement.
+        if (!intro.t) intro.begin?.();
+        intro.t += Math.min(40, now - (intro.last || now - 16)); intro.last = now;
+        const p = Math.min(1, Math.max(0, (intro.t - 300) / 800)), fall = 1 - ease(p);
+        show = Math.min(1, p * 1.6); y = CENTER.y + 0.34 * fall; size = MAT_SIDE * (1 + 0.055 * fall);
+        if (p >= 1) { intro.landed = true; this.intro = null; }
+      }
+      list.push([next.tex, CENTER.x, y, size, size, -Math.PI / 4, show]);
     }
     if (slots?.length) {
       const w = r.sim.cardW || CARD_W, h = r.sim.cardH || CARD_H;

@@ -402,7 +402,7 @@ export function initTableCandle({ renderer, drawer }) {
   // Tap opens the sheet; press and drag moves the candle, and it goes back in the drawer the way a deck does.
   window.addEventListener('pointerdown', (e) => {
     if (e.target !== canvas || !e.isPrimary) return;
-    if (!hit(e.clientX, e.clientY)) { closeSheet(); return; } // touch the table and the card goes away
+    if (document.body.classList.contains('deck-up') || !hit(e.clientX, e.clientY)) { closeSheet(); return; } // touch the table and the card goes away
     e.stopImmediatePropagation(); e.preventDefault();
     const pt = renderer.screenToTable(e.clientX, e.clientY, 0);
     press = { pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: pt.x - candle.x, oy: pt.y - candle.y, moving: false };
