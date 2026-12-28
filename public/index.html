@@ -34,6 +34,20 @@
     <link rel="stylesheet" href="/cards/styles.css?v=96" />
     <link rel="stylesheet" href="/table/table.css?v=sit1" />
     <script>
+      // Dev copies only: /?new opens the table as a first-time visitor would find it.
+      // Keeps the journal, favorites, birth charts, sign-in and reading counts.
+      window.mmDev = /^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(location.hostname);
+      if (window.mmDev && /[?&]new\b/.test(location.search)) {
+        try {
+          ['mm_tarot_guide_v7', 'mm_tarot_tips_v1', 'mm_wick_v1', 'mm_table_state_v1', 'mm_table_tools_v1', 'mm_tarot_deck_v1', 'mm_mix_table_v1',
+            'mm_mix_zoom_tip', 'mm_drawer_tip', 'mm_drawer_opened', 'mm_drawer_section', 'mm_altar_mat', 'mm_altar_mat_default', 'mm_daily_v1', 'mm_daily_card_v1',
+            'mm_recent_at', 'mm_recent_tools_v1', 'mm_candle_v1', 'mm_candle_bell_v1', 'mm_coins_v1', 'mm_moon_v1', 'mm_match_scrapes_v1', 'mmtc-q', 'mmtc-card-frame',
+          ].forEach(function (k) { localStorage.removeItem(k); });
+        } catch (_) {}
+        history.replaceState(null, '', '/');
+      }
+    </script>
+    <script>
       // Ask for the altar mat early, so it is ready when the table is.
       try { var m = localStorage.getItem('mm_altar_mat') || 'astrology'; if (m !== 'none') new Image().src = '/table/mats/' + m + '.webp?v=15'; } catch (_) {}
     </script>
@@ -274,6 +288,8 @@
           <h3>Help</h3>
           <div class="settings-card">
             <button type="button" class="settings-link" id="btn-replay-guide"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800"/><path d="M4 4v4h4"/></svg><span>Sit with the crow</span></button>
+            <a class="settings-link" id="dev-new" href="/?new"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Start as a new visitor (dev only)</span></a>
+            <script>if (!window.mmDev) document.getElementById('dev-new').remove();</script>
             <button type="button" class="settings-link" id="btn-help" aria-expanded="false" aria-controls="gesture-help"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.500 1.500 0 0 1 3 0v5l5 1.200a2 2 0 0 1 1.500 2.300L17.500 20h-7L6 14.500a1.500 1.500 0 0 1 2.300-1.900L9 13.500"/></svg><span>Gestures and shortcuts</span></button>
             <a class="settings-link" href="mailto:mysticmadnesstarot@gmail.com?subject=Divinary%20feedback"><svg class="set-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Something off? Email us</span></a>
           </div>
