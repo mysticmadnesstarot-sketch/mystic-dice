@@ -7,8 +7,21 @@ def bold(k,px=3):
     a=k.getchannel('A').filter(ImageFilter.MaxFilter(px)); a=a.point(lambda v:min(255,int(v*1.35))); k.putalpha(a); return k
 W_=(250,244,228,255)
 cv=new((88,34,28,255))
-big=fit(solid(ink(frac(load('aldrovandi-monsters','am-08'),.02,.03,.98,.97),W_,.08,.55)),w=470*S,h=272*S)
-big=big.resize((big.width//S,big.height//S),Image.LANCZOS)
+import numpy as np, cv2
+def filled(src,line,fill,w,h):
+    """A woodcut figure as a solid pale shape with its own lines drawn dark, so the face reads as a face."""
+    g=np.array(src.convert('L')).astype(np.float32); g=cv2.resize(g,None,fx=3,fy=3,interpolation=cv2.INTER_CUBIC); p=np.percentile(g,85)
+    d=np.clip((1-g/p-.08)/.42,0,1)
+    k=cv2.morphologyEx((d>.3).astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((15,15),np.uint8))
+    n,lb,st,_=cv2.connectedComponentsWithStats(k)
+    for i in range(1,n):
+        if st[i,4]<1500: k[lb==i]=0
+    cs,_=cv2.findContours(k,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); m=np.zeros(k.shape,np.uint8); cv2.drawContours(m,cs,-1,255,-1)
+    m=cv2.GaussianBlur(m,(5,5),0)
+    rgb=np.array(fill[:3],np.float32)*(1-d[...,None])+np.array(line[:3],np.float32)*d[...,None]
+    out=Image.fromarray(np.dstack([rgb.astype(np.uint8),m])); out=out.crop(out.getchannel('A').point(lambda v:255 if v>90 else 0).getbbox())
+    return fit(out,w=w,h=h)
+big=filled(frac(load('aldrovandi-monsters','am-08'),.02,.03,.98,.97),(70,26,20),W_,440,252)
 # fine white work: rays, dotted rings, corner sprigs, drawn large and scaled down
 o=Image.new('RGBA',(600*S,800*S),(0,0,0,0)); d=ImageDraw.Draw(o); cx,cy=300*S,400*S
 P=lambda r,a:(cx+r*S*math.sin(a),cy-r*S*math.cos(a))
@@ -25,11 +38,15 @@ for fx,fy in ((1,1),(-1,1),(1,-1),(-1,-1)):
         t=(k+.5)*math.pi/10; d.ellipse((X(36+70*math.cos(t))-3*S,Y(36+70*math.sin(t))-3*S,X(36+70*math.cos(t))+3*S,Y(36+70*math.sin(t))+3*S),fill=W_)
     d.line((X(40),Y(112),X(40),Y(330)),fill=W_,width=S); d.line((X(112),Y(40),X(196),Y(40)),fill=W_,width=S)
 cv.alpha_composite(o.resize((600,800),Image.LANCZOS))
-l=layer(); put(l,big,300,153); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+l=layer(); put(l,big,300,162); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
 sun=fit(solid(ink(frac(load('aldrovandi-monsters','am-61'),.02,.14,.98,.86),W_,.06,.55)),w=168*S)
 sun=sun.resize((sun.width//S,sun.height//S),Image.LANCZOS)
 ImageDraw.Draw(cv).ellipse((212,312,388,488),fill=(62,22,18,255),outline=GOLD,width=4)
-put(cv,sun,300,400)
+disc=Image.new('RGBA',(168,168),(0,0,0,0)); ImageDraw.Draw(disc).ellipse((0,0,167,167),fill=W_)
+raw_sun=frac(load('aldrovandi-monsters','am-61'),.02,.14,.98,.86); g=np.array(raw_sun.convert('L')).astype(np.float32); dk_=np.clip((1-g/np.percentile(g,85)-.05)/.35,0,1)
+ys,xs=np.where(cv2.medianBlur((dk_>.3).astype(np.uint8),5)>0); x0,x1,y0,y1=np.percentile(xs,.3),np.percentile(xs,99.7),np.percentile(ys,.3),np.percentile(ys,99.7)
+lines=Image.new('RGBA',raw_sun.size,(70,26,20,255)); lines.putalpha(Image.fromarray((dk_*255).astype(np.uint8))); lines=lines.crop((int(x0),int(y0),int(x1),int(y1))).resize((168,168),Image.LANCZOS)
+disc.alpha_composite(lines); put(cv,disc,300,400)
 d=ImageDraw.Draw(cv); d.rounded_rectangle((14,14,585,785),24,outline=GOLD,width=7); d.rounded_rectangle((28,28,571,771),16,outline=W_,width=2)
 dk=pathlib.Path('public/cards/decks/aldrovandi-monsters'); mf=dk/'manifest.json'; t=mf.read_text(); old=json.loads(t)['back']['image']
 n=int(re.search(r'v(\d+)',old).group(1))+1; nn=f'back-v{n}.webp'
