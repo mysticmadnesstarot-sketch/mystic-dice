@@ -1,7 +1,7 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=342';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=343';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
-import { markTile, offerDeck, bundleList } from './paid-preview.js?v=88';
-import { showDeckIntro } from './deck-intro.js?v=4';
+import { markTile, offerDeck, bundleList } from './paid-preview.js?v=89';
+import { showDeckIntro } from './deck-intro.js?v=5';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=251';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=30';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=68';

@@ -1653,6 +1653,12 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .deck-intro::backdrop { animation: deck-intro-fade 0.3s ease both; }
 @keyframes deck-intro-rise { from { transform: translateY(100%); } }
 @keyframes deck-intro-fade { from { opacity: 0; } }
+.deck-intro.is-closing { pointer-events: none; }
+.deck-intro.is-closing .deck-intro-fan img { transition: transform 0.34s cubic-bezier(0.7, -0.15, 0.8, 0.1), opacity 0.15s ease 0.19s; }
+.deck-intro.is-closing .deck-intro-panel, .deck-intro.is-closing .deck-intro-fan { animation: deck-intro-sink 0.3s cubic-bezier(0.8, 0, 0.8, 0.2) 0.14s forwards; }
+.deck-intro.is-closing::backdrop { animation: deck-intro-clear 0.3s ease 0.14s forwards; }
+@keyframes deck-intro-sink { to { transform: translateY(var(--sink, 100%)); opacity: 1; } }
+@keyframes deck-intro-clear { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .deck-intro-panel, .deck-intro::backdrop { animation: none; } .deck-intro-fan img { transition: none; } }
 .deck-intro-panel { position: relative; z-index: 2; display: flex; flex-direction: column; min-height: max(46dvh, min(340px, 70dvh)); max-height: 88dvh; padding-bottom: env(safe-area-inset-bottom); border: 1px solid rgba(255, 255, 255, 0.08); border-top-color: rgba(236, 200, 101, 0.24); border-bottom: 0; border-radius: 22px 22px 0 0; background: rgba(24, 19, 15, 0.96); box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.62); transition: min-height 0.25s ease; }
 .deck-intro.is-tall .deck-intro-panel { min-height: 78dvh; }

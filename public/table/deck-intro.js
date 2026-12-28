@@ -21,13 +21,23 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
   const close = el('button', 'is-close', '✕');
   close.type = 'button';
   close.setAttribute('aria-label', 'Close');
-  close.addEventListener('click', () => sheet.close());
+  close.addEventListener('click', () => dismiss());
+  // Leaving is arriving played backwards: the cards tuck in, then the sheet slides down.
+  const dismiss = (then) => {
+    if (sheet.classList.contains('is-closing')) return;
+    const done = () => { if (sheet.open) sheet.close(); sheet.remove(); then?.(); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+    sheet.style.setProperty('--sink', `${panel.offsetHeight}px`);
+    sheet.classList.add('is-closing');
+    fan.classList.remove('is-out');
+    setTimeout(done, 450);
+  };
   head.append(el('div', 'sheet-handle'), el('h2', '', name), close, byline);
   if (note) foot.append(el('p', '', note));
   for (const { label, run, main } of actions) {
     const button = el('button', main ? 'is-main' : '', label);
     button.type = 'button';
-    button.addEventListener('click', () => { sheet.close(); run(); });
+    button.addEventListener('click', () => dismiss(run));
     foot.append(button);
   }
   panel.append(head, story, foot);
@@ -44,11 +54,12 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
     const dy = e.clientY - from;
     from = null;
     if (dy < -30) sheet.classList.add('is-tall');
-    else if (dy > 40 && !sheet.classList.contains('is-tall')) sheet.close();
+    else if (dy > 40 && !sheet.classList.contains('is-tall')) dismiss();
     else if (dy > 40) sheet.classList.remove('is-tall');
     else if (Math.abs(dy) < 8) sheet.classList.toggle('is-tall');
   });
-  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target === fan) sheet.close(); });
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target === fan) dismiss(); });
+  sheet.addEventListener('cancel', (e) => { e.preventDefault(); dismiss(); }); // Escape
   sheet.addEventListener('close', () => sheet.remove());
   // Touches here are not touches on the drawer or table underneath.
   for (const type of ['pointerdown', 'pointerup', 'keydown']) sheet.addEventListener(type, (e) => e.stopPropagation());
@@ -58,7 +69,7 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
 
   const dir = `/cards/decks/${id}/`;
   fetch(dir + 'manifest.json').then((r) => (r.ok ? r.json() : null)).then((deck) => {
-    if (!deck || !sheet.isConnected) return;
+    if (!deck || !sheet.isConnected || sheet.classList.contains('is-closing')) return;
     const all = deck.cards || [];
     const picks = [0.2, 0, 0.55].map((part) => all[Math.floor(all.length * part)]?.image);
     for (const src of picks) {
@@ -70,7 +81,7 @@ export function showDeckIntro({ id, name, note = '', actions = [] }) {
     }
     // Fan them out once they can be drawn, so none pops in halfway.
     Promise.all([...fan.children].map((img) => img.decode().catch(() => {}))).then(() => {
-      requestAnimationFrame(() => requestAnimationFrame(() => fan.classList.add('is-out')));
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (!sheet.classList.contains('is-closing')) fan.classList.add('is-out'); }));
     });
     byline.textContent = [all.length ? `${all.length} cards` : '', deck.about?.byline].filter(Boolean).join(' · ');
     for (const text of deck.about?.history || []) story.append(el('p', '', text));
