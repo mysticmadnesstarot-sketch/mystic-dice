@@ -12,21 +12,21 @@ import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=4';
-import { TableDrawerController } from '../table/drawer.js?v=410';
+import { TableDrawerController } from '../table/drawer.js?v=411';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=291';
+import { TABLE_TOOLS } from '../table/tools.js?v=292';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=78';
-import { initShareSpread } from './share-spread.js?v=72';
+import { TableMats } from './render/table-mats.js?v=79';
+import { initShareSpread } from './share-spread.js?v=73';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=34';
-import { initWick } from '../table/wick.js?v=34';
+import { createCrowProp } from './render/crow-prop.js?v=35';
+import { initWick } from '../table/wick.js?v=35';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=291';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=292';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -660,6 +660,7 @@ async function initTarotCards() {
   // Mixed decks are on: up to three decks, each keeps its own cards. ?mix=0 turns them off.
   const MIXED = new URLSearchParams(window.location.search).get('mix') !== '0';
   const ONE_TOOL = !MIXED;
+  let refreshDrawerCta = () => {}; // set once the drawer exists
   const MAX_DECKS = 3;
   const parked = new Map(); // deckId -> { manifest, model, sim } for decks resting on the cloth
   const TABLE_STATE_KEY = 'mm_table_state_v1';
@@ -2239,6 +2240,7 @@ async function initTarotCards() {
       ...(window.__MM_VOLVELLE__?.state ? ['volvelle'] : []),
       ...(altarMat ? ['mat-' + altarMat] : []),
     ]);
+    refreshDrawerCta();
     // Header button names the tool in use
     const label = document.getElementById('drawer-handle-label');
     if (label) {
@@ -2647,11 +2649,6 @@ async function initTarotCards() {
       onPutAwayDeck: () => { if (!guideLocksDrawer()) putAwayTool(activeDeckId); },
     });
 
-    tableDrawer.stayClosedFor = (toolId) => {
-      const out = [...tableTools.map((t) => t.id), ...parked.keys(), ...(deckOnTable ? [activeDeckId] : [])];
-      return out.some((id) => id !== toolId && getToolById(id)?.kind === 'deck');
-    };
-
     // Drawer sounds + the handle's "pull me" glow until it's been opened once
     const handleEl = document.getElementById('drawer-handle');
     const origOpen = tableDrawer.open.bind(tableDrawer);
@@ -2668,7 +2665,6 @@ async function initTarotCards() {
     const tableEmpty = () => !deckOnTable && !deckLoading && tableTools.length === 0;
     let openDrawerCta = null;
     function updateOpenDrawerCta() {
-      if (!ONE_TOOL) return;
       if (!openDrawerCta) {
         openDrawerCta = document.createElement('button');
         openDrawerCta.type = 'button';
@@ -2677,9 +2673,11 @@ async function initTarotCards() {
         openDrawerCta.addEventListener('click', () => tableDrawer.open());
         (document.querySelector('main.stage') || document.body).appendChild(openDrawerCta);
       }
-      openDrawerCta.classList.toggle('is-visible', tableEmpty() && !tableDrawer.isOpen);
-      document.body.classList.toggle('table-empty', tableEmpty());
+      const inUse = coinsApi?.state || window.__MM_ORRERY__?.state || window.__MM_ASTROLABE__?.state || window.__MM_VOLVELLE__?.state;
+      openDrawerCta.classList.toggle('is-visible', tableEmpty() && !inUse && !tableDrawer.isOpen);
+      if (ONE_TOOL) document.body.classList.toggle('table-empty', tableEmpty()); // hides the rest of the table's controls
     }
+    refreshDrawerCta = updateOpenDrawerCta;
     if (ONE_TOOL) document.body.classList.add('one-tool');
     initHomeScreenAsk();
     showDaily();

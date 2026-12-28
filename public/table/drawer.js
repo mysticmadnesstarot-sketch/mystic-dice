@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=291';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=292';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
 import { markTile, offerDeck } from './paid-preview.js?v=81';
 import { showDeckIntro } from './deck-intro.js?v=4';
@@ -297,22 +297,13 @@ export class TableDrawerController {
     else this.open();
   }
 
-  updatePutAwayDropZone(active, clientY = 999, toolId = null) {
+  // Putting a tool away never opens the drawer; an empty table shows its Open Drawer button.
+  updatePutAwayDropZone(active, clientY = 999) {
     if (!active) {
-      this.returnOpenedDrawer = false;
       this.dropZoneEl?.classList.remove('is-visible', 'is-armed');
       return false;
     }
     const armed = this.isInPutAwayZone(clientY);
-    // Stay shut while another deck is still out; only putting away the last one opens the drawer.
-    if (armed && !this.isOpen && !this.handleEl.disabled && !this.stayClosedFor?.(toolId)) {
-      this.open();
-      this.returnOpenedDrawer = this.isOpen;
-      if (this.isOpen) this._showReturnPage(toolId);
-    } else if (!armed && this.returnOpenedDrawer) {
-      this.close();
-      this.returnOpenedDrawer = false;
-    }
     this.dropZoneEl?.classList.toggle('is-visible', !this.isOpen);
     this.dropZoneEl?.classList.toggle('is-armed', armed && !this.isOpen);
     return armed;
@@ -332,13 +323,8 @@ export class TableDrawerController {
   }
 
   finishPutAwayDrag(clientY, { cancelled = false, toolId = null } = {}) {
-    let away = !cancelled && !this.handleEl.disabled && this.isInPutAwayZone(clientY);
-    if (away && !this.isOpen && !this.stayClosedFor?.(toolId)) {
-      this.open();
-      away = this.isOpen;
-    }
-    if (away) this._showReturnPage(toolId);
-    else if (this.returnOpenedDrawer) this.close();
+    const away = !cancelled && !this.handleEl.disabled && this.isInPutAwayZone(clientY);
+    if (away && this.isOpen) this._showReturnPage(toolId);
     this.updatePutAwayDropZone(false);
     return away;
   }

@@ -120,18 +120,15 @@ pointer('pointerdown',100,20,drawer.handleEl);
 pointer('pointermove',100,95,drawer.handleEl);
 pointer('pointerup',100,95,drawer.handleEl);
 assert(!drawer.isOpen,'locked guide handle cannot open with mouse or touch drag');
-// Dragging into the return strip opens the correct page; drop keeps it open.
+// Putting a tool away never opens the drawer; an open drawer still takes it back on the right page.
 drawer.handleEl.disabled=false;drawer.drawerEl.offsetHeight=400;drawer.dropZoneEl=new Target();
 drawer.open=function(){this.isOpen=true;};drawer.close=function(){this.isOpen=false;};
-assert(!drawer.updatePutAwayDropZone(true,500,'zodiac')&&!drawer.isOpen,'arrow approach does not open from cloth');
-assert(drawer.updatePutAwayDropZone(true,110,'zodiac')&&drawer.isOpen&&drawer.pageIndex===1,'return drag opens correct page');
-assert(drawer.finishPutAwayDrag(300,{toolId:'zodiac'})&&drawer.isOpen,'drop anywhere in open drawer leaves it open');
-drawer.close();drawer.updatePutAwayDropZone(true,100,'rws-1909');
-drawer.updatePutAwayDropZone(true,500,'rws-1909');
-assert(!drawer.isOpen&&!drawer.finishPutAwayDrag(500),'withdraw drag closes automatic drawer without returning');
-drawer.updatePutAwayDropZone(true,100,'rws-1909');
-assert(!drawer.finishPutAwayDrag(100,{cancelled:true})&&!drawer.isOpen,'cancel closes automatically opened drawer without returning');
-drawer.open();drawer.updatePutAwayDropZone(true,200,'rws-1909');
+assert(!drawer.updatePutAwayDropZone(true,500,'zodiac')&&!drawer.isOpen,'dragging over the cloth is not a put-away');
+assert(drawer.updatePutAwayDropZone(true,50,'zodiac')&&!drawer.isOpen,'arming the top strip leaves the drawer shut');
+assert(drawer.finishPutAwayDrag(50,{toolId:'zodiac'})&&!drawer.isOpen,'dropping there puts it away with the drawer shut');
+assert(!drawer.finishPutAwayDrag(50,{cancelled:true})&&!drawer.isOpen,'cancel does not put away');
+drawer.open();
+assert(drawer.finishPutAwayDrag(300,{toolId:'zodiac'})&&drawer.isOpen&&drawer.pageIndex===1,'drop anywhere in the open drawer returns it to its page');
 assert(!drawer.finishPutAwayDrag(500)&&drawer.isOpen,'manually opened drawer survives drag away');
 drawer.onTable.add('rws-1909');let returned=null;
 drawer.onPutAwayTool=id=>{returned=id;};
