@@ -1,9 +1,12 @@
 // Membership and purchases, in Settings. The row stays hidden until the server has a payment key.
+import { weekOf } from './access.js';
+
 const api = async (body) => {
-  const res = await fetch('/api/account/pay', body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
+  const week = weekOf();
+  const res = await fetch('/api/account/pay' + (body ? '' : '?week=' + week), body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Something went wrong.');
-  return data;
+  return body ? data : { ...data, week };
 };
 const price = (item) => '$' + (item.cents / 100).toFixed(2) + (item.month ? ' a month' : '');
 
@@ -54,6 +57,12 @@ export function initMembership() {
     if (state?.signedIn) return go({ action: 'checkout', item: 'member' });
     document.querySelector('#btn-settings')?.click();
     panel.hidden = false;
+  });
+  // Asked for wherever a free account is needed.
+  window.addEventListener('mm:signin', () => {
+    document.querySelector('#btn-reading-close')?.click();
+    document.querySelector('#btn-settings')?.click();
+    if (document.querySelector('[data-account-panel]')?.hidden) document.querySelector('[data-account-toggle]')?.click();
   });
   // Back from Checkout.
   const paid = new URLSearchParams(location.search).get('paid');

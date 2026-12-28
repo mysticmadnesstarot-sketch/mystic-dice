@@ -177,13 +177,24 @@ const BONUS_READINGS = 3;
 const bonusKey = k => 'welcome-bonus:' + k;
 const validEmail = e => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i.test(e);
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
-async function allowance(store, k) {
+// Dev copies only, for now: signed out gets one reading to try, a free account gets the daily ones.
+async function signedIn(req) {
+  const db = typeof ENV === 'undefined' ? null : ENV.COUNTERS;
+  const token = (req.headers.get('cookie') || '').split(';').map(x => x.trim()).find(x => x.startsWith('mm_session='))?.slice(11) || '';
+  if (!db || !/^[a-f0-9]{64}$/.test(token)) return null;
+  const get = async k => JSON.parse((await db.prepare('SELECT value FROM counters WHERE key = ? AND expires > ?').bind('acct:' + k, Math.floor(Date.now() / 1000)).first('value')) || 'null');
+  const s = await get('s:' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token))));
+  const user = s && await get('u:' + s.u);
+  return user && user.id === s.id ? s.u : null;
+}
+async function allowance(store, k, fixed) {
   const used = Number(await store.get(k)) || 0;
+  if (fixed) return { used, claimed: true, limit: fixed.limit, left: Math.max(0, fixed.limit - used), bonusEligible: false, signin: fixed.signin };
   const claimed = Boolean(await store.get(bonusKey(k)));
   const limit = AI_LIMIT + (claimed ? BONUS_READINGS : 0);
   return { used, claimed, limit, left: Math.max(0, limit - used), bonusEligible: !claimed && used >= AI_LIMIT };
 }
-const publicAllowance = a => ({ limit: a.limit, left: a.left, bonusEligible: a.bonusEligible });
+const publicAllowance = a => ({ limit: a.limit, left: a.left, bonusEligible: a.bonusEligible, ...(a.signin ? { signin: true } : {}) });
 async function claimWelcomeBonus(body, store, k, a) {
   const email = String(body.email || '').trim().toLowerCase();
   if (email.length > 254 || !validEmail(email)) return json({ error: 'Please enter a valid email address.' }, 400);
@@ -247,12 +258,18 @@ return async (req, context) => {
   const host = new URL(req.url).hostname;
   // Preview and production retain separate daily counters and claim markers.
   const prefix = host.startsWith('test-preview.') || host.endsWith('.pages.dev') && host !== 'mystic-dice.pages.dev' ? 'preview:' : '';
-  let store, k, a, owner = false;
+  let store, k, a, owner = false, fixed = null;
   try {
     owner = await isOwner(req);
     store = getStore({ name: 'reading-limits', consistency: 'strong' });
     k = prefix + await visitorKey(owner ? 'owner:tester' : context.ip);
-    a = await allowance(store, k);
+    if (prefix && !owner) {
+      const who = await signedIn(req);
+      // The one free try is not dated, so it doesn't come back the next morning.
+      k = who ? k.slice(0, k.indexOf('/') + 1) + 'acct-' + who.slice(0, 24) : prefix + 'trial/' + k.split('/')[1];
+      fixed = who ? { limit: AI_LIMIT } : { limit: 1, signin: true };
+    }
+    a = await allowance(store, k, fixed);
   } catch {
     return json({ error: 'Reading count unavailable. Please try again later.' }, 503);
   }
@@ -281,7 +298,7 @@ return async (req, context) => {
       if (store.reserve) {
         count = await store.reserve(k, a.used, a.limit);
         if (count === null) {
-          a = await allowance(store, k);
+          a = await allowance(store, k, fixed);
           return json({ mode: 'library', reason: 'limit', ...publicAllowance(a), reading: c.set === 'cards' ? null : libraryReading(c) });
         }
         reserved = true;
@@ -295,10 +312,10 @@ return async (req, context) => {
       }
       if (!reserved) await store.set(k, String(count));
       const left = Math.max(0, a.limit - count);
-      return json({ mode: 'ai', limit: a.limit, left, bonusEligible: !a.claimed && left === 0, reading });
+      return json({ mode: 'ai', ...(a.signin ? { signin: true } : {}), limit: a.limit, left, bonusEligible: !a.claimed && left === 0, reading });
     } catch (err) {
       if (reserved) {
-        try { await store.refund(k); a = await allowance(store, k); }
+        try { await store.refund(k); a = await allowance(store, k, fixed); }
         catch { console.warn('reading_failed', 'counter_refund_failed'); }
       }
       // Privacy-safe diagnostics: never log questions, cards, credentials, or upstream bodies.

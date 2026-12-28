@@ -100,10 +100,18 @@ export default async (req) => {
   const s = /^[a-f0-9]{64}$/.test(token) ? await get('s:' + await sha(token)) : null;
   const user = s && await get('u:' + s.u);
   const me = user && user.id === s.id ? { key: s.u, email: user.email } : null;
+  // Weekly free draws follow the account. The week is the Monday on the person's own calendar.
+  const monday = (w) => /^\d{4}-\d{2}-\d{2}$/.test(w || '') && new Date(w + 'T00:00:00Z').getUTCDay() === 1 && Math.abs(now - Date.parse(w + 'T00:00:00Z') / 1000 - 3.5 * 86400) < 5 * 86400;
+  const draws = async (week) => {
+    if (!me || !monday(week)) return {};
+    const from = 'acct:draws:' + me.key + ':' + week + ':';
+    const r = await db.prepare('SELECT key, value FROM counters WHERE key >= ? AND key < ? AND expires > ?').bind(from, from + '~', now).all();
+    return Object.fromEntries(r.results.map((x) => [x.key.slice(from.length), Number(x.value)]));
+  };
   const catalog = Object.entries(CATALOG).map(([id, x]) => ({ id, name: x.name, blurb: x.blurb, cents: x.cents, month: Boolean(x.month) }));
   if (req.method === 'GET') {
     const sub = me && await get('sub:' + me.key);
-    return json({ ready: true, test, signedIn: Boolean(me), catalog, owned: me ? await owned(me.key) : [], member: isMember(sub), ending: Boolean(sub?.ending), until: sub?.until || 0 });
+    return json({ ready: true, test, signedIn: Boolean(me), catalog, owned: me ? await owned(me.key) : [], member: isMember(sub), ending: Boolean(sub?.ending), until: sub?.until || 0, draws: await draws(new URL(req.url).searchParams.get('week')) });
   }
   if (req.method !== 'POST') return json({ error: 'Not allowed.' }, 405);
   const origin = new URL(req.url).origin;
@@ -112,6 +120,11 @@ export default async (req) => {
   let b; try { b = await req.json(); } catch { b = null; }
   if (!b) return json({ error: 'Bad request.' }, 400);
   if (!me) return json({ error: 'Sign in first, so your purchase follows you.' }, 401);
+  if (b.action === 'draw') {
+    if (!/^[a-z0-9-]{1,40}$/.test(b.deck || '') || !monday(b.week)) return json({ error: 'Bad request.' }, 400);
+    await db.prepare('INSERT INTO counters (key,value,expires) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=CAST(value AS INTEGER)+1').bind('acct:draws:' + me.key + ':' + b.week + ':' + b.deck, '1', now + 14 * 86400).run();
+    return json({ counted: true });
+  }
   try {
     const customer = await get('cust:' + me.key);
     if (b.action === 'checkout') {

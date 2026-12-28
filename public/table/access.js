@@ -17,12 +17,13 @@ export const spendDraw = (used, id, date) => {
 };
 
 // state: free | member | owned | featured | trial | used-up. mix: may join a multi-deck reading.
-export const accessFor = (id, { premium = [], owned = [], member = false, featured = null, used = null, date } = {}) => {
+export const accessFor = (id, { premium = [], owned = [], member = false, featured = null, used = null, date, signedIn = true } = {}) => {
   const open = (state) => ({ state, canDraw: true, mix: true });
   if (!premium.includes(id)) return open('free');
   if (member) return open('member');
   if (owned.includes(id)) return open('owned');
   if (featured === id) return open('featured');
+  if (!signedIn) return { state: 'sign-in', canDraw: false, mix: false, left: 0 };
   const left = drawsLeft(used, id, date);
   return { state: left ? 'trial' : 'used-up', canDraw: left > 0, mix: false, left };
 };

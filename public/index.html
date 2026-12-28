@@ -35,7 +35,9 @@
     <link rel="stylesheet" href="/table/table.css?v=astro6" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
-      window.mmtcReadingCount = fetch('/api/reading', { cache: 'no-store' })
+      // Dev copies read through the account, so a free account gets its daily readings.
+      window.mmtcReadingUrl = /^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(location.hostname) ? '/api/account/reading' : '/api/reading';
+      window.mmtcReadingCount = fetch(window.mmtcReadingUrl, { cache: 'no-store' })
         .then(function (r) {
           return r.ok ? r.json() : null;
         })
@@ -718,7 +720,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9576a"></script>
+    <script type="module" src="/cards/app.js?v=9577a"></script>
     <script type="module">
       import { initObservatory } from "/sky/observatory.js?v=flip2";
       import { initVolvelle } from "/sky/volvelle.js?v=flip1";

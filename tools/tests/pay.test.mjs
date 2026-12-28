@@ -42,6 +42,20 @@ assert((await call(null)).j.member === false, 'ends');
 reply['checkout/sessions/cs_12345678'] = { status: 'complete', metadata: { user: 'someone else', item: 'member' } };
 assert((await call({ action: 'confirm', session: 'cs_12345678' })).s === 403, 'only your own checkout');
 assert((await call({ action: 'manage' })).j.url === 'https://pay', 'manage');
+// Weekly draws follow the account.
+const d = new Date(), week = new Date(d - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
+const drawsNow = async () => (await (await onRequest({ env, request: new Request('https://t.dev/api/account/pay?week=' + week, { headers: { cookie: 'mm_session=' + token } }) })).json()).draws;
+assert((await call({ action: 'draw', deck: 'x', week }, { cookie: '' })).s === 401, 'draws need an account');
+assert((await call({ action: 'draw', deck: 'x', week: '2000-01-03' })).s === 400, 'old week refused');
+await call({ action: 'draw', deck: 'x', week }); await call({ action: 'draw', deck: 'x', week });
+assert((await drawsNow()).x === 2, 'draws counted');
+// Dev AI readings: one to try signed out, the daily ones with an account.
+const reading = (await import('../../functions/api/account/reading.js')).onRequest;
+const allow = async (host, cookie) => (await reading({ env, request: new Request('https://' + host + '/api/account/reading', { headers: cookie ? { cookie: 'mm_session=' + token } : {} }) })).json();
+const out = await allow('test-preview.x.pages.dev'), inn = await allow('test-preview.x.pages.dev', true), live = await allow('divinary.app');
+assert(out.limit === 1 && out.signin === true, 'one free try');
+assert(inn.limit === 3 && !inn.signin, 'account gets three');
+assert(live.limit === 3 && !live.signin, 'live unchanged');
 const account = (await import('../../functions/api/account.js')).onRequest;
 const remove = async () => (await account({ env, request: new Request('https://t.dev/api/account', { method: 'POST', headers: { cookie: 'mm_session=' + token, 'content-type': 'application/json' }, body: '{"action":"delete"}' }) })).status;
 reply['subscriptions/sub_2'] = { id: 'sub_2', status: 'active', customer: 'cus_1', metadata: { user: 'U' }, current_period_end: Date.now() / 1000 + 86400 };

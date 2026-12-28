@@ -46,7 +46,9 @@ reading = open(os.path.join(root, 'netlify/functions/reading.mjs')).read()
 guide = re.search(r"^const ARCANE_HEAD = (`[\s\S]*?`);", reading, flags=re.M).group(1) + " + " + re.search(r"^const GUIDE_TAIL = (`[\s\S]*?`);", reading, flags=re.M).group(1)
 SOURCES = {'reading': 'netlify/functions/reading.mjs', 'voice': 'netlify/functions/voice.mjs',
            'photo': 'tools/photo.src.mjs', 'emails': 'tools/emails.src.mjs', 'track': 'tools/track.src.mjs',
-           'account': 'tools/account.src.mjs', 'account/pay': 'tools/pay.src.mjs'}
+           'account': 'tools/account.src.mjs', 'account/pay': 'tools/pay.src.mjs',
+           # Same reading function, at a path the sign-in cookie reaches.
+           'account/reading': 'netlify/functions/reading.mjs'}
 for n, src in SOURCES.items():
     s = open(os.path.join(root, src)).read()
     s = re.sub(r"^import \{ getStore \} from '@netlify/blobs';\n", '', s, flags=re.M)

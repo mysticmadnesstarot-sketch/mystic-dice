@@ -11,22 +11,22 @@ import { DeckGestureController } from './input/gesture-controller.js?v=96';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=47';
-import { initMembership } from '../table/membership.js?v=2';
-import { TableDrawerController } from '../table/drawer.js?v=401';
+import { initMembership } from '../table/membership.js?v=4';
+import { TableDrawerController } from '../table/drawer.js?v=402';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=282';
+import { TABLE_TOOLS } from '../table/tools.js?v=283';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=69';
-import { initShareSpread } from './share-spread.js?v=63';
+import { TableMats } from './render/table-mats.js?v=70';
+import { initShareSpread } from './share-spread.js?v=64';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=25';
-import { initWick } from '../table/wick.js?v=25';
+import { createCrowProp } from './render/crow-prop.js?v=26';
+import { initWick } from '../table/wick.js?v=26';
 import { initMakeRoom } from '../table/make-room.js?v=3';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=282';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=283';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -3922,7 +3922,7 @@ async function initTarotCards() {
   }
 
   async function ownerRequest(body) {
-    const r = await fetch('/api/reading', {
+    const r = await fetch(window.mmtcReadingUrl || '/api/reading', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
@@ -3992,10 +3992,11 @@ async function initTarotCards() {
   }
 
   function syncReadButton() {
-    const out = (readingBudget && readingBudget.left <= 0) || aiOut();
+    const join = Boolean(readingBudget?.signin && readingBudget.left <= 0);
+    const out = !join && ((readingBudget && readingBudget.left <= 0) || aiOut());
     const empty = cardsOnTable() === 0;
     readBtn.disabled = empty || Boolean(out);
-    readBtn.textContent = empty ? 'Draw a card to begin' : out ? 'Readings return tomorrow' : 'Read my cards';
+    readBtn.textContent = empty ? 'Draw a card to begin' : join ? 'Create a free account' : out ? 'Readings return tomorrow' : 'Read my cards';
   }
 
   function paintBudget(j) {
@@ -4009,6 +4010,9 @@ async function initTarotCards() {
     const out = b && b.left <= 0;
     if (!b) {
       readingBudgetEl.textContent = 'Reading count unavailable. Please refresh to check.';
+    } else if (b.signin) {
+      readingBudgetEl.textContent = out ? 'Create a free account for 3 readings a day.' : 'One free reading to try.';
+      aiOut(false);
     } else if (out) {
       readingBudgetEl.textContent = `0 of ${b.limit} deep readings left today · More tomorrow.`;
       aiOut(true);
@@ -4026,7 +4030,7 @@ async function initTarotCards() {
         window.mmtcReadingCount = null;
         paintBudget(await pending);
       } else {
-        const r = await fetch('/api/reading', { cache: 'no-store' });
+        const r = await fetch(window.mmtcReadingUrl || '/api/reading', { cache: 'no-store' });
         if (r.ok) paintBudget(await r.json());
       }
     } catch {
@@ -4102,7 +4106,9 @@ async function initTarotCards() {
     storyBodyEl.hidden = false;
     const limit = (readingBudget && readingBudget.limit) || 3;
     storyBodyEl.innerHTML =
-      code === 'limit'
+      code === 'signin'
+        ? '<p class="outmsg"><b>That was your free reading.</b> Create a free account for 3 readings a day. You can keep shuffling and exploring card meanings without one.</p>'
+        : code === 'limit'
         ? `<p class="outmsg"><b>That's today's readings.</b> Each one is written fresh for your cards, so they're limited to ${limit} a day across dice and cards. Readings return tomorrow, and you can keep shuffling and exploring card meanings anytime.</p>`
         : `<p class="outmsg"><b>The reading didn't come through.</b> The reading service may be temporarily unavailable. Give it a moment, then try again.</p>`;
   }
@@ -4366,7 +4372,7 @@ async function initTarotCards() {
     try {
       if (window.mmTrack) window.mmTrack('cardReading', activeDeckId);
       if (window.mmOfferHome) setTimeout(window.mmOfferHome, 2500);
-      const resp = await fetch('/api/reading', {
+      const resp = await fetch(window.mmtcReadingUrl || '/api/reading', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(built.payload),
@@ -4384,6 +4390,12 @@ async function initTarotCards() {
 
       if (j && Number.isFinite(j.left) && Number.isFinite(j.limit)) {
         paintBudget(j);
+      }
+
+      if (j && j.signin && j.reason === 'limit') {
+        syncReadButton();
+        showReadingOutMsg('signin');
+        return;
       }
 
       if (resp.status === 429 || (j && j.reason === 'limit')) {
@@ -4491,7 +4503,9 @@ async function initTarotCards() {
     syncReadingSheetControls();
   });
 
+  window.addEventListener('mm:account', refreshBudget);
   readBtn.addEventListener('click', () => {
+    if (readingBudget?.signin && readingBudget.left <= 0) { window.dispatchEvent(new Event('mm:signin')); return; }
     requestCardReading();
   });
 
