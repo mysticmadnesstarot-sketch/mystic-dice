@@ -6,6 +6,7 @@ import { getStore } from '@netlify/blobs';
 
 // LIMIT OFF while Matthew tests on the live site. Put back to 3 before promoting the site.
 const AI_LIMIT = Number(Netlify.env.get('AI_READINGS_PER_DAY') || 3);
+const MEMBER_LIMIT = 10; // AI readings a day with a membership
 const ARCANE_HEAD = `You are reading a cast of Mystic Madness Tarot Co. divination dice in their casting box: 6 word dice and 4 symbol dice.
 How the box is read (the maker's own guide): Begin with the groupings: dice that land near one another form a connected message; dice that land apart are separate influences. The center circle holds the primary energy, the central theme, fate. Left, center and right columns show where energy begins, what is active now, and where it may be heading. Upper means energy emerging, becoming visible, coming into existence. Lower means energy fading, falling away, hidden, or rooted. Stacked dice are two forces acting as one with an underlying or hidden purpose. Dice not lying flat mean multiple faces are in play, connected energies interacting. A die that lands outside the box is an influence leaving, something beyond your control, or something not yet connected to the situation. Read the cast through its placement, spacing, groupings and flow: close spacing binds dice tightly, wide spacing gives each its own air. Energy may move through the grid. When the dice suggest a direction, read it: lower to upper as change, transition or transmutation; left to right as a journey through the three fields; outward from the center as the central theme rippling into the rest. Only name a movement the cast truly shows; a scattered cast can simply be read where it lies. The grid is a guide, not a rule: let the cast reveal how it wishes to be read.
 `;
@@ -148,7 +149,11 @@ async function signedIn(req) {
   const get = async k => JSON.parse((await db.prepare('SELECT value FROM counters WHERE key = ? AND expires > ?').bind('acct:' + k, Math.floor(Date.now() / 1000)).first('value')) || 'null');
   const s = await get('s:' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token))));
   const user = s && await get('u:' + s.u);
-  return user && user.id === s.id ? s.u : null;
+  if (!user || user.id !== s.id) return null;
+  // Same rule as tools/pay.src.mjs: three days' grace past the paid period.
+  const sub = await get('sub:' + s.u);
+  const member = Boolean(sub && ['active', 'trialing', 'past_due'].includes(sub.status) && sub.until > Date.now() / 1000 - 3 * 86400);
+  return { id: s.u, member };
 }
 async function allowance(store, k, fixed) {
   const used = Number(await store.get(k)) || 0;
@@ -229,8 +234,8 @@ export default async (req, context) => {
     if (prefix && !owner) {
       const who = await signedIn(req);
       // The one free try is not dated, so it doesn't come back the next morning.
-      k = who ? k.slice(0, k.indexOf('/') + 1) + 'acct-' + who.slice(0, 24) : prefix + 'trial/' + k.split('/')[1];
-      fixed = who ? { limit: AI_LIMIT } : { limit: 1, signin: true };
+      k = who ? k.slice(0, k.indexOf('/') + 1) + 'acct-' + who.id.slice(0, 24) : prefix + 'trial/' + k.split('/')[1];
+      fixed = who ? { limit: who.member ? MEMBER_LIMIT : AI_LIMIT } : { limit: 1, signin: true };
     }
     a = await allowance(store, k, fixed);
   } catch {

@@ -62,6 +62,10 @@ const out = await allow('test-preview.x.pages.dev'), inn = await allow('test-pre
 assert(out.limit === 1 && out.signin === true, 'one free try');
 assert(inn.limit === 3 && !inn.signin, 'account gets three');
 assert(live.limit === 3 && !live.signin, 'live unchanged');
+reply['subscriptions/sub_1'].status = 'active';
+await hook({ type: 'customer.subscription.updated', data: { object: { id: 'sub_1' } } });
+assert((await allow('test-preview.x.pages.dev', true)).limit === 10, 'member gets ten');
+assert((await allow('divinary.app', true)).limit === 3, 'live unchanged for members');
 const account = (await import('../../functions/api/account.js')).onRequest;
 const remove = async () => (await account({ env, request: new Request('https://t.dev/api/account', { method: 'POST', headers: { cookie: 'mm_session=' + token, 'content-type': 'application/json' }, body: '{"action":"delete"}' }) })).status;
 reply['subscriptions/sub_2'] = { id: 'sub_2', status: 'active', customer: 'cus_1', metadata: { user: 'U' }, current_period_end: Date.now() / 1000 + 86400 };
