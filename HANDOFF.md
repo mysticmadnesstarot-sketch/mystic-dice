@@ -40,3 +40,4 @@ Dev-only on `test-preview` (`main` untouched). Awaiting Matthew's review/phone Q
 - Shuffle menu has '3 random decks': puts away the decks on the table (cards gathered) and sets out three others.
 
 - 2026-12-27: crow speech is torn parchment that crumples open/shut (public/table/parchment.js, drawn in code). Dev only.
+- 2026-12-27: Sign-in released to live (Matthew: "lets do it"). Membership/payments still dev only (host check in membership.js). Google button on divinary.app still needs his check.
