@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/cards/styles.css?v=95" />
+    <link rel="stylesheet" href="/cards/styles.css?v=96" />
     <link rel="stylesheet" href="/table/table.css?v=astro5" />
     <script>
       // Prefetch shared daily reading allowance alongside the 3D scene
@@ -191,7 +191,6 @@
       </div>
 
       <section class="settings-popover" id="settings-popover" hidden aria-label="Table settings">
-        <p class="beta-note">Divinary is in beta. What’s free today may change.</p>
         <div class="help-header">
           <h2>Settings</h2>
           <button type="button" class="help-close" id="btn-settings-close" aria-label="Close settings">
@@ -199,87 +198,82 @@
           </button>
         </div>
         <div class="settings-list">
-          <div class="settings-row" data-account-row hidden>
-            <span class="settings-label" data-account-label>Account</span>
-            <button type="button" class="util-btn" data-account-toggle>Sign in</button>
-          </div>
-          <div class="account-panel" data-account-panel hidden>
-            <p>Keep your Recent tools on any device. <a href="/privacy/">Privacy</a></p>
-            <div data-account-google></div>
-            <form data-account-email>
-              <p>Or we’ll email you a code.</p>
-              <input type="email" name="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
-              <button type="submit" class="util-btn">Send code</button>
-            </form>
-            <form data-account-code hidden>
-              <p>Enter the 6-digit code we emailed you.</p>
-              <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Code" aria-label="Code" required>
-              <button type="submit" class="util-btn">Sign in</button>
-              <button type="button" class="util-btn" data-account-back>Start over</button>
-            </form>
-            <div data-account-in hidden>
-              <button type="button" class="util-btn" data-account-signout>Sign out</button>
-              <button type="button" class="util-btn" data-account-delete>Delete account</button>
+          <div class="settings-card">
+            <div class="settings-row" data-account-row hidden>
+              <span class="settings-who"><span class="settings-label" data-account-label>Account</span><small data-account-sub>Keep your Recent tools on any device</small></span>
+              <button type="button" class="util-btn" data-account-toggle>Sign in</button>
             </div>
-            <p data-account-note role="status"></p>
+            <div class="account-panel" data-account-panel hidden>
+              <div data-account-google></div>
+              <form data-account-email>
+                <p>Or get a code by email</p>
+                <input type="email" name="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+                <button type="submit" class="util-btn">Send code</button>
+              </form>
+              <form data-account-code hidden>
+                <p>Enter the 6-digit code we emailed you</p>
+                <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Code" aria-label="Code" required>
+                <button type="submit" class="util-btn">Sign in</button>
+                <button type="button" class="settings-quiet" data-account-back>Start over</button>
+              </form>
+              <div data-account-in hidden>
+                <button type="button" class="util-btn" data-account-signout>Sign out</button>
+                <button type="button" class="settings-quiet" data-account-delete>Delete account</button>
+              </div>
+              <p data-account-note role="status"></p>
+              <p class="settings-fine"><a href="/privacy/">Privacy</a></p>
+            </div>
+            <div class="settings-row" data-pay-row hidden>
+              <span class="settings-label" data-pay-label>Membership</span>
+              <button type="button" class="util-btn" data-pay-toggle>View</button>
+            </div>
+            <div class="account-panel" data-pay-panel hidden>
+              <p data-pay-test hidden>Practice mode: no real money moves.</p>
+              <p data-pay-signin>Sign in under Account first, so purchases follow you.</p>
+              <div data-pay-list></div>
+              <p><button type="button" class="util-btn" data-pay-manage hidden>Manage or cancel</button></p>
+              <p><a href="/terms/">Terms and refunds</a></p>
+              <p data-pay-note role="status"></p>
+            </div>
           </div>
-          <div class="settings-row" data-pay-row hidden>
-            <span class="settings-label" data-pay-label>Membership</span>
-            <button type="button" class="util-btn" data-pay-toggle>View</button>
+
+          <h3>Yours</h3>
+          <div class="settings-card">
+            <div class="settings-row">
+              <span class="settings-label">Journal</span>
+              <button type="button" class="util-btn" id="btn-journal" aria-haspopup="dialog" aria-label="Open your journal">Open</button>
+            </div>
+            <div class="settings-row" data-home-add hidden>
+              <span class="settings-label">Add to Home Screen</span>
+              <button type="button" class="util-btn" data-home-add-btn>Add</button>
+            </div>
           </div>
-          <div class="account-panel" data-pay-panel hidden>
-            <p data-pay-test hidden>Practice mode: no real money moves.</p>
-            <p data-pay-signin>Sign in under Account first, so purchases follow you.</p>
-            <div data-pay-list></div>
-            <p><button type="button" class="util-btn" data-pay-manage hidden>Manage or cancel</button></p>
-            <p><a href="/terms/">Terms and refunds</a></p>
-            <p data-pay-note role="status"></p>
+
+          <h3>Table</h3>
+          <div class="settings-card">
+            <div class="settings-row">
+              <span class="settings-label">Card sounds</span>
+              <button type="button" class="util-btn" id="btn-sound" aria-pressed="true">On</button>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">Shake to shuffle</span>
+              <button type="button" class="util-btn" id="btn-motion" aria-pressed="false">Off</button>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">Animation</span>
+              <button type="button" class="util-btn" id="btn-reduced-motion" aria-pressed="false">Full</button>
+            </div>
           </div>
-          <div class="settings-row" data-home-add hidden>
-            <span class="settings-label">Home Screen</span>
-            <button type="button" class="util-btn" data-home-add-btn>Add</button>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Journal</span>
-            <button type="button" class="util-btn" id="btn-journal" aria-haspopup="dialog" aria-label="Open your journal">Open</button>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Card Sounds</span>
-            <button type="button" class="util-btn" id="btn-sound" aria-pressed="true">On</button>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Phone Shake</span>
-            <button type="button" class="util-btn" id="btn-motion" aria-pressed="false">Off</button>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Motion</span>
-            <button type="button" class="util-btn" id="btn-reduced-motion" aria-pressed="false">Full</button>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">First-pull guide</span>
-            <button type="button" class="util-btn" id="btn-replay-guide">Replay guide</button>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Table crow</span>
-            <span style="font-size:12px;opacity:.75;text-align:right">Model by <a href="https://vinish.dev/free-3d-models/birds" target="_blank" rel="noopener" style="color:inherit">vinish.dev</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, adapted</span>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Something off?</span>
-            <a class="util-btn" href="mailto:mysticmadnesstarot@gmail.com?subject=Mystic%20Dice%20feedback" style="text-decoration:none">Email us</a>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Gestures &amp; Shortcuts</span>
-            <button
-              type="button"
-              class="util-btn"
-              id="btn-help"
-              aria-expanded="false"
-              aria-controls="gesture-help"
-            >
-              View Guide
-            </button>
+
+          <h3>Help</h3>
+          <div class="settings-card">
+            <button type="button" class="settings-link" id="btn-replay-guide">Replay the first-pull guide</button>
+            <button type="button" class="settings-link" id="btn-help" aria-expanded="false" aria-controls="gesture-help">Gestures and shortcuts</button>
+            <a class="settings-link" href="mailto:mysticmadnesstarot@gmail.com?subject=Divinary%20feedback">Something off? Email us</a>
           </div>
         </div>
+        <p class="beta-note">Divinary is in beta. What’s free today may change.</p>
+        <p class="settings-fine">Table crow model by <a href="https://vinish.dev/free-3d-models/birds" target="_blank" rel="noopener">vinish.dev</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted</p>
       </section>
 
       <div class="intensity-track" aria-hidden="true">
@@ -724,7 +718,7 @@
     </button>
     <div id="ownerNotice" role="status" aria-live="polite" hidden></div>
 
-    <script type="module" src="/cards/app.js?v=9573a"></script>
+    <script type="module" src="/cards/app.js?v=9574a"></script>
     <script type="module">
       import { initObservatory } from "/sky/observatory.js?v=flip2";
       import { initVolvelle } from "/sky/volvelle.js?v=flip1";

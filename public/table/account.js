@@ -17,6 +17,8 @@ export function initAccount(items) {
   const show = () => {
     $('label').textContent = email || 'Account';
     $('toggle').textContent = email ? 'Manage' : 'Sign in';
+    $('sub').textContent = email ? 'Signed in' : 'Keep your Recent tools on any device';
+    row.classList.toggle('is-in', Boolean(email));
     emailForm.hidden = !codes || Boolean(email) || Boolean(pending);
     $('google').hidden = !googleId || Boolean(email) || Boolean(pending);
     codeForm.hidden = Boolean(email) || !pending;
@@ -79,6 +81,10 @@ export function initAccount(items) {
   codeForm.addEventListener('submit', (e) => {
     e.preventDefault();
     run(async () => { sync(await api({ action: 'verify', email: pending, code: codeForm.elements.code.value })); say('You’re signed in.'); });
+  });
+  // The sixth digit signs in; no second tap
+  codeForm.elements.code.addEventListener('input', () => {
+    if (codeForm.elements.code.value.replace(/\D/g, '').length === 6) codeForm.requestSubmit();
   });
   $('back').addEventListener('click', () => { pending = ''; say(); show(); });
   $('signout').addEventListener('click', () => run(async () => { await api({ action: 'signout' }); email = null; await refresh(); say('Signed out.'); }));
