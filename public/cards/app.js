@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=63';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=91';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=122';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=124';
 import { DeckGestureController } from './input/gesture-controller.js?v=96';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=451';
+import { TableDrawerController } from '../table/drawer.js?v=453';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=343';
+import { TABLE_TOOLS } from '../table/tools.js?v=345';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=122';
-import { initShareSpread } from './share-spread.js?v=112';
+import { TableMats } from './render/table-mats.js?v=124';
+import { initShareSpread } from './share-spread.js?v=114';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=74';
-import { initWick } from '../table/wick.js?v=74';
+import { createCrowProp } from './render/crow-prop.js?v=76';
+import { initWick } from '../table/wick.js?v=76';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=343';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=345';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -167,6 +167,7 @@ async function initTarotCards() {
   let desktopInput = desktopHoverMedia.matches;
   let tableDrawer = null;
   let guideStep = 'start';
+  var guideSaying = null; // var: the crow may ask before this line runs
   let guideStrokes = 0;
   let guideJumperId = null;
   let guideDeckMoveStart = null;
@@ -1032,6 +1033,7 @@ async function initTarotCards() {
     }
 
     if (guideStep === 'start') {
+      guideSaying = { id: 'start', text: 'Hello. Tap the table and I’ll walk you through it.' };
       startOverlay.hidden = false;
       gestureCoach.hidden = true;
       return;
@@ -1113,6 +1115,7 @@ async function initTarotCards() {
       anchor = card ? 'tableCard' : 'deck';
     }
 
+    guideSaying = line1 ? { id: line1 + line2, text: line2 ? `${line1} ${line2}` : line1 } : null;
     onboardLine1.textContent = line1;
     onboardLine2.textContent = line2;
     onboardLine2.hidden = !line2;
@@ -4290,7 +4293,7 @@ async function initTarotCards() {
         return {
           crow,
           show() {
-            crow.visible = guideStep === 'done';
+            crow.visible = guideStep !== 'tour';
             // His lantern stands out in the far upper right corner of the table, as far as the view will wander
             const edge = sim.tableSurface;
             crow.lantern = { x: edge.maxX - 1.6, y: edge.maxY - 1.2 };
@@ -4307,6 +4310,12 @@ async function initTarotCards() {
         };
       }),
       state: () => {
+        // During the opening he does the talking, one step at a time.
+        if (guideStep !== 'done' && guideStep !== 'tour') {
+          const busy = !deckOnTable || tableDrawer?.isOpen || openTray || meaningState === 'expanded' || !readingBackdrop.hidden ||
+            !settingsPopover.hidden || !helpPopover.hidden || document.querySelector('.sheet-backdrop:not([hidden]), #hsSheet:not([hidden])');
+          return busy || !guideSaying ? null : { guide: guideSaying };
+        }
         if (guideStep !== 'done' || !deckOnTable || tableDrawer?.isOpen || sim.isInHand || sim.isInspectingCard ||
           meaningState !== 'hidden' || !readingBackdrop.hidden || openTray || !settingsPopover.hidden || !helpPopover.hidden ||
           document.querySelector('.sheet-backdrop:not([hidden]), #hsSheet:not([hidden])')) return null;

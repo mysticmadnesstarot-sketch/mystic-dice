@@ -1,7 +1,7 @@
 // Wick, the table's crow: one short line when it helps, otherwise quiet. Plain rules, no AI, nothing sent anywhere.
 // The reading is the reader's own: Wick never says what a card means.
 
-import { initParchment } from './parchment.js?v=55';
+import { initParchment } from './parchment.js?v=57';
 
 const KEY = 'mm_wick_v1';
 const GAP_MS = 25000, LESSON_GAP_MS = 2000, SHOWN_MS = 9000;
@@ -39,7 +39,7 @@ const ASLEEP = `<svg viewBox="0 0 104 92" aria-hidden="true">${TAIL}
 
 // In order of usefulness. `when` reads the table as it is; each line is said once.
 export const TIPS = [
-  { id: 'hello', idle: 1200, when: () => true, text: 'Before we start: have you read cards before?',
+  { id: 'hello', idle: 1200, when: () => true, text: 'Have you read cards before?',
     ask: [['new', 'First time'], ['some', 'A little'], ['reader', 'I read']] },
   // First reading, one step at a time. How to read, never what the cards mean.
   { id: 'n-draw', point: 'draw', for: ['new'], stay: true, idle: 5000, prop: 'card', when: (s) => s.onTable === 0 && s.gathers === 0, text: 'Let’s do one together. Think of a question, shuffle, then tap Draw.' },
@@ -75,6 +75,8 @@ const CSS = `
 #wick button{pointer-events:auto;border:0;cursor:pointer;color:#fff;font-family:Figtree,system-ui,sans-serif}
 #wick .wick-bird{width:66px;height:60px;padding:0;background:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7))}
 #wick .wick-bird svg{width:100%;height:100%}
+#wick.is-guiding .wick-hush{display:none}
+.crow-guides .onboarding-pill{visibility:hidden}
 /* The drawn bird never shows: it is only there to be placed over the real crow as his tap target. */
 #wick:not(.is-3d) .wick-bird{display:none}
 #wick .wick-say{display:flex;align-items:flex-start;gap:4px;max-width:min(250px,calc(100vw - 100px));margin-bottom:30px;padding:10px 6px 10px 14px;border-radius:16px 16px 16px 4px;background:rgba(12,13,19,.9);box-shadow:inset 1px 1px 1px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5);pointer-events:auto}
@@ -101,7 +103,9 @@ const CSS = `
 #wick .wick-ask button:hover,#wick .wick-ask button:focus-visible{background:rgba(31,45,92,.1)}
 #wick.is-3d{inset:0;display:block}
 #wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}
-#wick.is-3d .wick-say{position:absolute;bottom:auto;margin:0;border-radius:16px}`;
+#wick.is-3d .wick-say{position:absolute;bottom:auto;margin:0;border-radius:16px}
+/* While he is teaching, his words sit low, clear of the deck and the card. */
+#wick.is-3d.is-guiding .wick-say{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 20px)!important;right:16px!important;left:16px;margin:0 auto;max-width:340px}`;
 
 /** state(): what is on the table now, or null while Wick should stay out of sight. */
 export function initWick({ host, state, crow, spot }) {
@@ -241,9 +245,28 @@ export function initWick({ host, state, crow, spot }) {
   }
 
   rest();
+  let guiding = null; // the opening step he is explaining
   setInterval(() => {
     if (body) { body.show(); follow(); }
     const s = state();
+    if (s?.guide) {
+      root.hidden = false;
+      root.classList.add('is-guiding');
+      host.classList.add('crow-guides');
+      mem.nap = false; // a replayed guide wakes him
+      if (guiding !== s.guide.id || say.hidden || leaving) { guiding = s.guide.id; step = null; pointing = null; speak(s.guide.text, 'card'); }
+      hideAt = Infinity;
+      if (body) { body.crow.perched = true; said = performance.now(); }
+      return;
+    }
+    if (guiding) {
+      guiding = null;
+      root.classList.remove('is-guiding');
+      host.classList.remove('crow-guides');
+      rest();
+      spoke = performance.now() - GAP_MS;
+      touched = performance.now();
+    }
     if (!s) { // something else has the reader's attention
       root.hidden = true;
       // Opening a card to read it is what those two lines asked for
@@ -265,5 +288,5 @@ export function initWick({ host, state, crow, spot }) {
     const lesson = tip.id.startsWith('n-'); // a lesson follows the reader's hands closely
     if (lesson ? (now - spoke < LESSON_GAP_MS + 3000 && hideAt) : (hideAt || now - spoke < GAP_MS)) return;
     tell(tip);
-  }, 700);
+  }, 250);
 }
