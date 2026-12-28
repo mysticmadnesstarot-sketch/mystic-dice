@@ -131,7 +131,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     return box;
   }
 
-  async function openJournal(opener) {
+  async function openJournal(opener, entryId = '') {
     if (sheet) return;
     await keepNote?.flush();
     if (sheet) return;
@@ -249,6 +249,7 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
       sheet = null;
       document.removeEventListener('keydown', keys, true);
       going.remove();
+      document.body.classList.remove('journal-open');
       await dropNote(pageNote);
       opener?.focus?.({ preventScroll: true });
       if (!layer.hidden) { noteFor = '?'; sync(); } // the entry may have changed or gone, so its note is laid out again
@@ -257,12 +258,28 @@ export function initJournal({ after, layer, question, collect, hasDeck, findImag
     sheet.addEventListener('click', (e) => { if (e.target === sheet) shut(); });
     document.addEventListener('keydown', keys, true);
     layer.after(sheet);
+    document.body.classList.add('journal-open');
     title.focus({ preventScroll: true });
-    load();
+    await load();
+    const e = entryId && all.find((x) => x.id === entryId);
+    if (e && sheet) { showEntry(e); page.querySelector('textarea')?.focus({ preventScroll: true }); }
+  }
+
+  /** Keeps the cards on the table and opens their page, ready for the reader's own words. */
+  async function write() {
+    const d = draft();
+    if (!d.cards.length) return;
+    let id = d.id;
+    try {
+      const kept = findKept(await journal.all(), d);
+      if (kept) id = kept.entry.id; else await journal.add(d);
+    } catch { id = ''; /* the journal page says why it can't be opened */ }
+    await openJournal(null, id);
   }
 
   return {
     sync: () => sync(),
+    write,
     /** Remembers a finished reading and the cards it was written for. */
     readingDone(entries, parts) { reading = { key: tableKey(entries), kept: readingFrom(parts) }; sync(); },
   };

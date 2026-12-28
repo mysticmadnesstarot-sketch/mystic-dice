@@ -1,10 +1,11 @@
-// Wick, the table's crow: one short line when it helps, otherwise quiet. Plain rules, no AI, nothing sent anywhere.
-// The reading is the reader's own: Wick never says what a card means.
+// Wick, the table's crow. Two jobs: he sits down with the reader for a reading (sitting.js), and
+// otherwise he stays quiet but for one short line when it helps. Plain rules, no AI, nothing sent anywhere.
 
-import { initParchment } from './parchment.js?v=65';
+import { initParchment } from './parchment.js?v=66';
+import { sitDown, whereAt } from './sitting.js?v=1';
 
 const KEY = 'mm_wick_v1';
-const GAP_MS = 25000, LESSON_GAP_MS = 2000, SHOWN_MS = 9000;
+const GAP_MS = 25000, SHOWN_MS = 9000;
 
 const star = (x, y, r) => `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`;
 const PROPS = {
@@ -37,24 +38,11 @@ const ASLEEP = `<svg viewBox="0 0 104 92" aria-hidden="true">${TAIL}
   <text x="78" y="34" fill="#8fd3c6" font="700 15px Figtree,sans-serif" style="font:700 15px Figtree,sans-serif">z</text>
   <text x="89" y="22" fill="#8fd3c6" style="font:700 11px Figtree,sans-serif">z</text></svg>`;
 
-// In order of usefulness. `when` reads the table as it is; each line is said once.
+// In order of usefulness. `when` reads the table as it is; each line is said once, and one of them a visit at most.
 export const TIPS = [
-  { id: 'hello', idle: 1200, when: () => true, text: 'Have you read cards before?',
-    ask: [['new', 'First time'], ['some', 'A little'], ['reader', 'I read']] },
-  // First reading, one step at a time. How to read, never what the cards mean.
-  { id: 'n-draw', point: 'draw', for: ['new'], stay: true, idle: 5000, prop: 'card', when: (s) => s.onTable === 0 && s.gathers === 0, text: 'Let’s do one together. Think of a question, shuffle, then tap Draw.' },
-  { id: 'n-turn', point: 'card', for: ['new'], stay: true, idle: 6000, prop: 'card', when: (s) => s.onTable > 0 && s.faceUp === 0, text: 'Turn your card over: swipe across it, side to side.', desk: 'Turn your card over with the flip icon.' },
-  { id: 'n-look', point: 'card', for: ['new'], idle: 3000, prop: 'card', when: (s) => s.faceUp === 1, text: 'Look at the picture first. What’s happening in it? What does it bring up about your question?' },
-  { id: 'n-meaning', point: 'card', for: ['new'], stay: true, idle: 12000, prop: 'card', when: (s) => s.faceUp >= 1, text: 'Now tap the card and pull the panel up. Keep what fits, leave what doesn’t.' },
-  { id: 'n-gather', point: 'gather', for: ['new'], stay: true, idle: 14000, prop: 'card', when: (s) => s.faceUp === 1 && s.gathers === 0, text: 'That was a reading. Tap Gather when you’re ready for a bigger one.' },
-  { id: 'n-three', point: 'draw', for: ['new'], stay: true, idle: 4000, prop: 'card', when: (s) => s.onTable === 0 && s.gathers >= 1, text: 'Try three. Draw them as: what’s behind you, where you are, what’s ahead.' },
-  { id: 'n-story', point: 'card', for: ['new'], stay: true, idle: 5000, prop: 'card', when: (s) => s.faceUp >= 3, text: 'Read them left to right, like a short story. Where does it change?' },
   { id: 'reversed', point: 'card', idle: 2500, prop: 'card', when: (s) => s.reversed > 0, text: 'That one’s upside down. Reading reversals is your call.' },
-  { id: 'shuffle', point: 'shuffle', for: ['some'], idle: 18000, prop: 'feather', when: (s) => s.onTable === 0 && !s.fanned, text: 'Think of your question. No need to tell me. Hold Shuffle for more ways to mix.' },
-  { id: 'gather', point: 'gather', for: ['some'], idle: 14000, prop: 'card', when: (s) => s.faceUp >= 2, text: 'Done with these? Gather sweeps them back to the deck.' },
-  { id: 'decks', point: 'drawer', idle: 8000, prop: 'card', when: (s) => s.gathers >= 1, text: 'More decks up top. Tap the name and swipe. Use up to three at once.' },
   { id: 'candle', point: 'candle', idle: 9000, prop: 'match', when: (s) => s.candleUnlit && s.gathers >= 1, text: 'The candle’s yours if you like. Tap it, then strike a match.' },
-  { id: 'fan', point: 'shuffle', for: ['new', 'some'], idle: 12000, prop: 'card', when: (s) => s.gathers >= 1 && !s.fanned, text: 'Rather pick than draw? Hold Shuffle and fan them out.' },
+  { id: 'decks', point: 'drawer', idle: 8000, prop: 'card', when: (s) => s.sameDeck >= 5, text: 'You’ve been with this deck a while. There are others in the drawer if you want a change.' },
   { id: 'dice', point: 'drawer', idle: 16000, prop: 'die', when: (s) => s.gathers >= 2, text: 'There are dice in that drawer too. Tap a box and cast.' },
   { id: 'journal', idle: 2500, when: (s) => s.readings >= 1, text: 'Want to remember that one? Keep it in your journal from the reading panel.' },
 ];
@@ -87,9 +75,9 @@ const load = () => {
   return { seen: [], nap: false };
 };
 
-/** The next line worth saying, or null. `asked` is a tap on Wick: no waiting. */
-export function nextTip(s, seen, asked = false, level = 'some') {
-  return TIPS.find((t) => !seen.includes(t.id) && (!t.for || t.for.includes(level)) && (asked || s.idle >= t.idle) && t.when(s)) || null;
+/** The next line worth saying, or null. */
+export function nextTip(s, seen) {
+  return TIPS.find((t) => !seen.includes(t.id) && s.idle >= t.idle && t.when(s)) || null;
 }
 
 const CSS = `
@@ -98,8 +86,6 @@ const CSS = `
 #wick button{pointer-events:auto;border:0;cursor:pointer;color:#fff;font-family:Figtree,system-ui,sans-serif}
 #wick .wick-bird{width:66px;height:60px;padding:0;background:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7))}
 #wick .wick-bird svg{width:100%;height:100%}
-#wick.is-guiding .wick-hush{display:none}
-.crow-guides .onboarding-pill{visibility:hidden}
 /* The drawn bird never shows: it is only there to be placed over the real crow as his tap target. */
 #wick:not(.is-3d) .wick-bird{display:none}
 #wick .wick-say{display:flex;align-items:flex-start;gap:4px;max-width:min(250px,calc(100vw - 100px));margin-bottom:30px;padding:10px 6px 10px 14px;border-radius:16px 16px 16px 4px;background:rgba(12,13,19,.9);box-shadow:inset 1px 1px 1px rgba(255,255,255,.2),0 10px 26px rgba(0,0,0,.5);pointer-events:auto}
@@ -127,11 +113,27 @@ const CSS = `
 #wick.is-3d{inset:0;display:block}
 #wick.is-3d .wick-bird{position:absolute;opacity:0;animation:none}
 #wick.is-3d .wick-say{position:absolute;bottom:auto;margin:0;border-radius:16px}
-/* While he is teaching, his words sit low, clear of the deck and the card. */
-#wick.is-3d.is-guiding .wick-say{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 20px)!important;right:16px!important;left:16px;margin:0 auto;max-width:340px}`;
+/* Sitting with the reader: low and clear of the cards, with the buttons still in reach under him. */
+#wick.is-sitting .wick-say{top:auto!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px)!important;right:16px!important;left:16px!important;margin:0 auto!important;max-width:360px}
+#wick.is-sitting .wick-say p{font-size:16px;line-height:1.42}
+#wick.is-sitting .wick-words{flex:1;min-width:0}
+#wick.is-sitting .wick-ask{flex-direction:row;gap:0 14px;margin:6px 0 -6px}
+#wick.is-sitting .wick-ask:empty{display:none}
+#wick.is-sitting .wick-ask button{min-height:44px;font-size:15px}
+#wick.is-sitting.can-tap .wick-say{cursor:pointer}
+#wick .wick-on{display:none}
+#wick.can-tap .wick-on{display:inline-flex;align-items:center;min-height:36px;margin:2px 0 -8px;padding:0 12px 0 0;background:none;color:#1f2d5c;font-size:14px;font-weight:600}
+#wick .wick-on::after{content:"";width:7px;height:7px;margin-left:7px;border:solid #c96a9a;border-width:2px 2px 0 0;transform:rotate(45deg);animation:wickOn 1.6s ease-in-out infinite}
+#wick .wick-on span:empty+*{margin-left:0}
+@keyframes wickOn{50%{transform:translateX(3px) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){#wick .wick-on::after{animation:none}}`;
 
 /** state(): what is on the table now, or null while Wick should stay out of sight. */
-export function initWick({ host, state, crow, spot, under }) {
+/**
+ * lean(name): bring the thing he is talking about closer, or null to sit back.
+ * begin(kind): clear the cloth for a sitting. ended(kind): it is over. keep(): put the cards in the journal.
+ */
+export function initWick({ host, state, crow, spot, under, lean, begin, ended, keep }) {
   let said = -1e9;
   let body = null; // the 3D crow once he has loaded; the little drawing stands in until then, or if he can't
   if (document.getElementById('wick')) return;
@@ -141,9 +143,10 @@ export function initWick({ host, state, crow, spot, under }) {
   const root = document.createElement('div');
   root.id = 'wick';
   root.hidden = true;
-  root.innerHTML = '<button type="button" class="wick-bird"></button><div class="wick-say" hidden><div class="wick-paper"><div><p role="status"></p><div class="wick-ask"></div></div><button type="button" class="wick-hush" aria-label="Quiet for now">×</button></div></div>';
+  root.innerHTML = '<button type="button" class="wick-bird"></button><div class="wick-say" hidden><div class="wick-paper"><div class="wick-words"><p role="status"></p><div class="wick-ask"></div><button type="button" class="wick-on"><span></span></button></div><button type="button" class="wick-hush" aria-label="Quiet for now">×</button></div></div>';
   host.appendChild(root);
-  const bird = root.querySelector('.wick-bird'), say = root.querySelector('.wick-say'), line = say.querySelector('p'), ask = say.querySelector('.wick-ask');
+  const bird = root.querySelector('.wick-bird'), say = root.querySelector('.wick-say'), line = say.querySelector('p'), ask = say.querySelector('.wick-ask'), on = say.querySelector('.wick-on');
+  const helped = new Set();
   const sheet = initParchment(say);
   let leaving = false;
   const mem = load();
@@ -151,7 +154,7 @@ export function initWick({ host, state, crow, spot, under }) {
   mem.tipped ||= {};
   let reminded = false, reminding = null; // one gesture reminder per visit
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
-  let step = null; // a lesson line stays up until the reader has done it
+    let sit = null, saying = null, owed = null; // the sitting, its line on the paper, and a hint waiting for a clear table
   let touched = performance.now(), spoke = -GAP_MS, hideAt = 0, pose = '', gathers = 0, had = 0;
 
   const draw = (name) => {
@@ -159,7 +162,7 @@ export function initWick({ host, state, crow, spot, under }) {
     pose = name;
     bird.innerHTML = name === 'asleep' ? ASLEEP : AWAKE.replace('</svg>', (PROPS[name] || '') + '</svg>');
     if (name === 'awake') bird.querySelector('.wick-star').style.display = 'none';
-    bird.setAttribute('aria-label', name === 'asleep' ? 'The crow is napping. Tap to wake' : 'Ask the crow for a tip');
+    bird.setAttribute('aria-label', name === 'asleep' ? 'The crow is napping. Tap to wake' : 'Sit with the crow');
   };
   const done = (...ids) => { mem.seen.push(...ids.filter((id) => !mem.seen.includes(id))); save(); };
   // Whatever he's talking about gets a slow pulse of light round it
@@ -196,70 +199,123 @@ export function initWick({ host, state, crow, spot, under }) {
     if (reminding === e.detail) rest(); // they've got it
   });
   const rest = () => {
-    reminding = null;
-    if (body && !guiding) body.crow.point = null;
-    if (!say.hidden && !leaving) { leaving = true; sheet.close(() => { leaving = false; say.hidden = true; }); }
+    reminding = saying = null;
+    if (body) body.crow.point = null;
+    if (!say.hidden && !leaving) { leaving = true; sheet.close(() => { leaving = false; say.hidden = true; root.classList.remove('is-sitting', 'can-tap'); }); }
     pointing = null;
     hideAt = 0;
-    step = null;
     root.classList.remove('is-talking');
     draw(mem.nap ? 'asleep' : 'awake');
   };
   // The words arrive a letter at a time once the paper is open; the unread rest holds its place
-  let typing = 0;
+  let typing = 0, typed = null; // typed(): show the rest of the line now
   const type = (text) => {
     clearInterval(typing);
     const rest_ = document.createElement('span');
     let n = matchMedia('(prefers-reduced-motion:reduce)').matches ? text.length : 0;
-    const show = () => { rest_.textContent = text.slice(n); line.replaceChildren(text.slice(0, n), rest_); if (n >= text.length) clearInterval(typing); };
+    const show = () => { rest_.textContent = text.slice(n); line.replaceChildren(text.slice(0, n), rest_); if (n >= text.length) { clearInterval(typing); typed = null; } };
+    typed = () => { n = text.length; show(); };
     show();
-    typing = setInterval(() => { n += 1; show(); }, 18);
+    const from = performance.now(); // by the clock, so a slow phone types no slower
+    if (typed) typing = setInterval(() => { n = Math.max(n, Math.min(text.length, Math.floor((performance.now() - from) / 18))); show(); }, 18);
   };
-  const speak = (text, prop, choices) => {
-    ask.replaceChildren(...(choices || []).map(([level, label]) => {
+  /** Says a line. In a sitting the paper stays open and only the words change, so it reads as one conversation. */
+  const speak = (text, prop, choices = [], onward = '') => {
+    ask.replaceChildren(...choices.map(([id, label]) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = label;
-      b.addEventListener('click', () => {
-        mem.level = level;
-        save();
-        speak(level === 'new' ? 'Good. We’ll go one step at a time.' : level === 'some' ? 'Nice. I’ll only point things out.' : 'Then the table’s yours. I’ll keep quiet mostly.');
-        spoke = -GAP_MS + 4000;
-        hideAt = performance.now() + 3500;
-      });
+      b.addEventListener('click', (e) => { e.stopPropagation(); choose(id); });
       return b;
     }));
+    const open = !say.hidden && !leaving && saying;
+    if (!open || sit || choices.length) root.classList.toggle('is-sitting', Boolean(sit || choices.length)); // a goodbye stays where he was talking
+    root.classList.toggle('can-tap', Boolean(onward));
+    on.firstChild.textContent = onward && onward !== true ? onward : 'Go on';
     pose = '';
     draw(prop || 'talk');
     type(text);
     leaving = false;
     say.hidden = false;
-    sheet.open();
-    root.classList.remove('is-talking');
-    void root.offsetWidth;
-    root.classList.add('is-talking');
-    said = performance.now();
+    if (!open) {
+      sheet.open();
+      root.classList.remove('is-talking');
+      void root.offsetWidth;
+      root.classList.add('is-talking');
+      body?.crow.hop();
+    }
+    said = spoke = performance.now();
     if (body) { body.crow.perched = !mem.nap; follow(); }
-    body?.crow.hop();
-    spoke = performance.now();
-    hideAt = choices ? Infinity : spoke + SHOWN_MS; // a question waits for its answer
+    hideAt = choices.length || sit ? Infinity : spoke + SHOWN_MS; // a question waits for its answer
   };
   const tell = (tip) => {
-    if (!tip.ask && !tip.stay) { mem.seen.push(tip.id); save(); } // the question counts once it is answered
+    done(tip.id);
+    reminded = true;
     pointing = tip.point || null;
-    speak((matchMedia('(hover: hover) and (pointer: fine)').matches && tip.desk) || tip.text, tip.prop, tip.ask);
-    step = tip.stay ? tip : null;
-    if (step) hideAt = Infinity;
+    speak((matchMedia('(hover: hover) and (pointer: fine)').matches && tip.desk) || tip.text, tip.prop);
   };
-  const next = (s, asked) => (!mem.level ? (asked || s.idle >= TIPS[0].idle ? TIPS[0] : null) : nextTip(s, [...mem.seen, 'hello'], asked, mem.level));
 
-  bird.addEventListener('click', () => {
-    if (mem.nap) { mem.nap = false; save(); speak('I’m up.'); return; }
+  // ---------- Sitting with the reader ----------
+  const sitWith = (kind) => {
+    mem.nap = false;
+    const first = kind === 'book' ? false : !(mem.sat ||= {})[kind];
+    save();
+    if (kind !== 'book') begin?.(kind, first);
     const s = state();
-    const tip = s && next({ ...s, idle: 0, gathers }, true);
-    if (tip) tell(tip); else speak('I’ll be by the candle.');
+    sit = sitDown(kind, first, s?.shuffles);
+    saying ||= say.hidden ? null : { line: null }; // an open paper stays open
+    tick();
+  };
+  const getUp = (words) => {
+    const kind = sit?.kind;
+    sit = null;
+    pointing = null;
+    lean?.(null);
+    if (kind) ended?.(kind);
+    if (words) { speak(words, 'card'); hideAt = performance.now() + 4200; } else rest();
+    root.classList.remove('can-tap');
+  };
+  // What a tap on one of his questions does
+  const choose = (id) => {
+    if (id === 'one' || id === 'three' || id === 'book') sitWith(id);
+    else if (id === 'keep') { getUp(); keep?.(); }
+    else getUp('Good sitting with you. Tap Read on an empty table and I’ll come back.');
+  };
+  const goOn = () => {
+    if (!sit || !saying?.line) return;
+    if (typed) { typed(); return; }
+    if (saying.line.tap || saying.line.auto) { sit.i += 1; tick(); }
+  };
+  const talk = (s, now) => {
+    const at = whereAt(sit, s);
+    if (sit.laid && s.faceUp > 0 && !mem.sat[sit.kind]) { mem.sat[sit.kind] = Date.now(); save(); } // they've done one now
+    if (!at) { getUp(); return; }
+    const { line, text, point } = at;
+    if (saying?.line !== line || saying.text !== text) {
+      speak(text, 'card', line.ask, line.tap);
+      saying = { line, text };
+      pointing = point;
+      lean?.(point && point.startsWith('card:') && s.faceUp > 0 && (line.tap || line.ask) ? point : null);
+    } else if (line.auto && !typed && now - spoke > line.auto) { sit.i += 1; talk(s, now); }
+  };
+
+  const invite = () => {
+    mem.nap = false;
+    save();
+    speak('Want to sit together?', 'card', [['one', 'One card, with the guidebook'], ['three', 'Three cards, your own story'], ['end', 'Not right now']]);
+    saying = { line: null };
+  };
+  bird.addEventListener('click', () => {
+    if (sit) { goOn(); return; }
+    invite();
   });
-  say.querySelector('.wick-hush').addEventListener('click', () => { if (step) done(step.id); mem.nap = true; save(); rest(); });
+  say.addEventListener('click', (e) => { if (!e.target.closest('.wick-hush,.wick-ask')) goOn(); });
+  say.querySelector('.wick-hush').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (sit) { (mem.sat ||= {})[sit.kind] ||= Date.now(); save(); getUp('The table’s yours, then. Tap Read on an empty table if you want me.'); return; }
+    if (saying) { getUp(); return; }
+    mem.nap = true; save(); rest();
+  });
   for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, (e) => { if (!root.contains(e.target)) touched = performance.now(); }, { capture: true, passive: true });
 
   // His words and the tap target follow where he stands on the table
@@ -283,65 +339,59 @@ export function initWick({ host, state, crow, spot, under }) {
   }
 
   rest();
-  let guiding = null; // the opening step he is explaining
-  setInterval(() => {
+  const tick = () => {
     if (body) { body.show(); follow(); }
-    const s = state();
-    if (s?.guide) {
-      root.hidden = false;
-      root.classList.add('is-guiding');
-      host.classList.add('crow-guides');
-      mem.nap = false; // a replayed guide wakes him
-      if (guiding !== s.guide.id || say.hidden || leaving) { guiding = s.guide.id; step = null; pointing = null; speak(s.guide.text, 'card'); }
-      hideAt = Infinity;
-      if (body) { body.crow.perched = true; body.crow.point = s.guide.at; said = performance.now(); }
-      return;
-    }
-    if (guiding) {
-      guiding = null;
-      if (body) body.crow.point = null;
-      root.classList.remove('is-guiding');
-      host.classList.remove('crow-guides');
-      rest();
-      spoke = performance.now() - GAP_MS;
-      touched = performance.now();
-    }
+    const now = performance.now();
+    let s = state();
+    if (s?.inHand && !sit) s = null; // the deck is up: only a sitting carries on
     if (!s) { // something else has the reader's attention
       root.hidden = true;
-      // Opening a card to read it is what those two lines asked for
-      if (step?.id === 'n-meaning' || step?.id === 'n-story') done(step.id, 'n-look');
-      if (hideAt) rest();
-      touched = performance.now();
+      if (hideAt && !sit) rest();
+      touched = now;
       return;
     }
     root.hidden = false;
-    if (had > 0 && s.onTable === 0) gathers += 1;
-    had = s.onTable;
-    const now = performance.now();
-    if (step && !step.when({ ...s, gathers })) { done(step.id); rest(); spoke = now - LESSON_GAP_MS - 3000; }
-    if (hideAt && now > hideAt) rest();
-    if (mem.nap) return;
-    // he aims his beak at what the reminder is about
-    if (reminding && body) {
-      const h = host.getBoundingClientRect();
-      body.crow.point = aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
-    }
-    const tip = next({ ...s, idle: now - touched, gathers }, false);
-    if (!tip) {
-      if (reminded || step || hideAt || now - spoke < GAP_MS || now - touched < QUIET_MS) return;
-      const g = nextGesture(s, mem.used, mem.tipped, Date.now());
-      if (!g) return;
-      reminded = true;
-      mem.tipped[g.id] = Date.now();
+    if (had > 0 && s.onTable === 0) {
+      gathers += 1;
+      if (mem.deck?.id !== s.deck) mem.deck = { id: s.deck, n: 0 };
+      mem.deck.n += 1;
       save();
-      pointing = g.point || null;
-      speak(g.text, 'card');
-      reminding = g.id;
-      return;
     }
-    if (tip === step) return; // still waiting on the reader: don't say it again
-    const lesson = tip.id.startsWith('n-'); // a lesson follows the reader's hands closely
-    if (lesson ? (now - spoke < LESSON_GAP_MS + 3000 && hideAt) : (hideAt || now - spoke < GAP_MS)) return;
-    tell(tip);
-  }, 250);
+    had = s.onTable;
+    s.sameDeck = mem.deck?.id === s.deck ? mem.deck.n : 0;
+    if (sit) talk(s, now);
+    // he aims his beak at what he is talking about
+    if (body && (sit || reminding)) {
+      const h = host.getBoundingClientRect();
+      body.crow.point = pointing && aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
+    }
+    if (sit) return;
+    if (hideAt && now > hideAt) rest();
+    if (owed && !hideAt) { const o = owed; owed = null; pointing = o.point || null; speak(o.text, 'card'); reminding = 'help'; return; }
+    if (mem.nap || reminded || hideAt || now - spoke < GAP_MS) return;
+    const tip = nextTip({ ...s, idle: now - touched, gathers }, mem.seen);
+    if (tip) { tell(tip); return; }
+    if (now - touched < QUIET_MS) return;
+    const g = nextGesture(s, mem.used, mem.tipped, Date.now());
+    if (!g) return;
+    reminded = true;
+    mem.tipped[g.id] = Date.now();
+    save();
+    pointing = g.point || null;
+    speak(g.text, 'card');
+    reminding = g.id;
+  };
+  setInterval(tick, 200);
+
+  return {
+    /** Starts a sitting, or with no kind asks which one they would like. fresh: as if it were their first. */
+    sit(kind, fresh) { if (fresh) mem.sat = {}; if (kind) sitWith(kind); else invite(); },
+    get sitting() { return sit?.kind || null; },
+    /** A hand when something on the table isn't working out. Waits for the table to be clear; once a visit each. */
+    help(id, text, point) {
+      if (mem.nap || sit || helped.has(id)) return;
+      helped.add(id);
+      owed = { text, point };
+    },
+  };
 }

@@ -220,7 +220,7 @@ export class DeckModel {
     }
 
     fisherYatesShuffle(this.deckIds, this.rng);
-    if (allowReversals) {
+    if (allowReversals && !this.upright) { // upright: a first reading keeps every card the right way up
       // Subtle chance for a subset of cards to flip orientation during handling,
       // mimicking real tarot shuffling where reversals naturally occur.
       for (const id of this.deckIds) {

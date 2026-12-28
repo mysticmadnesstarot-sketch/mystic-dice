@@ -26,7 +26,7 @@ export const RWS_MEANINGS = {
   'major-01-magician': {
     element: 'Air',
     archetype: 'The Channel of Will',
-    keywordsUp: ['Manifestation', 'Skill', 'Resourcefulness', 'Focused will'],
+    keywordsUp: ['Skill', 'Resourcefulness', 'Focused will'],
     keywordsRev: ['Scattered energy', 'Illusion', 'Untapped skill', 'Self-doubt'],
     upright:
       'Every tool required for your aim already lies upon your table. Traditional Waite-Smith lore places the Magician between heaven and earth—drawing inspiration downward and shaping it into tangible reality through focused skill.',

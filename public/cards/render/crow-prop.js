@@ -1,6 +1,6 @@
 // The crow on the table: a skinned glTF model drawn with the table's own camera, so cards and candle
 // sit around it properly. Model: "Crow" by vinish.dev, CC BY 4.0, proportions and motion adjusted by us.
-import { createLanternProp } from './lantern-prop.js?v=74';
+import { createLanternProp } from './lantern-prop.js?v=75';
 const URL_GLB = new URL('../../table/crow/crow.glb', import.meta.url);
 const SIZE = 14.5; // table units per metre (the candle's scale: 1 unit is about 69mm)
 
@@ -288,7 +288,7 @@ export function createCrowProp(renderer) {
       return [Math.max(-0.4, Math.min(0.55, down)), Math.max(-0.3, Math.min(0.6, -turnBy)), 0];
     };
     const modelAt = (p, heading, roll, h) => {
-      const s = SIZE * SHAPE.scale;
+      const s = SIZE * SHAPE.scale * crow.size;
       const f = [Math.cos(heading), Math.sin(heading), 0], side = [-f[1], f[0], 0];
       const up = [side[0] * Math.sin(roll), side[1] * Math.sin(roll), Math.cos(roll)];
       const right = [up[1] * f[2] - up[2] * f[1], up[2] * f[0] - up[0] * f[2], up[0] * f[1] - up[1] * f[0]];
@@ -298,11 +298,11 @@ export function createCrowProp(renderer) {
 
     const crow = {
       // at: where his head is, in table units. home() is the spot at the edge of the view he wants to be in
-      at: null, home: null, lantern: null, perched: false, walking: false, heading: Math.PI + 0.2, roll: -0.5, visible: false, asleep: false,
+      at: null, home: null, lantern: null, perched: false, walking: false, size: 1, heading: Math.PI + 0.2, roll: -0.5, visible: false, asleep: false,
       hop() { hopAt = last; },
       /** A box around his head in table units, for taps and for where his words go. */
       points() {
-        const r = SIZE * SHAPE.scale * (away > 0.5 ? 0.16 : 0.07), { x, y, z } = crow.at;
+        const r = SIZE * SHAPE.scale * crow.size * (away > 0.5 ? 0.16 : 0.07), { x, y, z } = crow.at;
         const out = [];
         for (const dx of [-r, r]) for (const dy of [-r, r]) for (const dz of [-r, r]) out.push([x + dx, y + dy, z + dz]);
         return out;
