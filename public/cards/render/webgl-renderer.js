@@ -1884,6 +1884,29 @@ export class WebGLDeckRenderer {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 
+  // The same light, pulsing, under whatever the crow is calling out. It lies on the cloth, so it
+  // takes the item's own shape and turn.
+  _drawHintGlow() {
+    const gl = this.gl, at = this.hintGlow?.();
+    if (!at) return;
+    const w = at.w * 1.9, h = at.h * 1.65, t = this.sim.reducedMotion ? 0 : performance.now() / 1000;
+    gl.useProgram(this.glowProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.shadowVbo);
+    gl.enableVertexAttribArray(this.glowLocs.aPos);
+    gl.vertexAttribPointer(this.glowLocs.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.uniformMatrix4fv(this.glowLocs.uViewProj, false, this.viewProj);
+    gl.uniform3f(this.glowLocs.uCenter, at.x, at.y, 0.004);
+    gl.uniform2f(this.glowLocs.uScale, w, h);
+    gl.uniform1f(this.glowLocs.uRotZ, at.rz || 0);
+    gl.uniform2f(this.glowLocs.uCard, at.w, at.h);
+    gl.uniform2f(this.glowLocs.uQuad, w, h);
+    gl.uniform1f(this.glowLocs.uAmount, this.sim.reducedMotion ? 1 : 0.8 + 0.35 * Math.sin(t * 4.2));
+    gl.uniform1f(this.glowLocs.uTime, t);
+    gl.depthMask(false);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.depthMask(true);
+  }
+
   // Helpers for things that lie flat on the cloth (render/table-mats.js).
   flatMatrix(x, y, w, h, rot) {
     return buildBoxModelMatrix(x, y, 0, 0, 0, rot, w, h, 0.004, this._flatMat || (this._flatMat = new Float32Array(16))) || this._flatMat;
@@ -2115,6 +2138,7 @@ export class WebGLDeckRenderer {
       }
     }
     if (this.deckGlow) this._drawDeckGlow();
+    if (this.hintGlow) this._drawHintGlow();
     gl.depthMask(true);
 
     // 3. Draw all 78 3D cards with true depth buffer & gilded cardstock edges

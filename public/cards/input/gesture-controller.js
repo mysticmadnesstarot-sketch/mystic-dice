@@ -12,6 +12,9 @@ import { CARD_W, CARD_H } from '../engine/physics-sim.js?v=91';
  *   down onto the table, tap table area to set deck back down.
  * - Two-finger double-tap anywhere (or 'B' key): 3D Bridge Shuffle.
  */
+// The crow keeps track of which gestures the reader has been using
+const used = (id) => dispatchEvent(new CustomEvent('mm:gesture', { detail: id }));
+
 export class DeckGestureController {
   constructor({ canvas, model, sim, renderer, actions }) {
     this.canvas = canvas;
@@ -366,6 +369,7 @@ export class DeckGestureController {
           if (this.gesture && this.gesture.kind === 'table-deck-pending' && typeof this.actions.beginDeckMove === 'function') {
             // Unified table: press & hold picks up the whole deck to move it (Matthew's call).
             this.gesture.kind = 'deck-move';
+            used('move');
             this.actions.beginDeckMove(this.gesture.lastX, this.gesture.lastY);
             try { if (navigator.vibrate) navigator.vibrate(14); } catch {}
             this.canvas.style.cursor = 'grabbing';
@@ -752,6 +756,7 @@ export class DeckGestureController {
           this.gesture = null;
           this.primaryId = null;
           this.canvas.style.cursor = 'default';
+          used('fan');
           this.actions.toggleFan(true);
           return;
         }
@@ -776,6 +781,7 @@ export class DeckGestureController {
             startX: g.startX,
             startY: g.startY,
           };
+          used('away');
           this.sim.setDeckDrawerDrag(true, worldPt.x, worldPt.y);
           this.actions.onDeckDrawerDragMove(e.clientX, e.clientY);
           this.canvas.style.cursor = 'grabbing';
@@ -793,6 +799,7 @@ export class DeckGestureController {
 
         if (isRubbingDeck) {
           this._clearPendingDeckTap();
+          used('rub');
           this.actions.enterInHandFromRub();
           const axisLen = Math.hypot(stepDx, -stepDy) || 1;
           const ax = stepDist > 2 ? Math.abs(stepDx) / axisLen : 0;
@@ -1322,6 +1329,7 @@ export class DeckGestureController {
         if (now - this.lastClothTapTs < 340) {
           this.lastClothTapTs = 0;
           const focusPt = this.renderer.screenToTable(e.clientX, e.clientY, 0);
+          used('zoom');
           this.actions.toggleTableZoom(focusPt);
         } else {
           this.lastClothTapTs = now;
@@ -1453,6 +1461,7 @@ export class DeckGestureController {
         Math.abs(dxTotal) > 42 &&
         Math.abs(dxTotal) > Math.abs(dyTotal) * 1.45
       ) {
+        used('fan');
         this.actions.toggleFan(true);
         return;
       }
@@ -1481,6 +1490,7 @@ export class DeckGestureController {
           // Double-tap resting deck -> 3D Bridge Shuffle!
           this._clearPendingDeckTap();
           this.lastDeckTapTs = 0;
+          used('bridge');
           this.actions.bridgeShuffle();
         } else {
           this.lastDeckTapTs = now;
@@ -1488,6 +1498,7 @@ export class DeckGestureController {
           this.pendingDeckTapTimer = setTimeout(() => {
             this.pendingDeckTapTimer = null;
             if (!this.sim.isInHand && !this.model.isFanned && !this.model.isCutOpen) {
+              used('pickup');
               this.actions.setViewMode('in-hand');
             }
           }, 280);
@@ -1526,8 +1537,10 @@ export class DeckGestureController {
           this.model.releaseHeldToTable();
         }
         if (Math.abs(dxTotal) >= Math.abs(dyTotal)) {
+          used('flip');
           this.actions.flipCard(g.cardId, Math.sign(dxTotal) || 1);
         } else {
+          used('spin');
           const b = this.sim.bodies.get(g.cardId);
           const centerScreen = b
             ? this.renderer.projectWorldToScreen(b.x, b.y, b.z)

@@ -1,7 +1,7 @@
 // Wick, the table's crow: one short line when it helps, otherwise quiet. Plain rules, no AI, nothing sent anywhere.
 // The reading is the reader's own: Wick never says what a card means.
 
-import { initParchment } from './parchment.js?v=63';
+import { initParchment } from './parchment.js?v=65';
 
 const KEY = 'mm_wick_v1';
 const GAP_MS = 25000, LESSON_GAP_MS = 2000, SHOWN_MS = 9000;
@@ -59,6 +59,29 @@ export const TIPS = [
   { id: 'journal', idle: 2500, when: (s) => s.readings >= 1, text: 'Want to remember that one? Keep it in your journal from the reading panel.' },
 ];
 
+// Table gestures. One the reader hasn't used for a week gets a reminder: one per visit, when the table is quiet.
+const WEEK = 7 * 24 * 3600 * 1000, QUIET_MS = 15000;
+export const GESTURES = [
+  { id: 'sweep', when: (s) => s.decks > 0, text: 'Hold the bare cloth until the decks lift, then flick up. They all go back to the drawer.' },
+  { id: 'fan', point: 'deck', when: (s) => s.decks > 0 && !s.fanned, text: 'Swipe sideways across the deck to fan it out.' },
+  { id: 'move', point: 'deck', when: (s) => s.decks > 0, text: 'Press and hold the deck to move it.' },
+  { id: 'zoom', when: () => true, text: 'Double-tap the bare cloth to zoom out, and again to come back.' },
+  { id: 'rub', point: 'deck', when: (s) => s.decks > 0 && !s.fanned, text: 'Rub the deck back and forth to shuffle it.' },
+  { id: 'flip', point: 'card', touch: true, when: (s) => s.onTable > s.faceUp, text: 'Swipe side to side across a card to turn it over.' },
+  { id: 'spin', point: 'card', touch: true, when: (s) => s.onTable > 0, text: 'Swipe up or down on a card to turn it the other way up.' },
+  { id: 'gatherOne', point: 'deck', touch: true, when: (s) => s.onTable > 0 || s.decks > 1, text: 'Tap a deck with two fingers to take back just its cards.' },
+  { id: 'bridge', point: 'deck', when: (s) => s.decks > 0, text: 'Double-tap the deck for a bridge shuffle.' },
+  { id: 'hold', point: 'shuffle', when: (s) => s.decks > 0, text: 'Press and hold Draw, Shuffle or Gather for more.' },
+  { id: 'away', point: 'deck', when: (s) => s.decks > 0, text: 'Drag a deck up to the top to put it away.' },
+  { id: 'pickup', point: 'deck', when: (s) => s.decks > 0, text: 'Tap the deck to pick it up.' },
+];
+
+/** The gesture most in need of a reminder, or null. Untouched ones come first, in the order above. */
+export function nextGesture(s, used, tipped, now) {
+  const last = (g) => Math.max(used[g.id] || 0, tipped[g.id] || 0);
+  return GESTURES.filter((g) => (!g.touch || s.touch) && g.when(s) && now - last(g) > WEEK).sort((a, b) => last(a) - last(b))[0] || null;
+}
+
 const load = () => {
   try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Array.isArray(v.seen)) return v; } catch {}
   return { seen: [], nap: false };
@@ -108,7 +131,7 @@ const CSS = `
 #wick.is-3d.is-guiding .wick-say{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 20px)!important;right:16px!important;left:16px;margin:0 auto;max-width:340px}`;
 
 /** state(): what is on the table now, or null while Wick should stay out of sight. */
-export function initWick({ host, state, crow, spot }) {
+export function initWick({ host, state, crow, spot, under }) {
   let said = -1e9;
   let body = null; // the 3D crow once he has loaded; the little drawing stands in until then, or if he can't
   if (document.getElementById('wick')) return;
@@ -124,6 +147,9 @@ export function initWick({ host, state, crow, spot }) {
   const sheet = initParchment(say);
   let leaving = false;
   const mem = load();
+  mem.used ||= {};
+  mem.tipped ||= {};
+  let reminded = false, reminding = null; // one gesture reminder per visit
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
   let step = null; // a lesson line stays up until the reader has done it
   let touched = performance.now(), spoke = -GAP_MS, hideAt = 0, pose = '', gathers = 0, had = 0;
@@ -142,7 +168,7 @@ export function initWick({ host, state, crow, spot }) {
   glow.hidden = true;
   glow.setAttribute('aria-hidden', 'true');
   host.appendChild(glow);
-  let pointing = null;
+  let pointing = null, aimBox = null, lit = null;
   const BUTTONS = { draw: 'btn-draw', shuffle: 'btn-shuffle', gather: 'btn-gather', drawer: 'drawer-handle' };
   const shine = () => {
     let box = null;
@@ -155,11 +181,23 @@ export function initWick({ host, state, crow, spot }) {
         box = { left: r.left - h.left + (size ? (r.width - size) / 2 : 0), top: r.top - h.top, width: size || r.width, height: size || r.height, round: '999px' };
       } else box = spot?.(pointing) || null;
     }
+    aimBox = box;
+    // Things on the cloth are lit from underneath; only the flat round buttons get a ring
+    const onCloth = box && !BUTTONS[pointing] ? pointing : null;
+    if (onCloth !== lit) under?.(lit = onCloth);
+    if (onCloth) box = null;
     glow.hidden = !box;
     if (box) Object.assign(glow.style, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px', borderRadius: box.round || '12px' });
   };
   setInterval(shine, 150);
+  addEventListener('mm:gesture', (e) => {
+    mem.used[e.detail] = Date.now();
+    save();
+    if (reminding === e.detail) rest(); // they've got it
+  });
   const rest = () => {
+    reminding = null;
+    if (body && !guiding) body.crow.point = null;
     if (!say.hidden && !leaving) { leaving = true; sheet.close(() => { leaving = false; say.hidden = true; }); }
     pointing = null;
     hideAt = 0;
@@ -283,8 +321,24 @@ export function initWick({ host, state, crow, spot }) {
     if (step && !step.when({ ...s, gathers })) { done(step.id); rest(); spoke = now - LESSON_GAP_MS - 3000; }
     if (hideAt && now > hideAt) rest();
     if (mem.nap) return;
+    // he aims his beak at what the reminder is about
+    if (reminding && body) {
+      const h = host.getBoundingClientRect();
+      body.crow.point = aimBox ? { x: h.left + aimBox.left + aimBox.width / 2, y: h.top + aimBox.top + aimBox.height / 2 } : null;
+    }
     const tip = next({ ...s, idle: now - touched, gathers }, false);
-    if (!tip) return;
+    if (!tip) {
+      if (reminded || step || hideAt || now - spoke < GAP_MS || now - touched < QUIET_MS) return;
+      const g = nextGesture(s, mem.used, mem.tipped, Date.now());
+      if (!g) return;
+      reminded = true;
+      mem.tipped[g.id] = Date.now();
+      save();
+      pointing = g.point || null;
+      speak(g.text, 'card');
+      reminding = g.id;
+      return;
+    }
     if (tip === step) return; // still waiting on the reader: don't say it again
     const lesson = tip.id.startsWith('n-'); // a lesson follows the reader's hands closely
     if (lesson ? (now - spoke < LESSON_GAP_MS + 3000 && hideAt) : (hideAt || now - spoke < GAP_MS)) return;

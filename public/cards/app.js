@@ -6,27 +6,27 @@ import { renderDeckShop } from './data/shop.js?v=65';
 import { DeckModel, CARD_ZONES } from './engine/deck-model.js?v=63';
 import { DeckPhysicsSim, setCardSize, CARD_W, CARD_H } from './engine/physics-sim.js?v=91';
 import { READING_FRAMES, GENERAL_READING_FRAME, buildCardReadingRequest } from './engine/tarot-reader.js?v=65';
-import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=130';
-import { DeckGestureController } from './input/gesture-controller.js?v=96';
+import { WebGLDeckRenderer } from './render/webgl-renderer.js?v=132';
+import { DeckGestureController } from './input/gesture-controller.js?v=97';
 import { MotionShakeController } from './input/motion-sensor.js?v=59';
 import { CardAudioEngine } from './audio/card-audio.js?v=60';
 import { initAccount } from '../table/account.js?v=48';
 import { initMembership } from '../table/membership.js?v=5';
-import { TableDrawerController } from '../table/drawer.js?v=459';
+import { TableDrawerController } from '../table/drawer.js?v=461';
 import { isFavorite, toggleFavorite } from '../table/favorites.js?v=1';
 import { recordRecent } from '../table/recents.js?v=119';
 import { featuredDeck, pulledToday, markPulled, dayCard, saveDayCard } from '../table/daily.js?v=120';
-import { TABLE_TOOLS } from '../table/tools.js?v=351';
+import { TABLE_TOOLS } from '../table/tools.js?v=353';
 import { addChart, initChartRow } from '../sky/chart-reading.js?v=4';
-import { TableMats } from './render/table-mats.js?v=130';
-import { initShareSpread } from './share-spread.js?v=120';
+import { TableMats } from './render/table-mats.js?v=132';
+import { initShareSpread } from './share-spread.js?v=122';
 import { initJournal } from '../journal/journal.js?v=1';
-import { createCrowProp } from './render/crow-prop.js?v=82';
-import { initWick } from '../table/wick.js?v=82';
+import { createCrowProp } from './render/crow-prop.js?v=84';
+import { initWick } from '../table/wick.js?v=84';
 import { initMakeRoom } from '../table/make-room.js?v=4';
 import { initMoonRitual } from '../ritual/moon.js?v=2';
 import { initHomeScreenAsk } from '../table/home-screen.js?v=94';
-import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=351';
+import { getToolById, getToolWorldSize, findOpenTableSpot, getDefaultTableTools } from '../table/tools.js?v=353';
 
 function escapeHtml(str) {
   return String(str == null ? '' : str)
@@ -2408,7 +2408,7 @@ async function initTarotCards() {
   // Arriving: hold the table back until the mat is ready and the page has settled, then bring it all up in one soft fade.
   if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
     canvas.style.opacity = '0';
-    document.body.classList.add('table-intro');
+    document.body.classList.add('table-intro', 'table-arriving');
     const start = performance.now();
     let last = start, calm = 0;
     const wait = (now) => {
@@ -2421,7 +2421,7 @@ async function initTarotCards() {
       canvas.style.transition = 'opacity 0.9s ease';
       canvas.style.opacity = '';
       document.body.classList.remove('table-intro');
-      setTimeout(() => { canvas.style.transition = ''; }, 1100);
+      setTimeout(() => { canvas.style.transition = ''; document.body.classList.remove('table-arriving'); }, 1100);
     };
     requestAnimationFrame(wait);
   }
@@ -3061,6 +3061,7 @@ async function initTarotCards() {
           holdTimer = null;
           if (activePointerId === e.pointerId) {
             openedByHold = true;
+            dispatchEvent(new CustomEvent('mm:gesture', { detail: 'hold' }));
             setOpenTray(trayName);
           }
         }, holdMs);
@@ -3148,7 +3149,7 @@ async function initTarotCards() {
       if (!two || two.moved || e.type !== 'pointerup' || e.timeStamp - two.at > 350) return;
       const [a, b] = two.points;
       const id = deckAt((a.x + b.x) / 2, (a.y + b.y) / 2) || deckAt(a.x, a.y) || deckAt(b.x, b.y);
-      if (id) setTimeout(() => gatherOne(id), 0);
+      if (id) { dispatchEvent(new CustomEvent('mm:gesture', { detail: 'gatherOne' })); setTimeout(() => gatherOne(id), 0); }
     };
     window.addEventListener('pointerup', lift, true);
     window.addEventListener('pointercancel', lift, true);
@@ -3173,6 +3174,7 @@ async function initTarotCards() {
         syncResting();
       };
       audio.playFanSweep(false);
+      dispatchEvent(new CustomEvent('mm:gesture', { detail: 'sweep' }));
       if (reducedMotion) sweep.away = 99;
     };
     canvas.addEventListener('pointerdown', (e) => {
@@ -4322,6 +4324,21 @@ async function initTarotCards() {
     tableCandle?.then((c) => { wickCandle = c; });
     initWick({
       host: stageEl,
+      // lights the cloth under the thing he is talking about
+      under(name) {
+        renderer.hintGlow = !name ? null : () => {
+          if (name === 'card') {
+            const b = sim.bodies.get(model.tableIds[model.tableIds.length - 1]);
+            return b ? { x: b.x, y: b.y, rz: b.rz, w: CARD_W, h: CARD_H } : null;
+          }
+          if (name === 'deck') {
+            const b = deckOnTable && sim.bodies.get(model.deckIds[0]);
+            return b ? { x: b.x, y: b.y, rz: b.rz, w: CARD_W, h: CARD_H } : null;
+          }
+          const c = name === 'candle' && wickCandle?.state;
+          return c ? { x: c.x, y: c.y, rz: 0, w: 1.3, h: 1.3 } : null;
+        };
+      },
       // where the card or candle is on screen, for his pointing
       spot(name) {
         const host = stageEl.getBoundingClientRect();
@@ -4330,6 +4347,10 @@ async function initTarotCards() {
           const xs = at.map((p) => p.x - host.left), ys = at.map((p) => p.y - host.top);
           return { left: Math.min(...xs), top: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
         };
+        if (name === 'deck') {
+          const s = sim.getDeckHome?.();
+          return s ? around([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [s.x + i * CARD_W / 2, s.y + j * CARD_H / 2, 0.8])) : null;
+        }
         if (name === 'card') {
           const b = sim.bodies.get(model.tableIds[model.tableIds.length - 1]);
           return b ? around([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [b.tableX + i * CARD_W / 2, b.tableY + j * CARD_H / 2, 0.1])) : null;
@@ -4388,6 +4409,7 @@ async function initTarotCards() {
         const up = cards.filter((c) => c.faceUp);
         return {
           onTable: cards.length, faceUp: up.length, reversed: up.filter((c) => c.reversed).length,
+          decks: allDecks().length, touch: !desktopInput,
           fanned: model.isFanned, candleUnlit: Boolean(wickCandle?.state && !wickCandle.state.lit),
           readings: readingLensEl.classList.contains('is-complete') ? 1 : 0,
         };
