@@ -1,7 +1,7 @@
 // Wick, the table's crow: one short line when it helps, otherwise quiet. Plain rules, no AI, nothing sent anywhere.
 // The reading is the reader's own: Wick never says what a card means.
 
-import { initParchment } from './parchment.js?v=33';
+import { initParchment } from './parchment.js?v=34';
 
 const KEY = 'mm_wick_v1';
 const GAP_MS = 25000, LESSON_GAP_MS = 2000, SHOWN_MS = 9000;

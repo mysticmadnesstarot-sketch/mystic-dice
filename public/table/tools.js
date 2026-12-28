@@ -1,4 +1,4 @@
-import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=250';
+import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=251';
 
 /**
  * Unified tool catalog for the Mystic Madness reading table.
@@ -466,7 +466,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Etteilla',
     subtitle: 'Fortune tarot · 19th century',
     dimensionsMm: { width: 62, height: 109, depth: 17 },
-    thumbUrl: '/cards/decks/etteilla/back-v3.webp',
+    thumbUrl: '/cards/decks/etteilla/back-v4.webp',
     edgeColor: '#2f5d50',
     shopId: null,
   },
@@ -478,7 +478,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Minchiate',
     subtitle: 'Florentine tarot · 97 cards',
     dimensionsMm: { width: 58, height: 96, depth: 17 },
-    thumbUrl: '/cards/decks/minchiate/back-v3.webp',
+    thumbUrl: '/cards/decks/minchiate/back-v4.webp',
     edgeColor: '#8e2f22',
     shopId: null,
   },
@@ -574,7 +574,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Little Etteilla',
     subtitle: 'Fortune cards · 32-card',
     dimensionsMm: { width: 56, height: 85, depth: 17 },
-    thumbUrl: '/cards/decks/petit-etteilla/back-v3.webp',
+    thumbUrl: '/cards/decks/petit-etteilla/back-v4.webp',
     edgeColor: '#2c3f7c',
     shopId: null,
   },
@@ -658,7 +658,7 @@ export const TABLE_TOOLS = [
     shortLabel: 'Day Signs',
     subtitle: 'Mexico, pre-1521',
     dimensionsMm: { width: 80, height: 80, depth: 17 },
-    thumbUrl: '/cards/decks/aztec-daysigns/back-v2.webp',
+    thumbUrl: '/cards/decks/aztec-daysigns/back-v3.webp',
     edgeColor: '#8c2b22',
     shopId: null,
   },
