@@ -792,7 +792,7 @@ export const DECK_CATALOG = [
     fullName: "Aldrovandi's book of monsters and omens",
     manifestUrl: `${DECKS_ROOT}aldrovandi-monsters/manifest.json`,
     baseUrl: `${DECKS_ROOT}aldrovandi-monsters/`,
-    thumbUrl: `${DECKS_ROOT}aldrovandi-monsters/back-v2.webp`,
+    thumbUrl: `${DECKS_ROOT}aldrovandi-monsters/back-v3.webp`,
     aspect: 600 / 800,
     edgeColor: '#5b2b22',
   },

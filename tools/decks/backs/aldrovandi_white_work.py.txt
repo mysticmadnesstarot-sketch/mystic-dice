@@ -1,0 +1,47 @@
+import json,math,re,glob,pathlib
+from PIL import Image,ImageDraw,ImageFilter
+exec(open('/tmp/q/bk/make.py').read().split('# Fishes')[0])
+S=2
+def solid(k): return k.crop(k.getchannel('A').point(lambda v:255 if v>90 else 0).getbbox())
+def bold(k,px=3):
+    a=k.getchannel('A').filter(ImageFilter.MaxFilter(px)); a=a.point(lambda v:min(255,int(v*1.35))); k.putalpha(a); return k
+W_=(250,244,228,255)
+cv=new((88,34,28,255))
+big=fit(solid(ink(frac(load('aldrovandi-monsters','am-08'),.02,.03,.98,.97),W_,.08,.55)),w=470*S,h=272*S)
+big=big.resize((big.width//S,big.height//S),Image.LANCZOS)
+# fine white work: rays, dotted rings, corner sprigs, drawn large and scaled down
+o=Image.new('RGBA',(600*S,800*S),(0,0,0,0)); d=ImageDraw.Draw(o); cx,cy=300*S,400*S
+P=lambda r,a:(cx+r*S*math.sin(a),cy-r*S*math.cos(a))
+for k in range(48):
+    a=k*math.pi/24; d.line((P(98,a),P(126 if k%2==0 else 112,a)),fill=W_,width=2*S)
+for r,n,z in ((134,72,2.4),(95,56,1.8)):
+    for k in range(n):
+        x,y=P(r,k*2*math.pi/n); d.ellipse((x-z*S,y-z*S,x+z*S,y+z*S),fill=W_)
+for fx,fy in ((1,1),(-1,1),(1,-1),(-1,-1)):
+    X=lambda x:(x if fx>0 else 600-x)*S; Y=lambda y:(y if fy>0 else 800-y)*S
+    for r in (44,56): 
+        pts=[(X(36+r*math.cos(t)),Y(36+r*math.sin(t))) for t in [i*math.pi/40 for i in range(21)]]; d.line(pts,fill=W_,width=2*S)
+    for k in range(5):
+        t=(k+.5)*math.pi/10; d.ellipse((X(36+70*math.cos(t))-3*S,Y(36+70*math.sin(t))-3*S,X(36+70*math.cos(t))+3*S,Y(36+70*math.sin(t))+3*S),fill=W_)
+    d.line((X(40),Y(112),X(40),Y(330)),fill=W_,width=S); d.line((X(112),Y(40),X(196),Y(40)),fill=W_,width=S)
+cv.alpha_composite(o.resize((600,800),Image.LANCZOS))
+l=layer(); put(l,big,300,153); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+sun=fit(solid(ink(frac(load('aldrovandi-monsters','am-61'),.02,.14,.98,.86),W_,.06,.55)),w=168*S)
+sun=sun.resize((sun.width//S,sun.height//S),Image.LANCZOS)
+ImageDraw.Draw(cv).ellipse((212,312,388,488),fill=(62,22,18,255),outline=GOLD,width=4)
+put(cv,sun,300,400)
+d=ImageDraw.Draw(cv); d.rounded_rectangle((14,14,585,785),24,outline=GOLD,width=7); d.rounded_rectangle((28,28,571,771),16,outline=W_,width=2)
+dk=pathlib.Path('public/cards/decks/aldrovandi-monsters'); mf=dk/'manifest.json'; t=mf.read_text(); old=json.loads(t)['back']['image']
+n=int(re.search(r'v(\d+)',old).group(1))+1; nn=f'back-v{n}.webp'
+ow,oh=Image.open(dk/old).size
+s=min(ow/600,oh/800); out=Image.new('RGB',(ow,oh),(88,34,28)); a=cv.convert('RGB').resize((round(600*s),round(800*s)),Image.LANCZOS); out.paste(a,((ow-a.width)//2,(oh-a.height)//2))
+out.save(dk/nn,'WEBP',quality=88,method=6); out.save('/tmp/q/bk/monsters_white.png')
+mf.write_text(t.replace(f'"{old}"',f'"{nn}"'))
+for f in ['public/cards/data/deck-registry.js','public/table/tools.js','public/table/drawer-preview-data.js']:
+    p=pathlib.Path(f); p.write_text(p.read_text().replace(f'aldrovandi-monsters/{old}',f'aldrovandi-monsters/{nn}'))
+for name in ['deck-registry.js','tools.js','drawer-preview-data.js','drawer-preview-assets.js','drawer-preview.js']:
+    for f in glob.glob('public/**/*.js',recursive=True)+glob.glob('public/**/*.html',recursive=True):
+        p=pathlib.Path(f); t=p.read_text(errors='ignore')
+        u=re.sub(r'((?<![\w-])'+re.escape(name)+r'\?v=)(\d+)',lambda m:m.group(1)+str(int(m.group(2))+1),t)
+        if u!=t: p.write_text(u)
+print(old,'->',nn)
