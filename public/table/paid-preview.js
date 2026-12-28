@@ -1,6 +1,7 @@
 // Weekly free draws. Runs only on dev and local copies, and only where payments are set up; live has neither.
 // ?locks=empty shows every limited deck used up, ?locks=0 turns limits off.
 import { accessFor, weekOf, WEEKLY_FREE_DRAWS } from './access.js';
+import { showDeckIntro } from './deck-intro.js?v=1';
 
 // Always free: scans whose commercial terms aren't settled (BnF, British Museum) and the starter decks.
 const FREE = new Set(['egyptian-pantheon', 'etteilla-i-1789', 'etteilla', 'french-bonne-aventure', 'grand-lenormand', 'jeu-de-la-main', 'ladies-oracle', 'lenormand-daveluy', 'lenormand-dondorf', 'lenormand-reutlingen', 'livre-du-destin', 'marseille-dodal', 'minchiate-baragioli', 'minchiate', 'oracle-des-dames', 'pairraud', 'petit-etteilla', 'petit-oracle', 'petit-sorcier', 'sibylle-salons', 'wirth-1889', 'game-of-hope-1799', 'kuniyoshi-heroes', 'jtow-pocket', 'rws-1909', 'tarot']);
@@ -46,42 +47,25 @@ export function markTile(tile, item, featured) {
 }
 
 // Says why a deck is locked and when it returns. open, when given, still lets them see the deck.
-function lockSheet(name, open) {
-  if (document.querySelector('.lock-sheet')) return;
-  const sheet = document.createElement('dialog');
-  sheet.className = 'lock-sheet';
-  const add = (tag, text, className = '') => {
-    const el = document.createElement(tag);
-    el.textContent = text;
-    el.className = className;
-    sheet.appendChild(el);
-    return el;
-  };
-  const button = (text, act, className = '') => {
-    const el = add('button', text, className);
-    el.type = 'button';
-    el.addEventListener('click', () => { sheet.close(); act(); });
-  };
-  add('h2', name);
+function lockSheet(id, name, open) {
+  const actions = [];
+  let note;
   if (pay.signedIn) {
-    add('p', 'You’ve used this week’s ' + WEEKLY_FREE_DRAWS + ' free draws with this deck. They come back Monday, and your spread stays on the table.');
-    button('Membership · every deck · $4.99 a month', () => window.dispatchEvent(new Event('mm:buy')), 'is-main');
+    note = 'You’ve used this week’s ' + WEEKLY_FREE_DRAWS + ' free draws with this deck. They come back Monday, and your spread stays on the table.';
+    actions.push({ label: 'Membership · every deck · $4.99 a month', run: () => window.dispatchEvent(new Event('mm:buy')), main: true });
   } else {
-    add('p', 'Create a free account to draw from this deck: ' + WEEKLY_FREE_DRAWS + ' cards a week.');
-    button('Create a free account', () => window.dispatchEvent(new Event('mm:signin')), 'is-main');
+    note = 'Create a free account to draw from this deck: ' + WEEKLY_FREE_DRAWS + ' cards a week.';
+    actions.push({ label: 'Create a free account', run: () => window.dispatchEvent(new Event('mm:signin')), main: true });
   }
-  if (open) button('Look at the deck', open);
-  button('Close', () => {}, 'is-close');
-  sheet.addEventListener('close', () => sheet.remove());
-  document.body.appendChild(sheet);
-  sheet.showModal();
+  if (open) actions.push({ label: 'Look at the deck', run: open });
+  showDeckIntro({ id, name, note, actions });
 }
 
 // Returns true when it showed the locked sheet in place of opening the deck.
 export function offerDeck(item, featured, open) {
   today = featured?.id || featured || today;
   if (item.kind !== 'deck' || item.pile || !['used-up', 'sign-in'].includes(access(item.id)?.state)) return false;
-  lockSheet(item.label, open);
+  lockSheet(item.id, item.label, open);
   return true;
 }
 
@@ -91,7 +75,7 @@ if (mode) {
     closed(manifest, quiet) {
       const a = access(manifest.id);
       if (!['used-up', 'sign-in'].includes(a?.state)) return false;
-      if (!quiet) lockSheet(manifest.name || 'This deck');
+      if (!quiet) lockSheet(manifest.id, manifest.name || 'This deck');
       return true;
     },
     spent(manifest) {

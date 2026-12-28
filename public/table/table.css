@@ -1638,15 +1638,17 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .drawer-lock.is-featured { opacity: 1; font-weight: 700; }
 .drawer-item:has(.drawer-lock) .drawer-item-title { height: auto; }
 .drawer-item.cubby.is-out .drawer-lock { opacity: 0.35; }
-.lock-sheet { width: min(340px, 90vw); padding: 20px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 16px; background: #18141f; color: #f4ecdd; font: 14px/1.45 Figtree, system-ui, sans-serif; }
-.lock-sheet::backdrop { background: rgba(0, 0, 0, 0.6); }
-.lock-sheet h2 { margin: 0 0 6px; font-size: 18px; }
-.lock-sheet p { margin: 0 0 12px; }
-.lock-sheet button { display: block; width: 100%; margin-top: 8px; padding: 11px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.lock-sheet button.is-main { background: #f4ecdd; color: #18141f; font-weight: 600; }
-.lock-sheet button:disabled { opacity: 0.5; cursor: default; }
-.lock-sheet button.is-close { border: 0; opacity: 0.7; }
-.lock-sheet p.lock-sheet-note { margin: 10px 0 0; text-align: center; opacity: 0.7; font-size: 12px; }
+.deck-intro { width: min(440px, 100%); max-width: 100%; max-height: 86dvh; margin: auto auto 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; border: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 0; border-radius: 20px 20px 0 0; background: #1a1714; color: #f4ecdd; font: 14px/1.55 Figtree, system-ui, sans-serif; }
+.deck-intro::backdrop { background: rgba(0, 0, 0, 0.6); }
+.deck-intro h2 { margin: 0; font: 600 21px/1.25 Cinzel, serif; font-variant: small-caps; }
+.deck-intro p { margin: 0 0 10px; }
+.deck-intro-byline { opacity: 0.65; font-size: 13px; }
+.deck-intro-cards { display: flex; justify-content: center; gap: 10px; height: 168px; margin: 4px 0 14px; }
+.deck-intro-cards img { min-width: 0; max-width: 32%; height: 100%; object-fit: contain; }
+.deck-intro button { display: block; width: 100%; margin-top: 8px; padding: 11px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.deck-intro button.is-main { background: #f4ecdd; color: #18141f; font-weight: 600; }
+.deck-intro button.is-close { border: 0; opacity: 0.7; }
+.deck-intro-story { margin-top: 14px; }
 
 /* The guide points at Gather */
 #btn-gather.is-guide-target { animation: guideTarget 1.3s ease-in-out infinite; }

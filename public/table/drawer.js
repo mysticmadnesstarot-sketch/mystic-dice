@@ -1,6 +1,7 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=284';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=285';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
-import { markTile, offerDeck } from './paid-preview.js?v=76';
+import { markTile, offerDeck } from './paid-preview.js?v=77';
+import { showDeckIntro } from './deck-intro.js?v=1';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=239';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=18';
 import { DRAWER_PREVIEWS } from './drawer-preview-data.js?v=56';
@@ -849,7 +850,7 @@ export class TableDrawerController {
     fan.addEventListener('click', () => {
       if (!this.isOpen) return;
       if (this.onTable.has(item.id)) return this.close(); // already out: just show the table
-      this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
+      this._introduceFeatured(item);
     });
     const name = document.createElement('div');
     name.className = 'drawer-featured-name';
@@ -961,12 +962,17 @@ export class TableDrawerController {
     }
   }
 
+  _introduceFeatured(item) {
+    const open = () => this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
+    showDeckIntro({ id: item.id, name: item.label, note: 'Today’s featured deck.', actions: [{ label: 'Put it on the table', run: open, main: true }] });
+  }
+
   _activateItem(tile, item, tapY = null, tapX = null) {
     if (!this.isOpen) return;
-    // One tap on the featured deck opens it in focus, with no card preview first.
+    // The featured deck introduces itself instead of showing a card preview.
     if (tile.closest?.('.drawer-featured') && !this.onTable.has(item.id)) {
       this._dismissPreview();
-      this.onPlaceDeck?.(item.id, { via: 'tap', focus: true });
+      this._introduceFeatured(item);
       return;
     }
     if (!this.onTable.has(item.id)) {
