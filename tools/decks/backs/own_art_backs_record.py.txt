@@ -1,0 +1,264 @@
+# 2026-12-28: backs for 22 decks, arranged from each deck's own art. Drafts were drawn to /tmp/q/bk and then sized into each deck.
+import numpy as np, math, cv2
+from PIL import Image, ImageDraw, ImageFilter
+R='/home/claude/mystic-dice/public/cards/decks/'
+W,H=600,800
+def load(d,i):
+    import json
+    m=json.load(open(R+d+'/manifest.json')); c=next(c for c in m['cards'] if c['id']==i)
+    return Image.open(('/home/claude/mystic-dice/public'+c['image']) if c['image'].startswith('/') else R+d+'/'+c['image']).convert('RGB')
+def frac(im,a,b,c,d): w,h=im.size; return im.crop((int(a*w),int(b*h),int(c*w),int(d*h)))
+def cut(im,tol=34,keep=1):
+    """Painted figure off its paper: flood the paper from the edges, keep the biggest shapes."""
+    a=np.array(im); lab=cv2.cvtColor(a,cv2.COLOR_RGB2LAB).astype(np.float32)
+    edge=np.concatenate([lab[2],lab[-3],lab[:,2],lab[:,-3]]); paper=np.median(edge,0)
+    fg=(np.linalg.norm(lab-paper,axis=2)>tol*0.55).astype(np.uint8)*255
+    fg=cv2.morphologyEx(fg,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+    cs,_=cv2.findContours(fg,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    cs=sorted(cs,key=cv2.contourArea,reverse=True)[:keep]
+    m=np.zeros(fg.shape,np.uint8); cv2.drawContours(m,cs,-1,255,-1); m=cv2.GaussianBlur(cv2.erode(m,np.ones((3,3),np.uint8)),(3,3),0)
+    out=Image.fromarray(np.dstack([a,m])); return out.crop(out.getbbox())
+def cutopen(im,tol=16):
+    a=np.array(im); lab=cv2.cvtColor(a,cv2.COLOR_RGB2LAB).astype(np.float32)
+    edge=np.concatenate([lab[2],lab[-3],lab[:,2],lab[:,-3]]); paper=np.median(edge,0)
+    fg=(np.linalg.norm(lab-paper,axis=2)>tol).astype(np.uint8)*255
+    n,lb,st,_=cv2.connectedComponentsWithStats(fg)
+    for k in range(1,n):
+        if st[k,4]<4000: fg[lb==k]=0
+    out=Image.fromarray(np.dstack([a,cv2.GaussianBlur(fg,(3,3),0)])); return out.crop(out.getbbox())
+def ink(im,colour,lo=0.10,hi=0.55):
+    """Engraved lines only, in one colour."""
+    g=np.array(im.convert('L')).astype(np.float32); paper=np.percentile(g,85)
+    d=np.clip((1-g/paper-lo)/(hi-lo),0,1)
+    out=Image.new('RGBA',im.size,colour); out.putalpha(Image.fromarray((d*255).astype(np.uint8))); return out
+def fit(im,w=None,h=None):
+    s=min((w or 1e9)/im.width,(h or 1e9)/im.height); return im.resize((max(1,int(im.width*s)),max(1,int(im.height*s))),Image.LANCZOS)
+def put(cv,im,cx,cy,shadow=False):
+    at=(int(cx-im.width/2),int(cy-im.height/2))
+    layer=Image.new('RGBA',cv.size,(0,0,0,0))
+    if shadow:
+        s=Image.new('RGBA',im.size,(0,0,0,0)); s.putalpha(im.getchannel('A').point(lambda v:v*0.5))
+        layer.paste(s,(at[0]+6,at[1]+9),s); layer=layer.filter(ImageFilter.GaussianBlur(8))
+    cv.alpha_composite(layer); l=Image.new('RGBA',cv.size,(0,0,0,0)); l.paste(im,at,im); cv.alpha_composite(l)
+def both(cv): cv.alpha_composite(cv.rotate(180))
+def new(c): return Image.new('RGBA',(W,H),c)
+def layer(): return Image.new('RGBA',(W,H),(0,0,0,0))
+def finish(cv,name,frame):
+    cv.convert('RGB').save('/tmp/q/bk/%s.raw.png'%name)
+    d=ImageDraw.Draw(cv)
+    d.rounded_rectangle((14,14,W-15,H-15),24,outline=frame,width=7)
+    d.rounded_rectangle((28,28,W-29,H-29),16,outline=frame,width=2)
+    cv.convert('RGB').save('/tmp/q/bk/%s.png'%name)
+def star(d,x,y,r,c,n=8):
+    p=[(x+(r if k%2==0 else r*0.36)*math.sin(k*math.pi/n),y-(r if k%2==0 else r*0.36)*math.cos(k*math.pi/n)) for k in range(2*n)]; d.polygon(p,fill=c)
+GOLD=(214,174,92,255); CREAM=(240,226,192,255)
+
+# Fishes: two painted carp circling in dark water
+cv=new((17,52,70,255)); d=ImageDraw.Draw(cv)
+for r in range(70,560,44): d.ellipse((300-r,400-r,300+r,400+r),outline=(46,96,112,255),width=2)
+l=layer(); put(l,fit(cut(frac(load('bloch-fishes','bf-07'),.19,.07,.95,.95),30),h=520),195,370,True); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+star(ImageDraw.Draw(cv),300,400,30,GOLD); finish(cv,'bloch-fishes',GOLD)
+
+# Monsters: the two-headed serpent, twice, around the old woodcut sun
+cv=new((88,34,28,255))
+def solid(k): return k.crop(k.getchannel('A').point(lambda v:255 if v>90 else 0).getbbox())
+beast=fit(solid(ink(frac(load('aldrovandi-monsters','am-08'),.02,.03,.98,.97),CREAM)),w=430,h=268)
+l=layer(); put(l,beast,300,177); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+sun=fit(solid(ink(frac(load('aldrovandi-monsters','am-61'),.02,.14,.98,.86),GOLD,.05,.4)),w=170)
+ImageDraw.Draw(cv).ellipse((208,308,392,492),fill=(60,22,18,255),outline=GOLD,width=3)
+put(cv,sun,300,400); finish(cv,'aldrovandi-monsters',GOLD)
+
+# Lilies: painted Turk's cap blooms
+cv=new((24,45,36,255))
+bloom=cutopen(frac(load('redoute-lilies','rl-02'),.06,.03,.94,.78))
+l=layer(); put(l,fit(bloom,h=390),300,228,True); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+d=ImageDraw.Draw(cv); d.ellipse((272,372,328,428),fill=(24,45,36,255),outline=GOLD,width=3); star(d,300,400,20,GOLD,6); finish(cv,'redoute-lilies',GOLD)
+
+# Wonder Clock: Pyle's swan above and below a clock dial
+cv=new((24,48,52,255)); d=ImageDraw.Draw(cv)
+panel=frac(load('wonder-clock','wc-69'),.04,.14,.96,.86)
+g=np.array(panel.convert('L')); dark=np.argwhere(g<np.percentile(g,85)*0.55)
+y0,x0=np.percentile(dark,1,axis=0); y1,x1=np.percentile(dark,99,axis=0); panel=panel.crop((int(x0),int(y0),int(x1),int(y1)))
+pa=Image.new('RGBA',panel.size,CREAM); pa.alpha_composite(ink(panel,(30,30,34,255),.06,.5)); pa=fit(pa,w=500,h=222)
+l=layer(); put(l,pa,300,150,True); ImageDraw.Draw(l).rectangle((300-pa.width/2-6,150-pa.height/2-6,300+pa.width/2+6,150+pa.height/2+6),outline=GOLD,width=3)
+cv.alpha_composite(l); cv.alpha_composite(l.rotate(180)); d=ImageDraw.Draw(cv)
+from PIL import ImageFont
+DK=(30,30,34,255); S=4
+dial=Image.new('RGBA',(300*S,300*S),(0,0,0,0)); q=ImageDraw.Draw(dial); c=150*S
+def ring(r,**k): q.ellipse((c-r*S,c-r*S,c+r*S,c+r*S),**k)
+for k in range(48):  # sunburst behind the dial
+    a=k*math.pi/24; r=148 if k%4==0 else (136 if k%2==0 else 128); w=.045 if k%4==0 else .03
+    q.polygon([(c+110*S*math.sin(a-w),c-110*S*math.cos(a-w)),(c+r*S*math.sin(a),c-r*S*math.cos(a)),(c+110*S*math.sin(a+w),c-110*S*math.cos(a+w))],fill=GOLD)
+ring(118,fill=GOLD); ring(112,fill=CREAM); ring(80,outline=DK,width=2*S); ring(108,outline=DK,width=S)
+font=ImageFont.truetype(next(p for p in ['/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf','/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'] if __import__('os').path.exists(p)),17*S)
+for k,n in enumerate(['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI']):
+    t=Image.new('RGBA',(60*S,30*S),(0,0,0,0)); ImageDraw.Draw(t).text((30*S,15*S),n,font=font,fill=DK,anchor='mm')
+    t=t.rotate(-30*k,resample=Image.BICUBIC,expand=True); a=k*math.pi/6
+    dial.alpha_composite(t,(int(c+95*S*math.sin(a)-t.width/2),int(c-95*S*math.cos(a)-t.height/2)))
+for k in range(60):
+    a=k*math.pi/30; q.line((c+80*S*math.sin(a),c-80*S*math.cos(a),c+(74 if k%5==0 else 77)*S*math.sin(a),c-(74 if k%5==0 else 77)*S*math.cos(a)),fill=DK,width=S)
+# sun above, moon below, and two slanted hands
+for k in range(12):
+    a=k*math.pi/6; q.line((c,c-44*S,c+22*S*math.sin(a),c-44*S-22*S*math.cos(a)),fill=GOLD,width=3*S)
+q.ellipse((c-12*S,c-56*S,c+12*S,c-32*S),fill=GOLD,outline=DK,width=S)
+q.ellipse((c-15*S,c+29*S,c+15*S,c+59*S),fill=(58,84,104,255)); q.ellipse((c-6*S,c+25*S,c+22*S,c+53*S),fill=CREAM)
+for sign in (1,-1):
+    ex,ey=c+sign*52*S*.82,c-sign*52*S*.57
+    q.line((c,c,ex,ey),fill=DK,width=4*S); star(q,ex,ey,9*S,DK,4)
+ring(9,fill=GOLD,outline=DK,width=2*S)
+cv.alpha_composite(dial.resize((300,300),Image.LANCZOS),(150,250))
+finish(cv,'wonder-clock',GOLD)
+
+# Bamberg: the manuscript's angels on their gold ground
+src=load('bamberg-apocalypse','ba-31'); half=frac(src,.05,.04,.95,.66)
+half=half.resize((562,int(562*half.height/half.width)),Image.LANCZOS).crop((0,0,562,381)).convert('RGBA')
+cv=new((86,30,30,255)); l=layer(); l.paste(half,(19,19)); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+d=ImageDraw.Draw(cv); d.rectangle((19,388,581,412),fill=(86,30,30,255)); d.line((19,388,581,388),fill=GOLD,width=3); d.line((19,412,581,412),fill=GOLD,width=3)
+for x in range(60,581,60): star(d,x,400,9,GOLD,4)
+finish(cv,'bamberg-apocalypse',GOLD)
+
+# Seals: the grimoire's magic circle in gold, its planetary seals above and below
+cv=new((46,24,40,255))
+def trimmed(i,box,col):
+    k=ink(frac(load('seals-and-spirits',i),*box),col,.07,.4); return k.crop(k.getchannel('A').point(lambda v:255 if v>100 else 0).getbbox())
+put(cv,fit(trimmed('ss-29',(.06,.12,.94,.88),GOLD),w=520),300,400)
+l=layer(); put(l,fit(trimmed('ss-24',(.14,.08,.86,.52),CREAM),h=150),150,125); put(l,fit(trimmed('ss-25',(.14,.08,.86,.52),CREAM),h=150),450,125); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+finish(cv,'seals-and-spirits',GOLD)
+
+ids='bloch-fishes aldrovandi-monsters redoute-lilies wonder-clock bamberg-apocalypse seals-and-spirits'.split()
+sh=Image.new('RGB',(3*320+20,2*420+20),(38,28,28))
+for n,i in enumerate(ids): sh.paste(Image.open('/tmp/q/bk/%s.png'%i).resize((300,400),Image.LANCZOS),(20+(n%3)*320,20+(n//3)*420))
+sh.save('/tmp/q/bk/six_new_backs.png')
+import numpy as np, math, cv2
+from PIL import Image, ImageDraw, ImageFilter
+R='/home/claude/mystic-dice/public/cards/decks/'
+W,H=600,800
+def load(d,i):
+    import json
+    m=json.load(open(R+d+'/manifest.json')); c=next(c for c in m['cards'] if c['id']==i)
+    return Image.open(('/home/claude/mystic-dice/public'+c['image']) if c['image'].startswith('/') else R+d+'/'+c['image']).convert('RGB')
+def frac(im,a,b,c,d): w,h=im.size; return im.crop((int(a*w),int(b*h),int(c*w),int(d*h)))
+def cut(im,tol=34,keep=1):
+    """Painted figure off its paper: flood the paper from the edges, keep the biggest shapes."""
+    a=np.array(im); lab=cv2.cvtColor(a,cv2.COLOR_RGB2LAB).astype(np.float32)
+    edge=np.concatenate([lab[2],lab[-3],lab[:,2],lab[:,-3]]); paper=np.median(edge,0)
+    fg=(np.linalg.norm(lab-paper,axis=2)>tol*0.55).astype(np.uint8)*255
+    fg=cv2.morphologyEx(fg,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+    cs,_=cv2.findContours(fg,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    cs=sorted(cs,key=cv2.contourArea,reverse=True)[:keep]
+    m=np.zeros(fg.shape,np.uint8); cv2.drawContours(m,cs,-1,255,-1); m=cv2.GaussianBlur(cv2.erode(m,np.ones((3,3),np.uint8)),(3,3),0)
+    out=Image.fromarray(np.dstack([a,m])); return out.crop(out.getbbox())
+def cutopen(im,tol=16):
+    a=np.array(im); lab=cv2.cvtColor(a,cv2.COLOR_RGB2LAB).astype(np.float32)
+    edge=np.concatenate([lab[2],lab[-3],lab[:,2],lab[:,-3]]); paper=np.median(edge,0)
+    fg=(np.linalg.norm(lab-paper,axis=2)>tol).astype(np.uint8)*255
+    n,lb,st,_=cv2.connectedComponentsWithStats(fg)
+    for k in range(1,n):
+        if st[k,4]<4000: fg[lb==k]=0
+    out=Image.fromarray(np.dstack([a,cv2.GaussianBlur(fg,(3,3),0)])); return out.crop(out.getbbox())
+def ink(im,colour,lo=0.10,hi=0.55):
+    """Engraved lines only, in one colour."""
+    g=np.array(im.convert('L')).astype(np.float32); paper=np.percentile(g,85)
+    d=np.clip((1-g/paper-lo)/(hi-lo),0,1)
+    out=Image.new('RGBA',im.size,colour); out.putalpha(Image.fromarray((d*255).astype(np.uint8))); return out
+def fit(im,w=None,h=None):
+    s=min((w or 1e9)/im.width,(h or 1e9)/im.height); return im.resize((max(1,int(im.width*s)),max(1,int(im.height*s))),Image.LANCZOS)
+def put(cv,im,cx,cy,shadow=False):
+    at=(int(cx-im.width/2),int(cy-im.height/2))
+    layer=Image.new('RGBA',cv.size,(0,0,0,0))
+    if shadow:
+        s=Image.new('RGBA',im.size,(0,0,0,0)); s.putalpha(im.getchannel('A').point(lambda v:v*0.5))
+        layer.paste(s,(at[0]+6,at[1]+9),s); layer=layer.filter(ImageFilter.GaussianBlur(8))
+    cv.alpha_composite(layer); l=Image.new('RGBA',cv.size,(0,0,0,0)); l.paste(im,at,im); cv.alpha_composite(l)
+def both(cv): cv.alpha_composite(cv.rotate(180))
+def new(c): return Image.new('RGBA',(W,H),c)
+def layer(): return Image.new('RGBA',(W,H),(0,0,0,0))
+def finish(cv,name,frame):
+    cv.convert('RGB').save('/tmp/q/bk/%s.raw.png'%name)
+    d=ImageDraw.Draw(cv)
+    d.rounded_rectangle((14,14,W-15,H-15),24,outline=frame,width=7)
+    d.rounded_rectangle((28,28,W-29,H-29),16,outline=frame,width=2)
+    cv.convert('RGB').save('/tmp/q/bk/%s.png'%name)
+def star(d,x,y,r,c,n=8):
+    p=[(x+(r if k%2==0 else r*0.36)*math.sin(k*math.pi/n),y-(r if k%2==0 else r*0.36)*math.cos(k*math.pi/n)) for k in range(2*n)]; d.polygon(p,fill=c)
+GOLD=(214,174,92,255); CREAM=(240,226,192,255)
+
+def solid(k): return k.crop(k.getchannel('A').point(lambda v:255 if v>90 else 0).getbbox())
+def oval(deck,card,box,bg,name,round_=False):
+    """One picture from the deck in an oval window, and again turned about, round a star."""
+    cv=new(bg); im=frac(load(deck,card),*box)
+    x0,y0,x1,y1=(52,44,548,376)
+    s=max((x1-x0)/im.width,(y1-y0)/im.height); im=im.resize((int(im.width*s)+1,int(im.height*s)+1),Image.LANCZOS)
+    dx=(im.width-(x1-x0))//2; dy=(im.height-(y1-y0))//2; im=im.crop((dx,dy,dx+x1-x0,dy+y1-y0)).convert('RGBA')
+    m=Image.new('L',(im.width*3,im.height*3),0); ImageDraw.Draw(m).rounded_rectangle((0,0,m.width-1,m.height-1),m.width//2,fill=255) if False else ImageDraw.Draw(m).ellipse((0,0,m.width-1,m.height-1),fill=255)
+    m=m.resize(im.size,Image.LANCZOS)
+    l=layer(); l.paste(im,(x0,y0),m); ImageDraw.Draw(l).ellipse((x0,y0,x1,y1),outline=GOLD,width=5); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+    d=ImageDraw.Draw(cv); d.ellipse((262,362,338,438),fill=bg,outline=GOLD,width=4); star(d,300,400,24,GOLD); finish(cv,name,GOLD)
+def cutback(deck,card,box,bg,name,h,plate=None,tol=20):
+    cv=new(bg); fig=fit(cutopen(frac(load(deck,card),*box),tol),h=h,w=420)
+    l=layer()
+    if plate: ImageDraw.Draw(l).ellipse((100,52,500,372),fill=plate,outline=GOLD,width=5)
+    if not plate:
+        for r in range(70,190,28): ImageDraw.Draw(l).ellipse((300-r,212-r*.8,300+r,212+r*.8),outline=(150,120,190,255),width=2)
+    put(l,fig,300,212,True); cv.alpha_composite(l); cv.alpha_composite(l.rotate(180))
+    d=ImageDraw.Draw(cv); d.ellipse((266,366,334,434),fill=bg,outline=GOLD,width=4); star(d,300,400,22,GOLD); finish(cv,name,GOLD)
+oval('petit-sorcier','ps-04',(.10,.36,.90,.74),(104,40,40,255),'petit-sorcier')
+oval('livre-du-destin','ld-19',(.08,.22,.92,.80),(30,58,78,255),'livre-du-destin')
+oval('lenormand-reutlingen','rl-13',(.10,.52,.92,.90),(52,82,52,255),'lenormand-reutlingen')
+oval('lenormand-dondorf','dl-19',(.08,.40,.92,.93),(30,48,92,255),'lenormand-dondorf')
+oval('oracle-des-dames','od-15',(.06,.01,.94,.45),(34,34,38,255),'oracle-des-dames')
+oval('petit-oracle','po-16',(.10,.10,.90,.62),(84,68,34,255),'petit-oracle')
+oval('petit-etteilla','pe-01',(.26,.23,.74,.55),(36,52,104,255),'petit-etteilla')
+oval('tsakli','tk-03',(.14,.08,.86,.74),(70,26,20,255),'tsakli')
+oval('book-of-wonders','bw-09',(.06,.22,.94,.72),(28,48,96,255),'book-of-wonders')
+oval('prophets-sibyls','sy-10',(.10,.08,.90,.58),(62,46,34,255),'prophets-sibyls')
+oval('lenormand-daveluy','lb-07',(.06,.56,.94,.90),(92,52,70,255),'lenormand-daveluy')
+oval('pairraud','pr-01',(.52,.10,.92,.46),(36,70,94,255),'pairraud')
+oval('spirit-photographs','sp-04',(.14,.10,.86,.82),(32,32,38,255),'spirit-photographs')
+oval('halloween-cards','hw-10',(.16,.30,.86,.66),(40,24,16,255),'halloween-cards')
+cutback('aztec-daysigns','dy-15',(.05,.05,.95,.95),(34,84,76,255),'aztec-daysigns',230,CREAM)
+cutback('thought-forms','tf-05',(.08,.08,.92,.92),(52,34,82,255),'thought-forms',230,None,40)
+ids='petit-sorcier livre-du-destin lenormand-reutlingen lenormand-dondorf oracle-des-dames petit-oracle petit-etteilla tsakli book-of-wonders aztec-daysigns prophets-sibyls lenormand-daveluy pairraud spirit-photographs thought-forms halloween-cards'.split()
+sh=Image.new('RGB',(8*240+10,2*320+10),(38,28,28))
+for n,i in enumerate(ids): sh.paste(Image.open('/tmp/q/bk/%s.png'%i).resize((230,307),Image.LANCZOS),(10+(n%8)*240,10+(n//8)*320))
+sh.save('/tmp/q/bk/sixteen_new_backs.png')
+import json,re,glob,os,pathlib,sys
+sys.path.insert(0,'/tmp/q/bk')
+from PIL import Image,ImageDraw
+os.chdir('/home/claude/mystic-dice')
+for fn in ('make.py','make2.py'):
+    s=open('/tmp/q/bk/'+fn).read()
+    s=s.replace("def finish(cv,name,frame):\n","def finish(cv,name,frame):\n    cv.convert('RGB').save('/tmp/q/bk/%s.raw.png'%name)\n",1) if '.raw.png' not in s else s
+    if fn=='make2.py':  # soft rings behind the lone winged form
+        s=s.replace("    put(l,fig,300,212,True)","    if not plate:\n        for r in range(70,190,28): ImageDraw.Draw(l).ellipse((300-r,212-r*.8,300+r,212+r*.8),outline=(150,120,190,255),width=2)\n    put(l,fig,300,212,True)")
+    open('/tmp/q/bk/'+fn,'w').write(s); exec(compile(s,fn,'exec'),{'__name__':'m'})
+ids=[os.path.basename(p)[:-8] for p in glob.glob('/tmp/q/bk/*.raw.png')]
+sizes={}
+for i in ids:
+    d=pathlib.Path('public/cards/decks')/i; mf=d/'manifest.json'; m=json.loads(mf.read_text()); old=m['back']['image']
+    ow,oh=Image.open(d/old).size; sizes[i]=(ow,oh)
+    n=int(re.search(r'-v(\d+)',old).group(1))+1; new=f'back-v{n}.webp'
+    raw=Image.open(f'/tmp/q/bk/{i}.raw.png').convert('RGB'); k=ow/600; h=round(800*k)
+    ground=raw.getpixel((4,4)) if i!='bamberg-apocalypse' else (86,30,30)
+    out=Image.new('RGB',(ow,oh),ground)
+    s=max(ow/600,oh/800) if i=='bamberg-apocalypse' else min(ow/600,oh/800)
+    art=raw.resize((round(600*s),round(800*s)),Image.LANCZOS); out.paste(art,((ow-art.width)//2,(oh-art.height)//2))
+    dr=ImageDraw.Draw(out); u=min(ow,oh)/600; rad=int(ow*.2) if i in('oracle-des-dames','prophets-sibyls') else int(24*u)
+    dr.rounded_rectangle((14*u,14*u,ow-15*u,oh-15*u),rad,outline=(214,174,92),width=max(2,round(7*u)))
+    dr.rounded_rectangle((28*u,28*u,ow-29*u,oh-29*u),max(rad-int(14*u),4),outline=(214,174,92),width=max(1,round(2*u)))
+    out.save(d/new,'WEBP',quality=86,method=6)
+    txt=mf.read_text(); txt=txt.replace(f'"{old}"',f'"{new}"'); mf.write_text(txt)
+    m=json.loads(txt); assert m['back']['image']==new
+    mf.write_text(txt.replace(json.dumps(m['back'].get('rights','')),json.dumps("Original MMTC arrangement of this deck's own public-domain art (same sources as its cards), not an archival back")) if m['back'].get('rights') else txt)
+    for f in ['public/cards/data/deck-registry.js','public/table/tools.js','public/table/drawer-preview-data.js']:
+        p=pathlib.Path(f); t=p.read_text(); p.write_text(t.replace(f'{i}/{old}',f'{i}/{new}'))
+# bump the version tags of the files just edited, wherever they are imported
+for name in ['deck-registry.js','tools.js','drawer-preview-data.js','drawer-preview-assets.js','drawer-preview.js']:
+    for f in glob.glob('public/**/*.js',recursive=True)+glob.glob('public/**/*.html',recursive=True):
+        p=pathlib.Path(f); t=p.read_text(errors='ignore')
+        u=re.sub(r'((?<![\w-])'+re.escape(name)+r'\?v=)(\d+)',lambda m:m.group(1)+str(int(m.group(2))+1),t)
+        if u!=t: p.write_text(u)
+sh=Image.new('RGB',(11*170+10,2*240+10),(38,28,28))
+for n,i in enumerate(sorted(ids)):
+    m=json.load(open(f'public/cards/decks/{i}/manifest.json')); im=Image.open(f'public/cards/decks/{i}/'+m['back']['image']); im.thumbnail((160,230)); sh.paste(im,(10+(n%11)*170,10+(n//11)*240))
+sh.save('/tmp/q/bk/wired.png'); print(len(ids))
