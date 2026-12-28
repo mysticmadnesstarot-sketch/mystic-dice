@@ -1,0 +1,136 @@
+exec(open('draw.py').read().split("@back")[0])
+exec(open("inkfn.py").read().split("\ndef ",1)[0])
+def art(d,i,a,b,c,e,tol=16,minpx=900):
+    """figure lifted off its paper"""
+    im=np.array(frac(card(d,i),a,b,c,e)); lab=cv2.cvtColor(im,cv2.COLOR_RGB2LAB).astype(np.float32)
+    edge=np.concatenate([lab[2],lab[-3],lab[:,2],lab[:,-3]]); paper=np.median(edge,0)
+    fg=(np.linalg.norm(lab-paper,axis=2)>tol).astype(np.uint8)*255
+    fg=cv2.morphologyEx(fg,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+    cs,_=cv2.findContours(fg,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); m=np.zeros_like(fg)
+    big=max(cv2.contourArea(k) for k in cs)
+    cv2.drawContours(m,[k for k in cs if cv2.contourArea(k)>max(minpx,big*.06)],-1,255,-1)
+    out=Image.fromarray(np.dstack([im,cv2.GaussianBlur(m,(3,3),0)])); return out.crop(out.getbbox())
+def oval(c,x,y,rx,ry,fill=None,out=None,w=1):
+    c.g.ellipse([(x-rx)*S,(y-ry)*S,(x+rx)*S,(y+ry)*S],fill=fill,outline=out,width=max(1,int(w*S)))
+def leaves(c,pts,col,size=16):
+    c.line(pts,col,2.5)
+    for k in range(3,len(pts)-1,4):
+        (x0,y0),(x1,y1)=pts[k-1],pts[k]; a=math.atan2(y1-y0,x1-x0)
+        for s in (-1,1):
+            b=a+s*.75; t=(x1+size*math.cos(b),y1+size*math.sin(b)); n=(-math.sin(b)*size*.28,math.cos(b)*size*.28); m=((x1+t[0])/2,(y1+t[1])/2)
+            c.poly([(x1,y1),(m[0]+n[0],m[1]+n[1]),t,(m[0]-n[0],m[1]-n[1])],fill=col)
+
+def grab(d,i,a,b,c,e,rect=(.03,.03,.97,.97),keep=None):
+    im=np.array(frac(card(d,i),a,b,c,e)); h,w=im.shape[:2]
+    m=np.zeros((h,w),np.uint8); bg=np.zeros((1,65)); fg=np.zeros((1,65))
+    cv2.grabCut(im[...,::-1].copy(),m,(int(rect[0]*w),int(rect[1]*h),int((rect[2]-rect[0])*w),int((rect[3]-rect[1])*h)),bg,fg,6,cv2.GC_INIT_WITH_RECT)
+    a_=np.where((m==1)|(m==3),255,0).astype(np.uint8)
+    if keep is not None: a_&=keep(im)
+    n,lb,st,_=cv2.connectedComponentsWithStats(a_)
+    big=st[1:,4].max()
+    for k in range(1,n):
+        if st[k,4]<big*.05: a_[lb==k]=0
+    out=Image.fromarray(np.dstack([im,cv2.GaussianBlur(a_,(3,3),0)])); return out.crop(out.getbbox())
+def sat(lo,dark):
+    def f(im):
+        hsv=cv2.cvtColor(im,cv2.COLOR_RGB2HSV)
+        m=(((hsv[...,1]>lo)|(hsv[...,2]<dark)).astype(np.uint8))*255
+        return cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+    return f
+def wonders():
+    c=C('book-of-wonders',(27,39,84)); x,y,W,H=c.cx,c.cy,c.W,c.H; gold=(206,166,88); cream=(236,222,188); red=(160,52,36)
+    for gy in range(-1,int(H/96)+2):
+        for gx in range(-3,4):
+            px,py=x+gx*96,y+gy*96-int(H/96/2)*96
+            for a0 in (0,math.pi/4):
+                c.poly([(px+40*math.sin(a0+k*math.pi/2),py-40*math.cos(a0+k*math.pi/2)) for k in range(4)],out=(66,82,138),w=1.5)
+            c.circ(px+48,py+48,4,fill=(120,110,110))
+    c.circ(x,y,262,fill=cream,out=gold,w=8); c.circ(x,y,242,out=red,w=2.5)
+    for k in range(36): a=k*math.pi/18; c.circ(x+228*math.sin(a),y-228*math.cos(a),6,fill=red,out=(70,30,20),w=1)
+    im=np.array(frac(card('book-of-wonders','bw-11'),.08,.03,.92,.68)); hsv=cv2.cvtColor(im,cv2.COLOR_RGB2HSV)
+    m=(((hsv[...,1]>105)&((hsv[...,0]<16)|(hsv[...,0]>170))).astype(np.uint8))*255
+    m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))
+    n,lb,st,_=cv2.connectedComponentsWithStats(m); big=st[1:,4].max()
+    for k in range(1,n):
+        if st[k,4]<big*.04: m[lb==k]=0
+    sc=Image.fromarray(np.dstack([im,cv2.GaussianBlur(m,(3,3),0)])); sc=sc.crop(sc.getbbox())
+    l=c.layer(); l.paste(sc,x+44,y-112,w=240,h=290,rot=-90); c.add(l)
+    c.circ(x,y,34,fill=(27,39,84),out=gold,w=4); c.star(x,y,28,gold); c.circ(x,y,7,fill=red)
+    for u,v in ((-250,-330),(250,-330),(-250,330),(250,330)): c.star(x+u,y+v,30,gold); c.circ(x+u,y+v,7,fill=red)
+    c.frame(gold,cream); c.save()
+
+def dames():
+    c=C('oracle-des-dames',(232,222,198)); x,y,W,H=c.cx,c.cy,c.W,c.H; plum=(58,32,66); wine=(140,36,48); gold=(182,142,70)
+    o=ink(card('oracle-des-dames','od-49').resize((W,H),Image.LANCZOS),plum,.16,.6)
+    m=np.array(o); hole=np.zeros(m.shape[:2],np.uint8)
+    cv2.ellipse(hole,(int(x),int(y)),(int(W*.36),int(H*.36)),0,0,360,255,-1); m[...,3][hole>0]=0
+    c.paste(Image.fromarray(m),x,y,w=W)
+    oval(c,x,y,W*.37,H*.37,fill=plum,out=gold,w=7); oval(c,x,y,W*.37-14,H*.37-14,out=(214,190,140),w=1.5)
+    rays(c,x,y,70,200,44,(92,60,100),.007)
+    sw=ink(frac(card('oracle-des-dames','od-61'),.41,.19,.59,.82),(236,226,204),.2,.6); sw=sw.crop(sw.getbbox())
+    for r in (38,-38): c.paste(sw,x,y,h=H*.62,rot=r)
+    cup=ink(frac(card('oracle-des-dames','od-49'),.27,.27,.73,.73),plum,.2,.55); a=np.array(cup)[...,3]
+    n,lb,st,_=cv2.connectedComponentsWithStats((a>60).astype(np.uint8)); k=1+np.argmax(st[1:,4]); bx,by,bw,bh=st[k][:4]
+    cup=cup.crop((bx,by,bx+bw,by+bh))
+    sil=np.array(cup)[...,3]; cs,_=cv2.findContours((sil>60).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    body=np.zeros_like(sil); cv2.drawContours(body,cs,-1,255,-1)
+    b=Image.new('RGBA',cup.size,(240,230,206,255)); b.putalpha(Image.fromarray(body)); b.alpha_composite(cup)
+    l=c.layer(); l.paste(b,x,y-112,h=200); c.add(l)
+    c.circ(x,y,30,fill=wine,out=gold,w=5); c.star(x,y,20,(240,230,206))
+    c.frame(plum,wine); c.save()
+
+def etteilla():
+    c=C('petit-etteilla',(44,66,132)); x,y,W,H=c.cx,c.cy,c.W,c.H; blue=(44,66,132); red=(176,50,44); gold=(214,170,70); paper=(238,231,212)
+    for gy in range(40,int(H),34):
+        for i,gx in enumerate(range(40,W,34)):
+            c.poly([(gx,gy-9),(gx+9,gy),(gx,gy+9),(gx-9,gy)],out=(78,100,164),w=1.2)
+    c.rect(62,62,W-62,H-62,210,fill=paper,out=gold,w=7); c.rect(78,78,W-78,H-78,196,out=red,w=2.5)
+    rays(c,x,y,40,215,56,(226,206,150),.006)
+    k1=art('petit-etteilla','pe-01',.29,.27,.71,.6,22); k2=art('petit-etteilla','pe-07',.29,.27,.71,.6,22)
+    c.paste(k1,x,y-178,h=300,w=250); c.paste(k2,x,y+178,h=300,w=250,rot=180)
+    c.rect(96,y-20,W-96,y+20,20,fill=blue,out=gold,w=4)
+    for k,kind in enumerate('hcsd'):
+        px=x-108+k*72; c.circ(px,y,17,fill=paper,out=gold,w=2); pip(c,kind,px,y,10,red if kind in 'hd' else blue)
+    c.frame(gold,paper); c.save()
+
+def dondorf():
+    c=C('lenormand-dondorf',(34,62,104)); x,y,W,H=c.cx,c.cy,c.W,c.H; cream=(246,240,222); gold=(206,164,84); rose=(188,60,60); leaf=(96,140,110)
+    l=c.layer()
+    for sx in (-1,1):
+        leaves(l,bez((x+sx*14,62),(x+sx*190,54),(x+sx*262,190),(x+sx*244,y-10),60),leaf,24)
+    for k,(u,v) in enumerate(((-214,-318),(214,-318),(-244,-150),(244,-150))):
+        l.circ(x+u,y+v,13,fill=rose if k<2 else gold,out=cream,w=2)
+    c.add(l)
+    c.poly([(x,58),(x+232,y),(x,H-58),(x-232,y)],fill=cream,out=gold,w=7); c.poly([(x,90),(x+210,y),(x,H-90),(x-210,y)],out=rose,w=2.5)
+    b=grab('lenormand-dondorf','dl-09',.14,.47,.86,.9,keep=sat(70,120))
+    l=c.layer(); l.paste(b,x,y-160,w=260,h=270); c.add(l)
+    c.circ(x,y,34,fill=(34,62,104),out=gold,w=5); c.star(x,y,26,cream)
+    for sx in (-1,1):
+        for k,kind in enumerate(('h','s') if sx<0 else ('d','c')):
+            px=x+sx*(74+k*54); c.circ(px,y,22,fill=cream,out=gold,w=2.5); pip(c,kind,px,y,12,rose if kind in 'hd' else (30,30,34))
+    c.frame(cream,gold); c.save()
+
+def sorcier():
+    c=C('petit-sorcier',(108,26,40)); x,y,W,H=c.cx,c.cy,c.W,c.H; paper=(236,228,208); gold=(222,176,66); blue=(36,50,100); dk=(98,62,20)
+    random.seed(4)
+    for i in range(120):
+        c.star(random.uniform(40,W-40),random.uniform(40,H-40),random.uniform(3,8),(196,130,100),n=4,inner=.22)
+    for yy in (y-188,y+188): c.circ(x,yy,172,fill=paper,out=gold,w=7); c.circ(x,yy,156,out=blue,w=2.5)
+    def court(i_):
+        a=np.array(frac(card('petit-sorcier',i_),.07,.05,.465,.47)).astype(np.float32); pp=np.percentile(a.reshape(-1,3),80,axis=0)
+        a=np.clip(a/pp*1.04,0,1)*np.array(paper); return Image.fromarray(a.astype(np.uint8)).convert('RGBA')
+    c.paste(court('ps-09'),x,y-188,h=236); c.paste(court('ps-09'),x,y+188,h=236,rot=180)
+    for sx in (-1,1):
+        l=c.layer()
+        l.line([(x+sx*14,y),(x+sx*262,y)],gold,9)
+        l.star(x+sx*230,y,34,gold,n=6,inner=.45); l.circ(x+sx*230,y,10,fill=blue)
+        c.add(l,mirror=False)
+    c.circ(x,y,40,fill=blue,out=gold,w=5); c.star(x,y,32,paper); c.circ(x,y,9,fill=(176,48,48))
+    c.frame(gold,paper); c.save()
+
+N=['book-of-wonders','oracle-des-dames','petit-etteilla','lenormand-dondorf','petit-sorcier']
+for f in (wonders,dames,etteilla,dondorf,sorcier): f()
+sh=Image.new('RGB',(5*350,640),(40,36,36))
+for i,n in enumerate(N):
+    im=Image.open(n+'.png'); im.thumbnail((330,620)); sh.paste(im,(i*350+10+(330-im.width)//2,10+(620-im.height)//2))
+sh.save('sheet5.jpg',quality=90)
