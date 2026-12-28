@@ -17,7 +17,9 @@ export function initAccount(items) {
   const show = () => {
     $('label').textContent = email || 'Account';
     $('toggle').textContent = email ? 'Manage' : 'Sign in';
-    $('sub').textContent = email ? 'Signed in' : 'Keep your Recent tools on any device';
+    // The draw and reading limits are on dev copies only, so live keeps the old line.
+    $('sub').textContent = email ? 'Signed in' : /^(test-preview\.|localhost$|127\.0\.0\.1$)/.test(location.hostname)
+      ? 'Free: 10 draws a week in more decks, plus 3 AI readings a day' : 'Keep your Recent tools on any device';
     row.classList.toggle('is-in', Boolean(email));
     emailForm.hidden = !codes || Boolean(email) || Boolean(pending);
     $('google').hidden = !googleId || Boolean(email) || Boolean(pending);

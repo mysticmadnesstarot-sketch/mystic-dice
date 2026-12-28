@@ -1,4 +1,4 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=283';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=284';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
 import { markTile, offerDeck } from './paid-preview.js?v=76';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=239';
