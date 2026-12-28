@@ -1706,3 +1706,9 @@ input:focus, textarea:focus, select:focus { outline: 1px solid rgba(160, 152, 14
 .settings-link::after { margin-left: auto; }
 .settings-card .settings-row { gap: 0; }
 .settings-card .settings-who { margin-right: 8px; }
+
+/* Settings stays on top, the pull-down drawer included (drawer 54, header 60). */
+.stage > .top-bar { z-index: auto; }
+.top-bar .brand-cluster { position: relative; z-index: 10; }
+.top-bar .utility-cluster { position: relative; z-index: 65; }
+#settings-popover { z-index: 66; }
