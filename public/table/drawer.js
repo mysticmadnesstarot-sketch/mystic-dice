@@ -1,6 +1,6 @@
-import { TABLE_TOOLS, isNewTool } from './tools.js?v=297';
+import { TABLE_TOOLS, isNewTool } from './tools.js?v=298';
 import { buildSkyCallout } from '../sky/sky-callout.js?v=1';
-import { markTile, offerDeck } from './paid-preview.js?v=87';
+import { markTile, offerDeck, bundleList } from './paid-preview.js?v=88';
 import { showDeckIntro } from './deck-intro.js?v=4';
 import { DECK_CATALOG } from '../cards/data/deck-registry.js?v=239';
 import { DrawerPreview, TAP_SLOP } from './drawer-preview.js?v=18';
@@ -50,7 +50,7 @@ const searchText = item => plain([item.label, item.shortLabel, item.subtitle, FU
 const yearOf = item => YEARS[item.id] || Number(`${item.shortLabel} ${item.subtitle}`.match(/1[4-9]\d\d|20[0-2]\d/)?.[0]) || 9999;
 const oursFirst = item => MMTC.has(item.id) ? 0 : yearOf(item);
 const byYear = list => [...list].sort((a, b) => oursFirst(a) - oursFirst(b));
-export const CATEGORIES = SHELVES ? [['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['cards', 'Cards']]
+export const CATEGORIES = SHELVES ? [['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['cards', 'Cards'], ['bundles', 'Bundles']]
   : [['favorites', 'Favorites'], ['sky', 'Astrology'], ['today', 'Today'], ['other', 'Objects'], ['tarot', 'Tarot'], ['oracle', 'Oracle']];
 const SKY_INSTRUMENTS = new Set(['orrery', 'astrolabe', 'volvelle']);
 const SKY_COMPANIONS = ['zodiac', 'celestial-tiles', 'urania-mirror', 'hevelius-sky', 'cellarius-harmonia', 'leiden-aratea', 'yoshitoshi-moon'];
@@ -64,7 +64,7 @@ export const categoryOf = item => SKY_INSTRUMENTS.has(item.id) ? 'sky' : item.ki
 const widthMm = item => (item.kind === 'deck' ? 70 : item.kind === 'ritual' ? item.dimensionsMm.width : 160);
 
 /** Pages left to right: Favorites (one swipe back from home), Today (featured deck over recents), Dice, Tarot, Oracle. Category pages list every tool. */
-export function planShelf(items, { recentIds = [], todayId = null, desktop = false, pulled = false, favoriteIds = [] } = {}) {
+export function planShelf(items, { recentIds = [], todayId = null, desktop = false, pulled = false, favoriteIds = [], bundles = [] } = {}) {
   const byId = new Map(items.map(item => [item.id, item]));
   const page = (category, rows) => Object.assign(rows.filter(row => row.length), { category });
   // Rows that fit across the drawer; a section is one page that scrolls, however long it gets.
@@ -101,7 +101,10 @@ export function planShelf(items, { recentIds = [], todayId = null, desktop = fal
   const today = page('today', starred.length ? fit(shown) : fit(shown).slice(0, 1));
   today.featured = featured;
   today.label = starred.length ? 'Favorites' : 'Start here';
-  return [...library('sky'), today, ...library('other'), ...library('cards'), ...library('tarot'), ...library('oracle')];
+  // Each bundle is its own short run of rows under its name and price.
+  const sets = bundles.map(b => ({ name: b.name, cents: b.cents, rows: fit(b.decks.map(id => byId.get(id)).filter(Boolean)) }));
+  const shop = sets.length ? [Object.assign(page('bundles', sets.flatMap(set => set.rows)), { sets })] : [];
+  return [...library('sky'), today, ...library('other'), ...library('cards'), ...library('tarot'), ...library('oracle'), ...shop];
 }
 
 // The drawer shows no deck taller than a standard tarot card. A few old decks are far
@@ -193,6 +196,8 @@ export class TableDrawerController {
     this.desktopMedia = window.matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)');
 
     this._renderShelf();
+    // Bundles arrive with the payment details; a shut drawer can take the new tab at once.
+    window.addEventListener?.('mm:pay', () => { if (!this.isOpen && this.recentKey !== this._shelfKey()) this._renderShelf(); });
     this._bindCarousel();
     this._bindEvents();
     // Avoid competing with startup art; warm the first visible page only after load/idle.
@@ -208,7 +213,7 @@ export class TableDrawerController {
   }
 
   // What the first page depends on: the date and the recent tools.
-  _shelfKey() { const c = dayCard(); return `${dayKey()} ${c?.deck} ${c?.id} ${c?.reversed} ${readRecents().join()} ${readFavorites().join()}`; }
+  _shelfKey() { const c = dayCard(); return `${dayKey()} ${c?.deck} ${c?.id} ${c?.reversed} ${readRecents().join()} ${readFavorites().join()} ${bundleList().length}`; }
 
   _homeIndex() { return Math.max(0, this.pages?.findIndex(page => page.category === 'today') ?? 0); }
 
@@ -344,7 +349,7 @@ export class TableDrawerController {
     this.pageIndex = 0;
     this.pages = planShelf(this.items, {
       recentIds: readRecents(), todayId: featuredDeck(this.items), desktop: Boolean(this.desktopMedia?.matches),
-      pulled: Boolean(dayCard()), favoriteIds: readFavorites(),
+      pulled: Boolean(dayCard()), favoriteIds: readFavorites(), bundles: bundleList(),
     });
     this.recentKey = this._shelfKey();
     this.pageEls = [];
@@ -454,6 +459,7 @@ export class TableDrawerController {
         home.appendChild(rowEl);
       };
       if (rows.category === 'cards') this._shelfFilters(pageEl, rows, addRow);
+      else if (rows.sets) this._bundleShelves(pageEl, rows.sets, addRow);
       else for (const row of rows) addRow(row, rowHome);
       if (rows.companions?.length) {
         const sub = makeLabel('Celestial tools');
@@ -508,6 +514,22 @@ export class TableDrawerController {
     });
     this._goToPage(this._openIndex());
     this.setOnTable([...this.onTable]);
+  }
+
+  // Every bundle with its price and the decks inside it, in one scrolling list.
+  _bundleShelves(pageEl, sets, addRow) {
+    pageEl.classList.add('is-cards');
+    const home = document.createElement('div');
+    home.className = 'drawer-page-body';
+    pageEl.scroller = home;
+    for (const set of sets) {
+      const label = document.createElement('div');
+      label.className = 'drawer-page-label';
+      label.textContent = `${set.name.replace(/ bundle$/, '')} · ${set.rows.flat().length} decks · $${(set.cents / 100).toFixed(2)}`;
+      home.appendChild(label);
+      for (const row of set.rows) addRow(row, home);
+    }
+    pageEl.append(home);
   }
 
   // Search box and section names above the cards. The decks run in one list under a heading for each kind;

@@ -32,6 +32,9 @@ const offers = (id, name) => (pay?.deckCents ? [
   ...(pay.bundles || []).filter((b) => b.decks.includes(id)).map((b) => ({ label: b.name + ' · ' + b.decks.length + ' decks · ' + money(b.cents), detail: { item: b.id } })),
 ] : []).map(({ label, detail }) => ({ label, run: () => window.dispatchEvent(new CustomEvent('mm:buy', { detail })) }));
 
+// The bundles on sale, for the drawer's Bundles tab. None where payments are off.
+export const bundleList = () => (mode && pay?.ready && pay.bundles) || [];
+
 // The line under a deck's name: what's left this week, or when it comes back.
 function paint(tile) {
   const a = access(tile.dataset.limitDeck);
