@@ -59,7 +59,7 @@ async function isOwner(req) {
   return secureEqual(sig, await ownerSign(expire));
 }
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-const EVENTS = new Set(['visit', 'cast', 'reading', 'photo', 'draw', 'cardReading', 'shop', 'share', 'homescreen', 'new', 'back', 'mins', 'drawer', 'openbox', 'homeask', 'homeadd', 'daily']);
+const EVENTS = new Set(['visit', 'cast', 'reading', 'photo', 'draw', 'cardReading', 'shop', 'share', 'homescreen', 'new', 'back', 'mins', 'drawer', 'openbox', 'homeask', 'homeadd', 'daily', 'used']);
 
 return async (req) => {
   const host = new URL(req.url).hostname;
@@ -105,7 +105,14 @@ return async (req) => {
     }
     cursor = page.cursor;
   } while (cursor);
-  return json({ days });
+  // Accounts have their own database per environment, so no prefix is needed. Counts only, no addresses.
+  let accounts = null;
+  try {
+    const week = new Date(Date.now() - 7 * 86400000).toISOString();
+    const r = await ENV.COUNTERS.prepare("SELECT count(*) AS total, sum(json_extract(value,'$.created') >= ?) AS week FROM counters WHERE key >= 'acct:u:' AND key < 'acct:u;'").bind(week).first();
+    accounts = { total: r.total || 0, week: r.week || 0 };
+  } catch {}
+  return json({ days, accounts });
 };
 }
 export const onRequest = (ctx) => make(ctx.env)(ctx.request, { ip: ctx.request.headers.get('CF-Connecting-IP') });

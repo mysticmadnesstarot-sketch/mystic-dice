@@ -24,6 +24,12 @@
     c[k] = (c[k] || 0) + 1;
     dirty = true;
     put('mm-c-' + page, JSON.stringify(c));
+    // Once per browser, ever: the first card drawn or dice cast. Crawlers rarely get this far.
+    if (name === 'draw' || name === 'cast') {
+      let used = true;
+      try { used = localStorage.getItem('mm-used'); if (!used) localStorage.setItem('mm-used', '1'); } catch {}
+      if (!used) track('used');
+    }
   }
   function flush() {
     if (!dirty) return;
